@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, umdman]
+      - [0x4FBC, c, umdman_exec]
+      - [0x8D28, c, umdman_lpn]
       - { start: 0xEBA0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xEF10, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xEF14, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -65,6 +67,8 @@ segments:
       - { start: 0xF078, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0xF3F4, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0xF5AC, .rodata, umdman]
+      - [0xFC40, .rodata, umdman_exec]
+      - [0xFDA4, .rodata, umdman_lpn]
       - { start: 0x10770, type: prxpad, order: .rodata }
   - name: umdman_seg1
     type: code

@@ -14,6 +14,8 @@ struct D_0001925C_s {
     s32 unk18;
 };
 
+typedef struct { u16 h[3]; } SceWlanEtherAddr16;
+
 /* NetBSD 1.5 mbuf as in pspnet (partial; layout from pspnet_adhoc) */
 struct m_ext {
     u8 *ext_buf;                /* 0x30 */
@@ -754,6 +756,9 @@ extern const char D_0001387C[];
 extern u8 D_00013CEC[]; /* 1.50: D_0001373C */
 #endif
 extern u32 D_00013D3C[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceWlanChipOps D_00013D4C;
+#endif
 extern const u32 D_00018A00[15];
 extern const u16 D_00018A3C[6];
 extern const u8 D_00018A48[][14];
@@ -788,6 +793,12 @@ extern u16 D_0002A0C0;
 extern u8 D_0002A0C2;
 extern SceWlanMsg D_0002A820;
 extern SceWlanMsg D_0002A83C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceWlanMsg D_0002A858;
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u16 D_0002A880;
+#endif
 extern SceWlanMsg D_0002D740;
 extern SceWlanMsg D_0002D75C;
 extern s32 D_0002D7A8;
@@ -829,12 +840,16 @@ void func_00003448(void *arg0);
 void func_000034CC(void *arg0);
 s32 func_000035F4(void *arg0);
 void func_00003664(void *arg0);
-s32 func_000036EC(s32);
+s32 func_000036EC(s32 arg);
 s32 func_000037A4(s32 *arg0);
 s32 func_00003CE0(struct Unk_func_00003CE0_0 *arg0);
 s32 func_00004A04(s32);
 s32 func_00004B20(s32 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00006338(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size, s32 *out);
+#else
 s32 func_00006338(void *arg0, s32 arg1, s32 arg2, u32 arg3, s32 arg4);
+#endif
 s32 func_00006458(void *arg0, void *arg1);
 s32 func_00006574(void *arg0, void *arg1);
 s32 func_000065D4(SceWlanQueue *q);
@@ -872,6 +887,9 @@ s32 func_00009810(void);
 s32 func_00009900(SceWlanMac *mac, u32 dst, u32 src, u32 ctrl, u32 attr, s32 len);
 s32 func_00009FA8(SceWlanMac *mac, s32 cmd, u16 len, void *buf);
 s32 func_0000A4C8(s32 arg0, void *arg1, s32 arg2);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000A620(SceWlanMac *mac, s32 cmd, u16 len, void *buf);
+#endif
 void func_0000AB18(struct Unk_func_00008470_1 *arg0);
 s32 func_0000ABB4(SceWlanMac *mac, u8 *frame, s32 a, s32 b);
 void func_0000AC3C(void);

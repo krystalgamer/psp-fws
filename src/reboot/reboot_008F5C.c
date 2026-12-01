@@ -1464,7 +1464,13 @@ s32 func_00011A80(s32 a0) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011A80);
+s32 func_00011A80(s32 a0) {
+    if (a0)
+        sceNandSetWriteProtect(0);
+    else
+        sceNandSetWriteProtect(1);
+    return 0;
+}
 #endif
 
 s32 func_00011AB0(void) {

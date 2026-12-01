@@ -1,0 +1,949 @@
+/* 1.50: middle object built with psp-gcc 1.6.1 (movz/movn; 4EC8/4EFC before and 9E54/B5A4 after need 1.5.1); boundaries between 4F3C..5F28 and 80C8..8CA8 are guesses */
+/* compiler[150]: 1.6.1 */
+/* cflags: -O2 -frename-registers */
+#include "common.h"
+#include "umdman_decls.h"
+
+#if FW_VERSION == 150
+s32 sceUmdExecSetCDSpeedCmd(SceUmdDrive *drive, void *param) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+    SceAtaDrive *ata;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 != 0xB0)
+        goto end;
+    {
+        s32 st = stat;
+        ret = 0x80010016;
+        if (ata == NULL)
+            goto end;
+        ata->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = 0;
+        ata->cmdState->driveStat = st;
+        ata->byteLimit = sceAtaGetByteLimitCount(0x2000);
+    }
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 0xBB, param);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", sceUmdExecSetStreamingCmd);
+
+s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+    SceAtaDrive *ata;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 != 0xB0)
+        goto end;
+    if (cmd == 0xFC)
+        ata->protocol = 2;
+    else if (cmd == 0xFD)
+        ata->protocol = 4;
+    else
+        return 0x80010016;
+    {
+        s32 st = stat;
+        ret = 0x80010016;
+        if (ata != NULL) {
+            ata->cmdState = (SceAtaCmdState *)&state;
+            state.unkC = (u32)buf;
+            ata->cmdState->driveStat = st;
+            ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x8000, 0, 0, cmd, param);
+            if (ret == 0) {
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
+            }
+        }
+    }
+end:
+    func_00005338(drive, ret);
+out:
+    return ret;
+}
+
+s32 func_0000530C(SceUmdDrive *drive) {
+    if (drive == NULL)
+        return 0x80010016;
+    sceSysregAtaBusClockEnable();
+    return 0;
+}
+
+s32 func_00005338(SceUmdDrive *drive, s32 ret) {
+    if (drive == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive()) {
+        if (ret == 0x8001006E || ret == 0x80210001)
+            goto reset;
+    } else {
+        if (ret == 0x802110D0 || ret == 0x8001006E || ret == 0x80210001)
+            goto reset;
+    }
+    goto done;
+reset:
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+done:
+    sceSysregAtaBusClockDisable();
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F4);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_0000551C);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_0000567C);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F0);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000055F4);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000057C0);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00005828);
+
+s32 func_000058D8(void) {
+    __asm__ volatile("sync");
+    if (*(volatile u32 *)0xBDF00008 == 0) {
+        *(volatile u32 *)0xBDF00008 |= 1;
+        __asm__ volatile("sync");
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000087C4);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00005CE4);
+
+s32 func_00005E08(void) {
+    u32 busy;
+    u32 stat;
+    u32 en;
+
+    sceSysregAtaBusClockEnable();
+    __asm__ volatile("sync");
+    busy = *(volatile u32 *)0xBDF00014;
+    en = *(volatile u32 *)0xBDF0001C;
+    stat = *(volatile u32 *)0xBDF00010;
+    if (!(en & 1) || !(stat & 0xA))
+        return 0;
+    if (busy != 0)
+        return 0x80211016;
+    while (1) {
+        *(volatile u32 *)0xBDF00014 |= 1;
+        busy = *(volatile u32 *)0xBDF00014;
+        if (busy == 0)
+            break;
+        sceKernelDelayThread(100);
+    }
+    sceAta_driver_E3E1EED7(0);
+    __asm__ volatile("sync");
+    return 0;
+}
+
+s32 func_00005EAC(s32 n, void *reply, s32 a2) {
+    s32 ret;
+
+    *(u32 *)reply = 0;
+    ret = func_00007E18(n, a2);
+    if (ret != 0) {
+        sceAtaAhbEnableIntr(0x1330000);
+        return ret;
+    }
+    func_000087C4(reply);
+    sceAtaAhbEnableIntr(0x1330000);
+    return 0;
+}
+
+u32 func_00005BD0(void) {
+    u32 v;
+
+    __asm__ volatile("sync");
+    v = *(volatile u32 *)0xBDF0001C;
+    __asm__ volatile("sync");
+    if (v & 1)
+        return 1;
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00005BE8);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00005CBC);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00005DCC);
+
+void func_00005F0C(u32 *out) {
+    __asm__ volatile("sync");
+    *out = *(volatile u32 *)0xBDF00020;
+    __asm__ volatile("sync");
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_0000625C);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00008F0C);
+
+s32 func_00009018(u32 a0, SceUmdSpkParam *param) {
+    u32 addr0 = (u32)param->addr[0];
+    u32 len0 = param->len[0];
+    u32 addr1 = (u32)param->addr[1];
+    u32 len1 = param->len[1];
+    u32 addr2 = (u32)param->addr[2];
+    u32 len2 = param->len[2];
+    u32 addr3 = (u32)param->addr[3];
+    u32 len3 = param->len[3];
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
+    *(volatile u32 *)0xBDF00044 = len0;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00048 = __builtin_allegrex_ext(addr1, 0, 29);
+    *(volatile u32 *)0xBDF0004C = len1;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00050 = __builtin_allegrex_ext(addr2, 0, 29);
+    *(volatile u32 *)0xBDF00054 = len2;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00058 = __builtin_allegrex_ext(addr3, 0, 29);
+    *(volatile u32 *)0xBDF0005C = len3;
+    __asm__ volatile("sync");
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00090 = a0;
+    __asm__ volatile("sync");
+    return 0;
+}
+
+s32 func_00006250(s32 *p) {
+    func_00005CBC(p[0], p[6], p[1], p[7], p[2], p[8], p[3], p[9], p[4], p[10], p[5], p[11]);
+    return 0;
+}
+
+s32 func_00009138(u32 a0, SceUmdSpkParam *param) {
+    u32 addr0 = (u32)param->addr[0];
+    u32 len0 = param->len[0];
+    u32 addr1 = (u32)param->addr[1];
+    u32 len1 = param->len[1];
+    u32 addr2 = (u32)param->addr[2];
+    u32 len2 = param->len[2];
+    u32 addr3 = (u32)param->addr[3];
+    u32 len3 = param->len[3];
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
+    *(volatile u32 *)0xBDF00044 = len0;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00048 = __builtin_allegrex_ext(addr1, 0, 29);
+    *(volatile u32 *)0xBDF0004C = len1;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00050 = __builtin_allegrex_ext(addr2, 0, 29);
+    *(volatile u32 *)0xBDF00054 = len2;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00058 = __builtin_allegrex_ext(addr3, 0, 29);
+    *(volatile u32 *)0xBDF0005C = len3;
+    __asm__ volatile("sync");
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00090 = a0;
+    __asm__ volatile("sync");
+    return 0;
+}
+
+s32 func_000091F8(SceUmdSpkParam *param) {
+    u32 addr0 = (u32)param->addr[0];
+    u32 len0 = param->len[0];
+    u32 addr1 = (u32)param->addr[1];
+    u32 len1 = param->len[1];
+    u32 addr2 = (u32)param->addr[2];
+    u32 len2 = param->len[2];
+    u32 addr3 = (u32)param->addr[3];
+    u32 len3 = param->len[3];
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
+    *(volatile u32 *)0xBDF00044 = len0;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00048 = __builtin_allegrex_ext(addr1, 0, 29);
+    *(volatile u32 *)0xBDF0004C = len1;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00050 = __builtin_allegrex_ext(addr2, 0, 29);
+    *(volatile u32 *)0xBDF00054 = len2;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00058 = __builtin_allegrex_ext(addr3, 0, 29);
+    *(volatile u32 *)0xBDF0005C = len3;
+    __asm__ volatile("sync");
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000092A4);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000067F8);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00006A84);
+
+s32 func_00006B08(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    func_0000763C(0xF0003);
+    ret = func_00008410(4, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000625C(4, 8, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(4);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(4, reply, 0);
+}
+
+s32 func_00006BB8(void) {
+    u8 buf[0x20];
+    u8 reply[0x10];
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    func_0000763C(0xF0003);
+    ret = func_00008410(5, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000625C(5, 0x10, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(5);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(5, reply, 0);
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00006C68);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00006E30);
+
+s32 func_00006CE0(void) {
+    u8 reply[0x10];
+    s32 ret;
+
+    func_0000763C(0xF0003);
+    ret = func_00005CE4(0xB);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(0xB, reply, 0);
+}
+
+M2C_UNK *func_00006D6C(void) {
+    return &D_00012CC0;
+}
+
+M2C_UNK *func_0000995C(void) {
+    return &D_0000EBF0;
+}
+
+s32 func_00009968(void) {
+    return 0;
+}
+
+s32 func_00009970(void) {
+    return 0;
+}
+
+s32 func_00009978(void) {
+    return 0;
+}
+
+M2C_UNK *func_00009980(void) {
+    return &D_0000EC20;
+}
+
+M2C_UNK *func_0000998C(void) {
+    return &D_0000EC30;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00006F58);
+
+void func_00007328(s32 arg0) {
+    s32 temp_a0;
+
+    temp_a0 = sceKernelCpuSuspendIntr();
+    D_0000EC40 |= arg0;
+    sceKernelCpuResumeIntr(temp_a0);
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00007184);
+
+s32 func_00009D24(void) {
+    s32 var_v0;
+
+    sceKernelDisableSubIntr(6, 1);
+    sceKernelDisableSubIntr(6, 2);
+    sceKernelDisableSubIntr(6, 3);
+    sceKernelDisableSubIntr(6, 4);
+    sceKernelDisableSubIntr(6, 5);
+    sceKernelDisableSubIntr(6, 6);
+    sceKernelDisableSubIntr(6, 7);
+    var_v0 = sceKernelReleaseSubIntrHandler(6, 1);
+    if (var_v0 >= 0) {
+        var_v0 = sceKernelReleaseSubIntrHandler(6, 2);
+        if (var_v0 >= 0) {
+            var_v0 = sceKernelReleaseSubIntrHandler(6, 3);
+            if (var_v0 >= 0) {
+                var_v0 = sceKernelReleaseSubIntrHandler(6, 4);
+                if (var_v0 >= 0) {
+                    var_v0 = sceKernelReleaseSubIntrHandler(6, 5);
+                    if (var_v0 >= 0) {
+                        var_v0 = sceKernelReleaseSubIntrHandler(6, 6);
+                        if (var_v0 >= 0) {
+                            var_v0 = __builtin_allegrex_min(sceKernelReleaseSubIntrHandler(6, 7), 0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return var_v0;
+}
+
+s32 func_000073D4(s32 unused, s32 *arg) {
+    void *sp0;
+    u32 sp4;
+    s32 temp_a1;
+
+    func_000087C4(&sp0);
+    temp_a1 = *arg;
+    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+
+    } else if (func_00005CE4(0xC) != 0) {
+        func_000087C4(&sp4);
+    }
+    sceKernelSetEventFlag(D_00012C00, 0x400U);
+    return 0;
+}
+
+void func_0000763C(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00028 |= mask;
+    __asm__ volatile("sync");
+}
+
+s32 func_00007660(void) {
+    u8 buf[0x10];
+    s32 ret = 0;
+
+    if (*(volatile u32 *)0xBDF0001C < 0x11) {
+        func_0000763C(0xF0003);
+        ret = func_00005CE4(2);
+        if (ret != 0)
+            ret = func_000087C4(buf);
+        else
+            ret = func_00005EAC(2, buf, 0);
+    }
+    return ret;
+}
+
+void func_000076D4(void) {
+    u32 v = *(volatile u32 *)0xBDF00038;
+
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00038 = v | 4;
+    __asm__ volatile("sync");
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_000076F8);
+
+s32 func_00007894(void) {
+    return __builtin_allegrex_min(sceKernelAllocateFpl(D_000188D0, &D_00018940, NULL), 0);
+}
+
+s32 func_000076B4(void) {
+    return 0;
+}
+
+s32 *sceUmdManSPKGetMKI(void) {
+    return &D_00012D00;
+}
+
+M2C_UNK *func_000079B8(void) {
+    return &D_0001AD8C;
+}
+
+void func_000079C4(u32 v) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00090 = v;
+    __asm__ volatile("sync");
+}
+
+s32 func_000079E0(u32 *out) {
+    if (out == NULL)
+        return 0x80010016;
+    __asm__ volatile("sync");
+    *out = *(volatile u32 *)0xBDF0001C;
+    __asm__ volatile("sync");
+    return 0;
+}
+
+u32 func_00007A0C(void) {
+    __asm__ volatile("sync");
+    return *(volatile u32 *)0xBDF00000;
+}
+
+u32 func_00007A1C(void) {
+    __asm__ volatile("sync");
+    return *(volatile u32 *)0xBDF00004;
+}
+
+s32 func_00007954(void) {
+    u32 v;
+
+    __asm__ volatile("sync");
+    v = *(volatile u32 *)0xBDF00018 & 0x1FF;
+    __asm__ volatile("sync");
+    return (v == 0x111) ? 0xC0 : 0xB0;
+}
+
+s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00040 = __builtin_allegrex_ext(addr0, 0, 29);
+    *(volatile u32 *)0xBDF00044 = len0;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00048 = __builtin_allegrex_ext(addr1, 0, 29);
+    *(volatile u32 *)0xBDF0004C = len1;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00050 = __builtin_allegrex_ext(addr2, 0, 29);
+    *(volatile u32 *)0xBDF00054 = len2;
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00058 = __builtin_allegrex_ext(addr3, 0, 29);
+    *(volatile u32 *)0xBDF0005C = len3;
+    __asm__ volatile("sync");
+    return 0;
+}
+
+void func_00007AF0(u32 v) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00028 = v & 0xFFFF;
+    __asm__ volatile("sync");
+}
+
+void func_00007B10(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00024 |= mask;
+    __asm__ volatile("sync");
+}
+
+s32 func_00007B34(void) {
+    __asm__ volatile("sync");
+    return *(volatile s32 *)0xBDF00044;
+}
+
+s32 func_00007B48(void) {
+    __asm__ volatile("sync");
+    return *(volatile s32 *)0xBDF000B8;
+}
+
+s32 func_00007A74(void) {
+    s32 ret = func_000057C0();
+
+    if (ret < 0)
+        return ret;
+    return func_00005828(ret);
+}
+
+s32 func_00007B94(void) {
+    s32 temp_s0;
+
+    temp_s0 = func_00006CE0();
+    sceKernelDeleteSema(D_00012C10);
+    return temp_s0;
+}
+
+void func_00007BC8(u32 *src, u32 size) {
+    u32 i;
+
+    for (i = 0; i < size / 4; i++)
+        D_00012CC0[i] = src[i];
+}
+
+void func_0000A2B8(s32 arg0, s32 arg1) {
+    func_00007F24(arg0, arg1);
+}
+
+M2C_UNK *func_00007C24(void) {
+    return &D_00012C20;
+}
+
+M2C_UNK *func_00007C30(void) {
+    return &D_00012C00;
+}
+
+void func_00007C3C(u32 v) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF00094 = v & 1;
+    __asm__ volatile("sync");
+}
+
+s32 func_0000A30C(void) {
+    return D_0000EC40;
+}
+
+void func_00007B80(u32 mask) {
+    __asm__ volatile("sync");
+    *(volatile u32 *)0xBDF0002C |= mask;
+    __asm__ volatile("sync");
+}
+
+void func_0000A33C(void) {
+    sceKernelWaitSema(D_00012C10, 1, NULL);
+}
+
+void func_0000A364(void) {
+    sceKernelSignalSema(D_00012C10, 1);
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00007CF4);
+
+s32 func_00007DC0(void) {
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    func_000076D4();
+    func_00007CF4(0xB0);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    func_00007660();
+    return 0;
+}
+
+s32 func_00007E38(s32 a, s32 b)
+{
+    s32 *p = &D_00012D00;
+    s32 n = p[3];
+    s32 r = func_00008374(&p[6], n, a, b);
+    if (r != 1)
+        r = 0;
+    return r;
+}
+
+s32 func_00007F24(u32 *stat, u32 *out) {
+    func_00005F0C(stat);
+    func_000087C4(out);
+    if (*stat & 0x80000) {
+        return 0x8021100A;
+    } else if (*stat & 0x40000) {
+        return 0x8021100B;
+    } else if (*stat & 0x10000) {
+        return 0x80211006;
+    } else if (*stat & 0x20000) {
+        return 0x8021100C;
+    } else if (*stat & 1) {
+        return 0;
+    }
+    return 0x80211006;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00007E18);
+
+s32 func_000081EC(void *buf) {
+    u8 reply[0x10];
+    s32 ret;
+
+    if (buf == NULL)
+        return 0x80010016;
+    func_0000763C(0xF0003);
+    ret = func_0000625C(1, 0, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_00005CE4(1);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(1, reply, 0);
+}
+
+s32 func_000080B8(s32 arg0) {
+    return (arg0 != 0) ? 0 : 0x80010016;
+}
+
+s32 func_00008284(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x10U);
+    return 0;
+}
+
+s32 func_000082AC(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x20U);
+    return 0;
+}
+
+s32 func_000082D4(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x40U);
+    return 0;
+}
+
+s32 func_000082FC(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x80U);
+    return 0;
+}
+
+s32 func_00008324(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x100U);
+    return 0;
+}
+
+s32 func_0000834C(void) {
+    sceKernelSetEventFlag(D_00012C00, 0x200U);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00008374);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00008410);
+
+s32 func_000084A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg1 >= 0) {
+        return 0;
+    }
+    return (arg2 | arg3) == arg0;
+}
+
+INCLUDE_RODATA("nonmatchings/umdman_exec", D_0000FC98);
+
+INCLUDE_RODATA("nonmatchings/umdman_exec", D_0000FCB0);
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_00008304);
+
+s32 func_000085D8(s32 op, SceUmdDrive *drive, u32 *param)
+{
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->unk20 == 0 || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = op;
+    ret = 0;
+    drive->cmd->buf[1] = ((u8 *)param)[0];
+    drive->cmd->buf[2] = ((u16 *)param)[1] >> 8;
+    drive->cmd->buf[3] = ((u8 *)param)[2];
+    drive->cmd->buf[4] = ((u8 *)param)[7];
+    drive->cmd->buf[5] = param[1] >> 16;
+    drive->cmd->buf[6] = param[1] >> 8;
+    drive->cmd->buf[7] = ((u8 *)param)[4];
+    drive->cmd->buf[8] = ((u8 *)param)[11];
+    drive->cmd->buf[9] = param[2] >> 16;
+    drive->cmd->buf[10] = param[2] >> 8;
+    drive->cmd->buf[11] = ((u8 *)param)[8];
+    return ret;
+}
+
+s32 func_000086D0(s32 op, SceUmdDrive *drive, u16 *param) {
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->unk20 == 0 || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = op;
+    ret = 0;
+    drive->cmd->buf[1] = 0;
+    drive->cmd->buf[2] = 0;
+    drive->cmd->buf[3] = 0;
+    drive->cmd->buf[4] = 0;
+    drive->cmd->buf[5] = 0;
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = param[1] >> 8;
+    drive->cmd->buf[8] = param[1];
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
+
+s32 func_0000879C(SceUmdDrive *drive, u16 *param)
+{
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->unk20 == 0 || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0xF2;
+    ret = 0;
+    drive->cmd->buf[1] = ((u8 *)param)[6] & 3;
+    drive->cmd->buf[2] = param[2] >> 8;
+    drive->cmd->buf[3] = param[2];
+    drive->cmd->buf[4] = param[0] >> 8;
+    drive->cmd->buf[5] = param[0];
+    drive->cmd->buf[6] = param[1] >> 8;
+    drive->cmd->buf[7] = param[1];
+    drive->cmd->buf[8] = 0;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
+
+s32 func_0000AF24(void *arg0, u8 *arg1) {
+    s32 var_a4;
+    s8 *temp_v1;
+    void *temp_v0;
+
+    var_a4 = 0x80010016;
+    if (arg0 != NULL) {
+        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
+        if (temp_v0 != NULL) {
+            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
+            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
+                *temp_v1 = -0xC;
+                var_a4 = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) *arg1;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 2) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 3) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 5) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 7) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 8) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+            }
+        }
+    }
+    return var_a4;
+}
+
+s32 func_0000AFF0(void *arg0, void *arg1) {
+    s32 var_a3;
+    s8 *temp_v1;
+    void *temp_v0;
+
+    var_a3 = 0x80010016;
+    if (arg0 != NULL) {
+        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
+        if (temp_v0 != NULL) {
+            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
+            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
+                *temp_v1 = -0xD;
+                var_a3 = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 6);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 2) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 0) >> 8);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 3) = (u8) M2C_FIELD(arg1, u16 *, 0);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 5) = (u8) M2C_FIELD(arg1, u16 *, 2);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 7) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 8) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+            }
+        }
+    }
+    return var_a3;
+}
+
+s32 func_00008A3C(SceUmdDrive *drive, u32 *param)
+{
+    s32 ret = 0x80010016;
+
+    if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL || param == NULL)
+        return ret;
+    drive->cmd->buf[0] = 0xF0;
+    ret = 0;
+    drive->cmd->buf[1] = ((u8 *)param)[6];
+    drive->cmd->buf[2] = ((u16 *)param)[2] >> 8;
+    drive->cmd->buf[3] = ((u8 *)param)[4];
+    drive->cmd->buf[4] = ((u8 *)param)[3];
+    drive->cmd->buf[5] = param[0] >> 16;
+    drive->cmd->buf[6] = param[0] >> 8;
+    drive->cmd->buf[7] = ((u8 *)param)[0];
+    drive->cmd->buf[8] = 0;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/umdman_exec", func_0000896C);
+
+s32 func_0000B308(void *arg0, void *arg1) {
+    s32 var_a3;
+    s8 *temp_v1;
+    void *temp_v0;
+
+    var_a3 = 0x80010016;
+    if (arg0 != NULL) {
+        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
+        if (temp_v0 != NULL) {
+            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
+            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
+                *temp_v1 = -0xF;
+                var_a3 = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 4);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 2) = (u8) M2C_FIELD(arg1, u8 *, 5);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 3) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 0) >> 8);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 5) = (u8) M2C_FIELD(arg1, u16 *, 0);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 7) = (u8) M2C_FIELD(arg1, u16 *, 2);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 8) = (u8) M2C_FIELD(arg1, u8 *, 6);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+            }
+        }
+    }
+    return var_a3;
+}
+
+s32 func_0000B3F4(void *arg0, void *arg1) {
+    s32 var_a3;
+    s8 *temp_v1;
+    void *temp_v0;
+
+    var_a3 = 0x80010016;
+    if (arg0 != NULL) {
+        temp_v0 = M2C_FIELD(arg0, void **, 0x18);
+        if (temp_v0 != NULL) {
+            temp_v1 = M2C_FIELD(temp_v0, s8 **, 0xC);
+            if (((temp_v1 == NULL) | (arg1 == NULL)) == 0) {
+                *temp_v1 = -7;
+                var_a3 = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 1) = (u8) M2C_FIELD(arg1, u8 *, 0);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 2) = (s8) ((u16) M2C_FIELD(arg1, u16 *, 2) >> 8);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), u8 *, 3) = (u8) M2C_FIELD(arg1, u16 *, 2);
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 4) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 5) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 6) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 7) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 8) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 9) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xA) = 0;
+                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 0xC), s8 *, 0xB) = 0;
+            }
+        }
+    }
+    return var_a3;
+}
+#endif

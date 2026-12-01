@@ -184,9 +184,7 @@ void func_000044D0(void *p, s32 c)
         func_000043FC(b->fd, (s32)b->data, 0xFF);
     }
 }
-#endif
-
-#if FW_VERSION != 100
+#else
 INCLUDE_ASM("nonmatchings/reboot_nand", func_00003ABC);
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B3C);
@@ -308,7 +306,9 @@ void func_000043B8(void) {
     func_000040CC();
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nand", func_000043D4);
+s32 func_000043D4(s8 c) {
+    return uart_putc_wait(c);
+}
 
 s32 func_000043FC(s32 unused, s32 a1, s32 a2) {
     return func_00004298(a1, a2);

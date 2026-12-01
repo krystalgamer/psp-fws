@@ -129,13 +129,93 @@ int func_00000CDC(const unsigned char *s, unsigned int n)
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriSweepPath);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/libparse_uri", func_00000D1C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+int func_00000D1C(const unsigned char *s)
+{
+    int count = 0;
+    int c, h;
 
+    while (*s != '\0') {
+        c = *s;
+        if (c == '%') {
+            h = s[1];
+            if (h != 0 && URI_ISHEX(h)) {
+                h = s[2];
+                if (h != 0) {
+                    count += 3;
+                    if ((unsigned)(h - '0') < 10 || (unsigned)(h - 'A') < 6) {
+                        s++;
+                        continue;
+                    }
+                    s++;
+                    if ((unsigned)(h - 'a') < 6)
+                        continue;
+                }
+            }
+            return -1;
+        } else if (c == '+') {
+            count++;
+        } else if (D_00002A98[c] != 1) {
+            return -1;
+        } else {
+            count++;
+        }
+        s++;
+    }
+    return count;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/libparse_uri", func_00000D1C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_uri", func_00000DE8);
 
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000010AC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+static __inline int is_host_char_inl(const SceUChar8 c)
+{
+    extern M2C_UNK D_00002A19;
+
+    if (((const u8 *)&D_00002A19)[c] & 7 || c == '.' || c == '-')
+        return 1;
+    return 0;
+}
+int func_000011FC(const SceUChar8 *str, SceUChar8 *pool, SceSize *require, SceSize pool_size, SceBool output)
+{
+    int i = 0;
+    SceSize n;
+
+    if (str == NULL)
+        return 0x80433060;
+loop1:
+    if (is_host_char_inl(str[i]) == 1) {
+        i++;
+        goto loop1;
+    }
+loop2:
+    if (i > 0 && str[i - 1] == '.') {
+        i--;
+        goto loop2;
+    }
+    n = i + 1;
+    if (output == 1) {
+        if (pool_size < n)
+            return 0x80433022;
+        func_000018A0(pool, (u8 *)str, i);
+        pool[i] = '\0';
+    }
+    if (require != NULL)
+        *require = n;
+    return i;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/libparse_uri", func_000011FC);
 #endif
 
@@ -835,6 +915,7 @@ char *func_00001D54(char *dst, const char *src, int n)
 
 #if FW_VERSION < 151
 /* same source as libparse_http strcasecmp (uOFW PR #125, MIT) */
+
 int func_00001C74(const char *s1, const char *s2, int n)
 {
 	if (s1 == NULL || s2 == NULL) {

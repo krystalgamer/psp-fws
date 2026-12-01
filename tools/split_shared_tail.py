@@ -125,9 +125,16 @@ def main():
         # split_tu re-pins every function start of the current build. A version that already has pins keeps its
         # list (new pins taken from C TUs shared with other versions split C functions); a version without
         # pins (one TU so far) needs them: boundaries found through calls across the new TUs.
+        # The old list alone is not enough either: a function reached only through calls from what is now
+        # another TU (e.g. func_000002AC of umdman 1.50) vanishes, and pinning only some of them breaks other
+        # boundaries (func_00001B54). Keep the old list and add all the new pins.
         fs = ROOT / "config" / v / f"func_starts.{mod}.txt"
-        if cfgs.get(fs) is not None:
-            fs.write_text(cfgs[fs])
+        if cfgs.get(fs) is not None and fs.exists():
+            old = cfgs[fs]
+            have = set(re.findall(r"^(\w+) = ", old, re.M))
+            new = [l for l in fs.read_text().splitlines(keepends=True)
+                   if (m := re.match(r"^(\w+) = ", l)) and m[1] not in have]
+            fs.write_text(old.rstrip("\n") + "\n" + "".join(new))
     text = saved[owner]
     first = re.search(r"^(INCLUDE_ASM|INCLUDE_RODATA|#if|\w[\w \*]*\b\w+\(.*\)\s*\{$)", text, re.M)
     header = text[:first.start()]
