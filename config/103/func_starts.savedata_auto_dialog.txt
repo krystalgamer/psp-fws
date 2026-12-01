@@ -25,5 +25,5 @@ func_000085C0 = 0x000085C0; // type:func
 func_000085C8 = 0x000085C8; // type:func
 func_00008618 = 0x00008618; // type:func
 func_00009C9C_h = 0x00009C9C; // type:func
-func_00009FF0 = 0x00009FF0; // type:func
+_ZN14Class_0001FDF8C2Ev = 0x00009FF0; // type:func
 func_0000DD48 = 0x0000DD48; // type:func
