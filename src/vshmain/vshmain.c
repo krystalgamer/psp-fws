@@ -11631,7 +11631,59 @@ s32 func_000139D0(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain", func_000139D0);
+s32 func_000139D0(void) {
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s0_4;
+    s32 temp_v0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    if (D_0001E278 == 1) {
+        temp_v0 = sceNetAdhocctlTerm();
+        var_s2 = temp_v0;
+        if (temp_v0 == 0) {
+
+        } else {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        }
+        temp_s0 = D_0001E2A0;
+        if (temp_s0 == 0) {
+
+        } else {
+            ((paf::Module *) (temp_s0))->paf::Module::~Module();
+            operator delete((void *) (temp_s0));
+        }
+        temp_s0_2 = D_0001E2AC;
+        D_0001E2A0 = 0;
+        if (temp_s0_2 == 0) {
+
+        } else {
+            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_2));
+        }
+        temp_s0_3 = D_0001E2A8;
+        D_0001E2AC = 0;
+        if (temp_s0_3 == 0) {
+
+        } else {
+            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_3));
+        }
+        temp_s0_4 = D_0001E2A4;
+        D_0001E2A8 = 0;
+        if (temp_s0_4 == 0) {
+            D_0001E2A4 = 0;
+        } else {
+            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
+            operator delete((void *) (temp_s0_4));
+            D_0001E2A4 = 0;
+        }
+    }
+    D_0001E278 -= 1;
+    return var_s2;
+}
 #endif
 
 #if FW_VERSION == 100
