@@ -1,4 +1,4 @@
-/* cflags[100,102,103]: -O2 */
+/* cflags[100,102,103]: -O2 -mno-split-addresses */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "sysclib_decls.h"
@@ -33,7 +33,14 @@ s32 tolower(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 150
+int look_ctype_table(int c) {
+    __asm__(""); /* keeps gcc from marking it pure and merging the calls in func_000007A8 */
+    return D_000022C1[c];
+}
+#else
 INCLUDE_ASM("nonmatchings/sysclib", look_ctype_table);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysclib", get_ctype_table);
