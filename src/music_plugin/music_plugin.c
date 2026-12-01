@@ -3870,7 +3870,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00019C18);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019C8C);
 
-Class_0005CF08::Class_0005CF08() : unk4(1) {
+Class_0005CF08::Class_0005CF08() {
+    unk4 = 1;
 }
 
 Class_0005CF08::~Class_0005CF08() {
