@@ -429,7 +429,9 @@ typedef struct SceThread {
     SceSysmemUidCB *waitObj; /* 0x20 */
     s32 waitArg0; /* 0x24: e.g. the count a sema waiter needs */
     s32 waitArg1; /* 0x28: e.g. the size a Vpl waiter needs */
-    u8 unk2C[0x38 - 0x2C];
+    s32 waitArg2; /* 0x2C: e.g. the full size a MsgPipe waiter asked for */
+    s32 *waitResult; /* 0x30: where the transferred size is written */
+    s32 waitMode; /* 0x34: e.g. MsgPipe wait mode (0 = all, 1 = asap) */
     s32 unk38; /* 0x38 */
     s32 *unk3C; /* 0x3C: where the remaining timeout is written back */
     s32 waitRet; /* 0x40 */
@@ -532,7 +534,7 @@ typedef struct SceThreadmanInfo {
     u32 unk430; /* 0x430: system time low word at last update */
     u32 unk434; /* 0x434: system time high word */
     u32 unk438; /* 0x438: next timer event (low word) */
-    u8 unk43C[0x440 - 0x43C];
+    u32 unk43C; /* 0x43C: next timer event (high word) */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */
     SceThread *idleThread; /* 0x584 */
@@ -566,7 +568,9 @@ typedef struct SceThreadmanInfo {
     s32 threadSwitchCount; /* 0x63C */
     u8 unk640[0x644 - 0x640];
     s32 vfpuSwitchCount; /* 0x644 */
-    u8 unk648[0x660 - 0x648];
+    u8 unk648[0x64C - 0x648];
+    u32 timerMargin; /* 0x64C: minimum timer distance */
+    u8 unk650[0x660 - 0x650];
     union {
         u32 size;
         SceKernelSemaInfo sema;
