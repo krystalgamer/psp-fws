@@ -33,6 +33,13 @@ static inline void partitionAssert(s32 ok, const char *file, const char *func, s
     }
 }
 
+static inline void memoryAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_0000B174, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
 #if FW_VERSION < 150
 void HeapInit(void) {
     if (sceKernelCreateUIDtype("SceSysmemHeap", sizeof(SceSysmemHeap), g_HeapFuncs, NULL, &g_HeapType) != 0) {
@@ -1192,9 +1199,32 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000032A0);
 INCLUDE_ASM("nonmatchings/sysmem", func_000033E4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
+void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+    void *ret;
+
+    if (type == 2 && (addr & 0xFF) != 0) {
+        u32 start = (addr >> 8) << 8;
+        u32 end = ((addr + size + 0xFF) >> 8) << 8;
+
+        size = end - start;
+        addr = start;
+        memoryAssert((addr & 0xFF) == 0, D_0000B194, "_AllocPartitionMemory", 163);
+        memoryAssert((size & 0xFF) == 0, D_0000B194, "_AllocPartitionMemory", 164);
+    }
+    ret = func_000031E4(part, type, size, addr);
+    if (ret == NULL)
+        return NULL;
+    func_00003BC4(part);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001EAC);
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_000016EC);
 
 s32 func_000017D8(struct Unk_func_000017D8_0 *arg0) {
@@ -1935,7 +1965,23 @@ void func_000043DC(void) {
     *(volatile u32 *)0xBC00002C = 0xFFFFFFFF;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00004498);
+void func_00004498(void) {
+    u32 cpuId;
+
+    if (sceKernelDipsw(10) == 1)
+        *(volatile u32 *)0xBC100040 = (*(volatile u32 *)0xBC100040 & ~3) | 2;
+    else
+        *(volatile u32 *)0xBC100040 = (*(volatile u32 *)0xBC100040 & ~3) | 1;
+    *(volatile u32 *)0xBC000000 = 0xCCCCCCCC;
+    *(volatile u32 *)0xBC000004 = 0xCCCCCCCC;
+    *(volatile u32 *)0xBC000008 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00000C = 0xFFFFFFFF;
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(cpuId));
+    if (cpuId == 0)
+        func_0000437C();
+    else
+        func_000043DC();
+}
 
 s32 PartitionProtectInit(SceSysmemMemoryPartition *part) {
     s32 i;
