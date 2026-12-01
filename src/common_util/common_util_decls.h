@@ -19,7 +19,47 @@ public:
     void Reboot();
 };
 }
+namespace vsh {
+/* blocks of 0x40 bytes kept across a VSH reboot (D_0000DBFC in 1.00) */
+class RebootSafeMemory {
+public:
+    enum Block {};
+    static void SetBlock(Block, void*, unsigned int);
+    static void GetBlock(Block, void*, unsigned int);
+};
+}
+extern "C++" {
+namespace vsh {
+void FormatFileSizeString(wchar_t*, int, unsigned int);
+}
+}
 #endif
+
+#ifdef __cplusplus
+/* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
+extern "C++" {
+template <class T, int N> struct PafAt { u8 pad[N]; T f; };
+template <class T> struct PafAt<T, 0> { T f; };
+}
+#define M2C_AT(expr, T, N) (((PafAt<T, N> *) (expr))->f)
+#endif
+
+
+/* unaligned little-endian fields (byte loads at -O0) */
+struct PackedU16 { u16 v; } __attribute__((packed));
+struct PackedU32At4 { u8 pad[4]; u32 v; } __attribute__((packed));
+struct Unk68F4 { u8 *a; s32 b; };
+#ifdef __cplusplus
+extern "C++" {
+template <int N> struct PafLE32 { u8 pad[N]; u32 v; } __attribute__((packed));
+template <> struct PafLE32<0> { u32 v; } __attribute__((packed));
+template <int N> struct PafLE16 { u8 pad[N]; u16 v; } __attribute__((packed));
+template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
+}
+#define LE32(p, N) (((PafLE32<N> *) (p))->v)
+#define LE16(p, N) (((PafLE16<N> *) (p))->v)
+#endif
+
 
 struct Unk_sceVshCommonUtil_98E57F6D_0 {
     u8 unk0;
@@ -32,9 +72,15 @@ struct Unk_sceVshCommonUtil_98E57F6D_0 {
 
 typedef void (*func_ptr)(void);
 
+typedef struct SceRegParam { u32 regtype; char name[256]; u32 namelen; u32 unk2; u32 unk3; } SceRegParam;
+
 #ifndef __cplusplus
 typedef struct RebootLock RebootLock;
+typedef struct RebootSafeMemory RebootSafeMemory;
 struct RebootLock {
+    void *vptr;
+};
+struct RebootSafeMemory {
     void *vptr;
 };
 #endif
@@ -42,6 +88,7 @@ struct RebootLock {
 extern s32 D_000080C0;
 extern s32 D_000080C4;
 extern func_ptr D_000088E8[];
+extern M2C_UNK D_00008B70;
 extern s32 D_00008BF0;
 extern s32 D_00008BF4;
 extern s32 D_00008BF8;
@@ -49,6 +96,14 @@ extern s32 D_00008BFC;
 extern s32 D_00008FE4;
 extern s32 D_00008FE8;
 extern s32 D_00008FEC;
+extern char D_0000AB54[];
+extern char D_0000AB5C[];
+extern char D_0000AB7C[];
+extern char D_0000ABA0[];
+extern char D_0000ABBC[];
+extern char D_0000ABD8[];
+extern char D_0000ABF4[];
+extern char D_0000AC14[];
 extern M2C_UNK D_0000ADD8;
 extern M2C_UNK D_0000DBFC;
 extern s32 D_0000DC2C;
@@ -86,27 +141,58 @@ void func_00001D08(void);
 void func_00001D88(void *arg0);
 void func_00001DD8(void *arg0);
 void func_00001F44(struct Unk_sceVshCommonUtil_98E57F6D_0 *arg0);
+s32 func_00001FB8(s32 arg0);
 void func_000024A0(void *arg0);
+void func_00002790(s32 arg0, s32 arg1, s32 arg2);
+void func_00005278(u16 *arg0, s32 arg1, s32 arg2);
+u32 func_000052C0(void *arg0, s32 arg1, u32 arg2);
+s32 func_00006450(void *arg0, void *arg1);
+void func_000067B4(s32 arg0, void *arg1);
+s32 func_00006828(void *, s32);
+void func_000068F4(void *arg0, void *arg1);
+char *func_000074EC(char *arg0, s32 *arg1);
+s32 func_000075BC(char *arg0, s32 *arg1);
+s32 func_00007914(s32);
+void func_00007968(s32 arg0);
+void *func_000079A4(s32 arg0);
+M2C_UNK func_00007A60(s32);
+u8 *func_00007AF4(u8 *arg0, u8 *arg1, s32 arg2);
+u8 *func_00007B88(u8 *arg0, s32 arg1, s32 arg2);
+s32 func_00007C00(s8 *arg0, s8 *arg1, s32 arg2);
+char *func_00007CD0(char *arg0, char *arg1);
+s32 func_00007D44(char *arg0);
+s32 func_00007DA4(u8 *arg0, u8 *arg1);
+s32 func_00008128(void *arg0, s32 arg1);
+M2C_UNK func_00008218(s32, s32);
 void func_00008378(void);
 M2C_UNK func_000083D0(...);
+s32 func_00008714(void *arg0);
+s32 func_00008A34(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3);
 M2C_UNK func_00009F60(...);
 s32 module_start(void);
 s32 module_stop(void);
 s32 sceIoClose(s32);
+M2C_UNK sceIoWrite(u16, s32, s32);
 s32 sceKernelClearEventFlag(s32, u32);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelDeleteEventFlag(s32);
+M2C_UNK sceKernelDeleteVpl(s32);
+s32 sceKernelFreeVpl(s32, s32);
 s32 sceKernelPowerLock(s32);
 s32 sceKernelPowerUnlock(s32);
 s32 sceKernelResumeDispatchThread(s32);
 s32 sceKernelSuspendDispatchThread(void);
+s32 sceKernelTryAllocateVpl(s32, s32, void **);
 s32 sceKernelWaitEventFlag(s32, u32, s32, void *, void *);
 M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceRegCloseCategory(s32);
 M2C_UNK sceRegCloseRegistry(s32);
 M2C_UNK sceRegFlushCategory(s32);
 M2C_UNK sceRegFlushRegistry(s32);
-s32 sceSystemFileFree(s32);
+int sceRegOpenRegistry(SceRegParam *, int, u32 *);
+s32 sceSystemFileFree(s32 arg0);
+s32 sceSystemFileGetIndexInfo(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
+s32 sceSystemFileGetValuePtr(void *arg0, void *arg1, s32 *arg2);
 void sceVshCommonUtil_0587F20C(void);
 void sceVshCommonUtil_0F553311(void *arg0);
 void sceVshCommonUtil_107EDCD9(void);
@@ -133,8 +219,25 @@ void sceVshCommonUtil_E85C45FF(void *arg0);
 s32 sceVshCommonUtil_EA163CDB(void);
 void sceVshCommonUtil_F25CBB92(void);
 void sceVshCommonUtil_F6567B66(void);
+void *sce_paf_private_memcpy(void *, void const *, int);
+void *sce_paf_private_memset(void *, int, int);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
+char *sce_paf_private_strcpy(char *, char const *);
+int sce_paf_private_strlen(char const *);
 int vshRegSysconfCloseRegistry(u32 h, int flush);
+int vshRegSysconfGetAuthPassword(void *value);
+int vshRegSysconfGetDateTimeFormat(void *date, void *time);
+int vshRegSysconfGetDisplayLanguage(void *value);
+int vshRegSysconfGetParentalLockLevel(void *value);
+int vshRegSysconfGetRegistry(u32, char const *, int, int, void *);
+int vshRegSysconfGetSummerTimeMode(void *value);
+int vshRegSysconfGetTimezoneArea(void *value);
+int vshRegSysconfGetUserName(void *value);
+int vshRegSysconfOpenRegistry(SceRegParam *, u32 *);
+int vshRegSysconfSetAuthPassword(void *value);
+int vshRegSysconfSetDisplayLanguage(void *value);
+int vshRegSysconfSetRegistry(u32, char *, int, void *);
+int vshRegSysconfSetTimezoneOffset(void *value);
 
 #ifdef __cplusplus
 }

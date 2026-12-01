@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, common_util]
+      - [0x28FC, c, common_util_o0]
       - [0xA8D0, c, common_util_crtend]
       - { start: 0xA928, type: asm, name: fini, linker_section: .fini }
       - { start: 0xA944, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -74,6 +75,7 @@ segments:
       - { start: 0xAF1C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0xAF20, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xAF24, .rodata, common_util]
+      - [0xBABC, .rodata, common_util_o0]
       - [0xBB54, .rodata, common_util_crtend]
       - { start: 0xBB5C, type: prxpad, order: .rodata }
   - name: common_util_seg1

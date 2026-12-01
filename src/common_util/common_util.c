@@ -75,9 +75,34 @@ INCLUDE_ASM("nonmatchings/common_util", func_00000168);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfInitRegistry);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfOpenRegistry(SceRegParam *reg, u32 *h) {
+    int r;
+
+    sce_paf_private_memset(reg, 0, sizeof(SceRegParam));
+    reg->regtype = 1;
+    sce_paf_private_strcpy(reg->name, D_0000AB54);
+    reg->namelen = sce_paf_private_strlen(D_0000AB54);
+    reg->unk2 = 1;
+    reg->unk3 = 1;
+    r = sceRegOpenRegistry(reg, 2, h);
+    if (r == (int) 0x80082714) {
+        return 0x80082714;
+    }
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfOpenRegistry);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetRegistry);
 
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetRegistry);
@@ -91,9 +116,53 @@ int vshRegSysconfCloseRegistry(u32 h, int flush) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetAuthPassword(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000AB5C, 4, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetAuthPassword);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetAuthPassword(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000AB5C, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetAuthPassword);
 #endif
 
@@ -369,11 +438,27 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AD18);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AE0C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_util", func_00000920);
+#if FW_VERSION == 100
+int vshRegSysconfGetParentalLockLevel(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000AB7C, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetParentalLockLevel);
 #endif
 
@@ -389,27 +474,141 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AB7C);
 INCLUDE_RODATA("nonmatchings/common_util", D_0000B820);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", func_00000920);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int vshRegSysconfGetUserName(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABA0, 3, 128, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetUserName);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetUserName);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetDisplayLanguage(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABBC, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDisplayLanguage);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetDisplayLanguage(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000ABBC, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetDisplayLanguage);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetTimezoneArea(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000ABD8, 3, 48, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetTimezoneArea);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneArea);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00000CFC);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfSetTimezoneOffset(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, D_0000ABF4, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneOffset);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_util", D_0000ABA0);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_0000ABBC);
@@ -437,7 +636,27 @@ INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
 INCLUDE_ASM("nonmatchings/common_util", func_00000F04);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+int vshRegSysconfGetSummerTimeMode(void *value) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, D_0000AC14, 2, 4, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetSummerTimeMode);
 #endif
 
@@ -455,7 +674,34 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000B8B8);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_util", func_00000E84);
+#endif
 
+#if FW_VERSION == 100
+int vshRegSysconfGetDateTimeFormat(void *date, void *time) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, "/CONFIG/DATE/date_format", 2, 4, date);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    r = vshRegSysconfGetRegistry(h, "/CONFIG/DATE/time_format", 2, 4, time);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetDateTimeFormat);
 #endif
 
@@ -842,7 +1088,9 @@ M2C_UNK *sceVshCommonUtil_B55DCA45(void) {
     return &D_0000DBFC;
 }
 
-INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh16RebootSafeMemory8SetBlockENS0_5BlockEPvj);
+void vsh::RebootSafeMemory::SetBlock(vsh::RebootSafeMemory::Block b, void *src, unsigned int size) {
+    sce_paf_private_memcpy((u8 *) &D_0000DBFC + b * 0x40, src, size);
+}
 
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh16RebootSafeMemory8GetBlockENS0_5BlockEPvj);
 #endif
@@ -1629,198 +1877,7 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_3088B748);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_81B52E61);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00001FB8);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00001FFC);
-
-INCLUDE_ASM("nonmatchings/common_util", func_000024F8);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00002790);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00001848);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00001A00);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00001B88);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00001CF8);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00001F74);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileLoadIndex);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileGetValue);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_000030C8);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00003694);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_000026A0);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00003B3C);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileLoadAll);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileLoadAll2);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00004514);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileFree);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileInitFormatW);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_000038BC);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00004C88);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00005278);
-
-INCLUDE_ASM("nonmatchings/common_util", func_000052C0);
-
-INCLUDE_ASM("nonmatchings/common_util", func_000053A4);
-
-INCLUDE_ASM("nonmatchings/common_util", func_000054FC);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileSaveToMemW);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00006148);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileCalcSizeW);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00006450);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_0000493C);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00006520);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_000067B4);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00004B5C);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00006828);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_000068F4);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00004C44);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00004CD0);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00006964);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00006A68);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00006CE0);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00004FEC);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00006F48);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_0000719C);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileGetValuePtr);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileGetIndex);
-
-INCLUDE_ASM("nonmatchings/common_util", func_000076C4);
-
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileAddIndexW);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00008128);
-
-INCLUDE_ASM("nonmatchings/common_util", func_00008218);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00006290);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00008714);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", sceSystemFileGetIndexInfo);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_000064B0);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_util", func_00008A34);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00008BE0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA3C);
-
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA40);
-
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA54);
-
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA60);
-
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA70);
-
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA7C);
-
-INCLUDE_RODATA("nonmatchings/common_util", D_0000BA90);
-#endif
-
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/common_util", D_00008B40);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_00008B48);
@@ -1833,13 +1890,7 @@ INCLUDE_ASM("nonmatchings/common_util", func_000075BC);
 
 INCLUDE_ASM("nonmatchings/common_util", func_00007698);
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util", func_00009D78);
-#endif
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/common_util", func_000078A0);
-#endif
 
 INCLUDE_ASM("nonmatchings/common_util", func_00007914);
 
@@ -1868,3 +1919,4 @@ INCLUDE_ASM("nonmatchings/common_util", func_00007F30);
 INCLUDE_ASM("nonmatchings/common_util", func_00008034);
 
 INCLUDE_ASM("nonmatchings/common_util", func_000081A4);
+#endif

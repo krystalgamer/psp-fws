@@ -20,3 +20,4 @@ func_00001484 = 0x00001484; // type:func
 func_00000920 = 0x00000920; // type:func
 func_00000E84 = 0x00000E84; // type:func
 D_0000AEA4 = 0x0000AEA4; // force_not_migration:True
+func_00000000 = 0x00000000; // type:func
