@@ -1064,7 +1064,13 @@ INCLUDE_ASM("nonmatchings/impose", sceImpose_driver_68676C0A);
 
 INCLUDE_ASM("nonmatchings/impose", func_00001428);
 
-INCLUDE_ASM("nonmatchings/impose", func_00001478);
+s32 func_00001478(void) {
+    if (G_IMPOSE->unk58 < 0) {
+        sceDisplaySetHoldMode(1);
+    }
+    sceImposeEnd();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 350
