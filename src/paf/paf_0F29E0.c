@@ -1143,7 +1143,17 @@ void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList12SetItemAlphaEfff);
+void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_000F5868(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        func_000F5898(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -1221,7 +1231,16 @@ void paf::PhXmList::SetOtherLabelAlpha(float alpha, float a, float b) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList18SetOtherLabelAlphaEfff);
+void paf::PhXmList::SetOtherLabelAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0009C628(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 282
@@ -1236,7 +1255,16 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList17SetOtherItemAlphaEfff);
+void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_000F5898(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB22C);

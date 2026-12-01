@@ -3483,6 +3483,9 @@ public:
     void UpdateItem(int);
     void ItemScale(int, vec4 const&, float, float);
     void SetOtherItemAlpha(float, float, float);
+    void SetOtherLabelAlpha(float, float, float);
+    void FocusOut(float);
+    void SetItemAlpha(float, float, float);
 };
 }
 namespace paf {
@@ -6038,7 +6041,10 @@ s32 func_0006AED4(void* arg0, void* arg1);
 void func_0006AF84(void);
 void func_0006AF8C(void);
 void func_0006B1C0(void *);
+void func_0006B418(void *, vec4 const &, float, float);
 void func_0006B448(void *, vec4 const &, float, float);
+void func_0006B478(void *, vec4 const &, float, float);
+void func_0006B4A8(void *, vec4 const &, float, float);
 void func_0006B578(void *, float, float, float);
 void func_0006B5C4(void *, float, float, float);
 void func_0006BBD4(void *, float, float);
@@ -6266,6 +6272,7 @@ void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
 M2C_UNK func_00084464(M2C_UNK, M2C_UNK);
 void func_000844BC(void);
+void func_00085AE8(void *, vec4 const &, float, float);
 s32 func_000861E4(void *arg0, s32 arg1);
 void func_00086344(void *arg0);
 s32 func_00087FF4(s32, s32);

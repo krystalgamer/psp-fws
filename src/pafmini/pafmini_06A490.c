@@ -809,7 +809,25 @@ void func_0006FFF4(void* arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList7FocusInEf);
 
+#if FW_VERSION != 201
+void paf::PhXmList::FocusOut(float t) {
+    SetAnim(0x100000B, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if (unk330 > 0) {
+        PafListNode<paf::PhXmItem *> *it = items->next;
+
+        PafListAdvance(it, focusIndex);
+        if (unk3A9 != 0) {
+            it->value->BlinkEnd(10.0f);
+            unk3B0 = 0;
+        } else {
+            unk3B0 = 0;
+        }
+        unk3A9 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8FocusOutEf);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8SelectInEfff);
 
@@ -853,7 +871,31 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070550);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070580);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12SetItemAlphaEfff);
+#if FW_VERSION == 100 || FW_VERSION == 282
+void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0006B418(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        func_0006B448(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#else
+void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0006B448(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        func_0006B478(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList17SetFocusItemAlphaEfff);
@@ -918,7 +960,29 @@ void paf::PhXmList::SetInfoImageAlpha(float alpha, float a, float b) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070BE0);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList18SetOtherLabelAlphaEfff);
+#if FW_VERSION == 100 || FW_VERSION == 282
+void paf::PhXmList::SetOtherLabelAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0006B4A8(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#else
+void paf::PhXmList::SetOtherLabelAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_00085AE8(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 282
 void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
@@ -932,7 +996,16 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList17SetOtherItemAlphaEfff);
+void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = items->next;
+    for (i = 0; i < itemCount; i++) {
+        func_0006B478(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
