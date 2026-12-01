@@ -300,11 +300,37 @@ s32 func_00000A00(void) {
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/mediaman", func_0000098C);
+
+s32 sceUmdIsUMD(void) {
+    SceUmdCbState *st;
+    s32 intr;
+    u32 port;
+    u32 oldGp;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    port = sceGpioPortRead();
+    sceKernelCpuResumeIntr(intr);
+    port >>= 26;
+    ret = port & 1;
+    if (sceKernelDipswAll() & 0x10000) {
+        s32 r;
+
+        st = &D_00002980;
+        oldGp = pspSetGp(st->f6acGp);
+        r = ((s32 (*)(void *))st->f6acFunc)(st->f6acArg);
+        pspSetGp(oldGp);
+        ret = r;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/mediaman", sceUmdIsUMD);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdIsUMD);
-
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterSuspendResumeUMDCallBack);
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterSuspendResumeUMDCallBack);
@@ -484,7 +510,23 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00001998);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetUMDPower);
+s32 sceUmdGetUMDPower(void) {
+    SceUmdCbState *st;
+    u32 oldGp;
+    s32 ret;
+
+    ret = 1;
+    if ((sceKernelDipswAll() & 0x10000) == 0) {
+        s32 r;
+
+        st = &D_00002980;
+        oldGp = pspSetGp(st->getPowerGp);
+        r = ((s32 (*)(void *))st->getPowerFunc)(st->getPowerArg);
+        pspSetGp(oldGp);
+        ret = r;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
 
