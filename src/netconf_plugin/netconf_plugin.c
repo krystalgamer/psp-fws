@@ -4236,7 +4236,12 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004FA8);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002580);
+VMapInsertResult VMap::Insert(const VMapPair &kv) {
+    bool inserted;
+    VMapIter it = InsertNode(kv, &inserted);
+
+    return VMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION >= 282
