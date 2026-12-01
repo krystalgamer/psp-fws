@@ -273,6 +273,9 @@ struct Unk_func_00003BB4_temp_v0 {
     s32 unk58;
 };
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
 extern s32 D_00005A00;
 extern s32 D_00005A04;
 extern char D_00005F30[];
@@ -303,9 +306,11 @@ extern char D_00008700[];
 extern char D_00008750[];
 extern char D_0000885C[];
 extern s32 D_00008A90;
+extern u8 D_00008E18[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_00008E78[]; /* SceIoDrv "umd" */
 #endif
+extern u8 D_00008ED8[];
 extern s32 D_00009AC0;
 extern s32 D_00009B00;
 extern s32 D_00009B40;
