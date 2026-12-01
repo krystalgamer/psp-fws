@@ -10,7 +10,21 @@ INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002460);
 INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002638);
 #endif
 
-INCLUDE_ASM("nonmatchings/auth_plugin_str", func_000024D8);
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/auth_plugin_str", func_00002584);
 
