@@ -8524,7 +8524,16 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009194);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000091FC_v100);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009280);
+// symbol: func_00009280
+void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3) {
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (a3 == 0) {
+        func_0000DBB0(200.0f, &D_0001E4C4);
+    } else {
+        func_0000D9FC(200.0f);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

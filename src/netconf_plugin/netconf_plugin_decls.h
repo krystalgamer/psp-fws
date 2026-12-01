@@ -13,6 +13,7 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
+    int BusyIcon_Dec();
     int BusyIcon_Inc();
     int GetString_Back();
     int GetString_Enter();
@@ -482,6 +483,7 @@ extern s8 D_0001E3DC;
 extern s32 D_0001E3FC;
 extern s32 D_0001E458;
 extern s32 D_0001E468;
+extern M2C_UNK D_0001E4C4;
 extern M2C_UNK D_0001E8F8;
 extern s32 D_0001EC18;
 extern M2C_UNK D_0001EE70;
@@ -650,7 +652,6 @@ extern M2C_UNK func_0000691C;
 extern M2C_UNK func_0000757C;
 extern M2C_UNK func_000082EC;
 extern M2C_UNK func_00009270;
-extern M2C_UNK func_00009280;
 extern M2C_UNK func_00009490;
 extern M2C_UNK func_00009730;
 extern M2C_UNK func_0000A118;
@@ -1059,6 +1060,7 @@ M2C_UNK func_0000914C(s32, void *, M2C_UNK);
 void func_0000916C(void);
 void func_0000918C(s32 arg0, struct Unk_func_0000918C_1 *arg1, M2C_UNK arg2);
 void func_000091FC(void);
+void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000092D8(void *arg0);
 void func_000092E8(void);
 void func_000093A4(void);

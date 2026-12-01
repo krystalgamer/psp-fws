@@ -364,6 +364,7 @@
   "func_0000916C": "void func_0000916C(void);",
   "func_0000918C": "void func_0000918C(s32 arg0, struct Unk_func_0000918C_1 *arg1, M2C_UNK arg2);",
   "func_000091FC": "void func_000091FC(void);",
+  "func_00009280": "void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);",
   "func_000092D8": "void func_000092D8(void *arg0);",
   "func_000092E8": "void func_000092E8(void);",
   "func_000093A4": "void func_000093A4(void);",
@@ -737,7 +738,7 @@
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n    int Infobar_Close();\n    int Infobar_Close(bool);\n    int Infobar_IsOpened();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n    int Infobar_Close();\n    int Infobar_Close(bool);\n    int Infobar_IsOpened();\n    int ShowButtonNavigation_Back(bool);\n    int ShowButtonNavigation_Enter(bool);\n    int ShowButtonNavigation_Option(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static void * Instance();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",
   "D_000207F0_s": "struct D_000207F0_s {\n    u8 pad0[0x1C];\n    volatile s32 unk1C;\n};",
   "LAYOUT_201_P4": "/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */\n#if FW_VERSION >= 201\n#define LAYOUT_201_P4 (4)\n#else\n#define LAYOUT_201_P4 0\n#endif",
   "Str_000032BC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000032BC {\npublic:\n    char *buf;\n    ~Str_000032BC();\n};\n#endif",
@@ -895,6 +896,7 @@
   "D_0001E3FC": "extern s32 D_0001E3FC;",
   "D_0001E458": "extern s32 D_0001E458;",
   "D_0001E468": "extern s32 D_0001E468;",
+  "D_0001E4C4": "extern M2C_UNK D_0001E4C4;",
   "D_0001E8F8": "extern M2C_UNK D_0001E8F8;",
   "D_0001EC18": "extern s32 D_0001EC18;",
   "D_0001EE70": "extern M2C_UNK D_0001EE70;",
@@ -1063,7 +1065,6 @@
   "func_0000757C": "extern M2C_UNK func_0000757C;",
   "func_000082EC": "extern M2C_UNK func_000082EC;",
   "func_00009270": "extern M2C_UNK func_00009270;",
-  "func_00009280": "extern M2C_UNK func_00009280;",
   "func_00009490": "extern M2C_UNK func_00009490;",
   "func_00009730": "extern M2C_UNK func_00009730;",
   "func_0000A118": "extern M2C_UNK func_0000A118;",
