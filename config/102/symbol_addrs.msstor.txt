@@ -195,7 +195,7 @@ sceMScmClearALEvents = 0x00007E20; // type:func rom:0x7EA0
 sceMScmWaitAndEndDMA = 0x00007E28; // type:func rom:0x7EA8
 sceKernelPowerLockForUser = 0x00007E30; // type:func rom:0x7EB0
 sceKernelPowerUnlockForUser = 0x00007E38; // type:func rom:0x7EB8
-func_00007D38_v102 = 0x00007D38; // type:func rom:0x7DB8
+sceKernelTerminateDeleteThread = 0x00007D38; // type:func rom:0x7DB8
 // shared names (tools/add_version.py) end
 
 // NID-derived names
