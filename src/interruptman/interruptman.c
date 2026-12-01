@@ -755,9 +755,55 @@ void ReleaseContextHooks(void) {
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterDebuggerIntrHandler);
+#endif
 
+#if FW_VERSION < 150
+s32 sceKernelReleaseDebuggerIntrHandler(u32 intrNum, s32 subIntrNum)
+{
+    Interrupt *intr;
+    s32 ret = 0;
+    s32 oldIntr;
+    s32 h;
+
+    if (intrNum >= 64)
+        return 0x80020065;
+    oldIntr = sceKernelCpuSuspendIntr();
+    intr = &g_intrInfo.intr[intrNum];
+    if (intr->numSubIntrs != 0) {
+        if (subIntrNum < 0 || subIntrNum >= intr->numSubIntrs)
+            goto badsub;
+        intr = intr->subIntrs[subIntrNum];
+    } else if (subIntrNum != -1) {
+        ret = 0x80020065;
+        goto end;
+    }
+    h = intr->handler;
+    if (h == 0 || h == 3) {
+        ret = 0x80020068;
+    } else if ((h & 3) == 3) {
+        ret = 0x80020068;
+    } else {
+        if (subIntrNum == -1)
+            sceKernelSuspendIntr(intrNum, 0);
+        else
+            sceKernelSuspendSubIntr(intrNum, subIntrNum, 0);
+        intr->handler = 0;
+    }
+end:
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+badsub:
+    ret = (subIntrNum == -1) * 2;
+    ret += 0x80020065;
+    goto end;
+}
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelReleaseDebuggerIntrHandler);
+#endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallSubIntrHandler);
 
 s32 sceKernelGetUserIntrStack(void) {
