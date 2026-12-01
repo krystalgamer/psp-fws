@@ -2212,9 +2212,21 @@ void func_0000322C(void) {
 void func_00003248(void) {
     func_00000264();
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003264(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return func_000009A0(iob, arg1, arg2, arg3, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003264);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00003298(SceIoIob *iob) {
     df_close(iob);
 }
@@ -2236,32 +2248,126 @@ void func_000032EC(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000482C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003308(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return func_00001438(iob, arg1, arg2, arg3, arg4, arg5, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003308);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000333C(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return df_remove(iob, arg1, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000333C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003370(SceIoIob *iob, s32 arg1, s32 arg2) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return df_mkdir(iob, arg1, arg2, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003370);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000033A4(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return df_rmdir(iob, arg1, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000033A4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000033D8(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return func_0000152C(iob, arg1, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000033D8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000340C(SceIoIob *iob) {
     df_dclose(iob);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003428(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return func_00001EA4(iob, arg1, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003428);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000345C(SceIoIob *iob, s32 arg1, s32 arg2) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return df_getstat(iob, arg1, arg2, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_0000345C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003490(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return df_chstat(iob, arg1, arg2, arg3, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003490);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000034C4(SceIoIob *iob, s32 arg1, s32 arg2) {
+    FatmsDrvArg drv = D_0001B100[0];
+
+    return df_rename(iob, arg1, arg2, &drv);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000034C4);
+#endif
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000034F8);
+#if FW_VERSION >= 150 && FW_VERSION < 282
+s32 func_000034F8(s32 arg0, s32 arg1) {
+    u8 buf[16];
+
+    return func_00001F98(arg0, arg1, buf);
+}
 
 void func_00003514(s32 arg0) {
     func_00001FA4(arg0);
@@ -2291,7 +2397,11 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000035D4);
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00003624);
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003674);
+s32 func_00003674(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    return func_000009A0(iob, arg1, arg2, arg3, &drv);
+}
 
 void func_000036A8(SceIoIob *iob) {
     df_close(iob);
@@ -2309,27 +2419,63 @@ void func_000036FC(void) {
     func_00000EF8();
 }
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003718);
+s32 func_00003718(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    FatmsDrvArg drv = D_0001B100[1];
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_0000374C);
+    return func_00001438(iob, arg1, arg2, arg3, arg4, arg5, &drv);
+}
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003780);
+s32 func_0000374C(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[1];
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000037B4);
+    return df_remove(iob, arg1, &drv);
+}
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000037E8);
+s32 func_00003780(SceIoIob *iob, s32 arg1, s32 arg2) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    return df_mkdir(iob, arg1, arg2, &drv);
+}
+
+s32 func_000037B4(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    return df_rmdir(iob, arg1, &drv);
+}
+
+s32 func_000037E8(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    return func_0000152C(iob, arg1, &drv);
+}
 
 void func_0000381C(SceIoIob *iob) {
     df_dclose(iob);
 }
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_00003838);
+s32 func_00003838(SceIoIob *iob, s32 arg1) {
+    FatmsDrvArg drv = D_0001B100[1];
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_0000386C);
+    return func_00001EA4(iob, arg1, &drv);
+}
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000038A0);
+s32 func_0000386C(SceIoIob *iob, s32 arg1, s32 arg2) {
+    FatmsDrvArg drv = D_0001B100[1];
 
-INCLUDE_ASM("nonmatchings/fatmsmod", func_000038D4);
+    return df_getstat(iob, arg1, arg2, &drv);
+}
+
+s32 func_000038A0(SceIoIob *iob, s32 arg1, s32 arg2, s32 arg3) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    return df_chstat(iob, arg1, arg2, arg3, &drv);
+}
+
+s32 func_000038D4(SceIoIob *iob, s32 arg1, s32 arg2) {
+    FatmsDrvArg drv = D_0001B100[1];
+
+    return df_rename(iob, arg1, arg2, &drv);
+}
 
 s32 func_00003908(s32 arg0, s32 arg1) {
     u8 buf[16];

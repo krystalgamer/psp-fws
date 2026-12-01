@@ -21,6 +21,12 @@ typedef struct {
     u32 size; /* 0x1C */
 } FatDirEnt;
 
+/* PrFILE drive argument passed by the 1.50+ driver wrappers (two copies in D_0001B100) */
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+} FatmsDrvArg;
+
 /* prfile_mod.c heap bookkeeping (g_heapTbl, 128 entries). mem = -1 while being created. */
 typedef struct {
     SceUID heap; /* 0x0 */
@@ -503,6 +509,9 @@ extern u32 *D_0001A17C;
 extern u32 *D_0001A1FC;
 extern s32 D_0001B088;
 extern s32 D_0001B0C8;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern FatmsDrvArg D_0001B100[2];
+#endif
 extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
 extern s32 D_0001B6A4;
