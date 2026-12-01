@@ -966,25 +966,144 @@ s32 func_000200D8(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000200E0);
+s32 func_000200E0(s32 thid) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020150);
+    ret = sceKernelDeleteThread(thid);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x80020198:
+        ret = 0x80020197;
+        break;
+    case 0x800201A4:
+        ret = 0x800201A2;
+        break;
+    }
+    return ret;
+}
+
+s32 func_00020150(s32 thid) {
+    s32 ret;
+
+    ret = sceKernelStartThread(thid, 0, 0);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x80020197:
+    case 0x80020198:
+        ret = 0x80020197;
+        break;
+    case 0x800201A4:
+        ret = 0x800201A2;
+        break;
+    }
+    return ret;
+}
 
 void func_000201D0(s32 arg0) {
     sceKernelExitThread(1);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000201EC);
+s32 func_000201EC(s32 usec) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020240);
+    ret = sceKernelDelayThread(usec);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x800201A7:
+        ret = 0x80020191;
+        break;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000202AC);
+s32 func_00020240(void) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020300);
+    ret = sceKernelSleepThread();
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x800201A7:
+    case 0x800201AA:
+        ret = 0x800201AA;
+        break;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002033C);
+s32 func_000202AC(s32 thid) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020394);
+    ret = sceKernelWakeupThread(thid);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x80020198:
+        ret = 0x80020197;
+        break;
+    }
+    return ret;
+}
+
+s32 func_00020300(MusicThreadStatus *st, s32 thid) {
+    SceKernelThreadInfo info;
+    s32 ret;
+
+    info.size = sizeof(info);
+    ret = sceKernelReferThreadStatus(thid, &info);
+    st->priority = info.initPriority;
+    return ret;
+}
+
+s32 func_0002033C(s32 thid) {
+    s32 ret;
+
+    ret = sceKernelTerminateThread(thid);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020197:
+    case 0x80020198:
+        ret = 0x80020197;
+        break;
+    case 0x800201A2:
+        ret = 0x800201A2;
+        break;
+    }
+    return ret;
+}
+
+s32 func_00020394(s32 thid, s32 prio) {
+    s32 ret;
+
+    ret = sceKernelChangeThreadPriority(thid, prio);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x80020193:
+    case 0x80020197:
+    case 0x80020198:
+        ret = 0x80020197;
+        break;
+    }
+    return ret;
+}
 
 s32 func_00020400(s32 *arg0) {
     s32 temp_v0;
@@ -996,33 +1115,192 @@ s32 func_00020400(s32 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020430);
+s32 func_00020430(void *name, MusicOsParam *p) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020490);
+    ret = sceKernelCreateEventFlag(name, p->attr, p->init, NULL);
+    switch (ret) {
+    case 0x80020064:
+    case 0x80020190:
+    case 0x80020191:
+        ret = 0x80020197;
+        break;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000204EC);
+s32 func_00020490(s32 evf) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020528);
+    ret = sceKernelDeleteEventFlag(evf);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+        ret = 0x80020197;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020564);
+s32 func_000204EC(s32 evf, s32 bits) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002067C);
+    ret = sceKernelSetEventFlag(evf, bits);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
+
+s32 func_00020528(s32 evf, s32 bits) {
+    s32 ret;
+
+    ret = sceKernelClearEventFlag(evf, bits);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
+
+s32 func_00020564(s32 *bits, s32 evf, s32 pattern, s32 mode, s32 timeout) {
+    s32 ret;
+
+    if (timeout == -1) {
+        ret = sceKernelWaitEventFlag(evf, pattern, mode, (u32 *) bits, NULL);
+    } else {
+        ret = sceKernelWaitEventFlag(evf, pattern, mode, (u32 *) bits, (u32 *) &timeout);
+    }
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x80020195:
+    case 0x800201A7:
+    case 0x800201A9:
+    case 0x800201AA:
+    case 0x800201B0:
+    case 0x800201B1:
+    case 0x800201B5:
+        ret = 0x80020191;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    case 0x800201A8:
+    case 0x800201AF:
+        ret = 0x800201A8;
+        break;
+    }
+    return ret;
+}
+
+s32 func_0002067C(s32 *bits, s32 evf, s32 pattern, s32 mode) {
+    s32 ret;
+
+    ret = sceKernelPollEventFlag(evf, pattern, mode, (u32 *) bits);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+    case 0x80020195:
+    case 0x800201A7:
+    case 0x800201A9:
+    case 0x800201AA:
+    case 0x800201B0:
+    case 0x800201B1:
+    case 0x800201B5:
+        ret = 0x80020191;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    case 0x800201A8:
+    case 0x800201AF:
+        ret = 0x800201A8;
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021CA0);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 152
+s32 func_00020774(MusicEvfStatus *st, s32 evf) {
+    SceKernelEventFlagInfo info;
+    s32 ret;
+
+    ret = sceKernelReferEventFlagStatus(evf, &info);
+    st->pattern = info.currPattern;
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020774);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_000207C8);
+s32 func_000207C8(void *name, MusicOsParam *p) {
+    s32 ret;
+
+    ret = sceKernelCreateSema(name, p->attr, p->init, p->max, NULL);
+    switch (ret) {
+    case 0x80020064:
+    case 0x80020190:
+    case 0x80020191:
+        ret = 0x80020191;
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00020830);
+s32 func_00020830(s32 sema) {
+    s32 ret;
+
+    ret = sceKernelDeleteSema(sema);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020064:
+        ret = 0x80020197;
+        break;
+    case 0x80020199:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002088C);
 
