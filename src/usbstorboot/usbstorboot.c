@@ -3,6 +3,7 @@
 /* cflags[152,250]: -O2 -frename-registers */
 /* cflags[100,102,103]: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "usbstorboot_decls.h"
 
 s32 func_00000000(void) {
@@ -49,7 +50,21 @@ void func_000000B4(s32 a, s32 b) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000108(void)
+{
+    if (D_00001F20.unk24 > 0) {
+        if (sceKernelWaitEventFlag(D_00001F20.evf, 2, 0x21, NULL, NULL) < 0)
+            return 0x80243101;
+        if (D_00001F20.unk24 < 0)
+            return 0x80243101;
+    }
+    D_00001F20.unk24 = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000108);
+#endif
 
 #if FW_VERSION == 352
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00003380);
@@ -152,7 +167,20 @@ INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootRegisterNotify);
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootUnregisterNotify);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstorboot", func_00000BD8);
+s32 func_00000BD8(u32 *out)
+{
+    u32 k1 = shiftK1Noreorder();
+    s32 ret;
+
+    if (out == NULL || (k1IsUserMode() && (s32)out < 0)) {
+        ret = 0x80243103;
+    } else {
+        *out = D_00001F20.unk0[4];
+        ret = 0;
+    }
+    setK1(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
