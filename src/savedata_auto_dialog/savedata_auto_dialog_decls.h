@@ -1591,6 +1591,7 @@ void func_00008D2C(s32 **arg0);
 #if FW_VERSION == 100
 s32 func_00008E48(void *arg0, u32 arg1);
 #endif
+s32 func_00009020(s32 h, void *buf);
 s32 func_00009204(s32);
 s32 func_00009220(s32 arg0);
 s32 func_0000927C(s32);
@@ -1759,6 +1760,7 @@ void func_0000E764(s32 **arg0);
 void func_0000E7A4(void *arg0);
 M2C_UNK func_0000E7E0(void *);
 void func_0000E834(void *arg0);
+void func_0000E900(void *arg0);
 void func_0000E9F8(void *arg0);
 s32 func_0000EA3C(s32, s32);
 s32 func_0000EBB4(s32, s32);

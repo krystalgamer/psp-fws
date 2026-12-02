@@ -256,7 +256,20 @@ void func_0000E454(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000E490);
 
+#if FW_VERSION == 100
+void func_0000E520(void *arg0) {
+    u8 buf[0x504];
+
+    sce_paf_private_memset((s32) buf, 0, 0x504);
+    if (func_000186CC(M2C_FIELD(arg0, s32 *, 0xA34), buf) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x10) = 2;
+    }
+    M2C_FIELD(arg0, u8 *, 0xA30) = buf[0x500];
+    func_00015AAC(arg0, buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000E520);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_000159B8);
 

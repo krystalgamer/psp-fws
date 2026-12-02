@@ -455,7 +455,11 @@ void func_00006064(void *arg0, void *arg1) {
     if (arg1 != NULL) {
         M2C_FIELD(arg0, u8 *, 0xA30) = (u8) M2C_FIELD(arg1, u8 *, 0x500);
     }
+#if FW_VERSION == 100
+    func_00015AAC(arg0, arg1);
+#else
     func_00015AAC();
+#endif
 }
 #endif
 
