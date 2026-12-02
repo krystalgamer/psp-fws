@@ -1257,7 +1257,41 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002998);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    paf::PhXmList *list = D_00011674_v100;
+    s32 focus = list->GetFocus();
+    s32 start = D_00011674_v100->unk33C - D_00011674_v100->unk338;
+    s32 last = D_00011674_v100->unk33C + (D_00011674_v100->unk334 - D_00011674_v100->unk338) - 1;
+    s32 i;
+
+    if (D_000115B0.unk08 < last + 1 - start) {
+        last = start + D_000115B0.unk08 - 1;
+    }
+    for (i = start; i < last + 1; i++) {
+        GameListEntry *e = (GameListEntry *) D_000115B0.Find(i);
+        if (e == 0) {
+            break;
+        }
+        e->jobA.state = 1;
+        e->jobA.job = Job_Start(0, (s32 (*)(void *)) func_000014BC, e, -1, -1, func_00001614);
+        D_0001167C++;
+        vsh::BusyIcon_Inc();
+    }
+    VListItem *item = D_000115B0.Find(focus);
+    if (item != 0) {
+        GameListEntry *e = (GameListEntry *) item;
+        e->jobB.state = 1;
+        e->jobB.job = Job_Start(0, func_00001CC8, e, -1, -1, func_00002104);
+        D_0001167C++;
+        vsh::BusyIcon_Inc();
+    }
+    D_00011680 = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000026F0);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250

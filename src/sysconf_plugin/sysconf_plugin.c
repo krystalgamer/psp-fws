@@ -4599,7 +4599,45 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006264);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000064BC(paf::PhMenuList *w)
+{
+    s32 v = 0;
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    switch (D_0001309C) {
+    case 0: {
+        s32 err = sceVshCommonUtil_79FF29A4(&v);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, 0, 0);
+            return;
+        }
+        if ((u32) v < 2) {
+            vshImposeSetParam(0x80, v);
+            paf::Framework::Instance()->unk90 = D_000130C4[v];
+            D_0001F31C.unk10->unk80(D_000130C4[v]);
+            sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_000130C4[v]), 0);
+        }
+        break;
+    }
+    case 1: {
+        char name[0x31];
+        list->SetStyle(3, 0x2B, false);
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = sceVshCommonUtil_BA7237F4(name);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, 0, 0);
+            return;
+        }
+        func_00016C3C(name, &v);
+        break;
+    }
+    }
+    list->SetSelected(v);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000064BC);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -9069,7 +9107,48 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000FE6C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 SysconfShowError(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg)
+{
+    if (D_000155F8 != 0) {
+        return D_000155F8;
+    }
+    Str_00000B48Local msg;
+
+    switch (err) {
+    case (s32) 0x80108304:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_bg_error", -1);
+        break;
+    case (s32) 0x80108322:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format_ms_mg", -1);
+        break;
+    case (s32) 0x80108324:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_no_ms", -1);
+        break;
+    case (s32) 0x80108325:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format_ms_locked", -1);
+        break;
+    case (s32) 0x80108326:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_format_ms_no_access", -1);
+        break;
+    default:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_error_internal", -1);
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        break;
+    }
+    if (cb == 0) {
+        cb = (__typeof__(cb)) func_00015C5C;
+    }
+    if (arg == 0) {
+        arg = (__typeof__(arg)) err;
+    }
+    D_0001F31C.unk8->PlaySound("snd_system_ng");
+    D_000155F8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(void)) cb, 0, 0, (s32) arg);
+    return D_000155F8;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D430);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

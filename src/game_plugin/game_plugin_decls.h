@@ -184,11 +184,15 @@ typedef struct GamePbpHeader {
     u32 version;
     u32 offsets[8];     /* PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
 } GamePbpHeader;
+/* the PARAM.SFO values kept for an entry (0xF8 bytes) */
+typedef struct GameSfoInfo {
+    u32 w[0xF8 / 4];
+} GameSfoInfo;
 typedef struct GameItem {
     u32 magic;          /* +0x00: the EBOOT.PBP header */
     u32 version;
     u32 offsets[8];     /* +0x08: PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
-    u8 unk28[0x120 - 0x28];
+    GameSfoInfo sfo;    /* +0x28 */
     GameItemInfo *info; /* +0x120 */
 } GameItem;
 
@@ -516,8 +520,16 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
     int BusyIcon_Dec();
-    int BusyIcon_Inc();
+    void BusyIcon_Inc();
     int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+    class MessageDialog {
+    public:
+        int HideDelete();
+    };
+    class ContentInfo {
+    public:
+        static void DeleteMotion(s32 gui, float time, float delay) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff");
+    };
 }
 }
 namespace paf {
@@ -634,6 +646,8 @@ public:
     int ItemScale(int item, const vec4 &scale, float time, float delay);
     void FocusOut(float time);
     void FocusIn(float time);
+    void DeleteItem(int item, float time);
+    void SetItemNum(int n);
     void ShowItems(float time, float delay);
     void BlinkStart(float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
@@ -642,7 +656,8 @@ public:
 
     u8 unk004[0x330 - 4];
     s32 unk330;             /* +0x330 item count? */
-    u8 unk334[0x33C - 0x334];
+    s32 unk334;             /* +0x334 visible items */
+    s32 unk338;             /* +0x338 focus row within the view */
     s32 unk33C;             /* +0x33C focused item */
 };
 }
@@ -872,7 +887,8 @@ struct PhXmList {
     void *vptr;
     u8 pad4[0x32C];
     s32 unk330;
-    u8 pad334[0x8];
+    s32 unk334;
+    s32 unk338;
     s32 unk33C;
 };
 struct Rc_00008020 {
@@ -914,6 +930,7 @@ extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
 extern const float D_00010EA8;
+extern const char D_00010FE4[];
 extern const char D_00011378[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
@@ -935,6 +952,7 @@ extern s32 D_00011594;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
+extern s32 D_000115B8;
 extern s32 D_000115C8[];
 extern s32 D_000115D4;
 extern s32 D_000115D8;
@@ -952,6 +970,15 @@ extern s32 D_00011678;
 extern s32 D_0001167C;
 extern u8 D_00011680;
 extern s32 D_00011684;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00011688_v100;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_0001168C;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00011690;
+#endif
 extern s32 D_00011694;
 extern s32 D_00011698;
 extern s32 D_000116A4;
@@ -989,7 +1016,10 @@ extern M2C_UNK D_00011AE8;
 extern const char D_00011AF0[];
 extern const char D_00011AFC[];
 extern const char D_00011B0C[];
+extern const char D_00011B1C[];
+extern const char D_00011B24[];
 extern const char D_00011B3C[];
+extern const char D_00011B50[];
 extern const char D_00011B64[];
 extern const char D_00011B84[];
 extern const u16 D_00011B98[];
@@ -1068,6 +1098,15 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK D_000122E8(...);
+#ifdef __cplusplus
+/* hide a label: clear its two visibility flags (PhWidget +0x1FE/+0x1FF) and update its cameras */
+static inline void GameHideLabel(paf::PhWidget *w)
+{
+    *((u8 *) w + 0x1FE) = 0;
+    *((u8 *) w + 0x1FF) = 0;
+    w->UpdateCameras();
+}
+#endif
 #ifdef __cplusplus
 /* paf::PhHandler::KillTimerCB called as a free function (argument order differs from the member call) */
 int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
@@ -1178,9 +1217,12 @@ void func_00001374(M2C_UNK **arg0);
 #endif
 void func_000013BC(M2C_UNK **arg0);
 s32 func_000014BC(GameLoadJob *job, s32 jobId);
+void func_00001614(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
+s32 func_00001CC8(void *arg);
+void func_00002104(s32 err, void *arg, s32 a2, s32 cancelled);
 #ifdef __cplusplus
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
@@ -1263,8 +1305,11 @@ s32 func_00004154(void);
 s32 func_000041B4(void);
 s32 func_00004248(void);
 void func_000042D8(void);
+void func_000043A4(void);
 void func_000043D4(void);
-void func_000044E4(s32 err, void *arg, s32 a2, s32 cancelled);
+#ifdef __cplusplus
+void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err);
+#endif
 void func_00004638(void);
 s32 func_0000465C(void *arg);
 #ifdef __cplusplus
@@ -1298,6 +1343,9 @@ void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00005978(void);
 void func_000059D4(s32 mode);
 void func_00005A78(void);
+#ifdef __cplusplus
+void func_00005B04(paf::PhWidget *w);
+#endif
 void func_00005C88(void);
 void func_00005D88(void);
 void func_00005DBC(void);
@@ -1310,6 +1358,7 @@ void func_0000610C(void);
 void func_0000612C(void *arg0);
 void func_000062D4(void);
 void func_000062F0(s32 arg0, s32 arg1);
+void func_00006330(Class_00011F38 *list, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, s32, s32);
 void func_00006580(void);
@@ -1326,6 +1375,9 @@ void func_00006768(void);
 void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
 #endif
 void func_00006974(void);
+#ifdef __cplusplus
+s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);
+#endif
 #ifdef __cplusplus
 void func_00006B24(bool on, float t);
 #endif
@@ -1372,6 +1424,7 @@ void func_00007850(void *arg0, s32 arg1);
 void func_0000786C(void *arg0, s32 arg1);
 s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
+s32 func_0000799C(s32 sfo, GameSfoInfo *out);
 void func_00007AF4(void *icon, void *data, u32 size);
 s32 func_00007D98(void);
 s32 func_00007DA0(void);
@@ -1398,7 +1451,7 @@ void func_00008180(Class_00012158 *mgr);
 #endif
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
-s32 func_00008284(s32 idx, void *out);
+s32 func_00008284(s32 idx, GameSfoInfo *out);
 s32 func_00008458(struct Unk_func_00008458_0 *arg0);
 s32 func_00008460(struct Unk_func_00008460_0 *arg0);
 s32 func_00008468(struct Unk_func_00008468_0 *arg0);
@@ -1452,6 +1505,8 @@ s32 func_0000C504(s32 arg0, s32 arg1);
 s32 func_0000C640(void *arg0, s32 arg1);
 s32 func_0000C744(void *arg0);
 s32 func_0000C868(u32 arg0, s32 *arg1);
+s32 func_0000CC24(s32 arg0);
+s32 func_0000CE14(s32 arg0, s32 arg1, s32 arg2, u32 arg3);
 s32 func_0000D0C8(void *arg0, void *arg1, s32 *arg2);
 s32 func_0000D184(void *arg0);
 s32 func_0000D270(s32 *arg0);
@@ -1461,7 +1516,7 @@ s32 func_0000D720(const void *a, const void *b);
 s32 func_0000D9A4(void *arg0);
 s32 func_0000DCB8(void *arg0, void *arg1, u32 arg2);
 s32 func_0000DFC8(void *arg0, s32 arg1, s32 *arg2);
-s32 func_0000E0DC(s32, s32, s32, s32, s32);
+s32 func_0000E0DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000E3F0(void *arg0);
 s32 func_0000E50C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 func_0000E5A0(void *arg0, s8 *arg1, u32 arg2, u16 arg3, u32 arg4, s32 arg5);
@@ -1469,6 +1524,7 @@ s32 func_0000E710(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3);
 s32 func_0000E964(void *arg0, s32 arg1);
 void func_0000EA38(void *arg0, void *arg1);
 s32 func_0000F100(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
+s8 *func_0000F2C8(s8 *arg0, s32 arg1);
 s8 *func_0000F580(s8 *arg0, s32 *arg1);
 s32 func_0000F620(s32, s32, s32, s32);
 s32 func_0000F650(s32 arg0, s32 *arg1);
@@ -1529,6 +1585,9 @@ s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plan
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
+#ifdef __cplusplus
+s32 sceVshCommonUtil_7EEFA381(Str_00000E88 *str, s32 err);
+#endif
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
@@ -1548,6 +1607,7 @@ s32 vsh_7DA81064(s32 a, s32 b);
 s32 vsh_80FB409B(void);
 s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
 s32 vsh_B55C095C(s32 *p);
+s32 vsh_C0CCA5B1(const char *path);
 s32 vsh_EF3DAF7D(const void *sfo, s32 *out, s32 size, const void *data);
 s32 vsh_F1A72B42(s32 *p);
 s32 vsh_FDEE4109(void);
