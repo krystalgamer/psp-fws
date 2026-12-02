@@ -6859,15 +6859,54 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00012B78);
 INCLUDE_ASM("nonmatchings/vshmain", func_00012B48);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
+#if FW_VERSION == 100
+void func_00012BF0(s32 result, s32 b, s32 c, void *arg) {
+    if (result == 0) {
+        if (arg == NULL) {
+            func_0000B47C(D_0003089C);
+            func_0000B150(D_0003089C, 1);
+        }
+    }
+    vsh::BusyIcon_Dec();
+    func_00013170(1);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00012BF0);
 #endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/vshmain", func_00012BFC);
-#else
-INCLUDE_ASM("nonmatchings/vshmain", func_00012C4C);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+void func_00012C4C(s32 result, s32 b, s32 c, void *arg) {
+    if (result == 0) {
+        if (arg == NULL) {
+            func_000184DC(D_0003089C);
+        }
+    }
+    func_00013170(2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain", func_00012C4C);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
+    if (result == 0) {
+        if (arg == NULL) {
+            func_0000C4DC(D_0003089C);
+        }
+    }
+    func_00013170(3);
+}
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00012C84);
 #endif
 
@@ -8351,7 +8390,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000D5E0);
 #endif
 
 #if FW_VERSION == 100
-void func_0000B150(void *arg0) {
+void func_0000B150(void *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_s0;
     s32 var_s2;

@@ -15,6 +15,7 @@ extern "C" {
 extern "C++" {
 namespace vsh {
     void RaiseFatalError(unsigned int);
+    void BusyIcon_Dec();
 }
 }
 namespace vsh {
@@ -1640,8 +1641,9 @@ void *func_0000AE30(void **arg0);
 s32 func_0000AF70(M2C_UNK, M2C_UNK);
 void func_0000B084(s32 arg0, s32 arg1);
 s32 func_0000B0F0(s32 arg0);
-void func_0000B150(void *arg0);
+void func_0000B150(void *arg0, s32 arg1);
 void func_0000B1BC(s32 arg0);
+void func_0000B47C(Unk_D_0003089C *m);
 s32 func_0000B57C(s32, s32);
 void func_0000B764(M2C_UNK **arg0, struct Unk_func_0000B764_1 *arg1);
 void func_0000B7A4(M2C_UNK **arg0, struct Unk_func_0000B7A4_1 *arg1);
@@ -1657,6 +1659,7 @@ struct Unk_ret_func_0000BA80 *func_0000BA80(M2C_UNK);
 s32 func_0000BB08(void *arg0);
 M2C_UNK func_0000C128(Unk_D_0003089C *, s32, s32, M2C_UNK);
 void func_0000C184(struct Unk_func_0000C184_0 *arg0);
+void func_0000C4DC(Unk_D_0003089C *m);
 void func_0000C600(s32 arg0);
 void func_0000C61C(s32 arg0);
 void func_0000C638(void);
@@ -1775,12 +1778,15 @@ s32 func_0001228C(s32, s32);
 void func_000122CC(void);
 s32 func_00012304(s32, s32);
 void func_00012AA4(void);
+void func_00012BF0(s32 result, s32 b, s32 c, void *arg);
+void func_00012C4C(s32 result, s32 b, s32 c, void *arg);
+void func_00012C84(s32 result, s32 b, s32 c, void *arg);
 s32 func_00012E14(void);
 void func_00012E88(void);
 s32 func_00012EA8(s32 *arg0);
 void func_00012EC8(void);
 s32 func_00012EEC(s32, s32);
-M2C_UNK func_00013170(M2C_UNK);
+void func_00013170(s32 id);
 void func_000131F4(void);
 void func_0001349C(void);
 s32 func_000134A4(s32, s32);
@@ -1858,6 +1864,7 @@ void func_0001795C(s32 arg0);
 void func_00017C3C(s32 arg0);
 void func_00017F64(s32 arg0);
 void func_000184A4(struct Unk_func_000184A4_0 *arg0);
+void func_000184DC(Unk_D_0003089C *m);
 void func_000187A8(void *arg0);
 M2C_UNK func_00019D58(...);
 void func_00019DE8(void);
