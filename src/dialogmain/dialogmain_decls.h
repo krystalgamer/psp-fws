@@ -244,6 +244,7 @@ struct VStr {
 #endif
 
 extern s32 D_000076E8;
+extern char D_000077F4[];
 extern M2C_UNK D_00007D28;
 extern void *D_00007EC4;
 #ifdef __cplusplus
@@ -284,6 +285,8 @@ extern s32 D_00008A00;
 extern s32 D_00008A04;
 extern s32 D_00008A08;
 extern s32 D_00008A0C;
+extern void (*D_00008A18)(void);
+extern void (*D_00008A1C)(void);
 #if FW_VERSION == 100
 extern s32 D_00008A20;
 #endif
@@ -296,6 +299,8 @@ extern s32 D_00008DC8;
 extern char D_00008DE0[];
 extern char D_00008E1C[];
 extern M2C_UNK D_00008E30;
+extern char D_00008ED8[];
+extern char D_00008EE8[];
 extern u8 D_000094FC;
 extern void **D_0000978C;
 extern void **D_00009798;
@@ -492,6 +497,7 @@ void func_00003AFC(s32 motion, float t);
 void func_00003B68(f32 t, s32 a);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
+void func_00004358(s32 kind);
 void func_00004604(void);
 void func_00004650(void);
 #ifdef __cplusplus
@@ -545,6 +551,7 @@ s32 func_00005F40(void);
 #else
 void func_00005F40(void);
 #endif
+s32 func_00005F74(s32 a, s32 event);
 s32 func_0000602C(void);
 s32 func_00006034(void);
 #if FW_VERSION == 100
