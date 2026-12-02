@@ -258,6 +258,10 @@ public:
 
 class MessageBox {
 public:
+    struct SpaceInfo {
+        u8 unk0[0x10];              /* size not verified (<= 0x10: common_gui 1.00) */
+    };
+    int GetSpaceInfo(SpaceInfo *info);
     int HideDelete();
     void SetColor(float, float, float, float);
 };

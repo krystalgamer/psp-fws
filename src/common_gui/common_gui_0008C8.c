@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "common_gui_decls.h"
@@ -63,19 +64,81 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000CD4);
 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000BE4);
 
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000D4C);
+#if FW_VERSION == 100
+void func_00000D4C(s32 kind) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
+    void *iface = sys->GetInterface(1);
 
+    if (D_00006300 == 2 || D_00006300 == 0 || D_00006300 == 1) {
+        if (kind == 0) {
+            if (iface != 0) {
+                sys->PlaySound("snd_cursor");
+            }
+        }
+        return;
+    }
+    switch (kind) {
+    case 0:
+        if (iface != 0) {
+            sys->PlaySound("snd_cursor");
+        }
+        break;
+    case 1:
+        if (iface != 0) {
+            sys->PlaySound("snd_decide");
+        }
+        break;
+    case 2:
+        if (iface != 0) {
+            sys->PlaySound("snd_cancel");
+        }
+        break;
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000D4C);
+#endif
+
+#if FW_VERSION == 100
+void func_00000E24(s32 result, CgDialogCtx *ctx) {
+    if (ctx->done != 0) {
+        ctx->done(result, ctx->arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E24);
+#endif
 
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E54);
 
+#if FW_VERSION == 100
+void func_00000EB4(CgDialogCtx *ctx) {
+    paf::MessageBox::SpaceInfo info;
+
+    ctx->box->GetSpaceInfo(&info);
+    if (ctx->space != 0) {
+        ctx->space(&info, ctx->arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000EB4);
+#endif
 
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1) {
     arg0->unk8 = arg1;
 }
 
+#if FW_VERSION == 100
+void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx) {
+    ctx->box->HideDelete();
+    w->SetTimeout(0, 0.0f, 0, 0);
+    if (ctx->done != 0) {
+        ctx->done(-1, ctx->arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000F04);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_00000F4C(void *arg0, s32 arg1) {
@@ -83,11 +146,27 @@ void func_00000F4C(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 sceVshCommonGui_1A6F3382(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6) {
+    return func_00001100(plane, 0, 0, msg, type, cb, a4, a5, 0, 0, a6, 0.0f);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_1A6F3382);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_D27E08EE);
+#endif
 
+#if FW_VERSION == 100
+s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f) {
+    return func_00001100(plane, 0, 0, msg, type, cb, a4, a5, a6, 0, a7, f);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_A06734FF);
 #endif
 

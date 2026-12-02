@@ -56,6 +56,16 @@ public:
 }
 #endif
 
+#ifdef __cplusplus
+/* message dialog context: the paf box and the user callbacks */
+struct CgDialogCtx {
+    paf::MessageBox *box;
+    void (*done)(s32 result, s32 arg);
+    void (*space)(paf::MessageBox::SpaceInfo *info, s32 arg);
+    s32 arg;
+};
+#endif
+
 /* interface 1 of the "system_plugin" view (function table) */
 typedef struct CgSysIface {
     void *unk0[16];
@@ -180,6 +190,7 @@ extern s32 D_00003264;
 extern const wchar_t D_00003284[];
 #endif
 extern char D_00003314[];
+extern char D_00003324[];
 extern M2C_UNK D_000037F0;
 extern M2C_UNK D_00003920;
 extern s32 D_00003934;
@@ -189,6 +200,7 @@ extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern s32 D_00006300;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;
@@ -228,10 +240,14 @@ void func_00000888(void **arg0, void **arg1);
 void func_000008A8(void **arg0);
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_00000D4C(s32 kind);
+void func_00000E24(s32 result, CgDialogCtx *ctx);
+void func_00000EB4(CgDialogCtx *ctx);
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
+void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx);
 void func_00000F4C(void *arg0, s32 arg1);
 void func_00000F6C(struct Unk_func_00000F6C_0 *arg0, s32 arg1);
-s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, float f, s32 a8, s32 a9, s32 a10);
+s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, float f);
 void func_000017BC(void);
 void func_000017C4(void);
 void func_000017CC(void);
