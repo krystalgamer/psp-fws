@@ -322,14 +322,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000201C8 is data (vptr = label - 8 + 8) */
-class Class_000201C8 {
-public:
-    virtual ~Class_000201C8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_000201C8_2 is data (vptr = label - 8 + 8) */
 class Class_000201C8_2 {
 public:
@@ -638,8 +630,39 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n) __asm__("func_00011308");
+    void ReserveAtLeast(s32 n) __asm__("func_000111CC");
     void PushBack(const VStr &s);
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000201C8 is data (vptr = label - 8 + 8) */
+class Class_000201C8 {
+public:
+    Class_000201C8(s32 n);
+    virtual ~Class_000201C8();
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000200D0 is data (vptr = label - 8 + 8) */
+class Class_000200D0 : public Class_000201C8 {
+public:
+    Class_000200D0(s32 n);
+    virtual ~Class_000200D0();
+    u8 pad2C[0x4];
+    s32 unk30;
+    s8 unk34;
 };
 #endif
 
@@ -783,6 +806,7 @@ typedef struct Class_00020010 Class_00020010;
 typedef struct Class_00020098 Class_00020098;
 typedef struct Class_000200B8 Class_000200B8;
 typedef struct Class_000200B8_2 Class_000200B8_2;
+typedef struct Class_000200D0 Class_000200D0;
 typedef struct Class_00020138 Class_00020138;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
@@ -932,11 +956,31 @@ struct Class_000200B8_2 {
     u8 pad20[0x8];
     s32 unk28;
 };
+struct Class_000200D0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 pad20[0x10];
+    s32 unk30;
+    s8 unk34;
+};
 struct Class_00020138 {
     void *vptr;
 };
 struct Class_000201C8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_000201C8_2 {
     void *vptr;
