@@ -578,11 +578,25 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* the (empty) allocator object of the paf containers: a local or default-argument temporary takes a 16-byte frame slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+/* a string-like buffer (empty = the PRX_ZERO sentinel); its D1 is out of line; the VStr layout and members */
+extern char PRX_ZERO;
 class Str_0000389C {
 public:
     char *buf;
+    s32 len;
+    VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
+    Str_0000389C(const char *s, const VAlloc &a = VAlloc()) : alloc(a) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
     ~Str_0000389C();
+    Str_0000389C &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
 };
 #endif
 
@@ -594,7 +608,7 @@ public:
     s32 type;
     s32 value;
     Str_0000389C str;
-    u8 unkC[0x14];
+    u8 unk14[0xC];
     operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
 };
 PhotoArg PhotoViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
@@ -1157,14 +1171,6 @@ struct Unk_vt_func_0002550C_arg1 {
 };
 
 #ifdef __cplusplus
-/* the (empty) allocator object of the paf containers: a local or default-argument temporary takes a 16-byte frame slot */
-class VAlloc {
-public:
-    ~VAlloc() {}
-};
-#endif
-
-#ifdef __cplusplus
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
 struct VArrElem {
     s32 v;
@@ -1659,8 +1665,8 @@ struct PhXmList {
 };
 struct PhotoArg {
     void *vptr;
-    u8 pad4[0x8];
-    u8 unkC[0x14];
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct PhotoListener {
     void *vptr;
@@ -1705,6 +1711,7 @@ extern M2C_UNK D_00023FC4;
 extern char D_00024250[];
 extern float D_00024318;
 extern M2C_UNK D_00024550;
+extern u8 D_000246FC;
 extern s8 D_0002470C;
 extern u8 D_0002470D;
 extern s32 D_000247D8;
@@ -1736,6 +1743,8 @@ extern func_ptr D_0002E4E4[];
 extern char D_0002E540[];
 extern char D_0002E570[];
 extern char D_0002EDE4[];
+extern char D_0002EDFC[];
+extern char D_0002EE00[];
 extern s32 D_0002EFC8;
 extern M2C_UNK D_0002F000;
 extern M2C_UNK D_0002F0E0;
@@ -1755,6 +1764,7 @@ extern s32 D_0002FF34;
 extern M2C_UNK D_000301C0;
 extern M2C_UNK D_000301C4;
 extern s32 D_000301E8;
+extern char D_00030234[];
 extern s32 D_000302C8;
 extern s32 D_000305F4;
 extern s32 D_00030680;
@@ -1991,6 +2001,7 @@ M2C_UNK func_0000457C(...);
 s32 func_0000464C(void *arg0);
 M2C_UNK func_000049D4(...);
 void func_00004ADC(void ***arg0);
+void func_00004B2C(void *arg0, const char *name);
 void func_00004CA4(void);
 void func_00004E1C(struct Unk_func_00003DCC_0 *arg0);
 void func_00004E70(struct Unk_func_00003DCC_0 *arg0);
@@ -2000,6 +2011,7 @@ M2C_UNK func_00005214(...);
 void func_0000527C(s32 arg0);
 s32 func_0000529C(s32, s32, s32);
 M2C_UNK func_00005468(void *);
+void func_00005534(void *arg0);
 void func_00005580(void);
 void func_00005870(void);
 s32 func_0000608C(s32);

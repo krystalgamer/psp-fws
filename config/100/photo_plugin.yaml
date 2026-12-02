@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, photo_plugin]
+      - [0x34DC, c, photo_plugin_00345C]
       - [0x4178, c, photo_plugin_017178]
       - [0x16E34, c, photo_plugin_02BC40]
       - [0x20FD8, c, photo_plugin_crtend]
@@ -72,10 +73,15 @@ segments:
       - { start: 0x216C0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x21944, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x21CF8, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x21CFC, type: .rodata, name: photo_plugin, linker_section: .ctors }
+      - { start: 0x21D00, type: rodata, name: ctors_21D00, linker_section: .ctors }
       - { start: 0x21D1C, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x21D20, type: .rodata, name: photo_plugin, linker_section: .dtors }
+      - { start: 0x21D24, type: rodata, name: dtors_21D24, linker_section: .dtors }
       - { start: 0x21D40, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x21D44, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x21D48, .rodata, photo_plugin]
+      - [0x2266C, .rodata, photo_plugin_00345C]
       - [0x22684, .rodata, photo_plugin_017178]
       - [0x23F48, .rodata, photo_plugin_02BC40]
       - [0x242D8, .rodata, photo_plugin_crtend]
@@ -86,6 +92,8 @@ segments:
     bss_size: 0x2A0
     subsegments:
       - [0x24390, data, photo_plugin_data]
-      - { start: 0x246F0, type: bss, vram: 0x24670 }
+      - { start: 0x246F0, type: bss, vram: 0x24670, name: bss_24670 }
+      - { start: 0x246F0, type: .bss, vram: 0x2468C, name: photo_plugin }
+      - { start: 0x246F0, type: bss, vram: 0x246A4, name: bss_246A4 }
   - [0x246F0, bin, elf_trailer]
   - [0x34AA8]

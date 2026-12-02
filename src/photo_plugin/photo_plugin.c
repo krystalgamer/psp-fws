@@ -1197,7 +1197,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B70);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002FE8);
 #endif
 
-#if FW_VERSION < 260
 #if FW_VERSION == 100
 void func_00003384(void) {
     PhotoMode *t;
@@ -1209,9 +1208,10 @@ void func_00003384(void) {
         t->cb(2);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000033B4);
@@ -1238,12 +1238,15 @@ void func_000032A4(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003264);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000033A0);
+/* two path strings, constructed and destroyed by this TU's static initialization (func_00003764, called by
+   _GLOBAL__I/_D func_0000385C/func_0000387C from .ctors/.dtors) */
+Str_0000389C D_0002468C(D_0002EDFC);
+Str_0000389C D_00024698(D_0002EE00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1296,6 +1299,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003720);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
 #endif
 
+#if FW_VERSION != 100
 void func_0000385C(void) {
     func_00003764(1, 0xFFFF);
 }
@@ -1303,19 +1307,14 @@ void func_0000385C(void) {
 void func_0000387C(void) {
     func_00003764(0, 0xFFFF);
 }
+#endif
 
+#if FW_VERSION >= 103
 Str_0000389C::~Str_0000389C() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
-
-#if FW_VERSION == 100
-void func_00020E98(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    ((paf::SurfaceRCPtr<Rc_00003814> *) arg0)->AddRef();
-}
-#endif
 
 Str_000038CC::~Str_000038CC() {
     if (this->buf != &PRX_ZERO) {
@@ -1332,6 +1331,7 @@ void VWStr::Assign(const u16 *s) {
     }
     Assign(s, n);
 }
+#endif
 
 #if FW_VERSION >= 150
 VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
@@ -1344,6 +1344,7 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
 }
 #endif
 
+#if FW_VERSION >= 103
 void VStr::Assign(const char *s) {
     s32 n;
 
@@ -1353,11 +1354,13 @@ void VStr::Assign(const char *s) {
     }
     Assign(s, n);
 }
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000039F8);
 #endif
 
+#if FW_VERSION >= 103
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1387,8 +1390,9 @@ VStr &VStr::Append(const char *s, s32 n) {
     this->len = newLen;
     return *this;
 }
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
     VAlloc a;
 
@@ -1401,14 +1405,7 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000372C);
 #endif
 
-#if FW_VERSION == 100
-template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef() {
-    if (this->ptr != 0) {
-        this->ptr->refCount++;
-    }
-}
-#endif
-
+#if FW_VERSION >= 103
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1424,10 +1421,13 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     this->len = 0;
     return *this;
 }
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN4VStr6AssignEPKci);
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 260
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1447,10 +1447,6 @@ VStr &VStr::Assign(const char *s, s32 n) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000038B0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003994);
 #endif
 
 #if FW_VERSION >= 260
@@ -2542,7 +2538,9 @@ s32 func_00009FC8(void) {
 s32 func_00009FD0(void) {
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00009FD8);
 #endif
 
@@ -2553,38 +2551,10 @@ Class_0002F178::~Class_0002F178() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D2Ev);
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_000245B8D2Ev);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D1Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", _ZN16Class_000245B8_2D0Ev);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_000245B8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", _ZN14Class_000245B8D0Ev);
-
-void func_00003BA4(s32 arg0, s32 arg1) {
-    ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
-    ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_000301C4));
-    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 3);
-    func_0001DABC(arg0, 1);
-    func_00003F04(arg0, arg1, 1);
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003C40);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003F04);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00004028);
-
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00017AD4);
 #endif
 
 #if FW_VERSION >= 201
@@ -3640,10 +3610,8 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FC9C);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCB0);
 #endif
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FCC8);
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/photo_plugin", D_000225F0);
 #endif
 
 #if FW_VERSION >= 201

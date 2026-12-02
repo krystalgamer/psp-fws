@@ -111,6 +111,7 @@ def main():
     for data in prxinfo.reloc_tables(elf):
         ents = [struct.unpack_from("<II", data, i) for i in range(0, len(data), 8)]
         hi_value = {}
+        hi_reg = {}
         for i, (ofs, info) in enumerate(ents):
             typ, ofs_base, addr_base = info & 0xFF, (info >> 8) & 0xFF, (info >> 16) & 0xFF
             if ofs_base >= len(segs):
@@ -133,8 +134,14 @@ def main():
                 lo_insn = word(file_offset((lo[1] >> 8) & 0xFF, lo[0]))
                 target = ((insn & 0xFFFF) << 16) + sext16(lo_insn & 0xFFFF)
                 hi_value[addr_base] = insn & 0xFFFF
+                hi_reg[addr_base, (insn >> 16) & 0x1F] = insn & 0xFFFF
             else:
                 target = (hi_value.get(addr_base, 0) << 16) + sext16(insn & 0xFFFF)
+                # a load/store can't address code: its HI16 is an earlier lui of its base register (another
+                # HI16 came in between)
+                key = (addr_base, (insn >> 21) & 0x1F)
+                if insn >> 26 >= 0x20 and target + segs[addr_base]["p_vaddr"] < text_end and key in hi_reg:
+                    target = (hi_reg[key] << 16) + sext16(insn & 0xFFFF)
             if typ != R_MIPS_32 and segs[addr_base]["p_vaddr"] and 0 <= target <= 0xFFFFFFFF:
                 # spimdisasm also pairs the raw (unrelocated) immediates,
                 # which point at bogus low addresses; ban those.
