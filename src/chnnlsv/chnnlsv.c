@@ -166,7 +166,118 @@ out:
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdRemoveValue);
 #endif
 
+#if FW_VERSION < 152
+s32 sceSdGetLastIndex(SceSdCtx2 *ctx, u8 *hash, u8 *key) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    u32 i1;
+    u32 i2;
+    u32 i3;
+    u32 i4;
+    u32 i5;
+    u32 i6;
+    u32 i7;
+    u32 i8;
+    u32 i9;
+    u32 i10;
+    u32 i11;
+    u32 i12;
+    u32 i13;
+    u32 i14;
+    u32 i15;
+    u32 i16;
+    s32 mode;
+
+    s32 b;
+    s32 c;
+    u8 tmp[16];
+    u8 res[16];
+
+    if (!k1BufOk(hash, 16) || !k1BufOk(ctx, sizeof(SceSdCtx2))) {
+        ret = -259;
+        goto out;
+    }
+    ret = -260;
+    if (sceKernelWaitSema(D_00002AD4, 1, NULL) != 0)
+        goto end;
+    if (ctx->size >= 17) {
+        ret = -1026;
+        goto end;
+    }
+    mode = (ctx->mode == 2) ? 5 : 3;
+    for (i1 = 0; i1 < 16; i1++)
+        D_00001484[i1] = 0;
+    ret = _kirk4(D_000014C0, 16, mode);
+    if (ret != 0)
+        goto end;
+    for (i2 = 0; i2 < 16; i2++)
+        tmp[i2] = D_00001484[i2];
+    b = (s8)tmp[0] >> 31;
+    b &= 0x87;
+    for (i3 = 0; i3 < 15; i3++)
+        tmp[i3] = (tmp[i3 + 1] >> 7) | (tmp[i3] << 1);
+    tmp[15] = b ^ (tmp[15] << 1);
+    if (ctx->size != 16) {
+        c = (s8)tmp[0] >> 31;
+        c &= 0x87;
+        for (i4 = 0; i4 < 15; i4++)
+            tmp[i4] = (tmp[i4 + 1] >> 7) | (tmp[i4] << 1);
+        tmp[15] = c ^ (tmp[15] << 1);
+        ctx->key[ctx->size] = 0x80;
+        for (i5 = ctx->size + 1; i5 < 16; i5++)
+            ctx->key[i5] = 0;
+    }
+    for (i6 = 0; i6 < 16; i6++)
+        ctx->key[i6] ^= tmp[i6];
+    for (i7 = 0; i7 < 16; i7++)
+        D_00001484[i7] = ctx->key[i7];
+    for (i8 = 0; i8 < 16; i8++)
+        res[i8] = ctx->data[i8];
+    ret = _kirk4Xor(D_000014C0, 16, res, mode);
+    if (ret != 0)
+        goto end;
+    if (ctx->mode == 2) {
+        for (i9 = 0; i9 < 16; i9++)
+            D_00001484[i9] = res[i9];
+        ret = _kirk5(D_000014C0, 16);
+        if (ret != 0)
+            goto end;
+        ret = _kirk4(D_000014C0, 16, mode);
+        if (ret != 0)
+            goto end;
+        for (i10 = 0; i10 < 16; i10++)
+            res[i10] = D_00001484[i10];
+    }
+    if (key != NULL) {
+        for (i11 = 0; i11 < 16; i11++)
+            res[i11] ^= key[i11];
+        for (i12 = 0; i12 < 16; i12++)
+            D_00001484[i12] = res[i12];
+        ret = _kirk4(D_000014C0, 16, mode);
+        if (ret != 0)
+            goto end;
+        for (i13 = 0; i13 < 16; i13++)
+            res[i13] = D_00001484[i13];
+    }
+    for (i14 = 0; i14 < 16; i14++)
+        hash[i14] = res[i14];
+    for (i15 = 0; i15 < 16; i15++)
+        ctx->data[i15] = 0;
+    for (i16 = 0; i16 < 16; i16++)
+        ctx->key[i16] = 0;
+    ctx->mode = 0;
+    ctx->size = 0;
+    ret = 0;
+end:
+    if (sceKernelSignalSema(D_00002AD4, 1) != 0)
+        ret = -260;
+out:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdGetLastIndex);
+#endif
 
 #if FW_VERSION < 152
 s32 sceSdCreateList(SceSdCtx1 *ctx, s32 mode, s32 genMode, u8 *data, u8 *key) {
