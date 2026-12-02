@@ -2662,14 +2662,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003890);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003970);
 
-void func_00003A0C(s32 str, const u16 *s)
+Str_00000B48 &Str_00000B48::operator=(const u16 *s)
 {
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_wcslen(s);
     }
-    func_00003A5C(str, s, len);
+    return Assign(s, len);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003A5C);
@@ -3658,7 +3658,20 @@ void func_000052A4(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004E3C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000052C0(void)
+{
+    u16 buf[0x40];
+    paf::DateTime now = paf::DateTime::Now();
+
+    now.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_0001B320);
+    Str_00000B48Local s;
+    s.str = buf;
+    D_00014F7C->vfuncB0(&s.str, 0x200C9);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000052C0);
 #endif
 
@@ -5902,9 +5915,49 @@ s32 func_0000CBBC(void)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CBBC);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CC1C);
+#if FW_VERSION == 100
+s32 func_0000CC1C(void)
+{
+    s32 val = 0;
+    SceUID fd = sceIoOpen(D_0001BDEC, 1, 0);
+    s32 ret;
 
+    if (fd < 0) {
+        return fd;
+    }
+    ret = sceIoIoctl(fd, 0x2125008, 0, 0, &val, 4);
+    if (ret < 0) {
+        sceIoClose(fd);
+        return ret;
+    }
+    sceIoClose(fd);
+    return val == 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CC1C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000CCB0(void)
+{
+    s32 val = 0;
+    SceUID fd = sceIoOpen(D_0001BDEC, 1, 0);
+    s32 ret;
+
+    if (fd < 0) {
+        return fd;
+    }
+    ret = sceIoIoctl(fd, 0x2125009, 0, 0, &val, 4);
+    if (ret < 0) {
+        sceIoClose(fd);
+        return ret;
+    }
+    sceIoClose(fd);
+    return val;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CCB0);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CD40);
 

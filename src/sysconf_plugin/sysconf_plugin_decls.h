@@ -15,6 +15,26 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhNumSpin : public PhWidget {
 public:
     static const char *WidgetType();
@@ -211,8 +231,18 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000B48 {
 public:
-    char *buf;
+    Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
     ~Str_00000B48();
+    Str_00000B48 &Assign(const u16 *s, s32 n) __asm__("func_00003A5C");
+    Str_00000B48 &operator=(const u16 *s) __asm__("func_00003A0C");
+    char *buf;              /* u16 characters */
+    s32 len;
+};
+/* a named Str_00000B48 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
+class Str_00000B48Local {
+public:
+    Str_00000B48 str;
+    s32 unk08[3];
 };
 extern "C++" {
 enum Locale {};
@@ -424,6 +454,7 @@ typedef void (*func_ptr)(void);
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
 typedef struct Class_0001EF18 Class_0001EF18;
+typedef struct DateTime DateTime;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -434,6 +465,7 @@ typedef struct PhXmList PhXmList;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_0000077CLocal Str_0000077CLocal;
 typedef struct Str_00000B48 Str_00000B48;
+typedef struct Str_00000B48Local Str_00000B48Local;
 typedef struct SysconfArg SysconfArg;
 typedef struct SysconfPageMgr SysconfPageMgr;
 typedef struct VMap VMap;
@@ -444,6 +476,9 @@ struct Class_0001A668 {
     void *vptr;
 };
 struct Class_0001EF18 {
+    void *vptr;
+};
+struct DateTime {
     void *vptr;
 };
 struct PhClock {
@@ -496,6 +531,11 @@ struct Str_0000077CLocal {
 struct Str_00000B48 {
     void *vptr;
 };
+struct Str_00000B48Local {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
+};
 struct SysconfArg {
     void *vptr;
     u8 pad4[0x10];
@@ -541,6 +581,9 @@ extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
 #endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F7C;
+#endif
 extern s32 D_00015040;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00015224;
@@ -573,6 +616,7 @@ extern M2C_UNK D_0001A690;
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
+extern const u16 D_0001B320[];
 extern const char D_0001B3C0[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
@@ -759,7 +803,7 @@ void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
 M2C_UNK func_00003990(...);
-void func_00003A0C(s32 str, const u16 *s);
+/* C-style callers */
 s32 func_00003A5C(s32 str, const u16 *s, s32 len);
 #ifdef __cplusplus
 void func_00003B10(paf::PhXmList *list);
@@ -795,6 +839,7 @@ void func_000050E8(void);
 void func_00005280(void);
 void func_0000528C(void);
 void func_000052A4(void);
+void func_000052C0(void);
 void func_0000530C(void);
 void func_00005328(void);
 void func_00005464(void);
@@ -957,9 +1002,11 @@ s32 func_0000CB08(void);
 void func_0000CB74(void);
 void func_0000CB7C(void);
 s32 func_0000CBBC(void);
+s32 func_0000CC1C(void);
 #ifdef __cplusplus
 void func_0000CC88(paf::PhXmList *list);
 #endif
+s32 func_0000CCB0(void);
 #ifdef __cplusplus
 void func_0000CD10(paf::PhXmList *w, void *arg, s32 index);
 #endif
@@ -1170,7 +1217,10 @@ void func_00017B7C(void);
 M2C_UNK func_00017BD4(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceIoClose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);
