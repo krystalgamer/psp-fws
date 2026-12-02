@@ -142,6 +142,10 @@ typedef struct NetconfPageEntry {
 typedef struct NetconfPageStack {
     NetconfPageEntry *items;
     s32 count;
+#ifdef __cplusplus
+    NetconfPageEntry *end() const { return items + count; }
+    NetconfPageEntry &top() const { return end()[-1]; }
+#endif
 } NetconfPageStack;
 
 /* D_00013108: the pending message dialog request (func_00008860/88C0/11718) */
@@ -523,6 +527,16 @@ public:
     void Assign(const u16 *s);
     const u16 *c_str() const { return buf; }
 };
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+/* fills in up to nine arguments of the format; returns the result string */
+VWStr FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                   const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -1018,6 +1032,7 @@ extern const char D_0001E488[];
 extern const char D_0001E4AC[];
 extern M2C_UNK D_0001E4C4;
 extern const char D_0001E4E8[];
+extern f32 D_0001E538;
 extern M2C_UNK D_0001E8F8;
 extern s32 D_0001EC18;
 extern M2C_UNK D_0001EE70;
@@ -1192,7 +1207,6 @@ extern s32 D_00026570;
 extern s32 D_000266D4;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001D9C;
-extern M2C_UNK func_00009490;
 extern M2C_UNK func_0000D534;
 extern M2C_UNK func_0000EF6C;
 extern M2C_UNK func_00012D90;
@@ -1691,6 +1705,7 @@ void func_00009400(u8 v);
 s32 func_0000941C(void);
 void func_00009428(void *arg0);
 s32 func_00009458(s32, s32, s32, s32);
+void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_0000952C(void);
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -1699,6 +1714,7 @@ void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
 s32 func_00009550(s32, s32);
 #endif
+void func_000095D4(paf::PhWidget *w);
 void func_00009640(void);
 void func_00009688(void);
 void func_000096C4(s32 arg0, void *arg1);
@@ -1771,6 +1787,7 @@ void func_0000BE2C(void);
 void func_0000BE74(paf::PhWidget *w);
 void func_0000C02C(NetconfPage *page);
 void func_0000C038(NetconfDoneCb cb);
+void func_0000C03C(paf::PhWidget *w);
 NetconfDoneCb func_0000C05C(void);
 s32 func_0000C0F0(s32 v);
 void func_0000C214(paf::PhWidget *w);
@@ -1840,7 +1857,7 @@ void func_0000D284(const char *sound);
 void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000D2BC(s32 arg0);
 s32 func_0000D2DC(s32 arg0);
-M2C_UNK func_0000D31C(f32);
+void func_0000D31C(f32 time);
 void func_0000D368(void);
 void func_0000D498(s32 arg0);
 s32 func_0000D518(void *arg0);
