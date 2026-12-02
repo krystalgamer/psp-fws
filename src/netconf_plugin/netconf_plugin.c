@@ -447,7 +447,7 @@ s32 func_00001C4C(s32 arg0) {
     temp_s1 = D_00012C1C;
     D_00012C1C = arg0;
     if (func_0000015C() != 0) {
-        M2C_FIELD(D_00012C18, s32 *, 0x1C) = arg0;
+        D_00012C18->base.result = arg0;
     }
     return temp_s1;
 }
@@ -463,11 +463,46 @@ s32 func_000001BC(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000254);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_000001C8(SceUtilityDialogBase *out)
+{
+    if (func_0000015C()) {
+        *out = D_00012C18->base;
+    } else {
+        out->size = 0x40;
+        out->language = 0;
+        out->buttonSwap = 0;
+        out->graphicsThread = 0;
+        out->accessThread = 0;
+        out->fontThread = 0;
+        out->soundThread = 0;
+    }
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000001C8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+s32 func_00000254(NetconfName8 *out)
+{
+    SceUtilityNetconfAdhoc *adhoc;
+
+    if (!func_0000015C()) {
+        return 0;
+    }
+    adhoc = D_00012C18->adhoc;
+    if (adhoc == 0) {
+        return 0;
+    }
+    *out = adhoc->name;
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000254);
 #endif
 
@@ -1638,7 +1673,29 @@ void func_00001C10(s32 arg0) {
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000348);
+#endif
 
+#if FW_VERSION == 100
+void func_000003F8(void)
+{
+    s32 res = 0;
+
+    if (D_00012C14 & 8) {
+        D_00012C14 |= 2;
+        return;
+    }
+    if (D_00012C14 & 4) {
+        func_0000CDF8();
+        res = 2;
+    }
+    func_0000CAFC();
+    D_00012C18 = 0;
+    D_00012C14 = 0;
+    func_00001C4C(res);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000003F8);
 #endif
 
@@ -1678,7 +1735,25 @@ void func_00000490(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000490);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_000004B4(void)
+{
+    if (D_00012C10 != 0) {
+        D_00012C10--;
+        if (D_00012C10 == 0) {
+            D_00012C14 &= ~8;
+            if (D_00012C14 & 2) {
+                func_0000CDF8();
+                D_00012C18 = 0;
+                D_00012C14 = 0;
+                func_00001C4C(2);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000004B4);
 #endif
 
@@ -6899,7 +6974,14 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000F1BC);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006144);
+void func_00006144(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0 && func_000018E8()) {
+        func_0000D284(D_0001DA48);
+        func_0000DCA0("page_edit_apcnf2", 2, vec4(D_00011998, 0.0f, 0.0f, D_0001199C), D_000119A0);
+    }
+}
+
 #endif
 
 #if FW_VERSION == 282
@@ -7370,7 +7452,23 @@ void func_0000AB54(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000AB54);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000653C(paf::PhWidget *w)
+{
+    paf::PhItemSpin *spin = paf::WidgetCast<paf::PhItemSpin>(w);
+
+    switch (func_000018A0()) {
+    case 0:
+        spin->SetSelected(0);
+        break;
+    case 1:
+        spin->SetSelected(1);
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000653C);
 #endif
 
@@ -12535,9 +12633,36 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CC04);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CC68);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CCF0);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000CDF8(void)
+{
+    s32 ret = 0x80110400;
+
+    if (D_000131C0 != 0) {
+        D_000131C0->PageCloseAll();
+        ret = func_00000738();
+        if (ret >= 0) {
+            if (func_000002DC() == 0) {
+                paf::View *view = (paf::View *) paf::View::Find(D_000131C0->unk10);
+
+                if (view != 0) {
+                    view->PageActivate(view->unk1C8);
+                }
+            }
+            ret = 0;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CDF8);
+#endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CE80);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CF24);
