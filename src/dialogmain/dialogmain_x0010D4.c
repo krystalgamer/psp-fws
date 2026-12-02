@@ -479,7 +479,27 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000090F4);
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009108);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009134);
+#endif
 
+#if FW_VERSION == 100
+void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_00008968;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+    paf::PhWidget *other;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    other = (paf::PhWidget *) D_0000A288->FindWidget(D_00008960);
+    if (other != 0) {
+        other->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_00008968 >= 60) {
+        D_00008968 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001BF4);
 #endif
 
@@ -832,9 +852,49 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003A6C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000042B4);
+u8 func_000042B4(u8 state) {
+    u8 old = 0;
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000043A8);
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 1:
+        old = D_0000A328[0];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C), state != 0 ? D_00008E48 : D_00008E58);
+        }
+        D_0000A328[0] = state;
+        break;
+    case 0:
+        old = D_0000A328[1];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E68), state != 0 ? D_00008E78 : D_00008E8C);
+        }
+        D_0000A328[1] = state;
+        break;
+    }
+    return old;
+}
+
+u8 func_000043A8(u8 state) {
+    u8 old = 0;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 0:
+        old = D_0000A328[0];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C), state != 0 ? D_00008E48 : D_00008E58);
+        }
+        D_0000A328[0] = state;
+        break;
+    case 1:
+        old = D_0000A328[1];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E68), state != 0 ? D_00008E78 : D_00008E8C);
+        }
+        D_0000A328[1] = state;
+        break;
+    }
+    return old;
+}
 
 u8 func_0000449C(u8 state) {
     u8 old = D_0000A328[2];
