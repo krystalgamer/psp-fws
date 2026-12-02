@@ -775,7 +775,11 @@ Class_00021038::~Class_00021038() {
     temp_s1 = ((char *)this + 0x24);
     func_0000B420((s32) temp_s1);
     func_0000DDBC((s32) temp_s1);
+#if FW_VERSION == 100
+    ((Arr_0000E83C *) ((char *) this + 4))->~Arr_0000E83C();
+#else
     func_0000E84C((s32) (((char *)this + 4)));
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D2Ev);
@@ -904,7 +908,11 @@ void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN12Arr_0000E83CD1Ev);
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -993,11 +1001,22 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B6D0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E0A8);
 #endif
 
+#if FW_VERSION == 100
+Class_00022550::~Class_00022550() {
+    unk28.Clear();
+    unk8.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D2Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D1Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D0Ev);
+#endif
 
 #if FW_VERSION < 250
 void func_0000B914(void *arg0) {

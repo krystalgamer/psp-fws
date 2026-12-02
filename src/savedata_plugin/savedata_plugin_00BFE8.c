@@ -14,7 +14,7 @@ template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000E7C0);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", _ZN12Arr_0000E7B0D1Ev);
 
 Arr_0000E88C::Arr_0000E88C(const VAlloc_0000E88C &) : data(NULL), count(0), capacity(0) {
 }
@@ -44,7 +44,7 @@ void Arr_0000E88C::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000E930);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", _ZN12Arr_0000E7B05ClearEv);
 
 void func_0000E9B8(SuList *l) {
     SuListNode *n;
