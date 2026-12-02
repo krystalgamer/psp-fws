@@ -1800,7 +1800,26 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001D34C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001D40);
 #endif
 
+#if FW_VERSION == 100
+void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg)
+{
+    InputDevice_PspPad_Lock();
+    vsh::ShowButtonNavigation_Back(false);
+    sceUsbDeactivate();
+    sceUsbstorBootUnregisterNotify(D_00014F44);
+    sceUsbStop(D_0001A690, 0, 0);
+    sceKernelDeleteEventFlag(D_00014F44);
+    vsh_2695A5B8(1);
+    vsh_3E00F3B4();
+    if (D_00014F48 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_0001A6A0);
+        D_00014F48 = 0;
+    }
+    w->SetInterval(6, 100.0f, cb, arg);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001DF0);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000BEC);
@@ -1939,7 +1958,22 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000035CC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002DE4);
 #endif
 
+#if FW_VERSION == 100
+void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80) && (u32) ((e->unk8 & 0xFF) - 5) < 2) {
+        w->SetCallBack(0x10001, 0, 0);
+        vshIoDevctl(D_0001A73C, 0x240D81E, 0, 0, 0, 0);
+        sceKernelDelayThread(10000);
+        D_0001F324->PlaySound(D_0001A744);
+        vsh::Infobar_Close();
+        w->KillTimerCB(4);
+        func_00001DF0(w, func_00000AC4, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002F34);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001C9C);

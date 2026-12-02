@@ -34,6 +34,18 @@ public:
 
 #ifdef __cplusplus
 extern "C++" {
+namespace vsh {
+class FixedAlloc {
+public:
+    static FixedAlloc *Instance();
+    int Unlock(const char *name);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
 namespace paf {
 class Framework {
 public:
@@ -482,6 +494,7 @@ typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
 typedef struct Class_0001EF18 Class_0001EF18;
 typedef struct DateTime DateTime;
+typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
@@ -508,6 +521,9 @@ struct Class_0001EF18 {
     void *vptr;
 };
 struct DateTime {
+    void *vptr;
+};
+struct FixedAlloc {
     void *vptr;
 };
 struct PhClock {
@@ -620,6 +636,8 @@ extern s32 D_00014F28;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00014F2C[2];
 #endif
+extern s32 D_00014F44;
+extern s32 D_00014F48;
 extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
@@ -661,7 +679,8 @@ extern M2C_UNK D_0001A14C;
 extern M2C_UNK D_0001A160;
 extern M2C_UNK D_0001A668;
 extern M2C_UNK D_0001A670;
-extern M2C_UNK D_0001A690;
+extern char D_0001A690[];
+extern const char D_0001A6A0[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
 extern const char D_0001AEC8[];
@@ -846,6 +865,9 @@ void func_00002780(void);
 void *func_0000294C(void **arg0);
 #ifdef __cplusplus
 void func_00002F14(paf::PhXmList *w);
+#endif
+#ifdef __cplusplus
+void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00002FEC(paf::PhXmList *w, void *arg, s32 index);
@@ -1321,7 +1343,7 @@ s32 sceUsbStart(void *, u32, void *);
 s32 sceUsbStop(void *, u32, void *);
 M2C_UNK sceUsbstorBootRegisterNotify(s32);
 M2C_UNK sceUsbstorBootSetCapacity(M2C_UNK);
-M2C_UNK sceUsbstorBootUnregisterNotify(s32);
+s32 sceUsbstorBootUnregisterNotify(s32 evf);
 s32 sceUsbstorGetStatus(void);
 M2C_UNK sceVshBridge_C62E0B0D(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
@@ -1343,8 +1365,8 @@ s32 sce_paf_private_wcslen(const u16 *s);
 s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 vshMSAudioFormatICV(s32 a);
 M2C_UNK vshUsbstorMsUnregisterEventFlag(s32);
-M2C_UNK vsh_2695A5B8(M2C_UNK);
-M2C_UNK vsh_3E00F3B4(...);
+s32 vsh_2695A5B8(s32 a);
+s32 vsh_3E00F3B4(void);
 M2C_UNK vsh_4A619A1D(...);
 M2C_UNK vsh_53120F49(s32, s32);
 M2C_UNK vsh_7485813E(M2C_UNK);
