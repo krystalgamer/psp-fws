@@ -1,3 +1,4 @@
+/* cflags[100]: -Os */
 /* cflags: -Os -fno-sched-interblock */
 /* compiler[340]: 1.9.2 */
 #include "common.h"
@@ -5,7 +6,32 @@
 #include "usbstormgr_hand.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D14);
+s32 func_00003D14(u32 p)
+{
+	s32 ret = 0;
+	s32 i;
+
+	for (i = 0; i < 8; i++) {
+		if (*(u8 *)(i + p + 8) != 0) {
+			ret = -1;
+			goto out;
+		}
+	}
+	for (i = 0; i < 0xFD8; i++) {
+		if (*(u8 *)(i + p + 0x20) != 0) {
+			ret = -1;
+			goto out;
+		}
+	}
+	for (i = 0; i < 4; i++) {
+		if (*(u8 *)(i + p + 0xFF8) != 0) {
+			ret = -1;
+			goto out;
+		}
+	}
+out:
+	return ret;
+}
 
 INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D88);
 
@@ -51,9 +77,69 @@ INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00004338);
 
 INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00004554);
 
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_000047EC);
+s32 func_000047EC(s32 ms, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+{
+	u32 icv[4];
+	s32 ret;
 
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00004984);
+	ret = sceMgrMSReadSeqPage(ms, (s32)page, 1);
+	if (ret < 0)
+		goto out;
+	ret = 0x80503003;
+	if (D_000051D0 == -1)
+		goto out;
+	D_000051D0 = __builtin_allegrex_wsbw(D_000051D0 + 1);
+	*(u32 *)(page + 0xFFC) = D_000051D0;
+	ret = func_000040A0(ms, icv, page, a3, 1);
+	if (ret < 0)
+		goto out;
+	sceKernelPowerLock(0);
+	ret = sceMgrMSInvalidateICV(ms);
+	if (ret < 0) {
+		sceKernelPowerUnlock(0);
+		if (ret == (s32)0x80505006 || ret == (s32)0x80505007)
+			ret = 0;
+		goto out;
+	}
+	ret = sceMgrMSWriteSeqPage(ms, page);
+	if (ret < 0)
+		goto unlock;
+	ret = sceMgrMSWriteICV(ms, icv, 1);
+	if (ret < 0) {
+		if (ret != (s32)0x80505003)
+			goto unlock;
+	}
+	ret = func_00004984(ms, page, out, a3, kicv, rnd);
+unlock:
+	sceKernelPowerUnlock(0);
+out:
+	return ret;
+}
+
+s32 func_00004984(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+{
+	u32 tmp[2];
+	s32 ret;
+	s32 skip;
+
+	skip = (kicv < 0 || rnd == 0);
+	ret = 0;
+	if (!skip) {
+		out[0] = *(u32 *)(page + 0xFFC);
+		if (kicv >= 0) {
+			ret = func_00004220((s32)tmp, page, (u8 *)out, a3, kicv, 1);
+			if (ret < 0)
+				return ret;
+			out[6] = tmp[0];
+			out[7] = tmp[1];
+		}
+		out[1] = rnd;
+		ret = sceMgrMSWritePoolPage(a0, out);
+		if (ret > skip)
+			ret = skip;
+	}
+	return ret;
+}
 
 INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00004A1C);
 #endif

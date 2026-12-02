@@ -1696,7 +1696,31 @@ INCLUDE_ASM("nonmatchings/umd9660", func_00003F40);
 INCLUDE_ASM("nonmatchings/umd9660", func_00003738);
 #endif
 
+#if FW_VERSION < 150
+s32 func_000037AC(SceUmd9660Drive *drive)
+{
+	SceUmdDrive *umd = drive->umdDrive;
+	u32 buf[4];
+
+	if (sceKernelDipswAll() & 0x10000) {
+		func_00003C8C(drive, buf);
+		if (buf[2] == 0) {
+			umd->unk10 = 0x10;
+			return 0x10;
+		}
+		umd->unk10 = 0x20;
+		return 0x20;
+	}
+	if (sceUmdIsUMD() != 0) {
+		umd->unk10 = 0x10;
+		return 0x10;
+	}
+	umd->unk10 = 0x20;
+	return 0x20;
+}
+#else
 INCLUDE_ASM("nonmatchings/umd9660", func_000037AC);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umd9660", func_00003C8C);
