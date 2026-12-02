@@ -45,6 +45,7 @@ public:
     int SetItemType(int, int);
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
+    int InsertItem(int);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -1496,6 +1497,26 @@ struct PhCStrHolder {
 #endif
 
 #ifdef __cplusplus
+/* an object with a name string at +0x4, loaded on demand (vtable slot 9) once +0x54 is set (real class unknown) */
+class PhStrObj {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual int Load(); /* +0x24 */
+    VStr str;
+    u8 unkC[0x48];
+    s32 loaded;             /* +0x54 */
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -1587,6 +1608,7 @@ typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhSRender PhSRender;
+typedef struct PhStrObj PhStrObj;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
 typedef struct PhVObj PhVObj;
@@ -1814,6 +1836,11 @@ struct PhNumSpin {
 };
 struct PhSRender {
     void *vptr;
+};
+struct PhStrObj {
+    void *vptr;
+    u8 pad4[0x8];
+    u8 unkC[0x48];
 };
 struct PhTree {
     void *vptr;
@@ -2098,6 +2125,7 @@ void func_00000D2C(s32 arg0);
 void func_00000D58(void **arg0);
 void func_00000EBC(s32 arg0);
 void func_00000FC0(void);
+void func_00000FC8(s32 widget, void *event);
 void func_00001038(s32 arg0, void *arg1);
 void func_0000104C(s32 arg0, void *arg1);
 void func_00001088(void);
@@ -2302,6 +2330,7 @@ void func_0000CEB8(void *arg0);
 M2C_UNK func_0000CF88(void *, s32, M2C_UNK, M2C_UNK);
 void func_0000D128(struct Unk_func_0000D128_0 *arg0);
 M2C_UNK func_0000D160(void *);
+void func_0000D1D4(s32 p);
 void func_0000D3BC(struct Unk_func_0000D3BC_0 *arg0);
 M2C_UNK func_0000D3F4(void *);
 void func_0000D75C(void);
@@ -2322,6 +2351,9 @@ void func_0000EBCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000EC50_v250(void);
 void func_0000ECD8(void);
 void func_0000EE0C(struct Unk_func_0000EE0C_0 *arg0);
+#ifdef __cplusplus
+void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list);
+#endif
 void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1);
 void func_0000F00C(struct Unk_func_0000F00C_0 *arg0);
 void func_0000F050(struct Unk_func_0000F050_0 *arg0);
@@ -2386,6 +2418,9 @@ void func_00012A48(void);
 void func_00012A68(void);
 s32 func_00012A8C(void);
 void *func_00012B74(void **arg0);
+#ifdef __cplusplus
+PhIntMapNode *func_00012BAC(PhIntMapNode *n);
+#endif
 s32 func_00012C1C(void);
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00012CEC(void *p, s32 *v);
@@ -2492,6 +2527,9 @@ void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(void *arg0);
 s32 func_0001A5EC(s32, s32);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+Quad func_0001A6C8(void *obj);
+#endif
 void func_0001A738(u8 *obj, const Quad *q);
 void func_0001A7F0(u8 *obj, s32 v);
 void func_0001A814(s32, s32);
@@ -2501,6 +2539,7 @@ s32 func_0001AC08(s32);
 void func_0001AC50(void *arg0);
 void func_0001ACB0(void *obj);
 void func_0001AD18(void ***arg0);
+void func_0001ADD0(void *obj, s32 arg1);
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 PhSize func_0001B2F8(void *obj);
@@ -2516,6 +2555,9 @@ s32 func_0001B778(s32 arg0);
 s32 func_0001B7B4(s32);
 void func_0001B880(s32 arg0, s32 arg1);
 void func_0001B8BC(void);
+#ifdef __cplusplus
+VStrC func_0001BA0C(PhStrObj *o);
+#endif
 s32 func_0001BD20(s32);
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
 s32 func_0001BE10(s32);

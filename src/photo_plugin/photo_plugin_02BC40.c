@@ -513,7 +513,16 @@ void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
     Job_Start(0, func_0001AD18, temp_v0, -1, -1, &func_0001AD40);
 }
 
+#if FW_VERSION < 150
+Quad func_0001A6C8(void *obj) {
+    if (M2C_FIELD(obj, u16 *, 0x2C) == 0) {
+        func_0001ADD0(obj, 0);
+    }
+    return *(Quad *) ((u8 *) obj + 0x2C);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A6C8);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1135,7 +1144,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN22Class_00023FE0_v100_b2D0Ev)
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+VStrC func_0001BA0C(PhStrObj *o) {
+    if (o->loaded == 0) {
+        o->Load();
+    }
+    return VStrC(o->str);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BA0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BA7C);
 #endif

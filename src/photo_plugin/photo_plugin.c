@@ -635,7 +635,29 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000EE8);
 void func_00000FC0(void) {
 }
 
+#if FW_VERSION == 100
+void func_00000FC8(s32 widget, void *event) {
+    u32 v = M2C_FIELD(event, u32 *, 8);
+    s32 p;
+
+    if ((v >> 8) & 0x80) {
+        return;
+    }
+    if ((v & 0xFF) != 0x1B) {
+        paf::View *view = (paf::View *) paf::View::Find(D_0002E540);
+
+        if (view != NULL) {
+            view->PlaySound(D_0002E570);
+        }
+    }
+    p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000D1D4(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000FC8);
+#endif
 
 #if FW_VERSION < 201
 void func_00001038(s32 arg0, void *arg1) {
