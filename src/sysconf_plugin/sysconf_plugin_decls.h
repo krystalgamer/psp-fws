@@ -828,6 +828,7 @@ extern char D_0001A690[];
 extern const char D_0001A6A0[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
+extern const char D_0001ACDC[];
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;

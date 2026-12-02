@@ -2814,7 +2814,47 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003278);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000044E4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000033D0(paf::PhMenuList *list, s32 key, s32 value)
+{
+    const char **tab;
+    s32 n;
+    const char *lang;
+    s32 err;
+
+    if (D_00012FBC == 1) {
+        tab = D_00012FE0;
+        n = 16;
+    } else {
+        tab = D_00013020;
+        n = 15;
+    }
+    if (D_00014F5C != 0) {
+        if (value < n) {
+            lang = tab[value];
+        } else {
+            tab = D_00012734;
+            const char **p = &tab[value];
+            lang = p[-n];
+        }
+    } else if (value < n) {
+        lang = tab[value];
+    } else {
+        D_00014F5C = 1;
+        list->PushBackItem(0xB5);
+        list->vfuncCC(value);
+        sceVshCommonGui_ADB52779(1);
+        return;
+    }
+    err = func_00000A60(key, 4, 2, (void *) lang);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    func_00017A18(&D_0001F31C);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000033D0);
 #endif
 
