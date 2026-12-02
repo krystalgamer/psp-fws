@@ -248,7 +248,18 @@ void func_000069F4(void) {
     func_00002C90(5);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006A18);
+void func_00006A18(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    paf::PhItemSpin *spin = (w != 0 && w->vIsInherit(paf::PhItemSpin::WidgetType())) ? (paf::PhItemSpin *) w : 0;
+    const u16 *text = (const u16 *) func_0000D230(D_00012B4C[index], -1);
+
+    if (text != 0 && spin != 0) {
+        VWStrLocal s;
+        s.str.Assign(text);
+        spin->vfuncB0(&s.str, (index << 16) | 9);
+    }
+}
 
 void func_00006AE4(paf::PhWidget *w) {
     paf::PhItemSpin *spin = (w != 0 && w->vIsInherit(paf::PhItemSpin::WidgetType())) ? (paf::PhItemSpin *) w : 0;

@@ -5380,7 +5380,17 @@ s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000064AC);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+s32 func_00006538(s32 w, s32 v, s32 a)
+{
+    const wchar_t *fmt = (const wchar_t *) func_0000D230(D_0001D084, -1);
+    u16 num[0x10];
+
+    func_0000E2A8_w(v, num, 0x20);
+    VWStr text = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
+    return ((paf::PhWidget *) w)->vfuncB0(&text, a);
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006538);
 #endif
 
