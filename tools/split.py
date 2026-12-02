@@ -123,10 +123,18 @@ def fix_ld_script(ld_path: Path, config_path: Path):
             continue
         name, base = seg["name"], seg["vram"]
         text = re.sub(rf"^(\s*\.{name}) 0x[0-9A-Fa-f]+ :", r"\1 0x0 :", text, flags=re.M)
-        for sub in seg.get("subsegments", []):
-            if isinstance(sub, dict) and sub.get("type") == "bss":
-                off = sub["vram"] - base
-                text = re.sub(rf"^(\s*\.{name}_bss)( 0x[0-9A-Fa-f]+)? \(NOLOAD\)", rf"\1 0x{off:X} (NOLOAD)", text, flags=re.M)
+        bss = [sub for sub in seg.get("subsegments", []) if isinstance(sub, dict) and sub.get("type") in ("bss", ".bss")]
+        if bss:
+            # the bss output section starts at the first bss subsegment (several: a C unit's .bss sits between
+            # asm parts, e.g. a C++ global object constructed by the unit's static initialization)
+            off = min(sub["vram"] for sub in bss) - base
+            text = re.sub(rf"^(\s*\.{name}_bss)( 0x[0-9A-Fa-f]+)? \(NOLOAD\)", rf"\1 0x{off:X} (NOLOAD)", text, flags=re.M)
+        # a C unit whose .bss is placed in segment 1 (a `.bss` subsegment) must not also match segment 0's bss
+        for sub in bss:
+            if sub.get("type") == ".bss":
+                unit = re.escape(f"/{sub['name']}.c.o(.bss);")
+                text = re.sub(rf"(\.(?!{name}_bss)\w+_bss [^\n]*\n\s*\{{[^}}]*?)^\s*\S+{unit}\n", r"\1", text,
+                              flags=re.M | re.S)
     text = re.sub(r"^(\s*\.\w+_bss) \(NOLOAD\)", r"\1 0x0 (NOLOAD)", text, flags=re.M)
     # cc1 puts float/double constants in .rodata.cst4/.cst8; GNU ld's default
     # script places them right after the same object's .rodata.
@@ -179,6 +187,49 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     # PRX parts are packed at their real file offsets (gaps are prxpad).
     text = re.sub(r"^\s*__romPos = ALIGN\(__romPos, \d+\);\n", "", text, flags=re.M)
     ld_path.write_text(text)
+
+
+def provide_c_bss_syms(config_path: Path, undef_path: Path):
+    """Labels inside a C unit's segment-1 `.bss` subsegment (interior fields of a C++ global the unit defines,
+    referenced as their own symbols by asm or decls): PROVIDE them at their segment-relative addresses, so the
+    unit's own definitions win and the rest still link."""
+    import yaml
+
+    cfg = yaml.safe_load(config_path.read_text())
+    ranges = []
+    for seg in cfg["segments"]:
+        if not isinstance(seg, dict) or seg.get("type") != "code":
+            continue
+        # a C unit's .ctors/.dtors entries (a dot-type subsegment with a linker_section): the labels there
+        # (e.g. __DTOR_LIST__ + 4, referenced by crtbegin data) are absolute
+        subs = seg.get("subsegments", [])
+        for i, x in enumerate(subs):
+            if isinstance(x, dict) and str(x.get("type", "")).startswith(".") and x.get("linker_section") \
+                    and x["linker_section"] not in (".rodata", ".data", ".bss"):
+                nxt = subs[i + 1] if i + 1 < len(subs) else None
+                hi = nxt["start"] if isinstance(nxt, dict) else nxt[0] if nxt else x["start"] + 4
+                ranges.append((seg["vram"] + x["start"] - seg["start"], seg["vram"] + hi - seg["start"], 0))
+        if not str(seg.get("name", "")).endswith("_seg1"):
+            continue
+        subs = [x for x in seg.get("subsegments", []) if isinstance(x, dict) and x.get("type") in ("bss", ".bss")]
+        subs.sort(key=lambda x: x["vram"])
+        end = seg["vram"] + (seg.get("bss_size", 0) or 0) + (subs[0]["vram"] - seg["vram"] if subs else 0)
+        for i, x in enumerate(subs):
+            if x["type"] == ".bss":
+                hi = subs[i + 1]["vram"] if i + 1 < len(subs) else end
+                ranges.append((x["vram"], hi, seg["vram"]))
+    if not ranges:
+        return
+    syms = {}
+    for f in options.opts.symbol_addrs_paths:
+        f = Path(f)
+        if f.exists():
+            for name, addr in re.findall(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;", f.read_text(), re.M):
+                syms.setdefault(name, int(addr, 16))
+    lines = [f"PROVIDE({n} = 0x{a - base:X});" for n, a in sorted(syms.items(), key=lambda kv: kv[1])
+             for lo, hi, base in ranges if lo <= a < hi]
+    old = undef_path.read_text() if undef_path.exists() else ""
+    undef_path.write_text(old + "".join(l + "\n" for l in lines))
 
 
 def prune_undefined_syms(asm_dir: Path, undef_path: Path):
@@ -254,6 +305,7 @@ if __name__ == "__main__":
             fix_unsupported(options.opts.asm_path, relocs)
             fix_ld_script(options.opts.ld_script_path, Path(sys.argv[-1]))
             prune_undefined_syms(options.opts.asm_path, options.opts.undefined_syms_auto_path)
+            provide_c_bss_syms(Path(sys.argv[-1]), options.opts.undefined_syms_auto_path)
             # INCLUDE_ASM folders are relative to the version's asm dir (psp-as -I),
             # so one source can serve every firmware version
             for c in Path(options.opts.src_path).glob("*.c"):

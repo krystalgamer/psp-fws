@@ -2650,7 +2650,7 @@ void func_00008418(paf::PhWidget *w)
     func_00008338(&text.str);
     w->vfuncB0(&text.str, 0xC9);
     func_000080C8(&D_00015348);
-    text.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_version", -1), (const u16 *) D_00015348.s1.buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    text.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_version", -1), (const u16 *) D_00015348.g0.s1.str.buf, 0, 0, 0, 0, 0, 0, 0, 0);
     w->vfuncB0(&text.str, 0x100C9);
 
     char name[0x81];
@@ -3334,14 +3334,19 @@ void func_00012A08(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     func_0000D660(paf::WidgetCast<paf::PhMenuList>(w), arg, e->unkC);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_0000B870);
-
-void func_00013C8C(void) {
-    func_0000B870(1, 0xFFFF);
-}
-
-void func_00013D68(void) {
-    func_0000B870(0, 0xFFFF);
-}
+/* this TU's globals (.bss 0x15228-0x153D8, in definition order); the surface pointers and the string table are
+   constructed and destroyed by its static initialization (func_0000B870, called by _GLOBAL__I/_D
+   func_00013C8C/func_00013D68 from .ctors/.dtors) */
+paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
+s32 D_00015234;
+s32 D_00015238[3];
+s32 D_00015244;
+u8 D_00015248;
+paf::PhWidget *D_0001524C;
+u16 D_00015250[0x40];
+SysconfOskData D_000152D0;
+SceUtilityOskParams D_00015304;
+s32 D_00015344;
+SysconfStrTable D_00015348;
 
 #endif

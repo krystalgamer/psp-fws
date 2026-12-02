@@ -1147,6 +1147,15 @@ void func_000005EC(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00012708));
 }
 
+#if FW_VERSION == 100
+/* the page manager is constructed and destroyed by this TU's static initialization (func_000005D8, called by
+   _GLOBAL__I/_D func_00000684/func_000006A4 from .ctors/.dtors); its destructor is inline here */
+inline SysconfPageMgr::~SysconfPageMgr() {}
+__asm__(".globl _ZTV14SysconfPageMgr\n_ZTV14SysconfPageMgr = D_0001EF18 - 8\n");
+__asm__("_ZTV11PageManager = 0\n");
+
+SysconfPageMgr D_0001F31C(8);
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000005D8);
 
 void func_00000684(void) {
@@ -1156,6 +1165,7 @@ void func_00000684(void) {
 void func_000006A4(void) {
     func_000005D8(0, 0xFFFF);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
