@@ -86,6 +86,23 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* layout as in paf (src/paf) */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00000A58) */
 class Rc_00000A58 {
 public:
@@ -93,6 +110,10 @@ public:
     s32 refCount;
 };
 #endif
+
+typedef struct SceIoStat {
+    u8 data[0x60];
+} SceIoStat;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -349,6 +370,7 @@ typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Str_00000E88 Str_00000E88;
@@ -381,6 +403,16 @@ struct Class_00012158 {
 };
 struct Class_00019308 {
     void *vptr;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -421,6 +453,7 @@ extern s32 D_0001167C;
 extern u8 D_00011680;
 extern s32 D_000116AC_v100;
 extern s32 D_000116C4;
+extern s32 D_000116C8;
 extern s32 D_000116CC;
 extern s32 D_000116D0;
 extern s32 D_000116F8;
@@ -563,11 +596,15 @@ void func_00000D3C(s32 *arg0, s32 arg1);
 void func_00000D5C(s32 *arg0, s32 arg1);
 void func_00000D7C(s32 *arg0, s32 arg1);
 void func_00000E68(M2C_UNK **arg0);
-void func_00000E6C(s32 arg0);
+#ifdef __cplusplus
+void func_00000E6C(VMap *map);
+#endif
 void func_00000E78(s32 **arg0);
 s32 func_00000EA0(s32);
 s32 func_00000ED0(s32 arg0, u32 arg1);
-s32 func_00000FE4(void);
+#ifdef __cplusplus
+void func_00000FE4(VMap *map);
+#endif
 void *func_000010AC(void **arg0);
 s32 func_000010C8(s32 arg0, u32 arg1);
 s32 func_000010E4(s32);
@@ -633,7 +670,11 @@ s32 func_0000659C(void);
 void func_0000664C(void **arg0);
 void *func_00006664(void **arg0);
 void func_0000670C(void);
+#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00006768(void);
+#else
+void func_00006768(void);
+#endif
 void func_00006974(void);
 s32 func_00006B24(s32);
 void func_00006B84(void);
@@ -665,7 +706,7 @@ s32 func_000075F4(Class_00012158 *mgr);
 #endif
 void ***func_00007638(void ***arg0, struct Unk_func_00007638_1 *arg1, void **arg2);
 s32 func_00007678(s32, s32);
-M2C_UNK func_000076A0(...);
+void func_000076A0(void);
 void func_000076CC(void);
 void func_00007720(void);
 void func_00007740(void);
@@ -694,7 +735,9 @@ void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000080FC(Class_00012158 *mgr);
 #endif
-M2C_UNK func_00008120(...);
+#ifdef __cplusplus
+void func_00008120(Class_00012158 *mgr);
+#endif
 #ifdef __cplusplus
 void func_00008160(Class_00012158 *mgr, s32 mode);
 #endif
@@ -737,6 +780,7 @@ void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceIoGetstat(const char *path, SceIoStat *st);
 M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonGui_57F57F40(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);

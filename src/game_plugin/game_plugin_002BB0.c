@@ -1370,7 +1370,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006700);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00006768(void)
+{
+    D_000116C8 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006768);
 #endif
 

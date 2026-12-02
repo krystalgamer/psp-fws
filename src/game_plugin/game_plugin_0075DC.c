@@ -59,7 +59,14 @@ void ***func_00007638(void ***arg0, struct Unk_func_00007638_1 *arg1, void **arg
 }
 #endif
 
+#if FW_VERSION == 100
+void func_000076A0(void)
+{
+    func_00006768();
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000076A0);
+#endif
 
 #if FW_VERSION >= 282
 void func_000076CC(void) {
@@ -249,15 +256,9 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007FA8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008020);
 
-#if FW_VERSION < 282
 Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
 {
 }
-#else
-Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
-{
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
 
@@ -275,13 +276,20 @@ void func_000080FC(Class_00012158 *mgr)
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00008120(Class_00012158 *mgr)
+{
+    mgr->view->PageOpen("main", 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008120);
+#endif
 
 #if FW_VERSION < 282
 void func_000074E0(Class_00012158 *mgr, s32 mode)
 {
     mgr->unk30 = mode;
-    func_00008120();
+    func_00008120(mgr);
 }
 
 void func_00007500(Class_00012158 *mgr)
@@ -293,7 +301,7 @@ void func_00007500(Class_00012158 *mgr)
 void func_00008160(Class_00012158 *mgr, s32 mode)
 {
     mgr->unk30 = mode;
-    func_00008120();
+    func_00008120(mgr);
 }
 
 void func_00008180(Class_00012158 *mgr)
