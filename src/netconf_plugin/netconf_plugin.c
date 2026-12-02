@@ -3483,7 +3483,24 @@ u32 func_00001A24(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000015CC);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00001B98(s32 oldState, s32 newState, s32 event, s32 error, void *arg)
+{
+    if (event == 6) {
+        D_000204C8 |= 8;
+    }
+    if (oldState == 1 && newState == 0) {
+        D_000204C8 |= 1;
+    } else if (newState == 4) {
+        D_000204C8 |= 2;
+    } else if (event == 5 && newState == 0) {
+        D_000204C8 |= 4;
+    }
+    D_00012EFC = error;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B98);
 #endif
 
@@ -6394,7 +6411,27 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D988);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DAE0);
 #endif
 
+#if FW_VERSION == 100
+void func_00008A34(paf::PhWidget *w)
+{
+    s32 err;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    err = func_00001CFC();
+    if (err == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00008AFC, 0);
+    } else {
+        D_000130E8 = err;
+        func_0000CC04_v();
+        func_0000DBB0(200.0f, D_0001D7EC);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008A34);
+#endif
 
 #if FW_VERSION == 100
 void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
@@ -12667,7 +12704,26 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D774);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00018B74);
 #endif
 
+#if FW_VERSION == 100
+void func_00018BBC(paf::PhWidget *w)
+{
+    s32 err;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    err = func_00001CFC();
+    if (err == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00017EDC, 0);
+    } else {
+        D_000131A0 = err;
+        func_0000DBB0(200.0f, D_0001F338);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00018BBC);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D52C);
