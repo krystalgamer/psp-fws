@@ -1910,13 +1910,27 @@ s32 func_0000998C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000099AC);
+s32 func_000099AC(s32 a, s32 b) {
+    char path[0x20];
+
+    if (func_00013B70(a, b, (s32) path, sizeof(path)) < 0) {
+        return 0;
+    }
+    return func_000138D0((s32) path) != 0;
+}
 
 s32 func_000099E8(s32 arg0) {
     return func_00013A48(arg0) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009A08);
+s32 func_00009A08(s32 a, s32 b) {
+    char path[0x20];
+
+    if (func_00013B70(a, b, (s32) path, sizeof(path)) < 0) {
+        return 0;
+    }
+    return func_00013A48((s32) path) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009A44);
 

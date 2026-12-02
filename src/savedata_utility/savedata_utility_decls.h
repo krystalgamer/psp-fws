@@ -791,6 +791,19 @@ typedef struct SuTable10 {
     SuEntry34 *items;
 } SuTable10;
 
+/* a key -> value table (16-byte entries; real type unknown) */
+typedef struct SuKeyEntry {
+    s32 key;
+    s32 value;
+    s32 unk8;
+    s32 unkC;
+} SuKeyEntry;
+typedef struct SuKeyTable {
+    s32 unk0;
+    SuKeyEntry *items;
+    s32 count;
+} SuKeyTable;
+
 /* two (a, b) pairs compared by func_00012C64 (real type unknown) */
 typedef struct SuPair120 {
     u8 unk0[0x11C];
@@ -2303,7 +2316,9 @@ s32 func_000097B0(void *arg0, u32 arg1);
 SuEntry34 *func_000098BC(SuTable10 *t, s32 i);
 s32 func_00009910(void);
 s32 func_0000998C(s32 arg0);
+s32 func_000099AC(s32 a, s32 b);
 s32 func_000099E8(s32 arg0);
+s32 func_00009A08(s32 a, s32 b);
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
@@ -2536,6 +2551,7 @@ s32 func_00013B70(s32, s32, s32, s32);
 void func_00013BA4(M2C_UNK **arg0);
 void func_00013BE0(M2C_UNK **arg0);
 s32 func_00013C30(s32, s32, s32);
+s32 func_00013CDC(SuKeyTable *t, s32 key);
 s32 func_00013D18(s32 arg0, s32 arg1);
 void func_00013D44(struct Unk_func_00013D44_0 *arg0, s32 arg1);
 s32 func_00013D70(void);
