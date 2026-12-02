@@ -203,6 +203,15 @@ struct CgTextBox {
 };
 #endif
 
+#ifdef __cplusplus
+struct CgProgressTex {
+    paf::SurfaceRCPtr<paf::Surface> base;     /* 0x0 */
+    paf::SurfaceRCPtr<paf::Surface> shadow;   /* 0x4 */
+    paf::SurfaceRCPtr<paf::Surface> slider;   /* 0x8 */
+    VWStr unit;                               /* 0xC */
+};
+#endif
+
 /* interface 1 of the "system_plugin" view (function table) */
 typedef struct CgSysIface {
     void *unk0[13];
@@ -430,8 +439,8 @@ extern const float D_000061A8;
 extern const float D_000061AC;
 extern const float D_000061B0;
 extern const float D_000061B4;
-extern s32 D_00006300;
 extern void *D_00006294[];
+extern s32 D_00006300;
 #ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif
@@ -485,11 +494,10 @@ void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000009F0(CgPageSwitch *p);
 s32 func_00000AC8(s32 type, CgTextItem *item);
+void func_00000BE4(CgProgressTex *p);
 void func_00000D4C(s32 kind);
 void func_00000E24(s32 result, CgDialogCtx *ctx);
 void func_00000E54(CgPageSwitch *p);
-CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg);
-paf::MessageBox *scePaf_6840D208(s32 plane, s32 msg, s32 a2, s32 a3, void *done, void *table, void *close, s32 a7, void *ctx, float f);
 void func_00000EB4(CgDialogCtx *ctx);
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
 void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx);
@@ -541,6 +549,7 @@ void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000038B0(CgPageSwitch *p);
 bool func_00003A50(s32 type);
+CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg);
 void func_000044F8(void);
 void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
 s32 *func_00006DB8(void);
@@ -555,6 +564,8 @@ s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK scePaf_4208F869(s32);
 M2C_UNK scePaf_6615D1B8(s32);
+void scePaf_6741C662(paf::MessageBox *box, float x, float y);
+paf::MessageBox *scePaf_6840D208(s32 plane, s32 msg, s32 a2, s32 a3, void *done, void *table, void *close, s32 a7, void *ctx, float f);
 M2C_UNK scePaf_6C3BBB68(s32);
 M2C_UNK scePaf_7C960C90(s32);
 M2C_UNK scePaf_9ADF22F7(s32);
@@ -589,14 +600,15 @@ s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a
 s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind);
 s32 sceVshCommonGui_C1660004(void);
 void sceVshCommonGui_C9529428(void);
-s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 type, s32 cb, s32 a5, s32 a6, s32 a7, s32 a8);
 #if FW_VERSION < 260
 const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale);
 #endif
+s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 type, s32 cb, s32 a5, s32 a6, s32 a7, s32 a8);
 void sceVshCommonGui_DDDE22B1(s32 *arg0);
 void sceVshCommonGui_E9B8D6AB(void);
 M2C_UNK *sceVshCommonGui_EBB7B7DE(void);
 void sceVshCommonGui_EC899EBE(void);
+CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32 arg);
 void sce_paf_private_free2(void *p);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);

@@ -81,7 +81,18 @@ bool func_00003A50(s32 type) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000CD4);
 #endif
 
+#if FW_VERSION == 100
+void func_00000BE4(CgProgressTex *p) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
+
+    p->base = sys->GetTexture("tex_default_progress_base");
+    p->shadow = sys->GetTexture("tex_default_progress_base_shadow");
+    p->slider = sys->GetTexture("tex_default_progress_slider");
+    p->unit = (const u16 *) "%";
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000BE4);
+#endif
 
 #if FW_VERSION == 100
 void func_00000D4C(s32 kind) {
@@ -305,7 +316,31 @@ void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_2025D016);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION == 100
+CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
+    CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
+    func_00003894(c, done, 0, 0, 0, arg);
+    paf::MessageBox::SetMessageBoxSoundHandler(0);
+    D_00006300 = -1;
+    c->box = scePaf_6840D208(plane, msg, 3, 0, 0, D_00006294, (void *) func_00000E54, 0, c, 0.0f);
+    c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
+    switch (pos) {
+    case 0:
+        break;
+    case 1:
+        scePaf_6741C662(c->box, 0.0f, 63.0f);
+        break;
+    case 2:
+        scePaf_6741C662(c->box, 0.0f, -56.0f);
+        break;
+    }
+    paf::PhWidget *w = M2C_FIELD(c->box, paf::PhWidget **, 0x84);
+    if (w != 0) {
+        w->SetTimeout(0, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000F04, c);
+    }
+    return c;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_FE305D6D);
 #endif
 
