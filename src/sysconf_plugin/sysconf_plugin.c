@@ -4284,7 +4284,20 @@ void func_0000A62C(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00006D84(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    static const char snd[] = "snd_decide";
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.unk8->PlaySound(snd);
+        func_0000D738(paf::WidgetCast<paf::PhMenuList>(w), D_000130D0[D_0001F584], e->unkC);
+        func_00017A18(&D_0001F31C);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006D84);
 #endif
 
@@ -4728,7 +4741,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000966C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000096C4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    static const char snd[] = "snd_decide";
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(snd);
+        func_000078BC(paf::WidgetCast<paf::PhMenuList>(w), D_000130DC[D_0001F5A8], e->unkC);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007EBC);
 #endif
 
@@ -6371,7 +6396,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DF60);
 void func_0000B74C(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
+void func_0000B754(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_00011980);
+        func_0000A250(paf::WidgetCast<paf::PhMenuList>(w), D_00013118[D_0001F5D4], e->unkC);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B754);
 #endif
 
@@ -6900,7 +6937,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F42C);
 void func_0000C9FC(void) {
 
 }
+#endif
 
+#if FW_VERSION == 100
+void func_0000CA04(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001CC80);
+        func_0000C4EC(paf::WidgetCast<paf::PhMenuList>(w), D_0001315C[D_00013158], e->unkC);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CA04);
 #endif
 
