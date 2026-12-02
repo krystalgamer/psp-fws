@@ -1,0 +1,5 @@
+# 1.00 sysclib; C attempts failed (w-c8/w-c9)
+setjmp  # frameless save of ra/gp/sp/fp/s0-s7 into the jmp_buf
+longjmp  # frameless restore of ra/gp/sp/fp/s0-s7, returns a1
+wmemset  # unrolled word loop with unfilled branch delay slots (`bne; nop`, gas reorder mode)
+func_00001DC0  # word memcpy twin of wmemset, same unfilled delay slots
