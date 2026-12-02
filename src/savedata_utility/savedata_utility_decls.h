@@ -80,6 +80,7 @@ public:
     ~SuMem_00011F6C();
     void *unk0;
     s32 unk4;
+    s32 unk8;
     void Clear() __asm__("func_00011FAC");
 };
 extern char PRX_ZERO;
