@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Move the tail of a shared module source, from one function to the end, into its own TU.
 
-    tools/split_shared_tail.py VER MODULE FUNC STEM [CFLAGS] [--no-check] [--versions=all|V1,V2,...] [--at=V:FUNC2,...]
+    tools/split_shared_tail.py VER MODULE FUNC[@SRCSTEM] STEM [CFLAGS] [--no-check] [--versions=all|V1,V2,...] [--at=V:FUNC2,...]
 
 --no-check: no builds before or after (current builds of every version must
 match; verify after a batch of cuts, which don't move anything).
@@ -43,13 +43,17 @@ def main():
     nocheck = "--no-check" in sys.argv
     only = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--versions=")), None)
     at = dict(x.split(":", 1) for a in sys.argv if a.startswith("--at=") for x in a[5:].split(","))
-    argv = [a for a in sys.argv if a != "--no-check" and not a.startswith(("--versions=", "--at="))]
+    # --sym=NAME: the symbol of FUNC (e.g. a mangled operator=) for the config cut
+    sym = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--sym=")), None)
+    argv = [a for a in sys.argv if a != "--no-check" and not a.startswith(("--versions=", "--at=", "--sym="))]
     ver, mod, func, stem = argv[1:5]
     cflags = argv[5] if len(argv) > 5 else ""
     sd = src_dir(ver, mod)
     vers = sharing_versions(ver, mod)
     fv = sorted({fw(v) for v in vers})
-    owner = next((p for p in sd.glob("*.c") if any(e.name == func and fw(ver) in e.vers
+    # FUNC@STEM: the entry in src/<mod>/<STEM>.c (a name such as operator= that several sources have)
+    func, _, in_stem = func.partition("@")
+    owner = next((p for p in sd.glob(f"{in_stem or '*'}.c") if any(e.name == func and fw(ver) in e.vers
                                                    for e in FM.parse(p.read_text(), fv))), None)
     if owner is None:
         sys.exit(f"{func}: not in {sd}")
@@ -115,7 +119,8 @@ def main():
             if rc or ": OK" not in out:
                 restore()
                 sys.exit(f"{v}:{mod}: does not build before the split")
-        rc, out = run(".venv/bin/python", "tools/split_tu.py", v, mod, f"{first[v]}:{cflags}", "--config-only", f"--stem={stem}")
+        rc, out = run(".venv/bin/python", "tools/split_tu.py", v, mod,
+                      f"{func}@{owner.stem}={sym}:{cflags}" if sym and first[v] == func else f"{first[v]}:{cflags}", "--config-only", f"--stem={stem}")
         if rc:
             restore()
             sys.exit(f"{v}: split_tu failed: {out[-500:]}")

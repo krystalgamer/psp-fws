@@ -1,0 +1,139 @@
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "photo_plugin_decls.h"
+
+#if FW_VERSION == 100
+void func_00018AE0(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_016AB4", func_00009658);
+
+void PArr_00018B30::PushBack(const s32 &v) {
+    s32 *p;
+    s32 n;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    n = this->count;
+    p = &this->data[n];
+    if (p != NULL) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
+
+void func_00026324(struct Unk_func_00026324_0 *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    temp_v1 = arg0->unk8;
+    temp_v0 = arg0->unk4 - 1;
+    arg0->unk4 = temp_v0;
+    if (temp_v0 >= (temp_v1 - 0x14)) {
+
+    } else {
+        func_00009C34((s32) arg0, temp_v1 - 0xA);
+    }
+}
+
+void Arr_0000970C::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_016AB4", func_00009C34);
+
+s32 func_00018CFC(void *arg0, void *arg1) {
+    s32 var_v1;
+    u16 temp_a2;
+    u16 temp_a2_2;
+    u16 temp_a2_3;
+    u16 temp_a2_4;
+    u16 temp_a2_5;
+    u16 temp_a2_6;
+    u16 temp_a3;
+    u16 temp_a3_2;
+    u16 temp_a3_3;
+    u16 temp_a3_4;
+    u16 temp_a3_5;
+    u16 temp_a3_6;
+
+    temp_a3 = M2C_FIELD(arg0, u16 *, 0);
+    temp_a2 = M2C_FIELD(arg1, u16 *, 0);
+    var_v1 = 1;
+    if (temp_a3 >= temp_a2) {
+        var_v1 = 0;
+        if (temp_a2 >= temp_a3) {
+            temp_a3_2 = M2C_FIELD(arg0, u16 *, 2);
+            temp_a2_2 = M2C_FIELD(arg1, u16 *, 2);
+            var_v1 = 1;
+            if (temp_a3_2 >= temp_a2_2) {
+                var_v1 = 0;
+                if (temp_a2_2 >= temp_a3_2) {
+                    temp_a3_3 = M2C_FIELD(arg0, u16 *, 4);
+                    temp_a2_3 = M2C_FIELD(arg1, u16 *, 4);
+                    var_v1 = 1;
+                    if (temp_a3_3 >= temp_a2_3) {
+                        var_v1 = 0;
+                        if (temp_a2_3 >= temp_a3_3) {
+                            temp_a3_4 = M2C_FIELD(arg0, u16 *, 6);
+                            temp_a2_4 = M2C_FIELD(arg1, u16 *, 6);
+                            var_v1 = 1;
+                            if (temp_a3_4 >= temp_a2_4) {
+                                var_v1 = 0;
+                                if (temp_a2_4 >= temp_a3_4) {
+                                    temp_a3_5 = M2C_FIELD(arg0, u16 *, 8);
+                                    temp_a2_5 = M2C_FIELD(arg1, u16 *, 8);
+                                    var_v1 = 1;
+                                    if (temp_a3_5 >= temp_a2_5) {
+                                        var_v1 = 0;
+                                        if (temp_a2_5 >= temp_a3_5) {
+                                            temp_a3_6 = M2C_FIELD(arg0, u16 *, 0xA);
+                                            temp_a2_6 = M2C_FIELD(arg1, u16 *, 0xA);
+                                            var_v1 = 1;
+                                            if (temp_a3_6 >= temp_a2_6) {
+                                                var_v1 = 0;
+                                                if (temp_a2_6 >= temp_a3_6) {
+                                                    var_v1 = (u32) M2C_FIELD(arg0, u32 *, 0xC) < (u32) M2C_FIELD(arg1, u32 *, 0xC);
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return var_v1;
+}
+
+void func_00016DA4(void) {
+
+}
+
+void func_00016DAC(void) {
+
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_016AB4", D_000314A8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_016AB4", D_000314B8);
+#endif

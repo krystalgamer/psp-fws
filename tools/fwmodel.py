@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 FWCOND = re.compile(r"^#(if|elif)\s+(.*FW_VERSION.*)$")
 ITEM = re.compile(r'^INCLUDE_ASM\("[^"]+", (\w+)\);\n|^INCLUDE_RODATA\("[^"]+", (\w+)\);\n|'
-                  r'^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(\w+)\([^;{}]*\)\s*(?:const\s*)?\{\n.*?^\}[ \t]*\n', re.M | re.S)
+                  r'^(?!static\s+inline)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator[^\s(\w][^\s(]*)\([^;{}]*\)\s*(?:const\s*)?\{\n.*?^\}[ \t]*\n', re.M | re.S)
 
 
 @functools.lru_cache(maxsize=None)

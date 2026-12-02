@@ -1,0 +1,156 @@
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "photo_plugin_decls.h"
+
+/* the module's instance of the paf smart pointer for Rc_00003814 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef();
+
+#if FW_VERSION == 100
+Str_0000389C::~Str_0000389C() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+void func_00020E98(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    ((paf::SurfaceRCPtr<Rc_00003814> *) arg0)->AddRef();
+}
+
+Str_000038CC::~Str_000038CC() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+void VWStr::Assign(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    Assign(s, n);
+}
+
+void VStr::Assign(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_strlen((s32) s);
+    }
+    Assign(s, n);
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_0000372C);
+
+template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n << 1);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (u16 *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n);
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003994);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D2Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D1Ev);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D0Ev);
+
+void func_00003BA4(s32 arg0, s32 arg1) {
+    ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
+    ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_000301C4));
+    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 3);
+    func_0001DABC(arg0, 1);
+    func_00003F04(arg0, arg1, 1);
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003C40);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003F04);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00004028);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00017AD4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_000225F0);
+#endif
