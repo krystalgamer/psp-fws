@@ -66,9 +66,19 @@ s32 module_stop(void) {
     func_0001E7AC();
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 250
+void func_0000015C(void) {
+    func_0000FDD4(*(s32 *) (D_000205B0 + 0x1C), D_000205AC, "page_listdata");
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 250 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000015C);
+#endif
 
+#if FW_VERSION < 282
 void func_00000190(void) {
     func_00000B14((void *) D_000205B0);
 }

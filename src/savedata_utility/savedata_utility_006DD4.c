@@ -791,7 +791,11 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F74);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BE34);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BE8C);
+void func_0000BE8C(void *d, void *a) {
+    if (a != 0) {
+        func_0000BEC0(a, 0, 0, d);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
 

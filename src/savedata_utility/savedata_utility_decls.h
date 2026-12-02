@@ -791,6 +791,15 @@ typedef struct SuTable10 {
     SuEntry34 *items;
 } SuTable10;
 
+/* two (a, b) pairs compared by func_00012C64 (real type unknown) */
+typedef struct SuPair120 {
+    u8 unk0[0x11C];
+    s32 unk11C;
+    s32 unk120;
+    s32 unk124;
+    s32 unk128;
+} SuPair120;
+
 struct Unk_Unk_func_00000B08_0_50 {
     u8 pad0[0x30];
     s32 unk30;
@@ -1928,6 +1937,7 @@ extern u8 D_00025B14;
 extern u8 D_00025B15;
 extern s32 D_00025B24;
 extern s32 D_00025B2C;
+extern void (*D_00025B34)(s32 arg);
 extern M2C_UNK D_00025B3C;
 extern struct D_00025C48_s D_00025C48;
 extern M2C_UNK D_00025CE8;
@@ -2068,6 +2078,7 @@ void _ZNK3paf4View10GetTextureEPKc(void *ret, void *self, const char *name);
 s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);
 M2C_UNK func_00000000(...);
+void func_0000015C(void);
 void func_00000190(void);
 #if FW_VERSION < 282
 u8 func_000001B4(void);
@@ -2349,6 +2360,8 @@ M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BE0C(s32, s32, s32);
 void func_0000BE88(void);
+void func_0000BE8C(void *d, void *a);
+s32 func_0000BEC0(void *a, s32 b, s32 c, void *d);
 void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2);
 s32 func_0000C0F8(void *, M2C_UNK, s32);
 void func_0000C258(void *arg0, s32 arg1);
@@ -2409,6 +2422,7 @@ void func_0000FBB4(void **arg0);
 void ***func_0000FC68(void ***arg0, void *arg1, void **arg2);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
+void func_0000FDD4(s32 a, s32 b, const char *page);
 s32 func_0000FE18(void *arg0);
 s32 func_0000FE38(s32 arg0, s32 arg1);
 void func_0000FF24(void *arg0);
@@ -2484,6 +2498,7 @@ s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
+s32 func_00012C64(SuPair120 *p);
 #if FW_VERSION == 100
 s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2);
 #endif
@@ -2584,7 +2599,7 @@ void func_000175FC(void);
 void func_00017604(struct Unk_func_00017604_0 *arg0, s8 arg1);
 s32 func_0001760C(struct Unk_func_0001760C_0 *arg0);
 M2C_UNK *func_00017614(void);
-M2C_UNK func_00017678(s32);
+void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
 s32 func_000179AC(s32, s32, s32, s32, s32);
@@ -2593,6 +2608,7 @@ s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018A4C(s32, s32);
 s32 func_00018BC0(void *arg0);
 M2C_UNK *func_00018BC8(void);
+s32 func_00018BF4(const char *s, s32 n);
 s32 func_00018C28(void);
 void func_00018C30(s32 arg0, s32 arg1);
 s32 func_00018C48(s32);
