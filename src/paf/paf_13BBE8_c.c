@@ -1,4 +1,4 @@
-/* cflags: -O0 */
+/* cflags: -O0 -g */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"

@@ -50,6 +50,8 @@ public:
     int GetLineCount() const;
     int SetCurrentPos(unsigned int);
     int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    int AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    int RemoveAllAttrs();
 };
 }
 enum Locale {};
@@ -136,11 +138,22 @@ typedef struct OskHostFuncs {
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
+/* the input-method object at OskEdit+0x420 (created and freed by paf) */
+struct OskIme {
+    u8 unk00[0x10];
+    void (*Put)(OskIme *self, u32 code);    /* +0x10 */
+    void (*unk14)(OskIme *self);            /* +0x14 */
+    void (*Flush)(OskIme *self);            /* +0x18 */
+};
+
 /* a key's character list (6 tables of 21 at D_0000F05C, filled at run time) */
 typedef struct OskKeyChars {
     s32 count;              /* +0x00 */
     const char **chars;     /* +0x04: UTF-8 strings */
-    u8 unk08[0x18 - 8];
+    const char *unk08;      /* +0x08 */
+    s32 altCount;           /* +0x0C */
+    const char **alt;       /* +0x10: alternative characters */
+    s32 unk14;
 } OskKeyChars;
 
 /* key layout table (D_0000D528, 0x50 entries): widget names per key */
@@ -160,6 +173,15 @@ typedef struct OskKeyKind {
 } OskKeyKind;
 typedef char chk_OskKeyKind[(sizeof(OskKeyKind) == 0x14) ? 1 : -1];
 
+/* the input modes (D_0000E408): the keyboard setup handed to func_00009724 and the host */
+typedef struct OskModeDef {
+    s32 keys;               /* +0x00 */
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+} OskModeDef;
+
 #ifdef __cplusplus
 /* key auto-repeat: two widget timers (D_0000F148) */
 struct OskRepeat {
@@ -174,6 +196,11 @@ struct OskRepeat {
     s32 count;              /* +0x18 */
 };
 #endif
+
+typedef struct OskSegment {
+    s16 start;
+    s16 len;
+} OskSegment;
 
 /* two lists of SJIS strings split from double-NUL-terminated sources (func_00009C7C); 0x18 bytes */
 typedef struct OskStrList {
@@ -192,7 +219,7 @@ struct OskSub {
     u8 enabled;                             /* +0x000 */
     s32 unk004;                             /* +0x004 */
     s32 mode;                               /* +0x008 */
-    u8 unk00C[0x1400];
+    OskSegment seg[0x500];                  /* +0x00C: the candidate segments */
     s32 unk140C;                            /* +0x140C (OskEdit::unk420) */
     paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
     void *cbArg;                            /* +0x1414 */
@@ -213,11 +240,11 @@ struct OskEdit {
     paf::View *view;                        /* +0x414 */
     paf::PhText *text418;                   /* +0x418 */
     u8 unk41C;                              /* +0x41C */
-    s32 unk420;                             /* +0x420 */
+    OskIme *ime;                            /* +0x420 */
     s32 unk424;                             /* +0x424 */
     void *cbArg;                            /* +0x428 */
-    s32 unk42C;                             /* +0x42C */
-    s32 unk430;                             /* +0x430 */
+    void (*onReset)(void *arg, s32 a);      /* +0x42C */
+    void (*onMode)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d); /* +0x430 */
     s32 unk434;                             /* +0x434 */
     s32 unk438;                             /* +0x438 */
     s32 unk43C;                             /* +0x43C */
@@ -446,6 +473,20 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* the parent plugin's interface 1 (paf::View::GetInterface(1) of D_00011720): a table of functions */
+struct OskParentIf {
+    u8 unk00[0x10];
+    void (*GetTextColor)(float *r, float *g, float *b, s32 a);                /* +0x10 */
+    u8 unk14[0x1C - 0x14];
+    void (*SetView)(paf::View *view);                                   /* +0x1C */
+    u8 unk20[0x44 - 0x20];
+    paf::SurfaceRCPtr<paf::Surface> (*GetInfobarIcon)();                /* +0x44 */
+    VWStr (*GetInfobarTitle)();                                         /* +0x48 */
+    VWStr (*GetInfobarText)();                                          /* +0x4C */
+};
+#endif
+
+#ifdef __cplusplus
 /* a named wide-string local: the originals reserve 0x14 bytes (frame layout) for what is used as a VWStr; the
    member VWStr is destroyed through its D1 (_ZN5VWStrD1Ev). Real class unknown */
 class VWStrLocal {
@@ -554,9 +595,14 @@ extern M2C_UNK D_0000C1A0;
 #endif
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
+extern u8 D_0000D378[];
 extern OskKeyKind D_0000D384[0x15];
 extern OskKeyDef D_0000D528[0x50];
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_0000E2E8[];
+#endif
 extern M2C_UNK D_0000E3FC;
+extern OskModeDef D_0000E408[];
 extern s32 D_0000E480;
 extern const char D_0000E484[];
 extern const char D_0000E488[];
@@ -632,6 +678,8 @@ extern s32 D_00010450;
 extern s32 D_00010538;
 extern M2C_UNK D_00010920;
 extern func_ptr D_00011560[];
+extern const char D_00011720[];
+extern const char D_00011730[];
 extern const char D_0001175C[];
 extern const char D_000118B4[];
 #if FW_VERSION == 100
@@ -710,6 +758,14 @@ extern s32 D_0001E390;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000085C;
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int Infobar_IsOpened();
+    void Infobar_Close();
+}
+}
+#endif
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
 void _ZN14Class_00010920D0Ev(M2C_UNK **arg0);
@@ -874,7 +930,13 @@ void func_000078E0(void);
 void func_00007904(void);
 void func_00007920(void);
 void func_00007944(void);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_000079F0(OskEdit *o, VWStr *out);
+#endif
+#else
 void func_000079F0(void *arg0, s32 arg1);
+#endif
 s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
 s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
@@ -891,10 +953,11 @@ s32 func_00008618(void *arg0, s32 arg1);
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
 void func_000088B0(VWStr *text, s32 n, s32 a);
+void func_000089A4(OskSub *s);
 s32 func_000090A0(OskEdit *o);
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
-void func_00009724(s32 mode);
+void func_00009724(s32 mode, s32 a, s32 b, s32 c);
 const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(void);
@@ -938,6 +1001,7 @@ M2C_UNK func_0000B80C(s32);
 s32 func_0000B868(s32, s32);
 M2C_UNK func_0000B888(...);
 s32 func_0000BDF4(s32);
+s32 func_0000C404(OskEdit *o);
 s32 func_0000C710(struct Unk_func_0000C710_0 *arg0);
 s32 func_0000C79C(s32);
 s32 func_0000C800(struct Unk_func_0000C800_0 *arg0);
@@ -1043,8 +1107,19 @@ s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+/* copy len characters of the text from pos into out */
+void scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
+#endif
+#else
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
+#endif
+#if FW_VERSION == 100
+void scePaf_F93D4E1F(OskIme *ime);
+#else
 M2C_UNK scePaf_F93D4E1F(s32);
+#endif
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
 #ifdef __cplusplus

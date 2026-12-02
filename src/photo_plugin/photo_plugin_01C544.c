@@ -54,7 +54,21 @@ void Arr_0001E364::Clear() {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E3B8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E4A4);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_0001E4A4(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_0001E518(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E518);
 
@@ -74,7 +88,6 @@ u64 func_0001C9E8(void *self) {
 }
 
 Class_00025008::~Class_00025008() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 
 VStrC func_0001CA60(const PhStrHolder *h) {

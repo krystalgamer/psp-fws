@@ -108,6 +108,7 @@ def main():
     all_roms = set()
     resolved = []  # (typ, rom, loc_vram, target, link_value, addr_base)
     jal_targets = set()
+    old_lo_code = set()
     for data in prxinfo.reloc_tables(elf):
         ents = [struct.unpack_from("<II", data, i) for i in range(0, len(data), 8)]
         hi_value = {}
@@ -141,6 +142,9 @@ def main():
                 # HI16 came in between)
                 key = (addr_base, (insn >> 21) & 0x1F)
                 if insn >> 26 >= 0x20 and target + segs[addr_base]["p_vaddr"] < text_end and key in hi_reg:
+                    # (the jump-table detection below still sees the old pairing, which its
+                    # function-start heuristic was tuned with)
+                    old_lo_code.add(target + segs[addr_base]["p_vaddr"])
                     target = (hi_reg[key] << 16) + sext16(insn & 0xFFFF)
             if typ != R_MIPS_32 and segs[addr_base]["p_vaddr"] and 0 <= target <= 0xFFFFFFFF:
                 # spimdisasm also pairs the raw (unrelocated) immediates,
@@ -155,7 +159,7 @@ def main():
     # one function. Their entries are case labels, not functions: they get no
     # reloc entry here and spimdisasm labels them as a jump table.
     hilo_code = {t: loc for typ, _, loc, t, _, _ in resolved if typ == R_MIPS_LO16 and loc < text_end}
-    func_starts = sorted(jal_targets | {t for t in hilo_code if t < text_end} | {0})
+    func_starts = sorted(jal_targets | {t for t in hilo_code if t < text_end} | old_lo_code | {0})
     ptr32 = {loc: t for typ, _, loc, t, _, _ in resolved if typ == R_MIPS_32 and loc >= text_end and t < text_end}
     jump_entries = set()
     for base, site in hilo_code.items():

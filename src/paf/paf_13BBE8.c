@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O0 */
+/* cflags[100]: -O0 -g */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -2395,79 +2395,122 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F39A8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010164C);
+u16 func_0010164C(u32 arg0) {
+    u16 ret;
 
-INCLUDE_RODATA("nonmatchings/paf_13BBE8", D_00135824);
+    switch (arg0) {
+    default:
+        ret = 0;
+        break;
+    case 1:
+        ret = 0x2;
+        break;
+    case 2:
+        ret = 0x12;
+        break;
+    case 3:
+        ret = 0x10;
+        break;
+    case 4:
+        ret = 0xF;
+        break;
+    case 5:
+        ret = 0xD;
+        break;
+    case 6:
+        ret = 0x1C;
+        break;
+    case 7:
+        ret = 0x25;
+        break;
+    case 8:
+        ret = 0x26;
+        break;
+    case 9:
+        ret = 0x37;
+        break;
+    case 10:
+        ret = 0x2;
+        break;
+    case 11:
+        ret = 0x33;
+        break;
+    case 12:
+        ret = 0x35;
+        break;
+    case 13:
+        ret = 0x36;
+        break;
+    case 14:
+        ret = 0x3A;
+        break;
+    case 15:
+        ret = 0x47;
+        break;
+    case 16:
+        ret = 0x28;
+        break;
+    case 17:
+        ret = 0x5B;
+        break;
+    case 18:
+        ret = 0x5D;
+        break;
+    case 19:
+        ret = 0x5E;
+        break;
+    case 20:
+        ret = 0x5F;
+        break;
+    case 21:
+        ret = 0x61;
+        break;
+    case 22:
+        ret = 0;
+        break;
+    case 23:
+        ret = 0x62;
+        break;
+    case 24:
+        ret = 0x63;
+        break;
+    case 25:
+        ret = 0x64;
+        break;
+    case 26:
+        ret = 0x5A;
+        break;
+    case 27:
+        ret = 0x67;
+        break;
+    case 28:
+        ret = 0x6E;
+        break;
+    case 29:
+        ret = 0x72;
+        break;
+    case 30:
+        ret = 0x73;
+        break;
+    case 31:
+        ret = 0x80;
+        break;
+    case 32:
+        ret = 0x87;
+        break;
+    case 33:
+        ret = 0x2F;
+        break;
+    case 200:
+        ret = 0x187;
+        break;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010168C);
+/* func_00105008 indexes the second part of the jump table above as its own table */
+__asm__(".globl D_00135824\nD_00135824 = 0x00135824\n");
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101694);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016A0);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016AC);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016B8);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016C4);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016D0);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016DC);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016E8);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001016F4);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101700);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010170C);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101718_h);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101724);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101730);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010173C);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101748);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101754);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101760);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010176C);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101778);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101784);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101790);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101798);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017A4);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017B0);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017BC);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017C8);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017D4);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017E0);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017EC);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001017F8);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101804);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00101810);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010181C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

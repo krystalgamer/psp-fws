@@ -40,7 +40,21 @@ s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012CEC);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_00012CEC(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_00012DDC(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 void func_00012D60(s32 a) {
     void *r = func_00012E9C_1(a);
@@ -172,7 +186,16 @@ void func_00020F80(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021004);
+void func_00021004(s32 arg0) {
+    if (func_000120D0(arg0) != 0) {
+        return;
+    }
+    func_00022E30(arg0);
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_000183B8(D_00031B40, D_00030C68, ((u8 *) arg0)[0x18], 1, 0);
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00030C68);
 
@@ -351,7 +374,16 @@ void func_00013BA8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022E30);
+void func_00022E30(s32 a) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+
+    if (w != NULL) {
+        if ((u8) ((paf::PhHandler *) w)->IsTimerCB(0) != 0) {
+            ((paf::PhHandler *) w)->KillTimerCB(0);
+        }
+        w->SetTimeout(0, D_00031AE8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024760, NULL);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022EB8);
 

@@ -3165,7 +3165,28 @@ s32 func_00004FE8(s32 kind, const char *name) {
     return kind != ((OskKeyKind *) sce_paf_private_bsearch(name, D_0000D384, 0x15, sizeof(OskKeyKind), func_00001B34))->kind;
 }
 
+#if FW_VERSION == 100
+void func_0000503C(void)
+{
+    D_0000F334 = 0;
+    if (!vsh::Infobar_IsOpened()) {
+        return;
+    }
+    paf::View *parent = (paf::View *) paf::View::Find(D_00011720);
+    if (parent != 0) {
+        OskParentIf *itf = (OskParentIf *) parent->GetInterface(1);
+        if (itf != 0) {
+            D_0000F338 = itf->GetInfobarIcon();
+            D_0000F33C = itf->GetInfobarTitle();
+            D_0000F348 = itf->GetInfobarText();
+        }
+    }
+    D_0000F334 = 1;
+    vsh::Infobar_Close();
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
+#endif
 #endif
 
 #if FW_VERSION == 100

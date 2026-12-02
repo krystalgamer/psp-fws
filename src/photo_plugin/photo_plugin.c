@@ -714,7 +714,7 @@ void func_00001088(void) {
     void *p = (void *)func_00012D5C();
 
     if (p != NULL) {
-        func_0000CAFC((s32)p, 1);
+        func_0000CAFC((PhListHolder *)p, 1);
     }
 }
 
@@ -722,7 +722,7 @@ void func_000010B8(void) {
     void *p = (void *)func_00012D5C();
 
     if (p != NULL) {
-        func_0000CAFC((s32)p, 0);
+        func_0000CAFC((PhListHolder *)p, 0);
     }
 }
 
@@ -1156,7 +1156,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000027E8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002884);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000293C);
+void func_0000293C(s32 close) {
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    if (close) {
+        ((paf::View *) D_00031B30)->PageClose(D_00021DD0);
+        if (D_00031B40 != NULL) {
+            func_0001B7B4((s32) D_00031B40);
+        }
+    } else {
+        if (D_00031B40 != NULL) {
+            func_00007974((s32) D_00031B40);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000029C4);
 #endif
