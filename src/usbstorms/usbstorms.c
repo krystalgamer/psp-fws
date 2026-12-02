@@ -535,6 +535,11 @@ static inline void msSetSense(u8 key, u8 asc, u8 ascq) {
     s[3] = ascq;
 }
 
+/* sense-key specific bytes, copied as one 3-byte struct */
+typedef struct {
+    s8 b[3];
+} MsSks;
+
 /* a flag test that goes through an int parameter (keeps the sltu) */
 static inline s32 msIsSet(s32 v) {
     return v != 0;
@@ -602,7 +607,28 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001A84);
 
-INCLUDE_ASM("nonmatchings/usbstorms", func_00001B54);
+/* REQUEST SENSE */
+s32 func_00001B54(u8 *cdb) {
+    UsbStorMsState *ms = &D_00002D20;
+    u8 *buf = (u8 *)ms->unk50;
+    u8 len = cdb[4];
+    u32 size;
+
+    memset(buf, 0, 0x12);
+    if (ms->sense[0] != 0)
+        buf[0] = 0x71;
+    else
+        buf[0] = 0x70;
+    buf[7] = 0xA;
+    buf[2] = D_00002D20.sense[1];
+    buf[12] = D_00002D20.sense[2];
+    buf[13] = D_00002D20.sense[3];
+    *(MsSks *)(buf + 15) = *(MsSks *)D_00002D20.unk5C;
+    size = len;
+    if (len >= 0x12)
+        size = 0x12;
+    return -(sceUsbstorSendData(buf, size, 1000000) < 0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
