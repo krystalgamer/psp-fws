@@ -11,6 +11,42 @@
 #include "common.h"
 #include "usbstorms_decls.h"
 
+#if FW_VERSION < 201
+#if FW_VERSION == 100
+#define MS_MEDIUM_PRESENT 1
+#else
+#define MS_MEDIUM_PRESENT 2
+#endif
+
+extern char D_00003424[];
+s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
+s32 sceUsbstorGetString(s32 idx, void *buf, s32 size);
+
+static inline void msSetSense(u8 key, u8 asc, u8 ascq) {
+    u8 *s = D_00002D20.sense;
+
+    s[1] = key;
+    s[2] = asc;
+    s[3] = ascq;
+}
+
+/* sense-key specific bytes, copied as one 3-byte struct */
+typedef struct {
+    s8 b[3];
+} MsSks;
+
+/* the medium information page (0x60 bytes) behind unk14 */
+typedef struct {
+    u8 b[0x60];
+} MsPage;
+
+/* a flag test that goes through an int parameter (keeps the sltu) */
+static inline s32 msIsSet(s32 v) {
+    return v != 0;
+}
+#endif
+
+
 #if FW_VERSION == 352
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000000_v352);
 #endif
@@ -519,40 +555,6 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
-#define MS_MEDIUM_PRESENT 1
-#else
-#define MS_MEDIUM_PRESENT 2
-#endif
-
-s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
-s32 sceUsbstorGetString(s32 idx, void *buf, s32 size);
-
-static inline void msSetSense(u8 key, u8 asc, u8 ascq) {
-    u8 *s = D_00002D20.sense;
-
-    s[1] = key;
-    s[2] = asc;
-    s[3] = ascq;
-}
-
-/* sense-key specific bytes, copied as one 3-byte struct */
-typedef struct {
-    s8 b[3];
-} MsSks;
-
-/* the medium information page (0x60 bytes) behind unk14 */
-typedef struct {
-    u8 b[0x60];
-} MsPage;
-
-/* a flag test that goes through an int parameter (keeps the sltu) */
-static inline s32 msIsSet(s32 v) {
-    return v != 0;
-}
-#endif
-
-#if FW_VERSION < 201
 /* INQUIRY */
 s32 func_00000924(u8 *cdb) {
     u8 *buf = (u8 *)D_00002D20.unk50;
@@ -808,8 +810,6 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_000025E4);
 INCLUDE_ASM("nonmatchings/usbstorms", func_000026A8);
 
 #if FW_VERSION == 100
-extern char D_00003424[];
-
 /* command thread: data transfer and format requests */
 s32 func_00001E38(void) {
     s32 ret;
