@@ -51,9 +51,17 @@ public:
 
 #ifdef __cplusplus
 namespace paf {
-class PhList {
+class PhList : public PhWidget {
 public:
     int Redraw();
+    int SetItemNum(int n);
+};
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): non-zero selects the second list item height */
 };
 }
 #endif
@@ -123,7 +131,9 @@ struct CgTextBox {
 
 /* interface 1 of the "system_plugin" view (function table) */
 typedef struct CgSysIface {
-    void *unk0[16];
+    void *unk0[13];
+    void (*unk34)(s32 a, float f);  /* option menu shown (0) / hidden (1) */
+    void *unk38[2];
     int (*unk40)(void);         /* infobar opened? */
     void *unk44[9];
     int (*unk68)(bool show);    /* button navigation: enter */
@@ -232,6 +242,7 @@ typedef void (*func_ptr)(void);
 typedef struct Class_000037F0 Class_000037F0;
 typedef struct Class_000037F0_2 Class_000037F0_2;
 typedef struct Class_00008148 Class_00008148;
+typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhList PhList;
 typedef struct VAlloc VAlloc;
@@ -270,6 +281,8 @@ extern const wchar_t D_00003284[];
 #endif
 extern char D_00003314[];
 extern char D_00003324[];
+extern char D_00003438[];
+extern const float D_00003768[];
 extern M2C_UNK D_000037F0;
 extern M2C_UNK D_00003920;
 extern s32 D_00003934;
@@ -280,6 +293,10 @@ extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
 extern s32 D_00006300;
+#ifdef __cplusplus
+extern paf::PhList *D_0000653C;
+#endif
+extern s32 D_00006544;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;

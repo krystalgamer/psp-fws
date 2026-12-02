@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -217,13 +218,69 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006ADC);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006C44);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu4ShowEv
+
+void vsh::OptionMenu::Show() {
+    paf::View *sys;
+    CgSysIface *iface;
+
+    SetAlpha(1.0f);
+    sys = (paf::View *) paf::View::Find(D_00003438);
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(0, 100.0f);
+            D_00006544++;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4ShowEv);
+#endif
 
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu4HideEv
+void vsh::OptionMenu::Hide() {
+    paf::View *sys;
+    CgSysIface *iface;
+
+    SetAlpha(0.0f);
+    sys = (paf::View *) paf::View::Find(D_00003438);
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(1, 100.0f);
+            D_00006544--;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4HideEv);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
+#endif
 
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu10SetItemNumEi
+
+void vsh::OptionMenu::SetItemNum(int n) {
+    bool hd = paf::Framework::Instance()->unk90 != 0;
+
+    if (D_0000653C != 0) {
+        D_0000653C->SetItemNum(n);
+        D_0000653C->vfunc80(3, 0x1B, D_00003768[hd]);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu10SetItemNumEi);
 #endif
 
