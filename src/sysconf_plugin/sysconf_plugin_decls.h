@@ -327,13 +327,6 @@ public:
     Str_0000077C str;
     s32 unk0C[2];
 };
-/* D_00015348: a table of 12 strings (1.00) */
-class SysconfStrTable {
-public:
-    SysconfStrTable();
-    Str_0000077C s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10;
-    Str_0000077C last;
-};
 /* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
 class SysconfArg {
 public:
@@ -453,6 +446,23 @@ void func_0000DFD8_1(bool flag) __asm__("func_0000DFD8");
 struct SysconfSceneReq {
     SysconfSceneReq(paf::PhScene *s) : scene(s) {}
     paf::PhScene *scene;
+};
+#endif
+
+#ifdef __cplusplus
+/* D_00015348: a table of 12 strings (1.00) as four groups of three; each string is a wide string plus a word */
+struct SysconfStrEntry {
+    SysconfStrEntry(const VAlloc &a = VAlloc()) : str(a) {}
+    Str_00000B48 str;
+    s32 unk8;
+};
+struct SysconfStrGroup {
+    SysconfStrEntry s0, s1, s2;
+};
+class SysconfStrTable {
+public:
+    SysconfStrTable();
+    SysconfStrGroup g0, g1, g2, g3;
 };
 #endif
 
@@ -653,6 +663,7 @@ typedef struct SysconfOskData {
     u8 unk00[0x28];
     const u16 *text;    /* +0x28 the entered text */
     s32 result;         /* +0x2C 1: cancelled, 2: entered */
+    u8 unk30[4];
 } SysconfOskData;
 
 #ifdef __cplusplus
@@ -990,13 +1001,15 @@ extern paf::PhWidget *D_00015224;
 extern paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
 #endif
 extern s32 D_00015234;
-extern s32 D_00015238[];
+extern s32 D_00015238[3];
 extern s32 D_00015244;
 extern u8 D_00015248;
 #ifdef __cplusplus
 extern paf::PhWidget *D_0001524C;
 #endif
+extern u16 D_00015250[0x40];
 extern SysconfOskData D_000152D0;
+extern SceUtilityOskParams D_00015304;
 extern s32 D_00015344;
 #ifdef __cplusplus
 extern SysconfStrTable D_00015348;
