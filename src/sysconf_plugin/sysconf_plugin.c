@@ -6369,7 +6369,30 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A750);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F22C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    switch ((u8) e->unk8) {
+    case 3:
+        if (D_00015244 >= 0x29) {
+            D_00015248 = 1;
+        } else {
+            D_00015248 = 0;
+        }
+        D_00015244 = 0;
+        break;
+    case 7:
+        if (D_00015248 != 0) {
+            D_0001524C->HideFade(200.0f, true, 0);
+        }
+        D_00015248 = 0;
+        D_00015244 = 0;
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F450);
 #endif
 
@@ -7901,9 +7924,27 @@ void func_0000DED0(void) {
     InputDevice_PspPad_Lock();
     func_00000A94();
 }
+
+void func_0000DEF4(s32 err, SysconfListReq *req, s32 a, s32 code)
+{
+    InputDevice_PspPad_Unlock();
+    if (err == 0) {
+        if (code != 0) {
+            func_0000D430(req->list->unk1D0, code, func_0000D3C8, 0);
+        } else {
+            s32 state = sceKernelSuspendDispatchThread();
+            volatile s32 saved = state;
+
+            D_0001F31C.ReturnTopmenu(req->mode);
+            sceKernelResumeDispatchThread(saved);
+        }
+    }
+    delete req;
+    vsh::BusyIcon_Dec();
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DEF4);
 #endif
 
