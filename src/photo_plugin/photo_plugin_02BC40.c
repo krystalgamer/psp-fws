@@ -724,7 +724,28 @@ void func_0001AD18(void ***arg0) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD40);
 
+#if FW_VERSION == 100
+s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
+    PhIoStat st;
+    s32 r = sceIoGetstat(o->Entry()->GetName().buf, &st);
+
+    if (r == 0) {
+        PhDateTime t;
+
+        t.year = st.st_mtime.year;
+        t.month = st.st_mtime.month;
+        t.day = st.st_mtime.day;
+        t.hour = st.st_mtime.hour;
+        t.minute = st.st_mtime.minute;
+        t.second = st.st_mtime.second;
+        t.microsecond = st.st_mtime.microsecond;
+        func_0001A738((u8 *) o, (const Quad *) &t);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ADD0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1179,7 +1200,18 @@ s32 func_0001A738_v100(void **a, void **b) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+Class_00024F30::~Class_00024F30() {
+    u32 i;
+
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+    this->items.Clear();
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D2Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
@@ -1189,7 +1221,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A84C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
 #endif
 
@@ -1268,7 +1300,31 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D580);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0001B47C(const char *path) {
+    PhIoDirent d;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &d;
+    s32 n = 0;
+    s32 fd;
+
+    d.d_private = priv;
+    fd = sceIoDopen(path);
+    if (fd >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            st = pd->d_stat;
+            if (st.st_mode & 0x2000) {
+                n++;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B47C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B53C);
 #endif
@@ -1406,11 +1462,49 @@ s32 func_0001C054(void *arg0) {
     return temp_s0;
 }
 
+#if FW_VERSION == 100
+s32 func_0001C0A4(PhNamedHolder *o) {
+    s32 e;
+
+    if (sceIoRemove(o->Entry()->GetName().buf) == 0) {
+        return 0;
+    }
+    e = func_0001CB00();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CBF0();
+    if (e > 0) {
+        return 1;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CB60();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C154);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C328);
+VStrN func_0001C328(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
+    s32 b = func_00011334(&name, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 s32 func_0001C3E0(void **arg0) {
     void *sp0;
@@ -1519,7 +1613,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E518);
 
 #if FW_VERSION == 103
 Class_00024EC8::~Class_00024EC8() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 
 VStrC func_0001E5D8(const PhStrHolder *h) {

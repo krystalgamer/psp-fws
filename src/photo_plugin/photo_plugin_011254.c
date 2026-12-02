@@ -349,9 +349,51 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00023CFC);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00031318);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012108);
+void func_00012108(s32 p, u8 notify) {
+    paf::PhWidget *w;
+    s32 r = func_000120D0(p);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000121D8);
+    ((u8 *) p)[0x19] = r;
+    if (r != 0) {
+        func_0001202C(p, notify);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) <= 0) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
+    if (w != NULL) {
+        w->HideFade(200.0f, true, 0);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) != 2) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
+    if (w != NULL) {
+        w->HideFade(200.0f, true, 0);
+    }
+}
+
+void func_000121D8(s32 p) {
+    paf::PhWidget *w;
+
+    if (((u8 *) p)[0x19] != 0) {
+        func_00021004(p);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) <= 0) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
+    if (w != NULL) {
+        w->ShowFade(200.0f, true, 0);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) != 2) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
+    if (w != NULL) {
+        w->ShowFade(200.0f, true, 0);
+    }
+}
 
 s32 func_00021390(s32 arg0, s32 arg1) {
     s32 r = 0;

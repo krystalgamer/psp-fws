@@ -129,11 +129,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F6D0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F770);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250E8D2Ev);
+/* the base dtor is out of line in another TU and inline here */
+inline Class_00024EC8::~Class_00024EC8() {
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250E8D1Ev);
+Class_000250E8::~Class_000250E8() {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250E8D0Ev);
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);
 
@@ -149,11 +156,19 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FA64_v100);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250D0D2Ev);
+__asm__(".globl _ZN10PhOwnedMapD1Ev\n_ZN10PhOwnedMapD1Ev = func_000206AC\n");
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250D0D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250D0D0Ev);
+Class_000250D0::~Class_000250D0() {
+    delete this->map0;
+    if (this->map1 != NULL) {
+        delete this->map1;
+        this->map1 = NULL;
+    }
+    if (this->map2 != NULL) {
+        delete this->map2;
+        this->map2 = NULL;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FD28);
 

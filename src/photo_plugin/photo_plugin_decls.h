@@ -46,6 +46,7 @@ public:
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
     int InsertItem(int);
+    int SelectIn(float, float, float);
     int SetItemNum(int);
     int Redraw(int);
     int FocusGlobal(float);
@@ -56,6 +57,16 @@ public:
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
+namespace paf {
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
 namespace paf {
 class PhSpin : public PhWidget {
 public:
@@ -155,30 +166,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
-class Class_00024EC8 {
-public:
-    virtual ~Class_00024EC8();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_00024F30 {
-public:
-    virtual ~Class_00024F30();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00024EF0 is data (vptr = label - 8 + 8) */
-class Class_00024EF0 : public Class_00024F30 {
-public:
-    virtual ~Class_00024EF0();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
 class Class_00024FA8_2 {
 public:
@@ -215,62 +202,6 @@ public:
 class Class_00024EC8_2 : public Class_00024FE0_2 {
 public:
     virtual ~Class_00024EC8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00025068 is data (vptr = label - 8 + 8) */
-class Class_00025068 : public Class_00024F30 {
-public:
-    virtual ~Class_00025068();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000250D0 {
-public:
-    virtual ~Class_000250D0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
-class Class_00025020 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00025020_2 is data (vptr = label - 8 + 8) */
-class Class_00025020_2 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00025020_3 is data (vptr = label - 8 + 8) */
-class Class_00025020_3 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020_3();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
-class Class_000250E8 {
-public:
-    virtual ~Class_000250E8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
-class Class_000250E8_2 : public Class_000250D0 {
-public:
-    virtual ~Class_000250E8_2();
 };
 #endif
 
@@ -537,6 +468,32 @@ struct PhIntMap {
 };
 #endif
 
+/* the kernel's ScePspDateTime / SceIoStat / SceIoDirent */
+typedef struct PhDateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} PhDateTime;
+typedef struct PhIoStat {
+    u32 st_mode;
+    u32 st_attr;
+    u8 st_size[8];
+    PhDateTime st_ctime;
+    PhDateTime st_atime;
+    PhDateTime st_mtime;
+    u32 st_private[6];
+} PhIoStat;
+typedef struct PhIoDirent {
+    PhIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} PhIoDirent;
+
 /* the 12-byte record of a job (node, completion callback, its argument; real type unknown) */
 typedef struct PhJobRec {
     s32 node;
@@ -697,10 +654,18 @@ public:
 };
 #endif
 
-/* the object returned by func_00012DE4: starts with a callback */
+/* the interface returned by func_00012DE4 (a table of callbacks; real type unknown) */
+#ifdef __cplusplus
+typedef struct PhotoMode {
+    void (*cb)(s32 state);
+    void *unk4[8];
+    vec4 (*GetPos)(s32 which); /* +0x24 */
+} PhotoMode;
+#else
 typedef struct PhotoMode {
     void (*cb)(s32 state);
 } PhotoMode;
+#endif
 
 #ifdef __cplusplus
 /* the object in D_00031B48 (real class unknown): vtable slot 1 shuts it down, then it is deleted
@@ -759,6 +724,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
+class Class_00024EC8 {
+public:
+    virtual ~Class_00024EC8();
+    Str_0000389C name;          /* +0x04 */
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
 class Class_00025008 {
 public:
@@ -778,6 +752,55 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* owns three maps */
+/* a map owned by it (the map dtor is func_000206AC) */
+class PhOwnedMap {
+public:
+    ~PhOwnedMap();
+};
+class Class_000250D0 : public Class_00024EC8 {
+public:
+    virtual ~Class_000250D0();
+    u8 unk10[0x4];
+    PhOwnedMap *map0;           /* +0x14 */
+    PhOwnedMap *map1;           /* +0x18 */
+    PhOwnedMap *map2;           /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
+class Class_00025020 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025020_2 is data (vptr = label - 8 + 8) */
+class Class_00025020_2 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025020_3 is data (vptr = label - 8 + 8) */
+class Class_00025020_3 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
+class Class_000250E8_2 : public Class_000250D0 {
+public:
+    virtual ~Class_000250E8_2();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
 class Class_000260E8 : public Class_00024FA8 {
 public:
@@ -792,6 +815,23 @@ public:
     virtual void v00();
     virtual void v04();
     virtual Str_0000389C GetName(); /* +0x08 */
+};
+#endif
+
+#ifdef __cplusplus
+/* an object whose vtable slot 9 returns its named entry (real class unknown) */
+class PhNamedHolder {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual PhNamed *Entry(); /* +0x24 */
 };
 #endif
 
@@ -1402,17 +1442,6 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_0001E1E4 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    ~Arr_0001E1E4();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001E224 {
 public:
     VArrElem *data;
@@ -1436,17 +1465,6 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0001F8C4 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    ~Arr_0001F8C4();
 };
 #endif
 
@@ -1699,6 +1717,89 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Arr_0001E1E4Alloc {
+public:
+    ~Arr_0001E1E4Alloc() {}
+};
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001E1E4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0001E1E4Alloc alloc;
+    ~Arr_0001E1E4();
+    /* (the same instance as Arr_0001E364) */
+    void Clear() __asm__("_ZN12Arr_0001E3645ClearEv");
+    u32 Size() const {
+        return count;
+    }
+    class PhOwned *&At(u32 i) {
+        return ((class PhOwned **) data)[i];
+    }
+};
+#endif
+
+#ifdef __cplusplus
+class Arr_0001F8C4Alloc {
+public:
+    ~Arr_0001F8C4Alloc() {}
+};
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001F8C4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0001F8C4Alloc alloc;
+    ~Arr_0001F8C4();
+    u32 Size() const {
+        return count;
+    }
+    class PhOwned *&At(u32 i) {
+        return ((class PhOwned **) data)[i];
+    }
+};
+#endif
+
+#ifdef __cplusplus
+/* owns the objects of its array */
+class Class_00024F30 : public Class_00024FA8 {
+public:
+    virtual ~Class_00024F30();
+    u8 unk28[0x14];
+    Arr_0001E1E4 items;         /* +0x3C */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024EF0 is data (vptr = label - 8 + 8) */
+class Class_00024EF0 : public Class_00024F30 {
+public:
+    virtual ~Class_00024EF0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025068 is data (vptr = label - 8 + 8) */
+class Class_00025068 : public Class_00024F30 {
+public:
+    virtual ~Class_00025068();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
+class Class_000250E8 : public Class_00024EC8 {
+public:
+    virtual ~Class_000250E8();
+    u8 unk10[0x4];
+    PhOwned *child;             /* +0x14 */
+    Arr_0001F8C4 items;         /* +0x18 */
+};
+#endif
+
+#ifdef __cplusplus
 /* an object with a word array at +0x10 (real class unknown) */
 struct PhArrAt10 {
     u8 unk0[0x10];
@@ -1729,6 +1830,14 @@ public:
     virtual u32 Count(); /* +0x14 */
     virtual u32 Count2(); /* +0x18 */
     virtual PhItem *GetItem(s32 i); /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* an object with an item list at +0xC (real class unknown) */
+struct PhInfoOwner {
+    u8 unk0[0xC];
+    PhItemList *items;
 };
 #endif
 
@@ -1773,9 +1882,11 @@ typedef struct Arr_0000970CAlloc Arr_0000970CAlloc;
 typedef struct Arr_0001362C Arr_0001362C;
 typedef struct Arr_0001362CAlloc Arr_0001362CAlloc;
 typedef struct Arr_0001E1E4 Arr_0001E1E4;
+typedef struct Arr_0001E1E4Alloc Arr_0001E1E4Alloc;
 typedef struct Arr_0001E224 Arr_0001E224;
 typedef struct Arr_0001E364 Arr_0001E364;
 typedef struct Arr_0001F8C4 Arr_0001F8C4;
+typedef struct Arr_0001F8C4Alloc Arr_0001F8C4Alloc;
 typedef struct Arr_0001F994 Arr_0001F994;
 typedef struct Arr_0001FA64 Arr_0001FA64;
 typedef struct Arr_0001FAA4 Arr_0001FAA4;
@@ -1828,17 +1939,21 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhBusyObj PhBusyObj;
 typedef struct PhHandler PhHandler;
+typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
 typedef struct PhItemList PhItemList;
 typedef struct PhMapIt PhMapIt;
 typedef struct PhMapVal PhMapVal;
 typedef struct PhNamed PhNamed;
+typedef struct PhNamedHolder PhNamedHolder;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhOwned PhOwned;
+typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhSRender PhSRender;
+typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhTree PhTree;
@@ -1874,6 +1989,9 @@ struct Arr_0001362CAlloc {
 struct Arr_0001E1E4 {
     void *vptr;
 };
+struct Arr_0001E1E4Alloc {
+    void *vptr;
+};
 struct Arr_0001E224 {
     void *vptr;
 };
@@ -1881,6 +1999,9 @@ struct Arr_0001E364 {
     void *vptr;
 };
 struct Arr_0001F8C4 {
+    void *vptr;
+};
+struct Arr_0001F8C4Alloc {
     void *vptr;
 };
 struct Arr_0001F994 {
@@ -1933,9 +2054,17 @@ struct Class_00024EC8_2 {
 };
 struct Class_00024EF0 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_00024F30 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_00024F70 {
     void *vptr;
@@ -1971,24 +2100,40 @@ struct Class_00025008_2 {
 };
 struct Class_00025020 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_00025020_2 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_00025020_3 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_00025068 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_000250D0 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_000250E8 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_000250E8_2 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_000260E8 {
     void *vptr;
@@ -2075,6 +2220,9 @@ struct PhBusyObj {
 struct PhHandler {
     void *vptr;
 };
+struct PhInfoList {
+    void *vptr;
+};
 struct PhIntLess {
     void *vptr;
 };
@@ -2094,6 +2242,9 @@ struct PhMapVal {
 struct PhNamed {
     void *vptr;
 };
+struct PhNamedHolder {
+    void *vptr;
+};
 struct PhNodeOwner {
     void *vptr;
 };
@@ -2106,7 +2257,13 @@ struct PhNumSpin {
 struct PhOwned {
     void *vptr;
 };
+struct PhOwnedMap {
+    void *vptr;
+};
 struct PhSRender {
+    void *vptr;
+};
+struct PhScene {
     void *vptr;
 };
 struct PhSpin {
@@ -2177,16 +2334,22 @@ struct VWStrC {
 #endif
 
 extern char D_00021DA4[];
+extern char D_00021DBC[];
 extern char D_00021DD0[];
+extern char D_00021DE8[];
 extern char D_00022654[];
 extern char D_00022664[];
 extern char D_00022A0C[];
 extern char D_00022E94[];
 extern s32 D_00022EC0;
+extern char D_000239E0[];
+extern char D_000239F4[];
+extern char D_00023A0C[];
 extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00023A2C;
 extern char D_00023DE0[];
 extern char D_00023E04[];
+extern char D_00023F40[];
 extern char D_00023FA8[];
 extern M2C_UNK D_00023FC4;
 extern char D_00024240[];
@@ -2264,8 +2427,8 @@ extern char D_00030818[];
 extern char D_000308D0[];
 extern char D_00030C68[];
 extern char D_00030C74[];
-extern s32 D_00030C94;
-extern s32 D_00030CAC;
+extern char D_00030C94[];
+extern char D_00030CAC[];
 extern char D_00030CC0[];
 extern char D_00030CCC[];
 extern M2C_UNK D_000314C0;
@@ -2414,6 +2577,7 @@ void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00000984(s32 arg0, void *arg1);
 void func_000009C8(s32 widget, void *event);
 void func_000009D0(s32 arg0);
+void func_000009FC(s32 widget, void *event);
 void func_00000B28(s32 arg0, void *arg1);
 void func_00000D2C(s32 arg0);
 void func_00000D58(void **arg0);
@@ -2457,11 +2621,17 @@ void func_000027E8(s32 result);
 void func_000027FC(s32 arg0, void *arg1);
 void func_00002838(s32 arg0, void *arg1);
 void func_00002874(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_00002884(paf::PhWidget *w);
+#endif
 void func_000028B0(paf::PhWidget *w);
 void func_00002914(void *arg0, void *arg1);
 void func_0000293C(s32 close);
 void func_00002940(void *arg0, void *arg1);
 void func_0000296C(void);
+#ifdef __cplusplus
+void func_000029C4(paf::PhWidget *w);
+#endif
 void func_00002B54(void);
 void func_00002B70(s32 action);
 void func_00002E40(s32 arg0);
@@ -2547,7 +2717,7 @@ void func_00009538(struct Unk_func_00009538_0 *arg0);
 void func_00009648(struct Unk_func_00009648_0 *arg0);
 s32 func_00009658(s32);
 s32 func_00009A68(s32);
-s32 func_00009B50(s32, s32);
+void func_00009B50(s32 arg0, s32 arg1);
 void func_00009BCC(...);
 void func_00009C28(void *arg0, void **arg1);
 s32 func_00009C30(void);
@@ -2585,6 +2755,9 @@ s32 func_0000A0B8(struct Unk_func_0000A0B8_0 *arg0);
 s32 func_0000A0BC(void *arg0);
 s32 func_0000A0C0(void);
 s32 func_0000A0C4(void *arg0);
+#ifdef __cplusplus
+paf::PhInfoList *func_0000A49C(PhInfoOwner *o);
+#endif
 void func_0000A52C(void *arg0, void **arg1);
 void func_0000A550(s32 arg0, void **arg1);
 s32 func_0000A584(s32);
@@ -2636,6 +2809,9 @@ void func_0000CAFC(PhListHolder *h, u8 global);
 #endif
 void func_0000CB80(PhWidgetHolder *h);
 void func_0000CBD8(PhWidgetHolder *h);
+#ifdef __cplusplus
+void func_0000CC30(s32 p, s32 a, const vec4 &v);
+#endif
 void func_0000CD38(s32 p, s32 a);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
@@ -2687,6 +2863,12 @@ void func_0000F280(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(void *arg0);
 void func_0000F680(void);
+#ifdef __cplusplus
+void func_0000F6C0(PhListHolder *h);
+#endif
+#ifdef __cplusplus
+void func_0000F7C0(PhWidgetHolder *h, float x);
+#endif
 void func_0000F87C(void *arg0);
 void func_0000FAD4(s32 a0, s32 a1, s32 a2, const char *page);
 void func_0000FE80(void);
@@ -2694,6 +2876,9 @@ void func_0000FE88(void);
 void func_0000FE90(void);
 void func_0000FE98(void);
 void func_0000FF48(void);
+#ifdef __cplusplus
+Str_000038CC func_000101C4(const char *const *s);
+#endif
 void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1);
 void func_0001036C(struct Unk_func_0001036C_0 *arg0);
 void func_000103F0(struct Unk_func_000103F0_0 *arg0);
@@ -2717,6 +2902,9 @@ void func_00010DF4(void **arg0);
 void func_00010FA4(s32 *arg0);
 void func_00010FE0(void);
 s32 func_00011288(s32, s32);
+#ifdef __cplusplus
+s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n);
+#endif
 void func_00011388(struct Unk_func_00011388_0 *arg0, struct Unk_vt_func_00011388_arg1 **arg1);
 void func_00011520(void **arg0);
 void func_00011540(M2C_UNK **arg0);
@@ -2732,6 +2920,7 @@ void func_0001202C(s32 arg0, u8 notify);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
+void func_00012108(s32 p, u8 notify);
 s32 func_00012174(s32);
 void func_000121D8(s32 p);
 s32 func_00012230(void *arg0, s32 arg1);
@@ -2882,12 +3071,15 @@ s32 func_0001AC08(s32);
 void func_0001AC50(void *arg0);
 void func_0001ACB0(void *obj);
 void func_0001AD18(void ***arg0);
-void func_0001ADD0(void *obj, s32 arg1);
+#ifdef __cplusplus
+s32 func_0001ADD0(PhNamedHolder *o, s32 arg1);
+#endif
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 PhSize func_0001B2F8(void *obj);
 void func_0001B350(void);
 void func_0001B35C(void *arg0);
+s32 func_0001B47C(const char *path);
 void func_0001B4C4(s32 obj);
 void func_0001B4E8(void *arg0);
 void func_0001B52C(s32 arg0);
@@ -2905,7 +3097,13 @@ s32 func_0001BD20(s32);
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
 s32 func_0001BE10(s32);
 s32 func_0001C054(void *arg0);
+#ifdef __cplusplus
+s32 func_0001C0A4(PhNamedHolder *o);
+#endif
 void func_0001C0F8(void);
+#ifdef __cplusplus
+VStrN func_0001C328(PhNamed *o);
+#endif
 s32 func_0001C3E0(void **arg0);
 s32 func_0001C4F4(s32 item);
 #ifdef __cplusplus
@@ -2975,6 +3173,9 @@ void func_0001EEBC(s32 arg0);
 f32 func_0001F3A8(const f32 *v);
 #if FW_VERSION == 100
 float func_0001F424(void *arg0, void *arg1);
+#endif
+#ifdef __cplusplus
+VStrN func_0001F6A8(PhNamed *o);
 #endif
 s32 func_0001F760(s32, s32);
 void func_0001F7F4(void);
@@ -3201,10 +3402,17 @@ void func_0002D1F0(void);
 M2C_UNK func_0002D248(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceCccSJIStoUTF16(u16 *dst, s32 size, const char *src);
+s32 sceCccStrlenSJIS(const char *s);
 s32 sceIoClose(u32);
+s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
+s32 sceIoDopen(const char *path);
+s32 sceIoDread(s32 fd, PhIoDirent *d);
+s32 sceIoGetstat(const char *path, PhIoStat *st);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 u32 sceIoOpen(void *, s32, s32);
+s32 sceIoRemove(const char *path);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelPowerLock(s32);
 M2C_UNK sceKernelPowerTick(M2C_UNK);
@@ -3219,6 +3427,9 @@ s32 sceNetAdhocctlDisconnect(...);
 s32 sceNetAdhocctlInit(M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 sceNetInit(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 const u16 *scePaf_BB3CBD19(s32 view, const char *name, s32 a);
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(s32), s32 a4, s32 a5, s32 a6);
+#endif
 s32 sceVshCommonGui_D27E08EE(s32 view, const char *page, s32 code, s32 type, void (*cb)(void), s32 a5, s32 a6, s32 a7, s32 a8);
 s32 sce_paf_private_fclose(void *fp);
 void *sce_paf_private_fopen(const char *path, const char *mode);

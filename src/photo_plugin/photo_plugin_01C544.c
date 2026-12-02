@@ -73,7 +73,6 @@ void func_0001E4A4(PArr_00018B30 *a, const s32 *v) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E518);
 
 Class_00024EC8::~Class_00024EC8() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 
 VStrC func_0001E5D8(const PhStrHolder *h) {
@@ -205,6 +204,8 @@ __asm__(".globl _ZTV14Class_00024EF0\n_ZTV14Class_00024EF0 = D_00024EF0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F30);
 
+__asm__(".globl _ZTV14Class_00024F30\n_ZTV14Class_00024F30 = D_00024F30 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F70);
 
 __asm__(".globl _ZTV14Class_00024F70\n_ZTV14Class_00024F70 = D_00024F70 - 8\n");
@@ -259,7 +260,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
+VStrN func_0001F6A8(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00025030, -1, sce_paf_private_strlen((s32) D_00025030));
+    s32 b = func_00011334(&name, ".", -1, sce_paf_private_strlen((s32) "."));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DDE8);
 
@@ -274,4 +281,7 @@ void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* a path string, constructed and destroyed by this TU's static initialization (func_0001F760, called by
    _GLOBAL__I/_D func_0001F7F4/func_0001F814 from .ctors/.dtors) */
 Str_0000389C D_0002571C(D_00025030);
+
+/* zero words after the "." literal (func_0001F6A8) at this TU's rodata end */
+__asm__(".section .rodata\n.space 12\n.previous");
 #endif
