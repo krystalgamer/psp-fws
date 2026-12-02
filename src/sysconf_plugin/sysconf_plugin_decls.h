@@ -1017,6 +1017,11 @@ extern const char D_0001CCE4[];
 extern const u16 D_0001CE8C[];
 extern M2C_UNK D_0001CE90;
 extern const char D_0001CF48[];
+extern const char D_0001D03C[];
+extern const char D_0001D050[];
+extern const char D_0001D068[];
+extern const char D_0001D07C[];
+extern const char D_0001D088[];
 extern SysconfCity D_0001D0AC[];
 extern s32 D_0001E0EC;
 extern M2C_UNK D_0001EC60;
@@ -1570,7 +1575,7 @@ paf::PhWidget *func_0000DA94(paf::PhWidget *w);
 #endif
 void func_0000DA98(s32 a, paf::PhWidget *w);
 #ifdef __cplusplus
-void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, s32 hasValue);
+void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, bool hasValue);
 #endif
 s32 func_0000DAEC(void);
 #ifdef __cplusplus
