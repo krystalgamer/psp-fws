@@ -28,6 +28,32 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
+extern "C++" {
+template <class T, int N> struct PafAt { u8 pad[N]; T f; };
+template <class T> struct PafAt<T, 0> { T f; };
+}
+#define M2C_AT(expr, T, N) (((PafAt<T, N> *) (expr))->f)
+#endif
+
+
+/* unaligned little-endian fields (byte loads at -O0) */
+struct PackedU16 { u16 v; } __attribute__((packed));
+struct PackedU32At4 { u8 pad[4]; u32 v; } __attribute__((packed));
+struct Unk68F4 { u8 *a; s32 b; };
+#ifdef __cplusplus
+extern "C++" {
+template <int N> struct PafLE32 { u8 pad[N]; u32 v; } __attribute__((packed));
+template <> struct PafLE32<0> { u32 v; } __attribute__((packed));
+template <int N> struct PafLE16 { u8 pad[N]; u16 v; } __attribute__((packed));
+template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
+}
+#define LE32(p, N) (((PafLE32<N> *) (p))->v)
+#define LE16(p, N) (((PafLE16<N> *) (p))->v)
+#endif
+
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
@@ -480,6 +506,7 @@ extern u8 D_00011DB0;
 extern s32 D_00011DEC;
 extern s32 D_00012094;
 extern M2C_UNK D_00012158;
+extern M2C_UNK D_000122F8;
 #ifdef __cplusplus
 extern Class_00012158 D_0001247C;
 #endif
@@ -530,6 +557,7 @@ extern M2C_UNK func_00006B7C;
 extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
+M2C_UNK D_000122E8(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
@@ -770,17 +798,30 @@ s32 func_00008DB0(void);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
 s32 func_00009644(s32 arg0);
+s32 func_0000A14C(s32 arg0);
 s32 func_0000B43C(s32, s32);
 void func_0000B53C(void);
 void func_0000B55C(void);
+s32 func_0000D3F0(void *arg0, void *arg1);
+void func_0000D650(s32 arg0, void *arg1);
 s32 func_0000F620(s32, s32, s32, s32);
+s32 func_0000F9A8(s32 arg0);
+void func_0000F9FC(s32 arg0);
+s32 func_0000FA38(s32 arg0);
+s32 func_0000FAF4(void *arg0);
 M2C_UNK func_0000FC3C(...);
+s32 func_0000FD64(s32, s32);
+s32 func_0000FE38(u8 *arg0, u8 *arg1);
 void func_0001040C(void);
 void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
+s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
+s32 sceKernelDeleteVpl(s32);
+s32 sceKernelFreeVpl(s32, void *);
+s32 sceKernelTryAllocateVpl(s32, u32, void *);
 M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonGui_57F57F40(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);

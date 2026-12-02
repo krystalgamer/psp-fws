@@ -3,7 +3,19 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+#if FW_VERSION == 100
+s32 func_0000A14C(s32 arg0) {
+    s32 sp4;
+    if (arg0 != 0x101) {
+        sp4 = -1;
+    } else {
+        sp4 = 0;
+    }
+    return sp4;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000A14C);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000A190);
 
@@ -87,7 +99,25 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D184);
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D270);
 
+#if FW_VERSION == 100
+s32 func_0000D3F0(void *arg0, void *arg1) {
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    sp8 = LE32(arg0, 0x4);
+    spC = LE32(arg1, 0x4);
+    if (sp8 == 0) {
+        sp10 = 1;
+    } else if (spC == 0) {
+        sp10 = -1;
+    } else {
+        sp10 = func_0000FE38(sp8, spC);
+    }
+    return sp10;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D3F0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CD64);
@@ -101,7 +131,17 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000C1FC);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D488);
 #endif
 
+#if FW_VERSION == 100
+void func_0000D650(s32 arg0, void *arg1) {
+    s32 sp8;
+    void *spC;
+    sp8 = arg0;
+    spC = arg1;
+    func_0000FE38(sp8, LE32(spC, 0x4));
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D650);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CF84);
@@ -223,13 +263,77 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_000103FC);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F934);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000F9A8(s32 arg0) {
+    s32 sp4;
+    sp4 = sceKernelCreateVpl("sceLibSysfile", 2, 0U, arg0 + 0x100, NULL);
+    return sp4;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F9A8);
+#endif
 
+#if FW_VERSION == 100
+void func_0000F9FC(s32 arg0) {
+    if (arg0 > 0) {
+        sceKernelDeleteVpl(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F9FC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000FA38(s32 arg0) {
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    s32 sp14;
+    s32 sp18;
+    spC = arg0 + 0x20;
+    sp4 = func_0000F9A8(spC);
+    if (sp4 < 0) {
+        sp18 = 0;
+    } else {
+        sp8 = sceKernelTryAllocateVpl(sp4, (u32) spC, &sp10);
+        if (sp8 < 0) {
+            sp10 = 0;
+        } else {
+            sp14 = sp10;
+            func_0000FD64(sp14, (s32) &D_000122F8);
+            M2C_AT(sp14, s32, 0x4) = sp4;
+            sp10 += 0x20;
+        }
+        sp18 = sp10;
+    }
+    return sp18;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FA38);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000FAF4(void *arg0) {
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    spC = (s32) (arg0 - 0x20);
+    if (func_0000FE38(spC, (s32) &D_000122F8) != 0) {
+        sp10 = -1;
+    } else {
+        sp4 = M2C_AT(spC, s32, 0x4);
+        arg0 -= 0x20;
+        sp8 = sceKernelFreeVpl(sp4, arg0);
+        func_0000F9FC(sp4);
+        sp10 = sp8;
+    }
+    return sp10;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FAF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FB88);
 
@@ -241,7 +345,30 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FD64);
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FDD8);
 
+#if FW_VERSION == 100
+s32 func_0000FE38(u8 *arg0, u8 *arg1) {
+    u8 *sp8;
+    u8 *spC;
+    s32 sp10;
+    s32 sp14;
+    sp8 = arg0;
+    spC = arg1;
+loop_1:
+    sp10 = *sp8 - *spC;
+    if (sp10 != 0) {
+        sp14 = sp10;
+    } else if (*sp8 == 0) {
+        sp14 = 0;
+    } else {
+        sp8 += 1;
+        spC += 1;
+        goto loop_1;
+    }
+    return sp14;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FE38);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FED4);
 
