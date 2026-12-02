@@ -4,6 +4,10 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+#endif
+
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006DD4);
 
@@ -297,7 +301,15 @@ void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(void *self, void *p) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AC6C);
 #endif
 
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005E78);

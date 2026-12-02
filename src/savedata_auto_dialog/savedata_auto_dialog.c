@@ -353,7 +353,14 @@ void func_000002E0(void) {
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 func_000002FC(void) {
+    func_000004DC(D_000209FC);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002FC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2902,7 +2909,18 @@ Class_0001FDF8::~Class_0001FDF8() {
     Clear();
 }
 
+#if FW_VERSION == 100
+void Class_0001FDF8::Init() {
+    unk4 = 0;
+    unk5 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009204);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2983,7 +3001,19 @@ s32 func_0000974C(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009784);
 
+#if FW_VERSION == 100
+s32 func_00009A4C(void *arg0, s32 arg1) {
+    u8 *p;
+
+    p = M2C_FIELD(arg0, u8 **, 0x14);
+    if (p == NULL) {
+        return 0;
+    }
+    return p[arg1];
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009A4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009A68);
 
@@ -3156,7 +3186,18 @@ void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000A570(void *arg0, s32 arg1, s32 arg2) {
+    Elem20 *e;
+
+    M2C_FIELD(arg0, u8 *, 0x21) = 0;
+    e = &((Vec20 *) ((u8 *) arg0 + 0x24))->back();
+    e->unk8 = arg1;
+    e->unkC = arg2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A570);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A59C);
 
@@ -3228,7 +3269,17 @@ void func_0000ACE0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
 }
 
+#if FW_VERSION == 100
+void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    arg0[0] = arg4;
+    arg0[1] = arg5;
+    arg0[2] = arg1;
+    arg0[3] = arg2;
+    arg0[4] = arg3;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000ACF8);
+#endif
 
 void func_0000AD10(void) {
 
@@ -4511,7 +4562,13 @@ void func_00010354(void *arg0, s32 arg1, s32 arg2) {
     func_00010E04((s32) arg0, arg1);
 }
 
+#if FW_VERSION == 100
+s32 func_00010374(s32 arg0) {
+    return ((Vec12 *) (arg0 + 0x20))->back().unk0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010374);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010398);
 
@@ -5149,7 +5206,20 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00012BB0);
 #endif
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+s32 func_00009330(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009330);
+#endif
 #endif
 
 #if FW_VERSION < 260

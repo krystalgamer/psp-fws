@@ -4,6 +4,13 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o);
+#endif
+
 /* the module's instance of the paf smart pointer for Mp_00005BC4 (explicit specializations, defined below) */
 template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef();
 template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p);
@@ -906,10 +913,16 @@ void func_0000206C(s32 arg0, struct Unk_func_0000206C_1 *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
+}
+#else
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00002144();
 }
+#endif
 
 Str_000020C4::~Str_000020C4() {
     if (this->buf != &PRX_ZERO) {
@@ -927,7 +940,15 @@ void VWStr::Assign(const u16 *s) {
     Assign(s, n);
 }
 
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002144);
+#endif
 
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
@@ -964,7 +985,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
 #endif
 
 #if FW_VERSION == 100
-void func_00001ED0(void *arg0) {
+void func_00001ED0(void *arg0, s32 arg1) {
     void **temp_a0;
 
     func_00005EF8(M2C_FIELD(arg0, s32 *, 0x20));
@@ -1076,7 +1097,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v351);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v350);
 #endif
 
+#if FW_VERSION == 100
+void func_000025D8(s32 arg0) {
+    func_000139B8(D_00022EE0, arg0, D_00022EE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000025D8);
+#endif
 
 void func_00002600(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
@@ -1128,7 +1155,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002928);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002AC4);
 #endif
 
+#if FW_VERSION == 100
+void func_00002BD8(s32 arg0) {
+    func_000139B8(D_00022EE0, arg0, D_00022EE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002BD8);
+#endif
 
 void func_00002C00(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
@@ -2149,7 +2182,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000068BC);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000E180);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o) : ptr(o.ptr) {
+    AddRef();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005630);
 #endif
 
@@ -2972,7 +3011,13 @@ void func_00007798(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000077F8);
 #endif
 
+#if FW_VERSION == 100
+void func_00008C2C(void *arg0, void *arg1) {
+    func_000081E4(arg1, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008C2C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007900);
@@ -3100,7 +3145,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009D5C);
 #endif
 
 #if FW_VERSION < 201
-void func_000081E4(void *arg0) {
+void func_000081E4(void *arg0, s32 arg1) {
     s32 temp_v0;
     void **temp_a0;
     void **temp_a0_2;
@@ -3167,7 +3212,16 @@ void func_00008448(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+void func_00008494(void *arg0) {
+    if (arg0 != NULL) {
+        func_00010260(M2C_FIELD(arg0, void **, 0x2C));
+        func_00001ED0(arg0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008494);
+#endif
 #else
 void func_0000992C(struct Unk_func_0000763C_0 *arg0) {
     if (arg0 != NULL) {
@@ -3599,7 +3653,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009D5C);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 func_000095E4(void *arg0) {
+    s32 out = 0;
+
+    func_00012568(M2C_FIELD(arg0, s32 *, 4), 2, &out);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000095E4);
+#endif
 #endif
 
 #if FW_VERSION >= 282

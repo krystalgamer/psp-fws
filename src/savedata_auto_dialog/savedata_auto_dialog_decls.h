@@ -33,6 +33,39 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
+   back() keeps the `count - 1` index unfolded */
+struct Elem12 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Vec12 {
+    Elem12 *data;
+    s32 count;
+    Elem12 &operator[](s32 i) { return data[i]; }
+    Elem12 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
+struct Elem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+struct Vec20 {
+    Elem20 *data;
+    s32 count;
+    Elem20 &operator[](s32 i) { return data[i]; }
+    Elem20 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 namespace paf {
 class PhHandler {
 public:
@@ -96,6 +129,13 @@ public:
     virtual ~Class_0001FDF8();
     void Init() __asm__("func_00009204");
     void Clear() __asm__("func_00009220");
+
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 #endif
 
@@ -760,6 +800,13 @@ struct Class_0001FDE0 {
 };
 struct Class_0001FDF8 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_0001FE08 {
     void *vptr;
@@ -923,6 +970,7 @@ extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
 #endif
+extern s32 D_000209FC;
 extern s8 D_00020A00;
 extern u8 D_00020A01;
 #if FW_VERSION == 100
@@ -1100,7 +1148,7 @@ s32 func_000002A4(s32 arg0);
 s32 func_000002B4(s32 arg0);
 void func_000002E0(void);
 void func_000002EC(void);
-M2C_UNK func_000002FC(...);
+s32 func_000002FC(void);
 #if FW_VERSION == 100
 void func_00000304(void);
 #endif
@@ -1270,6 +1318,7 @@ s32 func_00009220(s32 arg0);
 s32 func_0000927C(s32);
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
+s32 func_00009330(const char *path);
 s32 func_000093CC(s32 arg0);
 s32 func_000093F0(s32, s32, s32);
 s32 func_000094AC(s32, s32, s32);
@@ -1285,6 +1334,7 @@ s32 func_000098BC(...);
 s32 func_00009918(...);
 void func_0000996C(s32 arg0, s32 arg1);
 void func_00009988(s32 arg0, s32 arg1);
+s32 func_00009A4C(void *arg0, s32 arg1);
 s32 func_00009B78(void);
 s32 func_00009C88(s32);
 SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
@@ -1310,6 +1360,7 @@ void func_0000A2DC(void *arg0, s32 arg1);
 M2C_UNK func_0000A358(s32);
 void func_0000A374(s32 arg0);
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
+void func_0000A570(void *arg0, s32 arg1, s32 arg2);
 void func_0000A670(void *arg0);
 s32 func_0000A680(s32);
 void func_0000A6C0(void *arg0);
@@ -1330,6 +1381,7 @@ s32 func_0000AC60(s8 *flags, u8 bits);
 void func_0000AC74(u8 *flags, u8 bits);
 void func_0000ACC8(void *arg0);
 void func_0000ACE0(void *arg0, s32 arg1, s32 arg2);
+void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000AD10(void);
 void func_0000AD18(void);
 M2C_UNK func_0000AD20(s32, M2C_UNK);
@@ -1449,6 +1501,7 @@ s32 func_000101F8(void *arg0);
 s32 func_00010218(s32 arg0, s32 arg1);
 void func_00010304(void *arg0);
 void func_00010354(void *arg0, s32 arg1, s32 arg2);
+s32 func_00010374(s32 arg0);
 void func_000103E0(void);
 void func_000103FC(void);
 void func_00010418(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -1754,6 +1807,7 @@ s32 sceGuDrawSpline(s32, s32, s32, s32, s32, s32, s32);
 s32 sceGumLoadIdentity(void);
 s32 sceGumMatrixMode(s32);
 s32 sceIoClose(s32);
+s32 sceIoGetstat(const char *path, void *stat);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 M2C_UNK sceIoUnassign(M2C_UNK *);

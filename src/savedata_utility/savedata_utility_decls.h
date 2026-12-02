@@ -83,6 +83,39 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
+   back() keeps the `count - 1` index unfolded */
+struct Elem12 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Vec12 {
+    Elem12 *data;
+    s32 count;
+    Elem12 &operator[](s32 i) { return data[i]; }
+    Elem12 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
+struct Elem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+struct Vec20 {
+    Elem20 *data;
+    s32 count;
+    Elem20 &operator[](s32 i) { return data[i]; }
+    Elem20 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);
@@ -2428,6 +2461,7 @@ void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
+void func_0000A190(void *arg0, s32 arg1, s32 arg2);
 void func_0000A230(void *arg0);
 void func_0000A25C(s32 arg0);
 s32 func_0000A260(void *arg0);
@@ -2546,6 +2580,7 @@ s32 func_0000FE18(void *arg0);
 s32 func_0000FE38(s32 arg0, s32 arg1);
 void func_0000FF24(void *arg0);
 void func_0000FF74(void *arg0, s32 arg1, s32 arg2);
+s32 func_0000FF94(s32 arg0);
 void func_0000FFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_00010000(void);
 void func_0001001C(void);
@@ -2733,6 +2768,7 @@ s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018198(void *buf, SfFile **out);
 s32 func_000187B0(SfFile *f, void *entry, const void *data, u32 size);
+s32 func_000189DC(const char *path);
 s32 func_00018A4C(s32, s32);
 s32 func_00018BC0(void *arg0);
 M2C_UNK *func_00018BC8(void);
@@ -2843,6 +2879,7 @@ M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceIoClose(s32);
+s32 sceIoGetstat(const char *path, void *stat);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 M2C_UNK sceIoUnassign(M2C_UNK *);

@@ -151,7 +151,9 @@ void func_0000FF74(void *arg0, s32 arg1, s32 arg2) {
     func_00015BC8((s32) arg0, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FF94);
+s32 func_0000FF94(s32 arg0) {
+    return ((Vec12 *) (arg0 + 0x20))->back().unk0;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -791,7 +793,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011F2C);
 #endif
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+s32 func_000189DC(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000189DC);
+#endif
 #endif
 
 #if FW_VERSION < 260
