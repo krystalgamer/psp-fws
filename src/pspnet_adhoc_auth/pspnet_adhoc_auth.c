@@ -277,7 +277,58 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_stop);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_6CE209A3);
 
+#if FW_VERSION == 100
+int sceNetAdhocAuth_driver_2AD8C677(void)
+{
+	int ret = 0;
+	unsigned int oldk1;
+	int s;
+	Peer *p;
+
+	K1_SAVE(oldk1);
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 == 0) {
+		ret = 0x80410682;
+		goto end;
+	}
+	if (D_00004614->unk0 == 1)
+		goto end;
+	s = sceKernelCpuSuspendIntr();
+	if (D_00004614->alarm > 0) {
+		sceKernelCancelAlarm(D_00004614->alarm);
+		D_00004614->alarm = 0;
+	}
+	D_00004614->alarm = sceKernelSetAlarm(D_00004614->alarmTime, func_000034C0, &D_00004614->arg);
+	sceKernelCpuResumeIntr(s);
+	for (p = D_00004614->first; p; p = p->next) {
+		if (p->state != 4)
+			continue;
+		s = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(p, int *, 0x2E8) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E8));
+			M2C_FIELD(p, int *, 0x2E8) = 0;
+		}
+		M2C_FIELD(p, int *, 0x2E8) = sceKernelSetAlarm(D_00004614->unkE8, func_000035C4, (char *)p + 0x2C4);
+		sceKernelCpuResumeIntr(s);
+		s = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(p, int *, 0x2E4) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(p, int *, 0x2E4));
+			M2C_FIELD(p, int *, 0x2E4) = 0;
+		}
+		M2C_FIELD(p, int *, 0x2E4) = sceKernelSetAlarm(D_00004614->unkE4, func_0000361C, (char *)p + 0x2AC);
+		sceKernelCpuResumeIntr(s);
+	}
+	func_000039D4((int *)D_00004614, 1);
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_2AD8C677);
+#endif
 
 #if FW_VERSION < 201
 int _sce_pspnet_adhoc_prp_get_peer_list(unsigned int *plen, char *buf)
