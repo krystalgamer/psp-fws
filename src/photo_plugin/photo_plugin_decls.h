@@ -118,9 +118,19 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000245B8 is data (vptr = label - 8 + 8) */
+/* the object it owns: vtable slot 4 tells whether it is still in use (real class unknown) */
+class PhBusyObj {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual int IsBusy(); /* +0x10 */
+};
 class Class_000245B8 {
 public:
     virtual ~Class_000245B8();
+    PhBusyObj *obj;             /* +0x04 */
 };
 #endif
 
@@ -1610,6 +1620,7 @@ typedef struct FixedAlloc FixedAlloc;
 typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
+typedef struct PhBusyObj PhBusyObj;
 typedef struct PhHandler PhHandler;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhNodeOwner PhNodeOwner;
@@ -1837,6 +1848,9 @@ struct PArr_00018B30 {
     void *vptr;
 };
 struct PhAppear {
+    void *vptr;
+};
+struct PhBusyObj {
     void *vptr;
 };
 struct PhHandler {

@@ -128,11 +128,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003994);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D0Ev);
+Class_000245B8::~Class_000245B8() {
+    if (this->obj != NULL && this->obj->IsBusy() == 0) {
+        func_000182F8_v100(this->obj);
+        this->obj = NULL;
+    }
+}
 
 void func_00003BA4(s32 arg0, s32 arg1) {
     ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
