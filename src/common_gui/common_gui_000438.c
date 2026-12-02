@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "common_gui_decls.h"
 
@@ -13,7 +14,26 @@ VWStr &VWStr::operator=(const u16 *s) {
     return Assign(s, n);
 }
 
+#if FW_VERSION == 100
+// symbol: func_00000488
+VWStr &VWStr::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, s, n << 1);
+        buf[n] = 0;
+    } else {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000488);
+#endif
 
 #if FW_VERSION >= 350
 void sceVshCommonGui_6F4C9FDB(void) {
@@ -60,7 +80,7 @@ INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00003248);
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh12BusyIcon_IncEv);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void vsh::BusyIcon_Inc() {
     s32 temp_v0;
     void *temp_v0_2;
@@ -94,7 +114,7 @@ void vsh::BusyIcon_Inc() {
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh12BusyIcon_DecEv);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void vsh::BusyIcon_Dec() {
     s32 temp_v0;
     void *temp_v0_2;
@@ -109,11 +129,13 @@ void vsh::BusyIcon_Dec() {
 }
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00003250);
 
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00003260);
 
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00003264);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC_v103);
@@ -163,12 +185,6 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_000026F4);
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000026F8);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC_v100);
-
-INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_35D57A35);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
