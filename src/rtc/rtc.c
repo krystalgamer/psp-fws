@@ -985,7 +985,42 @@ s32 parseDigits4(const char *s) {
     return (c0 - '0') * 1000 + (c1 - '0') * 100 + (c2 - '0') * 10 + (c3 - '0');
 }
 
+#if FW_VERSION < 250
+s32 func_00003374(char *buf, const u64 *srcTick) {
+    pspTime t;
+    u64 tick;
+
+    sceRtcTickAddMinutes(&tick, srcTick, g_rtc.unkC + g_rtc.unk8);
+    sceRtcSetTick(&t, &tick);
+    switch (g_rtc.unk0) {
+    case 0:
+        buf = formatDigits4(buf, t.year);
+        *buf++ = '/';
+        buf = formatDigits2(buf, t.month);
+        *buf++ = '/';
+        buf = formatDigits2(buf, t.day);
+        break;
+    case 1:
+        buf = formatDigits2(buf, t.month);
+        *buf++ = '/';
+        buf = formatDigits4(buf, t.year);
+        *buf++ = '/';
+        buf = formatDigits2(buf, t.day);
+        break;
+    case 2:
+        buf = formatDigits2(buf, t.day);
+        *buf++ = '/';
+        buf = formatDigits2(buf, t.month);
+        *buf++ = '/';
+        buf = formatDigits4(buf, t.year);
+        break;
+    }
+    *buf = '\0';
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rtc", func_00003374);
+#endif
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/rtc", func_00002D34);
