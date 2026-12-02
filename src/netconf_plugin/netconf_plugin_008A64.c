@@ -40,7 +40,17 @@ void func_00008CE8(void)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008D1C);
+s32 func_00008D1C(paf::PhWidget *w, s32 index, s32 a)
+{
+    if (index >= D_00013150) {
+        return 0x80000100;
+    }
+    if (D_0001315C == 1) {
+        func_00008BEC();
+        D_0001315C = 3;
+    }
+    return ((s32 (*)(paf::PhWidget *, s32)) D_00013120[index].value)(w, a);
+}
 
 const char *func_00008DBC(s32 index) {
     const char *name;

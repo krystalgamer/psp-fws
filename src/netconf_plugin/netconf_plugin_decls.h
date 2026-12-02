@@ -1012,6 +1012,7 @@ extern M2C_UNK D_0001D884;
 extern float D_0001D8A0;
 extern const char D_0001D920[];
 extern const char D_0001D9A8[];
+extern const s8 D_0001D9C4[];
 extern float D_0001D9C8;
 extern const char D_0001DA48[];
 extern const char D_0001DA68[];
@@ -1749,6 +1750,9 @@ void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000092D8(void *arg0);
 void func_000092E8(void);
+#ifdef __cplusplus
+void func_00009324(paf::PhWidget *w);
+#endif
 void func_00009334(void);
 void func_00009358(NetconfPage *page);
 void func_000093A4(void);
