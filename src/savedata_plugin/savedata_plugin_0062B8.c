@@ -5,7 +5,15 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_000062B8(void *arg0, void *arg1, s32 arg2) {
+    if (arg2 != 0) {
+        func_00006504(arg2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062B8", func_000062B8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062B8", D_00020CFC);
 
