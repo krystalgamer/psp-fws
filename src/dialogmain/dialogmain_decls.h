@@ -87,6 +87,10 @@ typedef struct DmPluginIface {
     s32 (*unk8)(void);
 } DmPluginIface;
 
+typedef struct DmRegDir {
+    s32 unk0[4];
+} DmRegDir;
+
 /* SceKernelThreadOptParam */
 typedef struct DmThreadOpt {
     u32 size;
@@ -263,29 +267,22 @@ public:
 #endif
 
 #ifdef __cplusplus
-void func_0000138C(VMap *m);
-/* 1.00 layout */
-class paf::View::InitParam {
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
 public:
-    InitParam();
-    ~InitParam() {
-        func_0000138C(&this->map);
-    }
-    Str_000010D4 name;
-    Str_000010D4 module;
-    void (*unk18)(void);
-    s32 unk1C;
-    void (*unk20)(void);
-    Str_000010D4 rco;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
-    VMap map;
-    s32 unk48;
-    s32 unk4C;
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const Str_000010D4 &k) : kv(k) {}
 };
 #endif
+
+typedef struct DmBattLevels {
+    s32 v[4];
+} DmBattLevels;
+
+typedef void (*func_ptr)(void);
+
+typedef float f32;
 
 #ifdef __cplusplus
 extern "C++" {
@@ -311,11 +308,60 @@ extern "C++" {
 namespace paf {
 class Framework {
 public:
+    class InitParam {
+    public:
+        InitParam();
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;       /* sizes chosen per dialog */
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 unk1C;
+        s32 unk20[5];
+        s32 unk34;
+        s32 unk38;
+        s32 unk3C;
+        s32 unk40;
+        s32 unk44[3];
+    };
+    Framework(const InitParam &param);
     ~Framework();
     int Run(int speed);
+
+    u8 unk0[0x94];
 };
 }
+namespace vsh {
+void SetDateTimeDisplayType(int, int);
 }
+}
+#endif
+
+#ifdef __cplusplus
+void func_0000138C(VMap *m);
+/* 1.00 layout */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_0000138C(&this->map);
+    }
+    Str_000010D4 name;
+    Str_000010D4 module;
+    void (*unk18)(void);
+    s32 unk1C;
+    void (*unk20)(void);
+    Str_000010D4 rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
 #endif
 
 #ifdef __cplusplus
@@ -361,24 +407,6 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 #endif
 
-#ifdef __cplusplus
-/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
-class VMapPairLocal {
-public:
-    VMapPair kv;
-    s32 unk20;
-    VMapPairLocal(const Str_000010D4 &k) : kv(k) {}
-};
-#endif
-
-typedef struct DmBattLevels {
-    s32 v[4];
-} DmBattLevels;
-
-typedef void (*func_ptr)(void);
-
-typedef float f32;
-
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
 typedef struct DmGuard DmGuard;
@@ -399,9 +427,6 @@ struct DateTime {
     void *vptr;
 };
 struct DmGuard {
-    void *vptr;
-};
-struct Framework {
     void *vptr;
 };
 struct PhAppear {
@@ -715,6 +740,8 @@ extern M2C_UNK func_0000292C;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 InputDevice_PspPad_GetKeyAssign(void);
+void InputDevice_PspPad_SetDigitalHandler(u32 (*handler)(void));
+void InputDevice_PspPad_SetKeyAssign(s32 swap);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
@@ -727,7 +754,7 @@ u32 func_0000010C(void);
 void func_00000130(void);
 void func_000001DC(void);
 s32 func_000001F0(void);
-s32 func_0000024C(void);
+void func_0000024C(void);
 void func_00000414(void);
 s32 func_000004B4(void);
 s32 func_000004C8(void);
@@ -969,6 +996,7 @@ s32 sceNetInetInit(void);
 s32 sceNetInetTerm(void);
 s32 sceNetInit(s32, s32, s32, s32, s32);
 s32 sceNetTerm(void);
+void scePaf_78219D10(void *func);
 #ifdef __cplusplus
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #endif
@@ -985,11 +1013,15 @@ s32 sceUmdUnRegisterUMDCallBack(s32 id);
 DmDialogCommon *sceUtilityDialogGetParam(void);
 s32 sceUtilityDialogGetSpeed(void);
 s32 sceUtilityDialogGetType(void);
+s32 sceUtilityDialogLoadModule(s32);
 s32 sceUtilityDialogSetStatus(s32 status);
 s32 sceUtilityDialogSetThreadId(s32 id);
 s32 sceUtility_private_19461966(void);
 s32 sceUtility_private_71269BEF(void);
 s32 sceUtility_private_B96C67EC(void);
+void sceVshCommonUtil_2ACAD845(DmRegDir *dir, const char *path);
+s32 sceVshCommonUtil_63FFE887(DmRegDir *dir, const char *name, void *value);
+void sceVshCommonUtil_98E57F6D(DmRegDir *dir);
 M2C_UNK sce_paf_private_acosf(...);
 M2C_UNK sce_paf_private_bsearch(...);
 M2C_UNK sce_paf_private_cosf(...);
