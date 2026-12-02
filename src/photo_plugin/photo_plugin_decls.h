@@ -774,6 +774,23 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an object whose vtable slot 9 returns its named entry (real class unknown) */
+class PhNamedHolder {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual PhNamed *Entry(); /* +0x24 */
+};
+#endif
+
+#ifdef __cplusplus
 /* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
    string member (same workaround as opening_plugin's OpArg) */
 class PhotoArg {
@@ -1875,6 +1892,7 @@ typedef struct PhItemList PhItemList;
 typedef struct PhMapIt PhMapIt;
 typedef struct PhMapVal PhMapVal;
 typedef struct PhNamed PhNamed;
+typedef struct PhNamedHolder PhNamedHolder;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
@@ -2164,6 +2182,9 @@ struct PhMapVal {
     void *vptr;
 };
 struct PhNamed {
+    void *vptr;
+};
+struct PhNamedHolder {
     void *vptr;
 };
 struct PhNodeOwner {
@@ -2489,6 +2510,7 @@ void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00000984(s32 arg0, void *arg1);
 void func_000009C8(s32 widget, void *event);
 void func_000009D0(s32 arg0);
+void func_000009FC(s32 widget, void *event);
 void func_00000B28(s32 arg0, void *arg1);
 void func_00000D2C(s32 arg0);
 void func_00000D58(void **arg0);
@@ -2769,6 +2791,9 @@ void func_0000FE88(void);
 void func_0000FE90(void);
 void func_0000FE98(void);
 void func_0000FF48(void);
+#ifdef __cplusplus
+Str_000038CC func_000101C4(const char *const *s);
+#endif
 void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1);
 void func_0001036C(struct Unk_func_0001036C_0 *arg0);
 void func_000103F0(struct Unk_func_000103F0_0 *arg0);
@@ -2980,6 +3005,9 @@ s32 func_0001BD20(s32);
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
 s32 func_0001BE10(s32);
 s32 func_0001C054(void *arg0);
+#ifdef __cplusplus
+s32 func_0001C0A4(PhNamedHolder *o);
+#endif
 void func_0001C0F8(void);
 s32 func_0001C3E0(void **arg0);
 s32 func_0001C4F4(s32 item);
@@ -3276,10 +3304,13 @@ void func_0002D1F0(void);
 M2C_UNK func_0002D248(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceCccSJIStoUTF16(u16 *dst, s32 size, const char *src);
+s32 sceCccStrlenSJIS(const char *s);
 s32 sceIoClose(u32);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 u32 sceIoOpen(void *, s32, s32);
+s32 sceIoRemove(const char *path);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelPowerLock(s32);
 M2C_UNK sceKernelPowerTick(M2C_UNK);

@@ -609,7 +609,28 @@ void func_000009D0(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000180), (void*) (0));
 }
 
+#if FW_VERSION == 100
+void func_000009FC(s32 widget, void *event) {
+    paf::View *v;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+        func_00020F80(0);
+    } else if (D_00031B40 != NULL) {
+        func_00004028((M2C_UNK **) D_00031B40);
+        delete (PhOwned *) D_00031B40;
+        D_00031B40 = NULL;
+    }
+    v = (paf::View *) paf::View::Find(D_0002E540);
+    if (v != NULL) {
+        v->PlaySound(D_0002E570);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000009FC);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000A64);
 #endif

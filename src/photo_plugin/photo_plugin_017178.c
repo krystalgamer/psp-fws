@@ -2470,7 +2470,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000100B8);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D5C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000101C4);
+static inline s32 PhSjisLen(const char *p) {
+    return sceCccStrlenSJIS(p);
+}
+
+Str_000038CC func_000101C4(const char *const *s) {
+    s32 n = PhSjisLen(*s);
+    u16 buf[n + 1];
+    const char *src = *s;
+
+    sceCccSJIStoUTF16(buf, n * 2 + 2, src);
+    return Str_000038CC(buf);
+}
 #endif
 
 #if FW_VERSION < 150

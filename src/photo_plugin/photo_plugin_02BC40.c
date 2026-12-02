@@ -1417,7 +1417,39 @@ s32 func_0001C054(void *arg0) {
     return temp_s0;
 }
 
+#if FW_VERSION == 100
+s32 func_0001C0A4(PhNamedHolder *o) {
+    s32 e;
+
+    if (sceIoRemove(o->Entry()->GetName().buf) == 0) {
+        return 0;
+    }
+    e = func_0001CB00();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CBF0();
+    if (e > 0) {
+        return 1;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CB60();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C154);
 
