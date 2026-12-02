@@ -737,7 +737,42 @@ end:
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstormgr", func_000018B8);
+#endif
 
+#if FW_VERSION == 100
+typedef struct { u8 b[4]; } UsB4;
+typedef struct { u8 b[8]; } UsB8;
+
+s32 func_00001D04(u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = *(u8 **)&s->unk3C[8];
+    s32 ret;
+    u8 *pool;
+
+    ret = func_000003C8(sense);
+    if (ret < 0)
+        return ret;
+    ret = func_00000468(sense);
+    if (ret < 0)
+        return ret;
+    __builtin_memcpy(buf + 4, (u8 *)s->page + 0x10, 0x10);
+    pool = (u8 *)((UsbstormgrState *)&D_00004B00)->pool;
+    ret = *(s32 *)&((UsbstormgrState *)&D_00004B00)->unk50[0] * 32;
+    *(UsB4 *)(buf + 0x14) = *(UsB4 *)(pool + ret + 4);
+    __builtin_memcpy(buf + 0x18, (u8 *)((UsbstormgrState *)&D_00004B00)->pool + ret + 8, 0x10);
+    *(UsB8 *)(buf + 0x28) = *(UsB8 *)((u8 *)((UsbstormgrState *)&D_00004B00)->pool + ret + 0x18);
+    memset(buf + 0x30, 0, 0xC);
+    ret = sceMgrRandom(&((UsbstormgrState *)&D_00004B00)->unk0[0x10], (s32)&D_00004B00);
+    if (ret < 0)
+        return func_00000000(ret, (s32)sense);
+    *(UsB8 *)(buf + 0x44) = *(UsB8 *)&((UsbstormgrState *)&D_00004B00)->unk0[0x10];
+    memset(buf + 0x3C, 0, 8);
+    return func_000004E0((s32)buf, 0x4C);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00001D04);
 #endif
 
