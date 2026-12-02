@@ -214,14 +214,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001FFD8 is data (vptr = label - 8 + 8) */
-class Class_0001FFD8 {
-public:
-    virtual ~Class_0001FFD8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
 class Class_00020098 {
 public:
@@ -589,6 +581,29 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a {data, count, capacity} array of VArrElem (vector-like), real name unknown */
+class Arr_0000E254 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0000E254(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_0000E2CC");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FFD8 is data (vptr = label - 8 + 8) */
+class Class_0001FFD8 {
+public:
+    Class_0001FFD8();
+    virtual ~Class_0001FFD8();
+
+    Arr_0000E254 unk4;
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -729,6 +744,7 @@ typedef struct SuPair120 {
 typedef struct Arr_00004210 Arr_00004210;
 typedef struct Arr_0000B438 Arr_0000B438;
 typedef struct Arr_0000B478 Arr_0000B478;
+typedef struct Arr_0000E254 Arr_0000E254;
 typedef struct Class_0001F5F8 Class_0001F5F8;
 typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
@@ -774,6 +790,9 @@ struct Arr_0000B438 {
     void *vptr;
 };
 struct Arr_0000B478 {
+    void *vptr;
+};
+struct Arr_0000E254 {
     void *vptr;
 };
 struct Class_0001F5F8 {

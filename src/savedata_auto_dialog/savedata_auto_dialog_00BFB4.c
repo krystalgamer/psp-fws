@@ -27,9 +27,17 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C2A0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C378);
 
+#if FW_VERSION == 100
+Class_0001FFD8::Class_0001FFD8() {
+    unk4.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C3DC);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C41C);
+#endif
 
 Class_0001FFD8::~Class_0001FFD8() {
     void *temp_s0;
@@ -224,10 +232,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E0B4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E180);
 
-void func_0000E254(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0000E254::Arr_0000E254(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E264);
