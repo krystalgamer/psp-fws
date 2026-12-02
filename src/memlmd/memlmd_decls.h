@@ -5,8 +5,12 @@
 #include "m2c_macros.h"
 
 typedef struct {
-    u32 unk0;
+    u32 unk0; /* busy */
     SceUID sema;
+    SceUID evf;
+    s32 status;
+    s32 result;
+    s32 unk14;
 } SceMemlmd;
 
 extern s32 D_00002B44;
@@ -14,7 +18,7 @@ extern SceMemlmd D_0000305C;
 
 s32 func_0000006C(s32, s32, s32, s32);
 s32 func_00000134(s32, s32, s32, s32);
-s32 func_00001218(s32, s32);
+void func_00001218(s32 mask, s32 on);
 s32 func_00001270(void);
 s32 func_0000133C(void);
 s32 func_000013C8(s32 ev_id);
