@@ -201,9 +201,70 @@ void func_0000D31C(f32 time)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D3B4);
+class NetconfPageIter {
+public:
+    NetconfPageEntry *p;
+    NetconfPageIter(NetconfPageEntry *x) : p(x) {}
+    NetconfPageIter(const NetconfPageIter &o) : p(o.p) {}
+    bool operator!=(const NetconfPageIter &o) const { return p != o.p; }
+    NetconfPageIter operator++(int) { NetconfPageIter t(*this); p++; return t; }
+    NetconfPageEntry *operator->() const { return p; }
+};
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D5B4);
+static inline NetconfPageIter page_begin() { return NetconfPageIter(D_000131C4.items); }
+static inline NetconfPageIter page_end() { return NetconfPageIter(D_000131C4.end()); }
+
+void func_0000D3B4(NetconfFade *f, void *cb)
+{
+    if (D_000131C4.count == 0) {
+        return;
+    }
+    paf::PhWidget *root = (paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name);
+    paf::PhWidget *plane = func_0000D2EC(root);
+
+    if (plane == 0 || (u8) NetconfIsTimerCB(plane, 0x3000000)) {
+        return;
+    }
+    D_000131C0->PageInactivate(D_000131C4.top().name);
+    NetconfPageIter it = page_begin();
+    for (it = page_begin(); it != page_end(); it++) {
+        NetconfRootWidget *r = (NetconfRootWidget *) D_000131C0->PageRoot(it->name);
+        paf::PhWidget *p = func_0000D2EC(r);
+
+        if (r != 0 && p != 0 && r->unk1FE != 0) {
+            p->vfunc54(1, 1.0f);
+            p->KillTimerCB(0x1000003);
+            float time = f->time;
+            p->SetAnim(0x1000003, time, 0.0f, 0, vec4(f->elapsed, 0.0f, 0.0f, 1.0f));
+        }
+    }
+    root->SetTimeout(0x3000000, f->time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
+}
+
+void func_0000D5B4(NetconfFade *f, void *cb)
+{
+    if (D_000131C4.count == 0) {
+        return;
+    }
+    paf::PhWidget *p = func_0000D2EC((paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name));
+
+    if (p == 0 || (u8) NetconfIsTimerCB(p, 0x3000000)) {
+        return;
+    }
+    D_000131C0->PageInactivate(D_000131C4.top().name);
+    vec4 pos = p->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    if (M2C_FIELD(p, f32 *, 0x208) == f->elapsed && pos.x == f->color.x && pos.y == f->color.y &&
+        pos.z == f->color.z && pos.w == f->color.w) {
+        p->SetTimeout(0x3000000, 0.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
+    } else {
+        p->vfunc54(1, 1.0f);
+        p->KillTimerCB(0x1000003);
+        float time = f->time;
+        p->SetAnim(0x1000003, time, 0.0f, 0, vec4(f->elapsed, 0.0f, 0.0f, 1.0f));
+        p->SetAnim(0x1000001, f->time, 0.0f, 4, f->color);
+        p->SetTimeout(0x3000000, f->time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
+    }
+}
 
 void func_0000D7E0(void *arg)
 {

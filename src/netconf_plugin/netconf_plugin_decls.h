@@ -78,6 +78,11 @@ void func_0000E2A8_w(s32 v, u16 *out, s32 size) __asm__("func_0000E2A8");
 s32 func_00000D08_0(void) __asm__("func_00000D08");
 
 #ifdef __cplusplus
+/* paf::PhHandler::IsTimerCB on a widget (the callers test the low byte of its result) */
+int NetconfIsTimerCB(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler9IsTimerCBEi");
+#endif
+
+#ifdef __cplusplus
 vec4 operator*(const vec4 &v, float f) __asm__("_ZmlRK4vec4f");
 #endif
 
