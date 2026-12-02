@@ -1028,7 +1028,27 @@ INCLUDE_ASM("nonmatchings/dmacplus", func_0000205C);
 INCLUDE_ASM("nonmatchings/dmacplus", func_000020DC);
 #endif
 
+#if FW_VERSION < 260
+s32 sceDmacplusSc128Suspend(void) {
+    if (D_00004034.unk8 == 0)
+        return 0;
+    while (1) {
+        if (sceDmacplusQueryIntr(8) != 0) {
+            func_00002198(8, 0, 0);
+            sceDmacplusAcquireIntr(8);
+            break;
+        }
+        if (sceDmacplusQueryIntr(9) != 0) {
+            func_00002250(9, 0, 0);
+            sceDmacplusAcquireIntr(9);
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacplus", sceDmacplusSc128Suspend);
+#endif
 
 #if FW_VERSION < 260
 s32 func_00002198(void) {
