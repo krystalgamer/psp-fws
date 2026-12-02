@@ -719,6 +719,7 @@ void func_00007FB0(void);
 void func_00007FD4(void);
 void func_00007FF0(void);
 void func_00008014(void);
+u32 func_00008210(OskEdit *o, s32 cur);
 void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);

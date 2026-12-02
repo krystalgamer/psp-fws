@@ -3528,7 +3528,23 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00008030);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008164);
 #endif
 
+#if FW_VERSION == 100
+u32 func_00008210(OskEdit *o, s32 cur)
+{
+    s32 i;
+    s32 start = cur;
+
+    for (i = 1; i < 7; i++) {
+        cur = (u32) (start + i) % 6;
+        if (o->unk490[cur] != 0) {
+            break;
+        }
+    }
+    return cur;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008210);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008244);
