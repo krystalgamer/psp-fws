@@ -37,6 +37,7 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 void func_00004BD4_v(s32 v) __asm__("func_00004BD4");
 void func_00005E40_v(s32 v) __asm__("func_00005E40");
 void func_000093DC_v(s32 v) __asm__("func_000093DC");
+void func_0000C0F0_v(s32 v) __asm__("func_0000C0F0");
 
 struct D_000207F0_s {
     u8 pad0[0x1C];
@@ -414,6 +415,9 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -421,7 +425,16 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -589,7 +602,9 @@ extern s32 D_0001D20C;
 extern s32 D_0001D228;
 extern M2C_UNK D_0001D294;
 extern M2C_UNK D_0001D884;
+extern float D_0001D8A0;
 extern s32 D_0001DAF0;
+extern const char D_0001DB08[];
 extern s32 D_0001DB90;
 extern M2C_UNK D_0001DB98;
 extern s32 D_0001DB9C;
@@ -1154,6 +1169,7 @@ void func_00006964(void *arg0);
 void func_000069AC(void *arg0);
 void func_000069C8(s32 arg0, struct Unk_func_000069C8_1 *arg1, M2C_UNK arg2);
 void func_000069F4(void);
+void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006D20(s32 arg0, void *arg1);
 void func_00006D54(s32 arg0);
 void func_00006D54_v201(s8 arg0);
@@ -1212,6 +1228,7 @@ void func_00008D60(void);
 void func_00008D84(s8 arg0);
 u8 func_00008D90(void);
 void func_00008D9C(void);
+void func_00008DB8(void);
 s32 func_00008DBC(s32 arg0);
 s32 func_00008DEC(void);
 s32 func_00008DF8(void);
@@ -1332,7 +1349,9 @@ void func_0000CBB8(s32 arg0);
 void func_0000CBE8(s32 arg0);
 void func_0000CBF0(void);
 void func_0000CC0C(void);
-s32 func_0000CC20(s32);
+#ifdef __cplusplus
+void func_0000CC20(paf::PhWidget *w);
+#endif
 void func_0000CC28(s8 arg0);
 u8 func_0000CC34(void);
 #if FW_VERSION == 100
@@ -1344,7 +1363,9 @@ s32 func_0000CE80(...);
 s32 func_0000CF24(s32);
 s32 func_0000D024(const char *page, s32 arg);
 s32 func_0000D180(...);
-s32 func_0000D1E4(s32);
+#ifdef __cplusplus
+void func_0000D1E4(paf::PhWidget *w);
+#endif
 s32 func_0000D204(void);
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -1371,7 +1392,7 @@ M2C_UNK func_0000D7E0(void *);
 void func_0000D838(void);
 void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D910(void);
-M2C_UNK func_0000D92C(f32);
+void func_0000D92C(f32 time);
 #if FW_VERSION == 100
 void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
@@ -1385,6 +1406,9 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 M2C_UNK func_0000DBB0(f32 time, const char *page);
 #if FW_VERSION == 100
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+#endif
+#ifdef __cplusplus
+void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time);
 #endif
 #if FW_VERSION == 100
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3);

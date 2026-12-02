@@ -6148,7 +6148,20 @@ void func_00008D9C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00008DB8(void)
+{
+    func_00002C90(0);
+    if (func_00001D54() > 0) {
+        func_0000DBB0(D_0001D8A0, "page_disconnecting_apnet");
+    } else {
+        func_00001C4C(0x80110406);
+        func_0000D92C(D_0001D8A0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008DB8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D858);
 
@@ -7166,7 +7179,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006A18);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006AE4);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006B60);
+#endif
 
+#if FW_VERSION == 100
+void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000DCA0(D_0001DB08, 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006BE4);
 #endif
 
@@ -7751,13 +7775,22 @@ void func_00007BA4(void *arg0) {
 
 #if FW_VERSION == 100
 void func_00007BA4(void *arg0) {
-    func_0000CC20(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
+    func_0000CC20(((paf::PhWidget *) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DD94), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
-#endif
 
+void func_0000CC20(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    if (list != 0) {
+        list->Redraw();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CC20);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000085C4);
@@ -7781,13 +7814,24 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D060);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D0F0);
 
+#if FW_VERSION == 100
+void func_0000D1E4(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    if (list != 0) {
+        list->Redraw();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D1E4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000D240(void *arg0) {
     D_00013DC0 = 1;
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
-    func_0000D1E4(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
+    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
@@ -7799,7 +7843,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D240);
 
 #if FW_VERSION == 100
 void func_0000D240(void *arg0) {
-    func_0000D1E4(((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
+    func_0000D1E4(((paf::PhWidget *) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0001DDF8), 0)));
     func_00005C24(3);
     func_00002C90(5);
 }
