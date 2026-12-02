@@ -101,7 +101,7 @@
   "func_00003994": "void func_00003994(void);",
   "func_000039B8": "void func_000039B8(void);",
   "func_00003A3C": "s32 func_00003A3C(void);",
-  "func_00003AA8": "s32 func_00003AA8(s32 arg0, s32 arg1);",
+  "func_00003AA8": "s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2);",
   "func_00003B58": "s32 func_00003B58(s32 a);",
   "func_00003BB4": "s32 func_00003BB4(void);",
   "func_00003C78": "#if FW_VERSION == 100\nvoid func_00003C78(s32 arg0);\n#endif",
@@ -516,6 +516,7 @@
   "func_00025264": "void func_00025264(void **arg0);",
   "func_000252DC": "void func_000252DC(void);",
   "func_00025354": "s32 func_00025354(void);",
+  "func_00025388": "s32 func_00025388(s32 a, s32 b, void *arg);",
   "func_000256C8": "M2C_UNK func_000256C8();",
   "func_000257D8": "M2C_UNK func_000257D8();",
   "func_000259A8": "M2C_UNK func_000259A8(M2C_UNK, M2C_UNK);",
@@ -551,7 +552,7 @@
   "sceAtracReinit": "s32 sceAtracReinit(s32, s32);",
   "sceIoClose": "M2C_UNK sceIoClose(s32);",
   "sceIoRemove": "s32 sceIoRemove(void *);",
-  "sceKernelCreateCallback": "s32 sceKernelCreateCallback(void *, s32, void *);",
+  "sceKernelCreateCallback": "s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);",
   "sceKernelCreateEventFlag": "s32 sceKernelCreateEventFlag(void *, u32, u32, void *);",
   "sceKernelCreateThread": "s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);",
   "sceKernelDeleteCallback": "s32 sceKernelDeleteCallback(s32);",
@@ -785,6 +786,7 @@
   "VmIface1A810": "/* interface 1 of the plugin view D_0001A810 */\ntypedef struct VmIface1A810 {\n    void *unk0[13];\n    void (*unk34)(s32, f32);\n} VmIface1A810;",
   "VmIface1A814": "/* interface 1 of the plugin view D_0001A814 */\ntypedef struct VmIface1A814 {\n    void *unk0[11];\n    s32 (*unk2C)(s32);\n} VmIface1A814;",
   "VmIface2BC4": "/* interface 1 of the plugin view passed to func_00002BC4 */\ntypedef struct VmIface2BC4 {\n    void (*unk0)(s32, s32);\n} VmIface2BC4;",
+  "VmKernelCallback": "typedef s32 (*VmKernelCallback)(s32 a, s32 b, void *arg);",
   "VmLoadIface": "/* interface 1 of a plugin view, called back once loaded */\ntypedef struct VmLoadIface {\n    void (*unk0)(s32, void (*)(void), s32);\n    void (*unk4)(void (*)(void));\n} VmLoadIface;",
   "VmOpeningIface": "/* interface 1 of the opening plugin view */\ntypedef struct VmOpeningIface {\n    void (*unk0)(s32 arg);\n} VmOpeningIface;",
   "VmRegParam": "typedef struct VmRegParam {\n    s32 regtype;\n    char name[256];\n    s32 namelen;\n    s32 unk108;\n    s32 unk10C;\n} VmRegParam;",
@@ -1148,7 +1150,6 @@
   "func_0000FE28": "extern M2C_UNK func_0000FE28;",
   "func_00010174": "extern M2C_UNK func_00010174;",
   "func_00014A8C": "extern M2C_UNK func_00014A8C;",
-  "func_0001FC94": "extern M2C_UNK func_0001FC94;",
-  "func_00025388": "extern M2C_UNK func_00025388;"
+  "func_0001FC94": "extern M2C_UNK func_0001FC94;"
  }
 }

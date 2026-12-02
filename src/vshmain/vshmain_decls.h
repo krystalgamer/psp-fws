@@ -851,6 +851,8 @@ typedef struct VmIface2BC4 {
     void (*unk0)(s32, s32);
 } VmIface2BC4;
 
+typedef s32 (*VmKernelCallback)(s32 a, s32 b, void *arg);
+
 /* interface 1 of a plugin view, called back once loaded */
 typedef struct VmLoadIface {
     void (*unk0)(s32, void (*)(void), s32);
@@ -1383,7 +1385,6 @@ extern M2C_UNK func_0000FE28;
 extern M2C_UNK func_00010174;
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
-extern M2C_UNK func_00025388;
 
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
@@ -1485,7 +1486,7 @@ void func_0000377C(void);
 void func_00003994(void);
 void func_000039B8(void);
 s32 func_00003A3C(void);
-s32 func_00003AA8(s32 arg0, s32 arg1);
+s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00003B58(s32 a);
 s32 func_00003BB4(void);
 #if FW_VERSION == 100
@@ -1946,6 +1947,7 @@ void func_00025248(void **arg0);
 void func_00025264(void **arg0);
 void func_000252DC(void);
 s32 func_00025354(void);
+s32 func_00025388(s32 a, s32 b, void *arg);
 M2C_UNK func_000256C8(...);
 M2C_UNK func_000257D8(...);
 M2C_UNK func_000259A8(M2C_UNK, M2C_UNK);
@@ -1981,7 +1983,7 @@ s32 module_stop(void);
 s32 sceAtracReinit(s32, s32);
 M2C_UNK sceIoClose(s32);
 s32 sceIoRemove(void *);
-s32 sceKernelCreateCallback(void *, s32, void *);
+s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);
 s32 sceKernelDeleteCallback(s32);

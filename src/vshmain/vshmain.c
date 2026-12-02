@@ -3944,7 +3944,22 @@ void func_0000B80C(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_0000B828);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000B844(void) {
+    s32 cb;
+    s32 ret;
+
+    cb = sceKernelCreateCallback("SCE_VSH_POWERCALLBACK", func_00003AA8, 0);
+    D_0001A988 = cb;
+    if (cb < 0) {
+        return cb;
+    }
+    ret = scePowerRegisterCallback(0, cb);
+    return ret < 0 ? ret : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000B844);
+#endif
 
 #if FW_VERSION >= 350
 s32 func_0000C958(void) {
@@ -4126,7 +4141,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001CE08);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00003AA8(s32 arg0, s32 arg1) {
+s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2) {
     sce_paf_private_printf("power callback : 0x%x\n", arg1);
     if (!(arg1 & 0x40000)) {
 
@@ -13835,7 +13850,7 @@ void func_000252DC(void) {
 
     temp_s0 = (M2C_UNK*) "SceVshVolatileMemory";
     D_00030A10 = sceKernelCreateEventFlag(temp_s0, 0x200U, 1U, NULL);
-    temp_v0 = sceKernelCreateCallback(temp_s0, (s32) &func_00025388, NULL);
+    temp_v0 = sceKernelCreateCallback(temp_s0, func_00025388, NULL);
     D_0003A850 = temp_v0;
     if (temp_v0 >= 0) {
         sceVshBridge_5434B104(1, temp_v0);
@@ -13852,7 +13867,7 @@ void func_000252DC(void) {
 
     temp_s0 = (M2C_UNK*) "SceVshVolatileMemory";
     D_00030A10 = sceKernelCreateEventFlag(temp_s0, 0x200U, 1U, NULL);
-    temp_v0 = sceKernelCreateCallback(temp_s0, (s32) &func_00025388, NULL);
+    temp_v0 = sceKernelCreateCallback(temp_s0, func_00025388, NULL);
     D_00030A14 = temp_v0;
     if (temp_v0 >= 0) {
         vshRegisterPowerCallback(1, temp_v0);
