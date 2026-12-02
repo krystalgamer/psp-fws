@@ -192,7 +192,50 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000B0C);
 INCLUDE_ASM("nonmatchings/loadexec", func_00000BD8);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern u32 D_00003040;
+typedef struct {
+    char *path;
+    u32 buf;
+    s32 size;
+} LoadExecFile;
+s32 func_00000AD0(char **file)
+{
+    LoadExecFile *f = (LoadExecFile *)file;
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 limit = 0x8000;
+
+    fd = sceIoOpen(f->path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
+        return fd;
+    }
+    D_00003040 = ((D_00003040 + 0x3F) >> 6) << 6;
+    f->buf = D_00003040;
+    do {
+        n = sceIoRead(fd, (void *)D_00003040, 0x8000);
+        if (n < 0) {
+            Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
+            goto close;
+        }
+        total += n;
+        D_00003040 += n;
+    } while (n >= limit);
+    f->size = total;
+close:
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf("host.c:%s:sceIoClose failed 0x%08x\n", "sceKernelBootLoadFile", ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #endif
 
@@ -515,6 +558,7 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001568);
 INCLUDE_ASM("nonmatchings/loadexec", func_00001350);
 
 s32 func_00001350(SceSize args, void *argp);
+
 s32 func_0000162C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
     s32 args[5];
