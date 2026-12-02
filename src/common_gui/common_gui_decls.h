@@ -439,6 +439,7 @@ extern const float D_000061A8;
 extern const float D_000061AC;
 extern const float D_000061B0;
 extern const float D_000061B4;
+extern void *D_00006228[];
 extern void *D_00006294[];
 extern s32 D_00006300;
 #ifdef __cplusplus
@@ -565,7 +566,7 @@ s32 module_stop(void);
 M2C_UNK scePaf_4208F869(s32);
 M2C_UNK scePaf_6615D1B8(s32);
 void scePaf_6741C662(paf::MessageBox *box, float x, float y);
-paf::MessageBox *scePaf_6840D208(s32 plane, s32 msg, s32 a2, s32 a3, void *done, void *table, void *close, s32 a7, void *ctx, float f);
+paf::MessageBox *scePaf_6840D208(s32 plane, s32 msg, s32 a2, s32 a3, void *done, void *table, void *close, void *space, void *ctx, float f);
 M2C_UNK scePaf_6C3BBB68(s32);
 M2C_UNK scePaf_7C960C90(s32);
 M2C_UNK scePaf_9ADF22F7(s32);

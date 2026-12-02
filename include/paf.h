@@ -276,9 +276,14 @@ public:
     };
     int GetSpaceInfo(SpaceInfo *info);
     enum SoundType { };
+    enum ButtonType { };
+    struct ButtonInfo;
+    struct ProgressBarInfo;
     int HideDelete();
     void SetColor(float, float, float, float);
     static void SetMessageBoxSoundHandler(void (*)(SoundType));
+    static void SetQueryButtonInfoHandler(bool (*)(ButtonType, ButtonInfo *));
+    static void SetQueryProgressBarInfoHandler(void (*)(ProgressBarInfo *));
 };
 
 class PhSPrim {

@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-delete-null-pointer-checks -fno-merge-constants */
+/* cflags[100]: -O2 -fno-delete-null-pointer-checks */
+/* cst[100]: unmerged */
 /* cflags: -O1 */
 #include "common.h"
 #include "common_gui_decls.h"
@@ -247,7 +248,52 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_0D5D87F2);
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_4B8E817A);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, float f) {
+    CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
+    void *space;
+
+    func_00003894(c, cb, a1, a2, a9, a10);
+    D_00006300 = a6;
+    paf::MessageBox::SetQueryButtonInfoHandler((bool (*)(paf::MessageBox::ButtonType, paf::MessageBox::ButtonInfo *)) func_00000AC8);
+    paf::MessageBox::SetQueryProgressBarInfoHandler((void (*)(paf::MessageBox::ProgressBarInfo *)) func_00000BE4);
+    paf::MessageBox::SetMessageBoxSoundHandler((void (*)(paf::MessageBox::SoundType)) func_00000D4C);
+    if (__builtin_expect(a8 != 0, 1)) space = (void *) func_00000EB4; else space = 0;
+    func_00000EFC((struct Unk_func_00000EFC_0 *) c, a8);
+    switch (a6) {
+    case 0:
+    case 1:
+    case 4:
+    case 7:
+        c->box = scePaf_6840D208(plane, msg, type, a7, (void *) func_00000E24, 0, (void *) func_00000E54, space, c, f);
+        c->box->SetColor(0.3f, 0.3f, 0.3f, 0.5f);
+        break;
+    case 2:
+    case 5:
+    case 8:
+        c->box = scePaf_6840D208(plane, msg, type, a7, (void *) func_00000E24, D_00006228, (void *) func_00000E54, space, c, f);
+        c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
+        break;
+    case 3:
+    case 6:
+        break;
+    }
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
+    void *iface = sys->GetInterface(1);
+    if (a6 == 4 || a6 == 5) {
+        if (iface != 0) {
+            sys->PlaySound("snd_system_ok");
+        }
+    } else if (a6 == 7 || a6 == 8) {
+        if (iface != 0) {
+            sys->PlaySound("snd_system_ng");
+        }
+    }
+    return (s32) c;
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00001100);
+#endif
 
 #if FW_VERSION == 100
 CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg) {

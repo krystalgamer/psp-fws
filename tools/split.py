@@ -233,11 +233,14 @@ def provide_c_bss_syms(config_path: Path, undef_path: Path):
 
 
 def cst4_asm_floats(asm_dir: Path, src_dir: Path):
-    """A C unit marked `/* cst: unmerged */` is compiled with gcc's constant sections (float/double literals
+    """A C unit marked `/* cst: unmerged */` (or `/* cst[VERS]: unmerged */`) is compiled with gcc's constant sections (float/double literals
     in .rodata.cst4/.cst8, linked unmerged at the end of the object's .rodata, see fix_old_gas.py --no-merge).
     Its asm functions' migrated float/double constants belong there too, in function order."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    import cc_of
+    m = re.search(r"config/(\d+)\w*/[^/]+\.yaml$", sys.argv[-1])
     for c in Path(src_dir).glob("*.c"):
-        if "/* cst: unmerged */" not in c.read_text():
+        if not cc_of.cst_unmerged(c.read_text(), m[1] if m else None):
             continue
         for f in (Path(asm_dir) / "nonmatchings" / c.stem).glob("func_*.s"):
             text = f.read_text()

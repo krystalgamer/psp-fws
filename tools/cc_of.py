@@ -13,6 +13,8 @@ for those versions (FW numbers, ranges inclusive):
     /* cflags[100,150]: -Os */
     /* asflags[100]: -g */                  extra psp-as flags (opt-in, none by default;
                                              -g: no delay-slot swapping by the assembler)
+    /* cst: unmerged */  /* cst[100]: unmerged */   float/double constant sections linked unmerged
+                                             (--cst prints fix_old_gas.py's --no-merge for them)
 
 Without either compiler header, a module binary whose .comment names a single
 psp-gcc release we have a cc1 for (KNOWN) uses that cc1.
@@ -82,6 +84,14 @@ def asflags(text, ver):
     return _pick(text, "asflags", r"-[\w-]+(?: -[\w-]+)*", vnum, "")
 
 
+def cst_unmerged(text, ver):
+    """The unit's .rodata.cst4/.cst8 are linked unmerged (`/* cst[...]: unmerged */` header)."""
+    vnum = int(re.match(r"\d+", str(ver))[0]) if ver is not None else None
+    if vnum is None:
+        return "/* cst: unmerged */" in text
+    return _pick(text, "cst", r"unmerged|merged", vnum, "merged") == "unmerged"
+
+
 def is_cxx(text):
     """A `/* lang: c++ */` unit is C++, built by cc1plus."""
     return "/* lang: c++ */" in text
@@ -90,7 +100,9 @@ def is_cxx(text):
 if __name__ == "__main__":
     p = Path(sys.argv[1])
     text = p.read_text()
-    if "--as" in sys.argv:  # extra assembler flags
+    if "--cst" in sys.argv:  # fix_old_gas.py flag for unmerged constant sections
+        print("--no-merge" if cst_unmerged(text, sys.argv[2]) else "")
+    elif "--as" in sys.argv:  # extra assembler flags
         print(asflags(text, sys.argv[2]))
     elif "--cpp" in sys.argv:  # extra preprocessor flags
         print("-D__cplusplus=1" if is_cxx(text) else "")
