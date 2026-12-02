@@ -12,7 +12,25 @@
 #include "mediaman_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman_1BE8", func_00000000);
+s32 func_00000000(s32 *out) {
+    SceUmdCbState *st;
+    u32 oldGp;
+    s32 ret;
+    s32 *arg;
+    s32 v;
+
+    if (out == NULL)
+        return 0x80010016;
+    st = &D_00002980;
+    oldGp = pspSetGp(st->infoGp);
+    ret = ((s32 (*)(void *))st->infoFunc)(st->infoArg);
+    arg = (s32 *)st->infoArg;
+    pspSetGp(oldGp);
+    v = arg[1];
+    out[0] = 8;
+    out[1] = v;
+    return ret;
+}
 
 void func_00001C60(void) {
     sceUmdDisableUMDDetectIntr();
