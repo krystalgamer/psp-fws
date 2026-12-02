@@ -153,8 +153,12 @@ def main():
             lines = [l for l in lines if not re.match(r"^#\s*(if|else|elif|endif)", l)]
         # the header (every compiler/cflags line, includes, file-scope declarations) ends before the first entry
         # or version block: each new TU gets all of it
+        # (C++ definitions too: `X::~X() {`, `T &X::operator=(...)`, `{` alone on the next line)
+        defn = r"^\w[\w \*&:<>,~]*\b(?:\w+|operator\S+)\(.*\)\s*(?:const\s*)?(?::.*)?\{?$"
         first = next(i for i, l in enumerate(lines) if l.startswith(("INCLUDE_ASM", "INCLUDE_RODATA"))
-                     or re.match(r"^#\s*if.*FW_VERSION", l) or re.match(r"^\w[\w \*]*\b\w+\(.*\)\s*\{$", l))
+                     or re.match(r"^#\s*if.*FW_VERSION", l)
+                     or (re.match(defn, l) and not l.rstrip().endswith(";")
+                         and (l.rstrip().endswith("{") or (i + 1 < len(lines) and lines[i + 1].startswith("{")))))
         header = lines[:first]
         starts = []
         for name, cflags in cut_list:
