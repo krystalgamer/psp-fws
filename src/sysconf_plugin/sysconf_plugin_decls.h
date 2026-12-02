@@ -38,6 +38,7 @@ namespace vsh {
 class FixedAlloc {
 public:
     static FixedAlloc *Instance();
+    void *Lock(const char *name);
     int Unlock(const char *name);
 };
 /* vsh::OptionMenu::UpdateItems called without an object */
@@ -587,6 +588,14 @@ typedef struct SysconfDispFuncs {
 
 typedef void (*func_ptr)(void);
 
+struct RegParam {
+    unsigned int regtype;   /* 0x000: 1 = system */
+    char name[256];         /* 0x004 */
+    unsigned int namelen;   /* 0x104 */
+    unsigned int unk2;      /* 0x108 */
+    unsigned int unk3;      /* 0x10C */
+};
+
 #ifndef __cplusplus
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
@@ -722,6 +731,7 @@ extern const paf::EventFunctionEntry D_000121A8[];
 #endif
 extern u8 D_00012700[];
 extern M2C_UNK D_00012708;
+extern const char *D_00012714[];
 extern s32 D_0001272C;
 extern const char *D_00012734[];
 extern s32 D_00012FBC;
@@ -758,7 +768,8 @@ extern s32 D_00014F28;
 extern paf::PhWidget *D_00014F2C[2];
 #endif
 extern s32 D_00014F44;
-extern s32 D_00014F48;
+extern void *D_00014F48;
+extern s32 D_00014F4C;
 extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
@@ -988,6 +999,7 @@ void func_00001A68(void);
 void func_00001A90(void);
 void func_00001AB0(void);
 s32 func_00001AE4(void);
+s32 func_00001AEC(void);
 void func_00001B08(s32 arg0, s32 arg1);
 M2C_UNK func_00001B58(s32, s32, s32);
 void func_00001C0C(M2C_UNK **arg0);
@@ -1520,6 +1532,7 @@ s32 sceIoClose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRemove(const char *file);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);
@@ -1528,11 +1541,13 @@ M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
+s32 sceKernelWaitEventFlag(s32 evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
 #ifdef __cplusplus
 s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
 #endif
 s32 scePowerGetBatteryLifePercent(void);
+s32 sceRegRemoveRegistry(struct RegParam *param);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceRtcGetCurrentTick(u64 *tick);
 s32 sceRtcGetTick(const ScePspDateTime *dt, u64 *tick);
@@ -1542,8 +1557,11 @@ s32 sceUsbDeactivate(void);
 s32 sceUsbGetState(void);
 s32 sceUsbStart(void *, u32, void *);
 s32 sceUsbStop(void *, u32, void *);
+s32 sceUsbstorBootGetDataSize(s32 *size);
 M2C_UNK sceUsbstorBootRegisterNotify(s32);
 M2C_UNK sceUsbstorBootSetCapacity(M2C_UNK);
+s32 sceUsbstorBootSetLoadAddr(void *addr);
+s32 sceUsbstorBootSetStatus(s32 status);
 s32 sceUsbstorBootUnregisterNotify(s32 evf);
 s32 sceUsbstorGetStatus(void);
 M2C_UNK sceVshBridge_C62E0B0D(s32);
@@ -1573,6 +1591,7 @@ s32 sce_paf_private_rand(void);
 s32 sce_paf_private_snprintf(char *buf, s32 size, const char *fmt, ...);
 void sce_paf_private_srand(u32 seed);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
+char *sce_paf_private_strcpy(char *dst, const char *src);
 s32 sce_paf_private_strlen(const char *s);
 const char *sce_paf_private_strstr(const char *s, const char *sub);
 s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);

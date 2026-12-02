@@ -1242,7 +1242,35 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00010940);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00010958);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00010974);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00000770(void)
+{
+    struct RegParam param;
+    s32 err;
+    s32 i;
+
+    func_00000A94();
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, "/system");
+    param.namelen = sce_paf_private_strlen("/system");
+    param.unk2 = 1;
+    param.unk3 = 1;
+    err = sceRegRemoveRegistry(&param);
+    if (err != 0) {
+        return err;
+    }
+    sceIoRemove("flash1:/vsh/theme/wallpaper.bmp");
+    for (i = 0; D_00012714[i] != 0; i++) {
+        sceIoRemove(D_00012714[i]);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000770);
 #endif
 
@@ -1983,9 +2011,37 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001994);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000016C8);
+
+s32 func_00001AEC(void)
+{
+    u32 bits;
+    s32 ret;
+
+    for (;;) {
+        if (sceKernelWaitEventFlag(D_00014F44, 0x1F, 0x21, &bits, 0) < 0) {
+            return -1;
+        }
+        if (bits & 1) {
+            sceUsbstorBootGetDataSize(&D_00014F4C);
+            D_00014F48 = vsh::FixedAlloc::Instance()->Lock(D_0001A6A0);
+            if (D_00014F48 == 0) {
+                return -1;
+            }
+            sceUsbstorBootSetLoadAddr(D_00014F48);
+            sce_paf_private_memset(D_00014F48, 0, D_00014F4C);
+            sceUsbstorBootSetStatus(1);
+        } else if (!(bits & 2)) {
+            ret = 0;
+            if (!(bits & 0x10)) {
+                ret = -1;
+            }
+            return ret;
+        }
+    }
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001AEC);
 #endif
 
