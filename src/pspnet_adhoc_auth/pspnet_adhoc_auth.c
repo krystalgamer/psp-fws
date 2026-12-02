@@ -752,7 +752,41 @@ out:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_0000203C);
 #endif
 
+#if FW_VERSION == 100
+void func_000021D8(AuthCtx *ctx, Peer *peer)
+{
+	int locked;
+	struct mbuf *m;
+	int s;
+
+	locked = func_00003FBC();
+	if (peer != NULL && peer->state == 4) {
+		char hdr[0x20] = {0};
+		unsigned int data[4];
+
+		data[0] = htonl(++M2C_FIELD(peer, unsigned int *, 0x2F4));
+		data[1] = 0;
+		data[2] = 0;
+		data[3] = 0;
+		if (sceMemab_driver_E6D3ACE2(&peer->sa, data, 0x10, hdr, 1) < 0)
+			goto out;
+		m = func_0000268C(ctx, 8, hdr);
+		if (m)
+			send_pkt(ctx, m, peer->sa.mac.data);
+		s = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
+			M2C_FIELD(peer, int *, 0x2E4) = 0;
+		}
+		M2C_FIELD(peer, int *, 0x2E4) = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
+		sceKernelCpuResumeIntr(s);
+	}
+out:
+	func_00003AC8(locked);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000021D8);
+#endif
 
 #if FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001FE8);
@@ -1008,7 +1042,49 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000032C4);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003540);
 
+#if FW_VERSION == 100
+void func_000037C8(AuthCtx *ctx, Peer *peer, char *pkt)
+{
+	SaKey key;
+	int s;
+
+	if (ctx->unk0 != 1)
+		return;
+	if (peer == NULL)
+		return;
+	if (peer->state != 2)
+		return;
+	key = peer->sa.key;
+	if (sceAdhocBBAuth5(&key, pkt + 0x14) < 0)
+		return;
+	s = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2DC) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2DC));
+		M2C_FIELD(peer, int *, 0x2DC) = 0;
+	}
+	sceKernelCpuResumeIntr(s);
+	peer->sa.key = key;
+	M2C_FIELD(peer, int *, 0x2F4) = 0;
+	M2C_FIELD(peer, int *, 0x2F8) = 0;
+	s = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
+		M2C_FIELD(peer, int *, 0x2E8) = 0;
+	}
+	M2C_FIELD(peer, int *, 0x2E8) = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
+	sceKernelCpuResumeIntr(s);
+	s = sceKernelCpuSuspendIntr();
+	if (M2C_FIELD(peer, int *, 0x2E4) > 0) {
+		sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E4));
+		M2C_FIELD(peer, int *, 0x2E4) = 0;
+	}
+	M2C_FIELD(peer, int *, 0x2E4) = sceKernelSetAlarm(ctx->unkE4, func_0000361C, (char *)peer + 0x2AC);
+	sceKernelCpuResumeIntr(s);
+	func_00003E5C(ctx, peer, 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000037C8);
+#endif
 
 #if FW_VERSION == 100
 typedef struct { char b[4]; } AuthSeq4;
