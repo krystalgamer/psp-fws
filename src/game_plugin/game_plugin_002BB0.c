@@ -1592,12 +1592,12 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007C5C);
 #endif
 
 #if FW_VERSION == 100
-void func_00007148(Class_00011F38 *obj)
+void GameJob::Cancel()
 {
-    if (obj->unk04 == 1 && obj->unk08 != 0) {
-        Job_Cancel2(0, obj->unk08);
-        obj->unk04 = 3;
-        obj->unk08 = 0;
+    if (state == 1 && job != 0) {
+        Job_Cancel2(0, job);
+        state = 3;
+        job = 0;
     }
 }
 #else
@@ -1639,11 +1639,34 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006330);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000072F4);
 #endif
 
+#if FW_VERSION == 100
+VListItem *Class_00011F38::Find(s32 id)
+{
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
+        VListItem *item = (VListItem *) *it;
+        if (item->id == id) {
+            return item;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007400);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000744C);
 
+#if FW_VERSION == 100
+void Class_00011F38::CancelJobs()
+{
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
+        ((GameListEntry *) *it)->jobA.Cancel();
+        ((GameListEntry *) *it)->jobB.Cancel();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000074D0);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006578);

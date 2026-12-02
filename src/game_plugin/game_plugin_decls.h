@@ -508,6 +508,7 @@ public:
 class VListItem {
 public:
     virtual ~VListItem();
+    s32 id;                 /* +0x04 */
 };
 #endif
 
@@ -520,7 +521,28 @@ public:
     s32 unk08;              /* +0x08 job */
     s32 unk0C;
     VList list;             /* +0x10 */
-    void Reset() __asm__("func_0000744C");    /* delete the items, clear the list and the state */
+    void Reset() __asm__("func_0000744C");
+    VListItem *Find(s32 id) __asm__("func_00007400");
+    void CancelJobs() __asm__("func_000074D0");    /* delete the items, clear the list and the state */
+};
+#endif
+
+#ifdef __cplusplus
+/* a cancellable job slot (state 1: running, 3: cancelled) */
+class GameJob {
+public:
+    s32 unk00;
+    s32 state;              /* +0x04 */
+    s32 job;                /* +0x08 */
+    s32 unk0C;
+    void Cancel() __asm__("func_00007148");
+};
+/* the entries of D_000115B0's list */
+class GameListEntry : public VListItem {
+public:
+    u8 unk08[0xC - 0x8];
+    GameJob jobA;           /* +0x0C */
+    GameJob jobB;           /* +0x1C */
 };
 #endif
 
@@ -586,6 +608,8 @@ typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
 typedef struct GameArg GameArg;
+typedef struct GameJob GameJob;
+typedef struct GameListEntry GameListEntry;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
@@ -634,6 +658,9 @@ struct GameArg {
     void *vptr;
     u8 pad4[0x10];
     u8 unk14[0xC];
+};
+struct GameListEntry {
+    void *vptr;
 };
 struct MiconPointee {
     void *vptr;
@@ -928,7 +955,7 @@ void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #ifdef __cplusplus
-s32 func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg);
+void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg);
 #endif
 void func_00002A98(s32 arg0, void *arg1);
 #ifdef __cplusplus
@@ -1022,17 +1049,11 @@ void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_00006F48(void);
 void func_00007024(s32 arg0);
-#ifdef __cplusplus
-void func_00007148(Class_00011F38 *obj);
-#endif
 s32 func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
-#endif
-#ifdef __cplusplus
-s32 func_000074D0(Class_00011F38 *obj);
 #endif
 #ifdef __cplusplus
 void func_000074E0(Class_00012158 *mgr, s32 mode);

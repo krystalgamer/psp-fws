@@ -1350,11 +1350,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BDC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
+void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
 {
     InputDevice_PspPad_Lock();
     w->SetInterval(1, 100.0f, cb, arg);
-    return func_000074D0(&D_000115B0);
+    D_000115B0.CancelJobs();
 }
 #endif
 
