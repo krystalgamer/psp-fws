@@ -1034,7 +1034,24 @@ Class_0001F5F8_2::~Class_0001F5F8_2() {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000654(void *arg0) {
+    s32 r;
+
+    if ((r = func_0000E870(arg0)) < 0) {
+        if (M2C_FIELD(arg0, s32 *, 0xA34) != 0) {
+            func_0000A734(M2C_FIELD(arg0, s32 *, 0xA34));
+            M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        }
+        return r;
+    }
+    func_0000A734(M2C_FIELD(arg0, s32 *, 0xA34));
+    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000654);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
