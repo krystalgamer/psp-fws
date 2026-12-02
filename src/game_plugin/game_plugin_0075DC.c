@@ -84,33 +84,92 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011F38);
 
 __asm__(".globl _ZTV14Class_00011F38\n_ZTV14Class_00011F38 = D_00011F38 - 8\n");
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)
+{
+    if (D_000116C8 != 0) {
+        return D_000116C8;
+    }
+    Str_00000E88Local msg;
+
+    switch (err) {
+    case (s32) 0x80108508:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_notload_disc", -1);
+        break;
+    case (s32) 0x80108501:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msggame_error_no_game", -1);
+        break;
+    case (s32) 0x80108502:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_content_corrupted_game", -1);
+        break;
+    case (s32) 0x80108503:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_ms_no_access_game", -1);
+        break;
+    case (s32) 0x80108504:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_memory_low_update", -1);
+        break;
+    case (s32) 0x80108509:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_wrong_region_game", -1);
+        break;
+    case (s32) 0x8010850A:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_update_require", -1);
+        break;
+    default:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_internal", -1);
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        break;
+    }
+    if (cb == 0) {
+        cb = func_000076A0;
+    }
+    if (arg == 0) {
+        arg = (void *) err;
+    }
+    D_0001157C.unk8->PlaySound("snd_system_ng");
+    D_000116C8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(s32, paf::PhWidget *)) cb, a4, 0, arg);
+    return D_000116C8;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006790);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00010FE4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00010FF4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_0001100C);
+#endif
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011034);
+#endif
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011058);
+#endif
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000076E8);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012038);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012050);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00019AF8);
@@ -159,7 +218,9 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011914);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000110B8);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -185,7 +246,9 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00012508);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000110D8);
+#endif
 #endif
 
 #if FW_VERSION < 271
@@ -215,7 +278,7 @@ s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4
     if (cb == 0) {
         cb = func_000076A0;
     }
-    D_0001157C.unk8->PlaySound(D_00010FE4);
+    D_0001157C.unk8->PlaySound("snd_system_ng");
     D_000116C8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(s32, paf::PhWidget *)) cb, a4, 0, arg);
     return D_000116C8;
 }

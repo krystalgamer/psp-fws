@@ -137,3 +137,6 @@ func_0000E3F0 = 0x0000E3F0; // type:func
 func_0000E50C = 0x0000E50C; // type:func
 func_0000E710 = 0x0000E710; // type:func
 func_0000FC3C = 0x0000FC3C; // type:func
+D_00010DBC = 0x00010DBC; // force_not_migration:True
+D_00010DC8 = 0x00010DC8; // force_not_migration:True
+D_00010DD8 = 0x00010DD8; // force_not_migration:True

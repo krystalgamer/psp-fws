@@ -327,7 +327,42 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007E9C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000AB98);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008164);
+void func_00008164(OskEdit *o)
+{
+    if (o->view == 0) {
+        return;
+    }
+    if (o->text418 == 0) {
+        o->text418 = (paf::PhText *) o->view->FindWidget(D_00012230);
+    }
+    if (o->text410 == 0) {
+        o->text410 = (paf::PhText *) o->view->FindWidget(D_00012228);
+    }
+    if (o->text418 == 0 || o->text410 == 0) {
+        return;
+    }
+    if (o->unk454 != 1) {
+        return;
+    }
+    o->unk458 = 0;
+    if (o->unk468 > 0) {
+        o->unk460 += o->unk468;
+        o->unk468 = 0;
+    }
+    if (o->onCommit != 0) {
+        o->onCommit(o->cbArg, 0);
+    }
+    func_0000B1C0(o, o->unk480);
+    func_00009C14();
+    o->unk484 = 0;
+    if (o->unk468 > 0) {
+        o->unk460 = o->unk464 + o->unk468;
+    }
+    o->unk470 = 0;
+    o->unk468 = 0;
+    o->unk464 = o->unk460;
+    o->unk46C = o->unk460;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000826C);
 
@@ -414,7 +449,31 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008F78);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C2D4);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000090A0);
+s32 func_000090A0(OskEdit *o)
+{
+    s32 a = o->unk46C;
+    s32 b = o->unk464;
+    s32 start = b < a ? b : a;
+    s32 endA = a + o->unk470;
+    s32 endB = b + o->unk468;
+    s32 n;
+
+    if (endA < endB) {
+        n = endB - start;
+    } else {
+        n = endA - start;
+    }
+    if (n > 0) {
+        o->text418->EraseText(start, n);
+    }
+    o->unk464 = start;
+    o->unk46C = start;
+    o->unk460 = start;
+    o->unk468 = 0;
+    o->unk470 = 0;
+    func_00008408(o, o->unk454);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C404);
 
@@ -690,7 +749,7 @@ void func_00009C00(s32 arg0, s32 arg1) {
     D_0000F394 = arg1;
 }
 
-void func_00009C14(s32 arg0) {
+void func_00009C14(void) {
     func_00009F7C();
 }
 
@@ -809,5 +868,30 @@ void func_0000EDB8(void *dst, s32 c, s32 n)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A310);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A478);
+s32 func_0000A478(s32 key, s32 prev)
+{
+    if (D_0000F38C != 0) {
+        func_00009FD8();
+        func_00009F7C();
+        goto first;
+    }
+    if (prev == key) {
+        D_0000F388 = func_0000E0B8(D_0000F388);
+        if (*D_0000F388 == 0) {
+            D_0000F388 = D_0000F3B8[key].chars[0];
+        }
+    } else {
+        func_00009FD8();
+first:
+        D_0000F388 = D_0000F3B8[key].chars[0];
+    }
+    if (func_0000A1B8() != 0) {
+        if (D_0000F3B8[key].count >= 2) {
+            return 1;
+        }
+        func_00009FD8();
+    }
+    func_00009F7C();
+    return 0;
+}
 #endif

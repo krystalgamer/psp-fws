@@ -1100,7 +1100,37 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000584C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+/* its strings, then func_00004FE8's float literals, then its own */
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010DBC);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010DC8);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010DD8);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CCC);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD0);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD4);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD8);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CDC);
+INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CE0);
+
+void func_00005580(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001157C.unk8->PlaySound(D_00010DBC);
+        vsh::ShowButtonNavigation_Back(false);
+        D_00011674_v100->IconMove(D_00011674_v100->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+        D_00011674_v100->IconSize(D_00011674_v100->GetFocus(), vec4(144.0f, 80.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+        D_0001157C.view->PageClose(D_00010DC8);
+        func_00006BA0(true);
+        func_00002BB0(200.0f, 200.0f);
+        vsh::OptionMenu::Show();
+        D_0001157C.view->PageActivate(D_00010DD8);
+        D_0001169C_v100 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005580);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000055D8);
 
@@ -1129,13 +1159,21 @@ Str_00000E88 &Str_00000E88::operator=(const Str_00000E88 &o)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN12Str_00000E88aSERKS_);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CCC);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD8);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011628);
@@ -1145,15 +1183,21 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011628);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E80_v201);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CDC);
+#endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if (FW_VERSION < 150 && FW_VERSION != 100) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CE0);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CE4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CE8);
+#endif
 
 #if FW_VERSION >= 340
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00016814);
@@ -1208,9 +1252,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005E54);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E08);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
 #endif

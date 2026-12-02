@@ -663,6 +663,7 @@ public:
     void ShowItems(float time, float delay);
     void BlinkStart(float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void IconSize(int item, const vec4 &size, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -946,6 +947,9 @@ extern const char D_00010698[];
 extern const char D_00010B38[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
+extern const char D_00010DBC[];
+extern const char D_00010DC8[];
+extern const char D_00010DD8[];
 extern s32 D_00010E80;
 extern const float D_00010EA8;
 extern const char D_00010FE4[];
@@ -999,6 +1003,7 @@ extern paf::PhWidget *D_00011690;
 #endif
 extern s32 D_00011694;
 extern s32 D_00011698;
+extern s32 D_0001169C_v100;
 extern s32 D_000116A4;
 #ifdef __cplusplus
 extern paf::Module *D_000116A8;
@@ -1363,6 +1368,9 @@ void func_00004EB0(paf::PhWidget *plane);
 #endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
+void func_00005580(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
 void func_0000577C(paf::PhWidget *w);
 #endif
 #ifdef __cplusplus
@@ -1386,7 +1394,7 @@ void func_0000610C(void);
 void func_0000612C(void *arg0);
 void func_000062D4(void);
 void func_000062F0(s32 arg0, s32 arg1);
-void func_00006330(Class_00011F38 *list, s32 id);
+void func_00006330(Class_00011F38 *mgr, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, s32, s32);
 void func_00006580(void);
@@ -1400,7 +1408,7 @@ s32 func_00006768(void);
 void func_00006768(void);
 #endif
 #ifdef __cplusplus
-void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
+s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);
 #endif
 void func_00006974(void);
 #ifdef __cplusplus

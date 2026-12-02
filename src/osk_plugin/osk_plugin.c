@@ -2844,7 +2844,19 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhWidget *plane = w->unk1D0;
+    VWStr msg(scePaf_BB3CBD19(D_0000F140, D_000118E8, -1));
+
+    sceVshCommonGui_1A6F3382(plane, &msg, 0, func_0000326C, 7, 1, w);
+    D_0000F2A8 = 0;
+    D_0000F2A9 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000032F0);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
@@ -5278,7 +5290,7 @@ void func_00009C00(s32 arg0, s32 arg1) {
     D_0000F394 = arg1;
 }
 
-void func_00009C14(s32 arg0) {
+void func_00009C14(void) {
     func_00009F7C();
 }
 #endif
