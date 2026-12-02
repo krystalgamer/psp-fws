@@ -2135,11 +2135,109 @@ INCLUDE_ASM("nonmatchings/libhttp", RecvResponseHeader);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+int GetHttpReq(int target_id, SceHttpReq **dst) {
+    SceHttpReq *p = &D_0000DF18;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = sceKernelSuspendDispatchThread();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            ret = 0;
+            *dst = p;
+            p->reference_counter++;
+            break;
+        }
+        if (target_id < p->id) {
+            ret = 0x80431100;
+            *dst = NULL;
+            break;
+        }
+        p = p->next;
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (p == NULL) {
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", GetHttpReq);
+#endif
 
-INCLUDE_ASM("nonmatchings/libhttp", GetHttpConnection);
+int GetHttpConnection(int target_id, SceHttpConn **dst) {
+    SceHttpConn *p = &D_0000DDB0;
+    int ret = 0;
+    int intr;
 
-INCLUDE_ASM("nonmatchings/libhttp", GetHttpTmpl);
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = sceKernelSuspendDispatchThread();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            ret = 0;
+            *dst = p;
+            p->reference_counter++;
+            break;
+        }
+        if (target_id < p->id) {
+            ret = 0x80431100;
+            *dst = NULL;
+            break;
+        }
+        p = p->next;
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (p == NULL) {
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+
+int GetHttpTmpl(int target_id, SceHttpTmpl **dst) {
+    SceHttpTmpl *p = &D_0000DD2C;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = sceKernelSuspendDispatchThread();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            ret = 0;
+            *dst = p;
+            p->reference_counter++;
+            break;
+        }
+        if (target_id < p->id) {
+            ret = 0x80431100;
+            *dst = NULL;
+            break;
+        }
+        p = p->next;
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (p == NULL) {
+        *dst = NULL;
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
 
 int InsertNewHttpTmpl(SceHttpTmpl *new_template) {
     SceHttpTmpl *p = &D_0000DD2C;
