@@ -1072,7 +1072,43 @@ INCLUDE_ASM("nonmatchings/iofilemgr", sceIoSetAsyncCallback);
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/iofilemgr", D_00004594);
 
-INCLUDE_ASM("nonmatchings/iofilemgr", do_close);
+s32 do_close(SceUID fd, s32 async, s32 remove)
+{
+	SceIoIob *iob;
+	u32 oldK1;
+	s32 ret;
+
+	oldK1 = shiftK1();
+	ret = validate_fd(fd, 0, 4, 2, &iob);
+	if (ret < 0)
+		goto out;
+	if (iob->i_flgs & 8) {
+		setK1(oldK1);
+		Kprintf(D_00004594, "do_close", fd);
+		return 0x80020323;
+	}
+	if (iob->i_de == NULL) {
+		ret = 0;
+		if (async)
+			ret = start_async(iob, 0);
+	} else {
+		if (iob->i_de->d_dp->dt_func->df_close == NULL) {
+			setK1(oldK1);
+			return 0x80020325;
+		}
+		if (!async) {
+			ret = iob->i_de->d_dp->dt_func->df_close(iob);
+			if (ret >= 0)
+				ret = 0;
+		} else
+			ret = start_async(iob, 2);
+	}
+	if (remove && ret >= 0)
+		free_iob(iob);
+out:
+	setK1(oldK1);
+	return ret;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -2142,7 +2178,26 @@ s32 alloc_iob(SceIoIob **outIob) {
     return 0x80020320;
 }
 
-INCLUDE_ASM("nonmatchings/iofilemgr", free_iob);
+s32 free_iob(SceIoIob *iob)
+{
+	s32 intr;
+
+	iob_power_unlock(iob);
+	intr = sceKernelCpuSuspendIntr();
+	if (iob->asyncThread != 0) {
+		sceKernelTerminateDeleteThread(iob->asyncThread);
+		sceKernelDeleteSema(iob->asyncSema);
+		sceKernelDeleteEventFlag(iob->asyncEvFlag);
+		iob->asyncEvFlag = 0;
+		iob->asyncSema = 0;
+		iob->asyncThread = 0;
+	}
+	iob->i_flgs = 0;
+	iob->i_de = NULL;
+	iob->fd = -1;
+	sceKernelCpuResumeIntr(intr);
+	return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -2627,7 +2682,19 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00002578);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/iofilemgr", strcmp_bs);
+s32 strcmp_bs(const char *s1, const char *s2)
+{
+	if (s1 == NULL || s2 == NULL) {
+		if (s1 == s2)
+			return 0;
+		return (s1 == NULL) ? -1 : 1;
+	}
+	while (tolower(*s1) == tolower(*s2++)) {
+		if (*s1++ == '\0')
+			return 0;
+	}
+	return *s1 - *(s2 - 1);
+}
 #endif
 
 #if FW_VERSION < 150
