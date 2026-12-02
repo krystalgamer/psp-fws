@@ -182,7 +182,39 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A698);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_00011378);
 
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009318);
+#define CMP_FIELD(f) \
+    if (r == 0) { \
+        if (p->detail.st_mtime.f < q->detail.st_mtime.f) { \
+            r = 1; \
+        } else if (q->detail.st_mtime.f < p->detail.st_mtime.f) { \
+            r = -1; \
+        } \
+    }
+s32 func_00009318(void *a, void *b)
+{
+    GameItem *x = (GameItem *) a;
+    GameItem *y = (GameItem *) b;
+    GameItemInfo *p;
+    GameItemInfo *q;
+    s32 r;
+
+    sce_paf_private_printf("arg1=0x%x, arg2=0x%x\n", x->info, y->info);
+    p = x->info;
+    r = 0;
+    if (p != 0) {
+        q = y->info;
+        if (q != 0) {
+            CMP_FIELD(year)
+            CMP_FIELD(month)
+            CMP_FIELD(day)
+            CMP_FIELD(hour)
+            CMP_FIELD(minute)
+            CMP_FIELD(second)
+        }
+    }
+    return r;
+}
+#undef CMP_FIELD
 #endif
 
 #if FW_VERSION >= 282
