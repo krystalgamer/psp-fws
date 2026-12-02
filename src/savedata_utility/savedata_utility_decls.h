@@ -315,6 +315,14 @@ public:
     virtual ~Class_000250E0();
     void Init() __asm__("func_00008E24");
     void Clear() __asm__("func_00008E40");
+    u8 Get(s32 i) __asm__("func_0000966C");
+
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 #endif
 
@@ -1642,6 +1650,13 @@ struct Class_00024D50_9 {
 };
 struct Class_00024E28 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 struct Class_00024F10 {
     void *vptr;
@@ -1681,6 +1696,13 @@ struct Class_00024FE8 {
 };
 struct Class_000250E0 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 struct Class_000250F0 {
     void *vptr;
@@ -1754,6 +1776,13 @@ struct Class_00027328_8 {
 };
 struct Class_00027400 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 struct Class_00027578 {
     void *vptr;
@@ -1889,7 +1918,6 @@ extern s32 D_00028268;
 extern M2C_UNK D_00028288;
 extern s32 D_00028394;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern M2C_UNK func_00001438;
 extern M2C_UNK func_00001DE0;
 extern M2C_UNK func_00001F04;
 extern M2C_UNK func_000023B8;
@@ -2035,6 +2063,7 @@ void func_00000EA8(void);
 s32 func_00000F90(void *, s32);
 M2C_UNK func_00001040(s32, s32);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
+void func_00001438(void *arg0, u32 err);
 void func_00001470(void);
 void func_00001478(void *arg0, void *arg1);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1);
@@ -2595,7 +2624,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
