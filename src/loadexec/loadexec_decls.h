@@ -30,7 +30,7 @@ s32 LoadExecForUser_D1FB50DC(s32);
 s32 func_000017D8(void);
 s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags);
 s32 func_00001A98(void);
-s32 func_00001B64(s32, s32, s32, s32, s32);
+s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags);
 void func_00001C70(s32 arg0);
 s32 func_00001D6C(s32, s32, s32, s32, s32);
 s32 func_00001FA8(s32, s32, s32, s32);

@@ -1023,7 +1023,79 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002F20);
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002F50);
 
+#if FW_VERSION < 103
+s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags)
+{
+    LoadExecOpt *opt = param;
+    LoadExecOpt local;
+    s32 ret;
+    u32 k1 = shiftK1();
+
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf(D_00002F50, "LoadExecBufferVSH", apiType);
+        setK1(k1);
+        return 0x80020149;
+    }
+    if (size == 0 && buf != NULL) {
+        setK1(k1);
+        return 0x8002014B;
+    }
+    if (buf != NULL && k1IsUserMode() && (s32)((u32)buf | size | ((u32)buf + size)) < 0) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    if (opt != NULL) {
+        if (k1IsUserMode() && (s32)((u32)opt | ((u32)opt + 0x10)) < 0) {
+            setK1(k1);
+            Kprintf(D_00002F20, "LoadExecBufferVSH", opt);
+            return 0x800200D3;
+        }
+        if (opt->key != NULL && k1IsUserMode() && (s32)opt->key < 0) {
+            Kprintf(D_00002E78, "LoadExecBufferVSH", opt->key);
+            return 0x800200D3;
+        }
+        if (opt->path != NULL && k1IsUserMode() && (s32)opt->path < 0) {
+            Kprintf(D_00002EA4, "LoadExecBufferVSH", opt->path);
+            return 0x800200D3;
+        }
+        if (opt->unk1C != 0 && k1IsUserMode() && opt->unk1C < 0) {
+            Kprintf(D_00002ED4, "LoadExecBufferVSH", opt->unk1C);
+            return 0x800200D3;
+        }
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(k1);
+        return 0x80020064;
+    }
+    local.size = sizeof(local);
+    local.unk20 = flags;
+    if (opt != NULL) {
+        local.args = opt->args;
+        local.argp = opt->argp;
+        local.key = opt->key;
+        local.unk10 = opt->unk10;
+        local.unk14 = opt->unk14;
+        local.path = opt->path;
+        local.unk1C = opt->unk1C;
+    } else {
+        local.args = 0;
+        local.argp = NULL;
+        local.key = NULL;
+        local.unk10 = 0;
+        local.unk14 = 0;
+        local.unk1C = 0; /* SCE bug: local.path stays uninitialised */
+    }
+    if (local.key == NULL && local.path == NULL)
+        local.key = D_00002E40;
+    if (local.path == NULL)
+        local.path = D_00002E48;
+    ret = func_0000162C(apiType, size, (s32)buf, (s32)&local, 0);
+    setK1(k1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00001B64);
+#endif
 #endif
 
 #if FW_VERSION < 152
