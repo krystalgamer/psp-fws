@@ -577,6 +577,7 @@ public:
 /* vtable _ZTV14Class_00025348 is data (vptr = label - 8 + 8) */
 class Class_00025348 {
 public:
+    Class_00025348();
     Class_00025348(s32 owner, s32 arg2);
     virtual ~Class_00025348();
     s32 unk4;
@@ -599,6 +600,8 @@ public:
     UnkPolyObj *unk5C;
     char *unk60;
     s32 unk64;
+    s32 unk68;
+    Class_00024FA8(s32 owner, s32 arg2);
     virtual ~Class_00024FA8();
 };
 #endif
@@ -1842,6 +1845,7 @@ struct Class_00024FA8 {
     UnkPolyObj *unk5C;
     char *unk60;
     s32 unk64;
+    s32 unk68;
 };
 struct Class_00024FA8_2 {
     void *vptr;
@@ -2510,6 +2514,7 @@ s32 func_0000BA20(void *arg0, s32 arg1);
 s32 func_0000BA4C(void *arg0);
 void func_0000BA5C(void *arg0);
 void func_0000BAD8(void *arg0);
+void func_0000BBB0(void *self, s32 owner, s32 arg2);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BE0C(s32, s32, s32);

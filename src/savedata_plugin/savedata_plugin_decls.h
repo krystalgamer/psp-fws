@@ -400,6 +400,7 @@ public:
 /* vtable _ZTV14Class_000227B8 is data (vptr = label - 8 + 8) */
 class Class_000227B8 {
 public:
+    Class_000227B8();
     Class_000227B8(s32 owner, s32 arg2);
     virtual ~Class_000227B8();
     s32 unk4;

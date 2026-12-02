@@ -214,14 +214,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FDE4);
 
+#if FW_VERSION == 100
+Class_000227B8::Class_000227B8() : unk18(0) {
+    func_000102C4(this, 0, 0);
+    unk4 = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FED4);
+#endif
 #endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001220C);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000123C8);
+#endif
 
 #if FW_VERSION == 100
 Class_000227B8::Class_000227B8(s32 owner, s32 arg2) : unk18(0) {
