@@ -40,12 +40,19 @@ public:
 
     T *ptr;
 };
+/* a cross-media-bar item */
+class PhXmItem : public PhWidget {
+public:
+    int SetLabelAlpha(float a, float t1, float t2);
+    int BlinkStart(float t);
+};
 class PhMicon : public PhWidget {
 public:
     int GetMovie(MiconRCPtr<MovieResource> &movie) const;
     int GetMusic(MiconRCPtr<MusicResource> &music) const;
     bool IsPlaying(int a) const;
     int Play();
+    int Stop();
     int SetMovie(MiconRCPtr<MovieResource> const &movie, bool b);
     int SetMusic(MiconRCPtr<MusicResource> const &music);
 };
@@ -69,6 +76,10 @@ public:
     int SetModel(void *model, int a);
     int SetCurrentMotion(int motion, float t);
     int SetFrameRepeat(int n);
+    int GetCurrentMotion() const;
+    float GetFrame() const;
+    int SetFrameRate(float rate);
+    int SetFrame(float frame);
 };
 }
 }
@@ -249,14 +260,17 @@ class ContentInfo {
 public:
     ~ContentInfo();
     void Show(float a, float b);
+    void Home(float t1, float t2);
+    void Hide(float t1, float t2);
+    void DeleteMotion(float t1, float t2);
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
 
     s32 unk0;
     paf::PhWidget *unk4;
     paf::PhWidget *unk8;
-    s32 unkC;
-    paf::PhWidget *unk10;
+    paf::PhWidget *unkC;
+    paf::PhXmItem *unk10;
     paf::PhModel *unk14;
     paf::PhMicon *unk18;
     s32 unk1C;
@@ -264,6 +278,8 @@ public:
     s32 unk24;
     s32 unk28;
     u8 unk2C;   /* shown */
+    vec4 unk30; /* icon position */
+    vec4 unk40;
 };
 }
 }
@@ -342,6 +358,7 @@ typedef struct MusicResource MusicResource;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
+typedef struct PhXmItem PhXmItem;
 typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
 struct Class_000037F0 {
@@ -369,6 +386,9 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
+    void *vptr;
+};
+struct PhXmItem {
     void *vptr;
 };
 struct VAlloc {

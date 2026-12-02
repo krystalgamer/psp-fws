@@ -31,6 +31,7 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo7InitPosEv);
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000018B0);
 
 // symbol: _ZN3vsh11ContentInfo4ShowEff
+
 void vsh::ContentInfo::Show(float a, float b) {
     unk2C = 1;
     if (unk18 == 0) {
@@ -53,7 +54,26 @@ void vsh::ContentInfo::Show(float a, float b) {
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00001C78);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4HideEff);
+// symbol: _ZN3vsh11ContentInfo4HideEff
+void vsh::ContentInfo::Hide(float t1, float t2) {
+    unk2C = 0;
+    if (__builtin_expect(unk14 != 0, 0)) {
+        unk14->SetAnim(0x1000003, t1, t2, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (__builtin_expect(unk8 != 0, 0)) {
+        unk8->SetAnim(0x1000003, t1, t2, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (__builtin_expect(unkC != 0, 0)) {
+        unkC->SetAnim(0x1000002, t1, t2, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    }
+    if (__builtin_expect(unk10 != 0, 0)) {
+        unk10->SetAnim(0x1000003, t1, t2, 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+        unk10->SetLabelAlpha(0.0f, t1, t2);
+    }
+    if (__builtin_expect(unk18 != 0, 0)) {
+        unk18->Stop();
+        unk18->SetAnim(0x1000003, t1, t2, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002128);
 
@@ -80,7 +100,23 @@ void func_00002DC0(vsh::ContentInfo *info, const vec4 &v, float t1, float t2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo12DeleteMotionEff);
+// symbol: _ZN3vsh11ContentInfo12DeleteMotionEff
+
+void vsh::ContentInfo::DeleteMotion(float t1, float t2) {
+    paf::PhWidget *icon;
+
+    icon = unk10;
+    if (__builtin_expect(icon != 0, 0)) {
+        icon->SetAnim(0x1000005, t1, t2, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    icon = unk18;
+    if (__builtin_expect(icon != 0, 0)) {
+        icon->SetAnim(0x1000005, t1, t2, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (__builtin_expect(unk4 != 0, 0)) {
+        unk4->SetTimeout(0x6F, t1 + t2, func_00002F78, this);
+    }
+}
 
 void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     vsh::ContentInfo *info = (vsh::ContentInfo *) arg;
