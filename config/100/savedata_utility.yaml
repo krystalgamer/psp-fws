@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, savedata_utility]
       - [0x49F4, c, savedata_utility_006DD4]
       - [0x9FF8, c, savedata_utility_010FEC]
+      - [0xB03C, c, savedata_utility_00AFBC]
       - [0xBC28, c, savedata_utility_00BBA8]
       - [0xBC54, c, savedata_utility_00BBD4]
       - [0xE7AC, c, savedata_utility_015C1C]
