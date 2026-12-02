@@ -13,6 +13,12 @@
 #include "k1.h"
 #include "me_wrapper_decls.h"
 
+typedef struct {
+    u8 unk0[0x24];
+    void *unk24;
+    void *unk28;
+} MeAuBuf;
+
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_B655AD4E);
 
@@ -182,11 +188,6 @@ s32 sceMeWrapper_driver_06F0236A(s32 mode, s32 *ctx) {
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_176BBE07);
 
-typedef struct {
-    u8 unk0[0x24];
-    void *unk24;
-    void *unk28;
-} MeAuBuf;
 s32 sceMeWrapper_driver_DE2E7E89(s32 mode, s32 *ctx) {
     s32 ret;
     s32 r;
