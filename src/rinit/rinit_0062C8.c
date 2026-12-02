@@ -1,3 +1,4 @@
+/* cflags: -O2 -fno-builtin */
 #include "common.h"
 /* newlib locale/locale.c (a newer revision than 1.12.0) */
 #include "rinit_decls.h"
@@ -5,22 +6,33 @@
 
 INCLUDE_RODATA("nonmatchings/rinit_0062C8", D_0000BEB0);
 
-INCLUDE_RODATA("nonmatchings/rinit_0062C8", D_0000BEB4);
+#define CHAR_MAX 127
+static const struct lconv lconv = {
+    ".", "", "", "", "", "", "", "", "", "",
+    CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX
+};
 
-INCLUDE_RODATA("nonmatchings/rinit_0062C8", D_0000BEB8);
+/* charset's "ISO-8859-1" (charset itself is in the asm .data); push/pop keeps cc1's
+   idea of the current section (.rdata) right for the "C" that follows */
+__asm__(".pushsection .rodata\n.include \"nonmatchings/rinit_0062C8/D_0000BEEC.s\"\n.popsection");
 
-INCLUDE_RODATA("nonmatchings/rinit_0062C8", D_0000BEBC);
-
-INCLUDE_RODATA("nonmatchings/rinit_0062C8", D_0000BEEC);
-
-INCLUDE_ASM("nonmatchings/rinit_0062C8", _setlocale_r);
+char *_setlocale_r(struct _reent *p, int category, const char *locale) {
+    if (locale) {
+        if (strcmp(locale, "C") && strcmp(locale, "")) {
+            return 0;
+        }
+        p->_current_category = category;
+        p->_current_locale = locale;
+    }
+    return "C";
+}
 
 char *__locale_charset(void) {
     return charset;
 }
 
 struct lconv *_localeconv_r(struct _reent *data) {
-    return &D_0000BEBC;
+    return (struct lconv *)&lconv;
 }
 
 char *setlocale(int category, const char *locale) {
@@ -30,3 +42,6 @@ char *setlocale(int category, const char *locale) {
 struct lconv *localeconv(void) {
     return _localeconv_r(_REENT);
 }
+
+/* the next object (mprec.o, doubles) has 8-aligned .rodata; fix_old_gas forces 4, so pad here */
+__asm__(".pushsection .rodata\n.align 3\n.popsection");
