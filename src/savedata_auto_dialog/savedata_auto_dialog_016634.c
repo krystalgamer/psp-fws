@@ -323,9 +323,27 @@ end:
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019B78);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001A75C);
+s32 func_0001A75C(char *buf, u32 size, s32 a) {
+    SfWriter w;
+    SfMemBuf b;
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001A7C4);
+    b.base = buf;
+    b.left = size;
+    b.pos = 0;
+    w.write = func_0001993C;
+    w.ctx = &b;
+    return func_00019B78(&w, a);
+}
+
+s32 func_0001A7C4(s32 fd, s32 a) {
+    SfWriter w;
+    u16 f;
+
+    f = fd;
+    w.write = func_000198F4;
+    w.ctx = &f;
+    return func_00019B78(&w, a);
+}
 #endif
 
 #if FW_VERSION < 152
@@ -387,7 +405,21 @@ s32 func_0001AACC(const void *a, const void *b) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AACC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 152
+void func_0001AB9C(SfFile *f) {
+    if (f->flags & 4) {
+        return;
+    }
+    if (f->flags & 2) {
+        return;
+    }
+    func_00013DD8((void *) f->entries, f->numEntries, 0x10, func_0001AACC);
+    f->flags |= 4;
+    f->numEntries = ((SfTable *) f->table)->count;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AB9C);
 #endif
 
@@ -406,9 +438,18 @@ s32 func_0001AE30(const void *key, const void *elem) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AE30);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AEA4);
+#if FW_VERSION < 152
+void *func_0001AEA4(SfFile *f, const char *name) {
+    func_0001AB9C(f);
+    return func_00013BE4(name, (void *) f->entries, ((SfTable *) f->table)->count, 0x10, func_0001AE30);
+}
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AEA4);
+#endif
+
+#if FW_VERSION < 201
 s32 func_0001AF70(const void *key, const void *elem) {
     const SfKeyCtx *c;
     const SfIndexEntry *e;
@@ -417,7 +458,19 @@ s32 func_0001AF70(const void *key, const void *elem) {
     e = (const SfIndexEntry *) elem;
     return func_00013B48(c->key, c->keyTable + e->keyOffset);
 }
+#endif
 
+#if FW_VERSION < 152
+void *func_0001AFE0(SfFile *f, const char *key) {
+    SfKeyCtx ctx;
+
+    ctx.key = key;
+    ctx.keyTable = (const char *) f->unkC;
+    return func_00013BE4(&ctx, (void *) f->index, ((SfTable *) f->table)->count, 0x10, func_0001AF70);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AFE0);
 #endif
 
