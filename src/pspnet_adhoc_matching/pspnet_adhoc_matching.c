@@ -1922,7 +1922,26 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002BD0);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000035C4);
 #endif
 
+#if FW_VERSION < 201
+typedef struct AmNode {
+    struct AmNode *next;
+    s32 state;
+} AmNode;
+s32 func_00003674(u8 *ctx, s32 min) {
+    AmNode *p;
+    volatile s32 n; /* stack store kept by the target */
+    s32 c = 0;
+
+    for (p = *(AmNode **)(ctx + 0x6C); p != NULL; p = p->next) {
+        if (p->state >= min)
+            c++;
+    }
+    n = c;
+    return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003674);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003390);
