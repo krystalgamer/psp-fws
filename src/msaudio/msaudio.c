@@ -339,7 +339,25 @@ INCLUDE_ASM("nonmatchings/msaudio", func_000019D4);
 INCLUDE_ASM("nonmatchings/msaudio", func_00001A2C);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00001A58(void)
+{
+    s32 ret;
+    s32 i;
+
+    ret = func_000003A4(&D_00003080.sema);
+    if (ret >= 0) {
+        for (i = 0; i < 3; i++) {
+            if (D_00003080.slots[i].used != 0)
+                func_00001B78(i);
+        }
+        ret = func_00000424(&D_00003080.sema);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_00001A58);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00001ACC);
 
@@ -618,7 +636,25 @@ s32 sceMSAudioCalculateICVn(void) {
 }
 #endif
 
+#if FW_VERSION < 152
+s32 sceMSAudioUpdateIBD(void)
+{
+    MsaudioState *st = &D_00003080;
+    s32 ret;
+
+    if (st->state < 3)
+        ret = 0x80508004;
+    else if (((st->flags >> 2) & 1) == 0)
+        ret = 0x80508011;
+    else
+        ret = 0x80508007;
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003080.state = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioUpdateIBD);
+#endif
 
 #if FW_VERSION < 152
 s32 sceMSAudioGetInitialEKB(void *a, void *b)
