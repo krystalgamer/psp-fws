@@ -995,7 +995,9 @@ typedef struct VshDims {
 struct Unk_D_0003089C {
     s32 slotCount;
     VmSlot slots[4];
-    u8 unk24[0xC];
+    u8 unk24[4];
+    s32 unk28;
+    u8 unk2C[4];
     s32 unk30;
     s32 unk34;
     s32 unk38;
@@ -1270,6 +1272,8 @@ extern s32 D_0001AAA0;
 extern s32 D_0001AAA4;
 extern s32 D_0001AAA8;
 extern s32 D_0001AAAC;
+extern void (*D_0001AAB8)(void);
+extern void (*D_0001AABC)(void);
 extern VmUmdInfoFunc D_0001AAC0;
 extern u8 D_0001AAC4;
 extern void *D_0001AAC8;
@@ -1399,6 +1403,7 @@ extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern const char D_0002AD58[];
 extern M2C_UNK D_0002ADF4;
+extern const char D_0002AE48[];
 extern s32 D_0002B1F4;
 extern s32 D_0002B200;
 extern s32 D_0002B20C;
@@ -1607,6 +1612,7 @@ extern M2C_UNK func_0001FC94;
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
+void InputDevice_PspPad_Lock(void);
 void InputDevice_PspPad_Unlock(void);
 void Job_Cancel(s32 a, s32 job);
 s32 Job_Start(s32 a, VmJobFunc func, s32 c, s32 d, s32 e, VmJobDoneFunc done);
@@ -1837,8 +1843,11 @@ void *func_0000AE30(void **arg0);
 s32 func_0000AF70(M2C_UNK, M2C_UNK);
 void func_0000B084(s32 arg0, s32 arg1);
 s32 func_0000B0F0(s32 arg0);
-void func_0000B150(void *arg0, s32 arg1);
+void func_0000B150(Unk_D_0003089C *arg0, s32 arg1);
 void func_0000B1BC(s32 arg0);
+#ifdef __cplusplus
+void func_0000B22C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_0000B47C(Unk_D_0003089C *m);
 void func_0000B560(Unk_D_0003089C *m);
 s32 func_0000B57C(s32, s32);
@@ -2070,6 +2079,7 @@ s32 func_00014EBC(void);
 #else
 void func_00014EBC(s32 arg0);
 #endif
+s32 func_00014EF0(s32 a, s32 kind);
 #if FW_VERSION == 100
 void func_0001505C(s32 arg0);
 #endif
@@ -2100,7 +2110,7 @@ void func_0001696C(s32 arg0);
 s32 func_00016B4C(void);
 s32 func_00016E18(void);
 void func_00016E84(void);
-s32 func_000172DC(s32, s32, s32);
+void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b);
 s32 func_0001766C(void);
 s32 func_000176C8(void);
 void func_0001795C(s32 arg0);
@@ -2171,7 +2181,7 @@ M2C_UNK func_0001FD34(...);
 s32 func_00020360(void);
 u8 func_0002036C(void);
 void func_00020944(struct Unk_func_00020944_0 *arg0);
-void func_00020B08(u8 a);
+void func_00020B08(u8 show, f32 t);
 void func_00020B98(u8 a, f32 f);
 void func_00020C5C(u8 a, f32 f);
 void func_00020DC0(s32 motion, f32 t);

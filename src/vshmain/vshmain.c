@@ -10,6 +10,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 /* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+
 #if FW_VERSION == 100
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
@@ -17,6 +18,7 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 /* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+
 #if FW_VERSION == 100
 template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
 #endif
@@ -8805,7 +8807,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000D5E0);
 #endif
 
 #if FW_VERSION == 100
-void func_0000B150(void *arg0, s32 arg1) {
+void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
     s32 temp_v1;
     s32 var_s0;
     s32 var_s2;
@@ -8833,7 +8835,7 @@ void func_0000B150(void *arg0, s32 arg1) {
         var_s2 = 0;
     }
     if (func_0000D738((s32) arg0) != 0) {
-        func_000172DC((s32) arg0, var_s2, var_s0);
+        func_000172DC(arg0, var_s2, var_s0);
     }
 }
 
@@ -10302,7 +10304,9 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 }
 
 __asm__(".globl func_0001D8C8\nfunc_0001D8C8 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_\n");
-#elif FW_VERSION >= 201
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D86C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D8C8);
@@ -11847,12 +11851,30 @@ void func_00020944(struct Unk_func_00020944_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00020B08(u8 show, f32 t) {
+    paf::PhWidget *root;
+
+    if (show) {
+        root = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AE48);
+        if (root != 0) {
+            root->ShowFade(t, true, 0);
+        }
+    } else {
+        root = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AE48);
+        if (root != 0) {
+            root->HideFade(t, true, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00020B08);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00020B98);
 
 void func_00020C5C(u8 a, f32 f) {
-    func_00020B08(a);
+    func_00020B08(a, f);
     func_00020B98(a, f);
 }
 
@@ -13938,11 +13960,29 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001F37C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001A5B0);
 #endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/vshmain", func_00014EF0);
+#if FW_VERSION == 100
+s32 func_00014EF0(s32 a, s32 kind) {
+    switch (kind) {
+    case 1:
+        if (D_0001AAB8 != 0) {
+            D_0001AAB8();
+        }
+        func_00014D84(2);
+        break;
+    case 2:
+        if (D_0001AABC != 0) {
+            D_0001AABC();
+        }
+        func_00014D84(0);
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/vshmain", func_00014EF0);
+
 INCLUDE_ASM("nonmatchings/vshmain", func_00017860);
 
 void func_0001795C(s32 arg0) {
