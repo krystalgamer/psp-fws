@@ -877,6 +877,13 @@ typedef struct VmAuthIface {
     void (*unk0)(s32 mode, void (*done)(s32), s32 arg);
 } VmAuthIface;
 
+typedef struct VmBarFlags {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+} VmBarFlags;
+
 typedef struct VmCtrlData {
     u32 timeStamp;
     u32 buttons;
@@ -1414,6 +1421,15 @@ extern const char D_0002B240[];
 extern const char D_0002B25C[];
 extern const char D_0002B274[];
 extern const char D_0002B2B0[];
+extern const char D_0002B2C4[];
+extern const char D_0002B2D0[];
+extern const char D_0002B2E0[];
+extern const char D_0002B2F0[];
+extern const char D_0002B300[];
+extern const char D_0002B314[];
+extern const char D_0002B328[];
+extern const char D_0002B338[];
+extern const char D_0002B34C[];
 extern const char D_0002B360[];
 extern const char D_0002B370[];
 extern M2C_UNK D_0002B928;
@@ -1480,6 +1496,7 @@ extern s32 D_000308E8;
 extern s32 D_000308EC;
 extern s32 D_000308F0;
 extern u8 D_000308F8;
+extern VmBarFlags D_00030958;
 extern s32 D_00030990;
 extern s32 D_000309B8;
 extern s32 D_000309BC;
@@ -1614,6 +1631,7 @@ extern M2C_UNK func_0001FC94;
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
+s32 InputDevice_PspPad_GetKeyAssign(void);
 void InputDevice_PspPad_Lock(void);
 void InputDevice_PspPad_Unlock(void);
 void Job_Cancel(s32 a, s32 job);
@@ -2190,6 +2208,9 @@ void func_00020DC0(s32 motion, f32 t);
 void func_00020E2C(u8 show, f32 t);
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
+u8 func_00021518(u8 on);
+u8 func_0002160C(u8 on);
+u8 func_00021700(u8 on);
 #ifdef __cplusplus
 void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target);
 #endif

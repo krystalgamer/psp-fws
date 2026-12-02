@@ -12059,13 +12059,73 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00021480);
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/vshmain", func_00024C20);
+#else
+u8 func_00021518(u8 on) {
+    u8 old = 0;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 0:
+        old = D_00030958.unk1;
+        if (old != on) {
+            D_000308BC->PlayAnimSequence((paf::PhWidget *) D_000308BC->FindWidget(D_0002B2F0), on ? D_0002B300 : D_0002B314);
+        }
+        D_00030958.unk1 = on;
+        break;
+    case 1:
+        old = D_00030958.unk0;
+        if (old != on) {
+            D_000308BC->PlayAnimSequence((paf::PhWidget *) D_000308BC->FindWidget(D_0002B2C4), on ? D_0002B2D0 : D_0002B2E0);
+        }
+        D_00030958.unk0 = on;
+        break;
+    }
+    return old;
+}
 #endif
 
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/vshmain", func_00021518);
+#else
+u8 func_0002160C(u8 on) {
+    u8 old = 0;
 
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 0:
+        old = D_00030958.unk0;
+        if (old != on) {
+            D_000308BC->PlayAnimSequence((paf::PhWidget *) D_000308BC->FindWidget(D_0002B2C4), on ? D_0002B2D0 : D_0002B2E0);
+        }
+        D_00030958.unk0 = on;
+        break;
+    case 1:
+        old = D_00030958.unk1;
+        if (old != on) {
+            D_000308BC->PlayAnimSequence((paf::PhWidget *) D_000308BC->FindWidget(D_0002B2F0), on ? D_0002B300 : D_0002B314);
+        }
+        D_00030958.unk1 = on;
+        break;
+    }
+    return old;
+}
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/vshmain", func_0002160C);
+#else
+u8 func_00021700(u8 on) {
+    u8 old = D_00030958.unk2;
 
+    if (old != on) {
+        D_000308BC->PlayAnimSequence((paf::PhWidget *) D_000308BC->FindWidget(D_0002B328), on ? D_0002B338 : D_0002B34C);
+    }
+    D_00030958.unk2 = on;
+    return old;
+}
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/vshmain", func_00021700);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_00025764);
