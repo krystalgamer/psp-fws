@@ -156,7 +156,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020620);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000206AC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020738);
+u32 func_00020738(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
+
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
+
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
+        }
+    }
+    return v;
+}
 
 /* two path strings, constructed and destroyed by this TU's static initialization (func_000216C4, called by
    _GLOBAL__I/_D func_00021790/func_000217B0 from .ctors/.dtors) */

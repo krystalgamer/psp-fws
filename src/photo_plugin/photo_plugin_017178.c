@@ -1388,7 +1388,25 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007EA8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00007F60(s32 obj) {
+    s32 q = D_00031DE0;
+    paf::View *v;
+
+    if (__builtin_expect(q != 0, 1)) {
+        func_000121D8(q);
+    }
+    func_0001B7B4(obj);
+    func_0000C548(0);
+    ((paf::View *) D_00031B30)->PageActivate((const char *) &D_000301C4);
+    v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        v->PlaySound(D_00022A0C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007F60);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2415,7 +2433,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010D60);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020678);
 #endif
 
+#if FW_VERSION == 100
+void func_00020778(float t, M2C_UNK *name) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) name);
+
+    if (w != NULL) {
+        w->HideFade(t, true, 0);
+        w->SetTimeout(0, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FAD4, name);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020778);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000109A0);

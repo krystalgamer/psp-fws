@@ -204,7 +204,24 @@ s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0) {
     return arg0->unk4;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CB04);
+u32 func_0002CB04(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
+
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
+
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
+        }
+    }
+    return v;
+}
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001918C);
@@ -807,7 +824,17 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000191E0);
+void func_000191E0(s32 obj) {
+    PhCb3Node *n;
+
+    for (n = M2C_FIELD(obj, PhCb3Node **, 0x30); n != NULL; n = n->next) {
+        if (n->cb != NULL) {
+            n->cb((void *) obj, ((PhTwoLists *) obj)->Count(), n->arg);
+        }
+    }
+    func_0001B4C4(obj);
+    M2C_FIELD(obj, s32 *, 0x38) = 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1014,7 +1041,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE64);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_0001C51C(PhTwoLists *o, u32 i) {
+    if (i < o->Count()) {
+        if (i < o->first.Size()) {
+            return o->first.Word(i);
+        }
+        return o->second.Word(i - o->first.Size());
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C51C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 #endif

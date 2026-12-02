@@ -496,6 +496,15 @@ typedef struct PhCb1Node {
 } PhCb1Node;
 
 #ifdef __cplusplus
+/* a node of a three-argument callback list (callback +0x0, argument +0x4, next +0x8; real type unknown) */
+struct PhCb3Node {
+    void (*cb)(void *owner, u32 count, s32 arg);
+    s32 arg;
+    PhCb3Node *next;
+};
+#endif
+
+#ifdef __cplusplus
 /* a binary search tree keyed by an int (left +0x4, right +0x8, key +0xC; real class unknown) */
 struct PhIntMapNode {
     PhIntMapNode *parent;
@@ -711,6 +720,16 @@ public:
 class Class_000260E8 : public Class_00024FA8 {
 public:
     virtual ~Class_000260E8();
+};
+#endif
+
+#ifdef __cplusplus
+/* an object whose vtable slot 2 returns its name (real class unknown) */
+class PhNamed {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual Str_0000389C GetName(); /* +0x08 */
 };
 #endif
 
@@ -1571,6 +1590,9 @@ public:
     class PhOwned *&At(u32 i) {
         return ((class PhOwned **) data)[i];
     }
+    s32 &Word(u32 i) {
+        return ((s32 *) data)[i];
+    }
     ~Arr_0000970C();            /* = func_00009658 (C-named) */
 };
 #endif
@@ -1614,6 +1636,22 @@ public:
     virtual void v14();
     virtual void v18();
     virtual PhItem *GetItem(s32 i); /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* an object indexing two pointer arrays as one (first +0x3C/+0x40, second +0x4C; real class unknown) */
+class PhTwoLists {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual u32 Count(); /* +0x14 */
+    u8 unk4[0x38];
+    Arr_0000970C first;         /* +0x3C */
+    Arr_0000970C second;        /* +0x4C */
 };
 #endif
 
@@ -1681,6 +1719,7 @@ typedef struct PhHandler PhHandler;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
 typedef struct PhItemList PhItemList;
+typedef struct PhNamed PhNamed;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
@@ -1689,6 +1728,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
+typedef struct PhTwoLists PhTwoLists;
 typedef struct PhVObj PhVObj;
 typedef struct PhXmList PhXmList;
 typedef struct PhotoArg PhotoArg;
@@ -1930,6 +1970,9 @@ struct PhItem {
 struct PhItemList {
     void *vptr;
 };
+struct PhNamed {
+    void *vptr;
+};
 struct PhNodeOwner {
     void *vptr;
 };
@@ -1955,6 +1998,10 @@ struct PhTree {
 };
 struct PhTreeAlloc {
     void *vptr;
+};
+struct PhTwoLists {
+    void *vptr;
+    u8 unk4[0x38];
 };
 struct PhVObj {
     void *vptr;
@@ -2005,6 +2052,7 @@ struct VWStrC {
 };
 #endif
 
+extern char D_00022A0C[];
 extern s32 D_00022E94;
 extern s32 D_00022EC0;
 extern M2C_UNK D_00023A1C;
@@ -2339,6 +2387,7 @@ void func_0000729C(void ***);
 s32 func_000074B8(void *arg0);
 void func_00007820(struct Unk_func_00007820_0 *arg0);
 void func_0000789C(struct Unk_func_0000789C_0 *arg0);
+void func_00007F60(s32 obj);
 void func_00008AF8(s32 arg0);
 void func_00008CD0(s32 **arg0);
 void func_00008D6C(s32 **arg0);
@@ -2426,6 +2475,7 @@ s32 func_0000C2A8(s32, s32, s32, s32);
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 M2C_UNK func_0000C488(void *);
+void func_0000C548(s32 a);
 s32 func_0000C650(void);
 void func_0000C6D4(void);
 void func_0000C758(void *arg0, s32 arg1);
@@ -2629,7 +2679,7 @@ s32 func_00018CFC(void *arg0, void *arg1);
 void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
 void func_000191D0(void);
-s32 func_000191E0(s32);
+void func_000191E0(s32 obj);
 M2C_UNK func_00019258(void *);
 #if FW_VERSION == 100
 void func_000193F8(s32 obj);
@@ -2647,6 +2697,9 @@ void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(void *arg0);
 s32 func_0001A5EC(s32 self, const char **path);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_0001A6B8(PhNamed **a, PhNamed **b);
+#endif
 #ifdef __cplusplus
 Quad func_0001A6C8(void *obj);
 #endif
@@ -2687,6 +2740,9 @@ s32 func_0001BE10(s32);
 s32 func_0001C054(void *arg0);
 void func_0001C0F8(void);
 s32 func_0001C3E0(void **arg0);
+#ifdef __cplusplus
+s32 func_0001C51C(PhTwoLists *o, u32 i);
+#endif
 void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0);
 void func_0001C92C(void ***);
 void func_0001C948(M2C_UNK **arg0);
@@ -2766,7 +2822,8 @@ M2C_UNK func_0001FFA8(s32);
 void func_00020250(void *p);
 void func_000202FC(void);
 void func_0002042C(s32 arg0, void *arg1);
-void func_00020778(float, M2C_UNK *);
+u32 func_00020738(const u8 *p, s32 n, u8 big);
+void func_00020778(float t, M2C_UNK *name);
 void func_00020954(s32 arg0, s32 arg1, s32 arg2);
 M2C_UNK func_00020D2C(M2C_UNK, M2C_UNK);
 void func_00020E58(void);
@@ -2932,6 +2989,7 @@ s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);
 VStrC func_0002CAC0(const PhCStrHolder *h);
 #endif
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0);
+u32 func_0002CB04(const u8 *p, s32 n, u8 big);
 M2C_UNK func_0002CC08(M2C_UNK, s32);
 void func_0002CC40(s32 arg0);
 void func_0002CC5C(s32 arg0);
