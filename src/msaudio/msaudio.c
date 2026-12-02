@@ -419,6 +419,7 @@ INCLUDE_RODATA("nonmatchings/msaudio", D_000069F0);
 #if FW_VERSION < 152
 s32 sceMgrInit(void);
 s32 sceMgrMSInit(void);
+
 s32 sceMSAudioInit(void)
 {
     MsaudioState *st = &D_00003080;
@@ -579,9 +580,39 @@ s32 sceMSAudioEndTrack(u32 arg0) {
     }
     return 0;
 }
+
+typedef struct {
+    s8 b[8];
+} MsaudioB8;
+s32 sceMSAudioInitFringe(s32 slot, u8 *out, s32 n, u8 *list)
+{
+    s32 ret = 0;
+    s32 found = -1;
+    s32 i;
+    u8 *key;
+    u8 *p;
+
+    if (D_00003080.state < 3) {
+        ret = 0x80508005;
+    } else {
+        key = (u8 *)&D_00003080 + slot * 0x58 + 0x50;
+        for (p = list, i = 0; i < n; i++, p += 0x20) {
+            if (memcmp(key, p, 0x14) == 0) {
+                *(MsaudioB8 *)out = *(MsaudioB8 *)(p + 0x14);
+                found = i;
+                break;
+            }
+        }
+        if (found < 0)
+            ret = 0x80508001;
+    }
+    return ret;
+}
 #endif
 
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInitFringe);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioDecryptFringe);
 
