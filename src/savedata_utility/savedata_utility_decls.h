@@ -233,6 +233,10 @@ public:
     SuObj *unk28;
     SuObj *unk2C;
     SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
     Class_0001FD00();
     virtual ~Class_0001FD00();
     void Release() __asm__("func_00010A8C");
@@ -259,7 +263,7 @@ public:
 /* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */
 class Class_000243B0 : public Class_0001FD00 {
 public:
-    u8 pad34[0x24];
+    u8 pad54[0x4];
     s32 unk58;
     Class_000243B0();
     virtual ~Class_000243B0();
@@ -1773,6 +1777,10 @@ struct Class_0001FD00 {
     SuObj *unk28;
     SuObj *unk2C;
     SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_000202C8 {
     void *vptr;
@@ -1822,7 +1830,11 @@ struct Class_000243B0 {
     SuObj *unk28;
     SuObj *unk2C;
     SuObj *unk30;
-    u8 pad34[0x24];
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+    u8 pad53[0x5];
     s32 unk58;
 };
 struct Class_00024D50 {
