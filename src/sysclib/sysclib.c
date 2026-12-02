@@ -518,7 +518,31 @@ char *strrchr(const char *s, char c) {
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strncat);
+/* the body is an inlined helper: its return value pseudo lands in v1 */
+static inline char *strncat_inl(char *s1, const char *s2, int n)
+{
+    char *p;
+
+    p = s1;
+    if (s1 == NULL || s2 == NULL)
+        return NULL;
+    while (*p++)
+        ;
+    p--;
+    while ((*p++ = *s2++) != 0) {
+        if (--n < 0) {
+            p[-1] = 0;
+            break;
+        }
+    }
+    return s1;
+}
+
+char *strncat(char *s1, const char *s2, int n)
+{
+    return strncat_inl(s1, s2, n);
+}
+
 
 s32 strncmp(const char *s1, const char *s2, s32 n) {
     if (s1 == NULL || s2 == NULL) {
@@ -635,11 +659,51 @@ INCLUDE_RODATA("nonmatchings/sysclib", D_00001EF0);
 
 INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
 
+u64 __udivmoddi4(u64 n, u64 d, u64 *rp);
 INCLUDE_ASM("nonmatchings/sysclib", __udivmoddi4);
 
-INCLUDE_ASM("nonmatchings/sysclib", __udivdi3);
+u64 __udivdi3(u64 n, u64 d) {
+    u64 q;
+    u64 lim;
+    u64 bit;
+    s32 shift;
+    s32 k;
 
-INCLUDE_ASM("nonmatchings/sysclib", __umoddi3);
+    q = 0;
+    if (d == 0)
+        return q;
+    for (shift = 0; ((u32)d & 1) == 0; shift++)
+        d >>= 1;
+    n >>= shift;
+    if (((n | d) >> 32) == 0)
+        return (u32)n / (u32)d;
+    lim = n;
+    k = 0;
+    if ((s32)(n >> 32) < 0)
+        lim = 0x8000000000000000ULL;
+    while (d < lim) {
+        d <<= 1;
+        k++;
+    }
+    bit = (u64)1 << k;
+    q = 0;
+    while (bit != 0) {
+        if (d <= n) {
+            n -= d;
+            q |= bit;
+        }
+        bit >>= 1;
+        d >>= 1;
+    }
+    return q;
+}
+
+u64 __umoddi3(u64 n, u64 d) {
+    u64 r;
+
+    __udivmoddi4(n, d, &r);
+    return r;
+}
 
 #if FW_VERSION < 150
 void func_00001ABC(char **pp, s32 c) {

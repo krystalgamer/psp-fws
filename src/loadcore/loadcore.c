@@ -3587,7 +3587,35 @@ char *func_0000646C(char *dst, const char *src, s32 n) {
 INCLUDE_ASM("nonmatchings/loadcore", func_0000646C);
 #endif
 
+#if FW_VERSION < 250
+/* strncat; the body is an inlined helper (result pseudo in v1) */
+static inline char *strncat_inl(char *s1, const char *s2, int n)
+{
+    char *p;
+
+    p = s1;
+    if (s1 == NULL || s2 == NULL)
+        return NULL;
+    while (*p++)
+        ;
+    p--;
+    while ((*p++ = *s2++) != 0) {
+        if (--n < 0) {
+            p[-1] = 0;
+            break;
+        }
+    }
+    return s1;
+}
+
+char *func_000064E8(char *s1, const char *s2, int n)
+{
+    return strncat_inl(s1, s2, n);
+}
+
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_000064E8);
+#endif
 
 s32 func_00006550(const char *s) {
     s32 len;
