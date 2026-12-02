@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -656,9 +657,23 @@ void func_00003998(u8 a, float f) {
     func_00003824(a, f);
     func_000038C4(a, f);
 }
+#endif
 
+#if FW_VERSION == 100
+void func_00003AFC(s32 motion, float t) {
+    paf::PhModel *model = (paf::PhModel *) D_00008944->FindWidget(D_00008D98);
+
+    if (__builtin_expect(model != 0, 0)) {
+        model->SetCurrentMotion(motion, t);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003AFC);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003B68);
 #endif
 
@@ -683,7 +698,13 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000402C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000037D8);
+void func_000037D8(void) {
+    if (D_0000A288->PageRoot(D_000088C4) != 0) {
+        D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0), D_00008E1C);
+        D_00008960_v100 = 0;
+        func_00003B68(100.0f, 1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

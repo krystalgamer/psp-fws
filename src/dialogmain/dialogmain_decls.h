@@ -36,6 +36,7 @@ class PhModel : public PhWidget {
 public:
     static const char *WidgetType();
     int SetPatchDivide(int n);
+    void SetCurrentMotion(int motion, float t);
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
@@ -263,7 +264,7 @@ extern func_ptr D_00008488[];
 extern M2C_UNK D_00008858;
 extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
-extern M2C_UNK D_000088C4;
+extern char D_000088C4[];
 extern s32 D_00008918;
 extern s32 D_0000891C;
 extern s32 D_00008940_v100;
@@ -290,9 +291,10 @@ extern s32 D_00008D60;
 extern s32 D_00008D6C;
 extern s32 D_00008D78;
 extern s32 D_00008D84;
+extern char D_00008D98[];
 extern s32 D_00008DC8;
-extern M2C_UNK D_00008DE0;
-extern M2C_UNK D_00008E1C;
+extern char D_00008DE0[];
+extern char D_00008E1C[];
 extern M2C_UNK D_00008E30;
 extern u8 D_000094FC;
 extern void **D_0000978C;
@@ -480,12 +482,14 @@ s32 func_0000304C(void);
 u8 func_00003058(void);
 void func_00003150(void *arg0);
 void func_00003660(struct Unk_func_00003660_0 *arg0);
+void func_000037D8(void);
 void func_00003824(u8 a, float f);
 u8 func_00003850(void);
 s32 *func_0000385C(s32 *arg0);
 void func_000038C4(u8 a, float f);
 void func_00003998(u8 a, float f);
-M2C_UNK func_00003B68(f32, M2C_UNK);
+void func_00003AFC(s32 motion, float t);
+void func_00003B68(f32 t, s32 a);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
 void func_00004604(void);
