@@ -1203,6 +1203,9 @@ void func_0000E0B4(f32 t);
 void func_0000E0D4(void);
 void func_0000E0F8(f32 t);
 #ifdef __cplusplus
+void func_0000E228(paf::PhMenuList *list, s32 key);
+#endif
+#ifdef __cplusplus
 void func_0000E680(SysconfPageMgr *mgr);
 #endif
 void func_0000E6A4(void *arg0);

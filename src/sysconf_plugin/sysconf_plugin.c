@@ -8498,7 +8498,28 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016CFC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00010B98);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000E228(paf::PhMenuList *list, s32 key)
+{
+    char name[0x31];
+    s32 idx = 0;
+    s32 err;
+
+    sce_paf_private_memset(name, 0, 0x31);
+    err = func_00000AE8(key, 3, 0x31, name);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    err = func_00016C3C(name, &idx);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    list->SetSelected(idx);
+    list->SetStyle(3, 0x2B, false);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E228);
 #endif
 

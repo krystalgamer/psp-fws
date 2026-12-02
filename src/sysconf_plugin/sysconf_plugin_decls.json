@@ -339,6 +339,7 @@
   "func_0000E0B4": "void func_0000E0B4(f32 t);",
   "func_0000E0D4": "void func_0000E0D4(void);",
   "func_0000E0F8": "void func_0000E0F8(f32 t);",
+  "func_0000E228": "#ifdef __cplusplus\nvoid func_0000E228(paf::PhMenuList *list, s32 key);\n#endif",
   "func_0000E680": "#ifdef __cplusplus\nvoid func_0000E680(SysconfPageMgr *mgr);\n#endif",
   "func_0000E6A4": "void func_0000E6A4(void *arg0);",
   "func_0000E700": "#ifdef __cplusplus\nvoid func_0000E700(SysconfPageMgr *mgr);\n#endif",
