@@ -270,7 +270,9 @@ void func_000046B4(UpdApp *p, paf::PhWidget *w) {
     w->ShowFade(300.0f, true, 0);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004714);
+void func_00004714(UpdApp *app, paf::PhWidget *w) {
+    w->HideFade(200.0f, 1, 0);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004740);
 
