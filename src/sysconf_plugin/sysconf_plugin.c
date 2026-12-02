@@ -2354,7 +2354,20 @@ void func_000034E4(void) {
 void func_000034EC(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000034E4), (void*) (0));
 }
+#endif
 
+#if FW_VERSION == 100
+void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_000110F4);
+        D_00012FBC = D_00014F58->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003518);
 #endif
 
@@ -2850,7 +2863,18 @@ void func_00004084(s32 arg0) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000048E4);
 #endif
 
+#if FW_VERSION == 100
+void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001AEC8);
+        D_0001F3FC = D_0001F3F4->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004AB4);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000050E8(void) {
@@ -3662,9 +3686,24 @@ void func_0000680C(void) {
 }
 #endif
 
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006814);
+#if FW_VERSION == 100
+void func_00006814(paf::PhXmList *list)
+{
+    D_0001F584 = list->GetFocus();
+    if (D_0001F584 != 0) {
+        func_0000D430(list->unk1D0, 0x80108302, 0, 0);
+    } else {
+        func_00016A7C(list, 1);
+        func_0000EAF0_3(&D_0001F31C, D_0001F584, 0);
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006814);
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006898);
 #endif
 
@@ -3980,7 +4019,18 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B038);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A57C);
 #endif
 
+#if FW_VERSION == 100
+void func_0000A608(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001B938);
+        D_0001F584 = D_0001F57C->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A608);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008104);
@@ -4265,7 +4315,20 @@ void func_000074D0(void **arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000074F0(paf::PhXmList *list)
+{
+    D_0001F5A8 = list->GetFocus();
+    if ((u32) D_0001F5A8 >= 3) {
+        func_0000D430(list->unk1D0, 0x80108302, 0, 0);
+    } else {
+        func_00016A7C(list, 1);
+        func_0000EAF0_3(&D_0001F31C, D_0001F5A8, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000074F0);
 #endif
 
@@ -4337,7 +4400,18 @@ void func_000079CC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B4FC);
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_0000B634(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001BB84);
+        D_0001F5A8 = D_0001F5A0->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B634);
 #endif
 
@@ -5964,7 +6038,18 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00011160);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F95C);
 #endif
 
+#if FW_VERSION == 100
+void func_0000FC68(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001BE84);
+        D_0001F5D4 = D_0001F5C0->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000FC68);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C7E4);
@@ -6502,7 +6587,18 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015D40);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014B8C);
 #endif
 
+#if FW_VERSION == 100
+void func_00014CBC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001CC14);
+        D_00013158 = D_000155E0->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014CBC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EF88);
@@ -6685,9 +6781,24 @@ void func_00013D64(void) {
 }
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CC88);
+#if FW_VERSION == 100
+void func_0000CC88(paf::PhXmList *list)
+{
+    D_0001319C = list->GetFocus();
+    if ((u32) D_0001319C >= 2) {
+        func_0000D430(list->unk1D0, 0x80108302, 0, 0);
+    } else {
+        func_00016A7C(list, 1);
+        func_0000EAF0_3(&D_0001F31C, D_0001319C, 0);
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CC88);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CD10);
 #endif
 
@@ -6721,7 +6832,18 @@ void func_0000CE78(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000CEA4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F324->PlaySound(D_0001CF48);
+        D_0001319C = D_000155F4->GetFocus();
+        func_00016BEC(new SysconfJobReq(w, 2));
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CEA4);
 #endif
 
@@ -7281,25 +7403,25 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DEF4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00016BEC(s32 arg0) {
+void func_00016BEC(void *arg0) {
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
-    Job_Start(0, (s32 (*)()) func_0000DED0, arg0, -1, -1, func_0000EBEC);
+    Job_Start(0, (s32 (*)()) func_0000DED0, (s32) arg0, -1, -1, func_0000EBEC);
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00016BEC(s32 arg0) {
+void func_00016BEC(void *arg0) {
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
-    Job_Start(0, (s32 (*)()) func_0000DED0, arg0, -1, -1, func_0000DEF4);
+    Job_Start(0, (s32 (*)()) func_0000DED0, (s32) arg0, -1, -1, func_0000DEF4);
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00016BEC(s32 arg0) {
+void func_00016BEC(void *arg0) {
     vsh::BusyIcon_Inc();
-    Job_Start(0, (s32 (*)()) func_0000DED0, arg0, -1, -1, func_0000DEF4);
+    Job_Start(0, (s32 (*)()) func_0000DED0, (s32) arg0, -1, -1, func_0000DEF4);
 }
 #endif
 
@@ -7373,7 +7495,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016BEC);
 #endif
 
 #if FW_VERSION == 282
-void func_00016BEC(s32 arg0) {
+void func_00016BEC(void *arg0) {
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
     Job_Start(0, (s32 (*)()) func_00016B5C, arg0, -1, -1, func_00016B78);
@@ -7762,15 +7884,7 @@ void func_0000EE48(void *arg0, s32 arg1) {
 SysconfPageMgr::~SysconfPageMgr()
 {
 }
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-Class_0001EF18::~Class_0001EF18()
-{
-}
-#endif
-
-#if FW_VERSION >= 282
+#else
 Class_0001EF18::~Class_0001EF18()
 {
 }
