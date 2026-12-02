@@ -95,6 +95,8 @@ public:
 
     u8 unk004[0x1D0 - 4];
     paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
+    u8 unk1D4[0x6D0 - 0x1D4];
+    s32 unk6D0;             /* +0x6D0 (1.00): the selected item */
 };
 class PhText : public PhWidget {
 public:
@@ -728,6 +730,8 @@ struct PhMenuList {
     void *vptr;
     u8 pad4[0x1CC];
     paf::PhWidget *unk1D0;
+    u8 pad1D4[0x4FC];
+    s32 unk6D0;
 };
 struct PhNumSpin {
     void *vptr;
@@ -860,6 +864,7 @@ extern s32 D_00013090[];
 extern s32 D_0001309C;
 extern const char *D_000130A0[];
 extern const char *D_000130B4[];
+extern s32 D_000130BC[];
 extern s32 D_000130C4[];
 extern s32 D_000130D0[];
 extern s32 D_000130D4[];
@@ -1851,6 +1856,7 @@ const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *text, s32 a);
 #endif
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
+s32 sceVshCommonUtil_1815FB1F(s32 *value);
 s32 sceVshCommonUtil_29278272(char *name);
 s32 sceVshCommonUtil_3412B578(char *pin);
 s32 sceVshCommonUtil_36BA6A54(s32 *dateFormat, s32 *timeFormat);
