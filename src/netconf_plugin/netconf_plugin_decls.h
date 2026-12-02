@@ -51,6 +51,7 @@ public:
 class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();
+    int SetItemNum(int n);
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
@@ -233,6 +234,14 @@ public:
     u8 unk1FE;
     u8 unk1FF;
 };
+#endif
+
+#ifdef __cplusplus
+/* D_00012B54 (1.00): the rows of the connection status list (label, value writer) */
+typedef struct NetconfStatusEntry {
+    const char *name;
+    s32 (*func)(paf::PhWidget *w, s32 id);
+} NetconfStatusEntry;
 #endif
 
 #ifdef __cplusplus
@@ -1106,6 +1115,10 @@ extern u8 D_00012B08[];
 extern s32 D_00012B38;
 extern const u16 *D_00012B40[];
 extern const char *D_00012B4C[];
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern NetconfStatusEntry D_00012B54[];
+extern const char D_0001F1D8[];
+#endif
 extern s32 D_00012BD4;
 extern s32 D_00012BD8;
 extern const char *D_00012BDC;
@@ -2318,6 +2331,9 @@ void func_0000B370(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #if FW_VERSION == 100
 void func_0000B478(s32 arg0);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000B500(paf::PhWidget *w);
 #endif
 void func_0000B7FC(void);
 void func_0000B82C(void);
