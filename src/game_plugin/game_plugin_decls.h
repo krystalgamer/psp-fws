@@ -156,6 +156,7 @@ namespace paf {
 /* the game list widget (layout as in sysconf_plugin) */
 class PhXmList : public PhWidget {
 public:
+    static const char *WidgetType();
     void SetLabelAlpha(float alpha, float time, float delay);
     void SetOtherItemAlpha(float alpha, float time, float delay);
     int ItemScale(int item, const vec4 &scale, float time, float delay);
@@ -907,6 +908,8 @@ extern s32 D_0001176C;
 extern M2C_UNK D_00011860;
 extern s32 D_00011890;
 extern M2C_UNK D_00011980;
+extern const char D_000119C4[];
+extern const char D_000119D0[];
 extern M2C_UNK D_00011AC8;
 extern M2C_UNK D_00011AD8;
 extern M2C_UNK D_00011AE8;
@@ -1124,6 +1127,9 @@ void func_000031CC(void);
 void func_000031D4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00003244(void);
+#ifdef __cplusplus
+void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000033F4(void);
 void func_000035AC(void);
 #ifdef __cplusplus
