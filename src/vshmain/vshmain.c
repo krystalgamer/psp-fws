@@ -12143,12 +12143,63 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00010CE8);
 INCLUDE_ASM("nonmatchings/vshmain", func_00010EDC);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000111F4);
+#endif
 
+#if FW_VERSION == 100
+void func_000112D8(s32 a, s32 b, s32 c) {
+    VmThemeJob *job;
+
+    D_0001A9F0 = 1;
+    func_0001F5B0();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_000114BC(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_000308B8->PageClose(D_0002AE90);
+    job = new VmThemeJob;
+    job->unk1 = 1;
+    job->unk4 = a;
+    job->unk8 = b;
+    job->unkC = c;
+    job->unk0 = 0;
+    Job_Start(0, func_00010CE8, (s32) job, -1, -1, func_00010EDC);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000112D8);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000113C8);
+#if FW_VERSION < 201
+void func_000113C8(f32 *r, f32 *g, f32 *b, s32 idx) {
+    VmColorTable t = D_000189C4;
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000114BC);
+    if (idx == 0) {
+        idx = 13;
+        if (D_0001A9EC == 0) {
+            idx = (D_000308F0 + D_0001A9F4 - 1) % 12 + 1;
+        }
+    }
+    s32 i = idx - 1;
+    *r = t.c[i].r;
+    *g = t.c[i].g;
+    *b = t.c[i].b;
+}
+
+void func_000114BC(f32 *r, f32 *g, f32 *b, s32 idx) {
+    VmColorTable t = D_0002B010;
+
+    if (idx == 0) {
+        idx = 13;
+        if (D_0001A9EC == 0) {
+            idx = (D_000308F0 + D_0001A9F4 - 1) % 12 + 1;
+        }
+    }
+    s32 i = idx - 1;
+    *r = t.c[i].r;
+    *g = t.c[i].g;
+    *b = t.c[i].b;
+}
 
 s32 func_000115B0(void) {
     return D_0001A9F0;

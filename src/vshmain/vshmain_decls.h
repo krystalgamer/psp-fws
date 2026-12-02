@@ -944,6 +944,15 @@ typedef struct VmStopOpt {
     u32 attribute;
 } VmStopOpt;
 
+/* the theme-change job argument (func_000111F4/func_000112D8) */
+typedef struct VmThemeJob {
+    u8 unk0;
+    u8 unk1;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} VmThemeJob;
+
 typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
 
 typedef struct VmViewCallbacks {
@@ -1200,6 +1209,25 @@ struct VmMainContent {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(const vec4 &c);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* interface 1 of system_plugin (as in auth_plugin) */
 typedef struct VmSysIface {
     void *unk0[7];
@@ -1303,6 +1331,13 @@ struct Unk_D_0003089C {
 
 typedef float f32;
 
+/* the 13 theme colours (12 months + the custom one), copied whole by func_000113C8 */
+typedef struct VmColorTable {
+    struct {
+        f32 r, g, b;
+    } c[13];
+} VmColorTable;
+
 /* interface 1 of the plugin view D_0001A810 */
 typedef struct VmIface1A810 {
     void *unk0[13];
@@ -1347,11 +1382,14 @@ typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
 typedef struct Mp_00009514 Mp_00009514;
+typedef struct PhAppear PhAppear;
+typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
+typedef struct PhSRender PhSRender;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
@@ -1403,6 +1441,12 @@ struct Mp_000094E4 {
 struct Mp_00009514 {
     void *vptr;
 };
+struct PhAppear {
+    void *vptr;
+};
+struct PhAppearXmItem {
+    void *vptr;
+};
 struct PhEvent {
     void *vptr;
     u8 pad4[0x4];
@@ -1423,6 +1467,9 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct PhXmBar {
@@ -1477,6 +1524,7 @@ extern const char D_00017FF0[];
 extern const char D_000184BC[]; /* "TITLE" */
 extern const char D_000186C8[];
 extern const char D_00018768[];
+extern const VmColorTable D_000189C4;
 extern s32 D_00018CA0;
 extern const char D_00018CF4[]; /* "busy_icon" */
 extern const char D_00018DAC[];
@@ -1557,7 +1605,9 @@ extern s32 D_0001A9D0;
 #ifdef __cplusplus
 extern Str_0000F020 D_0001A9D4; /* the back-button label (static init func_0000FF64) */
 #endif
+extern s32 D_0001A9EC;
 extern s32 D_0001A9F0;
+extern s32 D_0001A9F4;
 extern s32 D_0001A9FC;
 extern u8 D_0001AA00;
 extern s32 D_0001AA04;
@@ -1723,6 +1773,8 @@ extern const char D_0002AD58[];
 extern const u16 D_0002AD80[]; /* L"" */
 extern const char D_0002ADF4[]; /* "busy_icon_shadow" */
 extern const char D_0002AE48[];
+extern const char D_0002AE90[]; /* "page_wallpaper_theme" */
+extern const VmColorTable D_0002B010; /* label colours */
 extern s32 D_0002B1F4;
 extern s32 D_0002B200;
 extern s32 D_0002B20C;
@@ -2375,12 +2427,17 @@ void func_000103D0(void);
 void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000109A8(s32 a, s32 b);
+s32 func_00010CE8(s32 a, s32 job);
 void func_00010D9C(s32 *arg0, s32 arg1);
 s32 func_00010DEC(void);
 s32 func_00010DF4(void);
+void func_00010EDC(s32 result, s32 b, s32 c, void *arg);
 void func_00010F10(s32 *arg0, s32 arg1);
 void func_00011194(void **arg0);
 void func_000111F4(void);
+void func_000112D8(s32 a, s32 b, s32 c);
+void func_000113C8(f32 *r, f32 *g, f32 *b, s32 idx);
+void func_000114BC(f32 *r, f32 *g, f32 *b, s32 idx);
 s32 func_000115B0(void);
 s32 func_00011684(s32);
 M2C_UNK func_00011830(s32);
