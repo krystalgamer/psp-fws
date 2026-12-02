@@ -694,6 +694,7 @@ extern s32 D_00013118[];
 extern Locale D_00013150[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];
+extern s32 D_00013160;
 extern s32 D_0001316C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
@@ -1204,6 +1205,9 @@ void func_0000C6E0(void);
 s32 func_0000C718(void);
 void func_0000C778(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C7E0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_0000C87C(paf::PhWidget *w);
+#endif
 void func_0000C970(void);
 void func_0000C994(void);
 void func_0000C9FC(void);

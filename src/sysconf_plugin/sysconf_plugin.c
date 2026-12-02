@@ -7799,7 +7799,40 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014E24);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F0BC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000C87C(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 v;
+    s32 err;
+    s32 i;
+    bool found;
+
+    if (D_00013158 != 1) {
+        func_000162B8(list, D_0001315C[D_00013158]);
+        return;
+    }
+    v = 0;
+    err = func_00000AE8(D_00013160, 2, 4, &v);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    found = false;
+    for (i = 0; i < 12; i++) {
+        if (D_0001316C[i] == v) {
+            v = i;
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+    }
+    list->SetSelected(v);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C87C);
 #endif
 
