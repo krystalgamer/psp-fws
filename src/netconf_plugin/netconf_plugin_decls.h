@@ -1105,6 +1105,8 @@ extern const char D_0001F338[];
 extern M2C_UNK D_0001F384;
 extern const char D_0001F42C[];
 extern const char D_0001F438[];
+extern const char D_0001F550[];
+extern const char D_0001F564[];
 extern s32 D_0001F640;
 extern s32 D_0001F644_v250;
 extern s32 D_0001F648;
@@ -2241,6 +2243,9 @@ s32 func_00018584(void *);
 void func_00018974(s32 arg0);
 void func_000189F4(void);
 void func_00018A58(void);
+#ifdef __cplusplus
+void func_00018A7C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00018BBC(paf::PhWidget *w);
 void func_00018DA8(void);
 s32 func_00018DE8(void);

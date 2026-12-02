@@ -105,7 +105,18 @@ void func_000183E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018A7C);
+void func_00018A7C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        paf::PhInfoList *l = (w->FindChild(D_0001F550, 0) != 0 &&
+                              ((paf::PhWidget *) w->FindChild(D_0001F550, 0))->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild(D_0001F550, 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000DBB0(200.0f, D_0001F564);
+    }
+}
 
 void func_00018BBC(paf::PhWidget *w)
 {
