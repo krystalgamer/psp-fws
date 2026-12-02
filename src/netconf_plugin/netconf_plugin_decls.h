@@ -41,6 +41,10 @@ public:
     u8 unk004[0x6D0 - 4];
     s32 unk6D0;             /* +0x6D0 (1.00) */
 };
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {
@@ -821,6 +825,7 @@ typedef struct Framework Framework;
 typedef struct NetconfRootWidget NetconfRootWidget;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhInfoList PhInfoList;
 typedef struct PhItemSpin PhItemSpin;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
@@ -851,6 +856,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhInfoList {
     void *vptr;
 };
 struct PhItemSpin {
@@ -902,6 +910,8 @@ extern const float D_00011994;
 extern const float D_00011998;
 extern const float D_0001199C;
 extern const float D_000119A0;
+extern const char D_00011CE8[];
+extern const char D_00011CF8[];
 extern const char D_00011D5C[];
 extern const char D_00011F54[];
 extern const char D_00011F64[];
@@ -1818,6 +1828,9 @@ s32 func_00009CE8(s32 w, s32 entry, s32 a);
 void func_00009D00(void);
 M2C_UNK *func_00009D34(void);
 M2C_UNK *func_00009D40(void);
+#ifdef __cplusplus
+s32 func_00009D48(paf::PhWidget *w, s32 index, s32 a);
+#endif
 s32 func_00009D74(void);
 s32 func_00009D84(void);
 void func_00009E30(s32 w, s32 index, s32 a);
@@ -1894,6 +1907,9 @@ void func_0000B2CC(s32 arg0);
 s32 func_0000B2D8(void);
 void func_0000B2E4(void);
 void func_0000B34C(void);
+#ifdef __cplusplus
+void func_0000B370(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #if FW_VERSION == 100
 void func_0000B478(s32 arg0);
 #endif

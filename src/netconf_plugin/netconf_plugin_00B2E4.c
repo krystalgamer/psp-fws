@@ -28,7 +28,21 @@ void func_0000B34C(void) {
     func_00002C90(2);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B370);
+void func_0000B370(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
+                              ((paf::PhWidget *) w->FindChild("ilist_status_apnet", 0))->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000B2CC(0);
+        func_00005BBC();
+        func_00001C4C(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
@@ -74,9 +88,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2A8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2C0);
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F2F0\nD_0001F2F0:\n.float 1.0\n.popsection");
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F2F4\nD_0001F2F4:\n.float 200.0\n.popsection");
 
 void func_0000B478(s32 arg0) {
     s32 temp_v0;

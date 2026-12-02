@@ -69,7 +69,27 @@ s32 func_00009CE8(s32 w, s32 entry, s32 a) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009D48);
+s32 func_00009D48(paf::PhWidget *w, s32 index, s32 a)
+{
+    u32 info[0xC];
+    s32 r;
+
+    r = sceNetApctlGetBSSDescEntry(index, 5, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011CE8, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011CF8, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
 void func_00009E30(s32 w, s32 index, s32 a)
 {
