@@ -513,9 +513,42 @@ s32 func_00000E8C(SceAtaDrive *drive, s32 mode, s32 size) {
 INCLUDE_ASM("nonmatchings/ata", func_00000D40);
 #endif
 
+#if FW_VERSION < 150
+s32 func_00000E3C(SceAtaDrive *drive, s32 mode, s32 size)
+{
+	s32 i;
+	SceAtaCmd *cmd;
+	SceAtaCmdState *st;
+
+	if (drive == NULL)
+		return 0x80010016;
+	if ((size & 1) || size < 1)
+		return 0x8021101A;
+	if (mode == 1) {
+		cmd = drive->cmd;
+		if (cmd == NULL || cmd->buf == NULL)
+			return 0x80211008;
+		for (i = 0; i < size / 2; i++)
+			ATA_DATA = *((u16 *)cmd->buf)++;
+		ATA_REG8(8) = 0;
+		if (ATA_ALTSTATUS & 1)
+			return 0x8021101D;
+	} else if (mode == 2) {
+		st = drive->unk20;
+		if (st == NULL || st->buf == NULL)
+			return 0x80211009;
+		for (i = 0; i < size / 2; i++)
+			ATA_DATA = *((u16 *)st->buf)++;
+		if (!(sceKernelDipswAll() & 0x10000))
+			ATA_REG8(8) = 0;
+		if (ATA_ALTSTATUS & 1)
+			return 0x8021100F;
+	}
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", func_00000E3C);
 
-#if FW_VERSION >= 150
 void sceAtaSetDriveStat(s32 arg0, s32 arg1) {
     s32 temp_s1;
     SceAtaDrive *temp_v0;
