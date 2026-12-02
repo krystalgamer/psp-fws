@@ -411,7 +411,24 @@ Class_0001F908::~Class_0001F908() {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00005D44(void *arg0) {
+    s32 r;
+
+    if ((r = func_0000E490(arg0)) < 0) {
+        if (M2C_FIELD(arg0, s32 *, 0xA34) != 0) {
+            func_00019DE0(M2C_FIELD(arg0, s32 *, 0xA34));
+            M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        }
+        return r;
+    }
+    func_00019DE0(M2C_FIELD(arg0, s32 *, 0xA34));
+    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005D44);
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -1739,7 +1756,29 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008AA0);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00008B84(void *arg0) {
+    s32 r;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x20)) {
+    case 0:
+        r = 0x80101081;
+        break;
+    case 1:
+        goto check;
+    case 2:
+        r = 0x80101081;
+        break;
+    default:
+    check:
+        r = (M2C_FIELD(arg0, s32 *, 0x24) & 0x10) ? 0 : 0x80101088;
+        break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008B84);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1863,7 +1902,17 @@ s32 func_00008FEC(s32 arg0) {
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009010);
 
+#if FW_VERSION == 100
+s32 func_000090CC(s32 arg0, s32 idx, s32 n) {
+    if (n == -1) {
+        n = M2C_FIELD(arg0, s32 *, 8);
+    }
+    func_0000B86C(M2C_FIELD(arg0, char **, 0x10) + idx * 0x34, n, 0x34, func_0000912C);
+    return M2C_FIELD(arg0, s32 *, 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000090CC);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -2074,7 +2123,16 @@ void func_00009EFC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
 }
 
+#if FW_VERSION == 100
+void func_00009F14(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
+    void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x24);
+    w->SetCallBack(0x80004, func_00008BE8, p);
+    M2C_FIELD(arg0, s32 *, 0x18) = a2;
+    M2C_FIELD(arg0, s32 *, 0x1C) = a3;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009F14);
+#endif
 #endif
 
 #if FW_VERSION == 100

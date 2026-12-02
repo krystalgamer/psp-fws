@@ -166,9 +166,15 @@ void func_0000C87C(void) {
     sce_paf_private_free();
 }
 
+#if FW_VERSION == 100
+void func_0000C898(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
+    sce_paf_private_qsort(base, n, size, cmp);
+}
+#else
 void func_0000C898(s32 arg0) {
     sce_paf_private_qsort();
 }
+#endif
 
 void _ZN14Class_00022578C2Ei(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022578;

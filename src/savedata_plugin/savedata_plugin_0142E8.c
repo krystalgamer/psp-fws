@@ -1,0 +1,310 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_plugin_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000142E8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000143B4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014574);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000154C8);
+
+s32 func_0001466C(void) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceIoOpen(&D_00022908, 3, 0);
+    var_v1 = 0;
+    if (temp_v0 >= 0) {
+        sceIoClose(temp_v0);
+        var_v1 = 1;
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015574);
+
+s32 func_000155F4(void) {
+    s32 out;
+    s32 ret;
+
+    ret = sceIoDevctl((const char *) &D_00022908, 0x2125802, 0, 0, &out, 4);
+    if (ret != 0) {
+        return ret;
+    }
+    return out == 0x11 || out == 0x41;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015650);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000156D4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014900);
+
+s32 func_00014A84(s32 arg0) {
+    return (-(func_000154C8(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022908);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022914);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014ABC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00021688);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_0002169C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014B5C);
+
+s32 func_00014C34(s32 arg0) {
+    char path[0xE0];
+
+    sce_paf_private_sprintf(path, D_00021530, &D_000228C8, arg0, D_00022914);
+    return func_00015068(path) == 1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014C7C);
+
+s32 func_00014D28(s32 arg0) {
+    return __builtin_allegrex_max(func_00014038(0, 0, arg0, 0, 0), -1);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014D5C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015EAC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015148);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022954);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_0002295C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_0001646C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015374);
+
+void func_000155D8(s32 *arg0, s32 arg1, s32 arg2) {
+    *arg0 = (*arg0 & ~(3 << arg1)) | (arg2 << arg1);
+}
+
+void func_000155FC(s32 *arg0, s32 arg1) {
+    *arg0 &= ~(3 << arg1);
+}
+
+void func_00016988(u8 *flags, u8 bits) {
+    *flags |= bits;
+}
+
+s32 func_00016998(s8 *flags, u8 bits) {
+    return (*flags & bits) != 0;
+}
+
+void func_000169AC(u8 *flags, u8 bits) {
+    *flags &= ~bits;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015654);
+
+void func_00016C28(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s8 *, 0xC) = 0;
+    M2C_FIELD(arg0, s8 *, 0xEC) = 0;
+    M2C_FIELD(arg0, s16 *, 0xFA) = 0;
+    M2C_FIELD(arg0, s32 *, 0x100) = 0xFFF;
+}
+
+void func_000157E8(void *arg0) {
+    s32 temp_v1;
+
+    if (arg0 != NULL) {
+        func_0001C2A0(M2C_FIELD(arg0, s32 *, 8));
+        temp_v1 = M2C_FIELD(arg0, s32 *, 0);
+        if (temp_v1 != 0) {
+            func_00013D04(temp_v1);
+            M2C_FIELD(arg0, s32 *, 0) = 0;
+        }
+        func_00013D04((s32) arg0);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00016CA4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000158FC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015A58);
+
+s32 func_00015B18(s32 arg0, s32 arg1, s32 arg2) {
+    s32 var_v0;
+
+    var_v0 = -0x1000;
+    if (arg0 != 0) {
+        var_v0 = M2C_FIELD(arg0, s32 *, 0x100);
+    }
+    return var_v0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015B2C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015E20);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015FF8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00016250);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00016428);
+
+void func_00016560(s32 arg0, s8 arg1) {
+    M2C_FIELD(((arg0 * 8) + D_00021CB8), s8 *, 6) = arg1;
+}
+
+s32 func_00016578(void) {
+    s32 i;
+
+    for (i = 0; i < D_00021CBC; i++) {
+        if (M2C_FIELD(((i * 8) + D_00021CB8), u8 *, 6) == 0) {
+            return i;
+        }
+    }
+    return 0x80084007;
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_000229A0);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00017FD4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000166D8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000180FC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00016840);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00016944);
+
+Class_00022B58::Class_00022B58(s32 n) : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
+    unk20.ReserveAtLeast(n);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_000229D0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_000229DC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_000229F0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A08);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A18);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A38);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A4C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A6C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A74);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A84);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022A94);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022AA4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022AB0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022AC4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022AD8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022AE8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022AF4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022B00);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0142E8", D_00022B0C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00018C8C);
+
+void func_00018D20(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
+
+void func_00016D30(void *arg0) {
+    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    func_00013680(arg0 + 0x20);
+}
+
+s32 func_00018D78(s32 arg0, s32 arg1) {
+    M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)((void *) arg0);
+    (**M2C_FIELD(arg0, void (***)(s32), 0x14))(arg1);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00018DC4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00018ED0);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00016F84);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000170C8);
+
+VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
+}
+
+void func_0001717C(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
+
+    } else {
+        func_000190E0((s32) arg0, arg1);
+    }
+}
+
+void VStrArray::PushBack(const VStr &s) {
+    VStr *p;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    p = &this->data[this->count];
+    if (p != NULL) {
+        p->buf = &PRX_ZERO;
+        p->len = 0;
+        *p = s;
+    }
+    this->count++;
+}
+
+void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    ((Str_00011150 *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00011150();
+    temp_v1 = arg0->unk4 - 1;
+    temp_v0 = arg0->unk8;
+    arg0->unk4 = temp_v1;
+    if (temp_v1 >= (temp_v0 - 0x14)) {
+
+    } else {
+        func_000190E0((s32) arg0, temp_v0 - 0xA);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000190E0);
+
+Class_00022B58_2::~Class_00022B58_2() {
+    func_00013604((s32) ((u8 *) this + 0x20));
+}
+#endif

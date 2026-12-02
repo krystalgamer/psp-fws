@@ -114,6 +114,13 @@ public:
 };
 }
 namespace paf {
+class PhMenuList : public PhWidget {
+public:
+    int SetSelected(int);
+    static const char *WidgetType();
+};
+}
+namespace paf {
 class PhAppear {
 public:
     static int ShadowRender();
@@ -1579,6 +1586,7 @@ typedef struct Mp_00005BC4 Mp_00005BC4;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhMenuList PhMenuList;
 typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
@@ -1892,6 +1900,9 @@ struct PhAppear {
 struct PhHandler {
     void *vptr;
 };
+struct PhMenuList {
+    void *vptr;
+};
 struct PhSRender {
     void *vptr;
 };
@@ -1943,9 +1954,12 @@ struct VWStr {
 extern const char D_00020738[];  /* "page_listdata" */
 extern char D_00020748;  /* "savedata_plugin" */
 extern M2C_UNK D_00020768;
+extern const char D_000207C4[];  /* "JobSetDirNames" */
+extern const char D_000207D4[];  /* "======= %s, %d\n" */
 #if FW_VERSION == 100
 extern s32 D_00020A08;
 #endif
+extern const char D_00020A4C[];  /* "page_listdata" */
 extern M2C_UNK D_00020CA0;
 extern M2C_UNK D_00020CB8;
 extern SuEntry34 D_00020FF4; /* the empty entry */
@@ -2020,7 +2034,6 @@ extern M2C_UNK func_000011A8;
 #if FW_VERSION == 100
 extern M2C_UNK func_00001F34;
 #endif
-extern M2C_UNK func_00004980;
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
 extern s32 func_000051A0;
@@ -2167,6 +2180,7 @@ M2C_UNK func_00000D10(void *, M2C_UNK);
 void func_00000DBC(void *arg0);
 void func_00000E40(void *arg0);
 s32 func_00000F20(s32);
+s32 func_00001124(void *arg0, s32 job);
 s32 func_00001340(void *arg0, s32 arg1);
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
 s32 func_00001964(s32, s32);
@@ -2186,6 +2200,7 @@ void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, void *arg1);
 s32 func_0000273C(s32);
 M2C_UNK func_0000283C(void *, M2C_UNK);
+void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
 void func_00002C00(s32 arg0, void *arg1);
 s32 func_00002D74(s32);
@@ -2227,6 +2242,8 @@ void func_0000463C(struct Unk_func_0000463C_0 *arg0, M2C_UNK arg1, s32 arg2, M2C
 void func_00004678(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK func_0000468C(M2C_UNK, s32, M2C_UNK);
 void func_00004950(void *arg0);
+void func_00004980(void *arg0);
+void func_000049E4(void *page, void *arg0, s32 a2);
 void func_00004A10(void *arg0);
 void func_00004A94(struct Unk_func_00004A94_0 *arg0);
 void func_00004C98(paf::PhWidget *w, void *arg);
@@ -2344,8 +2361,10 @@ void func_00009B84(void);
 void func_00009BA0(void *arg0);
 void func_00009BF8(void *arg0);
 void func_00009C14(void *arg0);
+s32 func_00009C20(void *arg0);
 M2C_UNK func_00009C30(...);
 void func_00009C38(void);
+void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_00009CC8(s32 arg0, s32 arg1, void *arg2);
 #endif
@@ -2362,7 +2381,8 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2);
 s32 func_00009FAC(void *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
 s32 func_0000A088(s32 arg0);
-s32 func_0000A168(s32, s32, s32);
+s32 func_0000A0AC(s32 a, s32 b, s32 c);
+s32 func_0000A168(s32 arg0, s32 idx, s32 n);
 #if FW_VERSION == 100
 s32 func_0000A408(void *arg0, s32 arg1);
 #endif
@@ -2433,7 +2453,11 @@ s32 func_0000C760(s32, s32);
 void func_0000C844(void);
 void func_0000C860(void);
 void func_0000C87C(void);
+#if FW_VERSION == 100
+void func_0000C898(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *));
+#else
 void func_0000C898(s32 arg0);
+#endif
 void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1);
 void func_0000C9A4(void *arg0, s32 arg1);
 s32 func_0000CA04(void *arg0, s32 arg1);
@@ -2488,6 +2512,8 @@ void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);
 void func_0000D9B0(void *arg0, s32 arg1);
 #if FW_VERSION == 100
+void func_0000D9C8(void *arg0, paf::PhWidget *w, s32 a2, s32 a3);
+#else
 s32 func_0000D9C8(s32, s32, s32, s32);
 #endif
 M2C_UNK func_0000DA2C(s32);
@@ -2691,6 +2717,7 @@ s32 func_00014144(s32 a, s32 b);
 s32 func_00014174(s32 a, s32 b);
 s32 func_000141A4(s32 a, s32 b);
 s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
+s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32);
 s32 func_0001445C(s32, s32, s32);
 s32 func_000145E0(s32 arg0, u32 arg1);
@@ -2837,6 +2864,7 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 ou
 s32 sceIoGetstat(const char *path, void *stat);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRemove(const char *path);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
