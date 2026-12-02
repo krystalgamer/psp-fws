@@ -698,7 +698,59 @@ s32 sceUmdGetUMDPower(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/mediaman", func_000015A0);
+s32 func_000015A0(s32 mode) {
+    s32 ret = 0;
+    s32 dip;
+    s32 cbid;
+    s32 i;
+    u32 oldGp;
+
+    dip = sceKernelDipswAll();
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (dip & 0x10000) {
+        SceUmdCbState *st = &D_00002980;
+
+        oldGp = pspSetGp(st->activateGp);
+        ret = ((s32 (*)(void *))st->activateFunc)(st->activateArg);
+        pspSetGp(oldGp);
+        if (ret < 0) {
+            if (ret == 0x80210003 || ret == 0x802110A0 || ret == 0x802110A1) {
+                sceUmdClearDriveStatus(0x12);
+                sceUmdSetDriveStatus(9);
+                sceKernelNotifyCallback(cbid, 9);
+            } else {
+                sceUmdClearDriveStatus(0x10);
+                sceUmdSetDriveStatus(8);
+                sceKernelNotifyCallback(cbid, 8);
+            }
+            return ret;
+        }
+        return ret;
+    }
+    for (i = 0; i < D_00002980.insertCount; i++) {
+        if (D_00002980.slot[0][i] == 0x10) {
+            oldGp = pspSetGp(D_00002980.slot[2][i]);
+            ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(mode, D_00002980.slotArg[0][i]);
+            pspSetGp(oldGp);
+            if (ret == 0 && i == 0) {
+                sceKernelNotifyCallback(cbid, 0x12);
+                sceKernelSetEventFlag(D_00002B60, 0x40000);
+            } else if (ret < 0) {
+                if (ret == 0x80210003 || ret == 0x802110A0 || ret == 0x802110A1) {
+                    sceUmdClearDriveStatus(0x12);
+                    sceUmdSetDriveStatus(9);
+                    sceKernelNotifyCallback(cbid, 9);
+                } else {
+                    sceUmdClearDriveStatus(0x10);
+                    sceUmdSetDriveStatus(8);
+                    sceKernelNotifyCallback(cbid, 8);
+                }
+                return ret;
+            }
+        }
+    }
+    return ret;
+}
 
 void func_000017AC(void) {
     sceKernelDeleteSema(D_00002B80);
