@@ -16,7 +16,29 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002B4C);
 #endif
 
 #if FW_VERSION < 201 || (FW_VERSION >= 280 && FW_VERSION < 300)
+#if FW_VERSION < 150
+s32 func_00000000(char *dst, const char *src, s32 len)
+{
+    s32 i;
+
+    for (i = 0; i < len; i++, src++) {
+        if (*src == ' ' || *src == '\t')
+            continue;
+        break;
+    }
+    for (; i < len; i++) {
+        if ((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_') {
+            *dst++ = *src++;
+            continue;
+        }
+        break;
+    }
+    *dst = '\0';
+    return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000000);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
