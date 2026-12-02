@@ -624,7 +624,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AC08);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0001ACB0(void *obj) {
+    s32 n = M2C_FIELD(obj, s32 *, 0x3C);
+
+    if (n != 0) {
+        s32 c = M2C_FIELD(n, s32 *, 8);
+
+        if (c != 0) {
+            func_0001E764((void *) c);
+            operator delete((void *) c);
+        }
+        operator delete((void *) n);
+        M2C_FIELD(obj, s32 *, 0x3C) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ACB0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -783,7 +800,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0001B4C4(s32 obj) {
+    s32 n = M2C_FIELD(obj, s32 *, 0x30);
+
+    if (n != 0) {
+        s32 c = M2C_FIELD(n, s32 *, 8);
+
+        if (c != 0) {
+            func_0001E674((void *) c);
+            operator delete((void *) c);
+        }
+        operator delete((void *) n);
+        M2C_FIELD(obj, s32 *, 0x30) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B4C4);
+#endif
 
 void func_0001B52C(s32 arg0) {
     func_0000529C(arg0, 0, 0);
@@ -815,7 +849,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B678);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0001B718(s32 obj) {
+    s32 n = M2C_FIELD(obj, s32 *, 0x34);
+
+    if (n != 0) {
+        s32 c = M2C_FIELD(n, s32 *, 8);
+
+        if (c != 0) {
+            func_0001E6B4((void *) c);
+            operator delete((void *) c);
+        }
+        operator delete((void *) n);
+        M2C_FIELD(obj, s32 *, 0x34) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B718);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1053,12 +1104,24 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_v0, s32 *, 0) = arg0;
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
     M2C_FIELD(temp_v0, s32 *, 8) = arg2;
-    Job_Start(0, func_0001CF54, temp_v0, -1, -1, &func_0001D000);
+    Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CF54);
 
+#if FW_VERSION == 100
+void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
+    if (cancelled == 0) {
+        rec->done(status, rec->arg);
+        if (status == 0) {
+            func_0001A244((PhNotifyNode *) rec->node);
+        }
+    }
+    operator delete(rec);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D000);
+#endif
 #endif
 
 #if FW_VERSION == 100

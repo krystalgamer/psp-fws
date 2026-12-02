@@ -516,6 +516,13 @@ struct PhIntMap {
 };
 #endif
 
+/* the 12-byte record of a job (node, completion callback, its argument; real type unknown) */
+typedef struct PhJobRec {
+    s32 node;
+    void (*done)(s32 status, s32 arg);
+    s32 arg;
+} PhJobRec;
+
 #ifdef __cplusplus
 /* an object holding its list widget at +0x20 (real class unknown) */
 struct PhListOwner {
@@ -2097,7 +2104,6 @@ extern M2C_UNK func_0000F304;
 extern M2C_UNK func_00011470;
 extern s32 func_0001AD40;
 extern s32 func_0001C96C;
-extern s32 func_0001D000;
 extern M2C_UNK func_00025028;
 extern M2C_UNK func_00026590;
 
@@ -2621,11 +2627,11 @@ void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 PhSize func_0001B2F8(void *obj);
 void func_0001B350(void);
 void func_0001B35C(void *arg0);
-s32 func_0001B4C4(s32);
+void func_0001B4C4(s32 obj);
 void func_0001B4E8(void *arg0);
 void func_0001B52C(s32 arg0);
 void func_0001B674(struct Unk_func_0001B674_0 *arg0);
-s32 func_0001B718(s32);
+void func_0001B718(s32 obj);
 void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time);
 s32 func_0001B778(s32 arg0);
 s32 func_0001B7B4(s32);
@@ -2656,6 +2662,7 @@ s32 func_0001CC7C(s32);
 s32 func_0001CDD4(void *arg0);
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
 void func_0001CF54(void ***);
+void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status);
 void func_0001D0BC(s32 arg0);
 void func_0001D0D8(s32 arg0);
 s32 func_0001D144(s32);

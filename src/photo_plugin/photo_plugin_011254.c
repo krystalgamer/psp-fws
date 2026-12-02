@@ -186,7 +186,16 @@ void func_00020F80(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021004);
+void func_00021004(s32 arg0) {
+    if (func_000120D0(arg0) != 0) {
+        return;
+    }
+    func_00022E30(arg0);
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_000183B8(D_00031B40, D_00030C68, ((u8 *) arg0)[0x18], 1, 0);
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00030C68);
 
