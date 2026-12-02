@@ -205,7 +205,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D3F0);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CD64);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000C1FC(s32 arg0) {
+    if ((LE32(arg0, 0x0)) & 4) {
+        return;
+    }
+    if ((LE32(arg0, 0x0)) & 2) {
+        return;
+    }
+    func_000100C8((void *) LE32(arg0, 0x34), LE32(arg0, 0x14), 0x10, (s32 (*)(const void *, const void *)) func_0000D3F0);
+    LE32(arg0, 0x0) |= 4;
+    LE32(arg0, 0x14) = LE32(LE32(arg0, 0x4), 0x10);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000C1FC);
 #endif
 
@@ -913,8 +927,84 @@ const void *func_0000FED4(const void *key, const void *base0, s32 nmemb, s32 siz
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FED4);
 #endif
 
+#if FW_VERSION == 100
+void func_0000FFC4(u8 *arg0, u8 *arg1, u32 arg2) {
+    u8 *spC;
+    u8 *sp10;
+    u32 sp14;
+    spC = arg0;
+    sp10 = arg1;
+    for (sp14 = 0; sp14 < arg2; sp14 += 1) {
+        spC[sp14] ^= sp10[sp14];
+        sp10[sp14] ^= spC[sp14];
+        spC[sp14] ^= sp10[sp14];
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FFC4);
+#endif
 
+#if FW_VERSION == 100
+void func_000100C8(void *arg0, u32 arg1, s32 arg2, s32 (*arg3)(const void *, const void *)) {
+    u32 sp10;
+    s32 sp14;
+    s32 sp18;
+    u32 sp1C;
+    u8 *sp20;
+    sp20 = (u8 *) arg0;
+    for (sp1C = arg1 >> 1; sp1C != 0; sp1C = sp1C >> 1) {
+        for (sp10 = sp1C; sp10 < arg1; sp10 += 1) {
+            for (sp14 = sp10 - sp1C; sp14 >= 0; sp14 -= sp1C) {
+                sp18 = sp14 + sp1C;
+                if (arg3(sp20 + sp14 * arg2, sp20 + sp18 * arg2) <= 0) {
+                    break;
+                }
+                func_0000FFC4(sp20 + sp14 * arg2, sp20 + sp18 * arg2, arg2);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_000100C8);
+#endif
 
+#if FW_VERSION == 100
+void func_00010238(void *arg0, u32 arg1, s32 arg2, s32 (*arg3)(const void *, const void *)) {
+    u8 *sp10;
+    u8 *sp14;
+    u8 *sp18;
+    u32 sp1C;
+    u32 sp20;
+    sp10 = (u8 *) arg0;
+    sp18 = sp10 + arg2;
+    sp20 = 0;
+    if (arg1 < 2U) {
+        return;
+    }
+    if (arg1 == 2) {
+        if (arg3(sp10, sp18) > 0) {
+            func_0000FFC4(sp10, sp18, arg2);
+        }
+    } else {
+        func_0000FFC4(sp10, ((arg1 >> 1) * arg2) + sp10, arg2);
+        sp14 = sp10;
+        for (sp1C = 1; sp1C < arg1; sp1C += 1) {
+            if (arg3(sp18, sp10) < 0) {
+                sp20 += 1;
+                sp14 = sp14 + arg2;
+                if (sp18 != sp14) {
+                    func_0000FFC4(sp18, sp14, arg2);
+                }
+            }
+            sp18 += arg2;
+        }
+        if (sp14 != sp10) {
+            func_0000FFC4(sp10, sp14, arg2);
+        }
+        func_00010238(sp10, sp20, arg2, arg3);
+        func_00010238(sp14 + arg2, (arg1 - sp20) - 1, arg2, arg3);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_00010238);
+#endif
