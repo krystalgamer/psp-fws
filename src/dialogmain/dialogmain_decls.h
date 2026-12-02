@@ -681,6 +681,7 @@ extern char D_00008DBC[];
 extern s32 D_00008DC8;
 extern char D_00008DD4[];
 extern char D_00008DE0[];
+extern char D_00008DE8[];
 extern char D_00008E1C[];
 extern char D_00008E30[];
 extern char D_00008E3C[];
@@ -923,6 +924,9 @@ void func_00003998(u8 a, float f);
 void func_00003A6C(void);
 void func_00003AFC(s32 motion, float t);
 void func_00003B68(u8 show, float t);
+#ifdef __cplusplus
+void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2);
+#endif
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
 #ifdef __cplusplus

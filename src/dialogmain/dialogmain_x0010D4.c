@@ -959,7 +959,38 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D30);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_0000A288->PageOpen(D_000088C4, 0, 0);
+    icon = (paf::PhWidget *) D_0000A288->FindWidget((const char *) &D_000076E8);
+    text1 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    text2 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    icon->SetTexture(tex, 0);
+    {
+        Str_000059C0 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_000059C0 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_00008960_v100 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        float r, g, b;
+        func_00002B90(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_0000A288->PlayAnimSequence(bg, D_00008DE8);
+        func_00003B68(0, 100.0f);
+    }
+    D_00008960_v100 = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D00);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
