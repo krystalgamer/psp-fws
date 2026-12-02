@@ -17,7 +17,53 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_000014BC);
+s32 func_000014BC(GameLoadJob *job, s32 jobId)
+{
+    s32 type;
+    u32 size;
+    void *buf;
+
+    if (Job_isCanceled(jobId)) {
+        return 0;
+    }
+    if (job == 0) {
+        return 0x80108501;
+    }
+    bool loaded = job->state == 2;
+    if (loaded) {
+        return 0;
+    }
+    buf = 0;
+    if (func_00009574(job->idx, &type) != 0) {
+        return 0x80108502;
+    }
+    switch (type) {
+    case 2:
+        job->type = type;
+        break;
+    case 1:
+        job->type = type;
+        break;
+    case 3:
+        job->type = type;
+        return 0x80108502;
+    default:
+        return 0x80108502;
+    }
+    if (func_00009418(job->idx, &job->detail) != 0) {
+        return 0x80108502;
+    }
+    if (func_00008284(job->idx, (GameSfoInfo *) job->unkA0) < 0) {
+        return 0x80108502;
+    }
+    if (func_000090C0(job->idx, 1, &size) >= 0 && size != 0 && size <= 0xFA000) {
+        if (func_00008578(job->idx, 1, size, &buf) >= 0 && buf != 0) {
+            func_00007AF4(job->icon, buf, size);
+            func_0000797C(buf);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00001614);
 
