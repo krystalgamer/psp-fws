@@ -3381,7 +3381,33 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001AA54);
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00010C90);
 
+#if FW_VERSION == 100
+s32 func_00000EC8(void)
+{
+
+    sce_paf_private_memset(&D_00012C48, 0, sizeof(NetconfParams));
+    D_00012C48.unk64 = 0;
+    D_00012C48.unk78 = 0;
+    sce_paf_private_strncpy(D_00012C48.unk7C, D_00010C90, 0x10);
+    sce_paf_private_strncpy(D_00012C48.unk8C, "255.255.255.0", 0x10);
+    sce_paf_private_strncpy(D_00012C48.unk9C, D_00010C90, 0x10);
+    D_00012C48.unkAC = 0;
+    sce_paf_private_strncpy(D_00012C48.unkB0, D_00010C90, 0x10);
+    sce_paf_private_strncpy(D_00012C48.unkC0, D_00010C90, 0x10);
+    D_00012C48.unk254 = 8080;
+    D_00012EA0 = 0;
+    D_00012C48.unk1D0 = 0;
+    sce_paf_private_memset(D_00012C38, 1, 0x10);
+    D_00012C38[5] |= 2;
+    D_00012C38[6] |= 2;
+    D_00012C38[7] |= 2;
+    D_00012C38[9] |= 2;
+    D_00012C38[10] |= 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000EC8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000FD8(s32 conf)
