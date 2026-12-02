@@ -26,6 +26,11 @@ public:
 struct PmListener {
     void (*unk0)(void);
     void (*unk4)(void);
+    void *unk8[(0x1C - 0x8) / 4];
+    void (*unk1C)(paf::View *view);             /* +0x1C (game_plugin 1.00: on view load) */
+    void (*unk20)(paf::View *view);             /* +0x20 (game_plugin 1.00: on view load) */
+    void *unk24[(0x58 - 0x24) / 4];
+    int (*unk58)(void);                         /* +0x58 (game_plugin 1.00) */
 };
 
 /* PageManager's callback table (real name unknown) */

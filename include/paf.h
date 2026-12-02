@@ -234,7 +234,13 @@ public:
     s32 unk94;                      /* 0x94 (1.00) */
     s32 sound98;                    /* 0x98 (1.00; osk_plugin: a GetSound() handle) */
     s32 sound9C;                    /* 0x9C (1.00; osk_plugin: a GetSound() handle) */
-    u8 unkA0[0x1C8 - 0xA0];
+    u8 unkA0[0xA8 - 0xA0];
+    s32 unkA8;                      /* 0xA8 (1.00; game_plugin: cleared on load) */
+    u8 unkAC[0xB4 - 0xAC];
+    s32 unkB4;                      /* 0xB4 (1.00; game_plugin: cleared on load) */
+    s32 unkB8;                      /* 0xB8 (1.00; game_plugin: cleared on load) */
+    s32 unkBC;                      /* 0xBC (1.00; game_plugin: cleared on load) */
+    u8 unkC0[0x1C8 - 0xC0];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
