@@ -10949,12 +10949,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00010328);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001E9CC);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if FW_VERSION == 100
+void func_0001EA7C(paf::PhWidget *w) {
+    vsh::OptionMenu::Close(D_0001A9C0, D_0002ACB4, 0);
+    w->SetTimeout(0x378, 200.0f, func_00010400, 0);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001EA7C);
 #endif
 
 #if FW_VERSION == 100
-void func_00010400(void) {
+void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
     }
@@ -10971,7 +10978,13 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00010400);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001EB14);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0001EB90);
+void func_0001EB90(paf::PhWidget *w) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(w);
+
+    if (model != 0) {
+        model->SetPatchDivide(4);
+    }
+}
 
 #if FW_VERSION >= 350
 void func_0001EBF0(void) {
@@ -11816,7 +11829,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00020C9C);
 INCLUDE_ASM("nonmatchings/vshmain", func_00020D24);
 #endif
 
+#if FW_VERSION == 100
+void func_00020DC0(s32 motion, f32 t) {
+    paf::PhModel *model = (paf::PhModel *) D_000308B8->FindWidget(D_0002B22C);
+
+    if (__builtin_expect(model != 0, 0)) {
+        model->SetCurrentMotion(motion, t);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00020DC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00020E2C);
 
@@ -12053,7 +12076,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00021E20);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00021E30);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00021ED8);
+void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target) {
+    w->LookAt(target, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00021F24);
 

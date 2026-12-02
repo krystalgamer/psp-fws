@@ -16,6 +16,26 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhModel : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetPatchDivide(int n);
+    void SetCurrentMotion(int motion, float t);
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
     void Sleep(int);
 }
 namespace vsh {
@@ -1062,6 +1082,7 @@ typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
+typedef struct PhModel PhModel;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
@@ -1128,6 +1149,9 @@ struct PhList {
     void *vptr;
 };
 struct PhMicon {
+    void *vptr;
+};
+struct PhModel {
     void *vptr;
 };
 struct PhXmBar {
@@ -1375,6 +1399,7 @@ extern s32 D_0002B1F4;
 extern s32 D_0002B200;
 extern s32 D_0002B20C;
 extern s32 D_0002B218;
+extern const char D_0002B22C[];
 extern const char D_0002B25C[];
 extern M2C_UNK D_0002B274;
 extern M2C_UNK D_0002B2B0;
@@ -1424,7 +1449,9 @@ extern VmCtrlData D_00030884;
 extern s32 D_00030894;
 extern struct Unk_D_0003089C *D_0003089C;
 extern s32 D_000308B4;
-extern s32 D_000308B8;
+#ifdef __cplusplus
+extern paf::View *D_000308B8;
+#endif
 extern s32 D_000308BC;
 extern s32 D_000308C4;
 extern u8 D_000308CC;
@@ -1944,7 +1971,9 @@ M2C_UNK func_000102BC(...);
 void func_00010328(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
 void func_000103D0(void);
-void func_00010400(void);
+#ifdef __cplusplus
+void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000109A8(s32 a, s32 b);
 void func_00010D9C(s32 *arg0, s32 arg1);
 s32 func_00010DEC(void);
@@ -2115,6 +2144,12 @@ void func_0001DB5C(M2C_UNK **arg0);
 s32 func_0001E5E4(VshDims *d);
 void func_0001E734(s32 arg0);
 s32 func_0001E924(s32 arg0);
+#ifdef __cplusplus
+void func_0001EA7C(paf::PhWidget *w);
+#endif
+#ifdef __cplusplus
+void func_0001EB90(paf::PhWidget *w);
+#endif
 void func_0001EBF0(void);
 void func_0001ECA8(void);
 M2C_UNK func_0001F208(...);
@@ -2135,9 +2170,13 @@ void func_00020944(struct Unk_func_00020944_0 *arg0);
 void func_00020B08(u8 a);
 void func_00020B98(u8 a, f32 f);
 void func_00020C5C(u8 a, f32 f);
+void func_00020DC0(s32 motion, f32 t);
 M2C_UNK func_00020E2C(f32, M2C_UNK);
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
+#ifdef __cplusplus
+void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target);
+#endif
 void func_000220D0(paf::View *view);
 void func_00022140(void);
 void func_00022164(void);
