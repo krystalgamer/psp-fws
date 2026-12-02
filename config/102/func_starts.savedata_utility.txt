@@ -83,3 +83,4 @@ func_00013280 = 0x00013280; // type:func
 func_000133F8 = 0x000133F8; // type:func
 func_000142B4 = 0x000142B4; // type:func
 func_00015F58 = 0x00015F58; // type:func
+func_00000000 = 0x00000000; // type:func
