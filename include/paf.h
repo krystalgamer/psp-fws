@@ -62,6 +62,7 @@ public:
 template <class T> class SurfaceRCPtr {
 public:
     SurfaceRCPtr(T *p = 0);
+    SurfaceRCPtr(const SurfaceRCPtr &o);    /* out-of-line instance in the module (osk_plugin 1.00: func_0000547C) */
     ~SurfaceRCPtr() {
         if (ptr != 0 && --ptr->refCount <= 0) {
             delete ptr;

@@ -401,6 +401,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
     void Assign(const u16 *s);
+    const u16 *c_str() const { return buf; }
 };
 #endif
 
@@ -538,6 +539,10 @@ extern s32 D_0000F2AC;
 extern paf::PhWidget *D_0000F2B0;
 extern u16 D_0000F2B4[];
 extern paf::PhButton *D_0000F330;
+extern s8 D_0000F334;
+extern paf::SurfaceRCPtr<paf::Surface> D_0000F338;
+extern VWStr D_0000F33C;
+extern VWStr D_0000F348;
 extern s32 D_0000F360;
 extern OskHostFuncs D_0000F364;
 extern const char *D_0000F388;
@@ -579,6 +584,7 @@ extern M2C_UNK D_00011AD0;
 extern M2C_UNK D_00011F64;
 #endif
 extern const char D_000120FC[];
+extern const u16 D_00012110[];
 extern M2C_UNK D_00012220;
 extern const char D_00012228[];
 extern const char D_00012230[];
@@ -708,6 +714,7 @@ void func_000035CC(s32 arg0);
 void func_000035EC(void *w);
 void func_0000382C(void);
 void func_00003AFC(paf::PhWidget *w);
+void func_00003E90(paf::PhWidget *w);
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
 s32 func_000047B8(void);
@@ -739,7 +746,6 @@ void func_0000538C(void);
 s32 func_000053DC(s32);
 #endif
 void func_000053E8(void);
-void func_0000547C(s32 *arg0, s32 *arg1);
 s32 func_00005664(s32);
 void func_000057A8(OskRepeat *r);
 #ifdef __cplusplus
@@ -953,6 +959,7 @@ M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK scePaf_F93D4E1F(s32);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 void *sce_paf_private_bsearch(s32, M2C_UNK *, M2C_UNK, M2C_UNK, void (*)());
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);

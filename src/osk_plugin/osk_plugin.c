@@ -2885,11 +2885,19 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004B30);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003BAC);
+
+void func_00003E90(paf::PhWidget *w)
+{
+    w->SetStyle(0, 0x19, 3);
+    w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
-
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 #endif
 
@@ -3100,9 +3108,25 @@ s32 func_00004FE8(s32 arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
+#endif
 
+#if FW_VERSION == 100
+void func_0000515C(void)
+{
+    if (D_0000F334 != 0) {
+        sceVshCommonGui_D4353F96(D_0000F338, D_0000F33C.c_str(), D_0000F348.c_str());
+    }
+    D_0000F338 = 0;
+    D_0000F33C.Assign(D_00012110);
+    D_0000F348.Assign(D_00012110);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000515C);
+#endif
 
+#if FW_VERSION < 260
 void func_00006B90(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000E3FC));
 }
@@ -3145,9 +3169,9 @@ void VWStr::Assign(const u16 *s) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000547C(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
-    ((paf::SurfaceRCPtr<paf::Surface> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
+    this->ptr = o.ptr;
+    AddRef();
 }
 #endif
 
@@ -3159,9 +3183,9 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
 #endif
 
 #if FW_VERSION == 100
-void func_0000547C(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
-    ((paf::SurfaceRCPtr<paf::Surface> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
+    this->ptr = o.ptr;
+    AddRef();
 }
 #endif
 
