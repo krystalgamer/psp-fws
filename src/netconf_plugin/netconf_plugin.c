@@ -9285,14 +9285,14 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000127F0);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008D1C);
 
-s32 func_00008DBC(s32 arg0) {
-    s32 var_v0;
+const char *func_00008DBC(s32 index) {
+    const char *name;
 
-    var_v0 = 0;
-    if (arg0 < D_00013150) {
-        var_v0 = *(s32 *)((arg0 * 8) + (char *)&D_00013120);
+    name = 0;
+    if (index < D_00013150) {
+        name = D_00013120[index].name;
     }
-    return var_v0;
+    return name;
 }
 
 s32 func_00008DEC(void) {
@@ -9478,7 +9478,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009D70);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009DF4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00009110_v100(paf::PhWidget *w, NetconfListItem *item)
+{
+    s32 index = item->index;
+    const u16 *text = (const u16 *) func_0000D230(func_00008DBC(index), -1);
+    VWStrLocal str;
+
+    str.str.Assign(text);
+    w->vfuncB0(&str.str, (index << 16) | 0xC8);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009110_v100);
 #endif
 
@@ -9511,7 +9523,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009194);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000091FC_v100);
+void func_000091FC_v100(NetconfPage *page)
+{
+    paf::PhWidget *root = page->root;
+
+    {
+        const u16 *title = (const u16 *) func_0000D230(D_0001E4AC, -1);
+        VWStrLocal msg;
+
+        msg.str.Assign(title);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 0, (void (*)(void)) func_00009194, 0, 1, 0);
+    }
+    func_00002C90(3);
+}
 
 // symbol: func_00009280
 
@@ -9567,7 +9591,23 @@ void func_00009334(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009334);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00009358(NetconfPage *page)
+{
+    paf::PhWidget *root = page->root;
+
+    {
+        const u16 *title = (const u16 *) func_0000D230(D_0001E4E8, -1);
+        VWStrLocal msg;
+
+        msg.str.Assign(title);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 2, (void (*)(void)) func_00009334, 0, 0, 0);
+    }
+    func_00002C90(2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009358);
 #endif
 
@@ -10394,9 +10434,27 @@ void func_0000A0B4(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A118);
+#if FW_VERSION == 100
+void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err)
+{
+    static const char page[] = "page_status_apcnf_list";
+    static const char msg[] = "msgshare_error_internal";
 
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (err == 0) {
+        func_0000DBB0(D_00011FC8, page);
+    } else if (err == 2) {
+        func_00008860(msg, 0x80110404, res->unk8, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A118);
+#endif
+
+#if FW_VERSION < 282
 void func_0000A19C(void) {
     func_00005C24(0);
     func_00002C90(2);

@@ -108,6 +108,12 @@ typedef struct NetconfListItem {
     s32 index;              /* +0x0C */
 } NetconfListItem;
 
+/* D_00013120: menu entries (name id + value), count D_00013150 */
+typedef struct NetconfMenuEntry {
+    const char *name;
+    s32 value;
+} NetconfMenuEntry;
+
 #ifdef __cplusplus
 /* the page object passed to the dialog launchers (only its root widget at 0x1D0 is used) */
 struct NetconfPage {
@@ -602,7 +608,19 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -776,6 +794,7 @@ extern const char D_00011720[];
 extern s32 D_00011730;
 extern const float D_00011994;
 extern const char D_00011D5C[];
+extern const float D_00011FC8;
 #if FW_VERSION == 100
 extern s32 D_00012030;
 #endif
@@ -813,7 +832,7 @@ extern s32 D_000130F8;
 extern s32 D_00013104;
 extern NetconfReq13108 D_00013108;
 extern s32 D_0001311C;
-extern M2C_UNK D_00013120;
+extern NetconfMenuEntry D_00013120[];
 extern s32 D_00013150;
 extern s32 D_00013154;
 extern s32 D_00013158;
@@ -929,7 +948,9 @@ extern const char D_0001E43C[];
 extern s32 D_0001E458;
 extern s32 D_0001E468;
 extern const char D_0001E488[];
+extern const char D_0001E4AC[];
 extern M2C_UNK D_0001E4C4;
+extern const char D_0001E4E8[];
 extern M2C_UNK D_0001E8F8;
 extern s32 D_0001EC18;
 extern M2C_UNK D_0001EE70;
@@ -1106,7 +1127,6 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00001B98;
 extern M2C_UNK func_00001D9C;
 extern M2C_UNK func_00009490;
-extern M2C_UNK func_0000A118;
 extern M2C_UNK func_0000D534;
 extern M2C_UNK func_0000EF6C;
 extern M2C_UNK func_00012D90;
@@ -1549,7 +1569,7 @@ void func_00008D84(s8 arg0);
 u8 func_00008D90(void);
 void func_00008D9C(void);
 void func_00008DB8(void);
-s32 func_00008DBC(s32 arg0);
+const char *func_00008DBC(s32 index);
 s32 func_00008DEC(void);
 s32 func_00008DF8(void);
 s32 func_00008E04(void);
@@ -1568,16 +1588,19 @@ void func_00009070(void);
 void func_0000908C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000090D8(void);
 void func_00009110(void);
+void func_00009110_v100(paf::PhWidget *w, NetconfListItem *item);
 M2C_UNK func_0000914C(s32, void *, M2C_UNK);
 void func_0000916C(void);
 void func_0000918C(s32 arg0, struct Unk_func_0000918C_1 *arg1, M2C_UNK arg2);
 void func_00009194(s32 back);
 void func_000091FC(void);
+void func_000091FC_v100(NetconfPage *page);
 void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000092D8(void *arg0);
 void func_000092E8(void);
 void func_00009334(void);
+void func_00009358(NetconfPage *page);
 void func_000093A4(void);
 s32 func_000093DC(s32 v);
 s32 func_000093F4(void);
@@ -1625,6 +1648,7 @@ s32 func_0000A094(s32, s32);
 s32 func_0000A0A8(void);
 void func_0000A0B4(void *arg0);
 void func_0000A0F8(void);
+void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_0000A19C(void);
 void func_0000A1B0(s32 arg0, void *arg1);
 void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
