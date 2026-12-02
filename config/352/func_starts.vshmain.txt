@@ -2,3 +2,8 @@
 func_0000F640 = 0x00021850; // type:func
 func_0000F6A0 = 0x000218B0; // type:func
 func_0000A9F8 = 0x00017EB0; // type:func
+func_00016104 = 0x00016104; // type:func
+func_00016144 = 0x00016144; // type:func
+func_00016184 = 0x00016184; // type:func
+func_000161C0 = 0x000161C0; // type:func
+func_000194C8 = 0x000194C8; // type:func
