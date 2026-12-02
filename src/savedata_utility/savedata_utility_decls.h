@@ -104,8 +104,8 @@ public:
 
 #ifdef __cplusplus
 struct VListNode {
-    VListNode *next;
     VListNode *prev;
+    VListNode *next;
     void *value;
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
@@ -114,6 +114,25 @@ public:
     VListNode *head;
     s32 count;
     VList(const VAlloc &a = VAlloc());
+    ~VList();
+    void Clear() __asm__("func_00017068");
+
+    class iterator {
+    public:
+        iterator(VListNode *n) : node(n) {}
+        iterator(const iterator &o) : node(o.node) {}
+        bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator operator++(int) {
+            iterator t = *this;
+            node = node->next;
+            return t;
+        }
+        void *operator*() const { return node->value; }
+
+        VListNode *node;
+    };
+    iterator begin() { return iterator(head->next); }
+    iterator end() { return iterator(head); }
 };
 #endif
 
@@ -610,6 +629,9 @@ public:
     s32 unk14;
     Class_00025148 unk18;   /* 0x18 */
     s32 owner;              /* 0x38 */
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 #endif
 
@@ -617,7 +639,7 @@ public:
 /* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
 class Class_00024FA8 : public Class_00025348 {
 public:
-    u8 pad3C[0x14];
+    u8 pad48[0x8];
     UnkPolyObj *unk50;
     s32 unk54;
     UnkPolyObj *unk58;
@@ -1889,7 +1911,11 @@ struct Class_00024FA8 {
     s32 unk8;
     u8 padC[0x8];
     s32 unk14;
-    u8 pad18[0x38];
+    u8 pad18[0x24];
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
+    u8 pad48[0x8];
     UnkPolyObj *unk50;
     s32 unk54;
     UnkPolyObj *unk58;
@@ -1990,6 +2016,10 @@ struct Class_00025348 {
     s32 unk8;
     u8 padC[0x8];
     s32 unk14;
+    u8 pad18[0x24];
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 struct Class_00025348_2 {
     void *vptr;
@@ -2106,6 +2136,7 @@ extern M2C_UNK D_0001FBC4;
 extern M2C_UNK D_0001FC80;
 extern M2C_UNK D_0001FC98;
 extern M2C_UNK D_0001FDAC;
+extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern M2C_UNK D_000202C8;
 extern s32 D_000205AC;
 extern s32 D_000205B0;
@@ -2770,7 +2801,7 @@ s32 func_000136D8(s32 job);
 s32 func_00013898(s32 arg0);
 #endif
 s32 func_000138D0(s32);
-s32 func_00013A48(s32);
+s32 func_00013A48(s32 arg0);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);
 s32 func_00013B70(s32, s32, s32, s32);
@@ -2806,6 +2837,7 @@ s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
 M2C_UNK func_00015834(s32);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
+void func_00015A90(void *arg0, s32 arg1);
 M2C_UNK func_00015AAC(...);
 void func_00015B24(void *arg0);
 void func_00015B44(void *arg0);
@@ -2979,6 +3011,7 @@ s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
@@ -2989,6 +3022,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
+s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 

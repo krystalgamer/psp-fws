@@ -48,12 +48,12 @@ Class_0001FC98::Class_0001FC98(s32 n) : Class_000202C8(n), unk30(-1), unk34(0) {
 }
 #endif
 
-#if FW_VERSION < 271
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 271
 Class_0001FC98::Class_0001FC98() : unk30(-1), unk34(0) {
 }
 #endif
 
+#if FW_VERSION < 271
 Class_000202C8::~Class_000202C8() {
     func_00010078((s32) ((u8 *) this + 0x20));
 }
@@ -103,9 +103,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
+#if FW_VERSION == 100
+void func_0000FDD4(s32 a, s32 b, const char *page) {
+    func_00015A90((void *) a, b);
+    if (page != NULL) {
+        func_00015BC8(a, (s32) page);
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
+#endif
+
+#if FW_VERSION < 271
 s32 func_0000FE18(void *arg0) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
     return 0;
@@ -163,7 +174,7 @@ s32 func_0000FF94(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FFB8);
 #endif
 
@@ -174,7 +185,7 @@ void func_0000FFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 void func_00010000(void) {
     vsh::OptionMenu::Show();
 }
@@ -247,21 +258,11 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000184FC);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018540);
 #endif
 
-#if FW_VERSION == 100
-Class_0001FD00::Class_0001FD00() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001022C);
-#endif
 
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010270);
-#endif
 
-#if FW_VERSION < 250
 Class_0001FD00::~Class_0001FD00() {
     Release();
     delete unk28;
@@ -296,7 +297,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_000279C8D0Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_00025388D0Ev);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0001732C(void *arg0, M2C_UNK arg1) {
     s32 temp_v0;
 
@@ -313,11 +314,15 @@ void func_0001732C(void *arg0, M2C_UNK arg1) {
     }
     ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001732C);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000173B0);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000188A0);
@@ -333,7 +338,7 @@ __asm__(".globl _ZTV14Class_00025388\n_ZTV14Class_00025388 = D_00025388 - 8\n");
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018A4C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010654);
 #endif
 
@@ -398,10 +403,6 @@ s32 func_00017598(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *
 
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000175D0);
-#else
-s32 func_000175D0(void *arg0) {
-    return 1;
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

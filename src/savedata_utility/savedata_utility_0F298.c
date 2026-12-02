@@ -97,10 +97,26 @@ VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
-    node->next = node;
-    this->head->prev = this->head;
+    node->prev = node;
+    this->head->next = this->head;
 }
 
+#if FW_VERSION == 100
+VList::~VList() {
+    VListNode *h = head;
+    VListNode *n = h->next;
+
+    if (n != h) {
+        do {
+            VListNode *next = n->next;
+            sce_paf_private_free2(n);
+            h = head;
+            n = next;
+        } while (n != h);
+    }
+    sce_paf_private_free2(h);
+}
+#else
 void func_0000FBB4(void **arg0) {
     void *temp_s0;
     void *var_a0;
@@ -118,4 +134,5 @@ void func_0000FBB4(void **arg0) {
     }
     sce_paf_private_free2(var_a0);
 }
+#endif
 #endif
