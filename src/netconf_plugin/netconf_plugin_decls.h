@@ -1867,8 +1867,20 @@ s32 func_0000AA78(paf::PhWidget *w, s32 a);
 #endif
 void func_0000AB30(void);
 void func_0000AB54(paf::PhWidget *w);
+#ifdef __cplusplus
+s32 func_0000AB94(paf::PhWidget *w, s32 a);
+#endif
+#ifdef __cplusplus
+s32 func_0000ACB0(paf::PhWidget *w, s32 a);
+#endif
 void func_0000AD80(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+s32 func_0000ADCC(paf::PhWidget *w, s32 a);
+#endif
 void func_0000AE00(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
+#ifdef __cplusplus
+s32 func_0000AEE4(paf::PhWidget *w, s32 a);
+#endif
 #ifdef __cplusplus
 s32 func_0000B018(paf::PhWidget *w, s32 a);
 #endif
