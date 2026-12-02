@@ -663,6 +663,8 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
+    void Reserve(s32 n) __asm__("func_000042F8");
+    void PushBack(const VArrElem &v) __asm__("func_00004024");
 };
 #endif
 
@@ -674,6 +676,8 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
+    void Reserve(s32 n) __asm__("func_000043B8");
+    void PushBack(const VArrElem &v) __asm__("func_00004140");
 };
 #endif
 
@@ -781,6 +785,8 @@ public:
     s32 len;
     s32 unk8;
     VStr &operator=(const VStr &o);
+    VStr &operator=(const char *s) __asm__("func_00003F40");
+    VStr &Assign(const char *s, s32 n) __asm__("func_0000424C");
     VStr &Append(const char *s, s32 n);
 };
 #endif
@@ -1399,11 +1405,9 @@ void func_00003DFC(void);
 void func_00003E1C(void);
 s32 func_00003E3C(s32);
 void func_00003E6C(VMap *m);
-void func_00003F40(s32 arg0, s32 *arg1);
 void func_000040A8(s32 arg0);
 void func_000041B4(VMap *m);
 s32 *func_000041D0(s32 *arg0, s32 arg1, s32 arg2);
-s32 func_0000424C(s32, s32, s32);
 s32 func_00004378(void);
 s32 func_000043B0(void);
 s32 func_00004524(M2C_UNK, M2C_UNK);
@@ -1915,7 +1919,7 @@ M2C_UNK sce_paf_private_snprintf(s32, s32, s32 *);
 M2C_UNK sce_paf_private_sqrtf(...);
 M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(s32, s32 *);
-s32 sce_paf_private_strlen(M2C_UNK *);
+s32 sce_paf_private_strlen(const void *s);
 M2C_UNK sce_paf_private_strncpy(s32, M2C_UNK *, s32);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
 s32 sce_paf_private_wcslen(s32);

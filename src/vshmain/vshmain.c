@@ -1920,14 +1920,15 @@ void func_00003E6C(VMap *m) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00003E88);
 
-void func_00003F40(s32 arg0, s32 *arg1) {
-    s32 var_v0;
+// symbol: func_00003F40
+VStr &VStr::operator=(const char *s) {
+    s32 n;
 
-    var_v0 = 0;
-    if (arg1 != NULL) {
-        var_v0 = sce_paf_private_strlen(arg1);
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
     }
-    func_0000424C(arg0, (s32) arg1, var_v0);
+    return Assign(s, n);
 }
 
 VStr &VStr::operator=(const VStr &o) {
@@ -1945,7 +1946,19 @@ VStr &VStr::operator=(const VStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00004024);
+// symbol: func_00004024
+
+void Arr_00004098::PushBack(const VArrElem &v) {
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    s32 n = this->count;
+    VArrElem *p = this->data + n;
+    if (p != 0) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
 
 void Arr_00004098::Clear() {
     VArrElem *p = this->data;
@@ -1975,7 +1988,19 @@ void Arr_000040EC::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00004140);
+// symbol: func_00004140
+
+void Arr_000040EC::PushBack(const VArrElem &v) {
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    s32 n = this->count;
+    VArrElem *p = this->data + n;
+    if (p != 0) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
 
 #if FW_VERSION < 260
 void func_000041B4(VMap *m) {
@@ -2012,7 +2037,22 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000424C);
+// symbol: func_0000424C
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (buf != &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        buf = (char *) sce_paf_private_malloc2(n + 1);
+        len = n;
+        sce_paf_private_memcpy(buf, s, n);
+        buf[n] = 0;
+    } else {
+        buf = &PRX_ZERO;
+        len = 0;
+    }
+    return *this;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000042F8);
 
