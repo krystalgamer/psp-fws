@@ -1558,7 +1558,11 @@ s32 func_000072E4(void *arg0);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(void *arg0, s32 arg1);
 s32 func_0000757C(s32);
+#if FW_VERSION < 282
+void func_00007824(void *arg0, s32 arg1);
+#else
 s32 func_00007824(...);
+#endif
 M2C_UNK *func_00007F68(void);
 s32 func_00007F74(void);
 s32 func_00007FA0(void);
@@ -1912,7 +1916,11 @@ void func_00014FD0(void);
 void func_00014FEC(void);
 void func_00015008(void);
 void func_00015070(s32 *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 282
+void func_00015094(s32 *arg0, s32 arg1);
+#else
 M2C_UNK func_00015094(...);
+#endif
 M2C_UNK func_00015118(...);
 void func_00015280(void *arg0);
 M2C_UNK func_000152DC(...);

@@ -348,7 +348,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EB0C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EB74);
 
+#if FW_VERSION == 100
+void func_00007824(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_00007824);
+#endif
 
 void Class_00020010::Print() {
     sce_paf_private_printf("CFileSd\n");

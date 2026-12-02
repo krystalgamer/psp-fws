@@ -292,7 +292,13 @@ void func_00015070(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = (*arg0 & ~(3 << arg1)) | (arg2 << arg1);
 }
 
+#if FW_VERSION == 100
+void func_00015094(s32 *arg0, s32 arg1) {
+    *arg0 &= ~(3 << arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00015094);
+#endif
 
 void func_0000AC50(u8 *flags, u8 bits) {
     *flags |= bits;
