@@ -129,7 +129,65 @@ s32 func_00000530(u32 ev)
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000530);
 #endif
 
+#if FW_VERSION == 100
+extern char D_00001B70[];
+extern char D_00001B90[];
+extern char D_00001BB4[];
+extern char D_00001BD8[];
+extern u8 D_00001F02;
+s32 func_00001754(void);
+s32 func_000005B8(void)
+{
+    void *p;
+
+    D_00001F20.flags = 0;
+    D_00001F20.unk0[1] = 0;
+    D_00001F20.unk0[2] = 0;
+    D_00001F20.unk0[4] = 0;
+    D_00001F20.unk0[3] = 0;
+    D_00001F02 = 0;
+    D_00001F20.unk0[0] = 0;
+    D_00001F20.status = 2;
+    D_00001F20.fpl = sceKernelCreateFpl("SceUsbstorBoot", 1, 0, 0x240, 1, NULL);
+    if (D_00001F20.fpl < 0) {
+        Kprintf(D_00001BD8, D_00001B60);
+        return 0x8024310A;
+    }
+    if (sceKernelTryAllocateFpl(D_00001F20.fpl, &p) < 0) {
+        Kprintf(D_00001BB4, D_00001B60);
+        sceKernelDeleteFpl(D_00001F20.fpl);
+        return 0x8024310A;
+    }
+    memset(p, 0, 0x240);
+    p = (void *)((((u32)p - 1) | 0x3F) + 1);
+    D_00001F20.unk18[1] = (u32)p;
+    p = (u8 *)p + 0x200;
+    D_00001F20.unk18[0] = (u32)p;
+    D_00001F20.evf = sceKernelCreateEventFlag("SceUsbstorBoot", 0x200, 0, NULL);
+    if (D_00001F20.evf <= 0) {
+        Kprintf(D_00001B90, D_00001B60);
+        goto delfpl;
+    }
+    D_00001F20.thread = sceKernelCreateThread("SceUsbstorBoot", (void *)func_00001754, 0x29, 0x400, 0x200000, NULL);
+    if (D_00001F20.thread <= 0) {
+        Kprintf(D_00001B70, D_00001B60);
+        goto delevf;
+    }
+    if (sceKernelStartThread(D_00001F20.thread, 0, NULL) < 0) {
+        Kprintf("%serror - cannot start thread\n", D_00001B60);
+        sceKernelDeleteThread(D_00001F20.thread);
+        goto delevf;
+    }
+    return 0;
+delevf:
+    sceKernelDeleteEventFlag(D_00001F20.evf);
+delfpl:
+    sceKernelDeleteFpl(D_00001F20.fpl);
+    return 0x80243101;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorboot", func_000005B8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/usbstorboot", D_00001B60);
 
