@@ -1166,9 +1166,36 @@ void func_00001720(void) {
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000015D4);
+
+// symbol: func_00001658
+
+void func_00001658(paf::PhWidget *w) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_0000E140);
+
+    vsh::SetButtonNavigationString_Enter((const wchar_t *) vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19(sys, D_0000E158, -1));
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->ShowFade(200.0f, true, 0);
+    D_00006CD0 = 0;
+    D_00006D8C = 0;
+    D_0000E910 = 0;
+    sceVshCommonUtil_5A3449D5(&D_00006D8C);
+    func_00003954();
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = D_0000E900->GetTexture(D_0000E274);
+        sceVshCommonGui_D4353F96(&tex, scePaf_BB3CBD19(D_0000E900, D_0000E28C, -1), 0);
+    }
+    w->SetCallBack(0x10001, func_000023B0, 0);
+    D_00006D94 = vsh::FixedAlloc::Instance()->Lock(D_0000E028);
+    if (D_00006D94 == 0) {
+        sce_paf_private_printf(D_0000E2AC);
+        func_00005874();
+    }
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001658);
 #endif
 
@@ -1272,6 +1299,7 @@ void func_00001B7C(s32 arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_00001A28
+
 void func_00001A28(paf::PhWidget *w) {
     void *bar;
 
@@ -1454,7 +1482,28 @@ void func_00002C70(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002C78);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+// symbol: func_00002CE8
+
+void func_00002CE8(paf::PhWidget *w) {
+    paf::PhMenuList *list;
+
+    vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    D_00006CE8 = w;
+    w->SetCallBack(0x10001, func_000023B0, 0);
+    D_00006D90 = (w->FindChild(D_0000E300, 0) != 0
+                  && ((paf::PhWidget *) w->FindChild(D_0000E300, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                     ? (paf::PhMenuList *) w->FindChild(D_0000E300, 0) : 0;
+    D_00006D90->PushBackItem(D_00006CC8);
+    D_00006D90->vfunc84(100, 16, vec4(-206.0f, 0.0f, 0.0f, 1.0f));
+    D_00006D90->SetStyle(100, 14, 0x31);
+    D_00006D90->vfunc84(101, 16, vec4(45.0f, 0.0f, 0.0f, 1.0f));
+    D_00006D90->SetStyle(101, 14, 0x31);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002CE8);
 #endif
 
@@ -1485,7 +1534,27 @@ void func_00002F04(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002F0C);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+// symbol: func_00002F9C
+void func_00002F9C(paf::PhWidget *list, paf::PhEvent *e) {
+    s32 i = e->unkC;
+    s32 title = (i << 16) | 0xC8;
+    s32 name = (i << 16) | 0xC9;
+
+    list->SetStyle(title, 0x22, 1);
+    list->SetStyle(name, 0x22, 1);
+    list->vfunc84(title, 0x12, vec4(241.0f, 16.0f, 1.0f, 1.0f));
+    list->vfunc84(name, 0x12, vec4(175.0f, 16.0f, 1.0f, 1.0f));
+    list->SetStyle(title, 0x24, 1);
+    list->SetStyle(name, 0x24, 1);
+    list->SetStyle(title, 0xF, 0);
+    list->SetStyle(name, 0xF, 0);
+    list->vfuncB0(&D_00006CFC.data[i], title);
+    list->vfuncB0(&D_00006CEC.data[i], name);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002F9C);
 #endif
 

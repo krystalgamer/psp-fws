@@ -98,7 +98,9 @@ public:
     virtual int vfunc74(int id, vec4 const &v);            /* +0x74 (1.00; impose: style 0x17) */
     virtual int SetStyle(int, int, bool);                  /* +0x78 */
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
-    PAF_VSLOT(20); PAF_VSLOT(21); PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24); PAF_VSLOT(25);
+    PAF_VSLOT(20);
+    virtual int vfunc84(int id, int type, vec4 const &v); /* +0x84 (1.00; ncp: list column 0x10 position) */
+    PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24); PAF_VSLOT(25);
     PAF_VSLOT(26); PAF_VSLOT(27); PAF_VSLOT(28); PAF_VSLOT(29);
 #if FW_VERSION >= 250
     PAF_VSLOT(29b);

@@ -18,7 +18,11 @@ class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
 };
-class PhMenuList : public PhWidget {
+class PhList : public PhWidget {
+public:
+    int PushBackItem(int n);
+};
+class PhMenuList : public PhList {
 public:
     static const char *WidgetType();
 
@@ -341,6 +345,8 @@ struct StrArr_00003E08 {
 extern "C++" {
 namespace vsh {
     Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
+    Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
+    int GetString_Enter(Locale locale);
 }
 }
 #endif
@@ -493,6 +499,7 @@ namespace vsh {
 class FixedAlloc {
 public:
     static FixedAlloc *Instance();
+    int Lock(const char *name);
     int Unlock(const char *name);
 };
     int BusyIcon_Dec();
@@ -509,6 +516,7 @@ typedef struct NcpArg NcpArg;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhScene PhScene;
 typedef struct Str_00000480 Str_00000480;
@@ -546,6 +554,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhList {
     void *vptr;
 };
 struct PhMenuList {
@@ -599,11 +610,14 @@ extern NcpCallbacks *D_00006CA0;
 extern s32 D_00006CC8;
 extern s32 D_00006CCC;
 extern s32 D_00006CD0;
+extern paf::PhWidget *D_00006CE8;
 extern StrArr_00003E08 D_00006CEC;
 extern StrArr_00003E08 D_00006CFC;
 extern NcpSession *D_00006D0C[];
 extern s32 D_00006D40;
 extern s32 D_00006D48;
+extern s32 D_00006D8C;
+extern paf::PhMenuList *D_00006D90;
 extern s32 D_00006D94;
 extern s32 D_00006D9C;
 extern NcpServerEntry *D_00006EA0;
@@ -646,7 +660,11 @@ extern char D_0000E1E0[];
 extern char D_0000E240[];
 extern const char D_0000E250[]; /* "page_ready" */
 extern char D_0000E25C[];
+extern char D_0000E274[];
+extern char D_0000E28C[];
+extern char D_0000E2AC[];
 extern char D_0000E2C0[];
+extern char D_0000E300[];
 extern char D_0000E378[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
@@ -738,6 +756,7 @@ void func_00001318(s32 arg0, void *arg1);
 s32 func_000014B4(void);
 void func_00001524(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00001608(void);
+void func_00001658(paf::PhWidget *w);
 s32 func_00001700(void);
 void func_00001720(void);
 void func_00001814(void);
@@ -786,6 +805,7 @@ void func_00002CC4(StrArr_00003E08 *a);
 #else
 s32 func_00002CC4(s32);
 #endif
+void func_00002CE8(paf::PhWidget *w);
 void func_00002D4C(VMap *m);
 #if FW_VERSION < 250
 VMapIter func_00002D68(VMap *m, const VStr &key);
@@ -793,6 +813,7 @@ VMapIter func_00002D68(VMap *m, const VStr &key);
 s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 #endif
 void func_00002F04(void);
+void func_00002F9C(paf::PhWidget *list, paf::PhEvent *e);
 #if FW_VERSION < 250
 VMapNode *func_000031B0(VMap *m, const VStr &key);
 #else
@@ -973,6 +994,8 @@ s32 sceSystemFileLoadAll(void *data, void **h);
 s32 sceSystemFileSaveToMemW(void *buf, s32 size, void *h);
 s32 sceUtilityGetSystemParamString(s32 id, char *buf, s32 len);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const wchar_t *text, s32 a);
+s32 sceVshCommonUtil_5A3449D5(s32 *p);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc(unsigned int size);
