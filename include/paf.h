@@ -240,7 +240,9 @@ public:
     s32 unkB4;                      /* 0xB4 (1.00; game_plugin: cleared on load) */
     s32 unkB8;                      /* 0xB8 (1.00; game_plugin: cleared on load) */
     s32 unkBC;                      /* 0xBC (1.00; game_plugin: cleared on load) */
-    u8 unkC0[0x1C8 - 0xC0];
+    u8 unkC0[0xD0 - 0xC0];
+    s32 unkD0;                      /* 0xD0 (1.00; sysconf_plugin: cleared on load) */
+    u8 unkD4[0x1C8 - 0xD4];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
