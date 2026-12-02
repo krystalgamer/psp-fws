@@ -1369,7 +1369,13 @@ void func_0000F184(void) {
 #endif
 
 #if FW_VERSION != 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022578C2Ei);
+void _ZN14Class_00022578C2Ei(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022578;
+    func_0000F280(arg0);
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x10) = -1;
+    M2C_FIELD(arg0, s32 *, 0x14) = -1;
+}
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F1A0);
 #endif
