@@ -648,9 +648,29 @@ void func_00003150(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003824);
+#if FW_VERSION == 100
+void func_00003824(u8 show, float t) {
+    paf::PhWidget *w;
 
+    if (show != 0) {
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_000089B4);
+        if (w != 0) {
+            w->ShowFade(t, true, 0);
+        }
+    } else {
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_000089B4);
+        if (w != 0) {
+            w->HideFade(t, true, 0);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003824);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000038C4);
 
 void func_00003998(u8 a, float f) {
@@ -753,7 +773,15 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000042B4);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000043A8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000449C);
+u8 func_0000449C(u8 state) {
+    u8 old = D_0000A328[2];
+
+    if (old != state) {
+        D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008EA0), state != 0 ? D_00008EB0 : D_00008EC4);
+    }
+    D_0000A328[2] = state;
+    return old;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000452C);
 

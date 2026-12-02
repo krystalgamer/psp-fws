@@ -315,6 +315,7 @@ extern M2C_UNK D_00008858;
 extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
 extern char D_000088C4[];
+extern const wchar_t D_000088EC[];
 extern s32 D_00008900;
 extern DmDialogCommon *D_00008904;
 extern u8 D_00008908_v100;
@@ -342,7 +343,9 @@ extern paf::Module *D_00008930;
 #ifdef __cplusplus
 extern paf::Module *D_00008934;
 #endif
-extern s32 D_00008940_v100;
+#ifdef __cplusplus
+extern paf::View *D_00008940_v100;
+#endif
 #ifdef __cplusplus
 extern paf::View *D_00008944;
 #endif
@@ -351,6 +354,7 @@ extern M2C_UNK D_00008960;
 extern u8 D_00008960_v100;
 extern s32 D_00008964;
 extern s32 D_000089A8;
+extern char D_000089B4[];
 extern s32 D_000089D0;
 extern s32 D_000089D4;
 extern s32 D_000089D8;
@@ -373,8 +377,13 @@ extern s32 D_00008DC8;
 extern char D_00008DE0[];
 extern char D_00008E1C[];
 extern M2C_UNK D_00008E30;
+extern char D_00008EA0[];
+extern char D_00008EB0[];
+extern char D_00008EC4[];
 extern char D_00008ED8[];
 extern char D_00008EE8[];
+extern char D_00008FE0[];
+extern char D_00008FF4[];
 extern u8 D_000094FC;
 extern void **D_0000978C;
 extern void **D_00009798;
@@ -455,6 +464,7 @@ extern s32 D_0000A2B8;
 extern s32 D_0000A2BC;
 extern s32 D_0000A2C0;
 extern u8 D_0000A2C8;
+extern u8 D_0000A328[];
 extern s32 D_0000A35C;
 extern s32 D_0000A360;
 extern s32 D_0000A364;
@@ -471,6 +481,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_0000292C;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
+s32 InputDevice_PspPad_GetKeyAssign(void);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
@@ -565,7 +576,7 @@ u8 func_00003058(void);
 void func_00003150(void *arg0);
 void func_00003660(struct Unk_func_00003660_0 *arg0);
 void func_000037D8(void);
-void func_00003824(u8 a, float f);
+void func_00003824(u8 show, float t);
 u8 func_00003850(void);
 s32 *func_0000385C(s32 *arg0);
 void func_000038C4(u8 a, float f);
@@ -575,12 +586,14 @@ void func_00003B68(f32 t, s32 a);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
 void func_00004358(s32 kind);
+u8 func_0000449C(u8 state);
 void func_00004604(void);
 void func_00004650(void);
 #ifdef __cplusplus
 void func_00004658(paf::View *view);
 #endif
 void func_000049BC(void);
+const wchar_t *func_00004BFC(u16 key);
 void func_00004C64(void);
 s32 func_00004C6C(s32, s32);
 #ifdef __cplusplus
@@ -688,6 +701,9 @@ s32 sceKernelDeleteThread(s32 id);
 s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelStartThread(s32 id, u32 len, void *arg);
 s32 sceNetAdhocctlTerm(...);
+#ifdef __cplusplus
+const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
+#endif
 M2C_UNK sceSystemFileFree(...);
 s32 sceUmdActivate(s32, void *);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
