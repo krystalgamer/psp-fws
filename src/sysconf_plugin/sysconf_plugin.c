@@ -2200,7 +2200,42 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002F34);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00001C9C(paf::PhWidget *w)
+{
+    D_00014F28 = 0;
+    D_00014F50 = 0;
+    vsh_4A619A1D();
+    vsh_2695A5B8(0);
+    D_00014F44 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
+    sceUsbStart(D_0001A690, 0, 0);
+    sceUsbstorBootRegisterNotify(D_00014F44);
+    sceUsbstorBootSetCapacity(0x800000);
+    sceUsbActivate(0x1C8);
+    D_00014F3C = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A758));
+    D_00014F40 = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A76C));
+    D_00014F2C[0] = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A784));
+    D_00014F2C[1] = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A7A0));
+    D_00014F34[0] = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A7BC));
+    D_00014F34[1] = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A7E0));
+    D_00014F3C->HideFade(0.0f, true, 0);
+    D_00014F40->HideFade(0.0f, true, 0);
+    D_00014F2C[0]->HideFade(0.0f, true, 0);
+    D_00014F34[0]->vfunc6C(6, 9);
+    D_00014F2C[1]->vfunc74(0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
+    D_00014F2C[1]->HideFade(0.0f, true, 0);
+    D_00014F34[1]->vfunc6C(6, 9);
+    D_00014F34[1]->vfunc74(0x17, vec4(1.0f, 0.0f, -1.0f, 1.0f));
+    SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    func_0000E098();
+    sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001A804), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001A818, -1), 0);
+    w->SetInterval(4, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002214, 0);
+    w->SetCallBack(0x10001, func_00002F34, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001C9C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002FFC);
 #endif

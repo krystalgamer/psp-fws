@@ -155,6 +155,10 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 /* the same check as a macro (its argument is evaluated up to three times) */
 #define WIDGET_CAST(T, w) ((w) != 0 && (w)->vIsInherit(T::WidgetType()) ? (T *) (w) : (T *) 0)
+/* the form used on View::FindWidget results: the non-null test is expected true (the cast-result
+   block is laid out of line, the second lookup and IsInherit inline) */
+#define WIDGET_CAST_LIKELY(T, w) \
+    (__builtin_expect((w) != 0, 1) && ((paf::PhWidget *) (w))->vIsInherit(T::WidgetType()) ? (T *) (w) : (T *) 0)
 #endif
 
 #ifdef __cplusplus
