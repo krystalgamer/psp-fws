@@ -6063,7 +6063,46 @@ void func_0000C354(Str_00000B48 *out)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C354);
 #endif
 
+#if FW_VERSION == 100
+void func_0000C49C(paf::PhWidget *w)
+{
+    Str_00000B48 text = Str_00000B48(VAlloc());
+    s32 exist = scePowerIsBatteryExist();
+    s32 charging = scePowerIsBatteryCharging();
+    s32 online = scePowerIsPowerOnline();
+
+    if (exist != 0) {
+        func_0000C280(&text);
+        w->vfuncB0(&text, 0xC9);
+        if (online != 0) {
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+            text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1);
+            w->vfuncB0(&text, 0x200C9);
+            if (charging != 0) {
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_chg", -1);
+            } else {
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_chg_cmpltd", -1);
+            }
+            w->vfuncB0(&text, 0x300C9);
+        } else {
+            func_0000C354(&text);
+            w->vfuncB0(&text, 0x100C9);
+            text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_battery", -1);
+            w->vfuncB0(&text, 0x200C9);
+            text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_dischg", -1);
+            w->vfuncB0(&text, 0x300C9);
+        }
+    } else {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0xC9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+        text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1);
+        w->vfuncB0(&text, 0x200C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x300C9);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C49C);
+#endif
 
 void func_0000C970(void) {
     func_0000C49C(D_0001F5CC);

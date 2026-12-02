@@ -1058,7 +1058,9 @@ extern s32 D_0001F5A8;
 #ifdef __cplusplus
 extern paf::PhXmList *D_0001F5C0;
 #endif
-extern s32 D_0001F5CC;
+#ifdef __cplusplus
+extern paf::PhWidget *D_0001F5CC;
+#endif
 extern s32 D_0001F5D4;
 extern s32 D_0001F84C[];
 extern M2C_UNK D_00020874;
@@ -1500,7 +1502,9 @@ void func_0000C280(Str_00000B48 *out);
 #ifdef __cplusplus
 void func_0000C354(Str_00000B48 *out);
 #endif
-void func_0000C49C(s32);
+#ifdef __cplusplus
+void func_0000C49C(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_0000C4EC(paf::PhMenuList *list, s32 key, s32 value);
 #endif
@@ -1796,6 +1800,9 @@ s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
 #endif
 s32 scePowerGetBatteryLifePercent(void);
 s32 scePowerGetBatteryLifeTime(void);
+s32 scePowerIsBatteryCharging(void);
+s32 scePowerIsBatteryExist(void);
+s32 scePowerIsPowerOnline(void);
 s32 sceRegRemoveRegistry(struct RegParam *param);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceRtcGetCurrentTick(u64 *tick);
