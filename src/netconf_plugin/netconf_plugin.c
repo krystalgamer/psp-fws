@@ -5,6 +5,12 @@
 #include "common.h"
 #include "netconf_plugin_decls.h"
 
+/* the module's instance of paf::SurfaceRCPtr<paf::Surface> (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000000);
 #endif
@@ -4677,13 +4683,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005798);
 
 #if FW_VERSION == 102
 void func_00002F20(void) {
-    if (D_0002065C != 0) {
+    if (D_0002065C.ptr != 0) {
         if (D_00013DB4 != 0) {
             vsh::Infobar_Close((bool) 0);
         } else {
             func_00005A9C();
         }
-        func_000067E0((s32) &D_0002065C, 0);
+        D_0002065C = (paf::Surface *) 0;
         ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
         ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
@@ -4696,13 +4702,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002F20);
 
 #if FW_VERSION == 100
 void func_00002F20(void) {
-    if (D_0002065C != 0) {
+    if (D_0002065C.ptr != 0) {
         if (D_00013080 != 0) {
             vsh::Infobar_Close();
         } else {
             func_00005A9C();
         }
-        func_000067E0((s32) &D_0002065C, 0);
+        D_0002065C = (paf::Surface *) 0;
         ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
         ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
@@ -4711,13 +4717,13 @@ void func_00002F20(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00002F20(void) {
-    if (D_0002065C != 0) {
+    if (D_0002065C.ptr != 0) {
         if (D_000142F4 != 0) {
             vsh::Infobar_Close((bool) 0);
         } else {
             func_00005A9C();
         }
-        func_000067E0((s32) &D_0002065C, 0);
+        D_0002065C = (paf::Surface *) 0;
         ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
         ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
@@ -4726,13 +4732,13 @@ void func_00002F20(void) {
 
 #if FW_VERSION == 282
 void func_00005A14(void) {
-    if (D_0002065C != 0) {
+    if (D_0002065C.ptr != 0) {
         if (D_00020658 != 0) {
             vsh::Infobar_Close((bool) 0);
         } else {
             func_00005A9C();
         }
-        func_000067E0((s32) &D_0002065C, 0);
+        D_0002065C = (paf::Surface *) 0;
         ((VWStr *) (s32) &D_00020660)->Assign((const u16 *) (s32) &D_0001CF8C);
         ((VWStr *) (s32) &D_0002066C)->Assign((const u16 *) (s32) &D_0001CF8C);
     }
@@ -5073,9 +5079,9 @@ VWStr::~VWStr() {
 #endif
 
 #if FW_VERSION < 282
-void func_00003B94(void **arg0, void **arg1) {
-    *arg0 = *arg1;
-    func_00006858(arg0);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
+    this->ptr = o.ptr;
+    AddRef();
 }
 #endif
 
@@ -5088,14 +5094,14 @@ void func_000067A0(void) {
     func_00006668(0, 0xFFFF);
 }
 
-void func_000067C0(void **arg0, void **arg1) {
-    *arg0 = *arg1;
-    func_00006858(arg0);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
+    this->ptr = o.ptr;
+    AddRef();
 }
 #endif
 
 #if FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000067E0);
+INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
 #if FW_VERSION < 201
@@ -5126,12 +5132,9 @@ void VWStr::Assign(const u16 *s) {
 #endif
 
 #if FW_VERSION < 282
-void func_00006858(void **arg0) {
-    void *temp_a0;
-
-    temp_a0 = *arg0;
-    if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
     }
 }
 #endif
@@ -5155,27 +5158,24 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 #endif
 
 #if FW_VERSION < 282
-void func_00006878(void **arg0, void *arg1) {
-    *arg0 = arg1;
-    func_00006858(arg0);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
+    this->ptr = p;
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003E0C);
 #endif
 
 #if FW_VERSION == 282
-void func_00006858(void **arg0) {
-    struct Unk_func_00006858_temp_a0 *temp_a0;
-
-    temp_a0 = *arg0;
-    if (temp_a0 != NULL) {
-        temp_a0->unk4 = (s32) (temp_a0->unk4 + 1);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
     }
 }
 
-void func_00006878(void **arg0, void *arg1) {
-    *arg0 = arg1;
-    func_00006858(arg0);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
+    this->ptr = p;
+    AddRef();
 }
 #endif
 

@@ -246,11 +246,6 @@ struct Unk_func_00001C68_temp_a0 {
     s32 unk8;
 };
 
-struct Unk_func_00006858_temp_a0 {
-    u8 pad0[0x4];
-    s32 unk4;
-};
-
 struct Unk_func_00006898_0 {
     u8 pad0[0x1D0];
     s32 unk1D0;
@@ -954,7 +949,9 @@ extern M2C_UNK D_00020550;
 extern s32 D_00020650;
 extern s32 D_00020654;
 extern u8 D_00020658;
-extern s32 D_0002065C;
+#ifdef __cplusplus
+extern paf::SurfaceRCPtr<paf::Surface> D_0002065C;
+#endif
 extern M2C_UNK D_00020660;
 extern M2C_UNK D_0002066C;
 extern s32 D_00020698;
@@ -1289,7 +1286,6 @@ s32 func_000039EC(void);
 void func_00003B24(void);
 void func_00003B44(void);
 s32 func_00003B68(s32 arg0, s32 arg1, s32 arg2);
-void func_00003B94(void **arg0, void **arg1);
 s32 func_00003BFC(s32 arg0, s32 arg1);
 s32 func_00003CF4(void);
 s32 func_00003D8C(s32 arg0);
@@ -1407,10 +1403,6 @@ s32 func_000065FC(s32);
 M2C_UNK func_00006668(M2C_UNK, M2C_UNK);
 void func_00006780(void);
 void func_000067A0(void);
-void func_000067C0(void **arg0, void **arg1);
-s32 func_000067E0(s32, s32);
-void func_00006858(void **arg0);
-void func_00006878(void **arg0, void *arg1);
 void func_00006898(struct Unk_func_00006898_0 *arg0);
 #if FW_VERSION == 100
 void func_000068D0(void **arg0, s32 arg1, s32 arg2);
