@@ -2725,7 +2725,70 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00010F28);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001AB64);
 
+#if FW_VERSION == 100
+const u16 *func_00003F34(const char *code)
+{
+    char key[0x40];
+
+    if (sce_paf_private_strcmp(code, D_0001AB64) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgsysconf_video_lang_original", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A9A8) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_japanese", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A91C) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_english", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A944) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_french", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A924) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_spanish", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A908) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_german", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A9A0) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_italian", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001AA4C) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_dutch", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001AA88) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_portuguese", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A904) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_danish", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001AAE8) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_swedish", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A938) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_finnish", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001AA54) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_norwegian", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001AA9C) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_russian", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001A9D0) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_lang_korean", -1);
+    }
+    if (sce_paf_private_strcmp(code, D_0001AB5C) == 0) {
+        return (const u16 *) scePaf_BB3CBD19(D_0001F320, D_0001ACF8, -1);
+    }
+    for (s32 i = 0; i < 0xB6; i++) {
+        if (sce_paf_private_strcmp(code, D_00012734[i]) == 0) {
+            sce_paf_private_snprintf(key, 0x40, D_0001ACDC, code);
+            return (const u16 *) scePaf_BB3CBD19(D_0001F320, key, -1);
+        }
+    }
+    return D_0001ACD8;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003F34);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00004248(const char *name, s32 *idx)
