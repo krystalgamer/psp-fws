@@ -13,9 +13,9 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
 template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
 template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
 
-/* the module's instance of the paf smart pointer for Rc_00000A58 (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef();
-template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p);
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000000);
@@ -264,7 +264,7 @@ void func_00000958(void) {
     func_0000088C(0, 0xFFFF);
 }
 
-template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p) {
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
     AddRef();
 }
 
@@ -278,7 +278,7 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_000009D8);
 
-template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }

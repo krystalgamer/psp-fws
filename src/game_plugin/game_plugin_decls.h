@@ -297,15 +297,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00000A58) */
-class Rc_00000A58 {
-public:
-    virtual ~Rc_00000A58();
-    s32 refCount;
-};
-#endif
-
-#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr in game_plugin_0075DC (real class unknown; AddRef func_00008020) */
 class Rc_00008020 {
 public:
@@ -745,7 +736,6 @@ typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
-typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000E88Local Str_00000E88Local;
@@ -829,9 +819,6 @@ struct PhXmList {
     s32 unk330;
     u8 pad334[0x8];
     s32 unk33C;
-};
-struct Rc_00000A58 {
-    void *vptr;
 };
 struct Rc_00008020 {
     void *vptr;
