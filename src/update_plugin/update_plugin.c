@@ -2554,7 +2554,27 @@ void func_00004E0C(VStrArray *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+// symbol: func_00004E40
+void VStrArray::Clear() {
+    if (data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
+        if (count <= 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (s32 i = 0; i < count; i++) {
+                data[i].~VStr();
+            }
+            sce_paf_private_free2(data);
+        }
+        data = NULL;
+        count = 0;
+        capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004E40);
+#endif
 
 void VStrArray::PushBack(const VStr &s) {
     VStr *p;
@@ -3139,7 +3159,25 @@ void func_00006160(struct Unk_func_00006160_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00006170
+void VStrArray::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
+
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~VStr();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00006170);
+#endif
 
 #if FW_VERSION == 100
 VStr &VStr::Append(const char *s, s32 n) {

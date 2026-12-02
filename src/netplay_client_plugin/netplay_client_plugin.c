@@ -435,7 +435,20 @@ Str_00000480::~Str_00000480() {
 }
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", _ZN12Arr_00006CF4D1Ev);
+Arr_00006CF4::~Arr_00006CF4() {
+    if (data != NULL) {
+        s32 i = count - 1;
+
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~Str_00000480();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000004B0);
 #endif
@@ -1982,7 +1995,27 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003E50);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_00002CC4
+void StrArr_00003E08::Clear() {
+    if (data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
+        if (count <= 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (s32 i = 0; i < count; i++) {
+                data[i].~Str_00003E08();
+            }
+            sce_paf_private_free2(data);
+        }
+        data = NULL;
+        count = 0;
+        capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002CC4);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -2219,7 +2252,25 @@ void func_00004BB8(struct Unk_func_00004BB8_0 *arg0) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004BC8);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00004C08
+void StrArr_00003E08::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
+
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~Str_00003E08();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004C08);
+#endif
 
 #if FW_VERSION < 250
 void func_000036F0(void) {
@@ -3497,7 +3548,27 @@ void func_00006D04(Arr_00006CF4 *a, s32 n) {
     }
 }
 
+#if FW_VERSION == 100
+// symbol: func_00006D38
+void Arr_00006CF4::Clear() {
+    if (data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
+        if (count <= 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (s32 i = 0; i < count; i++) {
+                data[i].~Str_00000480();
+            }
+            sce_paf_private_free2(data);
+        }
+        data = NULL;
+        count = 0;
+        capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006D38);
+#endif
 
 void func_00006DC0(Arr_00006CF4 *a, const VStr &s) {
     Str_00000480 *e;

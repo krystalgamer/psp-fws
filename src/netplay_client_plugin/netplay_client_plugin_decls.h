@@ -238,6 +238,7 @@ public:
     Arr_00006CF4(const VAlloc &a = VAlloc());
     ~Arr_00006CF4();
     void Reserve(s32 n) __asm__("func_00006D04");
+    void Clear() __asm__("func_00006D38");
 #else
     Arr_00006CF4();
 #endif
@@ -342,6 +343,10 @@ struct StrArr_00003E08 {
     Str_00003E08 *data;
     s32 count;
     s32 capacity;
+#if FW_VERSION == 100
+    void Clear() __asm__("func_00002CC4");
+    void Destroy() __asm__("func_00004C08");
+#endif
 };
 #endif
 
