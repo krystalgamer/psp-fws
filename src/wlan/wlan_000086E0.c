@@ -1032,7 +1032,23 @@ INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000E278);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION < 150
+s32 func_0000DF68(void *arg0, WlanDF68Src *src) {
+    WlanDF68Dst *dst = *(WlanDF68Dst **)((u8 *)arg0 + 0x7C);
+
+    dst->unk4 = src->unk8;
+    dst->unk6 = src->unkA;
+    dst->unk8 = src->unkC;
+    dst->unkA = src->unkE;
+    dst->unkC = src->unk10;
+    dst->unk10 = src->unk14;
+    dst->unk14 = src->unk16;
+    dst->unk18 = src->unk1A;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/wlan_000086E0", func_0000DF68);
+#endif
 #endif
 
 #if FW_VERSION < 201

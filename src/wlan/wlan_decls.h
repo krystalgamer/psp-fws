@@ -747,6 +747,35 @@ struct Unk_sceWlanDrv_driver_C9A8CAB7_temp_s0 {
     s32 unk188;
 };
 
+/* func_0000DF68: unaligned (packed) source record copied into the state at +0x7C; the s8 runs are struct copies (lb/sb) */
+typedef struct { s8 b[4]; } WlanB4;
+typedef struct { s8 b[2]; } WlanB2;
+typedef struct {
+    u8 unk0[8];
+    u16 unk8;
+    u16 unkA;
+    u16 unkC;
+    u16 unkE;
+    WlanB4 unk10;
+    WlanB2 unk14;
+    u16 unk16;
+    u8 unk18[2];
+    u32 unk1A;
+} __attribute__((packed)) WlanDF68Src;
+typedef struct {
+    u8 unk0[4];
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    WlanB4 unkC;
+    WlanB2 unk10;
+    u16 unk12;
+    u16 unk14;
+    u16 unk16;
+    u32 unk18;
+} WlanDF68Dst;
+
 extern u8 D_0001373C[];
 extern u32 D_0001378C[];
 extern SceWlanChipOps D_0001379C;

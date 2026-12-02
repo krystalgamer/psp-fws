@@ -220,7 +220,8 @@
   "Unk_func_00017FC4_1": "struct Unk_func_00017FC4_1 {\n    u16 unk0;\n    u16 unk2;\n    u16 unk4;\n};",
   "Unk_func_00017FC4_temp_s0": "struct Unk_func_00017FC4_temp_s0 {\n    u8 pad0[0x12C];\n    u16 unk12C;\n    u16 unk12E;\n    u16 unk130;\n};",
   "Unk_sceWlanDrv_driver_4C7F62E0_temp_s1": "struct Unk_sceWlanDrv_driver_4C7F62E0_temp_s1 {\n    u8 pad0[0x1CC];\n    s32 unk1CC;\n};",
-  "Unk_sceWlanDrv_driver_C9A8CAB7_temp_s0": "struct Unk_sceWlanDrv_driver_C9A8CAB7_temp_s0 {\n    u8 pad0[0x188];\n    s32 unk188;\n};"
+  "Unk_sceWlanDrv_driver_C9A8CAB7_temp_s0": "struct Unk_sceWlanDrv_driver_C9A8CAB7_temp_s0 {\n    u8 pad0[0x188];\n    s32 unk188;\n};",
+  "WlanDF68": "/* func_0000DF68: unaligned (packed) source record copied into the state at +0x7C; the s8 runs are struct copies (lb/sb) */\ntypedef struct { s8 b[4]; } WlanB4;\ntypedef struct { s8 b[2]; } WlanB2;\ntypedef struct {\n    u8 unk0[8];\n    u16 unk8;\n    u16 unkA;\n    u16 unkC;\n    u16 unkE;\n    WlanB4 unk10;\n    WlanB2 unk14;\n    u16 unk16;\n    u8 unk18[2];\n    u32 unk1A;\n} __attribute__((packed)) WlanDF68Src;\ntypedef struct {\n    u8 unk0[4];\n    u16 unk4;\n    u16 unk6;\n    u16 unk8;\n    u16 unkA;\n    WlanB4 unkC;\n    WlanB2 unk10;\n    u16 unk12;\n    u16 unk14;\n    u16 unk16;\n    u32 unk18;\n} WlanDF68Dst;"
  },
  "vars": {
   "D_0001373C": "extern u8 D_0001373C[];",
