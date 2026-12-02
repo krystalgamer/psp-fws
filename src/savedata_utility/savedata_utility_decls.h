@@ -2136,6 +2136,7 @@ extern M2C_UNK D_0001FBC4;
 extern M2C_UNK D_0001FC80;
 extern M2C_UNK D_0001FC98;
 extern M2C_UNK D_0001FDAC;
+extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern M2C_UNK D_000202C8;
 extern s32 D_000205AC;
 extern s32 D_000205B0;
@@ -2800,7 +2801,7 @@ s32 func_000136D8(s32 job);
 s32 func_00013898(s32 arg0);
 #endif
 s32 func_000138D0(s32);
-s32 func_00013A48(s32);
+s32 func_00013A48(s32 arg0);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);
 s32 func_00013B70(s32, s32, s32, s32);
@@ -3010,6 +3011,7 @@ s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
@@ -3020,6 +3022,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
+s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 
