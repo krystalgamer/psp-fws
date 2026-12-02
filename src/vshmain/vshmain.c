@@ -1324,11 +1324,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000700);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000007B4);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000099C);
+void func_0000099C(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x16B);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009C8);
+s32 func_000009C8(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x170);
+    vsh_58925420();
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000A00);
+void func_00000A00(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x177);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000A2C);
 
@@ -1969,7 +1977,13 @@ void Arr_000040EC::Clear() {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00004140);
 
+#if FW_VERSION < 260
+void func_000041B4(VMap *m) {
+    m->Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_000041B4);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/vshmain", func_0000438C);
@@ -5148,7 +5162,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00006728);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00005A04);
+s32 func_00005A04(s32 *x, s32 *y) {
+    *x = D_0001A9B0.lx - 0x80;
+    *y = D_0001A9B0.ly - 0x80;
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -10758,6 +10776,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001F4F8);
 
 #if FW_VERSION < 350
 // symbol: func_0001F5B0
+
 void func_0001F5B0(void) {
     paf::DateTime now = paf::DateTime::Now();
 
