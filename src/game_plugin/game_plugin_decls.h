@@ -17,6 +17,8 @@ extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
 }
 }
 namespace paf {
@@ -24,6 +26,24 @@ class PhHandler {
 public:
     int KillTimerCB(int);
 };
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhMenuList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
 }
 #endif
 
@@ -199,6 +219,12 @@ typedef struct GameItem {
     u8 unk0[0x120];
     GameItemInfo *info; /* +0x120 */
 } GameItem;
+
+/* interface 1 of the D_00011CFC view */
+typedef struct GameNotifyIface {
+    void *unk0;
+    void (*unk4)(void);
+} GameNotifyIface;
 
 /* the search key of the param.sfo index lookup (func_0000C640; 16 bytes like an index entry) */
 typedef struct GameSfoKey {
@@ -536,6 +562,7 @@ typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhMenuList PhMenuList;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
@@ -598,6 +625,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhMenuList {
     void *vptr;
 };
 struct PhXmList {
@@ -748,6 +778,7 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
+s32 Job_Start(s32 a0, void (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -766,7 +797,10 @@ void _ZN16Class_00011AE8_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, s32, s32);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
+void func_0000015C(void *arg);
+void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00000458(void);
+void func_0000045C(void);
 void func_00000474(void);
 s32 func_000004E8(s32 arg0);
 s32 func_0000050C(s32 arg0);
@@ -865,10 +899,16 @@ void func_000031CC(void);
 void func_00003244(void);
 void func_000033F4(void);
 void func_000035AC(void);
+#ifdef __cplusplus
+void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000036CC(void);
 void func_000036D4(void);
 void func_000039C4(void);
 void func_00003B64(s32 str, const u16 *s);
+#ifdef __cplusplus
+void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00003DF8(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00003F08(M2C_UNK **arg0);
@@ -888,6 +928,9 @@ void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00005978(void);
 void func_000059D4(void);
 void func_00005C88(void);
@@ -976,6 +1019,9 @@ s32 func_00007DF0(s32, s32);
 s32 func_00007E08(void);
 void func_00007E98(void);
 void func_00007EB8(void);
+#ifdef __cplusplus
+void func_00007ED0(paf::PhMenuList *list, void *arg, s32 item);
+#endif
 void func_00008040(struct Unk_func_00008040_0 *arg0, s32 arg1);
 void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1);
 #ifdef __cplusplus

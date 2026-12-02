@@ -47,7 +47,27 @@ s32 module_stop(void) {
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000015C);
 
+#if FW_VERSION == 100
+void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled)
+{
+    if (err == 0) {
+        D_000115B0.unk04 = 2;
+        if (cancelled != 0) {
+            D_000115B0.unk08 = 0;
+            func_000075F4(&D_0001157C);
+        } else {
+            D_000115B0.unk08 = *(s32 *) arg;
+            func_000075F4(&D_0001157C);
+        }
+    } else {
+        D_000115B0.unk04 = 4;
+    }
+    operator delete(arg);
+    vsh::BusyIcon_Dec();
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin", func_000003DC);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000480);
@@ -164,9 +184,29 @@ void func_000005D4(s32 arg0, s32 result)
         D_00011670->fn(result);
     }
 }
+
+void func_0000045C(void)
+{
+    switch (D_0001157C.unk30) {
+    case 2: {
+        s32 *result = new s32;
+        *result = 0;
+        Job_Start(0, func_0000015C, result, -1, -1, func_000003DC);
+        vsh::BusyIcon_Inc();
+        break;
+    }
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+        func_000075F4(&D_0001157C);
+        break;
+    }
+}
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000045C);
 #endif
 

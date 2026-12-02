@@ -127,7 +127,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003460);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003654);
+void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80) && D_000115B0.unk08 > 0) {
+        D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        D_000116A4 = 0;
+        w->SetInterval(2, 100.0f, func_00002640, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -166,7 +173,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000039CC);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003BD0);
 #endif
 
+#if FW_VERSION == 100
+void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    func_00007ED0(paf::WidgetCast<paf::PhMenuList>(w), arg, e->unkC);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D58);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 Str_00000E88::~Str_00000E88() {
@@ -725,7 +739,25 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E08);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010E0C);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
+#endif
 
+#if FW_VERSION == 100
+void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((u16) e->type == 0x401 && e->unkC == 0) {
+        paf::View *v = (paf::View *) paf::View::Find(D_00011CFC);
+        if (v != 0) {
+            GameNotifyIface *i = (GameNotifyIface *) v->GetInterface(1);
+            if (i != 0) {
+                i->unk4();
+            }
+        }
+        func_00002ADC(w, true);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000058F8);
 #endif
 
