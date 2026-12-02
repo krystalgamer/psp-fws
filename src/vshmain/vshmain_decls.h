@@ -63,11 +63,13 @@ namespace paf {
 class MiconPointee {
 public:
     void AddRef();
+    void Release();
 };
 /* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
 template <class T> class MiconRCPtr {
 public:
     MiconRCPtr(T *p = 0);
+    MiconRCPtr &operator=(T *p);
     void AddRef();
 
     T *ptr;
@@ -1011,8 +1013,8 @@ struct Unk_D_0003089C {
     paf::View *unk5C;
     paf::PhXmBar *xmbar;    /* 0x60 */
     s32 unk64;
-    s32 unk68;
-    s32 unk6C;
+    paf::MiconRCPtr<Mp_000094E4> unk68;
+    paf::MiconRCPtr<Mp_00009514> unk6C;
     VmMainContent *unk70;
     s32 unk74;
     VshDims dims;           /* 0x78 */
@@ -2117,7 +2119,7 @@ void func_0001A594(s32 arg0);
 s32 func_0001A5B0(void);
 void func_0001AAA0(struct Unk_func_0001AAA0_0 *arg0);
 #if FW_VERSION == 100
-void func_0001AC5C(void *arg0);
+void func_0001AC5C(Unk_D_0003089C *m);
 #endif
 u8 func_0001AE48(struct Unk_D_0003089C *arg0);
 s32 func_0001AE60(void);
@@ -2137,12 +2139,6 @@ s32 func_0001CA98(s32);
 void func_0001D38C(void **arg0);
 s32 func_0001D3D8(s32);
 void ***func_0001D534(void ***arg0, struct Unk_func_0001D534_1 *arg1, void **arg2);
-#if FW_VERSION == 100
-s32 func_0001D86C(s32, s32);
-#endif
-#if FW_VERSION == 100
-s32 func_0001D8C8(s32, s32);
-#endif
 void func_0001D924(s32 *arg0, s32 arg1);
 M2C_UNK func_0001D9BC(...);
 #if FW_VERSION == 100
@@ -2328,8 +2324,8 @@ M2C_UNK sceVshBridge_A9574AF7(...);
 void sceVshCommonGui_01B60A5C(void *p, f32 a, f32 b);
 void sceVshCommonGui_1BCCB74A(void *p, f32 a, f32 b);
 void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
-#if FW_VERSION == 100
-M2C_UNK sceVshCommonGui_57F57F40(s32);
+#ifdef __cplusplus
+void sceVshCommonGui_57F57F40(VmMainContent *c);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
 s32 sceVshCommonUtil_5A3449D5(void *out);

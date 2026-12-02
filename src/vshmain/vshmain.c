@@ -10,10 +10,16 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 /* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+#endif
 
 /* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
 template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
 template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+#endif
 
 /* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
@@ -9382,19 +9388,18 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001ABA4);
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/vshmain", func_0001AC5C);
 #else
-void func_0001AC5C(void *arg0) {
-    s32 temp_s0;
+void func_0001AC5C(Unk_D_0003089C *m) {
+    VmMainContent *content = m->unk70;
 
-    temp_s0 = M2C_FIELD(arg0, s32 *, 0x70);
-    if (temp_s0 != 0) {
-        sceVshCommonGui_57F57F40(temp_s0);
-        operator delete((void *) (temp_s0));
-        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    if (__builtin_expect(content != 0, 0)) {
+        sceVshCommonGui_57F57F40(content);
+        operator delete(content);
+        m->unk70 = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0x11C) = 0;
-    func_0001D86C((s32) (arg0 + 0x68), 0);
-    func_0001D8C8((s32) (arg0 + 0x6C), 0);
-    func_0000DD94(arg0);
+    m->unk11C = 0;
+    m->unk68 = 0;
+    m->unk6C = 0;
+    func_0000DD94(m);
 }
 
 void func_0000D560(Unk_D_0003089C *m) {
@@ -10269,7 +10274,35 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001D724);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D79C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
+#if FW_VERSION == 100
+// symbol: func_0001D86C
+template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            this->ptr->Release();
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D86C\nfunc_0001D86C = _ZN3paf10MiconRCPtrI11Mp_000094E4EaSEPS1_\n");
+
+// symbol: func_0001D8C8
+template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            this->ptr->Release();
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D8C8\nfunc_0001D8C8 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_\n");
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D86C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D8C8);
