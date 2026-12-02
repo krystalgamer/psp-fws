@@ -1,0 +1,29 @@
+# 1.00 interruptman exception/context code (uOFW interruptman start.S/end.S); C attempts failed (kern2 report)
+func_00002380  # interrupt exception entry: cfc0/mtc0/mtie, full context save
+ReturnToThread  # frameless context restore, cfc0/ctc0, eret
+SaveThreadContext  # frameless register dump with mfc0
+func_000030BC  # frameless cop0 stub (cfc0/eret/mtc0)
+func_00003118  # frameless cop0 stub (mfc0/mtc0)
+func_00003150  # frameless cop0 stub (cache/ctc0/eret/mfc0/mtc0)
+func_000031D0  # frameless cop0 stub (cfc0/mfc0/mtc0/mtie)
+func_00003440  # frameless cop0 stub (cfc0/eret/mfc0/mtc0/mtie)
+func_00003734  # frameless cop0 stub (cfc0/mtc0)
+func_00003780  # frameless cop0 stub (eret/mfc0)
+func_00003790  # frameless cop0 stub (eret/mfie/mtie)
+func_000037C0  # frameless cop0 stub (eret/mtie)
+func_000037EC  # frameless cop0 stub (eret/mtie)
+func_00003828  # frameless cop0 stub (eret)
+func_00003838  # frameless cop0 stub (eret/mfc0/mfie/mtc0/mtie)
+func_00003878  # frameless cop0 stub (eret/mfc0/mtc0/mtie)
+func_000038BC  # frameless cop0 stub (eret)
+func_000038CC  # frameless cop0 stub (eret/mfie)
+func_000038D8  # frameless cop0 stub (eret/mfc0)
+func_000038E4  # frameless cop0 stub (eret/mfc0)
+func_000038F0  # frameless cop0 stub (eret/mfc0)
+func_000038FC  # frameless cop0 stub (eret/mfc0)
+func_000034E8  # frameless cop0 stub (eret/mtc0)
+sceKernelCpuSuspendIntr  # mfie/mtie .word + nop padding
+sceKernelCpuResumeIntr  # mtie .word + nop padding
+sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word
+func_00003414  # mfie .word; jr
+func_0000399C  # gas `blt`/`bgt` macro expansion via $at with unfilled slots
