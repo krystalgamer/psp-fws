@@ -66,7 +66,22 @@ void func_00008914(paf::PhWidget *w)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008810", D_0001E43C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_000089C0);
+void func_000089C0(void) {
+    NetconfReq13108 *r = &D_00013108;
+
+    switch (r->unk04) {
+    case 2:
+        func_00001C4C(r->unk0C);
+        func_0000D92C(200.0f);
+        break;
+    case 3:
+        break;
+    default:
+    case 1:
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+        break;
+    }
+}
 
 s32 func_00008A40(s32 v)
 {
