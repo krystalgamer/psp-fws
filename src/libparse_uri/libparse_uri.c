@@ -37,7 +37,59 @@ int _is_scheme_char(const SceUChar8 in)
 INCLUDE_ASM("nonmatchings/libparse_uri", _is_scheme_char);
 #endif
 
+#if FW_VERSION < 201
+int sceUriEscape(unsigned char *out, SceSize *require, SceSize prepare, const unsigned char *in)
+{
+    extern const char *D_00002A10; /* hex digits pointer */
+    int ret = 0;
+    SceSize len = 0;
+    SceBool output = 1;
+
+    if (out == NULL) {
+        output = 0;
+        if (require == NULL) {
+            ret = 0x804331FE;
+            goto end;
+        }
+    }
+    for (; *in != 0; in++) {
+        if (D_00002A98[*in] == 3) {
+            len += 3;
+            if ((prepare < len) & (output == 1)) {
+                ret = 0x80433022;
+                goto end;
+            }
+            if (output == 1) {
+                out[0] = '%';
+                out[1] = D_00002A10[*in >> 4];
+                out[2] = D_00002A10[*in & 0xF];
+                out += 3;
+            }
+        } else {
+            len += 1;
+            if ((prepare < len) & (output == 1)) {
+                ret = 0x80433022;
+                goto end;
+            }
+            if (output == 1)
+                *out++ = *in;
+        }
+    }
+    len += 1;
+    if ((prepare < len) & (output == 1)) {
+        ret = 0x80433022;
+        goto end;
+    }
+    if (output == 1)
+        *out = 0;
+    if (require != NULL)
+        *require = len;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_uri", sceUriEscape);
+#endif
 
 #if FW_VERSION < 201
 char *func_000001A0(const unsigned char *src, char *dst, unsigned int n)
@@ -185,6 +237,7 @@ static __inline int is_host_char_inl(const SceUChar8 c)
         return 1;
     return 0;
 }
+
 int func_000011FC(const SceUChar8 *str, SceUChar8 *pool, SceSize *require, SceSize pool_size, SceBool output)
 {
     int i = 0;
