@@ -104,7 +104,53 @@ s32 sceAudioOutput(u32 chanId, s32 vol, void *buf) {
 INCLUDE_ASM("nonmatchings/audio", sceAudioOutput);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAudioOutputBlocking(u32 chanId, s32 vol, void *buf) {
+    u32 oldK1;
+    s32 oldIntr;
+    s32 ret;
+    SceAudioChannel *chan;
+    u32 size;
+
+    if (vol > 0xFFFF)
+        return 0x8026000B;
+    if (chanId >= 9)
+        return 0x80260003;
+    oldK1 = pspShiftK1();
+    chan = &g_audio.chans[chanId];
+    size = chan->sampleCount * 4;
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + size)) < 0) {
+        setK1(oldK1);
+        return 0x80260004;
+    }
+    oldIntr = sceKernelCpuSuspendIntr();
+    ret = audioOutput(chan, vol, vol, buf);
+    if (ret == 0x80260002 && chan->unk10 == 0) {
+        chan->unk10 = 1;
+        do {
+            sceKernelCpuResumeIntr(oldIntr);
+            ret = sceKernelWaitEventFlag(g_audio.evFlagId[0], 2 << chanId, 0x20, 0, 0);
+            if (ret < 0)
+                break;
+            oldIntr = sceKernelCpuSuspendIntr();
+            ret = audioOutput(chan, vol, vol, buf);
+        } while (ret == 0x80260002);
+        chan->unk10 = 0;
+    }
+    /* FAKE: identical arms, steers regalloc */
+    if (chanId) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return ret;
+    } else {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return ret;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", sceAudioOutputBlocking);
+#endif
 
 #if FW_VERSION < 260
 s32 sceAudioOutputPanned(u32 chanId, s32 leftVol, s32 rightVol, void *buf) {
