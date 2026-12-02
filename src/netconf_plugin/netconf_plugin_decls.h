@@ -1317,11 +1317,6 @@ M2C_UNK D_00012394();
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(void *), void *, M2C_UNK, M2C_UNK, s32);
-s32 PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node, const char *id, s32 *child);
-s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
-s32 PAF_Resource_DOMGetNodeData(s32 node);
-s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
-s32 PAF_Resource_ResolveRefString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 void _Z18netconf_init_apcnfv(void);
 void _Z23netconf_set_apcnf_entryiP23SceUtilityNetParamEntry(void);
 void _Z29netconf_clear_temporary_apcnfv(void);
@@ -1831,6 +1826,9 @@ void func_00009334(void);
 void func_00009358(NetconfPage *page);
 void func_000093A4(void);
 s32 func_000093DC(s32 v);
+#ifdef __cplusplus
+void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_000093F4(void);
 void func_00009400(u8 v);
 s32 func_0000941C(void);

@@ -36,7 +36,22 @@ void func_00005F7C(void) {
     func_0000BD9C();
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00006014);
+s32 func_00006014(VWStr *s)
+{
+    const wchar_t *fmt = (const wchar_t *) func_0000D230("msgnetconf_connectname_default", -1);
+    s32 i = 1;
+
+    do {
+        u16 num[0x20];
+        func_0000E2A8_w(i, num, 0x40);
+        i++;
+        *s = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
+        if (func_0001961C(s->buf, s->len * 4, 0) != 0) {
+            return s->len;
+        }
+    } while (i < 11);
+    return 0;
+}
 
 void func_0000A0F8(void)
 {
