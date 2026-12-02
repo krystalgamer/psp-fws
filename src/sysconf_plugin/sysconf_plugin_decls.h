@@ -27,6 +27,10 @@ public:
     u8 unk004[0x1D0 - 4];
     paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
 };
+class PhClock : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -58,6 +62,7 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 extern "C++" {
 namespace vsh {
     int RaiseFatalError(unsigned int);
+    int Infobar_Close();
 }
 }
 #endif
@@ -347,6 +352,7 @@ typedef void (*func_ptr)(void);
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
 typedef struct Class_0001EF18 Class_0001EF18;
+typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
@@ -363,6 +369,9 @@ struct Class_0001A668 {
     void *vptr;
 };
 struct Class_0001EF18 {
+    void *vptr;
+};
+struct PhClock {
     void *vptr;
 };
 struct PhEvent {
@@ -419,6 +428,7 @@ extern const char D_000110F4[];
 extern const char D_00012030[];
 extern M2C_UNK D_00012708;
 extern s32 D_00012FBC;
+extern s32 D_00012FC0[];
 extern s32 D_0001309C;
 extern M2C_UNK D_000130A0;
 extern const char *D_000130B4[];
@@ -430,9 +440,11 @@ extern s32 D_000131A0[];
 extern M2C_UNK D_0001386C;
 extern SysconfHostFuncs *D_00014EF0;
 extern s32 D_00014F0C;
-extern s32 D_00014F1C;
+extern void (*D_00014F1C)(void);
 extern s32 D_00014F20;
 extern u8 D_00014F24;
+extern s32 D_00014F28;
+extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
 #endif
@@ -464,6 +476,7 @@ extern M2C_UNK D_0001A690;
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
+extern const char D_0001B3C0[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
@@ -488,8 +501,12 @@ extern s32 D_0001F3DC;
 extern paf::PhXmList *D_0001F3F4;
 #endif
 extern s32 D_0001F3FC;
-extern s32 D_0001F418;
-extern s32 D_0001F550;
+#ifdef __cplusplus
+extern paf::PhXmList *D_0001F418;
+#endif
+#ifdef __cplusplus
+extern paf::PhClock *D_0001F550;
+#endif
 extern u8 D_0001F554;
 extern s32 D_0001F55C;
 #ifdef __cplusplus
@@ -537,9 +554,11 @@ void func_0000015C(void);
 void func_00000178(s32 a, s32 b, s32 c, s32 d);
 s32 func_000001D8(void);
 s32 func_0000030C(s32 arg0);
+void func_0000031C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000334(s32 arg0);
 s32 func_00000340(s32 arg0);
 void func_00000368(s32 arg0);
+void func_00000374(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_000003CC(s32 arg0);
 void func_000003F4(s32 arg0);
 void func_000004DC(s32 arg0);
@@ -572,6 +591,7 @@ void func_00000A60(s32 key, s32 type, s32 size, void *buf);
 void func_00000A60(s32 arg0);
 #endif
 s32 func_00000A94(void);
+void func_00000AC4(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_00000AE8(s32 a, s32 b, s32 c, void *out);
 void func_00000B24(s32 arg0);
 s32 func_00000B48(s32);
@@ -614,6 +634,9 @@ void func_00002F14(paf::PhXmList *w);
 #ifdef __cplusplus
 void func_00002FEC(paf::PhXmList *w, void *arg, s32 index);
 #endif
+#ifdef __cplusplus
+void func_000031C8(paf::PhMenuList *list, s32 key);
+#endif
 void func_000034E4(void);
 void func_000034EC(s32 arg0);
 void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -622,6 +645,7 @@ void func_00003624(paf::PhWidget *w);
 void func_000036A4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000370C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000377C(s32 arg0);
+void func_000037A8(paf::PhWidget *w);
 void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
@@ -632,6 +656,9 @@ M2C_UNK func_00003990(...);
 void func_00003A0C(s32 str, const u16 *s);
 s32 func_00003A5C(s32 str, const u16 *s, s32 len);
 #ifdef __cplusplus
+void func_00003B10(paf::PhXmList *list);
+#endif
+#ifdef __cplusplus
 void func_00003BCC(Str_0000077C *str, const char *s, s32 len);
 #endif
 #ifdef __cplusplus
@@ -640,8 +667,11 @@ void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
 void func_0000407C(void);
 void func_00004084(s32 arg0);
 void func_00004128(s32 arg0);
+void func_0000413C(paf::PhWidget *w);
+void func_00004244(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000043B4(void);
 void func_000046F4(void);
+void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004ACC(s32);
 void func_00004B64(paf::PhWidget *w);
@@ -672,6 +702,7 @@ s32 func_00005814(void);
 void func_00005DBC(void);
 void func_00005DE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006064(void);
+void func_00006688(paf::PhWidget *w);
 void func_000067BC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000067BC_v260(s32, s32);
 void func_000067E0(void);
@@ -699,6 +730,7 @@ void func_00006D7C(void);
 void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006F58(void *arg0);
 void func_00007088(void);
+void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007438(s32 *arg0, s32 arg1);
 void func_000074D0(void **arg0);
 #ifdef __cplusplus
@@ -950,16 +982,27 @@ void func_000162B8(paf::PhMenuList *list, s32 key);
 void func_000164D4(paf::PhXmList *list);
 #endif
 #ifdef __cplusplus
+/* 1.00 callers see it void (v0 stays free); the later -Os callers schedule as for an int return */
+#if FW_VERSION == 100
 void func_00016A7C(paf::PhXmList *list, s32 a);
+#else
+s32 func_00016A7C(paf::PhXmList *list, s32 a);
+#endif
 #endif
 void func_00016B5C(void);
 void func_00016B78(...);
 void func_00016BEC(void *req);
 SysconfCity *func_00016CD0(u32 index);
 s32 func_00016CFC(u32 index);
-s32 func_00016DD4(s32);
-void func_00016EF0(s32 arg);
-M2C_UNK func_00016F78(s32);
+#ifdef __cplusplus
+void func_00016DD4(paf::PhClock *clock);
+#endif
+#ifdef __cplusplus
+void func_00016EF0(paf::PhClock *clock);
+#endif
+#ifdef __cplusplus
+void func_00016F78(paf::PhClock *clock);
+#endif
 void func_000174C8(s32 *arg0, s32 arg1);
 M2C_UNK func_00017560(...);
 #ifdef __cplusplus

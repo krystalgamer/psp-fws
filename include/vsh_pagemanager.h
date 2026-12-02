@@ -17,6 +17,12 @@ public:
     ~PmPageArray();
 };
 
+/* an object PageManager notifies (real name unknown; sysconf calls its +4 function) */
+struct PmListener {
+    void (*unk0)(void);
+    void (*unk4)(void);
+};
+
 /* PageManager's callback table (real name unknown) */
 struct PmCallbacks {
     void (*onReturnTop)(int a);
@@ -40,7 +46,7 @@ public:
     virtual paf::View *GetView();               /* slot 9: view */
     virtual paf::View *GetUnk8();               /* slot 10 */
     virtual s32 GetUnkC();                      /* slot 11 */
-    virtual s32 GetUnk10();                     /* slot 12 */
+    virtual PmListener *GetUnk10();             /* slot 12 */
     virtual PmCallbacks *GetCallbacks();        /* slot 13 */
     virtual s32 GetUnk18();                     /* slot 14 */
     virtual s32 GetUnk1C();                     /* slot 15 */
@@ -54,7 +60,7 @@ public:
     paf::View *view;                            /* +0x04 */
     paf::View *unk8;                            /* +0x08 (sysconf: the view sounds are played on) */
     s32 unkC;
-    s32 unk10;
+    PmListener *unk10;
     PmCallbacks *callbacks;                     /* +0x14 */
     s32 unk18;
     s32 unk1C;                                  /* +0x1C */
