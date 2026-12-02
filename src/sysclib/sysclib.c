@@ -210,8 +210,8 @@ void bcmp(s32 arg0, s32 arg1, s32 arg2) {
     memcmp(arg0, arg1, arg2);
 }
 
-void bcopy(s32 arg0, s32 arg1) {
-    memmove(arg1, arg0);
+void bcopy(const void *src, void *dst, s32 n) {
+    memmove(dst, src, n);
 }
 
 void bzero(void *p, u32 n) {
@@ -413,7 +413,21 @@ void *memset(void *dst, s32 c, s32 n) {
     return dst;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", memmove);
+void *memmove(void *dst, const void *src, s32 n) {
+    u8 *d = dst;
+    const u8 *s = src;
+
+    if (dst == NULL)
+        return NULL;
+    if ((u32)dst >= (u32)src) {
+        for (n--; n >= 0; n--)
+            d[n] = s[n];
+    } else {
+        for (; n > 0; n--)
+            *d++ = *s++;
+    }
+    return dst;
+}
 
 #if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/sysclib", D_00001EE8);

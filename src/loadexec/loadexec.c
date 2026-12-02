@@ -109,7 +109,48 @@ s32 func_00000214(char **path)
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_000005F0);
+#endif
 
+#if FW_VERSION == 100
+extern char D_00003370[];
+extern char D_00003064[];
+s32 func_00000280(void *ctx, char **file);
+s32 func_000005F0(char **file, const char *name, char *conf, char *path);
+
+s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
+{
+    char *file[4];
+    s32 ret;
+    s32 r;
+
+    if (name != NULL) {
+        file[0] = "/kd/pspcnf_tbl.txt";
+        if (func_00000214(file) >= 0 && file[2] != NULL) {
+            file[0] = (char *)name;
+            D_00003370[0] = '\0';
+            D_00003064[0] = '\0';
+            if (func_000005F0(file, name, D_00003370, D_00003064) >= 0) {
+                conf = D_00003370;
+                *(char **)(ctx + 0x38) = D_00003064;
+                goto load;
+            }
+        }
+    }
+    if (conf == NULL)
+        conf = "/kd/pspbtcnf_game.txt";
+    *(s32 *)(ctx + 0x38) = arg3;
+load:
+    file[0] = conf;
+    ret = func_00000214(file);
+    if (ret >= 0) {
+        func_00000280(ctx, file);
+        return 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadexec", func_0000083C);
 #endif
 
@@ -151,7 +192,50 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000B0C);
 INCLUDE_ASM("nonmatchings/loadexec", func_00000BD8);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern u32 D_00003040;
+typedef struct {
+    char *path;
+    u32 buf;
+    s32 size;
+} LoadExecFile;
+s32 func_00000AD0(char **file)
+{
+    LoadExecFile *f = (LoadExecFile *)file;
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 limit = 0x8000;
+
+    fd = sceIoOpen(f->path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
+        return fd;
+    }
+    D_00003040 = ((D_00003040 + 0x3F) >> 6) << 6;
+    f->buf = D_00003040;
+    do {
+        n = sceIoRead(fd, (void *)D_00003040, 0x8000);
+        if (n < 0) {
+            Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
+            goto close;
+        }
+        total += n;
+        D_00003040 += n;
+    } while (n >= limit);
+    f->size = total;
+close:
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf("host.c:%s:sceIoClose failed 0x%08x\n", "sceKernelBootLoadFile", ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000AD0);
 #endif
 
@@ -174,7 +258,58 @@ s32 func_00000A68(void)
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern s32 D_0000305C;
+extern u32 D_00003044;
+extern char D_00003470[];
+s32 func_00000C18(char **file)
+{
+    LoadExecFile *f = (LoadExecFile *)file;
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 chunk = 0x8000;
+
+    Kprintf("flash.c:%s:(pInfo 0x%08p), name[%s], base 0x%08x\n", "sceKernelBootLoadFileFlash", f, f->path, f->buf);
+    if (D_0000305C == 0) {
+        D_0000305C = 1;
+        ret = func_00000A68();
+        if (ret < 0) {
+            Kprintf("flash.c:%s:flash initialize failed: 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
+            return ret;
+        }
+    }
+    if (f->size != 0)
+        chunk = f->size;
+    strcpy(D_00003470, D_00002974);
+    strcat(D_00003470, f->path);
+    fd = sceIoOpen(D_00003470, 1, 0);
+    if (fd < 0) {
+        Kprintf("flash.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFileFlash", fd, D_00003470);
+        return fd;
+    }
+    D_00003044 = ((D_00003044 + 0x3F) >> 6) << 6;
+    D_00003044 = f->buf;
+    do {
+        n = sceIoRead(fd, (void *)D_00003044, chunk);
+        if (n < 0) {
+            Kprintf("flash.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFileFlash", n);
+            goto close;
+        }
+        total += n;
+        D_00003044 += n;
+    } while (n >= chunk);
+    f->size = total;
+close:
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf("flash.c:%s:sceIoClose failed 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
+        return ret;
+    }
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/loadexec", func_00000C18);
 #endif
 
@@ -343,7 +478,49 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000FCC);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", func_00000DAC);
+extern char D_00002AF4[];
+extern char D_00002B00[];
+extern char D_00002B18[];
+extern char D_00002B48[];
+extern char D_00002B54[];
+extern char D_00002B88[];
+
+s32 func_00000DAC(void)
+{
+    struct {
+        SceSize size;
+        s32 mpidtext;
+        s32 mpiddata;
+        u32 flags;
+        u8 position;
+        u8 access;
+        u8 creserved[2];
+    } opt;
+    s32 st;
+    s32 mod;
+    const char *path = "flash0:/kd/reboot.prx";
+
+    if (sceKernelSearchModuleByName("sceLoaderCoreInternal") > 0)
+        path = D_00002B00;
+    if (sceKernelSearchModuleByName(D_00002AF4) > 0) {
+        Kprintf(D_00002B18, D_00002B48, D_00002AF4);
+        return 0;
+    }
+    opt.size = 0x14;
+    opt.mpidtext = 1;
+    opt.mpiddata = 1;
+    opt.position = 1;
+    opt.access = 1;
+    mod = sceKernelLoadModule(path, 0, NULL);
+    if (mod < 0) {
+        Kprintf(D_00002B88, D_00002B48, mod);
+        return 0;
+    }
+    st = sceKernelStartModule(mod, 0, NULL, &st, NULL);
+    if (st < 0)
+        Kprintf(D_00002B54, D_00002B48, st);
+    return st;
+}
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002AF4);
 
@@ -363,7 +540,63 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000EB0);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", func_00001148);
+typedef struct {
+    u32 addr;
+    u32 size;
+    u32 type;
+    u8 unkC[0x10];
+} LoadExecSegW;
+typedef struct {
+    u8 unk0[0x1C];
+    u32 nsegs;
+    LoadExecSegW *segs;
+    u8 unk24[4];
+    u32 argSeg;
+} LoadExecCtx;
+typedef struct {
+    s32 unk0;
+    u32 argSize;
+    void *argp;
+    s32 unkC;
+    u32 bufSize;
+    void *buf;
+} LoadExecArgs;
+
+void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a)
+{
+    LoadExecSegW *seg;
+    s32 chunk;
+    u32 n;
+    void *addr;
+    u32 size;
+
+    if (a->argSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->argp;
+        seg->size = a->argSize;
+        seg->type = 0x100;
+        n = ctx->nsegs;
+        ctx->nsegs = n + 1;
+        ctx->argSeg = n;
+    }
+    if (a->bufSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->buf;
+        seg->size = a->bufSize;
+        seg->type = 4;
+    } else {
+        chunk = sceKernelGetChunk(0);
+        if (chunk <= 0)
+            return;
+        seg = &ctx->segs[ctx->nsegs];
+        addr = sceKernelGetBlockHeadAddr(chunk);
+        seg->addr = (u32)addr;
+        size = sceKernelQueryBlockSize(addr);
+        seg->size = size;
+        seg->type = 4;
+    }
+    ctx->nsegs++;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00001250);
 #endif
@@ -374,9 +607,37 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001568);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/loadexec", func_00001350);
+
+s32 func_00001350(SceSize args, void *argp);
+
+s32 func_0000162C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+    s32 args[5];
+    s32 thid;
+    s32 ret;
+
+    args[0] = a0;
+    args[1] = a1;
+    args[2] = a2;
+    args[3] = a3;
+    args[4] = a4;
+    thid = sceKernelCreateThread("SceKernelLoadExecThread", func_00001350, 0x20, 0x8000, 0, NULL);
+    if (thid < 0) {
+        Kprintf("loadexec.c:%s:sceKernelCreateThread failed: res=0x%08x\n", "LoadExec", thid);
+        return thid;
+    }
+    ret = sceKernelStartThread(thid, sizeof(args), args);
+    if (ret < 0)
+        Kprintf("loadexec.c:%s:sceKernelCreateThread failed: res=0x%08x\n", "LoadExec", ret);
+    ret = sceKernelWaitThreadEnd(thid, NULL);
+    if (ret < 0)
+        Kprintf("loadexec.c:%s:sceKernelWaitThreadEnd failed: res=0x%08x\n", "LoadExec", ret);
+    sceKernelExitThread(0);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadexec", func_0000162C);
 #endif
 
@@ -759,7 +1020,30 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecFromHost);
+s32 sceKernelLoadExecFromHost(const char *file, s32 unk1, s32 unk2, s32 unk3, LoadExecOpt *param)
+{
+    LoadExecOpt opt;
+
+    opt.size = sizeof(opt);
+    opt.key = NULL;
+    opt.path = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+        opt.key = param->key;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+    }
+    if (opt.key == NULL && opt.path == NULL)
+        opt.key = D_00002E40;
+    if (opt.path == NULL)
+        opt.path = D_00002FD4;
+    return func_00001B64(0x100, (s32)file, unk1, (s32)&opt, 0);
+}
 #endif
 
 #if FW_VERSION < 201
