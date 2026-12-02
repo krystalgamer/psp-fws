@@ -161,7 +161,7 @@ def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
     sd = src_dir(a.ver, a.module)
     vers_s = sharing_versions(a.ver, a.module)
     fv = sorted({fw(v) for v in vers_s})
-    qm = re.search(r"^[^\n;#(]*?\b((?:\w+::)*)(\w+)::(~?)(\w+)\s*\(", body, re.M)
+    qm = re.search(r"^(?=[A-Za-z_])[^\n;#(=]*?\b((?:\w+::)*)(\w+)::(~?)(\w+)\s*\(", body, re.M)
     plain_asm = any(e.kind == "asm" and e.name == name and fw(a.ver) in e.vers
                     for p in sd.glob("*.c") for e in FM.parse(p.read_text(), fv))
     if (qm and not (qm[2] == qm[4])) or re.search(r"(?://|/\*)\s*symbol:", body) or not plain_asm:
