@@ -1368,7 +1368,9 @@ s32 func_0001A30C(s8 *flags, u8 bits) {
     return (*flags & bits) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001A320);
+void func_0001A320(u8 *flags, u8 bits) {
+    *flags &= ~bits;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

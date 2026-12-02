@@ -379,11 +379,18 @@ VWStr &VWStr::operator=(const VWStr &o) {
     return *this;
 }
 
+#if FW_VERSION == 100
+Class_0001F908::Class_0001F908() {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C5C);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C8C);
+#endif
 
 Class_0001F908::~Class_0001F908() {
 }

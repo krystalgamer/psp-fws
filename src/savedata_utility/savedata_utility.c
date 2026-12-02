@@ -73,7 +73,9 @@ void func_00000190(void) {
     func_00000B14((void *) D_000205B0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000001B4);
+u8 func_000001B4(void) {
+    return D_000205B4;
+}
 #endif
 
 #if FW_VERSION < 271

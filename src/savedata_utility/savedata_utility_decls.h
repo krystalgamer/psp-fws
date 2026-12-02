@@ -41,11 +41,20 @@ public:
     s32 unk4;
     void Clear() __asm__("func_00011FAC");
 };
+extern char PRX_ZERO;
+/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 class SuMem_00000464 {
 public:
+    SuMem_00000464(const VAlloc &a = VAlloc()) : unk0(&PRX_ZERO), len(0) {}
     ~SuMem_00000464();
     char *unk0;
-    u8 pad4[0x8];
+    s32 len;
+    s32 unk8;
 };
 #endif
 
@@ -489,7 +498,9 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000252B8 {
 public:
+    Class_000252B8();
     virtual ~Class_000252B8();
+    void Init() __asm__("func_000157FC");
     virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
     void Clear() __asm__("func_0000E454");
     SuMem_00000464 unk4;
@@ -500,6 +511,7 @@ public:
 /* vtable _ZTV14Class_0001F908 is data (vptr = label - 8 + 8) */
 class Class_0001F908 : public Class_000252B8 {
 public:
+    Class_0001F908();
     virtual ~Class_0001F908();
     virtual void Print();       /* "CFileSdUtil" */
 };
@@ -1512,6 +1524,7 @@ typedef struct SuMem_00012A0C SuMem_00012A0C;
 typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -1816,6 +1829,9 @@ struct SuObj {
 struct UnkPolyObj {
     void *vptr;
 };
+struct VAlloc {
+    void *vptr;
+};
 struct VList {
     void *vptr;
 };
@@ -2039,7 +2055,11 @@ s32 _ZNK3paf4View8PageRootEPKc(s32, s32 *);
 M2C_UNK _ZdaPv(s32);
 M2C_UNK func_00000000(...);
 void func_00000190(void);
+#if FW_VERSION < 282
+u8 func_000001B4(void);
+#else
 void func_000001B4(void);
+#endif
 s32 func_000001C0(void);
 u8 func_000001D8(void);
 void func_000003B8(s32 arg0);
@@ -2576,6 +2596,7 @@ void func_0001A2B8(s32 *arg0, s32 arg1, s32 arg2);
 void func_0001A2E0(s32 *arg0, s32 arg1);
 void func_0001A2FC(u8 *flags, u8 bits);
 s32 func_0001A30C(s8 *flags, u8 bits);
+void func_0001A320(u8 *flags, u8 bits);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
 s32 func_0001A848(struct Unk_func_0001A848_0 *arg0);
