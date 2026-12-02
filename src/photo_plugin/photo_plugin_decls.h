@@ -512,6 +512,11 @@ public:
 };
 #endif
 
+/* the object returned by func_00012DE4: starts with a callback */
+typedef struct PhotoMode {
+    void (*cb)(s32 state);
+} PhotoMode;
+
 #ifdef __cplusplus
 /* the object in D_00031B48 (real class unknown): vtable slot 1 shuts it down, then it is deleted
    (no virtual destructor) */
@@ -538,6 +543,20 @@ public:
     char *buf;
     ~Str_0000389C();
 };
+#endif
+
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
+   string member (same workaround as opening_plugin's OpArg) */
+class PhotoArg {
+public:
+    s32 type;
+    s32 value;
+    Str_0000389C str;
+    u8 unkC[0x14];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+PhotoArg PhotoViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -1264,6 +1283,17 @@ public:
     VStr &Assign(const char *s, s32 n);
     void Assign(const char *s);
 };
+extern char PRX_ZERO;
+/* VStr plus its (inline) construct-from-buffer ctor; only the substring helper uses it */
+class VStrN : public VStr {
+public:
+    VStrN(const char *s, s32 n) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Assign(s, n);
+    }
+    ~VStrN(); /* = one of the Str_* D1s (not called here) */
+};
 #endif
 
 #ifdef __cplusplus
@@ -1343,6 +1373,7 @@ typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
+typedef struct PhotoArg PhotoArg;
 typedef struct PhotoListener PhotoListener;
 typedef struct PhotoTask PhotoTask;
 typedef struct Rc_00003814 Rc_00003814;
@@ -1351,6 +1382,7 @@ typedef struct Str_000038CC Str_000038CC;
 typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
+typedef struct VStrN VStrN;
 typedef struct VWStr VWStr;
 struct Arr_0000970C {
     void *vptr;
@@ -1551,6 +1583,11 @@ struct PhSRender {
 struct PhXmList {
     void *vptr;
 };
+struct PhotoArg {
+    void *vptr;
+    u8 pad4[0x8];
+    u8 unkC[0x14];
+};
 struct PhotoListener {
     void *vptr;
 };
@@ -1573,6 +1610,9 @@ struct VMap {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+};
+struct VStrN {
     void *vptr;
 };
 struct VWStr {
@@ -1608,6 +1648,9 @@ extern s8 D_0002672F;
 extern s32 D_000268E0;
 extern s32 D_00026908;
 extern func_ptr D_0002E4E4[];
+extern char D_0002E540[];
+extern char D_0002E570[];
+extern char D_0002EDE4[];
 extern s32 D_0002EFC8;
 extern M2C_UNK D_0002F000;
 extern M2C_UNK D_0002F0E0;
@@ -1825,16 +1868,23 @@ void func_000028B0(paf::PhWidget *w);
 void func_00002914(void *arg0, void *arg1);
 void func_00002940(void *arg0, void *arg1);
 void func_0000296C(void);
+void func_00002B54(void);
+void func_00002B70(s32 action);
 void func_00002E40(s32 arg0);
 void func_00002E6C(void **arg0);
 void func_00002E94(void **arg0);
+void func_00003224(paf::View *view);
 void func_000032A4(void);
+void func_00003384(void);
 M2C_UNK func_00003764(M2C_UNK, M2C_UNK);
 s32 func_00003814(s32);
 void func_0000385C(void);
 void func_0000387C(void);
 s32 func_0000389C(s32);
 s32 func_000038CC(s32);
+#ifdef __cplusplus
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n);
+#endif
 s32 func_00003A1C(s32);
 void func_00003BA4(s32 arg0, s32 arg1);
 s32 func_00003C90(void *arg0);
@@ -2231,6 +2281,7 @@ s32 func_0001FCBC(void *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
 M2C_UNK func_0001FFA8(s32);
+void func_00020250(void *p);
 void func_000202FC(void);
 void func_0002042C(s32 arg0, void *arg1);
 void func_00020778(float, M2C_UNK *);

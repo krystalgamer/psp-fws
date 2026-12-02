@@ -244,7 +244,7 @@ def member_symbol(body, names):
     while i < len(body) and depth:
         depth += (body[i] == "(") - (body[i] == ")")
         i += 1
-    rest = re.match(r"\s*(const)?\s*(?::[^{;]*)?\{", body[i:])  # a ctor's member initializers too
+    rest = re.match(r"\s*(const)?\s*(?:return\s+\w+\s*)?(?::[^{;]*)?\{", body[i:])  # a ctor's member initializers too
     if not rest:
         return None, "C++ member definition not understood"
     qual, const = m[1], bool(rest[1])
@@ -591,7 +591,7 @@ def main():
     # module-local headers (#include "x.h" next to the sources), as make's -Isrc and the file's own dir
     os.environ["AD_CPP_INC"] = f"{mod.srcdir}:{ROOT / 'src'}"
     body = Path(a.cfile).read_text()
-    defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+))\s*\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
+    defm = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+))\s*\([^;{}]*\)(?:\s*const)?(?:\s*return\s+\w+)?\s*\{", body, re.M)
     if not defm:
         sys.exit(f"{a.cfile}: no function definition starting at column 0")
     name = defm[1]

@@ -200,7 +200,7 @@ def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
     keep_proto: don't replace an existing prototype by the definition's (other versions' C may need it).
     exclude: versions that keep the asm whatever their build says (they failed the shared regress)."""
     body = Path(cfile).read_text().strip("\n") + "\n"
-    m = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+))\s*\([^;{}]*\)(?:\s*const)?\s*\{", body, re.M)
+    m = re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#]*?\b(\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+))\s*\([^;{}]*\)(?:\s*const)?(?:\s*return\s+\w+)?\s*\{", body, re.M)
     if not m:
         print("no function definition in " + cfile)
         return None

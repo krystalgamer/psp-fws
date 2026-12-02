@@ -1145,7 +1145,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000029B8);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002A40);
 #endif
 
+#if FW_VERSION < 150
+void func_00002B54(void) {
+    paf::View *view;
+
+    if (D_00031B44 != 0) {
+        func_00020250((void *)D_00031B44);
+        operator delete((void *)D_00031B44);
+        D_00031B44 = 0;
+    }
+    view = (paf::View *)paf::View::Find(D_0002E540);
+    if (view != NULL) {
+        view->PlaySound(D_0002E570);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B98);
 
@@ -1182,7 +1198,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002FE8);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00003384(void) {
+    PhotoMode *t;
+
+    vsh::ShowButtonNavigation_Back(false);
+    func_0000C650();
+    t = (PhotoMode *)func_00012DE4();
+    if (t != NULL) {
+        t->cb(2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000033B4);
@@ -1192,7 +1221,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002DF8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003224);
+void func_00003224(paf::View *view) {
+    func_00002B70(PhotoViewGetArg(view, D_0002EDE4));
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1303,7 +1334,14 @@ void VWStr::Assign(const u16 *s) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
 #endif
 
 void VStr::Assign(const char *s) {
@@ -1351,7 +1389,14 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000372C);
 #endif
