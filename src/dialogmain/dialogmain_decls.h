@@ -44,6 +44,25 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int id, int value);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(vec4 const &color);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhModel : public PhWidget {
 public:
     static const char *WidgetType();
@@ -76,6 +95,16 @@ public:
 }
 #endif
 
+/* 13 RGB colours (one per month, the last one fixed) */
+typedef struct DmColor {
+    float r;
+    float g;
+    float b;
+} DmColor;
+typedef struct DmColorTable {
+    DmColor c[13];
+} DmColorTable;
+
 /* SceCtrlData */
 typedef struct DmCtrlData {
     u32 timeStamp;
@@ -84,6 +113,15 @@ typedef struct DmCtrlData {
     u8 ly;
     u8 rsrv[6];
 } DmCtrlData;
+
+/* a job request (func_00002AA0) */
+typedef struct DmJob {
+    u8 unk0;
+    u8 unk1;
+    s32 a;
+    s32 b;
+    s32 c;
+} DmJob;
 
 /* interface 1 of the plugin view a dialog type is handled by */
 typedef struct DmPluginIface {
@@ -247,7 +285,10 @@ typedef float f32;
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
 typedef struct Framework Framework;
+typedef struct PhAppear PhAppear;
+typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
+typedef struct PhSRender PhSRender;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
@@ -260,7 +301,16 @@ struct DateTime {
 struct Framework {
     void *vptr;
 };
+struct PhAppear {
+    void *vptr;
+};
+struct PhAppearXmItem {
+    void *vptr;
+};
 struct PhModel {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct Rc_00005B74 {
@@ -287,6 +337,7 @@ extern char D_00006FF0[];
 extern char D_00007074[];
 extern char D_000070A8[];
 extern char D_000070DC[];
+extern const DmColorTable D_0000740C;
 extern s32 D_000076E8;
 extern char D_000077F4[];
 extern M2C_UNK D_00007D28;
@@ -349,7 +400,9 @@ extern paf::View *D_00008940_v100;
 #ifdef __cplusplus
 extern paf::View *D_00008944;
 #endif
+extern s32 D_0000894C;
 extern s32 D_00008950;
+extern s32 D_00008954;
 extern s32 D_0000895C;
 extern char D_00008960[];
 extern u8 D_00008960_v100;
@@ -372,6 +425,7 @@ extern void (*D_00008A1C)(void);
 #if FW_VERSION == 100
 extern s32 D_00008A20;
 #endif
+extern const DmColorTable D_00008B7C;
 extern s32 D_00008D60;
 extern s32 D_00008D6C;
 extern s32 D_00008D78;
@@ -493,6 +547,7 @@ extern M2C_UNK func_0000292C;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 InputDevice_PspPad_GetKeyAssign(void);
+s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, s32, M2C_UNK, M2C_UNK);
@@ -567,10 +622,12 @@ s32 func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00002440(void);
 void func_00002468(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
+s32 func_000024B0(DmJob *job);
 s32 func_000024C0(s32);
 void func_00002500(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0000252C(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 func_00002584(s32);
+void func_000026A4(s32 a0, DmJob *job, s32 a2, s32 a3);
 void func_000026E8(void);
 void func_00002744(void);
 void func_000027AC(void);
@@ -583,6 +640,9 @@ void func_000029BC(s32 a, s32 b);
 void func_000029CC(void);
 void func_000029D4(void);
 void func_00002A98(void);
+void func_00002AA0(s32 a, s32 b, s32 c);
+void func_00002B90(float *r, float *g, float *b, s32 idx);
+void func_00002C84(float *r, float *g, float *b, s32 idx);
 s32 func_00002D78(void);
 u8 func_00003004(void);
 s32 func_0000304C(void);
