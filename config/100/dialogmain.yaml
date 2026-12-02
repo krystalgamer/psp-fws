@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, dialogmain]
       - [0x13A8, c, dialogmain_fiprintf]
       - [0x13DC, c, dialogmain_x0010D4]
+      - [0x4DD4, c, dialogmain_x004D54]
       - [0x64AC, c, dialogmain_crtend]
       - { start: 0x6504, type: asm, name: fini, linker_section: .fini }
       - { start: 0x6520, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -71,11 +72,16 @@ segments:
       - { start: 0x6BD0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x6DF8, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x6EF0, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x6EF4, type: .rodata, name: dialogmain_x0010D4, linker_section: .ctors }
+      - { start: 0x6EF8, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x6EFC, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x6F00, type: .rodata, name: dialogmain_x0010D4, linker_section: .dtors }
+      - { start: 0x6F04, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x6F08, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x6F0C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x6F10, .rodata, dialogmain]
       - [0x7244, .rodata, dialogmain_x0010D4]
+      - [0x7A30, .rodata, dialogmain_x004D54]
       - { start: 0x7F74, type: prxpad, order: .rodata }
   - name: dialogmain_seg1
     type: code
@@ -84,6 +90,8 @@ segments:
     bss_size: 0x9C4
     subsegments:
       - [0x7F80, data, dialogmain_data]
-      - { start: 0x80E0, type: bss, vram: 0x8080 }
+      - { start: 0x80E0, type: bss, vram: 0x8080, name: bss_8080 }
+      - { start: 0x80E0, type: .bss, vram: 0x8974, name: dialogmain_x0010D4 }
+      - { start: 0x80E0, type: bss, vram: 0x8998, name: bss_8998 }
   - [0x80E0, bin, elf_trailer]
   - [0xCE7C]

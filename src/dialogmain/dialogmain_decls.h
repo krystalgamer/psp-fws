@@ -157,10 +157,18 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* empty allocator member: the global array's stride is 0xC */
+class Str_000059C0_Alloc {
+public:
+    ~Str_000059C0_Alloc() {}
+};
 class Str_000059C0 {
 public:
     u16 *buf;
     s32 len;
+    Str_000059C0_Alloc alloc;
+    Str_000059C0(const Str_000059C0_Alloc &a = Str_000059C0_Alloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
+    Str_000059C0(const Str_000059C0 &o) : buf((u16 *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_000059C0();
     Str_000059C0 &operator=(const u16 *s) __asm__("func_000059F0");
     Str_000059C0 &operator=(const Str_000059C0 &o) __asm__("func_00005AD8");
@@ -205,6 +213,21 @@ struct Unk_vt_func_00003FD4_temp_v0 {
 };
 
 #ifdef __cplusplus
+int sce_paf_private_strcmp(const char *a, const char *b);
+/* the map's key comparison (a functor with an empty user dtor: each use takes a frame slot) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const Str_000010D4 &a, const Str_000010D4 &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
@@ -232,6 +255,8 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;                 /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v) {}
 };
 #endif
 
@@ -269,6 +294,7 @@ public:
     VMapVal &operator[](const Str_000010D4 &key) __asm__("func_000013A8");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00001804");
     VMapInsertResult Insert(const VMapPair &kv);
+    void Rebalance(VMapNode *n) __asm__("func_00001A74");
 };
 #endif
 
@@ -398,6 +424,11 @@ public:
     int SetPatchDivide(int n);
     void SetCurrentMotion(int motion, float t);
 };
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+    void ReleaseSurface();
+};
 class PhScene : public PhWidget {
 public:
     PhWidget *GetCamera(int i) const;
@@ -422,11 +453,13 @@ typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
+typedef struct PhText PhText;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct StrLocal StrLocal;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
+typedef struct Str_000059C0_Alloc Str_000059C0_Alloc;
 typedef struct VMap VMap;
 typedef struct VMapPairLocal VMapPairLocal;
 struct DateTime {
@@ -450,6 +483,9 @@ struct PhSRender {
 struct PhScene {
     void *vptr;
 };
+struct PhText {
+    void *vptr;
+};
 struct Rc_00005B74 {
     void *vptr;
 };
@@ -467,6 +503,9 @@ struct Str_000010D4 {
     s32 unk8;
 };
 struct Str_000059C0 {
+    void *vptr;
+};
+struct Str_000059C0_Alloc {
     void *vptr;
 };
 struct VMap {
@@ -557,6 +596,9 @@ extern s32 D_00008964;
 extern s32 D_00008968;
 extern u8 D_0000896C;
 extern const DmBattLevels D_00008970;
+#ifdef __cplusplus
+extern Str_000059C0 D_00008974[3];
+#endif
 extern const char D_00008980[];
 extern const char D_00008998[];
 extern s32 D_000089A4;
@@ -624,7 +666,9 @@ extern s32 D_00008D78;
 extern s32 D_00008D84;
 extern char D_00008D98[];
 extern char D_00008DAC[];
+extern char D_00008DBC[];
 extern s32 D_00008DC8;
+extern char D_00008DD4[];
 extern char D_00008DE0[];
 extern char D_00008E1C[];
 extern char D_00008E30[];
@@ -794,7 +838,7 @@ void func_00001280(void);
 void func_0000129C(void);
 void func_000012B8(void);
 s32 func_000012D0(void);
-void func_000012D4(void);
+void func_000012D4(const char *a, const char *b);
 void func_000012F0(void);
 void func_0000130C(void);
 s32 func_00001328(char *buf, const char *fmt, ...);
@@ -866,14 +910,29 @@ void func_00003AFC(s32 motion, float t);
 void func_00003B68(u8 show, float t);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
+#ifdef __cplusplus
+Str_000059C0 func_00004034(void);
+#endif
+#ifdef __cplusplus
+Str_000059C0 func_0000409C(void);
+#endif
 u8 func_000042B4(u8 state);
 void func_00004358(s32 kind);
 u8 func_000043A8(u8 state);
 u8 func_0000449C(u8 state);
+#ifdef __cplusplus
+Str_000059C0 func_0000452C(const u16 *s);
+#endif
 void func_00004604(void);
 void func_00004650(void);
 #ifdef __cplusplus
 void func_00004658(paf::View *view);
+#endif
+#ifdef __cplusplus
+Str_000059C0 func_0000475C(const u16 *s);
+#endif
+#ifdef __cplusplus
+Str_000059C0 func_0000498C(const u16 *s);
 #endif
 void func_000049BC(void);
 const wchar_t *func_00004BFC(u16 key);
@@ -1049,10 +1108,11 @@ M2C_UNK sce_paf_private_sinf();
 #endif
 int sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
-M2C_UNK sce_paf_private_strcmp(...);
+int sce_paf_private_strcmp(const char *a, const char *b);
 M2C_UNK sce_paf_private_strcpy(...);
 M2C_UNK sce_paf_private_strlen(...);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
+int sce_paf_private_wcscmp(const u16 *a, const u16 *b);
 s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus

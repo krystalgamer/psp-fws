@@ -652,8 +652,8 @@ void func_000012B8(void) {
     sce_paf_private_strlen();
 }
 
-void func_000012D4(void) {
-    sce_paf_private_strcmp();
+void func_000012D4(const char *a, const char *b) {
+    sce_paf_private_strcmp(a, b);
 }
 
 void func_000012F0(void) {
