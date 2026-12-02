@@ -31,7 +31,38 @@ void sceNetIfhandleTerm(void)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleTerm);
 #endif
 
+#if FW_VERSION < 271
+void sceNetIfhandleIfStart(struct ifinternal *ifp, struct mbuf *m)
+{
+	SceNetIfHandle *h;
+	unsigned int oldk1;
+	int intr;
+	int i;
+
+	K1_SAVE(oldk1);
+	if (ifp == 0)
+		goto end;
+	if (K1_USER() && (((unsigned int)ifp >> 31) ^ 1) == 0)
+		goto end;
+	for (i = 0; i < 8; i++) {
+		h = D_00003514[i];
+		if (h != 0 && h->ifp == ifp)
+			break;
+	}
+	if (i == 8)
+		goto end;
+	if (m == 0)
+		goto end;
+	intr = sceKernelCpuSuspendIntr();
+	IF_ENQUEUE(&h->snd, m);
+	sceKernelCpuResumeIntr(intr);
+	h->start(h);
+end:
+	K1_RESTORE(oldk1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfStart);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/ifhandle", D_00003024);
@@ -252,7 +283,34 @@ void sceNetFlagIfEvent(SceNetIfHandle *h, int a, int b)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetFlagIfEvent);
 #endif
 
+#if FW_VERSION < 201
+struct mbuf *sceNetIfDequeue(SceNetIfHandle *h)
+{
+	struct mbuf *m;
+	int intr;
+
+	if (h == 0)
+		return 0;
+again:
+	intr = sceKernelCpuSuspendIntr();
+	IF_DEQUEUE(&h->snd, m);
+	sceKernelCpuResumeIntr(intr);
+	sceKernelSetEventFlag(D_000034F0, 8);
+	if (m != 0 && (short)m->m_flags < 0) {
+		if (D_00003504 <= 0 || ((int (*)(struct mbuf *))D_0000350C)(m) < 0) {
+			sceNetMFreem(m);
+			goto again;
+		}
+	}
+	if (func_00001478() > 0) {
+		sceNetMFreem(m);
+		m = 0;
+	}
+	return m;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfDequeue);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfEnqueue);
 
