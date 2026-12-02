@@ -471,6 +471,34 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -481,22 +509,6 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
@@ -609,6 +621,7 @@ struct VWStr {
 #endif
 
 extern const char D_00010C90[];
+extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
 extern s32 D_00011730;
@@ -720,6 +733,7 @@ extern u8 D_0001DBEC;
 extern s32 D_0001DBF4;
 extern s8 D_0001DC10;
 extern const char D_0001DCE0[];
+extern const char D_0001DD08[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
 extern s32 D_0001DDF8;
@@ -1216,6 +1230,7 @@ void func_00004F54(void);
 void func_00004F98(void *arg0);
 M2C_UNK func_00004FA8(...);
 s32 func_000050F0(s32, s32);
+void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00005108(s32, s32);
 void func_00005354(void);
 void func_0000535C(void *arg0);
@@ -1421,6 +1436,7 @@ s32 func_0000A7DC(s32, s32);
 void func_0000A9C0(void);
 void func_0000AB30(void);
 void func_0000AB54(paf::PhWidget *w);
+void func_0000AE00(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000B2CC(s32 arg0);
 s32 func_0000B2D8(void);
 void func_0000B2E4(void);
@@ -1434,6 +1450,7 @@ s32 func_0000B8DC(s32 w, s32 a);
 void func_0000B920(s32 arg0, struct Unk_func_0000B920_1 *arg1);
 void func_0000BBD0(s32 arg0, struct Unk_func_0000BBD0_1 *arg1);
 void func_0000BC0C(NetconfDoneCb cb);
+void func_0000BD9C(void);
 void func_0000BE2C(void);
 void func_0000BE74(paf::PhWidget *w);
 void func_0000C038(NetconfDoneCb cb);
@@ -1478,6 +1495,7 @@ u8 func_0000CC34(void);
 s32 func_0000CC68(void);
 #endif
 void func_0000CCAC(void);
+void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CDF8(void);
 s32 func_0000CE80(...);
 s32 func_0000CF24(s32);
