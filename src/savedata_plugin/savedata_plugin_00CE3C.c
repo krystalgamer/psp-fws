@@ -892,13 +892,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DCAC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+Arr_0000E83C::Arr_0000E83C(const VAlloc_0000E83C &) : data(NULL), count(0), capacity(0) {
+}
+#endif
+
+#if FW_VERSION > 100 && FW_VERSION < 271
 void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 
@@ -976,9 +983,19 @@ void func_0000DEF4(struct Unk_func_0000DEF4_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DF38);
 
+#if FW_VERSION == 100
+Class_00022550::Class_00022550(s32 arg1) {
+    unk4 = arg1;
+    unk38 = 0;
+    unk28.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B6D0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E0A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D2Ev);
 
@@ -1148,7 +1165,7 @@ void func_0000E768(struct Unk_func_0000E768_0 *arg0) {
 }
 #endif
 
-Arr_0000E7B0::Arr_0000E7B0() : data(NULL), count(0), capacity(0) {
+Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E7C0);
@@ -1173,10 +1190,10 @@ void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 
-Arr_0000E88C::Arr_0000E88C() : data(NULL), count(0), capacity(0) {
+Arr_0000E88C::Arr_0000E88C(const VAlloc_0000E88C &) : data(NULL), count(0), capacity(0) {
 }
 
-Arr_0000E89C::~Arr_0000E89C() {
+Arr_0000E88C::~Arr_0000E88C() {
     VArrElem *p = this->data;
 
     if (p != NULL) {
@@ -1187,7 +1204,7 @@ Arr_0000E89C::~Arr_0000E89C() {
     }
 }
 
-void Arr_0000E8DC::Clear() {
+void Arr_0000E88C::Clear() {
     VArrElem *p = this->data;
 
     if (p != NULL) {

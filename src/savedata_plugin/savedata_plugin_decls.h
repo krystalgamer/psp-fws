@@ -296,14 +296,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00022550 is data (vptr = label - 8 + 8) */
-class Class_00022550 {
-public:
-    virtual ~Class_00022550();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00022578 is data (vptr = label - 8 + 8) */
 class Class_00022578 {
 public:
@@ -1278,46 +1270,45 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
+/* the three array members of Class_00022550 (template instances; real classes unknown). Each has its own
+   allocator type: their default-argument temporaries get separate stack slots */
+class VAlloc_0000E7B0 {
+public:
+    ~VAlloc_0000E7B0() {}
+};
+class VAlloc_0000E83C {
+public:
+    ~VAlloc_0000E83C() {}
+};
+class VAlloc_0000E88C {
+public:
+    ~VAlloc_0000E88C() {}
+};
 class Arr_0000E7B0 {
 public:
+    Arr_0000E7B0(const VAlloc_0000E7B0 &a = VAlloc_0000E7B0());
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_0000E7B0();
+    VAlloc_0000E7B0 alloc;
 };
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000E83C {
+public:
+    Arr_0000E83C(const VAlloc_0000E83C &a = VAlloc_0000E83C());
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000E83C alloc;
+};
 class Arr_0000E88C {
 public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_0000E88C();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000E89C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    ~Arr_0000E89C();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000E8DC {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
+    Arr_0000E88C(const VAlloc_0000E88C &a = VAlloc_0000E88C());
+    ~Arr_0000E88C();
     void Clear();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000E88C alloc;
 };
 #endif
 
@@ -1330,6 +1321,20 @@ public:
     s32 capacity;
     Arr_00011180(const VAlloc &a = VAlloc());
     void Clear() __asm__("func_000111F8");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022550 is data (vptr = label - 8 + 8) */
+class Class_00022550 {
+public:
+    Class_00022550(s32 arg1);
+    virtual ~Class_00022550();
+    s32 unk4;
+    Arr_0000E7B0 unk8;
+    Arr_0000E83C unk18;
+    Arr_0000E88C unk28;
+    s32 unk38;
 };
 #endif
 
@@ -1451,9 +1456,8 @@ typedef struct SuPair120 {
 #ifndef __cplusplus
 typedef struct Arr_0000DDFC Arr_0000DDFC;
 typedef struct Arr_0000E7B0 Arr_0000E7B0;
+typedef struct Arr_0000E83C Arr_0000E83C;
 typedef struct Arr_0000E88C Arr_0000E88C;
-typedef struct Arr_0000E89C Arr_0000E89C;
-typedef struct Arr_0000E8DC Arr_0000E8DC;
 typedef struct Arr_00011180 Arr_00011180;
 typedef struct Class_00020768 Class_00020768;
 typedef struct Class_00020A08 Class_00020A08;
@@ -1505,6 +1509,9 @@ typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
 typedef struct VAlloc VAlloc;
+typedef struct VAlloc_0000E7B0 VAlloc_0000E7B0;
+typedef struct VAlloc_0000E83C VAlloc_0000E83C;
+typedef struct VAlloc_0000E88C VAlloc_0000E88C;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -1515,13 +1522,10 @@ struct Arr_0000DDFC {
 struct Arr_0000E7B0 {
     void *vptr;
 };
+struct Arr_0000E83C {
+    void *vptr;
+};
 struct Arr_0000E88C {
-    void *vptr;
-};
-struct Arr_0000E89C {
-    void *vptr;
-};
-struct Arr_0000E8DC {
     void *vptr;
 };
 struct Arr_00011180 {
@@ -1657,6 +1661,9 @@ struct Class_00022518 {
 };
 struct Class_00022550 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x30];
+    s32 unk38;
 };
 struct Class_00022560 {
     void *vptr;
@@ -1770,6 +1777,15 @@ struct Str_00011150 {
     s32 unk8;
 };
 struct VAlloc {
+    void *vptr;
+};
+struct VAlloc_0000E7B0 {
+    void *vptr;
+};
+struct VAlloc_0000E83C {
+    void *vptr;
+};
+struct VAlloc_0000E88C {
     void *vptr;
 };
 struct VList {
