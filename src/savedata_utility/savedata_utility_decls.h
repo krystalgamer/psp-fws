@@ -2798,6 +2798,8 @@ s32 func_00023194(const char *s);
 s32 func_000231F4(const char *a, const char *b);
 void *func_00023290(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));
 void func_00023380(void *a, void *b, u32 n);
+void func_00023484(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
+void func_000235F4(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 void func_000237C8(void);
 M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);

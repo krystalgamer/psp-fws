@@ -797,7 +797,62 @@ void func_00023380(void *a, void *b, u32 n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023484);
+void func_00023484(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+    u32 i;
+    s32 j;
+    s32 k;
+    u32 gap;
+    char *b;
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000235F4);
+    b = (char *) base;
+    for (gap = n >> 1; gap != 0; gap >>= 1) {
+        for (i = gap; i < n; i++) {
+            for (j = i - gap; j >= 0; j -= gap) {
+                k = j + gap;
+                if (compar(b + j * size, b + k * size) <= 0) {
+                    break;
+                }
+                func_00023380(b + j * size, b + k * size, size);
+            }
+        }
+    }
+}
+
+void func_000235F4(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+    char *b;
+    char *last;
+    char *p;
+    u32 i;
+    s32 cnt;
+
+    b = (char *) base;
+    p = b + size;
+    cnt = 0;
+    if (n < 2) {
+        return;
+    }
+    if (n == 2) {
+        if (compar(b, p) > 0) {
+            func_00023380(b, p, size);
+        }
+        return;
+    }
+    func_00023380(b, b + (n >> 1) * size, size);
+    last = b;
+    for (i = 1; i < n; i++) {
+        if (compar(p, b) < 0) {
+            cnt++;
+            last += size;
+            if (p != last) {
+                func_00023380(p, last, size);
+            }
+        }
+        p += size;
+    }
+    if (last != b) {
+        func_00023380(b, last, size);
+    }
+    func_000235F4(b, cnt, size, compar);
+    func_000235F4(last + size, n - cnt - 1, size, compar);
+}
 #endif
