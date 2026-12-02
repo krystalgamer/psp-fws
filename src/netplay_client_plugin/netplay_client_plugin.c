@@ -1023,7 +1023,19 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000234C);
 #endif
 
 #if FW_VERSION != 103
+#if FW_VERSION == 100
+void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            func_00005874();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000023B0);
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -1045,7 +1057,21 @@ void func_00001260(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 #endif
 
 #if FW_VERSION < 103
+#if FW_VERSION == 100
+void func_000012BC(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            if (func_00003ECC() != 0) {
+                sce_paf_private_printf(D_0000E25C);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000012BC);
+#endif
 #endif
 
 #if FW_VERSION == 102

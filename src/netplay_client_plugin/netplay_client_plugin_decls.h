@@ -740,11 +740,9 @@ extern s32 D_0000EB04;
 extern s32 D_0000EB08;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern s32 func_00001210;
-extern s32 func_000012BC;
 extern s32 func_00001374;
 extern M2C_UNK func_000014F4;
 extern M2C_UNK func_00001540;
-extern s32 func_000015D4;
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
@@ -794,9 +792,13 @@ void func_00000CCC(void);
 void func_00001144(void);
 void func_00001190(void);
 void func_00001260(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_000012BC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00001318(s32 arg0, void *arg1);
 s32 func_000014B4(void);
 void func_00001524(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_000015D4(s32 a0, s32 a1, s32 a2, s32 err);
 void func_00001608(void);
 void func_00001658(paf::PhWidget *w);
 s32 func_00001700(void);
