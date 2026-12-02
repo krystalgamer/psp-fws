@@ -414,7 +414,31 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008F78);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C2D4);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000090A0);
+s32 func_000090A0(OskEdit *o)
+{
+    s32 a = o->unk46C;
+    s32 b = o->unk464;
+    s32 start = b < a ? b : a;
+    s32 endA = a + o->unk470;
+    s32 endB = b + o->unk468;
+    s32 n;
+
+    if (endA < endB) {
+        n = endB - start;
+    } else {
+        n = endA - start;
+    }
+    if (n > 0) {
+        o->text418->EraseText(start, n);
+    }
+    o->unk464 = start;
+    o->unk46C = start;
+    o->unk460 = start;
+    o->unk468 = 0;
+    o->unk470 = 0;
+    func_00008408(o, o->unk454);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C404);
 

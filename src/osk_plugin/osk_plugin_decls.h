@@ -238,6 +238,15 @@ struct OskEdit {
 };
 #endif
 
+#ifdef __cplusplus
+/* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
+class OskWidget : public paf::PhWidget {
+public:
+    u8 unk004[0x1D0 - 4];
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
+};
+#endif
+
 /* utility dialog parameters (pspsdk names) */
 typedef struct SceUtilityDialogCommon {
     u32 size;               /* +0x00 */
@@ -449,12 +458,14 @@ typedef struct Class_00010920 Class_00010920;
 typedef struct Class_00010920_2 Class_00010920_2;
 typedef struct Class_00012220 Class_00012220;
 typedef struct OskArg OskArg;
+typedef struct OskWidget OskWidget;
 typedef struct PhAppear PhAppear;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 typedef struct Str_000053AC Str_000053AC;
+typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
 typedef struct VWStrLocal VWStrLocal;
 struct Class_00010920 {
@@ -470,6 +481,11 @@ struct OskArg {
     void *vptr;
     u8 pad4[0xC];
     u8 unk10[0x10];
+};
+struct OskWidget {
+    void *vptr;
+    u8 pad4[0x1CC];
+    paf::PhWidget *unk1D0;
 };
 struct PhAppear {
     void *vptr;
@@ -487,6 +503,9 @@ struct PhText {
     void *vptr;
 };
 struct Str_000053AC {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VWStr {
@@ -612,6 +631,7 @@ extern const char D_000118B4[];
 extern M2C_UNK D_000118C0;
 #endif
 extern M2C_UNK D_000118CC;
+extern const char D_000118E8[];
 #if FW_VERSION == 100
 extern s32 D_000118F4;
 #endif
@@ -757,6 +777,9 @@ void func_00002EE8(s32 arg);
 void func_00002F9C(void);
 s32 func_00002FA8(s32 id);
 void func_0000326C(s32 arg0);
+#ifdef __cplusplus
+void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #if FW_VERSION == 100
 void func_0000338C(void);
 #endif
@@ -860,6 +883,7 @@ s32 func_00008618(void *arg0, s32 arg1);
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
 void func_000088B0(VWStr *text, s32 n, s32 a);
+s32 func_000090A0(OskEdit *o);
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
 void func_00009724(s32 mode);
@@ -1005,10 +1029,16 @@ M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerUnlock(M2C_UNK);
 s32 scePaf_1232B7A3(paf::PhText *text, u32 pos, const VWStr *str);
 s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
+#ifdef __cplusplus
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
+#endif
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK scePaf_F93D4E1F(s32);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32 result), s32 a4, s32 a5, void *arg);
+#endif
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 void *sce_paf_private_bsearch(const void *key, const void *base, s32 n, s32 size, void (*cmp)());
 M2C_UNK sce_paf_private_free(s32);
