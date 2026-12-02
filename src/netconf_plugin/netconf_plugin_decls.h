@@ -42,6 +42,12 @@ public:
     u8 unk004[0x6D0 - 4];
     s32 unk6D0;             /* +0x6D0 (1.00) */
 };
+class PhIPAddr : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetValue(unsigned char *addr);
+    int GetValue(unsigned char *addr, int size);
+};
 class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -954,6 +960,7 @@ typedef struct NetconfArg NetconfArg;
 typedef struct NetconfRootWidget NetconfRootWidget;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhIPAddr PhIPAddr;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhItemSpin PhItemSpin;
 typedef struct PhList PhList;
@@ -991,6 +998,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhIPAddr {
     void *vptr;
 };
 struct PhInfoList {
@@ -2332,8 +2342,20 @@ void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C3A0(void);
 void func_0000C3D8(void);
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_0000C4A0(paf::PhWidget *w, s32 code);
+#endif
+#else
 s32 func_0000C4A0(s32, s32);
+#endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_0000C544(paf::PhWidget *w, s32 code);
+#endif
+#else
 s32 func_0000C544(s32, s32);
+#endif
 void func_0000C5E4(void);
 #ifdef __cplusplus
 void func_0000C604(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
