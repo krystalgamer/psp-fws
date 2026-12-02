@@ -526,7 +526,23 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000015B4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/me_wrapper", func_000012D8);
+s32 func_00001200(void);
+s32 func_00000EE4(void);
+s32 func_00001368(void);
+s32 func_0000145C(void);
+s32 func_000012D8(s32 ev_id) {
+    switch (ev_id) {
+    case 0x400B:
+        return func_00001200();
+    case 0x402:
+        return func_00000EE4();
+    case 0x1000B:
+        return func_00001368();
+    case 0x100002:
+        return func_0000145C();
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
