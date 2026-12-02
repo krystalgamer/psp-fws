@@ -211,6 +211,15 @@ namespace vsh {
 }
 #endif
 
+#ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_000074D0) */
+class Rc_000074D0 {
+public:
+    virtual ~Rc_000074D0();
+    s32 refCount;
+};
+#endif
+
 typedef struct ScePspDateTime {
     u16 year;
     u16 month;
@@ -507,6 +516,7 @@ typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
+typedef struct Rc_000074D0 Rc_000074D0;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_0000077CLocal Str_0000077CLocal;
 typedef struct Str_00000B48 Str_00000B48;
@@ -568,6 +578,9 @@ struct PhXmList {
     s32 unk330;
     u8 pad334[0x8];
     s32 unk33C;
+};
+struct Rc_000074D0 {
+    void *vptr;
 };
 struct Str_0000077C {
     void *vptr;
@@ -995,8 +1008,6 @@ void func_00006F58(void *arg0);
 void func_00007088(void);
 void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void func_00007438(s32 *arg0, s32 arg1);
-void func_000074D0(void **arg0);
 #ifdef __cplusplus
 void func_000074F0(paf::PhXmList *list);
 #endif
@@ -1155,6 +1166,7 @@ void func_0000D660(paf::PhMenuList *w, void *arg, s32 index);
 void func_0000D738(paf::PhMenuList *list, s32 key, s32 value);
 #endif
 void func_0000D864(void);
+s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out);
 void func_0000DA24(void);
 s32 func_0000DA5C(void);
 void func_0000DA7C(void);
@@ -1384,6 +1396,7 @@ s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);
 s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, void *out);
 s32 sceVshCommonUtil_79FF29A4(s32 *out);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
+s32 sceVshCommonUtil_8727574A(void *buf, s32 *a);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);

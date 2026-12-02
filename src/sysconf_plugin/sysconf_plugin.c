@@ -6,6 +6,11 @@
 #include "common.h"
 #include "sysconf_plugin_decls.h"
 
+/* the module's instance of the paf smart pointer for Rc_000074D0 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_000074D0>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_000074D0>::SurfaceRCPtr(Rc_000074D0 *p);
+template <> paf::SurfaceRCPtr<Rc_000074D0> &paf::SurfaceRCPtr<Rc_000074D0>::operator=(Rc_000074D0 *p);
+
 #if FW_VERSION >= 260
 /* this unit's copy of the vtable was a discarded COMDAT: its references resolved to 0 (vptr = 8) */
 __asm__("_ZTV14Class_0001EF18 = 0\n");
@@ -1249,7 +1254,29 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A510);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000091C);
 
+#if FW_VERSION == 100
+s32 func_00000A34(s32 arg)
+{
+    u8 buf[0x110];
+    s32 r;
+
+    D_00014F24 = 0;
+    if (arg == 4) {
+        return 0;
+    }
+    r = sceVshCommonUtil_8727574A(buf, &D_00014F20);
+    if (r == (s32) 0x80082714) {
+        return 0x80082714;
+    }
+    if (r != 0) {
+        return r;
+    }
+    D_00014F24 = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000A34);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000A94(void)
@@ -2090,7 +2117,26 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000039BC);
 #endif
 
+#if FW_VERSION == 100
+Str_0000077C &Str_0000077C::Assign(const char *s, s32 n)
+{
+    if (this->buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        this->buf = (char *) sce_paf_private_malloc2(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, s, n);
+        this->buf[n] = 0;
+    } else {
+        this->buf = (char *) &PRX_ZERO;
+        this->len = 0;
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003BCC);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003A6C);
@@ -4835,19 +4881,32 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008BC0);
 #endif
 
 #if FW_VERSION < 201
-void func_00007438(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_000074D0((s32) arg0);
+template <> paf::SurfaceRCPtr<Rc_000074D0>::SurfaceRCPtr(Rc_000074D0 *p) : ptr(p) {
+    AddRef();
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007458);
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<Rc_000074D0> &paf::SurfaceRCPtr<Rc_000074D0>::operator=(Rc_000074D0 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#endif
 
-void func_000074D0(void **arg0) {
-    void *temp_a0;
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN3paf12SurfaceRCPtrI11Rc_000074D0EaSEPS1_);
+#endif
 
-    temp_a0 = *arg0;
-    if (temp_a0 != NULL) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
+#if FW_VERSION < 201
+template <> void paf::SurfaceRCPtr<Rc_000074D0>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
     }
 }
 #endif
@@ -8146,9 +8205,28 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00010338);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00010414);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D89C);
+#if FW_VERSION == 100
+s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out)
+{
+    u8 work[0x10];
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = D_00014EF4;
+    s32 child;
+    const u16 *str;
+    s32 len;
 
+    PAF_Resource_DOMGetNodeChildByPos(res, parent, pos, &child);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child) + 8, lang, work, &str, &len);
+    *out = Str_00000B48Local(str).str;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D89C);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D960);
 
 paf::PhWidget *func_0000DA94(paf::PhWidget *w)
