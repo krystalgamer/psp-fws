@@ -38,15 +38,12 @@ template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
 #endif
 
 
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
     virtual ~Class_00011860();
 };
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
 class Class_00011890 {
 public:

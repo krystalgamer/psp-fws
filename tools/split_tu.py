@@ -184,14 +184,17 @@ def main():
                     stack.pop()
             return stack
 
-        def entry(l):
-            return l.startswith(("INCLUDE_ASM", "INCLUDE_RODATA")) or re.match(r"^\w[\w \*]*\b\w+\(.*\)\s*\{$", l)
+        def entry(j):
+            l = lines[j]
+            return l.startswith(("INCLUDE_ASM", "INCLUDE_RODATA")) or (
+                re.match(defn, l) and not l.rstrip().endswith(";")
+                and (l.rstrip().endswith("{") or (j + 1 < len(lines) and lines[j + 1].startswith("{"))))
 
         def reopen(stack):
             out = []
             for i in stack:
                 j = i + 1
-                while j < len(lines) and not entry(lines[j]) and not re.match(r"^#\s*(if|else|elif|endif)", lines[j]):
+                while j < len(lines) and not entry(j) and not re.match(r"^#\s*(if|else|elif|endif)", lines[j]):
                     j += 1
                 out += lines[i:j]
             return out

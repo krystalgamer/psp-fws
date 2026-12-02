@@ -17,6 +17,40 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
+/* the list-item resource holders: this TU defines their destructors and ends with their vtables */
+/* the base of the list-item resource holders; 1.00: its inline destructor is inlined into the derived
+   ones and emitted out of line with the vtable (D_00011890 = vtable + 8) */
+class Class_00011890 {
+public:
+    virtual ~Class_00011890() {}
+};
+/* vtable D_00011880 - 8 (1.00) */
+class Class_00011880 : public Class_00011890 {
+public:
+    virtual ~Class_00011880();
+    u8 unk04[0xC - 4];
+    paf::SurfaceRCPtr<paf::Surface> tex;        /* +0x0C */
+};
+/* vtable D_00011870 - 8 (1.00) */
+class Class_00011870 : public Class_00011890 {
+public:
+    virtual ~Class_00011870();
+    u8 unk04[0x10 - 4];
+    paf::MiconRCPtr<Mp_00000A78> icon0;         /* +0x10 */
+    paf::MiconRCPtr<Mp_00000AA8> icon1;         /* +0x14 */
+    paf::SurfaceRCPtr<paf::Surface> tex0;       /* +0x18 */
+    paf::SurfaceRCPtr<paf::Surface> tex1;       /* +0x1C */
+};
+/* vtable D_00011860 - 8 (1.00) */
+class Class_00011860 {
+public:
+    virtual ~Class_00011860();
+    u8 unk04[0xC - 4];
+    Class_00011880 a;                           /* +0x0C */
+    Class_00011870 b;                           /* +0x1C */
+    Str_00000EA0 name;                          /* +0x3C */
+};
+
 Str_00000EA0::~Str_00000EA0() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -160,18 +194,16 @@ void *func_000010AC(void **arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_000010E4);
+Class_00011880::~Class_00011880()
+{
+}
 
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_00001150);
+Class_00011870::~Class_00011870()
+{
+}
 
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_000011C4);
-
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_00001298);
-
-Class_00011860::~Class_00011860() {
-    ((Str_00000EA0 *) ((s32) ((u8 *) (u8 *) this + 0x3C)))->~Str_00000EA0();
-    func_000011C4((s32) ((u8 *) (u8 *) this + 0x1C));
-    func_000010E4((s32) ((u8 *) (u8 *) this + 0xC));
+Class_00011860::~Class_00011860()
+{
 }
 
 PmPageArray::~PmPageArray()
@@ -198,10 +230,23 @@ PmPageArray::~PmPageArray()
     }
 }
 
-Class_00011890::~Class_00011890() {
+/* Class_00011890's destructor is inline (inlined into the derived ones above); its out-of-line copies,
+   which the original emitted with the vtable, are these (the decls' #pragma interface suppresses gcc's) */
+void Class_00011890_D1(Class_00011890 *p) __asm__("_ZN14Class_00011890D1Ev");
+void Class_00011890_D1(Class_00011890 *p)
+{
+    p->Class_00011890::~Class_00011890();
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_000014BC);
+void Class_00011890_D0(Class_00011890 *p) __asm__("_ZN14Class_00011890D0Ev");
+void Class_00011890_D0(Class_00011890 *p)
+{
+    p->Class_00011890::~Class_00011890();
+    operator delete(p);
+}
+
+/* this TU's vtables (D_x = vtable + 8) */
+__asm__(".section .rodata\n.space 8\n.previous");  /* _ZTV14Class_00011860: offset-to-top, RTTI */
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011860);
 
@@ -209,172 +254,14 @@ __asm__(".globl _ZTV14Class_00011860\n_ZTV14Class_00011860 = D_00011860 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011870);
 
+__asm__(".globl _ZTV14Class_00011870\n_ZTV14Class_00011870 = D_00011870 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011880);
+
+__asm__(".globl _ZTV14Class_00011880\n_ZTV14Class_00011880 = D_00011880 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
 
 __asm__(".globl _ZTV14Class_00011890\n_ZTV14Class_00011890 = D_00011890 - 8\n");
 
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_00001614);
-
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_00001CC8);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011980);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011990);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119A0);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119C4);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119D0);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119F8);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A08);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A18);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00010B38);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A28);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A30);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A3C);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A4C);
-
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_00002104);
-
-void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    s32 temp_s1;
-
-    if (func_00002B38() == 0) {
-        if (D_00011680 == 0) {
-
-        } else {
-            w->KillTimerCB(2);
-            temp_s1 = D_00011580;
-            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
-            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
-        }
-    }
-}
-
-void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
-{
-    paf::PhXmList *list = D_00011674_v100;
-    s32 focus = list->GetFocus();
-    s32 start = D_00011674_v100->unk33C - D_00011674_v100->unk338;
-    s32 last = D_00011674_v100->unk33C + (D_00011674_v100->unk334 - D_00011674_v100->unk338) - 1;
-    s32 i;
-
-    if (D_000115B0.unk08 < last + 1 - start) {
-        last = start + D_000115B0.unk08 - 1;
-    }
-    for (i = start; i < last + 1; i++) {
-        GameListEntry *e = (GameListEntry *) D_000115B0.Find(i);
-        if (e == 0) {
-            break;
-        }
-        e->jobA.state = 1;
-        e->jobA.job = Job_Start(0, (s32 (*)(void *)) func_000014BC, e, -1, -1, func_00001614);
-        D_0001167C++;
-        vsh::BusyIcon_Inc();
-    }
-    VListItem *item = D_000115B0.Find(focus);
-    if (item != 0) {
-        GameListEntry *e = (GameListEntry *) item;
-        e->jobB.state = 1;
-        e->jobB.job = Job_Start(0, func_00001CC8, e, -1, -1, func_00002104);
-        D_0001167C++;
-        vsh::BusyIcon_Inc();
-    }
-    D_00011680 = 1;
-}
-
-void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    s32 temp_s0;
-
-    if (D_0001167C != 0) {
-
-    } else {
-        w->KillTimerCB(1);
-        temp_s0 = D_00011678;
-        if (temp_s0 == 0) {
-
-        } else {
-            sceVshCommonGui_57F57F40(temp_s0);
-            operator delete((void *) (temp_s0));
-        }
-        D_00011678 = 0;
-        vsh::ShowButtonNavigation_Enter((bool) 0);
-        vsh::ShowButtonNavigation_Back((bool) 0);
-        D_0001157C.PageManager::ReturnTopmenu(2);
-        InputDevice_PspPad_Unlock();
-    }
-}
-
-void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
-{
-    s32 gui;
-
-    if (D_0001167C == 0) {
-        w->KillTimerCB(1);
-        gui = D_00011678;
-        if (gui != 0) {
-            sceVshCommonGui_57F57F40(gui);
-            operator delete((void *) gui);
-        }
-        D_00011678 = 0;
-        D_000115B0.Reset();
-        vsh::ShowButtonNavigation_Enter(false);
-        vsh::ShowButtonNavigation_Back(false);
-        D_0001157C.ReturnTopmenu(2);
-        InputDevice_PspPad_Unlock();
-    }
-}
-
-void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
-{
-    if (D_0001167C == 0) {
-        w->KillTimerCB(1);
-        w->SetTimeout((s32) arg + 0x10000000, 500.0f, func_000026F0, 0);
-        InputDevice_PspPad_Unlock();
-    }
-}
-
-void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
-{
-    InputDevice_PspPad_Lock();
-    w->SetInterval(1, 100.0f, cb, arg);
-    D_000115B0.CancelJobs();
-}
-
-void func_00002A98(s32 arg0, void *arg1) {
-    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
-        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
-            func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
-        }
-    }
-}
-
-void func_00002ADC(paf::PhWidget *w, bool start)
-{
-    if (start) {
-        func_00002A60(w, func_00002918, 0);
-    } else {
-        func_00002A60(w, func_00002880, 0);
-    }
-}
-
-void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg)
-{
-    func_00002A60(w, cb, arg);
-}
-
-s32 func_00002B38(void) {
-    return D_0001167C;
-}
 #endif
