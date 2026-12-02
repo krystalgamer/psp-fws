@@ -14,7 +14,7 @@ extern SceMemlmd D_0000305C;
 
 s32 func_0000006C(s32, s32, s32, s32);
 s32 func_00000134(s32, s32, s32, s32);
-s32 func_00001218(s32, s32);
+s32 func_00001218(s32 mask, s32 on);
 s32 func_00001270(void);
 s32 func_0000133C(void);
 s32 func_000013C8(s32 ev_id);

@@ -5,7 +5,30 @@
 #include "common.h"
 #include "memlmd_decls.h"
 
-INCLUDE_ASM("nonmatchings/memlmd", func_00000000);
+extern s32 *D_00002BC0;
+s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
+s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
+
+typedef struct {
+    s32 busy;
+    s32 unk4;
+    SceUID evf;
+    s32 status;
+    s32 result;
+} MemlmdIntrArg;
+s32 sceKernelSetEventFlag(SceUID evid, u32 bits);
+
+s32 func_00000000(s32 *buf, s32 size, s32 arg2, s32 poll) {
+    D_00002BC0 = buf;
+    buf[0] = 5;
+    buf[3] = arg2;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[4] = size;
+    if (poll != 0)
+        return sceUtilsBufferCopyByPollingWithRange(buf, size + 0x14, buf, size + 0x14, 7);
+    return sceUtilsBufferCopyWithRange(buf, size + 0x14, buf, size + 0x14, 7);
+}
 
 #if FW_VERSION == 340
 INCLUDE_ASM("nonmatchings/memlmd", func_0000006C_v340);
@@ -123,9 +146,38 @@ void module_reboot_before(void) {
     func_00001414();
 }
 
-INCLUDE_ASM("nonmatchings/memlmd", func_00001198);
+s32 func_00001198(s32 unused, MemlmdIntrArg *arg) {
+    s32 v;
 
+    if (arg->busy != 1) {
+        *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
+        asm volatile("sync");
+        return -1;
+    }
+    arg->status = *(volatile u32 *)0xBDE00014;
+    arg->result = *(volatile u32 *)0xBDE0001C;
+    arg->busy = 0;
+    *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
+    asm volatile("sync");
+    sceKernelSetEventFlag(arg->evf, 1);
+    return -1;
+}
+
+#if FW_VERSION < 201
+s32 func_00001218(s32 mask, s32 on) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 v = *(volatile u32 *)0xBC100050;
+    u32 n;
+
+    n = v & ~mask;
+    if (on)
+        n = v | mask;
+    *(volatile u32 *)0xBC100050 = n;
+    return sceKernelCpuResumeIntrWithSync(intr);
+}
+#else
 INCLUDE_ASM("nonmatchings/memlmd", func_00001218);
+#endif
 
 INCLUDE_ASM("nonmatchings/memlmd", func_00001270);
 
