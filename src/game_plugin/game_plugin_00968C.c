@@ -134,7 +134,36 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000906C);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000911C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp)
+{
+    s32 l = lo;
+    s32 r = hi;
+    void *t;
+
+    while (l <= r) {
+        while (l <= hi && cmp(arr[l], pivot) < 0) {
+            l++;
+        }
+        while (r >= lo && cmp(arr[r], pivot) >= 0) {
+            r--;
+        }
+        if (r < l) {
+            break;
+        }
+        t = arr[l];
+        arr[l] = arr[r];
+        arr[r] = t;
+        l++;
+        r--;
+    }
+    return l;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000091E4);
 #endif
 
