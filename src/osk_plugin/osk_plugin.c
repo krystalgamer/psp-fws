@@ -354,7 +354,22 @@ void func_0000038C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_000003A8(void)
+{
+    if (D_0000F144 != 0) {
+        u32 i;
+
+        for (i = 0; i < D_0000F168->dataCount; i++) {
+            func_00004AE8(i, 0);
+        }
+    }
+    D_0000F168->base.result = 2;
+    func_00004A18();
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003A8);
+#endif
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003D8);
@@ -2642,11 +2657,28 @@ void func_0000382C(void) {
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003058);
+
+void func_0000326C(s32 arg0)
+{
+    if (arg0 == 0) {
+        if (D_0000F144 != 0) {
+            u32 i;
+
+            for (i = 0; i < D_0000F168->dataCount; i++) {
+                func_00004AE8(i, 0);
+            }
+        }
+        D_0000F168->base.result = 1;
+        func_00004A18();
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
-
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000032F0);
 #endif
 
@@ -2778,8 +2810,21 @@ void func_00004998(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004998);
+#endif
+
+#if FW_VERSION == 100
+void func_00004998(void)
+{
+    D_0000F140->PageClose(D_000120FC);
+    D_0000F170 = 0;
+    func_0000515C();
+    vsh::ShowButtonNavigation_Enter(D_0000F180 != 0);
+    vsh::ShowButtonNavigation_Back(D_0000F184 != 0);
+    vsh::ShowButtonNavigation_Option(D_0000F188 != 0);
+    paf::PhAppear::ShadowRender()->SetStyle(6, D_0000F2AC);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3713,7 +3758,17 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00009490);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00007B90);
+s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count)
+{
+    s32 n = sceIoRead(fd, buf, size * count);
+
+    if (count == 1 && n == size) {
+        n = 1;
+    } else {
+        n /= size;
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00007C0C);
 #endif
