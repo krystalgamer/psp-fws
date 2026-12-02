@@ -197,7 +197,59 @@ s32 func_00001610(SceMSstorDev *dev, s32 tpc, s32 size) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_0000192C);
 #endif
 
+#if FW_VERSION < 201
+s32 func_000019C8(SceMSstorDev *dev, s32 timeout, s32 mode)
+{
+    u32 pattern = 0;
+    s32 res = 0;
+    s32 ret;
+    u16 st;
+    u16 st2;
+
+    switch (mode) {
+    case 1:
+        pattern = 2;
+        ret = sceMScmWaitHCIntr(dev->hc, &pattern, timeout * 1000);
+        break;
+    case 0:
+        pattern = 4;
+        ret = sceMScmWaitHCIntr(dev->hc, &pattern, timeout * 1000);
+        break;
+    case 2:
+        sceKernelDelayThread(timeout * 1000);
+        goto end;
+    case 4:
+        pattern = 0x10;
+        ret = sceMScmWaitHCIntr(dev->hc, &pattern, timeout * 1000);
+        if (ret < 0)
+            break;
+        st = dev->hc->reg->unk8;
+        res = -(st & 0xF);
+        if (st & 0x40)
+            break;
+        res = -4;
+        if (st & 0x20)
+            break;
+        res = -1;
+        if (!(st & 0x80))
+            break;
+        st2 = dev->hc->reg->status;
+        res = -3;
+        if (st2 & 0x100)
+            break;
+        res = (st2 & 0x200) ? -2 : -1;
+        break;
+    default:
+        goto end;
+    }
+    if (ret != 0)
+        return func_000077C4(ret);
+end:
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000019C8);
+#endif
 
 #if FW_VERSION < 201
 s32 func_00001808(SceMSstorDev *dev, u8 *buf) {
