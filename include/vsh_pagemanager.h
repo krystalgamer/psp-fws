@@ -36,6 +36,8 @@ struct PmListener {
 /* PageManager's callback table (real name unknown) */
 struct PmCallbacks {
     void (*onReturnTop)(int a);
+    void *unk4[(0x18 - 0x4) / 4];
+    void (*unk18)(int a);                       /* +0x18 (sysconf 1.00: before pushing the mode's page) */
 };
 
 /* the page stack of the VSH UI. vshmain exports its methods; vshmain 1.00's D_0002B928 is its vtable
