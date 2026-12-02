@@ -214,6 +214,11 @@ public:
         len = 0;
         VStr::operator=(o);
     }
+    Str_00000480(const char *s) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
     ~Str_00000480();
 };
 #endif
@@ -364,6 +369,9 @@ public:
 };
 class NcpStrLocal {
 public:
+    NcpStrLocal() {}
+    NcpStrLocal(const char *s) : str(s) {}
+
     Str_00000480 str;
     s32 unk0C[2];
 };
@@ -923,6 +931,11 @@ u32 func_00004C84(const char *src, s32 unused, u16 *dst, u32 max);
 void func_00004D5C(u8 ok);
 void func_00004D78(void *arg0);
 void func_00004DA0(void);
+#if FW_VERSION == 100
+s32 func_00004FCC(Class_0000E6C0_2 *p, const char *name);
+#else
+
+#endif
 void func_00005118(void);
 void func_00005134(Class_0000E6C0_2 *p);
 #if FW_VERSION == 100
@@ -967,6 +980,11 @@ M2C_UNK func_000069EC();
 #endif
 void func_00006A80(Class_0000E6C0_2 *p);
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00006B24(Class_0000E6C0_2 *p, const char *name);
+#else
+
+#endif
 #if FW_VERSION == 100
 s32 func_00006C30(Class_0000E6C0_2 *p);
 #else

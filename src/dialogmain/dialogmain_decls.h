@@ -73,6 +73,30 @@ typedef struct DmCtrlData {
     u8 rsrv[6];
 } DmCtrlData;
 
+/* interface 1 of the plugin view a dialog type is handled by */
+typedef struct DmPluginIface {
+    void *unk0;
+    void (*unk4)(void);
+    s32 (*unk8)(void);
+} DmPluginIface;
+
+/* SceKernelThreadOptParam */
+typedef struct DmThreadOpt {
+    u32 size;
+    s32 stackMpid;
+} DmThreadOpt;
+/* the common utility dialog parameters (pspUtilityDialogCommon) */
+typedef struct DmDialogCommon {
+    u32 size;
+    s32 language;
+    s32 buttonSwap;
+    s32 graphicsThread;     /* 0xC */
+    s32 accessThread;
+    s32 fontThread;
+    s32 soundThread;
+    s32 result;
+} DmDialogCommon;
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
 class Rc_00005B74 {
@@ -243,6 +267,10 @@ struct VStr {
 };
 #endif
 
+extern char D_00006FF0[];
+extern char D_00007074[];
+extern char D_000070A8[];
+extern char D_000070DC[];
 extern s32 D_000076E8;
 extern char D_000077F4[];
 extern M2C_UNK D_00007D28;
@@ -255,6 +283,7 @@ extern const paf::EventFunctionEntry D_00007FA4[];
 #endif
 extern s32 D_00007FEC;
 extern s32 D_00008034;
+extern s32 D_000080C4;
 extern void *D_00008204;
 extern s32 D_00008240;
 extern s32 D_00008244;
@@ -266,6 +295,13 @@ extern M2C_UNK D_00008858;
 extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
 extern char D_000088C4[];
+extern s32 D_00008900;
+extern DmDialogCommon *D_00008904;
+extern u8 D_00008908_v100;
+extern u8 D_00008909;
+extern void *D_0000890C;
+extern void (*D_00008910)(void);
+extern s32 (*D_00008914)(void);
 extern s32 D_00008918;
 extern s32 D_0000891C;
 extern s32 D_00008940_v100;
@@ -414,13 +450,16 @@ s32 func_000004B4(void);
 s32 func_000004C8(void);
 s32 func_0000050C(void);
 void func_000005A8(s32 arg0);
+void func_00000D68(void);
 void func_00000DC4(void);
 void func_00000DE0(void);
+void func_00000E04(s32 speed);
 void func_00000E6C(void);
 void func_00000E78(void);
 void func_00000E94(void);
 void func_00000F4C(void);
-M2C_UNK func_00001024(M2C_UNK, M2C_UNK);
+s32 func_00000F78(u32 args, void *argp);
+s32 func_00001024(s32 a, s32 b);
 void func_00001104(void);
 #if FW_VERSION == 100
 void func_0000113C(void);
@@ -603,10 +642,22 @@ s32 module_stop(void);
 M2C_UNK sceCccSetCTable(s32, s32);
 s32 sceCtrlPeekBufferPositive(DmCtrlData *data, s32 count);
 s32 sceIoClose(s32);
+s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, DmThreadOpt *opt);
+s32 sceKernelDeleteThread(s32 id);
+s32 sceKernelExitDeleteThread(s32 status);
+s32 sceKernelStartThread(s32 id, u32 len, void *arg);
 s32 sceNetAdhocctlTerm(...);
 M2C_UNK sceSystemFileFree(...);
 s32 sceUmdActivate(s32, void *);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
+DmDialogCommon *sceUtilityDialogGetParam(void);
+s32 sceUtilityDialogGetSpeed(void);
+s32 sceUtilityDialogGetType(void);
+s32 sceUtilityDialogSetStatus(s32 status);
+s32 sceUtilityDialogSetThreadId(s32 id);
+s32 sceUtility_private_19461966(void);
+s32 sceUtility_private_71269BEF(void);
+s32 sceUtility_private_B96C67EC(void);
 M2C_UNK sce_paf_private_acosf(...);
 M2C_UNK sce_paf_private_bsearch(...);
 M2C_UNK sce_paf_private_cosf(...);

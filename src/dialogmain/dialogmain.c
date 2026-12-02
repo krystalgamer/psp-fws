@@ -442,7 +442,34 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_000010D0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain", func_00000F78);
+s32 func_00000F78(u32 args, void *argp) {
+    D_00008908_v100 = 0;
+    D_00008909 = 0;
+    sceUtility_private_71269BEF();
+    func_00000E94();
+    sceUtility_private_B96C67EC();
+    sceUtilityDialogSetStatus(2);
+    for (;;) {
+        if (D_00008914 != 0 && D_00008914() == 0) {
+            break;
+        }
+        sceUtility_private_71269BEF();
+        if (sceUtility_private_19461966() != 0 && D_00008909 == 0) {
+            D_00008909 = 1;
+            if (D_00008910 != 0) {
+                D_00008910();
+            }
+        }
+        func_00000E04(sceUtilityDialogGetSpeed());
+        sceUtility_private_B96C67EC();
+    }
+    sceUtilityDialogSetStatus(3);
+    sceUtility_private_71269BEF();
+    func_00000F4C();
+    sceUtility_private_B96C67EC();
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -455,7 +482,32 @@ void func_00000E6C(void) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000E98);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001024(s32 a, s32 b) {
+    DmDialogCommon *param;
+    DmThreadOpt opt;
+    s32 id;
+
+    D_00008900 = sceUtilityDialogGetType();
+    param = sceUtilityDialogGetParam();
+    opt.size = 8;
+    opt.stackMpid = 5;
+    D_00008904 = param;
+    id = sceKernelCreateThread("SceDialogmainGraphics", func_00000F78, param->graphicsThread, 0x10000, 8, &opt);
+    D_000080C4 = id;
+    if (id <= 0) {
+        return -1;
+    }
+    sceUtilityDialogSetThreadId(id);
+    if (sceKernelStartThread(D_000080C4, 0, 0) != 0) {
+        sceKernelDeleteThread(D_000080C4);
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain", func_00001024);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000113C);
