@@ -62,6 +62,21 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhButton : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+}
+/* checked downcast of a widget expression (NULL if it is not a T); a macro in the original:
+   W is evaluated up to three times (test, IsInherit, result) */
+#define OSK_WIDGET_CAST(T, W) \
+    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00010920 is data (vptr = label - 8 + 8) */
 class Class_00010920 {
 public:
@@ -374,6 +389,7 @@ typedef struct Class_00010920 Class_00010920;
 typedef struct Class_00010920_2 Class_00010920_2;
 typedef struct Class_00012220 Class_00012220;
 typedef struct PhAppear PhAppear;
+typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
@@ -390,6 +406,9 @@ struct Class_00012220 {
     void *vptr;
 };
 struct PhAppear {
+    void *vptr;
+};
+struct PhButton {
     void *vptr;
 };
 struct PhHandler {
@@ -412,6 +431,9 @@ struct VWStr {
 };
 #endif
 
+extern const char D_0000C010[];
+extern const char D_0000C020[];
+extern const char D_0000C02C[];
 #if FW_VERSION == 100
 extern M2C_UNK D_0000C08C;
 #endif
@@ -471,6 +493,7 @@ extern s8 D_0000F170;
 extern s32 D_0000F180;
 extern s32 D_0000F184;
 extern s32 D_0000F188;
+extern u8 D_0000F290;
 extern float D_0000F294;
 extern float D_0000F298;
 extern float D_0000F29C;
@@ -593,16 +616,18 @@ void func_000003E4(void);
 u8 func_000003F0(void);
 u8 func_000003F8(void);
 u8 func_0000042C(void);
+void func_00000440(void);
 void func_0000044C(void);
 void func_00000468(s32 arg0);
 s32 func_00000A98(s32);
 void func_000010D8(void);
+void func_000010E4(void);
 void func_00001154(void);
 void func_00001188(void);
 #if FW_VERSION == 100
-s32 func_00001194(void);
+void func_00001194(void);
 #endif
-s32 func_00001244(void);
+void func_00001244(void);
 s32 func_000012F4(void);
 #if FW_VERSION == 100
 void func_000017EC(void);
@@ -639,6 +664,7 @@ void func_0000326C(s32 arg0);
 void func_0000338C(void);
 #endif
 void func_000035CC(s32 arg0);
+void func_000035EC(void *w);
 void func_0000382C(void);
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
