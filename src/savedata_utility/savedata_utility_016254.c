@@ -79,9 +79,38 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000216D8);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000187B0);
+#endif
 
+#if FW_VERSION < 150
+s32 func_00018C48(SfFile *f) {
+    SfFile *h;
+    SfFile *g;
+    u32 i;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        if (!(h->flags & 2)) {
+            g = f;
+            for (i = 0; i < g->count; i++) {
+                func_0001C4B4(g, (char *) g->entries + i * 16);
+            }
+        }
+        func_00022EB0(h);
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018C48);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018D88);
 #endif
 
@@ -228,9 +257,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023144);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000231D0);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AC00);
+#if FW_VERSION < 152
+void *func_0001AC00(SfFile *f, const char *key) {
+    SfKeyCtx ctx;
 
+    ctx.key = key;
+    ctx.keyTable = (const char *) f->unkC;
+    return func_00023290(&ctx, (void *) f->index, ((SfTable *) f->table)->count, 0x10, func_0001AB90);
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AC00);
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AD04);
 #endif
 
@@ -258,9 +299,48 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023864);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B688);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B830);
+#if FW_VERSION < 152
+s32 func_0001B830(SfFile *f, const char *key, void **out) {
+    void *x;
+    void *y;
+    s32 ret;
 
+    *out = 0;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (f->flags & 2) {
+        x = f;
+        y = func_0001AC00((SfFile *) x, key);
+        if (y == 0) {
+            ret = 0x80120000;
+            ret |= 5;
+            goto end;
+        }
+        *out = y;
+    } else {
+        y = f;
+        x = func_0001AAC4((SfFile *) y, key);
+        if (x == 0) {
+            ret = 0x80120000;
+            ret |= 5;
+            goto end;
+        }
+        *out = x;
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B830);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B960);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001BF48);
@@ -309,9 +389,33 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00024858);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000249B0);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C9B0);
+#if FW_VERSION < 152
+s32 func_0001C9B0(SfFile *f) {
+    SfFile *h;
+    s32 ret;
 
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (h->unkC < 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        ret = h->unkC;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C9B0);
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CACC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CCD0);

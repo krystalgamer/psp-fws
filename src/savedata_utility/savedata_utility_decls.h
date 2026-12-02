@@ -785,7 +785,10 @@ typedef struct __attribute__((packed)) SfTable {
 typedef struct __attribute__((packed)) SfFile {
     u32 flags;
     u32 table;              /* SfTable * */
-    u8 unk8[0x2C];
+    u32 index;              /* 0x8: SfIndexEntry[] */
+    s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
+    u32 count;              /* 0x10: number of entries */
+    u8 unk14[0x20];
     u32 entries;
 } SfFile;
 /* the key-lookup context of func_0001AB90 */
@@ -2693,7 +2696,7 @@ M2C_UNK *func_00018BC8(void);
 s32 func_00018BF4(const char *s, s32 n);
 s32 func_00018C28(void);
 void func_00018C30(s32 arg0, s32 arg1);
-s32 func_00018C48(s32);
+s32 func_00018C48(SfFile *f);
 s32 func_00018CE8(void);
 #if FW_VERSION == 100
 s32 func_00018E3C(s32);
@@ -2733,9 +2736,11 @@ s32 func_0001AA50(const void *key, const void *elem);
 void *func_0001AAC4(SfFile *f, const char *name);
 s32 func_0001AB50(s32, s32, s32, s32);
 s32 func_0001AB90(const void *key, const void *elem);
+void *func_0001AC00(SfFile *f, const char *key);
 void func_0001AFBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0001AFF0(s32, s32, s32, s32);
 s32 func_0001B128(s32, s32, s32);
+s32 func_0001B830(SfFile *f, const char *key, void **out);
 s32 func_0001BCC8(s32, s32, s32);
 void func_0001BE68(s32 arg0, s32 arg1);
 s32 func_0001C16C(s32);
@@ -2746,6 +2751,7 @@ M2C_UNK *func_0001C3F8(s32 arg0);
 void func_0001C490(s32 arg0, s32 arg1, s32 arg2);
 void func_0001C4B4(SfFile *f, void *entry);
 s32 func_0001C570(s32, s32, s32, s32);
+s32 func_0001C9B0(SfFile *f);
 s32 func_0001D034(void *arg0);
 s32 func_0001D04C(s32);
 void func_0001D0C0(void);
