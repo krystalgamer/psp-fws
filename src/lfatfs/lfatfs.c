@@ -701,7 +701,33 @@ s32 func_00001980(struct Unk_func_00001980_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_000019E8);
+void func_000019E8(UFatUnit *u, u8 *buf) {
+    u8 *dst;
+    u8 *src;
+    u32 c;
+
+    if (u->nameMode == 1) {
+        *buf = 0;
+        return;
+    }
+    dst = buf;
+    src = buf;
+    c = (src[1] << 8) | src[0];
+    while (c != 0) {
+        if (u->nameMode == 2) {
+            *dst++ = (c & 0xFF00) ? '?' : c;
+        } else {
+            c = u->nameConv(c);
+            if (c & 0xFF00) {
+                *dst++ = c >> 8;
+            }
+            *dst++ = c;
+        }
+        src += 2;
+        c = (src[1] << 8) | src[0];
+    }
+    *dst = 0;
+}
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001AF0);
