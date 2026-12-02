@@ -4374,7 +4374,22 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000AAA0);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000AA38);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00016F78(paf::WidgetCast<paf::PhClock>(w));
+        vsh::Infobar_Close();
+        vsh::ShowButtonNavigation_Enter(false);
+        func_000176EC(&D_0001F31C);
+        if (D_00014F1C != 0) {
+            D_00014F1C();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000731C);
 #endif
 
@@ -8070,7 +8085,41 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000176EC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001EE04);
 
+#if FW_VERSION == 100
+const char *func_00017728(SysconfPageMgr *mgr)
+{
+    static const char video[] = "page_video_config";
+    static const char photo[] = "page_photo_config";
+    static const char psp[] = "page_psp_config";
+    static const char dateTime[] = "page_date_time_config";
+    static const char usb[] = "page_usb_mass_storage_mode";
+    static const char sound[] = "page_sound_config";
+    static const char security[] = "page_security_config";
+    static const char powerSave[] = "page_powersave_config";
+
+    switch (mgr->unk30) {
+    case 0:
+        return video;
+    case 1:
+        return photo;
+    case 2:
+        return psp;
+    case 3:
+        return dateTime;
+    case 4:
+        return usb;
+    case 5:
+        return sound;
+    case 6:
+        return security;
+    case 7:
+        return powerSave;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017728);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000177D0);
 
@@ -8107,7 +8156,7 @@ s32 func_00017A18(SysconfPageMgr *arg0) {
     var_v0 = -1;
     temp_s1 = arg0->unk34;
     if (temp_s1 != 0) {
-        vsh::OptionMenu::Close(arg0->view, temp_s1, (const char *) func_00017728());
+        vsh::OptionMenu::Close(arg0->view, temp_s1, func_00017728(arg0));
         var_v0 = 0;
     }
     return var_v0;
@@ -8120,7 +8169,7 @@ s32 func_00017A18(SysconfPageMgr *mgr)
     if (mgr->menuPage.len == 0) {
         return -1;
     }
-    vsh::OptionMenu::Close(mgr->view, mgr->menuPage.buf, (const char *) func_00017728());
+    vsh::OptionMenu::Close(mgr->view, mgr->menuPage.buf, func_00017728(mgr));
     return 0;
 }
 #endif
@@ -8177,7 +8226,7 @@ s32 func_00017A18(SysconfPageMgr *arg0) {
     var_v0 = -1;
     temp_s1 = arg0->unk34;
     if (temp_s1 != 0) {
-        vsh::OptionMenu::Close(arg0->view, temp_s1, (const char *) func_00017728());
+        vsh::OptionMenu::Close(arg0->view, temp_s1, func_00017728(arg0));
         var_v0 = 0;
     }
     return var_v0;

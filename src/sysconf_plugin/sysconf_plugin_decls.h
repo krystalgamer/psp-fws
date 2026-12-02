@@ -795,6 +795,7 @@ void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006F58(void *arg0);
 void func_00007088(void);
 void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007438(s32 *arg0, s32 arg1);
 void func_000074D0(void **arg0);
 #ifdef __cplusplus
@@ -1103,7 +1104,9 @@ void func_000176C4(SysconfPageMgr *mgr);
 #ifdef __cplusplus
 s32 func_000176EC(SysconfPageMgr *mgr);
 #endif
-s32 func_00017728(...);
+#ifdef __cplusplus
+const char *func_00017728(SysconfPageMgr *mgr);
+#endif
 #ifdef __cplusplus
 void func_000177D0(SysconfPageMgr *mgr);
 #endif
