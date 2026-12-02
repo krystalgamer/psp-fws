@@ -285,3 +285,4 @@ func_00010BE0 = 0x0000B5D4; // type:func rom:0xB654
 func_00010D44 = 0x0000B724; // type:func rom:0xB7A4
 // shared names (tools/add_version.py) end
 D_0000F364 = 0x0000F364; // size:0x24
+D_0000D528 = 0x0000D528; // size:0xDC0

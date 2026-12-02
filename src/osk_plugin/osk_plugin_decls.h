@@ -136,6 +136,23 @@ typedef struct OskHostFuncs {
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
+/* key layout table (D_0000D528, 0x50 entries): widget names per key */
+typedef struct OskKeyDef {
+    u8 index;               /* +0x00 */
+    s8 kind;                /* +0x01 */
+    char sw[0xC];           /* +0x02 "btnsw_.." */
+    char base[0x12];        /* +0x0E "btnbase._.." */
+    char fcs[0xC];          /* +0x20 "btnfcs_.." (focus widget) */
+} OskKeyDef;
+typedef char chk_OskKeyDef[(sizeof(OskKeyDef) == 0x2C) ? 1 : -1];
+/* focus-widget name -> kind, sorted for bsearch (D_0000D384, 0x15 entries) */
+typedef struct OskKeyKind {
+    char name[0x10];        /* +0x00 */
+    s8 kind;                /* +0x10 */
+    u8 unk11[3];
+} OskKeyKind;
+typedef char chk_OskKeyKind[(sizeof(OskKeyKind) == 0x14) ? 1 : -1];
+
 #ifdef __cplusplus
 /* key auto-repeat: two widget timers (D_0000F148) */
 struct OskRepeat {
@@ -485,7 +502,8 @@ extern M2C_UNK D_0000C1A0;
 #endif
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
-extern s32 D_0000D384;
+extern OskKeyKind D_0000D384[0x15];
+extern OskKeyDef D_0000D528[0x50];
 extern M2C_UNK D_0000E3FC;
 extern s32 D_0000E480;
 extern const char D_0000E484[];
@@ -514,6 +532,7 @@ extern OskEdit *D_0000F144;
 #ifdef __cplusplus
 extern OskRepeat *D_0000F148;
 #endif
+extern char D_0000F14C[];
 extern s8 D_0000F156;
 extern char D_0000F158[];
 extern s32 D_0000F164;
@@ -705,6 +724,8 @@ void func_0000266C(paf::PhWidget *w);
 void func_000026DC(paf::PhWidget *w);
 void func_0000273C(paf::PhWidget *w);
 void func_000027A4(paf::PhWidget *w);
+void func_00002D00(s32 arg, s32 idx);
+void func_00002EE8(s32 arg);
 void func_00002F9C(void);
 s32 func_00002FA8(s32 id);
 void func_0000326C(s32 arg0);
@@ -734,8 +755,8 @@ void func_00004C24(s32 arg0, s32 arg1);
 s32 func_00004CE8(s32, s32, s32);
 s32 func_00004DE0(s32, s32);
 u16 *func_00004F50(u16 *dst, const u16 *src, s32 n);
-s8 func_00004FB4(s32 arg0);
-s32 func_00004FE8(s32 arg0, s32 arg1);
+s8 func_00004FB4(const char *name);
+s32 func_00004FE8(s32 kind, const char *name);
 void func_0000503C(void);
 void func_0000515C(void);
 M2C_UNK func_000051C0(M2C_UNK);
@@ -961,7 +982,7 @@ M2C_UNK scePaf_F93D4E1F(s32);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
-void *sce_paf_private_bsearch(s32, M2C_UNK *, M2C_UNK, M2C_UNK, void (*)());
+void *sce_paf_private_bsearch(const void *key, const void *base, s32 n, s32 size, void (*cmp)());
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(s32);
