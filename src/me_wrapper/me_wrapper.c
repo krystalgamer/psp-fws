@@ -411,7 +411,32 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00000EE4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_3D5F109C);
+extern SceUID D_00001A34;
+s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+
+/* 1.00 takes nine fixed arguments; callers use the variadic prototype */
+s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_3D5F109C");
+s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    volatile s32 *rpc = (volatile s32 *)0xBFC00600;
+    s32 ret;
+
+    sceKernelWaitSema(D_00001A30, 1, NULL);
+    rpc[0] = cmd;
+    rpc[2] = a1;
+    rpc[3] = a2;
+    rpc[4] = a3;
+    rpc[5] = a4;
+    rpc[6] = a5;
+    rpc[7] = a6;
+    rpc[8] = a7;
+    rpc[9] = a8;
+    sceDdrFlush(5);
+    sceSysregInterruptToOther();
+    sceKernelWaitEventFlag(D_00001A34, 1, 0x20, NULL, NULL);
+    ret = rpc[10];
+    sceKernelSignalSema(D_00001A30, 1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_D1EA3DFD);
 
