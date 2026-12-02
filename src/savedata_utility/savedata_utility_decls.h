@@ -2684,6 +2684,7 @@ s32 func_00016254(s32 x);
 SfFile *func_00016298(s32 a, s32 size);
 void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2);
 void func_0001672C(struct Unk_func_0001672C_0 *arg0, s32 arg1);
+void func_00016794(SfFile *f);
 s32 func_00016828(void);
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
@@ -2721,6 +2722,7 @@ s32 func_00018D88(SfFile **out);
 #if FW_VERSION == 100
 s32 func_00018E3C(s32);
 #endif
+s32 func_00018F24(SfFile *f, u32 *keySize);
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
 s32 func_00019514(void *fd, void *data, u32 size);
@@ -2743,6 +2745,7 @@ s32 func_0001A30C(s8 *flags, u8 bits);
 void func_0001A320(u8 *flags, u8 bits);
 s32 func_0001A37C(char *buf, u32 size, s32 a);
 s32 func_0001A3E4(s32 fd, s32 a);
+s32 func_0001A43C(SfFile *f, u32 *out);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
 s32 func_0001A6EC(const void *a, const void *b);
