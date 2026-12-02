@@ -20,7 +20,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016298);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016794);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016A2C);
+void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n) {
+    s32 i;
+    s32 off;
+
+    for (i = n - 1; i > 0; i--) {
+        off = idx[i].keyOffset;
+        func_00023120(buf + i * 32, buf + off);
+    }
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -156,7 +164,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022E3C);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A7BC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+s32 func_0001AA50(const void *key, const void *elem) {
+    const char *k;
+    const SfNamedEntry *e;
+
+    k = (const char *) key;
+    e = (const SfNamedEntry *) elem;
+    return func_000231F4(k, (const char *) e->name);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AA50);
 #endif
 
@@ -164,12 +183,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AA50);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0002305C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+void *func_0001AAC4(SfFile *f, const char *name) {
+    func_0001A7BC(f);
+    return func_00023290(name, (void *) f->entries, ((SfTable *) f->table)->count, 0x10, func_0001AA50);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AAC4);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AB90);
+s32 func_0001AB90(const void *key, const void *elem) {
+    const SfKeyCtx *c;
+    const SfIndexEntry *e;
+
+    c = (const SfKeyCtx *) key;
+    e = (const SfIndexEntry *) elem;
+    return func_000231F4(c->key, c->keyTable + e->keyOffset);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -332,7 +365,15 @@ void *func_00022F44(void *dst, const void *src, u32 n) {
     return dst;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022FD8);
+void *func_00022FD8(void *dst, s32 c, u32 n) {
+    u8 *d;
+
+    d = (u8 *) dst;
+    while (n-- != 0) {
+        *d++ = c;
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023050);
 

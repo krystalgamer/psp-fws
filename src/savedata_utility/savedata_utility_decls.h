@@ -769,6 +769,31 @@ public:
 };
 #endif
 
+/* sceLibSysfile structures are packed (their u16/u32 fields are read byte by byte) */
+typedef struct __attribute__((packed)) SfIndexEntry {
+    u16 keyOffset;
+    u8 unk2[0xE];
+} SfIndexEntry;
+typedef struct __attribute__((packed)) SfNamedEntry {
+    u32 unk0;
+    u32 name;               /* const char * */
+} SfNamedEntry;
+typedef struct __attribute__((packed)) SfTable {
+    u8 unk0[0x10];
+    u32 count;
+} SfTable;
+typedef struct __attribute__((packed)) SfFile {
+    u8 unk0[4];
+    u32 table;              /* SfTable * */
+    u8 unk8[0x2C];
+    u32 entries;
+} SfFile;
+/* the key-lookup context of func_0001AB90 */
+typedef struct SfKeyCtx {
+    const char *key;
+    const char *keyTable;
+} SfKeyCtx;
+
 /* sysfile output callback + its context (the -O0 sceLibSysfile code) */
 typedef struct SfWriter {
     s32 (*write)(void *ctx, void *data, u32 size);
@@ -2638,6 +2663,7 @@ s32 func_00016254(s32 x);
 void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2);
 void func_0001672C(struct Unk_func_0001672C_0 *arg0, s32 arg1);
 s32 func_00016828(void);
+void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
 s32 func_00016CE0(s32);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
@@ -2695,13 +2721,17 @@ s32 func_0001A37C(char *buf, u32 size, s32 a);
 s32 func_0001A3E4(s32 fd, s32 a);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
+void func_0001A7BC(SfFile *f);
 s32 func_0001A848(struct Unk_func_0001A848_0 *arg0);
 s32 func_0001A860(s32);
 void func_0001A8D4(void);
 s32 func_0001A91C(void);
 void func_0001A93C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0001A970(s32, s32, s32, s32);
+s32 func_0001AA50(const void *key, const void *elem);
+void *func_0001AAC4(SfFile *f, const char *name);
 s32 func_0001AB50(s32, s32, s32, s32);
+s32 func_0001AB90(const void *key, const void *elem);
 void func_0001AFBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0001AFF0(s32, s32, s32, s32);
 s32 func_0001B128(s32, s32, s32);
@@ -2730,9 +2760,11 @@ void func_00022DB8(s32 vpl);
 void *func_00022DF4(s32 size);
 s32 func_00022EB0(void *p);
 void *func_00022F44(void *dst, const void *src, u32 n);
+void *func_00022FD8(void *dst, s32 c, u32 n);
 char *func_00023120(char *dst, const char *src);
 s32 func_00023194(const char *s);
 s32 func_000231F4(const char *a, const char *b);
+void *func_00023290(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));
 void func_000237C8(void);
 M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);
