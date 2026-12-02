@@ -2147,6 +2147,7 @@ struct VWStrC {
 };
 #endif
 
+extern char D_00021DA4[];
 extern char D_00021DD0[];
 extern char D_00022A0C[];
 extern char D_00022E94[];
@@ -2379,6 +2380,7 @@ void func_00000890(s32 widget, void *event, void *arg);
 void func_000008EC(s32 a, s32 b, s32 c);
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00000984(s32 arg0, void *arg1);
+void func_000009C8(s32 widget, void *event);
 void func_000009D0(s32 arg0);
 void func_00000B28(s32 arg0, void *arg1);
 void func_00000D2C(s32 arg0);
@@ -2419,6 +2421,7 @@ void func_000023F8(s32 arg0, void *arg1);
 void func_00002444(s32 arg0, void *arg1);
 void func_000025C4(s32 widget, void *event);
 void func_00002764(s32 arg0, void *arg1);
+void func_000027E8(s32 result);
 void func_000027FC(s32 arg0, void *arg1);
 void func_00002838(s32 arg0, void *arg1);
 void func_00002874(s32 arg0, void *arg1);
@@ -2619,6 +2622,7 @@ M2C_UNK func_0000DF58(s32);
 void func_0000E1B8(s32 arg0, s32 arg1);
 void func_0000E208(void);
 void func_0000E8D4(void);
+void func_0000E904(void *p, s32 a);
 void func_0000EBCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000EC50_v250(void);
 void func_0000ECD8(void);

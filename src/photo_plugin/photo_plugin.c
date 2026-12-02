@@ -586,7 +586,23 @@ void func_00000984(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000009C8);
+void func_000009C8(s32 widget, void *event) {
+    paf::View *v;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    if (D_00031B3C == NULL) {
+        return;
+    }
+    func_0000E904(D_00031B3C, 1);
+    delete (PhOwned *) D_00031B3C;
+    D_00031B3C = NULL;
+    v = (paf::View *) paf::View::Find(D_0002E540);
+    if (v != NULL) {
+        v->PlaySound(D_0002E570);
+    }
+}
 
 #if FW_VERSION < 201
 void func_000009D0(s32 arg0) {
@@ -1152,7 +1168,25 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000296C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000027E8);
+void func_000027E8(s32 result) {
+    paf::View *v;
+    s32 p;
+
+    if (result != -1) {
+        return;
+    }
+    ((paf::View *) D_00031B30)->PageClose(D_00021DA4);
+    ((paf::View *) D_00031B30)->PageActivate((void *) ((paf::View *) D_00031B30)->GetTopPage());
+    vsh::ShowButtonNavigation_Back(false);
+    p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000CD38(p, 0);
+    }
+    v = (paf::View *) paf::View::Find(D_0002E540);
+    if (v != NULL) {
+        v->PlaySound(D_0002E570);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002884);
 
