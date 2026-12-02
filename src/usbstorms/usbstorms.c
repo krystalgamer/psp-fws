@@ -526,6 +526,7 @@ s32 module_stop(void) {
 #endif
 
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
+s32 sceUsbstorGetString(s32 idx, void *buf, s32 size);
 
 static inline void msSetSense(u8 key, u8 asc, u8 ascq) {
     u8 *s = D_00002D20.sense;
@@ -547,7 +548,34 @@ static inline s32 msIsSet(s32 v) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000924);
+/* INQUIRY */
+s32 func_00000924(u8 *cdb) {
+    u8 *buf = (u8 *)D_00002D20.unk50;
+    u8 len = cdb[4];
+    u32 size;
+
+    buf[0] = 0;
+    buf[1] = 0x80;
+    buf[2] = 0;
+    buf[3] = 1;
+    buf[4] = 0x33;
+    buf[5] = 0;
+    buf[6] = 0;
+    buf[7] = 0;
+    memset(buf + 8, ' ', 0x29);
+    sceUsbstorGetString(0, buf + 8, 8);
+    sceUsbstorGetString(1, buf + 0x10, 0x10);
+    sceUsbstorGetString(2, buf + 0x20, 4);
+    __builtin_memcpy(buf + 0x24, "MEMORYSTICK-MG", 14);
+    buf[0x32] = 3;
+    buf[0x33] = 1;
+    buf[0x34] = 0;
+    memset(buf + 0x35, ' ', 3);
+    size = (len < 0x38) ? len : 0x38;
+    return -(sceUsbstorSendData(buf, size, 1000000) < 0);
+}
+
+
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000A9C);
 
