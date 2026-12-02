@@ -342,6 +342,7 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
+    explicit Str_00000B48(const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) {}
     Str_00000B48(const u16 *s, s32 n, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s, n); }
     Str_00000B48 Mid(s32 start, s32 n) const __asm__("func_00004B44");
     Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
@@ -793,6 +794,13 @@ struct VMap {
 #endif
 
 #ifdef __cplusplus
+/* a list's page widget: +0x04 is its resource page id (1.00) */
+class SysconfPageWidget : public paf::PhWidget {
+public:
+    s32 pageId;
+};
+#endif
+#ifdef __cplusplus
 /* a plugin's interface table (Module::GetInterface(1)) */
 struct SysconfPluginIface {
     void (*unk0)(void);
@@ -830,6 +838,7 @@ extern const u16 D_000117C4[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
 extern const char D_00011D18[];
+extern const u16 D_00011DFC[];
 extern const u16 D_00011E4C[];
 extern const char D_00012030[];
 #ifdef __cplusplus
@@ -858,10 +867,12 @@ extern s32 D_000130DC[];
 extern s32 D_000130F4[];
 extern s32 D_00013104[];
 extern s32 D_00013118[];
+extern s32 D_00013134[];
 extern Locale D_00013150[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];
 extern s32 D_00013160;
+extern s32 D_00013164[];
 extern s32 D_0001316C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
@@ -964,8 +975,25 @@ extern char D_0001A690[];
 extern const char D_0001A6A0[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
+extern const char D_0001A904[];
+extern const char D_0001A908[];
+extern const char D_0001A91C[];
+extern const char D_0001A924[];
+extern const char D_0001A938[];
+extern const char D_0001A944[];
+extern const char D_0001A9A0[];
+extern const char D_0001A9A8[];
+extern const char D_0001A9D0[];
+extern const char D_0001AA4C[];
+extern const char D_0001AA54[];
+extern const char D_0001AA88[];
+extern const char D_0001AA9C[];
+extern const char D_0001AAE8[];
+extern const char D_0001AB5C[];
+extern const char D_0001AB64[];
 extern const u16 D_0001ACD8[];
 extern const char D_0001ACDC[];
+extern const char D_0001ACF8[];
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
@@ -994,6 +1022,7 @@ extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
 extern const char D_0001BF94[];
 extern const char D_0001BFAC[];
+extern const u16 D_0001C0D8[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const u16 D_0001C228[];
@@ -1002,8 +1031,14 @@ extern const char D_0001CC74[];
 extern const char D_0001CC80[];
 extern const u16 D_0001CC8C[];
 extern const char D_0001CCE4[];
+extern const u16 D_0001CE8C[];
 extern M2C_UNK D_0001CE90;
 extern const char D_0001CF48[];
+extern const char D_0001D03C[];
+extern const char D_0001D050[];
+extern const char D_0001D068[];
+extern const char D_0001D07C[];
+extern const char D_0001D088[];
 extern SysconfCity D_0001D0AC[];
 extern s32 D_0001E0EC;
 extern M2C_UNK D_0001EC60;
@@ -1040,7 +1075,9 @@ extern s32 D_0001F5A8;
 #ifdef __cplusplus
 extern paf::PhXmList *D_0001F5C0;
 #endif
-extern s32 D_0001F5CC;
+#ifdef __cplusplus
+extern paf::PhWidget *D_0001F5CC;
+#endif
 extern s32 D_0001F5D4;
 extern s32 D_0001F84C[];
 extern M2C_UNK D_00020874;
@@ -1070,8 +1107,9 @@ s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 #ifdef __cplusplus
-/* paf::View::FindWidget returning the widget type */
+/* paf::View::FindWidget returning the widget type, or (the null test of WIDGET_CAST) an int */
 extern "C++" paf::PhWidget *SysconfFindWidget(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
+extern "C++" s32 SysconfFindWidgetI(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
 #endif
 #ifdef __cplusplus
 /* func_00004E4C: the child widget (its second argument is unused) */
@@ -1250,6 +1288,9 @@ void func_0000443C(paf::PhWidget *w);
 #endif
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
+#ifdef __cplusplus
+void func_000046FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004ACC(s32);
@@ -1478,7 +1519,9 @@ void func_0000C280(Str_00000B48 *out);
 #ifdef __cplusplus
 void func_0000C354(Str_00000B48 *out);
 #endif
-void func_0000C49C(s32);
+#ifdef __cplusplus
+void func_0000C49C(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_0000C4EC(paf::PhMenuList *list, s32 key, s32 value);
 #endif
@@ -1543,7 +1586,7 @@ void func_0000D738(paf::PhMenuList *list, s32 key, s32 value);
 void func_0000D864(void);
 s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out);
 #ifdef __cplusplus
-void func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);
+s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);
 #endif
 void func_0000DA24(void);
 s32 func_0000DA5C(void);
@@ -1553,7 +1596,7 @@ paf::PhWidget *func_0000DA94(paf::PhWidget *w);
 #endif
 void func_0000DA98(s32 a, paf::PhWidget *w);
 #ifdef __cplusplus
-void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, s32 hasValue);
+void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, bool hasValue);
 #endif
 s32 func_0000DAEC(void);
 #ifdef __cplusplus
@@ -1774,6 +1817,9 @@ s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
 #endif
 s32 scePowerGetBatteryLifePercent(void);
 s32 scePowerGetBatteryLifeTime(void);
+s32 scePowerIsBatteryCharging(void);
+s32 scePowerIsBatteryExist(void);
+s32 scePowerIsPowerOnline(void);
 s32 sceRegRemoveRegistry(struct RegParam *param);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceRtcGetCurrentTick(u64 *tick);
@@ -1822,6 +1868,8 @@ s32 sceVshCommonUtil_9845E69B(s32 *summerTime);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 sceVshCommonUtil_BA7237F4(char *name);
 s32 sceVshCommonUtil_CFB4A59E(const char *password);
+s32 sceVshCommonUtil_D9E2759B(s32 *value);
+s32 sceVshCommonUtil_DEB009C6(const char *name, s32 len);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
