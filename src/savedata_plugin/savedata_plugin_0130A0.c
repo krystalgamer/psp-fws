@@ -192,7 +192,13 @@ void func_000134FC(struct Unk_func_000134FC_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION != 103
+#if FW_VERSION == 100
+s32 func_0001351C(s32 arg0) {
+    return ((Vec12 *) (arg0 + 0x20))->back().unk0;
+}
+#endif
+
+#if FW_VERSION > 100 && FW_VERSION != 103
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001351C);
 #endif
 

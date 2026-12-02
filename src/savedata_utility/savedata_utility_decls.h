@@ -83,6 +83,22 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
+   back() keeps the `count - 1` index unfolded */
+struct Elem12 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Vec12 {
+    Elem12 *data;
+    s32 count;
+    Elem12 &operator[](s32 i) { return data[i]; }
+    Elem12 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);
@@ -2546,6 +2562,7 @@ s32 func_0000FE18(void *arg0);
 s32 func_0000FE38(s32 arg0, s32 arg1);
 void func_0000FF24(void *arg0);
 void func_0000FF74(void *arg0, s32 arg1, s32 arg2);
+s32 func_0000FF94(s32 arg0);
 void func_0000FFB8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_00010000(void);
 void func_0001001C(void);

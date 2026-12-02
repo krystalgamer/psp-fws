@@ -383,7 +383,19 @@ Class_000224F8::~Class_000224F8() {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION < 150
+// symbol: func_00009EC0
+void Class_000224F8::Init() {
+    unk4 = 0;
+    unk5 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009EC0);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CEB8);
 
@@ -577,7 +589,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AEF0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A708);
+s32 func_0000A708(void *arg0, s32 arg1) {
+    u8 *p;
+
+    p = M2C_FIELD(arg0, u8 **, 0x14);
+    if (p == NULL) {
+        return 0;
+    }
+    return p[arg1];
+}
 #endif
 
 #if FW_VERSION < 201

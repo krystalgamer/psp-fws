@@ -12,6 +12,22 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
+   back() keeps the `count - 1` index unfolded */
+struct Elem12 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Vec12 {
+    Elem12 *data;
+    s32 count;
+    Elem12 &operator[](s32 i) { return data[i]; }
+    Elem12 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 namespace paf {
 class PhSRender {
 public:
@@ -202,6 +218,13 @@ public:
     virtual ~Class_000224F8();
     void Init() __asm__("func_00009EC0");
     void Clear() __asm__("func_0000D214");
+
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 #endif
 
@@ -1475,6 +1498,13 @@ struct Class_000224F0 {
 };
 struct Class_000224F8 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00022508 {
     void *vptr;
@@ -1914,12 +1944,13 @@ void func_00007798(s32 arg0, void *arg1);
 void func_00007900(s32 arg0, void *arg1);
 #endif
 void func_00007984(void *arg0, void *arg1);
-void func_000081E4(void *arg0);
+void func_000081E4(void *arg0, s32 arg1);
 void func_00008448(void *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
 void func_00008804(void);
+void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
 s32 func_00008DC4(s32, s32);
 s32 func_00008E98(s32, s32);
@@ -1969,6 +2000,7 @@ s32 func_0000A168(s32, s32, s32);
 s32 func_0000A408(void *arg0, s32 arg1);
 #endif
 s32 func_0000A5F0(void *arg0);
+s32 func_0000A708(void *arg0, s32 arg1);
 void func_0000A798(void *arg0);
 s32 func_0000A7C8(void *arg0);
 SuEntry34 *func_0000A958(SuTable10 *t, s32 i);

@@ -151,7 +151,9 @@ void func_0000FF74(void *arg0, s32 arg1, s32 arg2) {
     func_00015BC8((s32) arg0, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FF94);
+s32 func_0000FF94(s32 arg0) {
+    return ((Vec12 *) (arg0 + 0x20))->back().unk0;
+}
 #endif
 
 #if FW_VERSION < 250

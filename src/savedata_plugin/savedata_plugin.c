@@ -2999,7 +2999,13 @@ void func_00007798(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000077F8);
 #endif
 
+#if FW_VERSION == 100
+void func_00008C2C(void *arg0, void *arg1) {
+    func_000081E4(arg1, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008C2C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007900);
@@ -3127,7 +3133,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009D5C);
 #endif
 
 #if FW_VERSION < 201
-void func_000081E4(void *arg0) {
+void func_000081E4(void *arg0, s32 arg1) {
     s32 temp_v0;
     void **temp_a0;
     void **temp_a0_2;
