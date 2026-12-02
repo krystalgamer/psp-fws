@@ -291,9 +291,28 @@ void func_000098E8(void) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
+    unk8 = arg1;
+    unk4 = 0;
+    unk1C = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk29 = 0;
+    unk1D = (arg2 == 1) | ((arg3 == 1) << 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009908);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009968);
+#endif
 
 Class_00022508::~Class_00022508() {
 }
