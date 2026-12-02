@@ -1,6 +1,7 @@
 {
  "funcs": {
   "func_00001070": "s32 func_00001070(void);",
+  "func_00001624": "s32 func_00001624(s32 unused, SceUID *evf);",
   "sceDdrFlush": "s32 sceDdrFlush(s32 mask);",
   "sceKernelRegisterSysEventHandler": "M2C_UNK sceKernelRegisterSysEventHandler(M2C_UNK *);",
   "sceKernelSetEventFlag": "s32 sceKernelSetEventFlag(SceUID evf, u32 bits);",
@@ -27,6 +28,7 @@
  "vars": {
   "D_000019F0": "extern s32 D_000019F0;",
   "D_00001A30": "extern s32 D_00001A30;",
+  "D_00001A34": "extern SceUID D_00001A34;",
   "D_00001F60": "extern s32 D_00001F60;",
   "D_000020A0": "extern s32 D_000020A0;"
  }

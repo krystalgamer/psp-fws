@@ -561,7 +561,37 @@ INCLUDE_ASM("nonmatchings/display", sceDisplaySetMode);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION < 271
+s32 sceDisplayGetMode(s32 *pMode, s32 *pWidth, s32 *pHeight) {
+    u32 oldK1;
+    s32 intr;
+
+    oldK1 = shiftK1();
+    if ((k1IsUserMode() && IS_USER_ADDR(pMode) == 0) || (k1IsUserMode() && IS_USER_ADDR(pWidth) == 0)
+        || (k1IsUserMode() && IS_USER_ADDR(pHeight) == 0)) {
+        /* permuter: both arms are identical; the split fixes the pMode/oldK1 register order */
+        if (pMode) {
+            setK1(oldK1);
+            return 0x80000023;
+        } else {
+            setK1(oldK1);
+            return 0x80000023;
+        }
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (pMode != NULL)
+        *pMode = g_display.mode;
+    if (pWidth != NULL)
+        *pWidth = g_display.width;
+    if (pHeight != NULL)
+        *pHeight = g_display.height;
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/display", sceDisplayGetMode);
+#endif
 
 INCLUDE_ASM("nonmatchings/display", sceDisplay_driver_63E22A26);
 #endif

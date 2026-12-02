@@ -55,7 +55,40 @@ s32 sceCtrlEnd(void) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlEnd);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000001C0(s32 ev) {
+    s32 v; /* permuter: one temp shared by two cases (register renaming) */
+
+    switch (ev) {
+    case 0x400:
+        D_00001D70.unk18 = 1;
+        break;
+    case 0x402:
+        v = D_00001D70.unk14;
+        return v != 0 ? 0x80000021 : 0;
+    case 0x400C:
+        if (D_00001D70.samplingCycle == 0)
+            sceKernelDisableSubIntr(0x1E, 0x13);
+        else
+            sceSTimerStopCount(D_00001D70.timerID);
+        break;
+    case 0x1000C:
+        D_00001D70.unk10 = -1;
+        if (D_00001D70.samplingCycle == 0) {
+            sceKernelEnableSubIntr(0x1E, 0x13);
+        } else {
+            v = D_00001D70.timerID;
+            sceSTimerStartCount(v);
+            sceSTimerSetHandler(D_00001D70.timerID, D_00001D70.samplingCycle, func_00000334, 0);
+        }
+        D_00001D70.unk18 = 0;
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_000001C0);
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/ctrl", func_000002F0);
@@ -66,11 +99,53 @@ INCLUDE_ASM("nonmatchings/ctrl", func_00000300);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00000294(void) {
+    if (D_00001D70.unk18 != 0) {
+        sceKernelSetAlarm(700, func_00001220, NULL);
+        return -1;
+    }
+    if (D_00001D70.samplingCycle != 0)
+        return -1;
+    if (D_00001D70.unk14 & 1)
+        return -1;
+    D_00001D70.unk14 |= 1;
+    if (D_00001D70.samplingMode == 0)
+        D_00001D70.unk28 = 7;
+    else
+        D_00001D70.unk28 = 8;
+    D_00001D70.unk29 = 2;
+    sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_000003D4, NULL);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_00000294);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00000334(void) {
+    if (D_00001D70.unk18 != 0) {
+        sceKernelSetAlarm(700, func_00001220, NULL);
+        return -1;
+    }
+    if (D_00001D70.samplingCycle == 0)
+        return -1;
+    if (D_00001D70.unk14 & 1)
+        return -1;
+    D_00001D70.unk14 |= 1;
+    if (D_00001D70.samplingMode == 0)
+        D_00001D70.unk28 = 7;
+    else
+        D_00001D70.unk28 = 8;
+    D_00001D70.unk29 = 2;
+    sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_000003D4, NULL);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

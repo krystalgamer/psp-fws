@@ -4,6 +4,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    char name[32];
+    s32 a1;
+    s32 a2;
+    u32 dev; /* device ops table address */
+    s32 a3;
+} SceBlkEntry;
+typedef char chk_SceBlkEntry[(sizeof(SceBlkEntry) == 0x30) ? 1 : -1];
+
 static inline u32 pspGetGp(void) {
     u32 gp;
     asm volatile("move %0, $gp" : "=r"(gp));
