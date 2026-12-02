@@ -2773,7 +2773,43 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002F14);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004280);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00002FEC(paf::PhXmList *w, void *arg, s32 index)
+{
+    Str_00000B48Local label;
+
+    func_0000D89C((s32) arg, index, &label.str);
+    switch (D_00012FD0[index]) {
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00012FC0[index], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(w, index, v, &value);
+        func_0000DAB0(w, index, &label.str, &value, 1);
+        break;
+    }
+    case 5: {
+        char code[3];
+        sce_paf_private_memset(code, 0, sizeof(code));
+        s32 err = func_00000AE8(D_00012FC0[index], 4, 2, code);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, func_0000D3C8, 0);
+        }
+        func_0000DAB0(w, index, &label.str, &Str_00000B48(func_00003F34(code)), 1);
+        break;
+    }
+    case 0:
+    default:
+        func_0000DAB0(w, index, &label.str, &Str_00000B48(D_0001ACD8), 0);
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002FEC);
 #endif
 

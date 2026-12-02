@@ -770,6 +770,7 @@ extern s32 D_0001272C;
 extern const char *D_00012734[];
 extern s32 D_00012FBC;
 extern s32 D_00012FC0[];
+extern s32 D_00012FD0[];
 extern const char *D_00012FE0[];
 extern const char *D_00013020[];
 extern s32 D_0001309C;
@@ -880,6 +881,7 @@ extern char D_0001A690[];
 extern const char D_0001A6A0[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
+extern const u16 D_0001ACD8[];
 extern const char D_0001ACDC[];
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
@@ -1136,6 +1138,7 @@ void func_00003B10(paf::PhXmList *list);
 #ifdef __cplusplus
 void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
 #endif
+const u16 *func_00003F34(const char *code);
 #ifdef __cplusplus
 void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
