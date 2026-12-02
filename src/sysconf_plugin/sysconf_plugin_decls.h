@@ -101,6 +101,8 @@ public:
     };
     static const char *WidgetType();
     int SetTime(const datetime_t &t);
+    int SetDateFormat(int fmt);
+    int GetTime(datetime_t &t);
 };
 class PhXmList : public PhWidget {
 public:
@@ -196,6 +198,7 @@ namespace vsh {
     int GetString_Back();
     int GetString_Enter();
     int RemoveConfig(int);
+    int SetDateTimeDisplayType(int date, int time);
 }
 }
 extern "C++" {
@@ -671,8 +674,11 @@ extern const paf::EventFunctionEntry D_000121A8[];
 extern u8 D_00012700[];
 extern M2C_UNK D_00012708;
 extern s32 D_0001272C;
+extern const char *D_00012734[];
 extern s32 D_00012FBC;
 extern s32 D_00012FC0[];
+extern const char *D_00012FE0[];
+extern const char *D_00013020[];
 extern s32 D_0001309C;
 extern M2C_UNK D_000130A0;
 extern const char *D_000130B4[];
@@ -685,6 +691,8 @@ extern s32 D_0001316C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
 extern M2C_UNK D_0001386C;
+extern s32 D_00014EA4[];
+extern s32 D_00014EB0[];
 extern SysconfDispFuncs *D_00014EEC;
 extern SysconfHostFuncs *D_00014EF0;
 extern s32 D_00014EF4;
@@ -991,7 +999,7 @@ void func_00004084(s32 arg0);
 void func_00004128(s32 arg0);
 void func_0000413C(paf::PhWidget *w);
 void func_00004244(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_00004248(u8 *data, s32 *sel);
+s32 func_00004248(const char *name, s32 *idx);
 void func_000043B4(void);
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
@@ -1439,9 +1447,14 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
+#ifdef __cplusplus
+s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
+#endif
 s32 scePowerGetBatteryLifePercent(void);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceRtcGetCurrentTick(u64 *tick);
+s32 sceRtcGetTick(const ScePspDateTime *dt, u64 *tick);
+s32 sceRtcTickAddMinutes(u64 *dst, const u64 *src, s64 minutes);
 s32 sceUsbActivate(u32);
 s32 sceUsbDeactivate(void);
 s32 sceUsbGetState(void);
@@ -1458,12 +1471,14 @@ s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *titl
 s32 sceVshCommonGui_ADB52779(s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_3412B578(char *pin);
+s32 sceVshCommonUtil_36BA6A54(s32 *dateFormat, s32 *timeFormat);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
 s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);
 s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, void *out);
 s32 sceVshCommonUtil_79FF29A4(s32 *out);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 s32 sceVshCommonUtil_8727574A(void *buf, s32 *a);
+s32 sceVshCommonUtil_9845E69B(s32 *summerTime);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 sceVshCommonUtil_BA7237F4(char *name);
 M2C_UNK sce_paf_private_free2(void *);
@@ -1478,8 +1493,11 @@ const char *sce_paf_private_strstr(const char *s, const char *sub);
 s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);
 s32 sce_paf_private_wcslen(const u16 *s);
 s32 vshIdStorageLookup(u16 key, u32 offset, void *buf, u32 len);
+s32 vshImposeSetParam(s32 id, s32 value);
 s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 vshMSAudioFormatICV(s32 a);
+s32 vshRtcSetConf(s32 dateFormat, s32 timeFormat, s32 tz, s32 summer);
+s32 vshRtcSetCurrentTick(u64 *tick);
 M2C_UNK vshUsbstorMsUnregisterEventFlag(s32);
 s32 vsh_2695A5B8(s32 a);
 s32 vsh_3E00F3B4(void);

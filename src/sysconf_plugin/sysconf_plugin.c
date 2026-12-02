@@ -2580,7 +2580,39 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001AB64);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003F34);
 
+#if FW_VERSION == 100
+s32 func_00004248(const char *name, s32 *idx)
+{
+    s32 found = 0;
+    s32 n = 16;
+    const char **tab = D_00012FE0;
+    s32 i;
+
+    *idx = -1;
+    if (D_00012FBC != 1) {
+        tab = D_00013020;
+        n = 15;
+    }
+    for (i = 0; i < n; i++) {
+        if (sce_paf_private_strcmp(name, tab[i]) == 0) {
+            *idx = i;
+            break;
+        }
+    }
+    if (*idx < 0) {
+        for (i = 0; i < 0xB6; i++) {
+            if (sce_paf_private_strcmp(name, D_00012734[i]) == 0) {
+                found = 1;
+                *idx = i + n;
+                break;
+            }
+        }
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004248);
+#endif
 
 #if FW_VERSION == 100
 void func_00002F14(paf::PhXmList *list)
@@ -2624,7 +2656,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000042E8);
 #if FW_VERSION == 100
 void func_000031C8(paf::PhMenuList *list, s32 key)
 {
-    u8 data[3];
+    char data[3];
     s32 sel;
     s32 err;
 
@@ -8647,7 +8679,36 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E228);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016D2C);
 #endif
 
+#if FW_VERSION == 100
+void func_00016DD4(paf::PhClock *clock)
+{
+    char name[0x31];
+    s32 date = 0;
+    s32 time = 0;
+    s32 city;
+    s32 tz;
+    s32 summer;
+
+    sceVshCommonUtil_36BA6A54(&date, &time);
+    vsh::SetDateTimeDisplayType(date, time);
+    if (clock != 0) {
+        clock->SetDateFormat(D_00014EA4[date]);
+        scePaf_C6CF9352(clock, D_00014EB0[time]);
+    }
+    city = 0;
+    sce_paf_private_memset(name, 0, 0x31);
+    sceVshCommonUtil_BA7237F4(name);
+    func_00016C3C(name, &city);
+    tz = D_0001D0AC[city].value;
+    summer = 0;
+    sceVshCommonUtil_9845E69B(&summer);
+    vshRtcSetConf(date, time, tz, summer * 60);
+    vshImposeSetParam(0x40, date);
+    vshImposeSetParam(0x20, time);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016DD4);
+#endif
 
 #if FW_VERSION == 100
 void func_00016EF0(paf::PhClock *clock)
@@ -8669,7 +8730,39 @@ void func_00016EF0(paf::PhClock *clock)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016EF0);
 #endif
 
+#if FW_VERSION == 100
+void func_00016F78(paf::PhClock *clock)
+{
+    paf::PhClock::datetime_t t;
+    ScePspDateTime dt;
+    char name[0x31];
+    u64 tick;
+    s32 city;
+    s32 tz;
+    s32 summer;
+
+    clock->GetTime(t);
+    dt.year = t.year;
+    dt.month = t.month;
+    dt.day = t.day;
+    dt.hour = t.hour;
+    dt.minute = t.minute;
+    dt.second = t.second;
+    dt.microsecond = 0;
+    sceRtcGetTick(&dt, &tick);
+    city = 0;
+    sce_paf_private_memset(name, 0, 0x31);
+    sceVshCommonUtil_BA7237F4(name);
+    func_00016C3C(name, &city);
+    tz = D_0001D0AC[city].value;
+    summer = 0;
+    sceVshCommonUtil_9845E69B(&summer);
+    sceRtcTickAddMinutes(&tick, &tick, -(tz + summer * 60));
+    vshRtcSetCurrentTick(&tick);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016F78);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EB34);
