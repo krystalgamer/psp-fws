@@ -145,9 +145,45 @@ s32 func_0001955C(void *ctx, void *data, u32 size) {
     b->pos = b->pos + n;
     return n;
 }
+#endif
 
+#if FW_VERSION < 250
+s32 func_00019640(SfWriter *w, s32 total, void *buf, s32 chunk) {
+    s32 n;
+    s32 ret;
+
+    if (total <= 0) {
+        ret = 0;
+        goto end;
+    }
+    func_00022FD8(buf, 0, chunk);
+    n = total / chunk;
+    while (n-- != 0) {
+        if (w->write(w->ctx, buf, chunk) < chunk) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+    }
+    n = total % chunk;
+    if (n != 0) {
+        if (w->write(w->ctx, buf, n) < n) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019640);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019798);
 
 s32 func_0001A37C(char *buf, u32 size, s32 a) {
@@ -295,7 +331,40 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B438);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023864);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+s32 func_0001B688(SfFile *f, void *entry, void **out) {
+    SfEntry *e;
+    s32 ret;
+
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (entry == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    *out = 0;
+    if (f->flags & 2) {
+        *out = (void *) (f->count + ((SfEntry *) entry)->offset);
+    } else {
+        e = (SfEntry *) entry;
+        if (e->value == 0) {
+            ret = 0x80120000;
+            ret |= 3;
+            goto end;
+        }
+        *out = (void *) e->value;
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B688);
 #endif
 

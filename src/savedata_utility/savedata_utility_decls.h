@@ -791,6 +791,12 @@ typedef struct __attribute__((packed)) SfFile {
     u8 unk14[0x20];
     u32 entries;
 } SfFile;
+typedef struct __attribute__((packed)) SfEntry {
+    u32 unk0;
+    u32 name;
+    u32 value;              /* 0x8 */
+    u32 offset;             /* 0xC */
+} SfEntry;
 /* the key-lookup context of func_0001AB90 */
 typedef struct SfKeyCtx {
     const char *key;
@@ -2707,6 +2713,7 @@ s32 func_00019514(void *fd, void *data, u32 size);
 s32 func_0001955C(void *ctx, void *data, u32 size);
 void func_00019610(s32 arg0, s32 arg1);
 void func_0001962C(s32 arg0, s32 arg1);
+s32 func_00019640(SfWriter *w, s32 total, void *buf, s32 chunk);
 s32 func_00019798(SfWriter *w, s32 a);
 s32 func_00019820(...);
 M2C_UNK func_00019930(s32);
@@ -2740,6 +2747,7 @@ void *func_0001AC00(SfFile *f, const char *key);
 void func_0001AFBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0001AFF0(s32, s32, s32, s32);
 s32 func_0001B128(s32, s32, s32);
+s32 func_0001B688(SfFile *f, void *entry, void **out);
 s32 func_0001B830(SfFile *f, const char *key, void **out);
 s32 func_0001BCC8(s32, s32, s32);
 void func_0001BE68(s32 arg0, s32 arg1);
