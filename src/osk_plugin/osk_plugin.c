@@ -2686,11 +2686,45 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002EE8);
 void func_00002F9C(void) {
     D_0000F156 = 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002FA8);
+#if FW_VERSION == 100
+s32 func_00002FA8(s32 id)
+{
+    s32 mode = D_0000F178;
+
+    if (id == 5) {
+        if (mode == 0) {
+            return 0;
+        } else if (mode == 1) {
+            return 1;
+        } else if (mode == 2) {
+            return 2;
+        } else if (mode == 3) {
+            return 3;
+        } else if (mode == 4) {
+            return 4;
+        } else if (mode == 5) {
+            return 5;
+        }
+        return 0;
+    } else if (id == 0x14) {
+        if (D_0000F17C == 0) {
+            return 0;
+        }
+        return D_0000F17C == 1;
+    } else if (id == 0xA) {
+        return 0;
+    } else if (id == 0xB) {
+        return D_0000F291 != 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00002FA8);
+
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000033C4);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000037C4);
@@ -2786,7 +2820,18 @@ void func_000035CC(s32 arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
+#endif
 
+#if FW_VERSION == 100
+void func_00003AFC(paf::PhWidget *w)
+{
+    func_000035EC(w);
+    w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    w->SetAnim(0x1000002, 400.0f, 0.0f, 0x403, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003AFC);
 #endif
 
