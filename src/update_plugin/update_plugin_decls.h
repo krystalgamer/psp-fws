@@ -146,6 +146,9 @@ public:
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
     void Assign(const char *s);
+#if FW_VERSION == 100
+    s32 Find(const char *s, u32 pos, u32 n) const __asm__("func_000061EC");
+#endif
 };
 #endif
 
@@ -796,8 +799,10 @@ M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 int sce_paf_private_printf(const char *fmt, ...);
+char *sce_paf_private_strchr(const char *s, int c);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
+int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 char *sce_paf_private_strncpy(char *d, const char *s, s32 n);
 char *sce_paf_private_strstr(const char *s, const char *t);
 s32 sce_paf_private_wcslen(s32);

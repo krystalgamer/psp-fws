@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -fno-merge-constants -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -969,7 +969,26 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00006C30);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004FCC);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00005110);
+// symbol: func_00005110
+void Class_0000E6C0_2::Dump() {
+    Arr_00006CF4 *a = &arr;
+    Arr_00006CF4::Iter it;
+
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", a->count);
+    it = arr.Begin();
+    for (;;) {
+        Arr_00006CF4::Iter end = arr.End();
+        if (!(it != end)) {
+            break;
+        }
+        sce_paf_private_printf("\t%s\n", it->buf);
+        it++;
+    }
+    sce_paf_private_printf("----- dump ----------------------A--\n");
+}
+
+/* two zero words end this object's rodata */
+__asm__(".section .rodata\n.space 8\n.previous");
 
 Arr_00006CF4::Arr_00006CF4(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }

@@ -238,6 +238,31 @@ public:
     s32 capacity;
 #if FW_VERSION == 100
     Arr_00006CF4(const VAlloc &a = VAlloc());
+    /* iterator (a class with a user copy ctor: kept in memory) */
+    class Iter {
+    public:
+        Str_00000480 *p;
+        Iter() {}
+        Iter(Str_00000480 *q) : p(q) {}
+        Iter(const Iter &o) : p(o.p) {}
+        bool operator!=(const Iter &o) const {
+            return p != o.p;
+        }
+        Iter operator++(int) {
+            Iter old(*this);
+            p++;
+            return old;
+        }
+        Str_00000480 *operator->() const {
+            return p;
+        }
+    };
+    Iter Begin() {
+        return Iter(data);
+    }
+    Iter End() {
+        return Iter(data + count);
+    }
     ~Arr_00006CF4();
     void Reserve(s32 n) __asm__("func_00006D04");
     void Clear() __asm__("func_00006D38");
@@ -281,6 +306,7 @@ public:
     s32 unk18;
     s32 unk1C;
     Arr_00006CF4 arr; /* 0x20 */
+    void Dump() __asm__("func_00005110");
 };
 class Class_0000E6C0 : public Class_0000E6C0_2 {
 public:
@@ -694,6 +720,9 @@ extern s32 D_00006730;
 extern M2C_UNK D_00006748;
 extern const u16 D_0000679C[];
 extern const u16 D_000067B4[];
+extern const char D_000069C0[];
+extern const char D_000069C8[];
+extern const char D_000069F0[];
 extern const paf::EventFunctionEntry D_00006A88[];
 extern u8 D_00006C2C[];
 extern s32 D_00006C48;
