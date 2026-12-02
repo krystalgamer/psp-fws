@@ -28,7 +28,7 @@ public:
 namespace paf {
 class PhAppear {
 public:
-    static int ShadowRender();
+    static paf::PhSRender *ShadowRender();
 };
 }
 namespace paf {
@@ -45,6 +45,8 @@ public:
     int EraseText(unsigned int, unsigned int);
     int GetCurrentPos() const;
     int GetTextLength() const;
+    float GetVisibleLines() const;
+    int GetLineCount() const;
     int SetCurrentPos(unsigned int);
     int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
 };
@@ -104,6 +106,79 @@ public:
 #define LAYOUT_250_P8 0
 #endif
 
+/* host callbacks copied by func_00009548 (1.00: D_0000F364, 0x24 bytes); first arg = D_0001D780 */
+typedef struct OskHostFuncs {
+    void *(*Alloc)(void *ctx, s32 size);                            /* +0x00 */
+    void (*Free)(void *ctx, void *p);                               /* +0x04 */
+    s32 (*cb08)(void *ctx, const char *s);                          /* +0x08 */
+    s32 (*cb0C)(void *ctx, const char *s);                          /* +0x0C */
+    void (*cb10)(void *ctx, s32 a);                                 /* +0x10 */
+    void (*cb14)(void *ctx);                                        /* +0x14 */
+    void (*cb18)(void *ctx, s32 a, s32 b);                          /* +0x18 */
+    void (*Convert)(void *ctx, char *dst, s32 size, const char *src); /* +0x1C */
+    void (*cb20)(void *ctx, void *a, s32 b, s32 c);                 /* +0x20 */
+} OskHostFuncs;
+typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
+
+#ifdef __cplusplus
+/* the text-input helper object (0x141C bytes, created by func_0000732C, OskEdit::sub) */
+struct OskSub {
+    u8 enabled;                             /* +0x000 */
+    s32 unk004;                             /* +0x004 */
+    s32 mode;                               /* +0x008 */
+    u8 unk00C[0x1400];
+    s32 unk140C;                            /* +0x140C (OskEdit::unk420) */
+    paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
+    void *cbArg;                            /* +0x1414 */
+    void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
+};
+typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
+#endif
+
+#ifdef __cplusplus
+struct OskSub;
+/* the edit-field state (D_0000F144; func_0000732C initialises it) */
+struct OskEdit {
+    ~OskEdit();
+    u8 unk000[8];
+    OskSub *sub;                            /* +0x008 */
+    u8 unk00C[0x404];
+    paf::PhText *text410;                   /* +0x410 */
+    s32 unk414;                             /* +0x414 */
+    paf::PhText *text418;                   /* +0x418 */
+    u8 unk41C;                              /* +0x41C */
+    s32 unk420;                             /* +0x420 */
+    s32 unk424;                             /* +0x424 */
+    void *cbArg;                            /* +0x428 */
+    s32 unk42C;                             /* +0x42C */
+    s32 unk430;                             /* +0x430 */
+    s32 unk434;                             /* +0x434 */
+    s32 unk438;                             /* +0x438 */
+    s32 unk43C;                             /* +0x43C */
+    s32 unk440;                             /* +0x440 */
+    s32 unk444;                             /* +0x444 */
+    s32 unk448;                             /* +0x448 */
+    void (*onScroll418)(void *arg, s32 more); /* +0x44C */
+    void (*onScroll410)(void *arg, s32 more); /* +0x450 */
+    s32 unk454;                             /* +0x454 */
+    s32 unk458;                             /* +0x458 */
+    u8 unk45C;                              /* +0x45C */
+    s32 unk460;                             /* +0x460 */
+    s32 unk464;                             /* +0x464 */
+    s32 unk468;                             /* +0x468 */
+    s32 unk46C;                             /* +0x46C */
+    s32 unk470;                             /* +0x470 */
+    s32 unk474;                             /* +0x474 */
+    s32 unk478;                             /* +0x478 */
+    s32 unk47C;                             /* +0x47C */
+    s32 unk480;                             /* +0x480 */
+    s32 unk484;                             /* +0x484 */
+    s32 unk488;                             /* +0x488 */
+    s32 unk48C;                             /* +0x48C */
+    u8 unk490[6];                           /* +0x490 */
+};
+#endif
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005664) */
 class Rc_00005664 {
@@ -113,21 +188,49 @@ public:
 };
 #endif
 
+/* utility dialog parameters (pspsdk names) */
+typedef struct SceUtilityDialogCommon {
+    u32 size;               /* +0x00 */
+    s32 language;           /* +0x04 */
+    s32 buttonSwap;         /* +0x08 */
+    s32 graphicsThread;     /* +0x0C */
+    s32 accessThread;       /* +0x10 */
+    s32 fontThread;         /* +0x14 */
+    s32 soundThread;        /* +0x18 */
+    s32 result;             /* +0x1C */
+    s32 reserved[4];        /* +0x20 */
+} SceUtilityDialogCommon;
+typedef struct SceUtilityOskData {
+    s32 unk00;              /* +0x00 */
+    s32 unk04;              /* +0x04 */
+    s32 language;           /* +0x08 */
+    s32 unk0C;              /* +0x0C */
+    s32 inputType;          /* +0x10 */
+    s32 lines;              /* +0x14 */
+    s32 unk18;              /* +0x18 */
+    u16 *desc;              /* +0x1C */
+    u16 *inText;            /* +0x20 */
+    s32 outTextLength;      /* +0x24 */
+    u16 *outText;           /* +0x28 */
+    s32 result;             /* +0x2C */
+    s32 outTextLimit;       /* +0x30 */
+} SceUtilityOskData;
+typedef struct SceUtilityOskParams {
+    SceUtilityDialogCommon base;    /* +0x00 */
+    u32 dataCount;                  /* +0x30 */
+    SceUtilityOskData *data;        /* +0x34 */
+    s32 state;                      /* +0x38 */
+    s32 unk3C;                      /* +0x3C */
+} SceUtilityOskParams;
+typedef char chk_SceUtilityOskData[(sizeof(SceUtilityOskData) == 0x34) ? 1 : -1];
+typedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 : -1];
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000053AC {
 public:
     char *buf;
     ~Str_000053AC();
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000053DC {
-public:
-    char *buf;
-    ~Str_000053DC();
 };
 #endif
 
@@ -239,9 +342,12 @@ struct Unk_func_0000D85C_0 {
 };
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~VWStr();
     u16 *buf;
     s32 len;
     VWStr &operator=(const VWStr &o);
@@ -262,7 +368,6 @@ typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 typedef struct Rc_00005664 Rc_00005664;
 typedef struct Str_000053AC Str_000053AC;
-typedef struct Str_000053DC Str_000053DC;
 typedef struct VWStr VWStr;
 struct Class_00010920 {
     void *vptr;
@@ -289,9 +394,6 @@ struct Rc_00005664 {
     void *vptr;
 };
 struct Str_000053AC {
-    void *vptr;
-};
-struct Str_000053DC {
     void *vptr;
 };
 struct VWStr {
@@ -327,19 +429,39 @@ extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
 extern s32 D_0000D384;
 extern M2C_UNK D_0000E3FC;
+extern s32 D_0000E480;
+extern const char D_0000E484[];
+extern const char D_0000E488[];
 extern M2C_UNK D_0000E48C;
 extern M2C_UNK D_0000E684;
 extern M2C_UNK D_0000E87C;
 extern M2C_UNK D_0000EA74;
 extern M2C_UNK D_0000EC6C;
 extern M2C_UNK D_0000EE64;
-extern s32 D_0000F140;
-extern s32 D_0000F144;
+extern vec4 D_0000F0C0;
+extern vec4 D_0000F0D0;
+extern vec4 D_0000F0E0;
+extern vec4 D_0000F0F0;
+extern vec4 D_0000F100;
+extern vec4 D_0000F110;
+extern vec4 D_0000F120;
+#ifdef __cplusplus
+extern paf::View *D_0000F140;
+#endif
+#ifdef __cplusplus
+extern OskEdit *D_0000F144;
+#endif
 extern void *D_0000F148;
 extern s8 D_0000F156;
 extern s32 D_0000F164;
-extern s32 D_0000F168;
+extern SceUtilityOskParams *D_0000F168;
 extern s8 D_0000F170;
+extern s32 D_0000F180;
+extern s32 D_0000F184;
+extern s32 D_0000F188;
+extern float D_0000F294;
+extern float D_0000F298;
+extern float D_0000F29C;
 extern s8 D_0000F2A0;
 extern s8 D_0000F2A8;
 extern s8 D_0000F2A9;
@@ -347,10 +469,9 @@ extern s8 D_0000F2A9;
 extern s32 D_0000F2AC;
 #endif
 extern s32 D_0000F360;
-extern M2C_UNK D_0000F364;
-#if FW_VERSION == 100
-extern s32 D_0000F388;
-#endif
+extern OskHostFuncs D_0000F364;
+extern const char *D_0000F388;
+extern s32 D_0000F38C;
 extern s32 D_0000F390;
 extern s32 D_0000F394;
 extern void *D_000102E0;
@@ -360,6 +481,7 @@ extern s32 D_00010450;
 extern s32 D_00010538;
 extern M2C_UNK D_00010920;
 extern func_ptr D_00011560[];
+extern const char D_000118B4[];
 #if FW_VERSION == 100
 extern M2C_UNK D_000118C0;
 #endif
@@ -382,7 +504,7 @@ extern M2C_UNK D_00011AD0;
 #if FW_VERSION == 100
 extern M2C_UNK D_00011F64;
 #endif
-extern M2C_UNK D_000120FC;
+extern const char D_000120FC[];
 extern M2C_UNK D_00012220;
 extern M2C_UNK D_00012228;
 extern M2C_UNK D_00012230;
@@ -405,7 +527,9 @@ extern s32 D_00019A18;
 extern s32 D_00019A20;
 extern s32 D_0001C56C;
 extern s32 D_0001C57C;
-extern s32 D_0001CAA4;
+#ifdef __cplusplus
+extern OskEdit *D_0001CAA4;
+#endif
 extern s32 D_0001CAB0;
 extern s8 D_0001CBD3;
 extern s8 D_0001CBD4;
@@ -426,6 +550,7 @@ extern s32 D_0001D764;
 extern s32 D_0001D768;
 extern s32 D_0001D76C;
 extern s32 D_0001D77C;
+extern void *D_0001D780;
 extern s32 D_0001D78C;
 extern s32 D_0001E390;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
@@ -445,6 +570,7 @@ void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);
 void func_00000368(void);
 void func_0000038C(void);
+void func_000003A8(void);
 #if FW_VERSION == 100
 u8 func_000003D8(void);
 #endif
@@ -466,13 +592,34 @@ s32 func_000012F4(void);
 #if FW_VERSION == 100
 void func_000017EC(void);
 #endif
+#if FW_VERSION < 150
+#ifdef __cplusplus
+void func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text);
+#endif
+#else
 s32 func_0000192C(s32, s32);
+#endif
 void func_00001B18(s32 arg0);
 void func_00001B34(void);
 void func_00001B64(void);
 void func_00001B74(s32 arg0);
 void func_00001BC0(void);
+void func_000021E4(paf::PhWidget *w);
+void func_0000225C(paf::PhWidget *w);
+void func_000022D4(paf::PhWidget *w);
+void func_00002364(paf::PhWidget *w);
+void func_000023CC(paf::PhWidget *w);
+void func_0000243C(paf::PhWidget *w);
+void func_000024AC(paf::PhWidget *w);
+void func_0000251C(paf::PhWidget *w);
+void func_0000258C(paf::PhWidget *w);
+void func_000025FC(paf::PhWidget *w);
+void func_0000266C(paf::PhWidget *w);
+void func_000026DC(paf::PhWidget *w);
+void func_0000273C(paf::PhWidget *w);
+void func_000027A4(paf::PhWidget *w);
 void func_00002F9C(void);
+void func_0000326C(s32 arg0);
 #if FW_VERSION == 100
 void func_0000338C(void);
 #endif
@@ -485,13 +632,16 @@ s32 func_00004880(s32, s32, s32);
 s32 func_000048D8(void);
 void func_00004998(void);
 void func_00004A18(void);
+void func_00004AE8(u32 i, s32 b);
 void func_00004C04(s32 arg0, s32 arg1);
 s32 func_00004C20(void);
 void func_00004C24(s32 arg0, s32 arg1);
 s32 func_00004CE8(s32, s32, s32);
 s32 func_00004DE0(s32, s32);
+u16 *func_00004F50(u16 *dst, const u16 *src, s32 n);
 s8 func_00004FB4(s32 arg0);
 s32 func_00004FE8(s32 arg0, s32 arg1);
+void func_0000515C(void);
 M2C_UNK func_000051C0(M2C_UNK);
 s32 func_00005244(s32, s32);
 void func_00005364(void);
@@ -514,13 +664,15 @@ void func_00005BA4(void);
 void func_00005E8C(void);
 s32 func_0000601C(struct Unk_func_0000601C_0 *arg0, s32 arg1);
 M2C_UNK func_00006134(...);
+void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006344(void);
+void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_000063F0(void *arg0);
 #endif
-void func_0000643C(void *arg0);
 s32 func_000064F0(void);
-s32 func_0000664C(s32);
+s32 func_000065EC(OskEdit *o);
+s32 func_0000664C(OskEdit *o);
 s32 func_000066FC(s32, s32);
 void func_00006860(void);
 void func_00006880(void);
@@ -547,6 +699,7 @@ void func_00007944(void);
 void func_000079F0(void *arg0, s32 arg1);
 s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
+s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
 void func_00007FB0(void);
 void func_00007FD4(void);
 void func_00007FF0(void);
@@ -555,21 +708,25 @@ void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
 s32 func_000086C8(void);
-s32 func_0000967C(void);
-#if FW_VERSION == 100
-s32 func_000097DC(void);
-#endif
+void func_0000967C(void);
+const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(s32 arg0);
 s32 func_00009C7C(s32);
+#if FW_VERSION < 250
+void func_00009F7C(void);
+#else
 s32 func_00009F7C(void);
+#endif
 s32 func_00009FF0(s32, s32);
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1);
 void func_0000A1AC(s32 arg0, s32 arg1);
 void func_0000A1C8(s32 arg0, s32 arg1);
 s32 func_0000A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000A218(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+char *func_0000A240(char *dst, s32 size, const char *src);
 s32 func_0000A270(s32 arg0, s32 arg1);
+s32 func_0000A2B8(void *ctx, SceUID fd);
 void func_0000A504(s32 arg0);
 s32 func_0000AA0C(void *arg0);
 void func_0000AA48(void);
@@ -659,11 +816,15 @@ u16 func_0000E468(void *arg0);
 s32 func_0000E6A0(s32 arg0, s32 arg1);
 s32 func_0000E7F0(s32, s32);
 M2C_UNK func_0000E870(...);
+void func_0000E8C4(s32 a, s32 b);
 s32 func_0000EA70(void);
 s32 func_0000EA7C(void);
 s32 func_0000EAC8(s32);
+void func_0000EAD8(s32 a);
 s32 func_0000EB68(s32);
-s32 func_0000EDB8(s32, s32, s32);
+void func_0000EBB8(void);
+void *func_0000ED64(void *a, s32 b, s32 c);
+void func_0000EDB8(void *dst, s32 c, s32 n);
 s32 func_0000F16C(void);
 s32 func_0000F4E8(void);
 void func_0000F664(void);
@@ -679,7 +840,9 @@ s32 module_stop(void);
 s32 sceCccSJIStoUTF16(void *, s32, void *);
 s32 sceCccUTF16toSJIS(void *, s32, void *);
 s32 sceIoClose(s32);
+s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRead(SceUID fd, void *buf, u32 size);
 M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerUnlock(M2C_UNK);
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
