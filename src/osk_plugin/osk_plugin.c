@@ -2249,9 +2249,37 @@ void func_000006D8(const u16 *text)
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00000790(void)
+{
+    D_0000F0C0[0] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[1] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[2] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[3] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[4] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[5] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[6] = vec4(1.0f, 0.0f, 0.0f, 0.0f);
+    D_0000F0C0[7] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000790);
+#endif
 
+#if FW_VERSION == 100
+void func_00000914(void)
+{
+    D_0000F0C0[0] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[1] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[2] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[3] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[4] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[5] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    D_0000F0C0[6] = vec4(1.0f, 0.0f, 0.0f, 0.0f);
+    D_0000F0C0[7] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000914);
+#endif
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000A98);
 #endif
@@ -2611,7 +2639,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002364);
 void func_000023CC(paf::PhWidget *w)
 {
     if (w != 0) {
-        vec4 c = D_0000F0C0;
+        vec4 c = D_0000F0C0[0];
         w->SetColor(c);
     }
 }
