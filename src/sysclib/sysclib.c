@@ -210,7 +210,34 @@ u32 strspn(const char *s, const char *set) {
     return p - s;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strstr);
+char *strstr(const char *s1, const char *s2)
+{
+    const char *p;
+    const char *q;
+    char *ret;
+    char c;
+    const char *tq; /* permuter: ret/tq temps fix the q/c register order */
+
+    if (*s2 == 0)
+        return (char *)s1;
+    while (*s1 != 0) {
+        p = s1;
+        q = s2;
+        for (;;) {
+            ret = (char *)s1;
+            tq = q++;
+            c = *tq;
+            if (c == 0)
+                return ret;
+            if (*p == 0)
+                return NULL;
+            if (*p++ != c)
+                break;
+        }
+        s1++;
+    }
+    return NULL;
+}
 
 #if FW_VERSION < 150
 extern char *D_00002350;
