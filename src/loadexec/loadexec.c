@@ -780,7 +780,53 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00003098);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00003204);
 #endif
 
+#if FW_VERSION < 150
+s32 sceKernelLoadExec(const char *file, LoadExecParam *param)
+{
+    LoadExecOpt opt;
+    s32 ret;
+    s32 apiType;
+    u32 k1 = shiftK1();
+
+    apiType = k1IsUserMode() ? 0x110 : 0x100;
+    if (param != NULL) {
+        if (k1IsUserMode() && (s32)((u32)param | ((u32)param + 0x10)) < 0)
+            goto inval;
+        if (param->key != NULL && k1IsUserMode() && (s32)param->key < 0)
+            goto inval;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(k1);
+        return 0x80020064;
+    }
+    opt.size = sizeof(opt);
+    opt.unk20 = 0x10000;
+    opt.key = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.path = NULL;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+    }
+    if (opt.key == NULL && opt.path == NULL)
+        opt.key = D_00002E40;
+    if (opt.path == NULL)
+        opt.path = D_00002E48;
+    ret = func_0000162C(apiType, 0, (s32)file, (s32)&opt, 0);
+    setK1(k1);
+    return ret;
+inval:
+    setK1(k1);
+    return 0x800200D3;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExec);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/loadexec", LoadExecForUser_D1FB50DC);
