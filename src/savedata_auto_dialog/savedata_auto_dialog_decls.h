@@ -97,14 +97,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
-class Class_0001F988_2 {
-public:
-    virtual ~Class_0001F988_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
 class Class_0001FDF8 {
 public:
@@ -142,6 +134,7 @@ public:
 /* vtable _ZTV14Class_0001FE30 is data (vptr = label - 8 + 8) */
 class Class_0001FE30 {
 public:
+    Class_0001FE30(s32 arg1, s32 arg2);
     virtual ~Class_0001FE30();
 };
 #endif
@@ -151,6 +144,15 @@ public:
 class Class_0001F988 : public Class_0001FE30 {
 public:
     virtual ~Class_0001F988();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
+class Class_0001F988_2 : public Class_0001FE30 {
+public:
+    Class_0001F988_2(s32 arg1, s32 arg2);
+    virtual ~Class_0001F988_2();
 };
 #endif
 

@@ -1932,11 +1932,18 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
+#if FW_VERSION == 100
+Class_0001F988_2::Class_0001F988_2(s32 arg1, s32 arg2) : Class_0001FE30(arg1, arg2) {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C20);
+#endif
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C50);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1945,13 +1952,7 @@ Class_0001F988::~Class_0001F988() {
 #endif
 
 #if FW_VERSION == 100
-void func_00003C80(M2C_UNK **arg0) {
-    *arg0 = &D_0001F988;
-    _ZN14Class_0001FE30D2Ev((s32) arg0);
-}
-
 Class_0001F988_2::~Class_0001F988_2() {
-    _ZN14Class_0001FE30D2Ev((s32) this);
 }
 #endif
 
@@ -3097,9 +3098,17 @@ VStr &VStr::operator=(const VStr &o) {
 Class_0001FE18::~Class_0001FE18() {
 }
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30C2Eii);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A09C);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30C1Eii);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A13C);
+#endif
 #endif
 
 #if FW_VERSION == 100
