@@ -1,3 +1,4 @@
+/* cflags[100]: -Os */
 /* cflags: -Os -fno-sched-interblock */
 /* compiler[340]: 1.9.2 */
 #include "common.h"
@@ -5,7 +6,32 @@
 #include "usbstormgr_hand.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D14);
+s32 func_00003D14(u32 p)
+{
+	s32 ret = 0;
+	s32 i;
+
+	for (i = 0; i < 8; i++) {
+		if (*(u8 *)(i + p + 8) != 0) {
+			ret = -1;
+			goto out;
+		}
+	}
+	for (i = 0; i < 0xFD8; i++) {
+		if (*(u8 *)(i + p + 0x20) != 0) {
+			ret = -1;
+			goto out;
+		}
+	}
+	for (i = 0; i < 4; i++) {
+		if (*(u8 *)(i + p + 0xFF8) != 0) {
+			ret = -1;
+			goto out;
+		}
+	}
+out:
+	return ret;
+}
 
 INCLUDE_ASM("nonmatchings/usbstormgr_00003D14", func_00003D88);
 
