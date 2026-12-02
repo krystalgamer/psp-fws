@@ -435,7 +435,26 @@ void func_0000052C(const char *close, const char *open) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000052C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_00005874
+
+s32 func_00005874(void) {
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    if (D_00006D94 != 0) {
+        vsh::FixedAlloc::Instance()->Unlock(D_0000E028);
+    }
+    vsh::Infobar_Close();
+    if (D_00006CD0 == 1) {
+        vsh::BusyIcon_Dec();
+    }
+    func_000040C4();
+    func_00004D5C(1);
+    return func_00005150(&D_0000E8CC);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00005874);
 #endif
 
@@ -1060,7 +1079,19 @@ void func_000023F8(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002434);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00002528(void) {
+    s32 ret;
+
+    ret = func_00003E94(D_00006D0C[D_00006C48]);
+    if (ret != 0) {
+        sce_paf_private_printf(D_0000E25C);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002528);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000156C);
@@ -1438,7 +1469,7 @@ void func_0000209C(s32 arg0) {
     vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19((paf::View *) paf::View::Find(D_0000E140), D_0000E158, -1));
     vsh::ShowButtonNavigation_Enter((bool) 0);
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000012BC), (void*) (0));
-    Job_Start(0, &func_00002528, arg0, -1, -1, &func_000015D4);
+    Job_Start(0, (void *) func_00002528, arg0, -1, -1, &func_000015D4);
 }
 #endif
 
@@ -1760,7 +1791,18 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003AF4);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003E88);
 #endif
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003F24);
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s) {
+    Str_00003E08 *e;
+
+    if (a->capacity < a->count + 1) {
+        func_000047C8(a, a->capacity + 10);
+    }
+    e = a->data + a->count;
+    if (e != 0) {
+        new (e) Str_00003E08(s);
+    }
+    a->count++;
+}
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003C24);
@@ -3158,17 +3200,26 @@ Arr_00006CF4::Arr_00006CF4() : data(NULL), count(0), capacity(0) {
 }
 #endif
 
-void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1) {
-    if (arg0->unk8 >= arg1) {
-
-    } else {
-        func_00006EC8((s32) arg0, arg1);
+void func_00006D04(Arr_00006CF4 *a, s32 n) {
+    if (a->capacity < n) {
+        func_00006EC8(a, n);
     }
 }
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006D38);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006DC0);
+void func_00006DC0(Arr_00006CF4 *a, const VStr &s) {
+    Str_00000480 *e;
+
+    if (a->capacity < a->count + 1) {
+        func_00006EC8(a, a->capacity + 10);
+    }
+    e = a->data + a->count;
+    if (e != 0) {
+        new (e) Str_00000480(s);
+    }
+    a->count++;
+}
 
 void func_00006E54(Arr_00006CF4 *a) {
     s32 n;
@@ -3179,7 +3230,7 @@ void func_00006E54(Arr_00006CF4 *a) {
     cap = a->capacity;
     a->count = n;
     if (n < cap - 20) {
-        func_00006EC8((s32) a, cap - 10);
+        func_00006EC8(a, cap - 10);
     }
 }
 

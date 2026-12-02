@@ -37,6 +37,18 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 #endif
 
 #ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+    void Assign(const char *s);
+};
+#endif
+
+#ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
@@ -173,12 +185,19 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00000480 {
+/* the string VStr with its destructor (only its D1 is in the binary) */
+class Str_00000480 : public VStr {
 public:
-    char *buf;
-    s32 unk4;
     s32 unk8;
+    Str_00000480() {
+        buf = &PRX_ZERO;
+        len = 0;
+    }
+    Str_00000480(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
     ~Str_00000480();
 };
 #endif
@@ -271,6 +290,11 @@ public:
         buf = (u16 *) &PRX_ZERO;
         len = 0;
         Assign(s);
+    }
+    Str_00003E08(const VWStr &o) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        VWStr::operator=(o);
     }
     ~Str_00003E08();
 };
@@ -367,17 +391,6 @@ struct Unk_func_00006CF4_0 {
     s32 unk8;
 };
 
-struct Unk_func_00006D04_0 {
-    u8 pad0[0x8];
-    s32 unk8;
-};
-
-struct Unk_func_00006E54_0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-
 #ifdef __cplusplus
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
 struct VArrElem {
@@ -440,26 +453,28 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
-};
-#endif
-
 typedef float f32;
 
 typedef void (*func_ptr)(void);
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+class FixedAlloc {
+public:
+    static FixedAlloc *Instance();
+    int Unlock(const char *name);
+};
+    int BusyIcon_Dec();
+}
+}
+#endif
 
 #ifndef __cplusplus
 typedef struct Arr_00006CF4 Arr_00006CF4;
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
+typedef struct FixedAlloc FixedAlloc;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -472,6 +487,9 @@ typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Arr_00006CF4 {
+    void *vptr;
+};
+struct FixedAlloc {
     void *vptr;
 };
 struct PageManager {
@@ -504,7 +522,7 @@ struct PhScene {
 };
 struct Str_00000480 {
     void *vptr;
-    s32 unk4;
+    u8 pad4[0x4];
     s32 unk8;
 };
 struct Str_00003E08 {
@@ -538,12 +556,15 @@ extern s32 D_00006730;
 extern M2C_UNK D_00006748;
 extern const paf::EventFunctionEntry D_00006A88[];
 extern u8 D_00006C2C[];
+extern s32 D_00006C48;
 extern NcpCallbacks *D_00006CA0;
 extern s32 D_00006CD0;
 extern M2C_UNK D_00006CEC;
 extern M2C_UNK D_00006CFC;
+extern u8 *D_00006D0C[];
 extern s32 D_00006D40;
 extern s32 D_00006D48;
+extern s32 D_00006D94;
 extern s32 D_00006D9C;
 extern NcpServerEntry *D_00006EA0;
 extern s32 D_00006EA4;
@@ -572,6 +593,7 @@ extern M2C_UNK D_00007814;
 extern s32 D_000081B0;
 extern func_ptr D_0000DD68[];
 extern s32 D_0000E000;
+extern char D_0000E028[];
 extern M2C_UNK D_0000E0B0;
 extern M2C_UNK D_0000E0C4;
 extern char D_0000E140[];
@@ -622,7 +644,6 @@ extern s32 func_00001374;
 extern M2C_UNK func_000014F4;
 extern M2C_UNK func_00001540;
 extern s32 func_000015D4;
-extern s32 func_00002528;
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
@@ -698,6 +719,7 @@ void func_000023F8(void);
 void func_00002478(void);
 void func_00002480(s32 arg0, void *arg1);
 void func_000024C8(s32 arg0);
+s32 func_00002528(void);
 void func_00002530(void);
 void func_000025AC(void);
 s32 func_0000260C(void);
@@ -765,6 +787,7 @@ s32 func_00003E44(void);
 s32 func_00003E94(u8 *ctx);
 s32 func_00003ECC(void);
 s32 func_00003F00(u8 *buf, u32 size);
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s);
 s32 func_00004008(void);
 s32 func_00004080(NcpVersion *out);
 s32 func_000040C4(void);
@@ -779,6 +802,7 @@ s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len);
 s32 func_00004580(void);
 s32 func_000046B8(void);
 void func_00004744(void);
+void func_000047C8(StrArr_00003E08 *a, s32 capacity);
 s32 func_000047E0(void);
 void func_00004924(void *arg0);
 s32 func_00004A18(void);
@@ -839,10 +863,11 @@ s32 func_00006C30(Class_0000E6C0_2 *p);
 #else
 
 #endif
-void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1);
+void func_00006D04(Arr_00006CF4 *a, s32 n);
 void func_00006D38(void *arr);
+void func_00006DC0(Arr_00006CF4 *a, const VStr &s);
 void func_00006E54(Arr_00006CF4 *a);
-s32 func_00006EC8(s32, s32);
+void func_00006EC8(Arr_00006CF4 *a, s32 capacity);
 void func_00006FEC(M2C_UNK **arg0);
 void func_00007014(s32 **arg0);
 void func_0000D310(void);
