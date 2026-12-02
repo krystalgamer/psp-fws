@@ -340,6 +340,7 @@
   "func_00009EFC": "void func_00009EFC(void *arg0, s32 arg1);",
   "func_0000A108": "void func_0000A108(s32 arg0);",
   "func_0000A114": "s32 func_0000A114(void);",
+  "func_0000A190": "void func_0000A190(void *arg0, s32 arg1, s32 arg2);",
   "func_0000A230": "void func_0000A230(void *arg0);",
   "func_0000A25C": "void func_0000A25C(s32 arg0);",
   "func_0000A260": "s32 func_0000A260(void *arg0);",

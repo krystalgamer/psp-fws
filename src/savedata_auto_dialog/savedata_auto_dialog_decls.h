@@ -33,6 +33,39 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
+   back() keeps the `count - 1` index unfolded */
+struct Elem12 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Vec12 {
+    Elem12 *data;
+    s32 count;
+    Elem12 &operator[](s32 i) { return data[i]; }
+    Elem12 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
+struct Elem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+struct Vec20 {
+    Elem20 *data;
+    s32 count;
+    Elem20 &operator[](s32 i) { return data[i]; }
+    Elem20 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 namespace paf {
 class PhHandler {
 public:
@@ -1285,6 +1318,7 @@ s32 func_000098BC(...);
 s32 func_00009918(...);
 void func_0000996C(s32 arg0, s32 arg1);
 void func_00009988(s32 arg0, s32 arg1);
+s32 func_00009A4C(void *arg0, s32 arg1);
 s32 func_00009B78(void);
 s32 func_00009C88(s32);
 SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
@@ -1310,6 +1344,7 @@ void func_0000A2DC(void *arg0, s32 arg1);
 M2C_UNK func_0000A358(s32);
 void func_0000A374(s32 arg0);
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
+void func_0000A570(void *arg0, s32 arg1, s32 arg2);
 void func_0000A670(void *arg0);
 s32 func_0000A680(s32);
 void func_0000A6C0(void *arg0);
@@ -1330,6 +1365,7 @@ s32 func_0000AC60(s8 *flags, u8 bits);
 void func_0000AC74(u8 *flags, u8 bits);
 void func_0000ACC8(void *arg0);
 void func_0000ACE0(void *arg0, s32 arg1, s32 arg2);
+void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000AD10(void);
 void func_0000AD18(void);
 M2C_UNK func_0000AD20(s32, M2C_UNK);
@@ -1449,6 +1485,7 @@ s32 func_000101F8(void *arg0);
 s32 func_00010218(s32 arg0, s32 arg1);
 void func_00010304(void *arg0);
 void func_00010354(void *arg0, s32 arg1, s32 arg2);
+s32 func_00010374(s32 arg0);
 void func_000103E0(void);
 void func_000103FC(void);
 void func_00010418(void *arg0, s32 arg1, s32 arg2, s32 arg3);

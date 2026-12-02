@@ -2461,6 +2461,7 @@ void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
+void func_0000A190(void *arg0, s32 arg1, s32 arg2);
 void func_0000A230(void *arg0);
 void func_0000A25C(s32 arg0);
 s32 func_0000A260(void *arg0);
