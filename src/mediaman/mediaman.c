@@ -588,9 +588,44 @@ INCLUDE_ASM("nonmatchings/mediaman", func_00000000);
 INCLUDE_RODATA("nonmatchings/mediaman", D_000028FC);
 
 INCLUDE_ASM("nonmatchings/mediaman", func_00000F7C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000011DC(void) {
+    s32 ret;
+    s32 cbid;
+    SceUmdCbState *st;
+    u32 oldGp;
+
+    if (sceUmdGetAssignedFlag() != 0)
+        ret = sceIoUnassign(D_00002BC0);
+    else
+        ret = 0;
+    if (ret == 0) {
+        D_000012F8 = 0;
+        sceUmdClearDriveStatus(0x30);
+        __builtin_memset(D_00002C00, 0, 32);
+        __builtin_memcpy(D_00002C00, D_000028FC, 7);
+        if (D_00002B10 == 0) {
+            st = &D_00002980;
+            oldGp = pspSetGp(D_00002980.powerOnOffGp);
+            ((s32 (*)(s32, void *))st->powerOnOffFunc)(0, st->powerOnOffArg);
+            pspSetGp(oldGp);
+        }
+    }
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceKernelGetThreadmanIdType(cbid) == 8)
+        sceKernelNotifyCallback(cbid, 8);
+    sceUmdSetDriveStatus(8);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_000011DC);
+#endif
 
+#if FW_VERSION < 150
 void sceUmdClearDriveStatus(s32 arg0) {
     s32 temp_a0;
 
