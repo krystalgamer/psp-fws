@@ -437,7 +437,36 @@ s32 func_00001590(void) {
 INCLUDE_ASM("nonmatchings/sircs", func_00001590);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001624(void) {
+    volatile u32 *hw = (volatile u32 *)0xBE540000;
+    u32 v;
+
+    sceGpioPortClear(4);
+    sceSysregUartIoEnable(5);
+    sceSysregUartClkEnable(5);
+    hw[12] = 0x300;
+    hw[9] = 24000000 / (s32)(D_00002720.unk8[0] * 16);
+    if (D_00002720.unk10 == 0) {
+        v = 1536000000 / (s32)(D_00002720.unk8[0] * 16);
+        hw[10] = v - (v / 64) * 64;
+    } else
+        hw[10] = 0;
+    hw[8] = 24000000 / (s32)(D_00002720.unk8[0] * 16);
+    hw[11] = 0x70;
+    hw[7] = 0x280;
+    hw[13] = 0;
+    hw[14] = 0x50;
+    hw[1] = 0xFFFF;
+    if (D_00002720.unk10 == 0)
+        hw[12] = 0x303;
+    else
+        hw[12] = 0x307;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001624);
+#endif
 
 s32 func_00001718(void) {
     sceSysregUartIoDisable(5);
