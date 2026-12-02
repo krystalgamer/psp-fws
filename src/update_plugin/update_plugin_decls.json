@@ -149,7 +149,7 @@
   "func_00005BD8": "void func_00005BD8(void);",
   "func_00005BF4": "void func_00005BF4(void);",
   "func_00005CA0": "s32 func_00005CA0(struct UpdApp *arg0);",
-  "func_00005D10": "M2C_UNK func_00005D10(s32);",
+  "func_00005D10": "#if FW_VERSION == 100 && defined(__cplusplus)\nvoid func_00005D10(UpdApp *app);\n#else\nM2C_UNK func_00005D10(s32);\n#endif",
   "func_00005DD4": "s32 func_00005DD4(void);",
   "func_00005E90": "void func_00005E90(void);",
   "func_00006118": "void func_00006118(void);",
@@ -190,7 +190,7 @@
   "vsh_475ABD41": "M2C_UNK vsh_475ABD41(s32);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Cancel();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int ShowButtonNavigation_Back(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#if FW_VERSION < 260\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    const wchar_t *GetString_Enter(Locale locale);\n    const wchar_t *GetString_Back(Locale locale);\n    int ShowButtonNavigation_Enter(bool);\n    VWStr SetButtonNavigationString_Back(wchar_t const*);\n    VWStr SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#else\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int BusyIcon_Dec();\n    int BusyIcon_Inc();\n    int GetString_Cancel();\n    int GetString_Enter();\n    int Infobar_Close(bool);\n    int Infobar_Close();\n    int ShowButtonNavigation_Back(bool);\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\n#if FW_VERSION < 260\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    const wchar_t *GetString_Enter(Locale locale);\n    const wchar_t *GetString_Back(Locale locale);\n    int ShowButtonNavigation_Enter(bool);\n    VWStr SetButtonNavigationString_Back(wchar_t const*);\n    VWStr SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#else\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n}\n}\n#endif\n#endif",
   "PhEvent": "#ifdef __cplusplus\n/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */\nnamespace paf {\nclass PhEvent {\npublic:\n    virtual ~PhEvent();\n    union {\n        u32 type;\n        u16 typeLo; /* low half of type */\n    };\n    union {\n        u32 unk8;\n        u8 code;   /* low byte of unk8 */\n    };\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n    s32 unk18;\n    s32 unk1C;\n};\n}\n#endif",
   "Unk_func_00002360_temp_v0": "struct Unk_func_00002360_temp_v0 {\n    u8 pad0[0x4];\n    M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);\n};",
   "Unk_func_0000292C_temp_v0": "struct Unk_func_0000292C_temp_v0 {\n    u8 pad0[0x10];\n    M2C_UNK (*unk10)(void (*)(s32));\n};",

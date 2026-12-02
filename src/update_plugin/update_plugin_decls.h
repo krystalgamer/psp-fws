@@ -366,6 +366,7 @@ namespace vsh {
     int GetString_Cancel();
     int GetString_Enter();
     int Infobar_Close(bool);
+    int Infobar_Close();
     int ShowButtonNavigation_Back(bool);
 }
 }
@@ -759,7 +760,11 @@ s32 func_00005BA4(struct Unk_func_00005BA4_0 *arg0);
 void func_00005BD8(void);
 void func_00005BF4(void);
 s32 func_00005CA0(struct UpdApp *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00005D10(UpdApp *app);
+#else
 M2C_UNK func_00005D10(s32);
+#endif
 s32 func_00005DD4(void);
 void func_00005E90(void);
 void func_00006118(void);

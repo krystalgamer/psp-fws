@@ -1,0 +1,133 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "update_plugin_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C68);
+
+INCLUDE_ASM("nonmatchings/update_plugin_c", func_000058D8);
+
+void func_00003F14(void *arg0) {
+    sceIoClose(M2C_FIELD(arg0, s32 *, 0x4C));
+}
+
+s32 func_00003F30(void *arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = -1;
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x4C);
+    if (temp_v0 >= 0) {
+        var_v1 = sceIoWrite(temp_v0);
+    }
+    return var_v1;
+}
+
+INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C84);
+
+INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00005904);
+
+INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C88);
+
+void func_00005D10(UpdApp *app) {
+    paf::View *v;
+
+    app->unk48 = 0;
+    app->unk44 = 0;
+    vsh::Infobar_Close();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    paf::View::Unload((paf::View *) paf::View::Find("netconf_plugin"), 0);
+    app->unk0->PageCloseAll();
+    v = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (v != 0) {
+        UpdSysIface *iface = (UpdSysIface *) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32)) iface->unk14[1])(10);
+        }
+    }
+    v = (paf::View *) paf::View::Find(app->unk0->unk10);
+    if (v != 0) {
+        v->PageActivate(v->unk1C8);
+    }
+}
+
+s32 func_00004010(void) {
+    s32 var_v1;
+    void *temp_v0;
+
+    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
+    var_v1 = 0;
+    if (temp_v0 != NULL) {
+        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x5C)();
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/update_plugin_c", func_00005E1C);
+
+void func_00004184(void) {
+    paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
+
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/update_plugin_c", func_00005F34);
+
+VStrArray::VStrArray(const UpdAlloc &a) : data(0), count(0), capacity(0) {
+}
+
+// symbol: func_00006170
+
+void VStrArray::Destroy() {
+    if (data != NULL) {
+        s32 i = count - 1;
+
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~VStr();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
+
+VStr &VStr::Append(const char *s, s32 n) {
+    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n);
+    p[this->len + n] = 0;
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+INCLUDE_ASM("nonmatchings/update_plugin_c", func_000061EC);
+
+INCLUDE_ASM("nonmatchings/update_plugin_c", func_000045D4);
+
+const char *func_00004870(const char *src, char *line) {
+    s32 len = sce_paf_private_strlen(src);
+    char *nl = sce_paf_private_strstr(src, "\n");
+    s32 n;
+
+    if (nl == 0) {
+        return 0;
+    }
+    n = len - sce_paf_private_strlen(nl);
+    sce_paf_private_strncpy(line, src, n);
+    line[n + 1] = 0;
+    return nl + 1;
+}
+#endif
