@@ -762,4 +762,35 @@ s32 func_00001924(void) {
     return var_v0;
 }
 
+#if FW_VERSION < 350
+#define HP ((volatile struct D_00002080_s *)&D_00002080)
+s32 func_000019D0(u32 timeout) {
+    s32 intr;
+    s32 ret;
+    u32 bits;
+    s32 c;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (HP->rxCount == 0)
+        func_0000030C();
+    if (HP->rxCount == 0) {
+        sceKernelClearEventFlag(D_00002080.evf, ~0x10);
+        sceKernelCpuResumeIntr(intr);
+        ret = sceKernelWaitEventFlag(D_00002080.evf, 0x80000012, 1, &bits, &timeout);
+        if (!(bits & 0x10))
+            return -1;
+        if (ret < 0)
+            return ret;
+        intr = sceKernelCpuSuspendIntr();
+    }
+    c = D_00002080.rxBuf[HP->rxHead];
+    HP->rxHead = (HP->rxHead + 1) % 128;
+    HP->rxCount--;
+    if (HP->rxCount == 0)
+        sceKernelClearEventFlag(D_00002080.evf, ~0x10);
+    sceKernelCpuResumeIntr(intr);
+    return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", func_000019D0);
+#endif
