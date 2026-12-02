@@ -232,7 +232,24 @@ void func_000038E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000038E8);
 #endif
 
+#if FW_VERSION == 100
+void func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001157C.unk8->PlaySound(D_00010B38);
+        vsh::OptionMenu::Close(D_0001157C.view, D_00011A08, D_00011A28);
+        D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-148.0f, 0.0f, 0.0f, 1.0f));
+        D_00011674_v100->IconMove(D_00011674_v100->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+        D_00011674_v100->ShowItems(200.0f, 0.0f);
+        D_00011674_v100->FocusIn(200.0f);
+        D_00011674_v100->BlinkStart(0.0f);
+        sceVshCommonGui_01B60A5C(D_00011678, 200.0f, 0.0f);
+        D_0001157C.callbacks->unk18(3);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003A5C);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D44);

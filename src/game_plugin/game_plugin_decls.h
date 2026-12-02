@@ -1209,6 +1209,9 @@ void func_000039C4(void);
 void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #ifdef __cplusplus
+void func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
 void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00003DF8(s32 arg0, s32 arg1);

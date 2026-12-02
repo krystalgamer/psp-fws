@@ -125,6 +125,7 @@
   "func_000038E8": "#ifdef __cplusplus\nvoid func_000038E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
   "func_000039C4": "void func_000039C4(void);",
   "func_000039CC": "#ifdef __cplusplus\nvoid func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
+  "func_00003A5C": "#ifdef __cplusplus\nvoid func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
   "func_00003D58": "#ifdef __cplusplus\nvoid func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
   "func_00003DF8": "void func_00003DF8(s32 arg0, s32 arg1);",
   "func_00003F08": "#if FW_VERSION == 100\nvoid func_00003F08(M2C_UNK **arg0);\n#endif",
