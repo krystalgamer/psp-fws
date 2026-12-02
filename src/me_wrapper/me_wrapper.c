@@ -208,7 +208,50 @@ s32 sceMeWrapper_driver_E67F4E0A(s32 mode, s32 *ctx) {
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_1C6A60E1);
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_C00D873B);
+s32 sceMeWrapper_driver_C00D873B(u32 mode, s32 *ctx) {
+    s32 ret;
+    s32 r;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        r = 0;
+        switch (mode) {
+        case 0x1000:
+            r = func_00000D14(0x1000, ctx, sceMeWrapper_driver_D1EA3DFD(0x23, ctx + 13, ctx + 15, ctx + 16, ctx + 10));
+            if (r != 0)
+                break;
+            if (sceMeWrapper_driver_D1EA3DFD(0x26, ctx[15], ctx + 4, ctx + 2) != 0)
+                r = -3;
+            break;
+        case 0x1001:
+            if (sceMeWrapper_driver_D1EA3DFD(0x42, 2, ctx + 4, ctx + 2) != 0)
+                r = -3;
+            break;
+        case 0x1002:
+            if (sceMeWrapper_driver_D1EA3DFD(0x6A, 2, ctx + 4, ctx + 2) != 0) {
+                /* FAKE: both arms are identical; the split fixes block order */
+                if (ctx || r) {
+                    ret = -3;
+                    goto end;
+                } else {
+                    ret = -3;
+                    goto end;
+                }
+            }
+            break;
+        case 0x1003:
+            ctx[4] = sceMeWrapper_driver_3D5F109C(0x82);
+            ctx[2] = 0;
+            break;
+        default:
+            r = -1;
+            break;
+        }
+        ret = r;
+    }
+end:
+    return ret;
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/me_wrapper", D_00001F8C);
