@@ -56,6 +56,8 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, sysconf_plugin_crtbegin]
       - [0x18C, c, sysconf_plugin]
+      - [0x744, c, sysconf_plugin_0006C4]
+      - [0xBAB0, c, sysconf_plugin_00BA30]
       - [0xEF80, c, sysconf_plugin_crtend]
       - { start: 0xEFD8, type: asm, name: fini, linker_section: .fini }
       - { start: 0xEFF4, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -75,6 +77,8 @@ segments:
       - { start: 0xFD68, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0xFD6C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xFD70, .rodata, sysconf_plugin]
+      - [0x10990, .rodata, sysconf_plugin_0006C4]
+      - [0x11D48, .rodata, sysconf_plugin_00BA30]
       - [0x121C8, .rodata, sysconf_plugin_crtend]
   - name: sysconf_plugin_seg1
     type: code
