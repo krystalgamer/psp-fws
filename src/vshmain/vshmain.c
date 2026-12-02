@@ -7481,7 +7481,33 @@ s32 func_00014E8C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+vec4 func_00014154(s32 kind) {
+    vec4 pos(0.0f, 0.0f, 0.0f, D_00029C98);
+
+    switch (kind) {
+    case 0:
+        pos.x = D_00029C9C;
+        break;
+    case 1:
+    case 3:
+        pos.x = D_00029CA0;
+        break;
+    case 2:
+        pos.x = D_00029CA4;
+        break;
+    case 4:
+        pos.x = D_00029CA8;
+        break;
+    case 5:
+        pos = D_0003089C->xmbar->GetPos(0, vec4(0.0f, 0.0f, 0.0f, D_00029C98));
+        break;
+    }
+    return pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00014154);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000A678);

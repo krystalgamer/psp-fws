@@ -1299,6 +1299,11 @@ extern s32 D_000283F4;
 extern M2C_UNK D_00028D50;
 extern const f32 D_00029C34;
 extern const f32 D_00029C38;
+extern const f32 D_00029C98;
+extern const f32 D_00029C9C;
+extern const f32 D_00029CA0;
+extern const f32 D_00029CA4;
+extern const f32 D_00029CA8;
 extern M2C_UNK D_00029CAC;
 extern M2C_UNK D_00029CC4;
 extern M2C_UNK D_00029D9C;
@@ -1944,6 +1949,9 @@ s32 func_00014014(void);
 void func_000140FC(s32 arg0);
 s32 func_00014134(void);
 s32 func_00014144(void);
+#ifdef __cplusplus
+vec4 func_00014154(s32 kind);
+#endif
 void func_0001429C(s32 arg0);
 void func_000142D8(void);
 void func_00014488(void);
