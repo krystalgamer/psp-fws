@@ -596,9 +596,11 @@ extern s32 D_00006C48;
 extern u8 D_00006C4C[];
 extern u8 D_00006C5C[];
 extern NcpCallbacks *D_00006CA0;
+extern s32 D_00006CC8;
+extern s32 D_00006CCC;
 extern s32 D_00006CD0;
-extern M2C_UNK D_00006CEC;
-extern M2C_UNK D_00006CFC;
+extern StrArr_00003E08 D_00006CEC;
+extern StrArr_00003E08 D_00006CFC;
 extern NcpSession *D_00006D0C[];
 extern s32 D_00006D40;
 extern s32 D_00006D48;
@@ -644,6 +646,7 @@ extern char D_0000E1E0[];
 extern char D_0000E240[];
 extern const char D_0000E250[]; /* "page_ready" */
 extern char D_0000E25C[];
+extern char D_0000E2C0[];
 extern char D_0000E378[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
@@ -724,12 +727,13 @@ void func_00000A2C(s32 arg0, paf::PhWidget *w);
 void func_00000AB0(s32 arg0, paf::PhWidget *w);
 void func_00000BAC(void);
 void func_00000C10(void);
+void func_00000C18(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 void func_00000C50(void);
 void func_00000C78(paf::PhScene *scene, s32 a, void *w);
 void func_00000CCC(void);
 void func_00001144(void);
 void func_00001190(void);
-void func_00001260(s32 arg0, void *arg1);
+void func_00001260(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001318(s32 arg0, void *arg1);
 s32 func_000014B4(void);
 void func_00001524(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -742,6 +746,7 @@ void func_00001824(s32 arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, void *arg1);
 void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00001A28(paf::PhWidget *w);
 void func_00001B30(void);
 void func_00001B38(s32 arg0, void *arg1);
 void func_00001B7C(s32 arg0);
@@ -782,9 +787,17 @@ void func_00002CC4(StrArr_00003E08 *a);
 s32 func_00002CC4(s32);
 #endif
 void func_00002D4C(VMap *m);
+#if FW_VERSION < 250
+VMapIter func_00002D68(VMap *m, const VStr &key);
+#else
 s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
+#endif
 void func_00002F04(void);
+#if FW_VERSION < 250
+VMapNode *func_000031B0(VMap *m, const VStr &key);
+#else
 s32 func_000031B0(M2C_UNK, M2C_UNK);
+#endif
 void *func_000034B8(void **arg0);
 void func_000035E8(void);
 void func_0000365C(paf::PhWidget *w);
@@ -967,6 +980,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *, s32, u32);
 int sce_paf_private_printf(const char *fmt, ...);
+int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 s32 vshKernelLoadModuleVSH(const char *path, s32 flags, NcpLMOption *opt);

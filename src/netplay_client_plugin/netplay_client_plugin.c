@@ -1004,15 +1004,12 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001260);
 #endif
 
 #if FW_VERSION == 100
-void func_00001260(s32 arg0, void *arg1) {
-    u32 temp_v0;
+void func_00001260(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
 
-    temp_v0 = M2C_FIELD(arg1, u32 *, 8);
-    if (!((temp_v0 >> 8) & 0x80)) {
-        if ((u32) ((temp_v0 & 0xFF) - 5) < 2U) {
-            if (D_00006CD0 != 1) {
-
-            } else {
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            if (D_00006CD0 == 1) {
                 func_00005874();
             }
         }
@@ -1273,7 +1270,26 @@ void func_00001B7C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_00001A28
+void func_00001A28(paf::PhWidget *w) {
+    void *bar;
+
+    vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19((paf::View *) paf::View::Find(D_0000E140), D_0000E158, -1));
+    vsh::ShowButtonNavigation_Enter(false);
+    bar = D_0000E900->FindWidget(D_0000E2C0);
+    func_00002CC4(&D_00006CEC);
+    func_00002CC4(&D_00006CFC);
+    Job_Start(0, (void *) func_000014B4, w, -1, -1, (void *) func_00001524);
+    D_00006CCC = 0;
+    D_00006CC8 = 0;
+    vsh::BusyIcon_Inc();
+    w->SetInterval(3, 7000.0f, func_00000C18, bar);
+    w->SetCallBack(0x10001, func_00001260, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001A28);
 #endif
 
@@ -1861,9 +1877,8 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000431C);
 #endif
 
 #if FW_VERSION < 250
-s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    *arg0 = func_000031B0(arg1, arg2);
-    return arg0;
+VMapIter func_00002D68(VMap *m, const VStr &key) {
+    return VMapIter(func_000031B0(m, key));
 }
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
