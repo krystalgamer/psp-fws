@@ -1486,6 +1486,10 @@ extern M2C_UNK D_000193BC;
 extern const paf::EventFunctionEntry D_0001966C[];
 #endif
 extern void *D_00019714[];
+extern VmBarItem D_0001A1B8[]; /* bar item table */
+extern VmBarItem D_0001A350[]; /* bar item table */
+extern VmBarItem D_0001A570[]; /* bar item table */
+extern VmBarItem D_0001A680[]; /* bar item table */
 extern s32 D_0001A708; /* last option-menu column (init -1) */
 extern s32 D_0001A70C; /* last option-menu item (init -1) */
 #ifdef __cplusplus
@@ -1567,6 +1571,8 @@ extern s32 D_0001AAA0;
 extern s32 D_0001AAA4;
 extern s32 D_0001AAA8;
 extern s32 D_0001AAAC;
+extern u8 D_0001AAB0; /* a UMD change is pending for the D_0001AAB4 callback */
+extern void (*D_0001AAB4)(s32 present);
 extern void (*D_0001AAB8)(void);
 extern void (*D_0001AABC)(void);
 extern VmUmdInfoFunc D_0001AAC0;
@@ -2240,6 +2246,7 @@ s32 func_0000CAC4(void);
 #if FW_VERSION == 100
 s32 func_0000CAFC(Unk_D_0003089C *m);
 #endif
+s32 func_0000CBFC(void *sf, const char *key, void *value, u32 bufsize);
 M2C_UNK func_0000CD00(...);
 s32 func_0000CD88(void);
 s32 func_0000D094(void);
@@ -2454,13 +2461,14 @@ s32 func_00014D84(s32 arg0);
 void func_00014D94(void);
 s32 func_00014DF4(s32 arg0);
 s32 func_00014E8C(void);
-void func_00014E90(s32 arg0);
+void func_00014E90(void);
 #if FW_VERSION < 150
 s32 func_00014EBC(void);
 #else
 void func_00014EBC(s32 arg0);
 #endif
 s32 func_00014EF0(s32 a, s32 kind);
+s32 func_00014F74(s32 count, s32 status, void *arg);
 #if FW_VERSION == 100
 void func_0001505C(s32 arg0);
 #endif
@@ -2495,6 +2503,9 @@ s32 func_00016B4C(void);
 s32 func_00016E18(void);
 void func_00016E84(void);
 void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b);
+#ifdef __cplusplus
+void func_000174C0(Unk_D_0003089C *m, s32 col, s32 pos, VmBarItem *items);
+#endif
 s32 func_0001766C(void);
 s32 func_000176C8(void);
 void func_0001795C(s32 arg0);
@@ -2634,7 +2645,7 @@ s32 func_00024174(void);
 s32 func_00024180(s32 arg0);
 M2C_UNK func_000241E0(M2C_UNK);
 s32 func_00024274(void);
-void func_0002427C(s32 arg0);
+void func_0002427C(void);
 s32 func_000242B4(void);
 void func_000242BC(void);
 void func_000242D8(void);
