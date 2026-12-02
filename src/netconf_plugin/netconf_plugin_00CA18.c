@@ -201,9 +201,70 @@ void func_0000D31C(f32 time)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D3B4);
+class NetconfPageIter {
+public:
+    NetconfPageEntry *p;
+    NetconfPageIter(NetconfPageEntry *x) : p(x) {}
+    NetconfPageIter(const NetconfPageIter &o) : p(o.p) {}
+    bool operator!=(const NetconfPageIter &o) const { return p != o.p; }
+    NetconfPageIter operator++(int) { NetconfPageIter t(*this); p++; return t; }
+    NetconfPageEntry *operator->() const { return p; }
+};
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D5B4);
+static inline NetconfPageIter page_begin() { return NetconfPageIter(D_000131C4.items); }
+static inline NetconfPageIter page_end() { return NetconfPageIter(D_000131C4.end()); }
+
+void func_0000D3B4(NetconfFade *f, void *cb)
+{
+    if (D_000131C4.count == 0) {
+        return;
+    }
+    paf::PhWidget *root = (paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name);
+    paf::PhWidget *plane = func_0000D2EC(root);
+
+    if (plane == 0 || (u8) NetconfIsTimerCB(plane, 0x3000000)) {
+        return;
+    }
+    D_000131C0->PageInactivate(D_000131C4.top().name);
+    NetconfPageIter it = page_begin();
+    for (it = page_begin(); it != page_end(); it++) {
+        NetconfRootWidget *r = (NetconfRootWidget *) D_000131C0->PageRoot(it->name);
+        paf::PhWidget *p = func_0000D2EC(r);
+
+        if (r != 0 && p != 0 && r->unk1FE != 0) {
+            p->vfunc54(1, 1.0f);
+            p->KillTimerCB(0x1000003);
+            float time = f->time;
+            p->SetAnim(0x1000003, time, 0.0f, 0, vec4(f->elapsed, 0.0f, 0.0f, 1.0f));
+        }
+    }
+    root->SetTimeout(0x3000000, f->time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
+}
+
+void func_0000D5B4(NetconfFade *f, void *cb)
+{
+    if (D_000131C4.count == 0) {
+        return;
+    }
+    paf::PhWidget *p = func_0000D2EC((paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name));
+
+    if (p == 0 || (u8) NetconfIsTimerCB(p, 0x3000000)) {
+        return;
+    }
+    D_000131C0->PageInactivate(D_000131C4.top().name);
+    vec4 pos = p->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    if (M2C_FIELD(p, f32 *, 0x208) == f->elapsed && pos.x == f->color.x && pos.y == f->color.y &&
+        pos.z == f->color.z && pos.w == f->color.w) {
+        p->SetTimeout(0x3000000, 0.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
+    } else {
+        p->vfunc54(1, 1.0f);
+        p->KillTimerCB(0x1000003);
+        float time = f->time;
+        p->SetAnim(0x1000003, time, 0.0f, 0, vec4(f->elapsed, 0.0f, 0.0f, 1.0f));
+        p->SetAnim(0x1000001, f->time, 0.0f, 4, f->color);
+        p->SetTimeout(0x3000000, f->time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, f);
+    }
+}
 
 void func_0000D7E0(void *arg)
 {
@@ -293,7 +354,7 @@ void func_0000DBB0(const char *page, f32 time) {
 }
 
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    if (func_0000D024(M2C_FIELD(arg3, const char **, 0x20), M2C_FIELD(arg3, s32 *, 0x24)) == 0) {
+    if (func_0000D024((const char *) ((NetconfFade *) arg3)->arg, ((NetconfFade *) arg3)->mode) == 0) {
         func_0000D7E0(arg3);
     } else {
         func_0000CB30(arg3);
@@ -301,7 +362,27 @@ void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DCA0);
+void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
+{
+    vec4 c = v;
+
+    if (D_000131C0 != 0 && page != 0) {
+        D_000131E0.time = time;
+        D_000131E0.color = c;
+        switch (mode) {
+        case 0:
+            D_000131E0.elapsed = 1.0f;
+            break;
+        case 1:
+        case 2:
+            D_000131E0.elapsed = 0.0f;
+            break;
+        }
+        D_000131E0.arg = (s32) page;
+        D_000131E0.mode = mode;
+        func_0000D5B4(&D_000131E0, (void *) func_0000DC48);
+    }
+}
 
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (func_0000D180() == 0) {
@@ -324,104 +405,13 @@ void func_0000DDA8(const vec4 &color, float time) {
     func_0000D5B4(&D_000131E0, (void *) func_0000DD58);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
-
-void func_0000DEF8(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
-
-    } else {
-        func_0000E0BC((s32) arg0, arg1);
-    }
-}
-
-void func_0000DF2C(NetconfStrVec *vec) {
-    if (vec->items != 0) {
-        if (vec->count <= 0) {
-            sce_paf_private_free2(vec->items);
-        } else {
-            s32 i;
-            for (i = 0; i < vec->count; i++) {
-                vec->items[i].str.~Str_000032BC();
-            }
-            sce_paf_private_free2(vec->items);
-        }
-        vec->items = 0;
-        vec->count = 0;
-        vec->cap = 0;
-    }
-}
-
-void func_0000DFB4(NetconfPageStack *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_0000E0BC((s32) arg0, temp_v0 - 0xA);
-    }
-}
-
-void VStrArray::PushBack(const VStr &s) {
-    VStr *p;
-
-    if (this->capacity < this->count + 1) {
-        Reserve(this->capacity + 10);
-    }
-    p = &this->data[this->count];
-    if (p != NULL) {
-        p->buf = &PRX_ZERO;
-        p->len = 0;
-        *p = s;
-    }
-    this->count++;
-}
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000E0BC);
-
-void func_0000E1E0(s32 arg0) {
-
-}
-
-void func_0000E1E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-void func_0000E1F8(NetconfStrVec *vec)
-{
-    u8 *p = (u8 *) vec->items;
-
-    if (p != 0) {
-        s32 i = vec->count - 1;
-        s32 off = i * sizeof(NetconfStrItem);
-
-        if (i >= 0) {
-            for (;;) {
-                i--;
-                ((NetconfStrItem *) (p + off))->str.~Str_000032BC();
-                off -= sizeof(NetconfStrItem);
-                if (i < 0) {
-                    break;
-                }
-                p = (u8 *) vec->items;
-            }
-            p = (u8 *) vec->items;
-        }
-        sce_paf_private_free2(p);
-    }
-}
+/* this TU's globals (.bss 0x131C0-0x13208, in definition order); the page stack and the transition are
+   constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
+   func_0000DEB8/func_0000DED8 from .ctors/.dtors) */
+paf::View *D_000131C0;
+NetconfPageStack D_000131C4;
+s32 D_000131D4;
+const char **D_000131D8;
+s32 D_000131DC;
+NetconfFade D_000131E0;
 #endif

@@ -104,7 +104,53 @@ void func_0000B478(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B500);
+void func_0000B500(paf::PhWidget *w)
+{
+    paf::PhInfoList *list = paf::WidgetCast<paf::PhInfoList>(w);
+    s32 info[0x20];
+    s32 n = 0xD;
+    s32 r = sceNetApctlGetInfo(0xD, (s32) info);
+    s32 ok;
+    s32 i;
+
+    if (r == 0) {
+        if (info[0] == 1) {
+            D_00012B54[13].name = 0;
+            D_00012B54[13].func = func_000171C0;
+            D_00012B54[14].name = 0;
+            D_00012B54[14].func = func_000172A8;
+            n = 0xF;
+        }
+        if (func_0000B2D8() != 0) {
+            D_00012B54[n].name = D_0001F1D8;
+            D_00012B54[n].func = func_000174C0;
+            n++;
+        }
+        list->vfunc80(1, 0x1B, 7.6049995f);
+        list->vfunc84(0x65, 0x12, vec4(200.0f, 0.0f, 0.0f, 1.0f));
+        list->SetStyle(0x65, 0x21, true);
+        list->SetItemNum(n);
+    }
+    ok = r == 0;
+    for (i = 0; i < n && ok; i++) {
+        NetconfStatusEntry *e = &D_00012B54[i];
+
+        if (e->name != 0) {
+            VWStr s((const u16 *) func_0000D230(e->name, -1));
+            w->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        if (e->func != 0) {
+            r = e->func(w, (i << 16) | 0xC9);
+            ok = r == 0;
+        }
+    }
+    if (r < 0) {
+        D_00013198 = r;
+        func_0000DBB0((const char *) &D_00012030, 200.0f);
+    }
+    w->SetStyle(0x500C9, 0x21, false);
+    w->SetInterval(1, 3000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B478, 0);
+}
 
 s32 func_00016B70(paf::PhWidget *w, s32 a)
 {

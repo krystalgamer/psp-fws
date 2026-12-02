@@ -28,31 +28,88 @@ void func_0000A19C(void) {
     func_00002C90(2);
 }
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001E62C);
+void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00005C24(0);
+        func_00002C90(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    }
+}
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001E644);
+void func_0000A228(paf::PhWidget *w)
+{
+    paf::PhInfoList *list = paf::WidgetCast<paf::PhInfoList>(w);
+    s32 info[0x20];
+    NetconfStatusEntry rows[13] = {
+        { "msgnetconf_connectname", func_0000A600 },
+        { "msgnetconf_ssid", (s32 (*)(paf::PhWidget *, s32)) func_0000A6C4 },
+        { "msgnetconf_encrypted", func_0000A720 },
+    };
+    s32 n = 3;
+    s32 i;
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001E654);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001ECF8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001EF10);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001F118);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001F130);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001F14C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001F160);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011EFC);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F14);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F2C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F40);
+    if (func_000018A0() == 1) {
+        rows[3].name = "msgnetconf_wepkey";
+        rows[3].func = func_0000A7DC;
+        n = 4;
+    }
+    if (func_00000F18(4, info) != 0) {
+        return;
+    }
+    if (info[0] == 2) {
+        rows[n].name = "msgnetconf_userid";
+        rows[n].func = func_0000A8A0;
+        n++;
+        rows[n].name = "msgnetconf_password";
+        rows[n].func = func_0000A98C;
+        n++;
+    } else {
+        rows[n].name = "msgnetconf_ipaddress";
+        rows[n].func = func_0000AA78;
+        n++;
+        rows[n].name = "msgnetconf_netmask";
+        rows[n].func = func_0000AB94;
+        n++;
+        rows[n].name = "msgnetconf_defaultrooter";
+        rows[n].func = func_0000ACB0;
+        n++;
+    }
+    rows[n].name = "msgnetconf_primedns";
+    rows[n].func = func_0000ADCC;
+    n++;
+    rows[n].name = "msgnetconf_seconddns";
+    rows[n].func = func_0000AEE4;
+    n++;
+    rows[n].name = "msgnetconf_proxyserver";
+    rows[n].func = func_0000B018;
+    n++;
+    if (func_00000F18(0xD, info) != 0) {
+        return;
+    }
+    if (info[0] == 1) {
+        rows[n].name = 0;
+        rows[n].func = func_0000B0FC;
+        n++;
+        rows[n].name = 0;
+        rows[n].func = func_0000B1E8;
+        n++;
+    }
+    list->vfunc80(1, 0x1B, 7.6049995f);
+    list->vfunc84(0x65, 0x12, vec4(200.0f, 0.0f, 0.0f, 1.0f));
+    list->vfunc80(0x65, 0x20, 2.0f);
+    list->SetStyle(0x65, 0x21, true);
+    list->SetItemNum(n);
+    for (i = 0; i < n; i++) {
+        if (rows[i].name != 0) {
+            VWStr s((const u16 *) func_0000D230(rows[i].name, -1));
+            w->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        if (rows[i].func != 0) {
+            rows[i].func(w, (i << 16) | 0xC9);
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F54);
 
@@ -66,16 +123,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011FB8);
 
-void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
-{
-    if (((e->unk8 >> 8) & 0x80) == 0) {
-        func_00005C24(0);
-        func_00002C90(0);
-        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A228);
 
 s32 func_0000A600(paf::PhWidget *w, s32 a)
 {

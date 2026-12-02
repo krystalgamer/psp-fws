@@ -12,7 +12,58 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004BF8);
+void func_00004BF8(VWStr *out, s32 err)
+{
+    switch (err) {
+    case (s32) 0x80410106:
+    case (s32) 0x80410107:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_ap_not_found", -1));
+        break;
+    case (s32) 0x80410301:
+    case (s32) 0x80410303:
+    case (s32) 0x80410309:
+    case (s32) 0x8041030A:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_com", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410302:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppep_not_found", -1));
+        break;
+    case (s32) 0x80410304:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_disconnect", -1));
+        break;
+    case (s32) 0x80410305:
+    case (s32) 0x80410306:
+    case (s32) 0x80410307:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_disconnect", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410308:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_wrong_id_pw", -1));
+        break;
+    case (s32) 0x80410501:
+    case (s32) 0x80410503:
+    case (s32) 0x80410505:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_dhcp_com", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410502:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_dhcp_not_found", -1));
+        break;
+    case (s32) 0x80410A06:
+    case (s32) 0x80410D0C:
+        out->Assign((const u16 *) func_0000D230("msgshare_error_lan_off", -1));
+        break;
+    case (s32) 0x80410A07:
+    case (s32) 0x80410A08:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_ap_disconnect", -1));
+        break;
+    default:
+        out->Assign((const u16 *) func_0000D230("msgshare_error_connect", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    }
+}
 
 void func_00008268(NetconfPage *page)
 {
@@ -69,8 +120,31 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001D7EC);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004FF8);
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011404\nD_00011404:\n.float 200.0\n.popsection");
+void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+
+    s32 st = func_00004484(10);
+
+    if (st != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        if (st == 2) {
+            func_0000DBB0("page_connected_apnet", 200.0f);
+        } else {
+            D_000130E8 = func_00001DB0();
+            func_0000DBB0(D_0001D7EC, 200.0f);
+        }
+    } else if (D_000130E4 != 0) {
+        D_000130E4 = D_000130E4 - 1;
+        if (D_000130E4 == 0) {
+            w->KillTimerCB(1);
+            vsh::BusyIcon_Dec();
+            func_000004B4();
+            func_0000D024("page_connecting_apnet_timeout", 0);
+        }
+    }
+}
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

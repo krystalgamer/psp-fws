@@ -119,39 +119,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DD30);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DD44);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DD58);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DD70);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DD94);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDA8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDBC);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDE4);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDF8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE0C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE10);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE30);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE50);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE70);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE84);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE94);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEAC);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEC0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DF50);
 
 void func_0000A1F8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -594,9 +562,91 @@ void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C4A0);
+void func_0000C4A0(paf::PhWidget *w, s32 code)
+{
+    paf::PhIPAddr *ip = paf::WidgetCast<paf::PhIPAddr>(w);
+    u8 addr[0x80];
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C544);
+    if (func_00000F18(code, addr) == 0) {
+        switch (code) {
+        case 5:
+            ip->SetValue(addr);
+            break;
+        case 6:
+            ip->SetValue(addr);
+            break;
+        case 7:
+            ip->SetValue(addr);
+            break;
+        case 9:
+            ip->SetValue(addr);
+            break;
+        case 10:
+            ip->SetValue(addr);
+            break;
+        }
+    }
+}
+
+void func_0000C544(paf::PhWidget *w, s32 code)
+{
+    paf::PhIPAddr *ip = paf::WidgetCast<paf::PhIPAddr>(w);
+    u8 addr[0x80];
+
+    switch (code) {
+    case 5:
+        ip->GetValue(addr, 0x10);
+        func_00001088(code, addr);
+        break;
+    case 6:
+        ip->GetValue(addr, 0x10);
+        func_00001088(code, addr);
+        break;
+    case 7:
+        ip->GetValue(addr, 0x10);
+        func_00001088(code, addr);
+        break;
+    case 9:
+        ip->GetValue(addr, 0x10);
+        func_00001088(code, addr);
+        break;
+    case 10:
+        ip->GetValue(addr, 0x10);
+        func_00001088(code, addr);
+        break;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DD94);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDA8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDBC);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDE4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DDF8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE0C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE10);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE30);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE50);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE70);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE84);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DE94);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEAC);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEC0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DF50);
+
 
 void func_0000C5E4(void) {
     func_00005C24(0);
