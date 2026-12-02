@@ -9329,7 +9329,16 @@ s32 sceKernelGetThreadmanIdType(SceUID uid_)
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadProfiler);
 
-INCLUDE_ASM("nonmatchings/threadman", sceKernelReferGlobalProfiler);
+void *sceKernelReferGlobalProfiler(void) {
+    void *p;
+
+    if (g_threadmanInfo.profilerMode == 2) {
+        p = (void *)__builtin_allegrex_ins(0x40000000, 0xBC400000, 0, 29);
+    } else {
+        p = NULL;
+    }
+    return p;
+}
 #endif
 
 #if FW_VERSION < 270

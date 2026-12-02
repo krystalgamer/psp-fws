@@ -511,7 +511,8 @@ typedef struct SceThread {
     void *callbackContext; /* 0xF8: saved context to return to after a callback */
     void *vfpuContext; /* 0xFC */
     SceThreadSyscallFrame *unk100; /* 0x100 */
-    u8 unk104[0x10C - 0x104];
+    u8 unk104[0x108 - 0x104];
+    void *profiler; /* 0x108 */
 } SceThread;
 
 typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
@@ -638,7 +639,8 @@ typedef struct SceThreadmanInfo {
     } tmpInfo; /* 0x660: refer-status scratch buffer */
     u8 unk6E4[0x6E8 - 0x6E4];
     s32 unk6E8; /* 0x6E8: system timer interrupt number */
-    u8 unk6EC[THREADMAN_LOG_OFF - 0x6EC];
+    s32 profilerMode; /* 0x6EC: 1 per-thread, 2 global (sceKernelRefer*Profiler) */
+    u8 unk6F0[THREADMAN_LOG_OFF - 0x6F0];
 #elif FW_VERSION < 330
     /* 1.50-3.20: same uid type block as 1.00 (Mutex added in 2.70) */
 #if FW_VERSION < 282
