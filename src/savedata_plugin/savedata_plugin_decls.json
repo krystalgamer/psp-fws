@@ -640,6 +640,7 @@
   "func_0001C8C4": "s32 func_0001C8C4(void *fd, void *data, u32 size);",
   "func_0001C90C": "s32 func_0001C90C(void *ctx, void *data, u32 size);",
   "func_0001C9F0": "s32 func_0001C9F0(SfWriter *w, s32 total, void *buf, s32 chunk);",
+  "func_0001CB40": "s32 func_0001CB40(SfWriter *w, s32 a);",
   "func_0001D2A4": "s32 func_0001D2A4(char *buf, u32 size, s32 a);",
   "func_0001D30C": "s32 func_0001D30C(s32 fd, s32 a);",
   "func_0001D4F4": "s32 func_0001D4F4(const void *a, const void *b);",
@@ -672,6 +673,7 @@
   "func_0001FE68": "char *func_0001FE68(char *dst, const char *src);",
   "func_0001FEDC": "s32 func_0001FEDC(const char *s);",
   "func_0001FF3C": "s32 func_0001FF3C(const char *a, const char *b);",
+  "func_0001FFD8": "void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));",
   "func_000200C8": "void func_000200C8(void *a, void *b, u32 n);",
   "func_000201CC": "void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));",
   "func_0002033C": "void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));",
@@ -709,7 +711,12 @@
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);",
   "vsh_DE027583": "M2C_UNK vsh_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);",
-  "vsh_FA1DE461": "M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);"
+  "vsh_FA1DE461": "M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);",
+  "xp_func_00019514": "s32 xp_func_00019514(void *fd, void *data, u32 size);",
+  "xp_func_0001955C": "s32 xp_func_0001955C(void *ctx, void *data, u32 size);",
+  "xp_func_0001A6EC": "s32 xp_func_0001A6EC(const void *a, const void *b);",
+  "xp_func_0001AA50": "s32 xp_func_0001AA50(const void *key, const void *elem);",
+  "xp_func_0001AB90": "s32 xp_func_0001AB90(const void *key, const void *elem);"
  },
  "types": {
   "0_cxx_calls": "#ifdef __cplusplus\nnamespace paf {\nclass PhSRender {\npublic:\n    int SetStyle(int, int);\n};\n}\nnamespace paf {\nclass PhAppear {\npublic:\n    static int ShadowRender();\n};\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back();\n    int GetString_Enter();\n    int GetString_Option();\n}\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nenum Locale {};\nextern \"C++\" {\nnamespace vsh {\n    int GetString_Back(Locale);\n    int GetString_Enter(Locale);\n    int GetString_Option(Locale);\n}\n}\nextern \"C++\" {\nnamespace vsh {\n    RetByValue SetButtonNavigationString_Back(wchar_t const*);\n    RetByValue SetButtonNavigationString_Enter(wchar_t const*);\n    RetByValue SetButtonNavigationString_Option(wchar_t const*);\n}\n}\n#endif",

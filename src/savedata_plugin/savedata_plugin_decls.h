@@ -2351,6 +2351,7 @@ s32 func_0001C874(SfFile *f, void *entry, void **out);
 s32 func_0001C8C4(void *fd, void *data, u32 size);
 s32 func_0001C90C(void *ctx, void *data, u32 size);
 s32 func_0001C9F0(SfWriter *w, s32 total, void *buf, s32 chunk);
+s32 func_0001CB40(SfWriter *w, s32 a);
 s32 func_0001D2A4(char *buf, u32 size, s32 a);
 s32 func_0001D30C(s32 fd, s32 a);
 s32 func_0001D4F4(const void *a, const void *b);
@@ -2383,6 +2384,7 @@ s32 func_0001FDE8(s32, s32);
 char *func_0001FE68(char *dst, const char *src);
 s32 func_0001FEDC(const char *s);
 s32 func_0001FF3C(const char *a, const char *b);
+void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));
 void func_000200C8(void *a, void *b, u32 n);
 void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
@@ -2423,6 +2425,11 @@ s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 M2C_UNK vsh_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);
+s32 xp_func_00019514(void *fd, void *data, u32 size);
+s32 xp_func_0001955C(void *ctx, void *data, u32 size);
+s32 xp_func_0001A6EC(const void *a, const void *b);
+s32 xp_func_0001AA50(const void *key, const void *elem);
+s32 xp_func_0001AB90(const void *key, const void *elem);
 
 #ifdef __cplusplus
 }

@@ -241,9 +241,27 @@ end:
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001CB40);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001D2A4);
+s32 func_0001D2A4(char *buf, u32 size, s32 a) {
+    SfWriter w;
+    SfMemBuf b;
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001D30C);
+    b.base = buf;
+    b.left = size;
+    b.pos = 0;
+    w.write = func_0001C90C;
+    w.ctx = &b;
+    return func_0001CB40(&w, a);
+}
+
+s32 func_0001D30C(s32 fd, s32 a) {
+    SfWriter w;
+    u16 f;
+
+    f = fd;
+    w.write = func_0001C8C4;
+    w.ctx = &f;
+    return func_0001CB40(&w, a);
+}
 
 #if FW_VERSION < 152
 s32 func_0001B628(SfFile *f, u32 *out) {
@@ -300,7 +318,21 @@ s32 func_0001D4F4(const void *a, const void *b) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001D4F4);
 #endif
 
+#if FW_VERSION < 152
+void func_0001B9A8(SfFile *f) {
+    if (f->flags & 4) {
+        return;
+    }
+    if (f->flags & 2) {
+        return;
+    }
+    func_000201CC((void *) f->entries, f->numEntries, 0x10, func_0001D4F4);
+    f->flags |= 4;
+    f->numEntries = ((SfTable *) f->table)->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001B9A8);
+#endif
 
 #if FW_VERSION < 152
 s32 func_0001D754(const void *key, const void *elem) {
@@ -315,7 +347,14 @@ s32 func_0001D754(const void *key, const void *elem) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001D754);
 #endif
 
+#if FW_VERSION < 152
+void *func_0001BCB0(SfFile *f, const char *name) {
+    func_0001B9A8(f);
+    return func_0001FFD8(name, (void *) f->entries, ((SfTable *) f->table)->count, 0x10, func_0001D754);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001BCB0);
+#endif
 
 s32 func_0001D824(const void *key, const void *elem) {
     const SfKeyCtx *c;
@@ -326,7 +365,17 @@ s32 func_0001D824(const void *key, const void *elem) {
     return func_0001FF3C(c->key, c->keyTable + e->keyOffset);
 }
 
+#if FW_VERSION < 152
+void *func_0001BDEC(SfFile *f, const char *key) {
+    SfKeyCtx ctx;
+
+    ctx.key = key;
+    ctx.keyTable = (const char *) f->unkC;
+    return func_0001FFD8(&ctx, (void *) f->index, ((SfTable *) f->table)->count, 0x10, func_0001D824);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001BDEC);
+#endif
 
 #if FW_VERSION < 152
 SfEntry *func_0001BEF0(SfFile *f) {
