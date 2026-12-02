@@ -90,7 +90,25 @@ s32 func_00000948(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000970);
+void func_00000970(paf::View *view)
+{
+    PmListener *l;
+
+    D_000115D4 = 0;
+    D_0001157C.Init(view);
+    l = D_0001157C.unk10;
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+    view->unkA8 = 0;
+    view->unkBC = 0;
+    view->unkB8 = 0;
+    view->unkB4 = 0;
+    view->SetEventHandler(D_000113E8);
+    view->SetInterface(1, D_0001152C);
+    func_000089E4();
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -1332,11 +1350,11 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BDC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
+void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
 {
     InputDevice_PspPad_Lock();
     w->SetInterval(1, 100.0f, cb, arg);
-    return func_000074D0(&D_000115B0);
+    D_000115B0.CancelJobs();
 }
 #endif
 

@@ -19,6 +19,7 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
     int BusyIcon_Dec();
     int BusyIcon_Inc();
+    int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
 }
 }
 namespace paf {
@@ -212,7 +213,9 @@ typedef struct GameIface {
 /* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
 typedef struct GameItemInfo {
     u8 unk0[0x20];
-    u8 unk20[0x40];     /* +0x20 */
+    u8 unk20[0x30];     /* +0x20 */
+    u32 size;           /* +0x50: total size in bytes */
+    u8 unk54[0x60 - 0x54];
     s32 unk60;          /* +0x60 */
 } GameItemInfo;
 typedef struct GameItem {
@@ -276,13 +279,23 @@ typedef struct SceIoStat {
 } SceIoStat;
 
 #ifdef __cplusplus
+extern "C" char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000E88 {
 public:
+    Str_00000E88() : buf(&PRX_ZERO), len(0) {}
     char *buf;              /* u16 characters */
     s32 len;
     ~Str_00000E88();
     Str_00000E88 &operator=(const Str_00000E88 &o);
+    Str_00000E88 &Assign(const u16 *s, s32 n) __asm__("func_00003F78");
+    Str_00000E88 &operator=(const u16 *s) __asm__("func_00003B64");
+};
+/* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
+class Str_00000E88Local {
+public:
+    Str_00000E88 str;
+    s32 unk08[3];
 };
 #endif
 
@@ -477,11 +490,14 @@ struct VListNode {
 
 #ifdef __cplusplus
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+/* the list's (empty) allocator, passed by reference to the ctor */
+class VAlloc {
+};
 class VList {
 public:
     VListNode *head;
     s32 count;
-    VList();
+    VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_000066A4");
     void PushBack(void *const &v) __asm__("func_00000D9C");
@@ -508,6 +524,7 @@ public:
 class VListItem {
 public:
     virtual ~VListItem();
+    s32 id;                 /* +0x04 */
 };
 #endif
 
@@ -515,12 +532,37 @@ public:
 /* D_000115B0: a job/task list owner (vtable _ZTV14Class_00011F38 = D_00011F38 - 8); its list at +0x10 */
 class Class_00011F38 {
 public:
+    Class_00011F38();
     virtual ~Class_00011F38();
     s32 unk04;              /* +0x04 state (1: job running, 3: cancelled) */
     s32 unk08;              /* +0x08 job */
     s32 unk0C;
     VList list;             /* +0x10 */
-    void Reset() __asm__("func_0000744C");    /* delete the items, clear the list and the state */
+    void Reset() __asm__("func_0000744C");
+    VListItem *Find(s32 id) __asm__("func_00007400");
+    void CancelJobs() __asm__("func_000074D0");
+    void Dump() __asm__("func_00006578");    /* delete the items, clear the list and the state */
+};
+#endif
+
+#ifdef __cplusplus
+/* a cancellable job slot (state 1: running, 3: cancelled) */
+class GameJob {
+public:
+    s32 unk00;
+    s32 state;              /* +0x04 */
+    s32 job;                /* +0x08 */
+    s32 unk0C;
+    void Cancel() __asm__("func_00007148");
+};
+/* the entries of D_000115B0's list */
+class GameListEntry : public VListItem {
+public:
+    u8 unk08[0xC - 0x8];
+    GameJob jobA;           /* +0x0C */
+    GameJob jobB;           /* +0x1C */
+    u8 unk2C[0x3C - 0x2C];
+    const char *path;       /* +0x3C */
 };
 #endif
 
@@ -586,6 +628,8 @@ typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
 typedef struct GameArg GameArg;
+typedef struct GameJob GameJob;
+typedef struct GameListEntry GameListEntry;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
@@ -596,7 +640,9 @@ typedef struct PhXmList PhXmList;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
+typedef struct Str_00000E88Local Str_00000E88Local;
 typedef struct Str_00000EA0 Str_00000EA0;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VListItem VListItem;
 typedef struct VMap VMap;
@@ -634,6 +680,9 @@ struct GameArg {
     void *vptr;
     u8 pad4[0x10];
     u8 unk14[0xC];
+};
+struct GameListEntry {
+    void *vptr;
 };
 struct MiconPointee {
     void *vptr;
@@ -676,10 +725,18 @@ struct Rc_00008020 {
 struct Str_00000E88 {
     void *vptr;
 };
+struct Str_00000E88Local {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
+};
 struct Str_00000EA0 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
+};
+struct VAlloc {
+    void *vptr;
 };
 struct VList {
     void *vptr;
@@ -698,6 +755,10 @@ struct VStr {
 extern const char D_00010698[];
 extern M2C_UNK D_00010C3C;
 extern s32 D_00010E80;
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_000113E8[];
+#endif
+extern u8 D_0001152C[];
 extern M2C_UNK D_00011530;
 extern u8 D_0001153C;
 extern func_ptr D_00011564[];
@@ -710,6 +771,7 @@ extern GameHostFuncs *D_00011590;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
+extern s32 D_000115D4;
 extern s32 D_000115D8;
 extern s32 D_00011620;
 extern GameExitCb *D_00011670;
@@ -875,6 +937,9 @@ void func_00000938(void);
 s32 func_00000948(s32 arg0);
 #endif
 void func_00000958(void);
+#ifdef __cplusplus
+void func_00000970(paf::View *view);
+#endif
 void func_00000978(s32 *arg0, s32 arg1);
 M2C_UNK func_00000A58(...);
 void func_00000BC8(void);
@@ -920,7 +985,7 @@ void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #ifdef __cplusplus
-s32 func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg);
+void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg);
 #endif
 void func_00002A98(s32 arg0, void *arg1);
 #ifdef __cplusplus
@@ -947,7 +1012,6 @@ void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000036CC(void);
 void func_000036D4(void);
 void func_000039C4(void);
-void func_00003B64(s32 str, const u16 *s);
 #ifdef __cplusplus
 void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -956,6 +1020,7 @@ void func_00003DF8(s32 arg0, s32 arg1);
 void func_00003F08(M2C_UNK **arg0);
 #endif
 void func_00003F18(M2C_UNK **arg0);
+/* 2.82-3.40 callers (C-style) */
 M2C_UNK func_00003F78(s32 str, const u16 *s, s32 len);
 void func_0000403C(M2C_UNK **arg0);
 void func_000040DC(M2C_UNK **arg0);
@@ -969,6 +1034,9 @@ void func_00004638(void);
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00004C18(paf::PhWidget *label, const GameItemInfo *info);
+#endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000577C(s32 page);
 #ifdef __cplusplus
@@ -979,6 +1047,7 @@ void func_000059D4(s32 mode);
 void func_00005A78(void);
 void func_00005C88(void);
 void func_00005D88(void);
+void func_00005DBC(void);
 void func_00005E1C(s32 arg0);
 void *func_00005E88(void **arg0);
 void func_00006030(s32 arg0);
@@ -1013,17 +1082,11 @@ void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_00006F48(void);
 void func_00007024(s32 arg0);
-#ifdef __cplusplus
-void func_00007148(Class_00011F38 *obj);
-#endif
 s32 func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
-#endif
-#ifdef __cplusplus
-s32 func_000074D0(Class_00011F38 *obj);
 #endif
 #ifdef __cplusplus
 void func_000074E0(Class_00012158 *mgr, s32 mode);
@@ -1109,8 +1172,10 @@ s32 func_00008EB0(void);
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
 s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
+s32 func_00009318(void *a, void *b);
 s32 func_000093B4(s32 idx, void **out);
 s32 func_00009574(s32 idx, s32 *out);
+s32 func_000095DC(s32 mode);
 s32 func_00009644(s32 arg0);
 s32 func_0000A14C(s32 arg0);
 s32 func_0000A190(s32 arg0, s32 arg1);
@@ -1188,6 +1253,7 @@ void *sce_paf_private_malloc(u32 size);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
+s32 sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
