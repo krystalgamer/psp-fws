@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -1372,7 +1372,35 @@ s32 func_00001CC4(s32 arg0) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001D30);
+s32 func_00001D30(s32 arg0, s32 arg1, s32 arg2) {
+    s32 err;
+    s32 *args;
+    s32 job;
+
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    err = 0x80108501;
+    args = (s32 *) sce_paf_private_malloc(0xC);
+    if (args == 0) {
+        goto fail;
+    }
+    args[0] = arg0;
+    args[1] = arg1;
+    args[2] = arg2;
+    err = 0x80108506;
+    job = Job_Start(0, (M2C_UNK *) func_00002DB4, (s32) args, -1, -1, (M2C_UNK *) func_00002E64);
+    if (job == 0) {
+        goto fail;
+    }
+    D_00003EB8 = job;
+    return 0;
+fail:
+    if (args != 0) {
+        sce_paf_private_free((s32) args);
+    }
+    return err;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -483,6 +483,9 @@ void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
 s32 func_00001B50(void);
 s32 func_00001CC4(s32 arg0);
+#if FW_VERSION == 100
+s32 func_00001D30(s32, s32, s32);
+#endif
 s32 func_00001E08(NsuInfo16 *out);
 void func_00001E34(Class_00004490_2 *p, paf::View *view);
 s32 func_00001E4C(void);
@@ -524,6 +527,7 @@ s32 func_00002638(void);
 s32 func_000026F8(void);
 s32 func_00002A38(void);
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
+void func_00002DB4(s32 arg0);
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
 void func_0000320C(Class_00004490_2 *p, paf::View *view);
@@ -559,6 +563,7 @@ s32 sceNetTerm(void);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc(unsigned int size);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *, s32, u32);
