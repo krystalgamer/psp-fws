@@ -158,13 +158,53 @@ s32 sceMeWrapper_driver_B655AD4E(s32 mode, s32 *ctx) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_06F0236A);
+s32 sceMeWrapper_driver_06F0236A(s32 mode, s32 *ctx) {
+    s32 ret;
+    s32 r;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        switch (mode) {
+        case 0:
+            r = func_00000D14(0, ctx, sceMeWrapper_driver_D1EA3DFD(1, ctx + 3, ctx[5], ctx[7]));
+            break;
+        case 1:
+            r = func_00000D14(1, ctx, sceMeWrapper_driver_D1EA3DFD(0xA5, ctx + 3, ctx[5], ctx[6], 0));
+            break;
+        default:
+            r = -1;
+            break;
+        }
+        ret = r;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_176BBE07);
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_DE2E7E89);
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_E67F4E0A);
+s32 sceMeWrapper_driver_E67F4E0A(s32 mode, s32 *ctx) {
+    s32 ret;
+    s32 r;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        switch (mode) {
+        case 0:
+            r = func_00000D14(0, ctx, sceMeWrapper_driver_D1EA3DFD(4, ctx[3]));
+            break;
+        case 1:
+            r = func_00000D14(1, ctx, sceMeWrapper_driver_D1EA3DFD(0xA2, ctx[3]));
+            break;
+        default:
+            r = -1;
+            break;
+        }
+        ret = r;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_1C6A60E1);
 
