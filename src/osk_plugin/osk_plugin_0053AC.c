@@ -349,7 +349,44 @@ s32 func_0000A2B8(void *ctx, SceUID fd)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007C94);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007E9C);
+s32 func_00007E9C(OskEdit *o, const void *src)
+{
+    s32 ret = 1;
+
+    if (o->view == 0) {
+        return 0;
+    }
+    if (o->text418 == 0) {
+        o->text418 = (paf::PhText *) o->view->FindWidget(D_00012230);
+    }
+    if (o->text410 == 0) {
+        o->text410 = (paf::PhText *) o->view->FindWidget(D_00012228);
+    }
+    if (o->text418 == 0 || o->text410 == 0) {
+        return 0;
+    }
+    if (o->unk468 <= 0) {
+        return 0;
+    }
+    u16 buf[0x10];
+    scePaf_D6CDB3BB(src, buf, 0x10);
+    VWStr text(buf);
+    s32 n = func_00008658(o, o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0, o->unk464, o->unk468, &text);
+    s32 len = o->unk468;
+    o->unk470 += n - len;
+    if (o->unk46C + o->unk470 < o->unk460) {
+        o->unk470 = o->unk460 - o->unk46C;
+    }
+    if (o->unk454 == 1) {
+        o->unk460 = o->unk464 + len;
+    }
+    o->unk468 = 0;
+    if (n <= 0) {
+        ret = 0;
+    }
+    func_00008408(o, o->unk454);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000AB98);
 
@@ -390,7 +427,57 @@ void func_00008164(OskEdit *o)
     o->unk46C = o->unk460;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000826C);
+void func_0000826C(OskEdit *o, s32 mode)
+{
+    if (o->unk454 == 1) {
+        switch (mode) {
+        case 0:
+            func_00008F78(o);
+            break;
+        case 1:
+            func_0000C2D4(o);
+            break;
+        case 2: {
+            s32 cur = o->unk464;
+            s32 pos = o->unk46C;
+            if (pos < cur) {
+                o->unk464 = pos;
+                o->unk460 = pos;
+                o->unk468 = 0;
+                func_00008408(o, 1);
+            }
+            break;
+        }
+        case 3: {
+            s32 pos = o->unk46C + o->unk470;
+            if (o->unk464 < pos) {
+                o->unk464 = pos;
+                o->unk460 = pos;
+                o->unk468 = 0;
+                func_00008408(o, 1);
+            }
+            break;
+        }
+        }
+    }
+    if (o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0) {
+        o->unk458 = 0;
+        if (o->onCommit != 0) {
+            o->onCommit(o->cbArg, 0);
+        }
+        func_0000B1C0(o, o->unk480);
+        func_00009C14();
+        o->unk484 = 0;
+        if (o->unk468 > 0) {
+            o->unk460 = o->unk464 + o->unk468;
+        }
+        s32 p = o->unk460;
+        o->unk470 = 0;
+        o->unk468 = 0;
+        o->unk464 = p;
+        o->unk46C = p;
+    }
+}
 
 void func_0000AD20(s32 arg0, void *arg1, s32 arg2, void *arg3) {
     sceCccSJIStoUTF16(arg1, arg2, arg3);

@@ -40,8 +40,9 @@ public:
 };
 }
 namespace paf {
-class PhText {
+class PhText : public PhWidget {
 public:
+    int ShowCaret(bool);
     int EnsureVisible();
     int EraseText(unsigned int, unsigned int);
     int GetCurrentPos() const;
@@ -640,6 +641,8 @@ extern M2C_UNK D_0000C1A0;
 #endif
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
+extern const char D_0000CAB0[];
+extern const char D_0000CAC4[];
 extern u8 D_0000D378[];
 extern OskKeyKind D_0000D384[0x15];
 extern OskKeyDef D_0000D528[0x50];
@@ -806,6 +809,7 @@ extern s32 D_0001D78C;
 extern s32 D_0001E390;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000085C;
+
 
 #ifdef __cplusplus
 extern "C++" {
@@ -1000,12 +1004,14 @@ s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
 s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
 s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin);
+s32 func_00007E9C(OskEdit *o, const void *src);
 void func_00007FB0(void);
 void func_00007FD4(void);
 void func_00007FF0(void);
 void func_00008014(void);
 void func_00008164(OskEdit *o);
 u32 func_00008210(OskEdit *o, s32 cur);
+void func_0000826C(OskEdit *o, s32 mode);
 void func_00008408(OskEdit *o, s32 a);
 void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
@@ -1177,6 +1183,7 @@ void scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
 #else
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 #endif
+s32 scePaf_D6CDB3BB(const void *src, u16 *dst, s32 n);
 #if FW_VERSION == 100
 void scePaf_F93D4E1F(OskIme *ime);
 #else
@@ -1195,6 +1202,7 @@ M2C_UNK sce_paf_private_malloc(s32);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);
+int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_strcmp(...);
 u16 *sce_paf_private_wcscpy(u16 *dst, const u16 *src);
 s32 sce_paf_private_wcslen(s32);
