@@ -46,7 +46,15 @@ void func_000023F8(VMap *m) {
     func_00002730(m);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00002414);
+// symbol: func_00002414
+VMapVal &VMap::operator[](const VStr &key) {
+    VMapIter it = Find(key);
+    if (it == End()) {
+        VMapPairLocal p(key);
+        return Insert(p.kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
 
 void VStr::Assign(const char *s) {
     s32 n;
@@ -163,7 +171,22 @@ void VMap::Clear() {
     this->count = 0;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00002920);
+// symbol: func_00002920
+VMapNode *VMap::FindNode(const VStr &key) {
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_000029F0);
 

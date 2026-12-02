@@ -139,11 +139,27 @@ public:
 #endif
 
 #ifdef __cplusplus
+int sce_paf_private_strcmp(const char *a, const char *b);
+/* the map's key comparison (a functor with an empty user dtor: each use takes a frame slot) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const VStr &a, const VStr &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
     s32 unk4;
     VStr str;
+    VMapVal() : unk0(0), unk4(0) {}
 };
 #endif
 
@@ -152,6 +168,9 @@ struct VMapVal {
 struct VMapPair {
     VStr key;
     VMapVal val;
+    VMapPair(const VStr &k) {
+        key = k;
+    }
 };
 #endif
 
@@ -161,6 +180,8 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;                 /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v) {}
 };
 #endif
 
@@ -169,6 +190,9 @@ struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const {
+        return node == o.node;
+    }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -189,8 +213,22 @@ public:
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000029F0");
     VMapInsertResult Insert(const VMapPair &kv);
+    void Rebalance(VMapNode *n) __asm__("func_00002C60");
     VMapNode *FindNode(const VStr &key) __asm__("func_00002920");
     VMapIter Find(const VStr &key) __asm__("func_000038C8");
+    VMapIter End() {
+        return VMapIter(0);
+    }
+    VMapVal &operator[](const VStr &key) __asm__("func_00002414");
+};
+#endif
+#ifdef __cplusplus
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
+public:
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const VStr &k) : kv(k) {}
 };
 #endif
 
@@ -335,6 +373,7 @@ typedef struct UpdPlane UpdPlane;
 typedef struct UpdStrLocal UpdStrLocal;
 typedef struct UpdWStrLocal UpdWStrLocal;
 typedef struct VMap VMap;
+typedef struct VMapPairLocal VMapPairLocal;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
@@ -375,6 +414,11 @@ struct UpdWStrLocal {
 };
 struct VMap {
     void *vptr;
+};
+struct VMapPairLocal {
+    void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
 };
 struct VStr {
     void *vptr;
