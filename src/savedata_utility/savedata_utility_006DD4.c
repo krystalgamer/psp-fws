@@ -1605,11 +1605,30 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000112C0);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000086FC);
 
+#if FW_VERSION == 100
+Class_000250F0::Class_000250F0(s32 arg1, bool arg2, bool arg3) {
+    unk8 = arg1;
+    unk4 = 0;
+    unk1C = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk29 = 0;
+    unk1D = (arg2 == 1) | ((arg3 == 1) << 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000886C);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000088CC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

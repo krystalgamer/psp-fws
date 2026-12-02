@@ -2854,11 +2854,30 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000098B0);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008ADC);
 
+#if FW_VERSION == 100
+Class_0001FE08::Class_0001FE08(s32 arg1, bool arg2, bool arg3) {
+    unk8 = arg1;
+    unk4 = 0;
+    unk1C = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk29 = 0;
+    unk1D = (arg2 == 1) | ((arg3 == 1) << 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008C4C);
+#endif
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008CAC);
+#endif
 
 Class_0001FE08::~Class_0001FE08() {
 }
