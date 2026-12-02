@@ -27,7 +27,18 @@ void func_00003E0C(NetconfPage *page)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_0000691C);
+void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
+{
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (err == 0) {
+        func_00005E64(1);
+        func_00008A64(2);
+        func_0000DCA0("page_config_apnet_select", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    } else {
+        func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
+    }
+}
 
 s32 func_00006A50(void)
 {
@@ -57,9 +68,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001102C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001103C);
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D1F8\nD_0001D1F8:\n.float 1.0\n.popsection");
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D1FC\nD_0001D1FC:\n.float 200.0\n.popsection");
 
 void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

@@ -29,9 +29,18 @@ void func_00008268(NetconfPage *page)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_000082EC);
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D800\nD_0001D800:\n.float 1.0\n.popsection");
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D804\nD_0001D804:\n.float 200.0\n.popsection");
+void func_000082EC(s32 job, NetconfJobResult *res, s32 arg, s32 err)
+{
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (err == 0) {
+        func_00005E64(0);
+        func_00008A64(1);
+        func_0000DCA0("page_config_apnet_select", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    } else {
+        func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004EF0);
 __asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_000113FC\nD_000113FC:\n.float 1000.0\n.popsection");
