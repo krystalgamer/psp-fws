@@ -419,7 +419,37 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_000012B4);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/usbstormgr", func_0000105C);
 
-INCLUDE_ASM("nonmatchings/usbstormgr", func_000012E8);
+s32 func_000012E8(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = *(u8 **)&s->unk3C[8];
+    s32 ret;
+    s32 n;
+
+    ret = func_0000019C(arg0, (void *)sense, s->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xE);
+    if (ret < 0)
+        goto out;
+    ret = func_0000050C((s32)buf, 0xE);
+    if (ret < 0)
+        goto out;
+    __builtin_memcpy(&s->unk0[0x8], buf + 6, 8);
+    n = buf[4];
+    *(s32 *)&s->unk50[0] = n;
+    if (n >= 0x10) {
+        sense[1] = 5;
+        ret = -1;
+        sense[2] = 0x21;
+        sense[3] = 0;
+    }
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 340
@@ -595,7 +625,39 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002644);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002464);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00002638(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = *(u8 **)&s->unk3C[8];
+    s32 ret;
+
+    ret = func_0000019C(arg0, (void *)sense, s->unk5C);
+    if (ret < 0)
+        goto out;
+    ret = func_00000170(arg0, (void *)sense, 0xBF);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xC);
+    if (ret < 0)
+        goto out;
+    if (s->keyreg < 0) {
+        sense[1] = 5;
+        sense[2] = 0x6F;
+        sense[3] = 2;
+        ret = -1;
+        goto out;
+    }
+    ret = func_0000050C((s32)buf, 0xC);
+    if (ret < 0)
+        goto out;
+    __builtin_memcpy(&s->unk0[0x20], buf + 4, 8);
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002638);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002A08);
