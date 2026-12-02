@@ -6738,7 +6738,50 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00013F84);
 INCLUDE_ASM("nonmatchings/vshmain", func_00011FA4);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+s32 func_000120FC(s32 mode) {
+    s32 view = 0;
+
+    if (mode != 1 && D_0003089C->unk4C != mode) {
+        switch (D_0003089C->unk4C) {
+        case 2:
+            view = paf::View::Find(D_00029E30);
+            break;
+        case 3:
+            view = paf::View::Find(D_00029EA8);
+            break;
+        case 4:
+            view = paf::View::Find(D_00029EE0);
+            break;
+        case 5:
+            view = paf::View::Find(D_00029F18);
+            break;
+        case 6:
+            view = paf::View::Find(D_00029F50);
+            break;
+        case 7:
+            view = paf::View::Find(D_00029F88);
+            break;
+        case 8:
+            view = paf::View::Find(D_00029FE4);
+            break;
+        case 9:
+            view = paf::View::Find(D_0002A01C);
+            break;
+        case 10:
+            view = paf::View::Find(D_0002A058);
+            break;
+        case 13:
+            view = paf::View::Find(D_0002A098);
+            break;
+        }
+        }
+        return view;
+    }
+    
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/vshmain", func_000120FC);
 #endif
 
