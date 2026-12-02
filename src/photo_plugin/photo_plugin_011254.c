@@ -73,7 +73,21 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012DDC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012E9C);
+s32 func_00012E9C(s32 arg0, s32 arg1) {
+    PhIntMapNode *n = *(PhIntMapNode **) arg0;
+    PhIntLess less; /* the comparator object (its compare is func_00012838) */
+
+    while (n != NULL) {
+        if ((u8) func_00012838((void *) arg1, &n->key)) {
+            n = n->left;
+        } else if ((u8) func_00012838(&n->key, (void *) arg1)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012F24);
 

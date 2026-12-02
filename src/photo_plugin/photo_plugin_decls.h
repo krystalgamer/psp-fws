@@ -2741,6 +2741,7 @@ s32 func_00012680(void);
 void func_000126A0(PhFileEntry *dst, const PhFileEntry *src);
 void func_000127C0(s32 *arg0);
 void func_000127FC(s32 *arg0);
+s32 func_00012838(const void *a, const void *b);
 s32 func_00012978(s32, s32);
 void func_00012A1C(s32 arg0);
 void func_00012A48(void);
@@ -2767,8 +2768,8 @@ void func_00012DDC(PArr_00018B30 *a, s32 n);
 #endif
 void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
-s32 func_00012E9C(s32, s32);
-/* the same function called with one argument (a C++ default argument?) */
+s32 func_00012E9C(s32 arg0, s32 arg1);
+/* func_00012E9C called with one argument (a C++ default argument?) */
 void *func_00012E9C_1(s32) __asm__("func_00012E9C");
 void func_00012F24(s32 a, s32 b);
 M2C_UNK func_00013074(s32, s32, M2C_UNK);
@@ -3077,7 +3078,7 @@ void func_00022E30(s32 a);
 void func_00022EB8(PhListModel *o, paf::PhXmList *list);
 #endif
 void func_00022F64(s32 arg0);
-/* (its result, the item count to redraw) */
+/* func_00022F64's result (the item count to redraw) */
 s32 func_00022F64_r(s32 arg0) __asm__("func_00022F64");
 s32 func_00022F88(s32, s32);
 void func_00024004(void *ret, Quad *q, s32 dir);
