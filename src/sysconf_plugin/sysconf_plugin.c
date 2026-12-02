@@ -2147,14 +2147,14 @@ void func_000037C4(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000037E0);
 #endif
 
-void Str_0000077C::Assign(const char *s)
+Str_0000077C &Str_0000077C::Assign(const char *s)
 {
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_strlen(s);
     }
-    Assign(s, len);
+    return Assign(s, len);
 }
 
 #if FW_VERSION == 100
@@ -8207,7 +8207,40 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014798);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CCE4);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000C060(paf::PhXmList *w)
+{
+    D_00013158 = w->GetFocus();
+    if ((u32) D_00013158 >= 2) {
+        func_0000D430(w->unk1D0, 0x80108302, 0, 0);
+        return;
+    }
+    func_00016A7C(w, 1);
+    if ((u32) D_00013158 < 2) {
+        paf::View *view = (paf::View *) paf::View::Find(D_0001CCE4);
+        if (view != 0) {
+            view->PageActivate(view->unk1C8);
+            return;
+        }
+        InputDevice_PspPad_Lock();
+        paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+        SysconfPluginIface *iface = (SysconfPluginIface *) mod.GetInterface(1);
+        paf::View::InitParam param;
+
+        param.name.Assign(D_0001CCE4);
+        param.module.Assign("sysconf_plugin");
+        param.iface = *iface;
+        param.rco.Assign("flash0:/vsh/resource/auth_plugin.rco");
+        param.unk34 = 0x31;
+        param.unk4C = 0xC;
+        paf::View::Load(param, (void (*)(paf::View *)) func_00014798);
+    } else {
+        func_0000EAF0_3(&D_0001F31C, D_00013158, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C060);
 #endif
 

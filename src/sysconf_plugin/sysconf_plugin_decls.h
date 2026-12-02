@@ -293,7 +293,7 @@ public:
     ~Str_0000077C();
     Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
     Str_0000077C &Assign(const char *s, s32 len) __asm__("func_00003BCC");
-    void Assign(const char *s) __asm__("func_000038AC");
+    Str_0000077C &Assign(const char *s) __asm__("func_000038AC");
     char operator[](s32 i) const { return buf[i]; }
     char *buf;
     s32 len;
@@ -766,6 +766,34 @@ struct VMap {
 };
 #endif
 
+#ifdef __cplusplus
+/* a plugin's interface table (Module::GetInterface(1)) */
+struct SysconfPluginIface {
+    void (*unk0)(void);
+    void (*unk4)(void);
+    void (*unk8)(void);
+};
+void func_0000229C(s32 arg0);
+/* 1.00 layout (as dialogmain's and game's) */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_0000229C((s32) &this->map);
+    }
+    Str_0000077C name;
+    Str_0000077C module;
+    SysconfPluginIface iface;
+    Str_0000077C rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
 extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];
