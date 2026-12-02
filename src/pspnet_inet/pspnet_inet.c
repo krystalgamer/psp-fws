@@ -419,9 +419,90 @@ s32 sceNetConfigSetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetTcpcbstat);
+#if FW_VERSION < 201
+int sceNetInetGetTcpcbstat(int *sizep, struct SceNetInetTcpcbstat *buf) {
+    struct inpcb *inp;
+    struct SceNetInetTcpcbstat *prev;
+    struct SceNetInetTcpcbstat *p;
+    int n;
+    int s;
 
+    n = 0;
+    s = _sce_pspnet_spllock();
+    p = buf;
+    prev = NULL;
+    for (inp = tcbtable.inpt_queue.cqh_first; inp != (struct inpcb *)&tcbtable.inpt_queue; inp = inp->inp_queue.cqe_next) {
+        n++;
+        if (buf == NULL) {
+            continue;
+        }
+        if (*sizep < n) {
+            n--;
+            break;
+        }
+        if (prev != NULL) {
+            prev->next = p;
+        }
+        prev = p;
+        memset_i(p, 0, sizeof(*p));
+        p->ts_so_snd_sb_cc = inp->inp_socket->so_snd.sb_cc;
+        p->ts_so_rcv_sb_cc = inp->inp_socket->so_rcv.sb_cc;
+        memcpy_i(&p->laddr, &inp->inp_laddr, sizeof(p->laddr));
+        memcpy_i(&p->faddr, &inp->inp_faddr, sizeof(p->faddr));
+        p->lport = inp->inp_lport;
+        p->fport = inp->inp_fport;
+        p->t_state = ((struct tcpcb *)inp->inp_ppcb)->t_state;
+        p++;
+    }
+    _sce_pspnet_splunlock(s);
+    *sizep = n * sizeof(struct SceNetInetTcpcbstat);
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetTcpcbstat);
+#endif
+
+#if FW_VERSION < 201
+int sceNetInetGetUdpcbstat(int *sizep, struct SceNetInetUdpcbstat *buf) {
+    struct inpcb *inp;
+    struct SceNetInetUdpcbstat *prev;
+    struct SceNetInetUdpcbstat *p;
+    int n;
+    int s;
+
+    n = 0;
+    s = _sce_pspnet_spllock();
+    p = buf;
+    prev = NULL;
+    for (inp = udbtable.inpt_queue.cqh_first; inp != (struct inpcb *)&udbtable.inpt_queue; inp = inp->inp_queue.cqe_next) {
+        n++;
+        if (buf == NULL) {
+            continue;
+        }
+        if (*sizep < n) {
+            n--;
+            break;
+        }
+        if (prev != NULL) {
+            prev->next = p;
+        }
+        prev = p;
+        memset_i(p, 0, sizeof(*p));
+        p->ts_so_snd_sb_cc = inp->inp_socket->so_snd.sb_cc;
+        p->ts_so_rcv_sb_cc = inp->inp_socket->so_rcv.sb_cc;
+        memcpy_i(&p->laddr, &inp->inp_laddr, sizeof(p->laddr));
+        memcpy_i(&p->faddr, &inp->inp_faddr, sizeof(p->faddr));
+        p->lport = inp->inp_lport;
+        p->fport = inp->inp_fport;
+        p++;
+    }
+    _sce_pspnet_splunlock(s);
+    *sizep = n * sizeof(struct SceNetInetUdpcbstat);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", sceNetInetGetUdpcbstat);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00001D50(void) {

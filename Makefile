@@ -66,7 +66,7 @@ $(BUILD)/%.bin.o: %.bin
 $(BUILD)/%.c.o: %.c $$(wildcard $$(dir $$*)*.h)
 	@mkdir -p $(@D)
 	$(CPP) $(CPPFLAGS) $$(python3 tools/cc_of.py $< $(VERSION) --cpp) $< | $$(set -- $$(python3 tools/cc_of.py $< $(VERSION)); echo $(TOOLS)/$$1; shift; echo $$@) $(CFLAGS) -o $(BUILD)/$*.c.s
-	$(PSP_AS) $$(python3 tools/cc_of.py $< $(VERSION) --as) -EL -G0 -mulsw -Iinclude -Itmp/asm/$(VERSION)/$(MODULE) -o $@ $(BUILD)/$*.c.s
+	$(PSP_AS) -EL -G0 -mulsw $$(python3 tools/cc_of.py $< $(VERSION) --as) -Iinclude -Itmp/asm/$(VERSION)/$(MODULE) -o $@ $(BUILD)/$*.c.s
 	$(PYTHON) tools/fix_old_gas.py --text-align $$(grep -oP "text-align: \K[0-9]+" $< || echo 4) --data-align 4 $@
 
 $(ELF): $(O_FILES) $(LD_SCRIPT)

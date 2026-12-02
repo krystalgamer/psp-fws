@@ -11,6 +11,7 @@ typedef struct {
 typedef char chk_SceSysregIntrState[(sizeof(SceSysregIntrState) == 8) ? 1 : -1];
 
 extern s32 D_000025C0;
+extern s32 D_00002BA0;
 extern M2C_UNK D_00002BD0;
 extern float g_pllFrequency;
 extern const float g_pllRatio[16];
