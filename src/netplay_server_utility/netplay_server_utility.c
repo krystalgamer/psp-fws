@@ -518,7 +518,20 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000FD8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000073C);
+void func_0000073C(s32 arg0, paf::PhWidget *w) {
+    s32 err;
+    paf::PhScene *scene;
+
+    w->KillTimerCB(2);
+    err = func_00001EDC();
+    if (err == 0) {
+        func_000005F4(2);
+        return;
+    }
+    scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    sce_paf_private_printf("vshGameNetplayAbortUpload error\n");
+    func_00000C28(scene, err, 0);
+}
 
 void func_000007E8(void) {
     func_000005F4(1);
@@ -585,7 +598,23 @@ s32 func_00000A38(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00000AB8(s32 arg0, paf::PhWidget *w, s32 arg2, s32 err) {
+    vsh::ShowButtonNavigation_Back(1);
+    if (err == 0) {
+        D_00003D18 = 1;
+        return;
+    }
+    if (D_00003D20 != 0) {
+        D_00003D20->HideDelete();
+        D_00003D20 = 0;
+    }
+    D_00003D18 = 3;
+    func_00000C28(NSU_WIDGET_CAST(paf::PhScene, w), err, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000AB8);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -668,7 +697,16 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000F18);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000B90);
+void func_00000B90(s32 arg0, paf::PhWidget *w, s32 arg2, s32 err) {
+    if (err == (s32) 0x80410C0A) {
+        return;
+    }
+    if (err == 0) {
+        func_00000678((s32) D_0000381C, (s32) D_000041CC);
+        return;
+    }
+    func_00000C28(NSU_WIDGET_CAST(paf::PhScene, w), err, 0);
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000C28);
 #endif

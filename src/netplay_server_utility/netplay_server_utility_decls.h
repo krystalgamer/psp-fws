@@ -40,6 +40,18 @@ namespace vsh {
 }
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+}
+#define NSU_WIDGET_CAST(T, w) ((w) != 0 && (w)->vIsInherit(T::WidgetType()) ? (T *) (w) : (T *) 0)
+#endif
+
 /* callback table handed in by the caller (D_00003CF0, D_00003CEC) */
 typedef struct NsuCallbacks {
     void *unk0[6];
@@ -240,6 +252,7 @@ typedef void (*func_ptr)(void);
 typedef struct Arr_00003514 Arr_00003514;
 typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
+typedef struct PhScene PhScene;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
 typedef struct VAlloc VAlloc;
@@ -267,6 +280,9 @@ struct Class_00004490_2 {
     s32 unk18;
     s32 unk1C;
 };
+struct PhScene {
+    void *vptr;
+};
 struct Str_000005CC {
     void *vptr;
 };
@@ -285,6 +301,9 @@ extern s8 D_0000375C;
 extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
+#if FW_VERSION == 100
+extern const char D_0000381C[];
+#endif
 #if FW_VERSION == 100
 extern u8 D_00003BD8;
 #endif
@@ -331,6 +350,9 @@ extern s8 D_00004154;
 extern s32 D_00004160;
 extern M2C_UNK D_0000416C;
 extern s8 D_00004174;
+#if FW_VERSION == 100
+extern const char D_000041CC[];
+#endif
 extern M2C_UNK D_000043B8;
 extern s32 D_00004490;
 extern M2C_UNK D_00004570;
@@ -384,6 +406,9 @@ s32 func_000005F4(s32);
 s32 func_00000634(s32);
 void func_00000678(s32 arg0, s32 arg1);
 M2C_UNK func_000006D4(M2C_UNK);
+#if FW_VERSION == 100
+void func_0000073C(s32, paf::PhWidget *);
+#endif
 void func_000007E8(void);
 void func_00000804(void);
 #if FW_VERSION == 100
@@ -393,8 +418,20 @@ void func_000008EC(void);
 void func_00000908(void);
 void func_00000928(void);
 s32 func_00000A38(void);
+#if FW_VERSION == 100
+void func_00000AB8(s32, paf::PhWidget *, s32, s32);
+#endif
 void func_00000B70(void);
+#if FW_VERSION == 100
+void func_00000B90(s32, paf::PhWidget *, s32, s32);
+#else
 void func_00000B90(void);
+#endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00000C28(paf::PhScene *, s32, s32);
+#endif
+#endif
 void func_00000D4C(void);
 void func_00000F3C(void);
 #if FW_VERSION == 100
