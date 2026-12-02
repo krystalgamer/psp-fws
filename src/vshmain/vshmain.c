@@ -10653,22 +10653,17 @@ VList::VList() : count(0) {
 }
 
 #if FW_VERSION < 201
-void func_0000F08C(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+VList::~VList() {
+    VListNode *h = this->head;
+    VListNode *n = h->next;
 
-    var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
-            sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+    while (n != h) {
+        VListNode *next = n->next;
+        sce_paf_private_free2(n);
+        h = this->head;
+        n = next;
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(h);
 }
 #endif
 

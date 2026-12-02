@@ -663,6 +663,7 @@ public:
     s32 count;
     s32 unk8;
     VList();
+    ~VList();
     VListIter begin() const { return VListIter(head->next); }
     VListIter end() const { return VListIter(head); }
 };
@@ -2375,7 +2376,6 @@ void func_0000EFE0(s32 *arg0, s32 arg1);
 void func_0000F000(s32 *arg0, s32 arg1);
 void func_0000F040(void);
 void func_0000F05C(void);
-void func_0000F08C(void **arg0);
 s32 func_0000F08C_v103(void);
 void ***func_0000F22C(void ***arg0, void *arg1, void **arg2);
 void func_0000F360(s32 *arg0, s32 arg1);

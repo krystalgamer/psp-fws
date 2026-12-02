@@ -690,3 +690,4 @@ _ZN14Class_0002A540D1Ev = 0x000090F0; // type:func
 _ZN14Class_0002A540D0Ev = 0x00009100; // type:func
 _ZN14Class_0002ABF0D1Ev = 0x0000F6A0; // type:func
 _ZN14Class_0002ABF0D0Ev = 0x0000F6B0; // type:func
+_ZN5VListD1Ev = 0x0000F08C; // type:func
