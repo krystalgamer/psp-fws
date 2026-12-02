@@ -506,9 +506,47 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008D44);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008E68);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008F78);
+s32 func_00008F78(OskEdit *o) {
+    s32 cur = o->unk460;
+    if (cur <= 0) {
+        return 0;
+    }
+    if (o->unk470 > 0 && cur <= o->unk46C) {
+        return 0;
+    }
+    if (o->unk468 > 0) {
+        o->unk460 = o->unk464;
+        o->unk468 = 0;
+        func_00008408(o, o->unk454);
+    } else {
+        o->unk460 = cur - 1;
+        o->unk464 = o->unk464 - 1;
+        o->unk468 = 0;
+        func_00008408(o, o->unk454);
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C2D4);
+s32 func_0000C2D4(OskEdit *o) {
+    s32 len = o->text418->GetTextLength();
+    s32 cur = o->unk460;
+    if (cur >= len) {
+        return 0;
+    }
+    if (o->unk470 > 0 && cur >= o->unk46C + o->unk470) {
+        return 0;
+    }
+    if (o->unk468 > 0) {
+        o->unk468 = 0;
+        func_00008408(o, o->unk454);
+    } else {
+        o->unk460 = cur + 1;
+        o->unk468 = 0;
+        o->unk464 = o->unk464 + 1;
+        func_00008408(o, o->unk454);
+    }
+    return 1;
+}
 
 s32 func_000090A0(OskEdit *o)
 {
@@ -864,7 +902,19 @@ void func_0000E8C4(s32 a, s32 b)
     }
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00009FD8);
+s32 func_00009FD8(void) {
+    if (D_0000F388 == 0) {
+        return 0;
+    }
+    if (D_0000F364.cb0C == 0) {
+        return 0;
+    }
+    if (D_0000F364.Convert != 0) {
+        char buf[64];
+        return D_0000F364.cb0C(D_0001D780, func_0000A240(buf, 64, D_0000F388));
+    }
+    return D_0000F364.cb0C(D_0001D780, D_0000F388);
+}
 
 void func_0000EAD8(s32 a)
 {
@@ -900,7 +950,19 @@ void func_0000EBB8(void)
     }
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A1B8);
+s32 func_0000A1B8(void) {
+    if (D_0000F388 == 0) {
+        return 0;
+    }
+    if (D_0000F364.cb08 == 0) {
+        return 0;
+    }
+    if (D_0000F364.Convert != 0) {
+        char buf[64];
+        return D_0000F364.cb08(D_0001D780, func_0000A240(buf, 64, D_0000F388));
+    }
+    return D_0000F364.cb08(D_0001D780, D_0000F388);
+}
 
 char *func_0000A240(char *dst, s32 size, const char *src)
 {
