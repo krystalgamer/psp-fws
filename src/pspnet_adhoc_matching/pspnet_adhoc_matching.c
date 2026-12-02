@@ -496,7 +496,32 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001F3C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000194C);
+s32 func_0000194C(u8 *ctx, s32 len, void *data) {
+    s32 size;
+    u8 *buf;
+    u16 l;
+    u32 v;
+
+    size = len + 12;
+    buf = (u8 *)func_00003104(size);
+    if (buf == NULL)
+        return 0x80410809;
+    buf[0] = 1;
+    buf[1] = 1;
+    l = __builtin_allegrex_wsbh((u16)(len + 8));
+    __builtin_memcpy(buf + 2, &l, 2);
+    v = __builtin_allegrex_wsbw(M2C_FIELD(ctx, u32 *, 0x20));
+    __builtin_memcpy(buf + 4, &v, 4);
+    v = __builtin_allegrex_wsbw(M2C_FIELD(ctx, u32 *, 0x24));
+    __builtin_memcpy(buf + 8, &v, 4);
+    if (len > 0)
+        func_00002ED8(buf + 12, data, len);
+    if (M2C_FIELD(ctx, s32 *, 0x48) != 0)
+        func_00002824(M2C_FIELD(ctx, s32 *, 0x48));
+    M2C_FIELD(ctx, s32 *, 0x44) = size;
+    M2C_FIELD(ctx, u8 **, 0x48) = buf;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1928,6 +1953,7 @@ typedef struct AmNode5 {
 } AmNode5;
 s32 sceKernelTryAllocateVpl(s32, s32, void *);
 s32 sceKernelReferVplStatus(s32, void *);
+
 AmNode5 *func_00002A74(u8 *ctx, AmMac5 *mac) {
     AmVplInfo info;
     AmNode5 *node;
