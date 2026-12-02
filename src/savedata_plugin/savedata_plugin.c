@@ -4,6 +4,13 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o);
+#endif
+
 /* the module's instance of the paf smart pointer for Mp_00005BC4 (explicit specializations, defined below) */
 template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef();
 template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p);
@@ -906,10 +913,16 @@ void func_0000206C(s32 arg0, struct Unk_func_0000206C_1 *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
+}
+#else
 void _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00002144();
 }
+#endif
 
 Str_000020C4::~Str_000020C4() {
     if (this->buf != &PRX_ZERO) {
@@ -927,7 +940,15 @@ void VWStr::Assign(const u16 *s) {
     Assign(s, n);
 }
 
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002144);
+#endif
 
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
@@ -2149,7 +2170,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000068BC);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000E180);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o) : ptr(o.ptr) {
+    AddRef();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005630);
 #endif
 
