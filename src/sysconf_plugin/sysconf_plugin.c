@@ -9756,9 +9756,16 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015F54);
 __asm__(".globl _ZTV14SysconfPageMgr\n_ZTV14SysconfPageMgr = D_0001EF18 - 8\n");
 __asm__("_ZTV11PageManager = 0\n");
 
+#if FW_VERSION == 100
+SysconfPageMgr::SysconfPageMgr(int a) : PageManager(a), unk30(-1)
+{
+    menuPage.Assign(D_00012030);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN14SysconfPageMgrC2Ei);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN14SysconfPageMgrC1Ei);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00012030);
 #endif
