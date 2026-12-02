@@ -158,6 +158,7 @@ class PhXmList : public PhWidget {
 public:
     void SetLabelAlpha(float alpha, float time, float delay);
     void SetOtherItemAlpha(float alpha, float time, float delay);
+    int ItemScale(int item, const vec4 &scale, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -331,6 +332,12 @@ typedef struct SceIoStat {
     SceIoStatTime st_mtime;     /* +0x30 */
     u32 st_private[6];          /* +0x40 */
 } SceIoStat;
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];           /* +0x58 */
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
 
 /* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
 typedef SceIoStat GameItemDetail;
@@ -860,7 +867,7 @@ struct VStr {
 #endif
 
 extern const char D_00010698[];
-extern M2C_UNK D_00010C3C;
+extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
 extern const char D_00011378[];
@@ -875,6 +882,9 @@ extern func_ptr D_00011564[];
 extern Class_00012158 D_0001157C;
 #endif
 extern s32 D_00011580;
+#ifdef __cplusplus
+extern paf::View *D_00011584;
+#endif
 extern GameFadeIface *D_0001158C;
 extern GameHostFuncs *D_00011590;
 extern s32 D_00011594;
@@ -917,6 +927,7 @@ extern const char D_00011AF0[];
 extern const char D_00011AFC[];
 extern const char D_00011B0C[];
 extern const char D_00011B3C[];
+extern const char D_00011B64[];
 extern const char D_00011B84[];
 extern const u16 D_00011B98[];
 extern s32 D_00011CA0;
@@ -936,6 +947,8 @@ extern s32 D_00011DEC;
 extern s32 D_00012094;
 extern M2C_UNK D_00012158;
 extern const char D_0001222C[];
+extern const char D_0001223C[];
+extern const char D_00012240[];
 extern const char D_00012258[];
 extern const char D_000122A0[];
 extern s8 D_000122C8;
@@ -991,7 +1004,7 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK D_000122E8(...);
-M2C_UNK InputDevice_PspPad_Lock(...);
+void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
@@ -1159,7 +1172,9 @@ s32 func_0000465C(void *arg);
 #ifdef __cplusplus
 void func_00004970(paf::PhWidget *w);
 #endif
-void func_00004A54(void);
+#ifdef __cplusplus
+void func_00004A54(s32 result, paf::PhWidget *plane);
+#endif
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1374,12 +1389,17 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceCccUTF8toUTF16(u16 *dst, u32 size, const u8 *src);
 s32 sceIoClose(SceUID fd);
+s32 sceIoDclose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+SceUID sceIoDopen(const char *path);
+s32 sceIoDread(SceUID fd, SceIoDirent *ent);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
 SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceIoRead(SceUID fd, void *buf, u32 size);
+s32 sceIoRemove(const char *path);
+s32 sceIoRmdir(const char *path);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
@@ -1389,7 +1409,7 @@ M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
 #ifdef __cplusplus
-s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, void *arg);
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(s32 result, paf::PhWidget *plane), s32 a4, s32 a5, void *arg);
 #endif
 void sceVshCommonGui_1BCCB74A(s32 gui, float time, float delay);
 void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
@@ -1409,6 +1429,7 @@ void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
 s32 sce_paf_private_wcslen(const u16 *s);

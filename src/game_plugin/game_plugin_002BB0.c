@@ -620,7 +620,24 @@ void func_00004970(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
 #endif
 
+#if FW_VERSION == 100
+void func_00004A54(s32 result, paf::PhWidget *plane)
+{
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    if (result == 0) {
+        D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(0.5f, 0.5f, 1.0f, 1.0f), 200.0f, 0.0f);
+        InputDevice_PspPad_Lock();
+        D_00011684 = sceVshCommonGui_1A6F3382(plane, &Str_00000E88Local(scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B64, -1)).str, 3, 0, 2, 0, 0);
+        func_00002B1C(plane, func_00004970, 0);
+    } else {
+        D_00011584->PlaySound(D_00010C3C);
+        func_000042D8();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004A54);
+#endif
 
 #if FW_VERSION == 100
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
