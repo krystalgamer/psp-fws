@@ -89,7 +89,7 @@ public:
     PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D);
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
     virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
-    virtual int vfunc54(int a, float f);                   /* +0x54 (1.00; auth: plane, id 0x1000003) */
+    virtual void vfunc54(int a, float f);                   /* +0x54 (1.00; auth: plane, id 0x1000003) */
     virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
     PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
     PAF_VSLOT(1A);

@@ -142,31 +142,14 @@ struct Unk_vt_func_0000086C_temp_v0 {
     M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);
 };
 
-struct UpdApp {
-#ifdef __cplusplus
-    UpdApp();
-#endif
-    paf::View *unk0;
-    u8 pad4[0x3C];
-    u8 unk40;
-    u8 pad41[0x3];
-    s32 unk44;
-    u8 pad48[0x4];
-    s32 unk4C;
-    u8 pad50[0x11];
-    u8 unk61;
-    u8 pad62[0x1E];
-#if FW_VERSION >= 201
-    s32 unk80;
-    s8 unk84;
-#endif
-};
-
-/* interface 1 of the system plugin view (function table) */
+/* interface 1 of a plugin view (function table) */
 typedef struct UpdSysIface {
     void *unk0[3];
     void (*unkC)(s32 arg);
     void (*unk10)(s32 arg);
+    void *unk14[2];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
 } UpdSysIface;
 
 #ifdef __cplusplus
@@ -240,12 +223,28 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an animated item driven by func_00004740 */
-struct UpdItem {
+/* the plugin's application object (singleton func_00005364) */
+struct UpdApp {
+#ifdef __cplusplus
+    UpdApp();
+#endif
     paf::View *unk0;
-    struct Unk_func_00004E0C_0 unk4; /* a growable array (capacity at +8) */
+    struct Unk_func_00004E0C_0 unk4;   /* a growable string array */
     s32 unk10;
     VStr unk14;
+    u8 pad20[0x20];
+    u8 unk40;
+    u8 pad41[0x3];
+    s32 unk44;
+    u8 pad48[0x4];
+    s32 unk4C;
+    u8 pad50[0x11];
+    u8 unk61;
+    u8 pad62[0x1E];
+#if FW_VERSION >= 201
+    s32 unk80;
+    s8 unk84;
+#endif
 };
 #endif
 
@@ -319,6 +318,8 @@ extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
 extern const char D_0000555C[];
 extern M2C_UNK D_000059F8;
+extern const paf::EventFunctionEntry D_00005A04[];
+extern u8 D_00005A88[];
 #if FW_VERSION == 100
 extern UpdApp *D_00005AD0;
 #endif
@@ -331,6 +332,7 @@ extern s32 D_00006298;
 extern s32 D_00006364;
 extern func_ptr D_00007280[];
 extern const char D_000073BC[];
+extern const char D_000073F8[]; /* "system_plugin" */
 extern const char D_0000743C[];
 extern s32 D_0000751C;
 extern M2C_UNK D_00007520;
@@ -390,6 +392,7 @@ M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 s32 func_00000180(void);
+void func_0000019C(paf::View *view);
 void func_00000210(void);
 void func_00000214_v250(void);
 void func_0000023C(void);
@@ -485,23 +488,23 @@ s32 func_00003F30(void *arg0);
 s32 func_00004010(void);
 void func_00004184(void);
 s32 func_000042E4(void);
-void func_0000439C(UpdItem *p, paf::View *view);
+void func_0000439C(UpdApp *p, paf::View *view);
 void func_000043A0(void *arg0);
 s32 func_000043D4(s32, s32);
 s32 func_00004490(s32);
-void func_0000454C(UpdItem *p, const char *name);
-void func_000046B4(UpdItem *p, s32 root);
-void func_00004740(UpdItem *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
+void func_0000454C(UpdApp *p, const char *name);
+void func_000046B4(UpdApp *p, paf::PhWidget *w);
+void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 s32 func_0000493C(s32);
 M2C_UNK func_0000495C(...);
 s32 func_00004A80(s32 arg0, paf::PhWidget *w);
-void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdItem *item);
+void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *item);
 s32 func_00004B3C(s32, s32);
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004BFC(s32 arg0);
-void func_00004C24(UpdItem *p, const char *s, vec4 v, float f);
+void func_00004C24(UpdApp *p, const char *s, vec4 v, float f);
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-void func_00004CC4(UpdItem *p, vec4 v, float f);
+void func_00004CC4(UpdApp *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);
 M2C_UNK func_00004D40(...);
 void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1);

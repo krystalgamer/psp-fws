@@ -88,9 +88,30 @@ void func_0000015C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000019C);
+#if FW_VERSION < 103
+void func_0000019C(paf::View *view) {
+    paf::View *sys;
 
+    func_0000439C(func_00005364(), view);
+    view->SetEventHandler(D_00005A04);
+    view->SetInterface(1, D_00005A88);
+    sys = (paf::View *) paf::View::Find(D_000073F8);
+    if (sys != 0) {
+        UpdSysIface *iface = (UpdSysIface *) sys->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk1C(view);
+            iface->unk20(view);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/update_plugin", func_0000019C);
+#endif
+
+#if FW_VERSION < 201
 void func_0000023C(void) {
     func_00003C04(func_00005364());
 }
@@ -2262,7 +2283,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003F20);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004308);
 #endif
 
-void func_0000439C(UpdItem *p, paf::View *a) {
+void func_0000439C(UpdApp *p, paf::View *a) {
     p->unk0 = a;
     func_00004E0C(&p->unk4, 0x10);
     func_00004E40(&p->unk4);
@@ -2300,7 +2321,14 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00007BA8);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007BBC);
 
+#if FW_VERSION == 100
+void func_000046B4(UpdApp *p, paf::PhWidget *w) {
+    w->SetVisible(1, 0.0f);
+    w->ShowFade(300.0f, true, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000046B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004714);
 
@@ -2333,7 +2361,7 @@ void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_0000493C((s32) arg3);
 }
 
-void func_00004CC4(UpdItem *p, vec4 v, float f) {
+void func_00004CC4(UpdApp *p, vec4 v, float f) {
     func_00004740(p, func_00004C94, v, p, f);
 }
 
