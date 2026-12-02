@@ -37,6 +37,17 @@ def main():
     src_dir = _sd(ver, mod)
     elf = ELFFile(open(ROOT / "tmp/build" / ver / f"{mod}.elf", "rb"))
     addr = {s.name: s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols() if s.name}
+    # NAME@STEM=SYM: the entry NAME of src/<mod>/<STEM>.c whose symbol is SYM (e.g. an operator= that several
+    # sources define)
+    in_stem = {}
+    for i, spec in enumerate(specs):
+        nm, _, cf = spec.partition(":")
+        m = re.fullmatch(r"(.+?)(?:@(\w+))?(?:=(\w+))?", nm)
+        if m and (m[2] or m[3]):
+            in_stem[m[1]] = m[2]
+            if m[3] in addr:
+                addr[m[1]] = addr[m[3]]
+            specs[i] = f"{m[1]}:{cf}"
     text_end = max((s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols()
                     if s["st_info"]["type"] == "STT_FUNC"), default=0)
     text_off = ELFFile(open(ROOT / "tmp/baserom" / ver / f"{mod}.prx", "rb")).get_segment(0)["p_offset"]
@@ -91,7 +102,7 @@ def main():
     cuts = {}
     for spec in specs:
         name, _, cflags = spec.partition(":")
-        owner = next((f for f in files if any(e.name == name and e.kind in ("asm", "cfunc") and vn in e.vers
+        owner = next((f for f in files if (not in_stem.get(name) or f.stem == in_stem[name]) and any(e.name == name and e.kind in ("asm", "cfunc") and vn in e.vers
                                                for e in FM.parse(f.read_text(), fv))), None)
         if owner is None:
             sys.exit(f"{name}: no INCLUDE_ASM entry or definition for {ver} in {src_dir}")
