@@ -360,6 +360,17 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000613C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    ~Arr_0000613C();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *prev;
     VListNode *next;
@@ -404,19 +415,6 @@ class VListItem {
 public:
     virtual ~VListItem();
     s32 id;                 /* +0x04 */
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000613C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    VAlloc alloc;           /* the (empty) allocator: 0x10 bytes in all */
-    Arr_0000613C(const VAlloc &a = VAlloc());
-    ~Arr_0000613C();
 };
 #endif
 
@@ -1002,9 +1000,6 @@ extern paf::Module *D_000116A8;
 #endif
 extern s32 D_000116AC_v100;
 extern s32 D_000116B0;
-#ifdef __cplusplus
-extern Arr_0000613C D_000116B4;
-#endif
 extern s32 D_000116C4;
 extern s32 D_000116C8;
 extern s32 D_000116CC;

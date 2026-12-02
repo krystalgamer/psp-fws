@@ -18,17 +18,11 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 #if FW_VERSION < 201
-#if FW_VERSION == 100
-Arr_0000613C::Arr_0000613C(const VAlloc &a) : data(0), count(0), capacity(0), alloc(a)
-{
-}
-#else
 void func_0000612C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
-#endif
 
 Arr_0000613C::~Arr_0000613C() {
     VArrElem *p = this->data;

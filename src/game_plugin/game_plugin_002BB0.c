@@ -1966,11 +1966,7 @@ void func_00006030(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
-/* the job list, constructed and destroyed by this TU's static initialization (func_0000606C, called by
-   _GLOBAL__I/_D func_000060EC/func_0000610C from .ctors/.dtors) */
-Arr_0000613C D_000116B4;
-#elif FW_VERSION < 201
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000606C);
 
 void func_000060EC(void) {
