@@ -302,7 +302,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021908);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
+
+void func_000002A0(void) {
+    s32 g = (s32) D_00022EE0;
+
+    if (g != 0) {
+        void *v = M2C_FIELD(g, void **, 0x1C);
+
+        D_00021CA4 = 0;
+        M2C_FIELD(*(void ***) v, void (**)(void *, const char *, s32), 0x54)(v, D_00020738, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000002A0);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

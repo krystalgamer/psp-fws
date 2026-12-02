@@ -1939,6 +1939,7 @@ struct VWStr {
 };
 #endif
 
+extern const char D_00020738[];  /* "page_listdata" */
 extern char D_00020748;  /* "savedata_plugin" */
 extern M2C_UNK D_00020768;
 #if FW_VERSION == 100
@@ -2139,6 +2140,7 @@ void func_0000015C_v250(void);
 void func_0000015C_v260(void);
 void func_00000164(void);
 u8 func_00000170(void);
+void func_000002A0(void);
 void func_0000030C(void);
 void func_00000348(s32 arg0);
 void func_0000036C(M2C_UNK **arg0);

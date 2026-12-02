@@ -87,6 +87,7 @@
   "func_0000015C_v260": "void func_0000015C_v260(void);",
   "func_00000164": "void func_00000164(void);",
   "func_00000170": "u8 func_00000170(void);",
+  "func_000002A0": "void func_000002A0(void);",
   "func_0000030C": "void func_0000030C(void);",
   "func_00000348": "void func_00000348(s32 arg0);",
   "func_0000036C": "void func_0000036C(M2C_UNK **arg0);",
@@ -942,6 +943,7 @@
   "x_savedata_utility_SuPair120": "/* two (a, b) pairs compared by func_00012C64 (real type unknown) */\ntypedef struct SuPair120 {\n    u8 unk0[0x11C];\n    s32 unk11C;\n    s32 unk120;\n    s32 unk124;\n    s32 unk128;\n} SuPair120;"
  },
  "vars": {
+  "D_00020738": "extern const char D_00020738[];  /* \"page_listdata\" */",
   "D_00020748": "extern char D_00020748;  /* \"savedata_plugin\" */",
   "D_00020768": "extern M2C_UNK D_00020768;",
   "D_00020A08": "#if FW_VERSION == 100\nextern s32 D_00020A08;\n#endif",
