@@ -49,7 +49,43 @@ M2C_UNK *get_ctype_table(void) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/sysclib", strtok_r);
+char *strtok_r(char *s, const char *delim, char **last)
+{
+    const char *d;
+    char *tok;
+    char c;
+    s32 found;
+
+    if (s == NULL && (s = *last) == NULL)
+        return NULL;
+    while ((c = *s++) != 0) {
+        found = 0;
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found)
+            break;
+    }
+    if (c == 0) {
+        *last = NULL;
+        return NULL;
+    }
+    tok = s - 1;
+    while ((c = *s++) != 0) {
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                s[-1] = 0;
+                *last = s;
+                return tok;
+            }
+        }
+    }
+    *last = NULL;
+    return tok;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strtol);
 
@@ -188,7 +224,43 @@ INCLUDE_ASM("nonmatchings/sysclib", strtok);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysclib", strtok_r);
+char *strtok_r(char *s, const char *delim, char **last)
+{
+    const char *d;
+    char *tok;
+    char c;
+    s32 found;
+
+    if (s == NULL && (s = *last) == NULL)
+        return NULL;
+    while ((c = *s++) != 0) {
+        found = 0;
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found)
+            break;
+    }
+    if (c == 0) {
+        *last = NULL;
+        return NULL;
+    }
+    tok = s - 1;
+    while ((c = *s++) != 0) {
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                s[-1] = 0;
+                *last = s;
+                return tok;
+            }
+        }
+    }
+    *last = NULL;
+    return tok;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strtol);
 #endif
