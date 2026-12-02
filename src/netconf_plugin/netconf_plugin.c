@@ -3548,7 +3548,48 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000128C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000023C8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_000013A8(s32 conf, s32 type)
+{
+    s32 buf[0x20];
+    s32 ret = 0;
+
+    if (conf != 0) {
+        return 0x80000100;
+    }
+    if (func_00001850(type) != 0) {
+        switch (type) {
+        case 3:
+            if (D_00012EA0 == 1) {
+                sce_paf_private_memcpy(buf, D_00012CB0, 0xD);
+            } else {
+                sce_paf_private_memset(buf, 0, 0xD);
+            }
+            break;
+        case 0xC:
+            sce_paf_private_memcpy(buf, D_00012D98, 0x80);
+            break;
+        case 2:
+            if (D_00012EA0 != 1) {
+                buf[0] = 0;
+                break;
+            }
+            ret = func_00000F18(2, buf);
+            break;
+        default:
+            ret = func_00000F18(type, buf);
+            break;
+        }
+        if (ret == 0) {
+            ret = sceUtilitySetNetParam(type, buf);
+            if (ret == 0) {
+                D_00012C38[type] &= 0xFE;
+            }
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A8);
 #endif
 
@@ -3746,7 +3787,43 @@ u32 func_00001A24(s32 arg0) {
     return var_a2;
 }
 
+#if FW_VERSION == 100
+s32 func_000015CC(const char *s, void *info)
+{
+    s32 len = func_0000E274(s, 0x1A);
+    const char *p = s;
+    u8 *q = (u8 *) info;
+    s32 n;
+
+    if (len == 10 || len == 26) {
+        len >>= 1;
+        n = len;
+        while (n-- != 0) {
+            s32 hi = func_00001A24(*p++);
+            s32 lo = func_00001A24(*p++);
+
+            if ((lo | hi) < 0) {
+                return -1;
+            }
+            *q++ = (hi << 4) | lo;
+        }
+        return len;
+    }
+    if (len == 5 || len == 13) {
+        n = len;
+        while (n-- != 0) {
+            if ((sce_paf_private_look_ctype_table(*p) & 7) == 0) {
+                return -1;
+            }
+            *q++ = *p++;
+        }
+        return len;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000015CC);
+#endif
 #endif
 
 #if FW_VERSION == 100

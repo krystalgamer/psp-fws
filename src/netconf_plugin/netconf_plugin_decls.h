@@ -1584,7 +1584,11 @@ void func_0000131C(void);
 void func_00001338(void);
 s32 func_00001354(s32);
 s32 func_000013A4(void);
+#if FW_VERSION == 100
+s32 func_000013A8(s32 conf, s32 type);
+#else
 M2C_UNK func_000013A8(M2C_UNK, M2C_UNK);
+#endif
 void func_000014D4(s32 arg0, void *arg1, s32 arg2);
 s32 func_0000151C(void *arg0);
 #if FW_VERSION == 100
@@ -2348,6 +2352,9 @@ s32 func_0000E0BC(s32, s32);
 void func_0000E1E0(s32 arg0);
 void func_0000E1E8(void *arg0);
 void func_0000E1F8(NetconfStrVec *vec);
+#if FW_VERSION == 100
+s32 func_0000E274(const char *s, s32 max);
+#endif
 s32 func_0000E2A8_v201(void);
 s32 func_0000E378(void);
 void func_0000E3B8(NetconfPage *page);
@@ -2630,6 +2637,7 @@ s32 sceUtilityDeleteNetParam(...);
 int sceUtilityGetNetParam(int conf, int param, void *data);
 M2C_UNK sceUtilityGetNetParamLatestID(...);
 M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
+int sceUtilitySetNetParam(int param, const void *data);
 M2C_UNK sceUtilitySetNetParamLatestID(...);
 int sceUtilitySetSystemParamInt(int id, int value);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *root, VWStr *msg, s32 type, void (*cb)(void), s32 a, s32 b, s32 c);
@@ -2643,6 +2651,7 @@ void sceVshCommonUtil_7EEFA381(VWStr *msg, s32 code);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
+s32 sce_paf_private_look_ctype_table(s32);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
