@@ -27,6 +27,12 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_00000000);
 #endif
@@ -5033,10 +5039,10 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_A69448CB);
 INCLUDE_ASM("nonmatchings/vshmain", _ZN3vsh11VersionFile3GetEPS0_);
 #endif
 
-void func_0000E06C(struct Unk_func_0000E06C_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
+    pages->items = 0;
+    pages->count = 0;
+    pages->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E07C);
@@ -6971,7 +6977,7 @@ void func_0000775C(paf::PhEvent *ev) {
         case 6:
         case 7:
         default:
-            D_0003089C->disc.unk0[1] = cur;
+            D_0003089C->disc.unk4 = cur;
             func_00007CDC(1);
             break;
         }
@@ -7777,7 +7783,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000B1F8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00008C5C);
+Str_0000F020 func_00008C5C(void) {
+    s32 n;
+    s32 x;
+
+    n = D_0003089C->disc.unk18 < D_0003089C->disc.unk14 ? D_0003089C->disc.unk18 : D_0003089C->disc.unk14;
+    sceVshCommonUtil_5A3449D5(&x);
+    if (x < n && x != 0) {
+        return Str_0000F020(scePaf_BB3CBD19(D_0001A9C0, "msgshare_info_none", -1));
+    }
+    return D_0003089C->disc.title;
+}
 
 u8 func_00008D18(u8 arg0) {
     u8 temp_v0;
@@ -8906,7 +8922,7 @@ void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
         var_s0 = func_0000A620(arg0, 0xB);
         var_s2 = 0;
     }
-    if (func_0000D738((s32) arg0) != 0) {
+    if (func_0000D738(arg0) != 0) {
         func_000172DC(arg0, var_s2, var_s0);
     }
 }
@@ -9598,11 +9614,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000F190);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D6C0);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D70C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D71C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D738);
+s32 func_0000D738(struct Unk_D_0003089C *m) {
+    if (m->unk54 == 0 || m->unk55 == 0 || m->unkC4[0] != 0) {
+        return 0;
+    }
+    if (m->view->PageRoot(D_0002A66C) == 0) {
+        if (m->view->PageRoot(D_0002A678) == 0) {
+            if (m->unk57 == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_0000D7C4(void *arg0) {
     s32 var_v1;
@@ -9706,7 +9730,25 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001AFA4);
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/vshmain", func_0001B0B8);
-#else
+#endif
+
+#if FW_VERSION < 201
+s32 func_0001B030(Unk_D_0003089C *m, s32 a) {
+    s32 ret;
+
+    if (a != 6) {
+        return -0x3F3;
+    }
+    ret = 2;
+    VmMusicIface *iface = (VmMusicIface *) ((paf::View *) paf::View::Find(D_0002A9B0))->GetInterface(1);
+    if (iface != 0) {
+        ret = iface->unk4();
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/vshmain", func_0001B030);
 #endif
 
@@ -9942,10 +9984,6 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000DFEC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0000E17C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000E194);
-
 s32 func_0000E1AC(s32 arg0) {
     s32 temp_s0;
 
@@ -10144,7 +10182,23 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001C788);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001C8D4);
 
+#if FW_VERSION == 100
+void VmMainC0::Reset() {
+    s32 i;
+
+    this->unk0 = -1;
+    this->unk18 = 0;
+    this->unk1C = 0;
+    this->unk20 = 0;
+    this->unk24 = 0;
+    this->unk28 = 0;
+    for (i = 0; i < 6; i++) {
+        this->flags[i] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0001CA20);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E770);
@@ -10481,7 +10535,22 @@ void func_0001D924(s32 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D944\nfunc_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_\n");
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D944);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_00011044);
@@ -10570,7 +10639,13 @@ template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0001D9BC);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+
+__asm__(".globl func_0001D9BC\nfunc_0001D9BC = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv\n");
 #endif
 
 #if FW_VERSION < 201
@@ -10807,13 +10882,13 @@ void func_0000FD5C(paf::PhWidget *w) {
 
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
     {
-        Str_0000F020Local s(text);
-        w->vfuncB0(&s.str, 0xC9);
+        Str_0000F020 s(text);
+        w->vfuncB0(&s, 0xC9);
     }
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
     {
-        Str_0000F020Local s(text);
-        w->vfuncB0(&s.str, 0x100C9);
+        Str_0000F020 s(text);
+        w->vfuncB0(&s, 0x100C9);
     }
 }
 #endif
@@ -12103,9 +12178,31 @@ s32 *func_0002129C(s32 *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 350)
+Str_0000F020 func_000212FC(void) {
+    Str_0000F020 s;
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B250);
+    if (w != 0) {
+        w->vfuncB4(&s, 0);
+    }
+    return s;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_000212FC);
+#endif
 
+#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 350)
+Str_0000F020 func_00021364(void) {
+    Str_0000F020 s;
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B268);
+    if (w != 0) {
+        w->vfuncB4(&s, 0);
+    }
+    return s;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00021364);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00017238);
@@ -13556,7 +13653,17 @@ s32 func_000233B8(s32 n) {
 INCLUDE_ASM("nonmatchings/vshmain", func_000233F4);
 #endif
 
+#if FW_VERSION < 250
+void func_00023688(const char *path, paf::Image *img) {
+    paf::ImageSize sz;
+    sz = img->GetSize();
+    paf::ImageBuffer buf = img->ToBuffer(true);
+
+    func_000233F4((s32) path, sz.width, sz.height, (s32) buf.pixels);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00023688);
+#endif
 
 #if FW_VERSION < 201
 void func_000140FC(s32 arg0) {
@@ -13579,10 +13686,20 @@ void func_000236E8(s32 arg0) {
 #endif
 
 #if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManagerC2Ei);
+PageManager::PageManager(int n) {
+    this->view = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    this->callbacks = 0;
+    this->unk18 = 0;
+    this->unk1C = 0;
+    func_0000E06C(&this->pages, VAlloc());
+    func_00023AF4(&this->pages, n);
+}
+#else
+INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManagerC1Ei);
 #endif
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0002377C);
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager4InitEPN3paf4ViewE);
@@ -13651,11 +13768,11 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_1A62E6EA);
 INCLUDE_ASM("nonmatchings/vshmain", vsh_D0A3A365);
 #endif
 
-void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1) {
-    if (arg0->unk8 >= arg1) {
+void func_00023AF4(PmPageArray *pages, s32 n) {
+    if (pages->capacity >= n) {
 
     } else {
-        func_00023CB8((s32) arg0, arg1);
+        func_00023CB8((s32) pages, n);
     }
 }
 
@@ -13676,18 +13793,11 @@ void VStrArray::PushBack(const Str_00003E3C &s) {
     this->count++;
 }
 
-void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    ((Str_00003E3C *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00003E3C();
-    temp_v1 = arg0->unk4 - 1;
-    temp_v0 = arg0->unk8;
-    arg0->unk4 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_00023CB8((s32) arg0, temp_v0 - 0xA);
+void VStrArray::PopBack() {
+    (this->data + this->count)[-1].~Str_00003E3C();
+    this->count--;
+    if (this->count < this->capacity - 20) {
+        Reserve(this->capacity - 10);
     }
 }
 

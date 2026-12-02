@@ -435,3 +435,4 @@ _ZN3vsh19DeallocateCccBufferEv = 0x000268B8; // type:func
 sceVshCommonUtil_107EDCD9 = 0x000268C0; // type:func
 _ZN11PageManagerD1Ev = 0x00023DDC; // type:func
 _ZN11PageManagerD0Ev = 0x00023E04; // type:func
+_ZN11PageManagerC1Ei = 0x0002377C; // type:func

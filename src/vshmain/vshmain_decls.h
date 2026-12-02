@@ -190,15 +190,22 @@ public:
 
 #ifdef __cplusplus
 extern char PRX_ZERO;
+/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot (common_gui idiom) */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 /* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 {
 public:
     u16 *buf;
     s32 len;
+    Str_0000F020(const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
     Str_0000F020(const Str_0000F020 &o) : buf((u16 *) &PRX_ZERO), len(0) {
         *this = o;
     }
-    Str_0000F020(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+    Str_0000F020(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {
         Assign(s);
     }
     ~Str_0000F020();
@@ -206,16 +213,8 @@ public:
     Str_0000F020 &Append(const u16 *s, s32 n) __asm__("_ZN5VWStr6AppendEPKti");
     Str_0000F020 &Assign(const u16 *s, s32 n) __asm__("_ZN5VWStr6AssignEPKti");
     void Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
-};
-#endif
-
-#ifdef __cplusplus
-/* a named wide-string local takes 0x14 bytes (VWStrLocal idiom) */
-class Str_0000F020Local {
-public:
-    Str_0000F020 str;
-    s32 unk08[3];
-    Str_0000F020Local(const u16 *s) : str(s) {}
+    /* the same function seen through a reference-returning declaration */
+    Str_0000F020 &operator=(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
 };
 #endif
 
@@ -700,6 +699,7 @@ public:
     s32 count;
     s32 capacity;
     void Reserve(s32 n) __asm__("func_00023CB8");
+    void PopBack() __asm__("func_00023C44");
     void PushBack(const Str_00003E3C &s) __asm__("_ZN9VStrArray8PushBackERK4VStr");
 };
 #endif
@@ -727,7 +727,10 @@ typedef struct VmCtrlData {
 #ifdef __cplusplus
 /* the main object's disc/content info at 0x8C (filled by func_0000D93C) */
 struct VmDiscInfo {
-    s32 unk0[2];
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[2];
+    s32 unk4;
     Str_0000F020 title;     /* +0x08 */
     s32 unk10;
     s32 unk14;
@@ -778,12 +781,6 @@ typedef struct VmMainC0Item {
     s32 unk10;
 } VmMainC0Item;
 
-typedef struct VmMainC0 {
-    s32 unk0[9];
-    VmMainC0Item *unk24;
-    VmMainC0Item *unk28;
-} VmMainC0;
-
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
     void *unk0[21];
@@ -795,6 +792,11 @@ typedef struct VmMainIfaceBC {
     void (*unk0)(void);
     void (*unk4)(void);
 } VmMainIfaceBC;
+
+typedef struct VmMusicIface {
+    void *unk0;
+    s32 (*unk4)(void);
+} VmMusicIface;
 
 /* interface 1 of the opening plugin view */
 typedef struct VmOpeningIface {
@@ -1022,6 +1024,30 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
+struct VmMainC0 {
+    s32 unk0;
+    void *unk4;                 /* 0x7F800-byte buffer */
+    void *unk8;                 /* 0x38400-byte buffer */
+    void *unkC;                 /* 0xB400-byte buffer */
+    union {
+        u8 flags[6];            /* 0x10, cleared by Reset (which also clears the low half of unk14) */
+        struct {
+            u8 pad10[4];
+            s32 unk14;
+        };
+    };
+    paf::SurfaceRCPtr<paf::Surface> unk18;
+    paf::SurfaceRCPtr<paf::Surface> unk1C;
+    paf::SurfaceRCPtr<paf::Surface> unk20;
+    paf::MiconRCPtr<Mp_000094E4> unk24;
+    paf::MiconRCPtr<Mp_00009514> unk28;
+    void Reset() __asm__("func_0001CA20");
+};
+typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
+#endif
+
+#ifdef __cplusplus
 /* the main object's unk70 (real type unknown) */
 struct VmMainContent {
     u8 unk0[0x18];
@@ -1116,6 +1142,27 @@ typedef struct VmIface1A810 {
 
 typedef void (*func_ptr)(void);
 
+#ifdef __cplusplus
+namespace paf {
+/* 8-byte pair returned in v0/v1 by Image::ToBuffer (pixel buffer + ?) */
+struct ImageBuffer {
+    void *pixels;
+    s32 unk4;
+};
+struct ImageSize {
+    s32 width;
+    s32 height;
+};
+class Image {
+public:
+    u8 unk0[0x2C];
+    ImageSize size;         /* 0x2C */
+    ImageBuffer ToBuffer(bool);
+    ImageSize GetSize() const { return size; }
+};
+}
+#endif
+
 #ifndef __cplusplus
 typedef struct Arr_00004098 Arr_00004098;
 typedef struct Arr_000040EC Arr_000040EC;
@@ -1126,6 +1173,7 @@ typedef struct Class_0002ABF0 Class_0002ABF0;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
+typedef struct Image Image;
 typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
@@ -1140,7 +1188,7 @@ typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_00003E3CLocal Str_00003E3CLocal;
 typedef struct Str_0000F020 Str_0000F020;
-typedef struct Str_0000F020Local Str_0000F020Local;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VMap VMap;
 typedef struct VStrArray VStrArray;
@@ -1225,10 +1273,8 @@ struct Str_00003E3CLocal {
 struct Str_0000F020 {
     void *vptr;
 };
-struct Str_0000F020Local {
+struct VAlloc {
     void *vptr;
-    u8 pad4[0x4];
-    s32 unk08[3];
 };
 struct VList {
     void *vptr;
@@ -1441,6 +1487,10 @@ extern const char D_0002A058[];
 extern const char D_0002A098[];
 extern const char D_0002A178[];
 extern M2C_UNK D_0002A540;
+extern const char D_0002A66C[];
+extern const char D_0002A678[];
+extern const char D_0002A9B0[];
+extern const char D_0002AA00[];
 #if FW_VERSION == 100
 extern M2C_UNK D_0002ABD0;
 #endif
@@ -1463,7 +1513,9 @@ extern s32 D_0002B20C;
 extern s32 D_0002B218;
 extern const char D_0002B22C[];
 extern const char D_0002B240[];
+extern const char D_0002B250[];
 extern const char D_0002B25C[];
+extern const char D_0002B268[];
 extern const char D_0002B274[];
 extern const char D_0002B2B0[];
 extern const char D_0002B2C4[];
@@ -1956,7 +2008,8 @@ s32 func_0000D094(void);
 void func_0000D560(Unk_D_0003089C *m);
 void func_0000D5B0(Unk_D_0003089C *m);
 u8 func_0000D5F4(void *arg0);
-s32 func_0000D738(s32);
+s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
+s32 func_0000D738(struct Unk_D_0003089C *m);
 #if FW_VERSION == 100
 s32 func_0000D7C4(void *arg0);
 #endif
@@ -1970,9 +2023,14 @@ s32 func_0000D914(Unk_D_0003089C *m);
 void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 #endif
 void func_0000DC08(void *arg0);
+#ifdef __cplusplus
+void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
+#endif
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
-void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);
+#ifdef __cplusplus
+void func_0000E06C(PmPageArray *pages, const VAlloc &a);
+#endif
 #ifdef __cplusplus
 void func_0000E07C(VStrArray *a);
 #endif
@@ -2254,6 +2312,8 @@ void func_00020DC0(s32 motion, f32 t);
 void func_00020E2C(u8 show, f32 t);
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
+Str_0000F020 func_000212FC(void);
+Str_0000F020 func_00021364(void);
 u8 func_00021518(u8 on);
 u8 func_0002160C(u8 on);
 u8 func_00021700(u8 on);
@@ -2276,10 +2336,14 @@ s32 func_00023394(void);
 s32 func_000233B8(s32 n);
 s32 func_000233F4(s32, s32, s32, s32);
 s32 func_00023660(void);
+#ifdef __cplusplus
+void func_00023688(const char *path, paf::Image *img);
+#endif
 void func_000236E8(s32 arg0);
-void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00023AF4(PmPageArray *pages, s32 n);
+#endif
 void func_00023B28(void *pages);
-void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);
 void func_00023DDC(M2C_UNK **arg0);
 void func_00023E04(M2C_UNK **arg0);

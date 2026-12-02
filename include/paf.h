@@ -110,7 +110,7 @@ public:
     virtual int SetTexture(const SurfaceRCPtr<Surface> &tex, int id); /* +0xA8 (1.00), +0xAC (2.50+) */
     PAF_VSLOT(2B);
     virtual int vfuncB0(const void *text, int a);          /* +0xB0 (1.00; auth: label text, a module wide string) */
-    PAF_VSLOT(2D);                      /* GetTexture, 2 exports */
+    virtual int vfuncB4(void *text, int a);                /* +0xB4 (1.00; vshmain: read a label's wide text into a VWStr) */
     virtual int SetFocus(paf::PhEvent *, bool);                          /* +0xB8 (1.00) */
     virtual int ReleaseFocus(bool);
     virtual int SetDispatch();
