@@ -4440,7 +4440,23 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C3C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00004D08(void)
+{
+    s32 v;
+    if (sceVshCommonUtil_79FF29A4(&v) != 0) {
+        return 0;
+    }
+    /* the range check is expected to pass (the lookup is laid out inline) */
+    if (__builtin_expect((u32) v >= 2, 0)) {
+        return 0;
+    }
+    const char *key = D_000130B4[v];
+    return scePaf_BB3CBD19(D_0001F320, key, -1);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004D08);
+#endif
 #endif
 
 #if FW_VERSION < 260
