@@ -39,6 +39,7 @@ void func_00004BD4_v(s32 v) __asm__("func_00004BD4");
 void func_00005E40_v(s32 v) __asm__("func_00005E40");
 void func_000093DC_v(s32 v) __asm__("func_000093DC");
 void func_0000C0F0_v(s32 v) __asm__("func_0000C0F0");
+void func_0000CC04_v(void) __asm__("func_0000CC04");
 
 struct D_000207F0_s {
     u8 pad0[0x1C];
@@ -475,32 +476,38 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -719,6 +726,7 @@ extern s32 D_0001EC18;
 extern M2C_UNK D_0001EE70;
 extern M2C_UNK D_0001EF90;
 extern float D_0001F2E8;
+extern const char D_0001F338[];
 extern M2C_UNK D_0001F384;
 extern s32 D_0001F640;
 extern s32 D_0001F644_v250;
@@ -1343,6 +1351,7 @@ s32 func_00009550(s32, s32);
 void func_00009640(void);
 void func_00009688(void);
 void func_000096C4(s32 arg0, void *arg1);
+void func_00009838(s32 back);
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000098C4(void);
 void func_000098D0(s32 arg0);
@@ -1427,6 +1436,7 @@ void func_0000CB4C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000CBB8(s32 arg0);
 void func_0000CBE8(s32 arg0);
 void func_0000CBF0(void);
+s32 func_0000CC04(void);
 void func_0000CC0C(void);
 #ifdef __cplusplus
 void func_0000CC20(paf::PhWidget *w);
@@ -1651,6 +1661,7 @@ void func_00017DCC(void *arg0, s32 arg1);
 s32 func_00017E40(void *arg0);
 s32 func_00017E98(s32);
 void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00018448(void);
 void func_00018530(void);
 s32 func_00018584(void *);

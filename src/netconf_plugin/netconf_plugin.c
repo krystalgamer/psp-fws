@@ -6461,7 +6461,22 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000062DC);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000621C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100
+void func_00009838(s32 back)
+{
+    if (back == 0) {
+        func_00005C24(0);
+        func_00002C90(0);
+        func_00005BBC();
+        func_00001C4C(1);
+        func_0000D92C(200.0f);
+    } else {
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009838);
 #endif
 
@@ -11551,7 +11566,20 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017EDC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017F68);
 
+#if FW_VERSION == 100
+void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (func_00004484(0xC) & 4) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000CC04_v();
+        func_0000DBB0(200.0f, D_0001F338);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00018030);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C604);
