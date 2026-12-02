@@ -186,7 +186,7 @@ struct OskEdit {
     OskSub *sub;                            /* +0x008 */
     u8 unk00C[0x404];
     paf::PhText *text410;                   /* +0x410 */
-    s32 unk414;                             /* +0x414 */
+    paf::View *view;                        /* +0x414 */
     paf::PhText *text418;                   /* +0x418 */
     u8 unk41C;                              /* +0x41C */
     s32 unk420;                             /* +0x420 */
@@ -593,8 +593,8 @@ extern M2C_UNK D_00011F64;
 #endif
 extern const char D_000120FC[];
 extern M2C_UNK D_00012220;
-extern M2C_UNK D_00012228;
-extern M2C_UNK D_00012230;
+extern const char D_00012228[];
+extern const char D_00012230[];
 extern void *D_00015F80;
 extern s32 D_00015F9C;
 extern s8 D_00015FA8;
@@ -811,6 +811,7 @@ void func_00007FD4(void);
 void func_00007FF0(void);
 void func_00008014(void);
 u32 func_00008210(OskEdit *o, s32 cur);
+void func_00008408(OskEdit *o, s32 a);
 void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
@@ -831,6 +832,7 @@ s32 func_00009F7C(void);
 #endif
 s32 func_00009FD8(void);
 s32 func_00009FF0(s32, s32);
+void func_0000A064(OskEdit *o, VWStr *text);
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1);
 void func_0000A1AC(s32 arg0, s32 arg1);
 void func_0000A1C8(s32 arg0, s32 arg1);
@@ -853,6 +855,7 @@ void func_0000AF50(struct Unk_func_0000AF50_0 *arg0);
 s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1);
 void func_0000B01C(s32 arg0);
 s32 func_0000B074(void);
+s32 func_0000B0EC(OskEdit *o, s32 limit, u32 pos, VWStr *text);
 void func_0000B1C0(OskEdit *o, s32 max);
 void func_0000B328(void);
 M2C_UNK func_0000B80C(s32);
@@ -958,6 +961,7 @@ s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRead(SceUID fd, void *buf, u32 size);
 M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerUnlock(M2C_UNK);
+s32 scePaf_1232B7A3(paf::PhText *text, u32 pos, const VWStr *str);
 s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK scePaf_F93D4E1F(s32);
