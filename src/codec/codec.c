@@ -198,7 +198,34 @@ s32 sceCodecOutputDisable(void) {
 #endif
 
 #if FW_VERSION != 271
+#if FW_VERSION < 260
+s32 sceCodecSetFrequency(s32 freq) {
+    s32 ret;
+    s32 v;
+    u8 buf[2];
+
+    v = D_00001280.regs[8] & 0x180;
+    switch (freq) {
+    case 44100:
+        v |= 0x20;
+        break;
+    case 48000:
+        break;
+    default:
+        return 0x800001FE;
+    }
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    ret = codecWriteReg(buf, 8, v);
+    if (ret < 0)
+        return ret;
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetFrequency);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
