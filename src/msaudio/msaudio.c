@@ -1027,7 +1027,51 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00005D30);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005F4C);
 
+#if FW_VERSION == 100
+s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+    extern u32 D_00008060;
+    u32 mac[4];
+    s32 ret;
+    u32 v;
+
+    ret = sceMgrMSReadSeqPage(id, buf, 1);
+    if (ret < 0)
+        goto end;
+    ret = 0x80503003;
+    if (D_00008060 == -1)
+        goto end;
+    v = __builtin_allegrex_wsbw(D_00008060 + 1);
+    D_00008060 = v;
+    *(u32 *)(buf + 0xFFC) = v;
+    ret = func_00005A98(id, (s32)mac, buf, a3, 1);
+    if (ret < 0)
+        goto end;
+    sceKernelPowerLock(0);
+    ret = sceMgrMSInvalidateICV(id);
+    if (ret < 0) {
+        sceKernelPowerUnlock(0);
+        if (ret == (s32)0x80505006 || ret == (s32)0x80505007)
+            ret = 0;
+        goto end;
+    }
+    ret = sceMgrMSWriteSeqPage(id, buf);
+    if (ret >= 0) {
+        ret = sceMgrMSWriteICV(id, mac, 1);
+        if (ret < 0) {
+            if (ret != (s32)0x80505003)
+                goto unlock;
+        }
+        ret = func_0000637C(id, buf, a2, a3, a4, a5);
+    }
+unlock:
+    sceKernelPowerUnlock(0);
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", func_000061E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", func_0000637C);
 
