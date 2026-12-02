@@ -14,6 +14,56 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+/* refcounted resource base */
+class MiconPointee {
+public:
+    void AddRef();
+    void Release();
+};
+class MovieResource : public MiconPointee {
+};
+class MusicResource : public MiconPointee {
+public:
+    u8 unk0[0x10];
+    u32 size;   /* 0x10 */
+};
+/* paf's smart pointer for MiconPointee-derived resources */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    ~MiconRCPtr() {
+        if (ptr != 0) {
+            ptr->Release();
+        }
+    }
+    void AddRef();
+
+    T *ptr;
+};
+class PhMicon : public PhWidget {
+public:
+    int GetMovie(MiconRCPtr<MovieResource> &movie) const;
+    int GetMusic(MiconRCPtr<MusicResource> &music) const;
+    bool IsPlaying(int a) const;
+    int Play();
+    int SetMovie(MiconRCPtr<MovieResource> const &movie, bool b);
+    int SetMusic(MiconRCPtr<MusicResource> const &music);
+};
+#if FW_VERSION == 100
+/* this module's template instances (common_gui_00164C) */
+template <> MiconRCPtr<MovieResource>::MiconRCPtr(MovieResource *p);
+template <> MiconRCPtr<MusicResource>::MiconRCPtr(MusicResource *p);
+template <> void MiconRCPtr<MovieResource>::AddRef();
+template <> void MiconRCPtr<MusicResource>::AddRef();
+template <> SurfaceRCPtr<Surface>::SurfaceRCPtr(Surface *p);
+#endif
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhModel : public PhWidget {
 public:
     int SetModel(void *model, int a);
@@ -198,6 +248,9 @@ namespace vsh {
 class ContentInfo {
 public:
     ~ContentInfo();
+    void Show(float a, float b);
+    int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
+    int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
 
     s32 unk0;
     paf::PhWidget *unk4;
@@ -205,9 +258,12 @@ public:
     s32 unkC;
     paf::PhWidget *unk10;
     paf::PhModel *unk14;
-    paf::PhWidget *unk18;
+    paf::PhMicon *unk18;
     s32 unk1C;
     s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    u8 unk2C;   /* shown */
 };
 }
 }
@@ -280,7 +336,11 @@ typedef struct Class_00008148 Class_00008148;
 typedef struct ContentInfo ContentInfo;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
+typedef struct MiconPointee MiconPointee;
+typedef struct MovieResource MovieResource;
+typedef struct MusicResource MusicResource;
 typedef struct PhList PhList;
+typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
 typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
@@ -296,7 +356,16 @@ struct Class_00008148 {
 struct MessageDialog {
     void *vptr;
 };
+struct MiconPointee {
+    void *vptr;
+};
+struct MovieResource {
+    void *vptr;
+};
 struct PhList {
+    void *vptr;
+};
+struct PhMicon {
     void *vptr;
 };
 struct PhModel {
@@ -408,6 +477,9 @@ void func_000017CC(void);
 #ifdef __cplusplus
 void func_000018B0(vsh::ContentInfo *info);
 #endif
+#ifdef __cplusplus
+void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info);
+#endif
 void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
 void func_00002CE8(void);
@@ -425,15 +497,21 @@ void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #ifdef __cplusplus
 s32 func_00003028(vsh::ContentInfo *info, void *model);
 #endif
-#if FW_VERSION == 100
-void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p);
-#else
+#if FW_VERSION != 100
 void func_00003508(void **arg0, void *arg1);
 #endif
+#if FW_VERSION != 100
 void func_00003528(s32 *arg0, s32 arg1);
+#endif
+#if FW_VERSION != 100
 void func_00003548(s32 *arg0, s32 arg1);
+#endif
+#if FW_VERSION != 100
 s32 func_00003588(s32);
+#endif
+#if FW_VERSION != 100
 s32 func_000035B8(s32);
+#endif
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000038B0(CgPageSwitch *p);

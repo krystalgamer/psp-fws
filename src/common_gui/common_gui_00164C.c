@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -O2 -fno-merge-constants */
+/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "common_gui_decls.h"
 
@@ -29,7 +30,26 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo7InitPosEv);
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000018B0);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4ShowEff);
+// symbol: _ZN3vsh11ContentInfo4ShowEff
+void vsh::ContentInfo::Show(float a, float b) {
+    unk2C = 1;
+    if (unk18 == 0) {
+        return;
+    }
+    paf::MiconRCPtr<paf::MovieResource> movie;
+    paf::MiconRCPtr<paf::MusicResource> music;
+
+    unk18->GetMovie(movie);
+    unk18->GetMusic(music);
+    if (movie.ptr != 0 || music.ptr != 0) {
+        if (!unk18->IsPlaying(0)) {
+            unk18->Play();
+        }
+    }
+    if (movie.ptr == 0) {
+        func_00001C78(unk18, 0, this);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00001C78);
 
@@ -101,19 +121,16 @@ void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg
     M2C_FIELD(arg0, s32 *, 0x20) = arg2;
 }
 
-void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p) {
-    r->ptr = p;
-    r->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
 }
 
-void func_00003528(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00003588((s32) arg0);
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p) : ptr(p) {
+    AddRef();
 }
 
-void func_00003548(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_000035B8((s32) arg0);
+template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *p) : ptr(p) {
+    AddRef();
 }
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
@@ -122,9 +139,17 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00003588);
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef() {
+    if (ptr != 0) {
+        ptr->AddRef();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000035B8);
+template <> void paf::MiconRCPtr<paf::MusicResource>::AddRef() {
+    if (ptr != 0) {
+        ptr->AddRef();
+    }
+}
 
 const wchar_t *func_000005CC(const char *name, Locale locale) {
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
