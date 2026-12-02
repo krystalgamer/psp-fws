@@ -1968,6 +1968,9 @@ extern M2C_UNK D_00023634;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_000010A0;
 extern M2C_UNK func_000011A8;
+#if FW_VERSION == 100
+extern M2C_UNK func_00001F34;
+#endif
 extern M2C_UNK func_00004980;
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
@@ -2104,6 +2107,9 @@ s32 func_0000094C(void *arg0);
 s32 func_00000960(...);
 s32 func_000009C8(s32, s32);
 s32 func_00000A58(struct Unk_func_00000A58_0 *arg0);
+#if FW_VERSION == 100
+void func_00000A60(s32 arg0);
+#endif
 s32 func_00000B00(s32, s32);
 M2C_UNK func_00000B18(void *, M2C_UNK);
 M2C_UNK func_00000D10(void *, M2C_UNK);
@@ -2265,6 +2271,9 @@ void func_00009978(struct Unk_func_00009978_0 *arg0);
 void func_000099B0(void *arg0);
 void func_000099C8(M2C_UNK **arg0);
 void func_00009A08(void *arg0);
+#if FW_VERSION == 100
+s32 func_00009A10(s32, s32, s32);
+#endif
 void func_00009A60(void *arg0);
 void func_00009AB8(void *arg0);
 s32 func_00009B04(void *arg0, u32 arg1);
@@ -2412,6 +2421,9 @@ s32 func_0000D8E8(s32 arg0);
 void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);
 void func_0000D9B0(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_0000D9C8(s32, s32, s32, s32);
+#endif
 M2C_UNK func_0000DA2C(s32);
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
