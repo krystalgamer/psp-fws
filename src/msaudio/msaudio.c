@@ -584,6 +584,7 @@ s32 sceMSAudioEndTrack(u32 arg0) {
 typedef struct {
     s8 b[8];
 } MsaudioB8;
+
 s32 sceMSAudioInitFringe(s32 slot, u8 *out, s32 n, u8 *list)
 {
     s32 ret = 0;
@@ -654,7 +655,39 @@ s32 sceMSAudioInvalidateICV(void)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInvalidateICV);
 #endif
 
+#if FW_VERSION < 152
+typedef struct {
+    u8 b[0xC80];
+} MsaudioMacList;
+s32 sceMgrMSReadSeqPage(s32, void *, s32);
+s32 sceMSAudioReadMACList(void *out)
+{
+    extern u8 D_000031B8[];
+    MsaudioState *st = &D_00003080;
+    s32 ret;
+
+    if (st->state < 3)
+        ret = 0x80508005;
+    else if ((st->flags >> 2) & 1)
+        ret = 0x80508011;
+    else if (out == NULL)
+        ret = 0x8050800D;
+    else {
+        ret = sceMgrMSReadSeqPage(st->slots[0].id, D_000031B8, *(s32 *)((u8 *)st + 0x12C) != 0);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+        } else {
+            *(MsaudioMacList *)out = *(MsaudioMacList *)(D_000031B8 + 0x28);
+            ret = 0;
+        }
+    }
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003080.state = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioReadMACList);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/msaudio", func_00003BD4);
