@@ -351,7 +351,43 @@ INCLUDE_ASM("nonmatchings/init", func_00001404);
 INCLUDE_ASM("nonmatchings/init", func_00001968);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 310
+#if FW_VERSION == 100
+s32 func_00001404(SceSize args, void *argp);
+typedef struct {
+    s32 apitype;
+    u8 pad4[0x20];
+    char *fileName;
+    s32 hasFile;
+    char file[0x100];
+} SceInitG; /* 1.00 view of D_00002620 */
+
+s32 module_bootstart(SceSize args, void *argp) {
+    SceInitG *g = (SceInitG *)&D_00002620;
+    s32 thid;
+    s32 ret;
+    void *thArgs[2];
+
+    g->fileName = NULL;
+    g->apitype = 0;
+    if (((char **)argp)[14] != NULL) {
+        strncpy(g->file, ((char **)argp)[14], 0x100);
+        g->hasFile = 1;
+    } else
+        g->hasFile = 0;
+    thid = sceKernelGetThreadId();
+    if (thid < 0) {
+        Kprintf("init.c:%s:sceKernelGetThreadId failed 0x%08x\n", "InitInit", thid);
+        return thid;
+    }
+    ret = sceKernelCreateThread("SceKernelInitThread", func_00001404, 0x20, 0x4000, 0, NULL);
+    thArgs[0] = (void *)thid;
+    thArgs[1] = argp;
+    ret = sceKernelStartThread(ret, 8, thArgs);
+    if (ret != 0)
+        Kprintf("init.c:%s:sceKernelStartThread failed 0x%08x\n", "InitInit", ret);
+    return 0;
+}
+#elif (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/init", module_bootstart);
 #endif
 
