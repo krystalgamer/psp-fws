@@ -762,6 +762,10 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 s32 InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+const char *PAF_Resource_DOMGetNodeID(s32 res, s32 node);
+s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
+s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);
@@ -1174,6 +1178,9 @@ void func_0000E700(SysconfPageMgr *mgr);
 #endif
 #ifdef __cplusplus
 const char *func_0000E898(SysconfPageMgr *mgr, s32 idx);
+#endif
+#ifdef __cplusplus
+const char *func_0000E938(SysconfPageMgr *mgr, s32 idx);
 #endif
 #ifdef __cplusplus
 s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);

@@ -8601,9 +8601,45 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000177D0);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000161E8);
 #endif
 
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E898);
+#if FW_VERSION == 100
+const char *func_0000E898(SysconfPageMgr *mgr, s32 idx)
+{
+    s32 *page = (s32 *) mgr->GetUnk1C();
+    s32 res = mgr->GetUnk18();
+    s32 node;
+    s32 n;
 
+    PAF_Resource_GetPageNodeByID(res, page[1], &node);
+    for (n = 0; n < idx + 1; n++) {
+        PAF_Resource_DOMGetNodeNext(node, &node);
+    }
+    return PAF_Resource_DOMGetNodeID(res, node);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E898);
+#endif
+
+#if FW_VERSION == 100
+const char *func_0000E938(SysconfPageMgr *mgr, s32 idx)
+{
+    s32 *page = (s32 *) mgr->GetUnk1C();
+    s32 res = mgr->GetUnk18();
+    s32 node;
+    s32 child;
+    s32 n;
+
+    PAF_Resource_GetPageNodeByID(res, page[1], &node);
+    for (n = 0; n < idx + 1; n++) {
+        PAF_Resource_DOMGetNodeNext(node, &node);
+    }
+    PAF_Resource_DOMGetNodeChildByPos(res, node, 0, &child);
+    return PAF_Resource_DOMGetNodeID(res, child);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E938);
 #endif
 
