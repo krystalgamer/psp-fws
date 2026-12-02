@@ -983,7 +983,45 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00005780);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005A98);
 
-INCLUDE_ASM("nonmatchings/msaudio", func_00005C18);
+s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
+{
+    s32 failed;
+    s32 reg;
+    s32 ret;
+    s32 r;
+
+    reg = sceMgrAllocKeyReg(0);
+    /* FAKE: behaviour-preserving temps, steer regalloc */
+    r = 0;
+    r = reg < r;
+    failed = r;
+    ret = reg;
+    if (failed)
+        goto out;
+    if (a5 != 0) {
+        ret = sceMgrRandom(a2 + 8, a3);
+        if (ret < 0)
+            goto out;
+        ret = sceMgrRandom(a2 + 0x10, a3);
+        if (ret < 0)
+            goto out;
+    }
+    ret = sceMgrDecryptKicv(reg, a2 + 8, a4);
+    if (ret < 0)
+        goto out;
+    ret = sceMgrGenerateICV(a0, a1 + 0x20, 0, 0xFE0, reg);
+    if (ret > 0)
+        ret = 0;
+out:
+    if (reg >= 0) {
+        r = sceMgrFreeKeyReg(reg);
+        if (r < 0) {
+            if (ret >= 0)
+                ret = r;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005D30);
 
