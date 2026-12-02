@@ -26,7 +26,29 @@ vsh::ContentInfo::~ContentInfo() {
     unk20 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo7InitPosEv);
+// symbol: _ZN3vsh11ContentInfo7InitPosEv
+void vsh::ContentInfo::InitPos() {
+    if (__builtin_expect(unk14 != 0, 0)) {
+        unk14->SetCurrentMotion(0, 0.0f);
+        unk14->SetFrame(30.0f);
+        unk14->SetFrameRepeat(0);
+    }
+    if (unk24 == 0x100) {
+        paf::PhWidget *label = unk10;
+        if (__builtin_expect(label != 0, 0)) {
+            label->SetPos(vec4(-132.0f, -10.0f, 0.0f, 1.0f));
+        }
+        paf::PhWidget *icon = unk18;
+        if (__builtin_expect(icon != 0, 0)) {
+            icon->SetPos(vec4(-132.0f, -10.0f, 0.0f, 1.0f));
+        }
+    } else {
+        paf::PhWidget *icon = unk18;
+        if (__builtin_expect(icon != 0, 0)) {
+            icon->SetPos(vec4(-132.0f, 0.0f, 0.0f, 1.0f));
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000018B0);
 
@@ -55,6 +77,7 @@ void vsh::ContentInfo::Show(float a, float b) {
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00001C78);
 
 // symbol: _ZN3vsh11ContentInfo4HideEff
+
 void vsh::ContentInfo::Hide(float t1, float t2) {
     unk2C = 0;
     if (__builtin_expect(unk14 != 0, 0)) {

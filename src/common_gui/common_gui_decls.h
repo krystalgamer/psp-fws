@@ -74,7 +74,7 @@ namespace paf {
 class PhModel : public PhWidget {
 public:
     int SetModel(void *model, int a);
-    int SetCurrentMotion(int motion, float t);
+    void SetCurrentMotion(int motion, float t);
     int SetFrameRepeat(int n);
     int GetCurrentMotion() const;
     float GetFrame() const;
@@ -260,6 +260,7 @@ class ContentInfo {
 public:
     ~ContentInfo();
     void Show(float a, float b);
+    void InitPos();
     void Home(float t1, float t2);
     void Hide(float t1, float t2);
     void DeleteMotion(float t1, float t2);
