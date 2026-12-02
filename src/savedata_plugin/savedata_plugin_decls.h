@@ -12,6 +12,18 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+s32 sceKernelDeleteSema(s32 id);
+/* a global semaphore ("ScePafMutex") made by its TU's static init and deleted at exit */
+class PafMutex {
+public:
+    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }
+    ~PafMutex() { sceKernelDeleteSema(id); }
+    s32 id;
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -1502,6 +1514,7 @@ typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00005B94 Mp_00005B94;
 typedef struct Mp_00005BC4 Mp_00005BC4;
+typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
@@ -1754,6 +1767,9 @@ struct Mp_00005B94 {
     void *vptr;
 };
 struct Mp_00005BC4 {
+    void *vptr;
+};
+struct PafMutex {
     void *vptr;
 };
 struct PhAppear {

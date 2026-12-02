@@ -12,6 +12,18 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+s32 sceKernelDeleteSema(s32 id);
+/* a global semaphore ("ScePafMutex") made by its TU's static init and deleted at exit */
+class PafMutex {
+public:
+    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }
+    ~PafMutex() { sceKernelDeleteSema(id); }
+    s32 id;
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -840,6 +852,7 @@ typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
 typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct MessageDialog MessageDialog;
+typedef struct PafMutex PafMutex;
 typedef struct PhHandler PhHandler;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
@@ -1028,6 +1041,9 @@ struct Class_000201C8_v102 {
     s32 unk58;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct PafMutex {
     void *vptr;
 };
 struct PhHandler {
@@ -1996,7 +2012,6 @@ s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt
 void sceKernelDcacheWritebackAll(void);
 M2C_UNK sceKernelDelayThread(s32);
 s32 sceKernelDeleteEventFlag(s32);
-s32 sceKernelDeleteSema(s32);
 s32 sceKernelDeleteThread(s32);
 s32 sceKernelDeleteVpl(s32 uid);
 s32 sceKernelExitThread(s32);

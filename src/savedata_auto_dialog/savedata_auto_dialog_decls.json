@@ -749,7 +749,6 @@
   "sceKernelDcacheWritebackAll": "void sceKernelDcacheWritebackAll(void);",
   "sceKernelDelayThread": "M2C_UNK sceKernelDelayThread(s32);",
   "sceKernelDeleteEventFlag": "s32 sceKernelDeleteEventFlag(s32);",
-  "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
   "sceKernelDeleteThread": "s32 sceKernelDeleteThread(s32);",
   "sceKernelDeleteVpl": "s32 sceKernelDeleteVpl(s32 uid);",
   "sceKernelExitThread": "s32 sceKernelExitThread(s32);",
@@ -787,6 +786,7 @@
   "xp_func_0001AB90": "s32 xp_func_0001AB90(const void *key, const void *elem);"
  },
  "types": {
+  "0_PafMutex": "#ifdef __cplusplus\ns32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);\ns32 sceKernelDeleteSema(s32 id);\n/* a global semaphore (\"ScePafMutex\") made by its TU's static init and deleted at exit */\nclass PafMutex {\npublic:\n    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }\n    ~PafMutex() { sceKernelDeleteSema(id); }\n    s32 id;\n};\n#endif",
   "0_VList": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n/* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the\n   default-argument temporary a 16-byte stack slot */\nclass VAlloc {\npublic:\n    ~VAlloc() {}\n};\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList(const VAlloc &a = VAlloc());\n};\n#endif",
   "0_Vec12": "#ifdef __cplusplus\n/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);\n   back() keeps the `count - 1` index unfolded */\nstruct Elem12 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};\nstruct Vec12 {\n    Elem12 *data;\n    s32 count;\n    Elem12 &operator[](s32 i) { return data[i]; }\n    Elem12 &back() { return (*this)[count - 1]; }\n};\n#endif",
   "0_Vec20": "#ifdef __cplusplus\n/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */\nstruct Elem20 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n};\nstruct Vec20 {\n    Elem20 *data;\n    s32 count;\n    Elem20 &operator[](s32 i) { return data[i]; }\n    Elem20 &back() { return (*this)[count - 1]; }\n};\n#endif",
