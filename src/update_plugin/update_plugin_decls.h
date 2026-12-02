@@ -242,7 +242,7 @@ public:
 #ifdef __cplusplus
 /* an animated item driven by func_00004740 */
 struct UpdItem {
-    s32 unk0;
+    paf::View *unk0;
     struct Unk_func_00004E0C_0 unk4; /* a growable array (capacity at +8) */
     s32 unk10;
     VStr unk14;
@@ -485,14 +485,17 @@ s32 func_00003F30(void *arg0);
 s32 func_00004010(void);
 void func_00004184(void);
 s32 func_000042E4(void);
-void func_0000439C(UpdItem *p, s32 a);
+void func_0000439C(UpdItem *p, paf::View *view);
 void func_000043A0(void *arg0);
 s32 func_000043D4(s32, s32);
 s32 func_00004490(s32);
+void func_0000454C(UpdItem *p, const char *name);
+void func_000046B4(UpdItem *p, s32 root);
 void func_00004740(UpdItem *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 s32 func_0000493C(s32);
 M2C_UNK func_0000495C(...);
 s32 func_00004A80(s32 arg0, paf::PhWidget *w);
+void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdItem *item);
 s32 func_00004B3C(s32, s32);
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004BFC(s32 arg0);
