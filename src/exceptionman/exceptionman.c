@@ -164,7 +164,53 @@ INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandl
 
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandler);
 
+#if FW_VERSION < 282
+s32 sceKernelReleaseExceptionHandler(s32 n, SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptionHandler *prev;
+    SceExceptionHandler *ex;
+    int v;
+    SceExceptionHandler *h;
+    SceExceptionHandler *next;
+
+    if ((u32)n >= 32) {
+        func_00000AAC(intr);
+        return 0x80020032;
+    }
+    prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
+    ex = prev->next;
+    if (ex == NULL)
+        goto notfound;
+    for (;;) {
+        v = ex->cb & ~3;
+        /* permuter */
+        if (ex || prev->next) {
+            h = (SceExceptionHandler *)v;
+            next = ex->next;
+        } else {
+            h = (SceExceptionHandler *)v;
+            next = ex->next;
+        }
+        if (h == func)
+            break;
+        prev = ex;
+        if (next == NULL)
+            goto notfound;
+        ex = next;
+    }
+    h->next = NULL;
+    prev->next = next;
+    func_00000570(ex);
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+notfound:
+    func_00000AAC(intr);
+    return 0x80020033;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseExceptionHandler);
+#endif
 #endif
 
 #if FW_VERSION < 150
