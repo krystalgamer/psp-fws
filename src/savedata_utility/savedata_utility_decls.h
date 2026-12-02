@@ -13,6 +13,18 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+s32 sceKernelDeleteSema(s32 id);
+/* a global semaphore ("ScePafMutex") made by its TU's static init and deleted at exit */
+class PafMutex {
+public:
+    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }
+    ~PafMutex() { sceKernelDeleteSema(id); }
+    s32 id;
+};
+#endif
+
+#ifdef __cplusplus
 /* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
    default-argument temporary a 16-byte stack slot */
 class VAlloc {
@@ -1687,6 +1699,7 @@ typedef struct Class_00027400 Class_00027400;
 typedef struct Class_00027578 Class_00027578;
 typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
+typedef struct PafMutex PafMutex;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_000156E0 Rc_000156E0;
@@ -2013,6 +2026,9 @@ struct Class_000279C8 {
     void *vptr;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct PafMutex {
     void *vptr;
 };
 struct PhHandler {
@@ -2535,12 +2551,9 @@ s32 func_0000AAC8(s32, s32, s32);
 s32 func_0000ABD8(void *arg0);
 s32 func_0000ADC4(s32, s32, s32, s32);
 void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1);
-s32 func_0000AEF0(s32, s32);
 void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void func_0000AF60(M2C_UNK **arg0, s32 arg1, s32 arg2);
-void func_0000AF7C(void);
 void func_0000AF90(M2C_UNK **arg0);
-void func_0000AF9C(void);
 void func_0000AFB8(M2C_UNK **arg0);
 void func_0000AFE0(M2C_UNK **arg0);
 void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 *arg1);

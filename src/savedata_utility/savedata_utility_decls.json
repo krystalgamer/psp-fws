@@ -358,12 +358,9 @@
   "func_0000ABD8": "s32 func_0000ABD8(void *arg0);",
   "func_0000ADC4": "s32 func_0000ADC4(s32, s32, s32, s32);",
   "func_0000AED4": "void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1);",
-  "func_0000AEF0": "s32 func_0000AEF0(s32, s32);",
   "func_0000AF30": "void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2);",
   "func_0000AF60": "void func_0000AF60(M2C_UNK **arg0, s32 arg1, s32 arg2);",
-  "func_0000AF7C": "void func_0000AF7C(void);",
   "func_0000AF90": "void func_0000AF90(M2C_UNK **arg0);",
-  "func_0000AF9C": "void func_0000AF9C(void);",
   "func_0000AFB8": "void func_0000AFB8(M2C_UNK **arg0);",
   "func_0000AFE0": "void func_0000AFE0(M2C_UNK **arg0);",
   "func_0000B0CC": "void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 *arg1);",
@@ -778,6 +775,7 @@
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
+  "0_PafMutex": "#ifdef __cplusplus\ns32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);\ns32 sceKernelDeleteSema(s32 id);\n/* a global semaphore (\"ScePafMutex\") made by its TU's static init and deleted at exit */\nclass PafMutex {\npublic:\n    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }\n    ~PafMutex() { sceKernelDeleteSema(id); }\n    s32 id;\n};\n#endif",
   "0_SuMem": "#ifdef __cplusplus\n/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the\n   default-argument temporary a 16-byte stack slot */\nclass VAlloc {\npublic:\n    ~VAlloc() {}\n};\n/* the per-element-type allocator of the array members (distinct types: their default-argument\n   temporaries do not share a stack slot) */\nclass VAlloc_00012980 {\npublic:\n    ~VAlloc_00012980() {}\n};\nclass VAlloc_00012A0C {\npublic:\n    ~VAlloc_00012A0C() {}\n};\nclass VAlloc_00012A5C {\npublic:\n    ~VAlloc_00012A5C() {}\n};\n/* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */\nclass SuMem_00012980 {\npublic:\n    SuMem_00012980(const VAlloc_00012980 &a = VAlloc_00012980());\n    ~SuMem_00012980();\n    void Clear() __asm__(\"func_00012AF0\");\n    void *data;\n    s32 count;\n    s32 capacity;\n    VAlloc_00012980 alloc;    /* empty allocator: 4 bytes */\n};\nclass SuMem_00012A0C {\npublic:\n    SuMem_00012A0C(const VAlloc_00012A0C &a = VAlloc_00012A0C());\n    ~SuMem_00012A0C();\n    void *unk0;\n    s32 unk4;\n    s32 unk8;\n    VAlloc_00012A0C alloc;    /* empty allocator: 4 bytes */\n};\nclass SuMem_00012A5C {\npublic:\n    SuMem_00012A5C(const VAlloc_00012A5C &a = VAlloc_00012A5C());\n    ~SuMem_00012A5C();\n    void Clear() __asm__(\"func_00012A9C\");\n    void *unk0;\n    s32 unk4;\n    s32 unk8;\n    VAlloc_00012A5C alloc;    /* empty allocator: 4 bytes */\n};\nclass SuMem_00011F6C {\npublic:\n    ~SuMem_00011F6C();\n    void *unk0;\n    s32 unk4;\n    void Clear() __asm__(\"func_00011FAC\");\n};\nextern char PRX_ZERO;\nclass SuMem_00000464 {\npublic:\n    SuMem_00000464(const VAlloc &a = VAlloc()) : unk0(&PRX_ZERO), len(0) {}\n    ~SuMem_00000464();\n    char *unk0;\n    s32 len;\n    s32 unk8;\n};\n#endif",
   "0_SuObj": "#ifdef __cplusplus\nclass SuObj {\npublic:\n    virtual ~SuObj();\n    virtual void m8();\n    virtual void mC();\n};\n#endif",
   "0_VList": "#ifdef __cplusplus\nstruct VListNode {\n    VListNode *next;\n    VListNode *prev;\n    void *value;\n};\n/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */\nclass VList {\npublic:\n    VListNode *head;\n    s32 count;\n    VList(const VAlloc &a = VAlloc());\n};\n#endif",

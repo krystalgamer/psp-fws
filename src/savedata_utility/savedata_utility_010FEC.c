@@ -462,6 +462,9 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);
 
 __asm__(".globl _ZTV14Class_00025138\n_ZTV14Class_00025138 = D_00025138 - 8\n");
 
+#if FW_VERSION == 100
+PafMutex D_000205B8("ScePafMutex");
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AEF0);
 
 void func_0000AF7C(void) {
@@ -471,6 +474,7 @@ void func_0000AF7C(void) {
 void func_0000AF9C(void) {
     func_0000AEF0(0, 0xFFFF);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 282
