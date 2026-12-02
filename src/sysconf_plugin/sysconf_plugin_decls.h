@@ -892,6 +892,7 @@ extern const char D_0001BDEC[];
 extern const char D_0001BDF8[];
 extern const char D_0001BE10[];
 extern const char D_0001BE38[];
+extern const char D_0001BE54[];
 extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
@@ -1255,6 +1256,9 @@ M2C_UNK func_00008DE0(M2C_UNK);
 s32 func_00008F64(void);
 #ifdef __cplusplus
 void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err);
+#endif
+#ifdef __cplusplus
+void func_00009264(s32 result, paf::PhXmList *w);
 #endif
 void func_0000930C(void);
 #if FW_VERSION == 100

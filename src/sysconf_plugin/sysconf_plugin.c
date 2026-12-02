@@ -6826,7 +6826,33 @@ void func_0000D09C(s32 result)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D09C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00009264(s32 result, paf::PhXmList *w)
+{
+    if (result == 0) {
+        paf::PhWidget *plane = w->unk1D0;
+        D_0001F31C.unk8->PlaySound(D_0001BDF8);
+        sceVshCommonGui_1A6F3382(plane, &Str_00000B48Local((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BE54, -1)).str, 0, (void (*)(void)) func_0000D09C, 1, 1, (s32) w);
+    } else {
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        if (result == 1) {
+            D_0001F324->PlaySound(D_00011980);
+        }
+        if (result == -1) {
+            D_0001F324->PlaySound(D_0001BE84);
+        }
+        D_0001F5C0->ShowFade(200.0f, true, 0);
+        D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        func_0000E054(true);
+        D_0001F5C0->FocusIn(200.0f);
+        D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
+        D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009264);
 #endif
 
