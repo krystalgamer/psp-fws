@@ -466,7 +466,9 @@ s32 func_00000B08(struct Unk_func_00000B08_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
+void func_00000B14(void *arg0) {
+    func_00001438(arg0, 0x8010300B);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -474,9 +476,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000008EC);
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN4VStr6AssignEPKc);
-#else
 void VStr::Assign(const char *s) {
     s32 n;
 
@@ -486,7 +485,6 @@ void VStr::Assign(const char *s) {
     }
     Assign(s, n);
 }
-#endif
 
 VStr &VStr::Assign(const char *s, s32 n) {
     if (this->buf != &PRX_ZERO) {
@@ -1609,9 +1607,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00006BE4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00006CE4);
 
-#if FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN5VWStr6AssignEPKt);
-#else
 void VWStr::Assign(const u16 *s) {
     s32 n;
 
@@ -1621,7 +1616,6 @@ void VWStr::Assign(const u16 *s) {
     }
     Assign(s, n);
 }
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1641,9 +1635,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00006DC8);
 #endif
 
 #if FW_VERSION < 250
-#if FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/savedata_utility", _ZN5VWStr6AssignEPKt);
-#else
 void VWStr::Assign(const u16 *s) {
     s32 n;
 
@@ -1653,7 +1644,6 @@ void VWStr::Assign(const u16 *s) {
     }
     Assign(s, n);
 }
-#endif
 #endif
 
 #if FW_VERSION < 282
