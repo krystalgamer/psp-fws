@@ -47,7 +47,9 @@ struct D_00004600_s {
     };
     u8 pad108[0x4];
     volatile s32 unk10C;
-    u8 pad110[0x20];
+    u8 pad110[0x10];
+    volatile u64 unk120; /* baryon timestamp */
+    u8 pad128[0x8];
     volatile s32 unk130;
     volatile s32 unk134;
     volatile s32 unk138;

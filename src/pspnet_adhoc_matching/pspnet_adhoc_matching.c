@@ -215,7 +215,32 @@ int sceNetAdhocMatchingGetHelloOpt(int id, int *optlen, void *opt)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetHelloOpt);
 #endif
 
+#if FW_VERSION < 150
+s32 sceNetAdhocMatchingGetMembers(s32 id, s32 *size, void *buf) {
+    s32 ret = 0;
+    s32 intr;
+    u8 *ctx;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    if (size == NULL) {
+        ret = 0x80410806;
+        return ret;
+    }
+    intr = _sce_pspnet_pmp_lock();
+    ctx = (u8 *)_sce_pspnet_pmp_get_ctx(id);
+    if (ctx == NULL)
+        ret = 0x80410807;
+    else if (*(s32 *)(ctx + 8) != 2)
+        ret = 0x8041080B;
+    else
+        func_00002C90(ctx, size, buf);
+    _sce_pspnet_pmp_unlock(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetMembers);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSendData);
@@ -460,18 +485,62 @@ void func_0000181C(void *arg0) {
     sceNetAdhocPdpDelete(M2C_FIELD(arg0, s32 *, 0x34), 0);
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
 }
-#endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000184C);
+s32 func_0000184C(u8 *ctx, u8 *peer, s32 type, s32 len, void *data) {
+    u8 *buf;
+    u16 l;
+    s32 ret;
+
+    buf = (u8 *)func_00003104(len + 4);
+    if (buf == NULL)
+        return 0x80410809;
+    buf[0] = 1;
+    buf[1] = type;
+    l = __builtin_allegrex_wsbh((u16)len);
+    __builtin_memcpy(buf + 2, &l, 2);
+    if (len > 0)
+        func_00002ED8(buf + 4, data, len);
+    ret = sceNetAdhocPdpSend(*(s32 *)(ctx + 0x34), peer + 8, *(u16 *)(ctx + 0x14), buf, len + 4, 0, 1);
+    func_00002824((s32)buf);
+    if (ret == (s32)0x80410709)
+        ret = 0;
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000184C);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001F3C);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000194C);
+s32 func_0000194C(u8 *ctx, s32 len, void *data) {
+    s32 size;
+    u8 *buf;
+    u16 l;
+    u32 v;
+
+    size = len + 12;
+    buf = (u8 *)func_00003104(size);
+    if (buf == NULL)
+        return 0x80410809;
+    buf[0] = 1;
+    buf[1] = 1;
+    l = __builtin_allegrex_wsbh((u16)(len + 8));
+    __builtin_memcpy(buf + 2, &l, 2);
+    v = __builtin_allegrex_wsbw(M2C_FIELD(ctx, u32 *, 0x20));
+    __builtin_memcpy(buf + 4, &v, 4);
+    v = __builtin_allegrex_wsbw(M2C_FIELD(ctx, u32 *, 0x24));
+    __builtin_memcpy(buf + 8, &v, 4);
+    if (len > 0)
+        func_00002ED8(buf + 12, data, len);
+    if (M2C_FIELD(ctx, s32 *, 0x48) != 0)
+        func_00002824(M2C_FIELD(ctx, s32 *, 0x48));
+    M2C_FIELD(ctx, s32 *, 0x44) = size;
+    M2C_FIELD(ctx, u8 **, 0x48) = buf;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1790,8 +1859,8 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003104);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00002824(s32 arg0) {
-    return sceKernelFreeVpl((u32) D_00003DB0, (void *) arg0);
+void func_00002824(s32 arg0) {
+    sceKernelFreeVpl((u32) D_00003DB0, (void *) arg0);
 }
 #endif
 
@@ -1883,7 +1952,59 @@ void *_sce_pspnet_pmp_get_ctx(s32 id)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_get_ctx);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+typedef struct {
+    s32 size;
+    u8 pad4[0x24];
+    s32 poolSize;
+    s32 freeSize;
+    u8 pad30[4];
+} AmVplInfo;
+typedef struct {
+    s8 b[6];
+} AmMac5;
+typedef struct AmNode5 {
+    struct AmNode5 *next;
+    s32 state;
+    AmMac5 mac;
+    u8 padE[0x4A];
+    s32 unk58;
+} AmNode5;
+s32 sceKernelTryAllocateVpl(s32, s32, void *);
+s32 sceKernelReferVplStatus(s32, void *);
+
+AmNode5 *func_00002A74(u8 *ctx, AmMac5 *mac) {
+    AmVplInfo info;
+    AmNode5 *node;
+    AmNode5 *p;
+    s32 used;
+    s32 r;
+
+    if (sceKernelTryAllocateVpl(D_00003DB0, 0x5C, &node) < 0)
+        goto fail;
+    info.size = 0x34;
+    r = sceKernelReferVplStatus(D_00003DB0, &info);
+    p = node;
+    if (r == 0) {
+        used = info.poolSize - info.freeSize;
+        if (D_00003404 < used)
+            D_00003404 = used;
+    }
+    if (p == NULL)
+        goto fail;
+    func_00002F0C(p, 0, 0x5C);
+    func_00002528(ctx, p, 1);
+    p->mac = *mac;
+    p->next = *(AmNode5 **)(ctx + 0x6C);
+    p->unk58 = *(s32 *)(ctx + 0x3C);
+    *(AmNode5 **)(ctx + 0x6C) = p;
+    return p;
+fail:
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A74);
 #endif
 
@@ -1922,7 +2043,27 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002BD0);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000035C4);
 #endif
 
+#if FW_VERSION < 201
+typedef struct AmNode {
+    struct AmNode *next;
+    s32 state;
+} AmNode;
+
+s32 func_00003674(u8 *ctx, s32 min) {
+    AmNode *p;
+    volatile s32 n; /* stack store kept by the target */
+    s32 c = 0;
+
+    for (p = *(AmNode **)(ctx + 0x6C); p != NULL; p = p->next) {
+        if (p->state >= min)
+            c++;
+    }
+    n = c;
+    return c;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003674);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003390);
@@ -1962,7 +2103,30 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002528);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002D28);
+s32 func_00002D28(u8 *node) {
+    u8 *me = (u8 *)&D_00003410;
+    u32 a;
+    u32 b;
+    s32 ret;
+
+    a = (me[0] << 16) | (me[1] << 8) | me[2];
+    b = (node[8] << 16) | (node[9] << 8) | node[10];
+    if (a < b) {
+        ret = 1;
+    } else if (b < a) {
+        ret = 0;
+    } else {
+        a = (me[3] << 16) | (me[4] << 8) | me[5];
+        b = (node[11] << 16) | (node[12] << 8) | node[13];
+        if (a < b)
+            ret = 1;
+        else if (b < a)
+            ret = 0;
+        else
+            ret = -1;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
