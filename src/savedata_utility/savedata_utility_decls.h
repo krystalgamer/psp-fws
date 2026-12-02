@@ -535,14 +535,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
-class Class_000252A0 {
-public:
-    virtual ~Class_000252A0();
-};
-#endif
-
-#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_000252B8 {
 public:
@@ -1560,7 +1552,19 @@ public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_00015310();
+    Arr_00015310(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_00015388");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
+class Class_000252A0 {
+public:
+    Class_000252A0();
+    virtual ~Class_000252A0();
+
+    Arr_00015310 unk4;
 };
 #endif
 
