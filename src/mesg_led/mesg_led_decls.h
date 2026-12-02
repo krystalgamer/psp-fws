@@ -4,6 +4,7 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+extern u8 D_00001E20[];
 extern u8 D_00002700[0x14];
 extern SceUID D_00002714;
 extern s32 D_00002718;
@@ -23,6 +24,7 @@ extern u8 D_00005CF8[];
 extern u8 D_00005CFC[];
 extern u8 D_00005DA8[];
 extern u8 D_00005DAC[];
+extern u8 D_00005E40[];
 extern u8 D_00005E70[];
 extern u8 D_00005E74[];
 extern u8 D_00005FE8[];

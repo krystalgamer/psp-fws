@@ -411,7 +411,28 @@ s32 func_00000578(void)
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/display", func_00000868);
+s32 func_00000868(s32 level) {
+    u32 duty;
+    s32 old;
+
+    /* (u16)(level / 4) */
+    duty = __builtin_allegrex_ext(level + ((u32)(level >> 31) >> 30), 2, 16);
+    old = g_display.curBrightness;
+    if (duty == 0 && level != 0)
+        duty = 1;
+    g_display.curBrightness = level;
+    if (old == 0 && level != 0) {
+        scePwmStart(0, 0x18, 0x19, duty);
+        g_display.pwmState = 2;
+    } else if (old != 0 && level == 0) {
+        g_display.pwmState = 0;
+        scePwmStop(1);
+        scePwmStop(0);
+    } else {
+        scePwmChangeDuty(0, 0x19, duty);
+    }
+    return 0;
+}
 
 s32 func_0000092C(s32 mode, s32 width, s32 height, s32 bufferWidth, s32 pixelFormat)
 {

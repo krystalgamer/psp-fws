@@ -1,6 +1,7 @@
 /* compiler[352]: 1.9.2 */
 /* cflags[352]: -O2 -mext */
 #include "common.h"
+#include "k1.h"
 #include "mesg_led_decls.h"
 
 extern s32 *D_00006A40;
@@ -340,7 +341,31 @@ end:
 INCLUDE_ASM("nonmatchings/mesg_led", sceNwman_driver_9555D68D);
 #endif
 
+#if FW_VERSION < 152
+s32 sceResmgr_9DC14891(void *buf, s32 size, s32 *newSize) {
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if ((k1IsUserMode() && ((((u32)buf | size | ((u32)buf + size)) >> 31) ^ 1) == 0)
+        || (k1IsUserMode() && ((((u32)newSize | ((u32)newSize + 4)) >> 31) ^ 1) == 0)) {
+        ret = -0x6E;
+        goto end;
+    }
+    ret = -0x6C;
+    if (sceKernelWaitSema(D_00002714, 1, NULL) != 0)
+        goto sig;
+    ret = func_0000006C(D_00005E40, D_00001E20, 0x4A, buf, size, newSize, 0);
+sig:
+    if (sceKernelSignalSema(D_00002714, 1) != 0)
+        ret = -0x6D;
+end:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mesg_led", sceResmgr_9DC14891);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/mesg_led", sceMesgLed_driver_3702348B);

@@ -184,7 +184,28 @@ void func_00001218(s32 mask, s32 on) {
 INCLUDE_ASM("nonmatchings/memlmd", func_00001218);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001270(void)
+{
+    D_0000305C.unk14 = 0;
+    sceKernelDisableIntr(0x18);
+    if (D_0000305C.unk0 == 1) {
+        while (!(*(volatile u32 *)0xBDE0001C & 0x33))
+            ;
+        D_0000305C.status = *(volatile u32 *)0xBDE00014;
+        D_0000305C.result = *(volatile u32 *)0xBDE0001C;
+        D_0000305C.unk0 = 0;
+        *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
+        asm volatile("sync");
+        sceKernelSetEventFlag(D_0000305C.evf, 1);
+        D_0000305C.unk14 = 1;
+    }
+    func_00001218(0x80, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/memlmd", func_00001270);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000133C(void) {

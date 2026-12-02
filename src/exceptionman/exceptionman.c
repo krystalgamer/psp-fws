@@ -118,11 +118,121 @@ void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 282
+s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptionHandler *ex;
+    SceExceptionHandler *prev;
+    SceExceptionHandler *cur;
+    SceExceptionHandler *next;
+
+    if (func->next != NULL) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    if ((u32)n >= 32) {
+        func_00000AAC(intr);
+        return 0x80020032;
+    }
+    prio &= 3;
+    ex = func_000004AC();
+    ex->cb = ((u32)func & ~3) | prio;
+    prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
+    cur = prev->next;
+    if (cur == NULL)
+        goto found;
+    for (;;) {
+        if ((s32)(cur->cb & 3) >= prio)
+            goto found;
+        next = cur->next;
+        prev = cur;
+        if (next == NULL)
+            break;
+        cur = next;
+    }
+    cur = NULL;
+found:
+    ex->next = cur;
+    prev->next = ex;
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandler);
+#endif
 
+#if FW_VERSION < 282
+s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptions *cb;
+
+    if (func->next != NULL) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    if ((char *)func == func_000006F8 && (cb = &ExcepManCB, cb->defaultHdlr != NULL)) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    cb = &ExcepManCB;
+    func->next = cb->defaultHdlr;
+    cb->defaultHdlr = (SceExceptionHandler *)((u8 *)func + 8);
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandler);
+#endif
 
+#if FW_VERSION < 282
+s32 sceKernelReleaseExceptionHandler(s32 n, SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptionHandler *prev;
+    SceExceptionHandler *ex;
+    int v;
+    SceExceptionHandler *h;
+    SceExceptionHandler *next;
+
+    if ((u32)n >= 32) {
+        func_00000AAC(intr);
+        return 0x80020032;
+    }
+    prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
+    ex = prev->next;
+    if (ex == NULL)
+        goto notfound;
+    for (;;) {
+        v = ex->cb & ~3;
+        /* permuter */
+        if (ex || prev->next) {
+            h = (SceExceptionHandler *)v;
+            next = ex->next;
+        } else {
+            h = (SceExceptionHandler *)v;
+            next = ex->next;
+        }
+        if (h == func)
+            break;
+        prev = ex;
+        if (next == NULL)
+            goto notfound;
+        ex = next;
+    }
+    h->next = NULL;
+    prev->next = next;
+    func_00000570(ex);
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+notfound:
+    func_00000AAC(intr);
+    return 0x80020033;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelReleaseExceptionHandler);
+#endif
 #endif
 
 #if FW_VERSION < 150

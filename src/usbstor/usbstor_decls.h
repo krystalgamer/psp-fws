@@ -8,6 +8,7 @@ extern s32 D_00002724;
 extern s32 D_000029A8;
 extern s32 D_000029C8;
 extern s32 D_000029F0;
+extern u8 *D_00002A70; /* SCSI inquiry data */
 extern s32 D_00002AB0;
 extern s32 D_00002AD8;
 extern s32 D_00002AE0;
