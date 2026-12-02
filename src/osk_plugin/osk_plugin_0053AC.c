@@ -439,7 +439,39 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000B1C0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000088B0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000089A4);
+void func_000089A4(OskSub *s)
+{
+    if (s->text == 0) {
+        return;
+    }
+    s->text->RemoveAllAttrs();
+    if (s->unk004 >= 0) {
+        if (s->enabled && s->onEnable != 0) {
+            s->onEnable(s->cbArg, 1);
+        }
+        s->text->AddAttr((paf::PhTextAttrType) 0, s->seg[s->unk004].start, s->seg[s->unk004].len);
+        s->text->SetCurrentPos(s->seg[s->unk004].start);
+        s->text->EnsureVisible();
+        if (s->unk004 >= 3) {
+            s->text->SetCurrentPos(s->seg[s->unk004].start + s->seg[s->unk004].len);
+            s->text->EnsureVisible();
+        }
+    }
+    if (s->onEnable == 0) {
+        return;
+    }
+    if (s->mode == 1) {
+        if (s->enabled) {
+            s->onEnable(s->cbArg, 1);
+        } else {
+            s->onEnable(s->cbArg, 0);
+        }
+    } else if (s->enabled && s->mode > 0 && s->unk004 >= 0) {
+        s->onEnable(s->cbArg, 1);
+    } else {
+        s->onEnable(s->cbArg, 0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008AE0);
 

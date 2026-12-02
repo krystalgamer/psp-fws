@@ -50,6 +50,8 @@ public:
     int GetLineCount() const;
     int SetCurrentPos(unsigned int);
     int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    int AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    int RemoveAllAttrs();
 };
 }
 enum Locale {};
@@ -195,6 +197,11 @@ struct OskRepeat {
 };
 #endif
 
+typedef struct OskSegment {
+    s16 start;
+    s16 len;
+} OskSegment;
+
 /* two lists of SJIS strings split from double-NUL-terminated sources (func_00009C7C); 0x18 bytes */
 typedef struct OskStrList {
     s32 count;              /* +0x00 */
@@ -212,7 +219,7 @@ struct OskSub {
     u8 enabled;                             /* +0x000 */
     s32 unk004;                             /* +0x004 */
     s32 mode;                               /* +0x008 */
-    u8 unk00C[0x1400];
+    OskSegment seg[0x500];                  /* +0x00C: the candidate segments */
     s32 unk140C;                            /* +0x140C (OskEdit::unk420) */
     paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
     void *cbArg;                            /* +0x1414 */
@@ -946,6 +953,7 @@ s32 func_00008618(void *arg0, s32 arg1);
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
 void func_000088B0(VWStr *text, s32 n, s32 a);
+void func_000089A4(OskSub *s);
 s32 func_000090A0(OskEdit *o);
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
