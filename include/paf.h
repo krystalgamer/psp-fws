@@ -254,6 +254,8 @@ public:
     int SetInterface(int, void*);
     Module(char const*, char const*, int);
     void *GetInterface(int) const;
+
+    void *unk0;   /* 4 bytes: dialogmain 1.00 new Module */
 };
 
 class MessageBox {
