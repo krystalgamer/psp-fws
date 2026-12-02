@@ -2200,8 +2200,20 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000664);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000750);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000006D8);
+#endif
+
+#if FW_VERSION == 100
+void func_000006D8(const u16 *text)
+{
+    const float time = 300.0f;
+
+    sce_paf_private_wcscpy(D_0000F2B4, text);
+    D_0000F2B0 = (paf::PhWidget *) D_0000F140->FindWidget(D_0001175C);
+    D_0000F2B0->SetAnim(0x1000002, time, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_0000F2B0->SetTimeout(0xF, time, func_00000664, 0);
+}
 #endif
 
 #if FW_VERSION < 260
