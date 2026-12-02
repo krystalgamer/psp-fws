@@ -795,7 +795,8 @@ typedef struct __attribute__((packed)) SfFile {
     u32 index;              /* 0x8: SfIndexEntry[] */
     s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
     u32 count;              /* 0x10: number of entries */
-    u8 unk14[0x20];
+    u32 numEntries;         /* 0x14 */
+    u8 unk18[0x1C];
     u32 entries;
 } SfFile;
 typedef struct __attribute__((packed)) SfEntry {

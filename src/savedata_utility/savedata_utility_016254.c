@@ -269,7 +269,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A6EC);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022E3C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+void func_0001A7BC(SfFile *f) {
+    if (f->flags & 4) {
+        return;
+    }
+    if (f->flags & 2) {
+        return;
+    }
+    func_00023484((void *) f->entries, f->numEntries, 0x10, func_0001A6EC);
+    f->flags |= 4;
+    f->numEntries = ((SfTable *) f->table)->count;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A7BC);
 #endif
 
