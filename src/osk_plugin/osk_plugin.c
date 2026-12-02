@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -2516,8 +2517,17 @@ void func_0000266C(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000266C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000026DC(paf::PhWidget *w)
+{
+    if (w != 0) {
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000026DC);
+#endif
+#if FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000273C);
 #endif
