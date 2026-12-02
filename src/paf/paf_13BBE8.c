@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O0 */
+/* cflags[100]: -O0 -g */
 #include "common.h"
 #include "paf_decls.h"
 
