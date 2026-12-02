@@ -2088,7 +2088,11 @@ __asm__(".globl _ZTV14Class_0001F988\n_ZTV14Class_0001F988 = D_0001F988 - 8\n");
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004C6C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004CC4);
+void func_00004CC4(void *d, void *a) {
+    if (a != 0) {
+        func_00004CF8(a, 0, 0, d);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004CF8);
 
@@ -2214,11 +2218,25 @@ __asm__(".globl _ZTV16Class_0001FA18_2\n_ZTV16Class_0001FA18_2 = D_0001FA18 - 8\
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000205F0);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005EB4);
+#if FW_VERSION == 100
+void func_00005EB4(void) {
+    s32 temp_s0;
+
+    temp_s0 = D_00020A20;
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 0, (s32) "page_listdata");
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 2, (s32) "savedata_title_text");
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 3, (s32) "detail_text");
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 4, (s32) "detail_sub_text");
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 5, (s32) "mini_title_name");
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 6, (s32) "mini_size");
+    func_0000C524(M2C_FIELD(temp_s0, s32 *, 0x30), 7, (s32) "mini_makedate");
+    func_0000623C(temp_s0, func_00001870((void *) temp_s0));
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005EB4);
+
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00006838);
 #endif
 
@@ -5441,11 +5459,17 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000204D8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013BDC);
+s32 func_00013BDC(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_NEW_", a, b);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013C0C);
+s32 func_00013C0C(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_OLD_", a, b);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013C3C);
+s32 func_00013C3C(s32 a, s32 b) {
+    return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013C6C);
 #endif
