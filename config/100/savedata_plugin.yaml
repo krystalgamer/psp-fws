@@ -68,6 +68,8 @@ segments:
       - [0x10D14, c, savedata_plugin_0130A0]
       - [0x11040, c, savedata_plugin_010FC0]
       - [0x11084, c, savedata_plugin_011004]
+      - [0x11224, c, savedata_plugin_0111A4]
+      - [0x1126C, c, savedata_plugin_0111EC]
       - [0x11A78, c, savedata_plugin_013CAC]
       - [0x11AD0, c, savedata_plugin_013D04]
       - [0x174C0, c, savedata_plugin_019268]
