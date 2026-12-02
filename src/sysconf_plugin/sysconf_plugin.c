@@ -2659,9 +2659,26 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004A7C);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003890);
+#endif
 
+#if FW_VERSION == 100
+void func_00003970(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    if ((u32) D_00012FBC < 3) {
+        func_00003278(list, arg, e->unkC);
+    } else {
+        func_0000D660(list, arg, e->unkC);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003970);
+#endif
 
+#if FW_VERSION < 201
 Str_00000B48 &Str_00000B48::operator=(const u16 *s)
 {
     s32 len = 0;
@@ -3403,9 +3420,31 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000484C);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004B44);
+#endif
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004BA0);
+#if FW_VERSION == 100
+Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
+{
+    if (this->buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (char *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN12Str_00000B48aSERKS_);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C3C);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004D08);
@@ -3884,7 +3923,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006808);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006890);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004BA0);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN12Str_00000B48aSERKS_);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -7980,7 +8019,27 @@ void func_00016BEC(void *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00016C3C(const char *name, s32 *out)
+{
+    s32 idx = -1;
+    s32 i;
+
+    for (i = 0; i < 0x6D; i++) {
+        if (sce_paf_private_strcmp(D_0001D0AC[i].name, name) == 0) {
+            idx = i;
+            break;
+        }
+    }
+    if (idx < 0) {
+        return 0x80108303;
+    }
+    *out = idx;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016C3C);
+#endif
 
 #if FW_VERSION == 100
 SysconfCity *func_00016CD0(u32 index)
@@ -8248,7 +8307,32 @@ const char *func_00017728(SysconfPageMgr *mgr)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017728);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000177D0(SysconfPageMgr *mgr)
+{
+    const char *page = func_00017728(mgr);
+
+    if (page == 0) {
+        return -1;
+    }
+    switch (mgr->unk30) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+    case 6:
+    case 7:
+        mgr->callbacks->unk18(1);
+    case 4:
+        break;
+    }
+    mgr->Push(page);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000177D0);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000161E8);

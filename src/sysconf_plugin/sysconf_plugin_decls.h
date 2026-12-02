@@ -235,6 +235,7 @@ public:
     ~Str_00000B48();
     Str_00000B48 &Assign(const u16 *s, s32 n) __asm__("func_00003A5C");
     Str_00000B48 &operator=(const u16 *s) __asm__("func_00003A0C");
+    Str_00000B48 &operator=(const Str_00000B48 &o);
     char *buf;              /* u16 characters */
     s32 len;
 };
@@ -790,6 +791,9 @@ void func_00002FEC(paf::PhXmList *w, void *arg, s32 index);
 #ifdef __cplusplus
 void func_000031C8(paf::PhMenuList *list, s32 key);
 #endif
+#ifdef __cplusplus
+void func_00003278(paf::PhMenuList *w, void *arg, s32 index);
+#endif
 void func_000034E4(void);
 void func_000034EC(s32 arg0);
 void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -802,6 +806,9 @@ void func_000037A8(paf::PhWidget *w);
 void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
+#ifdef __cplusplus
+void func_00003970(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 M2C_UNK func_00003990(...);
 /* C-style callers */
 s32 func_00003A5C(s32 str, const u16 *s, s32 len);
@@ -1170,6 +1177,7 @@ s32 func_00016A7C(paf::PhXmList *list, s32 a);
 void func_00016B5C(void);
 void func_00016B78(...);
 void func_00016BEC(void *req);
+s32 func_00016C3C(const char *name, s32 *out);
 SysconfCity *func_00016CD0(u32 index);
 s32 func_00016CFC(u32 index);
 #ifdef __cplusplus
@@ -1198,7 +1206,7 @@ s32 func_000176EC(SysconfPageMgr *mgr);
 const char *func_00017728(SysconfPageMgr *mgr);
 #endif
 #ifdef __cplusplus
-void func_000177D0(SysconfPageMgr *mgr);
+s32 func_000177D0(SysconfPageMgr *mgr);
 #endif
 s32 func_00017A18(SysconfPageMgr *mgr);
 s32 func_00017A68(struct Unk_func_00017A68_0 *arg0);
@@ -1250,6 +1258,7 @@ M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
 M2C_UNK sce_paf_private_printf(M2C_UNK *, M2C_UNK *, const char *);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_wcslen(const u16 *s);
 s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
