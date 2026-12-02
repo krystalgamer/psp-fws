@@ -626,6 +626,10 @@ public:
     void SetOtherItemAlpha(float alpha, float time, float delay);
     int ItemScale(int item, const vec4 &scale, float time, float delay);
     void FocusOut(float time);
+    void FocusIn(float time);
+    void ShowItems(float time, float delay);
+    void BlinkStart(float delay);
+    void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -883,6 +887,7 @@ struct VStr {
 #endif
 
 extern const char D_00010698[];
+extern const char D_00010B38[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
@@ -949,6 +954,7 @@ extern const char D_000119D0[];
 extern const char D_000119F8[];
 extern const char D_00011A08[];
 extern const char D_00011A18[];
+extern const char D_00011A28[];
 extern const char D_00011A30[];
 extern const char D_00011A3C[];
 extern const char D_00011A4C[];
@@ -1195,6 +1201,9 @@ void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_000036CC(void);
 void func_000036D4(void);
+#ifdef __cplusplus
+void func_000038E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000039C4(void);
 #ifdef __cplusplus
 void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1459,6 +1468,7 @@ M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
+void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(s32 result, paf::PhWidget *plane), s32 a4, s32 a5, void *arg);
 #endif
