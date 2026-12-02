@@ -44,7 +44,61 @@ s32 sceAudiocodecCheckNeedMem(u32 *buf, s32 type) {
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecCheckNeedMem);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAudiocodecInit(u32 *buf, s32 type) {
+    u32 oldK1;
+    s32 ret;
+    s32 r;
+    s32 flush;
+    u32 addr, size;
+
+    ret = 0;
+    if (buf == NULL)
+        return 0x807F0001;
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x68)) < 0) {
+        ret = 0x80000023;
+    } else {
+        addr = buf[3];
+        size = buf[4];
+        if (k1IsUserMode() && (s32)(addr | size | (addr + size)) < 0) {
+            ret = 0x80000023;
+            goto end;
+        }
+        if (type == 0x1002)
+            buf[14] = 9999;
+        if ((u32)(type - 0x1000) < 5) {
+            flush = 0;
+            if (__builtin_allegrex_ext(addr, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1))
+                flush = 1;
+            if (flush == 1)
+                sceKernelDcacheWritebackInvalidateRange((void *)buf[3], buf[4]);
+            buf[0] = 0x04090701;
+            r = sceMeWrapper_driver_FEE0A97D(type, buf);
+            if (r != 0) {
+                switch (r) {
+                case -1:
+                case -2:
+                    ret = 0x807F0001;
+                    break;
+                case -3:
+                case -4:
+                default:
+                    ret = 0x807F0002;
+                    break;
+                }
+            }
+        } else {
+            ret = 0x807F0001;
+        }
+    }
+end:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecInit);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodec_3DD7EE1A);
