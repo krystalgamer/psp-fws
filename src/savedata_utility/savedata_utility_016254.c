@@ -660,7 +660,47 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B830);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+SfEntry *func_0001B960(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
+    SfEntry *e;
+    SfIndexEntry *ix;
+    char *name;
+    SfEntry *ret;
+
+    if (((SfTable *) f->table)->count + n > f->count) {
+        ret = 0;
+        goto end;
+    }
+    e = func_0001AD04(f);
+    name = func_0001B1E4(f);
+    if (name == 0) {
+        ret = 0;
+        goto end;
+    }
+    ix = func_0001AF7C(f);
+    if (ix == 0) {
+        *name = 0;
+        ret = 0;
+        goto end;
+    }
+    func_00022F44(name, key, func_00023194(key));
+    func_00022FD8(ix, 0, 0x10);
+    e->unk0 = (u32) ix;
+    e->name = (u32) name;
+    e->offset = 2;
+    e->offset |= flags;
+    if (f->flags & 4) {
+        f->flags ^= 4;
+    }
+    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count + 1;
+    f->flags |= 0x40;
+    ret = e;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B960);
 #endif
 

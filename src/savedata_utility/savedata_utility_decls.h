@@ -2771,7 +2771,7 @@ char *func_0001B1E4(SfFile *f);
 s32 func_0001B438(SfFile *f, void *entry, u32 size);
 s32 func_0001B688(SfFile *f, void *entry, void **out);
 s32 func_0001B830(SfFile *f, const char *key, void **out);
-SfEntry *func_0001B960(SfFile *f, const char *key, s32 a, s32 b, s32 c);
+SfEntry *func_0001B960(SfFile *f, const char *key, u32 flags, u32 n, s32 c);
 s32 func_0001BCC8(s32, s32, s32);
 void func_0001BE68(s32 arg0, s32 arg1);
 s32 func_0001BF48(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize);
