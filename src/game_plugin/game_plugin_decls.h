@@ -130,6 +130,9 @@ class Class_00012158 : public PageManager {
 public:
     Class_00012158(s32 arg1);
     virtual ~Class_00012158();
+    virtual void Init(paf::View *view);
+    const char *GetPageName() const __asm__("func_000081FC");   /* the page for the mode unk30 */
+    int Shutdown() __asm__("func_000081A4");   /* clear, unload the view, reactivate the caller page */
     s32 unk30;              /* +0x30 page mode (-1: none) */
 };
 #endif
@@ -141,6 +144,11 @@ public:
     virtual ~Class_00019308();
 };
 #endif
+
+/* D_00011670 (1.00): the "callback" view argument; called with the dialog result on exit */
+typedef struct GameExitCb {
+    void (*fn)(s32 result);
+} GameExitCb;
 
 /* D_00011590: callbacks supplied by the host (1.00) */
 typedef struct GameHostFuncs {
@@ -218,6 +226,20 @@ public:
     s32 unk8;
     ~Str_00000EA0();
 };
+#endif
+
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
+   string member (same workaround as opening_plugin's OpArg) */
+class GameArg {
+public:
+    s32 type;
+    s32 value;
+    Str_00000EA0 str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+GameArg GameViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 struct Unk_func_00005C88_temp_v0_2 {
@@ -469,6 +491,7 @@ typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
+typedef struct GameArg GameArg;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
@@ -509,6 +532,11 @@ struct Class_00012158 {
 };
 struct Class_00019308 {
     void *vptr;
+};
+struct GameArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct MiconPointee {
     void *vptr;
@@ -572,6 +600,7 @@ extern Class_00011F38 D_000115B0;
 #endif
 extern s32 D_000115D8;
 extern s32 D_00011620;
+extern GameExitCb *D_00011670;
 extern s32 D_00011678;
 extern s32 D_0001167C;
 extern u8 D_00011680;
@@ -695,6 +724,7 @@ s32 func_00000588(s32 arg0);
 void func_0000058C(void);
 void func_000005C0(s32 arg0, s32 arg1, s32 arg2);
 void func_000005CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_000005D4(s32 arg0, s32 result);
 void func_000005E4(void);
 void func_000005F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00000610(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -893,7 +923,6 @@ void func_00008160(Class_00012158 *mgr, s32 mode);
 #ifdef __cplusplus
 void func_00008180(Class_00012158 *mgr);
 #endif
-s32 func_000081A4(s32);
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
 s32 func_00008458(struct Unk_func_00008458_0 *arg0);

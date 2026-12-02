@@ -179,7 +179,6 @@ void func_00003DF8(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-// symbol: _ZN3paf12SurfaceRCPtrI11Rc_00000A58EaSEPS1_
 template <> paf::SurfaceRCPtr<Rc_00000A58> &paf::SurfaceRCPtr<Rc_00000A58>::operator=(Rc_00000A58 *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
@@ -195,7 +194,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf12SurfaceRCPtrI11Rc_00000A
 #endif
 
 #if FW_VERSION == 100
-// symbol: _ZN3paf10MiconRCPtrI11Mp_00000A78EaSEPS1_
 template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p) {
     if (this->ptr != p) {
         if (this->ptr != 0) {
@@ -211,7 +209,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf10MiconRCPtrI11Mp_00000A78
 #endif
 
 #if FW_VERSION == 100
-// symbol: _ZN3paf10MiconRCPtrI11Mp_00000AA8EaSEPS1_
 template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p) {
     if (this->ptr != p) {
         if (this->ptr != 0) {

@@ -221,7 +221,7 @@ void func_00001208(void) {
 
     } else {
         paf::View::Find((char const*) (&D_00014340));
-        func_000081A4((s32) &D_0001247C);
+        D_0001247C.Shutdown();
     }
 }
 #endif
@@ -839,7 +839,7 @@ void func_00001730(s32 arg0) {
         func_000012D0(D_00015AEC);
     } else {
         func_000076A0();
-        func_000081A4((s32) &D_0001247C);
+        D_0001247C.Shutdown();
     }
 }
 #endif
@@ -1344,11 +1344,22 @@ void func_00002A98(s32 arg0, void *arg1) {
         }
     }
 }
+
+void func_00002ADC(paf::PhWidget *w, bool start)
+{
+    if (start) {
+        func_00002A60(w, func_00002918, 0);
+    } else {
+        func_00002A60(w, func_00002880, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002ADC);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002ADC);
-
 void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg)
 {
     func_00002A60(w, cb, arg);

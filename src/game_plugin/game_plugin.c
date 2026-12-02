@@ -156,7 +156,14 @@ INCLUDE_RODATA("nonmatchings/game_plugin", D_00010698);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_000004D0);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_000005D4);
+void func_000005D4(s32 arg0, s32 result)
+{
+    func_00006768();
+    D_0001157C.Shutdown();
+    if (D_00011670 != 0) {
+        D_00011670->fn(result);
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 150

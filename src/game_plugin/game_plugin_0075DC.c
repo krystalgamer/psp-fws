@@ -286,7 +286,15 @@ Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
 {
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
+#if FW_VERSION == 100
+void Class_00012158::Init(paf::View *view)
+{
+    PageManager::Init(view);
+    unk30 = GameViewGetArg(this->view, "action");
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_0075DC", _ZN14Class_000121584InitEPN3paf4ViewE);
+#endif
 
 #if FW_VERSION < 282
 void func_00007490(Class_00012158 *mgr)
