@@ -60,7 +60,16 @@ void func_000000AC(void)
 INCLUDE_ASM("nonmatchings/dialogmain", func_000000AC);
 #endif
 
+#if FW_VERSION < 250
+u32 func_0000010C(void) {
+    DmCtrlData data;
+
+    sceCtrlPeekBufferPositive(&data, 1);
+    return data.buttons;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000010C);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/dialogmain", D_000063CC);
@@ -535,8 +544,8 @@ Str_000010D4::~Str_000010D4() {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000138C(void) {
-    func_00001544();
+void func_0000138C(VMap *m) {
+    func_00001544(m);
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain", func_000013A8);
