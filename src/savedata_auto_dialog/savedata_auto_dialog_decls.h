@@ -602,6 +602,24 @@ typedef struct SfKeyCtx {
     const char *keyTable;
 } SfKeyCtx;
 
+/* sysfile output callback + its context (the -O0 sceLibSysfile code) */
+typedef struct SfWriter {
+    s32 (*write)(void *ctx, void *data, u32 size);
+    void *ctx;
+} SfWriter;
+/* a memory output buffer (func_0001955C) */
+typedef struct SfMemBuf {
+    char *base;
+    s32 pos;
+    u32 left;
+} SfMemBuf;
+/* the 0x20-byte header of a VPL block (func_00022DF4) */
+typedef struct SfBlockHeader {
+    char magic[4];
+    s32 vpl;
+    u8 unk8[0x18];
+} SfBlockHeader;
+
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
 typedef struct SuEntry34 {
     u8 unk0[0x34];
@@ -820,6 +838,7 @@ extern s32 D_00010848;
 extern M2C_UNK D_0001AD94;
 extern M2C_UNK D_0001AE7C;
 extern M2C_UNK D_0001B0CC;
+extern const char D_0001B0EC[]; /* default SFO magic */
 extern M2C_UNK D_0001B154;
 extern u8 D_0001B5F8;
 extern s8 D_0001C204;
@@ -1446,11 +1465,17 @@ s32 func_00012C44(s32 arg0, u32 arg1);
 s32 func_00012F98(void);
 s32 func_00012FC0(void);
 void func_00012FC8(s32 arg0, s32 arg1);
+char *func_00012FD8(char *buf, s32 type);
 const char *func_00013290(const char *s, s32 *out);
+const char *func_00013360(const char *s, s32 *out);
 s32 func_000134CC(void *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);
 s32 func_00013644(s32, s32);
+s32 func_000136B8(s32 size);
+void func_0001370C(s32 vpl);
+void *func_00013748(s32 size);
+s32 func_00013804(void *p);
 void *func_00013898(void *dst, const void *src, u32 n);
 s32 func_000138E8(SuPair120 *p);
 #if FW_VERSION == 100
@@ -1465,10 +1490,12 @@ s32 func_00013B14(s32, s32, s32, s32, s32, s32);
 s32 func_00013B48(const char *a, const char *b);
 s32 func_00013C14(void);
 void func_00013CD4(void *a, void *b, u32 n);
+void func_00013DD8(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 void func_00013EEC(void *arg0);
 void func_00013EF8(void *arg0, M2C_UNK *arg1);
 void func_00013F30(void *arg0, s32 arg1);
 s32 func_00013F38(void *arg0);
+void func_00013F48(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 M2C_UNK *func_00013F4C(M2C_UNK **arg0, s32 arg1);
 s32 *func_00013F88(s32 **arg0, s32 arg1);
 void func_00014000(s32 arg0);
@@ -1529,9 +1556,11 @@ void func_00015E84(s8 *arg0);
 void func_00015FF8(s32 arg0, s8 arg1);
 s32 func_00016014(s32 arg0);
 s32 func_00016634(s32 x);
+SfFile *func_00016678(s32 a, s32 size);
 s32 func_000169B4(s32);
 void func_00016B74(SfFile *f);
 s32 func_00016C3C(s32, s32, s32);
+void func_00016E0C(char *buf, SfIndexEntry *idx, s32 n);
 s32 func_0001728C(void);
 M2C_UNK func_00017684(...);
 M2C_UNK func_000176EC(M2C_UNK, s32);
@@ -1546,12 +1575,17 @@ s32 func_000181D4(struct Unk_func_000181D4_0 *arg0);
 s32 func_00018204(struct Unk_func_00018204_0 *arg0);
 u8 *func_00018554(u8 *arg0, u8 *arg1);
 s32 func_00018DEC(s32);
-s32 func_00019028(s32);
+s32 func_00019028(SfFile *f);
+s32 func_0001993C(void *ctx, void *data, u32 size);
+s32 func_00019A20(SfWriter *w, s32 total, void *buf, s32 chunk);
 M2C_UNK func_00019B2C(M2C_UNK, M2C_UNK);
 void func_00019C5C(void);
 void func_00019C7C(void);
 s32 func_0001A178(s32, s32, s32, s32, s32, s32);
 M2C_UNK func_0001A5C8(...);
+s32 func_0001AACC(const void *a, const void *b);
+s32 func_0001AE30(const void *key, const void *elem);
+s32 func_0001AF70(const void *key, const void *elem);
 SfEntry *func_0001B0E4(SfFile *f);
 SfIndexEntry *func_0001B35C(SfFile *f);
 char *func_0001B5C4(SfFile *f);
@@ -1560,11 +1594,13 @@ s32 func_0001B9D0(s32, s32);
 s32 func_0001BA68(SfFile *f, void *entry, void **out);
 s32 func_0001BAA8(s32, s32);
 s32 func_0001BC18(s32, s32);
+SfEntry *func_0001BD40(SfFile *f, const char *key, u32 flags, u32 n, s32 c);
 void func_0001C894(SfFile *f, void *entry);
 s32 func_0001CD90(SfFile *f);
 s32 func_0001CE98(void);
 s32 func_0001CEAC(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);
 s32 func_0001D0B0(SfFile *f, s32 *table, s32 *major, s32 *minor);
+s32 func_0001D25C(SfFile *f, const void *magic, s32 major, s32 minor);
 s32 func_0001D580(s32, s32);
 s32 func_0001D63C(s32, s32);
 s32 func_0001D778(s32, s32, s32);

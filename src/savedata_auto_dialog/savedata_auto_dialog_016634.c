@@ -25,7 +25,49 @@ s32 func_00016634(s32 x) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 150
+SfFile *func_00016678(s32 a, s32 size) {
+    SfFile *f;
+    u32 total;
+    u32 entSize;
+    u32 idxSize;
+    u32 nameSize;
+    SfFile *g;
+    u32 i;
+
+    if (a != 0) {
+        total = 0x14;
+    } else {
+        total = 0x3C;
+        entSize = size << 4;
+        idxSize = size << 4;
+        nameSize = size << 5;
+        total = total + (entSize + idxSize + nameSize);
+    }
+    f = (SfFile *) func_00013748(total);
+    if (f != 0) {
+        func_0001392C(f, 0, total);
+        if (a != 0) {
+            f->flags |= 2;
+        } else {
+            g = f;
+            f->table = (u32) f + 0x20;
+            g->count = size;
+            g->entries = (u32) f + 0x3C;
+            f->index = g->entries + entSize;
+            for (i = 0; i < (u32) size; i++) {
+                ((SfIndexEntry *) f->index)[i].keyOffset = 0xFFFF;
+            }
+            g->names = f->index + idxSize;
+        }
+    }
+    return f;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016678);
 #endif
 
@@ -51,7 +93,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016B74);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016E0C);
+void func_00016E0C(char *buf, SfIndexEntry *idx, s32 n) {
+    s32 i;
+    s32 off;
+
+    for (i = n - 1; i > 0; i--) {
+        off = idx[i].keyOffset;
+        func_00013A74(buf + i * 32, buf + off);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016EB8);
 
@@ -64,18 +114,92 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000181B8);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018578);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018B90);
+#endif
 
+#if FW_VERSION < 150
+s32 func_00019028(SfFile *f) {
+    SfFile *h;
+    SfFile *g;
+    u32 i;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        if (!(h->flags & 2)) {
+            g = f;
+            for (i = 0; i < g->count; i++) {
+                func_0001C894(g, (char *) g->entries + i * 16);
+            }
+        }
+        func_00013804(h);
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019028);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019168);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019304);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000198F4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001993C);
+s32 func_0001993C(void *ctx, void *data, u32 size) {
+    SfMemBuf *b;
+    u32 n;
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019A20);
+    b = (SfMemBuf *) ctx;
+    if (b->left == 0) {
+        return -1;
+    }
+    if (b->left < size) {
+        n = b->left;
+    } else {
+        n = size;
+    }
+    func_00013898(b->base + b->pos, data, n);
+    b->left = b->left - n;
+    b->pos = b->pos + n;
+    return n;
+}
+
+s32 func_00019A20(SfWriter *w, s32 total, void *buf, s32 chunk) {
+    s32 n;
+    s32 ret;
+
+    if (total <= 0) {
+        ret = 0;
+        goto end;
+    }
+    func_0001392C(buf, 0, chunk);
+    n = total / chunk;
+    while (n-- != 0) {
+        if (w->write(w->ctx, buf, chunk) < chunk) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+    }
+    n = total % chunk;
+    if (n != 0) {
+        if (w->write(w->ctx, buf, n) < n) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+    }
+    ret = 0;
+end:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019B78);
 
@@ -84,16 +208,59 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001A75C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001A7C4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001A81C);
+#endif
 
+#if FW_VERSION < 152
+s32 func_0001AACC(const void *a, const void *b) {
+    const char *na;
+    const char *nb;
+
+    na = (const char *) ((const SfNamedEntry *) a)->name;
+    nb = (const char *) ((const SfNamedEntry *) b)->name;
+    if (na == 0) {
+        return 1;
+    }
+    if (nb == 0) {
+        return -1;
+    }
+    return func_00013B48(na, nb);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AACC);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AB9C);
+#endif
 
+#if FW_VERSION < 152
+s32 func_0001AE30(const void *key, const void *elem) {
+    const char *k;
+    const SfNamedEntry *e;
+
+    k = (const char *) key;
+    e = (const SfNamedEntry *) elem;
+    return func_00013B48(k, (const char *) e->name);
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AE30);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AEA4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AF70);
+s32 func_0001AF70(const void *key, const void *elem) {
+    const SfKeyCtx *c;
+    const SfIndexEntry *e;
+
+    c = (const SfKeyCtx *) key;
+    e = (const SfIndexEntry *) elem;
+    return func_00013B48(c->key, c->keyTable + e->keyOffset);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001AFE0);
 #endif
@@ -237,9 +404,53 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001BA68);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001BC10);
+#endif
 
+#if FW_VERSION < 152
+SfEntry *func_0001BD40(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
+    SfEntry *e;
+    SfIndexEntry *ix;
+    char *name;
+    SfEntry *ret;
+
+    if (((SfTable *) f->table)->count + n > f->count) {
+        ret = 0;
+        goto end;
+    }
+    e = func_0001B0E4(f);
+    name = func_0001B5C4(f);
+    if (name == 0) {
+        ret = 0;
+        goto end;
+    }
+    ix = func_0001B35C(f);
+    if (ix == 0) {
+        *name = 0;
+        ret = 0;
+        goto end;
+    }
+    func_00013898(name, key, func_00013AE8(key));
+    func_0001392C(ix, 0, 0x10);
+    e->unk0 = (u32) ix;
+    e->name = (u32) name;
+    e->offset = 2;
+    e->offset |= flags;
+    if (f->flags & 4) {
+        f->flags ^= 4;
+    }
+    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count + 1;
+    f->flags |= 0x40;
+    ret = e;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001BD40);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001C328);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001C7A4);
@@ -370,9 +581,44 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001D0B0);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001D25C);
+#if FW_VERSION < 152
+s32 func_0001D25C(SfFile *f, const void *magic, s32 major, s32 minor) {
+    SfFile *h;
+    s32 ret;
 
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->table == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (magic == 0) {
+        func_00013898((void *) h->table, D_0001B0EC, 4);
+    } else {
+        func_00013898((void *) h->table, magic, 4);
+    }
+    ((SfTable *) h->table)->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001D25C);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001AF84);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001AF90);
@@ -415,7 +661,65 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001B0E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001B0EC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00012FD8);
+char *func_00012FD8(char *buf, s32 type) {
+    char *ret;
+
+    switch (type) {
+    case 0x204:
+    case 0x304:
+    case 0x404:
+    case 0x504:
+        buf[0] = 'V';
+        buf[2] = 0;
+        switch (type) {
+        case 0x204:
+        case 0x304:
+            buf[1] = 's';
+            ret = buf;
+            goto end;
+        case 0x404:
+            buf[1] = 'i';
+            ret = buf;
+            goto end;
+        case 0x504:
+            buf[1] = 'f';
+            ret = buf;
+            goto end;
+        }
+        break;
+    }
+    if ((type & 0xFF00) == 0x100) {
+        buf[0] = 'F';
+    } else if ((type & 0xFF00) == 0) {
+        buf[0] = 'R';
+    } else {
+        ret = 0;
+        goto end;
+    }
+    switch (type & 0xFF) {
+    case 4:
+        func_00013A74(buf + 1, "4");
+        ret = buf;
+        break;
+    case 8:
+        func_00013A74(buf + 1, "8");
+        ret = buf;
+        break;
+    case 0x10:
+        func_00013A74(buf + 1, "16");
+        ret = buf;
+        break;
+    case 0x20:
+        func_00013A74(buf + 1, "32");
+        ret = buf;
+        break;
+    default:
+        ret = 0;
+        break;
+    }
+end:
+    return ret;
+}
 
 const char *func_00013290(const char *s, s32 *out) {
     const char *p;
@@ -435,7 +739,28 @@ const char *func_00013290(const char *s, s32 *out) {
     return p;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00013360);
+const char *func_00013360(const char *s, s32 *out) {
+    const char *p;
+    s32 v;
+
+    p = func_00013290(s, &v);
+    if (p == 0) {
+        *out = 0;
+    } else {
+        switch (v) {
+        case 4:
+        case 8:
+        case 0x10:
+        case 0x20:
+            *out = v;
+            break;
+        default:
+            *out = 0;
+            break;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_0001343C);
 #endif
@@ -549,7 +874,26 @@ void func_00013CD4(void *a, void *b, u32 n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00013DD8);
+void func_00013DD8(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+    u32 i;
+    s32 j;
+    s32 k;
+    u32 gap;
+    char *b;
+
+    b = (char *) base;
+    for (gap = n >> 1; gap != 0; gap >>= 1) {
+        for (i = gap; i < n; i++) {
+            for (j = i - gap; j >= 0; j -= gap) {
+                k = j + gap;
+                if (compar(b + j * size, b + k * size) <= 0) {
+                    break;
+                }
+                func_00013CD4(b + j * size, b + k * size, size);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00013F48);
 #endif
