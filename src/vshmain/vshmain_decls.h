@@ -15,6 +15,9 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+    void Sleep(int);
+}
 namespace vsh {
     void RaiseFatalError(unsigned int);
     void BusyIcon_Dec();
@@ -246,7 +249,6 @@ public:
 };
 }
 namespace paf {
-void Sleep(int);
 class PhXmBar {
 public:
     int GetFocusedItemIndex(int);

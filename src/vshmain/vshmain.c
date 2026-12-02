@@ -6369,7 +6369,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000712C);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000071AC);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000722C);
+void func_0000722C(void) {
+    if (D_0003089C->unkB8 != 0) {
+        D_0003089C->unkB8->unk54();
+    }
+    InputDevice_PspPad_Unlock();
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 310
@@ -7016,7 +7021,15 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00012EEC);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00013080);
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00007EA0(s32 id) {
+    while (D_0003089C->slots[id].state == 3) {
+        paf::Sleep(500);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00007EA0);
 #endif
 
@@ -7044,7 +7057,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00015E5C);
 INCLUDE_RODATA("nonmatchings/vshmain", D_00031558);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00013170(s32 id) {
+    Unk_D_0003089C *m = D_0003089C;
+    s32 n = m->slotCount;
+
+    m->slots[id].unk0 = 0;
+    m->slotCount = n - 1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/vshmain", func_00013170);
 #endif
 
@@ -7174,9 +7197,18 @@ void func_0000A658(s32 arg0, M2C_UNK arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain", func_000082CC);
+#if FW_VERSION == 100
+void func_000082CC(s32 a, s32 b) {
+    D_0003089C->xmbar->Redraw(a, b);
+    func_0000840C(10);
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/vshmain", func_000082CC);
+#endif
+
+#if FW_VERSION < 152
 s32 func_00008304(s32 kind) {
     switch (kind) {
     case 2:
@@ -9300,13 +9332,31 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001B0B8);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001B030);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D8EC);
+#if FW_VERSION == 100
+s32 func_0000D8EC(Unk_D_0003089C *m) {
+    s32 v = 0;
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D914);
+    func_00010088(&m->dims, &v);
+    return v;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain", func_0000D8EC);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000D914(Unk_D_0003089C *m) {
+    s32 v = 0;
+
+    func_000100BC(&m->dims, &v);
+    return v;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain", func_0000D914);
+
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F100);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F264);
