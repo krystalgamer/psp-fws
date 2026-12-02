@@ -315,6 +315,14 @@ public:
     virtual ~Class_000250E0();
     void Init() __asm__("func_00008E24");
     void Clear() __asm__("func_00008E40");
+    u8 Get(s32 i) __asm__("func_0000966C");
+
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 #endif
 
@@ -1642,6 +1650,13 @@ struct Class_00024D50_9 {
 };
 struct Class_00024E28 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 struct Class_00024F10 {
     void *vptr;
@@ -1681,6 +1696,13 @@ struct Class_00024FE8 {
 };
 struct Class_000250E0 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 struct Class_000250F0 {
     void *vptr;
@@ -1754,6 +1776,13 @@ struct Class_00027328_8 {
 };
 struct Class_00027400 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u8 *unk14;
 };
 struct Class_00027578 {
     void *vptr;

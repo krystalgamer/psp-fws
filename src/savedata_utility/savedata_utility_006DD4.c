@@ -1041,19 +1041,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7Su
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-#if FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN4VStr6AssignEPKc);
-#else
-void VStr::Assign(const char *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
-    }
-    Assign(s, n);
-}
-#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1692,9 +1680,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009744);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008BE8);
-#endif
 
-#if FW_VERSION < 282
 Class_000250E0::Class_000250E0() {
     Init();
 }
@@ -1704,7 +1690,20 @@ Class_000250E0::~Class_000250E0() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 150
+// symbol: func_00008E24
+
+void Class_000250E0::Init() {
+    this->unk4 = 0;
+    this->unk5 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    this->unk14 = 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008E24);
 #endif
 
@@ -1829,9 +1828,25 @@ s32 func_0000936C(void *arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000093A4);
+#endif
 
+#if FW_VERSION < 150
+// symbol: func_0000966C
+u8 Class_000250E0::Get(s32 i) {
+    u8 v = 0;
+
+    if (this->unk14 != 0) {
+        v = this->unk14[i];
+    }
+    return v;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000966C);
+#endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009688);
 #endif
 
