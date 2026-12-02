@@ -54,6 +54,10 @@ template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
 
 
 #ifdef __cplusplus
+typedef void (*GameTimerCb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
@@ -144,6 +148,15 @@ public:
 class Rc_00000A58 {
 public:
     virtual ~Rc_00000A58();
+    s32 refCount;
+};
+#endif
+
+#ifdef __cplusplus
+/* a reference-counted object held by paf::SurfaceRCPtr in game_plugin_0075DC (real class unknown; AddRef func_00008020) */
+class Rc_00008020 {
+public:
+    virtual ~Rc_00008020();
     s32 refCount;
 };
 #endif
@@ -424,6 +437,7 @@ typedef struct Class_00019308 Class_00019308;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Rc_00000A58 Rc_00000A58;
+typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000EA0 Str_00000EA0;
 typedef struct VList VList;
@@ -472,6 +486,9 @@ struct PhHandler {
     void *vptr;
 };
 struct Rc_00000A58 {
+    void *vptr;
+};
+struct Rc_00008020 {
     void *vptr;
 };
 struct Str_00000E88 {
@@ -585,7 +602,6 @@ extern s32 D_0001A5C4;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000688;
 extern M2C_UNK func_00001260;
-extern M2C_UNK func_00002918;
 extern M2C_UNK func_00005CE8;
 extern M2C_UNK func_00005F40;
 extern M2C_UNK func_000064F4;
@@ -692,14 +708,23 @@ s32 func_0000179C(void);
 void func_00002640(s32 arg0);
 void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_0000270C(s32 arg0, u32 arg1);
-void func_00002880(s32 arg0);
+#ifdef __cplusplus
+void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+s32 func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg);
+#endif
 void func_00002A98(s32 arg0, void *arg1);
 #ifdef __cplusplus
 void func_00002ADC(paf::PhWidget *w, bool start);
 #endif
-void func_00002B1C(s32 arg0, s32 arg1, s32 arg2);
+#ifdef __cplusplus
+void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg);
+#endif
 s32 func_00002B38(void);
 s32 func_00002B8C(void);
 s32 func_00002CEC(void);
@@ -767,7 +792,6 @@ void func_00007024(s32 arg0);
 void func_00007148(Class_00011F38 *obj);
 #endif
 s32 func_000071AC(s32);
-void func_0000731C(s32 *arg0, s32 arg1);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
@@ -814,8 +838,6 @@ s32 func_00007DF0(s32, s32);
 s32 func_00007E08(void);
 void func_00007E98(void);
 void func_00007EB8(void);
-void func_00007F88(s32 *arg0, s32 arg1);
-M2C_UNK func_00008020(...);
 void func_00008040(struct Unk_func_00008040_0 *arg0, s32 arg1);
 void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1);
 #ifdef __cplusplus

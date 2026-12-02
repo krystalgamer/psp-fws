@@ -1,7 +1,13 @@
 /* lang: c++ */
-/* cflags: -O2 */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
+
+/* this unit's instance of the paf smart pointer for Rc_00008020 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00008020>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_00008020>::SurfaceRCPtr(Rc_00008020 *p);
+template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::operator=(Rc_00008020 *p);
 
 #if FW_VERSION >= 282
 void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
@@ -255,21 +261,26 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D118);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D20C);
 #endif
 
-#if FW_VERSION < 282
-void func_0000731C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00008020();
+template <> paf::SurfaceRCPtr<Rc_00008020>::SurfaceRCPtr(Rc_00008020 *p) : ptr(p) {
+    AddRef();
 }
-#else
-void func_00007F88(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00008020();
+
+template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::operator=(Rc_00008020 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
 }
-#endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007FA8);
-
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008020);
+template <> void paf::SurfaceRCPtr<Rc_00008020>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
 {

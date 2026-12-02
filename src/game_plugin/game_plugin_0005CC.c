@@ -1205,13 +1205,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002880);
 #endif
 
 #if FW_VERSION < 103
-void func_00002880(s32 arg0) {
+void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s0;
 
     if (D_0001167C != 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(1);
+        w->KillTimerCB(1);
         temp_s0 = D_00011678;
         if (temp_s0 == 0) {
 
@@ -1268,9 +1268,10 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002BDC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
+{
     InputDevice_PspPad_Lock();
-    _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(100.0f, arg0, 1, arg1, arg2);
+    w->SetInterval(1, 100.0f, cb, arg);
     return func_000074D0(&D_000115B0);
 }
 #endif
@@ -1296,7 +1297,7 @@ void func_00002A98(s32 arg0, void *arg1) {
     if (D_00012A80 == 0) {
         if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
             if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
-                func_00002A60(arg0, (s32) &func_00002918, 0);
+                func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
             }
         }
     }
@@ -1308,7 +1309,7 @@ void func_00002A98(s32 arg0, void *arg1) {
     if (D_00011DA0 == 0) {
         if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
             if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
-                func_00002A60(arg0, (s32) &func_00002918, 0);
+                func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
             }
         }
     }
@@ -1319,7 +1320,7 @@ void func_00002A98(s32 arg0, void *arg1) {
 void func_00002A98(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
         if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
-            func_00002A60(arg0, (s32) &func_00002918, 0);
+            func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
         }
     }
 }
@@ -1328,8 +1329,9 @@ void func_00002A98(s32 arg0, void *arg1) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002ADC);
 
-void func_00002B1C(s32 arg0, s32 arg1, s32 arg2) {
-    func_00002A60(arg0, arg1, arg2);
+void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg)
+{
+    func_00002A60(w, cb, arg);
 }
 
 s32 func_00002B38(void) {

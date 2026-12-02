@@ -170,7 +170,21 @@ void func_00003DF8(s32 arg0, s32 arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003E48);
+#if FW_VERSION == 100
+// symbol: _ZN3paf12SurfaceRCPtrI11Rc_00000A58EaSEPS1_
+template <> paf::SurfaceRCPtr<Rc_00000A58> &paf::SurfaceRCPtr<Rc_00000A58>::operator=(Rc_00000A58 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf12SurfaceRCPtrI11Rc_00000A58EaSEPS1_);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EC0);
 
