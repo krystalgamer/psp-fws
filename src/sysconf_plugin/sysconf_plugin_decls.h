@@ -1253,6 +1253,9 @@ void func_0000443C(paf::PhWidget *w);
 #endif
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
+#ifdef __cplusplus
+void func_000046FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004ACC(s32);
@@ -1825,6 +1828,8 @@ s32 sceVshCommonUtil_9845E69B(s32 *summerTime);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 sceVshCommonUtil_BA7237F4(char *name);
 s32 sceVshCommonUtil_CFB4A59E(const char *password);
+s32 sceVshCommonUtil_D9E2759B(s32 *value);
+s32 sceVshCommonUtil_DEB009C6(const char *name, s32 len);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
