@@ -881,7 +881,46 @@ INCLUDE_ASM("nonmatchings/atacmd", func_00003460);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/atacmd", func_00002AE8);
+s32 func_00002AE8(u32 cmd, SceAtaDrive *drive, u32 *args)
+{
+	if (sceAtaIsNormalDriveStat(drive->driveId) == 0) {
+		if (sceAtaGetIntrFlag() != 2 && sceAtaGetIntrFlag() != 0x10 && sceAtaGetIntrFlag() != 0x20) {
+			if (func_00001218() == 0)
+				return 0x80210003;
+		}
+		if (func_00001134(drive->driveId) == 0)
+			return 0x80211009;
+	} else {
+		if (sceAtaGetIntrFlag() == 1)
+			return 0x80211009;
+		if (sceAtaGetIntrFlag() == 4) {
+			sceAtaSetIntrFlag(0);
+			return 0x80211009;
+		}
+	}
+	sceAtaWaitBusBusy2();
+	switch ((s32)cmd) {
+	case 0xA0:
+		func_00002124(drive->cmd);
+		break;
+	case 0xA1:
+	case 0xEC:
+		*args = func_00003D28(cmd, drive);
+		break;
+	default:
+		return 0x80211004;
+	}
+	ATA_ALTSTATUS;
+	ATA_ALTSTATUS;
+	ATA_ALTSTATUS;
+	if (ATA_STATUS & 1) {
+		ATA_STATUS;
+		return 0x8021101D;
+	}
+	sceAtaWaitBusBusy1();
+	sceAtaWaitBusBusy2();
+	return 0;
+}
 
 INCLUDE_ASM("nonmatchings/atacmd", func_00002C84);
 #endif
@@ -1073,7 +1112,43 @@ s32 func_0000356C(s32 a0, s32 a1, s32 a2) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/atacmd", func_0000358C);
+s32 func_0000358C(s32 a0, s32 a1)
+{
+	u32 st = sceAtaAhbReadIntr();
+	s32 ret;
+
+	if (st & 0x1) {
+		sceAtaAhbSetIntrMask(0x10000);
+		if ((ret = sceKernelCallSubIntrHandler(a0, 1, 1, a1)) != 0)
+			return ret;
+		sceAtaAhbClearIntr(0x1);
+	}
+	if (st & 0x2) {
+		sceAtaAhbSetIntrMask(0x20000);
+		if ((ret = sceKernelCallSubIntrHandler(a0, 2, 2, a1)) != 0)
+			return ret;
+		sceAtaAhbClearIntr(0x2);
+	}
+	if (st & 0x100) {
+		sceAtaAhbSetIntrMask(0x1000000);
+		if ((ret = sceKernelCallSubIntrHandler(a0, 9, 9, a1)) != 0)
+			return ret;
+		sceAtaAhbClearIntr(0x100);
+	}
+	if (st & 0x10) {
+		sceAtaAhbSetIntrMask(0x100000);
+		if ((ret = sceKernelCallSubIntrHandler(a0, 10, 10, a1)) != 0)
+			return ret;
+		sceAtaAhbClearIntr(0x10);
+	}
+	if (st & 0x4) {
+		sceAtaAhbSetIntrMask(0x40000);
+		if ((ret = sceKernelCallSubIntrHandler(a0, 3, 3, a1)) != 0)
+			return ret;
+		sceAtaAhbClearIntr(0x4);
+	}
+	return 0;
+}
 
 s32 func_000036FC(void) {
     return 0;
@@ -1114,6 +1189,7 @@ void sceAtaDisplayReqSense(void) {
 #if FW_VERSION < 152
 typedef struct { char c[8]; } IpdS8;
 typedef struct { char c[20]; } IpdS20;
+
 void sceAtaDisplayIPD(u8 *p)
 {
 	char a[8] = {0};
