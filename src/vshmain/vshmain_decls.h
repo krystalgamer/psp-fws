@@ -21,6 +21,7 @@ namespace paf {
 namespace vsh {
     void RaiseFatalError(unsigned int);
     void BusyIcon_Dec();
+    void FormatFileSizeString(wchar_t *buf, int n, unsigned int size);
     void ShowButtonNavigation_Back(bool);
 }
 }
@@ -333,6 +334,16 @@ public:
     Str_0000F020 &Append(const u16 *s, s32 n) __asm__("_ZN5VWStr6AppendEPKti");
     Str_0000F020 &Assign(const u16 *s, s32 n) __asm__("_ZN5VWStr6AssignEPKti");
     void Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
+};
+#endif
+
+#ifdef __cplusplus
+/* a named wide-string local takes 0x14 bytes (VWStrLocal idiom) */
+class Str_0000F020Local {
+public:
+    Str_0000F020 str;
+    s32 unk08[3];
+    Str_0000F020Local(const u16 *s) : str(s) {}
 };
 #endif
 
@@ -1024,6 +1035,7 @@ typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
+typedef struct Str_0000F020Local Str_0000F020Local;
 typedef struct VList VList;
 typedef struct VMap VMap;
 typedef struct VStrArray VStrArray;
@@ -1099,6 +1111,11 @@ struct Str_00003E3C {
 };
 struct Str_0000F020 {
     void *vptr;
+};
+struct Str_0000F020Local {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
 };
 struct VList {
     void *vptr;
@@ -1840,6 +1857,9 @@ void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 void func_0000FC8C(s32 arg0);
 s32 func_0000FCC8(s32);
 s32 func_0000FD24(s32);
+#ifdef __cplusplus
+void func_0000FD5C(paf::PhWidget *w);
+#endif
 s32 func_0000FD84(void *arg0);
 s32 func_0000FDE0(s32, s32);
 void func_0000FDFC(void);

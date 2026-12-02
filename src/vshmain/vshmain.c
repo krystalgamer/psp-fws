@@ -10462,7 +10462,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000FB94);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/vshmain", func_0000FD5C);
+void func_0000FD5C(paf::PhWidget *w) {
+    u16 text[8];
+
+    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+    {
+        Str_0000F020Local s(text);
+        w->vfuncB0(&s.str, 0xC9);
+    }
+    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+    {
+        Str_0000F020Local s(text);
+        w->vfuncB0(&s.str, 0x100C9);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
