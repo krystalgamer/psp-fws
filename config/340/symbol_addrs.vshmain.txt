@@ -1908,5 +1908,5 @@ D_0003A584_v340 = 0x0003A584;
 D_0003A588_v340 = 0x0003A588;
 func_000001A0_v340 = 0x000001A0; // type:func rom:0x240
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x00027CD8; // type:func
-_ZN14Class_0002B928D0Ev = 0x00027D00; // type:func
+_ZN11PageManagerD1Ev = 0x00027CD8; // type:func
+_ZN11PageManagerD0Ev = 0x00027D00; // type:func

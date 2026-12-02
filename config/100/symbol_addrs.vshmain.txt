@@ -683,8 +683,8 @@ func_000251F4 = 0x000155EC; // type:func rom:0x1566C
 func_00025264 = 0x0001565C; // type:func rom:0x156DC
 func_00025D94 = 0x000157E0; // type:func rom:0x15860
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x000149D8; // type:func
-_ZN14Class_0002B928D0Ev = 0x00014A00; // type:func
+_ZN11PageManagerD1Ev = 0x000149D8; // type:func
+_ZN11PageManagerD0Ev = 0x00014A00; // type:func
 _ZN14Class_0002A540D1Ev = 0x000090F0; // type:func
 _ZN14Class_0002A540D0Ev = 0x00009100; // type:func
 _ZN14Class_0002ABF0D1Ev = 0x0000F6A0; // type:func

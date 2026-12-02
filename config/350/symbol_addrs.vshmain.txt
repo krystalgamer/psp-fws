@@ -1791,5 +1791,5 @@ D_0003667C_v350 = 0x0003667C; // rom:0x3673C
 D_0003A57C_v350 = 0x0003A57C; // rom:0x3A63C
 D_0003A81C_v350 = 0x0003A81C; // rom:0x3A8DC
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x000285A0; // type:func
-_ZN14Class_0002B928D0Ev = 0x000285C8; // type:func
+_ZN11PageManagerD1Ev = 0x000285A0; // type:func
+_ZN11PageManagerD0Ev = 0x000285C8; // type:func

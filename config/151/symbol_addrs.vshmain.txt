@@ -1278,5 +1278,5 @@ D_00020E90_v151 = 0x00020E90;
 D_00020E94_v151 = 0x00020E94;
 D_00020EC4_v151 = 0x00020EC4;
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x00019D40; // type:func
-_ZN14Class_0002B928D0Ev = 0x00019D68; // type:func
+_ZN11PageManagerD1Ev = 0x00019D40; // type:func
+_ZN11PageManagerD0Ev = 0x00019D68; // type:func

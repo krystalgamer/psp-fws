@@ -12883,14 +12883,14 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_4126457C);
 #endif
 
 #if FW_VERSION < 350
-void _ZN11PageManager4ExitEv(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+void PageManager::Exit() {
+    this->view = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    this->callbacks = 0;
+    this->unk18 = 0;
+    this->unk1C = 0;
 }
 #endif
 
@@ -12898,7 +12898,7 @@ void _ZN11PageManager4ExitEv(void *arg0) {
 void PageManager::Clear() {
     this->view->PageCloseAll();
     this->unk1C = 0;
-    func_00023B28(&this->unk20);
+    func_00023B28(&this->pages);
 }
 #endif
 
@@ -12913,7 +12913,7 @@ void PageManager::Clear() {
 
 #if FW_VERSION < 350
 int PageManager::ReturnTopmenu(int a) {
-    vfunc4();
+    Clear();
     this->callbacks->onReturnTop(a);
     return 0;
 }
@@ -12971,9 +12971,10 @@ void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00023CB8);
 
-Class_0002B928::~Class_0002B928() {
-    func_0000E07C(&this->list);
+PageManager::~PageManager() {
 }
+
+__asm__(".globl _ZN11PmPageArrayD1Ev\n_ZN11PmPageArrayD1Ev = func_0000E07C\n");
 
 #if FW_VERSION < 201
 s32 func_00014A3C(void *arg0) {
@@ -13079,7 +13080,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002B920);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002B928);
 
-__asm__(".globl _ZTV14Class_0002B928\n_ZTV14Class_0002B928 = D_0002B928 - 8\n");
+__asm__(".globl _ZTV11PageManager\n_ZTV11PageManager = D_0002B928 - 8\n");
 
 #if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/vshmain", func_00027F94);

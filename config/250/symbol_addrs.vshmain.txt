@@ -1576,5 +1576,5 @@ D_00030378_v250 = 0x00030378; // rom:0x303F8
 D_00030444_v250 = 0x00030444; // rom:0x304C4
 func_000001A0_v250 = 0x000001A0; // type:func rom:0x220
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x000240A4; // type:func
-_ZN14Class_0002B928D0Ev = 0x000240CC; // type:func
+_ZN11PageManagerD1Ev = 0x000240A4; // type:func
+_ZN11PageManagerD0Ev = 0x000240CC; // type:func

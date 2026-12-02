@@ -921,5 +921,5 @@ func_0000A548_v150 = 0x0000A548; // type:func rom:0xA5C8
 func_000131F4_v150 = 0x000131F4; // type:func rom:0x13274
 func_00014D54_v150 = 0x00014D54; // type:func rom:0x14DD4
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x00019E10; // type:func
-_ZN14Class_0002B928D0Ev = 0x00019E38; // type:func
+_ZN11PageManagerD1Ev = 0x00019E10; // type:func
+_ZN11PageManagerD0Ev = 0x00019E38; // type:func

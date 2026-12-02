@@ -1710,5 +1710,5 @@ D_0002F0D4_v271 = 0x0002F0D4; // rom:0x2F174
 D_00031B44_v271 = 0x00031B44; // rom:0x31BE4
 func_000001A0_v271 = 0x000001A0; // type:func rom:0x240
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x00024DDC; // type:func
-_ZN14Class_0002B928D0Ev = 0x00024E04; // type:func
+_ZN11PageManagerD1Ev = 0x00024DDC; // type:func
+_ZN11PageManagerD0Ev = 0x00024E04; // type:func

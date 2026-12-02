@@ -7,6 +7,8 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#define PM_DTOR_OUTOFLINE 1
+#include "vsh_pagemanager.h"
 #pragma interface
 extern "C" {
 #endif
@@ -277,35 +279,6 @@ public:
 };
 }
 }
-#endif
-
-#ifdef __cplusplus
-/* PageManager's callback table (real name unknown) */
-struct PmCallbacks {
-    void (*onReturnTop)(int a);
-};
-#endif
-
-#ifdef __cplusplus
-/* the page stack of the VSH UI (vtable order unknown: slot 4 is called on ReturnTopmenu) */
-class PageManager {
-public:
-    virtual void vfunc0();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
-    paf::View *view;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    PmCallbacks *callbacks;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    int ReturnTopmenu(int a);
-    void Clear();
-};
 #endif
 
 #ifdef __cplusplus
@@ -847,17 +820,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0002B928 is data (vptr = label - 8 + 8) */
-class Class_0002B928 {
-public:
-    virtual ~Class_0002B928();
-
-    u8 unk4[0x1C];
-    VStrArray list;     /* +0x20 */
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -935,7 +897,6 @@ typedef struct Arr_000049F8 Arr_000049F8;
 typedef struct Arr_00004A38 Arr_00004A38;
 typedef struct Class_0002A540 Class_0002A540;
 typedef struct Class_0002ABF0 Class_0002ABF0;
-typedef struct Class_0002B928 Class_0002B928;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
@@ -943,7 +904,6 @@ typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
 typedef struct Mp_00009514 Mp_00009514;
-typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
@@ -973,10 +933,6 @@ struct Class_0002A540 {
 struct Class_0002ABF0 {
     void *vptr;
 };
-struct Class_0002B928 {
-    void *vptr;
-    u8 unk4[0x1C];
-};
 struct DateTime {
     void *vptr;
 };
@@ -998,17 +954,6 @@ struct Mp_000094E4 {
 };
 struct Mp_00009514 {
     void *vptr;
-};
-struct PageManager {
-    void *vptr;
-    u8 pad4[0x4];
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 pad14[0x4];
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
 };
 struct PhEvent {
     void *vptr;
@@ -1442,8 +1387,6 @@ void _ZN14Class_0002ABF0D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_0002ABF0D1Ev(M2C_UNK **arg0);
 #endif
-void _ZN14Class_0002B928D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0002B928D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
@@ -1950,7 +1893,7 @@ s32 func_000233F4(s32, s32, s32, s32);
 s32 func_00023660(void);
 void func_000236E8(s32 arg0);
 void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);
-M2C_UNK func_00023B28(void *);
+void func_00023B28(void *pages);
 void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);
 void func_00023DDC(M2C_UNK **arg0);
