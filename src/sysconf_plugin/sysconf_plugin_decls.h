@@ -286,14 +286,20 @@ typedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 :
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
 /* the module's narrow string (12 bytes; empty = the PRX_ZERO sentinel) */
+/* an allocator: empty, but its user-declared destructor gives default-argument temporaries a stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 class Str_0000077C {
 public:
-    Str_0000077C() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_0000077C(const VAlloc &a = VAlloc()) : buf((char *) &PRX_ZERO), len(0) {}
     Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
+    Str_0000077C(const Str_0000077C &o) : buf((char *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_0000077C();
     Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
     Str_0000077C &Assign(const char *s, s32 len) __asm__("func_00003BCC");
-    void Assign(const char *s) __asm__("func_000038AC");
+    Str_0000077C &Assign(const char *s) __asm__("func_000038AC");
     char operator[](s32 i) const { return buf[i]; }
     char *buf;
     s32 len;
@@ -311,7 +317,7 @@ public:
 class SysconfStrTable {
 public:
     SysconfStrTable();
-    Str_0000077C str[11];
+    Str_0000077C s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10;
     Str_0000077C last;
 };
 /* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
@@ -332,7 +338,11 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_00000B48(const u16 *s, s32 n, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s, n); }
+    Str_00000B48 Mid(s32 start, s32 n) const __asm__("func_00004B44");
     Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
+    /* the allocator form (its VAlloc temporary takes a 16-byte slot: sysconf 8FCC, 14368) */
+    Str_00000B48(const u16 *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
     ~Str_00000B48();
     Str_00000B48 &Assign(const u16 *s, s32 n) __asm__("func_00003A5C");
     Str_00000B48 &operator=(const u16 *s) __asm__("func_00003A0C");
@@ -527,19 +537,14 @@ struct Unk_func_00017AFC_0 {
 };
 
 #ifdef __cplusplus
-/* the pair operator[] inserts; its SysconfArg value is 0xC bytes too large, which reproduces
-   operator[]'s frame (the real pair is a VMapEntry; the extra 0x10 bytes are not understood) */
-struct VMapPair {
-    Str_0000077C key;
-    SysconfArg value;
-};
-/* the mapped value and the key/value pair as stored in a node */
+/* the mapped value and the key/value pair (as stored in a node) */
 struct VMapValue {
     s32 type;
     s32 value;
     Str_0000077C str;
+    VMapValue() : type(0), value(0) {}
 };
-struct VMapEntry {
+struct VMapPair {
     Str_0000077C key;
     VMapValue value;
 };
@@ -547,9 +552,11 @@ struct VMapNode {
     VMapNode *parent;
     VMapNode *left;
     VMapNode *right;
-    VMapEntry kv;
+    VMapPair kv;
     char red;
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
 };
+inline bool VMapIsRed(const VMapNode *n) { return n != 0 && n->red != 0; }
 #endif
 
 #ifdef __cplusplus
@@ -560,6 +567,7 @@ inline bool operator<(const Str_0000077C &a, const Str_0000077C &b)
 }
 /* key comparator (an empty functor) */
 struct VMapLess {
+    ~VMapLess() {}
     bool operator()(const Str_0000077C &a, const Str_0000077C &b) const { return a < b; }
 };
 struct VMapIter {
@@ -623,6 +631,24 @@ typedef struct SysconfOskData {
     s32 result;         /* +0x2C 1: cancelled, 2: entered */
 } SysconfOskData;
 
+#ifdef __cplusplus
+/* map a registry value to its index in a list's value table (false: not in the table) */
+static inline bool SysconfValueToIndex(const s32 *tab, s32 n, s32 *v)
+{
+    s32 i;
+    bool found = false;
+
+    for (i = 0; i < n; i++) {
+        if (tab[i] == *v) {
+            *v = i;
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
+#endif
+
 #ifndef __cplusplus
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
@@ -647,6 +673,7 @@ typedef struct Str_00000B48Local Str_00000B48Local;
 typedef struct SysconfArg SysconfArg;
 typedef struct SysconfPageMgr SysconfPageMgr;
 typedef struct SysconfStrTable SysconfStrTable;
+typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 struct Class_000187C8 {
     void *vptr;
@@ -743,11 +770,42 @@ struct SysconfPageMgr {
 struct SysconfStrTable {
     void *vptr;
 };
+struct VAlloc {
+    void *vptr;
+};
 struct VMap {
     void *vptr;
 };
 #endif
 
+#ifdef __cplusplus
+/* a plugin's interface table (Module::GetInterface(1)) */
+struct SysconfPluginIface {
+    void (*unk0)(void);
+    void (*unk4)(void);
+    void (*unk8)(void);
+};
+void func_0000229C(s32 arg0);
+/* 1.00 layout (as dialogmain's and game's) */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_0000229C((s32) &this->map);
+    }
+    Str_0000077C name;
+    Str_0000077C module;
+    SysconfPluginIface iface;
+    Str_0000077C rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
 extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];
@@ -770,8 +828,12 @@ extern s32 D_0001272C;
 extern const char *D_00012734[];
 extern s32 D_00012FBC;
 extern s32 D_00012FC0[];
+extern s32 D_00012FD0[];
 extern const char *D_00012FE0[];
 extern const char *D_00013020[];
+extern s32 D_00013060[];
+extern s32 D_00013088[];
+extern s32 D_00013090[];
 extern s32 D_0001309C;
 extern const char *D_000130A0[];
 extern const char *D_000130B4[];
@@ -811,6 +873,15 @@ extern s32 D_00014F54;
 extern paf::PhXmList *D_00014F58;
 #endif
 extern u8 D_00014F5C;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F64;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F6C;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F74;
+#endif
 #ifdef __cplusplus
 extern paf::PhWidget *D_00014F78;
 #endif
@@ -871,6 +942,7 @@ extern char D_0001A690[];
 extern const char D_0001A6A0[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
+extern const u16 D_0001ACD8[];
 extern const char D_0001ACDC[];
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
@@ -892,10 +964,12 @@ extern const char D_0001BDEC[];
 extern const char D_0001BDF8[];
 extern const char D_0001BE10[];
 extern const char D_0001BE38[];
+extern const char D_0001BE54[];
 extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
 extern const char D_0001BF94[];
+extern const char D_0001BFAC[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const char D_0001CC14[];
@@ -1125,6 +1199,7 @@ void func_00003B10(paf::PhXmList *list);
 #ifdef __cplusplus
 void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
 #endif
+const u16 *func_00003F34(const char *code);
 #ifdef __cplusplus
 void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1137,6 +1212,9 @@ s32 func_00004248(const char *name, s32 *idx);
 void func_00004334(paf::PhWidget *w);
 #endif
 void func_000043B4(void);
+#ifdef __cplusplus
+void func_0000443C(paf::PhWidget *w);
+#endif
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
 void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1228,6 +1306,9 @@ void func_00007A84(paf::PhWidget *w);
 void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
+void func_00007C88(paf::PhWidget *w);
+#endif
+#ifdef __cplusplus
 void func_00007E28(paf::PhWidget *arg);
 #endif
 void func_00007EB4(void);
@@ -1256,6 +1337,9 @@ s32 func_00008F64(void);
 #ifdef __cplusplus
 void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err);
 #endif
+#ifdef __cplusplus
+void func_00009264(s32 result, paf::PhXmList *w);
+#endif
 void func_0000930C(void);
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -1271,6 +1355,9 @@ void func_000094FC(void);
 void func_00009518(void);
 void func_000096BC(void);
 void func_00009718(void);
+#ifdef __cplusplus
+void func_0000973C(s32 result, paf::PhXmList *w);
+#endif
 s32 func_00009828(s32 arg0);
 #ifdef __cplusplus
 void func_000098E0(paf::PhWidget *w);
