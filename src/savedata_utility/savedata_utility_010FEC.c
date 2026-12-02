@@ -337,7 +337,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012434);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A918);
+void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    arg0[0] = arg4;
+    arg0[1] = arg5;
+    arg0[2] = arg1;
+    arg0[3] = arg2;
+    arg0[4] = arg3;
+}
 
 void func_0000A930(void) {
 

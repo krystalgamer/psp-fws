@@ -51,7 +51,13 @@ void func_0000F844(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void Class_000226D0::Print() {
+    sce_paf_private_printf("CFileSd\n");
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F84C);
 #endif
 
@@ -137,6 +143,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FA34);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D0Ev);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021210);
 #endif
 
 #if FW_VERSION != 271

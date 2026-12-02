@@ -93,7 +93,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000117A8);
 #endif
 
 #if FW_VERSION < 250
-VList::VList() : count(0) {
+VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;

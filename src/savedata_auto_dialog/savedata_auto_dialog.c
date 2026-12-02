@@ -1231,7 +1231,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002290);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002298);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void Class_0001F5F8_2::Print() {
+    sce_paf_private_printf("CFileSdUtil\n");
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000141C);
 #endif
 
@@ -1251,6 +1257,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D0Ev);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F5F0);
 #endif
 
 #if FW_VERSION < 150
@@ -4186,7 +4196,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000778C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007824);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void Class_00020010::Print() {
+    sce_paf_private_printf("CFileSd\n");
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EC00);
 #endif
 
@@ -4233,6 +4249,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_000200B8_2D0Ev);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_000200B8D0Ev);
 #endif
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020008);
+#endif
+
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020010);
 #endif
@@ -4263,11 +4283,23 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F198);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F288);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F2E4);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F340);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F3B8);
+#endif
 
+#if FW_VERSION == 100
+Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
+    unk4 = -1;
+    this->owner = owner;
+    func_0000F678(this, owner, arg2);
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020098D1Ev);
@@ -4347,7 +4379,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010D5C);
 #endif
 
 #if FW_VERSION < 150
-VList::VList() : count(0) {
+VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;

@@ -325,6 +325,7 @@ public:
 class Class_000226D0 {
 public:
     virtual ~Class_000226D0();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
 };
 #endif
 
@@ -1916,8 +1917,8 @@ void func_00007984(void *arg0, void *arg1);
 void func_000081E4(void *arg0);
 void func_00008448(void *arg0);
 void func_000086E8(void);
-void func_00008770(void);
-void func_0000878C(void);
+void func_00008770(void *arg0);
+void func_0000878C(void *arg0);
 void func_00008804(void);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
 s32 func_00008DC4(s32, s32);
@@ -1942,9 +1943,9 @@ s32 func_00009B04(void *arg0, u32 arg1);
 M2C_UNK func_00009B10(...);
 void func_00009B68(void);
 void func_00009B84(void);
-M2C_UNK func_00009BA0(...);
-void func_00009BF8(void);
-void func_00009C14(void);
+void func_00009BA0(void *arg0);
+void func_00009BF8(void *arg0);
+void func_00009C14(void *arg0);
 M2C_UNK func_00009C30(...);
 void func_00009C38(void);
 #if FW_VERSION == 100
@@ -1999,6 +2000,7 @@ s32 func_0000B5E4(s32, s32, s32, s32, s32);
 s32 func_0000B74C(void *arg0);
 s32 func_0000B75C(s32, s32);
 void func_0000B914(void *arg0);
+void func_0000B944(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000B95C(void);
 void func_0000B964(void);
 void func_0000B9AC(M2C_UNK **arg0);
@@ -2129,7 +2131,6 @@ void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
 void func_0000F644(void *arg0);
 void func_0000F844(void *arg0, s32 arg1);
-void func_0000F84C(void);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F9A8(M2C_UNK **arg0);
@@ -2419,7 +2420,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_strcmp(s32, M2C_UNK *);
 s32 sce_paf_private_strlen(s32);

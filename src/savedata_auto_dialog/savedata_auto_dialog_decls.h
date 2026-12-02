@@ -12,6 +12,27 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+/* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList(const VAlloc &a = VAlloc());
+};
+#endif
+
+#ifdef __cplusplus
 namespace paf {
 class PhHandler {
 public:
@@ -47,6 +68,7 @@ namespace vsh {
 class Class_0001F5F8_2 {
 public:
     virtual ~Class_0001F5F8_2();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
 };
 #endif
 
@@ -181,6 +203,7 @@ public:
 class Class_00020010 {
 public:
     virtual ~Class_00020010();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
 };
 #endif
 
@@ -196,7 +219,15 @@ public:
 /* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
 class Class_00020098 {
 public:
+    Class_00020098(s32 owner, s32 arg2);
     virtual ~Class_00020098();
+    s32 unk4;
+    s32 unk8;
+    VList list;             /* 0x0C */
+    s32 unk14;
+    Class_0001FE90 unk18;   /* 0x18 */
+    u8 pad1C[0x1C];
+    s32 owner;              /* 0x38 */
 };
 #endif
 
@@ -499,24 +530,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-struct VListNode {
-    VListNode *next;
-    VListNode *prev;
-    void *value;
-};
-#endif
-
-#ifdef __cplusplus
-/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-class VList {
-public:
-    VListNode *head;
-    s32 count;
-    VList();
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -690,6 +703,7 @@ typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -726,6 +740,10 @@ struct Class_0001F9F8 {
 };
 struct Class_0001F9F8_2 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
 };
 struct Class_0001FA18 {
     void *vptr;
@@ -773,6 +791,10 @@ struct Class_00020010 {
 };
 struct Class_00020098 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
 };
 struct Class_000200B8 {
     void *vptr;
@@ -814,6 +836,9 @@ struct Str_0000053C {
     void *vptr;
 };
 struct Str_00003AAC {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VList {
@@ -886,6 +911,9 @@ extern s32 D_0001FFC8;
 extern M2C_UNK D_0001FFD8;
 extern M2C_UNK D_0001FFFC;
 extern s32 D_00020010;
+#if FW_VERSION == 100
+extern M2C_UNK D_00020098;
+#endif
 extern M2C_UNK D_000200B8;
 extern M2C_UNK D_000200D0;
 extern s32 D_000201C8;
@@ -1398,7 +1426,6 @@ void func_0000E834(void *arg0);
 void func_0000E9F8(void *arg0);
 s32 func_0000EA3C(s32, s32);
 s32 func_0000EBB4(s32, s32);
-void func_0000EC00(void);
 void func_0000EC20(void *arg0, s32 arg1, s32 arg2);
 void func_0000EC78(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000EE7C(s32);
@@ -1766,7 +1793,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
