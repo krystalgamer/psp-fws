@@ -55,6 +55,8 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_auto_dialog]
+      - [0x17228, c, savedata_auto_dialog_016634]
+      - [0x1F178, c, savedata_auto_dialog_01E584]
       - [0x1F1D0, c, savedata_auto_dialog_divdi3]
       - { start: 0x1F780, type: asm, name: fini, linker_section: .fini }
       - { start: 0x1F79C, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -75,6 +77,7 @@ segments:
       - { start: 0x20198, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x201CC, type: prxpad, order: .rodata }
       - [0x201D0, .rodata, savedata_auto_dialog]
+      - [0x21154, .rodata, savedata_auto_dialog_016634]
       - [0x21298, .rodata, savedata_auto_dialog_divdi3]
   - name: savedata_auto_dialog_seg1
     type: code

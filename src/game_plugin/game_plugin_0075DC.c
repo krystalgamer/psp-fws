@@ -213,8 +213,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006B24);
 #endif
 
 #if FW_VERSION < 201
-void func_00006B84(void) {
-    func_00006B24_on(false);
+void func_00006B84(float t) {
+    func_00006B24(false, t);
 }
 #endif
 
