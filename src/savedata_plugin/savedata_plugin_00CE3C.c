@@ -2329,7 +2329,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011770);
 #if FW_VERSION >= 102 && FW_VERSION < 271
 Class_000226D0::~Class_000226D0() {
     func_0000F480(this);
-    ((Str_00011150 *) ((s32) ((u8 *) this + 4)))->~Str_00011150();
 }
 #endif
 

@@ -381,23 +381,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000226D0 is data (vptr = label - 8 + 8) */
-class Class_000226D0 {
-public:
-    virtual ~Class_000226D0();
-    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00022488 is data (vptr = label - 8 + 8) */
-class Class_00022488 : public Class_000226D0 {
-public:
-    virtual ~Class_00022488();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00022778 is data (vptr = label - 8 + 8) */
 class Class_00022778 {
 public:
@@ -662,11 +645,38 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00011150 {
 public:
-    char *buf;
+    Str_00011150(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
     ~Str_00011150();
+    char *buf;
+    s32 len;
+    s32 unk8;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000226D0 is data (vptr = label - 8 + 8) */
+class Class_000226D0 {
+public:
+    Class_000226D0();
+    virtual ~Class_000226D0();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
+    void Init() __asm__("func_00011834");
+
+    Str_00011150 unk4;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022488 is data (vptr = label - 8 + 8) */
+class Class_00022488 : public Class_000226D0 {
+public:
+    Class_00022488();
+    virtual ~Class_00022488();
+    void Init() __asm__("func_0000ABBC");
 };
 #endif
 
@@ -1655,6 +1665,8 @@ struct Str_000020C4 {
 };
 struct Str_00011150 {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VAlloc {
     void *vptr;

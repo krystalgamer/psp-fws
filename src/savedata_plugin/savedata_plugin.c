@@ -1775,7 +1775,12 @@ void func_00003E68(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0(arg1) {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003E90);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1784,7 +1789,9 @@ Class_00021E38::Class_00021E38(s32 arg1) : Class_000226A0((int) (arg1)), unk18(0
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003EC0);
+#endif
 #endif
 
 #if FW_VERSION < 282

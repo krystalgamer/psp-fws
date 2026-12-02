@@ -46,9 +46,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_000091A4);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_0000932C);
 
+#if FW_VERSION == 100
+Class_00022488::Class_00022488() {
+    Init();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009408);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_0000AAD4);
+#endif
 
 Class_00022488::~Class_00022488() {
     func_0000ABCC((s32) this);
