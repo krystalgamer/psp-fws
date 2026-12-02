@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, osk_plugin]
       - [0x542C, c, osk_plugin_0053AC]
+      - [0x95C8, c, osk_plugin_009548]
       - [0xA604, c, osk_plugin_crtend]
       - [0xA65C, c, osk_plugin___extendsfdf2]
       - [0xA6A8, c, osk_plugin_addsub_df]
@@ -94,6 +95,7 @@ segments:
       - { start: 0xBEFC, type: prxpad, order: .rodata }
       - [0xBF00, .rodata, osk_plugin]
       - [0xC868, .rodata, osk_plugin_0053AC]
+      - [0xCBAC, .rodata, osk_plugin_009548]
       - [0xD3D0, .rodata, osk_plugin_x010D44]
       - { start: 0xD3E8, type: prxpad, order: .rodata }
   - name: osk_plugin_seg1
