@@ -41,7 +41,7 @@ s32 func_00000E60(void);
 s32 sceCodecAudioClkoutClkDisable(void);
 s32 sceCodecInputDisable(void);
 s32 sceCodecOutputDisable(void);
-void sceCodecOutputEnable(s32 arg0, s32 arg1);
+s32 sceCodecOutputEnable(s32 hp, s32 sp);
 s32 sceCodecSetHeadphoneVolume(s32);
 s32 sceCodecSetSpeakerVolume(s32);
 s32 sceCodec_driver_4515AE04(u32 arg0);

@@ -13,7 +13,7 @@
   "sceCodecAudioClkoutClkDisable": "s32 sceCodecAudioClkoutClkDisable(void);",
   "sceCodecInputDisable": "s32 sceCodecInputDisable(void);",
   "sceCodecOutputDisable": "s32 sceCodecOutputDisable(void);",
-  "sceCodecOutputEnable": "void sceCodecOutputEnable(s32 arg0, s32 arg1);",
+  "sceCodecOutputEnable": "s32 sceCodecOutputEnable(s32 hp, s32 sp);",
   "sceCodecSetHeadphoneVolume": "s32 sceCodecSetHeadphoneVolume(s32);",
   "sceCodecSetSpeakerVolume": "s32 sceCodecSetSpeakerVolume(s32);",
   "sceCodec_driver_4515AE04": "s32 sceCodec_driver_4515AE04(u32 arg0);",

@@ -10,16 +10,28 @@
 #include "common.h"
 #include "codec_decls.h"
 
+typedef struct {
+    s16 reg;
+    s16 val;
+} CodecRegVal;
+
+extern const CodecRegVal D_000011B8[4];
+
 /* WM8750 register write through the shadow copy (I2C address 0x34) */
 static inline s32 codecWriteReg(s32 reg, s32 val) {
     u8 buf[2];
+    s32 ret;
 
-    if (D_00001280.regs[reg] == val)
-        return 0;
-    D_00001280.regs[reg] = val;
-    buf[0] = (reg << 1) | (val >> 8);
-    buf[1] = val;
-    return sceI2cMasterTransmit(0x34, buf, 2);
+    if ((u32)reg >= 43)
+        return 0x80000102;
+    ret = 0;
+    if (D_00001280.regs[reg] != val) {
+        D_00001280.regs[reg] = val;
+        buf[0] = (reg << 1) | (val >> 8);
+        buf[1] = val;
+        ret = sceI2cMasterTransmit(0x34, buf, 2);
+    }
+    return ret;
 }
 
 #if FW_VERSION == 102 || FW_VERSION >= 271
@@ -108,11 +120,32 @@ INCLUDE_ASM("nonmatchings/codec", func_000001D8);
 INCLUDE_ASM("nonmatchings/codec", func_000002A8);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/codec", sceCodecOutputEnable);
+#if FW_VERSION == 100
+s32 sceCodecOutputEnable(s32 hp, s32 sp) {
+    s32 ret;
+    s32 i;
+
+    ret = func_00000924(hp * 2 - 1, sp * 2 - 1, 0, 1);
+    if (ret < 0)
+        return ret;
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    if (hp + sp != 0) {
+        for (i = 0; i < 4; i++) {
+            ret = codecWriteReg(D_000011B8[i].reg, D_000011B8[i].val);
+            if (ret < 0)
+                break;
+        }
+    }
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/codec", sceCodecOutputEnable);
+
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetOutputVolume);
 #endif
 
@@ -217,8 +250,8 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecInitEntry);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void sceCodecOutputEnable(s32 arg0, s32 arg1) {
-    func_00000924((arg0 * 2) - 1, (arg1 * 2) - 1, 0, 1);
+s32 sceCodecOutputEnable(s32 arg0, s32 arg1) {
+    return func_00000924((arg0 * 2) - 1, (arg1 * 2) - 1, 0, 1);
 }
 #endif
 
