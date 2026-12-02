@@ -119,7 +119,32 @@ void func_0000023C(void) {
 void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page) {
     func_00005364()->unk0->PageActivate(page);
 }
+#endif
 
+#if FW_VERSION == 100
+void func_00000290(paf::PhWidget *w) {
+    UpdPlane *plane;
+    paf::View *sys;
+
+    D_00005AC4 = 0;
+    plane = (UpdPlane *) w->FindChild(D_0000741C, 0);
+    plane->unk1FE = 0;
+    plane->unk1FF = 0;
+    plane->UpdateCameras();
+    sys = (paf::View *) paf::View::Find(D_000073F8);
+    if (sys != 0) {
+        UpdSysIface *iface = (UpdSysIface *) sys->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk84();
+            iface->unk94();
+        }
+    }
+    func_00001E14(0, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000290);
 #endif
 
@@ -1708,7 +1733,29 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002A98);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001E14);
+#endif
 
+#if FW_VERSION == 100
+void func_00002128(void) {
+    paf::View *sys;
+
+    if (D_00005AC8 != 0) {
+        delete D_00005AC8;
+    }
+    D_00005AC8 = 0;
+    sys = (paf::View *) paf::View::Find(D_000073F8);
+    if (sys != 0) {
+        UpdSysIface *iface = (UpdSysIface *) sys->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk98();
+            iface->unk88();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002128);
 #endif
 

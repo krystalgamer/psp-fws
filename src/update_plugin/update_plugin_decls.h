@@ -142,6 +142,16 @@ struct Unk_vt_func_0000086C_temp_v0 {
     M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);
 };
 
+#ifdef __cplusplus
+/* the main plane widget (two flag bytes at 0x1FE in 1.00) */
+class UpdPlane : public paf::PhWidget {
+public:
+    u8 pad4[0x1FE - 4];
+    u8 unk1FE;
+    u8 unk1FF;
+};
+#endif
+
 /* interface 1 of a plugin view (function table) */
 typedef struct UpdSysIface {
     void *unk0[3];
@@ -150,6 +160,12 @@ typedef struct UpdSysIface {
     void *unk14[2];
     void (*unk1C)(paf::View *view);
     void (*unk20)(paf::View *view);
+    void *unk24[(0x84 - 0x24) / 4];
+    void (*unk84)(void);
+    s32 (*unk88)(void);
+    void *unk8C[2];
+    s32 (*unk94)(void);
+    void (*unk98)(void);
 } UpdSysIface;
 
 #ifdef __cplusplus
@@ -282,6 +298,7 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000034F0 Str_000034F0;
 typedef struct Str_000036EC Str_000036EC;
+typedef struct UpdPlane UpdPlane;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -297,6 +314,12 @@ struct Str_000034F0 {
 };
 struct Str_000036EC {
     void *vptr;
+};
+struct UpdPlane {
+    void *vptr;
+    u8 pad4[0x1FA];
+    u8 unk1FE;
+    u8 unk1FF;
 };
 struct VMap {
     void *vptr;
@@ -321,6 +344,12 @@ extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
 #if FW_VERSION == 100
+extern u8 D_00005AC4;
+#endif
+#if FW_VERSION == 100
+extern paf::Module *D_00005AC8;
+#endif
+#if FW_VERSION == 100
 extern UpdApp *D_00005AD0;
 #endif
 extern M2C_UNK D_00005BB0;
@@ -333,6 +362,7 @@ extern s32 D_00006364;
 extern func_ptr D_00007280[];
 extern const char D_000073BC[];
 extern const char D_000073F8[]; /* "system_plugin" */
+extern const char D_0000741C[]; /* "update_main_plane" */
 extern const char D_0000743C[];
 extern s32 D_0000751C;
 extern M2C_UNK D_00007520;
@@ -399,6 +429,7 @@ void func_0000023C(void);
 void func_00000258(void);
 void func_0000025C(void);
 void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page);
+void func_00000290(paf::PhWidget *w);
 void func_000002A4(void);
 void func_00000314(void);
 void func_00000320(s32 arg0);
@@ -425,12 +456,13 @@ void func_00001D54(void);
 void func_00001DD8(void);
 void func_00001DDC(void);
 void func_00001DE0(s32 arg0, void *arg1);
+void func_00001E14(s32 a, s32 b);
 void func_00001E88(s32 arg0);
 M2C_UNK func_00001EB4(s32, s32);
 void func_00001F10(void);
 void func_00001FD0(s32 arg0);
 s32 func_00002100(void);
-s32 func_00002128(void);
+void func_00002128(void);
 void func_0000214C(s32 arg0);
 void func_0000217C(void);
 s32 func_00002188(void);
