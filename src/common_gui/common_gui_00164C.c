@@ -248,5 +248,22 @@ const wchar_t *vsh::GetString_Option(Locale locale) {
     return func_000005CC("msgsystem_option", locale);
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", sceVshCommonGui_D4353F96);
+/* the system plugin's interface: +0x38 shows the info bar (icon, title, text) */
+struct CommonGuiSysIface {
+    void *unk00[0x38 / 4];
+    void (*ShowInfobar)(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
+};
+
+extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text)
+{
+    paf::View *v = paf::View::Find(D_00003314);
+
+    if (v != 0) {
+        CommonGuiSysIface *iface = (CommonGuiSysIface *) v->GetInterface(1);
+
+        if (iface != 0) {
+            iface->ShowInfobar(tex, title, text);
+        }
+    }
+}
 #endif
