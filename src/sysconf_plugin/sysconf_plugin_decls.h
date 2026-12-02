@@ -55,7 +55,11 @@ public:
 
     const char *unk4;       /* +0x04 the widget name */
 };
-class PhMenuList : public PhWidget {
+class PhList : public PhWidget {
+public:
+    int PushBackItem(int item);
+};
+class PhMenuList : public PhList {
 public:
     static const char *WidgetType();
     int SetSelected(int index);
@@ -482,6 +486,7 @@ typedef struct Framework Framework;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
@@ -519,6 +524,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhList {
     void *vptr;
 };
 struct PhMenuList {
@@ -606,6 +614,7 @@ extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
 #endif
+extern u8 D_00014F5C;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00014F7C;
 #endif
@@ -854,6 +863,7 @@ void func_00004084(s32 arg0);
 void func_00004128(s32 arg0);
 void func_0000413C(paf::PhWidget *w);
 void func_00004244(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+s32 func_00004248(u8 *data, s32 *sel);
 void func_000043B4(void);
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
@@ -1294,6 +1304,7 @@ M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
+void *sce_paf_private_memset(void *p, s32 c, u32 n);
 M2C_UNK sce_paf_private_printf(M2C_UNK *, M2C_UNK *, const char *);
 s32 sce_paf_private_snprintf(char *buf, s32 size, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);

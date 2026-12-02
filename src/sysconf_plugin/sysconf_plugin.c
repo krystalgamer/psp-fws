@@ -2437,7 +2437,28 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002FEC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000042E8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000031C8(paf::PhMenuList *list, s32 key)
+{
+    u8 data[3];
+    s32 sel;
+    s32 err;
+
+    sce_paf_private_memset(data, 0, 3);
+    err = func_00000AE8(key, 4, 2, data);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    s32 r = func_00004248(data, &sel);
+    D_00014F5C = r;
+    if (r != 0) {
+        list->PushBackItem(0xB5);
+    }
+    list->SetSelected(sel);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000031C8);
 #endif
 
@@ -2688,7 +2709,28 @@ Str_00000B48 &Str_00000B48::operator=(const u16 *s)
     }
     return Assign(s, len);
 }
+#endif
 
+#if FW_VERSION == 100
+Str_00000B48 &Str_00000B48::Assign(const u16 *s, s32 n)
+{
+    if (this->buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        this->buf = (char *) sce_paf_private_malloc2((n + 1) << 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, s, n * sizeof(u16));
+        ((u16 *) this->buf)[n] = 0;
+    } else {
+        this->buf = (char *) &PRX_ZERO;
+        this->len = 0;
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003A5C);
 #endif
 
