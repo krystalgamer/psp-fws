@@ -111,6 +111,14 @@ public:
 };
 #endif
 
+/* the search key of the param.sfo index lookup (func_0000C640; 16 bytes like an index entry) */
+typedef struct GameSfoKey {
+    u8 *name;               /* +0x00 */
+    u8 *keyTable;           /* +0x04 */
+    s32 unk08;
+    s32 unk0C;
+} GameSfoKey;
+
 #ifdef __cplusplus
 /* layout as in paf (src/paf) */
 namespace paf {
@@ -804,18 +812,21 @@ s32 func_0000B43C(s32, s32);
 void func_0000B53C(void);
 void func_0000B55C(void);
 s32 func_0000C504(s32, s32);
-s32 func_0000C640(s32, s32);
+s32 func_0000C640(void *arg0, s32 arg1);
 s32 func_0000D0C8(void *arg0, void *arg1, s32 *arg2);
 s32 func_0000D184(void *arg0);
 s32 func_0000D3F0(void *arg0, void *arg1);
 void func_0000D650(s32 arg0, void *arg1);
+s32 func_0000D720(const void *a, const void *b);
 s32 func_0000DFC8(void *arg0, s32 arg1, s32 *arg2);
+s32 func_0000E3F0(void *arg0);
 s32 func_0000E50C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 func_0000E710(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3);
 s32 func_0000E964(void *arg0, s32 arg1);
 s32 func_0000EA38(s32, s32);
 s8 *func_0000F580(s8 *arg0, s32 *arg1);
 s32 func_0000F620(s32, s32, s32, s32);
+s32 func_0000F650(s32 arg0, s32 *arg1);
 s32 func_0000F9A8(s32 arg0);
 void func_0000F9FC(s32 arg0);
 s32 func_0000FA38(s32 arg0);
@@ -827,6 +838,7 @@ s32 func_0000FC94(s8 *arg0, s8 *arg1, s32 arg2);
 s8 *func_0000FD64(s8 *arg0, s8 *arg1);
 s32 func_0000FDD8(s8 *arg0);
 s32 func_0000FE38(u8 *arg0, u8 *arg1);
+s32 func_0000FED4(s32, s32, s32, s32, s32);
 void func_0001040C(void);
 void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
