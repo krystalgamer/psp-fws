@@ -213,6 +213,8 @@ public:
     Str_0000F020 &Append(const u16 *s, s32 n) __asm__("_ZN5VWStr6AppendEPKti");
     Str_0000F020 &Assign(const u16 *s, s32 n) __asm__("_ZN5VWStr6AssignEPKti");
     void Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
+    /* the same function seen through a reference-returning declaration */
+    Str_0000F020 &operator=(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
 };
 #endif
 
@@ -697,6 +699,7 @@ public:
     s32 count;
     s32 capacity;
     void Reserve(s32 n) __asm__("func_00023CB8");
+    void PopBack() __asm__("func_00023C44");
     void PushBack(const Str_00003E3C &s) __asm__("_ZN9VStrArray8PushBackERK4VStr");
 };
 #endif
@@ -724,7 +727,10 @@ typedef struct VmCtrlData {
 #ifdef __cplusplus
 /* the main object's disc/content info at 0x8C (filled by func_0000D93C) */
 struct VmDiscInfo {
-    s32 unk0[2];
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[2];
+    s32 unk4;
     Str_0000F020 title;     /* +0x08 */
     s32 unk10;
     s32 unk14;
@@ -774,12 +780,6 @@ typedef struct VmMainC0Item {
     s32 unk0[4];
     s32 unk10;
 } VmMainC0Item;
-
-typedef struct VmMainC0 {
-    s32 unk0[9];
-    VmMainC0Item *unk24;
-    VmMainC0Item *unk28;
-} VmMainC0;
 
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
@@ -1021,6 +1021,30 @@ public:
 };
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
+struct VmMainC0 {
+    s32 unk0;
+    void *unk4;                 /* 0x7F800-byte buffer */
+    void *unk8;                 /* 0x38400-byte buffer */
+    void *unkC;                 /* 0xB400-byte buffer */
+    union {
+        u8 flags[6];            /* 0x10, cleared by Reset (which also clears the low half of unk14) */
+        struct {
+            u8 pad10[4];
+            s32 unk14;
+        };
+    };
+    paf::SurfaceRCPtr<paf::Surface> unk18;
+    paf::SurfaceRCPtr<paf::Surface> unk1C;
+    paf::SurfaceRCPtr<paf::Surface> unk20;
+    paf::MiconRCPtr<Mp_000094E4> unk24;
+    paf::MiconRCPtr<Mp_00009514> unk28;
+    void Reset() __asm__("func_0001CA20");
+};
+typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 #endif
 
 #ifdef __cplusplus
@@ -1466,6 +1490,7 @@ extern M2C_UNK D_0002A540;
 extern const char D_0002A66C[];
 extern const char D_0002A678[];
 extern const char D_0002A9B0[];
+extern const char D_0002AA00[];
 #if FW_VERSION == 100
 extern M2C_UNK D_0002ABD0;
 #endif
@@ -1998,6 +2023,9 @@ s32 func_0000D914(Unk_D_0003089C *m);
 void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 #endif
 void func_0000DC08(void *arg0);
+#ifdef __cplusplus
+void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
+#endif
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
 #ifdef __cplusplus
@@ -2316,7 +2344,6 @@ void func_000236E8(s32 arg0);
 void func_00023AF4(PmPageArray *pages, s32 n);
 #endif
 void func_00023B28(void *pages);
-void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);
 void func_00023DDC(M2C_UNK **arg0);
 void func_00023E04(M2C_UNK **arg0);

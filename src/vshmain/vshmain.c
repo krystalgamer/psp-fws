@@ -27,6 +27,12 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_00000000);
 #endif
@@ -6971,7 +6977,7 @@ void func_0000775C(paf::PhEvent *ev) {
         case 6:
         case 7:
         default:
-            D_0003089C->disc.unk0[1] = cur;
+            D_0003089C->disc.unk4 = cur;
             func_00007CDC(1);
             break;
         }
@@ -10176,7 +10182,23 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001C788);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0001C8D4);
 
+#if FW_VERSION == 100
+void VmMainC0::Reset() {
+    s32 i;
+
+    this->unk0 = -1;
+    this->unk18 = 0;
+    this->unk1C = 0;
+    this->unk20 = 0;
+    this->unk24 = 0;
+    this->unk28 = 0;
+    for (i = 0; i < 6; i++) {
+        this->flags[i] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0001CA20);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E770);
@@ -10513,7 +10535,22 @@ void func_0001D924(s32 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D944\nfunc_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_\n");
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0001D944);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_00011044);
@@ -10602,7 +10639,13 @@ template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0001D9BC);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+
+__asm__(".globl func_0001D9BC\nfunc_0001D9BC = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv\n");
 #endif
 
 #if FW_VERSION < 201
@@ -13750,18 +13793,11 @@ void VStrArray::PushBack(const Str_00003E3C &s) {
     this->count++;
 }
 
-void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    ((Str_00003E3C *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00003E3C();
-    temp_v1 = arg0->unk4 - 1;
-    temp_v0 = arg0->unk8;
-    arg0->unk4 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_00023CB8((s32) arg0, temp_v0 - 0xA);
+void VStrArray::PopBack() {
+    (this->data + this->count)[-1].~Str_00003E3C();
+    this->count--;
+    if (this->count < this->capacity - 20) {
+        Reserve(this->capacity - 10);
     }
 }
 
