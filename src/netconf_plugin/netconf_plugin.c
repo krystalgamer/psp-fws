@@ -5175,7 +5175,25 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00003E0C(NetconfPage *page)
+{
+    /* a function-local copy: the original does not share this literal with the other users in the file */
+    static const char msg[] = "msgnetconf_error_set_connecting";
+
+    func_00003060();
+    if (func_00001D54() == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_000130BC.root = page->root;
+        func_000193A8(&D_000130BC, func_0000691C);
+    } else {
+        func_00008860(msg, 0x80110405, 0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003E0C);
 #endif
 
@@ -6011,7 +6029,25 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00021434);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00007FB4);
 #endif
 
+#if FW_VERSION == 100
+void func_00008268(NetconfPage *page)
+{
+    /* a function-local copy: the original does not share this literal with the other users in the file */
+    static const char msg[] = "msgnetconf_error_set_connecting";
+
+    func_00003060();
+    if (func_00001D54() == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_000130D8.root = page->root;
+        func_000193A8(&D_000130D8, func_000082EC);
+    } else {
+        func_00008860(msg, 0x80110405, 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008268);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000082EC);
 

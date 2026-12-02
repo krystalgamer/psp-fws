@@ -536,6 +536,12 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -1317,7 +1323,9 @@ s32 func_00003BFC(s32 arg0, s32 arg1);
 s32 func_00003CF4(void);
 s32 func_00003D8C(s32 arg0);
 s32 func_00003E08(void);
+#ifdef __cplusplus
 void func_00003E0C(NetconfPage *page);
+#endif
 s32 func_00003E5C(s32);
 s32 func_00003E74(s32 *state);
 s32 func_00003EE8(s32 arg0, s32 arg1);
