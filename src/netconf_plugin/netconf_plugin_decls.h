@@ -62,6 +62,9 @@ void func_0000CC04_v(void) __asm__("func_0000CC04");
 s32 func_0000CB30_0(void) __asm__("func_0000CB30");
 /* func_0000ED7C (1.00) formats the MAC address; its callers pass a buffer size it ignores */
 s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
+/* func_0000E2A8 (1.00): format an integer as a wide string */
+void func_0000E2A8_w(s32 v, u16 *out, s32 size) __asm__("func_0000E2A8");
+s32 func_00000D08_0(void) __asm__("func_00000D08");
 
 struct D_000207F0_s {
     u8 pad0[0x1C];
@@ -880,6 +883,7 @@ extern s32 D_000130AC;
 extern NetconfJob D_000130BC;
 #endif
 extern M2C_UNK D_000130C8;
+extern s32 D_000130D0;
 extern s32 D_000130D4;
 #ifdef __cplusplus
 extern NetconfJob D_000130D8;
@@ -947,6 +951,7 @@ extern s32 D_0001D228;
 extern const char D_0001D288[];
 extern const char D_0001D28C[];
 extern const char D_0001D294[];
+extern const char D_0001D390[];
 extern float D_0001D3D4;
 extern const char D_0001D7EC[];
 extern const char D_0001D858[];
@@ -985,6 +990,7 @@ extern M2C_UNK D_0001DE84;
 extern s32 D_0001DE94;
 extern const char D_0001DEAC[];
 extern M2C_UNK D_0001DEC0;
+extern const char D_0001DF50[];
 extern s32 D_0001E208;
 extern M2C_UNK D_0001E214;
 extern s8 D_0001E220;
@@ -1277,7 +1283,7 @@ s32 func_00000D08(s32 arg0);
 void func_00000D18(void);
 #endif
 void func_00000D34(void);
-s32 func_00000D50(...);
+s32 func_00000D50(s32 *out);
 s32 func_00000D84(void);
 s32 func_00000DE0(s32 arg0);
 s32 func_00000E28(s32, s32, s32);
@@ -1488,6 +1494,7 @@ void func_000048C4_v300(void);
 void func_0000491C(void);
 s32 func_00004950(s32, s32, s32, s32, s32, s32);
 void func_00004960(void);
+void func_00004984(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000049D8(s32 arg0, void *arg1);
 void func_00004A10(s32 arg0);
 void func_00004A90(s32 arg0);
@@ -1554,7 +1561,7 @@ void func_00006478(void);
 void func_0000647C(paf::PhWidget *root);
 #endif
 void func_00006480(void);
-s32 func_000064AC(s32 w, s32 v, s32 a);
+s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a);
 s32 func_00006538(s32 w, s32 v, s32 a);
 void func_0000653C(paf::PhWidget *w);
 s32 func_000065A0(s32, s32);
@@ -1811,7 +1818,7 @@ void func_0000CCAC(void);
 void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CDF8(void);
 s32 func_0000CE80(...);
-s32 func_0000CF24(s32);
+s32 func_0000CF24(const char *page);
 void func_0000CF60(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000CFE0(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 s32 func_0000D024(const char *page, s32 arg);
@@ -1886,6 +1893,7 @@ void func_0000E1E0(s32 arg0);
 void func_0000E1E8(void *arg0);
 s32 func_0000E2A8_v201(void);
 s32 func_0000E378(void);
+void func_0000E3B8(NetconfPage *page);
 s32 func_0000E580(void);
 void func_0000E5F0(void *arg0, s32 arg1);
 void func_0000E628(void);
