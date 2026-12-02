@@ -794,6 +794,13 @@ struct VMap {
 #endif
 
 #ifdef __cplusplus
+/* a list's page widget: +0x04 is its resource page id (1.00) */
+class SysconfPageWidget : public paf::PhWidget {
+public:
+    s32 pageId;
+};
+#endif
+#ifdef __cplusplus
 /* a plugin's interface table (Module::GetInterface(1)) */
 struct SysconfPluginIface {
     void (*unk0)(void);
@@ -1553,7 +1560,7 @@ void func_0000D738(paf::PhMenuList *list, s32 key, s32 value);
 void func_0000D864(void);
 s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out);
 #ifdef __cplusplus
-void func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);
+s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);
 #endif
 void func_0000DA24(void);
 s32 func_0000DA5C(void);

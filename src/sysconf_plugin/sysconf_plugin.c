@@ -9611,7 +9611,35 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D89C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out)
+{
+    u8 work[0x10];
+    paf::View *view = D_0001F320;
+    SysconfPageWidget *page = static_cast<SysconfPageWidget *>(w->unk1D0);
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = view->resource;
+    s32 node;
+    s32 child;
+    s32 item;
+    s32 entry;
+    const u16 *str;
+    s32 len;
+
+    PAF_Resource_GetPageNodeByID(res, page->pageId, &node);
+    for (s32 i = 0; i < index + 1; i++) {
+        PAF_Resource_DOMGetNodeNext(node, &node);
+    }
+    PAF_Resource_DOMGetNodeChildByPos(res, node, 0, &child);
+    PAF_Resource_DOMGetNodeChildByPos(res, child, 0, &item);
+    PAF_Resource_DOMGetNodeChildByPos(res, item, value, &entry);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(entry), lang, work, &str, &len);
+    *out = Str_00000B48Local(str).str;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D960);
+#endif
 
 paf::PhWidget *func_0000DA94(paf::PhWidget *w)
 {

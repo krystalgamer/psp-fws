@@ -357,7 +357,7 @@
   "func_0000D738": "#ifdef __cplusplus\nvoid func_0000D738(paf::PhMenuList *list, s32 key, s32 value);\n#endif",
   "func_0000D864": "void func_0000D864(void);",
   "func_0000D89C": "s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out);",
-  "func_0000D960": "#ifdef __cplusplus\nvoid func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);\n#endif",
+  "func_0000D960": "#ifdef __cplusplus\ns32 func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);\n#endif",
   "func_0000DA24": "void func_0000DA24(void);",
   "func_0000DA5C": "s32 func_0000DA5C(void);",
   "func_0000DA7C": "void func_0000DA7C(void);",
@@ -646,6 +646,7 @@
   "sysconf_value_index": "#ifdef __cplusplus\n/* map a registry value to its index in a list's value table (false: not in the table) */\nstatic inline bool SysconfValueToIndex(const s32 *tab, s32 n, s32 *v)\n{\n    s32 i;\n    bool found = false;\n\n    for (i = 0; i < n; i++) {\n        if (tab[i] == *v) {\n            *v = i;\n            found = true;\n            break;\n        }\n    }\n    return found;\n}\n#endif"
  },
  "vars": {
+  "A_SysconfPageWidget": "#ifdef __cplusplus\n/* a list's page widget: +0x04 is its resource page id (1.00) */\nclass SysconfPageWidget : public paf::PhWidget {\npublic:\n    s32 pageId;\n};\n#endif",
   "A_View_InitParam": "#ifdef __cplusplus\n/* a plugin's interface table (Module::GetInterface(1)) */\nstruct SysconfPluginIface {\n    void (*unk0)(void);\n    void (*unk4)(void);\n    void (*unk8)(void);\n};\nvoid func_0000229C(s32 arg0);\n/* 1.00 layout (as dialogmain's and game's) */\nclass paf::View::InitParam {\npublic:\n    InitParam();\n    ~InitParam() {\n        func_0000229C((s32) &this->map);\n    }\n    Str_0000077C name;\n    Str_0000077C module;\n    SysconfPluginIface iface;\n    Str_0000077C rco;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    VMap map;\n    s32 unk48;\n    s32 unk4C;\n};\n#endif",
   "D_000108D4": "extern char D_000108D4[];",
   "D_000108E4": "extern const char D_000108E4[];",
