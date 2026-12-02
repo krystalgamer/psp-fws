@@ -943,6 +943,7 @@
   "D_00022B18": "extern M2C_UNK D_00022B18;",
   "D_00022B20_v271": "extern M2C_UNK D_00022B20_v271;",
   "D_00022B58": "extern M2C_UNK D_00022B58;",
+  "D_00022BA8": "extern const char D_00022BA8[]; /* \"\\0PSF\" */",
   "D_00022BB0": "extern const char D_00022BB0[]; /* default SFO magic */",
   "D_00022BD8": "extern const char D_00022BD8[]; /* \"\\0PSF\" block magic */",
   "D_00022E0C": "extern M2C_UNK D_00022E0C;",

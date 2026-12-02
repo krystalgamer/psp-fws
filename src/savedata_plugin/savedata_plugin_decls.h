@@ -1634,6 +1634,7 @@ extern M2C_UNK D_00022908;
 extern M2C_UNK D_00022B18;
 extern M2C_UNK D_00022B20_v271;
 extern M2C_UNK D_00022B58;
+extern const char D_00022BA8[]; /* "\0PSF" */
 extern const char D_00022BB0[]; /* default SFO magic */
 extern const char D_00022BD8[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00022E0C;
