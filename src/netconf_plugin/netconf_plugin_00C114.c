@@ -1,0 +1,140 @@
+/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "netconf_plugin_decls.h"
+
+/* the module's instance of paf::SurfaceRCPtr<paf::Surface> (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C114);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F338);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F368);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C21C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F42C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F438);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F454);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F468);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F484);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F550);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F564);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C8);
+
+void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001F42C);
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000DBB0(200.0f, D_0001F438);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017DEC);
+
+void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (func_00004484(0xC) & 4) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000D9FC(200.0f);
+    }
+}
+
+void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001CFC();
+    if (r == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00018030, 0);
+    } else {
+        D_000131A0 = r;
+        func_0000CC04_v();
+        func_0000DBB0(200.0f, D_0001F338);
+    }
+}
+
+void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (func_00004484(0xC) & 4) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000CC04_v();
+        func_0000DBB0(200.0f, D_0001F338);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C604);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C6C0);
+
+void func_000183E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0 && D_000131B4 == 1) {
+        func_0000D284(D_0001F42C);
+        if (func_0000EBCC(D_00012BD8) == 0) {
+            D_000131B4 = 0;
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018A7C);
+
+void func_00018BBC(paf::PhWidget *w)
+{
+    s32 err;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    err = func_00001CFC();
+    if (err == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00017EDC, 0);
+    } else {
+        D_000131A0 = err;
+        func_0000DBB0(200.0f, D_0001F338);
+    }
+}
+
+void func_0000C97C(NetconfPage *page)
+{
+    VWStrLocal msg;
+
+    func_00004BF8(&msg.str, D_000131A0);
+    sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00018DA8, 1, 1, 0);
+    func_00002C90(2);
+}
+
+void func_00018DA8(void)
+{
+    func_00002C90(0);
+    func_0000D9FC(200.0f);
+}
+#endif
