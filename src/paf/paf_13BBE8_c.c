@@ -93,7 +93,21 @@ s32 func_00103A6C(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103AE0);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103C6C);
+s32 func_00103C6C(void **arg0, u16 arg1, u8 **arg2) {
+    u8 *base;
+    PafO0Entry12 *tbl;
+
+    base = (u8 *) *arg0;
+    if (base == 0) {
+        return 0;
+    }
+    tbl = (PafO0Entry12 *) (base + 0x10);
+    if (tbl[arg1].offset == 0) {
+        return 0;
+    }
+    *arg2 = base + tbl[arg1].offset;
+    return M2C_AT(*arg2, u16, 2);
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103D38);
 
@@ -148,7 +162,20 @@ void func_001041B0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104200);
+s32 func_00104200(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0 != 0 && M2C_AT(arg0, s32, 4) != -1) {
+        if (M2C_AT(arg0, s32 (*)(s32, s32, s32), 0x14)(M2C_AT(arg0, s32, 4), arg1, 0) != arg1) {
+            goto fail;
+        }
+        arg2 = M2C_AT(arg0, s32 (*)(s32, s32, s32), 0x18)(M2C_AT(arg0, s32, 4), arg3, arg2);
+        if (arg2 == 0) {
+            goto fail;
+        }
+        return arg2;
+    }
+fail:
+    return 0;
+}
 
 s32 func_001042D0(void *arg0) {
     if ((arg0 == NULL) || (M2C_AT(arg0, s32, 0x4) == -1)) {
@@ -362,7 +389,25 @@ s32 func_00105C48(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     return sp14;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105CF0);
+s32 func_00105CF0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    u32 n;
+    u32 i;
+
+    n = arg1;
+    if (arg4 != 0) {
+        if (arg1 > arg3) {
+            n = arg3;
+        }
+    } else if (arg1 > arg3) {
+        return -1;
+    }
+    for (i = 0; i < n; i++) {
+        if (arg2[i] != ((u8 *) arg0)[i]) {
+            return -1;
+        }
+    }
+    return i;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105DE4);
 

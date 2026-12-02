@@ -537,6 +537,12 @@ struct D_001E0ECC_s {
 #define LAYOUT_282_P8 0
 #endif
 
+typedef struct {
+    s32 offset;
+    s32 unk4;
+    s32 unk8;
+} PafO0Entry12;
+
 #ifdef __cplusplus
 /* vtable _ZTVN3paf7PhEventE is data (D_0016EE68 - 8 in 1.00) */
 namespace paf {
@@ -6723,6 +6729,9 @@ extern s16 D_00178104;
 extern u8 D_00178106;
 #endif
 #if FW_VERSION == 100
+extern u16 D_0017810E;
+#endif
+#if FW_VERSION == 100
 extern u16 D_00178110[];
 #endif
 extern s16 D_00178114;
@@ -9157,6 +9166,7 @@ void func_000F53AC(void);
 s32 func_000F5420(u8 arg0);
 s32 func_000F548C(u8 arg0);
 s32 func_000F54E4(s16 arg0);
+u16 func_000F5548(u16 arg0);
 void func_000F55E0(void *);
 s32 func_000F562C(u16 arg0);
 s32 func_000F56C8(u8 arg0);
@@ -9232,16 +9242,18 @@ void func_000FA970(void *, vec4 const &, float, float);
 void func_000FA9A0(void *, vec4 const &, float, float);
 s16 func_000FA9B8(M2C_UNK, s16, u16);
 void func_000FABDC(void *, float, float, float);
+s16 func_000FAE58(s16 arg0, s16 arg1, s16 arg2);
 s16 func_000FAF28(u8 arg0);
 void func_000FB22C(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
 s32 func_000FB2DC(s8 arg0);
 /* K&R-style char parameter: callers pass the promoted int */
 s32 func_000FB2DC_kr(s32) __asm__("func_000FB2DC");
+s32 func_000FB354(u8 *arg0, s16 arg1, s16 arg2);
 s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2);
 s32 func_000FB634(u8 arg0);
 void func_000FB818(s32 arg0);
-M2C_UNK func_000FB850(s32);
+void func_000FB850(s32 arg0);
 void func_000FB92C(void *arg0);
 void func_000FBE1C(void *, int, int, int);
 void func_000FC010(void);
@@ -9392,6 +9404,7 @@ void func_001039D4(s32 arg0, s32 arg1, s32 arg2);
 void func_00103A08(void *arg0);
 s32 func_00103A6C(void *arg0);
 s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1);
+s32 func_00103C6C(void **arg0, u16 arg1, u8 **arg2);
 void func_00103CE8(s32 arg0, M2C_UNK arg1);
 s32 func_00103E90(void **arg0, s32 arg1, void **arg2);
 s32 func_0010407C(s32 arg0, s32 arg1);
@@ -9399,7 +9412,7 @@ s32 func_001040B4(s32 *arg0, s32 arg1);
 void func_0010410C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00104150(void *arg0);
 void func_001041B0(void *arg0);
-s32 func_00104200(s32, s32, s32, s32);
+s32 func_00104200(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_001042D0(void *arg0);
 s32 func_0010434C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_001043CC(s32 arg0, s32 arg1);
@@ -9424,7 +9437,7 @@ s32 func_00105A28(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
 s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00105B10_v100(s32, s32, u8, u8, s32);
 s32 func_00105C48(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
-s32 func_00105CF0(s32, s32, u8 *, s32, s32);
+s32 func_00105CF0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 #if FW_VERSION == 100
 void func_00106210(void *arg0, float fparg0);
 #endif
