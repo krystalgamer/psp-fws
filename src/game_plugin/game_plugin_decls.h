@@ -1467,6 +1467,7 @@ s32 func_0000C640(void *arg0, s32 arg1);
 s32 func_0000C744(void *arg0);
 s32 func_0000C868(u32 arg0, s32 *arg1);
 s32 func_0000CC24(s32 arg0);
+s32 func_0000CE14(s32 arg0, s32 arg1, s32 arg2, u32 arg3);
 s32 func_0000D0C8(void *arg0, void *arg1, s32 *arg2);
 s32 func_0000D184(void *arg0);
 s32 func_0000D270(s32 *arg0);

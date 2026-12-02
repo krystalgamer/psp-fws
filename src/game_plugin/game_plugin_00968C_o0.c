@@ -217,7 +217,54 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000C1EC);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CD0C);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000CE14(s32 arg0, s32 arg1, s32 arg2, u32 arg3) {
+    s32 sp10;
+    s32 sp14;
+    s32 sp18;
+    s32 sp1C;
+    s32 sp20;
+    sp10 = arg0;
+    if (arg0 == 0) {
+        sp20 = 0x80120000;
+        sp20 |= 0x3;
+    } else if (arg1 == 0) {
+        sp20 = 0x80120000;
+        sp20 |= 0x3;
+    } else if (LE32(sp10, 0x0) % 2) {
+        sp20 = 0x80120000;
+        sp20 |= 0x3;
+    } else {
+        if (LE32(sp10, 0x0) & 2) {
+            sp14 = sp10;
+            sp18 = arg1;
+            if (LE32(sp18, 0x8) < arg3) {
+                sp20 = 0x80120000;
+                sp20 |= 0x3;
+                goto end;
+            }
+            sp1C = LE32(sp14, 0x10) + LE32(sp18, 0xC);
+            func_0000FB88((u8 *) sp1C, (u8 *) arg2, arg3);
+            LE32(sp18, 0x4) = arg3;
+        } else {
+            sp1C = arg1;
+            if (LE32(LE32(sp1C, 0x0), 0x8) < arg3) {
+                sp20 = 0x80120000;
+                sp20 |= 0x3;
+                goto end;
+            }
+            func_0000FB88((u8 *) LE32(sp1C, 0x8), (u8 *) arg2, arg3);
+            LE32(LE32(sp1C, 0x0), 0x4) = arg3;
+            LE32(sp1C, 0xC) |= 1;
+        }
+        sp20 = 0;
+    }
+end:
+    return sp20;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CE14);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000D184(void *arg0) {
