@@ -173,7 +173,29 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMusicERKN3
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", sceVshCommonGui_B97EAE7A);
+s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind) {
+    s32 ret = 0;
+
+    switch (kind) {
+    case 8:
+        if (box->text == 0) {
+            goto fail;
+        }
+        box->text->vfuncB0(text, 4);
+        break;
+    case 9:
+        if (box->text == 0) {
+            goto fail;
+        }
+        box->text->vfuncB0(text, 5);
+        break;
+    default:
+    fail:
+        ret = -1000;
+        break;
+    }
+    return ret;
+}
 
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
