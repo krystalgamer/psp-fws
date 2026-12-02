@@ -4,7 +4,28 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017068);
+void func_00017068(void *self) {
+    struct Unk_func_00012C0C_0 *arg0 = (struct Unk_func_00012C0C_0 *) self;
+    M2C_UNK *temp_v0;
+    M2C_UNK *var_v1;
+    void *temp_s0;
+    struct Unk_func_00012C0C_var_v0 *var_v0;
+
+    var_v1 = arg0->unk0;
+    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    if (var_v0 != var_v1) {
+        do {
+            temp_s0 = var_v0->unk4;
+            sce_paf_private_free2(var_v0);
+            var_v1 = arg0->unk0;
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_v1);
+    }
+    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    arg0->unk4 = 0;
+    temp_v0 = arg0->unk0;
+    *temp_v0 = temp_v0;
+}
 
 #if FW_VERSION < 282
 void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {

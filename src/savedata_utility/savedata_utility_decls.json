@@ -615,7 +615,7 @@
   "func_00016E94": "M2C_UNK func_00016E94(s32, M2C_UNK, M2C_UNK, s32);",
   "func_00016F4C": "s32 func_00016F4C(s32);",
   "func_00017010": "void func_00017010(void **arg0);",
-  "func_00017068": "M2C_UNK func_00017068(void *);",
+  "func_00017068": "void func_00017068(void *self);",
   "func_000170C4": "void ***func_000170C4(void ***arg0, struct Unk_func_000170C4_1 *arg1, void **arg2);",
   "func_000172AC": "void func_000172AC(M2C_UNK **arg0);",
   "func_0001732C": "void func_0001732C(void *arg0, M2C_UNK arg1);",
