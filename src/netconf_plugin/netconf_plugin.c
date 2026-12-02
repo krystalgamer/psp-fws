@@ -3476,7 +3476,22 @@ s32 func_00001954(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001954);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000019B0(void) {
+    char info[0x80];
+
+    func_00000F18(5, info);
+    if (func_00001878(5) != 0 && sce_paf_private_strncmp(info, D_00010C90, 16) != 0) {
+        if (func_00001878(6) == 0) {
+            return 0;
+        }
+        return func_00001954();
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000019B0);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -7798,7 +7813,23 @@ void func_000069F4(void) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006A18);
 
+#if FW_VERSION == 100
+void func_00006AE4(paf::PhWidget *w) {
+    paf::PhItemSpin *spin = (w != 0 && w->vIsInherit(paf::PhItemSpin::WidgetType())) ? (paf::PhItemSpin *) w : 0;
+
+    switch (M2C_FIELD(spin, s32 *, 0x344)) {
+    case 0:
+        func_000018AC(0);
+        break;
+    case 1:
+        func_000018AC(1);
+        break;
+    }
+    func_00006458();
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006AE4);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -13418,7 +13449,26 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019090);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000E580(void) {
+    s32 buf[4];
+    s32 r;
+
+    r = 0;
+    if (func_000191A0(1) != 0) {
+        r = func_00019130(1, buf);
+        if (r == 0) {
+            r = sceUtilitySetSystemParamInt(2, D_0002098C);
+            if (r == 0) {
+                D_00020980[1] &= ~1;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E580);
+#endif
 
 void func_0000E5F0(void *arg0, s32 arg1) {
     if (arg0 != NULL) {

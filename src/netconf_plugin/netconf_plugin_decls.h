@@ -1177,6 +1177,7 @@ extern s32 D_00020978;
 extern s32 D_0002097C;
 extern u8 D_00020980[2];
 extern NetconfAdhocParam D_00020984;
+extern s32 D_0002098C;
 extern s32 D_00020E18;
 extern M2C_UNK D_000231B4;
 extern s32 D_0002431C;
@@ -1613,6 +1614,9 @@ void func_000069AC(void *arg0);
 void func_000069C8(s32 arg0, struct Unk_func_000069C8_1 *arg1, M2C_UNK arg2);
 void func_000069F4(void);
 s32 func_00006A50(void);
+#ifdef __cplusplus
+void func_00006AE4(paf::PhWidget *w);
+#endif
 void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006D20(s32 arg0, void *arg1);
@@ -2182,6 +2186,7 @@ s32 sceUtilityDeleteNetParam(...);
 M2C_UNK sceUtilityGetNetParamLatestID(...);
 M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
 M2C_UNK sceUtilitySetNetParamLatestID(...);
+int sceUtilitySetSystemParamInt(int id, int value);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *root, VWStr *msg, s32 type, void (*cb)(void), s32 a, s32 b, s32 c);
 M2C_UNK sceVshCommonGui_7B52F0E6(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
