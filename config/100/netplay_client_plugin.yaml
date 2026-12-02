@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netplay_client_plugin]
+      - [0x55C, c, netplay_client_plugin_b]
       - [0x552C, c, netplay_client_plugin_pmbase]
       - [0x5590, c, netplay_client_plugin_crtend]
       - { start: 0x55E8, type: asm, name: fini, linker_section: .fini }
@@ -71,11 +72,16 @@ segments:
       - { start: 0x5BE0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x5D90, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x5E8C, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x5E90, type: .rodata, name: netplay_client_plugin, linker_section: .ctors }
+      - { start: 0x5E94, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x5E9C, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x5EA0, type: .rodata, name: netplay_client_plugin, linker_section: .dtors }
+      - { start: 0x5EA4, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x5EAC, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x5EB0, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x5EB4, type: prxpad, order: .rodata }
       - [0x5EB8, .rodata, netplay_client_plugin]
+      - [0x6334, .rodata, netplay_client_plugin_b]
       - [0x6AA0, .rodata, netplay_client_plugin_crtend]
       - { start: 0x6AF8, type: prxpad, order: .rodata }
   - name: netplay_client_plugin_seg1
@@ -85,6 +91,8 @@ segments:
     bss_size: 0x290
     subsegments:
       - [0x6B00, data, netplay_client_plugin_data]
-      - { start: 0x6CE4, type: bss, vram: 0x6C70 }
+      - { start: 0x6CE4, type: bss, vram: 0x6C70, name: bss_6C70 }
+      - { start: 0x6CE4, type: .bss, vram: 0x6C8C, name: netplay_client_plugin }
+      - { start: 0x6CE4, type: bss, vram: 0x6CB8, name: bss_6CB8 }
   - [0x6CE4, bin, elf_trailer]
   - [0xA974]
