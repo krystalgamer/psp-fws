@@ -346,7 +346,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000123D8);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+Class_00021340::Class_00021340() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN14Class_00021340C2Ev);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -354,7 +359,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00011418);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN14Class_00021340C1Ev);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -374,7 +381,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN16Class_00021340_2D2Ev);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+Class_00021340::~Class_00021340() {
+    Release();
+    delete unk28;
+    delete unk30;
+    delete unk18;
+    unk1C->mC();
+    delete unk1C;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN14Class_00021340D2Ev);
+#endif
 #endif
 
 #if FW_VERSION == 271
@@ -386,7 +404,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN16Class_00021340_2D1Ev);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN14Class_00021340D1Ev);
+#endif
 #endif
 
 #if FW_VERSION == 271
@@ -398,7 +418,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN16Class_00021340_2D0Ev);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN14Class_00021340D0Ev);
+#endif
 #endif
 
 #if FW_VERSION == 271

@@ -354,18 +354,15 @@ void Class_00020010::Print() {
     sce_paf_private_printf("CFileSd\n");
 }
 
-Class_000200B8_2::Class_000200B8_2(s32 arg1, s32 arg2) : Class_0001FEA0(arg1) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x24), 0);
-    this->unk28 = arg2;
-    this->unk1C = 0;
-    func_0000EE7C((s32) this);
+Class_000200B8_2::Class_000200B8_2(s32 arg1, s32 arg2) : Class_0001FEA0(arg1), tex(0) {
+    unk28 = arg2;
+    unk1C = 0;
+    LoadTexture();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN16Class_000200B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN16Class_000200B8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN16Class_000200B8_2D0Ev);
+Class_000200B8_2::~Class_000200B8_2() {
+    Clear();
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020008);
 
@@ -643,15 +640,37 @@ void func_000105F0(void *arg0, s32 *arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 
+#if FW_VERSION == 100
+Class_00020138::Class_00020138() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138C2Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138C1Ev);
+#endif
 
+#if FW_VERSION == 100
+Class_00020138::~Class_00020138() {
+    Release();
+    delete unk28;
+    delete unk30;
+    delete unk18;
+    unk1C->mC();
+    delete unk1C;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D2Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D1Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D0Ev);
+#endif
 
 void func_00010930(void *arg0, M2C_UNK arg1) {
     s32 temp_v0;

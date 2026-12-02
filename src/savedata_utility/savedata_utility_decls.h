@@ -13,26 +13,67 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+s32 sceKernelDeleteSema(s32 id);
+/* a global semaphore ("ScePafMutex") made by its TU's static init and deleted at exit */
+class PafMutex {
+public:
+    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }
+    ~PafMutex() { sceKernelDeleteSema(id); }
+    s32 id;
+};
+#endif
+
+#ifdef __cplusplus
+/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+/* the per-element-type allocator of the array members (distinct types: their default-argument
+   temporaries do not share a stack slot) */
+class VAlloc_00012980 {
+public:
+    ~VAlloc_00012980() {}
+};
+class VAlloc_00012A0C {
+public:
+    ~VAlloc_00012A0C() {}
+};
+class VAlloc_00012A5C {
+public:
+    ~VAlloc_00012A5C() {}
+};
 /* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
 class SuMem_00012980 {
 public:
+    SuMem_00012980(const VAlloc_00012980 &a = VAlloc_00012980());
     ~SuMem_00012980();
     void Clear() __asm__("func_00012AF0");
-    u8 pad[0x10];
+    void *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_00012980 alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A0C {
 public:
+    SuMem_00012A0C(const VAlloc_00012A0C &a = VAlloc_00012A0C());
     ~SuMem_00012A0C();
     void *unk0;
     s32 unk4;
-    u8 pad8[0x8];
+    s32 unk8;
+    VAlloc_00012A0C alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A5C {
 public:
+    SuMem_00012A5C(const VAlloc_00012A5C &a = VAlloc_00012A5C());
     ~SuMem_00012A5C();
+    void Clear() __asm__("func_00012A9C");
     void *unk0;
     s32 unk4;
-    void Clear() __asm__("func_00012A9C");
+    s32 unk8;
+    VAlloc_00012A5C alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00011F6C {
 public:
@@ -42,12 +83,6 @@ public:
     void Clear() __asm__("func_00011FAC");
 };
 extern char PRX_ZERO;
-/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
-   default-argument temporary a 16-byte stack slot */
-class VAlloc {
-public:
-    ~VAlloc() {}
-};
 class SuMem_00000464 {
 public:
     SuMem_00000464(const VAlloc &a = VAlloc()) : unk0(&PRX_ZERO), len(0) {}
@@ -198,6 +233,10 @@ public:
     SuObj *unk28;
     SuObj *unk2C;
     SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
     Class_0001FD00();
     virtual ~Class_0001FD00();
     void Release() __asm__("func_00010A8C");
@@ -224,7 +263,7 @@ public:
 /* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */
 class Class_000243B0 : public Class_0001FD00 {
 public:
-    u8 pad34[0x24];
+    u8 pad54[0x4];
     s32 unk58;
     Class_000243B0();
     virtual ~Class_000243B0();
@@ -402,11 +441,13 @@ public:
 /* vtable _ZTV14Class_00025138 is data (vptr = label - 8 + 8) */
 class Class_00025138 {
 public:
+    Class_00025138(s32 arg1);
     virtual ~Class_00025138();
     s32 unk4;
     SuMem_00012980 unk8;
     SuMem_00012A0C unk18;
     SuMem_00012A5C unk28;
+    s32 unk38;
 };
 #endif
 
@@ -1505,39 +1546,6 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_00012970 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_00012970();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_000129FC {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_000129FC();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00012A4C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_00012A4C();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
 class Arr_00015310 {
 public:
     VArrElem *data;
@@ -1637,9 +1645,6 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Arr_00005B6C Arr_00005B6C;
-typedef struct Arr_00012970 Arr_00012970;
-typedef struct Arr_000129FC Arr_000129FC;
-typedef struct Arr_00012A4C Arr_00012A4C;
 typedef struct Arr_00015310 Arr_00015310;
 typedef struct Class_000119A0 Class_000119A0;
 typedef struct Class_0001F6D0 Class_0001F6D0;
@@ -1698,6 +1703,7 @@ typedef struct Class_00027400 Class_00027400;
 typedef struct Class_00027578 Class_00027578;
 typedef struct Class_000279C8 Class_000279C8;
 typedef struct MessageDialog MessageDialog;
+typedef struct PafMutex PafMutex;
 typedef struct PhHandler PhHandler;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_000156E0 Rc_000156E0;
@@ -1710,20 +1716,14 @@ typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
+typedef struct VAlloc_00012980 VAlloc_00012980;
+typedef struct VAlloc_00012A0C VAlloc_00012A0C;
+typedef struct VAlloc_00012A5C VAlloc_00012A5C;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Arr_00005B6C {
-    void *vptr;
-};
-struct Arr_00012970 {
-    void *vptr;
-};
-struct Arr_000129FC {
-    void *vptr;
-};
-struct Arr_00012A4C {
     void *vptr;
 };
 struct Arr_00015310 {
@@ -1777,6 +1777,10 @@ struct Class_0001FD00 {
     SuObj *unk28;
     SuObj *unk2C;
     SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_000202C8 {
     void *vptr;
@@ -1826,7 +1830,11 @@ struct Class_000243B0 {
     SuObj *unk28;
     SuObj *unk2C;
     SuObj *unk30;
-    u8 pad34[0x24];
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+    u8 pad53[0x5];
     s32 unk58;
 };
 struct Class_00024D50 {
@@ -1946,6 +1954,8 @@ struct Class_00025100 {
 struct Class_00025138 {
     void *vptr;
     s32 unk4;
+    u8 pad8[0x30];
+    s32 unk38;
 };
 struct Class_00025148 {
     void *vptr;
@@ -2030,6 +2040,9 @@ struct Class_000279C8 {
 struct MessageDialog {
     void *vptr;
 };
+struct PafMutex {
+    void *vptr;
+};
 struct PhHandler {
     void *vptr;
 };
@@ -2052,6 +2065,15 @@ struct UnkPolyObj {
     void *vptr;
 };
 struct VAlloc {
+    void *vptr;
+};
+struct VAlloc_00012980 {
+    void *vptr;
+};
+struct VAlloc_00012A0C {
+    void *vptr;
+};
+struct VAlloc_00012A5C {
     void *vptr;
 };
 struct VList {
