@@ -652,7 +652,7 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00001508);
 INCLUDE_RODATA("nonmatchings/stdio", D_0000151C);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/stdio", func_00000C78);
 #endif
 
@@ -682,7 +682,7 @@ INCLUDE_ASM("nonmatchings/stdio", func_00000E24);
 INCLUDE_ASM("nonmatchings/stdio", func_00000E5C);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceKernelStdin(void) {
     return D_00001560;
 }
@@ -692,7 +692,7 @@ s32 sceKernelStdin(void) {
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdin);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceKernelStdout(void) {
     return D_00001564;
 }
@@ -702,7 +702,7 @@ s32 sceKernelStdout(void) {
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdout);
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 s32 sceKernelStderr(void) {
     return D_00001568;
 }
@@ -712,38 +712,9 @@ s32 sceKernelStderr(void) {
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStderr);
 #endif
 
-#if FW_VERSION < 150
-s32 sceIoReopen(const char *file, s32 flags, s32 mode, s32 fd);
-s32 Kprintf(const char *fmt, ...);
-
-s32 func_00000C0C(const char *file, s32 flags, s32 mode, s32 id) {
-    s32 ret = 0x800203EB;
-
-    if (id != -1) {
-        ret = sceIoReopen(file, flags, mode, id);
-        Kprintf("stdio.c:%s:id=0x%08x\n", "stdoutReopen", ret);
-    }
-    return ret;
-}
-
-s32 func_00000C0C(const char *file, s32 flags, s32 mode, s32 id);
-
-s32 sceKernelStdoutReopen(const char *file, s32 flags, s32 mode) {
-    return func_00000C0C(file, flags, mode, D_00001564);
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdoutReopen);
-#endif
 
-#if FW_VERSION < 150
-s32 sceKernelStderrReopen(const char *file, s32 flags, s32 mode) {
-    return func_00000C0C(file, flags, mode, D_00001568);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStderrReopen);
 #endif
 
