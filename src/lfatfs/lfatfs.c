@@ -701,7 +701,33 @@ s32 func_00001980(struct Unk_func_00001980_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_000019E8);
+void func_000019E8(UFatUnit *u, u8 *buf) {
+    u8 *dst;
+    u8 *src;
+    u32 c;
+
+    if (u->nameMode == 1) {
+        *buf = 0;
+        return;
+    }
+    dst = buf;
+    src = buf;
+    c = (src[1] << 8) | src[0];
+    while (c != 0) {
+        if (u->nameMode == 2) {
+            *dst++ = (c & 0xFF00) ? '?' : c;
+        } else {
+            c = u->nameConv(c);
+            if (c & 0xFF00) {
+                *dst++ = c >> 8;
+            }
+            *dst++ = c;
+        }
+        src += 2;
+        c = (src[1] << 8) | src[0];
+    }
+    *dst = 0;
+}
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00001AF0);
@@ -3371,7 +3397,49 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000038E4);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 300)
-INCLUDE_ASM("nonmatchings/lfatfs", ufat_lseek);
+s32 ufat_lseek(SceIoIob *iob, s32 offset, s32 whence) {
+    UFatNode *f = iob->i_private;
+    UFatUnit *u = f->unit;
+    s32 pos = f->pos;
+    s32 mask;
+    s32 off;
+    s32 np;
+
+    switch (whence) {
+    case 0:
+        np = offset;
+        break;
+    case 1:
+        np = pos + offset;
+        break;
+    case 2:
+        np = f->size + offset;
+        break;
+    default:
+        Kprintf("lfatfs.c:%s:unknown whence %d\n", "ufat_lseek", whence);
+        return 0x80010016;
+    }
+    if (np < 0 || f->size < np) {
+        return 0x80010016;
+    }
+    f->pos = np;
+    if (f->startCluster != 0) {
+        mask = u->clusterSize - 1;
+        if (((pos & mask) == 0)) {
+            pos--;
+        }
+        if (((pos ^ np) & ~mask) != 0) {
+            f->curCluster = -1;
+        } else {
+            off = np & mask;
+            f->clusterOff = off;
+            if (off == 0) {
+                f->curCluster = -1;
+            }
+        }
+    }
+    return f->pos;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -6023,7 +6091,31 @@ INCLUDE_ASM("nonmatchings/lfatfs", SegmentGetFreeBlock);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION < 152
+s32 df_init(SceIoDeviceEntry *de) {
+    LFlashDev *dev = &D_0000EED0;
+    s32 ret;
+
+    ret = Initialize(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:Initialize failed\n", "df_init");
+        return ret;
+    }
+    if (dev->nSegments < 4) {
+        Kprintf("lflash.c:%s:Cannot work\n", "df_init");
+        return 0x80270001;
+    }
+    dev->heapId = sceKernelCreateHeap(1, 0x4000, 1, "SceLFlash");
+    dev->semaId = sceKernelCreateSema("SceLFlash", 1, 1, 1, NULL);
+    if (dev->semaId < 0) {
+        Kprintf("lflash.c:%s:sceKernelCreateSema failed: 0x%x\n", "df_init", dev->semaId);
+        return dev->semaId;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", df_init);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 250

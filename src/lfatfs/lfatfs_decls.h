@@ -84,7 +84,8 @@ struct UFatUnit {
     s32 cachedSector; /* 0x64 */
     u8 sectorBuf[0x200]; /* 0x68 */
     s32 nameMode; /* 0x268 */
-    u8 pad26C[0x8];
+    u32 (*nameConv)(u32 c); /* 0x26C: UCS-2 -> local code (nameMode 0) */
+    u8 pad270[0x4];
 };
 
 typedef struct LFlashSegment LFlashSegment;
@@ -120,7 +121,9 @@ struct LFlashDev {
     LFlashSegment *segments; /* 0x1B0 */
     s32 unk1B4; /* 0x1B4 */
     u8 *blockBuf; /* 0x1B8 */
-    u8 pad1BC[0xC];
+    u8 pad1BC[0x10];
+    SceUID heapId; /* 0x1CC (1.00: D_0000D984) */
+    SceUID semaId; /* 0x1D0 */
 };
 
 typedef struct LFlashPart LFlashPart;
