@@ -215,7 +215,32 @@ int sceNetAdhocMatchingGetHelloOpt(int id, int *optlen, void *opt)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetHelloOpt);
 #endif
 
+#if FW_VERSION < 150
+s32 sceNetAdhocMatchingGetMembers(s32 id, s32 *size, void *buf) {
+    s32 ret = 0;
+    s32 intr;
+    u8 *ctx;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    if (size == NULL) {
+        ret = 0x80410806;
+        return ret;
+    }
+    intr = _sce_pspnet_pmp_lock();
+    ctx = (u8 *)_sce_pspnet_pmp_get_ctx(id);
+    if (ctx == NULL)
+        ret = 0x80410807;
+    else if (*(s32 *)(ctx + 8) != 2)
+        ret = 0x8041080B;
+    else
+        func_00002C90(ctx, size, buf);
+    _sce_pspnet_pmp_unlock(intr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingGetMembers);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingSendData);
