@@ -316,11 +316,23 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+extern char PRX_ZERO;
+/* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 {
 public:
-    char *buf;
+    u16 *buf;
+    s32 len;
+    Str_0000F020(const Str_0000F020 &o) : buf((u16 *) &PRX_ZERO), len(0) {
+        *this = o;
+    }
+    Str_0000F020(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+        Assign(s);
+    }
     ~Str_0000F020();
+    Str_0000F020 &operator=(const Str_0000F020 &o) __asm__("_ZN5VWStraSERKS_");
+    Str_0000F020 &Append(const u16 *s, s32 n) __asm__("_ZN5VWStr6AppendEPKti");
+    Str_0000F020 &Assign(const u16 *s, s32 n) __asm__("_ZN5VWStr6AssignEPKti");
+    void Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
 };
 #endif
 
@@ -809,19 +821,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
-class VWStr {
-public:
-    u16 *buf;
-    s32 len;
-    VWStr &operator=(const VWStr &o);
-    VWStr &Append(const u16 *s, s32 n);
-    VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
-};
-#endif
-
 /* interface 1 of auth_plugin */
 typedef struct VmAuthIface {
     void (*unk0)(s32 mode, void (*done)(s32), s32 arg);
@@ -949,10 +948,12 @@ struct Unk_D_0003089C {
     s32 unk74;
     VshDims dims;           /* 0x78 */
     s32 unk8C[2];
-    Str_00003E3C unk94;
+    Str_0000F020 unk94;
+    s32 unk9C;
     s32 unkA0;
     s32 unkA4;
-    Str_00003E3C unkA8;
+    Str_0000F020 unkA8;
+    s32 unkB0;
     s32 unkB4;
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
     VmMainIfaceBC *unkBC;   /* interface 1 of view */
@@ -1026,7 +1027,6 @@ typedef struct Str_0000F020 Str_0000F020;
 typedef struct VList VList;
 typedef struct VMap VMap;
 typedef struct VStrArray VStrArray;
-typedef struct VWStr VWStr;
 struct Arr_00004098 {
     void *vptr;
 };
@@ -1109,9 +1109,6 @@ struct VMap {
     void *vptr;
 };
 struct VStrArray {
-    void *vptr;
-};
-struct VWStr {
     void *vptr;
 };
 #endif
@@ -1692,6 +1689,9 @@ void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);
 void func_0000840C(s32 a);
+#ifdef __cplusplus
+Str_0000F020 func_00008C5C(void);
+#endif
 u8 func_00008D18(u8 arg0);
 void func_00008D2C(s32 kind, s32 arg);
 void func_000090AC(void);
@@ -2152,6 +2152,9 @@ s32 scePaf_6DD28F44(void);
 s32 scePaf_701BF220(s32);
 M2C_UNK scePaf_95E2FC53(s32, M2C_UNK);
 M2C_UNK scePaf_A80BB01F(s32);
+#ifdef __cplusplus
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 locale);
+#endif
 M2C_UNK scePaf_D1447DB7(s32);
 s32 scePaf_FD205FAA(s32);
 s32 scePowerRegisterCallback(s32 slot, s32 cbid);
@@ -2181,7 +2184,7 @@ void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 M2C_UNK sceVshCommonGui_57F57F40(s32);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
-M2C_UNK sceVshCommonUtil_5A3449D5(void *);
+s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
 void *sceVshCommonUtil_B55DCA45(...);
 M2C_UNK sce_paf_private_acosf(...);

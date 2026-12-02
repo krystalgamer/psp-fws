@@ -7669,7 +7669,7 @@ Str_00003E3C &Str_00003E3C::Append(const char *s, s32 n) {
 INCLUDE_ASM("nonmatchings/vshmain", func_000144CC);
 #endif
 
-void VWStr::Assign(const u16 *s) {
+void Str_0000F020::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
@@ -7680,7 +7680,7 @@ void VWStr::Assign(const u16 *s) {
 }
 
 #if FW_VERSION == 100
-VWStr &VWStr::operator=(const VWStr &o) {
+Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -7696,7 +7696,7 @@ VWStr &VWStr::operator=(const VWStr &o) {
 }
 #endif
 
-VWStr &VWStr::Assign(const u16 *s, s32 n) {
+Str_0000F020 &Str_0000F020::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -10083,7 +10083,7 @@ void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-VWStr &VWStr::Append(const u16 *s, s32 n) {
+Str_0000F020 &Str_0000F020::Append(const u16 *s, s32 n) {
     u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
     s32 newLen = this->len + n;
 
@@ -10111,7 +10111,7 @@ template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-VWStr &VWStr::operator=(const VWStr &o) {
+Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -10152,7 +10152,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000110A0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0001392C);
 
-VWStr &VWStr::operator=(const VWStr &o) {
+Str_0000F020 &Str_0000F020::operator=(const Str_0000F020 &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
