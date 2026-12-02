@@ -1021,7 +1021,22 @@ void func_00000FF4(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00001018
+void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if (!((e->unk8 >> 8) & 0x80)) {
+        UpdApp *app = func_00005364();
+        paf::PhWidget *main;
+
+        func_00004714(app, w);
+        main = (paf::PhWidget *) app->unk0->PageRoot(D_0000743C);
+        func_00004714(app, main);
+        main->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008A4, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001018);
+#endif
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_000010B0);
 
@@ -1745,6 +1760,7 @@ void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_00001DE0
+
 void func_00001DE0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if (e->code == 5) {
         func_00000AB4(w, e, arg);

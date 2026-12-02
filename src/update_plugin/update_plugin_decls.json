@@ -27,6 +27,7 @@
   "func_00000FF4": "void func_00000FF4(void);",
   "func_00001018": "void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_000010B0": "void func_000010B0(paf::PhWidget *w);",
+  "func_00001210": "void func_00001210(paf::PhWidget *w);",
   "func_00001404": "void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);",
   "func_0000142C": "s32 func_0000142C(s32, s32);",
   "func_00001714": "void func_00001714(void);",
@@ -211,7 +212,7 @@
   "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8) */\nstruct VMapVal {\n    s32 unk0;\n    s32 unk4;\n    Str_000034F0 str;\n    s32 unkC[2];\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    s32 unk8;\n    VStr &operator=(const VStr &o);\n    VStr &Append(const char *s, s32 n);\n    VStr &Assign(const char *s, s32 n);\n    void Assign(const char *s);\n};\n#endif",
   "VStrArray": "#ifdef __cplusplus\n/* a growable array of VStr (vector-like), real name unknown */\nclass VStrArray {\npublic:\n    VStr *data;\n    s32 count;\n    s32 capacity;\n    void Reserve(s32 n) __asm__(\"func_00005130\");\n    void PushBack(const VStr &s);\n};\n#endif",
-  "VWStr": "#ifdef __cplusplus\nextern \"C\" {\nextern char PRX_ZERO;\n}\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}\n    ~VWStr();\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\nextern \"C\" {\nextern char PRX_ZERO;\n}\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}\n    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {\n        Assign(s);\n    }\n    ~VWStr();\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_00002F68": "typedef float f32;",
   "hand_func_000062D4": "typedef void (*func_ptr)(void);"
  },

@@ -267,6 +267,9 @@ extern char PRX_ZERO;
 class VWStr {
 public:
     VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+        Assign(s);
+    }
     ~VWStr();
     u16 *buf;
     s32 len;
@@ -482,6 +485,7 @@ void func_00000F5C(void);
 void func_00000FF4(void);
 void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000010B0(paf::PhWidget *w);
+void func_00001210(paf::PhWidget *w);
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000142C(s32, s32);
 void func_00001714(void);
