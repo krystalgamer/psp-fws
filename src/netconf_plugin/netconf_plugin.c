@@ -5877,11 +5877,17 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000059FC);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000065FC);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+/* static-init globals (the module's icon and title; func_00006668/3B24/3B44 are their init/destroy and end
+   this object; the string methods and SurfaceRCPtr instances that follow are netconf_plugin_003B64.c) */
+paf::SurfaceRCPtr<paf::Surface> D_0002065C;
+VWStr D_00020660((const u16 *) &D_0001CF8C);
+VWStr D_0002066C((const u16 *) &D_0001CF8C);
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006668);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00003B24(void) {
     func_00006668(1, 0xFFFF);
 }
@@ -5891,7 +5897,7 @@ void func_00003B44(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 VWStr::~VWStr() {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -5909,7 +5915,7 @@ void func_000067A0(void) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
     this->ptr = o.ptr;
     AddRef();
@@ -5927,7 +5933,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -5954,7 +5960,7 @@ VWStr &VWStr::Assign(const u16 *s) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
@@ -5962,7 +5968,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 VWStr &VWStr::Assign(const u16 *s, s32 n) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -5980,7 +5986,7 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION >= 102 && FW_VERSION < 300
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
     this->ptr = p;
     AddRef();
