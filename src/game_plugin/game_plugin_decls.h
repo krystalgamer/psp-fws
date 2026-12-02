@@ -1480,6 +1480,12 @@ void func_00008180(Class_00012158 *mgr);
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
 s32 func_00008284(s32 idx, GameSfoInfo *out);
+#ifdef __cplusplus
+void func_000082D0(Class_00012158 *mgr, f32 time, f32 delay);
+#endif
+#ifdef __cplusplus
+void func_00008394(Class_00012158 *mgr, f32 time, f32 delay);
+#endif
 s32 func_00008458(struct Unk_func_00008458_0 *arg0);
 s32 func_00008460(struct Unk_func_00008460_0 *arg0);
 s32 func_00008468(struct Unk_func_00008468_0 *arg0);

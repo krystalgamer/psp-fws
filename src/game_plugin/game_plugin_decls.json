@@ -248,6 +248,8 @@
   "func_000081FC": "s32 func_000081FC();",
   "func_00008274": "s32 func_00008274(struct Unk_func_00008274_0 *arg0);",
   "func_00008284": "s32 func_00008284(s32 idx, GameSfoInfo *out);",
+  "func_000082D0": "#ifdef __cplusplus\nvoid func_000082D0(Class_00012158 *mgr, f32 time, f32 delay);\n#endif",
+  "func_00008394": "#ifdef __cplusplus\nvoid func_00008394(Class_00012158 *mgr, f32 time, f32 delay);\n#endif",
   "func_00008458": "s32 func_00008458(struct Unk_func_00008458_0 *arg0);",
   "func_00008460": "s32 func_00008460(struct Unk_func_00008460_0 *arg0);",
   "func_00008468": "s32 func_00008468(struct Unk_func_00008468_0 *arg0);",
