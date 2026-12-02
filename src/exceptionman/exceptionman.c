@@ -162,7 +162,29 @@ found:
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandler);
 #endif
 
+#if FW_VERSION < 282
+s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptions *cb;
+
+    if (func->next != NULL) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    if ((char *)func == func_000006F8 && (cb = &ExcepManCB, cb->defaultHdlr != NULL)) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    cb = &ExcepManCB;
+    func->next = cb->defaultHdlr;
+    cb->defaultHdlr = (SceExceptionHandler *)((u8 *)func + 8);
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandler);
+#endif
 
 #if FW_VERSION < 282
 s32 sceKernelReleaseExceptionHandler(s32 n, SceExceptionHandler *func) {
