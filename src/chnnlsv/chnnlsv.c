@@ -160,7 +160,46 @@ out:
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdCreateList);
 #endif
 
+#if FW_VERSION < 152
+s32 sceSdSetMember(SceSdCtx1 *ctx, u8 *data, u32 size) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    u32 len;
+
+    if (!k1BufOk(data, size) || !k1BufOk(ctx, sizeof(SceSdCtx1))) {
+        ret = -259;
+        goto out;
+    }
+    ret = -260;
+    if (sceKernelWaitSema(D_00002AD8, 1, NULL) != 0)
+        goto end;
+    ret = 0;
+    if (size == 0)
+        goto end;
+    ret = -1025;
+    if ((size & 0xF) != 0)
+        goto end;
+    for (len = 0; size >= 0x800; size -= 0x800, len += 0x800) {
+        ret = func_00000000(D_00001D00, data + len, 0x800, 4, ctx->data, &ctx->unk4, ctx->mode);
+        if (ret != 0)
+            goto end;
+    }
+    if (size != 0) {
+        ret = func_00000000(D_00001D00, data + len, size, 4, ctx->data, &ctx->unk4, ctx->mode);
+        if (ret != 0)
+            goto end;
+    }
+    ret = 0;
+end:
+    if (sceKernelSignalSema(D_00002AD8, 1) != 0)
+        ret = -260;
+out:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdSetMember);
+#endif
 
 #if FW_VERSION < 352
 s32 sceSdCleanList(SceSdCtx1 *ctx) {
