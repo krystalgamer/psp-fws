@@ -3381,7 +3381,33 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001AA54);
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00010C90);
 
+#if FW_VERSION == 100
+s32 func_00000EC8(void)
+{
+
+    sce_paf_private_memset(&D_00012C48, 0, sizeof(NetconfParams));
+    D_00012C48.unk64 = 0;
+    D_00012C48.unk78 = 0;
+    sce_paf_private_strncpy(D_00012C48.unk7C, D_00010C90, 0x10);
+    sce_paf_private_strncpy(D_00012C48.unk8C, "255.255.255.0", 0x10);
+    sce_paf_private_strncpy(D_00012C48.unk9C, D_00010C90, 0x10);
+    D_00012C48.unkAC = 0;
+    sce_paf_private_strncpy(D_00012C48.unkB0, D_00010C90, 0x10);
+    sce_paf_private_strncpy(D_00012C48.unkC0, D_00010C90, 0x10);
+    D_00012C48.unk254 = 8080;
+    D_00012EA0 = 0;
+    D_00012C48.unk1D0 = 0;
+    sce_paf_private_memset(D_00012C38, 1, 0x10);
+    D_00012C38[5] |= 2;
+    D_00012C38[6] |= 2;
+    D_00012C38[7] |= 2;
+    D_00012C38[9] |= 2;
+    D_00012C38[10] |= 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000EC8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000FD8(s32 conf)
@@ -5755,7 +5781,23 @@ void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000061B4);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
+{
+    u8 work;
+    s32 page;
+    s32 node;
+    s32 child;
+    s32 len;
+    s32 res = M2C_FIELD(func_0000D204(), s32 *, 0x50);
+
+    PAF_Resource_GetPageNodeByID(res, M2C_FIELD(M2C_FIELD(w, void **, 0x1D0), s32 *, 4), &page);
+    PAF_Resource_DOMGetNodeChildByID(res, page, M2C_FIELD(w, const char **, 4), &node);
+    PAF_Resource_DOMGetNodeChildByPos(res, node, index, &child);
+    s32 data = PAF_Resource_DOMGetNodeData(child);
+    PAF_Resource_ResolveRefString(res, data, M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90), &work, text, &len);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003610);
 #endif
 

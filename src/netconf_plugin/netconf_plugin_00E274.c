@@ -165,7 +165,31 @@ s32 func_000191C8(s32 i)
     return D_00020980[i] & 2;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E724);
+s32 func_0000E724(void)
+{
+    u8 buf[0x80];
+    s32 i;
+    s32 n = 0;
+    s32 r;
+
+    func_0000E878();
+    for (i = 1; i < 11 && n < 10; i++) {
+        r = sceUtilityCheckNetParam(i);
+        if (r == 0) {
+            D_00013220[n].unk00 = i;
+            r = sceUtilityGetNetParam(i, 0, buf);
+            if (r < 0) {
+                return r;
+            }
+            sce_paf_private_memcpy(D_00013220[n].name, buf, 0x40);
+            n++;
+        } else if (r != (s32) 0x80110601) {
+            return r;
+        }
+    }
+    D_000134C8 = n;
+    return 0;
+}
 
 s32 func_000193A8(NetconfJob *job, NetconfJobDoneCb done) {
     job->unk4 = 0;

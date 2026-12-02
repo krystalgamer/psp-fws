@@ -208,6 +208,7 @@ public:
     Str_000032BC() : buf(&PRX_ZERO), len(0) {}
     Str_000032BC(const StrAlloc &a) : buf(&PRX_ZERO), len(0) {}
     Str_000032BC(const char *s, const StrAlloc &a = StrAlloc()) : buf(&PRX_ZERO), len(0) { Assign(s); }
+    Str_000032BC(const Str_000032BC &o) : buf(&PRX_ZERO), len(0) { *this = o; }
     ~Str_000032BC();
     Str_000032BC &operator=(const Str_000032BC &o) __asm__("_ZN4VStraSERKS_");
     void Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
@@ -403,6 +404,7 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;         /* +0x2C */
 };
 #endif
 
@@ -441,6 +443,7 @@ public:
     VMapNode *First() __asm__("func_00002A24");
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000027EC");
+    void Rebalance(VMapNode *n) __asm__("func_00002A5C");
     VMapInsertResult Insert(const VMapPair &kv);
 #if FW_VERSION == 100
     VMapNode *FindNode(const Str_000032BC &key) __asm__("func_0000271C");
@@ -1652,6 +1655,11 @@ s32 sceHttpGetStatusCode(s32 req, s32 *code);
 s32 sceHttpGetContentLength(s32 req, u64 *len);
 s32 sceHttpReadData(s32 req, void *buf, u32 size);
 s32 sceHttpGetNetworkErrno(s32 req, s32 *err);
+s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
+s32 PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node, const char *id, s32 *child);
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefString(s32 res, s32 data, s32 lang, u8 *flag, const u16 **text, s32 *len);
 #if FW_VERSION == 100
 M2C_UNK D_000110D8();
 #endif

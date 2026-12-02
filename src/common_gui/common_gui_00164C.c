@@ -173,7 +173,29 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMusicERKN3
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", sceVshCommonGui_B97EAE7A);
+s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind) {
+    s32 ret = 0;
+
+    switch (kind) {
+    case 8:
+        if (box->text == 0) {
+            goto fail;
+        }
+        box->text->vfuncB0(text, 4);
+        break;
+    case 9:
+        if (box->text == 0) {
+            goto fail;
+        }
+        box->text->vfuncB0(text, 5);
+        break;
+    default:
+    fail:
+        ret = -1000;
+        break;
+    }
+    return ret;
+}
 
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
@@ -248,5 +270,22 @@ const wchar_t *vsh::GetString_Option(Locale locale) {
     return func_000005CC("msgsystem_option", locale);
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", sceVshCommonGui_D4353F96);
+/* the system plugin's interface: +0x38 shows the info bar (icon, title, text) */
+struct CommonGuiSysIface {
+    void *unk00[0x38 / 4];
+    void (*ShowInfobar)(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
+};
+
+extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text)
+{
+    paf::View *v = paf::View::Find(D_00003314);
+
+    if (v != 0) {
+        CommonGuiSysIface *iface = (CommonGuiSysIface *) v->GetInterface(1);
+
+        if (iface != 0) {
+            iface->ShowInfobar(tex, title, text);
+        }
+    }
+}
 #endif
