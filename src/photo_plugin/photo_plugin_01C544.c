@@ -1,0 +1,270 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "photo_plugin_decls.h"
+
+#if FW_VERSION == 100
+void func_0001E1D4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
+Arr_0001E1E4::~Arr_0001E1E4() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+void Arr_0001E224::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E278);
+
+void Arr_0001E364::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E3B8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E4A4);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E518);
+
+Class_00024EC8::~Class_00024EC8() {
+    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
+}
+
+VStrC func_0001E5D8(const PhStrHolder *h) {
+    return VStrC(h->str);
+}
+
+/* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
+
+u64 func_0001C9E8(void *self) {
+    VAlloc a;
+    return 0;
+}
+
+Class_00025008::~Class_00025008() {
+    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
+}
+
+VStrC func_0001CA60(const PhStrHolder *h) {
+    return VStrC(h->str);
+}
+
+void func_0001E674(void *arg0) {
+    s32 temp_s0;
+
+    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_s0 == 0) {
+
+    } else {
+        func_0001E674(temp_s0);
+        operator delete((void *) (temp_s0));
+    }
+}
+
+void func_0001E6B4(void *arg0) {
+    s32 temp_s0;
+
+    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_s0 == 0) {
+
+    } else {
+        func_0001E6B4(temp_s0);
+        operator delete((void *) (temp_s0));
+    }
+}
+
+s32 func_0001E6F4(void) {
+    return 2;
+}
+
+s32 func_0001E6FC(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12)) + M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
+}
+
+s32 func_0001E70C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, (0x50 + LAYOUT_150_M12));
+}
+
+void func_0001E714(void) {
+
+}
+
+void func_0001E71C(void **arg0) {
+    M2C_FIELD(*arg0, M2C_UNK (**)(), (0x18 + LAYOUT_150_M4))();
+}
+
+void func_0001E740(void) {
+    func_00007000();
+}
+
+s32 func_0001E75C(void) {
+    return 1;
+}
+
+void func_0001E764(void *arg0) {
+    s32 temp_s0;
+
+    temp_s0 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp_s0 == 0) {
+
+    } else {
+        func_0001E764(temp_s0);
+        operator delete((void *) (temp_s0));
+    }
+}
+
+s32 func_0001E7A4(void) {
+    return 0;
+}
+
+VStrC func_0001CBD4(void) {
+    VAlloc a;
+
+    return VStrC(D_00024E98);
+}
+
+Class_00024EF0::~Class_00024EF0() {
+}
+
+s32 func_0001E80C(void) {
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CC7C_v100);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CDD4_v100);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CF2C);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D1F4);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D3F8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D580_v100);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EC8);
+
+__asm__(".globl _ZTV14Class_00024EC8\n_ZTV14Class_00024EC8 = D_00024EC8 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00023FE0_v100);
+
+__asm__(".globl _ZTV19Class_00023FE0_v100\n_ZTV19Class_00023FE0_v100 = D_00023FE0_v100 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EF0);
+
+__asm__(".globl _ZTV14Class_00024EF0\n_ZTV14Class_00024EF0 = D_00024EF0 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F30);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F70);
+
+__asm__(".globl _ZTV14Class_00024F70\n_ZTV14Class_00024F70 = D_00024F70 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FA8);
+
+__asm__(".globl _ZTV14Class_00024FA8\n_ZTV14Class_00024FA8 = D_00024FA8 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FE0);
+
+__asm__(".globl _ZTV14Class_00024FE0\n_ZTV14Class_00024FE0 = D_00024FE0 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025008);
+
+__asm__(".globl _ZTV14Class_00025008\n_ZTV14Class_00025008 = D_00025008 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024168);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
+
+void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
+    void **temp_v0;
+
+    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, (0x54 + LAYOUT_103_M4)), void ***, 0x14);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 0xC)(temp_v0);
+    } else {
+        func_000181BC(arg0, arg1, arg2);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D924);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D9C8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
+
+s32 func_0001DBF8(void *arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    temp_v0 = sceIoOpen(arg0, 2, 0);
+    var_v1 = 1;
+    if (temp_v0 >= 0) {
+        sceIoClose((u32) temp_v0);
+        var_v1 = 0;
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DDE8);
+
+void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg3 != 1) {
+
+    } else {
+        func_00017DC4(arg1);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
+
+void func_0001F7F4(void) {
+    func_0001F760(1, 0xFFFF);
+}
+
+void func_0001F814(void) {
+    func_0001F760(0, 0xFFFF);
+}
+#endif
