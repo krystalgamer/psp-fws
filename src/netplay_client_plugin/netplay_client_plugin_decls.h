@@ -464,6 +464,7 @@ extern M2C_UNK D_0000E0B0;
 extern M2C_UNK D_0000E0C4;
 extern s32 D_0000E140;
 extern s32 D_0000E158;
+extern const char D_0000E250[]; /* "page_ready" */
 extern s32 D_0000E25C;
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
@@ -473,7 +474,7 @@ extern Class_0000E6C0 D_0000E8CC;
 extern M2C_UNK D_0000E8CC;
 #endif
 extern s32 D_0000E8FC;
-extern s32 D_0000E900;
+extern paf::View *D_0000E900;
 extern u8 D_0000E904;
 extern s32 D_0000E90C;
 extern s32 D_0000E910;
@@ -576,6 +577,7 @@ void func_00002530(void);
 void func_000025AC(void);
 s32 func_0000260C(void);
 void func_0000262C(void);
+void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000282C(void);
 void func_00002834(s32 arg0, void *arg1);
 s32 func_00002918(s32, s32);

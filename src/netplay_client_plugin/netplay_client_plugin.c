@@ -262,7 +262,7 @@ void func_0000015C(void) {
 
 #if FW_VERSION < 350
 void func_000001AC(void) {
-    _ZN3paf4View12PageCloseAllEv(D_0000E900);
+    D_0000E900->PageCloseAll();
     D_0000E904 = 0;
 }
 #else
