@@ -8,7 +8,33 @@
 #include "common.h"
 #include "pspnet_apctl_decls.h"
 
-#if FW_VERSION < 151 || FW_VERSION >= 282
+#if FW_VERSION < 151
+s32 func_00006340(SceNetDhcpCtx *dc, void *addr)
+{
+    u32 spa;
+    s32 n;
+    s32 tries;
+    u8 *buf;
+
+    spa = dc->lease->yiaddr.s_addr;
+    if (func_0000487C(dc, &spa, addr) < 0)
+        return -1;
+    for (tries = 4, buf = dc->unk5F8; tries > 0; tries--) {
+        n = sceNetBpfRead(dc->arpBpf, buf, dc->unkBD4);
+        if (n < 0)
+            return -1;
+        if (sceKernelPollSema(dc->sema, 1) == 0)
+            return 0;
+        if (n > 0) {
+            __builtin_memcpy(dc->arpAddr, (u8 *)dc + *(u16 *)(buf + 0x10) + 0x60E, 6);
+            break;
+        }
+    }
+    if (tries == 0)
+        return -1;
+    return 1;
+}
+#elif FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006340);
 #endif
 
