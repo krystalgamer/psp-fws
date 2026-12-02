@@ -535,6 +535,17 @@ void func_00000868(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_00011530));
 }
 
+#if FW_VERSION == 100
+/* the page manager and the job list, constructed and destroyed by this TU's static initialization
+   (func_00000C20, called by _GLOBAL__I/_D func_00000CCC/func_00000CEC from .ctors/.dtors); the page
+   manager's destructor is inline here */
+inline Class_00012158::~Class_00012158() {}
+__asm__(".globl _ZTV14Class_00012158\n_ZTV14Class_00012158 = D_00012158 - 8\n");
+__asm__("_ZTV11PageManager = 0\n");
+
+Class_00012158 D_0001157C(8);
+Class_00011F38 D_000115B0;
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000C20);
 
 void func_00000CCC(void) {
@@ -544,6 +555,7 @@ void func_00000CCC(void) {
 void func_00000CEC(void) {
     func_00000C20(0, 0xFFFF);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271

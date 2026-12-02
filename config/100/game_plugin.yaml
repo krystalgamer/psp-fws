@@ -79,9 +79,11 @@ segments:
       - { start: 0x10360, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x105F4, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x106F0, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x106F4, type: .rodata, name: game_plugin_0005CC, linker_section: .ctors }
       - { start: 0x106F8, type: .rodata, name: game_plugin_002BB0, linker_section: .ctors }
       - { start: 0x106FC, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x10700, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x10704, type: .rodata, name: game_plugin_0005CC, linker_section: .dtors }
       - { start: 0x10708, type: .rodata, name: game_plugin_002BB0, linker_section: .dtors }
       - { start: 0x1070C, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x10710, type: rodata, name: jcr, linker_section: .jcr }
@@ -105,6 +107,8 @@ segments:
     subsegments:
       - [0x11460, data, game_plugin_data]
       - { start: 0x115D8, type: bss, vram: 0x11560, name: bss_11560 }
+      - { start: 0x115D8, type: .bss, vram: 0x1157C, name: game_plugin_0005CC }
+      - { start: 0x115D8, type: bss, vram: 0x115CC, name: bss_115CC }
       - { start: 0x115D8, type: .bss, vram: 0x116B4, name: game_plugin_002BB0 }
       - { start: 0x115D8, type: bss, vram: 0x116C4, name: bss_116C4 }
   - [0x115D8, bin, elf_trailer]

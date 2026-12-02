@@ -376,6 +376,7 @@ class VList {
 public:
     VListNode *head;
     s32 count;
+    VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_000066A4");
