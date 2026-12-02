@@ -302,11 +302,17 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class Str_00003E3C {
 public:
     char *buf;
+    s32 len;
+    s32 unk8;
     ~Str_00003E3C();
+    Str_00003E3C &operator=(const Str_00003E3C &o) __asm__("_ZN4VStraSERKS_");
+    Str_00003E3C &operator=(const char *s) __asm__("func_00003F40");
+    Str_00003E3C &Assign(const char *s, s32 n) __asm__("func_0000424C");
+    Str_00003E3C &Append(const char *s, s32 n) __asm__("_ZN4VStr6AppendEPKci");
 };
 #endif
 
@@ -746,7 +752,6 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_00003E3C str;
-    s32 unkC[2];
 };
 #endif
 
@@ -754,7 +759,6 @@ struct VMapVal {
 /* key/value pair of VMap (destroyed inline: value, then key) */
 struct VMapPair {
     Str_00003E3C key;
-    s32 keyRest[2];
     VMapVal val;
 };
 #endif
@@ -812,28 +816,14 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &operator=(const char *s) __asm__("func_00003F40");
-    VStr &Assign(const char *s, s32 n) __asm__("func_0000424C");
-    VStr &Append(const char *s, s32 n);
-};
-#endif
-
-#ifdef __cplusplus
-/* a growable array of VStr (vector-like), real name unknown */
+/* a growable array of Str_00003E3C (vector-like), real name unknown */
 class VStrArray {
 public:
-    VStr *data;
+    Str_00003E3C *data;
     s32 count;
     s32 capacity;
     void Reserve(s32 n) __asm__("func_00023CB8");
-    void PushBack(const VStr &s);
+    void PushBack(const Str_00003E3C &s) __asm__("_ZN9VStrArray8PushBackERK4VStr");
 };
 #endif
 
@@ -873,6 +863,22 @@ typedef struct VmLoadIface {
 typedef struct VmOpeningIface {
     void (*unk0)(s32 arg);
 } VmOpeningIface;
+
+typedef struct VmRegParam {
+    s32 regtype;
+    char name[256];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+} VmRegParam;
+
+typedef struct VmStopOpt {
+    u32 size;
+    s32 mpidstack;
+    u32 stacksize;
+    s32 priority;
+    u32 attribute;
+} VmStopOpt;
 
 typedef struct VshDims {
     s32 unk0;
@@ -916,7 +922,6 @@ typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_0000F020 Str_0000F020;
 typedef struct VList VList;
 typedef struct VMap VMap;
-typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Arr_00004098 {
@@ -987,6 +992,8 @@ struct Rc_0000F510 {
 };
 struct Str_00003E3C {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_0000F020 {
     void *vptr;
@@ -997,11 +1004,6 @@ struct VList {
 struct VMap {
     void *vptr;
 };
-struct VStr {
-    void *vptr;
-    u8 pad4[0x4];
-    s32 unk8;
-};
 struct VStrArray {
     void *vptr;
 };
@@ -1010,6 +1012,7 @@ struct VWStr {
 };
 #endif
 
+extern const char D_000178C4[];
 extern s32 D_00018CA0;
 extern M2C_UNK D_00018CF4;
 extern M2C_UNK D_000193BC;
@@ -1508,6 +1511,8 @@ void func_000049E8(struct Unk_func_000049E8_0 *arg0);
 void func_00005078(void);
 #endif
 void func_00005504(s32 arg0);
+s32 func_00005640(void);
+s32 func_000056B4(void);
 s32 func_00005738(void);
 void func_00005864(s32 arg0);
 void func_00005944(void);
@@ -1955,7 +1960,9 @@ s32 sceKernelDeleteCallback(s32);
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteFpl(s32);
 s32 sceKernelResumeDispatchThread(s32);
+s32 sceKernelStopModule(s32 mod, u32 argsize, void *argp, s32 *status, VmStopOpt *opt);
 s32 sceKernelSuspendDispatchThread(void);
+s32 sceKernelUnloadModule(s32 mod);
 s32 sceMpegFinish(void);
 s32 sceMpegInit(void);
 s32 sceNetAdhocctlTerm(...);
@@ -1970,7 +1977,8 @@ s32 scePaf_FD205FAA(s32);
 s32 scePowerRegisterCallback(s32 slot, s32 cbid);
 s32 scePowerUnregisterCallback(s32);
 s32 scePowerUnregitserCallback(M2C_UNK);
-M2C_UNK sceRegOpenRegistry(s32, M2C_UNK, s32);
+s32 sceRegOpenRegistry(void *param, s32 mode, s32 *h);
+s32 sceRegRemoveRegistry(VmRegParam *param);
 void sceResmgr_9DC14891(void);
 s32 sceRtcGetCurrentTick(void *);
 s32 sceRtcIsAlarmed(void);
@@ -2003,14 +2011,14 @@ void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 M2C_UNK sce_paf_private_memcmp(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
-M2C_UNK sce_paf_private_memset(s32, M2C_UNK, s32);
+void *sce_paf_private_memset(void *d, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 M2C_UNK sce_paf_private_sinf(...);
 M2C_UNK sce_paf_private_snprintf(s32, s32, s32 *);
 M2C_UNK sce_paf_private_sqrtf(...);
 M2C_UNK sce_paf_private_strcmp(...);
-M2C_UNK sce_paf_private_strcpy(s32, s32 *);
+char *sce_paf_private_strcpy(void *d, const void *s);
 s32 sce_paf_private_strlen(const void *s);
 M2C_UNK sce_paf_private_strncpy(s32, M2C_UNK *, s32);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);

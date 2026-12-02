@@ -1977,7 +1977,7 @@ void func_00003E6C(VMap *m) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00003E88);
 
 // symbol: func_00003F40
-VStr &VStr::operator=(const char *s) {
+Str_00003E3C &Str_00003E3C::operator=(const char *s) {
     s32 n;
 
     n = 0;
@@ -1987,7 +1987,7 @@ VStr &VStr::operator=(const char *s) {
     return Assign(s, n);
 }
 
-VStr &VStr::operator=(const VStr &o) {
+Str_00003E3C &Str_00003E3C::operator=(const Str_00003E3C &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -2095,7 +2095,7 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 // symbol: func_0000424C
 
-VStr &VStr::Assign(const char *s, s32 n) {
+Str_00003E3C &Str_00003E3C::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);
     }
@@ -3427,7 +3427,7 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_D5A070BB);
 INCLUDE_ASM("nonmatchings/vshmain", vsh_54CD3AB7);
 
 void vsh_8419AC80(void) {
-    sce_paf_private_memset((s32) &D_0003C7E8, 0, 0x24);
+    sce_paf_private_memset(&D_0003C7E8, 0, 0x24);
     M2C_VFIELD(&D_0003C7E8, s32, 0) = 0x24;
     M2C_FIELD(&D_0003C7E8, M2C_UNK **, 0xC) = &D_00028D50;
     M2C_VFIELD(&D_0003C7E8, s32, 0x20) = 0;
@@ -3463,7 +3463,7 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_595F8E64);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void vsh_8F76CA2A(void) {
-    sce_paf_private_memset((s32) &D_00020950, 0, 0x24);
+    sce_paf_private_memset(&D_00020950, 0, 0x24);
     M2C_VFIELD(&D_00020950, s32, 0) = 0x24;
     M2C_FIELD(&D_00020950, M2C_UNK **, 0xC) = &D_0001C944;
     M2C_VFIELD(&D_00020950, s32, 0x20) = 0;
@@ -3669,7 +3669,7 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_8F76CA2A);
 
 #if FW_VERSION >= 201 && FW_VERSION < 310
 void vsh_8F76CA2A(void) {
-    sce_paf_private_memset((s32) &D_00030398, 0, 0x24);
+    sce_paf_private_memset(&D_00030398, 0, 0x24);
     D_00030398.unk0 = 0x24;
     D_00030398.unkC = &D_00028D50;
     D_00030398.unk20 = 0;
@@ -4386,7 +4386,7 @@ s32 vsh_7B9AA4D4(void) {
 
 #if FW_VERSION >= 201
 void func_0000BA58(void) {
-    sce_paf_private_memset((s32) &D_0003046C, 0, 0x400);
+    sce_paf_private_memset(&D_0003046C, 0, 0x400);
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000BA80);
@@ -7354,7 +7354,7 @@ Str_0000F020::~Str_0000F020() {
 #endif
 
 #if FW_VERSION == 100
-VStr &VStr::Append(const char *s, s32 n) {
+Str_00003E3C &Str_00003E3C::Append(const char *s, s32 n) {
     char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
     s32 newLen = this->len + n;
 
@@ -12792,8 +12792,8 @@ void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00023B28);
 
-void VStrArray::PushBack(const VStr &s) {
-    VStr *p;
+void VStrArray::PushBack(const Str_00003E3C &s) {
+    Str_00003E3C *p;
 
     if (this->capacity < this->count + 1) {
         Reserve(this->capacity + 10);
