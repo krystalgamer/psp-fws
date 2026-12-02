@@ -540,7 +540,28 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004744);
 #endif
 
+#if FW_VERSION == 100
+void func_00004970(paf::PhWidget *w)
+{
+    if (func_00002B38() == 0) {
+        paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+        GameDelReq *req;
+        VListItem *item;
+
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Inc();
+        InputDevice_PspPad_Unlock();
+        item = D_000115B0.Find(D_000115B0.unk0C);
+        req = new GameDelReq;
+        req->scene = scene;
+        req->item = item;
+        D_00011698 = Job_Start(0, func_0000465C, req, -1, -1, func_000044E4);
+        D_00011694++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004A54);
 

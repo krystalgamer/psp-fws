@@ -52,6 +52,10 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -597,6 +601,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* the job argument of the delete job (func_0000465C / func_000044E4) */
+struct GameDelReq {
+    paf::PhScene *scene;
+    VListItem *item;
+};
+#endif
+
+#ifdef __cplusplus
 /* a cancellable job slot (state 1: running, 3: cancelled) */
 class GameJob {
 public:
@@ -688,6 +700,7 @@ typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
+typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
@@ -762,6 +775,9 @@ struct PhHandler {
     void *vptr;
 };
 struct PhMenuList {
+    void *vptr;
+};
+struct PhScene {
     void *vptr;
 };
 struct PhXmList {
@@ -1089,7 +1105,12 @@ s32 func_000041B4(void);
 s32 func_00004248(void);
 void func_000042D8(void);
 void func_000043D4(void);
+void func_000044E4(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00004638(void);
+void func_0000465C(void *arg);
+#ifdef __cplusplus
+void func_00004970(paf::PhWidget *w);
+#endif
 void func_00004A54(void);
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
