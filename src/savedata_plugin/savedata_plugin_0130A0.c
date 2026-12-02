@@ -998,7 +998,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00015180);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000151EC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00015280);
+s32 func_00015280(const char *s, s32 n) {
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        if (s[i] == 0) {
+            return i + 1;
+        }
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION < 282
@@ -1084,7 +1093,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013B3C);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013E50);
+s32 func_00013E50(SuPair120 *p) {
+    s32 ret = 1;
+    if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
+        ret = 0;
+    }
+    return ret;
+}
 
 s32 func_00013E84(void *arg0, s32 *arg1, s32 *arg2) {
     s32 var_v0;
@@ -1592,7 +1607,9 @@ s32 func_00016998(s8 *flags, u8 bits) {
     return (*flags & bits) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000169AC);
+void func_000169AC(u8 *flags, u8 bits) {
+    *flags &= ~bits;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

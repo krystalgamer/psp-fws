@@ -585,7 +585,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A724);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION < 150
+SuEntry34 *func_0000A958(SuTable10 *t, s32 i) {
+    if (t->count < i) {
+        return &D_00020FF4;
+    }
+    return &t->items[i];
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A958);
+#endif
 #endif
 
 #if FW_VERSION == 271
@@ -611,13 +620,27 @@ s32 func_0000AA28(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AA48);
+s32 func_0000AA48(s32 a, s32 b) {
+    char path[0x20];
+
+    if (func_00014D5C(a, b, (s32) path, sizeof(path)) < 0) {
+        return 0;
+    }
+    return func_00014ABC((s32) path) != 0;
+}
 
 s32 func_0000AA84(s32 arg0) {
     return func_00014C34(arg0) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AAA4);
+s32 func_0000AAA4(s32 a, s32 b) {
+    char path[0x20];
+
+    if (func_00014D5C(a, b, (s32) path, sizeof(path)) < 0) {
+        return 0;
+    }
+    return func_00014C34((s32) path) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AAE0);
 #endif
@@ -1091,7 +1114,19 @@ void Arr_0000E8DC::Clear() {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E930);
 
+#if FW_VERSION < 260
+void func_0000E9B8(SuList *l) {
+    SuListNode *n;
+
+    l->count = 0;
+    n = (SuListNode *) sce_paf_private_malloc2(sizeof(SuListNode));
+    l->head = n;
+    n->next = n;
+    l->head->prev = l->head;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E9B8);
+#endif
 
 #if FW_VERSION < 282 || FW_VERSION >= 350
 void func_0000E9F4(void **arg0) {

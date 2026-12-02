@@ -508,6 +508,69 @@ public:
 };
 #endif
 
+/* sceLibSysfile structures are packed (their u16/u32 fields are read byte by byte) */
+/* a PARAM.SFO index entry */
+typedef struct __attribute__((packed)) SfIndexEntry {
+    u16 keyOffset;
+    u16 fmt;                /* low byte: data alignment */
+    u32 size;
+    u32 maxSize;
+    u32 dataOffset;
+} SfIndexEntry;
+typedef struct __attribute__((packed)) SfNamedEntry {
+    u32 unk0;
+    u32 name;               /* const char * */
+} SfNamedEntry;
+typedef struct __attribute__((packed)) SfTable {
+    u32 unk0;
+    s32 version;            /* 0x4: (major << 8) | minor */
+    u32 keyTable;           /* 0x8 */
+    u32 dataTable;          /* 0xC */
+    u32 count;
+} SfTable;
+typedef struct __attribute__((packed)) SfFile {
+    u32 flags;
+    u32 table;              /* SfTable * */
+    u32 index;              /* 0x8: SfIndexEntry[] */
+    s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
+    u32 count;              /* 0x10: number of entries */
+    u32 numEntries;         /* 0x14 */
+    u32 usedIndex;          /* 0x18 */
+    u32 usedNames;          /* 0x1C */
+    u8 unk20[0x14];
+    u32 entries;            /* 0x34 */
+    u32 names;              /* 0x38: char[count][0x20] */
+} SfFile;
+typedef struct __attribute__((packed)) SfEntry {
+    u32 unk0;
+    u32 name;
+    u32 value;              /* 0x8 */
+    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
+} SfEntry;
+/* the key-lookup context of func_0001AB90 */
+typedef struct SfKeyCtx {
+    const char *key;
+    const char *keyTable;
+} SfKeyCtx;
+
+/* sysfile output callback + its context (the -O0 sceLibSysfile code) */
+typedef struct SfWriter {
+    s32 (*write)(void *ctx, void *data, u32 size);
+    void *ctx;
+} SfWriter;
+/* a memory output buffer (func_0001955C) */
+typedef struct SfMemBuf {
+    char *base;
+    s32 pos;
+    u32 left;
+} SfMemBuf;
+/* the 0x20-byte header of a VPL block (func_00022DF4) */
+typedef struct SfBlockHeader {
+    char magic[4];
+    s32 vpl;
+    u8 unk8[0x18];
+} SfBlockHeader;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000020C4 {
@@ -1222,6 +1285,39 @@ typedef float f32;
 
 typedef void (*func_ptr)(void);
 
+/* a 0x34-byte entry of the SuTable10 list (real type unknown) */
+typedef struct SuEntry34 {
+    u8 unk0[0x34];
+} SuEntry34;
+/* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
+typedef struct SuTable10 {
+    s32 unk0;
+    s32 unk4;
+    s32 count;
+    s32 unkC;
+    SuEntry34 *items;
+} SuTable10;
+
+/* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
+typedef struct SuListNode {
+    struct SuListNode *next;
+    struct SuListNode *prev;
+    u8 data[0x14];
+} SuListNode;
+typedef struct SuList {
+    SuListNode *head;
+    s32 count;
+} SuList;
+
+/* two (a, b) pairs compared by func_00012C64 (real type unknown) */
+typedef struct SuPair120 {
+    u8 unk0[0x11C];
+    s32 unk11C;
+    s32 unk120;
+    s32 unk124;
+    s32 unk128;
+} SuPair120;
+
 #ifndef __cplusplus
 typedef struct Arr_0000DDFC Arr_0000DDFC;
 typedef struct Arr_0000E7B0 Arr_0000E7B0;
@@ -1487,7 +1583,9 @@ extern M2C_UNK D_00020768;
 #if FW_VERSION == 100
 extern s32 D_00020A08;
 #endif
+extern s32 D_00020CA0;
 extern M2C_UNK D_00020CB8;
+extern SuEntry34 D_00020FF4; /* the empty entry */
 extern M2C_UNK D_00021038;
 extern const char D_000210EC[];
 extern const char D_000210FC[];
@@ -1495,6 +1593,7 @@ extern const char D_00021110[];
 extern const char D_00021124[];
 extern const char D_00021138[];
 extern const char D_0002114C[];
+extern M2C_UNK D_00021204;
 extern M2C_UNK D_000212C0;
 extern M2C_UNK D_000212D8;
 extern M2C_UNK D_000213E4;
@@ -1535,6 +1634,9 @@ extern M2C_UNK D_00022908;
 extern M2C_UNK D_00022B18;
 extern M2C_UNK D_00022B20_v271;
 extern M2C_UNK D_00022B58;
+extern const char D_00022BA8[]; /* "\0PSF" */
+extern const char D_00022BB0[]; /* default SFO magic */
+extern const char D_00022BD8[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00022E0C;
 extern struct Unk_D_00022EE0 *D_00022EE0;
 extern s32 D_00022EF0;
@@ -1751,6 +1853,7 @@ void func_00004950(void *arg0);
 void func_00004A10(void *arg0);
 void func_00004A94(struct Unk_func_00004A94_0 *arg0);
 void func_00005170(void *arg0);
+void func_00005630(s32 *arg0, s32 *arg1);
 void func_000056EC(M2C_UNK **arg0);
 void func_0000574C(M2C_UNK **arg0);
 void func_00005774(M2C_UNK **arg0);
@@ -1775,6 +1878,7 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00005E68(s32, s32);
 s32 func_00005EF8(s32);
 s32 func_00005FCC(s32, s32);
+void func_00006048(void *arg0);
 s32 func_000060B4(s32, s32, s32, s32);
 void func_000061E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 #if FW_VERSION == 100
@@ -1866,9 +1970,12 @@ s32 func_0000A408(void *arg0, s32 arg1);
 s32 func_0000A5F0(void *arg0);
 void func_0000A798(void *arg0);
 s32 func_0000A7C8(void *arg0);
+SuEntry34 *func_0000A958(SuTable10 *t, s32 i);
 s32 func_0000AA28(s32 arg0);
 void func_0000AA2C(M2C_UNK **arg0);
+s32 func_0000AA48(s32 a, s32 b);
 s32 func_0000AA84(s32 arg0);
+s32 func_0000AAA4(s32 a, s32 b);
 void func_0000AB0C(M2C_UNK **arg0);
 void func_0000AB44(M2C_UNK **arg0);
 void func_0000AB78(M2C_UNK **arg0);
@@ -1990,6 +2097,7 @@ void func_0000E840(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 s32 func_0000E84C(s32);
 void func_0000E8B8(s32 arg0, void **arg1, s32 arg2);
 void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_0000E9B8(SuList *l);
 void func_0000E9F4(void **arg0);
 void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0);
 s32 func_0000EB30(s32 arg0);
@@ -2021,6 +2129,7 @@ void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
 void func_0000F644(void *arg0);
 void func_0000F844(void *arg0, s32 arg1);
+void func_0000F84C(void);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F9A8(M2C_UNK **arg0);
@@ -2148,9 +2257,12 @@ void func_00013D04(s32 arg);
 s32 func_00013D74(void);
 s32 func_00013D78(struct Unk_func_00013D78_0 *arg0);
 s32 func_00013DEC(void);
-s32 func_00013E50(s32);
+s32 func_00013E50(SuPair120 *p);
 s32 func_00013E84(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00014038(s32, s32, s32, s32, s32);
+s32 func_00014144(s32 a, s32 b);
+s32 func_00014174(s32 a, s32 b);
+s32 func_000141A4(s32 a, s32 b);
 s32 func_000142E8(s32);
 s32 func_0001445C(s32, s32, s32);
 s32 func_000145E0(s32 arg0, u32 arg1);
@@ -2163,6 +2275,7 @@ s32 func_00014C34(s32);
 s32 func_00014D28(s32 arg0);
 s32 func_00014D5C(s32, s32, s32, s32);
 s32 func_00014E64(s32);
+s32 func_00015280(const char *s, s32 n);
 s32 func_000152B4(void);
 void func_000152BC(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
@@ -2190,6 +2303,7 @@ void func_00016944(s32 *arg0, s32 arg1, s32 arg2);
 void func_0001696C(s32 *arg0, s32 arg1);
 void func_00016988(u8 *flags, u8 bits);
 s32 func_00016998(s8 *flags, u8 bits);
+void func_000169AC(u8 *flags, u8 bits);
 void func_00016C28(void *arg0);
 void func_00016C4C(struct Unk_func_00016C4C_0 *arg0);
 void func_00016D30(void *arg0);
@@ -2219,11 +2333,62 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0);
 s32 func_000190E0(s32, s32);
 void func_00019204(M2C_UNK **arg0);
 void func_0001922C(M2C_UNK **arg0);
+s32 func_00019268(s32 x);
+SfFile *func_000192AC(s32 a, s32 size);
 s32 func_00019650(s32, s32, s32, s32);
-M2C_UNK func_0001C2A0(s32);
+void func_00019734(SfFile *f);
+void func_00019914(char *buf, SfIndexEntry *idx, s32 n);
+void func_0001A110(SfFile *f, u32 *keySize);
+s32 func_0001B628(SfFile *f, u32 *out);
+s32 func_0001B984(void *buf, SfFile **out);
+void func_0001B9A8(SfFile *f);
+void *func_0001BCB0(SfFile *f, const char *name);
+void *func_0001BDEC(SfFile *f, const char *key);
+SfEntry *func_0001BEF0(SfFile *f);
+s32 func_0001C2A0(SfFile *f);
+s32 func_0001C38C(SfFile **out);
+char *func_0001C3D0(SfFile *f);
+s32 func_0001C874(SfFile *f, void *entry, void **out);
+s32 func_0001C8C4(void *fd, void *data, u32 size);
+s32 func_0001C90C(void *ctx, void *data, u32 size);
+s32 func_0001C9F0(SfWriter *w, s32 total, void *buf, s32 chunk);
+s32 func_0001CB40(SfWriter *w, s32 a);
+s32 func_0001D2A4(char *buf, u32 size, s32 a);
+s32 func_0001D30C(s32 fd, s32 a);
+s32 func_0001D4F4(const void *a, const void *b);
+s32 func_0001D754(const void *key, const void *elem);
+s32 func_0001D824(const void *key, const void *elem);
+SfIndexEntry *func_0001DAA8(SfFile *f);
+s32 func_0001DB9C(SfFile *f);
+s32 func_0001DCB8(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);
+s32 func_0001DDBC(SfFile *f, void *entry, u32 size);
+s32 func_0001DEBC(SfFile *f, s32 *table, s32 *major, s32 *minor);
+s32 func_0001E0CC(SfFile *f, const char *key, void **out);
+SfEntry *func_0001E1E0(SfFile *f, const char *key, u32 flags, u32 n, s32 c);
+s32 func_0001E6A4(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize);
+s32 func_0001EA68(SfFile *f, const char *name);
+void func_0001EB3C(SfFile *f, void *entry);
+s32 func_0001F204(SfFile *f, const void *magic, s32 major, s32 minor);
+char *func_0001F3CC(char *buf, s32 type);
+const char *func_0001F684(const char *s, s32 *out);
+const char *func_0001F754(const char *s, s32 *out);
 M2C_UNK func_0001F998(...);
 s32 func_0001FA38(s32, s32);
+s32 func_0001FAAC(s32 size);
+void func_0001FB00(s32 vpl);
+void *func_0001FB3C(s32 size);
+s32 func_0001FBF8(void *p);
+void *func_0001FC8C(void *dst, const void *src, u32 n);
+void *func_0001FD20(void *dst, s32 c, u32 n);
+s32 func_0001FD98(const char *a, const char *b, u32 n);
 s32 func_0001FDE8(s32, s32);
+char *func_0001FE68(char *dst, const char *src);
+s32 func_0001FEDC(const char *s);
+s32 func_0001FF3C(const char *a, const char *b);
+void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));
+void func_000200C8(void *a, void *b, u32 n);
+void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
+void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 void func_00020510(void);
 M2C_UNK func_00020B3C(...);
 #if FW_VERSION == 100
@@ -2232,8 +2397,14 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceIoClose(s32);
 s32 sceIoGetstat(const char *path, void *stat);
+s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 M2C_UNK sceIoUnassign(M2C_UNK *);
+s32 sceIoWrite(s32 fd, const void *data, u32 size);
+s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
+s32 sceKernelDeleteVpl(s32 uid);
+s32 sceKernelFreeVpl(s32 uid, void *data);
+s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
@@ -2251,9 +2422,15 @@ M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_strcmp(s32, M2C_UNK *);
+s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 M2C_UNK vsh_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK vsh_FA1DE461(s32, M2C_UNK *, void *);
+s32 xp_func_00019514(void *fd, void *data, u32 size);
+s32 xp_func_0001955C(void *ctx, void *data, u32 size);
+s32 xp_func_0001A6EC(const void *a, const void *b);
+s32 xp_func_0001AA50(const void *key, const void *elem);
+s32 xp_func_0001AB90(const void *key, const void *elem);
 
 #ifdef __cplusplus
 }
