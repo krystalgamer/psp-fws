@@ -384,7 +384,48 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000FCC);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", func_00000DAC);
+extern char D_00002AF4[];
+extern char D_00002B00[];
+extern char D_00002B18[];
+extern char D_00002B48[];
+extern char D_00002B54[];
+extern char D_00002B88[];
+s32 func_00000DAC(void)
+{
+    struct {
+        SceSize size;
+        s32 mpidtext;
+        s32 mpiddata;
+        u32 flags;
+        u8 position;
+        u8 access;
+        u8 creserved[2];
+    } opt;
+    s32 st;
+    s32 mod;
+    const char *path = "flash0:/kd/reboot.prx";
+
+    if (sceKernelSearchModuleByName("sceLoaderCoreInternal") > 0)
+        path = D_00002B00;
+    if (sceKernelSearchModuleByName(D_00002AF4) > 0) {
+        Kprintf(D_00002B18, D_00002B48, D_00002AF4);
+        return 0;
+    }
+    opt.size = 0x14;
+    opt.mpidtext = 1;
+    opt.mpiddata = 1;
+    opt.position = 1;
+    opt.access = 1;
+    mod = sceKernelLoadModule(path, 0, NULL);
+    if (mod < 0) {
+        Kprintf(D_00002B88, D_00002B48, mod);
+        return 0;
+    }
+    st = sceKernelStartModule(mod, 0, NULL, &st, NULL);
+    if (st < 0)
+        Kprintf(D_00002B54, D_00002B48, st);
+    return st;
+}
 
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002AF4);
 
