@@ -971,6 +971,7 @@ extern s32 D_000130D4;
 #ifdef __cplusplus
 extern NetconfJob D_000130D8;
 #endif
+extern s32 D_000130E4;
 extern s32 D_000130E8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
@@ -994,6 +995,7 @@ extern s32 D_00013194;
 extern s32 D_00013198;
 #endif
 extern s32 D_000131A0;
+extern s32 D_000131A4;
 extern s32 D_000131A8[2];
 extern s32 D_000131B4;
 #ifdef __cplusplus
@@ -1616,7 +1618,11 @@ void func_00004A10(s32 arg0);
 void func_00004A90(s32 arg0);
 s32 func_00004ACC(s32, s32);
 s32 func_00004BD4(s32 v);
+#if FW_VERSION == 100
+s32 func_00004BEC(void);
+#else
 s32 func_00004BEC(s32 arg0);
+#endif
 void func_00004BF8(VWStr *out, s32 err);
 void func_00004DA0(s32 arg0);
 void func_00004DDC(void);
@@ -1627,9 +1633,15 @@ s32 func_00004DDC_v303(s32, s32);
 void func_00004E6C(void);
 void func_00004E8C(void);
 void func_00004EDC(void *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00004F54(void);
 void func_00004F98(void *arg0);
 M2C_UNK func_00004FA8(...);
+#ifdef __cplusplus
+void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 s32 func_000050F0(s32, s32);
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00005108(s32, s32);
@@ -1976,7 +1988,13 @@ void func_0000C038(NetconfDoneCb cb);
 void func_0000C03C(paf::PhWidget *w);
 NetconfDoneCb func_0000C05C(void);
 s32 func_0000C0F0(s32 v);
+#ifdef __cplusplus
+void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_0000C214(paf::PhWidget *w);
+#ifdef __cplusplus
+void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_0000C3A0(void);
 void func_0000C3D8(void);
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);

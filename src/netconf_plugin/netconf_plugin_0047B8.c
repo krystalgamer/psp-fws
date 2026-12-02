@@ -117,7 +117,7 @@ s32 func_00004BD4(s32 v)
     return old;
 }
 
-s32 func_00004BEC(s32 arg0) {
+s32 func_00004BEC(void) {
     return D_000130D4;
 }
 #endif
