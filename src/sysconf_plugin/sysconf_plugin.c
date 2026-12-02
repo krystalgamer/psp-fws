@@ -6961,7 +6961,32 @@ s32 func_0000DAEC(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
+{
+    InputDevice_PspPad_Unlock();
+    if (result == 0) {
+        if (D_0001521C != 0) {
+            D_0001521C->HideDelete();
+        }
+        if (err != 0) {
+            SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(true);
+            func_0000D430(w, err, 0, 0);
+        } else {
+            SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(true);
+            vsh::ShowButtonNavigation_Back(false);
+            D_0001F31C.unk8->PlaySound(D_0001BDF8);
+            sceVshCommonGui_1A6F3382(w, &SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BF70, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0), 6, (void (*)(void)) func_0000DA98, 1, 0, (s32) w);
+        }
+    }
+    vsh::BusyIcon_Dec();
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DB34);
+#endif
 
 #if FW_VERSION == 100
 void func_0000DC60(s32 result)

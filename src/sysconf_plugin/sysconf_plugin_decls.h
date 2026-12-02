@@ -732,9 +732,11 @@ extern const char D_000108E4[];
 extern const char D_000108EC[];
 extern const char D_000110F4[];
 extern const char D_0001117C[];
+extern const u16 D_0001158C[];
 extern const u16 D_000117C4[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
+extern const u16 D_00011E4C[];
 extern const char D_00012030[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000121A8[];
@@ -752,6 +754,7 @@ extern s32 D_0001309C;
 extern M2C_UNK D_000130A0;
 extern const char *D_000130B4[];
 extern s32 D_000130D0[];
+extern s32 D_000130D4[];
 extern s32 D_000130DC[];
 extern s32 D_000130F4[];
 extern s32 D_00013104[];
@@ -763,6 +766,7 @@ extern s32 D_00013160;
 extern s32 D_0001316C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
+extern s32 D_000131A8[];
 extern M2C_UNK D_0001386C;
 extern s32 D_00014EA4[];
 extern s32 D_00014EB0[];
@@ -861,6 +865,7 @@ extern const char D_0001BE10[];
 extern const char D_0001BE38[];
 extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
+extern const char D_0001BF70[];
 extern const char D_0001BF94[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
@@ -1361,6 +1366,9 @@ void func_0000D738(paf::PhMenuList *list, s32 key, s32 value);
 #endif
 void func_0000D864(void);
 s32 func_0000D89C(s32 parent, s32 pos, Str_00000B48 *out);
+#ifdef __cplusplus
+void func_0000D960(paf::PhXmList *w, s32 index, s32 value, Str_00000B48 *out);
+#endif
 void func_0000DA24(void);
 s32 func_0000DA5C(void);
 void func_0000DA7C(void);
@@ -1368,7 +1376,13 @@ void func_0000DA7C(void);
 paf::PhWidget *func_0000DA94(paf::PhWidget *w);
 #endif
 void func_0000DA98(s32 a, paf::PhWidget *w);
+#ifdef __cplusplus
+void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, s32 hasValue);
+#endif
 s32 func_0000DAEC(void);
+#ifdef __cplusplus
+void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err);
+#endif
 void func_0000DC60(s32 result);
 void func_0000DED0(void);
 #ifdef __cplusplus
