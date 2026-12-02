@@ -410,7 +410,17 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", _ZN12Arr_00006CF4D1Ev);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000004B0);
 #endif
 
+#if FW_VERSION == 100
+void func_0000052C(const char *close, const char *open) {
+    paf::View *view = D_0000E8CC.unk4;
+
+    view->PageClose(close);
+    view->PageOpen(open, 0, 0);
+    view->PageActivate(open);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000052C);
+#endif
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00005874);
@@ -811,6 +821,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000008DC);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000A2C);
 
 // symbol: func_00000AB0
+
 void func_00000AB0(s32 arg0, paf::PhWidget *w) {
     vsh::ShowButtonNavigation_Enter(true);
     w->ShowFade(200.0f, true, 0);

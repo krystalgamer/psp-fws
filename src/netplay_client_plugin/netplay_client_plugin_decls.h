@@ -492,7 +492,7 @@ s32 func_00000480(s32);
 void func_0000049C(void);
 s32 func_000004B0(s32);
 void func_000004BC(void);
-s32 func_0000052C(s32, s32);
+void func_0000052C(const char *close, const char *open);
 M2C_UNK func_00000588(...);
 s32 func_000005D8(void);
 void func_0000082C(s32 arg0);
