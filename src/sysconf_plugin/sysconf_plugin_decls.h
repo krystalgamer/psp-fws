@@ -850,6 +850,10 @@ class PhPlane : public PhWidget {
 public:
     static const char *WidgetType();
 };
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 }
 }
 #endif
@@ -1074,6 +1078,13 @@ extern const char D_0001B5D0[];
 extern const char D_0001B5D4[];
 extern const char D_0001B5E4[];
 extern const char D_0001B608[];
+extern const f32 D_0001B654;
+extern const f32 D_0001B658;
+extern const f32 D_0001B65C;
+extern const f32 D_0001B660;
+extern const f32 D_0001B664;
+extern const f32 D_0001B668;
+extern const f32 D_0001B66C;
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
@@ -1466,6 +1477,9 @@ s32 func_00007658(s32, s32);
 void func_000076D4(void);
 void func_000076F4(void);
 void func_00007744(void);
+#ifdef __cplusplus
+void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_000078BC(paf::PhMenuList *list, s32 key, s32 value);
 #endif

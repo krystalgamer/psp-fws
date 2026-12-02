@@ -4906,7 +4906,71 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B4C8);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B4DC);
 
+#if FW_VERSION == 100
+void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhWidget *child = SysconfGetChild(paf::WidgetCast<paf::PhScene>(w), D_0001309C);
+
+    if (D_00014F80 == 1) {
+        child->SetPos(vec4(D_0001B654, 0.0f, 0.0f, D_0001B658));
+    }
+    switch (D_0001309C) {
+    case 4: {
+        Str_00000B48 text = Str_00000B48(VAlloc());
+        text = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_initsetup_completed", -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        WIDGET_CAST_LIKELY(paf::PhText, D_0001F31C.view->FindWidget("text_first_config_finish"))->vfuncB0(&text, 0);
+        D_00014F7C = WIDGET_CAST_LIKELY(paf::PhInfoList, D_0001F31C.view->FindWidget("ilist_first_config_information"));
+        D_00014F7C->vfunc80(1, 0x1B, D_0001B65C);
+        D_00014F7C->vfunc70(0x30, D_0001B660);
+        D_00014F7C->vfunc80(1, 0x20, D_0001B664);
+        D_00014F7C->vfunc84(0x65, 0x12, vec4(D_0001B668, 0.0f, 0.0f, D_0001B658));
+        D_00014F7C->SetCallBack(0x10001, func_00007228, arg);
+        D_00014F7C->SetStyle(0x200C9, 0x21, false);
+        const u16 *s = (const u16 *) func_00004D08();
+        if (s == 0) {
+            func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, 0x80108303, 0, 0);
+            return;
+        }
+        D_00014F7C->vfuncB0(&Str_00000B48(s), 0xC9);
+        s = func_00004D68();
+        if (s == 0) {
+            func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, 0x80108303, 0, 0);
+            return;
+        }
+        D_00014F7C->vfuncB0(&Str_00000B48(s), 0x100C9);
+        char name[0x81];
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = sceVshCommonUtil_29278272(name);
+        if (err != 0) {
+            func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, err, 0, 0);
+            return;
+        }
+        u16 wname[0x81];
+        sceCccUTF8toUTF16(wname, sizeof(wname), name);
+        D_00014F7C->vfuncB0(&Str_00000B48(wname), 0x300C9);
+        w->SetInterval(0x3000002, D_0001B66C, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000052C0, 0);
+        break;
+    }
+    case 3: {
+        D_00014F78 = WIDGET_CAST_LIKELY(paf::PhText, D_0001F31C.view->FindWidget("text_first_config_username"));
+        WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget("plane_first_config_username_text_field"))->vfunc6C(6, 9);
+        char name[0x81];
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = sceVshCommonUtil_29278272(name);
+        if (err != 0) {
+            func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, err, 0, 0);
+            return;
+        }
+        u16 wname[0x81];
+        sceCccUTF8toUTF16(wname, sizeof(wname), name);
+        D_00014F78->vfuncB0(&Str_00000B48(wname), 0);
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000077BC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B5B0);
 
