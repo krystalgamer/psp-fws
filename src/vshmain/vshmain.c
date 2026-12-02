@@ -4682,7 +4682,33 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001CFC0);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/vshmain", func_00003CCC);
+s32 func_00003CCC(void *sf, const char *key, void *value) {
+    s32 index;
+    s32 a;
+    u32 type;
+    s32 b;
+    s32 ret;
+
+    ret = sceSystemFileGetIndex(sf, key, &index);
+    if (ret != 0) {
+        sce_paf_private_printf(D_00029580, ret);
+        return ret;
+    }
+    ret = sceSystemFileGetIndexInfo(sf, index, &a, &type, &b);
+    if (ret != 0) {
+        sce_paf_private_printf(D_000295C4, ret);
+        return ret;
+    }
+    if (type >= 5) {
+        return -1;
+    }
+    ret = sceSystemFileGetValue(sf, index, value);
+    if (ret != 0) {
+        sce_paf_private_printf(D_0002967C, ret);
+        return ret;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
@@ -5238,9 +5264,33 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00005FAC);
 INCLUDE_ASM("nonmatchings/vshmain", func_000061BC);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_0000557C);
+#if FW_VERSION == 100
+void func_0000557C(void) {
+    SceIoStat stat;
+    s32 fd;
 
+    sceIoMkdir("flash1:/registry", 0xFFF);
+    if (sceIoGetstat("flash1:/registry/init.dat", &stat) == 0) {
+        func_00005640();
+        D_0001A9A8 = 1;
+    }
+    if (D_0001A9A8 == 1) {
+        fd = sceIoOpen("flash1:/registry/init.dat", 0x203, 0xFFF);
+        if (fd > 0) {
+            sceIoWrite(fd, 0, 0);
+            sceIoClose(fd);
+        }
+        sceVshCommonUtil_C403411C();
+        sceIoRemove((void *) "flash1:/registry/init.dat");
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain", func_0000557C);
+#endif
+
+#if FW_VERSION < 150
 s32 func_00005640(void) {
     VmRegParam param;
 
@@ -6846,7 +6896,23 @@ void func_00007554(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/vshmain", func_0000961C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
+    func_00013080(0);
+    w->KillTimerCB(0x6F);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_0000D5B0(D_0003089C);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float t = D_00017918;
+        bar->CloseOff(ev->unk14, ev->unk18, t, 0.0f);
+    }
+    if (func_00015B4C(D_0003089C) != 0) {
+        w->SetTimeout(0x6F, D_0001791C, func_00007AE4, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_000075C0);
 #endif
 
@@ -7064,7 +7130,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00007A58);
 #endif
 
 #if FW_VERSION < 103
-void func_00007AE4(void) {
+void func_00007AE4(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     func_00007CDC(0);
 }
 #endif

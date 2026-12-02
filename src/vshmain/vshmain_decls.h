@@ -155,6 +155,15 @@ public:
 };
 #endif
 
+typedef struct SceIoStat {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    u8 st_time[0x30];       /* ctime, atime, mtime (ScePspDateTime x3) */
+    u32 st_private[6];
+} SceIoStat;
+typedef char chk_SceIoStat[(sizeof(SceIoStat) == 0x58) ? 1 : -1];
+
 typedef struct SceKernelLMOption {
     SceSize size;
     SceUID mpIdText;
@@ -766,6 +775,13 @@ typedef struct VmAuthIface {
     void (*unk0)(s32 mode, void (*done)(s32), s32 arg);
 } VmAuthIface;
 
+/* the argument of the bar close handler (real type unknown) */
+typedef struct VmBarEvent {
+    s32 unk0[5];
+    s32 unk14;
+    s32 unk18;
+} VmBarEvent;
+
 typedef struct VmBarFlags {
     u8 unk0;
     u8 unk1;
@@ -1072,6 +1088,7 @@ public:
     void Redraw(int, int);
     void SetTopAlpha(float, float, float);
     void AnimIconStop(int, int);
+    void CloseOff(int, int, float, float);
     void AnimIconPlay(int, int, float);
     u8 unk4[0x330 - 4];         /* PhWidget declares no data (vptr only) */
     s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
@@ -1406,6 +1423,8 @@ struct VStrArray {
 
 extern const char D_000178C4[];
 extern const f32 D_0001790C;
+extern const f32 D_00017918; /* 80.0f */
+extern const f32 D_0001791C; /* 1000.0f */
 extern const char D_000179DC[];
 extern const char D_00017FF0[];
 extern const char D_000186C8[];
@@ -1593,6 +1612,9 @@ extern s32 D_000283F4;
 extern M2C_UNK D_00028D50;
 extern const char D_00028DA8[];
 extern const char D_00028DD8[];
+extern const char D_00029580[]; /* "sceSystemFileLoadIndex failed : 0x%x\n" */
+extern const char D_000295C4[]; /* "sceSystemFileGetIndexInfo failed : 0x%x\n" */
+extern const char D_0002967C[]; /* "sceSystemFileGetValue failed : 0x%x\n" */
 extern const f32 D_00029C34;
 extern const f32 D_00029C38;
 extern const f32 D_00029C94; /* 99.9f */
@@ -1974,6 +1996,7 @@ void func_00003C78(s32 arg0);
 #endif
 void func_00003C94(s32 arg0);
 void func_00003CB0(void);
+s32 func_00003CCC(void *sf, const char *key, void *value);
 M2C_UNK func_00003D18(M2C_UNK, M2C_UNK);
 void func_00003DFC(void);
 void func_00003E1C(void);
@@ -1992,6 +2015,7 @@ void func_000049E8(struct Unk_func_000049E8_0 *arg0);
 void func_00005078(void);
 #endif
 void func_00005504(s32 arg0);
+void func_0000557C(void);
 s32 func_00005640(void);
 s32 func_000056B4(void);
 s32 func_00005738(void);
@@ -2040,11 +2064,16 @@ void func_0000746C(s32 a);
 void func_000074EC(const char *who);
 void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
+void func_000075C0(paf::PhWidget *w, VmBarEvent *ev);
+#endif
+#ifdef __cplusplus
 void func_0000775C(paf::PhEvent *ev);
 #endif
 s32 func_00007880(s32 a, s32 job);
 void func_00007A58(s32 result, s32 b, s32 c, void *arg);
-void func_00007AE4(void);
+#ifdef __cplusplus
+void func_00007AE4(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 s32 func_00007B00(s32 a, s32 job);
 s32 func_00007BE0(s32 arg0, s32 arg1);
 void func_00007CDC(s32 id);
@@ -2571,7 +2600,12 @@ s32 module_stop(void);
 s32 sceAtracReinit(s32, s32);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+s32 sceIoGetstat(const char *file, SceIoStat *stat);
+s32 sceIoMkdir(const char *dir, s32 mode);
+s32 sceIoOpen(const char *file, s32 flags, s32 mode);
+s32 sceIoRead(s32 fd, void *data, u32 size);
 s32 sceIoRemove(void *);
+s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);
@@ -2610,6 +2644,9 @@ s32 sceRtcGetCurrentTick(void *);
 s32 sceRtcIsAlarmed(void);
 s32 sceRtcUnregisterCallback(s32);
 M2C_UNK sceSystemFileFree(s32);
+s32 sceSystemFileGetIndex(void *sf, const char *key, s32 *index);
+s32 sceSystemFileGetIndexInfo(void *sf, s32 index, s32 *a, u32 *type, s32 *b);
+s32 sceSystemFileGetValue(void *sf, s32 index, void *value);
 s32 sceUmdActivate(s32, void *);
 s32 sceUmdCheckMedium(void);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
@@ -2633,6 +2670,7 @@ void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
 s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
 void *sceVshCommonUtil_B55DCA45(void);
+s32 sceVshCommonUtil_C403411C(void);
 M2C_UNK sce_paf_private_acosf(...);
 M2C_UNK sce_paf_private_bsearch(...);
 M2C_UNK sce_paf_private_cosf(...);
