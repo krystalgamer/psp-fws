@@ -1908,7 +1908,58 @@ void *_sce_pspnet_pmp_get_ctx(s32 id)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", _sce_pspnet_pmp_get_ctx);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+typedef struct {
+    s32 size;
+    u8 pad4[0x24];
+    s32 poolSize;
+    s32 freeSize;
+    u8 pad30[4];
+} AmVplInfo;
+typedef struct {
+    s8 b[6];
+} AmMac5;
+typedef struct AmNode5 {
+    struct AmNode5 *next;
+    s32 state;
+    AmMac5 mac;
+    u8 padE[0x4A];
+    s32 unk58;
+} AmNode5;
+s32 sceKernelTryAllocateVpl(s32, s32, void *);
+s32 sceKernelReferVplStatus(s32, void *);
+AmNode5 *func_00002A74(u8 *ctx, AmMac5 *mac) {
+    AmVplInfo info;
+    AmNode5 *node;
+    AmNode5 *p;
+    s32 used;
+    s32 r;
+
+    if (sceKernelTryAllocateVpl(D_00003DB0, 0x5C, &node) < 0)
+        goto fail;
+    info.size = 0x34;
+    r = sceKernelReferVplStatus(D_00003DB0, &info);
+    p = node;
+    if (r == 0) {
+        used = info.poolSize - info.freeSize;
+        if (D_00003404 < used)
+            D_00003404 = used;
+    }
+    if (p == NULL)
+        goto fail;
+    func_00002F0C(p, 0, 0x5C);
+    func_00002528(ctx, p, 1);
+    p->mac = *mac;
+    p->next = *(AmNode5 **)(ctx + 0x6C);
+    p->unk58 = *(s32 *)(ctx + 0x3C);
+    *(AmNode5 **)(ctx + 0x6C) = p;
+    return p;
+fail:
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002A74);
 #endif
 
