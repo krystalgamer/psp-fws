@@ -120,6 +120,13 @@ typedef struct DmDialogCommon {
 
 typedef s32 (*DmUmdCheckFunc)(u32 *flags, s32 *arg);
 
+/* PhWidget camera flags (+0x1FE/+0x1FF, 1.00; class layout unknown) */
+typedef struct DmWidgetCam {
+    u8 pad0[0x1FE];
+    u8 unk1FE;
+    u8 unk1FF;
+} DmWidgetCam;
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
 class Rc_00005B74 {
@@ -732,6 +739,11 @@ extern char D_00008FF4[];
 extern char D_00009004[];
 extern char D_00009014[];
 extern char D_00009028[];
+extern char D_00009040[];
+extern char D_00009060[];
+extern char D_00009070[];
+extern char D_00009080[];
+extern char D_000090A8[];
 extern char D_000090D8[];
 extern char D_000090E4[];
 extern char D_000090F4[];
@@ -912,9 +924,11 @@ void *func_00001A3C(void **arg0);
 void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
 #ifdef __cplusplus
-void func_00001CBC(paf::PhWidget *w);
+void func_00001CBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
-void func_00001EDC(void);
+#ifdef __cplusplus
+void func_00001EDC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
 s32 func_00001F68(void);
 void func_00001FA8(void);
 DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg);

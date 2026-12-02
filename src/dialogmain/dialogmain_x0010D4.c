@@ -227,7 +227,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EC4);
 #endif
 
 #if FW_VERSION == 100
-void func_00001CBC(paf::PhWidget *w) {
+void func_00001CBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     u16 buf[100];
     paf::DateTime now = paf::DateTime::Now();
     const wchar_t *fmt = D_000088EC;
@@ -621,7 +621,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026F0);
 #endif
 
 #if FW_VERSION == 100
-void func_00001EDC(void) {
+void func_00001EDC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     s32 percent;
     s32 charging;
     paf::PhWidget *battery;
