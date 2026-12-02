@@ -1368,10 +1368,18 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021D0C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003C08);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24(0), unk28(0) {
+    Init();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002D00);
 #endif
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003D14);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003D0C);
@@ -1845,6 +1853,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DC0);
 #endif
 
 #if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_00021DA8\n_ZTV14Class_00021DA8 = D_00021DA8 - 8\n");
+
 __asm__(".globl _ZTV14Class_00021DC0\n_ZTV14Class_00021DC0 = D_00021DC0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020A08);
@@ -2410,8 +2420,12 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0_2;
 
     func_000102C4((void *) arg0, arg1, arg2);
+#if FW_VERSION == 100
+    temp_v0 = (s32) new Class_00021DA8(arg1);
+#else
     temp_v0 = ((s32) operator new((unsigned int) (0x34)));
     func_00003D14(temp_v0, arg1);
+#endif
     M2C_FIELD(arg0, s32 *, 0x58) = temp_v0;
     if (temp_v0 != 0) {
 #if FW_VERSION == 100

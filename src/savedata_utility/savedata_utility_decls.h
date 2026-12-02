@@ -205,28 +205,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000202C8 is data (vptr = label - 8 + 8) */
-class Class_000202C8 {
-public:
-    Class_000202C8();
-    virtual ~Class_000202C8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_0001FC98 is data (vptr = label - 8 + 8) */
-class Class_0001FC98 : public Class_000202C8 {
-public:
-    Class_0001FC98();
-    virtual ~Class_0001FC98();
-
-    u8 pad4[0x2C];
-    s32 unk30;
-    s8 unk34;
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_000202C8_2 is data (vptr = label - 8 + 8) */
 class Class_000202C8_2 {
 public:
@@ -395,7 +373,20 @@ public:
 /* vtable _ZTV14Class_000250F0 is data (vptr = label - 8 + 8) */
 class Class_000250F0 {
 public:
+    Class_000250F0(s32 arg1, bool arg2, bool arg3);
     virtual ~Class_000250F0();
+    u8 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 unk29;
 };
 #endif
 
@@ -531,14 +522,6 @@ public:
     s8 unk18;
     Class_0001F6D0(s32 arg1);
     virtual ~Class_0001F6D0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
-class Class_000252A0 {
-public:
-    virtual ~Class_000252A0();
 };
 #endif
 
@@ -1560,7 +1543,19 @@ public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_00015310();
+    Arr_00015310(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_00015388");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
+class Class_000252A0 {
+public:
+    Class_000252A0();
+    virtual ~Class_000252A0();
+
+    Arr_00015310 unk4;
 };
 #endif
 
@@ -1584,8 +1579,42 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n) __asm__("func_000160CC");
+    void ReserveAtLeast(s32 n) __asm__("func_00015F90");
     void PushBack(const VStr &s);
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000202C8 is data (vptr = label - 8 + 8) */
+class Class_000202C8 {
+public:
+    Class_000202C8();
+    Class_000202C8(s32 n);
+    virtual ~Class_000202C8();
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FC98 is data (vptr = label - 8 + 8) */
+class Class_0001FC98 : public Class_000202C8 {
+public:
+    Class_0001FC98();
+    Class_0001FC98(s32 n);
+    virtual ~Class_0001FC98();
+
+    u8 pad2C[0x4];
+    s32 unk30;
+    s8 unk34;
 };
 #endif
 
@@ -1725,7 +1754,14 @@ struct Class_0001FC80 {
 };
 struct Class_0001FC98 {
     void *vptr;
-    u8 pad4[0x2C];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 pad20[0x10];
     s32 unk30;
     s8 unk34;
 };
@@ -1744,6 +1780,13 @@ struct Class_0001FD00 {
 };
 struct Class_000202C8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_000202C8_2 {
     void *vptr;
@@ -1882,6 +1925,20 @@ struct Class_000250E0 {
 };
 struct Class_000250F0 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 pad1E[0x2];
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 unk29;
 };
 struct Class_00025100 {
     void *vptr;

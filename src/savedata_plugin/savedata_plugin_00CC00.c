@@ -23,9 +23,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F7A0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CFC4);
 
+#if FW_VERSION == 100
+Class_000226B8::Class_000226B8() {
+    unk4.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000D028);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F968);
+#endif
 
 Class_000226B8::~Class_000226B8() {
     void *temp_s0;
@@ -220,7 +228,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00010C74);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000EDCC);
 
-Arr_00011180::Arr_00011180() : data(NULL), count(0), capacity(0) {
+Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00011190);
