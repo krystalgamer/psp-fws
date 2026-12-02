@@ -393,7 +393,29 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A3C4);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00009C20(void *arg0) {
+    s32 r;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x20)) {
+    case 0:
+        r = 0x80101081;
+        break;
+    case 1:
+        goto check;
+    case 2:
+        r = 0x80101081;
+        break;
+    default:
+    check:
+        r = (M2C_FIELD(arg0, s32 *, 0x24) & 0x10) ? 0 : 0x80101088;
+        break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009C20);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -844,7 +866,16 @@ void func_0000D9B0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
 }
 
+#if FW_VERSION == 100
+void func_0000D9C8(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
+    void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x24);
+    w->SetCallBack(0x80004, func_00009C84, p);
+    M2C_FIELD(arg0, s32 *, 0x18) = a2;
+    M2C_FIELD(arg0, s32 *, 0x1C) = a3;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D9C8);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00020FF4);

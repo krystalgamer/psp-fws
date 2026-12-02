@@ -2359,8 +2359,10 @@ void func_00009B84(void);
 void func_00009BA0(void *arg0);
 void func_00009BF8(void *arg0);
 void func_00009C14(void *arg0);
+s32 func_00009C20(void *arg0);
 M2C_UNK func_00009C30(...);
 void func_00009C38(void);
+void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_00009CC8(s32 arg0, s32 arg1, void *arg2);
 #endif
@@ -2508,6 +2510,8 @@ void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);
 void func_0000D9B0(void *arg0, s32 arg1);
 #if FW_VERSION == 100
+void func_0000D9C8(void *arg0, paf::PhWidget *w, s32 a2, s32 a3);
+#else
 s32 func_0000D9C8(s32, s32, s32, s32);
 #endif
 M2C_UNK func_0000DA2C(s32);
