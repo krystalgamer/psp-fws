@@ -2455,14 +2455,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004B3C);
 #endif
 
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_000043D4((s32) arg3, M2C_FIELD(arg3, s32 *, 0x14));
+    func_000043D4((UpdApp *) arg3, ((UpdApp *) arg3)->unk14.buf);
     func_0000493C((s32) arg3);
 }
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004C24);
 
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_00004490((s32) arg3);
+    func_00004490((UpdApp *) arg3);
     func_0000493C((s32) arg3);
 }
 
@@ -2511,18 +2511,16 @@ void VStrArray::PushBack(const VStr &s) {
     this->count++;
 }
 
-void func_00004F5C(struct Unk_func_00004F5C_0 *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
+void func_00004F5C(VStrArray *a) {
+    s32 n;
+    s32 cap;
 
-    ((VStr *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~VStr();
-    temp_v1 = arg0->unk4 - 1;
-    temp_v0 = arg0->unk8;
-    arg0->unk4 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_00005130((s32) arg0, temp_v0 - 0xA);
+    (a->data + a->count - 1)->~VStr();
+    n = a->count - 1;
+    cap = a->capacity;
+    a->count = n;
+    if (n < cap - 20) {
+        a->Reserve(cap - 10);
     }
 }
 

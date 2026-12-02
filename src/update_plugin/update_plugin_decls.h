@@ -55,12 +55,6 @@ struct Unk_func_00003358_temp_v0 {
     u8 unk84;
 };
 
-struct Unk_func_00004F5C_0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-
 struct Unk_func_0000553C_0 {
     u8 pad0[0x58];
     s32 unk58;
@@ -120,9 +114,16 @@ typedef struct UpdSysIface {
 } UpdSysIface;
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
+    VStr() : buf(&PRX_ZERO), len(0) {}
+    VStr(const char *s) : buf(&PRX_ZERO), len(0) {
+        Assign(s);
+    }
     ~VStr();
     char *buf;
     s32 len;
@@ -535,8 +536,8 @@ void func_00004184(void);
 s32 func_000042E4(void);
 void func_0000439C(UpdApp *p, paf::View *view);
 void func_000043A0(void *arg0);
-s32 func_000043D4(s32, s32);
-s32 func_00004490(s32);
+s32 func_000043D4(UpdApp *app, const char *page);
+s32 func_00004490(UpdApp *app);
 void func_0000454C(UpdApp *p, const char *name);
 void func_000046B4(UpdApp *p, paf::PhWidget *w);
 void func_00004714(UpdApp *app, paf::PhWidget *w);
@@ -557,7 +558,7 @@ M2C_UNK func_00004D40(...);
 void func_00004E0C(VStrArray *arg0, s32 arg1);
 void func_00004E40(VStrArray *arr);
 s32 func_00004EC0(s32, s32);
-void func_00004F5C(struct Unk_func_00004F5C_0 *arg0);
+void func_00004F5C(VStrArray *a);
 M2C_UNK func_00004FD0(s32, M2C_UNK);
 s32 func_00005130(s32, s32);
 void func_00005138(void *arg0);
