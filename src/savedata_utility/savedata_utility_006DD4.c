@@ -1863,7 +1863,17 @@ s32 func_00008FEC(s32 arg0) {
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009010);
 
+#if FW_VERSION == 100
+s32 func_000090CC(s32 arg0, s32 idx, s32 n) {
+    if (n == -1) {
+        n = M2C_FIELD(arg0, s32 *, 8);
+    }
+    func_0000B86C(M2C_FIELD(arg0, char **, 0x10) + idx * 0x34, n, 0x34, func_0000912C);
+    return M2C_FIELD(arg0, s32 *, 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000090CC);
+#endif
 #endif
 
 #if FW_VERSION < 282

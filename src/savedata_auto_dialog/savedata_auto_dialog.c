@@ -3053,7 +3053,17 @@ s32 func_000093CC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000093F0);
 
+#if FW_VERSION == 100
+s32 func_000094AC(s32 arg0, s32 idx, s32 n) {
+    if (n == -1) {
+        n = M2C_FIELD(arg0, s32 *, 8);
+    }
+    func_0000BC4C(M2C_FIELD(arg0, char **, 0x10) + idx * 0x34, n, 0x34, func_0000950C);
+    return M2C_FIELD(arg0, s32 *, 8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000094AC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000950C(const char *a, const char *b) {
@@ -3720,9 +3730,15 @@ void func_0000BC30(void) {
     sce_paf_private_free();
 }
 
+#if FW_VERSION == 100
+void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
+    sce_paf_private_qsort(base, n, size, cmp);
+}
+#else
 void func_0000BC4C(s32 arg0) {
     sce_paf_private_qsort();
 }
+#endif
 
 void _ZN14Class_0001FEA0C2Ei(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0001FEA0;

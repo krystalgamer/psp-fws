@@ -1613,7 +1613,7 @@ s32 func_000092F8(void *arg0, s32 arg1);
 s32 func_00009330(const char *path);
 s32 func_000093CC(s32 arg0);
 s32 func_000093F0(s32, s32, s32);
-s32 func_000094AC(s32, s32, s32);
+s32 func_000094AC(s32 arg0, s32 idx, s32 n);
 s32 func_0000950C(const char *a, const char *b);
 s32 func_00009548(const char *s, s32 n);
 s32 func_00009568(const char *a, const char *b);
@@ -1714,7 +1714,11 @@ s32 func_0000BB14(s32, s32);
 void func_0000BBF8(void);
 void func_0000BC14(void);
 void func_0000BC30(void);
+#if FW_VERSION == 100
+void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *));
+#else
 void func_0000BC4C(s32 arg0);
+#endif
 void func_0000BC68(void *arg0, s32 arg1);
 void func_0000BCB4(void *arg0, s32 arg1);
 void func_0000BD00(M2C_UNK **arg0);
