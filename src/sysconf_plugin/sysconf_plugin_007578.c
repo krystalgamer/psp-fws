@@ -512,7 +512,33 @@ s32 func_0000CCB0(void)
     return val;
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CD40);
+s32 func_0000CD40(void)
+{
+    u8 info[0x60];
+    s32 ret;
+    SceUID fd;
+
+    fd = sceIoOpen(D_0001BDEC, 1, 0);
+    if (fd < 0) {
+        ret = fd;
+        goto out;
+    }
+    ret = sceIoIoctl(fd, 0x2125803, 0, 0, info, 0x60);
+    if (ret == 0) {
+        if (info[0x28] == 0x10 && info[0x29] == 1) {
+            ret = 1;
+        }
+        if (info[0x28] == 0x10 && info[0x29] == 1) {
+            ret = 2;
+        }
+        if (info[0x28] == 0x20 && info[0x29] == 1) {
+            ret = 3;
+        }
+    }
+    sceIoClose(fd);
+out:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CE0C);
 
