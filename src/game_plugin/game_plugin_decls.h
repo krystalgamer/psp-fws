@@ -86,14 +86,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00011F38 is data (vptr = label - 8 + 8) */
-class Class_00011F38 {
-public:
-    virtual ~Class_00011F38();
-};
-#endif
-
-#ifdef __cplusplus
 /* D_0001157C: the plugin's page manager (vtable D_00012158 - 8; D2 not in the binary) */
 class Class_00012158 : public PageManager {
 public:
@@ -338,6 +330,17 @@ public:
     VListNode *head;
     s32 count;
     VList();
+    ~VList();
+};
+#endif
+
+#ifdef __cplusplus
+/* D_000115B0: a job/task list owner (vtable _ZTV14Class_00011F38 = D_00011F38 - 8); its list at +0x10 */
+class Class_00011F38 {
+public:
+    virtual ~Class_00011F38();
+    u8 unk04[0x10 - 4];
+    VList list;             /* +0x10 */
 };
 #endif
 
@@ -479,7 +482,9 @@ extern func_ptr D_00011564[];
 extern Class_00012158 D_0001157C;
 #endif
 extern s32 D_00011580;
-extern M2C_UNK D_000115B0;
+#ifdef __cplusplus
+extern Class_00011F38 D_000115B0;
+#endif
 extern s32 D_000115D8;
 extern s32 D_00011620;
 extern s32 D_00011678;
@@ -715,7 +720,6 @@ M2C_UNK func_0000636C(s32, s32, s32);
 void func_00006580(void);
 void func_00006584(void);
 s32 func_0000659C(void);
-void func_0000664C(void **arg0);
 void *func_00006664(void **arg0);
 void func_0000670C(void);
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -736,11 +740,15 @@ s32 func_000071AC(s32);
 void func_0000731C(s32 *arg0, s32 arg1);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
-s32 func_0000744C(s32);
+#ifdef __cplusplus
+s32 func_0000744C(Class_00011F38 *obj);
+#endif
 #ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
 #endif
-s32 func_000074D0(M2C_UNK *);
+#ifdef __cplusplus
+s32 func_000074D0(Class_00011F38 *obj);
+#endif
 #ifdef __cplusplus
 void func_000074E0(Class_00012158 *mgr, s32 mode);
 #endif

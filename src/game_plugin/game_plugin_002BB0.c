@@ -1345,11 +1345,18 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071EC);
 
+#if FW_VERSION < 271
+Class_00011F38::~Class_00011F38()
+{
+    func_0000744C(this);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D2Ev);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D1Ev);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D0Ev);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006FDC);
@@ -1386,22 +1393,22 @@ VList::VList() : count(0) {
 }
 
 #if FW_VERSION < 282
-void func_0000664C(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+VList::~VList()
+{
+    VListNode *h = head;
+    VListNode *node = h->prev;
 
-    var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
-    if (var_v0 != var_a0) {
+    if (node != h) {
+        VListNode *prev;
+
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
-            sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+            prev = node->prev;
+            sce_paf_private_free2(node);
+            h = head;
+            node = prev;
+        } while (prev != h);
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(h);
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
