@@ -40,7 +40,21 @@ s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012CEC);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_00012CEC(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_00012DDC(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 void func_00012D60(s32 a) {
     void *r = func_00012E9C_1(a);

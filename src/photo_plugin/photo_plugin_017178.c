@@ -2252,7 +2252,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F9E0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FFA8);
 
+#if FW_VERSION == 100
+void func_00020250(void *p) {
+    s32 q;
+
+    vsh::Infobar_Close();
+    vsh::ShowButtonNavigation_Back(false);
+    ((paf::View *) D_00031B30)->PageClose(D_000308D0);
+    if (D_00031B40 != NULL) {
+        func_0001B7B4((s32) D_00031B40);
+    }
+    q = D_00031DE0;
+    if (__builtin_expect(q != 0, 1)) {
+        func_000121D8(q);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020250);
+#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FD74);

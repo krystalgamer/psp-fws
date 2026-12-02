@@ -543,7 +543,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
 
 #if FW_VERSION < 150
 void func_0001A7F0(u8 *obj, s32 v) {
-    func_00012CEC(obj + 0x40, &v);
+    func_00012CEC((PArr_00018B30 *) (obj + 0x40), &v);
 }
 #endif
 

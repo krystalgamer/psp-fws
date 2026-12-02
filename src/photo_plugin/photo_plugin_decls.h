@@ -1971,6 +1971,7 @@ extern s32 D_000302C8;
 extern s32 D_000305F4;
 extern s32 D_00030680;
 extern M2C_UNK D_0003075C;
+extern char D_000308D0[];
 extern char D_00030C68[];
 extern s32 D_00030C74;
 extern s32 D_00030C94;
@@ -2378,6 +2379,9 @@ M2C_UNK func_0001040C(void *, void **);
 void func_00010820(struct Unk_func_0001036C_0 *arg0);
 void func_00010864(void *arg0);
 #ifdef __cplusplus
+paf::PhWidget *func_00010A38(const char *name, u8 on);
+#endif
+#ifdef __cplusplus
 VWStrC func_00010AAC(u32 bytes);
 #endif
 void func_00010ADC(void);
@@ -2406,6 +2410,7 @@ void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
 s32 func_00012174(s32);
+void func_000121D8(s32 p);
 s32 func_00012230(void *arg0, s32 arg1);
 void func_0001262C(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_00012674(M2C_UNK);
@@ -2423,7 +2428,9 @@ PhIntMapNode *func_00012BAC(PhIntMapNode *n);
 #endif
 s32 func_00012C1C(void);
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-void func_00012CEC(void *p, s32 *v);
+#ifdef __cplusplus
+void func_00012CEC(PArr_00018B30 *a, const s32 *v);
+#endif
 s32 func_00012D5C(void);
 void func_00012D60(s32 a);
 s32 func_00012D7C(s32 *arg0, s32 arg1);
@@ -2431,6 +2438,9 @@ void func_00012D9C(PhListOwner *obj);
 s32 func_00012DC0_v260(void);
 s32 func_00012DC8(void);
 s32 func_00012DD0(void);
+#ifdef __cplusplus
+void func_00012DDC(PArr_00018B30 *a, s32 n);
+#endif
 void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
 s32 func_00012E9C(s32, s32);
@@ -2596,6 +2606,12 @@ void func_0001E1B4(void);
 void func_0001E1D4(void *arg0);
 void func_0001E428(void);
 #ifdef __cplusplus
+void func_0001E4A4(PArr_00018B30 *a, const s32 *v);
+#endif
+#ifdef __cplusplus
+void func_0001E518(PArr_00018B30 *a, s32 n);
+#endif
+#ifdef __cplusplus
 VStrC func_0001E5D8(const PhStrHolder *h);
 #endif
 void func_0001E614(s32 **arg0);
@@ -2654,11 +2670,35 @@ void func_0002160C(void *arg0);
 s32 func_000216C4(s32, s32);
 void func_00021790(void);
 void func_000217B0(void);
+#ifdef __cplusplus
+void func_000217D0(PArr_00018B30 *a, const s32 *v);
+#endif
 void func_00021844(void *arg0);
 void func_00021854(void *arg0);
+#ifdef __cplusplus
+void func_00021864(PArr_00018B30 *a, const s32 *v);
+#endif
+#ifdef __cplusplus
+void func_000218D8(PArr_00018B30 *a, const s32 *v);
+#endif
+#ifdef __cplusplus
+void func_0002194C(PArr_00018B30 *a, const s32 *v);
+#endif
 void func_000219C0(void *arg0);
 void func_000219D0(void *arg0);
+#ifdef __cplusplus
+void func_000219E0(PArr_00018B30 *a, s32 n);
+#endif
+#ifdef __cplusplus
+void func_00021AA0(PArr_00018B30 *a, s32 n);
+#endif
+#ifdef __cplusplus
+void func_00021B60(PArr_00018B30 *a, s32 n);
+#endif
 void func_00021B78(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00021C20(PArr_00018B30 *a, s32 n);
+#endif
 void func_00021CE0(M2C_UNK **arg0);
 void func_00021D18(M2C_UNK **arg0);
 void func_00021D40(M2C_UNK **arg0);
