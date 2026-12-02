@@ -1177,7 +1177,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FFC);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00026000);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001E194(void) {
     func_0001E0C8(1, 0xFFFF);
 }
