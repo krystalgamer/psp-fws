@@ -209,7 +209,40 @@ void func_000039C4(void) {
 
 }
 
+#if FW_VERSION == 100
+void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        switch (e->unkC) {
+        case 0:
+            D_000116A4 = 1;
+            w->SetInterval(2, 100.0f, func_00002640, 0);
+            break;
+        case 1: {
+            func_00006BE4();
+            func_00002D88(200.0f);
+            paf::View *view = (paf::View *) D_00011580;
+            view->PageOpen(D_00011A4C, 0, 0);
+            view->PageActivate(D_00011A4C);
+            break;
+        }
+        case 2: {
+            D_0001157C.unk8->PlaySound(D_00011A30);
+            func_00006BE4();
+            func_00002D08(200.0f);
+            paf::View *view = D_0001157C.view;
+            view->PageOpen(D_00011A3C, 0, 0);
+            view->PageActivate(D_00011A3C);
+            break;
+        }
+        }
+    }
+}
+/* the zero words after its float literals in the target rodata */
+__asm__(".section .rodata\n.space 12\n.previous");
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000039CC);
+#endif
 #endif
 
 #if FW_VERSION >= 282
