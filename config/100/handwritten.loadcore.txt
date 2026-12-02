@@ -1,0 +1,7 @@
+# 1.00 loadcore (uOFW loadcore/cache.S, interruptController.S); C attempts failed (w-c?/kern reports)
+sceKernelDcacheWBinvAll  # mfc0 config + cache 0x14 loop, t-regs, frameless
+sceKernelIcacheClearAll  # mfc0 config + cache 0x04 loop, t-regs, frameless
+func_0000665C  # mfie/mtie .word + nop padding (suspend intr)
+func_00006688  # mtie .word + nop padding (resume intr)
+func_000066B0  # sync;nop;sync + mtie .word (resume intr with sync)
+func_000066F0  # mfie .word; jr
