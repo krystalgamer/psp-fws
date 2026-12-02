@@ -412,7 +412,19 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003588);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000035B8);
 #endif
 
+#if FW_VERSION < 260
+const wchar_t *func_000005CC(const char *name, Locale locale) {
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    const wchar_t *s = D_00003284;
+
+    if (sys != 0) {
+        s = scePaf_BB3CBD19(sys, name, locale);
+    }
+    return s;
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00003284);
 
@@ -489,15 +501,31 @@ void func_000006DC(void) {
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_473110B6);
+const wchar_t *sceVshCommonGui_473110B6(Locale locale) {
+    return func_000005CC("msgsystem_yes", locale);
+}
 
-INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_CC7BFDB1);
+const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale) {
+    return func_000005CC("msgsystem_no", locale);
+}
 
-INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh15GetString_EnterE6Locale);
+// symbol: _ZN3vsh15GetString_EnterE6Locale
 
-INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh14GetString_BackE6Locale);
+const wchar_t *vsh::GetString_Enter(Locale locale) {
+    return func_000005CC("msgsystem_enter", locale);
+}
 
-INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh16GetString_OptionE6Locale);
+// symbol: _ZN3vsh14GetString_BackE6Locale
+
+const wchar_t *vsh::GetString_Back(Locale locale) {
+    return func_000005CC("msgsystem_back", locale);
+}
+
+// symbol: _ZN3vsh16GetString_OptionE6Locale
+
+const wchar_t *vsh::GetString_Option(Locale locale) {
+    return func_000005CC("msgsystem_option", locale);
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350

@@ -257,7 +257,15 @@ M2C_UNK *_ZN3vsh10OptionMenu12ShadowRenderEv(void) {
 }
 #endif
 
+#if FW_VERSION < 350
+void func_0000295C(s32 a0, s32 a1, s32 a2, paf::View *view) {
+    if (view != 0) {
+        view->PageClose(D_0000393C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000295C);
+#endif
 
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002988);
 
