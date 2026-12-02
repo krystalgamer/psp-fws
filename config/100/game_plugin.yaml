@@ -58,6 +58,7 @@ segments:
       - [0x18C, c, game_plugin]
       - [0x758, c, game_plugin_0005CC]
       - [0x2BC4, c, game_plugin_002BB0]
+      - [0x61AC, c, game_plugin_00612C]
       - [0x67F4, c, game_plugin_0075DC]
       - [0x75A4, c, game_plugin_0081A4]
       - [0x7A1C, c, game_plugin_00856C]

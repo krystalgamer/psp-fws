@@ -37,6 +37,8 @@ def main():
     src_dir = _sd(ver, mod)
     elf = ELFFile(open(ROOT / "tmp/build" / ver / f"{mod}.elf", "rb"))
     addr = {s.name: s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols() if s.name}
+    text_end = max((s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols()
+                    if s["st_info"]["type"] == "STT_FUNC"), default=0)
     text_off = ELFFile(open(ROOT / "tmp/baserom" / ver / f"{mod}.prx", "rb")).get_segment(0)["p_offset"]
     asm_dir = ROOT / "tmp/asm" / ver / mod / "nonmatchings"
 
@@ -216,7 +218,9 @@ def main():
                             if sec.startswith((".rodata", ".late_rodata")):
                                 cands += re.findall(r"^\s*(?:glabel|dlabel|jlabel)\s+(\w+)", sec, re.M)
                 for c in cands:
-                    if c in addr and (lo is None or addr[c] < lo):
+                    # (a name another version's entry uses for segment-1 data has a small, segment-relative
+                    # address in this build: only segment-0 rodata, above the text, counts)
+                    if c in addr and addr[c] > text_end and (lo is None or addr[c] < lo):
                         lo = addr[c]
             return lo
 
