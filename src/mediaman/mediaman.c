@@ -255,9 +255,63 @@ INCLUDE_RODATA("nonmatchings/mediaman", D_000028C0);
 INCLUDE_ASM("nonmatchings/mediaman", func_000002E0);
 
 INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000007C4(void) {
+    s32 cbid;
+    s32 ret = 0;
+    s32 i;
+    u32 oldGp;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (sceKernelGetThreadmanIdType(cbid) == 8) {
+        sceUmdSetDriveStatus(1);
+        sceKernelNotifyCallback(cbid, 1);
+    }
+    for (i = 0; i < D_00002980.insertCount; i++) {
+        if (D_00002980.slot[0][i] == 0x10) {
+            oldGp = pspSetGp(D_00002980.slot[2][i]);
+            ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(1, D_00002980.slotArg[0][i]);
+            pspSetGp(oldGp);
+            if (ret < 0)
+                return ret;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_000007C4);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000008B4(void) {
+    s32 cbid;
+    s32 ret;
+    s32 st;
+
+    cbid = sceUmdGetDetectUMDCallBackId();
+    sceUmdSetDriveStatus(2);
+    if (sceKernelGetThreadmanIdType(cbid) == 8)
+        sceKernelNotifyCallback(cbid, 2);
+    ret = func_000015A0(2);
+    if (sceKernelGetThreadmanIdType(cbid) == 8 && ret == 0) {
+        if ((u32)(D_000012F8 - 1) < 2)
+            st = 0x22;
+        else
+            st = 0x12;
+        sceUmdClearDriveStatus(9);
+        sceUmdSetDriveStatus(st);
+        st = sceUmdGetDriveStatus();
+        sceKernelNotifyCallback(cbid, st);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_000008B4);
 #endif
 
@@ -1245,7 +1299,7 @@ s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
     u32 oldK1;
     s32 evf;
@@ -1289,31 +1343,6 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
         ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, NULL);
     else
         ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, &t);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-    u32 bits;
-    u32 t;
-
-    oldK1 = shiftK1Noreorder();
-    evf = sceUmdGetUserEventFlagId();
-    if ((stat & 0x3B) == 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    t = timeout;
-    if (timeout == 0)
-        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, NULL);
-    else
-        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, &t);
-    sceKernelClearEventFlag(evf, ~stat);
     setK1(oldK1);
     return ret;
 }
