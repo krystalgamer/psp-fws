@@ -13,6 +13,17 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhItemSpin : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhList : public PhWidget {
 public:
     int Redraw();
@@ -542,43 +553,6 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -628,6 +602,52 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -647,6 +667,9 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -685,6 +708,7 @@ typedef void (*func_ptr)(void);
 typedef struct Framework Framework;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhItemSpin PhItemSpin;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct Str_000032BC Str_000032BC;
@@ -707,6 +731,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhItemSpin {
     void *vptr;
 };
 struct PhList {
@@ -872,6 +899,7 @@ extern const char D_0001DD08[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
 extern s32 D_0001DDF8;
+extern const char D_0001DE50[];
 extern const char D_0001DE70[];
 extern M2C_UNK D_0001DE84;
 extern s32 D_0001DE94;
@@ -1199,6 +1227,7 @@ s32 func_00001954(void);
 s32 func_000019A0(void);
 s32 func_000019B0(void);
 u32 func_00001A24(s32 arg0);
+s32 func_00001B90(const u16 *s, s32 n);
 s32 func_00001C08(void);
 void func_00001C10(s32 arg0);
 s32 func_00001C24(void);
@@ -1450,6 +1479,7 @@ void func_000069AC(void *arg0);
 void func_000069C8(s32 arg0, struct Unk_func_000069C8_1 *arg1, M2C_UNK arg2);
 void func_000069F4(void);
 s32 func_00006A50(void);
+void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006D20(s32 arg0, void *arg1);
 void func_00006D54(s32 arg0);
@@ -1510,7 +1540,9 @@ void func_00008B9C(void);
 #endif
 s32 func_00008BEC(void);
 void func_00008CE8(void);
-s32 func_00008D1C(s32, s32, s32);
+#ifdef __cplusplus
+s32 func_00008D1C(paf::PhWidget *w, s32 index, s32 a);
+#endif
 void func_00008D44(void);
 void func_00008D60(void);
 void func_00008D84(s8 arg0);
@@ -1533,6 +1565,7 @@ void func_00008FDC(s32 arg0, void *arg1);
 void func_00009010(paf::PhWidget *w);
 void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00009070(void);
+void func_0000908C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000090D8(void);
 void func_00009110(void);
 M2C_UNK func_0000914C(s32, void *, M2C_UNK);
@@ -1701,6 +1734,7 @@ M2C_UNK func_0000D31C(f32);
 void func_0000D368(void);
 void func_0000D498(s32 arg0);
 s32 func_0000D518(void *arg0);
+void func_0000D544(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000D5C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000D674(void);
 void func_0000D6D4(void);

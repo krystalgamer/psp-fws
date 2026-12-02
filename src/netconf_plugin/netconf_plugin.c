@@ -6430,7 +6430,25 @@ void func_00008FA8(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008FA8);
 #endif
 
+#if FW_VERSION == 100
+void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 state = func_00000CE4(9);
+
+    if (state != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        if (state == 1) {
+            func_0000DBB0(200.0f, D_0001D870);
+        } else {
+            func_0000DBB0(200.0f, D_0001D858);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009038);
+#endif
 
 #if FW_VERSION == 100
 void func_000090D8(void) {
@@ -7524,7 +7542,21 @@ void func_000069F4(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006A18);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006AE4);
+#endif
 
+#if FW_VERSION == 100
+void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhItemSpin *spin = paf::WidgetCast<paf::PhItemSpin>(w);
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000653C(spin);
+        func_00006458();
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006B60);
 #endif
 
@@ -8309,7 +8341,26 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D328);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D430);
 
+#if FW_VERSION == 100
+void func_0000D544(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
+{
+    s32 info[0x20];
+
+    if (data->result == 2) {
+        s32 v = func_00001B90(data->outText, data->outTextLength);
+
+        if ((u32) (v - 1) <= 0xFFFE) {
+            info[0] = v;
+            func_00001088(0xF, info);
+            func_0000D1E4(w);
+        } else {
+            func_00011718(D_0001DE50, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D544);
+#endif
 
 #if FW_VERSION == 100
 void func_0000D5C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
@@ -9404,7 +9455,20 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001E52C);
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001E530);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000908C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+
+    if (((e->unk8 >> 8) & 0x80) == 0 && index < func_00008DEC()) {
+        if (func_00008D1C(w, index, func_00008A58()) < 0) {
+            func_0000D9FC(200.0f);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000908C);
 #endif
 
