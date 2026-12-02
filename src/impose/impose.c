@@ -1211,7 +1211,41 @@ u32 func_00001EA8(u32 *p) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/impose", func_00000FD8);
+s32 func_00000FD8(s32 cmd)
+{
+	u32 pad[4];
+
+	switch (cmd) {
+	case 0x400:
+		if (G_IMPOSE->unk90 == 0) {
+			G_IMPOSE->unk8C = 1;
+			func_00000000(8);
+		}
+		if (G_IMPOSE->unk94 != 0) {
+			sceDisplayEnable();
+			G_IMPOSE->unk94 = 0;
+		}
+		sceKernelDisableSubIntr(0x1E, 0x14);
+		break;
+	case 0x402:
+		if (G_IMPOSE->unk8C != 0)
+			return -1;
+		break;
+	case 0x1000F:
+		G_IMPOSE->unk90 = 0;
+		sceCtrlPeekBufferPositive(pad, 1);
+		if (pad[1] & 0x80000)
+			G_IMPOSE->unk40 = 1;
+		else
+			G_IMPOSE->unk40 = 0;
+		G_IMPOSE->unk98 = 100;
+		G_IMPOSE->unk9C = 5;
+		G_IMPOSE->unkB0 = 0;
+		sceKernelEnableSubIntr(0x1E, 0x14);
+		break;
+	}
+	return 0;
+}
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
