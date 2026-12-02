@@ -166,7 +166,36 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018D88);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00021DBC);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+void func_00018F24(SfFile *f, u32 *keySize) {
+    u32 i;
+    u32 dataOff;
+    u32 keyOff;
+    SfEntry *e;
+
+    dataOff = 0;
+    keyOff = 0;
+    func_0001A7BC(f);
+    for (i = 0; i < ((SfTable *) f->table)->count; i++) {
+        e = (SfEntry *) f->entries + i;
+        ((SfIndexEntry *) e->unk0)->keyOffset = keyOff;
+        ((SfIndexEntry *) e->unk0)->dataOffset = dataOff;
+        ((SfIndexEntry *) e->unk0)->maxSize = (((SfIndexEntry *) e->unk0)->maxSize + 3) / 4 * 4;
+        dataOff += ((SfIndexEntry *) e->unk0)->maxSize;
+        if (i + 1 < ((SfTable *) f->table)->count) {
+            dataOff = (dataOff + (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF) - 1)
+                / (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF)
+                * (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF);
+        } else {
+            dataOff = (dataOff + 3) / 4 * 4;
+        }
+        keyOff += func_00023194((const char *) e->name) + 1;
+    }
+    *keySize = keyOff;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018F24);
 #endif
 

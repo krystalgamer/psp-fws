@@ -773,8 +773,7 @@ public:
 /* a PARAM.SFO index entry */
 typedef struct __attribute__((packed)) SfIndexEntry {
     u16 keyOffset;
-    u8 align;
-    u8 type;
+    u16 fmt;                /* low byte: data alignment */
     u32 size;
     u32 maxSize;
     u32 dataOffset;
@@ -2722,7 +2721,7 @@ s32 func_00018D88(SfFile **out);
 #if FW_VERSION == 100
 s32 func_00018E3C(s32);
 #endif
-s32 func_00018F24(SfFile *f, u32 *keySize);
+void func_00018F24(SfFile *f, u32 *keySize);
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
 s32 func_00019514(void *fd, void *data, u32 size);
