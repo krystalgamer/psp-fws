@@ -2887,8 +2887,25 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005114);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004118);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000048D8);
+#endif
+
+#if FW_VERSION == 100
+void func_000048D8(void)
+{
+    D_0000F140->PageOpen(D_000120FC, 1, 0);
+    func_00001244();
+    func_00000440();
+    func_00000A98(0);
+    D_0000F140->PageActivate(D_000120FC);
+    D_0000F290 = 0;
+    paf::PhAppear::ShadowRender()->GetStyle(6, D_0000F2AC);
+    func_0000503C();
+    D_0000F180 = vsh::ShowButtonNavigation_Enter(false);
+    D_0000F184 = vsh::ShowButtonNavigation_Back(false);
+    D_0000F188 = vsh::ShowButtonNavigation_Option(false);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2948,22 +2965,22 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004A18);
 
 #if FW_VERSION == 100
 void func_00004A18(void) {
-    void *temp_s0_2;
+    OskRepeat *temp_s0_2;
 
     if (D_0000F144 != 0) {
         delete D_0000F144;
         D_0000F144 = 0;
     }
     temp_s0_2 = D_0000F148;
-    if (temp_s0_2 != NULL) {
-        if (M2C_FIELD(temp_s0_2, u8 *, 0x11) != 0) {
-            ((paf::PhHandler *) (M2C_FIELD(temp_s0_2, s32 *, 0x14)))->paf::PhHandler::KillTimerCB((int) (M2C_FIELD(temp_s0_2, s32 *, 0)));
+    if (temp_s0_2 != 0) {
+        if (temp_s0_2->active0 != 0) {
+            temp_s0_2->w->KillTimerCB(temp_s0_2->id0);
         }
-        if (M2C_FIELD(temp_s0_2, u8 *, 0x12) != 0) {
-            ((paf::PhHandler *) (M2C_FIELD(temp_s0_2, s32 *, 0x14)))->paf::PhHandler::KillTimerCB((int) (M2C_FIELD(temp_s0_2, s32 *, 4)));
+        if (temp_s0_2->active1 != 0) {
+            temp_s0_2->w->KillTimerCB(temp_s0_2->id1);
         }
-        operator delete((void *) (temp_s0_2));
-        D_0000F148 = NULL;
+        delete temp_s0_2;
+        D_0000F148 = 0;
     }
     func_00004998();
     if (D_0000F164 != 0) {
@@ -3184,7 +3201,28 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000069B0);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005684);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_000057A8(OskRepeat *r)
+{
+    if (r->repeating == 0) {
+        r->count = 0;
+    }
+    r->count++;
+    if (r->active0 != 0) {
+        r->w->KillTimerCB(r->id0);
+    }
+    if (r->active1 != 0) {
+        r->w->KillTimerCB(r->id1);
+    }
+    r->w->SetTimeout(r->id0, r->delay0, func_00005864, r);
+    r->active0 = 1;
+    r->w->SetTimeout(r->id1, r->delay1, func_00005874, r);
+    r->active1 = 1;
+    r->repeating = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000057A8);
 #endif
 
@@ -3210,14 +3248,18 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006B90_v150);
 #endif
 
 #if FW_VERSION < 260
-void func_00005864(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_FIELD(arg3, s8 *, 0x10) = 1;
-    M2C_FIELD(arg3, s8 *, 0x11) = 0;
+void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    OskRepeat *r = (OskRepeat *) arg;
+
+    r->repeating = 1;
+    r->active0 = 0;
 }
 
-void func_00005874(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    M2C_FIELD(arg3, s8 *, 0x12) = 0;
-    M2C_FIELD(arg3, s8 *, 0x10) = 0;
+void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    OskRepeat *r = (OskRepeat *) arg;
+
+    r->active1 = 0;
+    r->repeating = 0;
 }
 #endif
 

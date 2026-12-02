@@ -23,6 +23,7 @@ namespace paf {
 class PhSRender {
 public:
     int SetStyle(int, int);
+    int GetStyle(int, int&) const;
 };
 }
 namespace paf {
@@ -134,6 +135,21 @@ typedef struct OskHostFuncs {
     void (*cb20)(void *ctx, void *a, s32 b, s32 c);                 /* +0x20 */
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
+
+#ifdef __cplusplus
+/* key auto-repeat: two widget timers (D_0000F148) */
+struct OskRepeat {
+    s32 id0;                /* +0x00: first-delay timer id */
+    s32 id1;                /* +0x04: repeat timer id */
+    float delay0;           /* +0x08 */
+    float delay1;           /* +0x0C */
+    u8 repeating;           /* +0x10 */
+    u8 active0;             /* +0x11 */
+    u8 active1;             /* +0x12 */
+    paf::PhWidget *w;       /* +0x14 */
+    s32 count;              /* +0x18 */
+};
+#endif
 
 /* two lists of SJIS strings split from double-NUL-terminated sources (func_00009C7C); 0x18 bytes */
 typedef struct OskStrList {
@@ -485,7 +501,9 @@ extern paf::View *D_0000F140;
 #ifdef __cplusplus
 extern OskEdit *D_0000F144;
 #endif
-extern void *D_0000F148;
+#ifdef __cplusplus
+extern OskRepeat *D_0000F148;
+#endif
 extern s8 D_0000F156;
 extern s32 D_0000F164;
 extern SceUtilityOskParams *D_0000F168;
@@ -506,6 +524,8 @@ extern s8 D_0000F2A9;
 #if FW_VERSION == 100
 extern s32 D_0000F2AC;
 #endif
+extern paf::PhWidget *D_0000F2B0;
+extern u16 D_0000F2B4[];
 extern s32 D_0000F360;
 extern OskHostFuncs D_0000F364;
 extern const char *D_0000F388;
@@ -522,6 +542,7 @@ extern s32 D_00010450;
 extern s32 D_00010538;
 extern M2C_UNK D_00010920;
 extern func_ptr D_00011560[];
+extern const char D_0001175C[];
 extern const char D_000118B4[];
 #if FW_VERSION == 100
 extern M2C_UNK D_000118C0;
@@ -622,6 +643,8 @@ u8 func_0000042C(void);
 void func_00000440(void);
 void func_0000044C(void);
 void func_00000468(s32 arg0);
+void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_000006D8(const u16 *text);
 s32 func_00000A98(s32);
 void func_000010D8(void);
 void func_000010E4(void);
@@ -675,7 +698,11 @@ void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
 s32 func_000047B8(void);
 s32 func_00004880(s32, s32, s32);
+#if FW_VERSION == 100
+void func_000048D8(void);
+#else
 s32 func_000048D8(void);
+#endif
 void func_00004998(void);
 void func_00004A18(void);
 void func_00004AE8(u32 i, s32 b);
@@ -687,6 +714,7 @@ s32 func_00004DE0(s32, s32);
 u16 *func_00004F50(u16 *dst, const u16 *src, s32 n);
 s8 func_00004FB4(s32 arg0);
 s32 func_00004FE8(s32 arg0, s32 arg1);
+void func_0000503C(void);
 void func_0000515C(void);
 M2C_UNK func_000051C0(M2C_UNK);
 s32 func_00005244(s32, s32);
@@ -700,8 +728,13 @@ void func_000053E8(void);
 void func_0000545C(s32 *arg0, s32 arg1);
 void func_0000547C(s32 *arg0, s32 *arg1);
 s32 func_00005664(s32);
-void func_00005864(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-void func_00005874(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+void func_000057A8(OskRepeat *r);
+#ifdef __cplusplus
+void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00005874(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000058A0(void);
 void func_000059A4(s32 arg0, s32 arg1);
 s32 func_00005B64(void *arg0, s32 arg1);
@@ -907,6 +940,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);
 M2C_UNK sce_paf_private_strcmp(...);
+u16 *sce_paf_private_wcscpy(u16 *dst, const u16 *src);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus
