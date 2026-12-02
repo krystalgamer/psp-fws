@@ -525,7 +525,7 @@ struct VMapPair {
     SysconfArg value;
 };
 struct VMapNode {
-    s32 color;
+    VMapNode *parent;
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
@@ -567,6 +567,9 @@ public:
     VMapInsertResult Insert(const VMapPair &kv);
     VMapNode *FindNode(const Str_0000077C &key) __asm__("func_00002644");
     VMapIter Find(const Str_0000077C &key) __asm__("func_00003990");
+    VMapNode *First() __asm__("func_0000294C");  /* defined as C: func_0000294C */
+    void Clear() __asm__("func_00002598");
+    void Destroy() __asm__("func_00002454");
     VMapIter End() { return VMapIter(0); }
     SysconfArg &operator[](const Str_0000077C &key) __asm__("func_000022B8");
 };

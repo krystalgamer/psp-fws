@@ -2137,7 +2137,6 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003538);
 #endif
 
 #if FW_VERSION == 100
-
 VMapIter VMap::Find(const Str_0000077C &key)
 {
     return VMapIter(FindNode(key));
@@ -2192,7 +2191,36 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003C80);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003CD4);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void VMap::Clear()
+{
+    VMapNode *n = First();
+
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            VMapNode *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->kv.~VMapPair();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    this->root = 0;
+    this->count = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002598);
 #endif
 
