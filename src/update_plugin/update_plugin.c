@@ -1497,7 +1497,25 @@ void func_00002824(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002870);
 
+#if FW_VERSION < 201
+void func_000028A8(s32 result) {
+    paf::View *sys;
+
+    sceHttpEnd();
+    sceUpdateDownloadEnd();
+    sys = (paf::View *) paf::View::Find(D_0000555C);
+    if (sys != 0) {
+        UpdSysIface *iface = (UpdSysIface *) sys->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unkC(1);
+            iface->unk10(result);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000028A8);
+#endif
 
 #if FW_VERSION < 282
 void func_000018C0(s32 arg0) {

@@ -162,6 +162,13 @@ struct UpdApp {
 #endif
 };
 
+/* interface 1 of the system plugin view (function table) */
+typedef struct UpdSysIface {
+    void *unk0[3];
+    void (*unkC)(s32 arg);
+    void (*unk10)(s32 arg);
+} UpdSysIface;
+
 #ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
@@ -310,6 +317,7 @@ struct VWStr {
 
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
+extern const char D_0000555C[];
 extern M2C_UNK D_000059F8;
 #if FW_VERSION == 100
 extern UpdApp *D_00005AD0;
@@ -446,7 +454,7 @@ void func_0000283C(void);
 void func_00002858(void);
 void func_00002870_v152(s32 arg0);
 void func_00002874_v150(s32 arg0);
-s32 func_000028A8(s32);
+void func_000028A8(s32 result);
 void func_000028D4(s32 arg0);
 void func_0000292C(s32 arg0);
 void func_00002960(s32 arg0);
@@ -522,7 +530,7 @@ void func_000062D4(void);
 M2C_UNK func_00006900(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
-M2C_UNK sceHttpEnd(...);
+s32 sceHttpEnd(void);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceIoWrite(s32);
@@ -534,7 +542,7 @@ s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelWaitSema(s32, s32, void *);
 M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceUpdateDownloadAbort(...);
-M2C_UNK sceUpdateDownloadEnd(...);
+s32 sceUpdateDownloadEnd(void);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
