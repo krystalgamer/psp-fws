@@ -1111,6 +1111,7 @@ struct VWStr {
 #endif
 
 extern const char D_000178C4[];
+extern const f32 D_0001790C;
 extern const char D_00017FF0[];
 extern const char D_000186C8[];
 extern const char D_00018768[];
@@ -1170,6 +1171,7 @@ extern VmCtrlData D_0001A9B0;
 #ifdef __cplusplus
 extern paf::View *D_0001A9C0;
 #endif
+extern s32 D_0001A9CC;
 extern s32 D_0001A9D0;
 extern s32 D_0001A9F0;
 extern u8 D_0001AA00;
@@ -1657,7 +1659,10 @@ s32 func_000060EC(void);
 void func_00006300(s32 arg0, void *arg1);
 void func_00006378(s32, s32);
 #ifdef __cplusplus
-void func_000065EC(paf::PhWidget *w);
+void func_00006530(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#ifdef __cplusplus
+void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);

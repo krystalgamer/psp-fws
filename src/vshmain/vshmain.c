@@ -6059,9 +6059,27 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000078CC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00006530);
+void func_00006530(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 busy = 0;
 
-void func_000065EC(paf::PhWidget *w) {
+    for (s32 i = 0; i < 4; i++) {
+        if (D_0003089C->slots[i].unk0 != 0) {
+            busy = 1;
+        } else {
+            busy = busy != 0;
+        }
+    }
+    if (!busy && D_0001A9CC >= 6) {
+        D_0001A9CC = 0;
+        w->KillTimerCB(0x74);
+        func_0001AC5C(D_0003089C);
+        w->SetInterval(0x75, D_0001790C, func_000065EC, 0);
+    } else {
+        D_0001A9CC++;
+    }
+}
+
+void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     if (scePaf_6DD28F44() == 0 || D_0001A9D0 >= 6) {
         D_0001A9D0 = 0;
         w->KillTimerCB(0x75);
