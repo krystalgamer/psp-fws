@@ -33,6 +33,11 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 #endif
 
+/* the module setters return the old value, but their callers here see void declarations (codegen: v0 stays free) */
+void func_00004BD4_v(s32 v) __asm__("func_00004BD4");
+void func_00005E40_v(s32 v) __asm__("func_00005E40");
+void func_000093DC_v(s32 v) __asm__("func_000093DC");
+
 struct D_000207F0_s {
     u8 pad0[0x1C];
     volatile s32 unk1C;
@@ -430,6 +435,9 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -1361,6 +1369,7 @@ void func_0000D760(void);
 void func_0000D78C(s32 arg0);
 M2C_UNK func_0000D7E0(void *);
 void func_0000D838(void);
+void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D910(void);
 M2C_UNK func_0000D92C(f32);
 #if FW_VERSION == 100

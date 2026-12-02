@@ -7876,9 +7876,19 @@ void func_0000D838(void) {
     func_00005C24(1);
     func_00002C90(5);
 }
+
+void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_000093DC_v(func_00005E58());
+        func_0000DBB0(200.0f, D_0001DEAC);
+    }
+}
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D880);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000BE7C);
