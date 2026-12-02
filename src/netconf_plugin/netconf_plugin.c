@@ -5371,14 +5371,14 @@ VWStr &VWStr::operator=(const VWStr &o) {
     return *this;
 }
 
-void VWStr::Assign(const u16 *s) {
+VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 

@@ -552,7 +552,7 @@ public:
     s32 len;
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
+    VWStr &Assign(const u16 *s);
     const u16 *c_str() const { return buf; }
 };
 #endif
@@ -1693,6 +1693,9 @@ void func_0000871C(s32 back);
 void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00008860(const char *msg, s32 b, s32 c, NetconfDoneCb cb);
 void func_000088C0(const char *msg, NetconfDoneCb cb);
+#ifdef __cplusplus
+void func_00008914(paf::PhWidget *w);
+#endif
 void func_000089C0(void);
 void func_00008A34(paf::PhWidget *w);
 s32 func_00008A40(s32 v);
@@ -2244,6 +2247,9 @@ M2C_UNK sceVshCommonGui_7B52F0E6(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, 
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, s32, s32);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, s32 (*)(s32, s32));
+#ifdef __cplusplus
+void sceVshCommonUtil_7EEFA381(VWStr *msg, s32 code);
+#endif
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);

@@ -51,7 +51,17 @@ void func_000088C0(const char *msg, NetconfDoneCb cb)
     func_0000D024(D_0001E43C, 0);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00008914);
+void func_00008914(paf::PhWidget *w)
+{
+    VWStrLocal msg;
+
+    msg.str.Assign((const u16 *) func_0000D230(D_00013108.msg, -1));
+    if (D_00013108.unk08 < 0) {
+        sceVshCommonUtil_7EEFA381(&msg.str, D_00013108.unk08);
+    }
+    sceVshCommonGui_1A6F3382(M2C_FIELD(w, paf::PhWidget **, 0x1D0), &msg.str, 2, (void (*)(void)) func_000089C0, 0, 0, 0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008810", D_0001E43C);
 
