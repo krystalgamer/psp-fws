@@ -168,7 +168,21 @@ void func_000035AC(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
+{
+    s32 data = e->unkC;
+    s32 id = e->unk10;
+    sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
+    if (!(u8) w->KillTimerCB(id + 0x10000000)) {
+        func_00002A60(w, func_000029F0, (void *) data);
+    } else {
+        w->SetTimeout(data + 0x10000000, 500.0f, func_000026F0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035B4);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005B90);
