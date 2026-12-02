@@ -4599,7 +4599,45 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006264);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000064BC(paf::PhMenuList *w)
+{
+    s32 v = 0;
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    switch (D_0001309C) {
+    case 0: {
+        s32 err = sceVshCommonUtil_79FF29A4(&v);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, 0, 0);
+            return;
+        }
+        if ((u32) v < 2) {
+            vshImposeSetParam(0x80, v);
+            paf::Framework::Instance()->unk90 = D_000130C4[v];
+            D_0001F31C.unk10->unk80(D_000130C4[v]);
+            sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_000130C4[v]), 0);
+        }
+        break;
+    }
+    case 1: {
+        char name[0x31];
+        list->SetStyle(3, 0x2B, false);
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = sceVshCommonUtil_BA7237F4(name);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, 0, 0);
+            return;
+        }
+        func_00016C3C(name, &v);
+        break;
+    }
+    }
+    list->SetSelected(v);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000064BC);
+#endif
 #endif
 
 #if FW_VERSION >= 282

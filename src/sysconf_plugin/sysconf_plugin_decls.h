@@ -624,6 +624,12 @@ struct RegParam {
     unsigned int unk3;      /* 0x10C */
 };
 
+/* D_00015354: four text fields (0x24 bytes each; the text pointer first) (1.00) */
+typedef struct SysconfTextField {
+    const u16 *text;
+    u8 unk04[0x24 - 4];
+} SysconfTextField;
+
 /* D_000152D0: the on-screen keyboard request (1.00) */
 typedef struct SysconfOskData {
     u8 unk00[0x28];
@@ -837,6 +843,7 @@ extern s32 D_00013090[];
 extern s32 D_0001309C;
 extern const char *D_000130A0[];
 extern const char *D_000130B4[];
+extern s32 D_000130C4[];
 extern s32 D_000130D0[];
 extern s32 D_000130D4[];
 extern s32 D_000130DC[];
@@ -913,6 +920,7 @@ extern s32 D_00015344;
 #ifdef __cplusplus
 extern SysconfStrTable D_00015348;
 #endif
+extern SysconfTextField D_00015354[4];
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
@@ -950,6 +958,8 @@ extern M2C_UNK D_0001AEFC;
 extern const char D_0001B1D0[];
 extern const u16 D_0001B320[];
 extern const char D_0001B3C0[];
+extern const char D_0001B4C8[];
+extern const char D_0001B4DC[];
 extern const char D_0001B5B0[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
@@ -972,6 +982,7 @@ extern const char D_0001BF94[];
 extern const char D_0001BFAC[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
+extern const u16 D_0001C228[];
 extern const char D_0001CC14[];
 extern const char D_0001CC74[];
 extern const char D_0001CC80[];
@@ -1255,6 +1266,9 @@ s32 func_00005814(void);
 void func_00005DBC(void);
 void func_00005DE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006064(void);
+#ifdef __cplusplus
+void func_000064BC(paf::PhMenuList *w);
+#endif
 void func_00006688(paf::PhWidget *w);
 void func_000067BC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000067BC_v260(s32, s32);
@@ -1385,6 +1399,9 @@ void func_0000A658(s32 err, paf::PhXmList *w, s32 a2, s32 code);
 #endif
 void func_0000A6B8(paf::PhWidget *w);
 void func_0000A748(void);
+#ifdef __cplusplus
+void func_0000A750(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000A79C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A7F4(s32 arg0);
 s32 func_0000A81C(s32);
@@ -1759,6 +1776,9 @@ s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *titl
 #endif
 s32 sceVshCommonGui_ADB52779(s32 a);
 const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale);
+#ifdef __cplusplus
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *text, s32 a);
+#endif
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_29278272(char *name);
 s32 sceVshCommonUtil_3412B578(char *pin);
