@@ -6551,7 +6551,33 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CE6C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CF80);
 #endif
 
+#if FW_VERSION == 100
+void func_0000D09C(s32 result)
+{
+    if (result == 0) {
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_0001F31C.Push(D_0001BE38);
+        return;
+    }
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    if (result == 1) {
+        D_0001F324->PlaySound(D_00011980);
+    }
+    if (result == -1) {
+        D_0001F324->PlaySound(D_0001BE84);
+    }
+    D_0001F5C0->ShowFade(200.0f, true, 0);
+    D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+    func_0000E054(true);
+    D_0001F5C0->FocusIn(200.0f);
+    D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
+    D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D09C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009264);
@@ -6731,7 +6757,33 @@ s32 func_0000DAEC(void) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DB34);
 
+#if FW_VERSION == 100
+void func_0000DC60(s32 result)
+{
+    if (result == 0) {
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_0001F31C.Push(D_0001BF94);
+        return;
+    }
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    if (result == 1) {
+        D_0001F324->PlaySound(D_00011980);
+    }
+    if (result == -1) {
+        D_0001F324->PlaySound(D_0001BE84);
+    }
+    D_0001F5C0->ShowFade(200.0f, true, 0);
+    D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+    func_0000E054(true);
+    D_0001F5C0->FocusIn(200.0f);
+    D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
+    D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DC60);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000973C);

@@ -111,6 +111,10 @@ public:
     static const char *WidgetType();
     int Redraw(int item);
     void SetOtherItemAlpha(float alpha, float time, float delay);
+    void SetValueLabelAlpha(float alpha, float time, float delay);
+    void SetOtherLabelAlpha(float alpha, float time, float delay);
+    void FocusIn(float time);
+    void FocusOut(float time);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -781,8 +785,10 @@ extern const u16 D_0001BBDC[];
 extern const u16 D_0001BC3C[];
 extern const char D_0001BD2C[];
 extern const char D_0001BDEC[];
+extern const char D_0001BE38[];
 extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
+extern const char D_0001BF94[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const char D_0001CC14[];
@@ -1235,6 +1241,7 @@ void func_0000CF30(paf::PhWidget *w);
 void func_0000CFB0(paf::PhWidget *w);
 void func_0000D030(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D098(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000D09C(s32 result);
 void func_0000D108(s32 arg0);
 void func_0000D134(paf::PhWidget *w);
 s32 func_0000D194(void *arg0);
@@ -1264,6 +1271,7 @@ paf::PhWidget *func_0000DA94(paf::PhWidget *w);
 #endif
 void func_0000DA98(s32 a, paf::PhWidget *w);
 s32 func_0000DAEC(void);
+void func_0000DC60(s32 result);
 void func_0000DED0(void);
 #ifdef __cplusplus
 void func_0000DEF4(s32 err, SysconfListReq *req, s32 a, s32 code);
