@@ -12,6 +12,25 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
 }
@@ -24,6 +43,15 @@ public:
 };
 }
 #endif
+
+/* SceCtrlData */
+typedef struct DmCtrlData {
+    u32 timeStamp;
+    u32 buttons;
+    u8 lx;
+    u8 ly;
+    u8 rsrv[6];
+} DmCtrlData;
 
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
@@ -159,12 +187,16 @@ typedef void (*func_ptr)(void);
 typedef float f32;
 
 #ifndef __cplusplus
+typedef struct DateTime DateTime;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
+struct DateTime {
+    void *vptr;
+};
 struct Rc_00005B74 {
     void *vptr;
 };
@@ -188,6 +220,12 @@ struct VStr {
 extern s32 D_000076E8;
 extern M2C_UNK D_00007D28;
 extern void *D_00007EC4;
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_00007F8C[];
+#endif
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_00007FA4[];
+#endif
 extern s32 D_00007FEC;
 extern s32 D_00008034;
 extern void *D_00008204;
@@ -204,7 +242,9 @@ extern M2C_UNK D_000088C4;
 extern s32 D_00008918;
 extern s32 D_0000891C;
 extern s32 D_00008940_v100;
-extern s32 D_00008944;
+#ifdef __cplusplus
+extern paf::View *D_00008944;
+#endif
 extern s32 D_00008950;
 extern M2C_UNK D_00008960;
 extern u8 D_00008960_v100;
@@ -294,7 +334,9 @@ extern s32 D_00009F90;
 extern s32 D_00009F94;
 extern s32 D_0000A280;
 extern s32 D_0000A284;
-extern s32 D_0000A288;
+#ifdef __cplusplus
+extern paf::View *D_0000A288;
+#endif
 extern s32 D_0000A290;
 extern u8 D_0000A298;
 extern s32 D_0000A29C;
@@ -305,6 +347,7 @@ extern s32 D_0000A2AC;
 extern s32 D_0000A2B0;
 extern s32 D_0000A2B8;
 extern s32 D_0000A2BC;
+extern s32 D_0000A2C0;
 extern u8 D_0000A2C8;
 extern s32 D_0000A35C;
 extern s32 D_0000A360;
@@ -329,6 +372,7 @@ M2C_UNK _ZN3paf9PhHandler11KillTimerCBEi(s32, M2C_UNK);
 s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
+u32 func_0000010C(void);
 void func_00000130(void);
 void func_000001DC(void);
 s32 func_000001F0(void);
@@ -368,15 +412,19 @@ void func_000012D4(void);
 void func_000012F0(void);
 void func_0000130C(void);
 s32 func_00001328(char *buf, const char *fmt, ...);
-void func_0000138C(void);
-s32 func_00001544(void);
+#ifdef __cplusplus
+void func_0000138C(VMap *m);
+#endif
+#ifdef __cplusplus
+void func_00001544(VMap *m);
+#endif
 void func_00001888(void);
 void func_00001950(void);
 void func_00001A08(void);
 void *func_00001A3C(void **arg0);
 s32 func_00001F68(void);
 void func_00001FA8(void);
-s32 func_0000230C(void);
+void func_0000230C(void);
 s32 func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00002440(void);
@@ -402,12 +450,18 @@ s32 func_0000304C(void);
 u8 func_00003058(void);
 void func_00003150(void *arg0);
 void func_00003660(struct Unk_func_00003660_0 *arg0);
+void func_00003824(u8 a, float f);
 u8 func_00003850(void);
 s32 *func_0000385C(s32 *arg0);
+void func_000038C4(u8 a, float f);
+void func_00003998(u8 a, float f);
 M2C_UNK func_00003B68(f32, M2C_UNK);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
 void func_00004650(void);
+#ifdef __cplusplus
+void func_00004658(paf::View *view);
+#endif
 void func_000049BC(void);
 void func_00004C64(void);
 s32 func_00004C6C(s32, s32);
@@ -420,11 +474,15 @@ s32 func_00004E7C(void);
 void func_00004F1C(void);
 void func_00004F38(s32 arg0);
 void func_00004F40(void);
+#ifdef __cplusplus
+void func_00004F48(paf::View *view);
+#endif
 u8 func_00005204(void);
 s32 func_00005420(void);
 void func_000054D8(void);
 void func_000057C8(void);
 s32 func_000057D0(s32, s32);
+s32 func_00005838(s32 n);
 void func_0000585C(s32 *arg0, s32 arg1);
 s32 func_00005874(s32, s32, s32, s32);
 void func_00005960(void);
@@ -444,12 +502,17 @@ s32 func_00005E78(s32 arg0);
 s32 func_00005EA0(void);
 s32 func_00005EC0(void);
 void func_00005F14(void);
+#if FW_VERSION == 100
+s32 func_00005F40(void);
+#else
 void func_00005F40(void);
+#endif
 s32 func_0000602C(void);
 s32 func_00006034(void);
 #if FW_VERSION == 100
 void func_000060E0(s32 arg0);
 #endif
+s32 func_000060FC(void);
 s32 func_00006164(void);
 #if FW_VERSION == 100
 void func_000062D8_h(s32 arg0);
@@ -493,6 +556,7 @@ s32 module_reboot_before(void);
 s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK sceCccSetCTable(s32, s32);
+s32 sceCtrlPeekBufferPositive(DmCtrlData *data, s32 count);
 s32 sceIoClose(s32);
 s32 sceNetAdhocctlTerm(...);
 M2C_UNK sceSystemFileFree(...);

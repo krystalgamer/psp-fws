@@ -16,8 +16,8 @@ Str_000010D4::~Str_000010D4() {
     }
 }
 
-void func_0000138C(void) {
-    func_00001544();
+void func_0000138C(VMap *m) {
+    func_00001544(m);
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
@@ -39,7 +39,9 @@ VStr &VStr::operator=(const VStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001544);
+void func_00001544(VMap *m) {
+    m->Clear();
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000012D0);
 
@@ -510,7 +512,9 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EDC);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000230C);
+void func_0000230C(void) {
+    D_0000A2C0 = paf::DateTime::Now().month;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000020AC);
 
@@ -633,7 +637,10 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003824);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000038C4);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003998);
+void func_00003998(u8 a, float f) {
+    func_00003824(a, f);
+    func_000038C4(a, f);
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003AFC);
 
@@ -1202,7 +1209,14 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006174);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005838);
+s32 func_00005838(s32 n) {
+    s32 r = (n * 3) % 4;
+
+    if (r > 0) {
+        return 4 - r;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005874);
 
@@ -1366,7 +1380,19 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000069B8);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006BB8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_00005F40(void) {
+    s32 r = func_000060FC();
+    s32 a = 2;
+    if (r >= 0) {
+        a = r;
+    }
+    func_00005E78(a);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005F40);
 #endif
 
