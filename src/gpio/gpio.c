@@ -24,7 +24,56 @@ INCLUDE_RODATA("nonmatchings/gpio", D_00000DEC);
 INCLUDE_RODATA("nonmatchings/gpio", D_00000E18);
 #endif
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioSetIntrMode);
+s32 sceGpioSetIntrMode(u32 port, u32 mode) {
+    s32 intr;
+    u32 a, b, c;
+    u32 m;
+
+    if (port >= 32)
+        return 0x80000102;
+    if (mode >= 5)
+        return 0x80000107;
+    switch (mode) {
+    case 0:
+        a = 1;
+        b = 1;
+        c = 0;
+        break;
+    case 1:
+        a = 1;
+        b = 0;
+        c = 1;
+        break;
+    case 2:
+        a = 0;
+        b = 1;
+        c = 0;
+        break;
+    case 3:
+        a = 0;
+        b = 0;
+        c = 1;
+        break;
+    case 4:
+        a = 0;
+        b = 1;
+        c = 1;
+        break;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    m = ~(1 << port);
+    D_00000E80.intrMode0 = (D_00000E80.intrMode0 & m) | (a << port);
+    D_00000E80.intrMode1 = (D_00000E80.intrMode1 & m) | (b << port);
+    D_00000E80.intrMode2 = (D_00000E80.intrMode2 & m) | (c << port);
+    while (*(volatile u32 *)0xBE240048 & 3)
+        ;
+    *(volatile u32 *)0xBE240010 = D_00000E80.intrMode0;
+    *(volatile u32 *)0xBE240014 = D_00000E80.intrMode1;
+    *(volatile u32 *)0xBE240018 = D_00000E80.intrMode2;
+    *(volatile u32 *)0xBE240024 = 1 << port;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return 0;
+}
 
 s32 sceGpioGetIntrMode(u32 port) {
     u32 m0 = (D_00000E80.intrMode0 >> port) & 1;
