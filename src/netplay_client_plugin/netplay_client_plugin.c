@@ -1656,7 +1656,7 @@ void func_000029D8(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 Str_00003E08::~Str_00003E08() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
@@ -1736,7 +1736,7 @@ VStr &VStr::operator=(const VStr &o) {
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
 Str_00003E08::~Str_00003E08() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
@@ -2421,7 +2421,50 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003CC0);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000517C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, NcpServerEntry **entry) {
+    NcpServerEntry *e;
+    s32 i;
+    s32 ret;
+    const char *t;
+    s32 l;
+
+    if (D_0000EAD0 < 0) {
+        return D_0000EAD0;
+    }
+    if (index >= D_00006EA4) {
+        ret = 0x80108502;
+        goto fail;
+    }
+    for (e = D_00006EA0, i = 0; e != 0; e = e->next, i++) {
+        if (i == index) {
+            break;
+        }
+    }
+    if (e == 0) {
+        ret = 0x8010850B;
+        goto fail;
+    }
+    ret = func_000042AC(e->sfo, &t, &l);
+    if (ret != 0) {
+        goto fail;
+    }
+    *name = e->unkC;
+    *level = l;
+    *title = t;
+    *entry = e;
+    return 0;
+
+fail:
+    *name = 0;
+    *level = -1;
+    *entry = 0;
+    *title = 0;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003D9C);
 #endif
 
@@ -2461,7 +2504,51 @@ s32 func_00003ECC(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003ECC);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00003F00(u8 *buf, u32 size) {
+    NcpRecvCtx *ctx;
+    u8 *work;
+    s32 ret;
+    s32 job;
+
+    if (D_0000EAD0 < 0) {
+        return D_0000EAD0;
+    }
+    ctx = (NcpRecvCtx *) sce_paf_private_malloc(sizeof(NcpRecvCtx));
+    work = 0;
+    if (ctx == 0) {
+        ret = 0x80108501;
+        goto fail;
+    }
+    work = (u8 *) sce_paf_private_malloc(0x1000);
+    if (work == 0) {
+        ret = 0x80108501;
+        goto fail;
+    }
+    ctx->workSize = 0x1000;
+    ctx->buf = buf;
+    ctx->size = size;
+    ctx->work = work;
+    job = Job_Start(0, (void *) func_000043E8, ctx, -1, -1, (void *) func_00004470);
+    if (job == 0) {
+        ret = 0x80108503;
+        goto fail;
+    }
+    D_00006EA8 = job;
+    return 0;
+
+fail:
+    if (ctx != 0) {
+        sce_paf_private_free(ctx);
+    }
+    if (work != 0) {
+        sce_paf_private_free(work);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003F00);
 #endif
 

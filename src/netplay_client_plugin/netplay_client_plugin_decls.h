@@ -36,6 +36,19 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 #endif
 
+#ifdef __cplusplus
+extern char PRX_ZERO;
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr &operator=(const VWStr &o);
+    VWStr &Assign(const u16 *s, s32 n);
+    void Assign(const u16 *s);
+};
+#endif
+
 /* callback table handed in by the caller (D_00006CA0) */
 typedef struct NcpCallbacks {
     void *unk0[6];
@@ -53,10 +66,10 @@ typedef struct NcpLMOption {
     u8 cReserved[2];
 } NcpLMOption;
 
-/* the receive request handed to sceNetAdhocDownloadRecv (func_000043E8) */
+/* a receive job (func_00003F00): sceNetAdhocDownloadRecv work buffer, and the destination buffer */
 typedef struct NcpRecvCtx {
-    s32 unk0;
-    s32 unk4;
+    u8 *work;
+    u32 workSize;
     u8 *buf;
     u32 size;
 } NcpRecvCtx;
@@ -64,6 +77,9 @@ typedef struct NcpRecvCtx {
 /* a sceNetAdhocDownloadGetServerList entry (linked list) */
 typedef struct NcpServerEntry {
     struct NcpServerEntry *next;
+    s32 unk4;
+    void *sfo;      /* PARAM.SFO image */
+    char unkC[1];   /* name */
 } NcpServerEntry;
 
 /* topmenu_plugin interface 1 */
@@ -243,12 +259,19 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00003E08 {
+/* the wide string VWStr with its destructor (only its D1 is in the binary) */
+class Str_00003E08 : public VWStr {
 public:
-    char *buf;
-    s32 unk4;
     s32 unk8;
+    Str_00003E08() {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    }
+    Str_00003E08(const u16 *s) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
     ~Str_00003E08();
 };
 /* an array of Str_00003E08 */
@@ -429,18 +452,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
-class VWStr {
-public:
-    u16 *buf;
-    s32 len;
-    VWStr &operator=(const VWStr &o);
-    VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
-};
-#endif
-
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -498,7 +509,7 @@ struct Str_00000480 {
 };
 struct Str_00003E08 {
     void *vptr;
-    s32 unk4;
+    u8 pad4[0x4];
     s32 unk8;
 };
 struct VAlloc {
@@ -534,7 +545,7 @@ extern M2C_UNK D_00006CFC;
 extern s32 D_00006D40;
 extern s32 D_00006D48;
 extern s32 D_00006D9C;
-extern void *D_00006EA0;
+extern NcpServerEntry *D_00006EA0;
 extern s32 D_00006EA4;
 extern s32 D_00006EA8;
 extern NcpVersion D_00006EAC;
@@ -569,6 +580,7 @@ extern char D_0000E158[];
 #else
 extern s32 D_0000E158;
 #endif
+extern char D_0000E1E0[];
 extern char D_0000E240[];
 extern const char D_0000E250[]; /* "page_ready" */
 extern char D_0000E25C[];
@@ -613,7 +625,7 @@ extern s32 func_000015D4;
 extern s32 func_00002528;
 
 s32 Job_Cancel(M2C_UNK, s32);
-M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
+s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
 void _ZN14Class_0000E6C0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000E6C0D1Ev(M2C_UNK **arg0);
 void _ZN16Class_0000E6C0_2D0Ev(s32 **arg0);
@@ -691,6 +703,7 @@ void func_000025AC(void);
 s32 func_0000260C(void);
 void func_0000262C(void);
 void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00002748(paf::PhWidget *w);
 void func_0000282C(void);
 void func_00002834(s32 arg0, void *arg1);
 void func_00002868(paf::PhWidget *w);
@@ -746,13 +759,16 @@ s32 func_00003C0C(void);
 void func_00003C3C(void);
 s32 func_00003C60(void);
 s32 func_00003CC0(s32 *count);
+s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, NcpServerEntry **entry);
 s32 func_00003E08(s32);
 s32 func_00003E44(void);
 s32 func_00003E94(u8 *ctx);
 s32 func_00003ECC(void);
+s32 func_00003F00(u8 *buf, u32 size);
 s32 func_00004008(void);
 s32 func_00004080(NcpVersion *out);
 s32 func_000040C4(void);
+s32 func_000042AC(void *sfo, const char **title, s32 *level);
 s32 func_000042B4(void);
 M2C_UNK func_00004338(...);
 void func_000043E0(void);
@@ -862,6 +878,12 @@ const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #else
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 #endif
+s32 sceSystemFileFree(void *h);
+s32 sceSystemFileGetIndex(void *h, const char *key, s32 *idx);
+s32 sceSystemFileGetValue(void *h, s32 idx, s32 *out);
+s32 sceSystemFileGetValuePtr(void *h, s32 idx, const char **out);
+s32 sceSystemFileLoadAll(void *data, void **h);
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc(unsigned int size);
