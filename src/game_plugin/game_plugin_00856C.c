@@ -309,7 +309,55 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000092B0);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00008578(s32 idx, s32 kind, u32 size, void **out)
+{
+    void *buf;
+    s32 err = func_00008940(idx);
+
+    if (err != 0) {
+        goto fail;
+    }
+    if (size == 0) {
+        goto done;
+    }
+    {
+        char *path = D_000116D8_v100[idx]->info->unk20;
+        u32 offset;
+        buf = 0;
+        offset = 0;
+        switch (kind) {
+        case 1:
+            offset = D_000116D8_v100[idx]->offsets[1];
+            break;
+        case 2:
+            offset = D_000116D8_v100[idx]->offsets[2];
+            break;
+        case 3:
+            offset = D_000116D8_v100[idx]->offsets[3];
+            break;
+        case 4:
+            offset = D_000116D8_v100[idx]->offsets[4];
+            break;
+        case 5:
+            offset = D_000116D8_v100[idx]->offsets[5];
+            break;
+        }
+        err = func_000097A4(path, offset, size, &buf);
+        if (err != 0) {
+            goto fail;
+        }
+    }
+done:
+    *out = buf;
+    return 0;
+fail:
+    *out = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008578);
+#endif
 #endif
 
 #if FW_VERSION >= 282

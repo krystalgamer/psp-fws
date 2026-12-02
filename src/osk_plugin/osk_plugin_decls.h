@@ -136,6 +136,13 @@ typedef struct OskHostFuncs {
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
+/* a key's character list (6 tables of 21 at D_0000F05C, filled at run time) */
+typedef struct OskKeyChars {
+    s32 count;              /* +0x00 */
+    const char **chars;     /* +0x04: UTF-8 strings */
+    u8 unk08[0x18 - 8];
+} OskKeyChars;
+
 /* key layout table (D_0000D528, 0x50 entries): widget names per key */
 typedef struct OskKeyDef {
     u8 index;               /* +0x00 */
@@ -216,7 +223,7 @@ struct OskEdit {
     s32 unk43C;                             /* +0x43C */
     s32 unk440;                             /* +0x440 */
     s32 unk444;                             /* +0x444 */
-    s32 unk448;                             /* +0x448 */
+    void (*onCommit)(void *arg, s32 a);    /* +0x448 */
     void (*onScroll418)(void *arg, s32 more); /* +0x44C */
     void (*onScroll410)(void *arg, s32 more); /* +0x450 */
     s32 unk454;                             /* +0x454 */
@@ -235,6 +242,15 @@ struct OskEdit {
     s32 unk488;                             /* +0x488 */
     s32 unk48C;                             /* +0x48C */
     u8 unk490[6];                           /* +0x490 */
+};
+#endif
+
+#ifdef __cplusplus
+/* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
+class OskWidget : public paf::PhWidget {
+public:
+    u8 unk004[0x1D0 - 4];
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
 };
 #endif
 
@@ -409,12 +425,19 @@ struct Unk_func_0000D85C_0 {
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+/* the (empty) allocator; its empty user dtor gives callers a stack temporary */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 class VWStr {
 public:
     VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) { Assign(s); }
     ~VWStr();
     u16 *buf;
     s32 len;
+    VAlloc alloc;
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s);
@@ -442,12 +465,14 @@ typedef struct Class_00010920 Class_00010920;
 typedef struct Class_00010920_2 Class_00010920_2;
 typedef struct Class_00012220 Class_00012220;
 typedef struct OskArg OskArg;
+typedef struct OskWidget OskWidget;
 typedef struct PhAppear PhAppear;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 typedef struct Str_000053AC Str_000053AC;
+typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
 typedef struct VWStrLocal VWStrLocal;
 struct Class_00010920 {
@@ -463,6 +488,11 @@ struct OskArg {
     void *vptr;
     u8 pad4[0xC];
     u8 unk10[0x10];
+};
+struct OskWidget {
+    void *vptr;
+    u8 pad4[0x1CC];
+    paf::PhWidget *unk1D0;
 };
 struct PhAppear {
     void *vptr;
@@ -480,6 +510,9 @@ struct PhText {
     void *vptr;
 };
 struct Str_000053AC {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VWStr {
@@ -533,7 +566,7 @@ extern OskStrList D_0000E87C[0x15];
 extern OskStrList D_0000EA74[0x15];
 extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
-extern s32 D_0000F05C[6];
+extern OskKeyChars *D_0000F05C[6];
 extern u8 D_0000F0B0;
 extern vec4 D_0000F0C0;
 extern vec4 D_0000F0D0;
@@ -591,7 +624,7 @@ extern s32 D_0000F390;
 extern s32 D_0000F394;
 extern s32 D_0000F398;
 extern s32 D_0000F3A0[6];
-extern s32 D_0000F3B8;
+extern OskKeyChars *D_0000F3B8;
 extern void *D_000102E0;
 extern s8 D_00010440;
 extern s32 D_0001044C;
@@ -605,6 +638,7 @@ extern const char D_000118B4[];
 extern M2C_UNK D_000118C0;
 #endif
 extern M2C_UNK D_000118CC;
+extern const char D_000118E8[];
 #if FW_VERSION == 100
 extern s32 D_000118F4;
 #endif
@@ -750,6 +784,9 @@ void func_00002EE8(s32 arg);
 void func_00002F9C(void);
 s32 func_00002FA8(s32 id);
 void func_0000326C(s32 arg0);
+#ifdef __cplusplus
+void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #if FW_VERSION == 100
 void func_0000338C(void);
 #endif
@@ -845,6 +882,7 @@ void func_00007FB0(void);
 void func_00007FD4(void);
 void func_00007FF0(void);
 void func_00008014(void);
+void func_00008164(OskEdit *o);
 u32 func_00008210(OskEdit *o, s32 cur);
 void func_00008408(OskEdit *o, s32 a);
 void func_00008588(void *arg0);
@@ -853,12 +891,13 @@ s32 func_00008618(void *arg0, s32 arg1);
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
 void func_000088B0(VWStr *text, s32 n, s32 a);
+s32 func_000090A0(OskEdit *o);
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
 void func_00009724(s32 mode);
 const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
-void func_00009C14(s32 arg0);
+void func_00009C14(void);
 s32 func_00009C7C(OskStrList *l);
 #if FW_VERSION < 250
 void func_00009F7C(void);
@@ -870,12 +909,14 @@ s32 func_00009FF0(s32, s32);
 void func_0000A064(OskEdit *o, VWStr *text);
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1);
 void func_0000A1AC(s32 arg0, s32 arg1);
+s32 func_0000A1B8(void);
 void func_0000A1C8(s32 arg0, s32 arg1);
 s32 func_0000A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000A218(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 char *func_0000A240(char *dst, s32 size, const char *src);
 s32 func_0000A270(s32 arg0, s32 arg1);
 s32 func_0000A2B8(void *ctx, SceUID fd);
+s32 func_0000A478(s32 key, s32 prev);
 void func_0000A504(s32 arg0);
 s32 func_0000AA0C(void *arg0);
 void func_0000AA48(void);
@@ -891,7 +932,7 @@ s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1);
 void func_0000B01C(s32 arg0);
 s32 func_0000B074(void);
 s32 func_0000B0EC(OskEdit *o, s32 limit, u32 pos, VWStr *text);
-void func_0000B1C0(OskEdit *o, s32 max);
+s32 func_0000B1C0(OskEdit *o, s32 max);
 void func_0000B328(void);
 M2C_UNK func_0000B80C(s32);
 s32 func_0000B868(s32, s32);
@@ -959,6 +1000,7 @@ s32 func_0000DEBC(s32);
 s32 func_0000DF5C(s32);
 s32 func_0000DF88(s32);
 void func_0000E0B0(void);
+const char *func_0000E0B8(const char *s);
 s32 func_0000E41C(void *arg0);
 s32 func_0000E424(void *arg0);
 void func_0000E42C(void *arg0, void *arg1);
@@ -998,10 +1040,16 @@ M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerUnlock(M2C_UNK);
 s32 scePaf_1232B7A3(paf::PhText *text, u32 pos, const VWStr *str);
 s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
+#ifdef __cplusplus
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
+#endif
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK scePaf_F93D4E1F(s32);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32 result), s32 a4, s32 a5, void *arg);
+#endif
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 void *sce_paf_private_bsearch(const void *key, const void *base, s32 n, s32 size, void (*cmp)());
 M2C_UNK sce_paf_private_free(s32);

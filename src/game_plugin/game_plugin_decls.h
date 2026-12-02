@@ -38,15 +38,12 @@ template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
 #endif
 
 
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
     virtual ~Class_00011860();
 };
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
 class Class_00011890 {
 public:
@@ -58,7 +55,11 @@ public:
 /* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */
 class Class_00011AE8 {
 public:
+#if FW_VERSION == 100
+    virtual ~Class_00011AE8() {}
+#else
     virtual ~Class_00011AE8();
+#endif
 };
 #endif
 
@@ -662,6 +663,7 @@ public:
     void ShowItems(float time, float delay);
     void BlinkStart(float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void IconSize(int item, const vec4 &size, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -945,6 +947,9 @@ extern const char D_00010698[];
 extern const char D_00010B38[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
+extern const char D_00010DBC[];
+extern const char D_00010DC8[];
+extern const char D_00010DD8[];
 extern s32 D_00010E80;
 extern const float D_00010EA8;
 extern const char D_00010FE4[];
@@ -998,6 +1003,7 @@ extern paf::PhWidget *D_00011690;
 #endif
 extern s32 D_00011694;
 extern s32 D_00011698;
+extern s32 D_0001169C_v100;
 extern s32 D_000116A4;
 #ifdef __cplusplus
 extern paf::Module *D_000116A8;
@@ -1136,6 +1142,7 @@ int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTime
 #endif
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");
+s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
@@ -1361,6 +1368,9 @@ void func_00004EB0(paf::PhWidget *plane);
 #endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
+void func_00005580(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
 void func_0000577C(paf::PhWidget *w);
 #endif
 #ifdef __cplusplus
@@ -1384,7 +1394,7 @@ void func_0000610C(void);
 void func_0000612C(void *arg0);
 void func_000062D4(void);
 void func_000062F0(s32 arg0, s32 arg1);
-void func_00006330(Class_00011F38 *list, s32 id);
+void func_00006330(Class_00011F38 *mgr, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, s32, s32);
 void func_00006580(void);
@@ -1398,7 +1408,7 @@ s32 func_00006768(void);
 void func_00006768(void);
 #endif
 #ifdef __cplusplus
-void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
+s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);
 #endif
 void func_00006974(void);
 #ifdef __cplusplus
@@ -1478,6 +1488,12 @@ void func_00008180(Class_00012158 *mgr);
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
 s32 func_00008284(s32 idx, GameSfoInfo *out);
+#ifdef __cplusplus
+void func_000082D0(Class_00012158 *mgr, f32 time, f32 delay);
+#endif
+#ifdef __cplusplus
+void func_00008394(Class_00012158 *mgr, f32 time, f32 delay);
+#endif
 s32 func_00008458(struct Unk_func_00008458_0 *arg0);
 s32 func_00008460(struct Unk_func_00008460_0 *arg0);
 s32 func_00008468(struct Unk_func_00008468_0 *arg0);

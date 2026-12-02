@@ -43,9 +43,16 @@ void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
 }
 #endif
 
+#if FW_VERSION == 100
+Class_0001FC98::Class_0001FC98(s32 n) : Class_000202C8(n), unk30(-1), unk34(0) {
+}
+#endif
+
 #if FW_VERSION < 271
+#if FW_VERSION != 100
 Class_0001FC98::Class_0001FC98() : unk30(-1), unk34(0) {
 }
+#endif
 
 Class_000202C8::~Class_000202C8() {
     func_00010078((s32) ((u8 *) this + 0x20));
@@ -241,16 +248,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018540);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00C2Ev);
+Class_0001FD00::Class_0001FD00() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001022C);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN14Class_0001FD00C1Ev);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010270);

@@ -6,7 +6,49 @@
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000968C);
 
+#if FW_VERSION == 100
+s32 func_000097A4(const char *path, u32 offset, u32 size, void **out)
+{
+    s32 ret;
+    void *buf;
+    SceUID fd;
+
+    buf = sce_paf_private_malloc(size);
+    if (buf == 0) {
+        ret = 0x801085F0;
+        goto error_free;
+    }
+    fd = sceIoOpen(path, 1, 0);
+    if (fd < 0) {
+        ret = 0x801085EF;
+        goto error;
+    }
+    if ((s32) sceIoLseek(fd, offset, 0) < 0) {
+        ret = 0x801085F4;
+        goto error;
+    }
+    if ((u32) sceIoRead(fd, buf, size) != size) {
+        ret = 0x801085F4;
+        goto error;
+    }
+    sceIoClose(fd);
+    *out = buf;
+    return 0;
+
+error:
+    if (fd >= 0) {
+        sceIoClose(fd);
+    }
+error_free:
+    if (buf != 0) {
+        sce_paf_private_free(buf);
+    }
+    *out = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000097A4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_000122A0);
 

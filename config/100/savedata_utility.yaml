@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, savedata_utility]
       - [0x49F4, c, savedata_utility_006DD4]
       - [0x9FF8, c, savedata_utility_010FEC]
+      - [0xB03C, c, savedata_utility_00AFBC]
       - [0xBC28, c, savedata_utility_00BBA8]
       - [0xBC54, c, savedata_utility_00BBD4]
       - [0xE7AC, c, savedata_utility_015C1C]
@@ -80,7 +81,11 @@ segments:
       - { start: 0x1EDE4, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x1F000, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x1F1C0, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x1F1C4, type: .rodata, name: savedata_utility_010FEC, linker_section: .ctors }
+      - { start: 0x1F1C8, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x1F1CC, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x1F1D0, type: .rodata, name: savedata_utility_010FEC, linker_section: .dtors }
+      - { start: 0x1F1D4, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x1F1D8, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x1F1DC, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x1F210, .rodata, savedata_utility]
@@ -100,6 +105,8 @@ segments:
     bss_size: 0x50
     subsegments:
       - [0x204E0, data, savedata_utility_data]
-      - { start: 0x20608, type: bss, vram: 0x20590 }
+      - { start: 0x20608, type: bss, vram: 0x20590, name: bss_20590 }
+      - { start: 0x20608, type: .bss, vram: 0x205B8, name: savedata_utility_010FEC }
+      - { start: 0x20608, type: bss, vram: 0x205BC, name: bss_205BC }
   - [0x20608, bin, elf_trailer]
   - [0x2A194]

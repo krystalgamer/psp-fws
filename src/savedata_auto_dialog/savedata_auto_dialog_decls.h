@@ -12,6 +12,36 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+s32 sceKernelDeleteSema(s32 id);
+/* a global semaphore ("ScePafMutex") made by its TU's static init and deleted at exit */
+class PafMutex {
+public:
+    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }
+    ~PafMutex() { sceKernelDeleteSema(id); }
+    s32 id;
+};
+#endif
+
+#ifdef __cplusplus
+/* owned polymorphic objects of the job classes (only their vtable slots are used here) */
+class SuObj {
+public:
+    virtual ~SuObj();
+    virtual void m8();
+    virtual void mC();
+};
+#endif
+
+#ifdef __cplusplus
+/* an object only destroyed through its virtual dtor here */
+class UnkPolyObj {
+public:
+    virtual ~UnkPolyObj();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -97,22 +127,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
-class Class_0001F988_2 {
-public:
-    virtual ~Class_0001F988_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_0001F9F8 is data (vptr = label - 8 + 8) */
-class Class_0001F9F8 {
-public:
-    virtual ~Class_0001F9F8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
 class Class_0001FDF8 {
 public:
@@ -134,7 +148,20 @@ public:
 /* vtable _ZTV14Class_0001FE08 is data (vptr = label - 8 + 8) */
 class Class_0001FE08 {
 public:
+    Class_0001FE08(s32 arg1, bool arg2, bool arg3);
     virtual ~Class_0001FE08();
+    u8 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 unk29;
 };
 #endif
 
@@ -150,6 +177,7 @@ public:
 /* vtable _ZTV14Class_0001FE30 is data (vptr = label - 8 + 8) */
 class Class_0001FE30 {
 public:
+    Class_0001FE30(s32 arg1, s32 arg2);
     virtual ~Class_0001FE30();
 };
 #endif
@@ -163,10 +191,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001FE50 is data (vptr = label - 8 + 8) */
-class Class_0001FE50 {
+/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
+class Class_0001F988_2 : public Class_0001FE30 {
 public:
-    virtual ~Class_0001FE50();
+    Class_0001F988_2(s32 arg1, s32 arg2);
+    virtual ~Class_0001F988_2();
 };
 #endif
 
@@ -222,17 +251,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001FFD8 is data (vptr = label - 8 + 8) */
-class Class_0001FFD8 {
-public:
-    virtual ~Class_0001FFD8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
 class Class_00020098 {
 public:
+    Class_00020098();
     Class_00020098(s32 owner, s32 arg2);
     virtual ~Class_00020098();
     s32 unk4;
@@ -242,6 +264,23 @@ public:
     Class_0001FE90 unk18;   /* 0x18 */
     u8 pad1C[0x1C];
     s32 owner;              /* 0x38 */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001F9F8 is data (vptr = label - 8 + 8) */
+class Class_0001F9F8 : public Class_00020098 {
+public:
+    Class_0001F9F8(s32 owner, s32 arg2);
+    virtual ~Class_0001F9F8();
+    u8 pad3C[0x14];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
 };
 #endif
 
@@ -277,9 +316,17 @@ public:
 class Class_000200B8_2 : public Class_0001FEA0 {
 public:
     u8 pad4[0x18];
-    s32 unk1C;
-    u8 pad20[0x8];
-    s32 unk28;
+    UnkPolyObj *unk1C;                          /* 0x1C */
+    s32 unk20;                                  /* 0x20 */
+    paf::SurfaceRCPtr<paf::Surface> tex;        /* 0x24 */
+    s32 unk28;                                  /* 0x28 */
+    void LoadTexture() __asm__("func_0000EE7C");
+    void Clear() {
+        if (unk1C != 0) {
+            delete unk1C;
+            unk1C = 0;
+        }
+    }
     Class_000200B8_2(s32 arg1, s32 arg2);
     Class_000200B8_2();
     virtual ~Class_000200B8_2();
@@ -296,38 +343,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00020138 is data (vptr = label - 8 + 8) */
-class Class_00020138 {
-public:
-    Class_00020138();
-    virtual ~Class_00020138();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000201C8 is data (vptr = label - 8 + 8) */
-class Class_000201C8 {
-public:
-    virtual ~Class_000201C8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_000201C8_2 is data (vptr = label - 8 + 8) */
 class Class_000201C8_2 {
 public:
     virtual ~Class_000201C8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
-class Class_000201C8_v102 : public Class_00020138 {
-public:
-    u8 pad4[0x54];
-    s32 unk58;
-    Class_000201C8_v102();
-    virtual ~Class_000201C8_v102();
 };
 #endif
 
@@ -420,6 +439,41 @@ public:
     Class_0001F5F8_2();
     virtual ~Class_0001F5F8_2();
     virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020138 is data (vptr = label - 8 + 8) */
+class Class_00020138 {
+public:
+    Class_00020138();
+    virtual ~Class_00020138();
+    void Release() __asm__("func_00011710");
+    Str_0000053C unk4;
+    s32 unk10;
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
+class Class_000201C8_v102 : public Class_00020138 {
+public:
+    u8 pad54[0x4];
+    s32 unk58;
+    Class_000201C8_v102();
+    virtual ~Class_000201C8_v102();
 };
 #endif
 
@@ -557,24 +611,85 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000B438 {
+/* the three array members of Class_0001FE50 (template instances; real classes unknown). Each has its own
+   allocator type: their default-argument temporaries get separate stack slots */
+class VAlloc_0000B39C {
 public:
+    ~VAlloc_0000B39C() {}
+};
+class VAlloc_0000A670 {
+public:
+    ~VAlloc_0000A670() {}
+};
+class VAlloc_0000B438 {
+public:
+    ~VAlloc_0000B438() {}
+};
+class Arr_0000B39C {
+public:
+    Arr_0000B39C(const VAlloc_0000B39C &a = VAlloc_0000B39C());
+    ~Arr_0000B39C();
+    void Clear();
     VArrElem *data;
     s32 count;
     s32 capacity;
+    VAlloc_0000B39C alloc;
+};
+class Arr_0000A670 {
+public:
+    Arr_0000A670(const VAlloc_0000A670 &a = VAlloc_0000A670());
+    ~Arr_0000A670();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000A670 alloc;
+};
+class Arr_0000B438 {
+public:
+    Arr_0000B438(const VAlloc_0000B438 &a = VAlloc_0000B438());
     ~Arr_0000B438();
+    void Clear();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000B438 alloc;
 };
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000B478 {
+/* a {data, count, capacity} array of VArrElem (vector-like), real name unknown */
+class Arr_0000E254 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    void Clear();
+    Arr_0000E254(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_0000E2CC");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FE50 is data (vptr = label - 8 + 8) */
+class Class_0001FE50 {
+public:
+    Class_0001FE50(s32 arg1);
+    virtual ~Class_0001FE50();
+    s32 unk4;
+    Arr_0000B39C unk8;
+    Arr_0000A670 unk18;
+    Arr_0000B438 unk28;
+    s32 unk38;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FFD8 is data (vptr = label - 8 + 8) */
+class Class_0001FFD8 {
+public:
+    Class_0001FFD8();
+    virtual ~Class_0001FFD8();
+
+    Arr_0000E254 unk4;
 };
 #endif
 
@@ -598,8 +713,39 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n) __asm__("func_00011308");
+    void ReserveAtLeast(s32 n) __asm__("func_000111CC");
     void PushBack(const VStr &s);
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000201C8 is data (vptr = label - 8 + 8) */
+class Class_000201C8 {
+public:
+    Class_000201C8(s32 n);
+    virtual ~Class_000201C8();
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000200D0 is data (vptr = label - 8 + 8) */
+class Class_000200D0 : public Class_000201C8 {
+public:
+    Class_000200D0(s32 n);
+    virtual ~Class_000200D0();
+    u8 pad2C[0x4];
+    s32 unk30;
+    s8 unk34;
 };
 #endif
 
@@ -717,8 +863,10 @@ typedef struct SuPair120 {
 
 #ifndef __cplusplus
 typedef struct Arr_00004210 Arr_00004210;
+typedef struct Arr_0000A670 Arr_0000A670;
+typedef struct Arr_0000B39C Arr_0000B39C;
 typedef struct Arr_0000B438 Arr_0000B438;
-typedef struct Arr_0000B478 Arr_0000B478;
+typedef struct Arr_0000E254 Arr_0000E254;
 typedef struct Class_0001F5F8 Class_0001F5F8;
 typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
@@ -742,17 +890,24 @@ typedef struct Class_00020010 Class_00020010;
 typedef struct Class_00020098 Class_00020098;
 typedef struct Class_000200B8 Class_000200B8;
 typedef struct Class_000200B8_2 Class_000200B8_2;
+typedef struct Class_000200D0 Class_000200D0;
 typedef struct Class_00020138 Class_00020138;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
 typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct MessageDialog MessageDialog;
+typedef struct PafMutex PafMutex;
 typedef struct PhHandler PhHandler;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
+typedef struct SuObj SuObj;
+typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
+typedef struct VAlloc_0000A670 VAlloc_0000A670;
+typedef struct VAlloc_0000B39C VAlloc_0000B39C;
+typedef struct VAlloc_0000B438 VAlloc_0000B438;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -760,10 +915,16 @@ typedef struct VWStr VWStr;
 struct Arr_00004210 {
     void *vptr;
 };
+struct Arr_0000A670 {
+    void *vptr;
+};
+struct Arr_0000B39C {
+    void *vptr;
+};
 struct Arr_0000B438 {
     void *vptr;
 };
-struct Arr_0000B478 {
+struct Arr_0000E254 {
     void *vptr;
 };
 struct Class_0001F5F8 {
@@ -786,6 +947,18 @@ struct Class_0001F988_2 {
 };
 struct Class_0001F9F8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x38];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
 };
 struct Class_0001F9F8_2 {
     void *vptr;
@@ -797,8 +970,9 @@ struct Class_0001F9F8_2 {
 struct Class_0001FA18 {
     void *vptr;
     u8 pad4[0x18];
-    s32 unk1C;
-    u8 pad20[0x8];
+    UnkPolyObj *unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
     s32 unk28;
 };
 struct Class_0001FA18_2 {
@@ -819,6 +993,20 @@ struct Class_0001FDF8 {
 };
 struct Class_0001FE08 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 pad1E[0x2];
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 unk29;
 };
 struct Class_0001FE18 {
     void *vptr;
@@ -828,6 +1016,9 @@ struct Class_0001FE30 {
 };
 struct Class_0001FE50 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x30];
+    s32 unk38;
 };
 struct Class_0001FE90 {
     void *vptr;
@@ -858,25 +1049,77 @@ struct Class_000200B8 {
 struct Class_000200B8_2 {
     void *vptr;
     u8 pad4[0x18];
-    s32 unk1C;
-    u8 pad20[0x8];
+    UnkPolyObj *unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
     s32 unk28;
+};
+struct Class_000200D0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 pad20[0x10];
+    s32 unk30;
+    s8 unk34;
 };
 struct Class_00020138 {
     void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_000201C8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_000201C8_2 {
     void *vptr;
 };
 struct Class_000201C8_v102 {
     void *vptr;
-    u8 pad4[0x54];
+    u8 pad4[0xC];
+    s32 unk10;
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+    u8 pad53[0x5];
     s32 unk58;
 };
 struct MessageDialog {
+    void *vptr;
+};
+struct PafMutex {
     void *vptr;
 };
 struct PhHandler {
@@ -896,7 +1139,22 @@ struct Str_0000053C {
 struct Str_00003AAC {
     void *vptr;
 };
+struct SuObj {
+    void *vptr;
+};
+struct UnkPolyObj {
+    void *vptr;
+};
 struct VAlloc {
+    void *vptr;
+};
+struct VAlloc_0000A670 {
+    void *vptr;
+};
+struct VAlloc_0000B39C {
+    void *vptr;
+};
+struct VAlloc_0000B438 {
     void *vptr;
 };
 struct VList {
@@ -1254,6 +1512,7 @@ void func_000046E0(s32 arg0);
 s32 func_00004824(void *);
 s32 func_00004900(void *arg0);
 s32 func_0000494C(s32, s32, s32);
+void func_00004A04(void *self, s32 owner, s32 arg2);
 s32 func_00004BDC(struct Unk_func_00004BDC_0 *arg0);
 u32 func_00004C34(void *arg0, u32 arg1);
 void func_00004CC4(void *d, void *a);
@@ -1835,7 +2094,6 @@ s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt
 void sceKernelDcacheWritebackAll(void);
 M2C_UNK sceKernelDelayThread(s32);
 s32 sceKernelDeleteEventFlag(s32);
-s32 sceKernelDeleteSema(s32);
 s32 sceKernelDeleteThread(s32);
 s32 sceKernelDeleteVpl(s32 uid);
 s32 sceKernelExitThread(s32);

@@ -1,0 +1,248 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_utility_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p);
+
+/* the module's instance of the paf smart pointer for Rc_000156E0 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
+#include "paf.h"
+
+#if FW_VERSION == 100
+SuMem_00012980::SuMem_00012980(const VAlloc_00012980 &) : data(NULL), count(0), capacity(0) {
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14SuMem_00012980D1Ev);
+
+SuMem_00012A5C::SuMem_00012A5C(const VAlloc_00012A5C &) : unk0(NULL), unk4(0), unk8(0) {
+}
+
+SuMem_00012A5C::~SuMem_00012A5C() {
+    void *data = this->unk0;
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = this->unk4 - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012A9C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012AF0);
+
+void func_00012B78(SuList *l) {
+    SuListNode *n;
+
+    l->count = 0;
+    n = (SuListNode *) sce_paf_private_malloc2(sizeof(SuListNode));
+    l->head = n;
+    n->next = n;
+    l->head->prev = l->head;
+}
+
+void func_00012BB4(void **arg0) {
+    void *temp_s0;
+    void *var_a0;
+    void *var_v0;
+
+    var_a0 = *arg0;
+    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    if (var_v0 != var_a0) {
+        do {
+            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            sce_paf_private_free2(var_v0);
+            var_a0 = *arg0;
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_a0);
+    }
+    sce_paf_private_free2(var_a0);
+}
+
+void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
+    M2C_UNK *temp_v0;
+    M2C_UNK *var_v1;
+    void *temp_s0;
+    struct Unk_func_00012C0C_var_v0 *var_v0;
+
+    var_v1 = arg0->unk0;
+    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    if (var_v0 != var_v1) {
+        do {
+            temp_s0 = var_v0->unk4;
+            sce_paf_private_free2(var_v0);
+            var_v1 = arg0->unk0;
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_v1);
+    }
+    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    arg0->unk4 = 0;
+    temp_v0 = arg0->unk0;
+    *temp_v0 = temp_v0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012C68);
+
+s32 func_00012CF0(s32 arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+    s32 var_v0;
+
+    func_00012BB4((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC);
+    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
+    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
+    var_v0 = temp_v1 < (temp_v0 - 0x14);
+    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
+    if (var_v0 == 0) {
+
+    } else {
+        var_v0 = func_0001300C(arg0, temp_v0 - 0xA);
+    }
+    return var_v0;
+}
+
+void ***func_0000B360(void ***arg0, void *arg1, void **arg2) {
+    void **temp_s0;
+    void *temp_v1;
+
+    temp_v1 = *arg2;
+    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
+    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
+    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    sce_paf_private_free2(temp_v1);
+    *arg0 = temp_s0;
+    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    return arg0;
+}
+
+void func_0000B3C8(void *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    temp_v0 = M2C_FIELD(arg0, s32 *, 4) - 1;
+    M2C_FIELD(arg0, s32 *, 4) = temp_v0;
+    if (temp_v0 >= (temp_v1 - 0x14)) {
+
+    } else {
+        func_0000B734((s32) arg0, temp_v1 - 0xA);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012F78);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001300C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001311C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000B734);
+
+void func_0000B818(void) {
+    sce_paf_private_malloc();
+}
+
+void func_0000B834(void) {
+    sce_paf_private_memalign();
+}
+
+void func_0000B850(void) {
+    sce_paf_private_free();
+}
+
+void func_0000B86C(s32 arg0) {
+    sce_paf_private_qsort();
+}
+
+Class_00025160::Class_00025160(s32 owner) {
+    Reset();
+    this->owner = owner;
+    unk10 = -1;
+    unk14 = -1;
+}
+
+Class_00025160::~Class_00025160() {
+}
+
+void _ZN14Class_000251605ResetEv(void *self) {
+    M2C_FIELD(self, s32 *, 8) = 1;
+    M2C_FIELD(self, s32 *, 0xC) = 0;
+}
+
+void func_0000B978(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 8) = arg1;
+}
+
+void func_00013458(void *arg0, s32 arg1, s32 arg2) {
+    if (M2C_FIELD(arg0, s32 *, 8) & 0x19) {
+        M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+        M2C_FIELD(arg0, s32 *, 0x14) = -1;
+        if ((arg2 & 0xFF) != 1) {
+
+        } else {
+            ((Class_00025160 *) (arg0))->Class_00025160::Reset();
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+        func_0000BA5C(arg0);
+    }
+}
+
+s32 func_0000B9D8(void *arg0, s32 arg1) {
+    s32 var_v1;
+
+    var_v1 = 1;
+    if (!(M2C_FIELD(arg0, s32 *, 8) & 0x18) || (arg1 != M2C_FIELD(arg0, s32 *, 0x10))) {
+        var_v1 = 0;
+    }
+    return var_v1;
+}
+
+s32 func_0000BA00(void *arg0) {
+    return ((u32) M2C_FIELD(arg0, u32 *, 8) >> 4) & 1;
+}
+
+s32 func_0000BA10(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 8) & 0x18) != 0;
+}
+
+s32 func_0000BA20(void *arg0, s32 arg1) {
+    if (!(M2C_FIELD(arg0, u8 *, 8) & 1) && arg1 == M2C_FIELD(arg0, s32 *, 0x10)) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_0000BA4C(void *arg0) {
+    return (M2C_FIELD(arg0, s32 *, 8) & 0x19) == 0;
+}
+
+void func_0000BA5C(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 != 0) {
+        Job_Cancel(0, temp_v0);
+        M2C_FIELD(arg0, s32 *, 8) = 1;
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
+}
+
+Class_00025148::Class_00025148(s32 owner) : Class_00025160(owner) {
+    Init();
+}
+
+Class_00025148::~Class_00025148() {
+}
+
+void Class_00025148::Init() {
+    unk18 = 0;
+    unk1C = 0;
+}
+#endif
