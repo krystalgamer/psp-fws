@@ -2065,7 +2065,21 @@ void func_0000229C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000336C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+SysconfArg &VMap::operator[](const Str_0000077C &key)
+{
+    VMapIter it = Find(key);
+
+    if (it == End()) {
+        VMapPair p;
+        p.key = key;
+        return Insert(p).it.node->kv.value;
+    }
+    return it.node->kv.value;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000022B8);
 #endif
 
@@ -2120,7 +2134,17 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002454);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003538);
-#else
+#endif
+
+#if FW_VERSION == 100
+
+VMapIter VMap::Find(const Str_0000077C &key)
+{
+    return VMapIter(FindNode(key));
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 250) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003990);
 #endif
 
@@ -7564,7 +7588,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013D68);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000BA30);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN15SysconfStrTableC1Ev);
 #endif
 
 #if FW_VERSION < 260

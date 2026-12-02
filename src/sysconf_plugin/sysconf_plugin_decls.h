@@ -77,6 +77,8 @@ public:
 };
 class PhList : public PhWidget {
 public:
+    virtual void vfuncC8();
+    virtual int vfuncCC(int item);       /* +0xCC (1.00; sysconf: after PushBackItem) */
     int PushBackItem(int item);
 };
 class PhMenuList : public PhList {
@@ -298,9 +300,17 @@ public:
     Str_0000077C str;
     s32 unk0C[2];
 };
+/* D_00015348: a table of 12 strings (1.00) */
+class SysconfStrTable {
+public:
+    SysconfStrTable();
+    Str_0000077C str[11];
+    Str_0000077C last;
+};
 /* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
 class SysconfArg {
 public:
+    SysconfArg() : type(0), value(0) {}
     s32 type;
     s32 value;
     Str_0000077C str;
@@ -510,15 +520,33 @@ struct Unk_func_00017AFC_0 {
 };
 
 #ifdef __cplusplus
-struct VMapNode;
-struct VMapPair;
+struct VMapPair {
+    Str_0000077C key;
+    SysconfArg value;
+};
+struct VMapNode {
+    s32 color;
+    VMapNode *left;
+    VMapNode *right;
+    VMapPair kv;
+};
 #endif
 
 #ifdef __cplusplus
+s32 sce_paf_private_strcmp(const char *a, const char *b);
+inline bool operator<(const Str_0000077C &a, const Str_0000077C &b)
+{
+    return a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0;
+}
+/* key comparator (an empty functor) */
+struct VMapLess {
+    bool operator()(const Str_0000077C &a, const Str_0000077C &b) const { return a < b; }
+};
 struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const { return node == o.node; }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -537,6 +565,10 @@ public:
     s32 count;
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00002714");
     VMapInsertResult Insert(const VMapPair &kv);
+    VMapNode *FindNode(const Str_0000077C &key) __asm__("func_00002644");
+    VMapIter Find(const Str_0000077C &key) __asm__("func_00003990");
+    VMapIter End() { return VMapIter(0); }
+    SysconfArg &operator[](const Str_0000077C &key) __asm__("func_000022B8");
 };
 #endif
 
@@ -574,6 +606,7 @@ typedef struct Str_00000B48 Str_00000B48;
 typedef struct Str_00000B48Local Str_00000B48Local;
 typedef struct SysconfArg SysconfArg;
 typedef struct SysconfPageMgr SysconfPageMgr;
+typedef struct SysconfStrTable SysconfStrTable;
 typedef struct VMap VMap;
 struct Class_000187C8 {
     void *vptr;
@@ -663,6 +696,9 @@ struct SysconfPageMgr {
     u8 pad4[0x2C];
     s32 unk30;
     const char *unk34;
+};
+struct SysconfStrTable {
+    void *vptr;
 };
 struct VMap {
     void *vptr;

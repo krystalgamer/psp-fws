@@ -708,3 +708,4 @@ _ZN14SysconfPageMgrC1Ei = 0x0000E5D8; // type:func
 _ZN14SysconfPageMgrD1Ev = 0x0000EE64; // type:func
 _ZN11PmPageArrayD1Ev = 0x000006F4; // type:func
 _ZN12Str_00000B48aSERKS_ = 0x00004BA0; // type:func
+_ZN15SysconfStrTableC1Ev = 0x0000BA30; // type:func
