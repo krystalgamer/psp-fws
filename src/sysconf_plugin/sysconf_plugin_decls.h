@@ -61,11 +61,17 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
-class PhNumSpin : public PhWidget {
+class PhSpin : public PhWidget {
+public:
+    int SetSelected(int index);
+};
+class PhNumSpin : public PhSpin {
 public:
     static const char *WidgetType();
 
     const char *unk4;       /* +0x04 the widget name */
+    u8 unk8[0x1D0 - 0x8];
+    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
 };
 class PhList : public PhWidget {
 public:
@@ -519,6 +525,7 @@ typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
+typedef struct PhSpin PhSpin;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_000074D0 Rc_000074D0;
 typedef struct Str_0000077C Str_0000077C;
@@ -570,8 +577,13 @@ struct PhMenuList {
 struct PhNumSpin {
     void *vptr;
     const char *unk4;
+    u8 pad8[0x1C8];
+    paf::PhWidget *unk1D0;
 };
 struct PhScene {
+    void *vptr;
+};
+struct PhSpin {
     void *vptr;
 };
 struct PhXmList {
@@ -710,6 +722,7 @@ extern const char D_0001A744[];
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
+extern const char D_0001B1D0[];
 extern const u16 D_0001B320[];
 extern const char D_0001B3C0[];
 extern M2C_UNK D_0001B720;
@@ -960,6 +973,7 @@ void func_00004B64(paf::PhWidget *w);
 void func_00004C48(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004D08(void);
 s32 func_00004D34(s32, s32);
+const u16 *func_00004D68(void);
 void func_00004DB0(void);
 void func_00004DD0(void);
 void func_00004E4C(s32 arg0);
@@ -1409,6 +1423,7 @@ s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *titl
 #endif
 s32 sceVshCommonGui_ADB52779(s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
+s32 sceVshCommonUtil_3412B578(char *pin);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
 s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);
 s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, void *out);
@@ -1416,6 +1431,7 @@ s32 sceVshCommonUtil_79FF29A4(s32 *out);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 s32 sceVshCommonUtil_8727574A(void *buf, s32 *a);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
+s32 sceVshCommonUtil_BA7237F4(char *name);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);

@@ -7256,7 +7256,26 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00011CC8);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00014EC0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00014240(paf::PhNumSpin *spin)
+{
+    Str_0000077CLocal name(spin->unk4);
+    s32 i = name.str[name.str.len - 1] - '0';
+    char pin[5];
+    s32 err;
+
+    sce_paf_private_memset(pin, 0, 5);
+    err = sceVshCommonUtil_3412B578(pin);
+    if (err != 0) {
+        func_0000D430(spin->unk1D0, err, func_0000D3C8, 0);
+        sce_paf_private_snprintf(pin, 5, "0000");
+    }
+    D_0001F84C[i] = pin[i] - '0';
+    spin->SetSelected(pin[i] - '0');
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014240);
 #endif
 
@@ -8879,6 +8898,7 @@ s32 func_0000EAF0_3(SysconfPageMgr *mgr, s32 index, s32 flags)
     mgr->menuPage.Assign(page);
     return 0;
 }
+
 /* three unreferenced empty strings follow "mlist" in 1.00 */
 __asm__(".section .rodata\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.previous");
 #endif
