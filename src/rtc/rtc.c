@@ -915,7 +915,52 @@ s32 func_000030C4(const s8 *s) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/rtc", func_00003188);
+s32 func_00003188(const char *s) {
+    s32 ret;
+
+    switch ((s[0] << 16) | (s[1] << 8) | s[2]) {
+    case 0x4A616E:
+        ret = 1;
+        break;
+    case 0x466562:
+        ret = 2;
+        break;
+    case 0x4D6172:
+        ret = 3;
+        break;
+    case 0x417072:
+        ret = 4;
+        break;
+    case 0x4D6179:
+        ret = 5;
+        break;
+    case 0x4A756E:
+        ret = 6;
+        break;
+    case 0x4A756C:
+        ret = 7;
+        break;
+    case 0x417567:
+        ret = 8;
+        break;
+    case 0x536570:
+        ret = 9;
+        break;
+    case 0x4F6374:
+        ret = 10;
+        break;
+    case 0x4E6F76:
+        ret = 11;
+        break;
+    case 0x446563:
+        ret = 12;
+        break;
+    default:
+        ret = -1;
+        break;
+    }
+    return ret;
+}
 #endif
 
 s32 parseDigits2(const char *s) {
