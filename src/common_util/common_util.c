@@ -1016,6 +1016,14 @@ INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_51084913);
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_34AC94F9);
 
 INCLUDE_ASM("nonmatchings/common_util", sceVshCommonUtil_F67C5B26);
+#elif FW_VERSION == 100
+void vsh::FormatFileSizeString(wchar_t *buf, int n, unsigned int size) {
+    if (size <= 0x9C3C00) {
+        sce_paf_private_swprintf((u16 *) buf, n, D_00008A24, (size + 0x3FF) >> 10);
+    } else {
+        sce_paf_private_swprintf((u16 *) buf, n, D_00008A30, (size + 0xFFFFF) >> 20);
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh20FormatFileSizeStringEPwij);
 #endif

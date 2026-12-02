@@ -136,6 +136,8 @@ extern s32 D_000080C0;
 extern s32 D_000080C4;
 extern func_ptr D_000088E8[];
 extern u16 D_00008A14[];
+extern const u16 D_00008A24[];
+extern const u16 D_00008A30[];
 extern char D_00008A5C[];
 extern char D_00008A7C[];
 extern wchar_t D_00008AD0[];

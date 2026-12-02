@@ -210,6 +210,8 @@
   "D_000080C4": "extern s32 D_000080C4;",
   "D_000088E8": "extern func_ptr D_000088E8[];",
   "D_00008A14": "extern u16 D_00008A14[];",
+  "D_00008A24": "extern const u16 D_00008A24[];",
+  "D_00008A30": "extern const u16 D_00008A30[];",
   "D_00008A5C": "extern char D_00008A5C[];",
   "D_00008A7C": "extern char D_00008A7C[];",
   "D_00008AD0": "extern wchar_t D_00008AD0[];",
