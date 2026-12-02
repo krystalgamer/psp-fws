@@ -1023,7 +1023,55 @@ INCLUDE_ASM("nonmatchings/rtc", func_00003374);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/rtc", func_00002D34);
+s32 func_00002D34(char *buf, const u64 *srcTick) {
+    pspTime t;
+    u64 tick;
+
+    sceRtcTickAddMinutes(&tick, srcTick, g_rtc.unkC + g_rtc.unk8);
+    sceRtcSetTick(&t, &tick);
+    switch (g_rtc.unk4) {
+    case 0:
+        buf = formatDigits2(buf, t.hour);
+        *buf++ = ':';
+        buf = formatDigits2(buf, t.minutes);
+        *buf++ = ':';
+        buf = formatDigits2(buf, t.seconds);
+        break;
+    case 1:
+        if (t.hour < 12) {
+            /* FAKE: identical arms, steer regalloc/CSE */
+            if (t.seconds || t.minutes) {
+                buf = formatDigits2(buf, t.hour);
+                *buf++ = ':';
+                buf = formatDigits2(buf, t.minutes);
+                *buf++ = ':';
+                buf = formatDigits2(buf, t.seconds);
+                *buf++ = ' ';
+                *buf++ = 'A';
+            } else {
+                buf = formatDigits2(buf, t.hour);
+                *buf++ = ':';
+                buf = formatDigits2(buf, t.minutes);
+                *buf++ = ':';
+                buf = formatDigits2(buf, t.seconds);
+                *buf++ = ' ';
+                *buf++ = 'A';
+            }
+        } else {
+            buf = formatDigits2(buf, t.hour - 12);
+            *buf++ = ':';
+            buf = formatDigits2(buf, t.minutes);
+            *buf++ = ':';
+            buf = formatDigits2(buf, t.seconds);
+            *buf++ = ' ';
+            *buf++ = 'P';
+        }
+        *buf++ = 'M';
+        break;
+    }
+    *buf = '\0';
+    return 0;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/rtc", sceRtcFormatRFC2822);
