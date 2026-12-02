@@ -172,11 +172,37 @@ end:
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartServer);
+
+s32 sceNetAdhocDownloadAbortReplySession(void)
+{
+    s32 ret;
+    s32 intr;
+
+    ret = 0x80410C01;
+    if (D_00002390 == 0)
+        goto end;
+    ret = 0x80410C05;
+    if (D_00002394 == NULL)
+        goto end;
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00002394->state == 3) {
+        D_00002394->state = 5;
+        sceKernelSetEventFlag(D_00002394->unk18, 2);
+        sceKernelCpuResumeIntr(intr);
+        ret = 0;
+    } else {
+        ret = intr; /* FAKE: temp reuse, steers regalloc */
+        sceKernelCpuResumeIntr(ret);
+        ret = 0x80410C07;
+    }
+end:
+    return ret;
+}
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortReplySession);
-
-#if FW_VERSION < 201
+#else
 s32 sceNetAdhocDownloadAbortSend(void)
 {
     s32 ret;
@@ -337,9 +363,35 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadInitClient)
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient);
-#endif
 
+s32 sceNetAdhocDownloadAbortRequestSession(void)
+{
+    s32 ret;
+    s32 intr;
+
+    ret = 0x80410C01;
+    if (D_000023C0 == 0)
+        goto end;
+    ret = 0x80410C05;
+    if (D_000023C4 == NULL)
+        goto end;
+    intr = sceKernelCpuSuspendIntr();
+    if (D_000023C4->state == 2) {
+        D_000023C4->state = 4;
+        sceKernelSetEventFlag(D_000023C4->unk18, 2);
+        sceKernelCpuResumeIntr(intr);
+        ret = 0;
+    } else {
+        ret = intr; /* FAKE: temp reuse, steers regalloc */
+        sceKernelCpuResumeIntr(ret);
+        ret = 0x80410C07;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRequestSession);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortRecv(void)
