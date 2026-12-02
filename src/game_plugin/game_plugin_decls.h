@@ -1408,7 +1408,7 @@ s32 func_00006768(void);
 void func_00006768(void);
 #endif
 #ifdef __cplusplus
-void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
+s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);
 #endif
 void func_00006974(void);
 #ifdef __cplusplus

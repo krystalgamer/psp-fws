@@ -192,7 +192,7 @@
   "func_00006664": "void *func_00006664(void **arg0);",
   "func_0000670C": "void func_0000670C(void);",
   "func_00006768": "#if FW_VERSION >= 201 && FW_VERSION < 282\ns32 func_00006768(void);\n#else\nvoid func_00006768(void);\n#endif",
-  "func_00006790": "#ifdef __cplusplus\nvoid func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);\n#endif",
+  "func_00006790": "#ifdef __cplusplus\ns32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);\n#endif",
   "func_00006974": "void func_00006974(void);",
   "func_00006994": "#ifdef __cplusplus\ns32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);\n#endif",
   "func_00006B24": "#ifdef __cplusplus\nvoid func_00006B24(bool on, float t);\n#endif",
