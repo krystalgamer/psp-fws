@@ -147,3 +147,4 @@ __malloc_current_mallinfo = 0x0000F5B8;
 __lc_ctype = 0x0000F148; // rom:0xF1C8
 __thenan_df = 0x0000C040; // size:0x18
 charset = 0x0000F144; // rom:0xF1C4
+__clz_tab = 0x0000C058; // rom:0xC0D8
