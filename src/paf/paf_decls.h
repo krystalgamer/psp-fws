@@ -9277,6 +9277,7 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0);
 s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0);
 s32 func_00100D40(struct Unk_func_00100D40_0 *arg0);
 s32 func_00100D54(s32);
+u16 func_0010164C(u32);
 M2C_UNK func_00101718(void *);
 void func_001017B4(struct Unk_func_001017B4_0 *arg0);
 u8 func_00101818(struct Unk_func_00101818_0 *arg0, s32 arg1);
