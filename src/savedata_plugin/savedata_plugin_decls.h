@@ -1583,7 +1583,7 @@ extern M2C_UNK D_00020768;
 #if FW_VERSION == 100
 extern s32 D_00020A08;
 #endif
-extern s32 D_00020CA0;
+extern M2C_UNK D_00020CA0;
 extern M2C_UNK D_00020CB8;
 extern SuEntry34 D_00020FF4; /* the empty entry */
 extern M2C_UNK D_00021038;
@@ -1621,7 +1621,7 @@ extern s32 D_000224F8;
 extern s32 D_00022508;
 extern M2C_UNK D_00022518;
 extern s32 D_00022560;
-extern M2C_UNK D_00022578;
+extern s32 D_00022578;
 extern M2C_UNK D_000226A0;
 extern M2C_UNK D_000226B8;
 extern M2C_UNK D_000226D0;
@@ -1733,7 +1733,7 @@ void _ZN14Class_00022508D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00022518D0Ev(M2C_UNK **arg0);
 s32 _ZN14Class_00022518D1Ev(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
 void _ZN14Class_00022578C1Ei(struct Unk_func_000040AC_0 *arg0, s32 arg1);
-s32 _ZN14Class_00022578C2Ei(s32, s32);
+void _ZN14Class_00022578C2Ei(void *arg0, s32 arg1);
 void _ZN14Class_000226A0C1Ei(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
 s32 _ZN14Class_000226A0C2Ei(s32, s32);
 void _ZN14Class_000226B8D0Ev(M2C_UNK **arg0);
