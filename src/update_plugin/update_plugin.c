@@ -2573,7 +2573,7 @@ void func_00003C04(UpdApp *app) {
     } else {
         ((VStr *) (temp_s0 + 0x50))->~VStr();
         ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170(temp_s0 + 4);
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00005AD0 = 0;
     }
@@ -2602,7 +2602,7 @@ void func_00003C04(UpdApp *app) {
     } else {
         ((VStr *) (temp_s0 + 0x64))->~VStr();
         ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170(temp_s0 + 4);
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_000076DC = 0;
     }
@@ -2619,7 +2619,7 @@ void func_00003C04(UpdApp *app) {
     } else {
         ((VStr *) (temp_s0 + 0x68))->~VStr();
         ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170(temp_s0 + 4);
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00007538 = 0;
     }
@@ -2680,7 +2680,7 @@ void func_000053BC(void) {
     } else {
         ((VStr *) (temp_s0 + 0x64))->~VStr();
         ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170(temp_s0 + 4);
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00008570 = 0;
     }
@@ -2697,7 +2697,7 @@ void func_000053BC(void) {
     } else {
         ((VStr *) (temp_s0 + 0x64))->~VStr();
         ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170(temp_s0 + 4);
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00007EDC = 0;
     }
