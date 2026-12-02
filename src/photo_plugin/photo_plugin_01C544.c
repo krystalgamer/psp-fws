@@ -258,13 +258,7 @@ void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
-
-void func_0001F7F4(void) {
-    func_0001F760(1, 0xFFFF);
-}
-
-void func_0001F814(void) {
-    func_0001F760(0, 0xFFFF);
-}
+/* a path string, constructed and destroyed by this TU's static initialization (func_0001F760, called by
+   _GLOBAL__I/_D func_0001F7F4/func_0001F814 from .ctors/.dtors) */
+Str_0000389C D_0002571C(D_00025030);
 #endif

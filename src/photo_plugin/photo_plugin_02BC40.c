@@ -1162,7 +1162,12 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024EA4);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024EA8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+/* two path strings, constructed and destroyed by this TU's static initialization (func_0001E0C8, called by
+   _GLOBAL__I/_D func_0001E194/func_0001E1B4 from .ctors/.dtors) */
+Str_0000389C D_000248D0(D_00024E80);
+Str_0000389C D_000248DC(D_00023FA8);
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E0C8);
 #endif
 
@@ -1172,7 +1177,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FFC);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00026000);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 103
 void func_0001E194(void) {
     func_0001E0C8(1, 0xFFFF);
 }
@@ -1912,4 +1917,9 @@ void func_00021E38(s32 **arg0) {
     *arg0 = &D_00025100;
     _ZN14Class_000250D0D2Ev((s32) arg0);
 }
+#endif
+
+#if FW_VERSION == 100
+/* the static initialization's string, at the end of this TU's rodata with zero words after it */
+__asm__(".section .rodata\n.align 2\nD_00023FA8: .asciz \"/PSP/PHOTO\"\n.align 2\n.space 12\n.previous");
 #endif

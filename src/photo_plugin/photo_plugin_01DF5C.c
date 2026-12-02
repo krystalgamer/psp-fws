@@ -158,13 +158,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000206AC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020738);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000216C4);
-
-void func_00021790(void) {
-    func_000216C4(1, 0xFFFF);
-}
-
-void func_000217B0(void) {
-    func_000216C4(0, 0xFFFF);
-}
+/* two path strings, constructed and destroyed by this TU's static initialization (func_000216C4, called by
+   _GLOBAL__I/_D func_00021790/func_000217B0 from .ctors/.dtors) */
+Str_0000389C D_00025728(D_00024240);
+Str_0000389C D_00024904(D_00024244);
 #endif
+
+/* the static initialization's strings, at the end of this TU's rodata with zero words after them */
+__asm__(".section .rodata\n.align 2\nD_00024240: .asciz \"/\"\n.align 2\nD_00024244: .asciz \"DCIM\"\n.align 2\n.space 12\n.previous");
