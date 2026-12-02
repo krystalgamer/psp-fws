@@ -249,6 +249,10 @@ public:
 };
 }
 namespace paf {
+class PhMicon {
+public:
+    int IsPlaying(int) const;
+};
 class PhXmBar : public PhWidget {
 public:
     int GetFocusedItemIndex(int);
@@ -856,6 +860,14 @@ typedef struct VmMainC0 {
     VmMainC0Item *unk28;
 } VmMainC0;
 
+#ifdef __cplusplus
+/* the main object's unk70 (real type unknown) */
+struct VmMainContent {
+    u8 unk0[0x18];
+    paf::PhMicon *micon;
+};
+#endif
+
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
     void *unk0[21];
@@ -927,7 +939,7 @@ struct Unk_D_0003089C {
     s32 unk64;
     s32 unk68;
     s32 unk6C;
-    void *unk70;
+    VmMainContent *unk70;
     s32 unk74;
     VshDims dims;           /* 0x78 */
     s32 unk8C[2];
@@ -1000,6 +1012,7 @@ typedef struct Mp_00009514 Mp_00009514;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
+typedef struct PhMicon PhMicon;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
@@ -1062,6 +1075,9 @@ struct PhHandler {
     void *vptr;
 };
 struct PhList {
+    void *vptr;
+};
+struct PhMicon {
     void *vptr;
 };
 struct PhXmBar {
@@ -1274,7 +1290,9 @@ extern M2C_UNK D_0002ABE0;
 #endif
 extern M2C_UNK D_0002ABF0;
 extern const char D_0002AC20[];
+extern const char D_0002ACB4[];
 extern const char D_0002ACC4[];
+extern const char D_0002ACD4[];
 extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern M2C_UNK D_0002AD58;
@@ -1650,6 +1668,7 @@ void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
 void func_0000775C(paf::PhEvent *ev);
 #endif
+void func_00007A58(s32 result, s32 b, s32 c, void *arg);
 void func_00007AE4(void);
 s32 func_00007BE0(s32 arg0, s32 arg1);
 s32 func_00007CDC(s32);
@@ -1733,7 +1752,7 @@ void func_0000CABC(void *arg0);
 #endif
 s32 func_0000CAC4(void);
 #if FW_VERSION == 100
-s32 func_0000CAFC(s32);
+s32 func_0000CAFC(Unk_D_0003089C *m);
 #endif
 M2C_UNK func_0000CD00(...);
 s32 func_0000CD88(void);
@@ -1821,8 +1840,14 @@ s32 func_000100BC(VshDims *d, s32 *out);
 #if FW_VERSION == 100
 void func_00010208(void);
 #endif
+#ifdef __cplusplus
+void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+#endif
 void func_00010294(void);
 M2C_UNK func_000102BC(...);
+#ifdef __cplusplus
+void func_00010328(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+#endif
 void func_000103D0(void);
 void func_00010400(void);
 void func_00010D9C(s32 *arg0, s32 arg1);
@@ -1914,12 +1939,14 @@ void func_00015640(void **arg0);
 M2C_UNK func_00015838(...);
 void func_00015950(Unk_D_0003089C *);
 s32 func_00015A70(s32);
-s32 func_00015B4C(s32);
+s32 func_00015B4C(Unk_D_0003089C *m);
 void func_000162C8(struct Unk_func_000162C8_0 *arg0);
 M2C_UNK func_00016310(void *, s32, s32);
 s32 func_000163A0(s32);
 s32 func_00016458(s32);
 s32 func_000165C8(s32);
+s32 func_000166FC(Unk_D_0003089C *m, s32 v);
+s32 func_00016814(Unk_D_0003089C *m, s32 v);
 s32 func_00016904(void);
 void func_0001691C(void);
 void func_0001696C(s32 arg0);

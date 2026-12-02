@@ -6716,7 +6716,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00007880);
 INCLUDE_ASM("nonmatchings/vshmain", func_00009CC8);
 
 void func_00009D4C(void) {
-    if (func_00015B4C((s32) D_0003089C) == 0) {
+    if (func_00015B4C(D_0003089C) == 0) {
 
     } else if (M2C_FIELD(M2C_FIELD(D_0003089C, void **, (0x328 + LAYOUT_152_P4)), s32 (**)(), 0x58)() != 0) {
         func_00007CDC(0);
@@ -6805,7 +6805,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00012A2C);
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0x2B] == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x978), s32 (**)(), 0x78)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x978), s32 (**)(), 0x78)() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00013CB4(M2C_FIELD(D_0003089C, s32 *, 0xE4));
             M2C_FIELD(D_0003089C, s32 *, 0xE8) = 1;
@@ -6819,7 +6819,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0x27] == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x8F4), s32 (**)(), 0x78)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x8F4), s32 (**)(), 0x78)() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00013CB4(M2C_FIELD(D_0003089C, s32 *, 0xE0));
             M2C_FIELD(D_0003089C, s32 *, 0xE4) = 1;
@@ -6833,7 +6833,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0x1B] == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x8E0), s32 (**)(), 0x78)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x8E0), s32 (**)(), 0x78)() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00013570(M2C_FIELD(D_0003089C, s32 *, 0xD4));
             M2C_FIELD(D_0003089C, s32 *, 0xD8) = 1;
@@ -6847,7 +6847,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0xF] == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x4BC), s32 (**)(), 0x78)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x4BC), s32 (**)(), 0x78)() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00011AC4(M2C_FIELD(D_0003089C, s32 *, 0xC8));
             M2C_FIELD(D_0003089C, s32 *, 0xCC) = 1;
@@ -6861,7 +6861,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[0xB] == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x4B8), s32 (**)(), 0x78)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x4B8), s32 (**)(), 0x78)() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00011AC4(M2C_FIELD(D_0003089C, s32 *, 0xC4));
             M2C_FIELD(D_0003089C, s32 *, 0xC8) = 1;
@@ -6875,7 +6875,7 @@ void func_00012AA4(void) {
 void func_00012AA4(void) {
     if (D_0003089C->padCD[7] == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x4B4), s32 (**)(), 0x78)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(M2C_FIELD(D_0003089C, void **, 0x4B4), s32 (**)(), 0x78)() != 0)) {
         if (func_0001AE48((struct Unk_D_0003089C *) D_0003089C) == 0) {
             func_00012EEC(0, 0);
         }
@@ -6891,7 +6891,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000133CC);
 void func_00012AA4(void) {
     if (D_0003089C->unkCC == 0) {
 
-    } else if ((func_00015B4C((s32) D_0003089C) != 0) && (M2C_FIELD(D_0003089C->unk4AC, s32 (**)(), 0x74)() != 0)) {
+    } else if ((func_00015B4C(D_0003089C) != 0) && (M2C_FIELD(D_0003089C->unk4AC, s32 (**)(), 0x74)() != 0)) {
         if (func_0001AE48(D_0003089C) == 0) {
             func_00012EEC(0, 0);
         }
@@ -10603,9 +10603,19 @@ void func_00014D94(void) {
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/vshmain", D_00018768);
+
+void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    if (!((ev->unk8 >> 8) & 0x80)) {
+        if (D_0003089C->unk70 != 0) {
+            sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
+        }
+        vsh::OptionMenu::Close(D_0001A9C0, D_0002ACB4, 0);
+        D_0001A9C0->PageActivate(D_0002ACC4);
+    }
+}
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/vshmain", func_00010210);
 #endif
 
