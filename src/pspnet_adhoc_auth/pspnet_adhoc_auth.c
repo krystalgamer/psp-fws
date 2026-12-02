@@ -959,7 +959,38 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003540);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_000037C8);
 
+#if FW_VERSION == 100
+typedef struct { char b[4]; } AuthSeq4;
+
+void func_00003970(AuthCtx *ctx, Peer *peer, char *pkt)
+{
+	AuthSeq4 tmp;
+	unsigned int seq;
+	char *hdr;
+	int intr;
+
+	if (peer == NULL || peer->state != 4)
+		return;
+	hdr = pkt + 0x14;
+	if (sceMemab_driver_B54E1AA7(&peer->sa, pkt + 0x34, 0x10, hdr, 1, 0) < 0)
+		return;
+	tmp = *(AuthSeq4 *)(pkt + 0x34);
+	seq = ntohl(*(unsigned int *)&tmp);
+	*(unsigned int *)&tmp = seq;
+	if (M2C_FIELD(peer, unsigned int *, 0x2F8) < seq) {
+		M2C_FIELD(peer, unsigned int *, 0x2F8) = seq;
+		intr = sceKernelCpuSuspendIntr();
+		if (M2C_FIELD(peer, int *, 0x2E8) > 0) {
+			sceKernelCancelAlarm(M2C_FIELD(peer, int *, 0x2E8));
+			M2C_FIELD(peer, int *, 0x2E8) = 0;
+		}
+		M2C_FIELD(peer, int *, 0x2E8) = sceKernelSetAlarm(ctx->unkE8, func_000035C4, (char *)peer + 0x2C4);
+		sceKernelCpuResumeIntr(intr);
+	}
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003970);
+#endif
 
 #if FW_VERSION < 303
 s32 func_000034C0(void **arg0) {
