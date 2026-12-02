@@ -190,11 +190,18 @@ public:
 
 #ifdef __cplusplus
 extern char PRX_ZERO;
+/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot (common_gui idiom) */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 /* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 {
 public:
     u16 *buf;
     s32 len;
+    Str_0000F020(const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
     Str_0000F020(const Str_0000F020 &o) : buf((u16 *) &PRX_ZERO), len(0) {
         *this = o;
     }
@@ -1146,6 +1153,7 @@ typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_00003E3CLocal Str_00003E3CLocal;
 typedef struct Str_0000F020 Str_0000F020;
 typedef struct Str_0000F020Local Str_0000F020Local;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VMap VMap;
 typedef struct VStrArray VStrArray;
@@ -1234,6 +1242,9 @@ struct Str_0000F020Local {
     void *vptr;
     u8 pad4[0x4];
     s32 unk08[3];
+};
+struct VAlloc {
+    void *vptr;
 };
 struct VList {
     void *vptr;
@@ -1471,7 +1482,9 @@ extern s32 D_0002B20C;
 extern s32 D_0002B218;
 extern const char D_0002B22C[];
 extern const char D_0002B240[];
+extern const char D_0002B250[];
 extern const char D_0002B25C[];
+extern const char D_0002B268[];
 extern const char D_0002B274[];
 extern const char D_0002B2B0[];
 extern const char D_0002B2C4[];
@@ -2263,6 +2276,8 @@ void func_00020DC0(s32 motion, f32 t);
 void func_00020E2C(u8 show, f32 t);
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
+Str_0000F020 func_000212FC(void);
+Str_0000F020 func_00021364(void);
 u8 func_00021518(u8 on);
 u8 func_0002160C(u8 on);
 u8 func_00021700(u8 on);

@@ -12125,9 +12125,31 @@ s32 *func_0002129C(s32 *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 350)
+Str_0000F020 func_000212FC(void) {
+    Str_0000F020 s;
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B250);
+    if (w != 0) {
+        w->vfuncB4(&s, 0);
+    }
+    return s;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_000212FC);
+#endif
 
+#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 350)
+Str_0000F020 func_00021364(void) {
+    Str_0000F020 s;
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B268);
+    if (w != 0) {
+        w->vfuncB4(&s, 0);
+    }
+    return s;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00021364);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00017238);
