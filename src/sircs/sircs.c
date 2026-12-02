@@ -360,7 +360,28 @@ s32 func_000013F0(void) {
 }
 #endif
 
+#if FW_VERSION < 271
+s32 func_00001428(void) {
+    s32 intr;
+    volatile u32 *hw;
+
+    if (D_00002720.inited == 0)
+        return 0x80020323;
+    intr = sceKernelCpuSuspendIntr();
+    D_00002720.unk2C = 0;
+    D_00002720.unk24 = 0;
+    D_00002720.unk28 = 0;
+    while (!(*(volatile u32 *)0xBE540018 & 0x10))
+        (void)*(volatile u32 *)0xBE540000;
+    hw = (volatile u32 *)0xBE540000;
+    hw[1] = 0xFFFF;
+    sceKernelClearEventFlag(D_00002720.evfId, ~0x10);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001428);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000014DC(void) {
