@@ -54,7 +54,9 @@ class Framework {
 public:
     static Framework *Instance();
 
-    u8 unk0[0x90];
+    u8 unk0[0x8C];
+    u8 unk8C;       /* 0x8C (1.00): sysconf sets it with a sound option */
+    u8 unk8D[3];
     s32 unk90;      /* 0x90 (1.00): the region (0: JP, 1: EN?) */
 };
 }
@@ -1321,6 +1323,7 @@ void func_0000D134(paf::PhWidget *w);
 s32 func_0000D194(void *arg0);
 void func_0000D1A0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D1F4(void);
+void func_0000D1FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D34C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D3BC(void);
 void func_0000D3C8(s32 job, s32 err);
