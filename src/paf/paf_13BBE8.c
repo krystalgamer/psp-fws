@@ -1054,7 +1054,30 @@ void func_000F0588(s16 arg0, s16 arg1, s16 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0628);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0B44);
+s16 func_000F0B44(void) {
+    s16 ret = 0;
+    u8 c;
+    s16 saved;
+
+    if (D_00177EA6 != 0 && D_0017613A == 0 && !(D_00177CDA & 0xC00)
+        && (!(D_00177CDA & 0x80) || !(D_00177CDA & 4)) && D_00178107 != 1) {
+        c = *(u8 *) &D_00177C74;
+        if ((c >= 0x41 && c < 0x5B) || (c >= 0x61 && c < 0x7B)) {
+            saved = D_0017613E;
+            D_0017613E = 1;
+            func_000F0628();
+            func_001454B4();
+            if (c != *(u8 *) &D_00177C74) {
+                D_00176140 = 0;
+                D_00176142 = 0;
+                ret = 1;
+            } else {
+                D_0017613E = saved;
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0C94);
 
@@ -1876,7 +1899,39 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9650);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F97C0);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9B08);
+s16 func_000F9B08(u8 arg0, s16 arg1) {
+    s16 ret = 2;
+
+    if (arg1 >= 4) {
+        goto end;
+    }
+    if (arg1 == 0) {
+        D_001762FC = 0;
+        D_001762FE = 0;
+        D_001762FF = 0;
+        D_00176300 = 0;
+        func_000CA290((s32) &D_00176184, 5);
+    }
+    if (arg0 >= 0x41 && arg0 < 0x5B) {
+        goto end;
+    }
+    D_00176184 = arg0;
+    if (arg1 == 0) {
+        ret = 1;
+    } else if (arg1 == 1 && (D_001762FC & 0x7C00) == 0x3800) {
+        D_00176184 = 0xDD;
+        if (arg0 == 0x27) {
+            ret = 1;
+        } else {
+            ret = 5;
+        }
+    }
+end:
+    if (D_001762FF != 0) {
+        ret |= 0x8000;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9C60);
 
@@ -1967,7 +2022,31 @@ void func_000FB080(u8 *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB18C);
+s32 func_000FB18C(u8 *arg0, s16 arg1, s16 arg2) {
+    u8 c;
+    u8 lo;
+    u8 hi;
+    const u8 *tbl;
+    s16 off;
+    u8 *start;
+
+    off = arg2 ? 2 : 0;
+    start = arg0;
+    tbl = D_00135372;
+    do {
+        c = *arg0++;
+        do {
+            if (*tbl == 0xFF) {
+                D_0017E84C = (s16) ((s32) arg0 - (s32) start - 1);
+                return 1;
+            }
+            lo = *tbl++;
+            hi = *tbl++;
+        } while (c < lo || c > hi);
+        tbl = D_001A0DAC + off;
+    } while (--arg1 > 0);
+    return 0;
+}
 
 s32 func_000FB2DC(s8 arg0) {
     s32 sp4;
@@ -2300,7 +2379,17 @@ u8 func_00100620(s32 arg0, u32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_001006C0);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_0010082C);
+s32 func_0010082C(u8 *arg0, s32 arg1) {
+    s32 i;
+
+    if (!((arg0[arg1] >= 0x81 && arg0[arg1] < 0xA0) || (arg0[arg1] >= 0xE0 && arg0[arg1] < 0xFD))) {
+        return 0;
+    }
+    i = arg1;
+    while (--i >= 0 && ((arg0[i] >= 0x81 && arg0[i] < 0xA0) || (arg0[i] >= 0xE0 && arg0[i] < 0xFD))) {
+    }
+    return (arg1 - i) & 1;
+}
 
 void func_00100978(void *arg0) {
     void *h = arg0;

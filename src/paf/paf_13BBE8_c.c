@@ -157,7 +157,36 @@ s32 func_00103C6C(void **arg0, u16 arg1, u8 **arg2) {
     return M2C_AT(*arg2, u16, 2);
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00103D38);
+s32 func_00103D38(void **arg0, u16 arg1, u8 arg2, s32 **arg3) {
+    u8 *base;
+    PafO0Entry12 *tbl;
+    u8 *e;
+    u8 t;
+    s32 off;
+
+    base = (u8 *) *arg0;
+    if (base == 0) {
+        return 0;
+    }
+    tbl = (PafO0Entry12 *) (base + 0x10);
+    if (tbl[arg1].unk4 == 0) {
+        return 0;
+    }
+    e = base + tbl[arg1].unk4;
+    off = 0;
+    while ((t = M2C_AT(e, u8, 3)) != 0) {
+        if (t == arg2) {
+            off = *(u32 *) e & 0xFFFFFF;
+            break;
+        }
+        e += 4;
+    }
+    if (off == 0) {
+        return 0;
+    }
+    *arg3 = (s32 *) (base + off);
+    return **arg3;
+}
 
 s32 func_00103E90(void **arg0, s32 arg1, void **arg2) {
     u8 *base;
