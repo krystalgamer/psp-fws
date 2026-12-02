@@ -1,6 +1,7 @@
 {
  "funcs": {
   "0_http": "s32 sceHttpSendRequest(s32 req, void *data, u32 size);\ns32 sceHttpGetStatusCode(s32 req, s32 *code);\ns32 sceHttpGetContentLength(s32 req, u64 *len);\ns32 sceHttpReadData(s32 req, void *buf, u32 size);\ns32 sceHttpGetNetworkErrno(s32 req, s32 *err);",
+  "0_paf_resource": "s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);\ns32 PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node, const char *id, s32 *child);\ns32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);\ns32 PAF_Resource_DOMGetNodeData(s32 node);\ns32 PAF_Resource_ResolveRefString(s32 res, s32 data, s32 lang, u8 *flag, const u16 **text, s32 *len);",
   "D_000110D8": "#if FW_VERSION == 100\nM2C_UNK D_000110D8();\n#endif",
   "D_00011B08": "#if FW_VERSION == 100\nM2C_UNK D_00011B08();\n#endif",
   "D_00012394": "#if FW_VERSION == 100\nM2C_UNK D_00012394();\n#endif",

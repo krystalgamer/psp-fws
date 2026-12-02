@@ -5755,7 +5755,23 @@ void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000061B4);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
+{
+    u8 work;
+    s32 page;
+    s32 node;
+    s32 child;
+    s32 len;
+    s32 res = M2C_FIELD(func_0000D204(), s32 *, 0x50);
+
+    PAF_Resource_GetPageNodeByID(res, M2C_FIELD(M2C_FIELD(w, void **, 0x1D0), s32 *, 4), &page);
+    PAF_Resource_DOMGetNodeChildByID(res, page, M2C_FIELD(w, const char **, 4), &node);
+    PAF_Resource_DOMGetNodeChildByPos(res, node, index, &child);
+    s32 data = PAF_Resource_DOMGetNodeData(child);
+    PAF_Resource_ResolveRefString(res, data, M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90), &work, text, &len);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003610);
 #endif
 
