@@ -308,6 +308,7 @@ extern char D_000086E4[];
 extern char D_00008700[];
 extern char D_00008750[];
 extern char D_0000885C[];
+extern u8 D_000089F8[]; /* SceIoDrv "umd" (1.00) */
 extern s32 D_00008A90;
 extern u8 D_00008E18[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -436,6 +437,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence);
 s32 isofs_set_topend_dirsize(IsofsUnit *unit, void *arg1);
 s32 isofs_setup_manager(s32 arg0, s32 maxUnits, s32 maxFiles, s32 fdwCount);
 s32 isofs_umount(SceIoIob *iob);
+s32 look_ctype_table(s32 c);
 s32 memcmp(const void *a, const void *b, SceSize n);
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);
