@@ -672,7 +672,20 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000014F0);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
+    if (!((e->unk8 >> 8) & 0x80) && D_00003D18 == 1) {
+        if (D_00003D20 != 0) {
+            D_00003D20->HideDelete();
+            D_00003D20 = 0;
+        }
+        w->KillTimerCB(1);
+        func_000005F4(2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000F44);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -1174,7 +1187,25 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00001B50(void) {
+    s32 ret;
+
+    D_000046A0.unk0 = -1;
+    sce_paf_private_memset(&D_00003E30, 0, 6);
+    sce_paf_private_memset(D_00003E38, 0, 0x80);
+    D_00003E2C = 0;
+    sce_paf_private_memset(&D_000046A0, 0, 0x10);
+    D_00003EB8 = 0;
+    ret = func_00002110();
+    if (__builtin_expect(ret == 0, 1)) {
+        ret = sceNetAdhocDownloadInitServer(0x2000);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001B50);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1307,7 +1338,23 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E08);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E4C);
 
+#if FW_VERSION == 100
+s32 func_00001EDC(void) {
+    s32 ret;
+
+    D_00003E2C = 1;
+    ret = sceNetAdhocDownloadAbortSend();
+    if (ret >= 0) {
+        while (D_000046A0.unk0 != 4) {
+            paf::Sleep(1000);
+        }
+        ret = Job_Cancel(0, D_00003EB8) ? 0 : 0x80108507;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001EDC);
+#endif
 #else
 s32 func_00002638(void) {
     D_00004608 = 2;
@@ -1401,7 +1448,25 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022D4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000022E8(s32 arg0, s32 arg1) {
+    if (arg0 == 0) {
+        D_00004600 = arg1;
+        D_00003ED0 |= 1;
+    } else if (arg0 == 1) {
+        D_00004600 = 0;
+        D_00003ED0 |= 2;
+    } else if (arg0 == 2) {
+        D_00004600 = 0;
+        D_00003ED0 |= 4;
+    } else if (arg0 == 3) {
+        D_00004600 = 0;
+        D_00003ED0 |= 8;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022E8);
+#endif
 #endif
 
 #if FW_VERSION == 100

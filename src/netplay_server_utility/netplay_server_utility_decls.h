@@ -15,6 +15,10 @@ extern "C" {
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
+    class MessageDialog {
+    public:
+        int HideDelete();
+    };
     int ShowButtonNavigation_Back(bool);
     void Infobar_Close();
 }
@@ -26,7 +30,7 @@ namespace vsh {
 }
 extern "C++" {
 namespace paf {
-    int Sleep(int);
+    void Sleep(int);
 }
 }
 extern "C++" {
@@ -45,6 +49,12 @@ typedef struct NsuCallbacks {
     void *unk30;
     void (*unk34)(u8);
 } NsuCallbacks;
+
+typedef struct NsuEvent {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+} NsuEvent;
 
 typedef struct {
     s32 unk0;
@@ -282,11 +292,19 @@ extern u8 D_00003D14;
 #if FW_VERSION == 100
 extern s32 D_00003D18;
 #endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00003D20;
+#endif
+#endif
 extern M2C_UNK D_00003D24;
 extern s32 D_00003D28;
 extern s32 D_00003E2C;
 extern M2C_UNK D_00003E30;
 extern u8 D_00003E38[0x80];
+#if FW_VERSION == 100
+extern s32 D_00003EB8;
+#endif
 extern s32 D_00003ED0;
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
@@ -315,6 +333,7 @@ extern s32 func_00000E6C;
 extern M2C_UNK func_00000F58;
 extern s32 func_00000FD8;
 
+s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 void _ZN14Class_00004490D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);
@@ -357,6 +376,9 @@ void func_00000B70(void);
 void func_00000B90(void);
 void func_00000D4C(void);
 void func_00000F3C(void);
+#if FW_VERSION == 100
+void func_00000F44(paf::PhWidget *w, NsuEvent *e);
+#endif
 s32 func_00001048(void);
 void func_0000116C(void);
 void func_00001174(void);
@@ -410,6 +432,9 @@ void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
 s32 func_00001ED8(struct Unk_func_00001ED8_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00001EDC(void);
+#endif
 s32 func_00001EE0(struct Unk_func_00001EE0_0 *arg0);
 s32 func_00001EE8(struct Unk_func_00001EE8_0 *arg0);
 s32 func_00001EF0(struct Unk_func_00001EF0_0 *arg0);
@@ -422,7 +447,11 @@ void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1);
 void func_00001F78(M2C_UNK **arg0);
 void func_00001FA0(M2C_UNK **arg0);
 s32 func_00001FB4(void);
+s32 func_00002110(void);
 void func_000022D4(void);
+#if FW_VERSION == 100
+void func_000022E8(s32, s32);
+#endif
 s32 func_00002370(void);
 s32 func_000023A8(void);
 s32 func_000023E0(void);
@@ -452,7 +481,9 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceKernelDelayThread(u32 usec);
 s32 sceNetAdhocDownloadAbortReplySession(...);
+s32 sceNetAdhocDownloadAbortSend(void);
 s32 sceNetAdhocDownloadCreateServer(s32 a, s32 b, s32 c, void (*cb)(s32, s32, s32), s32 e);
+s32 sceNetAdhocDownloadInitServer(s32);
 s32 sceNetAdhocDownloadReplySession(void *, s32);
 s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
@@ -460,6 +491,7 @@ M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+void *sce_paf_private_memset(void *, s32, u32);
 int sce_paf_private_printf(const char *, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
