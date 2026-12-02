@@ -338,6 +338,8 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_00000B48(const u16 *s, s32 n, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s, n); }
+    Str_00000B48 Mid(s32 start, s32 n) const __asm__("func_00004B44");
     Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
     /* the allocator form (its VAlloc temporary takes a 16-byte slot: sysconf 8FCC, 14368) */
     Str_00000B48(const u16 *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { *this = s; }

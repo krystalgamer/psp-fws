@@ -3998,7 +3998,17 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000484C);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+Str_00000B48 Str_00000B48::Mid(s32 start, s32 n) const
+{
+    if (n == -1) {
+        n = len - start;
+    }
+    return Str_00000B48((const u16 *) buf + start, n, VAlloc());
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004B44);
+#endif
 #endif
 
 #if FW_VERSION == 100
