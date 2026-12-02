@@ -1813,7 +1813,24 @@ void func_00009CB8(s32 a, s32 b) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009CDC);
 
+#if FW_VERSION == 100
+paf::PhInfoList *func_0000A49C(PhInfoOwner *o) {
+    const char *name;
+    void *w;
+
+    if (o->items->Count() == 2) {
+        name = D_000239E0;
+    } else if (o->items->Count() == 1) {
+        name = D_000239F4;
+    } else {
+        name = D_00023A0C;
+    }
+    w = ((paf::View *) D_00031B30)->FindWidget(name);
+    return PHOTO_WIDGET_CAST(paf::PhInfoList, w);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A49C);
+#endif
 #endif
 
 #if FW_VERSION == 103

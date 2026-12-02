@@ -57,6 +57,16 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+namespace paf {
 class PhSpin : public PhWidget {
 public:
     static const char *WidgetType();
@@ -1789,6 +1799,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an object with an item list at +0xC (real class unknown) */
+struct PhInfoOwner {
+    u8 unk0[0xC];
+    PhItemList *items;
+};
+#endif
+
+#ifdef __cplusplus
 /* a list model: its items at +0x8 (each owning an object at +0x14), its list widget at +0x20 (real class unknown) */
 struct PhListModel {
     u8 unk0[0x8];
@@ -1886,6 +1904,7 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhBusyObj PhBusyObj;
 typedef struct PhHandler PhHandler;
+typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
 typedef struct PhItemList PhItemList;
@@ -1899,6 +1918,7 @@ typedef struct PhNumSpin PhNumSpin;
 typedef struct PhOwned PhOwned;
 typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhSRender PhSRender;
+typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhTree PhTree;
@@ -2165,6 +2185,9 @@ struct PhBusyObj {
 struct PhHandler {
     void *vptr;
 };
+struct PhInfoList {
+    void *vptr;
+};
 struct PhIntLess {
     void *vptr;
 };
@@ -2203,6 +2226,9 @@ struct PhOwnedMap {
     void *vptr;
 };
 struct PhSRender {
+    void *vptr;
+};
+struct PhScene {
     void *vptr;
 };
 struct PhSpin {
@@ -2273,12 +2299,16 @@ struct VWStrC {
 #endif
 
 extern char D_00021DA4[];
+extern char D_00021DBC[];
 extern char D_00021DD0[];
 extern char D_00022654[];
 extern char D_00022664[];
 extern char D_00022A0C[];
 extern char D_00022E94[];
 extern s32 D_00022EC0;
+extern char D_000239E0[];
+extern char D_000239F4[];
+extern char D_00023A0C[];
 extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00023A2C;
 extern char D_00023DE0[];
@@ -2554,6 +2584,9 @@ void func_000027E8(s32 result);
 void func_000027FC(s32 arg0, void *arg1);
 void func_00002838(s32 arg0, void *arg1);
 void func_00002874(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_00002884(paf::PhWidget *w);
+#endif
 void func_000028B0(paf::PhWidget *w);
 void func_00002914(void *arg0, void *arg1);
 void func_0000293C(s32 close);
@@ -2682,6 +2715,9 @@ s32 func_0000A0B8(struct Unk_func_0000A0B8_0 *arg0);
 s32 func_0000A0BC(void *arg0);
 s32 func_0000A0C0(void);
 s32 func_0000A0C4(void *arg0);
+#ifdef __cplusplus
+paf::PhInfoList *func_0000A49C(PhInfoOwner *o);
+#endif
 void func_0000A52C(void *arg0, void **arg1);
 void func_0000A550(s32 arg0, void **arg1);
 s32 func_0000A584(s32);
@@ -3325,6 +3361,9 @@ s32 sceNetAdhocctlDisconnect(...);
 s32 sceNetAdhocctlInit(M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 sceNetInit(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 const u16 *scePaf_BB3CBD19(s32 view, const char *name, s32 a);
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(s32), s32 a4, s32 a5, s32 a6);
+#endif
 s32 sceVshCommonGui_D27E08EE(s32 view, const char *page, s32 code, s32 type, void (*cb)(void), s32 a5, s32 a6, s32 a7, s32 a8);
 s32 sce_paf_private_fclose(void *fp);
 void *sce_paf_private_fopen(const char *path, const char *mode);

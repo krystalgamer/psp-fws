@@ -1209,7 +1209,16 @@ void func_000027E8(s32 result) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002884);
+void func_00002884(paf::PhWidget *w) {
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, w);
+
+    if (scene != NULL) {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00021DBC, -1));
+
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, func_000027E8, 2, 0, 0);
+    }
+    vsh::ShowButtonNavigation_Back(true);
+}
 
 void func_0000293C(s32 close) {
     vsh::ShowButtonNavigation_Enter(false);
