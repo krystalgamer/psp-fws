@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#include "vsh_pagemanager.h"
 #pragma interface
 extern "C" {
 #endif
@@ -17,6 +18,8 @@ namespace paf {
 class PhNumSpin : public PhWidget {
 public:
     static const char *WidgetType();
+
+    const char *unk4;       /* +0x04 the widget name */
 };
 class PhMenuList : public PhWidget {
 public:
@@ -26,10 +29,37 @@ public:
     u8 unk004[0x1D0 - 4];
     paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
 };
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+class PhClock : public PhWidget {
+public:
+    struct datetime_t {
+        u16 year;
+        u8 month;
+        u8 day;
+        u8 hour;
+        u8 minute;
+        u8 second;
+    };
+    static const char *WidgetType();
+    int SetTime(const datetime_t &t);
+};
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
     int Redraw(int item);
+    void SetOtherItemAlpha(float alpha, float time, float delay);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+
+    u8 unk004[0x1D0 - 4];
+    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
+    u8 unk1D4[0x330 - 0x1D4];
+    s32 unk330;             /* +0x330 item count? */
+    u8 unk334[0x33C - 0x334];
+    s32 unk33C;             /* +0x33C focused item */
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
@@ -48,6 +78,7 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 extern "C++" {
 namespace vsh {
     int RaiseFatalError(unsigned int);
+    int Infobar_Close();
 }
 }
 #endif
@@ -69,10 +100,12 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001EF18: D_0001EF18 - 8; D2 not in the binary */
+/* >= 2.60: the inline PageManager destructor's copy (its vtable _ZTV14Class_0001EF18 was a discarded COMDAT) */
 class Class_0001EF18 {
 public:
     virtual ~Class_0001EF18();
+    u8 unk04[0x20 - 4];
+    PmPageArray pages;      /* +0x20 */
 };
 #endif
 
@@ -114,12 +147,6 @@ namespace paf {
     int Sleep(int);
 }
 }
-class PageManager {
-public:
-    int Clear();
-    int Push(const char *page);
-    static int Exit();
-};
 namespace paf {
 class PhHandler {
 public:
@@ -134,12 +161,30 @@ namespace vsh {
 }
 #endif
 
+typedef struct ScePspDateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} ScePspDateTime;
+
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+extern "C" char PRX_ZERO;
+/* the module's narrow string (12 bytes; empty = the PRX_ZERO sentinel) */
 class Str_0000077C {
 public:
-    char *buf;
+    Str_0000077C() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
     ~Str_0000077C();
+    Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
+    Str_0000077C &Assign(const char *s, s32 len) __asm__("func_00003BCC");
+    void Assign(const char *s) __asm__("func_000038AC");
+    char *buf;
+    s32 len;
+    s32 unk8;
 };
 #endif
 
@@ -164,19 +209,48 @@ typedef struct SysconfHostFuncs {
     void (*unk18)(s32 code);    /* +0x18 */
 } SysconfHostFuncs;
 
+/* the interface a settings page publishes (View::GetInterface(1)) */
+typedef struct SysconfIface {
+    void (*unk0)(s32 a, void (*cb)(s32 err, s32 index), s32 index);
+} SysconfIface;
+
 #ifdef __cplusplus
-/* D_0001F31C: the plugin's page manager (PageManager methods; the view at +4) */
+/* a request handed to the job thread (func_00016BEC) */
+struct SysconfJobReq {
+    SysconfJobReq(paf::PhWidget *w, s32 k) : widget(w), kind(k) {}
+    paf::PhWidget *widget;
+    s32 kind;
+};
+#endif
+
+#ifdef __cplusplus
+/* D_0001F31C: the plugin's page manager (vtable D_0001EF18 in 1.00) */
 class SysconfPageMgr : public PageManager {
 public:
-    s32 unk0;
-    paf::View *unk4;        /* +0x04 */
-    paf::View *unk8;        /* +0x08 the view sounds are played on */
-    u8 padC[0x30 - 0xC];
+    SysconfPageMgr(int a);
+    virtual ~SysconfPageMgr();
     s32 unk30;              /* +0x30 page mode (-1: none) */
+#if FW_VERSION < 260
+    Str_0000077C menuPage;  /* +0x34 the page of the open option menu */
+#else
     const char *unk34;      /* +0x34 the page of the open option menu */
-    void *unk38;            /* +0x38 (< 2.60) the open option menu */
+#endif
 };
-typedef char chk_SysconfPageMgr[(sizeof(SysconfPageMgr) == 0x3C) ? 1 : -1];
+#endif
+
+#ifdef __cplusplus
+/* func_0000EAF0 (1.00) with the three arguments the list callbacks pass */
+s32 func_0000EAF0_3(SysconfPageMgr *mgr, s32 index, s32 flags) __asm__("func_0000EAF0");
+/* func_0000DFD8 for the callers that leave the time in $f12 as it is */
+void func_0000DFD8_1(bool flag) __asm__("func_0000DFD8");
+#endif
+
+#ifdef __cplusplus
+/* the job request of func_00000274 (the scene to report errors on) */
+struct SysconfSceneReq {
+    SysconfSceneReq(paf::PhScene *s) : scene(s) {}
+    paf::PhScene *scene;
+};
 #endif
 
 struct Unk_func_00000824_temp_a0 {
@@ -308,17 +382,26 @@ public:
 
 typedef float f32;
 
+/* D_00014EEC: display callbacks supplied by the host (1.00) */
+typedef struct SysconfDispFuncs {
+    void *unk00[11];
+    void (*unk2C)(bool flag, f32 t);    /* +0x2C */
+    void *unk30;
+    void (*unk34)(bool flag);           /* +0x34 */
+} SysconfDispFuncs;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
 typedef struct Class_0001EF18 Class_0001EF18;
-typedef struct PageManager PageManager;
+typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
+typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_00000B48 Str_00000B48;
@@ -333,7 +416,7 @@ struct Class_0001A668 {
 struct Class_0001EF18 {
     void *vptr;
 };
-struct PageManager {
+struct PhClock {
     void *vptr;
 };
 struct PhEvent {
@@ -356,15 +439,33 @@ struct PhMenuList {
 };
 struct PhNumSpin {
     void *vptr;
+    const char *unk4;
+};
+struct PhScene {
+    void *vptr;
 };
 struct PhXmList {
     void *vptr;
+    u8 pad4[0x1CC];
+    paf::PhWidget *unk1D0;
+    u8 pad1D4[0x15C];
+    s32 unk330;
+    u8 pad334[0x8];
+    s32 unk33C;
 };
 struct Str_0000077C {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_00000B48 {
     void *vptr;
+};
+struct SysconfPageMgr {
+    void *vptr;
+    u8 pad4[0x2C];
+    s32 unk30;
+    const char *unk34;
 };
 struct VMap {
     void *vptr;
@@ -373,26 +474,38 @@ struct VMap {
 
 extern M2C_UNK D_000108D4;
 extern const char D_000110F4[];
+extern const char D_00011980[];
+extern const char D_00012030[];
 extern M2C_UNK D_00012708;
 extern s32 D_00012FBC;
+extern s32 D_00012FC0[];
 extern s32 D_0001309C;
 extern M2C_UNK D_000130A0;
 extern const char *D_000130B4[];
 extern s32 D_000130D0[];
+extern s32 D_000130DC[];
 extern s32 D_00013118[];
 extern s32 D_00013158;
+extern s32 D_0001315C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
 extern M2C_UNK D_0001386C;
+extern SysconfDispFuncs *D_00014EEC;
 extern SysconfHostFuncs *D_00014EF0;
 extern s32 D_00014F0C;
-extern s32 D_00014F1C;
+extern void (*D_00014F1C)(void);
 extern s32 D_00014F20;
 extern u8 D_00014F24;
+extern s32 D_00014F28;
+extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
 #endif
 extern s32 D_00015040;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00015224;
+#endif
+extern s32 D_00015344;
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
@@ -417,14 +530,20 @@ extern M2C_UNK D_0001A160;
 extern M2C_UNK D_0001A668;
 extern M2C_UNK D_0001A670;
 extern M2C_UNK D_0001A690;
+extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
+extern const char D_0001B3C0[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
 extern const char D_0001BB84[];
+extern const char D_0001BD2C[];
+extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
 extern const char D_0001CC14[];
+extern const char D_0001CC80[];
+extern const char D_0001CCE4[];
 extern M2C_UNK D_0001CE90;
 extern const char D_0001CF48[];
 extern SysconfCity D_0001D0AC[];
@@ -433,7 +552,9 @@ extern M2C_UNK D_0001EC60;
 extern s32 D_0001EE04;
 extern M2C_UNK D_0001EF80;
 extern SysconfPageMgr D_0001F31C;
-extern void *D_0001F320;
+#ifdef __cplusplus
+extern paf::View *D_0001F320;
+#endif
 extern paf::View *D_0001F324;
 extern s32 D_0001F354;
 extern s32 D_0001F394;
@@ -442,8 +563,12 @@ extern s32 D_0001F3DC;
 extern paf::PhXmList *D_0001F3F4;
 #endif
 extern s32 D_0001F3FC;
-extern s32 D_0001F418;
-extern s32 D_0001F550;
+#ifdef __cplusplus
+extern paf::PhXmList *D_0001F418;
+#endif
+#ifdef __cplusplus
+extern paf::PhClock *D_0001F550;
+#endif
 extern u8 D_0001F554;
 extern s32 D_0001F55C;
 #ifdef __cplusplus
@@ -459,6 +584,7 @@ extern paf::PhXmList *D_0001F5C0;
 #endif
 extern s32 D_0001F5CC;
 extern s32 D_0001F5D4;
+extern s32 D_0001F84C[];
 extern M2C_UNK D_00020874;
 extern M2C_UNK D_00020B70;
 extern s32 D_00021380;
@@ -476,6 +602,7 @@ extern M2C_UNK func_00009B00;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
 s32 InputDevice_PspPad_Unlock(void);
+s32 Job_Cancel(s32 a, s32 job);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
@@ -490,10 +617,16 @@ M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000178(s32 a, s32 b, s32 c, s32 d);
 s32 func_000001D8(void);
+#ifdef __cplusplus
+void func_00000214(s32 err, SysconfSceneReq *req, s32 a, s32 code);
+#endif
+void func_00000274(paf::PhWidget *w);
 s32 func_0000030C(s32 arg0);
+void func_0000031C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00000334(s32 arg0);
 s32 func_00000340(s32 arg0);
 void func_00000368(s32 arg0);
+void func_00000374(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_000003CC(s32 arg0);
 void func_000003F4(s32 arg0);
 void func_000004DC(s32 arg0);
@@ -506,14 +639,12 @@ void func_000005EC(s32 arg0);
 M2C_UNK func_00000610(M2C_UNK, M2C_UNK);
 void func_00000684(void);
 void func_000006A4(void);
-void func_000006F4(void *);
 void func_0000070C(void);
 void func_0000073C(void);
 void func_0000075C(void);
 void func_0000075C_v271(void);
 s32 func_00000770(void);
 void func_00000824(void **arg0);
-void func_00000844(void *);
 void func_00000864(void **arg0);
 void func_000008C0(void **arg0, void *arg1);
 s32 func_000008E0(void);
@@ -528,6 +659,7 @@ void func_00000A60(s32 key, s32 type, s32 size, void *buf);
 void func_00000A60(s32 arg0);
 #endif
 s32 func_00000A94(void);
+void func_00000AC4(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_00000AE8(s32 a, s32 b, s32 c, void *out);
 void func_00000B24(s32 arg0);
 s32 func_00000B48(s32);
@@ -570,29 +702,40 @@ void func_00002F14(paf::PhXmList *w);
 #ifdef __cplusplus
 void func_00002FEC(paf::PhXmList *w, void *arg, s32 index);
 #endif
+#ifdef __cplusplus
+void func_000031C8(paf::PhMenuList *list, s32 key);
+#endif
 void func_000034E4(void);
 void func_000034EC(s32 arg0);
+void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000035A4(paf::PhWidget *w);
 void func_00003624(paf::PhWidget *w);
 void func_000036A4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000370C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000377C(s32 arg0);
+void func_000037A8(paf::PhWidget *w);
 void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
-void func_000038AC(s32 str, const char *s);
 M2C_UNK func_00003990(...);
 void func_00003A0C(s32 str, const u16 *s);
 s32 func_00003A5C(s32 str, const u16 *s, s32 len);
-M2C_UNK func_00003BCC(s32 str, const char *s, s32 len);
+#ifdef __cplusplus
+void func_00003B10(paf::PhXmList *list);
+#endif
 #ifdef __cplusplus
 void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
 #endif
 void func_0000407C(void);
 void func_00004084(s32 arg0);
 void func_00004128(s32 arg0);
+void func_0000413C(paf::PhWidget *w);
+void func_00004244(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000043B4(void);
+void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
+void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004ACC(s32);
 void func_00004B64(paf::PhWidget *w);
 void func_00004C48(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -622,12 +765,13 @@ s32 func_00005814(void);
 void func_00005DBC(void);
 void func_00005DE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006064(void);
+void func_00006688(paf::PhWidget *w);
 void func_000067BC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000067BC_v260(s32, s32);
 void func_000067E0(void);
 void func_0000680C(void);
 #ifdef __cplusplus
-void func_00006814(paf::PhXmList *w);
+void func_00006814(paf::PhXmList *list);
 #endif
 void func_00006858(void);
 #ifdef __cplusplus
@@ -646,13 +790,16 @@ void func_00006C90(s32 arg0);
 void func_00006CBC(paf::PhWidget *w);
 s32 func_00006CFC(struct Unk_func_00006CFC_0 *arg0);
 void func_00006D7C(void);
+void func_00006D84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006F58(void *arg0);
 void func_00007088(void);
+void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007438(s32 *arg0, s32 arg1);
 void func_000074D0(void **arg0);
 #ifdef __cplusplus
-void func_000074F0(paf::PhXmList *w);
+void func_000074F0(paf::PhXmList *list);
 #endif
 #ifdef __cplusplus
 void func_00007578(paf::PhXmList *w, void *arg, s32 index);
@@ -661,16 +808,21 @@ s32 func_00007658(s32, s32);
 void func_000076D4(void);
 void func_000076F4(void);
 void func_00007744(void);
+#ifdef __cplusplus
+void func_000078BC(paf::PhMenuList *list, s32 key, s32 value);
+#endif
 void func_000079C4(void);
 void func_000079CC(s32 arg0);
 void func_00007A84(paf::PhWidget *w);
 void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007EB4(void);
+void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000088C8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00008BC4(void);
 M2C_UNK func_00008DE0(M2C_UNK);
+s32 func_00008F64(void);
 void func_0000930C(void);
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -693,7 +845,12 @@ void func_00009A78(void);
 void func_00009A94(paf::PhXmList *w);
 #endif
 void func_00009AC8(void);
+#ifdef __cplusplus
+void func_0000A250(paf::PhMenuList *list, s32 key, s32 value);
+#endif
+void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_0000A590(s32, s32);
+void func_0000A608(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A60C(void);
 void func_0000A62C(void);
 void func_0000A6B8(paf::PhWidget *w);
@@ -702,6 +859,7 @@ void func_0000A79C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A7F4(s32 arg0);
 s32 func_0000A81C(s32);
 void func_0000A848(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000A96C(void);
 M2C_UNK func_0000A9E4(M2C_UNK, M2C_UNK);
 void func_0000A9F0(s32 arg0);
@@ -715,8 +873,10 @@ void func_0000AE68(void);
 void func_0000B080(void);
 void func_0000B0A8(void);
 void func_0000B0D0(void);
+void func_0000B634(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000B6E4(paf::PhWidget *w);
 void func_0000B74C(void);
+void func_0000B754(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000B79C(s32 arg0);
 s32 func_0000B82C(s32, s32);
 s32 func_0000B870(s32, s32);
@@ -727,6 +887,7 @@ void func_0000BB8C(void);
 M2C_UNK func_0000BC9C(M2C_UNK, M2C_UNK);
 void func_0000BD18(void);
 void func_0000BD38(void);
+void func_0000BF88(s32 err, s32 index);
 #ifdef __cplusplus
 void func_0000C060(paf::PhXmList *w);
 #endif
@@ -734,6 +895,9 @@ void func_0000C060(paf::PhXmList *w);
 void func_0000C220(paf::PhXmList *w, void *arg, s32 index);
 #endif
 void func_0000C49C(s32);
+#ifdef __cplusplus
+void func_0000C4EC(paf::PhMenuList *list, s32 key, s32 value);
+#endif
 void func_0000C5B8(void);
 void func_0000C5C0(s32 arg0);
 void func_0000C678(paf::PhWidget *w);
@@ -742,18 +906,25 @@ s32 func_0000C718(void);
 void func_0000C778(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C7E0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C970(void);
+void func_0000C994(void);
 void func_0000C9FC(void);
+void func_0000CA04(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000CA48(void);
 void func_0000CAB0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+s32 func_0000CB08(void);
 void func_0000CB74(void);
 void func_0000CB7C(void);
 #ifdef __cplusplus
-void func_0000CC88(paf::PhXmList *w);
+void func_0000CC88(paf::PhXmList *list);
 #endif
 #ifdef __cplusplus
 void func_0000CD10(paf::PhXmList *w, void *arg, s32 index);
 #endif
+s32 func_0000CD40(void);
+s32 func_0000CE0C(void);
 void func_0000CE70(void);
 void func_0000CE78(s32 arg0);
+void func_0000CEA4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000CF30(paf::PhWidget *w);
 void func_0000CFB0(paf::PhWidget *w);
 void func_0000D030(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -788,7 +959,7 @@ void func_0000DA98(s32 a, paf::PhWidget *w);
 s32 func_0000DAEC(void);
 void func_0000DED0(void);
 void func_0000DEF4(...);
-s32 func_0000DFD8(s32);
+void func_0000DFD8(bool flag, f32 t);
 void func_0000E02C(void);
 void func_0000E038(void);
 void func_0000E054(bool flag);
@@ -796,9 +967,13 @@ void func_0000E098(void);
 void func_0000E0B4(f32 t);
 void func_0000E0D4(void);
 void func_0000E0F8(f32 t);
-s32 func_0000E680(s32 arg0);
+#ifdef __cplusplus
+void func_0000E680(SysconfPageMgr *mgr);
+#endif
 void func_0000E6A4(void *arg0);
-void func_0000E700(void *arg0);
+#ifdef __cplusplus
+void func_0000E700(SysconfPageMgr *mgr);
+#endif
 s32 func_0000E898(...);
 s32 func_0000EAB4(void **arg0);
 s32 func_0000EAF0(s32, s32, s32, s32);
@@ -822,11 +997,13 @@ void func_0000EE2C(void *arg0, s32 arg1);
 void func_0000EE48(void *arg0, s32 arg1);
 void func_0000EEA8(void **arg0);
 M2C_UNK func_0000EF58(...);
+void func_0000F1B8(paf::PhWidget *w);
 void func_0000F560(s32 *arg0, s32 arg1);
 void func_0000F5F8(void **arg0);
 void func_0000F64C(void);
 void func_0000F7C0(void);
 void func_0000F8F8(void);
+void func_0000FC68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000FD18(paf::PhWidget *w);
 s32 func_0000FDF8(void);
 void func_0000FF64(void);
@@ -866,7 +1043,9 @@ void func_0001467C(paf::PhNumSpin *spin, s32 v);
 #endif
 void func_000146BC(void);
 void func_000146DC(void);
+void func_00014798(void);
 void func_0001494C(void **arg0);
+void func_00014CBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00014D6C(paf::PhWidget *w);
 void func_00014E24(s32 arg0);
 void func_00014F90(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -891,23 +1070,46 @@ void func_000162B8(paf::PhMenuList *list, s32 key);
 void func_000164D4(paf::PhXmList *list);
 #endif
 #ifdef __cplusplus
+/* 1.00 callers see it void (v0 stays free); the later -Os callers schedule as for an int return */
+#if FW_VERSION == 100
+void func_00016A7C(paf::PhXmList *list, s32 a);
+#else
 s32 func_00016A7C(paf::PhXmList *list, s32 a);
+#endif
 #endif
 void func_00016B5C(void);
 void func_00016B78(...);
-void func_00016BEC(s32 arg0);
+void func_00016BEC(void *req);
 SysconfCity *func_00016CD0(u32 index);
 s32 func_00016CFC(u32 index);
-s32 func_00016DD4(s32);
-void func_00016EF0(s32 arg);
-M2C_UNK func_00016F78(s32);
+#ifdef __cplusplus
+void func_00016DD4(paf::PhClock *clock);
+#endif
+#ifdef __cplusplus
+void func_00016EF0(paf::PhClock *clock);
+#endif
+#ifdef __cplusplus
+void func_00016F78(paf::PhClock *clock);
+#endif
 void func_000174C8(s32 *arg0, s32 arg1);
 M2C_UNK func_00017560(...);
-void func_00017644(struct Unk_func_00017644_0 *arg0);
+#ifdef __cplusplus
+void func_00017644(SysconfPageMgr *mgr);
+#endif
 void func_00017668(struct Unk_func_00017668_0 *arg0);
 s32 func_00017694(s32 arg0, s32 arg1);
-void func_000176C4(struct Unk_func_000176C4_0 *arg0);
-s32 func_00017728(...);
+#ifdef __cplusplus
+void func_000176C4(SysconfPageMgr *mgr);
+#endif
+#ifdef __cplusplus
+s32 func_000176EC(SysconfPageMgr *mgr);
+#endif
+#ifdef __cplusplus
+const char *func_00017728(SysconfPageMgr *mgr);
+#endif
+#ifdef __cplusplus
+void func_000177D0(SysconfPageMgr *mgr);
+#endif
 s32 func_00017A18(SysconfPageMgr *mgr);
 s32 func_00017A68(struct Unk_func_00017A68_0 *arg0);
 s32 func_00017A70(struct Unk_func_00017A70_0 *arg0);
@@ -933,6 +1135,7 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
+s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceUsbActivate(u32);
 s32 sceUsbDeactivate(void);
 s32 sceUsbGetState(void);
@@ -950,9 +1153,13 @@ s32 sceVshCommonUtil_79FF29A4(s32 *out);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(u32 size);
+void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
 M2C_UNK sce_paf_private_printf(M2C_UNK *, M2C_UNK *, const char *);
 s32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_wcslen(const u16 *s);
+s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 vshMSAudioFormatICV(s32 a);
 M2C_UNK vshUsbstorMsUnregisterEventFlag(s32);
 M2C_UNK vsh_2695A5B8(M2C_UNK);
 M2C_UNK vsh_3E00F3B4(...);

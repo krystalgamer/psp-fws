@@ -700,6 +700,10 @@ func_00017728 = 0x0000E77C; // type:func
 func_000177D0 = 0x0000E80C; // type:func
 func_00017A18 = 0x0000EBE0; // type:func rom:0xEC60
 func_00017B18 = 0x0000EE10; // type:func rom:0xEE90
-func_00017B40 = 0x0000EEB0; // type:func rom:0xEF30
+_ZN14SysconfPageMgrD0Ev = 0x0000EEB0; // type:func rom:0xEF30
 func_00017B7C = 0x0000EF00; // type:func rom:0xEF80
 // shared names (tools/add_version.py) end
+_ZN14SysconfPageMgrC2Ei = 0x0000E57C; // type:func
+_ZN14SysconfPageMgrC1Ei = 0x0000E5D8; // type:func
+_ZN14SysconfPageMgrD1Ev = 0x0000EE64; // type:func
+_ZN11PmPageArrayD1Ev = 0x000006F4; // type:func

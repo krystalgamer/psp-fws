@@ -1,0 +1,73 @@
+#ifndef VSH_PAGEMANAGER_H
+#define VSH_PAGEMANAGER_H
+/* vsh PageManager (exported by vshmain), shared by the modules that use it. Not part of vsh.h yet because
+   several modules still declare their own PageManager: include this from a module's cxx_prelude. */
+
+#include "vsh.h"
+
+#ifdef __cplusplus
+
+/* PageManager's page-name stack (a vector of 12-byte strings). Each module has its own out-of-line copy
+   of the destructor; map _ZN11PmPageArrayD1Ev to it with an asm alias while it is still asm. */
+class PmPageArray {
+public:
+    void *items;
+    s32 count;
+    s32 capacity;
+    ~PmPageArray();
+};
+
+/* an object PageManager notifies (real name unknown; sysconf calls its +4 function) */
+struct PmListener {
+    void (*unk0)(void);
+    void (*unk4)(void);
+};
+
+/* PageManager's callback table (real name unknown) */
+struct PmCallbacks {
+    void (*onReturnTop)(int a);
+};
+
+/* the page stack of the VSH UI. vshmain exports its methods; vshmain 1.00's D_0002B928 is its vtable
+   (sysconf 1.00's D_0001EF18 is a derived class's). The 22 slots are checked against both 1.00 vtables. Slots
+   9-19 are inline in the original header (each module has its own copy, named func_* here). The destructor is
+   inline: it only destroys the page stack. */
+class PageManager {
+public:
+    PageManager(int);
+    virtual ~PageManager() {}                   /* slots 0, 1 (D1, D0) */
+    virtual void Init(paf::View *view);         /* slot 2 */
+    virtual void Exit();                        /* slot 3 */
+    virtual void Clear();                       /* slot 4 */
+    virtual int ReturnTopmenu(int a);           /* slot 5 */
+    virtual int Push(const char *page);         /* slot 6 */
+    virtual int Pop();                          /* slot 7 */
+    virtual int vfunc20();                      /* slot 8 (vsh_1A62E6EA) */
+    virtual paf::View *GetView();               /* slot 9: view */
+    virtual paf::View *GetUnk8();               /* slot 10 */
+    virtual s32 GetUnkC();                      /* slot 11 */
+    virtual PmListener *GetUnk10();             /* slot 12 */
+    virtual PmCallbacks *GetCallbacks();        /* slot 13 */
+    virtual s32 GetUnk18();                     /* slot 14 */
+    virtual s32 GetUnk1C();                     /* slot 15 */
+    virtual void PageOpen(const char *page);    /* slot 16: view->PageOpen(page, 0, 0) */
+    virtual void vfunc44();                     /* slot 17 */
+    virtual void PageClose(const char *page);   /* slot 18: view->PageClose(page) */
+    virtual void PageRoot(const char *page);    /* slot 19: view->PageRoot(page) */
+    virtual int vfunc50();                      /* slot 20 (vsh_D0A3A365) */
+    virtual void vfunc54();                     /* slot 21 (0 in the vtables: pure) */
+
+    paf::View *view;                            /* +0x04 */
+    paf::View *unk8;                            /* +0x08 (sysconf: the view sounds are played on) */
+    s32 unkC;
+    PmListener *unk10;
+    PmCallbacks *callbacks;                     /* +0x14 */
+    s32 unk18;
+    s32 unk1C;                                  /* +0x1C */
+    PmPageArray pages;                          /* +0x20 */
+    s32 unk2C;
+};
+
+#endif /* __cplusplus */
+
+#endif
