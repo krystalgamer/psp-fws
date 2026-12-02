@@ -10,6 +10,43 @@
 extern "C" {
 #endif
 
+struct D_000207F0_s {
+    u8 pad0[0x1C];
+    volatile s32 unk1C;
+};
+
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
+#endif
+
+typedef void (*NetconfCallback)(s32 arg);
+
+/* D_00013220 entries (0x44 bytes; func_00019488) */
+typedef struct NetconfEntry44 {
+    s32 unk00;
+    u8 unk04[0x40];
+} NetconfEntry44;
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf) */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
@@ -54,26 +91,6 @@ namespace vsh {
 }
 }
 #endif
-
-struct D_000207F0_s {
-    u8 pad0[0x1C];
-    volatile s32 unk1C;
-};
-
-/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P4 (4)
-#else
-#define LAYOUT_201_P4 0
-#endif
-
-typedef void (*NetconfCallback)(s32 arg);
-
-/* D_00013220 entries (0x44 bytes; func_00019488) */
-typedef struct NetconfEntry44 {
-    s32 unk00;
-    u8 unk04[0x40];
-} NetconfEntry44;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -336,7 +353,19 @@ public:
 typedef float f32;
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -367,6 +396,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Framework Framework;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000032BC Str_000032BC;
 typedef struct Str_000032EC Str_000032EC;
@@ -376,6 +406,16 @@ typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Framework {
     void *vptr;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -476,7 +516,7 @@ extern M2C_UNK D_0001C498;
 extern M2C_UNK D_0001CECC;
 extern M2C_UNK D_0001CF8C;
 extern s32 D_0001D098;
-extern M2C_UNK D_0001D0A8;
+extern const char D_0001D0A8[];
 extern s32 D_0001D1D8;
 extern s32 D_0001D20C;
 extern s32 D_0001D228;
@@ -935,6 +975,7 @@ s32 func_00003F6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
 s32 func_00004040(s32 arg0);
 s32 func_000040B4(s32 arg0);
 M2C_UNK func_00004128(...);
+void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004190(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000041B0(void);
 s32 func_00004224(void);
@@ -947,6 +988,7 @@ s32 func_000044AC(void);
 s32 func_000044BC(void);
 void func_00004540(s32 arg0);
 void func_000045B8(void);
+void func_000045DC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000045E8(s32, s32);
 void func_00004754(void);
 s32 func_00004760(s32 arg0);
@@ -997,7 +1039,7 @@ void func_00005A14(void);
 s32 func_00005A9C(void);
 void func_00005B20(void);
 void func_00005B54(void);
-s32 func_00005BBC(void);
+void func_00005BBC(void);
 M2C_UNK func_00005C24(s32 mode);
 void func_00005CB8(s32 arg0, void *arg1);
 void func_00005D08(s32 arg0, void *arg1);
@@ -1008,7 +1050,7 @@ void func_00005E64(s32 arg0);
 void func_00005E70(s32 arg0, void *arg1);
 void func_00005E80(void);
 void func_00005E9C(void *arg0);
-M2C_UNK func_0000608C(...);
+void func_0000608C(void);
 s32 func_000060D4(void);
 void func_00006108(void);
 void func_00006120(void);
@@ -1122,7 +1164,13 @@ s32 func_0000941C(void);
 void func_00009428(void *arg0);
 s32 func_00009458(s32, s32, s32, s32);
 void func_0000952C(void);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#else
 s32 func_00009550(s32, s32);
+#endif
 void func_00009640(void);
 void func_00009688(void);
 void func_000096C4(s32 arg0, void *arg1);

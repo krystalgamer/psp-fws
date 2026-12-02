@@ -3294,7 +3294,22 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000018AC);
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000018E8);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000013A4(void)
+{
+    s32 info[0x20];
+
+    func_00000F18(2, info);
+    if ((u32) (info[0] - 1) < 2 && func_00001878(3) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A4);
 #endif
 
@@ -4777,11 +4792,23 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D0A8);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005C24);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005E94);
+#endif
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000608C);
+#if FW_VERSION == 100
+void func_0000608C(void)
+{
+    paf::View *view = (paf::View *) func_0000D204();
+
+    func_00002BD0();
+    view->sound9C = 0;
+    view->PageOpen(D_0001D0A8, 0, 0);
+    func_00002C90(0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000608C);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000060D4);
 #endif
 
@@ -5293,9 +5320,22 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000121C8);
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000121CC);
 #endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004168);
+#if FW_VERSION == 100
+void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00001C4C(1);
+        func_00005BBC();
+        func_0000D92C(200.0f);
+    }
+}
+#endif
 
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004168);
+#endif
+
+#if FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000041B4);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004284);
@@ -5392,9 +5432,22 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D288);
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D28C);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000045DC);
+#if FW_VERSION == 100
+void func_000045DC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00001C4C(1);
+        func_00005BBC();
+        func_0000D92C(200.0f);
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_000045DC);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004628);
 #endif
 
