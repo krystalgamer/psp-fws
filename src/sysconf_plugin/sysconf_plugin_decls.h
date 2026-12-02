@@ -301,6 +301,7 @@ class Str_0000077C {
 public:
     Str_0000077C(const VAlloc &a = VAlloc()) : buf((char *) &PRX_ZERO), len(0) {}
     Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
+    Str_0000077C(const char *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
     Str_0000077C(const Str_0000077C &o) : buf((char *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_0000077C();
     Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
@@ -546,10 +547,12 @@ struct Unk_func_00017AFC_0 {
 #ifdef __cplusplus
 /* the mapped value and the key/value pair (as stored in a node) */
 struct VMapValue {
-    s32 type;
+    enum Type { Int, Float, String };
+    Type type;
     s32 value;
     Str_0000077C str;
-    VMapValue() : type(0), value(0) {}
+    VMapValue() : type(Int), value(0) {}
+    VMapValue(Type t, s32 v) : type(t), value(v) {}
 };
 struct VMapPair {
     Str_0000077C key;
@@ -835,8 +838,12 @@ public:
 extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];
+extern const char D_00010A0C[];
+extern const char D_00010A90[];
+extern const char D_00010A9C[];
 extern const char D_000110F4[];
 extern const char D_0001117C[];
+extern const char D_000114C8[];
 extern const u16 D_0001158C[];
 extern const u16 D_00011704[];
 extern const u16 D_000117C4[];
@@ -939,8 +946,11 @@ extern paf::PhWidget *D_00014F78;
 extern paf::PhWidget *D_00014F7C;
 #endif
 extern s32 D_00014F80;
+extern u16 D_00014F84[0x80];
 extern s32 D_00015040;
 extern SceUtilityOskData D_00015084;
+extern SceUtilityOskParams D_000150B8;
+extern u16 D_00015100[0x82];
 #ifdef __cplusplus
 extern vsh::MessageDialog *D_0001521C;
 #endif
@@ -991,6 +1001,12 @@ extern M2C_UNK D_0001A668;
 extern M2C_UNK D_0001A670;
 extern char D_0001A690[];
 extern const char D_0001A6A0[];
+extern const char D_0001A6B0[];
+extern const char D_0001A6BC[];
+extern const char D_0001A6E4[];
+extern const char D_0001A6EC[];
+extern const char D_0001A710[];
+extern const char D_0001A728[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
 extern const char D_0001A904[];
@@ -1021,6 +1037,11 @@ extern const char D_0001B3C0[];
 extern const char D_0001B4C8[];
 extern const char D_0001B4DC[];
 extern const char D_0001B5B0[];
+extern const char D_0001B5BC[];
+extern const char D_0001B5D0[];
+extern const char D_0001B5D4[];
+extern const char D_0001B5E4[];
+extern const char D_0001B608[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
@@ -1211,7 +1232,9 @@ void func_00000E78(void);
 void func_00001008(void);
 void func_00001028(void);
 void func_00001110(void);
-void func_000016C8(void);
+#ifdef __cplusplus
+void func_000016C8(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
+#endif
 void func_00001954(s32 arg0, s32 arg1);
 s32 func_000019A4(s32, s32, s32);
 M2C_UNK func_000019CC(M2C_UNK, M2C_UNK);
@@ -1433,6 +1456,9 @@ void func_00008338(Str_00000B48 *out);
 #endif
 #ifdef __cplusplus
 void func_00008418(paf::PhWidget *w);
+#endif
+#ifdef __cplusplus
+void func_00008430(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_000088C8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus

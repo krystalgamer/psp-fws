@@ -1984,7 +1984,7 @@ void func_00002214(paf::PhWidget *w)
         w->SetInterval(0x3000001, 16.66f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000C34, 0);
         w->SetInterval(7, 533.3f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000283C, 0);
         w->SetInterval(5, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002780, 0);
-        D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, func_000016C8);
+        D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, (void (*)(void)) func_000016C8);
         D_00014F54++;
         break;
     case 2:
@@ -2090,7 +2090,48 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001994);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000016C8);
+void func_000016C8(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
+{
+    D_00014F50 = 0;
+    if (result != 0) {
+    } else if (cancelled == 0) {
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        func_0000E0F8(500.0f);
+        w->KillTimerCB(4);
+        w->KillTimerCB(0x3000001);
+        w->KillTimerCB(7);
+        w->KillTimerCB(5);
+        s32 mode = 4;
+        InputDevice_PspPad_Lock();
+        vsh::Infobar_Close();
+        sceUsbDeactivate();
+        sceUsbstorBootUnregisterNotify(D_00014F44);
+        sceUsbStop(D_0001A690, 0, 0);
+        sceKernelDeleteEventFlag(D_00014F44);
+        vsh_2695A5B8(1);
+        vsh_3E00F3B4();
+
+        paf::Module mod(D_00010A0C, 0, 0);
+        SysconfPluginIface *iface = (SysconfPluginIface *) mod.GetInterface(1);
+        paf::View::InitParam param;
+
+        param.name.Assign(D_0001A6B0);
+        param.module.Assign(D_0001A6A0);
+        param.iface = *iface;
+        param.rco.Assign(D_0001A6BC);
+        param.map[Str_0000077C(D_0001A6E4, VAlloc())] = VMapValue(VMapValue::Int, mode);
+        param.map[Str_0000077C(D_0001A6EC, VAlloc())] = VMapValue(VMapValue::Int, D_00014F4C);
+        param.map[Str_0000077C(D_0001A710, VAlloc())] = VMapValue(VMapValue::Int, (s32) D_00014F48);
+        param.map[Str_0000077C(D_0001A728, VAlloc())] = VMapValue(VMapValue::Int, 0);
+        param.map[Str_0000077C(D_00010A90, VAlloc())] = VMapValue(VMapValue::Int, 0);
+        param.map[Str_0000077C(D_00010A9C, VAlloc())] = VMapValue(VMapValue::Int, (s32) func_00000C00);
+        param.unk34 = 0x31;
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    }
+    D_00014F54--;
+}
 
 s32 func_00001AEC(void)
 {
@@ -4851,7 +4892,43 @@ void func_000082D0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000082D0);
 #endif
 
+#if FW_VERSION == 100
+void func_00008430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.unk8->PlaySound(D_0001B3C0);
+        if (D_0001309C == 3) {
+            char name[0x81];
+            sce_paf_private_memset(name, 0, sizeof(name));
+            sceVshCommonUtil_29278272(name);
+            sceCccUTF8toUTF16(D_00015100, 0x102, name);
+            func_000050A8(D_00015100, (u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B5BC, -1), D_00014F84, 0x80, &D_00015084, &D_000150B8);
+            paf::View *view = (paf::View *) paf::View::Find(D_0001B5D0);
+            if (view != 0) {
+                view->PageActivate(view->unk1C8);
+            } else {
+                InputDevice_PspPad_Lock();
+                paf::Module mod(D_000114C8, 0, 0);
+                SysconfPluginIface *iface = (SysconfPluginIface *) mod.GetInterface(1);
+                paf::View::InitParam param;
+
+                param.name.Assign(D_0001B5D0);
+                param.module.Assign(D_0001B5D4);
+                param.iface = *iface;
+                param.rco.Assign(D_0001B5E4);
+                param.unk34 = 0x28;
+                param.unk38 = 0x89800;
+                param.map[Str_0000077C(D_0001B608, VAlloc())] = VMapValue(VMapValue::Int, (s32) &D_000150B8);
+                param.unk4C = 0xC;
+                paf::View::Load(param, (void (*)(paf::View *)) func_000052A4);
+            }
+            w->SetInterval(0x3000003, 16.6f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005198, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008430);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006264);
