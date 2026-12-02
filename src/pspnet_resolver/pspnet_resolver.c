@@ -714,7 +714,31 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000013E8);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/pspnet_resolver", skip_question_section);
+int skip_question_section(const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, u_int16_t qdcount)
+{
+	const char *p;
+	int i;
+	int ret;
+	int match;
+
+	ret = 0;
+	p = *top_ptr;
+	for (i = 0; i < qdcount; i++) {
+		ret = func_000019A4(&p, border, buf_top, border, qname, qname_border, &match);
+		if (ret < 0)
+			goto end;
+		p += 4;
+		if (border < p) {
+			ret = 0x8041040D;
+			goto end;
+		}
+	}
+	if (match == 0)
+		ret = 0x8041040D;
+end:
+	*top_ptr = p;
+	return ret;
+}
 #endif
 
 #if FW_VERSION < 201
