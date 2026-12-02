@@ -7182,7 +7182,38 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00012C84);
 INCLUDE_ASM("nonmatchings/vshmain", func_000095E4);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+void func_00007CDC(s32 id) {
+    Unk_D_0003089C *m;
+
+    if (id < 0 || id >= 4) {
+        return;
+    }
+    func_00013080(id);
+    m = D_0003089C;
+    if (m->slots[id].unk0 == 0) {
+        switch (id) {
+        case 0:
+            m->slots[0].unk0 = Job_Start(0, func_00007880, 0, -1, -1, func_00007A58);
+            break;
+        case 1:
+            m->slots[1].unk0 = Job_Start(0, func_00007B00, 0, -1, -1, func_00012BF0);
+            break;
+        case 2:
+            m->slots[2].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C4C);
+            break;
+        case 3:
+            m->slots[3].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C84);
+            break;
+        default:
+            return;
+        }
+    }
+    D_0003089C->slotCount++;
+}
+#endif
+
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/vshmain", func_00007CDC);
 #endif
 

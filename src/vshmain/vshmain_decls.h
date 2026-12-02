@@ -888,6 +888,10 @@ typedef struct VmIface2BC4 {
     void (*unk0)(s32, s32);
 } VmIface2BC4;
 
+typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, void *arg);
+
+typedef s32 (*VmJobFunc)(s32 a, s32 job);
+
 typedef s32 (*VmKernelCallback)(s32 a, s32 b, void *arg);
 
 /* interface 1 of a plugin view, called back once loaded */
@@ -1570,6 +1574,7 @@ M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
 void InputDevice_PspPad_Unlock(void);
 void Job_Cancel(s32 a, s32 job);
+s32 Job_Start(s32 a, VmJobFunc func, s32 c, s32 d, s32 e, VmJobDoneFunc done);
 s32 Job_isCanceled(s32 job);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager4ExitEv(void *arg0);
@@ -1742,11 +1747,12 @@ void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
 void func_0000775C(paf::PhEvent *ev);
 #endif
+s32 func_00007880(s32 a, s32 job);
 void func_00007A58(s32 result, s32 b, s32 c, void *arg);
 void func_00007AE4(void);
 s32 func_00007B00(s32 a, s32 job);
 s32 func_00007BE0(s32 arg0, s32 arg1);
-s32 func_00007CDC(s32);
+void func_00007CDC(s32 id);
 void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
