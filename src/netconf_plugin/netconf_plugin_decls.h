@@ -72,11 +72,22 @@ typedef struct NetconfEntry44 {
     char name[0x40];
 } NetconfEntry44;
 
+#ifdef __cplusplus
+/* a job started by func_000193A8 (the caller fills root) */
+typedef struct NetconfJob {
+    paf::PhWidget *root;    /* +0x00 */
+    s32 unk4;
+    s32 unk8;
+} NetconfJob;
+#endif
+
 typedef struct NetconfJobResult {
     s32 unk0;
     s32 unk4;               /* +0x04 error code */
     s32 unk8;               /* +0x08 error code (some jobs) */
 } NetconfJobResult;
+
+typedef void (*NetconfJobDoneCb)(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 
 /* list item callback argument (func_00006220/629C) */
 typedef struct NetconfListItem {
@@ -559,6 +570,12 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -749,10 +766,14 @@ extern s32 D_000130A0;
 extern s32 D_000130A4;
 extern s32 D_000130A8;
 extern s32 D_000130AC;
-extern s32 D_000130BC;
+#ifdef __cplusplus
+extern NetconfJob D_000130BC;
+#endif
 extern M2C_UNK D_000130C8;
 extern s32 D_000130D4;
-extern s32 D_000130D8;
+#ifdef __cplusplus
+extern NetconfJob D_000130D8;
+#endif
 extern s32 D_000130E8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
@@ -817,9 +838,11 @@ extern const char D_0001D294[];
 extern float D_0001D3D4;
 extern const char D_0001D7EC[];
 extern const char D_0001D858[];
+extern const char D_0001D870[];
 extern M2C_UNK D_0001D884;
 extern float D_0001D8A0;
 extern const char D_0001D920[];
+extern const char D_0001D9A8[];
 extern float D_0001D9C8;
 extern const char D_0001DA48[];
 extern const char D_0001DA68[];
@@ -1048,15 +1071,11 @@ extern s32 D_000266D4;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001B98;
 extern M2C_UNK func_00001D9C;
-extern M2C_UNK func_0000691C;
-extern M2C_UNK func_000082EC;
 extern M2C_UNK func_00009490;
 extern M2C_UNK func_0000A118;
 extern M2C_UNK func_0000D534;
 extern M2C_UNK func_0000EF6C;
-extern M2C_UNK func_0000FEA4;
 extern M2C_UNK func_00012D90;
-extern M2C_UNK func_00013560;
 extern M2C_UNK func_00013BB4;
 extern M2C_UNK func_00014AF0;
 extern M2C_UNK func_00014CEC;
@@ -1298,6 +1317,7 @@ s32 func_00003BFC(s32 arg0, s32 arg1);
 s32 func_00003CF4(void);
 s32 func_00003D8C(s32 arg0);
 s32 func_00003E08(void);
+void func_00003E0C(NetconfPage *page);
 s32 func_00003E5C(s32);
 s32 func_00003E74(s32 *state);
 s32 func_00003EE8(s32 arg0, s32 arg1);
@@ -1416,6 +1436,7 @@ void func_00006898(struct Unk_func_00006898_0 *arg0);
 void func_000068D0(void **arg0, s32 arg1, s32 arg2);
 #endif
 s32 func_000068F4(void);
+void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00006964(void *arg0);
 void func_000069AC(void *arg0);
 void func_000069C8(s32 arg0, struct Unk_func_000069C8_1 *arg1, M2C_UNK arg2);
@@ -1462,7 +1483,9 @@ s32 func_00008038(void);
 s32 func_00008144(void *arg0);
 void func_00008178(s32 arg0);
 s32 func_00008198(void);
+void func_00008268(NetconfPage *page);
 s32 func_000082B4(void *arg0);
+void func_000082EC(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_000086DC(s32 arg0, void *arg1);
 void func_0000871C(s32 back);
 void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -1471,6 +1494,7 @@ void func_000088C0(const char *msg, NetconfDoneCb cb);
 void func_000089C0(void);
 s32 func_00008A40(s32 v);
 s32 func_00008A58(void);
+void func_00008A64(s32 a);
 void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00008B60(void);
 #if FW_VERSION == 100
@@ -1532,6 +1556,7 @@ void func_00009640(void);
 void func_00009688(void);
 void func_000096C4(s32 arg0, void *arg1);
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+void func_000097B8(NetconfPage *page);
 void func_00009838(s32 back);
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000098C4(void);
@@ -1756,6 +1781,7 @@ M2C_UNK func_0000FABC(M2C_UNK, M2C_UNK);
 void func_0000FB00(void);
 void func_0000FB08(void);
 void func_0000FE28(void *arg0);
+void func_0000FEA4(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 M2C_UNK func_0000FF64(...);
 s32 func_000100AC(s32);
 s32 func_000103F4(void);
@@ -1800,6 +1826,7 @@ void func_00012D34(struct Unk_func_00012D34_0 *arg0);
 void func_00012F30(s8 arg0);
 u8 func_00012F3C(void);
 void func_000134E4(struct Unk_func_000134E4_0 *arg0);
+void func_00013560(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 s32 func_00013B18(void);
 M2C_UNK func_00013B24(s32);
 M2C_UNK func_00013B40(...);
@@ -1883,7 +1910,9 @@ s32 func_00019130(s32 id, void *out);
 s32 func_000191A0(s32 i);
 s32 func_000191C8(s32 i);
 s32 func_000191F0(...);
-s32 func_000193A8(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_000193A8(NetconfJob *job, NetconfJobDoneCb done);
+#endif
 s32 func_000193E4(struct Unk_func_000193E4_0 *arg0);
 void func_00019418(void);
 s32 func_00019488(s32 i);

@@ -5218,7 +5218,7 @@ void func_00006898(struct Unk_func_00006898_0 *arg0) {
         func_000022FC();
         func_000065FC(1);
         D_00020698 = arg0->unk1D0;
-        func_000193A8((s32) &D_00020698, (s32) &func_0000691C);
+        func_000193A8((NetconfJob *) &D_00020698, func_0000691C);
     } else {
         func_0001177C((s32) "msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
@@ -6346,11 +6346,29 @@ void func_00008E18(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008E18);
 #endif
 
+#if FW_VERSION == 100
+void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 bits = func_00004484(0xC);
+
+    if (bits != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        if (bits & 4) {
+            func_0000DBB0(200.0f, D_0001D870);
+        } else {
+            func_0000DBB0(200.0f, D_0001D858);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008EA8);
 
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008F48);
-#else
+#endif
+
+#if FW_VERSION == 100
 void func_00008F48(void) {
     func_00002C90(0);
     if (func_00003980() > 0) {
@@ -6372,9 +6390,7 @@ void func_00008FA8(paf::PhWidget *w)
         func_0000DBB0(200.0f, D_0001D858);
     }
 }
-#endif
-
-#if FW_VERSION >= 102
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008FA8);
 #endif
 
@@ -6600,7 +6616,23 @@ void func_00005D08(s32 arg0, void *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_000097B8(NetconfPage *page)
+{
+    paf::PhWidget *root = page->root;
+
+    {
+        const u16 *title = (const u16 *) func_0000D230(D_0001D9A8, -1);
+        VWStrLocal msg;
+
+        msg.str.Assign(title);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 0, (void (*)(void)) func_00009838, 0, 1, 0);
+    }
+    func_00002C90(3);
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000097B8);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000062DC);
@@ -9505,7 +9537,7 @@ void func_0000FE28(void *arg0) {
         func_00000490();
         func_000059FC(1);
         D_0001E38C = M2C_FIELD(arg0, s32 *, 0x1D0);
-        func_000193A8((s32) &D_0001E38C, (s32) &func_0000FEA4);
+        func_000193A8((NetconfJob *) &D_0001E38C, func_0000FEA4);
     } else {
         func_00009458((s32) &D_0001C498, 0x80110405, 0, 0);
     }
@@ -10601,7 +10633,7 @@ void func_000134E4(struct Unk_func_000134E4_0 *arg0) {
         func_000022FC();
         func_000065FC(1);
         D_0002087C = arg0->unk1D0;
-        func_000193A8((s32) &D_0002087C, (s32) &func_00013560);
+        func_000193A8((NetconfJob *) &D_0002087C, func_00013560);
     } else {
         func_0001177C((s32) &D_0001E8F8, 0x80110405, 0, 0);
     }
@@ -12827,10 +12859,10 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000191F0);
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0001D608);
 #else
-s32 func_000193A8(s32 arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    return Job_Start(0, (s32 (*)(void *)) func_000193E4, (void *) arg0, -1, -1, arg1);
+s32 func_000193A8(NetconfJob *job, NetconfJobDoneCb done) {
+    job->unk4 = 0;
+    job->unk8 = 0;
+    return Job_Start(0, (s32 (*)(void *)) func_000193E4, job, -1, -1, (s32) done);
 }
 #endif
 
