@@ -3213,7 +3213,7 @@ Class_0001FE30::~Class_0001FE30() {
     void *temp_s1;
 
     temp_s1 = ((char *)this + 0x24);
-    func_0000A710((s32) temp_s1);
+    ((Arr_0000A670 *) temp_s1)->Clear();
     func_0000A6D0((s32) temp_s1);
     ((Arr_0000A670 *) ((char *) this + 4))->~Arr_0000A670();
 }
