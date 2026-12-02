@@ -4,6 +4,12 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    u8 unk0[0x24];
+    s32 buf0;
+    s32 buf1;
+} SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */
+
 extern s32 D_000019F0;
 extern s32 D_00001A30;
 extern SceUID D_00001A34;

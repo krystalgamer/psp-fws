@@ -25,6 +25,9 @@
   "sceSysregMeResetEnable": "M2C_UNK sceSysregMeResetEnable();",
   "sceSysregVmeResetEnable": "M2C_UNK sceSysregVmeResetEnable();"
  },
+ "types": {
+  "SceMeChBuf": "typedef struct {\n    u8 unk0[0x24];\n    s32 buf0;\n    s32 buf1;\n} SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */"
+ },
  "vars": {
   "D_000019F0": "extern s32 D_000019F0;",
   "D_00001A30": "extern s32 D_00001A30;",

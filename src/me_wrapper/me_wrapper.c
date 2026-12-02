@@ -186,7 +186,61 @@ s32 sceMeWrapper_driver_06F0236A(s32 mode, s32 *ctx) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_176BBE07);
+s32 sceMeWrapper_driver_176BBE07(u32 mode, s32 *ctx) {
+    s32 ret;
+    s32 r;
+    s32 *p;
+    SceMeChBuf *ch;
+    s32 base;
+    s32 i;
+    s32 a, b;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        switch (mode) {
+        case 0:
+            i = ctx[15] - 1;
+            if ((u32)i >= 4) {
+                ret = -1;
+                goto end;
+            }
+            ch = (SceMeChBuf *)ctx[11];
+            base = ctx[14];
+            if (base == 0) {
+                do {
+                    ch[i].buf0 = 0;
+                    ch[i].buf1 = 0;
+                } while (--i >= 0);
+            } else {
+                do {
+                    ch[i].buf0 = base + i * 0x148;
+                    ch[i].buf1 = base + i * 0x148 + 0xA4;
+                } while (--i >= 0);
+            }
+            sceKernelDcacheWritebackInvalidateRange(ch, ctx[15] * sizeof(SceMeChBuf));
+            r = func_00000D14(0, ctx, sceMeWrapper_driver_3D5F109C(2, ctx[3], ctx[9], ctx[10], ctx[4], ctx[11], ctx[12], ctx[13]));
+            break;
+        case 1:
+            p = (s32 *)ctx[4];
+            a = ctx[10];
+            b = ctx[9];
+            p[1] = a;
+            p[0] = b;
+            p[2] = ctx[14];
+            p[3] = 0x40;
+            p[4] = 0;
+            sceKernelDcacheWritebackInvalidateRange(p, 0x100);
+            r = func_00000D14(1, ctx, sceMeWrapper_driver_3D5F109C(0xA0, ctx[3], p, ctx[7], ctx[8]));
+            break;
+        default:
+            r = -1;
+            break;
+        }
+        ret = r;
+    }
+end:
+    return ret;
+}
 
 s32 sceMeWrapper_driver_DE2E7E89(s32 mode, s32 *ctx) {
     s32 ret;
