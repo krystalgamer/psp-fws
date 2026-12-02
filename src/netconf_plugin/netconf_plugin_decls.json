@@ -987,7 +987,7 @@
   "NetconfCallback": "typedef void (*NetconfCallback)(s32 arg);",
   "NetconfDoneCb": "typedef void (*NetconfDoneCb)(void);",
   "NetconfEntry44": "/* D_00013220 entries (0x44 bytes; func_00019488/E884) */\ntypedef struct NetconfEntry44 {\n    s32 unk00;\n    char name[0x40];\n} NetconfEntry44;",
-  "NetconfFade": "#ifdef __cplusplus\n/* D_000131E0: the page transition in progress (func_0000D3B4/D5B4 run it, then call back) */\nstruct NetconfFade {\n    NetconfFade();  /* out of line: func_0000E1E0 */\n    float time;     /* +0x00 */\n    float elapsed;  /* +0x04 */\n    s32 unk08;\n    s32 unk0C;\n    vec4 color;     /* +0x10 */\n    s32 arg;        /* +0x20 */\n};\n#endif",
+  "NetconfFade": "#ifdef __cplusplus\n/* D_000131E0: the page transition in progress (func_0000D3B4/D5B4 run it, then call back) */\nstruct NetconfFade {\n    NetconfFade();  /* out of line: func_0000E1E0 */\n    float time;     /* +0x00 */\n    float elapsed;  /* +0x04 */\n    s32 unk08;\n    s32 unk0C;\n    vec4 color;     /* +0x10 */\n    s32 arg;        /* +0x20 the page */\n    s32 mode;       /* +0x24 */\n};\n#endif",
   "NetconfJob": "#ifdef __cplusplus\n/* a job started by func_000193A8 (the caller fills root) */\ntypedef struct NetconfJob {\n    paf::PhWidget *root;    /* +0x00 */\n    s32 unk4;\n    s32 unk8;\n} NetconfJob;\n#endif",
   "NetconfJobDoneCb": "typedef void (*NetconfJobDoneCb)(s32 job, NetconfJobResult *res, s32 arg, s32 err);",
   "NetconfJobResult": "typedef struct NetconfJobResult {\n    s32 unk0;\n    s32 unk4;               /* +0x04 error code */\n    s32 unk8;               /* +0x08 error code (some jobs) */\n} NetconfJobResult;",

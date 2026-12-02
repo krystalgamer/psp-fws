@@ -123,7 +123,8 @@ struct NetconfFade {
     s32 unk08;
     s32 unk0C;
     vec4 color;     /* +0x10 */
-    s32 arg;        /* +0x20 */
+    s32 arg;        /* +0x20 the page */
+    s32 mode;       /* +0x24 */
 };
 #endif
 

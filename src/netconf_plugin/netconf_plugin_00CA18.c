@@ -354,7 +354,7 @@ void func_0000DBB0(const char *page, f32 time) {
 }
 
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    if (func_0000D024(M2C_FIELD(arg3, const char **, 0x20), M2C_FIELD(arg3, s32 *, 0x24)) == 0) {
+    if (func_0000D024((const char *) ((NetconfFade *) arg3)->arg, ((NetconfFade *) arg3)->mode) == 0) {
         func_0000D7E0(arg3);
     } else {
         func_0000CB30(arg3);
@@ -362,7 +362,27 @@ void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DCA0);
+void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
+{
+    vec4 c = v;
+
+    if (D_000131C0 != 0 && page != 0) {
+        D_000131E0.time = time;
+        D_000131E0.color = c;
+        switch (mode) {
+        case 0:
+            D_000131E0.elapsed = 1.0f;
+            break;
+        case 1:
+        case 2:
+            D_000131E0.elapsed = 0.0f;
+            break;
+        }
+        D_000131E0.arg = (s32) page;
+        D_000131E0.mode = mode;
+        func_0000D5B4(&D_000131E0, (void *) func_0000DC48);
+    }
+}
 
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     if (func_0000D180() == 0) {
@@ -385,7 +405,7 @@ void func_0000DDA8(const vec4 &color, float time) {
     func_0000D5B4(&D_000131E0, (void *) func_0000DD58);
 }
 
-/* this TU's globals (.bss 0x131C0-0x13204, in definition order); the page stack and the transition are
+/* this TU's globals (.bss 0x131C0-0x13208, in definition order); the page stack and the transition are
    constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
    func_0000DEB8/func_0000DED8 from .ctors/.dtors) */
 paf::View *D_000131C0;

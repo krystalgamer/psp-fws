@@ -126,6 +126,6 @@ segments:
       - { start: 0x12C64, type: .bss, vram: 0x13084, name: netconf_plugin }
       - { start: 0x12C64, type: bss, vram: 0x130A0, name: bss_130A0 }
       - { start: 0x12C64, type: .bss, vram: 0x131C0, name: netconf_plugin_00CA18 }
-      - { start: 0x12C64, type: bss, vram: 0x13204, name: bss_13204 }
+      - { start: 0x12C64, type: bss, vram: 0x13208, name: bss_13208 }
   - [0x12C64, bin, elf_trailer]
   - [0x1CA64]
