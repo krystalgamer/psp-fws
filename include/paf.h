@@ -275,8 +275,10 @@ public:
         u8 unk0[0x10];              /* size not verified (<= 0x10: common_gui 1.00) */
     };
     int GetSpaceInfo(SpaceInfo *info);
+    enum SoundType { };
     int HideDelete();
     void SetColor(float, float, float, float);
+    static void SetMessageBoxSoundHandler(void (*)(SoundType));
 };
 
 class PhSPrim {

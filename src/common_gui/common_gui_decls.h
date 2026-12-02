@@ -431,6 +431,7 @@ extern const float D_000061AC;
 extern const float D_000061B0;
 extern const float D_000061B4;
 extern s32 D_00006300;
+extern void *D_00006294[];
 #ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif
@@ -487,6 +488,8 @@ s32 func_00000AC8(s32 type, CgTextItem *item);
 void func_00000D4C(s32 kind);
 void func_00000E24(s32 result, CgDialogCtx *ctx);
 void func_00000E54(CgPageSwitch *p);
+CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg);
+paf::MessageBox *scePaf_6840D208(s32 plane, s32 msg, s32 a2, s32 a3, void *done, void *table, void *close, s32 a7, void *ctx, float f);
 void func_00000EB4(CgDialogCtx *ctx);
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
 void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx);
@@ -586,6 +589,7 @@ s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a
 s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind);
 s32 sceVshCommonGui_C1660004(void);
 void sceVshCommonGui_C9529428(void);
+s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 type, s32 cb, s32 a5, s32 a6, s32 a7, s32 a8);
 #if FW_VERSION < 260
 const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale);
 #endif

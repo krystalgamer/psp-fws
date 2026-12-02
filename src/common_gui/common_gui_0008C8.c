@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-delete-null-pointer-checks */
+/* cflags[100]: -O2 -fno-delete-null-pointer-checks -fno-merge-constants */
 /* cflags: -O1 */
 #include "common.h"
 #include "common_gui_decls.h"
@@ -188,7 +188,19 @@ s32 sceVshCommonGui_1A6F3382(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_1A6F3382);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 sceVshCommonGui_D27E08EE(paf::View *view, const char *page, s32 msg, s32 type, s32 cb, s32 a5, s32 a6, s32 a7, s32 a8) {
+    if (view != 0 && page != 0) {
+        view->PageOpen(page, 0, 0);
+        paf::PhWidget *w = (paf::PhWidget *) view->FindWidget(page);
+        if (w != 0) {
+            s32 plane = M2C_FIELD(w, s32 *, 0x1D0);
+            return func_00001100(plane, (s32) view, (s32) page, msg, type, cb, a5, a6, 0, a7, a8, 0.0f);
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_D27E08EE);
 #endif
 
@@ -227,7 +239,19 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_4B8E817A);
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00001100);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_000041C4);
+CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg) {
+    CgDialogCtx *c = (CgDialogCtx *) operator new(0x1C);
+    func_00003894(c, done, 0, 0, 0, arg);
+    paf::MessageBox::SetMessageBoxSoundHandler(0);
+    D_00006300 = -1;
+    c->box = scePaf_6840D208(plane, msg, 2, 0, (void *) func_00000E24, D_00006294, (void *) func_00000E54, 0, c, 0.0f);
+    c->box->SetColor(0.0f, 0.0f, 0.0f, 0.0f);
+    paf::PhWidget *w = M2C_FIELD(c->box, paf::PhWidget **, 0x84);
+    if (w != 0) {
+        w->SetTimeout(0, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000F04, c);
+    }
+    return c;
+}
 #endif
 
 #if FW_VERSION == 102
