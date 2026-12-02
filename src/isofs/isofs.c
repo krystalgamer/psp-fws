@@ -1590,7 +1590,51 @@ s32 func_00001A4C(void *arg0) {
 }
 #endif
 
+#if FW_VERSION <= 201
+s32 func_00001B0C(const char *path, s32 mode)
+{
+    s32 i;
+
+    if (path == NULL)
+        return 0x80010016;
+    if (mode == 2 || mode == 3) {
+        for (i = 0; i < (s32)strlen(path); i++) {
+            if (look_ctype_table(path[i]) & 7)
+                continue;
+            if (path[i] == '_')
+                continue;
+            if (path[i] == ';')
+                continue;
+            if (path[i] == '/')
+                continue;
+            if (path[i] == '.')
+                continue;
+            return 0x80010002;
+        }
+        goto ok;
+    } else if (mode == 1) {
+        for (i = 0; i < (s32)strlen(path); i++) {
+            if (look_ctype_table(path[i]) & 7)
+                continue;
+            if (path[i] == '_')
+                continue;
+            if (path[i] == ';')
+                continue;
+            if (path[i] == '/')
+                continue;
+            if (path[i] == '.')
+                continue;
+            return 0x80010002;
+        }
+        goto ok;
+    }
+    return 0x80010002;
+ok:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/isofs", func_00001B0C);
+#endif
 
 #if FW_VERSION < 151
 s32 func_00001C5C(const char *path) {

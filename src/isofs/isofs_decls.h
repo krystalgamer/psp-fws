@@ -437,6 +437,7 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence);
 s32 isofs_set_topend_dirsize(IsofsUnit *unit, void *arg1);
 s32 isofs_setup_manager(s32 arg0, s32 maxUnits, s32 maxFiles, s32 fdwCount);
 s32 isofs_umount(SceIoIob *iob);
+s32 look_ctype_table(s32 c);
 s32 memcmp(const void *a, const void *b, SceSize n);
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);
