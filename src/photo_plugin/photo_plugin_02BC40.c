@@ -1118,9 +1118,41 @@ s32 func_0001CB00(void) {
     return var_a1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CB60);
+s32 func_0001CB60(void) {
+    s32 fd = (s32) sceIoOpen(&D_00024E8C, 1, 0);
+    s32 val;
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CBF0);
+    if (fd < 0) {
+        return fd;
+    }
+    val = 0;
+    r = sceIoIoctl(fd, 0x2125008, NULL, 0, &val, 4);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return val == 0;
+}
+
+s32 func_0001CBF0(void) {
+    s32 fd = (s32) sceIoOpen(&D_00024E8C, 1, 0);
+    s32 val;
+    s32 r;
+
+    if (fd < 0) {
+        return fd;
+    }
+    val = 0;
+    r = sceIoIoctl(fd, 0x2125009, NULL, 0, &val, 4);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return val;
+}
 #endif
 
 #if FW_VERSION == 103
