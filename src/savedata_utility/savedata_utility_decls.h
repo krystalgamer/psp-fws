@@ -2124,6 +2124,7 @@ struct VWStr {
 #endif
 
 extern const char D_0001F190[];  /* "page_listdata" */
+extern const float D_0001F5B8;  /* 16.0f */
 extern M2C_UNK D_0001F6D0;
 extern M2C_UNK D_0001F908;
 extern s32 D_0001F958;
@@ -2227,7 +2228,6 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00001DE0;
 extern M2C_UNK func_00001F04;
 extern M2C_UNK func_000023B8;
-extern M2C_UNK func_00002E18;
 extern M2C_UNK func_0000E458;
 extern M2C_UNK func_000124B8;
 extern M2C_UNK func_0001250C;
@@ -2427,7 +2427,8 @@ s32 func_00002C84(void *arg0, s32 arg1);
 void func_00002CD0(void *arg0, s32 arg1);
 void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2);
 void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2);
-s32 func_00002DA8(s32);
+void func_00002DA8(s32 arg0);
+void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00002E54(void *arg0, s32 arg1, s8 arg2);
 void func_00002EA0(void *arg0, s32 arg1, s8 arg2);
 void func_00002F68(void);

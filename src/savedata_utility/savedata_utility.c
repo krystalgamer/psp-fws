@@ -2235,8 +2235,22 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002167C);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002168C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F5B8);
+
+void func_00002DA8(s32 arg0) {
+    void **o = M2C_FIELD(arg0, void ***, 0x1C);
+    s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot((const char *) &D_0002458C);
+
+    if (page != 0) {
+        ((paf::PhWidget *) page)->SetInterval(0x1F4, D_0001F5B8, func_00002E18, (void *) arg0);
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002DA8);
+#endif
+
+#if FW_VERSION < 250
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002E18);
 #endif
