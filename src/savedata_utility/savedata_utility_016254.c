@@ -15,11 +15,74 @@ s32 func_00016254(s32 x) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 150
+SfFile *func_00016298(s32 a, s32 size) {
+    SfFile *f;
+    u32 total;
+    u32 entSize;
+    u32 idxSize;
+    u32 nameSize;
+    SfFile *g;
+    u32 i;
+
+    if (a != 0) {
+        total = 0x14;
+    } else {
+        total = 0x3C;
+        entSize = size << 4;
+        idxSize = size << 4;
+        nameSize = size << 5;
+        total = total + (entSize + idxSize + nameSize);
+    }
+    f = (SfFile *) func_00022DF4(total);
+    if (f != 0) {
+        func_00022FD8(f, 0, total);
+        if (a != 0) {
+            f->flags |= 2;
+        } else {
+            g = f;
+            f->table = (u32) f + 0x20;
+            g->count = size;
+            g->entries = (u32) f + 0x3C;
+            f->index = g->entries + entSize;
+            for (i = 0; i < (u32) size; i++) {
+                ((SfIndexEntry *) f->index)[i].keyOffset = 0xFFFF;
+            }
+            g->names = f->index + idxSize;
+        }
+    }
+    return f;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016298);
+#endif
 
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+void func_00016794(SfFile *f) {
+    u32 i;
+    SfIndexEntry *ix;
+
+    for (i = 0; i < ((SfTable *) f->table)->count; i++) {
+        ix = (SfIndexEntry *) f->index + i;
+        if (!(f->flags & 2)) {
+            SfFile *h = f;
+            SfEntry *e = (SfEntry *) h->entries + i;
+            e->name = h->names + i * 0x20;
+            e->unk0 = (u32) ix;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016794);
+#endif
 
+#if FW_VERSION < 282
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n) {
     s32 i;
     s32 off;
@@ -69,7 +132,61 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00020F9C);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00017DD8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_00018198(void *buf, SfFile **out) {
+    SfFile *f;
+    u32 idxStart;
+    u32 idxSize;
+    u32 keyTable;
+    s32 err;
+    s32 ret;
+
+    f = 0;
+    if (out == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    *out = 0;
+    f = func_00016298(1, 0);
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 1;
+        goto end;
+    }
+    f->flags |= 4;
+    f->table = (u32) buf;
+    if (func_00023050((const char *) f->table, D_000256C0, 4) != 0) {
+        err = 0x80120004;
+        goto fail;
+    }
+    if (func_00016254(((SfTable *) f->table)->version) != 0) {
+        err = 0x80120007;
+        goto fail;
+    }
+    if (((SfTable *) f->table)->dataTable < ((SfTable *) f->table)->keyTable) {
+        goto fail;
+    }
+    idxStart = (u32) buf + 0x14;
+    idxSize = ((SfTable *) f->table)->count << 4;
+    keyTable = idxSize;
+    keyTable += idxStart;
+    f->unkC = keyTable;
+    f->count = f->table + ((SfTable *) f->table)->dataTable;
+    f->index = idxStart;
+    func_00016794(f);
+    *out = f;
+    ret = 0;
+    goto end;
+fail:
+    func_00018C48(f);
+    ret = err;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018198);
 #endif
 
@@ -145,7 +262,36 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018D88);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00021DBC);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+void func_00018F24(SfFile *f, u32 *keySize) {
+    u32 i;
+    u32 dataOff;
+    u32 keyOff;
+    SfEntry *e;
+
+    dataOff = 0;
+    keyOff = 0;
+    func_0001A7BC(f);
+    for (i = 0; i < ((SfTable *) f->table)->count; i++) {
+        e = (SfEntry *) f->entries + i;
+        ((SfIndexEntry *) e->unk0)->keyOffset = keyOff;
+        ((SfIndexEntry *) e->unk0)->dataOffset = dataOff;
+        ((SfIndexEntry *) e->unk0)->maxSize = (((SfIndexEntry *) e->unk0)->maxSize + 3) / 4 * 4;
+        dataOff += ((SfIndexEntry *) e->unk0)->maxSize;
+        if (i + 1 < ((SfTable *) f->table)->count) {
+            dataOff = (dataOff + (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF) - 1)
+                / (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF)
+                * (((SfIndexEntry *) ((SfEntry *) f->entries + i + 1)->unk0)->fmt & 0xFF);
+        } else {
+            dataOff = (dataOff + 3) / 4 * 4;
+        }
+        keyOff += func_00023194((const char *) e->name) + 1;
+    }
+    *keySize = keyOff;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018F24);
 #endif
 
@@ -240,7 +386,41 @@ s32 func_0001A3E4(s32 fd, s32 a) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022C14);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+s32 func_0001A43C(SfFile *f, u32 *out) {
+    SfFile *h;
+    u32 size;
+    u32 keySize;
+    u32 dataSize;
+    SfEntry *last;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    func_00018F24(h, &keySize);
+    size = 0x14;
+    size += ((SfTable *) h->table)->count * 16;
+    size += (keySize + 3) / 4 * 4;
+    last = (SfEntry *) h->entries + ((SfTable *) h->table)->count - 1;
+    dataSize = ((SfIndexEntry *) last->unk0)->dataOffset + ((SfIndexEntry *) last->unk0)->maxSize;
+    size += (dataSize + 3) / 4 * 4;
+    *out = size;
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A43C);
 #endif
 
@@ -348,11 +528,45 @@ void *func_0001AC00(SfFile *f, const char *key) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AC00);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+SfEntry *func_0001AD04(SfFile *f) {
+    u32 i;
+    SfEntry *e;
+
+    if (f->numEntries >= f->count) {
+        for (e = (SfEntry *) f->entries, i = 0; i < f->count; i++, e++) {
+            if (e->unk0 == 0) {
+                return e;
+            }
+        }
+        return 0;
+    }
+    return (SfEntry *) f->entries + f->numEntries++;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AD04);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+SfIndexEntry *func_0001AF7C(SfFile *f) {
+    u32 i;
+    SfIndexEntry *e;
+
+    if (f->usedIndex >= f->count) {
+        for (e = (SfIndexEntry *) f->index, i = 0; i < f->count; i++, e++) {
+            if (e->keyOffset == 0xFFFF) {
+                return e;
+            }
+        }
+        return 0;
+    }
+    return (SfIndexEntry *) f->index + f->usedIndex++;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AF7C);
 #endif
 
@@ -360,11 +574,61 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AF7C);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000234EC);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+char *func_0001B1E4(SfFile *f) {
+    u32 i;
+    char *p;
+
+    if (f->usedNames >= f->count) {
+        for (p = (char *) f->names, i = 0; i < f->count; i++, p += 0x20) {
+            if (*p == 0) {
+                return p;
+            }
+        }
+        return 0;
+    }
+    return (char *) f->names + f->usedNames++ * 0x20;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B1E4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_0001B438(SfFile *f, void *entry, u32 size) {
+    void *e;
+    s32 ret;
+
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (entry == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (f->flags & 2) {
+        e = entry;
+        ((SfIndexEntry *) e)->size = size;
+    } else {
+        e = entry;
+        if (((SfEntry *) e)->unk0 == 0) {
+            ret = 0x80120000;
+            ret |= 3;
+            goto end;
+        }
+        ((SfIndexEntry *) ((SfEntry *) e)->unk0)->size = size;
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B438);
 #endif
 
@@ -450,9 +714,99 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B830);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B960);
+#if FW_VERSION < 152
+SfEntry *func_0001B960(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
+    SfEntry *e;
+    SfIndexEntry *ix;
+    char *name;
+    SfEntry *ret;
 
+    if (((SfTable *) f->table)->count + n > f->count) {
+        ret = 0;
+        goto end;
+    }
+    e = func_0001AD04(f);
+    name = func_0001B1E4(f);
+    if (name == 0) {
+        ret = 0;
+        goto end;
+    }
+    ix = func_0001AF7C(f);
+    if (ix == 0) {
+        *name = 0;
+        ret = 0;
+        goto end;
+    }
+    func_00022F44(name, key, func_00023194(key));
+    func_00022FD8(ix, 0, 0x10);
+    e->unk0 = (u32) ix;
+    e->name = (u32) name;
+    e->offset = 2;
+    e->offset |= flags;
+    if (f->flags & 4) {
+        f->flags ^= 4;
+    }
+    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count + 1;
+    f->flags |= 0x40;
+    ret = e;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B960);
+#endif
+
+#if FW_VERSION < 152
+s32 func_0001BF48(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize) {
+    SfFile *h;
+    SfEntry *e;
+    u32 len;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    len = func_00023194(key);
+    if (len >= 0x20 || len == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    e = (SfEntry *) func_0001AAC4(h, key);
+    if (e != 0) {
+        ret = 0x80120000;
+        ret |= 6;
+        goto end;
+    }
+    e = func_0001B960(h, key, 1, 1, 0x100);
+    if (e == 0) {
+        ret = 0x80120000;
+        ret |= 1;
+        goto end;
+    }
+    ((SfIndexEntry *) e->unk0)->keyOffset = 0;
+    ((SfIndexEntry *) e->unk0)->fmt = fmt;
+    ((SfIndexEntry *) e->unk0)->size = size;
+    ((SfIndexEntry *) e->unk0)->maxSize = (maxSize + 3) / 4 * 4;
+    ((SfIndexEntry *) e->unk0)->dataOffset = 0;
+    e->value = (u32) value;
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001BF48);
 #endif
 
@@ -487,7 +841,33 @@ s32 func_0001C3C4(SfFile *f, const char *name) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C3C4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+void func_0001C4B4(SfFile *f, void *entry) {
+    if (f == 0 || entry == 0) {
+        return;
+    }
+    if (f->flags & 2) {
+        return;
+    }
+    if (((SfEntry *) entry)->unk0 != 0 && (((SfEntry *) entry)->offset & 2)) {
+        if (((SfEntry *) entry)->name != 0) {
+            *(char *) ((SfEntry *) entry)->name = 0;
+            ((SfEntry *) entry)->name = 0;
+        }
+        ((SfIndexEntry *) ((SfEntry *) entry)->unk0)->keyOffset = 0xFFFF;
+        ((SfEntry *) entry)->unk0 = 0;
+    }
+    ((SfEntry *) entry)->value = 0;
+    ((SfEntry *) entry)->offset = 0;
+    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count - 1;
+    if (f->flags & 4) {
+        f->flags ^= 4;
+    }
+    f->flags |= 0x40;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C4B4);
 #endif
 
@@ -594,7 +974,40 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CCD0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_0001CE7C(SfFile *f, const void *magic, s32 major, s32 minor) {
+    SfFile *h;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->table == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (magic == 0) {
+        func_00022F44((void *) h->table, D_000256C8, 4);
+    } else {
+        func_00022F44((void *) h->table, magic, 4);
+    }
+    ((SfTable *) h->table)->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CE7C);
 #endif
 
@@ -611,7 +1024,65 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_016254", D_000256C0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_016254", D_000256C8);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022684);
+char *func_00022684(char *buf, s32 type) {
+    char *ret;
+
+    switch (type) {
+    case 0x204:
+    case 0x304:
+    case 0x404:
+    case 0x504:
+        buf[0] = 'V';
+        buf[2] = 0;
+        switch (type) {
+        case 0x204:
+        case 0x304:
+            buf[1] = 's';
+            ret = buf;
+            goto end;
+        case 0x404:
+            buf[1] = 'i';
+            ret = buf;
+            goto end;
+        case 0x504:
+            buf[1] = 'f';
+            ret = buf;
+            goto end;
+        }
+        break;
+    }
+    if ((type & 0xFF00) == 0x100) {
+        buf[0] = 'F';
+    } else if ((type & 0xFF00) == 0) {
+        buf[0] = 'R';
+    } else {
+        ret = 0;
+        goto end;
+    }
+    switch (type & 0xFF) {
+    case 4:
+        func_00023120(buf + 1, "4");
+        ret = buf;
+        break;
+    case 8:
+        func_00023120(buf + 1, "8");
+        ret = buf;
+        break;
+    case 0x10:
+        func_00023120(buf + 1, "16");
+        ret = buf;
+        break;
+    case 0x20:
+        func_00023120(buf + 1, "32");
+        ret = buf;
+        break;
+    default:
+        ret = 0;
+        break;
+    }
+end:
+    return ret;
+}
 
 const char *func_0002293C(const char *s, s32 *out) {
     const char *p;
