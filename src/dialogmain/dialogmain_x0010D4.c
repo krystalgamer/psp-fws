@@ -1029,10 +1029,39 @@ void func_00004358(s32 kind) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BFC);
 
-void func_00004C98(paf::PhWidget *w, s32 a1, s32 a2, paf::PhWidget *target) {
-    w->LookAt(target, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    w->LookAt((paf::PhWidget *) arg, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
+#endif
 
+#if FW_VERSION == 100
+void func_00004CE4(u32 n) {
+    paf::PhScene *scene = (paf::PhScene *) D_00008944->PageRoot(D_000089B4);
+    paf::PhWidget *camera;
+    paf::PhWidget *target;
+    char anim[0x40];
+
+    if (scene == 0) {
+        return;
+    }
+    camera = scene->GetCamera(0);
+    target = (paf::PhWidget *) D_00008944->FindWidget(D_00009004);
+    if (n == 0) {
+        camera->KillTimerCB(100);
+        return;
+    }
+    if (n >= 100) {
+        return;
+    }
+    sce_paf_private_snprintf(anim, sizeof(anim), D_00009014, n);
+    D_00008944->PlayAnimSequence(camera, anim);
+    sce_paf_private_snprintf(anim, sizeof(anim), D_00009028, n);
+    D_00008944->PlayAnimSequence(target, anim);
+    camera->SetInterval(100, 33.3333f, func_00004C98, target);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
 #endif
 

@@ -69,6 +69,10 @@ public:
     int SetPatchDivide(int n);
     void SetCurrentMotion(int motion, float t);
 };
+class PhScene : public PhWidget {
+public:
+    PhWidget *GetCamera(int i) const;
+};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {
@@ -306,6 +310,7 @@ typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
 typedef struct PhSRender PhSRender;
+typedef struct PhScene PhScene;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
@@ -331,6 +336,9 @@ struct PhModel {
     void *vptr;
 };
 struct PhSRender {
+    void *vptr;
+};
+struct PhScene {
     void *vptr;
 };
 struct Rc_00005B74 {
@@ -474,6 +482,9 @@ extern char D_00008ED8[];
 extern char D_00008EE8[];
 extern char D_00008FE0[];
 extern char D_00008FF4[];
+extern char D_00009004[];
+extern char D_00009014[];
+extern char D_00009028[];
 extern u8 D_000094FC;
 extern char D_000095A0[];
 extern char D_00009674[];
@@ -705,9 +716,10 @@ const wchar_t *func_00004BFC(u16 key);
 void func_00004C64(void);
 s32 func_00004C6C(s32, s32);
 #ifdef __cplusplus
-void func_00004C98(paf::PhWidget *w, s32 a1, s32 a2, paf::PhWidget *target);
+void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
 void func_00004CE0(s32 arg0);
+void func_00004CE4(u32 n);
 void func_00004D14(void);
 void func_00004D34(void);
 void func_00004DD4(s32 *arg0, s32 arg1);
@@ -852,6 +864,7 @@ M2C_UNK sce_paf_private_qsort(...);
 #if FW_VERSION == 100
 M2C_UNK sce_paf_private_sinf();
 #endif
+int sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
 M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(...);
