@@ -302,17 +302,35 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class Str_00003E3C {
 public:
     char *buf;
     s32 len;
     s32 unk8;
+    Str_00003E3C() : buf(&PRX_ZERO), len(0) {}
+    Str_00003E3C(const char *s) : buf(&PRX_ZERO), len(0) {
+        *this = s;
+    }
+    Str_00003E3C(const Str_00003E3C &o) : buf(&PRX_ZERO), len(0) {
+        *this = o;
+    }
     ~Str_00003E3C();
     Str_00003E3C &operator=(const Str_00003E3C &o) __asm__("_ZN4VStraSERKS_");
     Str_00003E3C &operator=(const char *s) __asm__("func_00003F40");
     Str_00003E3C &Assign(const char *s, s32 n) __asm__("func_0000424C");
     Str_00003E3C &Append(const char *s, s32 n) __asm__("_ZN4VStr6AppendEPKci");
+};
+#endif
+
+#ifdef __cplusplus
+/* a named string local takes 0x14 bytes (VWStrLocal idiom) */
+class Str_00003E3CLocal {
+public:
+    Str_00003E3C str;
+    s32 unk0C[2];
+    Str_00003E3CLocal(const char *s) : str(s) {}
 };
 #endif
 
@@ -1041,6 +1059,7 @@ typedef struct PhMicon PhMicon;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
+typedef struct Str_00003E3CLocal Str_00003E3CLocal;
 typedef struct Str_0000F020 Str_0000F020;
 typedef struct Str_0000F020Local Str_0000F020Local;
 typedef struct VList VList;
@@ -1115,6 +1134,11 @@ struct Str_00003E3C {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
+};
+struct Str_00003E3CLocal {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unk0C[2];
 };
 struct Str_0000F020 {
     void *vptr;
@@ -1718,6 +1742,7 @@ void func_0000775C(paf::PhEvent *ev);
 #endif
 void func_00007A58(s32 result, s32 b, s32 c, void *arg);
 void func_00007AE4(void);
+s32 func_00007B00(s32 a, s32 job);
 s32 func_00007BE0(s32 arg0, s32 arg1);
 s32 func_00007CDC(s32);
 void func_00007E44(s32 arg0);
@@ -1821,6 +1846,9 @@ s32 func_0000D804(void *arg0);
 void func_0000D844(void *arg0);
 s32 func_0000D8EC(Unk_D_0003089C *m);
 s32 func_0000D914(Unk_D_0003089C *m);
+#ifdef __cplusplus
+void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
+#endif
 void func_0000DC08(void *arg0);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);

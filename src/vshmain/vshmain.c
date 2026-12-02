@@ -6853,7 +6853,18 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009348);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00007B00);
+s32 func_00007B00(s32 a, s32 job) {
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    Str_00003E3CLocal path("disc0:/");
+    path.str.Append("PARAM.SFO", sce_paf_private_strlen("PARAM.SFO"));
+    func_0000D93C(D_0003089C, &D_0003089C->disc, path.str);
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    return 0;
+}
 
 s32 func_00007BE0(s32 arg0, s32 arg1) {
     if (Job_isCanceled(arg1) != 0) {
