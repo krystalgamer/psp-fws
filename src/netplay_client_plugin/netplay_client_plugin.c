@@ -1522,9 +1522,26 @@ void func_000025AC(void) {
 }
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000025B4);
+#endif
 
+#if FW_VERSION == 100
+// symbol: func_000026E4
+void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if (!((e->unk8 >> 8) & 0x80)) {
+        func_00000680();
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        vsh::Infobar_Close();
+        D_0000E900->PageClose(D_0000E250);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000026E4);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002748);
 
 void func_0000282C(void) {

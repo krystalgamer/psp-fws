@@ -47,6 +47,7 @@ extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
+    void Infobar_Close();
 }
 }
 extern "C++" {
@@ -533,6 +534,7 @@ void func_000004BC(void);
 void func_0000052C(const char *close, const char *open);
 M2C_UNK func_00000588(...);
 s32 func_000005D8(void);
+void func_00000680(void);
 void func_0000082C(s32 arg0);
 void func_0000083C(s32 arg0);
 void func_0000084C(s32 arg0);
