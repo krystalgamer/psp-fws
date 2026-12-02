@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100-103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -2154,7 +2155,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F4D4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000F680(void) {
+    func_0000C974();
+    func_00020778(80.0f, &D_00023FC4);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F680);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F6C0);
 

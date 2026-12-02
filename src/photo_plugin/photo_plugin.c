@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100-103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -827,7 +828,17 @@ void func_00001518(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001518);
 #endif
 
+#if FW_VERSION == 100
+void func_00001560(void) {
+    D_00024318 = 480.0f;
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_0001D0D8((s32)D_00031B40);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001560);
+#endif
 
 #if FW_VERSION >= 260
 void func_000015B0(s32 arg0, s32 arg1) {
@@ -867,7 +878,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001F0C);
 #endif
 
+#if FW_VERSION < 150
+void func_000020B8(paf::PhWidget *w) {
+    w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.7f));
+    func_00001BB0(M2C_FIELD(w, s32 *, 4), 0.6f);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000020B8);
+#endif
 
 #if FW_VERSION == 100
 void func_00001F80(s32 arg0, void *arg1) {
