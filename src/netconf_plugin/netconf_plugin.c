@@ -3100,8 +3100,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000035F0);
 #endif
 
 #if FW_VERSION < 250
-void func_00000C60(void) {
-    sceNetAdhocctlConnect(&D_00012C30);
+s32 func_00000C60(void) {
+    return sceNetAdhocctlConnect(&D_00012C30);
 }
 #endif
 

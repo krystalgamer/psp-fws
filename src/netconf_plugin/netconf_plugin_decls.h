@@ -1384,7 +1384,7 @@ s32 func_0000097C(s32);
 void func_00000A20(void);
 void func_00000AA4(void);
 void func_00000B10(s32 type, s32 v);
-void func_00000C60(void);
+s32 func_00000C60(void);
 s32 func_00000C80(void);
 s32 func_00000CE4(s32 arg0);
 s32 func_00000D08(s32 arg0);
@@ -1606,6 +1606,9 @@ void func_000047B8(void);
 #endif
 s32 func_00004834(s32 arg0, s32 arg1);
 void func_0000489C(s32 arg0);
+#ifdef __cplusplus
+void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000048B8(void);
 void func_000048C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000048C4_v300(void);

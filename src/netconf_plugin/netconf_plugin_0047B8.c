@@ -36,7 +36,28 @@ void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_000048A0);
+void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 r;
+
+    func_00002C90(0);
+    r = func_00000C60();
+    if (r == 0) {
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230("msgnetconf_connecting", -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 3, 0, 0, 0, 0);
+        }
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00004984, 0);
+    } else {
+        D_000130D0 = r;
+        func_0000CF24(D_0001D390);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D390);
 
@@ -61,7 +82,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D3A4);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D3BC);
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D41C\nD_0001D41C:\n.float 1000.0\n.popsection");
 
 void func_0000777C(void) {
     func_00005BBC();
