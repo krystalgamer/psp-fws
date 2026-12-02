@@ -49,7 +49,43 @@ M2C_UNK *get_ctype_table(void) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/sysclib", strtok_r);
+char *strtok_r(char *s, const char *delim, char **last)
+{
+    const char *d;
+    char *tok;
+    char c;
+    s32 found;
+
+    if (s == NULL && (s = *last) == NULL)
+        return NULL;
+    while ((c = *s++) != 0) {
+        found = 0;
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found)
+            break;
+    }
+    if (c == 0) {
+        *last = NULL;
+        return NULL;
+    }
+    tok = s - 1;
+    while ((c = *s++) != 0) {
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                s[-1] = 0;
+                *last = s;
+                return tok;
+            }
+        }
+    }
+    *last = NULL;
+    return tok;
+}
 
 INCLUDE_ASM("nonmatchings/sysclib", strtol);
 
@@ -174,7 +210,34 @@ u32 strspn(const char *s, const char *set) {
     return p - s;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strstr);
+char *strstr(const char *s1, const char *s2)
+{
+    const char *p;
+    const char *q;
+    char *ret;
+    char c;
+    const char *tq; /* permuter: ret/tq temps fix the q/c register order */
+
+    if (*s2 == 0)
+        return (char *)s1;
+    while (*s1 != 0) {
+        p = s1;
+        q = s2;
+        for (;;) {
+            ret = (char *)s1;
+            tq = q++;
+            c = *tq;
+            if (c == 0)
+                return ret;
+            if (*p == 0)
+                return NULL;
+            if (*p++ != c)
+                break;
+        }
+        s1++;
+    }
+    return NULL;
+}
 
 #if FW_VERSION < 150
 extern char *D_00002350;
@@ -188,9 +251,99 @@ INCLUDE_ASM("nonmatchings/sysclib", strtok);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysclib", strtok_r);
+char *strtok_r(char *s, const char *delim, char **last)
+{
+    const char *d;
+    char *tok;
+    char c;
+    s32 found;
 
-INCLUDE_ASM("nonmatchings/sysclib", strtol);
+    if (s == NULL && (s = *last) == NULL)
+        return NULL;
+    while ((c = *s++) != 0) {
+        found = 0;
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                found = 1;
+                break;
+            }
+        }
+        if (!found)
+            break;
+    }
+    if (c == 0) {
+        *last = NULL;
+        return NULL;
+    }
+    tok = s - 1;
+    while ((c = *s++) != 0) {
+        for (d = delim; *d != 0; d++) {
+            if (*d == c) {
+                s[-1] = 0;
+                *last = s;
+                return tok;
+            }
+        }
+    }
+    *last = NULL;
+    return tok;
+}
+
+s32 strtol(const char *s, char **end, s32 base)
+{
+    s32 ret = 0;
+    s32 sign = 1;
+    s32 d;
+    s32 dead;
+
+    if (s == NULL)
+        return 0;
+    while (look_ctype_table(*s) & 8)
+        s++;
+    while (*s == '-') {
+        s++;
+        sign = -sign;
+    }
+    if ((u32)(base - 2) >= 35)
+        base = 0;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            if (base == 0 || base == 16) {
+                s++;
+                base = 16;
+            }
+            break;
+        case 'B':
+        case 'b':
+            if (base == 0 || base == 2) {
+                s++;
+                base = 2;
+            }
+            break;
+        default:
+            if (base == 0 || base == 8)
+                base = 8;
+            break;
+        }
+    } else if (toupper(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    if (base == 0)
+        base = 10;
+    while ((d = func_000007A8(*s++)) <= base) {
+        dead = ret / base; /* unused: leaves only the divide-by-zero trap */
+        ret *= base;
+        ret += d;
+    }
+    s--;
+    if (end != NULL)
+        *end = (char *)s;
+    return ret * sign;
+}
 #endif
 
 s32 strtol(const char *s, char **end, s32 base);
@@ -203,7 +356,46 @@ char *atob(char *s, s32 *out) {
 }
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysclib", strtoul);
+unsigned long strtoul(const char *s, char **end, int base)
+{
+    unsigned long ret = 0;
+    int d;
+
+    if (s == NULL)
+        return 0;
+    while (look_ctype_table(*s) & 8)
+        s++;
+    if ((u32)(base - 2) >= 35)
+        base = 0;
+    if (base == 0)
+        base = 10;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            s++;
+            base = 16;
+            break;
+        case 'B':
+        case 'b':
+            s++;
+            base = 2;
+            break;
+        }
+    } else if (toupper(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    while ((d = func_000007A8(*s++)) < (u32)base) {
+        ret *= base;
+        ret += d;
+    }
+    s--;
+    if (end != NULL)
+        *end = (char *)s;
+    return ret;
+}
 #endif
 
 void bcmp(s32 arg0, s32 arg1, s32 arg2) {

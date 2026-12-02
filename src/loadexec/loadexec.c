@@ -462,7 +462,44 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000D80);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+u32 *func_00000CA4(void)
+{
+    s32 base, startAddr, args, endAddr;
+    u32 *opt;
+
+    base = 0x88400000;
+    opt = (u32 *)UPALIGN64(base + 0x10);
+    startAddr = UPALIGN64((s32)opt + 0x800);
+    args = UPALIGN64(startAddr + 0x1C000);
+    endAddr = UPALIGN64(args + 0x380);
+    memset((void *)base, 0, endAddr - base);
+    opt[4] = startAddr;
+    opt[8] = args;
+    opt[5] = endAddr;
+    opt[7] = 0;
+    opt[12] = 0;
+    opt[11] = sceKernelDipswAll();
+    if (sceKernelDipsw(30) == 1) {
+        opt[11] |= 0x5000;
+    } else {
+        opt[11] &= ~0x4000;
+        opt[11] &= ~0x1000;
+    }
+    if (sceKernelDipsw(10) == 1) {
+        opt[0] = 0x88000000;
+        opt[1] = 0x3800000;
+    } else {
+        opt[0] = 0x88000000;
+        opt[1] = 0x2000000;
+    }
+    opt[9] = -1;
+    opt[10] = -1;
+    return opt;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000CA4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
