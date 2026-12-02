@@ -296,6 +296,10 @@ namespace vsh {
 /* vsh::SetButtonNavigationString_Enter returns the previous string (a Str_00000B48) */
 Str_00000B48 SysconfSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
 #endif
+#ifdef __cplusplus
+/* paf::FormatString(fmt, a1..a9) returns the formatted string */
+Str_00000B48 SysconfFormatString(const u16 *fmt, const u16 *a1, const u16 *a2, const u16 *a3, const u16 *a4, const u16 *a5, const u16 *a6, const u16 *a7, const u16 *a8, const u16 *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
+#endif
 
 /* D_0001D0AC: the time zone city table (0x6D entries of 0x44 bytes, "samoa" first) */
 typedef struct SysconfCity {
@@ -621,6 +625,7 @@ extern const char D_000108E4[];
 extern const char D_000108EC[];
 extern const char D_000110F4[];
 extern const char D_0001117C[];
+extern const u16 D_000117C4[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
 extern const char D_00012030[];
@@ -640,6 +645,7 @@ extern s32 D_000130DC[];
 extern s32 D_00013118[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];
+extern s32 D_0001316C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
 extern M2C_UNK D_0001386C;
@@ -710,6 +716,9 @@ extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
 extern const char D_0001BB84[];
+extern const char D_0001BBBC[];
+extern const u16 D_0001BBDC[];
+extern const u16 D_0001BC3C[];
 extern const char D_0001BD2C[];
 extern const char D_0001BDEC[];
 extern const char D_0001BE84[];
@@ -1029,6 +1038,9 @@ void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007EB4(void);
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00008338(Str_00000B48 *out);
+#endif
 void func_000088C8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
 void func_00008AEC(paf::PhWidget *w);
@@ -1107,6 +1119,9 @@ void func_0000C060(paf::PhXmList *w);
 #endif
 #ifdef __cplusplus
 void func_0000C220(paf::PhXmList *w, void *arg, s32 index);
+#endif
+#ifdef __cplusplus
+void func_0000C280(Str_00000B48 *out);
 #endif
 void func_0000C49C(s32);
 #ifdef __cplusplus
@@ -1377,6 +1392,7 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
+s32 scePowerGetBatteryLifePercent(void);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceRtcGetCurrentTick(u64 *tick);
 s32 sceUsbActivate(u32);
@@ -1406,7 +1422,9 @@ M2C_UNK sce_paf_private_printf(M2C_UNK *, M2C_UNK *, const char *);
 s32 sce_paf_private_snprintf(char *buf, s32 size, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
+s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);
 s32 sce_paf_private_wcslen(const u16 *s);
+s32 vshIdStorageLookup(u16 key, u32 offset, void *buf, u32 len);
 s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 vshMSAudioFormatICV(s32 a);
 M2C_UNK vshUsbstorMsUnregisterEventFlag(s32);

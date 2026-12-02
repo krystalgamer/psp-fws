@@ -5272,7 +5272,21 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000080C8);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008508);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00008338(Str_00000B48 *out)
+{
+    u16 buf[0x40];
+    u8 mac[6];
+
+    *out = (const u16 *) scePaf_BB3CBD19(D_0001F320, D_0001BBBC, -1);
+    if (vshIdStorageLookup(0x44, 0, mac, 6) >= 0) {
+        sce_paf_private_swprintf(buf, 0x40, D_000117C4, mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+        *out = SysconfFormatString(D_0001BBDC, buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008338);
 #endif
 
@@ -5328,7 +5342,22 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000BFB8);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001BC3C);
 
+#if FW_VERSION == 100
+void func_0000C280(Str_00000B48 *out)
+{
+    u16 buf[0x40];
+    s32 pct;
+
+    *out = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1);
+    pct = scePowerGetBatteryLifePercent();
+    if (pct >= 0) {
+        sce_paf_private_swprintf(buf, 0x40, D_0001BC3C, pct);
+        *out = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_percent", -1), buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C280);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001BC58);
 
@@ -7374,7 +7403,30 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013540);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C220);
+#endif
 
+#if FW_VERSION == 100
+void func_0000C4EC(paf::PhMenuList *list, s32 key, s32 value)
+{
+    s32 v = value;
+    s32 err;
+
+    if (D_00013158 == 1) {
+        if ((u32) value < 12) {
+            v = D_0001316C[value];
+        } else {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+    }
+    err = func_00000A60(key, 2, 4, &v);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    func_00017A18(&D_0001F31C);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C4EC);
 #endif
 
