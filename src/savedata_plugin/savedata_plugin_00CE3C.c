@@ -822,7 +822,18 @@ void func_0000C3F0(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000B22C(void *arg0, s32 arg1, s32 arg2) {
+    Elem20 *e;
+
+    M2C_FIELD(arg0, u8 *, 0x21) = 0;
+    e = &((Vec20 *) ((u8 *) arg0 + 0x24))->back();
+    e->unk8 = arg1;
+    e->unkC = arg2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B22C);
+#endif
 #endif
 
 #if FW_VERSION < 271

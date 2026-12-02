@@ -1097,7 +1097,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v351);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v350);
 #endif
 
+#if FW_VERSION == 100
+void func_000025D8(s32 arg0) {
+    func_000139B8(D_00022EE0, arg0, D_00022EE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000025D8);
+#endif
 
 void func_00002600(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
@@ -1149,7 +1155,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002928);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002AC4);
 #endif
 
+#if FW_VERSION == 100
+void func_00002BD8(s32 arg0) {
+    func_000139B8(D_00022EE0, arg0, D_00022EE0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002BD8);
+#endif
 
 void func_00002C00(s32 arg0, void *arg1) {
     if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
@@ -3632,7 +3644,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009D5C);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 func_000095E4(void *arg0) {
+    s32 out = 0;
+
+    func_00012568(M2C_FIELD(arg0, s32 *, 4), 2, &out);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000095E4);
+#endif
 #endif
 
 #if FW_VERSION >= 282

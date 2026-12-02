@@ -425,7 +425,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN16Class_000227B8_3D0Ev);
 #endif
 
 #if FW_VERSION < 201
-void func_000139B8(void *arg0, M2C_UNK arg1) {
+void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);

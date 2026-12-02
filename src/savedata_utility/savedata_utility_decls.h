@@ -99,6 +99,23 @@ struct Vec12 {
 #endif
 
 #ifdef __cplusplus
+/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
+struct Elem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+struct Vec20 {
+    Elem20 *data;
+    s32 count;
+    Elem20 &operator[](s32 i) { return data[i]; }
+    Elem20 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);

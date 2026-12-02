@@ -28,6 +28,23 @@ struct Vec12 {
 #endif
 
 #ifdef __cplusplus
+/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
+struct Elem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+struct Vec20 {
+    Elem20 *data;
+    s32 count;
+    Elem20 &operator[](s32 i) { return data[i]; }
+    Elem20 &back() { return (*this)[count - 1]; }
+};
+#endif
+
+#ifdef __cplusplus
 namespace paf {
 class PhSRender {
 public:
@@ -1838,9 +1855,11 @@ s32 func_000020C4(s32);
 M2C_UNK func_00002144(...);
 s32 func_000022C8(s32);
 M2C_UNK func_0000231C(void *, M2C_UNK);
+void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, void *arg1);
 s32 func_0000273C(s32);
 M2C_UNK func_0000283C(void *, M2C_UNK);
+void func_00002BD8(s32 arg0);
 void func_00002C00(s32 arg0, void *arg1);
 s32 func_00002D74(s32);
 void func_00002F7C(s32 arg0, s32 arg1);
@@ -1949,7 +1968,7 @@ void func_00008448(void *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
-void func_00008804(void);
+void func_00008804(void *arg0, void *arg1, s32 arg2);
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
 s32 func_00008DC4(s32, s32);
@@ -1959,6 +1978,7 @@ M2C_UNK func_0000947C(void *, M2C_UNK);
 void func_000094B0(M2C_UNK **arg0);
 void func_000094E8(M2C_UNK **arg0);
 s32 func_00009528(s32, s32, s32);
+s32 func_000095E4(void *arg0);
 s32 func_00009680(void *arg0);
 #if FW_VERSION == 100
 void func_000098E8(void);
@@ -2022,6 +2042,7 @@ void func_0000AD30(M2C_UNK **arg0);
 void func_0000AE00(struct Unk_func_0000AE00_0 *arg0);
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0);
 s32 func_0000B0FC(void *arg0, s32 arg1);
+void func_0000B22C(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000B34C(s32);
 void func_0000B37C(void *arg0);
 M2C_UNK func_0000B420(s32);
@@ -2161,6 +2182,7 @@ void func_0000F484(s32 **arg0);
 void func_0000F4AC(s32 **arg0);
 void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
+s32 func_0000F518(s32 job);
 void func_0000F644(void *arg0);
 void func_0000F844(void *arg0, s32 arg1);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
@@ -2229,6 +2251,7 @@ void func_00011D7C(void);
 s32 func_00011ED4(s32);
 void func_00011F54(struct Unk_func_00011F54_0 *arg0, s32 arg1);
 void func_00012418(...);
+s32 func_00012568(s32 arg0, s32 arg1, s32 *out);
 M2C_UNK func_000126B0(...);
 void func_00012764(struct Unk_func_00012764_0 *arg0, s32 arg1);
 s32 func_00012860(void);
@@ -2278,7 +2301,7 @@ void func_00013764(struct Unk_func_00013764_0 *arg0, s32 arg1);
 void func_00013780(struct Unk_func_00013780_0 *arg0, s32 arg1);
 void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1);
 s32 func_0001393C(s32 arg0, u32 arg1);
-void func_000139B8(void *arg0, M2C_UNK arg1);
+void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2);
 s32 func_000139C4(s32);
 s32 func_00013C24(struct Unk_func_00013C24_0 *arg0, struct Unk_func_00013C24_1 *arg1);
 s32 func_00013C5C(void *arg0);
