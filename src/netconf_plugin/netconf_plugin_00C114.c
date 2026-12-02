@@ -41,7 +41,31 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F338);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F368);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C21C);
+void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 st = func_00004484(10);
+
+    if (st != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        if (st == 2) {
+            func_0000D024("page_testing_http", 0);
+        } else {
+            D_000131A0 = func_00001DB0();
+            func_0000DBB0(D_0001F338, 200.0f);
+        }
+    } else if (D_000131A4 != 0) {
+        D_000131A4 = D_000131A4 - 1;
+        if (D_000131A4 == 0) {
+            w->KillTimerCB(1);
+            vsh::BusyIcon_Dec();
+            func_000004B4();
+            D_000131A0 = 0x80110482;
+            func_0000D024(D_0001F368, 0);
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F42C);
 
@@ -59,7 +83,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F564);
 
 
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F5C8\nD_0001F5C8:\n.float 200.0\n.popsection");
 
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

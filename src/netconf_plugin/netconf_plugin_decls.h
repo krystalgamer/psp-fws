@@ -1169,7 +1169,12 @@ extern s32 D_000130D4;
 #ifdef __cplusplus
 extern NetconfJob D_000130D8;
 #endif
+#if FW_VERSION == 100
+/* a countdown polled by a timer callback (volatile: every access is reloaded) */
+extern volatile s32 D_000130E4;
+#else
 extern s32 D_000130E4;
+#endif
 extern s32 D_000130E8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
@@ -1193,7 +1198,12 @@ extern s32 D_00013194;
 extern s32 D_00013198;
 #endif
 extern s32 D_000131A0;
+#if FW_VERSION == 100
+/* a countdown polled by a timer callback (volatile: every access is reloaded) */
+extern volatile s32 D_000131A4;
+#else
 extern s32 D_000131A4;
+#endif
 extern s32 D_000131A8[2];
 extern s32 D_000131B4;
 #ifdef __cplusplus

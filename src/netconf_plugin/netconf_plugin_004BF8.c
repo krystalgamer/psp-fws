@@ -69,8 +69,31 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001D7EC);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004FF8);
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011404\nD_00011404:\n.float 200.0\n.popsection");
+void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+
+    s32 st = func_00004484(10);
+
+    if (st != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        if (st == 2) {
+            func_0000DBB0("page_connected_apnet", 200.0f);
+        } else {
+            D_000130E8 = func_00001DB0();
+            func_0000DBB0(D_0001D7EC, 200.0f);
+        }
+    } else if (D_000130E4 != 0) {
+        D_000130E4 = D_000130E4 - 1;
+        if (D_000130E4 == 0) {
+            w->KillTimerCB(1);
+            vsh::BusyIcon_Dec();
+            func_000004B4();
+            func_0000D024("page_connecting_apnet_timeout", 0);
+        }
+    }
+}
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
