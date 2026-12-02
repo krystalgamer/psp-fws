@@ -7368,7 +7368,25 @@ void func_0000A250(paf::PhMenuList *list, s32 key, s32 value)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A250);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000A360(char *buf, s32 size, s32 n)
+{
+    s32 region = paf::Framework::Instance()->unk90;
+
+    if (region == 0) {
+        sce_paf_private_snprintf(buf, size, D_00011AEC, n);
+        return 0;
+    }
+    if (region == 1) {
+        sce_paf_private_snprintf(buf, size, D_0001C0DC, n);
+        return 0;
+    }
+    sce_paf_private_snprintf(buf, size, D_0001C0F0);
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A360);
 #endif
 
