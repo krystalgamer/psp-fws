@@ -402,9 +402,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000414);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain", func_00000464);
+
+void func_00000550(void) {
+    if (D_0001A810 != 0) {
+        VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(1, 0.0f);
+        }
+    } else {
+        D_0003033C.PushBack(VCallback(func_00000550));
+    }
+}
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00000550);
 #endif
 
@@ -1349,15 +1360,37 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000B84);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000C64);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000DE4);
+void func_00000DE4(s32 arg) {
+    if (D_0001A80C != 0) {
+        VmOpeningIface *iface = (VmOpeningIface *) D_0001A80C->GetInterface(1);
+        if (iface != 0) {
+            iface->unk0(arg);
+        }
+    } else {
+        sce_paf_private_printf("opening plugin not found\n");
+        D_0003030C.PushBack(arg);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000E50);
+void func_00000E50(paf::View *view) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x1D8);
+    D_0001A814 = view;
+    func_000005BC(&D_0003032C);
+    func_00001290();
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000EA4);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00001068);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000122C);
+void func_0000122C(paf::View *view) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x22D);
+    VmLoadIface *iface = (VmLoadIface *) view->GetInterface(1);
+    if (iface != 0) {
+        iface->unk4(func_0000328C);
+    }
+    func_00001290();
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1599,9 +1632,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000136C);
 INCLUDE_ASM("nonmatchings/vshmain", func_00001290);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000013C8);
+
+void func_000014E0(paf::View *view) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x277);
+    VmLoadIface *iface = (VmLoadIface *) view->GetInterface(1);
+    if (iface != 0) {
+        iface->unk0(1, func_00001544, 0);
+    }
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000014E0);
 #endif
 
@@ -1980,11 +2021,11 @@ void Arr_00004098::Clear() {
 }
 
 void Arr_000040EC::Clear() {
-    VArrElem *p = this->data;
+    VOpenArg *p = this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {
-            p[i].~VArrElem();
+            p[i].~VOpenArg();
         }
         sce_paf_private_free2(p);
         this->data = NULL;
@@ -1995,12 +2036,12 @@ void Arr_000040EC::Clear() {
 
 // symbol: func_00004140
 
-void Arr_000040EC::PushBack(const VArrElem &v) {
+void Arr_000040EC::PushBack(const VOpenArg &v) {
     if (this->capacity < this->count + 1) {
         Reserve(this->capacity + 10);
     }
     s32 n = this->count;
-    VArrElem *p = this->data + n;
+    VOpenArg *p = this->data + n;
     if (p != 0) {
         *p = v;
     }

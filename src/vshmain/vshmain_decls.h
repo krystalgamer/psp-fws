@@ -657,19 +657,6 @@ struct VArrElem {
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_000040EC {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-    void Reserve(s32 n) __asm__("func_000043B8");
-    void PushBack(const VArrElem &v) __asm__("func_00004140");
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
 class Arr_000049F8 {
 public:
     VArrElem *data;
@@ -694,6 +681,7 @@ public:
 /* a deferred call (element of Arr_00004098) */
 struct VCallback {
     void (*fn)(void);
+    VCallback(void (*f)(void)) : fn(f) {}
     ~VCallback() {}
 };
 #endif
@@ -808,6 +796,21 @@ public:
 };
 #endif
 
+typedef s32 VOpenArg;
+
+#ifdef __cplusplus
+/* the pending opening-plugin calls (template instance; real class unknown) */
+class Arr_000040EC {
+public:
+    VOpenArg *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+    void Reserve(s32 n) __asm__("func_000043B8");
+    void PushBack(const VOpenArg &v) __asm__("func_00004140");
+};
+#endif
+
 #ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
@@ -855,6 +858,17 @@ typedef struct VmCtrlData {
     u8 rsrv[6];
 } VmCtrlData;
 
+/* interface 1 of a plugin view, called back once loaded */
+typedef struct VmLoadIface {
+    void (*unk0)(s32, void (*)(void), s32);
+    void (*unk4)(void (*)(void));
+} VmLoadIface;
+
+/* interface 1 of the opening plugin view */
+typedef struct VmOpeningIface {
+    void (*unk0)(s32 arg);
+} VmOpeningIface;
+
 typedef struct VshDims {
     s32 unk0;
     s32 unk4;
@@ -864,6 +878,12 @@ typedef struct VshDims {
 } VshDims;
 
 typedef float f32;
+
+/* interface 1 of the plugin view D_0001A810 */
+typedef struct VmIface1A810 {
+    void *unk0[13];
+    void (*unk34)(s32, f32);
+} VmIface1A810;
 
 typedef void (*func_ptr)(void);
 
@@ -988,6 +1008,15 @@ struct VWStr {
 extern s32 D_00018CA0;
 extern M2C_UNK D_00018CF4;
 extern M2C_UNK D_000193BC;
+#ifdef __cplusplus
+extern paf::View *D_0001A80C;
+#endif
+#ifdef __cplusplus
+extern paf::View *D_0001A810;
+#endif
+#ifdef __cplusplus
+extern paf::View *D_0001A814;
+#endif
 extern s32 D_0001A85C;
 extern s32 D_0001A860;
 extern s32 D_0001A864;
@@ -1381,7 +1410,7 @@ void func_00000310(void);
 s32 func_00000374(void);
 void func_00000458(s32 arg0);
 s32 func_00000464(void);
-s32 func_00000550(void);
+void func_00000550(void);
 void func_000005BC(Arr_00004098 *calls);
 void func_00000640(s32 arg0, s32 arg1);
 void func_0000097C(void);
@@ -1392,9 +1421,14 @@ s32 func_000009AC(void);
 void func_000009C4(void);
 s32 func_000009C8(void);
 void func_00000A00(void);
-s32 func_00000DE4(s32);
+void func_00000DE4(s32 arg);
+void func_00000E50(paf::View *view);
 void func_000011FC(s32 arg0);
+void func_0000122C(paf::View *view);
 s32 func_00001238(void);
+void func_00001290(void);
+void func_000014E0(paf::View *view);
+void func_00001544(void);
 void func_00001798(void);
 void func_00001AD4(void);
 void func_00001AF4(void);
@@ -1427,6 +1461,7 @@ void func_00002DD4(void);
 s32 func_00002DDC(void);
 void func_00002DFC(void);
 M2C_UNK func_00003090(...);
+void func_0000328C(void);
 s32 func_000034D4(void);
 s32 func_000035B0(void);
 void func_0000362C(s32 arg0);
