@@ -3371,7 +3371,49 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_000038E4);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 300)
-INCLUDE_ASM("nonmatchings/lfatfs", ufat_lseek);
+s32 ufat_lseek(SceIoIob *iob, s32 offset, s32 whence) {
+    UFatNode *f = iob->i_private;
+    UFatUnit *u = f->unit;
+    s32 pos = f->pos;
+    s32 mask;
+    s32 off;
+    s32 np;
+
+    switch (whence) {
+    case 0:
+        np = offset;
+        break;
+    case 1:
+        np = pos + offset;
+        break;
+    case 2:
+        np = f->size + offset;
+        break;
+    default:
+        Kprintf("lfatfs.c:%s:unknown whence %d\n", "ufat_lseek", whence);
+        return 0x80010016;
+    }
+    if (np < 0 || f->size < np) {
+        return 0x80010016;
+    }
+    f->pos = np;
+    if (f->startCluster != 0) {
+        mask = u->clusterSize - 1;
+        if (((pos & mask) == 0)) {
+            pos--;
+        }
+        if (((pos ^ np) & ~mask) != 0) {
+            f->curCluster = -1;
+        } else {
+            off = np & mask;
+            f->clusterOff = off;
+            if (off == 0) {
+                f->curCluster = -1;
+            }
+        }
+    }
+    return f->pos;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
