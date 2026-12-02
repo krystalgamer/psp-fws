@@ -1164,7 +1164,41 @@ s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceMScmReadMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout)
+{
+	s32 retry;
+	s32 ret;
+
+	retry = 5;
+	do {
+		ret = sceMScmSendTPC(hc, 4, size, timeout);
+		if (ret < 0)
+			break;
+		ret = sceMScmReadDataPIO(hc, buf, size, timeout);
+		if (ret < 0) {
+			if (ret != 0x80220089)
+				break;
+			continue;
+		}
+		ret = func_000047C0(hc, timeout);
+		if (ret < 0)
+			break;
+		if (sceMScmHCLastStatus(hc) & 0x100) {
+			ret = 0x80220089;
+			break;
+		}
+		if (sceMScmHCLastStatus(hc) & 0x200) {
+			ret = 0x80220088;
+			continue;
+		}
+		break;
+	} while (retry-- != 0);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmReadMSRegHelper);
+#endif
 
 #if FW_VERSION < 282
 s32 sceMScmWriteMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout) {
@@ -2181,7 +2215,39 @@ s32 sceMScmResetHC(SceMScmHC *hc, u32 mode) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmResetHC);
 #endif
 
+#if FW_VERSION < 250
+s32 sceMScmTPCSetCmd(SceMScmHC *hc, u8 cmd, u8 *intr, s32 timeout)
+{
+	u8 reg[4];
+	s32 ret;
+	u16 busy = 0;
+	s32 restore;
+
+	ret = sceMScmReadMSReg(hc, 2, 3, reg, 1, -1);
+	if (ret < 0)
+		goto out;
+	restore = 0;
+	/* FAKE: the assignment in the condition is only for register allocation */
+	if ((restore = (reg[0] & 2) && reg[2] != 1)) {
+		busy = sceMScmHCSetBusyCount(hc, 0);
+		restore = 1;
+	}
+	ret = sceMScmTPCSetCmdHelper(hc, cmd, timeout);
+	if (ret < 0)
+		goto out;
+	if (restore)
+		sceMScmHCSetBusyCount(hc, busy);
+	if (cmd != 0x3C) {
+		if (reg[2] == 1)
+			timeout += 500000;
+		ret = sceMScmTPCGetInt(hc, intr, 0, timeout);
+	}
+out:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetCmd);
+#endif
 
 #if FW_VERSION < 250
 s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
