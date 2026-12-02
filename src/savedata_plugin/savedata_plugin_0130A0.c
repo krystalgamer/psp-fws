@@ -1169,11 +1169,29 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021608);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014040);
 
+#if FW_VERSION == 100
+s32 func_00014144(s32 a, s32 b) {
+    return func_000141D4(&D_000228C8, "_NEW_", a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014144);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00014174(s32 a, s32 b) {
+    return func_000141D4(&D_000228C8, "_OLD_", a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014174);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000141A4(s32 a, s32 b) {
+    return func_000141D4(&D_000228C8, "_OWRITE_", a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000141A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000141D4);
 #endif

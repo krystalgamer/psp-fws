@@ -985,7 +985,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
 #endif
 
 #if FW_VERSION == 100
-void func_00001ED0(void *arg0) {
+void func_00001ED0(void *arg0, s32 arg1) {
     void **temp_a0;
 
     func_00005EF8(M2C_FIELD(arg0, s32 *, 0x20));
@@ -3212,7 +3212,16 @@ void func_00008448(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+void func_00008494(void *arg0) {
+    if (arg0 != NULL) {
+        func_00010260(M2C_FIELD(arg0, void **, 0x2C));
+        func_00001ED0(arg0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008494);
+#endif
 #else
 void func_0000992C(struct Unk_func_0000763C_0 *arg0) {
     if (arg0 != NULL) {
