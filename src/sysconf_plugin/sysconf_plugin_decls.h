@@ -266,6 +266,7 @@ public:
     Str_00000B48 &Assign(const u16 *s, s32 n) __asm__("func_00003A5C");
     Str_00000B48 &operator=(const u16 *s) __asm__("func_00003A0C");
     Str_00000B48 &operator=(const Str_00000B48 &o);
+    Str_00000B48 &Append(const u16 *s, s32 n) __asm__("func_00004C3C");
     char *buf;              /* u16 characters */
     s32 len;
 };
@@ -1181,6 +1182,9 @@ const char *func_0000E898(SysconfPageMgr *mgr, s32 idx);
 #endif
 #ifdef __cplusplus
 const char *func_0000E938(SysconfPageMgr *mgr, s32 idx);
+#endif
+#ifdef __cplusplus
+const char *func_0000E9EC(SysconfPageMgr *mgr, s32 idx);
 #endif
 #ifdef __cplusplus
 s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);

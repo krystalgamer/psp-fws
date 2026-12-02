@@ -3642,9 +3642,29 @@ Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN12Str_00000B48aSERKS_);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C3C);
+#if FW_VERSION == 100
+Str_00000B48 &Str_00000B48::Append(const u16 *s, s32 n)
+{
+    u16 *nb = (u16 *) sce_paf_private_malloc2((len + n + 1) << 1);
+    s32 newlen = len + n;
 
+    sce_paf_private_memcpy(nb, buf, len * sizeof(u16));
+    sce_paf_private_memcpy(nb + len, s, n * sizeof(u16));
+    nb[len + n] = 0;
+    if (buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    buf = (char *) nb;
+    len = newlen;
+    return *this;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C3C);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004D08);
 #endif
 
@@ -8643,7 +8663,27 @@ const char *func_0000E938(SysconfPageMgr *mgr, s32 idx)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E938);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+const char *func_0000E9EC(SysconfPageMgr *mgr, s32 idx)
+{
+    s32 *page = (s32 *) mgr->GetUnk1C();
+    s32 res = mgr->GetUnk18();
+    s32 node;
+    s32 child;
+    s32 grandchild;
+    s32 n;
+
+    PAF_Resource_GetPageNodeByID(res, page[1], &node);
+    for (n = 0; n < idx + 1; n++) {
+        PAF_Resource_DOMGetNodeNext(node, &node);
+    }
+    PAF_Resource_DOMGetNodeChildByPos(res, node, 0, &child);
+    PAF_Resource_DOMGetNodeChildByPos(res, child, 0, &grandchild);
+    return PAF_Resource_DOMGetNodeID(res, grandchild);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E9EC);
 #endif
 
