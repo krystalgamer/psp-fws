@@ -451,8 +451,29 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 #endif
 
+#ifdef __cplusplus
+/* paf::View::GetArg's by-value result (1.00 frame: 0x20 bytes, the string at +8) */
+class DmArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000010D4 str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+DmArg DmViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+void SetFormatStringCallback(const wchar_t *(*cb)(wchar_t));
+}
+}
+#endif
+
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
+typedef struct DmArg DmArg;
 typedef struct DmGuard DmGuard;
 typedef struct Framework Framework;
 typedef struct PhAppear PhAppear;
@@ -471,6 +492,11 @@ typedef struct VMap VMap;
 typedef struct VMapPairLocal VMapPairLocal;
 struct DateTime {
     void *vptr;
+};
+struct DmArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct DmGuard {
     void *vptr;
@@ -534,6 +560,8 @@ extern const char D_00007290[];
 extern const DmColorTable D_0000740C;
 extern s32 D_000076E8;
 extern char D_000077F4[];
+extern char D_000078C4[];
+extern char D_000078E8[];
 extern M2C_UNK D_00007D28;
 extern void *D_00007EC4;
 #ifdef __cplusplus
@@ -542,6 +570,7 @@ extern const paf::EventFunctionEntry D_00007F8C[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_00007FA4[];
 #endif
+extern u8 D_00007FBC[];
 extern s32 D_00007FEC;
 extern s32 D_00008034;
 #ifdef __cplusplus
@@ -612,6 +641,9 @@ extern Str_000059C0 D_00008974[3];
 #endif
 extern const char D_00008980[];
 extern const char D_00008998[];
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_00008998_v100[];
+#endif
 extern s32 D_000089A4;
 extern s32 D_000089A8;
 extern s32 D_000089AC;
@@ -700,6 +732,11 @@ extern char D_00008FF4[];
 extern char D_00009004[];
 extern char D_00009014[];
 extern char D_00009028[];
+extern char D_000090D8[];
+extern char D_000090E4[];
+extern char D_000090F4[];
+extern char D_00009108[];
+extern char D_00009134[];
 extern u8 D_000094FC;
 extern char D_000095A0[];
 extern char D_00009674[];
@@ -948,12 +985,18 @@ void func_00004650(void);
 void func_00004658(paf::View *view);
 #endif
 #ifdef __cplusplus
+void func_00004680(paf::View *view);
+#endif
+#ifdef __cplusplus
 Str_000059C0 func_0000475C(const u16 *s);
 #endif
 #ifdef __cplusplus
 Str_000059C0 func_0000498C(const u16 *s);
 #endif
 void func_000049BC(void);
+#ifdef __cplusplus
+void func_000049C4(paf::View *view);
+#endif
 const wchar_t *func_00004BFC(u16 key);
 void func_00004C64(void);
 s32 func_00004C6C(s32, s32);
