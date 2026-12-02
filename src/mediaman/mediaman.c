@@ -176,7 +176,38 @@ s32 func_0000042C(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", func_00000000_v100);
+/* 1C60/1CA4 are void(void) in mediaman_1BE8.c; this unit called them with an arg and used v0 */
+s32 func_00000000_v100(s32 ev, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ef;
+    s32 ret;
+
+    ef = sceUmd_0F7E578A();
+    ret = 0;
+    switch (ev) {
+    case 0x10000:
+        break;
+    case 0x400:
+        sceKernelClearEventFlag(ef, 0xFFC8FFFF);
+        func_00001448(0x80000021);
+        sceUmdUnuseUMDDetectIntr();
+        ret = ((s32 (*)(s32))func_00001C60)(arg3);
+        break;
+    case 0x402:
+        ret = func_00001C98();
+        break;
+    case 0x100000:
+        func_00001524(0x80000021);
+        sceKernelClearEventFlag(ef, 0xFFC8FFFF);
+        sceUmdUseUMDDetectIntr();
+        sceUmdDisableUMDDetectIntr();
+        ret = ((s32 (*)(s32))func_00001CA4)(arg2);
+        break;
+    case 0x100002:
+        ret = func_00001CDC();
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
