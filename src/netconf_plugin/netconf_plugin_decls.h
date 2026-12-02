@@ -60,6 +60,8 @@ void func_0000C0F0_v(s32 v) __asm__("func_0000C0F0");
 void func_0000CC04_v(void) __asm__("func_0000CC04");
 /* func_0000CB30 ignores its argument; the 1.00 callers disagree on passing one */
 s32 func_0000CB30_0(void) __asm__("func_0000CB30");
+/* func_0000ED7C (1.00) formats the MAC address; its callers pass a buffer size it ignores */
+s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
 
 struct D_000207F0_s {
     u8 pad0[0x1C];
@@ -841,6 +843,7 @@ extern const char D_00010C90[];
 extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
+extern const char D_0001170C[];
 extern const char D_00011720[];
 extern s32 D_00011730;
 extern const float D_00011994;
@@ -866,6 +869,7 @@ extern u8 D_00012C38[0x10];
 extern s32 D_00012EA0;
 extern s32 D_00012EFC;
 extern s8 D_00012F00;
+extern u16 D_00012F7C[0x80];
 extern s32 D_0001307C;
 extern u8 D_00013080;
 extern s32 D_000130A0;
@@ -940,6 +944,8 @@ extern const char D_0001D0A8[];
 extern s32 D_0001D1D8;
 extern s32 D_0001D20C;
 extern s32 D_0001D228;
+extern const char D_0001D288[];
+extern const char D_0001D28C[];
 extern const char D_0001D294[];
 extern float D_0001D3D4;
 extern const char D_0001D7EC[];
@@ -969,6 +975,7 @@ extern s8 D_0001DC10;
 extern const char D_0001DC6C[];
 extern const char D_0001DCE0[];
 extern const char D_0001DD08[];
+extern const char D_0001DD44[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
 extern s32 D_0001DDF8;
@@ -1339,6 +1346,11 @@ void func_00001EC4(void *info, s32 size, s32 type, paf::PhWidget *w, NetconfOskD
 void func_00001EC4(s32 arg0);
 #endif
 s32 func_00001ED0(void);
+#if FW_VERSION < 282
+#ifdef __cplusplus
+void func_00001F50(const u16 *text, s32 size, s32 type, paf::PhWidget *w, NetconfOskDoneCb cb, const u16 *title);
+#endif
+#endif
 s32 func_00001FB0(void);
 s32 func_000020A0(void);
 void func_0000222C(void);
@@ -1413,9 +1425,12 @@ void func_0000369C(void);
 void func_000036C4(void);
 s32 func_0000371C(void);
 s32 func_00003784(void);
-s32 func_000037E0(s32 w, const char *s, s32 n, s32 a);
+#ifdef __cplusplus
+s32 func_000037E0(paf::PhWidget *w, const char *s, s32 n, s32 a);
+#endif
 s32 func_000037E4(s32);
 s32 func_000037EC(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0000386C(paf::PhWidget *w, s32 a);
 s32 func_00003880(void);
 void func_000038B8(s32 *arg0, s32 arg1);
 s32 func_000038E8(void);
@@ -1457,6 +1472,7 @@ void func_00004540(s32 arg0);
 void func_000045B8(void);
 void func_000045DC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000045E8(s32, s32);
+void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004754(void);
 s32 func_00004760(s32 arg0);
 s32 func_00004794(void);
@@ -1735,6 +1751,7 @@ void func_0000B478(s32 arg0);
 #endif
 void func_0000B7FC(void);
 void func_0000B82C(void);
+void func_0000B874(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000B8DC(s32 w, s32 a);
 void func_0000B920(s32 arg0, struct Unk_func_0000B920_1 *arg1);
 void func_0000B944(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1751,6 +1768,7 @@ s32 func_0000C0F0(s32 v);
 void func_0000C214(paf::PhWidget *w);
 void func_0000C3A0(void);
 void func_0000C3D8(void);
+void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000C4A0(s32, s32);
 s32 func_0000C544(s32, s32);
 void func_0000C5E4(void);
@@ -1761,6 +1779,7 @@ void func_0000C6E0(s32 arg0, s32 arg1, s32 arg2);
 void func_0000C74C(s32 arg0);
 void func_0000C77C(void);
 void func_0000C7B4(void);
+void func_0000C7F4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C87C(void);
 void func_0000C8A8(void);
 void func_0000C8DC(s32 arg0, s32 arg1, s32 arg2);
