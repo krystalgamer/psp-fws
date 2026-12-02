@@ -76,7 +76,26 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_000098D0);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009A48);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009BE0);
+void func_00009BE0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 entry[0xC];
+    char ssid[0x80];
+    s32 h = func_00004760(l->unk6D0);
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        sceNetApctlGetBSSDescEntry(h, 1, entry);
+        sce_paf_private_memcpy(ssid, entry, 0x21);
+        func_00001088(1, ssid);
+        sceNetApctlGetBSSDescEntry(h, 5, entry);
+        if (entry[0] == 1) {
+            func_000018AC(1);
+        } else {
+            func_000018AC(0);
+        }
+        func_00009868(w, e, arg);
+    }
+}
 
 s32 func_00009CE8(s32 w, s32 entry, s32 a) {
     char ssid[0x30];

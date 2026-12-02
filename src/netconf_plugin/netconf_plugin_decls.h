@@ -1018,6 +1018,11 @@ extern s32 D_00012C28;
 extern s32 D_00012C2C;
 extern s32 D_00012C30;
 extern u8 D_00012C38[0x10];
+#if FW_VERSION == 100
+extern u32 D_00012CAC;
+extern u8 D_00012CB0[0xD];
+extern u8 D_00012D98[0x80];
+#endif
 extern s32 D_00012EA0;
 extern s32 D_00012EFC;
 extern s8 D_00012F00;
@@ -1415,6 +1420,11 @@ extern M2C_UNK func_00014FB8;
 extern M2C_UNK func_00018638;
 extern M2C_UNK func_00018928;
 
+s32 sceHttpSendRequest(s32 req, void *data, u32 size);
+s32 sceHttpGetStatusCode(s32 req, s32 *code);
+s32 sceHttpGetContentLength(s32 req, u64 *len);
+s32 sceHttpReadData(s32 req, void *buf, u32 size);
+s32 sceHttpGetNetworkErrno(s32 req, s32 *err);
 #if FW_VERSION == 100
 M2C_UNK D_000110D8();
 #endif
@@ -1512,6 +1522,9 @@ s32 func_00000EE0(struct Unk_func_00000EE0_0 *arg0);
 s32 func_00000F18(s32 code, void *info);
 s32 func_00000FD8(s32);
 M2C_UNK func_00001088(...);
+#if FW_VERSION == 100
+s32 func_000010E8(s32 conf, s32 type);
+#endif
 void func_000011F0(s32 arg0, void *arg1, s32 arg2);
 s32 func_00001238(void *arg0);
 s32 func_0000128C(s32 arg0);
@@ -2000,6 +2013,9 @@ void func_000098D0(s32 arg0);
 void func_000098EC(void);
 void func_000099C8(void);
 M2C_UNK func_00009BD8(...);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00009BE0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_00009C14(s32 arg0);
 s32 func_00009C5C(void);
 s32 func_00009CE8(s32 w, s32 entry, s32 a);

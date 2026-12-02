@@ -31,7 +31,21 @@ void func_00008B9C(void) {
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E468);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008BEC);
+void func_00008BEC(void)
+{
+    paf::View *view = (paf::View *) func_0000D204();
+    paf::PhWidget *menu = (paf::PhWidget *) view->FindWidget((const char *) &D_0001E458);
+
+    if (menu != 0) {
+        const char *name = (const char *) &D_0001E468;
+        paf::PhMenuList *list = (menu->FindChild(name, 0) != 0 &&
+                                 ((paf::PhWidget *) menu->FindChild(name, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                                    ? (paf::PhMenuList *) menu->FindChild(name, 0) : 0;
+        D_00013154 = list->unk6D0;
+        vsh::OptionMenu::Close(view, (const char *) &D_0001E458, "page_config_apnet_select");
+        D_0001315C = 2;
+    }
+}
 
 void func_00008CE8(void)
 {

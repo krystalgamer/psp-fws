@@ -1,5 +1,6 @@
 {
  "funcs": {
+  "0_http": "s32 sceHttpSendRequest(s32 req, void *data, u32 size);\ns32 sceHttpGetStatusCode(s32 req, s32 *code);\ns32 sceHttpGetContentLength(s32 req, u64 *len);\ns32 sceHttpReadData(s32 req, void *buf, u32 size);\ns32 sceHttpGetNetworkErrno(s32 req, s32 *err);",
   "D_000110D8": "#if FW_VERSION == 100\nM2C_UNK D_000110D8();\n#endif",
   "D_00011B08": "#if FW_VERSION == 100\nM2C_UNK D_00011B08();\n#endif",
   "D_00012394": "#if FW_VERSION == 100\nM2C_UNK D_00012394();\n#endif",
@@ -77,6 +78,7 @@
   "func_00000F18": "s32 func_00000F18(s32 code, void *info);",
   "func_00000FD8": "s32 func_00000FD8(s32);",
   "func_00001088": "M2C_UNK func_00001088();",
+  "func_000010E8": "#if FW_VERSION == 100\ns32 func_000010E8(s32 conf, s32 type);\n#endif",
   "func_000011F0": "void func_000011F0(s32 arg0, void *arg1, s32 arg2);",
   "func_00001238": "s32 func_00001238(void *arg0);",
   "func_0000128C": "s32 func_0000128C(s32 arg0);",
@@ -483,6 +485,7 @@
   "func_000098EC": "void func_000098EC(void);",
   "func_000099C8": "void func_000099C8(void);",
   "func_00009BD8": "M2C_UNK func_00009BD8();",
+  "func_00009BE0": "#if FW_VERSION == 100 && defined(__cplusplus)\nvoid func_00009BE0(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
   "func_00009C14": "s32 func_00009C14(s32 arg0);",
   "func_00009C5C": "s32 func_00009C5C(void);",
   "func_00009CE8": "s32 func_00009CE8(s32 w, s32 entry, s32 a);",
@@ -1138,6 +1141,7 @@
   "D_00012C2C": "extern s32 D_00012C2C;",
   "D_00012C30": "extern s32 D_00012C30;",
   "D_00012C38": "extern u8 D_00012C38[0x10];",
+  "D_00012CAC": "#if FW_VERSION == 100\nextern u32 D_00012CAC;\nextern u8 D_00012CB0[0xD];\nextern u8 D_00012D98[0x80];\n#endif",
   "D_00012EA0": "extern s32 D_00012EA0;",
   "D_00012EFC": "extern s32 D_00012EFC;",
   "D_00012F00": "extern s8 D_00012F00;",

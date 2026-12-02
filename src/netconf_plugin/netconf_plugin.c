@@ -3368,7 +3368,39 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000FD8);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001E74);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_000010E8(s32 conf, s32 type)
+{
+    char buf[0x80];
+    s32 r;
+
+    r = sceUtilityGetNetParam(conf, type, buf);
+    if (r != 0) {
+        return r;
+    }
+    r = func_00001088(type, buf);
+    switch (type) {
+    case 2:
+        if (D_00012CAC != 0) {
+            if (D_00012CAC < 3) {
+                D_00012EA0 = 1;
+            }
+        } else {
+            D_00012EA0 = 0;
+        }
+        break;
+    case 3:
+        sce_paf_private_memset(D_00012CB0, 0, 0xD);
+        break;
+    case 0xC:
+        sce_paf_private_memset(D_00012D98, 0, 0x80);
+        break;
+    }
+    D_00012C38[type] &= 0xFE;
+    sce_paf_private_memset(buf, 0, 0x80);
+    return r;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000010E8);
 #endif
 
