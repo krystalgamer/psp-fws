@@ -448,6 +448,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00006DB8);
 
 #if FW_VERSION < 150
 // symbol: func_00000320
+
 void func_00000320(paf::PhWidget *w) {
     paf::View *sys;
     const wchar_t *cancel;
@@ -1734,16 +1735,21 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
+    if ((u32) (arg1->unk8 - 5) >= 2U) {
 
     } else {
-        func_00000AB4((s32) arg0, (s32) arg1);
+        func_00000AB4(arg0, arg1, arg2);
     }
 }
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001DE0);
+// symbol: func_00001DE0
+void func_00001DE0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if (e->unk8 == 5) {
+        func_00000AB4(w, e, arg);
+    }
+}
 #endif
 
 #if FW_VERSION == 201
@@ -1779,11 +1785,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002128);
 #endif
 
 #if FW_VERSION >= 282
-void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1) {
+void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1, void *arg2) {
     if ((u32) (arg1->unk8 - 5) >= 2U) {
 
     } else {
-        func_00000AB4(arg0, (s32) arg1);
+        func_00000AB4((paf::PhWidget *) arg0, (paf::PhEvent *) arg1, arg2);
     }
 }
 #endif

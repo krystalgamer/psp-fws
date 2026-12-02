@@ -11,6 +11,24 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;
+    u8 unk8;
+    u8 pad9[3];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000034F0 {
 public:
@@ -306,6 +324,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct MessageDialog MessageDialog;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000034F0 Str_000034F0;
 typedef struct Str_000036EC Str_000036EC;
@@ -316,6 +335,17 @@ typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct MessageDialog {
     void *vptr;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u8 unk8;
+    u8 pad9[0x3];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -447,7 +477,7 @@ void func_00000320(paf::PhWidget *w);
 void func_0000086C(s32 arg0);
 void func_000008A4(void);
 void func_000008C4(void);
-s32 func_00000AB4(s32, s32);
+s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000EE8(paf::PhWidget *w);
 void func_00000F5C(void);
 void func_00000FF4(void);
@@ -508,7 +538,7 @@ void func_000029A0(void);
 void *func_00002C28(void **arg0);
 s32 func_00002D84(void);
 void func_00002F68(s32 arg0, void *arg1);
-void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1);
+void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1, void *arg2);
 void func_0000301C(paf::View *view);
 void func_00003084(s32 arg0);
 s32 func_0000309C(struct UpdApp *app);
