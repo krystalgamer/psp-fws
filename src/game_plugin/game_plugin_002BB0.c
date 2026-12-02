@@ -12,6 +12,10 @@ template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p);
 template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
 template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
 template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
+/* paf::SurfaceRCPtr<paf::Surface> (its AddRef and ctor are in game_plugin_0005CC / game_plugin) */
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002BB0);
 
@@ -101,7 +105,24 @@ void func_00003244(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003304);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::SurfaceRCPtr<paf::Surface> tex(0);
+    paf::View *view = (paf::View *) D_00011580;
+    s32 item = e->unkC;
+    paf::PhXmList *list = paf::WidgetCast<paf::PhXmList>(w);
+
+    if (D_000115B0.unk08 > 0) {
+        tex = view->GetTexture(D_000119C4);
+        list->SetTexture(tex, item << 16);
+        tex = view->GetTexture(D_000119D0);
+        list->SetTexture(tex, (item << 16) | 0xE);
+    }
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003390);
 #endif
 
