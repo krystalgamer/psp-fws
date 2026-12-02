@@ -911,10 +911,21 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A44_v250);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_0000186C(u8 arg0, float arg1) {
+    NsuCallbacks *cb = D_00003CEC;
+
+    if (cb != 0) {
+        cb->unk34(arg0);
+        cb->unk2C(arg0, arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000186C);
+#endif
 
 void func_000018CC(void) {
-    func_0000186C(0);
+    func_0000186C_1(0);
 }
 #endif
 
@@ -995,7 +1006,27 @@ void func_00001E50(Class_00004490_2 *p) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00001E6C(Class_00004490_2 *arg0) {
+    paf::View *sys;
+    NsuSysIface *iface;
+
+    arg0->vfunc10();
+    sys = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (sys != 0) {
+        iface = (NsuSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk0(2);
+        }
+    }
+    return 0;
+}
+
+/* three unreferenced empty strings follow "topmenu_plugin" in .rodata */
+__asm__(".section .rodata\n.space 12\n.previous");
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E6C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
@@ -1199,7 +1230,28 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000248C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001CC4);
+s32 func_00001CC4(s32 arg0) {
+    s32 ret;
+
+    D_00003E2C = 0;
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    switch (arg0) {
+    case 1:
+        ret = sceNetAdhocDownloadReplySession(&D_00003E30, 1);
+        ret = (ret < 0) ? ret : 0;
+        break;
+    case 2:
+        ret = sceNetAdhocDownloadReplySession(&D_00003E30, 0);
+        ret = (ret < 0) ? ret : 0;
+        break;
+    default:
+        ret = 0x80108505;
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001D30);
 #endif

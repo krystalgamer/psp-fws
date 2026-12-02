@@ -34,10 +34,14 @@ namespace vsh {
 }
 #endif
 
-/* callback table handed in by the caller (D_00003CF0) */
+/* callback table handed in by the caller (D_00003CF0, D_00003CEC) */
 typedef struct NsuCallbacks {
     void *unk0[6];
     void (*unk18)(s32 event);
+    void *unk1C[4];
+    void (*unk2C)(u8, float);
+    void *unk30;
+    void (*unk34)(u8);
 } NsuCallbacks;
 
 typedef struct {
@@ -46,6 +50,10 @@ typedef struct {
     s32 unk8;
     s32 unkC;
 } NsuInfo16;
+
+typedef struct NsuSysIface {
+    void (*unk0)(s32);
+} NsuSysIface;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -257,6 +265,9 @@ extern M2C_UNK D_000037E4;
 #if FW_VERSION == 100
 extern paf::View *D_00003CE0;
 #endif
+#if FW_VERSION == 100
+extern NsuCallbacks *D_00003CEC;
+#endif
 extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
 extern paf::View *D_00003D10;
@@ -352,7 +363,9 @@ void func_0000172C(s32 arg0);
 void func_00001790(s32 arg0);
 s32 func_000017D0(s32);
 void func_00001800(s32 arg0, s32 arg1);
-s32 func_0000186C(s32);
+void func_0000186C(u8 arg0, float arg1);
+/* func_000018CC passes only the first argument (f12 left as is) */
+void func_0000186C_1(s32) __asm__("func_0000186C");
 void func_000018CC(void);
 M2C_UNK func_000018EC(s32, s32, s32);
 void func_0000192C(void);
@@ -369,6 +382,7 @@ void func_00001A78(u8 ok);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
+s32 func_00001CC4(s32 arg0);
 s32 func_00001E08(NsuInfo16 *out);
 void func_00001E34(Class_00004490_2 *p, paf::View *view);
 void func_00001E50(Class_00004490_2 *p);
@@ -418,6 +432,7 @@ s32 module_stop(void);
 s32 sceKernelDelayThread(u32 usec);
 s32 sceNetAdhocDownloadAbortReplySession(...);
 s32 sceNetAdhocDownloadCreateServer(s32 a, s32 b, s32 c, void (*cb)(s32, s32, s32), s32 e);
+s32 sceNetAdhocDownloadReplySession(void *, s32);
 s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
