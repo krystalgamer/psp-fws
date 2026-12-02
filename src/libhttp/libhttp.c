@@ -2576,7 +2576,30 @@ void _sceHttpFreeInternal(void *ptr) {
     D_0000DD28--;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetMallocFunction);
+int sceHttpSetMallocFunction(SceHttpMallocFunction malloc_func, SceHttpFreeFunction free_func, SceHttpReallocFunction reallc_func) {
+    int ret = 0;
+
+    if (malloc_func == NULL || free_func == NULL || reallc_func == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (D_0000DD28 > 0) {
+        ret = 0x80431021;
+        goto end;
+    }
+    if (D_0000DCCC.vpl != 0) {
+        ret = sceKernelDeleteVpl(D_0000DCCC.vpl);
+        if (ret < 0) {
+            goto end;
+        }
+        D_0000DCCC.vpl = 0;
+    }
+    D_0000DCC0.free_func = (SceHttpFreeFunction100)free_func;
+    D_0000DCC0.malloc_func = (SceHttpMallocFunction100)malloc_func;
+    D_0000DCC0.realloc_func = (SceHttpReallocFunction100)reallc_func;
+end:
+    return ret;
+}
 
 SceUInt64 _HttpAtoi64(const char *str) {
     SceUInt64 ret = 0;
