@@ -75,7 +75,19 @@ void func_000031CC(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003438);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000031D4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        func_00002A60(w, func_00002880, 0);
+        if (D_000115B0.unk08 > 0) {
+            D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000031D4);
 #endif
 
@@ -118,11 +130,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000038FC);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003988);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035E4);
+#if FW_VERSION == 100
+void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        func_00002A60(w, func_00002880, 0);
+        if (D_000115B0.unk08 > 0) {
+            D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035E4);
+
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003460);
 #endif
 

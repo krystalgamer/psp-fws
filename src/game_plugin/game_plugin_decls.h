@@ -1078,9 +1078,15 @@ void func_00002D08(float t);
 u8 func_00002D08_v150(void);
 void func_00002D88(float t);
 void func_000031CC(void);
+#ifdef __cplusplus
+void func_000031D4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00003244(void);
 void func_000033F4(void);
 void func_000035AC(void);
+#ifdef __cplusplus
+void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
