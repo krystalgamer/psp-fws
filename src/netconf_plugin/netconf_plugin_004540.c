@@ -62,5 +62,20 @@ void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_000073F0);
+void func_000073F0(paf::PhWidget *w)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+    s32 sel = l->unk6D0;
+    paf::PhWidget *a = (paf::PhWidget *) root->FindChild((const char *) &D_0001D20C, 0);
+    paf::PhWidget *b = (paf::PhWidget *) root->FindChild((const char *) &D_0001D228, 0);
+
+    if (sel != 0) {
+        a->HideFade(200.0f, true, 0);
+        b->ShowFade(200.0f, true, 0);
+    } else {
+        a->ShowFade(200.0f, true, 0);
+        b->HideFade(200.0f, true, 0);
+    }
+}
 #endif

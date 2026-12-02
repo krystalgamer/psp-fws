@@ -477,7 +477,30 @@ void func_0000C214(paf::PhWidget *w)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C2A8);
+void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) == 4) {
+            func_0000D284(D_0001DA48);
+        }
+        switch (sel) {
+        case 0:
+            info[0] = 0;
+            func_00001088(8, info);
+            func_0000DCA0(D_0001DD44, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        case 1:
+            info[0] = sel;
+            func_00001088(8, info);
+            func_0000DCA0(D_0001DD30, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        }
+    }
+}
 
 void func_0000C3A0(void) {
     s32 var_a0;
@@ -647,7 +670,22 @@ void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000CD6C);
+void func_0000CD6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 id = (index << 16) | 0xC8;
+
+    if (index == 0) {
+        w->vfunc84(id, 0x12, vec4(304.0f, 15.0f, 1.0f, 1.0f));
+        w->SetStyle(id, 0xF, 0);
+        func_0000A8A0(w, id);
+        w->SetStyle(id, 0x24, 1);
+        w->SetStyle(id, 0x22, 1);
+    } else {
+        func_0000A98C(w, id);
+    }
+    w->SetStyle(id, 0x2B, false);
+}
 
 void func_0000CE74(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -703,7 +741,27 @@ void func_0000D060(paf::PhWidget *w)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D0F0);
+void func_0000D0F0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) == 4) {
+            func_0000D284(D_0001DA48);
+        }
+        if (sel == 1) {
+            info[0] = sel;
+            func_00001088(0xD, info);
+            func_0000DCA0(D_0001DDE4, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+        } else if (sel == 0) {
+            info[0] = 0;
+            func_00001088(0xD, info);
+            func_0000DCA0(D_0001DCE0, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+        }
+    }
+}
 
 void func_0000D1E4(paf::PhWidget *w)
 {
@@ -728,7 +786,22 @@ void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D328);
+void func_0000D328(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 id = (index << 16) | 0xC8;
+
+    if (index != 0) {
+        func_0000B1E8(w, id);
+    } else {
+        w->vfunc84(id, 0x12, vec4(304.0f, 15.0f, 1.0f, 1.0f));
+        w->SetStyle(id, 0xF, 0);
+        func_0000B0FC(w, id);
+        w->SetStyle(id, 0x24, 1);
+        w->SetStyle(id, 0x22, 1);
+    }
+    w->SetStyle(id, 0x2B, false);
+}
 
 void func_0000D430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

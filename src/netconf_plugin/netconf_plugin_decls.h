@@ -1124,6 +1124,12 @@ extern const char D_0001D288[];
 extern const char D_0001D28C[];
 extern const char D_0001D294[];
 extern const char D_0001D390[];
+#if FW_VERSION == 100
+extern const char D_0001D3A4[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001D3BC[];
+#endif
 extern float D_0001D3D4;
 extern const char D_0001D7EC[];
 extern const char D_0001D858[];
@@ -1160,8 +1166,14 @@ extern const char D_0001DC6C[];
 #if FW_VERSION == 100
 extern const char D_0001DC80[];
 #endif
+#if FW_VERSION == 100
 extern const char D_0001DCE0[];
+extern const char D_0001DDE4[];
+#endif
 extern const char D_0001DD08[];
+#if FW_VERSION == 100
+extern const char D_0001DD30[];
+#endif
 extern const char D_0001DD44[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
@@ -1745,6 +1757,9 @@ void func_00004960(void);
 void func_00004984(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000049D8(s32 arg0, void *arg1);
 void func_00004A10(s32 arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00004A44(paf::PhWidget *w);
+#endif
 void func_00004A90(s32 arg0);
 s32 func_00004ACC(s32, s32);
 s32 func_00004BD4(s32 v);
@@ -1877,6 +1892,9 @@ u8 func_000071DC(void);
 void func_000071EC(s32 arg0);
 void func_00007258(void);
 s32 func_00007294(s32, s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000073F0(paf::PhWidget *w);
+#endif
 void func_00007508(void);
 void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00007704(s32 arg0);
@@ -2137,6 +2155,9 @@ void func_0000C214(paf::PhWidget *w);
 #ifdef __cplusplus
 void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000C3A0(void);
 void func_0000C3D8(void);
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -2186,6 +2207,9 @@ s32 func_0000CC68(void);
 void func_0000CCAC(void);
 void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CCF0(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000CD6C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000CDF8(void);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_0000CE74(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -2196,6 +2220,9 @@ void func_0000CF60(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000CFE0(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 s32 func_0000D024(const char *page, s32 arg);
 void func_0000D060(paf::PhWidget *w);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000D0F0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000D180(void);
 #ifdef __cplusplus
 void func_0000D1E4(paf::PhWidget *w);
@@ -2213,6 +2240,9 @@ void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000D2BC(void);
 s32 func_0000D2DC(s32 arg0);
 void func_0000D31C(f32 time);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000D328(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000D368(void);
 #ifdef __cplusplus
 void func_0000D3B4(NetconfFade *f, void *cb);

@@ -89,7 +89,32 @@ void func_0000777C(void) {
     func_0000D92C(200.0f);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00004A44);
+void func_00004A44(paf::PhWidget *w)
+{
+    switch (D_000130D0) {
+    case (s32) 0x80410B03:
+    case (s32) 0x80410D0C:
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230(D_0001D3A4, -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 2, func_00007D58, 1, 1, 0);
+        }
+        func_00002C90(2);
+        break;
+    default:
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230(D_0001D3BC, -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 0, (void (*)(void)) func_000078A4, 1, 1, 0);
+        }
+        func_00002C90(3);
+        break;
+    }
+}
 
 void func_000078A4(s32 arg0) {
     if (arg0 == 0) {
