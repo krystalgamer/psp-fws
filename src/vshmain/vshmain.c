@@ -12494,7 +12494,33 @@ void func_00020B08(u8 show, f32 t) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00020B08);
 #endif
 
+#if FW_VERSION == 100
+void func_00020B98(u8 a, f32 f) {
+    paf::PhWidget *page;
+
+    if (a != 0) {
+        page = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AEA8);
+        if (page != 0) {
+            page->ShowFade(f, true, 0);
+        }
+        page = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AE90);
+        if (page != 0) {
+            page->ShowFade(f, true, 0);
+        }
+    } else {
+        page = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AEA8);
+        if (page != 0) {
+            page->HideFade(f, true, 0);
+        }
+        page = (paf::PhWidget *) D_000308B8->PageRoot(D_0002AE90);
+        if (page != 0) {
+            page->HideFade(f, true, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00020B98);
+#endif
 
 void func_00020C5C(u8 a, f32 f) {
     func_00020B08(a, f);

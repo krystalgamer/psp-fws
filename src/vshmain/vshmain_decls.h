@@ -962,6 +962,153 @@ typedef struct VmViewCallbacks {
 } VmViewCallbacks;
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    Str_0000F020 SetButtonNavigationString_Back(const wchar_t *s);
+}
+}
+#endif
+
+typedef struct VshDims {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} VshDims;
+
+typedef float f32;
+
+/* the 13 theme colours (12 months + the custom one), copied whole by func_000113C8 */
+typedef struct VmColorTable {
+    struct {
+        f32 r, g, b;
+    } c[13];
+} VmColorTable;
+
+/* interface 1 of the plugin view D_0001A810 */
+typedef struct VmIface1A810 {
+    void *unk0[13];
+    void (*unk34)(s32, f32);
+} VmIface1A810;
+
+typedef void (*func_ptr)(void);
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetPatchDivide(int n);
+    void SetCurrentMotion(int motion, float t);
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+namespace paf {
+class Framework {
+public:
+    class InitParam {
+    public:
+        InitParam();
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;               /* 0x8 (1.00): heap size? */
+        u8 unkC[0x50 - 0xC];
+    };
+    Framework(const InitParam &p);
+    static int Instance();
+    ~Framework();
+    u8 unk0[0x94];
+    int Begin(int);
+    int Run(int);
+    int End(int);
+};
+}
+extern "C++" {
+namespace vsh {
+    int DeallocateCccBuffer();
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace paf {
+class PhMicon {
+public:
+    int IsPlaying(int) const;
+};
+class PhXmBar : public PhWidget {
+public:
+    int GetFocusedItemIndex(int);
+    void Redraw(int, int);
+    void SetTopAlpha(float, float, float);
+    void AnimIconStop(int, int);
+    void CloseOff(int, int, float, float);
+    void ScrollRight(float, paf::PhEvent *);
+    void ScrollLeft(float, paf::PhEvent *);
+    void ScrollDown(float, paf::PhEvent *);
+    void ScrollUp(float, paf::PhEvent *);
+    void AnimIconPlay(int, int, float);
+    u8 unk4[0x330 - 4];         /* PhWidget declares no data (vptr only) */
+    s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
+    s32 numColumns;             /* 0x334 (1.00) */
+    s32 curList;                /* 0x338 (1.00): index of the focused column (main object's lists[]) */
+    u8 unk33C[0x360 - 0x33C];
+    PhXmBar **columns;          /* 0x360 (1.00) */
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace paf {
+class PhList {
+public:
+    int SetItemNum(int);
+};
+}
+#endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 void func_00001B44(VMap *m);
 /* 1.00 layout */
 class paf::View::InitParam {
@@ -982,26 +1129,6 @@ public:
     s32 unk48;
     s32 unk4C;
 };
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhModel : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetPatchDivide(int n);
-    void SetCurrentMotion(int motion, float t);
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
 #endif
 
 #ifdef __cplusplus
@@ -1085,90 +1212,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int ShowButtonNavigation_Enter(bool);
-}
-}
-namespace paf {
-class Framework {
-public:
-    static int Instance();
-    ~Framework();
-    int Begin(int);
-    int Run(int);
-    int End(int);
-};
-}
-extern "C++" {
-namespace vsh {
-    int DeallocateCccBuffer();
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
-class PhMicon {
-public:
-    int IsPlaying(int) const;
-};
-class PhXmBar : public PhWidget {
-public:
-    int GetFocusedItemIndex(int);
-    void Redraw(int, int);
-    void SetTopAlpha(float, float, float);
-    void AnimIconStop(int, int);
-    void CloseOff(int, int, float, float);
-    void ScrollRight(float, paf::PhEvent *);
-    void ScrollLeft(float, paf::PhEvent *);
-    void ScrollDown(float, paf::PhEvent *);
-    void ScrollUp(float, paf::PhEvent *);
-    void AnimIconPlay(int, int, float);
-    u8 unk4[0x330 - 4];         /* PhWidget declares no data (vptr only) */
-    s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
-    s32 numColumns;             /* 0x334 (1.00) */
-    s32 curList;                /* 0x338 (1.00): index of the focused column (main object's lists[]) */
-    u8 unk33C[0x360 - 0x33C];
-    PhXmBar **columns;          /* 0x360 (1.00) */
-};
-}
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
-namespace paf {
-class PhList {
-public:
-    int SetItemNum(int);
-};
-}
-#endif
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class DateTime {
-public:
-    static DateTime Now();
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
 /* interface 1 of impose_plugin */
 typedef struct VmIface2BC4 {
     void (*unk0)(s32 mode, void (*done)(paf::View *view));
@@ -1207,50 +1250,6 @@ struct VmMainContent {
     u8 unk1C[0x60 - 0x1C];
 };
 #endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int, int);
-};
-class PhAppear {
-public:
-    static PhSRender *ShadowRender();
-};
-class PhAppearXmItem {
-public:
-    static void SetDefaultLabelColor(const vec4 &c);
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-/* interface 1 of system_plugin (as in auth_plugin) */
-typedef struct VmSysIface {
-    void *unk0[7];
-    void (*unk1C)(paf::View *view);
-    void (*unk20)(paf::View *view);
-} VmSysIface;
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    Str_0000F020 SetButtonNavigationString_Back(const wchar_t *s);
-}
-}
-#endif
-
-typedef struct VshDims {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} VshDims;
 
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -1329,22 +1328,33 @@ struct Unk_D_0003089C {
 };
 #endif
 
-typedef float f32;
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(const vec4 &c);
+};
+}
+}
+#endif
 
-/* the 13 theme colours (12 months + the custom one), copied whole by func_000113C8 */
-typedef struct VmColorTable {
-    struct {
-        f32 r, g, b;
-    } c[13];
-} VmColorTable;
-
-/* interface 1 of the plugin view D_0001A810 */
-typedef struct VmIface1A810 {
-    void *unk0[13];
-    void (*unk34)(s32, f32);
-} VmIface1A810;
-
-typedef void (*func_ptr)(void);
+#ifdef __cplusplus
+/* interface 1 of system_plugin (as in auth_plugin) */
+typedef struct VmSysIface {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} VmSysIface;
+#endif
 
 #ifdef __cplusplus
 namespace paf {
@@ -1425,9 +1435,6 @@ struct DateTime {
 struct FixedAlloc {
     void *vptr;
     s32 unk4;
-};
-struct Framework {
-    void *vptr;
 };
 struct MessageDialog {
     void *vptr;
@@ -1774,6 +1781,7 @@ extern const u16 D_0002AD80[]; /* L"" */
 extern const char D_0002ADF4[]; /* "busy_icon_shadow" */
 extern const char D_0002AE48[];
 extern const char D_0002AE90[]; /* "page_wallpaper_theme" */
+extern const char D_0002AEA8[]; /* "page_default_theme" */
 extern const VmColorTable D_0002B010; /* label colours */
 extern s32 D_0002B1F4;
 extern s32 D_0002B200;
@@ -1994,12 +2002,15 @@ extern M2C_UNK func_0000FC30;
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
 
+void *File_AllocLoad(const char *path, s32 a, s32 b, s32 *size, s32 c);
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
 void InputDevice_PspHprm_Lock(void);
 s32 InputDevice_PspPad_GetKeyAssign(void);
 void InputDevice_PspPad_Lock(void);
+s32 InputDevice_PspPad_SetAnalogHandler(s32 (*handler)(s32 *x, s32 *y));
+s32 InputDevice_PspPad_SetDigitalHandler(s32 (*handler)(void));
 void InputDevice_PspPad_Unlock(void);
 void Job_Cancel(s32 a, s32 job);
 s32 Job_Start(s32 a, VmJobFunc func, s32 c, s32 d, s32 e, VmJobDoneFunc done);
@@ -2751,6 +2762,7 @@ s32 module_start(s32 arg0, struct Unk_module_start_1 *arg1);
 s32 module_stop(void);
 s32 paf_fini(void);
 s32 sceAtracReinit(s32, s32);
+void sceCccSetTable(void *jis2ucs, void *ucs2jis);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoGetstat(const char *file, SceIoStat *stat);
@@ -2781,6 +2793,7 @@ M2C_UNK scePaf_0CC722C1(s32, M2C_UNK);
 M2C_UNK scePaf_0D3A3A55(s32, M2C_UNK);
 s32 scePaf_6DD28F44(void);
 s32 scePaf_701BF220(s32);
+s32 scePaf_78219D10(SceUID (*load)(const char *path, s32 flags, SceKernelLMOption *opt));
 M2C_UNK scePaf_95E2FC53(s32, M2C_UNK);
 M2C_UNK scePaf_A80BB01F(s32);
 #ifdef __cplusplus
@@ -2849,6 +2862,7 @@ M2C_UNK sce_paf_private_qsort(...);
 M2C_UNK sce_paf_private_sinf(...);
 s32 sce_paf_private_snprintf(s32 buf, s32 n, const void *fmt, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
+void sce_paf_private_srand(u32 seed);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(void *d, const void *s);
 s32 sce_paf_private_strlen(const void *s);
