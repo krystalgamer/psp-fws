@@ -12,7 +12,24 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CA18);
+s32 func_0000CA18(s32 a, s32 b, void *c) {
+    if (D_000131C0 != 0) {
+        func_0000CAFC();
+    }
+    D_000131C0 = (paf::View *) a;
+    if (b < 0) {
+        D_000131D4 = -1;
+        D_000131DC = 0;
+        D_000131D8 = 0;
+    } else {
+        D_000131D4 = NetconfViewGetArg((paf::View *) a, "action");
+        D_000131DC = b;
+        D_000131D8 = (const char **) c;
+    }
+    func_0000DEF8(&D_000131C4, 0x10);
+    func_0000DF2C((NetconfStrVec *) &D_000131C4);
+    return 0;
+}
 
 s32 func_0000CAFC(void) {
     ((paf::View *) (D_000131C0))->paf::View::PageCloseAll();
@@ -147,7 +164,7 @@ void func_0000D284(const char *sound)
     }
 }
 
-s32 func_0000D2BC(s32 arg0) {
+s32 func_0000D2BC(void) {
     s32 var_v0;
 
     var_v0 = -1;
@@ -255,7 +272,7 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
-void func_0000DBB0(f32 time, const char *page) {
+void func_0000DBB0(const char *page, f32 time) {
     if (D_000131C0 != 0 && page != 0) {
         D_000131E0.time = time;
         D_000131E0.color = vec4(0.0f, 0.0f, 0.0f, 1.0f);

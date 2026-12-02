@@ -31,7 +31,21 @@ void func_00008B9C(void) {
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E468);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008BEC);
+void func_00008BEC(void)
+{
+    paf::View *view = (paf::View *) func_0000D204();
+    paf::PhWidget *menu = (paf::PhWidget *) view->FindWidget((const char *) &D_0001E458);
+
+    if (menu != 0) {
+        const char *name = (const char *) &D_0001E468;
+        paf::PhMenuList *list = (menu->FindChild(name, 0) != 0 &&
+                                 ((paf::PhWidget *) menu->FindChild(name, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                                    ? (paf::PhMenuList *) menu->FindChild(name, 0) : 0;
+        D_00013154 = list->unk6D0;
+        vsh::OptionMenu::Close(view, (const char *) &D_0001E458, "page_config_apnet_select");
+        D_0001315C = 2;
+    }
+}
 
 void func_00008CE8(void)
 {
@@ -166,7 +180,7 @@ void func_00009110_v100(paf::PhWidget *w, NetconfListItem *item)
 void func_00009194(s32 back)
 {
     if (back == 0) {
-        func_0000DBB0(200.0f, D_0001E488);
+        func_0000DBB0(D_0001E488, 200.0f);
         func_00002C90(0);
     } else {
         func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
@@ -193,7 +207,7 @@ void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3) {
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (a3 == 0) {
-        func_0000DBB0(200.0f, (const char *) &D_0001E4C4);
+        func_0000DBB0((const char *) &D_0001E4C4, 200.0f);
     } else {
         func_0000D9FC(200.0f);
     }

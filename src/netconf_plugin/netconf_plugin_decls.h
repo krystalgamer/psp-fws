@@ -164,6 +164,42 @@ typedef struct NetconfPageStack {
 #endif
 } NetconfPageStack;
 
+/* D_00012C48 (1.00): the network configuration being edited */
+typedef struct NetconfParams {
+    u8 pad00[0x64];
+    s32 unk64;
+    u8 pad68[0x10];
+    s32 unk78;
+    char unk7C[0x10];       /* ip address */
+    char unk8C[0x10];       /* netmask */
+    char unk9C[0x10];       /* gateway */
+    s32 unkAC;
+    char unkB0[0x10];       /* primary dns */
+    char unkC0[0x10];       /* secondary dns */
+    u8 padD0[0x1D0 - 0xD0];
+    s32 unk1D0;
+    u8 pad1D4[0x254 - 0x1D4];
+    s32 unk254;             /* proxy port */
+} NetconfParams;
+
+/* interface 1 of a plugin view (function table) */
+typedef struct NetconfPluginIface {
+    void *unk0[6];
+    void (*unk18)(s32 arg);
+#ifdef __cplusplus
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+#else
+    void *unk1C[2];
+#endif
+    void *unk24[(0x84 - 0x24) / 4];
+    s32 (*unk84)(void);
+    s32 (*unk88)(void);
+    void *unk8C[2];
+    s32 (*unk94)(void);
+    void (*unk98)(void);
+} NetconfPluginIface;
+
 /* D_00013108: the pending message dialog request (func_00008860/88C0/11718) */
 typedef struct NetconfReq13108 {
     const char *msg;        /* +0x00 message id */
@@ -197,51 +233,6 @@ public:
     s32 unk18;
     s32 unk1C;
 };
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int BusyIcon_Dec();
-    int BusyIcon_Inc();
-    int GetString_Back();
-    int GetString_Enter();
-    int GetString_Option();
-    int Infobar_Close();
-    int Infobar_Close(bool);
-    int Infobar_IsOpened();
-    int ShowButtonNavigation_Back(bool);
-    int ShowButtonNavigation_Enter(bool);
-    int ShowButtonNavigation_Option(bool);
-}
-}
-namespace paf {
-class Framework {
-public:
-    static void * Instance();
-};
-}
-enum Locale {};
-extern "C++" {
-namespace vsh {
-    int GetString_Back(Locale);
-    int GetString_Enter(Locale);
-    int GetString_Option(Locale);
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
-    RetByValue SetButtonNavigationString_Option(wchar_t const*);
-}
 }
 #endif
 
@@ -295,19 +286,43 @@ typedef void (*NetconfOskDoneCb)(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskDa
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* the map/vector string (VStr's layout; empty = the PRX_ZERO sentinel). Its D1 is the one in the binary;
+   assignment is VStr::operator= */
+extern char PRX_ZERO;
+/* the (empty) allocator argument of the string constructors */
+struct StrAlloc {
+    ~StrAlloc() {}
+};
 class Str_000032BC {
 public:
-    char *buf;
+    Str_000032BC() : buf(&PRX_ZERO), len(0) {}
+    Str_000032BC(const char *s, const StrAlloc &a = StrAlloc()) : buf(&PRX_ZERO), len(0) { Assign(s); }
     ~Str_000032BC();
+    Str_000032BC &operator=(const Str_000032BC &o) __asm__("_ZN4VStraSERKS_");
+    void Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
+    char *buf;
+    s32 len;
+    s32 unk8;
 };
+#endif
+
+#ifdef __cplusplus
+/* a paf::View::Argument as returned by value (with its string member) */
+class NetconfArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000032BC str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+NetconfArg NetconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
 /* a vector of 12-byte strings (func_0000DF2C clears it) */
 struct NetconfStrItem {
     Str_000032BC str;
-    s32 rest[2];
 };
 struct NetconfStrVec {
     NetconfStrItem *items;
@@ -461,18 +476,24 @@ struct Unk_func_00019D48_0 {
 #ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
+    VMapVal() : unk0(0), unk4(0) {}
     s32 unk0;
     s32 unk4;
     Str_000032BC str;
-    s32 unkC[2];
 };
 #endif
 
 #ifdef __cplusplus
 /* key/value pair of VMap (destroyed inline: value, then key) */
+/* the (empty) allocator the map's constructors take by default; its user-declared destructor makes the
+   default-argument temporary take a 16-byte stack slot */
+struct VMapAlloc {
+    ~VMapAlloc() {}
+};
 struct VMapPair {
+    VMapPair() {}
+    VMapPair(const Str_000032BC &k, const VMapAlloc &a = VMapAlloc()) { key = k; }
     Str_000032BC key;
-    s32 keyRest[2];
     VMapVal val;
 };
 #endif
@@ -487,10 +508,21 @@ struct VMapNode {
 #endif
 
 #ifdef __cplusplus
+extern "C" int sce_paf_private_strcmp(const char *a, const char *b);
+inline bool operator<(const Str_000032BC &a, const Str_000032BC &b)
+{
+    return a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0;
+}
+/* key comparator (an empty functor; its user-declared destructor shapes the frame) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const Str_000032BC &a, const Str_000032BC &b) const { return a < b; }
+};
 struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const { return node == o.node; }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -516,6 +548,8 @@ public:
     VMapIter Find(const Str_000032BC &key) __asm__("func_00004FA8");
     /* the destructor of the map (template instance: only this clone is emitted) */
     void Destroy() __asm__("func_0000252C");
+    /* operator[]: the value of key, inserted (default) if missing */
+    VMapVal &Get(const Str_000032BC &key) __asm__("func_00002390");
 #endif
 };
 #endif
@@ -559,6 +593,63 @@ public:
     VWStr &Assign(const u16 *s);
     const u16 *c_str() const { return buf; }
 };
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Back();
+    int GetString_Enter();
+    int GetString_Option();
+    int Infobar_Close();
+    int Infobar_Close(bool);
+    int Infobar_IsOpened();
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+namespace paf {
+class Framework {
+public:
+    static void * Instance();
+};
+}
+enum Locale {};
+extern "C++" {
+namespace vsh {
+#if FW_VERSION == 100
+    const wchar_t *GetString_Back(Locale);
+    const wchar_t *GetString_Enter(Locale);
+    const wchar_t *GetString_Option(Locale);
+#else
+    int GetString_Back(Locale);
+    int GetString_Enter(Locale);
+    int GetString_Option(Locale);
+#endif
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+extern "C++" {
+namespace vsh {
+#if FW_VERSION == 100
+    VWStr SetButtonNavigationString_Back(wchar_t const*);
+    VWStr SetButtonNavigationString_Enter(wchar_t const*);
+    VWStr SetButtonNavigationString_Option(wchar_t const*);
+#else
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+    RetByValue SetButtonNavigationString_Option(wchar_t const*);
+#endif
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -822,6 +913,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Framework Framework;
+typedef struct NetconfArg NetconfArg;
 typedef struct NetconfRootWidget NetconfRootWidget;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -838,6 +930,11 @@ typedef struct VWStr VWStr;
 typedef struct VWStrLocal VWStrLocal;
 struct Framework {
     void *vptr;
+};
+struct NetconfArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct NetconfRootWidget {
     void *vptr;
@@ -877,6 +974,8 @@ struct PhSpin {
 };
 struct Str_000032BC {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VMap {
     void *vptr;
@@ -900,6 +999,9 @@ struct VWStrLocal {
 #endif
 
 extern const char D_00010C90[];
+#if FW_VERSION == 100
+extern const char D_0001102C[];
+#endif
 extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
@@ -923,9 +1025,15 @@ extern const float D_00011FC8;
 #if FW_VERSION == 100
 extern s32 D_00012030;
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern const paf::EventFunctionEntry D_00012408;
+extern u8 D_00012B14[];
+#endif
 extern u8 D_00012AF8[];
 extern u8 D_00012B08[];
 extern s32 D_00012B38;
+extern const u16 *D_00012B40[];
+extern const char *D_00012B4C[];
 extern s32 D_00012BD4;
 extern s32 D_00012BD8;
 extern const char *D_00012BDC;
@@ -934,10 +1042,21 @@ extern volatile s32 D_00012C10;
 extern volatile s32 D_00012C14;
 extern SceUtilityNetconfParams *D_00012C18;
 extern s32 D_00012C1C;
+#if FW_VERSION == 100
+extern NetconfPluginIface *D_00012C24;
+#endif
 extern s32 D_00012C28;
 extern s32 D_00012C2C;
 extern s32 D_00012C30;
 extern u8 D_00012C38[0x10];
+#if FW_VERSION == 100
+extern NetconfParams D_00012C48;
+#endif
+#if FW_VERSION == 100
+extern u32 D_00012CAC;
+extern u8 D_00012CB0[0xD];
+extern u8 D_00012D98[0x80];
+#endif
 extern s32 D_00012EA0;
 extern s32 D_00012EFC;
 extern s8 D_00012F00;
@@ -957,6 +1076,7 @@ extern s32 D_000130D4;
 #ifdef __cplusplus
 extern NetconfJob D_000130D8;
 #endif
+extern s32 D_000130E4;
 extern s32 D_000130E8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
@@ -980,6 +1100,7 @@ extern s32 D_00013194;
 extern s32 D_00013198;
 #endif
 extern s32 D_000131A0;
+extern s32 D_000131A4;
 extern s32 D_000131A8[2];
 extern s32 D_000131B4;
 #ifdef __cplusplus
@@ -987,6 +1108,12 @@ extern paf::View *D_000131C0;
 #endif
 extern NetconfPageStack D_000131C4;
 extern s32 D_000131D4;
+#if FW_VERSION == 100
+extern const char **D_000131D8;
+#endif
+#if FW_VERSION == 100
+extern s32 D_000131DC;
+#endif
 #ifdef __cplusplus
 extern NetconfFade D_000131E0;
 #endif
@@ -1014,11 +1141,16 @@ extern M2C_UNK D_0001437C;
 extern func_ptr D_0001B0D4[];
 extern M2C_UNK D_0001C004;
 extern M2C_UNK D_0001C498;
+#if FW_VERSION == 100
+extern const char D_0001CCC8[];
+#endif
 extern M2C_UNK D_0001CECC;
 extern M2C_UNK D_0001CF8C;
 extern const char D_0001D078[];
+extern const char D_0001D084[];
 extern const char D_0001D098[];
 extern const char D_0001D0A8[];
+extern const char D_0001D11C[];
 extern s32 D_0001D1D8;
 extern s32 D_0001D20C;
 extern s32 D_0001D228;
@@ -1026,6 +1158,12 @@ extern const char D_0001D288[];
 extern const char D_0001D28C[];
 extern const char D_0001D294[];
 extern const char D_0001D390[];
+#if FW_VERSION == 100
+extern const char D_0001D3A4[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001D3BC[];
+#endif
 extern float D_0001D3D4;
 extern const char D_0001D7EC[];
 extern const char D_0001D858[];
@@ -1038,6 +1176,12 @@ extern const s8 D_0001D9C4[];
 extern float D_0001D9C8;
 extern const char D_0001DA48[];
 extern const char D_0001DA68[];
+#if FW_VERSION == 100
+extern const char D_0001DA80[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001DA9C[];
+#endif
 extern const char D_0001DAF0[];
 extern const char D_0001DB08[];
 extern s32 D_0001DB90;
@@ -1053,12 +1197,36 @@ extern u8 D_0001DBEC;
 extern s32 D_0001DBF4;
 extern s8 D_0001DC10;
 extern const char D_0001DC6C[];
+#if FW_VERSION == 100
+extern const char D_0001DC80[];
+#endif
+#if FW_VERSION == 100
 extern const char D_0001DCE0[];
+extern const char D_0001DDE4[];
+#endif
 extern const char D_0001DD08[];
+#if FW_VERSION == 100
+extern const char D_0001DD30[];
+#endif
 extern const char D_0001DD44[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
+#if FW_VERSION == 100
+extern const char D_0001DDA8[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001DDBC[];
+#endif
 extern s32 D_0001DDF8;
+#if FW_VERSION == 100
+extern const char D_0001DE0C[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001DE10[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001DE30[];
+#endif
 extern const char D_0001DE50[];
 extern const char D_0001DE70[];
 extern M2C_UNK D_0001DE84;
@@ -1093,6 +1261,9 @@ extern const char D_0001E488[];
 extern const char D_0001E4AC[];
 extern M2C_UNK D_0001E4C4;
 extern const char D_0001E4E8[];
+#if FW_VERSION == 100
+extern const char D_0001E534[];
+#endif
 extern f32 D_0001E538;
 extern const char D_0001E53C[];
 extern M2C_UNK D_0001E8F8;
@@ -1111,6 +1282,12 @@ extern const char D_0001F368[];
 extern M2C_UNK D_0001F384;
 extern const char D_0001F42C[];
 extern const char D_0001F438[];
+#if FW_VERSION == 100
+extern const char D_0001F454[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001F484[];
+#endif
 extern const char D_0001F550[];
 extern const char D_0001F564[];
 extern s32 D_0001F640;
@@ -1289,6 +1466,11 @@ extern M2C_UNK func_00014FB8;
 extern M2C_UNK func_00018638;
 extern M2C_UNK func_00018928;
 
+s32 sceHttpSendRequest(s32 req, void *data, u32 size);
+s32 sceHttpGetStatusCode(s32 req, s32 *code);
+s32 sceHttpGetContentLength(s32 req, u64 *len);
+s32 sceHttpReadData(s32 req, void *buf, u32 size);
+s32 sceHttpGetNetworkErrno(s32 req, s32 *err);
 #if FW_VERSION == 100
 M2C_UNK D_000110D8();
 #endif
@@ -1301,11 +1483,6 @@ M2C_UNK D_00012394();
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(void *), void *, M2C_UNK, M2C_UNK, s32);
-s32 PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node, const char *id, s32 *child);
-s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
-s32 PAF_Resource_DOMGetNodeData(s32 node);
-s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
-s32 PAF_Resource_ResolveRefString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 void _Z18netconf_init_apcnfv(void);
 void _Z23netconf_set_apcnf_entryiP23SceUtilityNetParamEntry(void);
 void _Z29netconf_clear_temporary_apcnfv(void);
@@ -1359,21 +1536,27 @@ s32 func_00000480(void);
 void func_00000490(void);
 void func_000004B4(void);
 s32 func_000004BC(s32 arg0);
+#if FW_VERSION == 100
+s32 func_00000540(void);
+#endif
 M2C_UNK func_00000624(s32, M2C_UNK);
 s32 func_00000738(void);
 void func_00000784(s32 arg0, struct Unk_func_00000784_1 *arg1, s32 arg2);
 s32 func_000007CC(void *);
 s32 func_00000820(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000090C(paf::View *view);
+#endif
 s32 func_0000097C(s32);
 void func_00000A20(void);
 void func_00000AA4(void);
 void func_00000B10(s32 type, s32 v);
-void func_00000C60(void);
+s32 func_00000C60(void);
 s32 func_00000C80(void);
 s32 func_00000CE4(s32 arg0);
 s32 func_00000D08(s32 arg0);
 #if FW_VERSION == 100
-void func_00000D18(void);
+s32 func_00000D18(void);
 #endif
 void func_00000D34(void);
 s32 func_00000D50(s32 *out);
@@ -1388,6 +1571,9 @@ s32 func_00000EE0(struct Unk_func_00000EE0_0 *arg0);
 s32 func_00000F18(s32 code, void *info);
 s32 func_00000FD8(s32);
 M2C_UNK func_00001088(...);
+#if FW_VERSION == 100
+s32 func_000010E8(s32 conf, s32 type);
+#endif
 void func_000011F0(s32 arg0, void *arg1, s32 arg2);
 s32 func_00001238(void *arg0);
 s32 func_0000128C(s32 arg0);
@@ -1401,6 +1587,9 @@ s32 func_000013A4(void);
 M2C_UNK func_000013A8(M2C_UNK, M2C_UNK);
 void func_000014D4(s32 arg0, void *arg1, s32 arg2);
 s32 func_0000151C(void *arg0);
+#if FW_VERSION == 100
+s32 func_000015CC(const char *s, void *info);
+#endif
 s32 func_00001768(s32);
 s32 func_00001850(s32 i);
 s32 func_00001878(s32 i);
@@ -1430,13 +1619,16 @@ void func_00001D60(s32 arg0);
 void func_00001D64(void);
 s32 func_00001D6C(void);
 s32 func_00001D78(s32 arg0, s32 *arg1);
-s32 func_00001DB0(s32 arg0);
+s32 func_00001DB0(void);
+#if FW_VERSION == 100
+s32 func_00001DC0(void);
+#endif
 s32 func_00001E44(void);
 s32 func_00001E50(void);
 s32 func_00001E5C(void);
 s32 func_00001E68(s32);
 void func_00001E6C(void);
-s32 func_00001EAC(s32 arg0);
+s32 func_00001EAC(void);
 void func_00001EB8(void);
 #if FW_VERSION < 282
 #ifdef __cplusplus
@@ -1563,7 +1755,13 @@ M2C_UNK func_00004128(...);
 void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004190(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000041B0(void);
+#ifdef __cplusplus
+void func_000041B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_00004224(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000428C(void);
 s32 func_000042F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00004350(s32 arg0, void *arg1);
@@ -1587,6 +1785,9 @@ void func_000047B8(void);
 #endif
 s32 func_00004834(s32 arg0, s32 arg1);
 void func_0000489C(s32 arg0);
+#ifdef __cplusplus
+void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000048B8(void);
 void func_000048C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000048C4_v300(void);
@@ -1596,10 +1797,17 @@ void func_00004960(void);
 void func_00004984(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000049D8(s32 arg0, void *arg1);
 void func_00004A10(s32 arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00004A44(paf::PhWidget *w);
+#endif
 void func_00004A90(s32 arg0);
 s32 func_00004ACC(s32, s32);
 s32 func_00004BD4(s32 v);
+#if FW_VERSION == 100
+s32 func_00004BEC(void);
+#else
 s32 func_00004BEC(s32 arg0);
+#endif
 void func_00004BF8(VWStr *out, s32 err);
 void func_00004DA0(s32 arg0);
 void func_00004DDC(void);
@@ -1610,12 +1818,21 @@ s32 func_00004DDC_v303(s32, s32);
 void func_00004E6C(void);
 void func_00004E8C(void);
 void func_00004EDC(void *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00004F54(void);
 void func_00004F98(void *arg0);
 M2C_UNK func_00004FA8(...);
+#ifdef __cplusplus
+void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 s32 func_000050F0(s32, s32);
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00005108(s32, s32);
+#ifdef __cplusplus
+void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00005354(void);
 void func_0000535C(void *arg0);
 void func_000053E4(void);
@@ -1628,6 +1845,9 @@ M2C_UNK func_000056A8(M2C_UNK);
 s32 func_00005798(void);
 s32 func_000059FC(s32);
 void func_00005A14(void);
+#ifdef __cplusplus
+void func_00005A98(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00005A9C(void);
 void func_00005B20(void);
 void func_00005B54(void);
@@ -1672,6 +1892,9 @@ s32 func_000065FC(s32);
 M2C_UNK func_00006668(M2C_UNK, M2C_UNK);
 void func_00006780(void);
 void func_000067A0(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00006898(struct Unk_func_00006898_0 *arg0);
 #if FW_VERSION == 100
 void func_000068D0(void **arg0, s32 arg1, s32 arg2);
@@ -1682,6 +1905,9 @@ void func_00006964(void *arg0);
 void func_000069AC(void *arg0);
 void func_000069C8(s32 arg0, struct Unk_func_000069C8_1 *arg1, M2C_UNK arg2);
 void func_000069F4(void);
+#ifdef __cplusplus
+void func_00006A18(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_00006A50(void);
 #ifdef __cplusplus
 void func_00006AE4(paf::PhWidget *w);
@@ -1706,6 +1932,9 @@ u8 func_000071DC(void);
 void func_000071EC(s32 arg0);
 void func_00007258(void);
 s32 func_00007294(s32, s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000073F0(paf::PhWidget *w);
+#endif
 void func_00007508(void);
 void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00007704(s32 arg0);
@@ -1803,6 +2032,9 @@ void func_00009334(void);
 void func_00009358(NetconfPage *page);
 void func_000093A4(void);
 s32 func_000093DC(s32 v);
+#ifdef __cplusplus
+void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_000093F4(void);
 void func_00009400(u8 v);
 s32 func_0000941C(void);
@@ -1816,6 +2048,9 @@ void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #else
 s32 func_00009550(s32, s32);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_000095D4(paf::PhWidget *w);
 void func_00009640(void);
@@ -1836,6 +2071,9 @@ void func_000098D0(s32 arg0);
 void func_000098EC(void);
 void func_000099C8(void);
 M2C_UNK func_00009BD8(...);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00009BE0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_00009C14(s32 arg0);
 s32 func_00009C5C(void);
 s32 func_00009CE8(s32 w, s32 entry, s32 a);
@@ -1865,6 +2103,9 @@ void func_0000A19C(void);
 void func_0000A1B0(s32 arg0, void *arg1);
 void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A1D0(s32 arg0, void *arg1);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000A1F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000A2E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A318(void *arg0, s32 arg1);
 #ifdef __cplusplus
@@ -1947,7 +2188,16 @@ void func_0000C038(NetconfDoneCb cb);
 void func_0000C03C(paf::PhWidget *w);
 NetconfDoneCb func_0000C05C(void);
 s32 func_0000C0F0(s32 v);
+#ifdef __cplusplus
+void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_0000C214(paf::PhWidget *w);
+#ifdef __cplusplus
+void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000C3A0(void);
 void func_0000C3D8(void);
 void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1997,13 +2247,22 @@ s32 func_0000CC68(void);
 void func_0000CCAC(void);
 void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CCF0(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000CD6C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000CDF8(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000CE74(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000CE80(void);
 s32 func_0000CF24(const char *page);
 void func_0000CF60(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000CFE0(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 s32 func_0000D024(const char *page, s32 arg);
 void func_0000D060(paf::PhWidget *w);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000D0F0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000D180(void);
 #ifdef __cplusplus
 void func_0000D1E4(paf::PhWidget *w);
@@ -2018,12 +2277,18 @@ s32 func_0000D230(const char *name, s32 arg);
 void func_0000D240(void *arg0);
 void func_0000D284(const char *sound);
 void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_0000D2BC(s32 arg0);
+s32 func_0000D2BC(void);
 s32 func_0000D2DC(s32 arg0);
 void func_0000D31C(f32 time);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000D328(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000D368(void);
 #ifdef __cplusplus
 void func_0000D3B4(NetconfFade *f, void *cb);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000D430(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_0000D498(s32 arg0);
 s32 func_0000D518(void *arg0);
@@ -2056,7 +2321,7 @@ void func_0000DAD8(s32 arg, f32 time);
 #if FW_VERSION == 100
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
-void func_0000DBB0(f32 time, const char *page);
+void func_0000DBB0(const char *page, f32 time);
 #if FW_VERSION == 100
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
@@ -2245,6 +2510,9 @@ s32 func_00017BC0(s32);
 s32 func_00017CD4(s32);
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00017DCC(void *arg0, s32 arg1);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00017DEC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 s32 func_00017E40(void *arg0);
 s32 func_00017E98(s32);
 void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -2304,6 +2572,7 @@ s32 necApConfigEnd(...);
 s32 necApConfigGetResult(s32);
 s32 necApConfigGetState(s32);
 s32 necApConfigStart(s32, s32, s32, s32, s32, s32, s32);
+s32 sceCccStrlenUTF16(const u16 *str);
 s32 sceCccUTF16toUTF8(char *dst, s32 size, const u16 *src);
 s32 sceCccUTF8toUTF16(void *, s32, void *);
 s32 sceHttpAbortRequest(s32);
@@ -2358,6 +2627,7 @@ s32 sceUtilityCheckNetParam(s32);
 s32 sceUtilityCopyNetParam(M2C_UNK, s32);
 s32 sceUtilityCreateNetParam(s32);
 s32 sceUtilityDeleteNetParam(...);
+int sceUtilityGetNetParam(int conf, int param, void *data);
 M2C_UNK sceUtilityGetNetParamLatestID(...);
 M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
 M2C_UNK sceUtilitySetNetParamLatestID(...);
@@ -2380,6 +2650,7 @@ void *sce_paf_private_memset(void *dst, s32 c, u32 n);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 int sce_paf_private_strncmp(const char *a, const char *b, unsigned int n);
+char *sce_paf_private_strncpy(char *dst, const char *src, int n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus

@@ -42,9 +42,30 @@ void func_000082EC(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004EF0);
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_000113FC\nD_000113FC:\n.float 1000.0\n.popsection");
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011400\nD_00011400:\n.float 200.0\n.popsection");
+void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(2);
+    r = func_00001CD0(func_00004BEC());
+    if (r == 0) {
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230("msgnetconf_connecting", -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 3, 0, 0, 0, 0);
+        }
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_000130E4 = 30;
+        w->SetInterval(1, 1000.0f, func_00004FF8, 0);
+    } else {
+        D_000130E8 = r;
+        func_0000DBB0(D_0001D7EC, 200.0f);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001D7EC);
 
@@ -58,13 +79,33 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         w->KillTimerCB(1);
         vsh::BusyIcon_Dec();
         func_000004B4();
-        func_0000DBB0(200.0f, "page_connecting_apnet_cancel");
+        func_0000DBB0("page_connecting_apnet_cancel", 200.0f);
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00005174);
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001140C\nD_0001140C:\n.float 1000.0\n.popsection");
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011410\nD_00011410:\n.float 200.0\n.popsection");
+void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001CFC();
+    if (r == 0) {
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230("msgshare_canceling", -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 3, 0, 0, 0, 0);
+        }
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00008838, 0);
+    } else {
+        D_000130E8 = r;
+        func_0000DBB0(D_0001D7EC, 200.0f);
+    }
+}
 
 void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
@@ -90,7 +131,7 @@ void func_00008A34(paf::PhWidget *w)
     } else {
         D_000130E8 = err;
         func_0000CC04_v();
-        func_0000DBB0(200.0f, D_0001D7EC);
+        func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
 
@@ -102,7 +143,7 @@ void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         func_000004B4();
         D_000130E8 = 0x80110482;
         func_0000CC04_v();
-        func_0000DBB0(200.0f, D_0001D7EC);
+        func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
 

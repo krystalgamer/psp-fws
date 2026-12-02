@@ -17,7 +17,7 @@ void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(200.0f, "page_status_apcnf_list");
+        func_0000DBB0("page_status_apcnf_list", 200.0f);
     } else if (err == 2) {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
     }

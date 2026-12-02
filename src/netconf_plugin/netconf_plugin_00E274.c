@@ -333,7 +333,46 @@ s32 func_0000EC3C(void *arg0) {
     return (temp_v0 == 0) * 2;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000EC74);
+s32 func_0000EC74(s32 req)
+{
+    s32 status = 0;
+    s32 err = 0;
+    u64 len = 0;
+    s32 r;
+    s32 done = 0;
+    u64 c;
+
+    if (req < 0) {
+        return 0;
+    }
+    r = sceHttpSendRequest(req, 0, 0);
+    if (r < 0) {
+        if (r == (s32) 0x80431063) {
+            sceHttpGetNetworkErrno(req, &err);
+        }
+        return 0;
+    }
+    if (sceHttpGetStatusCode(req, &status) < 0) {
+        return 0;
+    }
+    if (status != 200) {
+        return 0;
+    }
+    sceHttpGetContentLength(req, &len);
+    do {
+        r = sceHttpReadData(req, &c, 1);
+        if (r <= 0) {
+            if (r == (s32) 0x80431063) {
+                sceHttpGetNetworkErrno(req, &err);
+            }
+            return 0;
+        }
+        if (r == 1) {
+            done = 1;
+        }
+    } while (done != 1);
+    return 1;
+}
 
 s32 func_0000ED7C(s32 arg0) {
     void *sp0;

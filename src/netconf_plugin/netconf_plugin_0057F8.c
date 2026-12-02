@@ -28,7 +28,7 @@ void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(200.0f, "page_edit_adhoccnf_channel");
+        func_0000DBB0("page_edit_adhoccnf_channel", 200.0f);
     } else {
         func_00008860(D_0001D920, 0x80110404, res->unk4, 0);
     }
@@ -55,7 +55,23 @@ void func_00009324(paf::PhWidget *w)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D920);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000093E8);
+void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 param[2];
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    u32 flags = e->unk8;
+    s32 sel = l->unk6D0;
+
+    if ((flags >> 8) & 0x80) {
+        return;
+    }
+    if ((flags & 0xFF) == 4) {
+        func_0000D284("snd_decide");
+    }
+    param[0] = D_0001D9C4[sel];
+    func_00019090(1, param);
+    func_0000DCA0("page_edit_adhoccnf_save", 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011530);
 
@@ -63,7 +79,22 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011538);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011540);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00005A98);
+void func_00005A98(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 a = (index << 16) | 0xC8;
+
+    if (index != 0) {
+        VWStrLocal s;
+        s.str.Assign(D_00012B40[index - 1]);
+        w->vfuncB0(&s.str, a);
+    } else {
+        const u16 *t = (const u16 *) func_0000D230("msgshare_auto", -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        w->vfuncB0(&s.str, a);
+    }
+}
 
 void func_000095D4(paf::PhWidget *w)
 {
@@ -98,11 +129,8 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D9CC\nD_0001D9CC:\n.float -440.0\n.popsection");
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D9D0\nD_0001D9D0:\n.float 1.0\n.popsection");
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D9D4\nD_0001D9D4:\n.float 200.0\n.popsection");
 
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {

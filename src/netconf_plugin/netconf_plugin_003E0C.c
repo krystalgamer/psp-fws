@@ -79,9 +79,53 @@ void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000041B4);
+void func_000041B4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_0001D11C, 0);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004284);
+    if (((e->unk8 >> 8) & 0x80) != 0) {
+        return;
+    }
+    if (c == 0) {
+        return;
+    }
+    if (((M2C_FIELD(c, u32 *, 0x10) >> 4) & 1) == 0) {
+        return;
+    }
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(c);
+    if (l->unk6D0 != 0) {
+        s32 id = func_00019488(l->unk6D0 - 1);
+        D_0001FFE4 = id;
+        if (id > 0) {
+            func_00008A40(id);
+            func_00008B9C();
+        }
+    }
+}
+
+void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 n = func_00019610();
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if (sel == 0) {
+            if (n < 10) {
+                D_0001FFE4 = 0;
+                func_00005E40_v(0);
+                func_0000DCA0(D_0001102C, 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            }
+        } else {
+            s32 r = func_00019488(sel - 1);
+
+            D_0001FFE4 = r;
+            if (r > 0) {
+                func_00008D1C(w, 0, r);
+            }
+        }
+    }
+}
 
 void func_00004390(paf::PhWidget *w)
 {
