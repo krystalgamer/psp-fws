@@ -565,7 +565,30 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00007974);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000024B0);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
+#endif
 
+#if FW_VERSION == 100
+void func_000029BC(s32 b, s32 c) {
+    DmJob *job;
+
+    D_00008950 = 1;
+    func_0000230C();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_00002C84(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_00008944->PageClose(D_000089FC);
+    job = new DmJob;
+    job->unk0 = 1;
+    job->b = b;
+    job->c = c;
+    job->unk1 = 0;
+    job->a = 0;
+    Job_Start(0, (void *) func_000024B0, job, -1, -1, (void *) func_000026A4);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000029BC);
 #endif
 
@@ -1732,7 +1755,26 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000709C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005FF8);
+s32 func_00005FF8(s32 count, s32 status, void *arg) {
+    sce_paf_private_printf("umd callback : 0x%x\n", status);
+    if (status & 0x20) {
+        sce_paf_private_printf("umd : readable\n");
+        func_00005F40();
+    } else if (D_00008A04 == 0 && (status & 2)) {
+        sce_paf_private_printf("umd : media in\n");
+        func_00006DF8();
+    } else if (D_00008A04 != 0 && (status & 1)) {
+        sce_paf_private_printf("umd : media out\n");
+        func_00005F14();
+    }
+    if (D_00008A10 != 0) {
+        D_00008A10 = 0;
+        if (D_00008A14_v100 != 0) {
+            D_00008A14_v100(D_00008A04);
+        }
+    }
+    return 0;
+}
 
 void func_000060E0(s32 arg0) {
     sceIoClose(arg0);

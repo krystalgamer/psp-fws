@@ -419,7 +419,9 @@ extern s32 D_00008A00;
 extern s32 D_00008A04;
 extern s32 D_00008A08;
 extern s32 D_00008A0C;
+extern u8 D_00008A10;
 extern char D_00008A14[];
+extern void (*D_00008A14_v100)(s32 a);
 extern void (*D_00008A18)(void);
 extern void (*D_00008A1C)(void);
 #if FW_VERSION == 100
@@ -604,6 +606,9 @@ void func_0000138C(VMap *m);
 #ifdef __cplusplus
 void func_00001544(VMap *m);
 #endif
+#ifdef __cplusplus
+VMapNode *func_00001734(VMap *m, const Str_000010D4 *key);
+#endif
 void func_00001888(void);
 #ifdef __cplusplus
 void func_000018F0(paf::PhWidget *w);
@@ -636,7 +641,7 @@ void func_00002808(void);
 s32 func_000028B8(void);
 void func_00002910(void);
 void func_00002970(void);
-void func_000029BC(s32 a, s32 b);
+void func_000029BC(s32 b, s32 c);
 void func_000029CC(void);
 void func_000029D4(void);
 void func_00002A98(void);
@@ -720,6 +725,7 @@ s32 func_00005F40(void);
 void func_00005F40(void);
 #endif
 s32 func_00005F74(s32 a, s32 event);
+s32 func_00005FF8(s32 count, s32 status, void *arg);
 s32 func_0000602C(void);
 s32 func_00006034(void);
 #if FW_VERSION == 100
@@ -807,7 +813,7 @@ M2C_UNK sce_paf_private_memcpy(...);
 M2C_UNK sce_paf_private_memset(...);
 void sce_paf_private_mtrim(void);
 void sce_paf_private_mtrim2(void);
-M2C_UNK sce_paf_private_printf(const char *, s32);
+int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 #if FW_VERSION == 100
 M2C_UNK sce_paf_private_sinf();
