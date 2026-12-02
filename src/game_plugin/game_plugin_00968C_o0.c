@@ -187,7 +187,8 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CF84);
 #if FW_VERSION == 100
 s32 func_0000C504(s32 arg0, s32 arg1) {
     func_0000C1FC(arg0);
-    return func_0000FED4(arg1, LE32(arg0, 0x34), LE32(LE32(arg0, 0x4), 0x10), 0x10, (s32) &func_0000D650);
+    return (s32) func_0000FED4((const void *) arg1, (const void *) LE32(arg0, 0x34), LE32(LE32(arg0, 0x4), 0x10), 0x10,
+                               (s32 (*)(const void *, const void *)) func_0000D650);
 }
 #endif
 
@@ -220,7 +221,7 @@ s32 func_0000C640(void *arg0, s32 arg1) {
     GameSfoKey key;
     key.name = (u8 *) arg1;
     key.keyTable = (u8 *) LE32(arg0, 0xC);
-    return func_0000FED4((s32) &key, LE32(arg0, 0x8), LE32(LE32(arg0, 0x4), 0x10), 0x10, (s32) &func_0000D720);
+    return (s32) func_0000FED4(&key, (const void *) LE32(arg0, 0x8), LE32(LE32(arg0, 0x4), 0x10), 0x10, func_0000D720);
 }
 #endif
 
@@ -739,7 +740,30 @@ loop_1:
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FE38);
 #endif
 
+#if FW_VERSION == 100
+const void *func_0000FED4(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *)) {
+    const u8 *base;
+    s32 lim;
+    s32 cmp;
+    const u8 *p;
+    lim = (s32) base0;
+    base = (const u8 *) lim;
+    for (lim = nmemb; lim != 0; lim >>= 1) {
+        p = base + (lim >> 1) * size;
+        cmp = compar(key, p);
+        if (cmp == 0) {
+            return p;
+        }
+        if (cmp > 0) {
+            base = p + size;
+            lim--;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FED4);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FFC4);
 

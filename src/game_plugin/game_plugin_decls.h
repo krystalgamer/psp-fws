@@ -839,7 +839,7 @@ s32 func_0000FC94(s8 *arg0, s8 *arg1, s32 arg2);
 s8 *func_0000FD64(s8 *arg0, s8 *arg1);
 s32 func_0000FDD8(s8 *arg0);
 s32 func_0000FE38(u8 *arg0, u8 *arg1);
-s32 func_0000FED4(s32, s32, s32, s32, s32);
+const void *func_0000FED4(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));
 void func_0001040C(void);
 void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
