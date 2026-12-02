@@ -164,15 +164,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000032EC {
-public:
-    char *buf;
-    ~Str_000032EC();
-};
-#endif
-
 struct Unk_D_000203F4 {
     u8 pad0[0x34];
     void *unk34;
@@ -402,9 +393,12 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~VWStr();
     u16 *buf;
     s32 len;
     VWStr &operator=(const VWStr &o);
@@ -533,7 +527,6 @@ typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct Str_000032BC Str_000032BC;
-typedef struct Str_000032EC Str_000032EC;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -561,9 +554,6 @@ struct PhMenuList {
     void *vptr;
 };
 struct Str_000032BC {
-    void *vptr;
-};
-struct Str_000032EC {
     void *vptr;
 };
 struct VMap {
