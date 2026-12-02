@@ -858,6 +858,11 @@ typedef struct VmCtrlData {
     u8 rsrv[6];
 } VmCtrlData;
 
+/* interface 1 of the plugin view passed to func_00002BC4 */
+typedef struct VmIface2BC4 {
+    void (*unk0)(s32, s32);
+} VmIface2BC4;
+
 /* interface 1 of a plugin view, called back once loaded */
 typedef struct VmLoadIface {
     void (*unk0)(s32, void (*)(void), s32);
@@ -1020,6 +1025,7 @@ extern paf::View *D_0001A814;
 extern s32 D_0001A85C;
 extern s32 D_0001A860;
 extern s32 D_0001A864;
+extern s32 D_0001A868;
 extern s32 D_0001A86C;
 extern s32 D_0001A870;
 extern s32 D_0001A874;
@@ -1035,7 +1041,9 @@ extern s32 D_0001A898;
 extern s32 D_0001A8C0;
 extern s32 D_0001A948;
 extern s32 D_0001A94C;
-extern s32 D_0001A950;
+#ifdef __cplusplus
+extern paf::Module *D_0001A950;
+#endif
 extern s32 D_0001A954;
 extern s32 D_0001A958;
 extern s32 D_0001A95C;
@@ -1405,6 +1413,7 @@ M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
+void func_0000010C(s32 a);
 s32 func_000002B4(void);
 void func_00000310(void);
 s32 func_00000374(void);
@@ -1421,6 +1430,7 @@ s32 func_000009AC(void);
 void func_000009C4(void);
 s32 func_000009C8(void);
 void func_00000A00(void);
+void func_00000C64(void);
 void func_00000DE4(s32 arg);
 void func_00000E50(paf::View *view);
 void func_000011FC(s32 arg0);
@@ -1433,7 +1443,7 @@ void func_00001798(void);
 void func_00001AD4(void);
 void func_00001AF4(void);
 void func_00001B44(VMap *m);
-s32 func_00002750(s32, s32);
+s32 func_00002750(const char *path, s32 flags);
 void func_00002760(void);
 M2C_UNK func_000027AC(...);
 void func_00002850(s32 arg0, s32 arg1);
@@ -1454,6 +1464,7 @@ s32 func_00002AA0(void);
 void func_00002AC8(s32 arg0);
 void func_00002B14(void);
 void func_00002B18(s32 arg0);
+void func_00002BC4(paf::View *view);
 s32 func_00002C28(s32 arg0);
 void func_00002CA4(s32 arg0);
 s32 func_00002CFC(s32 arg0);
@@ -1462,6 +1473,7 @@ s32 func_00002DDC(void);
 void func_00002DFC(void);
 M2C_UNK func_00003090(...);
 void func_0000328C(void);
+void func_00003488(void);
 s32 func_000034D4(void);
 s32 func_000035B0(void);
 void func_0000362C(s32 arg0);
@@ -1471,6 +1483,7 @@ void func_00003994(void);
 void func_000039B8(void);
 s32 func_00003A3C(void);
 s32 func_00003AA8(s32 arg0, s32 arg1);
+s32 func_00003B58(s32 a);
 s32 func_00003BB4(void);
 #if FW_VERSION == 100
 void func_00003C78(s32 arg0);
@@ -1579,6 +1592,7 @@ void func_0000B7E4(void);
 M2C_UNK func_0000B800(...);
 void func_0000B80C(void);
 M2C_UNK func_0000B828(...);
+s32 func_0000B844(void);
 s32 func_0000B89C(void);
 s32 func_0000B9C8(void);
 void func_0000BA58(void);
@@ -1953,6 +1967,7 @@ M2C_UNK scePaf_95E2FC53(s32, M2C_UNK);
 M2C_UNK scePaf_A80BB01F(s32);
 M2C_UNK scePaf_D1447DB7(s32);
 s32 scePaf_FD205FAA(s32);
+s32 scePowerRegisterCallback(s32 slot, s32 cbid);
 s32 scePowerUnregisterCallback(s32);
 s32 scePowerUnregitserCallback(M2C_UNK);
 M2C_UNK sceRegOpenRegistry(s32, M2C_UNK, s32);
@@ -2028,7 +2043,7 @@ void vsh_475ABD41(void);
 s32 vsh_4A619A1D(void);
 s32 vsh_51D34381(void);
 s32 vsh_54CD3AB7(void);
-s32 vsh_58925420(void);
+void vsh_58925420(void);
 M2C_UNK vsh_595F8E64(...);
 void vsh_5D6F4A0B(u8 arg0);
 void vsh_5F6E172F(void);

@@ -1736,7 +1736,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00003090);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000322C);
 #endif
 
+#if FW_VERSION == 100
+void func_0000328C(void) {
+    if (D_0001A868 == func_00014D78() && (func_00014D54() & 0x100)) {
+        func_0000010C(1);
+    } else {
+        func_00000C64();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000155C);
@@ -2513,11 +2523,11 @@ s32 func_0000286C(void) {
 s32 func_00002950(void) {
     s32 temp_v0;
 
-    func_00002750((s32) "flash0:/kd/me_for_vsh.prx", 0);
-    D_00020920 = func_00002750((s32) "flash0:/kd/videocodec.prx", 0);
-    D_00020924 = func_00002750((s32) "flash0:/kd/audiocodec.prx", 0);
-    D_00020928 = func_00002750((s32) "flash0:/kd/mpegbase.prx", 0);
-    temp_v0 = func_00002750((s32) "flash0:/kd/mpeg_vsh.prx", 0);
+    func_00002750("flash0:/kd/me_for_vsh.prx", 0);
+    D_00020920 = func_00002750("flash0:/kd/videocodec.prx", 0);
+    D_00020924 = func_00002750("flash0:/kd/audiocodec.prx", 0);
+    D_00020928 = func_00002750("flash0:/kd/mpegbase.prx", 0);
+    temp_v0 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
     D_0002092C = temp_v0;
     if (temp_v0 == 0) {
 
@@ -2532,11 +2542,11 @@ s32 func_00002950(void) {
 s32 func_00002950(void) {
     s32 temp_v0;
 
-    func_00002750((s32) "flash0:/kd/me_for_vsh.prx", 0);
-    D_0001D990 = func_00002750((s32) "flash0:/kd/videocodec.prx", 0);
-    D_0001D994 = func_00002750((s32) "flash0:/kd/audiocodec.prx", 0);
-    D_0001D998 = func_00002750((s32) "flash0:/kd/mpegbase.prx", 0);
-    temp_v0 = func_00002750((s32) "flash0:/kd/mpeg_vsh.prx", 0);
+    func_00002750("flash0:/kd/me_for_vsh.prx", 0);
+    D_0001D990 = func_00002750("flash0:/kd/videocodec.prx", 0);
+    D_0001D994 = func_00002750("flash0:/kd/audiocodec.prx", 0);
+    D_0001D998 = func_00002750("flash0:/kd/mpegbase.prx", 0);
+    temp_v0 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
     D_0001D99C = temp_v0;
     if (temp_v0 == 0) {
 
@@ -2551,11 +2561,11 @@ s32 func_00002950(void) {
 s32 func_00002950(void) {
     s32 temp_v0;
 
-    func_00002750((s32) "flash0:/kd/me_for_vsh.prx", 0);
-    D_0001DC40 = func_00002750((s32) "flash0:/kd/videocodec.prx", 0);
-    D_0001DC44 = func_00002750((s32) "flash0:/kd/audiocodec.prx", 0);
-    D_0001DC48 = func_00002750((s32) "flash0:/kd/mpegbase.prx", 0);
-    temp_v0 = func_00002750((s32) "flash0:/kd/mpeg_vsh.prx", 0);
+    func_00002750("flash0:/kd/me_for_vsh.prx", 0);
+    D_0001DC40 = func_00002750("flash0:/kd/videocodec.prx", 0);
+    D_0001DC44 = func_00002750("flash0:/kd/audiocodec.prx", 0);
+    D_0001DC48 = func_00002750("flash0:/kd/mpegbase.prx", 0);
+    temp_v0 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
     D_0001DC4C = temp_v0;
     if (temp_v0 == 0) {
 
@@ -2570,11 +2580,11 @@ s32 func_00002950(void) {
 s32 func_00002950(void) {
     s32 temp_v0;
 
-    func_00002750((s32) "flash0:/kd/me_for_vsh.prx", 0);
-    D_0001A86C = func_00002750((s32) "flash0:/kd/videocodec.prx", 0);
-    D_0001A870 = func_00002750((s32) "flash0:/kd/audiocodec.prx", 0);
-    D_0001A874 = func_00002750((s32) "flash0:/kd/mpegbase.prx", 0);
-    temp_v0 = func_00002750((s32) "flash0:/kd/mpeg_vsh.prx", 0);
+    func_00002750("flash0:/kd/me_for_vsh.prx", 0);
+    D_0001A86C = func_00002750("flash0:/kd/videocodec.prx", 0);
+    D_0001A870 = func_00002750("flash0:/kd/audiocodec.prx", 0);
+    D_0001A874 = func_00002750("flash0:/kd/mpegbase.prx", 0);
+    temp_v0 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
     D_0001A878 = temp_v0;
     if (temp_v0 == 0) {
 
@@ -2595,7 +2605,7 @@ void func_0000285C(void) {
     new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0000286C();
     vshMeRpcLock();
-    func_00002750((s32) "flash0:/kd/mebooter_umdvideo.prx", 0);
+    func_00002750("flash0:/kd/mebooter_umdvideo.prx", 0);
     vshMeRpcUnlock();
     func_00002950();
     ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
@@ -2756,7 +2766,16 @@ s32 func_0000973C(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION == 100
+void vsh_58925420(void) {
+    func_0000286C();
+    func_00002750("flash0:/kd/mebooter.prx", 0);
+    func_00002950();
+    D_0001A87C = func_00002750("flash0:/kd/libatrac3plus.prx", 0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/vshmain", vsh_58925420);
 #endif
 
@@ -2766,7 +2785,7 @@ void vsh_78A67F41(void) {
     new ((void *) (&sp0)) vsh::PowerLock(0);
     func_0000286C();
     vshMeRpcLock();
-    func_00002750((s32) "flash0:/kd/mebooter_umdvideo.prx", 0);
+    func_00002750("flash0:/kd/mebooter_umdvideo.prx", 0);
     vshMeRpcUnlock();
     func_00002950();
     ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
@@ -2776,7 +2795,7 @@ void vsh_78A67F41(void) {
 #if FW_VERSION == 100
 void vsh_78A67F41(void) {
     func_0000286C();
-    func_00002750((s32) "flash0:/kd/mebooter_umdvideo.prx", 0);
+    func_00002750("flash0:/kd/mebooter_umdvideo.prx", 0);
     func_00002950();
 }
 #endif
@@ -2804,10 +2823,10 @@ void func_00002A6C(void) {
 s32 func_00002AA0(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
-    D_00020934 = func_00002750((s32) "flash0:/kd/usbstor.prx", 0);
-    D_00020938 = func_00002750((s32) "flash0:/kd/usbstormgr.prx", 0);
-    D_0002093C = func_00002750((s32) "flash0:/kd/usbstorms.prx", 0);
-    D_00020940 = func_00002750((s32) "flash0:/kd/usbstorboot.prx", 0);
+    D_00020934 = func_00002750("flash0:/kd/usbstor.prx", 0);
+    D_00020938 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
+    D_0002093C = func_00002750("flash0:/kd/usbstorms.prx", 0);
+    D_00020940 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
     return _ZN3vsh9PowerLockD1Ev(&sp0);
 }
 #endif
@@ -2816,10 +2835,10 @@ s32 func_00002AA0(void) {
 s32 func_00002AA0(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
-    D_0001DC54 = func_00002750((s32) "flash0:/kd/usbstor.prx", 0);
-    D_0001DC58 = func_00002750((s32) "flash0:/kd/usbstormgr.prx", 0);
-    D_0001DC5C = func_00002750((s32) "flash0:/kd/usbstorms.prx", 0);
-    D_0001DC60 = func_00002750((s32) "flash0:/kd/usbstorboot.prx", 0);
+    D_0001DC54 = func_00002750("flash0:/kd/usbstor.prx", 0);
+    D_0001DC58 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
+    D_0001DC5C = func_00002750("flash0:/kd/usbstorms.prx", 0);
+    D_0001DC60 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
     return _ZN3vsh9PowerLockD1Ev(&sp0);
 }
 #endif
@@ -2832,10 +2851,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00002AA0);
 s32 func_00002AA0(void) {
     s32 temp_v0;
 
-    D_0001A880 = func_00002750((s32) "flash0:/kd/usbstor.prx", 0);
-    D_0001A884 = func_00002750((s32) "flash0:/kd/usbstormgr.prx", 0);
-    D_0001A888 = func_00002750((s32) "flash0:/kd/usbstorms.prx", 0);
-    temp_v0 = func_00002750((s32) "flash0:/kd/usbstorboot.prx", 0);
+    D_0001A880 = func_00002750("flash0:/kd/usbstor.prx", 0);
+    D_0001A884 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
+    D_0001A888 = func_00002750("flash0:/kd/usbstorms.prx", 0);
+    temp_v0 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
     D_0001A88C = temp_v0;
     return temp_v0;
 }
@@ -2865,7 +2884,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00002974);
 void func_000029F8(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
-    D_0001DC64 = func_00002750((s32) "flash0:/kd/lflash_fatfmt.prx", 0);
+    D_0001DC64 = func_00002750("flash0:/kd/lflash_fatfmt.prx", 0);
     ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 #endif
@@ -2932,7 +2951,7 @@ void func_000029B8(void) {
 void func_00002A40(void) {
     void *sp0;
     new ((void *) (&sp0)) vsh::PowerLock(0);
-    D_00020944 = func_00002750((s32) "flash0:/kd/lflash_fatfmt.prx", 0);
+    D_00020944 = func_00002750("flash0:/kd/lflash_fatfmt.prx", 0);
     ((vsh::PowerLock *) (&sp0))->vsh::PowerLock::~PowerLock();
 }
 
@@ -3223,7 +3242,16 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001C944);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00002BC4);
+void func_00002BC4(paf::View *view) {
+    if (func_00003B58(3) != 0) {
+        VmIface2BC4 *iface = (VmIface2BC4 *) view->GetInterface(1);
+        if (iface != 0) {
+            iface->unk0(1, 0);
+        }
+    } else {
+        vsh_7485813E(8);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00002C28);
 #endif
@@ -3496,7 +3524,9 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_A0CBE1FE);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00003488);
+void func_00003488(void) {
+    D_0001A950 = new paf::Module("flash0:/vsh/module/opening_plugin.prx", "opening_plugin_main", 1);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000034D4);
 
