@@ -88,7 +88,6 @@ u64 func_0001C9E8(void *self) {
 }
 
 Class_00025008::~Class_00025008() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 
 VStrC func_0001CA60(const PhStrHolder *h) {

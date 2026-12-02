@@ -420,7 +420,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FE0D2Ev);
+/* the base dtor is out of line in another TU (1C9FC) and inline here */
+inline Class_00025008::~Class_00025008() {
+}
+
+Class_00024FE0::~Class_00024FE0() {
+    func_00004460((struct Unk_func_00004460_0 *) this);
+    func_000182F8_v100(this);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -431,9 +438,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D2Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D1Ev);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FE0D1Ev);
-#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D1Ev);
@@ -443,9 +447,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D0Ev);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FE0D0Ev);
-#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D0Ev);
@@ -717,7 +718,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AFC0);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FA8_2D2Ev);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+Class_00024FA8::~Class_00024FA8() {
+    func_00005100((struct Unk_func_00003DCC_0 *) this);
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D2Ev);
 #endif
 
@@ -725,7 +730,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D2Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FA8_2D1Ev);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D1Ev);
 #endif
 
@@ -733,7 +738,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FA8_2D0Ev);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D0Ev);
 #endif
 
@@ -1112,7 +1117,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100D2Ev);
+__asm__(".globl _ZTV19Class_00023FE0_v100\n_ZTV19Class_00023FE0_v100 = D_00023FE0_v100 - 8\n");
+
+Class_00023FE0_v100::~Class_00023FE0_v100() {
+    if (this->child != NULL) {
+        delete this->child;
+    }
+    this->child = NULL;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1123,20 +1135,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN22Class_00023FE0_v100_b2D2Ev)
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D1Ev);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100D1Ev);
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN22Class_00023FE0_v100_b2D1Ev);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D0Ev);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100D0Ev);
 #endif
 
 #if FW_VERSION == 103
@@ -1355,7 +1359,6 @@ u64 func_0001C9E8(void *self) {
 }
 
 Class_00025008::~Class_00025008() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 #endif
 

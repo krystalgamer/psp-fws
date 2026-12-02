@@ -157,22 +157,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
-class Class_00024FA8 {
-public:
-    virtual ~Class_00024FA8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
-class Class_00024F70 : public Class_00024FA8 {
-public:
-    virtual ~Class_00024F70();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
 class Class_00024FA8_2 {
 public:
@@ -185,30 +169,6 @@ public:
 class Class_00024F70_2 : public Class_00024FA8_2 {
 public:
     virtual ~Class_00024F70_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00024FE0 is data (vptr = label - 8 + 8) */
-class Class_00024FE0 {
-public:
-    virtual ~Class_00024FE0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV19Class_00023FE0_v100 is data (vptr = label - 8 + 8) */
-class Class_00023FE0_v100 : public Class_00024FE0 {
-public:
-    virtual ~Class_00023FE0_v100();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
-class Class_00025008 {
-public:
-    virtual ~Class_00025008();
 };
 #endif
 
@@ -289,14 +249,6 @@ public:
 class Class_000250E8_2 : public Class_000250D0 {
 public:
     virtual ~Class_000250E8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
-class Class_000260E8 : public Class_00024FA8 {
-public:
-    virtual ~Class_000260E8();
 };
 #endif
 
@@ -715,6 +667,41 @@ public:
     }
     ~Str_0000389C();
     Str_0000389C &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
+class Class_00025008 {
+public:
+    virtual ~Class_00025008();
+    Str_0000389C name;          /* +0x04 */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
+class Class_00024FA8 : public Class_00025008 {
+public:
+    virtual ~Class_00024FA8();
+    u8 unk10[0xC];
+    Str_0000389C name2;         /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
+class Class_00024F70 : public Class_00024FA8 {
+public:
+    virtual ~Class_00024F70();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
+class Class_000260E8 : public Class_00024FA8 {
+public:
+    virtual ~Class_000260E8();
 };
 #endif
 
@@ -1414,6 +1401,27 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00024FE0 is data (vptr = label - 8 + 8) */
+class Class_00024FE0 : public Class_00025008 {
+public:
+    virtual ~Class_00024FE0();
+    u8 unk10[0x30];
+    Arr_0001362C arr;           /* +0x40 */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV19Class_00023FE0_v100 is data (vptr = label - 8 + 8) */
+class Class_00023FE0_v100 : public Class_00024FE0 {
+public:
+    virtual ~Class_00023FE0_v100();
+    u8 unk50[0x4];
+    Class_00024FE0 *child;      /* +0x54 */
+    Str_0000389C name;          /* +0x58 */
+};
+#endif
+
+#ifdef __cplusplus
 struct VMapNode;
 struct VMapPair;
 #endif
@@ -1664,6 +1672,10 @@ struct Class_ {
 };
 struct Class_00023FE0_v100 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x30];
+    u8 pad40[0x10];
+    u8 unk50[0x4];
 };
 struct Class_00023FE0_v100_b2 {
     void *vptr;
@@ -1699,18 +1711,24 @@ struct Class_00024F30 {
 };
 struct Class_00024F70 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
 };
 struct Class_00024F70_2 {
     void *vptr;
 };
 struct Class_00024FA8 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
 };
 struct Class_00024FA8_2 {
     void *vptr;
 };
 struct Class_00024FE0 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x30];
 };
 struct Class_00024FE0_2 {
     void *vptr;
@@ -1744,6 +1762,8 @@ struct Class_000250E8_2 {
 };
 struct Class_000260E8 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
 };
 struct Class_00026158 {
     void *vptr;
