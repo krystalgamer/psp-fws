@@ -5,6 +5,7 @@
  ],
  "funcs": {
   "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
+  "InputDevice_PspPad_SetModifierKey": "s32 InputDevice_PspPad_SetModifierKey(s32 key, s32 index);",
   "InputDevice_PspPad_Unlock": "void InputDevice_PspPad_Unlock(void);",
   "Job_Cancel": "s32 Job_Cancel(s32 a, s32 job);",
   "Job_Start": "M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());",
@@ -274,6 +275,7 @@
   "func_0000B080": "void func_0000B080(void);",
   "func_0000B0A8": "void func_0000B0A8(void);",
   "func_0000B0D0": "void func_0000B0D0(void);",
+  "func_0000B5C0": "#ifdef __cplusplus\nvoid func_0000B5C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
   "func_0000B634": "void func_0000B634(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_0000B6E4": "void func_0000B6E4(paf::PhWidget *w);",
   "func_0000B74C": "void func_0000B74C(void);",
@@ -690,6 +692,7 @@
   "D_00015224": "#ifdef __cplusplus\nextern paf::PhWidget *D_00015224;\n#endif",
   "D_00015228": "#ifdef __cplusplus\nextern paf::SurfaceRCPtr<paf::Surface> D_00015228[3];\n#endif",
   "D_00015234": "extern s32 D_00015234;",
+  "D_00015238": "extern s32 D_00015238[];",
   "D_00015244": "extern s32 D_00015244;",
   "D_00015248": "extern u8 D_00015248;",
   "D_0001524C": "#ifdef __cplusplus\nextern paf::PhWidget *D_0001524C;\n#endif",
