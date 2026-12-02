@@ -965,7 +965,31 @@ int PageManager::ReturnTopmenu(int a) {
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00006B24);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00006C30);
+// symbol: func_00006C30
+s32 Class_0000E6C0_2::PopPage() {
+    Arr_00006CF4 *a = &arr;
+
+    if ((u32) a->count < 2) {
+        ReturnTopmenu(2);
+    } else {
+        Str_00000480 *top = arr.data + a->count;
+        const char *name;
+        s32 page;
+
+        unk4->PageClose(top[-1].buf);
+        func_00006E54(a);
+        Str_00000480 *top2 = arr.data + a->count;
+        name = top2[-1].buf;
+        page = unk4->PageRoot(name);
+        if (__builtin_expect(page != 0, 1)) {
+            unk1C = page;
+            unk4->PageActivate(name);
+        } else {
+            unk1C = 0;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_00004FCC);
 
