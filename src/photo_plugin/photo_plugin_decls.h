@@ -1359,6 +1359,12 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
+    u32 Size() const {
+        return count;
+    }
+    s32 &Word(u32 i) {
+        return ((s32 *) data)[i];
+    }
 };
 #endif
 
@@ -1446,6 +1452,14 @@ public:
     u8 unk50[0x4];
     Class_00024FE0 *child;      /* +0x54 */
     Str_0000389C name;          /* +0x58 */
+};
+#endif
+
+#ifdef __cplusplus
+/* an object with the ids of its running jobs at +0x40 (real class unknown) */
+struct PhJobOwner {
+    u8 unk0[0x40];
+    Arr_0001E224 jobs;
 };
 #endif
 
@@ -1644,9 +1658,18 @@ public:
     virtual void v08();
     virtual void v0C();
     virtual void v10();
-    virtual void v14();
+    virtual u32 Count(); /* +0x14 */
     virtual void v18();
     virtual PhItem *GetItem(s32 i); /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* an object with its list widget at +0x4 and the item list at +0x8 (real class unknown) */
+struct PhListOwner2 {
+    s32 unk0;
+    paf::PhXmList *list;
+    PhItemList *items;
 };
 #endif
 
@@ -2135,14 +2158,16 @@ extern s32 D_0002FF34;
 extern M2C_UNK D_000301C0;
 extern M2C_UNK D_000301C4;
 extern s32 D_000301E8;
+extern char D_00030200[];
 extern char D_00030234[];
 extern s32 D_000302C8;
+extern char D_0003055C[];
 extern s32 D_000305F4;
 extern s32 D_00030680;
 extern M2C_UNK D_0003075C;
 extern char D_000308D0[];
 extern char D_00030C68[];
-extern s32 D_00030C74;
+extern char D_00030C74[];
 extern s32 D_00030C94;
 extern s32 D_00030CAC;
 extern M2C_UNK D_000314C0;
@@ -2152,6 +2177,7 @@ extern M2C_UNK D_00031648;
 extern M2C_UNK D_00031678;
 extern M2C_UNK D_000316C0;
 extern M2C_UNK D_00031750;
+extern f32 D_00031AE8;
 extern s32 D_00031AEC;
 extern s32 D_00031B30;
 extern void *D_00031B38;
@@ -2401,6 +2427,7 @@ s32 func_000074B8(void *arg0);
 void func_00007820(struct Unk_func_00007820_0 *arg0);
 void func_0000789C(struct Unk_func_0000789C_0 *arg0);
 void func_00007974(s32 p);
+void func_00007BF0(void *arg0);
 void func_00007F60(s32 obj);
 void func_00008AF8(s32 arg0);
 void func_00008CD0(s32 **arg0);
@@ -2531,6 +2558,9 @@ void func_0000EC50_v250(void);
 void func_0000ECD8(void);
 void func_0000EE0C(struct Unk_func_0000EE0C_0 *arg0);
 #ifdef __cplusplus
+PhItem *func_0000EE48(PhListOwner2 *o);
+#endif
+#ifdef __cplusplus
 void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list);
 #endif
 void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1);
@@ -2569,7 +2599,7 @@ M2C_UNK func_00010AF8(...);
 void func_00010B60(void);
 M2C_UNK func_00010BC0(...);
 void func_00010BC8(s32 arg0);
-s32 func_00010C00(s32);
+s32 func_00010C00(s32 item);
 void func_00010DF4(void **arg0);
 void func_00010FA4(s32 *arg0);
 void func_00010FE0(void);

@@ -374,7 +374,16 @@ void func_00013BA8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022E30);
+void func_00022E30(s32 a) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+
+    if (w != NULL) {
+        if ((u8) ((paf::PhHandler *) w)->IsTimerCB(0) != 0) {
+            ((paf::PhHandler *) w)->KillTimerCB(0);
+        }
+        w->SetTimeout(0, D_00031AE8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024760, NULL);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022EB8);
 

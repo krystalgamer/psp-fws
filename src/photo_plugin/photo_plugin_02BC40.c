@@ -571,7 +571,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_00004460(struct Unk_func_00004460_0 *arg0) {
+    PhJobOwner *o = (PhJobOwner *) arg0;
+    u32 i;
+
+    func_0001ACB0(o);
+    for (i = 0; i < o->jobs.Size(); i++) {
+        Job_Cancel2(0, o->jobs.Word(i));
+    }
+    o->jobs.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
+#endif
 #endif
 
 #if FW_VERSION < 150

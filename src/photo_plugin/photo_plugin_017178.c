@@ -2504,7 +2504,24 @@ void func_00010BC8(s32 arg0) {
     }
 }
 
+#if FW_VERSION < 150
+s32 func_00010C00(s32 item) {
+    PhItemList *l;
+    u32 i;
+
+    if (item == 0 || (l = M2C_FIELD(item, PhItemList **, 0x10)) == NULL) {
+        return -1;
+    }
+    for (i = 0; i < l->Count(); i++) {
+        if ((s32) l->GetItem(i) == item) {
+            return i;
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010C00);
+#endif
 #endif
 
 #if FW_VERSION == 103
