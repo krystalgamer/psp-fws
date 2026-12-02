@@ -21,10 +21,18 @@ void func_0000138C(VMap *m) {
     func_00001544(m);
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
+// symbol: func_000013A8
+VMapVal &VMap::operator[](const Str_000010D4 &key) {
+    VMapIter it = Find(key);
+    if (it == End()) {
+        VMapPairLocal p(key);
+        return Insert(p.kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
 
 // symbol: func_000011EC
-VStr &VStr::operator=(const char *s) {
+Str_000010D4 &Str_000010D4::operator=(const char *s) {
     s32 n;
 
     n = 0;
@@ -34,7 +42,7 @@ VStr &VStr::operator=(const char *s) {
     return Assign(s, n);
 }
 
-VStr &VStr::operator=(const VStr &o) {
+Str_000010D4 &Str_000010D4::operator=(const Str_000010D4 &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -53,7 +61,11 @@ void func_00001544(VMap *m) {
     m->Clear();
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000012D0);
+// symbol: func_000012D0
+
+VMapIter VMap::Find(const Str_000010D4 &key) {
+    return VMapIter(FindNode(key));
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;
@@ -64,7 +76,7 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 // symbol: func_0000150C
 
-VStr &VStr::Assign(const char *s, s32 n) {
+Str_000010D4 &Str_000010D4::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);
     }
@@ -560,7 +572,40 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026F0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EDC);
+void func_00001EDC(void) {
+    s32 percent;
+    s32 charging;
+    paf::PhWidget *battery;
+    paf::PhWidget *shadow;
+    s32 i;
+
+    percent = scePowerGetBatteryLifePercent();
+    if (percent < 0) {
+        return;
+    }
+    charging = scePowerIsBatteryCharging();
+    if (charging < 0) {
+        return;
+    }
+    battery = (paf::PhWidget *) D_0000A288->FindWidget(D_00007288);
+    shadow = (paf::PhWidget *) D_0000A288->FindWidget(D_00007290);
+    DmBattLevels levels = D_00008970;
+    for (i = 0; i < 4; i++) {
+        if (percent >= levels.v[i]) {
+            f32 y = i * 0.25f;
+            battery->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            shadow->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            break;
+        }
+    }
+    if (charging != D_0000896C) {
+        if ((D_0000896C = (charging != 0)) != 0) {
+            D_0000A288->PlayAnimSequence(battery, D_00008980);
+        } else {
+            D_0000A288->PlayAnimSequence(battery, D_00008998);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -587,7 +632,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
 void func_000029BC(s32 b, s32 c) {
     DmJob *job;
 
-    D_00008950 = 1;
+    D_00008950.mode = 1;
     func_0000230C();
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
@@ -612,7 +657,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000029BC);
 void func_00002AA0(s32 a, s32 b, s32 c) {
     DmJob *job;
 
-    D_00008950 = 1;
+    D_00008950.mode = 1;
     func_0000230C();
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
@@ -640,7 +685,7 @@ void func_00002B90(float *r, float *g, float *b, s32 idx) {
     if (idx == 0) {
         idx = 13;
         if (D_0000894C == 0) {
-            idx = (D_0000A2C0 + D_00008954 - 1) % 12 + 1;
+            idx = (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1;
         }
     }
     s32 i = idx - 1;
@@ -656,7 +701,7 @@ void func_00002C84(float *r, float *g, float *b, s32 idx) {
     if (idx == 0) {
         idx = 13;
         if (D_0000894C == 0) {
-            idx = (D_0000A2C0 + D_00008954 - 1) % 12 + 1;
+            idx = (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1;
         }
     }
     s32 i = idx - 1;
@@ -667,7 +712,7 @@ void func_00002C84(float *r, float *g, float *b, s32 idx) {
 }
 
 s32 func_00002D78(void) {
-    return D_00008950;
+    return D_00008950.mode;
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003294);
@@ -1976,7 +2021,7 @@ void func_000060E0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000060FC);
 
-void func_000062D8_h(s32 arg0) {
+void func_000062D8_h(DmUmdCheckFunc arg0) {
     D_00008A20 = arg0;
 }
 #endif

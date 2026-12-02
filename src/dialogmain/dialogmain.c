@@ -690,7 +690,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00001120);
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_000011EC);
 
-VStr &VStr::operator=(const VStr &o) {
+Str_000010D4 &Str_000010D4::operator=(const Str_000010D4 &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -1442,7 +1442,7 @@ void func_00002468(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_000024C0);
 
 void func_000026E8(void) {
-    D_00008950 = 0;
+    D_00008950.mode = 0;
     func_0000230C();
     func_000024C0(1);
 }
@@ -1508,7 +1508,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00002DE0);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002EE4);
 
 s32 func_00002D78(void) {
-    return D_00008950;
+    return D_00008950.mode;
 }
 
 u8 func_00003004(void) {

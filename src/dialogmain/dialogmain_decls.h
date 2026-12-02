@@ -12,80 +12,6 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
-namespace paf {
-class DateTime {
-public:
-    static DateTime Now();
-
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class Framework {
-public:
-    ~Framework();
-    int Run(int speed);
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int id, int value);
-};
-class PhAppear {
-public:
-    static PhSRender *ShadowRender();
-};
-class PhAppearXmItem {
-public:
-    static void SetDefaultLabelColor(vec4 const &color);
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhModel : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetPatchDivide(int n);
-    void SetCurrentMotion(int motion, float t);
-};
-class PhScene : public PhWidget {
-public:
-    PhWidget *GetCamera(int i) const;
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
 }
@@ -140,6 +66,10 @@ public:
 };
 #endif
 
+typedef struct DmIoStat {
+    s32 unk0[0x58 / 4];
+} DmIoStat;
+
 /* a job request (func_00002AA0) */
 typedef struct DmJob {
     u8 unk0;
@@ -149,12 +79,21 @@ typedef struct DmJob {
     s32 c;
 } DmJob;
 
+typedef struct DmMode {
+    s32 mode;
+    s32 sub;
+} DmMode;
+
 /* interface 1 of the plugin view a dialog type is handled by */
 typedef struct DmPluginIface {
     void (*unk0)(void);
     void (*unk4)(void);
     s32 (*unk8)(void);
 } DmPluginIface;
+
+typedef struct DmRegDir {
+    s32 unk0[4];
+} DmRegDir;
 
 /* SceKernelThreadOptParam */
 typedef struct DmThreadOpt {
@@ -173,6 +112,8 @@ typedef struct DmDialogCommon {
     s32 result;
 } DmDialogCommon;
 
+typedef s32 (*DmUmdCheckFunc)(u32 *flags, s32 *arg);
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
 class Rc_00005B74 {
@@ -183,11 +124,34 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+extern char PRX_ZERO;
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class Str_000010D4 {
 public:
     char *buf;
+    s32 len;
+    s32 unk8;
+    Str_000010D4() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_000010D4(const char *s) : buf((char *) &PRX_ZERO), len(0) {
+        *this = s;
+    }
+    Str_000010D4(const Str_000010D4 &o) : buf((char *) &PRX_ZERO), len(0) {
+        *this = o;
+    }
     ~Str_000010D4();
+    Str_000010D4 &operator=(const Str_000010D4 &o) __asm__("_ZN4VStraSERKS_");
+    Str_000010D4 &operator=(const char *s) __asm__("func_000011EC");
+    Str_000010D4 &Assign(const char *s, s32 n) __asm__("func_0000150C");
+};
+#endif
+
+#ifdef __cplusplus
+/* a named Str_000010D4 local takes 0x14 bytes (VWStrLocal idiom) */
+class StrLocal {
+public:
+    Str_000010D4 str;
+    s32 unkC[2];
+    StrLocal(const char *s) : str(s) {}
 };
 #endif
 
@@ -246,7 +210,8 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_000010D4 str;
-    s32 unkC[2];
+    VMapVal() : unk0(0), unk4(0) {}
+    VMapVal(s32 a, s32 b) : unk0(a), unk4(b) {}
 };
 #endif
 
@@ -254,8 +219,10 @@ struct VMapVal {
 /* key/value pair of VMap (destroyed inline: value, then key) */
 struct VMapPair {
     Str_000010D4 key;
-    s32 keyRest[2];
     VMapVal val;
+    VMapPair(const Str_000010D4 &k) {
+        key = k;
+    }
 };
 #endif
 
@@ -273,6 +240,9 @@ struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const {
+        return node == o.node;
+    }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -291,26 +261,157 @@ public:
     s32 count;
     VMapNode *First() __asm__("func_00001A3C");
     void Clear();
+    VMapNode *FindNode(const Str_000010D4 &key) __asm__("func_00001734");
+    VMapIter Find(const Str_000010D4 &key) __asm__("func_000012D0");
+    VMapIter End() {
+        return VMapIter(0);
+    }
+    VMapVal &operator[](const Str_000010D4 &key) __asm__("func_000013A8");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00001804");
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
 public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &operator=(const char *s) __asm__("func_000011EC");
-    VStr &Assign(const char *s, s32 n) __asm__("func_0000150C");
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const Str_000010D4 &k) : kv(k) {}
 };
 #endif
+
+typedef struct DmBattLevels {
+    s32 v[4];
+} DmBattLevels;
 
 typedef void (*func_ptr)(void);
 
 typedef float f32;
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    class InitParam {
+    public:
+        InitParam();
+        s32 unk0;
+        s32 unk4;
+        s32 unk8;       /* sizes chosen per dialog */
+        s32 unkC;
+        s32 unk10;
+        s32 unk14;
+        s32 unk18;
+        s32 unk1C;
+        s32 unk20[5];
+        s32 unk34;
+        s32 unk38;
+        s32 unk3C;
+        s32 unk40;
+        s32 unk44[3];
+    };
+    Framework(const InitParam &param);
+    ~Framework();
+    int Run(int speed);
+
+    u8 unk0[0x94];
+};
+}
+namespace vsh {
+void SetDateTimeDisplayType(int, int);
+}
+}
+#endif
+
+#ifdef __cplusplus
+void func_0000138C(VMap *m);
+/* 1.00 layout */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_0000138C(&this->map);
+    }
+    Str_000010D4 name;
+    Str_000010D4 module;
+    void (*unk18)(void);
+    s32 unk1C;
+    void (*unk20)(void);
+    Str_000010D4 rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int id, int value);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(vec4 const &color);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetPatchDivide(int n);
+    void SetCurrentMotion(int motion, float t);
+};
+class PhScene : public PhWidget {
+public:
+    PhWidget *GetCamera(int i) const;
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
 
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
@@ -323,17 +424,15 @@ typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
+typedef struct StrLocal StrLocal;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
-typedef struct VStr VStr;
+typedef struct VMapPairLocal VMapPairLocal;
 struct DateTime {
     void *vptr;
 };
 struct DmGuard {
-    void *vptr;
-};
-struct Framework {
     void *vptr;
 };
 struct PhAppear {
@@ -357,8 +456,15 @@ struct Rc_00005B74 {
 struct RebootLock {
     void *vptr;
 };
+struct StrLocal {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unkC[2];
+};
 struct Str_000010D4 {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_000059C0 {
     void *vptr;
@@ -366,8 +472,10 @@ struct Str_000059C0 {
 struct VMap {
     void *vptr;
 };
-struct VStr {
+struct VMapPairLocal {
     void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
 };
 #endif
 
@@ -375,6 +483,8 @@ extern char D_00006FF0[];
 extern char D_00007074[];
 extern char D_000070A8[];
 extern char D_000070DC[];
+extern const char D_00007288[];
+extern const char D_00007290[];
 extern const DmColorTable D_0000740C;
 extern s32 D_000076E8;
 extern char D_000077F4[];
@@ -439,13 +549,16 @@ extern paf::View *D_00008940_v100;
 extern paf::View *D_00008944;
 #endif
 extern s32 D_0000894C;
-extern s32 D_00008950;
-extern s32 D_00008954;
+extern DmMode D_00008950;
 extern s32 D_0000895C;
 extern char D_00008960[];
 extern u8 D_00008960_v100;
 extern s32 D_00008964;
 extern s32 D_00008968;
+extern u8 D_0000896C;
+extern const DmBattLevels D_00008970;
+extern const char D_00008980[];
+extern const char D_00008998[];
 extern s32 D_000089A4;
 extern s32 D_000089A8;
 extern s32 D_000089AC;
@@ -503,9 +616,7 @@ extern char D_00008A14[];
 extern void (*D_00008A14_v100)(s32 a);
 extern void (*D_00008A18)(void);
 extern void (*D_00008A1C)(void);
-#if FW_VERSION == 100
-extern s32 D_00008A20;
-#endif
+extern DmUmdCheckFunc D_00008A20;
 extern const DmColorTable D_00008B7C;
 extern s32 D_00008D60;
 extern s32 D_00008D6C;
@@ -536,6 +647,7 @@ extern char D_00009028[];
 extern u8 D_000094FC;
 extern char D_000095A0[];
 extern char D_00009674[];
+extern char D_00009690[];
 extern void **D_0000978C;
 extern void **D_00009798;
 extern void **D_000097A0;
@@ -633,6 +745,8 @@ extern M2C_UNK func_0000292C;
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 InputDevice_PspPad_GetKeyAssign(void);
+void InputDevice_PspPad_SetDigitalHandler(u32 (*handler)(void));
+void InputDevice_PspPad_SetKeyAssign(s32 swap);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
@@ -645,11 +759,11 @@ u32 func_0000010C(void);
 void func_00000130(void);
 void func_000001DC(void);
 s32 func_000001F0(void);
-s32 func_0000024C(void);
+void func_0000024C(void);
 void func_00000414(void);
 s32 func_000004B4(void);
 s32 func_000004C8(void);
-s32 func_0000050C(void);
+void func_0000050C(void);
 void func_000005A8(s32 arg0);
 void func_00000D68(void);
 void func_00000DC4(void);
@@ -703,9 +817,11 @@ void *func_00001A3C(void **arg0);
 #ifdef __cplusplus
 void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
+void func_00001EDC(void);
 s32 func_00001F68(void);
 void func_00001FA8(void);
-void func_00002170(s32 a, s32 b);
+DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg);
+void func_00002170(void);
 void func_0000230C(void);
 s32 func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -823,7 +939,7 @@ s32 func_00006164(void);
 s32 func_00006174(void);
 s32 func_000062D8(void);
 #if FW_VERSION == 100
-void func_000062D8_h(s32 arg0);
+void func_000062D8_h(DmUmdCheckFunc func);
 #endif
 void func_000062E4(void);
 s32 func_000062FC(void);
@@ -870,6 +986,7 @@ s32 sceGeRestoreContext(void *ctx);
 s32 sceGeSaveContext(void *ctx);
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoGetstat(const char *path, DmIoStat *stat);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceKernelCheckCallback(void);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, DmThreadOpt *opt);
@@ -885,9 +1002,12 @@ s32 sceNetInetInit(void);
 s32 sceNetInetTerm(void);
 s32 sceNetInit(s32, s32, s32, s32, s32);
 s32 sceNetTerm(void);
+void scePaf_78219D10(void *func);
 #ifdef __cplusplus
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #endif
+s32 scePowerGetBatteryLifePercent(void);
+s32 scePowerIsBatteryCharging(void);
 M2C_UNK sceSystemFileFree(...);
 s32 sceSystemFileGetIndex(void *h, const char *key, s32 *idx);
 s32 sceSystemFileGetIndexInfo(void *h, s32 idx, s32 *a, s32 *b, s32 *c);
@@ -899,11 +1019,15 @@ s32 sceUmdUnRegisterUMDCallBack(s32 id);
 DmDialogCommon *sceUtilityDialogGetParam(void);
 s32 sceUtilityDialogGetSpeed(void);
 s32 sceUtilityDialogGetType(void);
+s32 sceUtilityDialogLoadModule(s32);
 s32 sceUtilityDialogSetStatus(s32 status);
 s32 sceUtilityDialogSetThreadId(s32 id);
 s32 sceUtility_private_19461966(void);
 s32 sceUtility_private_71269BEF(void);
 s32 sceUtility_private_B96C67EC(void);
+void sceVshCommonUtil_2ACAD845(DmRegDir *dir, const char *path);
+s32 sceVshCommonUtil_63FFE887(DmRegDir *dir, const char *name, void *value);
+void sceVshCommonUtil_98E57F6D(DmRegDir *dir);
 M2C_UNK sce_paf_private_acosf(...);
 M2C_UNK sce_paf_private_bsearch(...);
 M2C_UNK sce_paf_private_cosf(...);
