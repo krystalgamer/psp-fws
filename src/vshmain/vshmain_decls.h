@@ -716,6 +716,7 @@ public:
     VMapNode *root;
     s32 count;
     VMapNode *First() __asm__("func_0000482C");
+    VMapNode *FindNode(const Str_00003E3C &key) __asm__("func_00004524");
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000045F4");
     VMapInsertResult Insert(const VMapPair &kv);
@@ -767,6 +768,22 @@ public:
     void Reserve(s32 n) __asm__("func_00023CB8");
     void PopBack() __asm__("func_00023C44");
     void PushBack(const Str_00003E3C &s) __asm__("_ZN9VStrArray8PushBackERK4VStr");
+};
+#endif
+
+#ifdef __cplusplus
+s32 sce_paf_private_strcmp(const char *a, const char *b);
+/* the map's key compare (VStr <). Its user-declared dtor gives the local comparator a 16-byte stack slot */
+class VStrLessCmp {
+public:
+    ~VStrLessCmp() {}
+    bool operator()(const Str_00003E3C &a, const Str_00003E3C &b) const {
+        s32 r = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            r = 1;
+        }
+        return r;
+    }
 };
 #endif
 
@@ -866,7 +883,7 @@ typedef struct VmListItem {
 
 /* interface 1 of a plugin view, called back once loaded */
 typedef struct VmLoadIface {
-    void (*unk0)(s32, void (*)(void), s32);
+    void (*unk0)(s32, void (*)(s32), s32);
     void (*unk4)(void (*)(void));
 } VmLoadIface;
 
@@ -1319,6 +1336,7 @@ typedef struct VList VList;
 typedef struct VListIter VListIter;
 typedef struct VMap VMap;
 typedef struct VStrArray VStrArray;
+typedef struct VStrLessCmp VStrLessCmp;
 struct Arr_00004098 {
     void *vptr;
 };
@@ -1417,6 +1435,9 @@ struct VMap {
     void *vptr;
 };
 struct VStrArray {
+    void *vptr;
+};
+struct VStrLessCmp {
     void *vptr;
 };
 #endif
@@ -1942,7 +1963,7 @@ void func_0000122C(paf::View *view);
 s32 func_00001238(void);
 void func_00001290(void);
 void func_000014E0(paf::View *view);
-void func_00001544(void);
+void func_00001544(s32 arg);
 void func_00001798(void);
 void func_000017C4(s32 mode);
 void func_00001870(void);
@@ -2037,7 +2058,7 @@ s32 func_00005B50(s32 a, ...);
 void func_00005B7C(s32 arg0, s32 *arg1);
 void func_00005B98(void);
 void func_00005BB4(s32 *arg0);
-void func_00005BD0(void);
+s32 func_00005BD0(const char *a, const char *b);
 void func_00005BEC(void);
 void func_00005C08(void);
 s32 func_00005C24(char *buf, const char *fmt, ...);
@@ -2688,7 +2709,7 @@ M2C_UNK sce_paf_private_qsort(...);
 M2C_UNK sce_paf_private_sinf(...);
 s32 sce_paf_private_snprintf(s32 buf, s32 n, const void *fmt, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
-M2C_UNK sce_paf_private_strcmp(...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 char *sce_paf_private_strcpy(void *d, const void *s);
 s32 sce_paf_private_strlen(const void *s);
 char *sce_paf_private_strncpy(void *d, const void *s, s32 n);

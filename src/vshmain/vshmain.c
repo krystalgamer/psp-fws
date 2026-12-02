@@ -1675,7 +1675,21 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00001458);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00001544);
+void func_00001544(s32 arg) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x282);
+    if (arg == 0) {
+        sce_paf_private_printf(D_00027854, D_00027848, 0x287);
+        if (D_0001A868 == func_00014D78() && (func_00014D54() & 0x100) != 0) {
+            sce_paf_private_printf(D_00027854, D_00027848, 0x28F);
+            func_0000010C(1);
+            return;
+        }
+    } else {
+        sce_paf_private_printf(D_00027854, D_00027848, 0x29C);
+    }
+    func_00000374();
+    func_00000550();
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -2194,7 +2208,22 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00004868);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/vshmain", func_00004524);
+// symbol: func_00004524
+VMapNode *VMap::FindNode(const Str_00003E3C &key) {
+    VStrLessCmp less;
+    VMapNode *node = this->root;
+
+    while (node != 0) {
+        if (less(key, node->kv.key)) {
+            node = node->left;
+        } else if (less(node->kv.key, key)) {
+            node = node->right;
+        } else {
+            return node;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000045F4);
 #endif
@@ -5646,8 +5675,8 @@ void func_00005BB4(s32 *arg0) {
     sce_paf_private_strlen(arg0);
 }
 
-void func_00005BD0(void) {
-    sce_paf_private_strcmp();
+s32 func_00005BD0(const char *a, const char *b) {
+    return sce_paf_private_strcmp(a, b);
 }
 
 void func_00005BEC(void) {
