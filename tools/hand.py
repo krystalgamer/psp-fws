@@ -30,6 +30,53 @@ def fw(v):
     return int(re.match(r"\d+", v)[0])
 
 
+def splice(text, name, keep, body, fv):
+    """TEXT with only NAME's INCLUDE_ASM lines replaced: by the C where every version compiling the line is in
+    KEEP, by `#if <kept> C #else INCLUDE_ASM #endif` where some are; everything else stays byte-identical.
+    None when a line sits in a non-FW_VERSION conditional (the caller re-emits the file instead)."""
+    lines = text.splitlines(keepends=True)
+    inc = re.compile(r'^INCLUDE_ASM\("[^"]+", ' + re.escape(name) + r'\);\s*$')
+    allv = frozenset(fv)
+    stack = []  # (versions of the enclosing block, versions not yet taken by this chain, fw-condition?)
+    cur = allv
+    out = []
+    for ln in lines:
+        s = ln.rstrip("\n")
+        m = re.match(r"^#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)$", s)
+        if m:
+            d, cond = m[1], m[2].strip()
+            if d in ("if", "ifdef", "ifndef"):
+                if d == "if" and "FW_VERSION" in cond:
+                    vs = frozenset(v for v in cur if FM.evaluate(cond, v))
+                    stack.append((cur, cur - vs, True))
+                    cur = vs
+                else:
+                    stack.append((cur, cur, None))  # opaque (#ifdef NON_MATCHING, ...)
+            elif stack and d in ("elif", "else"):
+                outer, rest, isfw = stack[-1]
+                if isfw:
+                    vs = frozenset(v for v in rest if FM.evaluate(cond, v)) if d == "elif" else rest
+                    stack[-1] = (outer, rest - vs, True)
+                    cur = vs
+            elif stack and d == "endif":
+                cur = stack.pop()[0]
+            out.append(ln)
+            continue
+        if inc.match(s):
+            if any(isfw is None for _, _, isfw in stack):
+                return None
+            kv = cur & keep
+            if kv and kv == cur:
+                out.append(FM.simplify_fw(body, kv))
+            elif kv:
+                out.append(f"#if {FM.condition(kv, sorted(cur))}\n{FM.simplify_fw(body, kv)}#else\n{ln}#endif\n")
+            else:
+                out.append(ln)
+            continue
+        out.append(ln)
+    return "".join(out)
+
+
 def build(v, mod):
     r = subprocess.run(["make", f"VERSION={v}", f"MODULE={mod}"], cwd=ROOT, capture_output=True, text=True)
     return ": OK" in r.stdout + r.stderr, r.stdout + r.stderr
@@ -262,10 +309,15 @@ def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
         structify.SRC[a.module] = sd
         structify.write_decls(a.module, store)
     # C for all candidate versions first
-    for i in reversed(ks):
-        ents.insert(i, FM.Entry(ents[i].vers, "cfunc", name, FM.simplify_fw(body, ents[i].vers)))
-        ents[i + 1].vers = frozenset()
-    f.write_text(FM.emit(ents, fv))
+    # only NAME's INCLUDE_ASM lines are edited (re-emitting the whole file would rewrite unrelated #if blocks)
+    spliced = splice(orig[f], name, cand, body, fv)
+    if spliced is not None:
+        f.write_text(spliced)
+    else:
+        for i in reversed(ks):
+            ents.insert(i, FM.Entry(ents[i].vers, "cfunc", name, FM.simplify_fw(body, ents[i].vers)))
+            ents[i + 1].vers = frozenset()
+        f.write_text(FM.emit(ents, fv))
     keep, drop, fails = [], [], {}
     # versions build into their own tmp/build/<v>: build them in parallel
     from concurrent.futures import ThreadPoolExecutor
@@ -289,7 +341,10 @@ def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
         propose_calls(a, name, cfile, vers_s)
         return None
     # HAND_ONLY_VER=1: the C only for the verified versions; the entry's other versions keep the asm
-    if drop or os.environ.get("HAND_ONLY_VER") == "1":
+    if spliced is not None:
+        if drop or os.environ.get("HAND_ONLY_VER") == "1":
+            f.write_text(splice(orig[f], name, frozenset(keep), body, fv))
+    elif drop or os.environ.get("HAND_ONLY_VER") == "1":
         ents = FM.parse(orig[f], fv)
         ks = [i for i, e in enumerate(ents) if e.kind == "asm" and e.name == name and e.vers]
         for i in reversed(ks):
