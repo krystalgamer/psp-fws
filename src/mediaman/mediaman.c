@@ -299,7 +299,30 @@ s32 func_00000A00(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/mediaman", func_0000098C);
+s32 func_0000098C(void) {
+    s32 ret;
+
+    if (sceUmdIsUMD() != 0) {
+        while (sceUmdAssertLeptonWakeup() != 0)
+            ;
+        D_00002AE0 = 0x10;
+        sceKernelSetEventFlag(D_00002B90, 0x10);
+        ret = sceKernelPollSema(D_00002B80, 1);
+        if (ret < 0)
+            return ret;
+        sceKernelClearEventFlag(D_00002B60, ~0x10000);
+    } else {
+        while (sceUmdNegateLeptonWakeup() != 0)
+            ;
+        D_00002AE0 = 0x20;
+        sceKernelSetEventFlag(D_00002B90, 0x20);
+        ret = sceKernelPollSema(D_00002B80, 1);
+        if (ret < 0)
+            return ret;
+        sceKernelClearEventFlag(D_00002B60, ~0x20000);
+    }
+    return 0;
+}
 
 s32 sceUmdIsUMD(void) {
     SceUmdCbState *st;
@@ -586,13 +609,7 @@ s32 func_00001934(void) {
 }
 #endif
 
-#if FW_VERSION == 102
-void func_00001B2C(s32 arg0) {
-    sceKernelChangeThreadPriority(D_00002B70, arg0);
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00001B2C(s32 arg0) {
     sceKernelChangeThreadPriority(D_00002B70, arg0);
 }
@@ -625,17 +642,7 @@ s32 sceUmdRegisterPowerOnOffUMDCallBack(void *func, void *arg) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_00001BC0);
-#endif
 
-#if FW_VERSION == 102
-s32 func_00001C24(void) {
-    sceGpioPortSet(0x02000000);
-    s32 cmp_tmp = sceGpioPortRead() & 0x02000000;
-    return cmp_tmp == 0;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 func_00001C24(void) {
     sceGpioPortSet(0x02000000);
     s32 cmp_tmp = sceGpioPortRead() & 0x02000000;
@@ -1535,9 +1542,7 @@ s32 sceUmdDisableUMDDetectIntr(void) {
     sceKernelCpuResumeIntr(temp_s1);
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION == 102
 s32 func_00002480(void) {
     s32 temp_s1;
     s32 temp_v0;
@@ -1556,30 +1561,7 @@ s32 func_00002480(void) {
     }
     return var_s0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 func_00002480(void) {
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceGpioSetPortMode(0x1A, 1);
-    var_s0 = temp_v0;
-    if (temp_v0 >= 0) {
-        temp_v0_2 = sceGpioSetIntrMode(0x1A, 4);
-        var_s0 = temp_v0_2;
-        if (temp_v0_2 >= 0) {
-            sceKernelCpuResumeIntr(temp_s1);
-        }
-    }
-    return var_s0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void sceUmdUnuseUMDDetectIntr(void) {
     sceGpioSetPortMode(0x1A, 2);
 }
