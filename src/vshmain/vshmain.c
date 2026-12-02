@@ -409,7 +409,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000550);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_000005BC);
+void func_000005BC(Arr_00004098 *calls) {
+    for (Arr_00004098::Iter it = calls->Begin(); it != calls->End(); it++) {
+        (*it).fn();
+    }
+    calls->Clear();
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1315,7 +1320,7 @@ void func_00000640(s32 arg0, s32 arg1) {
             func_00000550();
             func_00000464();
         }
-        func_000005BC((s32) &D_0003031C);
+        func_000005BC(&D_0003031C);
         break;
     }
 }
@@ -1948,12 +1953,12 @@ VStr &VStr::operator=(const VStr &o) {
 
 // symbol: func_00004024
 
-void Arr_00004098::PushBack(const VArrElem &v) {
+void Arr_00004098::PushBack(const VCallback &v) {
     if (this->capacity < this->count + 1) {
         Reserve(this->capacity + 10);
     }
     s32 n = this->count;
-    VArrElem *p = this->data + n;
+    VCallback *p = this->data + n;
     if (p != 0) {
         *p = v;
     }
@@ -1961,11 +1966,11 @@ void Arr_00004098::PushBack(const VArrElem &v) {
 }
 
 void Arr_00004098::Clear() {
-    VArrElem *p = this->data;
+    VCallback *p = this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {
-            p[i].~VArrElem();
+            p[i].~VCallback();
         }
         sce_paf_private_free2(p);
         this->data = NULL;
@@ -2038,6 +2043,7 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 #endif
 
 // symbol: func_0000424C
+
 VStr &VStr::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);

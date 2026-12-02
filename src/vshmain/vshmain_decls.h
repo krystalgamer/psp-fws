@@ -657,19 +657,6 @@ struct VArrElem {
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_00004098 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-    void Reserve(s32 n) __asm__("func_000042F8");
-    void PushBack(const VArrElem &v) __asm__("func_00004024");
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
 class Arr_000040EC {
 public:
     VArrElem *data;
@@ -700,6 +687,50 @@ public:
     s32 count;
     s32 capacity;
     ~Arr_00004A38();
+};
+#endif
+
+#ifdef __cplusplus
+/* a deferred call (element of Arr_00004098) */
+struct VCallback {
+    void (*fn)(void);
+    ~VCallback() {}
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VCallback (template instance; real class unknown) */
+class Arr_00004098 {
+public:
+    VCallback *data;
+    s32 count;
+    s32 capacity;
+    class Iter {
+    public:
+        VCallback *p;
+        Iter(VCallback *q) : p(q) {}
+        Iter(const Iter &o) : p(o.p) {}
+        bool operator!=(const Iter &o) const {
+            return p != o.p;
+        }
+        Iter operator++(int) {
+            Iter t = *this;
+            p++;
+            return t;
+        }
+        VCallback &operator*() const {
+            return *p;
+        }
+    };
+    Iter Begin() {
+        return Iter(data);
+    }
+    Iter End() {
+        return Iter(data + count);
+    }
+    void Clear();
+    void Reserve(s32 n) __asm__("func_000042F8");
+    void PushBack(const VCallback &v) __asm__("func_00004024");
 };
 #endif
 
@@ -1125,7 +1156,18 @@ extern M2C_UNK D_0002B928;
 extern const paf::EventFunctionEntry D_000301E0[];
 extern const paf::EventFunctionEntry D_00030204[];
 extern s32 D_00030304;
-extern M2C_UNK D_0003031C;
+#ifdef __cplusplus
+extern Arr_000040EC D_0003030C;
+#endif
+#ifdef __cplusplus
+extern Arr_00004098 D_0003031C;
+#endif
+#ifdef __cplusplus
+extern Arr_00004098 D_0003032C;
+#endif
+#ifdef __cplusplus
+extern Arr_00004098 D_0003033C;
+#endif
 extern s32 D_0003034C;
 extern s32 D_00030350;
 extern s32 D_00030360;
@@ -1340,7 +1382,7 @@ s32 func_00000374(void);
 void func_00000458(s32 arg0);
 s32 func_00000464(void);
 s32 func_00000550(void);
-s32 func_000005BC(s32);
+void func_000005BC(Arr_00004098 *calls);
 void func_00000640(s32 arg0, s32 arg1);
 void func_0000097C(void);
 s32 func_00000984(void);
