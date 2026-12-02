@@ -96,6 +96,10 @@ public:
     u8 unk004[0x1D0 - 4];
     paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
 };
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
@@ -671,6 +675,7 @@ typedef struct PhMenuList PhMenuList;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
+typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_0000077CLocal Str_0000077CLocal;
@@ -733,6 +738,9 @@ struct PhScene {
     void *vptr;
 };
 struct PhSpin {
+    void *vptr;
+};
+struct PhText {
     void *vptr;
 };
 struct PhXmList {
@@ -884,7 +892,13 @@ extern u8 D_00014F5C;
 extern paf::PhWidget *D_00014F64;
 #endif
 #ifdef __cplusplus
+extern paf::PhWidget *D_00014F68;
+#endif
+#ifdef __cplusplus
 extern paf::PhWidget *D_00014F6C;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F70;
 #endif
 #ifdef __cplusplus
 extern paf::PhWidget *D_00014F74;
@@ -1056,8 +1070,16 @@ s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 #ifdef __cplusplus
+/* paf::View::FindWidget returning the widget type */
+extern "C++" paf::PhWidget *SysconfFindWidget(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
+#endif
+#ifdef __cplusplus
 /* func_00004E4C: the child widget (its second argument is unused) */
 paf::PhWidget *SysconfGetChild(paf::PhWidget *w, s32 id) __asm__("func_00004E4C");
+#endif
+#ifdef __cplusplus
+/* func_0000D430 with its result (the dialog id; callers ignore it) */
+extern "C++" s32 SysconfShowError(paf::PhWidget *w, s32 err, void (*cb)(s32, s32), void *arg) __asm__("func_0000D430");
 #endif
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
@@ -1256,6 +1278,9 @@ void func_000052A4(void);
 void func_000052C0(void);
 void func_0000530C(void);
 void func_00005328(void);
+#ifdef __cplusplus
+void func_000053D0(paf::PhMenuList *w);
+#endif
 void func_00005464(void);
 s32 func_00005494(s32 arg0);
 void func_00005650(void);
@@ -1788,6 +1813,9 @@ s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);
 s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, void *out);
 s32 sceVshCommonUtil_75477C22(const char *name, s32 len);
 s32 sceVshCommonUtil_79FF29A4(s32 *out);
+#ifdef __cplusplus
+s32 sceVshCommonUtil_7EEFA381(Str_00000B48 *msg, s32 err);
+#endif
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 s32 sceVshCommonUtil_8727574A(void *buf, s32 *a);
 s32 sceVshCommonUtil_9845E69B(s32 *summerTime);
