@@ -4,8 +4,21 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    void *argp;
+    u32 size;
+    u16 type;
+    u16 unkA;
+    u32 unkC[4];
+} LoadExecArg; /* 1.00 reboot argument entry (0x1C) */
+
 #define UPALIGN64(x) (((x) + 63) & ~63)
 
+extern char D_00002E78[];
+extern char D_00002EA4[];
+extern char D_00002ED4[];
+extern char D_00002F20[];
+extern char D_00002F50[];
 extern s32 D_00003060;
 extern s32 D_000101E0[];
 extern s32 D_000101E4;
@@ -15,9 +28,9 @@ void LoadExecForKernel_6D8D3A3A(s32 arg0, s32 arg1);
 s32 LoadExecForUser_2AC9954B(s32);
 s32 LoadExecForUser_D1FB50DC(s32);
 s32 func_000017D8(void);
-s32 func_00001934(s32, s32, s32, s32);
+s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags);
 s32 func_00001A98(void);
-s32 func_00001B64(s32, s32, s32, s32, s32);
+s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags);
 void func_00001C70(s32 arg0);
 s32 func_00001D6C(s32, s32, s32, s32, s32);
 s32 func_00001FA8(s32, s32, s32, s32);

@@ -5,9 +5,9 @@
   "LoadExecForUser_2AC9954B": "s32 LoadExecForUser_2AC9954B(s32);",
   "LoadExecForUser_D1FB50DC": "s32 LoadExecForUser_D1FB50DC(s32);",
   "func_000017D8": "s32 func_000017D8(void);",
-  "func_00001934": "s32 func_00001934(s32, s32, s32, s32);",
+  "func_00001934": "s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags);",
   "func_00001A98": "s32 func_00001A98(void);",
-  "func_00001B64": "s32 func_00001B64(s32, s32, s32, s32, s32);",
+  "func_00001B64": "s32 func_00001B64(s32 apiType, s32 size, void *buf, void *param, s32 flags);",
   "func_00001C70": "void func_00001C70(s32 arg0);",
   "func_00001D6C": "s32 func_00001D6C(s32, s32, s32, s32, s32);",
   "func_00001FA8": "s32 func_00001FA8(s32, s32, s32, s32);",
@@ -34,9 +34,15 @@
   "sceKernelSetRebootKernel": "s32 sceKernelSetRebootKernel(void *func);"
  },
  "types": {
+  "LoadExecArg": "typedef struct {\n    void *argp;\n    u32 size;\n    u16 type;\n    u16 unkA;\n    u32 unkC[4];\n} LoadExecArg; /* 1.00 reboot argument entry (0x1C) */",
   "zz_upalign64": "#define UPALIGN64(x) (((x) + 63) & ~63)"
  },
  "vars": {
+  "D_00002E78": "extern char D_00002E78[];",
+  "D_00002EA4": "extern char D_00002EA4[];",
+  "D_00002ED4": "extern char D_00002ED4[];",
+  "D_00002F20": "extern char D_00002F20[];",
+  "D_00002F50": "extern char D_00002F50[];",
   "D_00003060": "extern s32 D_00003060;",
   "D_000101E0": "extern s32 D_000101E0[];",
   "D_000101E4": "extern s32 D_000101E4;"

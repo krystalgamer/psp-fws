@@ -207,7 +207,24 @@ INCLUDE_ASM("nonmatchings/exceptionman", func_000004D0);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 282
+void func_000004E8(void) {
+    SceExceptions *cb = &ExcepManCB;
+    SceExceptionHandler *pool;
+    s32 i;
+    SceExceptionHandler *ex;
+
+    pool = cb->curPool = cb->pool;
+    ex = pool;
+    for (i = 0; i < 31; i++) {
+        ex->next = ex + 1;
+        ex++;
+    }
+    pool[31].next = NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", func_000004E8);
+#endif
 #endif
 
 #if FW_VERSION == 282
