@@ -14,7 +14,63 @@ extern u8 *D_0000148C;
 extern u8 D_000014C0[];
 extern u8 *D_00001484;
 
+#if FW_VERSION < 260
+s32 func_00000000(u8 *buf, u8 *data, u32 size, u32 code, u8 *key, u32 *cnt, s32 mode) {
+    s32 ret;
+    u32 i1;
+    u32 i2;
+    u32 i3;
+    u32 i4;
+    u32 i5;
+    u32 i6;
+    u32 j;
+    u8 *p;
+    u32 v;
+    u8 tmp[16];
+    u8 hdr[16];
+
+    for (i1 = 0; i1 < 16; i1++)
+        buf[0x14 + i1] = key[i1];
+    if (mode == 2)
+        ret = _kirk8(buf, 16);
+    else
+        ret = _kirk7(buf, 16, code);
+    key = hdr;
+    if (ret != 0)
+        return ret;
+    for (i2 = 0; i2 < 16; i2++)
+        key[i2] = buf[i2];
+    if (*cnt == 1) {
+        for (i3 = 0; i3 < 16; i3++)
+            tmp[i3] = 0;
+    } else {
+        for (i4 = 0; i4 < 12; i4++)
+            tmp[i4] = key[i4];
+        tmp[12] = *cnt - 1;
+        tmp[13] = (*cnt - 1) >> 8;
+        tmp[14] = (*cnt - 1) >> 16;
+        tmp[15] = (*cnt - 1) >> 24;
+    }
+    for (i5 = 0x14; i5 < size + 0x14; i5 += 16) {
+        for (j = 0, p = buf + i5; j < 12; j++)
+            p[j] = key[j];
+        p[12] = *cnt;
+        p[13] = *cnt >> 8;
+        p[14] = *cnt >> 16;
+        p[15] = *cnt >> 24;
+        (*cnt)++;
+    }
+    ret = _kirk7Xor(buf, size, tmp, 0x53);
+    if (ret == 0) {
+        for (i5 = 0; i5 < size; i5++)
+            data[i5] ^= buf[i5];
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/chnnlsv", func_00000000);
+#endif
 
 #if FW_VERSION == 260
 INCLUDE_RODATA("nonmatchings/chnnlsv", D_00001700);
