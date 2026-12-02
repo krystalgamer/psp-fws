@@ -136,6 +136,13 @@ typedef struct OskHostFuncs {
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
+/* a key's character list (6 tables of 21 at D_0000F05C, filled at run time) */
+typedef struct OskKeyChars {
+    s32 count;              /* +0x00 */
+    const char **chars;     /* +0x04: UTF-8 strings */
+    u8 unk08[0x18 - 8];
+} OskKeyChars;
+
 /* key layout table (D_0000D528, 0x50 entries): widget names per key */
 typedef struct OskKeyDef {
     u8 index;               /* +0x00 */
@@ -559,7 +566,7 @@ extern OskStrList D_0000E87C[0x15];
 extern OskStrList D_0000EA74[0x15];
 extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
-extern s32 D_0000F05C[6];
+extern OskKeyChars *D_0000F05C[6];
 extern u8 D_0000F0B0;
 extern vec4 D_0000F0C0;
 extern vec4 D_0000F0D0;
@@ -617,7 +624,7 @@ extern s32 D_0000F390;
 extern s32 D_0000F394;
 extern s32 D_0000F398;
 extern s32 D_0000F3A0[6];
-extern s32 D_0000F3B8;
+extern OskKeyChars *D_0000F3B8;
 extern void *D_000102E0;
 extern s8 D_00010440;
 extern s32 D_0001044C;
@@ -902,12 +909,14 @@ s32 func_00009FF0(s32, s32);
 void func_0000A064(OskEdit *o, VWStr *text);
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1);
 void func_0000A1AC(s32 arg0, s32 arg1);
+s32 func_0000A1B8(void);
 void func_0000A1C8(s32 arg0, s32 arg1);
 s32 func_0000A1E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000A218(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 char *func_0000A240(char *dst, s32 size, const char *src);
 s32 func_0000A270(s32 arg0, s32 arg1);
 s32 func_0000A2B8(void *ctx, SceUID fd);
+s32 func_0000A478(s32 key, s32 prev);
 void func_0000A504(s32 arg0);
 s32 func_0000AA0C(void *arg0);
 void func_0000AA48(void);
@@ -991,6 +1000,7 @@ s32 func_0000DEBC(s32);
 s32 func_0000DF5C(s32);
 s32 func_0000DF88(s32);
 void func_0000E0B0(void);
+const char *func_0000E0B8(const char *s);
 s32 func_0000E41C(void *arg0);
 s32 func_0000E424(void *arg0);
 void func_0000E42C(void *arg0, void *arg1);

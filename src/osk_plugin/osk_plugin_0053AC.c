@@ -868,5 +868,30 @@ void func_0000EDB8(void *dst, s32 c, s32 n)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A310);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A478);
+s32 func_0000A478(s32 key, s32 prev)
+{
+    if (D_0000F38C != 0) {
+        func_00009FD8();
+        func_00009F7C();
+        goto first;
+    }
+    if (prev == key) {
+        D_0000F388 = func_0000E0B8(D_0000F388);
+        if (*D_0000F388 == 0) {
+            D_0000F388 = D_0000F3B8[key].chars[0];
+        }
+    } else {
+        func_00009FD8();
+first:
+        D_0000F388 = D_0000F3B8[key].chars[0];
+    }
+    if (func_0000A1B8() != 0) {
+        if (D_0000F3B8[key].count >= 2) {
+            return 1;
+        }
+        func_00009FD8();
+    }
+    func_00009F7C();
+    return 0;
+}
 #endif
