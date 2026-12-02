@@ -1,0 +1,6 @@
+# 1.00 reboot: interrupt helpers (mfie/mtie .word + nop padding, as in usersystemlib/loadcore); C attempts failed (kern reports)
+func_00002C2C  # mfie/mtie .word + nop padding (suspend)
+func_00002C58  # mtie .word + nop padding (resume)
+func_00002C80  # sync;nop;sync + mtie .word (resume with sync)
+func_00002CC0  # mfie .word; jr
+func_000040C4  # `move ra,t9; eret` trampoline
