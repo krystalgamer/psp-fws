@@ -570,6 +570,22 @@ class Mp_00005BC4 : public paf::MiconPointee {
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00021DA8 is data (vptr = label - 8 + 8) */
+class Class_00021DA8 : public Class_00022578 {
+public:
+    Class_00021DA8(s32 owner);
+    virtual ~Class_00021DA8();
+    void Init() __asm__("func_00004048");
+
+    u8 pad18[0x8];
+    paf::SurfaceRCPtr<paf::Surface> tex;    /* 0x20 */
+    paf::MiconRCPtr<Mp_00005B94> unk24;
+    paf::MiconRCPtr<Mp_00005BC4> unk28;
+    u8 pad2C[0x8];
+};
+#endif
+
+#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00011718) */
 class Rc_00011718 {
 public:
@@ -1428,6 +1444,7 @@ typedef struct Class_00021950 Class_00021950;
 typedef struct Class_00021CA0 Class_00021CA0;
 typedef struct Class_00021CA0_2 Class_00021CA0_2;
 typedef struct Class_00021CA0_3 Class_00021CA0_3;
+typedef struct Class_00021DA8 Class_00021DA8;
 typedef struct Class_00021DC0 Class_00021DC0;
 typedef struct Class_00021DD0 Class_00021DD0;
 typedef struct Class_00021E38 Class_00021E38;
@@ -1544,6 +1561,14 @@ struct Class_00021CA0_2 {
 };
 struct Class_00021CA0_3 {
     void *vptr;
+};
+struct Class_00021DA8 {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00021DC0 {
     void *vptr;
