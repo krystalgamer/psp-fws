@@ -6561,14 +6561,22 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009530);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain", func_000073B8);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000746C);
+void func_0000746C(s32 a) {
+    D_0003089C->unk3C = a;
+    if (__builtin_expect(paf::View::Find(D_0002A178) == 0, 0)) {
+        return;
+    }
+    sce_paf_private_printf("%s %d\n", "OnAuthPage_Finished", 0x3BA);
+    func_000074EC("TEST");
+    sce_paf_private_printf("%s %d\n", "OnAuthPage_Finished", 0x3BD);
+}
 
-void func_000074EC(s32 arg0) {
+void func_000074EC(const char *arg0) {
     void *sp0;
-    if (M2C_FIELD(D_0003089C, s32 *, 0x3C) == 0) {
+    if (D_0003089C->unk3C == 0) {
         sceVshCommonUtil_5A3449D5(&sp0);
         D_0003089C->unkA4 = sp0;
-        func_00006378(M2C_FIELD(D_0003089C, s32 *, 0x40), M2C_FIELD(D_0003089C, s32 *, 0x44));
+        func_00006378(D_0003089C->unk40, D_0003089C->unk44);
     } else {
         func_00008224();
     }
@@ -7020,7 +7028,18 @@ void func_00012EC8(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00012EEC);
 #endif
 
+#if FW_VERSION == 100
+void func_00013080(u32 id) {
+    if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
+        if (Job_isCanceled(D_0003089C->slots[id].unk0) == 0) {
+            Job_Cancel(0, D_0003089C->slots[id].unk0);
+        }
+        D_0003089C->slots[id].unk0 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00013080);
+#endif
 
 #if FW_VERSION == 100
 void func_00007EA0(s32 id) {
@@ -10404,9 +10423,23 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000FD5C);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FE40);
+#endif
 
+#if FW_VERSION == 100
+void func_0000FEF8(void) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    D_0001A9C0->PageActivate(D_000186C8);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FEF8);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FF64);
 
 void func_0000FFCC(void) {
@@ -10622,7 +10655,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001E9CC);
 INCLUDE_ASM("nonmatchings/vshmain", func_0001EA7C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00010400(void) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_00018768);
+    D_0001A9C0->PageActivate(D_0002ACC4);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_00010400);
 #endif
 

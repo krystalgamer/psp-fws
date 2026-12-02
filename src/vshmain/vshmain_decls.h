@@ -910,7 +910,10 @@ typedef struct VshDims {
 struct Unk_D_0003089C {
     s32 slotCount;
     VmSlot slots[4];
-    u8 unk24[0x24];
+    u8 unk24[0x18];
+    s32 unk3C;
+    s32 unk40;
+    s32 unk44;
     s32 unk48;
     s32 unk4C;
     s32 unk50;
@@ -1093,6 +1096,8 @@ struct VWStr {
 
 extern const char D_000178C4[];
 extern const char D_00017FF0[];
+extern const char D_000186C8[];
+extern const char D_00018768[];
 extern s32 D_00018CA0;
 extern M2C_UNK D_00018CF4;
 extern M2C_UNK D_000193BC;
@@ -1259,6 +1264,7 @@ extern const f32 D_00029C38;
 extern M2C_UNK D_00029CAC;
 extern M2C_UNK D_00029CC4;
 extern M2C_UNK D_00029D9C;
+extern const char D_0002A178[];
 extern M2C_UNK D_0002A540;
 #if FW_VERSION == 100
 extern M2C_UNK D_0002ABD0;
@@ -1268,6 +1274,7 @@ extern M2C_UNK D_0002ABE0;
 #endif
 extern M2C_UNK D_0002ABF0;
 extern const char D_0002AC20[];
+extern const char D_0002ACC4[];
 extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern M2C_UNK D_0002AD58;
@@ -1475,7 +1482,8 @@ extern M2C_UNK func_0001FC94;
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
 void InputDevice_PspPad_Unlock(void);
-s32 Job_isCanceled(M2C_UNK);
+void Job_Cancel(s32 a, s32 job);
+s32 Job_isCanceled(s32 job);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager4ExitEv(void *arg0);
 void _ZN11PageManager5ClearEv(struct Unk_vsh_7ADF6A69_0 *arg0);
@@ -1636,7 +1644,8 @@ void func_000065EC(paf::PhWidget *w);
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
 void func_0000722C(void);
-void func_000074EC(s32 arg0);
+void func_0000746C(s32 a);
+void func_000074EC(const char *who);
 void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
 void func_0000775C(paf::PhEvent *ev);
@@ -1803,6 +1812,7 @@ s32 func_0000FD24(s32);
 s32 func_0000FD84(void *arg0);
 s32 func_0000FDE0(s32, s32);
 void func_0000FDFC(void);
+void func_0000FEF8(void);
 s32 func_0000FF64(s32, s32);
 void func_0000FFCC(void);
 void func_0000FFEC(void);
@@ -1814,6 +1824,7 @@ void func_00010208(void);
 void func_00010294(void);
 M2C_UNK func_000102BC(...);
 void func_000103D0(void);
+void func_00010400(void);
 void func_00010D9C(s32 *arg0, s32 arg1);
 s32 func_00010DEC(void);
 s32 func_00010DF4(void);
@@ -1842,6 +1853,7 @@ void func_00012E88(void);
 s32 func_00012EA8(s32 *arg0);
 void func_00012EC8(void);
 s32 func_00012EEC(s32, s32);
+void func_00013080(u32 id);
 void func_00013170(s32 id);
 void func_000131F4(void);
 void func_0001349C(void);
@@ -2123,11 +2135,13 @@ M2C_UNK sceVshBridge_4EC06FA4(M2C_UNK);
 M2C_UNK sceVshBridge_5434B104(M2C_UNK, s32);
 M2C_UNK sceVshBridge_543DF545(M2C_UNK);
 M2C_UNK sceVshBridge_A9574AF7(...);
+void sceVshCommonGui_01B60A5C(void *p, f32 a, f32 b);
 void sceVshCommonGui_1BCCB74A(void *p, f32 a, f32 b);
 void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 #if FW_VERSION == 100
 M2C_UNK sceVshCommonGui_57F57F40(s32);
 #endif
+void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
 M2C_UNK sceVshCommonUtil_5A3449D5(void *);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
 void *sceVshCommonUtil_B55DCA45(...);
