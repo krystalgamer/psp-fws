@@ -17,8 +17,10 @@ class PhEvent {
 public:
     virtual ~PhEvent();
     u32 type;
-    u8 unk8;
-    u8 pad9[3];
+    union {
+        u32 unk8;
+        u8 code;   /* low byte of unk8 */
+    };
     s32 unkC;
     s32 unk10;
     s32 unk14;
@@ -35,58 +37,6 @@ public:
     char *buf;
     ~Str_000034F0();
 };
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000036EC {
-public:
-    char *buf;
-    ~Str_000036EC();
-};
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int BusyIcon_Dec();
-    int BusyIcon_Inc();
-    int GetString_Cancel();
-    int GetString_Enter();
-    int Infobar_Close(bool);
-    int ShowButtonNavigation_Back(bool);
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
-#if FW_VERSION < 260
-enum Locale {};
-extern "C++" {
-namespace vsh {
-    const wchar_t *GetString_Enter(Locale locale);
-    Str_000036EC SetButtonNavigationString_Back(wchar_t const*);
-    Str_000036EC SetButtonNavigationString_Enter(wchar_t const*);
-}
-}
-#else
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
-}
-}
-#endif
 #endif
 
 struct Unk_func_00002360_temp_v0 {
@@ -278,8 +228,12 @@ struct UpdApp {
     s32 unk10;
     VStr unk14;
     u8 pad20[0x20];
+#if FW_VERSION < 103
+    paf::PhWidget *unk40;   /* the status text widget */
+#else
     u8 unk40;
     u8 pad41[0x3];
+#endif
     s32 unk44;
     u8 pad48[0x4];
     s32 unk4C;
@@ -306,9 +260,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~VWStr();
     u16 *buf;
     s32 len;
     VWStr &operator=(const VWStr &o);
@@ -316,6 +275,49 @@ public:
     VWStr &Assign(const u16 *s, s32 n);
     void Assign(const u16 *s);
 };
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Cancel();
+    int GetString_Enter();
+    int Infobar_Close(bool);
+    int ShowButtonNavigation_Back(bool);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+#if FW_VERSION < 260
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale locale);
+    VWStr SetButtonNavigationString_Back(wchar_t const*);
+    VWStr SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
+#else
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
+#endif
 #endif
 
 typedef float f32;
@@ -327,7 +329,6 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Str_000034F0 Str_000034F0;
-typedef struct Str_000036EC Str_000036EC;
 typedef struct UpdPlane UpdPlane;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
@@ -339,8 +340,7 @@ struct MessageDialog {
 struct PhEvent {
     void *vptr;
     u8 pad4[0x4];
-    u8 unk8;
-    u8 pad9[0x3];
+    u32 unk8;
     s32 unkC;
     s32 unk10;
     s32 unk14;
@@ -351,9 +351,6 @@ struct PhHandler {
     void *vptr;
 };
 struct Str_000034F0 {
-    void *vptr;
-};
-struct Str_000036EC {
     void *vptr;
 };
 struct UpdPlane {
@@ -409,6 +406,8 @@ extern s32 D_0000751C;
 extern M2C_UNK D_00007520;
 extern s32 D_00007538;
 extern M2C_UNK D_000075BC;
+extern const char D_00007624[];
+extern const u16 D_00007648[];
 extern s32 D_000076BC;
 extern u8 D_000076C8;
 extern u8 D_000076C9;
@@ -481,6 +480,8 @@ s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000EE8(paf::PhWidget *w);
 void func_00000F5C(void);
 void func_00000FF4(void);
+void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_000010B0(paf::PhWidget *w);
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000142C(s32, s32);
 void func_00001714(void);

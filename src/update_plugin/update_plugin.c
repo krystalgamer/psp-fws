@@ -482,9 +482,9 @@ void func_00000320(paf::PhWidget *arg0) {
     func_00005364()->unk84 = 0;
     func_00000F5C();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    ((Str_000036EC *) (&sp0))->~Str_000036EC();
+    ((VWStr *) (&sp0))->~VWStr();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    ((Str_000036EC *) (&sp0))->~Str_000036EC();
+    ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_00001DE0, (void*) (0));
@@ -539,9 +539,9 @@ void func_0000086C(s32 arg0) {
     func_00005364()->unk84 = 0;
     func_00001714();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    ((Str_000036EC *) (&sp0))->~Str_000036EC();
+    ((VWStr *) (&sp0))->~VWStr();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    ((Str_000036EC *) (&sp0))->~Str_000036EC();
+    ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
@@ -558,9 +558,9 @@ void func_0000086C(s32 arg0) {
     func_00005364()->unk84 = 0;
     func_00001714();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
-    ((Str_000036EC *) (&sp0))->~Str_000036EC();
+    ((VWStr *) (&sp0))->~VWStr();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Cancel()))));
-    ((Str_000036EC *) (&sp0))->~Str_000036EC();
+    ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00002FE4), (void*) (0));
@@ -1735,7 +1735,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
-    if ((u32) (arg1->unk8 - 5) >= 2U) {
+    if ((u32) (arg1->code - 5) >= 2U) {
 
     } else {
         func_00000AB4(arg0, arg1, arg2);
@@ -1746,7 +1746,7 @@ void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
 #if FW_VERSION == 100
 // symbol: func_00001DE0
 void func_00001DE0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
-    if (e->unk8 == 5) {
+    if (e->code == 5) {
         func_00000AB4(w, e, arg);
     }
 }
@@ -2071,8 +2071,8 @@ VStr &VStr::operator=(const VStr &o) {
 }
 #endif
 
-Str_000036EC::~Str_000036EC() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
