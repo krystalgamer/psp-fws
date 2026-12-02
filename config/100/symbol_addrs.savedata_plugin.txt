@@ -639,3 +639,5 @@ _ZN14Class_000227B8D0Ev = 0x000101FC; // type:func
 _ZN14Class_00021340D2Ev = 0x000114A0; // type:func
 _ZN14Class_00021340D1Ev = 0x0001157C; // type:func
 _ZN14Class_00021340D0Ev = 0x00011658; // type:func
+D_00021210 = 0x00021210; // vtable header of Class_000226D0
+_ZN14Class_000226D05PrintEv = 0x0000F84C; // type:func

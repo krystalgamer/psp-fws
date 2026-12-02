@@ -325,6 +325,7 @@ public:
 class Class_000226D0 {
 public:
     virtual ~Class_000226D0();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
 };
 #endif
 
@@ -2129,7 +2130,6 @@ void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
 void func_0000F644(void *arg0);
 void func_0000F844(void *arg0, s32 arg1);
-void func_0000F84C(void);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F9A8(M2C_UNK **arg0);
