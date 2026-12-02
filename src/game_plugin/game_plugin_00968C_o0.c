@@ -390,7 +390,28 @@ block_9:
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000E50C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000E710(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+    void *sp10;
+    s32 sp14;
+    sp10 = arg0;
+    if (arg0 == NULL) {
+        sp14 = 0x80120000;
+        sp14 |= 0x3;
+    } else if ((LE32(sp10, 0x4)) == 0) {
+        sp14 = 0x80120000;
+        sp14 |= 0x3;
+    } else {
+        *arg1 = LE32(sp10, 0x4);
+        *arg2 = ((s32) (LE32(LE32(sp10, 0x4), 0x4)) >> 8) & 0xFFFFFF;
+        *arg3 = (LE32(LE32(sp10, 0x4), 0x4)) & 0xFF;
+        sp14 = 0;
+    }
+    return sp14;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000E710);
 #endif
 
@@ -519,13 +540,67 @@ s32 func_0000FAF4(void *arg0) {
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FAF4);
 #endif
 
+#if FW_VERSION == 100
+u8 *func_0000FB88(u8 *arg0, u8 *arg1, s32 arg2) {
+    u8 *spC;
+    u8 *sp10;
+    spC = arg0;
+    sp10 = arg1;
+    while (--arg2 != -1) {
+        *spC++ = *sp10++;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FB88);
+#endif
 
+#if FW_VERSION == 100
+u8 *func_0000FC1C(u8 *arg0, s32 arg1, s32 arg2) {
+    u8 *spC;
+    spC = arg0;
+    while (--arg2 != -1) {
+        *spC++ = (u8) arg1;
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FC1C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000FC94(s8 *arg0, s8 *arg1, s32 arg2) {
+    s8 *spC;
+    s8 *sp10;
+    spC = arg0;
+    sp10 = arg1;
+    while (--arg2 != -1) {
+        if (*spC > *sp10) {
+            return 1;
+        }
+        if (*spC < *sp10) {
+            return -1;
+        }
+        spC += 1;
+        sp10 += 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FC94);
+#endif
 
+#if FW_VERSION == 100
+s8 *func_0000FD64(s8 *arg0, s8 *arg1) {
+    s8 *sp8;
+    sp8 = arg0;
+    while ((*sp8++ = *arg1++) != 0) {
+    }
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000FD64);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000FDD8(s8 *arg0) {
