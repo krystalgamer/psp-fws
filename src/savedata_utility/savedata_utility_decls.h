@@ -796,8 +796,11 @@ typedef struct __attribute__((packed)) SfFile {
     s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
     u32 count;              /* 0x10: number of entries */
     u32 numEntries;         /* 0x14 */
-    u8 unk18[0x1C];
-    u32 entries;
+    u32 unk18;
+    u32 usedNames;          /* 0x1C */
+    u8 unk20[0x14];
+    u32 entries;            /* 0x34 */
+    u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
 typedef struct __attribute__((packed)) SfEntry {
     u32 unk0;
@@ -2021,6 +2024,7 @@ extern M2C_UNK D_00025370;
 extern const char D_00025458[];
 extern M2C_UNK D_00025498;
 extern M2C_UNK D_000256A8;
+extern const char D_000256C8[]; /* default SFO magic */
 extern const char D_000256F0[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00025730;
 extern M2C_UNK D_00025774;
@@ -2757,6 +2761,8 @@ void *func_0001AC00(SfFile *f, const char *key);
 void func_0001AFBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0001AFF0(s32, s32, s32, s32);
 s32 func_0001B128(s32, s32, s32);
+char *func_0001B1E4(SfFile *f);
+s32 func_0001B438(SfFile *f, void *entry, u32 size);
 s32 func_0001B688(SfFile *f, void *entry, void **out);
 s32 func_0001B830(SfFile *f, const char *key, void **out);
 s32 func_0001BCC8(s32, s32, s32);
@@ -2772,7 +2778,7 @@ s32 func_0001C570(s32, s32, s32, s32);
 s32 func_0001C9B0(SfFile *f);
 s32 func_0001CACC(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);
 s32 func_0001CCD0(SfFile *f, s32 *table, s32 *major, s32 *minor);
-s32 func_0001CE7C(SfFile *f, s32 a, s32 b, s32 c);
+s32 func_0001CE7C(SfFile *f, const void *magic, s32 major, s32 minor);
 s32 func_0001D034(void *arg0);
 s32 func_0001D04C(s32);
 void func_0001D0C0(void);

@@ -360,11 +360,61 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AF7C);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000234EC);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+char *func_0001B1E4(SfFile *f) {
+    u32 i;
+    char *p;
+
+    if (f->usedNames >= f->count) {
+        for (p = (char *) f->names, i = 0; i < f->count; i++, p += 0x20) {
+            if (*p == 0) {
+                return p;
+            }
+        }
+        return 0;
+    }
+    return (char *) f->names + f->usedNames++ * 0x20;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B1E4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_0001B438(SfFile *f, void *entry, u32 size) {
+    void *e;
+    s32 ret;
+
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (entry == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (f->flags & 2) {
+        e = entry;
+        ((SfIndexEntry *) e)->size = size;
+    } else {
+        e = entry;
+        if (((SfEntry *) e)->unk0 == 0) {
+            ret = 0x80120000;
+            ret |= 3;
+            goto end;
+        }
+        ((SfIndexEntry *) ((SfEntry *) e)->unk0)->size = size;
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B438);
 #endif
 
@@ -594,7 +644,40 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CCD0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_0001CE7C(SfFile *f, const void *magic, s32 major, s32 minor) {
+    SfFile *h;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->table == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (magic == 0) {
+        func_00022F44((void *) h->table, D_000256C8, 4);
+    } else {
+        func_00022F44((void *) h->table, magic, 4);
+    }
+    ((SfTable *) h->table)->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CE7C);
 #endif
 
