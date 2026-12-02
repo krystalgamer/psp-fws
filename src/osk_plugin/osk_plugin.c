@@ -2192,7 +2192,22 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011D54);
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000500);
+#endif
 
+#if FW_VERSION == 100
+void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    {
+        VWStrLocal s;
+
+        s.str.Assign(D_0000F2B4);
+        func_0000192C(D_0000F174, D_0001175C, &s.str);
+    }
+    D_0000F2B0->SetCallBack(0x2000C, func_00000500, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000664);
 #endif
 
@@ -3188,14 +3203,14 @@ VWStr::~VWStr() {
     }
 }
 
-void VWStr::Assign(const u16 *s) {
+VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 
