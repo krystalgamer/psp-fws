@@ -526,6 +526,7 @@ s32 module_stop(void) {
 #endif
 
 s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
+s32 sceUsbstorGetString(s32 idx, void *buf, s32 size);
 
 static inline void msSetSense(u8 key, u8 asc, u8 ascq) {
     u8 *s = D_00002D20.sense;
@@ -540,6 +541,11 @@ typedef struct {
     s8 b[3];
 } MsSks;
 
+/* the medium information page (0x60 bytes) behind unk14 */
+typedef struct {
+    u8 b[0x60];
+} MsPage;
+
 /* a flag test that goes through an int parameter (keeps the sltu) */
 static inline s32 msIsSet(s32 v) {
     return v != 0;
@@ -547,9 +553,81 @@ static inline s32 msIsSet(s32 v) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/usbstorms", func_00000924);
+/* INQUIRY */
+s32 func_00000924(u8 *cdb) {
+    u8 *buf = (u8 *)D_00002D20.unk50;
+    u8 len = cdb[4];
+    u32 size;
 
+    buf[0] = 0;
+    buf[1] = 0x80;
+    buf[2] = 0;
+    buf[3] = 1;
+    buf[4] = 0x33;
+    buf[5] = 0;
+    buf[6] = 0;
+    buf[7] = 0;
+    memset(buf + 8, ' ', 0x29);
+    sceUsbstorGetString(0, buf + 8, 8);
+    sceUsbstorGetString(1, buf + 0x10, 0x10);
+    sceUsbstorGetString(2, buf + 0x20, 4);
+    __builtin_memcpy(buf + 0x24, "MEMORYSTICK-MG", 14);
+    buf[0x32] = 3;
+    buf[0x33] = 1;
+    buf[0x34] = 0;
+    memset(buf + 0x35, ' ', 3);
+    size = (len < 0x38) ? len : 0x38;
+    return -(sceUsbstorSendData(buf, size, 1000000) < 0);
+}
+
+
+
+#if FW_VERSION == 100
+/* MODE SENSE (10) */
+s32 func_00000A9C(u8 *cdb) {
+    u32 pc = cdb[2] >> 6;
+    u32 page = cdb[2] & 0x3F;
+    u32 len = (cdb[7] << 8) | cdb[8];
+    u8 *buf = (u8 *)D_00002D20.unk50;
+    u32 size;
+
+    if ((pc != 0 && pc != 2) || (page != 0x20 && page != 0x3F)) {
+        msSetSense(5, 0x24, 0);
+        return -1;
+    }
+    buf[1] = 0x6A;
+    buf[0] = 0;
+    if (D_00002D20.flags & MS_MEDIUM_PRESENT) {
+        buf[2] = D_00002D20.unk18;
+        buf[3] = (D_00002D20.unk19 != 0) ? 0x80 : 0;
+    } else {
+        buf[2] = 0;
+        buf[3] = 0;
+    }
+    buf[8] = 0x20;
+    buf[9] = 0x62;
+    buf[4] = 0;
+    buf[5] = 0;
+    buf[6] = 0;
+    buf[7] = 0;
+    if ((D_00002D20.flags & MS_MEDIUM_PRESENT) && (D_00002D20.unk18 & 0x20))
+        buf[10] = ((u8 *)D_00002D20.unk14)[0x30] >> 6;
+    else
+        buf[10] = 0;
+    buf[11] = 0x80;
+    if (D_00002D20.flags & MS_MEDIUM_PRESENT)
+        *(MsPage *)(buf + 12) = *(MsPage *)D_00002D20.unk14;
+    else
+        memset(buf + 12, 0, 0x60);
+    if (len < 0x6C)
+        size = len;
+    else
+        size = 0x6C;
+    return -(sceUsbstorSendData(buf, size, 1000000) < 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000A9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000CA8);
 
@@ -729,7 +807,57 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_000025E4);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_000026A8);
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern char D_00003424[];
+
+/* command thread: data transfer and format requests */
+s32 func_00001E38(void) {
+    s32 ret;
+    s32 arg;
+    u32 bits;
+    u8 *st = (u8 *)&D_00002D00;
+    u8 *sense;
+
+    for (;;) {
+        if (sceKernelWaitEventFlag(D_00002D20.unk44, 7, 0x21, &bits, NULL) < 0)
+            break;
+        if (bits & 1) {
+            D_00002D20.unk24 = sceUsbstorSendData((void *)D_00002D20.unk1C, D_00002D20.unk20, 1000000);
+            sceKernelSetEventFlag(D_00002D20.unk44, 0x10);
+        } else if (bits & 2) {
+            D_00002D20.unk24 = sceIoWrite(D_00002D20.unkC, (void *)D_00002D20.unk1C, D_00002D20.unk20);
+            sceKernelSetEventFlag(D_00002D20.unk44, 0x20);
+        } else if (bits & 4) {
+            st[2] = 1;
+            if (D_00002D20.flags & 0x10) {
+                arg = 0;
+                ret = sceIoDevctl(D_00003424, 0x0211D814, &arg, 4, NULL, 0);
+            } else if (D_00002D20.flags & 0x20) {
+                arg = 1;
+                ret = sceIoDevctl(D_00003424, 0x0211D814, &arg, 4, NULL, 0);
+            } else {
+                ret = -1;
+            }
+            sceKernelWaitSema(D_00002D20.unk48, 1, NULL);
+            if (ret >= 0) {
+                msSetSense(0, 0, 0);
+            } else {
+                sense = D_00002D20.sense;
+                sense[1] = 3;
+                sense[2] = 0x31;
+                D_00002D20.sense[0] = 1;
+                sense[3] = 1;
+            }
+            D_00002D20.unk5C[0] = 0;
+            D_00002D20.flags = (D_00002D20.flags & ~0x30) | 2;
+            sceKernelSignalSema(D_00002D20.unk48, 1);
+            st[2] = 0;
+        }
+    }
+    Kprintf("%serror - failed to wait event for command\n", &D_00003460);
+    return 1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001E38);
 #endif
 
