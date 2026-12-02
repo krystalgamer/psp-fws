@@ -275,7 +275,7 @@
   "func_0000DC08": "void func_0000DC08(void *arg0);",
   "func_0000DD70": "void func_0000DD70(void);",
   "func_0000DD94": "void func_0000DD94(void *arg0);",
-  "func_0000E06C": "void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);",
+  "func_0000E06C": "#ifdef __cplusplus\nvoid func_0000E06C(PmPageArray *pages, const VAlloc &a);\n#endif",
   "func_0000E07C": "#ifdef __cplusplus\nvoid func_0000E07C(VStrArray *a);\n#endif",
   "func_0000E1AC": "#if FW_VERSION == 100\ns32 func_0000E1AC(s32 arg0);\n#endif",
   "func_0000E204": "s32 func_0000E204(Unk_D_0003089C *m, s32 kind);",
@@ -535,8 +535,9 @@
   "func_000233B8": "s32 func_000233B8(s32 n);",
   "func_000233F4": "s32 func_000233F4(s32, s32, s32, s32);",
   "func_00023660": "s32 func_00023660(void);",
+  "func_00023688": "#ifdef __cplusplus\nvoid func_00023688(const char *path, paf::Image *img);\n#endif",
   "func_000236E8": "void func_000236E8(s32 arg0);",
-  "func_00023AF4": "void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);",
+  "func_00023AF4": "#ifdef __cplusplus\nvoid func_00023AF4(PmPageArray *pages, s32 n);\n#endif",
   "func_00023B28": "void func_00023B28(void *pages);",
   "func_00023C44": "void func_00023C44(struct Unk_func_00023C44_0 *arg0);",
   "func_00023CB8": "s32 func_00023CB8(s32, s32);",
@@ -878,7 +879,8 @@
   "VmViewCallbacks": "typedef struct VmViewCallbacks {\n    void *unk0;\n    void *unk4;\n    void *unk8;\n} VmViewCallbacks;",
   "VshDims": "typedef struct VshDims {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n} VshDims;",
   "hand_func_000060CC": "typedef float f32;",
-  "hand_func_00025D94": "typedef void (*func_ptr)(void);"
+  "hand_func_00025D94": "typedef void (*func_ptr)(void);",
+  "paf_Image": "#ifdef __cplusplus\nnamespace paf {\n/* 8-byte pair returned in v0/v1 by Image::ToBuffer (pixel buffer + ?) */\nstruct ImageBuffer {\n    void *pixels;\n    s32 unk4;\n};\nstruct ImageSize {\n    s32 width;\n    s32 height;\n};\nclass Image {\npublic:\n    u8 unk0[0x2C];\n    ImageSize size;         /* 0x2C */\n    ImageBuffer ToBuffer(bool);\n    ImageSize GetSize() const { return size; }\n};\n}\n#endif"
  },
  "vars": {
   "D_000178C4": "extern const char D_000178C4[];",

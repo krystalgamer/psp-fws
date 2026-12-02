@@ -1118,6 +1118,27 @@ typedef struct VmIface1A810 {
 
 typedef void (*func_ptr)(void);
 
+#ifdef __cplusplus
+namespace paf {
+/* 8-byte pair returned in v0/v1 by Image::ToBuffer (pixel buffer + ?) */
+struct ImageBuffer {
+    void *pixels;
+    s32 unk4;
+};
+struct ImageSize {
+    s32 width;
+    s32 height;
+};
+class Image {
+public:
+    u8 unk0[0x2C];
+    ImageSize size;         /* 0x2C */
+    ImageBuffer ToBuffer(bool);
+    ImageSize GetSize() const { return size; }
+};
+}
+#endif
+
 #ifndef __cplusplus
 typedef struct Arr_00004098 Arr_00004098;
 typedef struct Arr_000040EC Arr_000040EC;
@@ -1128,6 +1149,7 @@ typedef struct Class_0002ABF0 Class_0002ABF0;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
+typedef struct Image Image;
 typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
@@ -1978,7 +2000,9 @@ void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 void func_0000DC08(void *arg0);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
-void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);
+#ifdef __cplusplus
+void func_0000E06C(PmPageArray *pages, const VAlloc &a);
+#endif
 #ifdef __cplusplus
 void func_0000E07C(VStrArray *a);
 #endif
@@ -2284,8 +2308,13 @@ s32 func_00023394(void);
 s32 func_000233B8(s32 n);
 s32 func_000233F4(s32, s32, s32, s32);
 s32 func_00023660(void);
+#ifdef __cplusplus
+void func_00023688(const char *path, paf::Image *img);
+#endif
 void func_000236E8(s32 arg0);
-void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00023AF4(PmPageArray *pages, s32 n);
+#endif
 void func_00023B28(void *pages);
 void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);

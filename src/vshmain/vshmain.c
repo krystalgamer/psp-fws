@@ -5033,10 +5033,10 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_A69448CB);
 INCLUDE_ASM("nonmatchings/vshmain", _ZN3vsh11VersionFile3GetEPS0_);
 #endif
 
-void func_0000E06C(struct Unk_func_0000E06C_0 *arg0) {
-    arg0->unk0 = 0;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
+    pages->items = 0;
+    pages->count = 0;
+    pages->capacity = 0;
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E07C);
@@ -13610,7 +13610,17 @@ s32 func_000233B8(s32 n) {
 INCLUDE_ASM("nonmatchings/vshmain", func_000233F4);
 #endif
 
+#if FW_VERSION < 250
+void func_00023688(const char *path, paf::Image *img) {
+    paf::ImageSize sz;
+    sz = img->GetSize();
+    paf::ImageBuffer buf = img->ToBuffer(true);
+
+    func_000233F4((s32) path, sz.width, sz.height, (s32) buf.pixels);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00023688);
+#endif
 
 #if FW_VERSION < 201
 void func_000140FC(s32 arg0) {
@@ -13633,10 +13643,20 @@ void func_000236E8(s32 arg0) {
 #endif
 
 #if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManagerC2Ei);
+PageManager::PageManager(int n) {
+    this->view = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    this->callbacks = 0;
+    this->unk18 = 0;
+    this->unk1C = 0;
+    func_0000E06C(&this->pages, VAlloc());
+    func_00023AF4(&this->pages, n);
+}
+#else
+INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManagerC1Ei);
 #endif
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0002377C);
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/vshmain", _ZN11PageManager4InitEPN3paf4ViewE);
@@ -13705,11 +13725,11 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_1A62E6EA);
 INCLUDE_ASM("nonmatchings/vshmain", vsh_D0A3A365);
 #endif
 
-void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1) {
-    if (arg0->unk8 >= arg1) {
+void func_00023AF4(PmPageArray *pages, s32 n) {
+    if (pages->capacity >= n) {
 
     } else {
-        func_00023CB8((s32) arg0, arg1);
+        func_00023CB8((s32) pages, n);
     }
 }
 
