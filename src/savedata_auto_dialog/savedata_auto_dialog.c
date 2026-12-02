@@ -353,7 +353,14 @@ void func_000002E0(void) {
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 func_000002FC(void) {
+    func_000004DC(D_000209FC);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002FC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2902,7 +2909,18 @@ Class_0001FDF8::~Class_0001FDF8() {
     Clear();
 }
 
+#if FW_VERSION == 100
+void Class_0001FDF8::Init() {
+    unk4 = 0;
+    unk5 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009204);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

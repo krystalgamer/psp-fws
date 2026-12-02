@@ -129,6 +129,13 @@ public:
     virtual ~Class_0001FDF8();
     void Init() __asm__("func_00009204");
     void Clear() __asm__("func_00009220");
+
+    u8 unk4;
+    u8 unk5;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 #endif
 
@@ -793,6 +800,13 @@ struct Class_0001FDE0 {
 };
 struct Class_0001FDF8 {
     void *vptr;
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[0x2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_0001FE08 {
     void *vptr;
@@ -956,6 +970,7 @@ extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
 #endif
+extern s32 D_000209FC;
 extern s8 D_00020A00;
 extern u8 D_00020A01;
 #if FW_VERSION == 100
@@ -1133,7 +1148,7 @@ s32 func_000002A4(s32 arg0);
 s32 func_000002B4(s32 arg0);
 void func_000002E0(void);
 void func_000002EC(void);
-M2C_UNK func_000002FC(...);
+s32 func_000002FC(void);
 #if FW_VERSION == 100
 void func_00000304(void);
 #endif
