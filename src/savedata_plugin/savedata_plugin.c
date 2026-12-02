@@ -2389,7 +2389,20 @@ void func_00005C10(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005C10);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+Class_00020CB8::~Class_00020CB8() {
+    if (unk50 != 0) {
+        delete unk50;
+        unk50 = 0;
+    }
+    if (unk58 != 0) {
+        delete unk58;
+        unk58 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION > 100 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005C70);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005CEC);

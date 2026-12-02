@@ -396,19 +396,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00020CB8 is data (vptr = label - 8 + 8) */
-class Class_00020CB8 : public Class_000227B8 {
-public:
-    Class_00020CB8(s32 owner, s32 arg2);
-    virtual ~Class_00020CB8();
-    u8 pad3C[0x14];
-    s32 unk50;
-    u8 pad54[0x4];
-    s32 unk58;
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_000227B8_2 is data (vptr = label - 8 + 8) */
 class Class_000227B8_2 {
 public:
@@ -552,6 +539,19 @@ public:
     paf::MiconRCPtr<Mp_00005B94> unk24;
     paf::MiconRCPtr<Mp_00005BC4> unk28;
     u8 pad2C[0x8];
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020CB8 is data (vptr = label - 8 + 8) */
+class Class_00020CB8 : public Class_000227B8 {
+public:
+    Class_00020CB8(s32 owner, s32 arg2);
+    virtual ~Class_00020CB8();
+    u8 pad3C[0x14];
+    Class_00022560 *unk50;
+    u8 pad54[0x4];
+    Class_00021DA8 *unk58;
 };
 #endif
 
@@ -1579,9 +1579,9 @@ struct Class_00020CB8 {
     u8 padC[0x8];
     s32 unk14;
     u8 pad18[0x38];
-    s32 unk50;
+    Class_00022560 *unk50;
     u8 pad54[0x4];
-    s32 unk58;
+    Class_00021DA8 *unk58;
 };
 struct Class_00021038 {
     void *vptr;
