@@ -1127,7 +1127,19 @@ void func_000F0F90(void) {
     D_0017613A = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0FCC);
+s16 func_000F0FCC(u16 arg0) {
+    s16 i;
+
+    i = arg0;
+    if (i > 0) {
+        for (i--; i > 0; i--) {
+            if (M2C_AT((s16 *) &D_00177EA0 + i, s16, 0xA) != -1) {
+                break;
+            }
+        }
+    }
+    return i;
+}
 
 s16 func_000F1064(u16 arg0) {
     u16 sp2;
@@ -1189,7 +1201,12 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F135C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1EC4);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2800);
+s32 func_000F2800(s16 arg0, u8 *arg1) {
+    if (arg0 >= 3 && func_000DE8D0(arg1[arg0 - 1]) && !func_000DE8D0(arg1[arg0 - 2])) {
+        return 1;
+    }
+    return 0;
+}
 
 void func_000F289C(void) {
     if ((*(s16 *) &D_00177EA6 == 0) && (D_0017613A == 0)) {
@@ -1663,7 +1680,21 @@ loop_1:
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9150);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9294);
+void func_000F9294(void) {
+    struct {
+        u16 a;
+        u16 b;
+    } r;
+    s16 v;
+
+    if (D_0017AC40 != 0) {
+        v = 4;
+        v += 0x200;
+        r.a = D_0017AC4C;
+        r.b = D_0017AC48;
+        func_000CC658(D_0017AC40 - v, 2, &r);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9314);
 

@@ -237,7 +237,17 @@ s32 func_0010566C(s32 arg0) {
     return i;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001056C4);
+s32 func_001056C4(s32 arg0, s32 arg1, s32 arg2) {
+    s32 ret;
+
+    ret = arg0;
+    while (arg2--) {
+        *(u8 *) arg0 = *(u8 *) arg1;
+        arg0++;
+        arg1++;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105748);
 
@@ -254,7 +264,16 @@ u8 *func_001057F0(u8 *arg0, u8 *arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105860);
+void *func_00105860(void *arg0, s32 arg1, s32 arg2) {
+    void *ret;
+
+    ret = arg0;
+    while (arg2--) {
+        *(u8 *) arg0 = arg1;
+        arg0 = (u8 *) arg0 + 1;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001058D4);
 
