@@ -40,6 +40,13 @@ typedef struct NsuCallbacks {
     void (*unk18)(s32 event);
 } NsuCallbacks;
 
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} NsuInfo16;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000005CC {
@@ -247,6 +254,9 @@ extern s8 D_0000375C;
 extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
+#if FW_VERSION == 100
+extern paf::View *D_00003CE0;
+#endif
 extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
 extern paf::View *D_00003D10;
@@ -275,6 +285,9 @@ extern s32 D_000045E4;
 extern s32 D_000045F0;
 extern s32 D_00004600;
 extern s32 D_00004608;
+#if FW_VERSION == 100
+extern NsuInfo16 D_000046A0;
+#endif
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000E38;
 extern s32 func_00000E6C;
@@ -321,7 +334,14 @@ void func_0000117C(void);
 void func_00001360(void);
 void func_00001430(void);
 void func_00001438(void);
+#if FW_VERSION == 100
+void func_00001440(paf::PhWidget *w);
+#endif
+#if FW_VERSION == 100
+void func_0000149C(paf::PhWidget *w);
+#else
 void func_0000149C(void);
+#endif
 void func_00001528(s32 arg0, s32 arg1);
 void func_000016C8(void);
 void func_000016D4(void);
@@ -349,6 +369,7 @@ void func_00001A78(u8 ok);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
+s32 func_00001E08(NsuInfo16 *out);
 void func_00001E34(Class_00004490_2 *p, paf::View *view);
 void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);

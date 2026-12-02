@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -286,7 +286,17 @@ Str_000005CC::~Str_000005CC() {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", _ZN12Arr_00003514D1Ev);
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+void func_00000678(s32 arg0, s32 arg1) {
+    paf::View *v = D_00003CE0;
+
+    v->PageClose((const char *) arg0);
+    v->PageOpen((const char *) arg1, 0, 0);
+    v->PageActivate((const char *) arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000678);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -752,9 +762,23 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_0000433C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00001440(paf::PhWidget *w) {
+    w->vfunc50(vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    w->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001440);
+#endif
 
+#if FW_VERSION == 100
+void func_0000149C(paf::PhWidget *w) {
+    w->vfunc50(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    w->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000149C);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1181,7 +1205,17 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001D30);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00001E08(NsuInfo16 *out) {
+    if (D_00004600 < 0) {
+        return D_00004600;
+    }
+    *out = D_000046A0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E08);
+#endif
 #endif
 
 #if FW_VERSION < 282
