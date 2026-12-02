@@ -503,6 +503,14 @@ public:
 };
 #endif
 
+/* an array of words (data at +0x8, count at +0xC; real class unknown) */
+typedef struct PhArrS32 {
+    s32 unk0;
+    s32 unk4;
+    s32 *data;
+    u32 count;
+} PhArrS32;
+
 #ifdef __cplusplus
 /* an object holding its list widget at +0x20 (real class unknown) */
 struct PhListOwner {
@@ -1694,6 +1702,7 @@ extern s32 D_00022EC0;
 extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00023A2C;
 extern M2C_UNK D_00023FC4;
+extern char D_00024250[];
 extern float D_00024318;
 extern M2C_UNK D_00024550;
 extern s8 D_0002470C;
@@ -1709,6 +1718,12 @@ extern M2C_UNK D_00025020;
 extern M2C_UNK D_00025068;
 extern M2C_UNK D_000250D0;
 extern M2C_UNK D_00025100;
+#ifdef __cplusplus
+extern vec4 D_00025500; // size:0x10
+#endif
+#ifdef __cplusplus
+extern vec4 D_00025510; // size:0x10
+#endif
 extern u8 D_0002553E;
 extern s8 D_0002553F;
 extern s32 D_00026710;
@@ -2187,7 +2202,7 @@ void func_00012D9C(PhListOwner *obj);
 s32 func_00012DC0_v260(void);
 s32 func_00012DC8(void);
 s32 func_00012DD0(void);
-void *func_00012DE4(...);
+void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
 s32 func_00012E9C(s32, s32);
 /* the same function called with one argument (a C++ default argument?) */
@@ -2214,6 +2229,7 @@ void func_0001366C(s32 arg0);
 void func_00013688(s32 arg0);
 void func_00013694(s32 arg0);
 s32 func_000136B0(void);
+s32 func_000136B8(s32 a, s32 b, s32 c);
 void func_00013BA8(s32 arg0);
 void func_00014AE8(void);
 void func_00015390(void);
@@ -2370,6 +2386,7 @@ void func_0001FBB4(M2C_UNK **arg0);
 s32 func_0001FBEC(void);
 s32 func_0001FBF4(void);
 void func_0001FC40(void);
+void func_0001FCA4(paf::PhWidget *w, u8 on);
 s32 func_0001FCBC(void *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
@@ -2417,6 +2434,7 @@ s32 func_00022604(s32, void *);
 s32 func_00022734(s32, s32);
 void func_00022BAC(void *arg0);
 void func_00022BF8(void *arg0);
+void func_00022E30(s32 a);
 void func_00022F64(s32 arg0);
 s32 func_00022F88(s32, s32);
 void func_00024690(s32 arg0, s32 arg1);

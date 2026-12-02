@@ -1696,7 +1696,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FC40);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION < 201
+void func_0001FCA4(paf::PhWidget *w, u8 on) {
+    w->vfunc84(0, 0x13, on ? D_00025500 : D_00025510);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCA4);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
@@ -2255,7 +2261,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020500);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012DE4);
+void *func_00012DE4(void) {
+    paf::View *v = (paf::View *) paf::View::Find(D_00024250);
+    void *i;
+
+    if (v != NULL && (i = v->GetInterface(1)) != NULL) {
+        return i;
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010424);
 
@@ -3425,7 +3439,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00014E94);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000136B8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013BA8);
+void func_00013BA8(s32 arg0) {
+    if (func_000136B8(arg0, 1, 1) != 0) {
+        func_00022E30(arg0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150
