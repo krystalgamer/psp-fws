@@ -59,6 +59,7 @@ segments:
       - [0x5BC, c, common_gui_0004C8]
       - [0x16CC, c, common_gui_00164C]
       - [0x3840, c, common_gui_0037C0]
+      - [0x3888, c, common_gui_003808]
       - [0x3930, c, common_gui_0038B0]
       - [0x39F8, c, common_gui_0008C8]
       - [0x4500, c, common_gui_0016E8]
