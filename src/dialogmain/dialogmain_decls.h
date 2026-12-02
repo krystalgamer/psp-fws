@@ -213,6 +213,21 @@ struct Unk_vt_func_00003FD4_temp_v0 {
 };
 
 #ifdef __cplusplus
+int sce_paf_private_strcmp(const char *a, const char *b);
+/* the map's key comparison (a functor with an empty user dtor: each use takes a frame slot) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const Str_000010D4 &a, const Str_000010D4 &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
@@ -240,6 +255,8 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;                 /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v) {}
 };
 #endif
 
@@ -277,6 +294,7 @@ public:
     VMapVal &operator[](const Str_000010D4 &key) __asm__("func_000013A8");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00001804");
     VMapInsertResult Insert(const VMapPair &kv);
+    void Rebalance(VMapNode *n) __asm__("func_00001A74");
 };
 #endif
 
@@ -820,7 +838,7 @@ void func_00001280(void);
 void func_0000129C(void);
 void func_000012B8(void);
 s32 func_000012D0(void);
-void func_000012D4(void);
+void func_000012D4(const char *a, const char *b);
 void func_000012F0(void);
 void func_0000130C(void);
 s32 func_00001328(char *buf, const char *fmt, ...);
@@ -1090,7 +1108,7 @@ M2C_UNK sce_paf_private_sinf();
 #endif
 int sce_paf_private_snprintf(char *buf, u32 n, const char *fmt, ...);
 M2C_UNK sce_paf_private_sqrtf(...);
-M2C_UNK sce_paf_private_strcmp(...);
+int sce_paf_private_strcmp(const char *a, const char *b);
 M2C_UNK sce_paf_private_strcpy(...);
 M2C_UNK sce_paf_private_strlen(...);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);

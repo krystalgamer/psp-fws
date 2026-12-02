@@ -120,7 +120,22 @@ void VMap::Clear() {
     this->count = 0;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001734);
+// symbol: func_00001734
+VMapNode *VMap::FindNode(const Str_000010D4 &key) {
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001804);
 
@@ -983,7 +998,24 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000042CC);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000398C(void) {
+    if (++D_00008964 == 1) {
+        paf::PhWidget *w;
+        float t;
+
+        D_00008968 = 0;
+        w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E30);
+        t = 100.0f;
+        w->ShowFade(t, 1, 0);
+        w->SetInterval(100, 66.6666f, func_00001BF4, 0);
+        func_00001BF4(w, 0, 0, 0);
+        ((paf::PhWidget *) D_0000A288->FindWidget(D_00008960))->ShowFade(t, 1, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000398C);
+#endif
 #endif
 
 #if FW_VERSION == 100
