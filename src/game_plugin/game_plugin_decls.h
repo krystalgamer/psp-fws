@@ -13,114 +13,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int ShowButtonNavigation_Back(bool);
-    int ShowButtonNavigation_Enter(bool);
-    int BusyIcon_Dec();
-    int BusyIcon_Inc();
-    int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-};
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class DateTime {
-public:
-    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
-
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class Framework {
-public:
-    static Framework *Instance();
-
-    u8 unk0[0x90];
-    s32 unk90;      /* 0x90 (1.00): the language/region */
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-class PhMenuList : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-/* refcounted resource base (paf) */
-class MiconPointee {
-public:
-    virtual ~MiconPointee();
-    void AddRef();
-    void Release();
-
-    s32 refCount;
-};
-/* paf's smart pointer for MiconPointee-derived resources */
-template <class T> class MiconRCPtr {
-public:
-    MiconRCPtr(T *p = 0);
-    ~MiconRCPtr() {
-        if (ptr != 0) {
-            ptr->Release();
-        }
-    }
-    MiconRCPtr &operator=(T *p);
-    void AddRef();
-
-    T *ptr;
-};
-}
-/* MiconPointee-derived resources held by the module's MiconRCPtr instances (real classes unknown; named after their AddRef) */
-class Mp_00000A78 : public paf::MiconPointee {
-};
-class Mp_00000AA8 : public paf::MiconPointee {
-};
-}
-#endif
-
-#ifdef __cplusplus
 /* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
 extern "C++" {
 template <class T, int N> struct PafAt { u8 pad[N]; T f; };
@@ -145,32 +37,6 @@ template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
 #define LE16(p, N) (((PafLE16<N> *) (p))->v)
 #endif
 
-
-#ifdef __cplusplus
-typedef void (*GameTimerCb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-/* the game list widget (layout as in sysconf_plugin) */
-class PhXmList : public PhWidget {
-public:
-    static const char *WidgetType();
-    void SetLabelAlpha(float alpha, float time, float delay);
-    void SetOtherItemAlpha(float alpha, float time, float delay);
-    int ItemScale(int item, const vec4 &scale, float time, float delay);
-    /* the focused item, -1 when the list is empty */
-    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
-
-    u8 unk004[0x330 - 4];
-    s32 unk330;             /* +0x330 item count? */
-    u8 unk334[0x33C - 0x334];
-    s32 unk33C;             /* +0x33C focused item */
-};
-}
-}
-#endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
@@ -201,19 +67,6 @@ public:
 class Class_00011AE8_2 {
 public:
     virtual ~Class_00011AE8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* D_0001157C: the plugin's page manager (vtable D_00012158 - 8; D2 not in the binary) */
-class Class_00012158 : public PageManager {
-public:
-    Class_00012158(s32 arg1);
-    virtual ~Class_00012158();
-    virtual void Init(paf::View *view);
-    const char *GetPageName() const __asm__("func_000081FC");   /* the page for the mode unk30 */
-    int Shutdown() __asm__("func_000081A4");   /* clear, unload the view, reactivate the caller page */
-    s32 unk30;              /* +0x30 page mode (-1: none) */
 };
 #endif
 
@@ -281,23 +134,6 @@ typedef struct GameSfoKey {
 typedef s32 (*GameSortCmp)(void *a, void *b);
 
 #ifdef __cplusplus
-/* layout as in paf (src/paf) */
-namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-}
-#endif
-
-#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr in game_plugin_0075DC (real class unknown; AddRef func_00008020) */
 class Rc_00008020 {
 public:
@@ -351,44 +187,6 @@ typedef struct GameItem {
 } GameItem;
 
 #ifdef __cplusplus
-extern "C" char PRX_ZERO;
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00000E88 {
-public:
-    Str_00000E88() : buf(&PRX_ZERO), len(0) {}
-    char *buf;              /* u16 characters */
-    s32 len;
-    ~Str_00000E88();
-    Str_00000E88 &operator=(const Str_00000E88 &o);
-    Str_00000E88 &Assign(const u16 *s, s32 n) __asm__("func_00003F78");
-    Str_00000E88 &operator=(const u16 *s) __asm__("func_00003B64");
-};
-/* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
-class Str_00000E88Local {
-public:
-    Str_00000E88Local() {}
-    Str_00000E88Local(const u16 *s) { str = s; }
-    Str_00000E88 str;
-    s32 unk08[3];
-};
-extern "C++" {
-enum Locale {};
-namespace vsh {
-    const wchar_t *GetString_Enter(Locale l);
-    const wchar_t *GetString_Back(Locale l);
-}
-}
-/* vsh::SetButtonNavigationString_* return the previous string */
-Str_00000E88Local GameSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
-Str_00000E88Local GameSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
-/* set a label's text through a string temporary (built after the branches that pick the text) */
-static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
-{
-    label->vfuncB0(&Str_00000E88Local(text).str, 0);
-}
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); 12 bytes */
 class Str_00000EA0 {
 public:
@@ -396,21 +194,14 @@ public:
     s32 len;
     s32 unk8;
     ~Str_00000EA0();
+    Str_00000EA0 &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
 };
-#endif
-
-#ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
-   string member (same workaround as opening_plugin's OpArg) */
-class GameArg {
-public:
-    s32 type;
-    s32 value;
-    Str_00000EA0 str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+/* a plugin's interface table (Module::GetInterface(1)) */
+struct GamePluginIface {
+    void (*unk0)(void);
+    void (*unk4)(void);
+    void (*unk8)(void);
 };
-GameArg GameViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 struct Unk_func_00005C88_temp_v0_2 {
@@ -635,14 +426,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* the job argument of the delete job (func_0000465C / func_000044E4) */
-struct GameDelReq {
-    paf::PhScene *scene;
-    VListItem *item;
-};
-#endif
-
-#ifdef __cplusplus
 /* a cancellable job slot (state 1: running, 3: cancelled) */
 class GameJob {
 public:
@@ -655,11 +438,12 @@ public:
 /* the entries of D_000115B0's list */
 class GameListEntry : public VListItem {
 public:
-    u8 unk08[0xC - 0x8];
+    s32 type;               /* +0x08 */
     GameJob jobA;           /* +0x0C */
     GameJob jobB;           /* +0x1C */
     u8 unk2C[0x3C - 0x2C];
     const char *path;       /* +0x3C */
+    s32 pathLen;            /* +0x40 */
 };
 #endif
 
@@ -698,6 +482,255 @@ public:
     VMapNode *First() __asm__("func_000010AC");
     void Clear();
 };
+void func_00000E6C(VMap *map);
+/* 1.00 layout (as dialogmain's) */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_00000E6C(&this->map);
+    }
+    Str_00000EA0 name;
+    Str_00000EA0 module;
+    GamePluginIface iface;
+    Str_00000EA0 rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): the language/region */
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+class PhMenuList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+/* refcounted resource base (paf) */
+class MiconPointee {
+public:
+    virtual ~MiconPointee();
+    void AddRef();
+    void Release();
+
+    s32 refCount;
+};
+/* paf's smart pointer for MiconPointee-derived resources */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    ~MiconRCPtr() {
+        if (ptr != 0) {
+            ptr->Release();
+        }
+    }
+    MiconRCPtr &operator=(T *p);
+    void AddRef();
+
+    T *ptr;
+};
+}
+/* MiconPointee-derived resources held by the module's MiconRCPtr instances (real classes unknown; named after their AddRef) */
+class Mp_00000A78 : public paf::MiconPointee {
+};
+class Mp_00000AA8 : public paf::MiconPointee {
+};
+}
+#endif
+
+#ifdef __cplusplus
+typedef void (*GameTimerCb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+/* the game list widget (layout as in sysconf_plugin) */
+class PhXmList : public PhWidget {
+public:
+    static const char *WidgetType();
+    void SetLabelAlpha(float alpha, float time, float delay);
+    void SetOtherItemAlpha(float alpha, float time, float delay);
+    int ItemScale(int item, const vec4 &scale, float time, float delay);
+    void FocusOut(float time);
+    void FocusIn(float time);
+    void ShowItems(float time, float delay);
+    void BlinkStart(float delay);
+    void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+
+    u8 unk004[0x330 - 4];
+    s32 unk330;             /* +0x330 item count? */
+    u8 unk334[0x33C - 0x334];
+    s32 unk33C;             /* +0x33C focused item */
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+/* D_0001157C: the plugin's page manager (vtable D_00012158 - 8; D2 not in the binary) */
+class Class_00012158 : public PageManager {
+public:
+    Class_00012158(s32 arg1);
+    virtual ~Class_00012158();
+    virtual void Init(paf::View *view);
+    const char *GetPageName() const __asm__("func_000081FC");   /* the page for the mode unk30 */
+    int Shutdown() __asm__("func_000081A4");   /* clear, unload the view, reactivate the caller page */
+    s32 unk30;              /* +0x30 page mode (-1: none) */
+};
+#endif
+
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
+   string member (same workaround as opening_plugin's OpArg) */
+class GameArg {
+public:
+    s32 type;
+    s32 value;
+    Str_00000EA0 str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+GameArg GameViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
+#ifdef __cplusplus
+/* the job argument of the delete job (func_0000465C / func_000044E4) */
+struct GameDelReq {
+    paf::PhScene *scene;
+    VListItem *item;
+};
+#endif
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf) */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C" char PRX_ZERO;
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_00000E88 {
+public:
+    Str_00000E88() : buf(&PRX_ZERO), len(0) {}
+    char *buf;              /* u16 characters */
+    s32 len;
+    ~Str_00000E88();
+    Str_00000E88 &operator=(const Str_00000E88 &o);
+    Str_00000E88 &Assign(const u16 *s, s32 n) __asm__("func_00003F78");
+    Str_00000E88 &operator=(const u16 *s) __asm__("func_00003B64");
+};
+/* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
+class Str_00000E88Local {
+public:
+    Str_00000E88Local() {}
+    Str_00000E88Local(const u16 *s) { str = s; }
+    Str_00000E88 str;
+    s32 unk08[3];
+};
+extern "C++" {
+enum Locale {};
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale l);
+    const wchar_t *GetString_Back(Locale l);
+}
+}
+/* vsh::SetButtonNavigationString_* return the previous string */
+Str_00000E88Local GameSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+Str_00000E88Local GameSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+/* set a label's text through a string temporary (built after the branches that pick the text) */
+static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
+{
+    label->vfuncB0(&Str_00000E88Local(text).str, 0);
+}
 #endif
 
 #ifdef __cplusplus
@@ -855,9 +888,11 @@ struct VStr {
 #endif
 
 extern const char D_00010698[];
+extern const char D_00010B38[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
+extern const float D_00010EA8;
 extern const char D_00011378[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
@@ -882,6 +917,10 @@ extern Class_00011F38 D_000115B0;
 extern s32 D_000115D4;
 extern s32 D_000115D8;
 extern s32 D_00011620;
+extern s32 D_00011660;
+extern s32 D_00011664_v100;
+extern s32 D_00011668;
+extern s32 D_0001166C;
 extern GameExitCb *D_00011670;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00011674_v100;
@@ -893,7 +932,11 @@ extern s32 D_00011684;
 extern s32 D_00011694;
 extern s32 D_00011698;
 extern s32 D_000116A4;
+#ifdef __cplusplus
+extern paf::Module *D_000116A8;
+#endif
 extern s32 D_000116AC_v100;
+extern s32 D_000116B0;
 extern s32 D_000116C4;
 extern s32 D_000116C8;
 extern s32 D_000116CC;
@@ -910,6 +953,13 @@ extern s32 D_00011890;
 extern M2C_UNK D_00011980;
 extern const char D_000119C4[];
 extern const char D_000119D0[];
+extern const char D_000119F8[];
+extern const char D_00011A08[];
+extern const char D_00011A18[];
+extern const char D_00011A28[];
+extern const char D_00011A30[];
+extern const char D_00011A3C[];
+extern const char D_00011A4C[];
 extern M2C_UNK D_00011AC8;
 extern M2C_UNK D_00011AD8;
 extern M2C_UNK D_00011AE8;
@@ -994,6 +1044,12 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK D_000122E8(...);
+#ifdef __cplusplus
+/* paf::PhHandler::KillTimerCB called as a free function (argument order differs from the member call) */
+int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+#endif
+/* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
+void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");
 void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
@@ -1025,6 +1081,7 @@ void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00000458(void);
 void func_0000045C(void);
 void func_00000474(void);
+void func_000004D0(void);
 s32 func_000004E8(s32 arg0);
 s32 func_0000050C(s32 arg0);
 void func_00000510(void);
@@ -1117,6 +1174,7 @@ void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg);
 s32 func_00002B38(void);
 s32 func_00002B8C(void);
 void func_00002BB0(float time, float delay);
+void func_00002C88(float t);
 s32 func_00002CEC(void);
 u8 func_00002D00(void);
 void func_00002D08(float t);
@@ -1133,14 +1191,29 @@ void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000033F4(void);
 void func_000035AC(void);
 #ifdef __cplusplus
+void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
 void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
+#ifdef __cplusplus
+void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000036CC(void);
 void func_000036D4(void);
+#ifdef __cplusplus
+void func_000038E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000039C4(void);
+#ifdef __cplusplus
+void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1184,7 +1257,9 @@ void func_00004D08(paf::PhWidget *label, const GameEntry *e);
 void func_00004EB0(paf::PhWidget *plane);
 #endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void func_0000577C(s32 page);
+#ifdef __cplusplus
+void func_0000577C(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1215,18 +1290,19 @@ s32 func_00006768(void);
 #else
 void func_00006768(void);
 #endif
+#ifdef __cplusplus
+void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
+#endif
 void func_00006974(void);
 #ifdef __cplusplus
 void func_00006B24(bool on, float t);
-/* func_00006B84 passes only `on` (t is left in $f12) */
-extern "C++" void func_00006B24_on(bool on) __asm__("func_00006B24");
 #endif
-void func_00006B84(void);
+void func_00006B84(float t);
 void func_00006BA0(bool flag);
 void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
-s32 func_00006F48(void);
+void func_00006F48(void);
 void func_00007024(s32 arg0);
 s32 func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
@@ -1401,6 +1477,7 @@ M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
+void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(s32 result, paf::PhWidget *plane), s32 a4, s32 a5, void *arg);
 #endif
@@ -1409,6 +1486,9 @@ void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 void sceVshCommonGui_57F57F40(s32 gui);
 void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
 void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
+#ifdef __cplusplus
+s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
+#endif
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
@@ -1426,7 +1506,12 @@ s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
 s32 sce_paf_private_wcslen(const u16 *s);
-M2C_UNK vsh_B55C095C(M2C_UNK *);
+s32 vsh_7DA81064(s32 a, s32 b);
+s32 vsh_80FB409B(void);
+s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
+s32 vsh_B55C095C(s32 *p);
+s32 vsh_F1A72B42(s32 *p);
+s32 vsh_FDEE4109(void);
 
 #ifdef __cplusplus
 }

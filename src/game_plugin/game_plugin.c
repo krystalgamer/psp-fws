@@ -174,7 +174,21 @@ void func_00000474(void)
 
 INCLUDE_RODATA("nonmatchings/game_plugin", D_00010698);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_000004D0);
+void func_000004D0(void)
+{
+    InputDevice_PspPad_Lock();
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    GamePluginIface *iface = (GamePluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name.Assign(D_00010698);
+    param.module.Assign("game_plugin");
+    param.iface = *iface;
+    param.rco.Assign("flash0:/vsh/resource/auth_plugin.rco");
+    param.unk34 = 0x31;
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00000474);
+}
 
 void func_000005D4(s32 arg0, s32 result)
 {
