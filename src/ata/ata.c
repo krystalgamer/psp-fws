@@ -287,7 +287,67 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaSelectDevice);
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckXferReady);
 
+#if FW_VERSION < 150
+s32 sceAtaAccessDataPort(SceAtaDrive *drive, s32 mode, s32 a2, u32 size)
+{
+	s32 ret = 0;
+	s32 n = 0;
+	s32 done;
+	s32 left = size;
+	s32 intr;
+
+	if (drive == NULL)
+		return 0x80010016;
+	switch (mode) {
+	case 4:
+		for (done = 0; done < (s32)size; done += n) {
+			ret = sceAtaCheckXferReady(drive->driveId, a2, mode);
+			left -= n;
+			if (ret != 0)
+				return ret;
+			n = (left < (s32)drive->byteLimit) ? left : (s32)drive->byteLimit;
+			ret = func_00000E3C(drive, a2, n);
+			if (ret != 0)
+				return ret;
+		}
+		break;
+	case 2:
+		for (done = 0; done < (s32)size; done += n) {
+			ret = sceAtaCheckXferReady(drive->driveId, a2, mode);
+			left -= n;
+			if (ret != 0)
+				return ret;
+			n = (left < (s32)drive->byteLimit) ? left : (s32)drive->byteLimit;
+			ret = func_00000E8C(drive, a2, n);
+			if (ret != 0)
+				return ret;
+		}
+		break;
+	case 0x80:
+		intr = sceKernelCpuSuspendIntr();
+		ret = func_00000E3C(drive, a2, size);
+		if (ret != 0) {
+			sceKernelCpuResumeIntr(intr);
+			return ret;
+		}
+		sceKernelCpuResumeIntr(intr);
+		break;
+	default:
+		return 0x80211006;
+	}
+	do {
+		sceAtaWaitBusBusy1();
+	} while (ret == ATA_ETIMEDOUT);
+	if (ret != 0)
+		return ret;
+	if (ATA_STATUS & 1)
+		return 0x8021100F;
+	sceAtaWaitBusBusy2();
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPort);
+#endif
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckPacketCmdComplete);
 
