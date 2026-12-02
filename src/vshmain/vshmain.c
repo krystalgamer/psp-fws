@@ -7140,11 +7140,25 @@ void func_0000A658(s32 arg0, M2C_UNK arg1) {
 
 #if FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshmain", func_000082CC);
+
+s32 func_00008304(s32 kind) {
+    switch (kind) {
+    case 2:
+        return func_0000A620(D_0003089C, 1);
+    case 3:
+        return func_0000A620(D_0003089C, 4);
+    case 4:
+        return func_0000A620(D_0003089C, 8);
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/vshmain", func_00008304);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00008304);
-
 INCLUDE_ASM("nonmatchings/vshmain", func_0000837C);
 #endif
 
@@ -7314,7 +7328,23 @@ u8 func_00008D18(u8 arg0) {
     return temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00008D2C);
+void func_00008D2C(s32 kind, s32 arg) {
+    switch (kind) {
+    case 0:
+        break;
+    case 1:
+        func_0000C7D8(D_0003089C, 0, arg);
+        break;
+    case 2:
+        func_0000C7D8(D_0003089C, 7, arg);
+        break;
+    case 3:
+        func_0000C7D8(D_0003089C, 3, arg);
+        break;
+    case 4:
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -8399,22 +8429,22 @@ void func_0000B150(void *arg0, s32 arg1) {
     if ((temp_v1 & 0x100) == 0) {
         if ((temp_v1 & 0x400) == 0) {
             if (temp_v1 & 0x200) {
-                var_s0 = func_0000A620((s32) arg0, 1);
+                var_s0 = func_0000A620(arg0, 1);
                 var_s2 = 2;
             } else {
-                var_s0 = func_0000A620((s32) arg0, 0xB);
+                var_s0 = func_0000A620(arg0, 0xB);
                 var_s2 = 0;
             }
         } else {
-            var_s0 = func_0000A620((s32) arg0, 4);
+            var_s0 = func_0000A620(arg0, 4);
             var_s2 = 3;
         }
     } else {
-        var_s0 = func_0000A620((s32) arg0, 8);
+        var_s0 = func_0000A620(arg0, 8);
         var_s2 = 4;
     }
     if (var_s0 < 0) {
-        var_s0 = func_0000A620((s32) arg0, 0xB);
+        var_s0 = func_0000A620(arg0, 0xB);
         var_s2 = 0;
     }
     if (func_0000D738((s32) arg0) != 0) {
