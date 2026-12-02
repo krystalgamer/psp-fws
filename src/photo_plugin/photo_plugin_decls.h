@@ -38,11 +38,18 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhXmList {
+class PhXmList : public PhWidget {
 public:
     static int UpdateItems();
+    static const char *WidgetType();
+    int SetItemType(int, int);
+    int ScrollUp(float, PhEvent *);
+    int ScrollDown(float, PhEvent *);
 };
 }
+/* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
+#define PHOTO_WIDGET_CAST(T, W) \
+    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
 class PhHandler {
 public:
@@ -496,6 +503,71 @@ public:
 };
 #endif
 
+/* an array of words (data at +0x8, count at +0xC; real class unknown) */
+typedef struct PhArrS32 {
+    s32 unk0;
+    s32 unk4;
+    s32 *data;
+    u32 count;
+} PhArrS32;
+
+#ifdef __cplusplus
+/* an object holding its list widget at +0x20 (real class unknown) */
+struct PhListOwner {
+    u8 unk0[0x20];
+    paf::PhXmList *list;
+};
+#endif
+
+#ifdef __cplusplus
+/* a widget-like object whose vtable slots 0x24/0x28 take no args (real class unknown) */
+class PhVObj {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+};
+#endif
+
+#ifdef __cplusplus
+/* the objects in D_00031B38/D_00031B3C/D_00031B40 (real class unknown): the photo_plugin event
+   callbacks forward to vtable slots 2/3 */
+class PhotoListener {
+public:
+    virtual ~PhotoListener();
+    virtual void OnEvent(s32 widget, void *event, void *arg); /* +0x8 */
+    virtual void OnEvent2(s32 a, s32 b, s32 c);             /* +0xC */
+};
+#endif
+
+/* the object returned by func_00012DE4: starts with a callback */
+typedef struct PhotoMode {
+    void (*cb)(s32 state);
+} PhotoMode;
+
+#ifdef __cplusplus
+/* the object in D_00031B48 (real class unknown): vtable slot 1 shuts it down, then it is deleted
+   (no virtual destructor) */
+class PhotoTask {
+public:
+    virtual void vfunc00();
+    virtual void Term(); /* +0x4 */
+};
+#endif
+
+/* four words copied as one value (real type unknown) */
+typedef struct Quad {
+    s32 w[4];
+} Quad;
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00003814) */
 class Rc_00003814 {
@@ -512,6 +584,20 @@ public:
     char *buf;
     ~Str_0000389C();
 };
+#endif
+
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
+   string member (same workaround as opening_plugin's OpArg) */
+class PhotoArg {
+public:
+    s32 type;
+    s32 value;
+    Str_0000389C str;
+    u8 unkC[0x14];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+PhotoArg PhotoViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -1238,6 +1324,45 @@ public:
     VStr &Assign(const char *s, s32 n);
     void Assign(const char *s);
 };
+extern char PRX_ZERO;
+/* VStr plus its (inline) construct-from-buffer ctor; only the substring helper uses it */
+class VStrN : public VStr {
+public:
+    VStrN(const char *s, s32 n) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Assign(s, n);
+    }
+    ~VStrN(); /* = one of the Str_* D1s (not called here) */
+};
+/* VStr plus its (inline) copy ctors */
+class VStrC : public VStr {
+public:
+    VStrC(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    VStrC(const char *s) {
+        len = 0;
+        buf = &PRX_ZERO;
+        Assign(s);
+    }
+    ~VStrC();
+};
+#endif
+
+#ifdef __cplusplus
+/* an object with a VStr at +0x4 (real class unknown) */
+struct PhStrHolder {
+    s32 unk0;
+    VStr str;
+};
+/* an object with a C string at +0x4 (real class unknown) */
+struct PhCStrHolder {
+    s32 unk0;
+    const char *str;
+};
 #endif
 
 #ifdef __cplusplus
@@ -1316,13 +1441,19 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct PhVObj PhVObj;
 typedef struct PhXmList PhXmList;
+typedef struct PhotoArg PhotoArg;
+typedef struct PhotoListener PhotoListener;
+typedef struct PhotoTask PhotoTask;
 typedef struct Rc_00003814 Rc_00003814;
 typedef struct Str_0000389C Str_0000389C;
 typedef struct Str_000038CC Str_000038CC;
 typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
+typedef struct VStrC VStrC;
+typedef struct VStrN VStrN;
 typedef struct VWStr VWStr;
 struct Arr_0000970C {
     void *vptr;
@@ -1520,7 +1651,21 @@ struct PhHandler {
 struct PhSRender {
     void *vptr;
 };
+struct PhVObj {
+    void *vptr;
+};
 struct PhXmList {
+    void *vptr;
+};
+struct PhotoArg {
+    void *vptr;
+    u8 pad4[0x8];
+    u8 unkC[0x14];
+};
+struct PhotoListener {
+    void *vptr;
+};
+struct PhotoTask {
     void *vptr;
 };
 struct Rc_00003814 {
@@ -1541,6 +1686,12 @@ struct VMap {
 struct VStr {
     void *vptr;
 };
+struct VStrC {
+    void *vptr;
+};
+struct VStrN {
+    void *vptr;
+};
 struct VWStr {
     void *vptr;
 };
@@ -1551,12 +1702,15 @@ extern s32 D_00022EC0;
 extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00023A2C;
 extern M2C_UNK D_00023FC4;
+extern char D_00024250[];
+extern float D_00024318;
 extern M2C_UNK D_00024550;
 extern s8 D_0002470C;
 extern u8 D_0002470D;
 extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern M2C_UNK D_00024E8C;
+extern char D_00024E98[];
 extern s32 D_00024EC8;
 extern M2C_UNK D_00024EF0;
 extern s32 D_00025008;
@@ -1564,6 +1718,12 @@ extern M2C_UNK D_00025020;
 extern M2C_UNK D_00025068;
 extern M2C_UNK D_000250D0;
 extern M2C_UNK D_00025100;
+#ifdef __cplusplus
+extern vec4 D_00025500; // size:0x10
+#endif
+#ifdef __cplusplus
+extern vec4 D_00025510; // size:0x10
+#endif
 extern u8 D_0002553E;
 extern s8 D_0002553F;
 extern s32 D_00026710;
@@ -1573,6 +1733,9 @@ extern s8 D_0002672F;
 extern s32 D_000268E0;
 extern s32 D_00026908;
 extern func_ptr D_0002E4E4[];
+extern char D_0002E540[];
+extern char D_0002E570[];
+extern char D_0002EDE4[];
 extern s32 D_0002EFC8;
 extern M2C_UNK D_0002F000;
 extern M2C_UNK D_0002F0E0;
@@ -1612,6 +1775,7 @@ extern void *D_00031B38;
 extern void *D_00031B3C;
 extern struct Unk_D_00031B40 *D_00031B40;
 extern s32 D_00031B44;
+extern PhotoTask *D_00031B48;
 extern struct Unk_D_00031B84 *D_00031B84;
 extern u8 D_00031BB9;
 extern s8 D_00031BE4;
@@ -1649,7 +1813,6 @@ extern M2C_UNK func_00004B04;
 extern s32 func_00006C34;
 extern s32 func_0000738C;
 extern s32 func_000076C0;
-extern M2C_UNK func_00009CB8;
 extern M2C_UNK func_0000F304;
 extern M2C_UNK func_00011470;
 extern s32 func_0001AD40;
@@ -1735,8 +1898,12 @@ s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);
+void func_00000678(s32 widget, void *event, void *arg);
+void func_000006D4(s32 a, s32 b, s32 c);
 void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0000076C(s32 arg0, void *arg1);
+void func_00000890(s32 widget, void *event, void *arg);
+void func_000008EC(s32 a, s32 b, s32 c);
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00000984(s32 arg0, void *arg1);
 void func_000009D0(s32 arg0);
@@ -1752,14 +1919,19 @@ void func_000010B8(void);
 void func_000010E8(s32 arg0, void *arg1);
 void func_000011A0(s32 arg0, void *arg1);
 void func_000013C8(s32 arg0, void *arg1);
+void func_0000140C(s32 widget, void *event);
+void func_00001470(s32 widget, void *event);
 void func_000014D4(s32 arg0, void *arg1);
 void func_00001518(s32 arg0, void *arg1);
+void func_00001560(void);
 void func_000015B0(s32 arg0, s32 arg1);
 void func_000015D4(s32 arg0, s32 arg1);
 void func_000015F8(s32 arg0, s32 arg1);
 void func_0000161C(s32 arg0, s32 arg1);
 s32 func_00001640(s32, s32, s32, s32);
+void func_00001BB0(s32 a, float f);
 void func_00001F80(s32 arg0, void *arg1);
+void func_000020B8(paf::PhWidget *w);
 void func_0000215C(s32 arg0, void *arg1);
 void func_000021A0(s32 arg0, void *arg1);
 void func_000021E4(s32 arg0, void *arg1);
@@ -1771,19 +1943,32 @@ void func_00002360(s32 arg0, void *arg1);
 void func_000023AC(s32 arg0, void *arg1);
 void func_000023F8(s32 arg0, void *arg1);
 void func_00002444(s32 arg0, void *arg1);
+void func_000025C4(s32 widget, void *event);
+void func_00002764(s32 arg0, void *arg1);
 void func_000027FC(s32 arg0, void *arg1);
+void func_00002838(s32 arg0, void *arg1);
+void func_00002874(s32 arg0, void *arg1);
+void func_000028B0(paf::PhWidget *w);
 void func_00002914(void *arg0, void *arg1);
 void func_00002940(void *arg0, void *arg1);
+void func_0000296C(void);
+void func_00002B54(void);
+void func_00002B70(s32 action);
 void func_00002E40(s32 arg0);
 void func_00002E6C(void **arg0);
 void func_00002E94(void **arg0);
+void func_00003224(paf::View *view);
 void func_000032A4(void);
+void func_00003384(void);
 M2C_UNK func_00003764(M2C_UNK, M2C_UNK);
 s32 func_00003814(s32);
 void func_0000385C(void);
 void func_0000387C(void);
 s32 func_0000389C(s32);
 s32 func_000038CC(s32);
+#ifdef __cplusplus
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n);
+#endif
 s32 func_00003A1C(s32);
 void func_00003BA4(s32 arg0, s32 arg1);
 s32 func_00003C90(void *arg0);
@@ -1822,6 +2007,7 @@ void func_00006BF4(void ***);
 void func_00006C40(struct Unk_vt_func_00006C40_arg0 **arg0, struct Unk_vt_func_00006C40_arg1 **arg1);
 s32 func_00006E78(s32);
 void func_00006EA8(void *arg0);
+s32 func_00006F04(void *arg0, f32 time);
 M2C_UNK func_00007000(...);
 void func_000071D8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000729C(void ***);
@@ -1844,6 +2030,8 @@ void func_00009C28(void *arg0, void **arg1);
 s32 func_00009C30(void);
 s32 func_00009C34(s32, s32);
 void func_00009C88(void);
+void func_00009CB8(s32 a, s32 b);
+void func_00009CDC(s32 a, s32 b);
 void func_00009DB4(struct Unk_func_00009DB4_0 *arg0);
 void func_00009DF4(struct Unk_func_00009DF4_0 *arg0);
 s32 func_00009E34(void);
@@ -1955,6 +2143,7 @@ M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(void *arg0);
 void func_0000F680(void);
 void func_0000F87C(void *arg0);
+void func_0000FAD4(s32 a0, s32 a1, s32 a2, const char *page);
 void func_0000FE80(void);
 void func_0000FE88(void);
 void func_0000FE90(void);
@@ -1986,6 +2175,7 @@ void func_000115D8(M2C_UNK **arg0);
 s32 func_00011848(void);
 s32 func_00011B28(void);
 s32 func_00011E20(s32, s32, s32);
+void func_0001202C(s32 arg0, s32 arg1);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
@@ -2002,15 +2192,22 @@ void func_00012A48(void);
 void func_00012A68(void);
 s32 func_00012A8C(void);
 void *func_00012B74(void **arg0);
+s32 func_00012C1C(void);
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
+void func_00012CEC(void *p, s32 *v);
 s32 func_00012D5C(void);
+void func_00012D60(s32 a);
 s32 func_00012D7C(s32 *arg0, s32 arg1);
+void func_00012D9C(PhListOwner *obj);
 s32 func_00012DC0_v260(void);
 s32 func_00012DC8(void);
 s32 func_00012DD0(void);
-void *func_00012DE4(...);
+void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
-s32 func_00012E9C(M2C_UNK, M2C_UNK);
+s32 func_00012E9C(s32, s32);
+/* the same function called with one argument (a C++ default argument?) */
+void *func_00012E9C_1(s32) __asm__("func_00012E9C");
+void func_00012F24(s32 a, s32 b);
 M2C_UNK func_00013074(s32, s32, M2C_UNK);
 s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
@@ -2032,6 +2229,7 @@ void func_0001366C(s32 arg0);
 void func_00013688(s32 arg0);
 void func_00013694(s32 arg0);
 s32 func_000136B0(void);
+s32 func_000136B8(s32 a, s32 b, s32 c);
 void func_00013BA8(s32 arg0);
 void func_00014AE8(void);
 void func_00015390(void);
@@ -2085,6 +2283,8 @@ M2C_UNK func_00019258(void *);
 #if FW_VERSION == 100
 s32 func_000193F8(s32);
 #endif
+s32 func_000194C4(PhVObj *o);
+s32 func_0001951C(PhVObj *o);
 #if FW_VERSION == 100
 void func_00019544(s32 arg0, s32 arg1);
 #endif
@@ -2095,6 +2295,8 @@ void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(void *arg0);
 s32 func_0001A5EC(s32, s32);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
+void func_0001A738(u8 *obj, const Quad *q);
+void func_0001A7F0(u8 *obj, s32 v);
 s32 func_0001A814(s32, s32);
 s32 func_0001A8A8(s32, s32, s32);
 s32 func_0001A984(s32);
@@ -2104,12 +2306,14 @@ void func_0001AD18(void ***arg0);
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0001B350(void);
+void func_0001B35C(void *arg0);
 s32 func_0001B4C4(s32);
+void func_0001B4E8(void *arg0);
 void func_0001B52C(s32 arg0);
 void func_0001B674(struct Unk_func_0001B674_0 *arg0);
 s32 func_0001B718(s32);
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0);
-s32 func_0001B778(s32);
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time);
+s32 func_0001B778(s32 arg0);
 s32 func_0001B7B4(s32);
 void func_0001B880(s32 arg0, s32 arg1);
 void func_0001B8BC(void);
@@ -2124,7 +2328,13 @@ void func_0001C92C(void ***);
 void func_0001C948(M2C_UNK **arg0);
 void func_0001C970(M2C_UNK **arg0);
 u64 func_0001C9E8(void *self);
+#ifdef __cplusplus
+VStrC func_0001CA60(const PhStrHolder *h);
+#endif
 s32 func_0001CB00(void);
+#ifdef __cplusplus
+VStrC func_0001CBD4(void);
+#endif
 s32 func_0001CC7C(s32);
 s32 func_0001CDD4(void *arg0);
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
@@ -2144,6 +2354,9 @@ void func_0001E194(void);
 void func_0001E1B4(void);
 void func_0001E1D4(void *arg0);
 void func_0001E428(void);
+#ifdef __cplusplus
+VStrC func_0001E5D8(const PhStrHolder *h);
+#endif
 void func_0001E614(s32 **arg0);
 void func_0001E63C(s32 **arg0);
 void func_0001E674(void *arg0);
@@ -2162,6 +2375,7 @@ void func_0001E7D4(M2C_UNK **arg0);
 s32 func_0001E80C(void);
 s32 func_0001E814(void *arg0);
 void func_0001EEBC(s32 arg0);
+f32 func_0001F3A8(const f32 *v);
 #if FW_VERSION == 100
 float func_0001F424(void *arg0, void *arg1);
 #endif
@@ -2173,10 +2387,12 @@ void func_0001FBB4(M2C_UNK **arg0);
 s32 func_0001FBEC(void);
 s32 func_0001FBF4(void);
 void func_0001FC40(void);
+void func_0001FCA4(paf::PhWidget *w, u8 on);
 s32 func_0001FCBC(void *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
 M2C_UNK func_0001FFA8(s32);
+void func_00020250(void *p);
 void func_000202FC(void);
 void func_0002042C(s32 arg0, void *arg1);
 void func_00020778(float, M2C_UNK *);
@@ -2187,6 +2403,10 @@ void func_00020E78(void);
 void func_00020E98(s32 *arg0, s32 arg1);
 s32 func_00020EB8(s32 arg0, void *arg1);
 void func_00020F80(s32 arg0);
+void func_00021004(s32 arg0);
+void func_00021390(s32 arg0, s32 arg1);
+void func_00021450(s32 arg0);
+void func_000214B8(s32 arg0);
 s32 func_0002158C(s32);
 void func_000215CC(void *arg0);
 void func_0002160C(void *arg0);
@@ -2208,12 +2428,14 @@ void func_00021E00(s32 **arg0);
 void func_00021E38(s32 **arg0);
 s32 func_00021E50(s32, s32, s32, s32);
 void func_00021E58(s32 arg0, s32 arg1);
+void func_00021EC4(PhListOwner *obj);
 s32 func_00021F20(s32);
 s32 func_00021FDC(s32, s32);
 s32 func_00022604(s32, void *);
 s32 func_00022734(s32, s32);
 void func_00022BAC(void *arg0);
 void func_00022BF8(void *arg0);
+void func_00022E30(s32 a);
 void func_00022F64(s32 arg0);
 s32 func_00022F88(s32, s32);
 void func_00024690(s32 arg0, s32 arg1);
@@ -2308,14 +2530,18 @@ void func_0002CA60(void *arg0);
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0);
 s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0);
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);
+#ifdef __cplusplus
+VStrC func_0002CAC0(const PhCStrHolder *h);
+#endif
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0);
 M2C_UNK func_0002CC08(M2C_UNK, s32);
 void func_0002CC40(s32 arg0);
 void func_0002CC5C(s32 arg0);
 void *func_0002CCEC(void **arg0);
+void func_0002CD94(void *p);
 s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-M2C_UNK func_0002CE54(...);
-M2C_UNK func_0002CE60(...);
+void func_0002CE54(s32 *p);
+void func_0002CE60(void *p);
 s32 func_0002CEC0(M2C_UNK, M2C_UNK);
 void func_0002D1F0(void);
 M2C_UNK func_0002D248(...);
@@ -2341,6 +2567,7 @@ s32 scePaf_BB3CBD19(s32, s32, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+f32 sce_paf_private_sqrtf(f32 x);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 s32 sce_paf_private_strlen(s32);
