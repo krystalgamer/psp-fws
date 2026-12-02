@@ -5,7 +5,21 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_000217D0);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_000217D0(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_000219E0(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 void func_00021844(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -13,17 +27,59 @@ void func_00021844(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void func_00021854(void *arg0) {
+void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_00021864);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_00021864(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_000218D8);
+    if (a->capacity < a->count + 1) {
+        func_00021AA0(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_0002194C);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_000218D8(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_00021B60(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
+
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_0002194C(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_00021C20(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 void func_000219C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;

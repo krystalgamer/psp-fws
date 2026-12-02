@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags[100,150,152,250,260,102,103]: -Os -ffunction-sections */
+/* cflags[100]: -Os -ffunction-sections -fno-merge-constants */
+/* cflags[150,152,250,260,102,103]: -Os -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -77,7 +78,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000FA70);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg) {
+    ((paf::PhWidget *) w)->SetInterval(0x70, 16.0f, func_00016D5C, (void *) arg);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC58);
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016E94);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016EC0);
 #endif
@@ -97,10 +106,26 @@ VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
-    node->next = node;
-    this->head->prev = this->head;
+    node->prev = node;
+    this->head->next = this->head;
 }
 
+#if FW_VERSION == 100
+VList::~VList() {
+    VListNode *h = head;
+    VListNode *n = h->next;
+
+    if (n != h) {
+        do {
+            VListNode *next = n->next;
+            sce_paf_private_free2(n);
+            h = head;
+            n = next;
+        } while (n != h);
+    }
+    sce_paf_private_free2(h);
+}
+#else
 void func_0000FBB4(void **arg0) {
     void *temp_s0;
     void *var_a0;
@@ -118,4 +143,5 @@ void func_0000FBB4(void **arg0) {
     }
     sce_paf_private_free2(var_a0);
 }
+#endif
 #endif

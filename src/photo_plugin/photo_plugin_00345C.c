@@ -128,11 +128,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003994);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN14Class_000245B8D0Ev);
+Class_000245B8::~Class_000245B8() {
+    if (this->obj != NULL && this->obj->IsBusy() == 0) {
+        func_000182F8_v100(this->obj);
+        this->obj = NULL;
+    }
+}
 
 void func_00003BA4(s32 arg0, s32 arg1) {
     ((paf::View *) (D_00031B30))->paf::View::PageOpen((char const*) (&D_000301C4), 0, 0);
@@ -148,7 +149,30 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003F04);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00004028);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00017AD4);
+void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
+    s32 *mode = (s32 *) ((u8 *) arg0 + 0x14);
+
+    switch (arg1) {
+    case 0:
+        if (*mode == 0) {
+            *mode = 3;
+        } else {
+            *mode = *mode - 1;
+        }
+        break;
+    case 1:
+        if (*mode == 3) {
+            *mode = 0;
+        } else {
+            *mode = *mode + 1;
+        }
+        break;
+    }
+    func_00004690(arg0);
+    func_00005534(arg0);
+    func_00004B2C(arg0, NULL);
+    ((paf::View *) D_00031B30)->PlaySound(D_00022654);
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
 

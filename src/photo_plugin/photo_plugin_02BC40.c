@@ -204,7 +204,24 @@ s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0) {
     return arg0->unk4;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CB04);
+u32 func_0002CB04(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
+
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
+
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
+        }
+    }
+    return v;
+}
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001918C);
@@ -420,7 +437,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FE0D2Ev);
+/* the base dtor is out of line in another TU (1C9FC) and inline here */
+inline Class_00025008::~Class_00025008() {
+}
+
+Class_00024FE0::~Class_00024FE0() {
+    func_00004460((struct Unk_func_00004460_0 *) this);
+    func_000182F8_v100(this);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -431,9 +455,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D2Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D1Ev);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FE0D1Ev);
-#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D1Ev);
@@ -443,9 +464,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FE0_2D0Ev);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FE0D0Ev);
-#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00026158D0Ev);
@@ -479,7 +497,22 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001820C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0001A5EC(s32 self, const char **path) {
+    void *fp = sce_paf_private_fopen(*path, "rb");
+    s32 size;
+
+    if (fp == NULL) {
+        return 0;
+    }
+    sce_paf_private_fseek(fp, 0, 2);
+    size = sce_paf_private_ftell(fp);
+    sce_paf_private_fclose(fp);
+    return size;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A5EC);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -538,12 +571,25 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_00004460(struct Unk_func_00004460_0 *arg0) {
+    PhJobOwner *o = (PhJobOwner *) arg0;
+    u32 i;
+
+    func_0001ACB0(o);
+    for (i = 0; i < o->jobs.Size(); i++) {
+        Job_Cancel2(0, o->jobs.Word(i));
+    }
+    o->jobs.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
+#endif
 #endif
 
 #if FW_VERSION < 150
 void func_0001A7F0(u8 *obj, s32 v) {
-    func_00012CEC(obj + 0x40, &v);
+    func_00012CEC((PArr_00018B30 *) (obj + 0x40), &v);
 }
 #endif
 
@@ -623,7 +669,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AC08);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0001ACB0(void *obj) {
+    s32 n = M2C_FIELD(obj, s32 *, 0x3C);
+
+    if (n != 0) {
+        s32 c = M2C_FIELD(n, s32 *, 8);
+
+        if (c != 0) {
+            func_0001E764((void *) c);
+            operator delete((void *) c);
+        }
+        operator delete((void *) n);
+        M2C_FIELD(obj, s32 *, 0x3C) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ACB0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -661,7 +724,28 @@ void func_0001AD18(void ***arg0) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD40);
 
+#if FW_VERSION == 100
+s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
+    PhIoStat st;
+    s32 r = sceIoGetstat(o->Entry()->GetName().buf, &st);
+
+    if (r == 0) {
+        PhDateTime t;
+
+        t.year = st.st_mtime.year;
+        t.month = st.st_mtime.month;
+        t.day = st.st_mtime.day;
+        t.hour = st.st_mtime.hour;
+        t.minute = st.st_mtime.minute;
+        t.second = st.st_mtime.second;
+        t.microsecond = st.st_mtime.microsecond;
+        func_0001A738((u8 *) o, (const Quad *) &t);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ADD0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -717,7 +801,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AFC0);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FA8_2D2Ev);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+Class_00024FA8::~Class_00024FA8() {
+    func_00005100((struct Unk_func_00003DCC_0 *) this);
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D2Ev);
 #endif
 
@@ -725,7 +813,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D2Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FA8_2D1Ev);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D1Ev);
 #endif
 
@@ -733,7 +821,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024FA8_2D0Ev);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D0Ev);
 #endif
 
@@ -770,7 +858,17 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000191E0);
+void func_000191E0(s32 obj) {
+    PhCb3Node *n;
+
+    for (n = M2C_FIELD(obj, PhCb3Node **, 0x30); n != NULL; n = n->next) {
+        if (n->cb != NULL) {
+            n->cb((void *) obj, ((PhTwoLists *) obj)->Count(), n->arg);
+        }
+    }
+    func_0001B4C4(obj);
+    M2C_FIELD(obj, s32 *, 0x38) = 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -778,7 +876,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0001B4C4(s32 obj) {
+    s32 n = M2C_FIELD(obj, s32 *, 0x30);
+
+    if (n != 0) {
+        s32 c = M2C_FIELD(n, s32 *, 8);
+
+        if (c != 0) {
+            func_0001E674((void *) c);
+            operator delete((void *) c);
+        }
+        operator delete((void *) n);
+        M2C_FIELD(obj, s32 *, 0x30) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B4C4);
+#endif
 
 void func_0001B52C(s32 arg0) {
     func_0000529C(arg0, 0, 0);
@@ -810,7 +925,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B678);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_0001B718(s32 obj) {
+    s32 n = M2C_FIELD(obj, s32 *, 0x34);
+
+    if (n != 0) {
+        s32 c = M2C_FIELD(n, s32 *, 8);
+
+        if (c != 0) {
+            func_0001E6B4((void *) c);
+            operator delete((void *) c);
+        }
+        operator delete((void *) n);
+        M2C_FIELD(obj, s32 *, 0x34) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B718);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -896,11 +1028,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F70D2Ev);
+__asm__(".globl _ZN12Arr_0000970CD1Ev\n_ZN12Arr_0000970CD1Ev = func_00009658\n");
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F70D1Ev);
+Class_00024F70::~Class_00024F70() {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F70D0Ev);
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+    this->items.Clear();
+    for (i = 0; i < this->items2.Size(); i++) {
+        delete this->items2.At(i);
+    }
+    this->items2.Clear();
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019BC0);
 #endif
@@ -934,7 +1075,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE64);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_0001C51C(PhTwoLists *o, u32 i) {
+    if (i < o->Count()) {
+        if (i < o->first.Size()) {
+            return o->first.Word(i);
+        }
+        return o->second.Word(i - o->first.Size());
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C51C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 #endif
@@ -986,9 +1139,41 @@ s32 func_0001CB00(void) {
     return var_a1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CB60);
+s32 func_0001CB60(void) {
+    s32 fd = (s32) sceIoOpen(&D_00024E8C, 1, 0);
+    s32 val;
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CBF0);
+    if (fd < 0) {
+        return fd;
+    }
+    val = 0;
+    r = sceIoIoctl(fd, 0x2125008, NULL, 0, &val, 4);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return val == 0;
+}
+
+s32 func_0001CBF0(void) {
+    s32 fd = (s32) sceIoOpen(&D_00024E8C, 1, 0);
+    s32 val;
+    s32 r;
+
+    if (fd < 0) {
+        return fd;
+    }
+    val = 0;
+    r = sceIoIoctl(fd, 0x2125009, NULL, 0, &val, 4);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return val;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1002,10 +1187,31 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A6B8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738_v100);
+s32 func_0001A738_v100(void **a, void **b) {
+    void *pa = *a;
+    void *pb = *b;
+    Quad qa = func_0001A6C8(pa);
+    Quad qb = func_0001A6C8(pb);
+
+    if (func_00018CFC(&qa, &qb) != 0) {
+        return -1;
+    }
+    return func_00018CFC(&qb, &qa) != 0;
+}
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+Class_00024F30::~Class_00024F30() {
+    u32 i;
+
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+    this->items.Clear();
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D2Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
@@ -1015,7 +1221,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A84C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
 #endif
 
@@ -1039,12 +1245,24 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_v0, s32 *, 0) = arg0;
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
     M2C_FIELD(temp_v0, s32 *, 8) = arg2;
-    Job_Start(0, func_0001CF54, temp_v0, -1, -1, &func_0001D000);
+    Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CF54);
 
+#if FW_VERSION == 100
+void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
+    if (cancelled == 0) {
+        rec->done(status, rec->arg);
+        if (status == 0) {
+            func_0001A244((PhNotifyNode *) rec->node);
+        }
+    }
+    operator delete(rec);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D000);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1082,7 +1300,31 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D580);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0001B47C(const char *path) {
+    PhIoDirent d;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &d;
+    s32 n = 0;
+    s32 fd;
+
+    d.d_private = priv;
+    fd = sceIoDopen(path);
+    if (fd >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            st = pd->d_stat;
+            if (st.st_mode & 0x2000) {
+                n++;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B47C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B53C);
 #endif
@@ -1112,7 +1354,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100D2Ev);
+__asm__(".globl _ZTV19Class_00023FE0_v100\n_ZTV19Class_00023FE0_v100 = D_00023FE0_v100 - 8\n");
+
+Class_00023FE0_v100::~Class_00023FE0_v100() {
+    if (this->child != NULL) {
+        delete this->child;
+    }
+    this->child = NULL;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1123,20 +1372,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN22Class_00023FE0_v100_b2D2Ev)
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D1Ev);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100D1Ev);
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN22Class_00023FE0_v100_b2D1Ev);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN16Class_00024EC8_2D0Ev);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100D0Ev);
 #endif
 
 #if FW_VERSION == 103
@@ -1166,7 +1407,7 @@ s32 func_0001DC68(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, void ***, 0x4C);
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, &sp0);
+    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
@@ -1216,16 +1457,54 @@ s32 func_0001C054(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, &sp0);
+    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
 
+#if FW_VERSION == 100
+s32 func_0001C0A4(PhNamedHolder *o) {
+    s32 e;
+
+    if (sceIoRemove(o->Entry()->GetName().buf) == 0) {
+        return 0;
+    }
+    e = func_0001CB00();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CBF0();
+    if (e > 0) {
+        return 1;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CB60();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    return 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C154);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C328);
+VStrN func_0001C328(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
+    s32 b = func_00011334(&name, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 s32 func_0001C3E0(void **arg0) {
     void *sp0;
@@ -1334,7 +1613,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E518);
 
 #if FW_VERSION == 103
 Class_00024EC8::~Class_00024EC8() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 
 VStrC func_0001E5D8(const PhStrHolder *h) {
@@ -1355,7 +1633,6 @@ u64 func_0001C9E8(void *self) {
 }
 
 Class_00025008::~Class_00025008() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 #endif
 
@@ -1927,7 +2204,7 @@ void func_00021844(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void func_00021854(void *arg0) {
+void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;

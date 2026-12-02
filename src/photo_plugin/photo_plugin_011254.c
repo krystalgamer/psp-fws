@@ -40,7 +40,21 @@ s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012CEC);
+/* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
+void func_00012CEC(PArr_00018B30 *a, const s32 *v) {
+    s32 *p;
+    s32 n;
+
+    if (a->capacity < a->count + 1) {
+        func_00012DDC(a, a->capacity + 10);
+    }
+    n = a->count;
+    p = &a->data[n];
+    if (p != NULL) {
+        *p = *v;
+    }
+    a->count = n + 1;
+}
 
 void func_00012D60(s32 a) {
     void *r = func_00012E9C_1(a);
@@ -59,7 +73,21 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012DDC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012E9C);
+s32 func_00012E9C(s32 arg0, s32 arg1) {
+    PhIntMapNode *n = *(PhIntMapNode **) arg0;
+    PhIntLess less; /* the comparator object (its compare is func_00012838) */
+
+    while (n != NULL) {
+        if ((u8) func_00012838((void *) arg1, &n->key)) {
+            n = n->left;
+        } else if ((u8) func_00012838(&n->key, (void *) arg1)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012F24);
 
@@ -172,13 +200,38 @@ void func_00020F80(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021004);
+void func_00021004(s32 arg0) {
+    if (func_000120D0(arg0) != 0) {
+        return;
+    }
+    func_00022E30(arg0);
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_000183B8(D_00031B40, D_00030C68, ((u8 *) arg0)[0x18], 1, 0);
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00030C68);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00030C74);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_0001202C);
+void func_0001202C(s32 arg0, u8 notify) {
+    paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+
+    if (w == NULL) {
+        return;
+    }
+    if ((u8) w->IsTimerCB(0) == 0) {
+        return;
+    }
+    w->KillTimerCB(0);
+    if (!notify) {
+        return;
+    }
+    if (D_00031B40 != NULL) {
+        func_000183B8(D_00031B40, "tex_cp_pause", 0, 0, 0);
+    }
+}
 
 s32 func_000120D0(s32 arg0) {
     return ((s32) ((paf::PhHandler *) (((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
@@ -296,11 +349,67 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00023CFC);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00031318);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012108);
+void func_00012108(s32 p, u8 notify) {
+    paf::PhWidget *w;
+    s32 r = func_000120D0(p);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000121D8);
+    ((u8 *) p)[0x19] = r;
+    if (r != 0) {
+        func_0001202C(p, notify);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) <= 0) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
+    if (w != NULL) {
+        w->HideFade(200.0f, true, 0);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) != 2) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
+    if (w != NULL) {
+        w->HideFade(200.0f, true, 0);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021390);
+void func_000121D8(s32 p) {
+    paf::PhWidget *w;
+
+    if (((u8 *) p)[0x19] != 0) {
+        func_00021004(p);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) <= 0) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C94);
+    if (w != NULL) {
+        w->ShowFade(200.0f, true, 0);
+    }
+    if (M2C_FIELD(p, s32 *, 0x1C) != 2) {
+        return;
+    }
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CAC);
+    if (w != NULL) {
+        w->ShowFade(200.0f, true, 0);
+    }
+}
+
+s32 func_00021390(s32 arg0, s32 arg1) {
+    s32 r = 0;
+
+    if (func_000136B8(arg0, arg1, 0) != 0) {
+        if (D_00031B40 != NULL) {
+            if (arg1 == -1) {
+                func_000183B8(D_00031B40, D_00030CC0, 0, 1, (s32) D_00030C68);
+            } else if (arg1 == 1) {
+                func_000183B8(D_00031B40, D_00030CCC, 0, 1, (s32) D_00030C68);
+            }
+        }
+        r = 1;
+    }
+    return r;
+}
 
 void func_00021450(s32 arg0) {
     struct Unk_D_00031B40 *p = D_00031B40;
@@ -317,7 +426,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021A70);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021B78);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021E58);
+void func_00021E58(s32 arg0, s32 arg1) {
+    PhListModel *m = (PhListModel *) arg0;
+    s32 e;
+    PhotoTask *t;
+
+    if (m->list == NULL) {
+        return;
+    }
+    e = m->items.Word(arg1);
+    t = M2C_FIELD(e, PhotoTask **, 0x14);
+    if (t == NULL) {
+        return;
+    }
+    t->Term();
+    delete t;
+    func_0001A2C0((void *) e, 0);
+}
 
 void func_00021EC4(PhListOwner *obj) {
     if (obj->list != NULL) {
@@ -351,15 +476,48 @@ void func_00013BA8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022E30);
+void func_00022E30(s32 a) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022EB8);
+    if (w != NULL) {
+        if ((u8) ((paf::PhHandler *) w)->IsTimerCB(0) != 0) {
+            ((paf::PhHandler *) w)->KillTimerCB(0);
+        }
+        w->SetTimeout(0, D_00031AE8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024760, NULL);
+    }
+}
+
+void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
+    u32 i;
+
+    o->list = list;
+    if (list == NULL) {
+        return;
+    }
+    list->SetItemNum(o->items.Size());
+    for (i = 0; i < o->items.Size(); i++) {
+        delete M2C_FIELD(o->items.At(i), PhOwned **, 0x14);
+    }
+    o->list->Redraw(func_00022F64_r((s32) o));
+}
 
 void func_00022F64(s32 arg0) {
     func_00022F88(arg0, D_00031B40->unk4);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022F88);
+s32 func_00022F88(s32 arg0, s32 arg1) {
+    PhListModel *m = (PhListModel *) arg0;
+    u32 i;
+
+    if (arg1 != 0) {
+        for (i = 0; i < m->items.Size(); i++) {
+            if (m->items.Word(i) == arg1) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013D8C);
 
@@ -375,7 +533,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023F14);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024004);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024208);
+void func_00024208(void *ret, Quad a, Quad b) {
+    func_00024004(ret, &b, func_00018CFC(&a, &b) ? -1 : 1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024298);
 

@@ -1,0 +1,247 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_plugin_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000062DC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000063BC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000064A8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000064E4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000064F4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006504);
+
+void func_000065FC(s32 arg0) {
+    D_00021CA8 = arg0;
+}
+
+s32 func_00006608(s32 arg0) {
+    return D_00021CA8;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B8C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006CD4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D58);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007050);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000072F0);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000076E0);
+
+void func_00007798(s32 arg0, void *arg1) {
+    if (arg1 != NULL) {
+        if (D_00021CB0 == 0) {
+
+        } else {
+            Job_Cancel(0, D_00021CB0);
+        }
+        func_0000BDF0(M2C_FIELD(arg1, s32 *, 0x18), (s32) &func_000077F8, (s32) arg1, 0);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000077F8);
+
+void func_00008C2C(void *arg0, void *arg1) {
+    func_000081E4(arg1, 0);
+}
+
+void func_00007900(s32 arg0, void *arg1) {
+    void **temp_a0;
+    void *temp_v0;
+
+    if ((arg1 != NULL) && (func_00010260(M2C_FIELD(arg1, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg1, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_000221AC))), (temp_v0 != NULL))) {
+        if (arg0 == 0) {
+            func_00007984(temp_v0, arg1);
+        } else {
+            func_00008DC4((s32) temp_v0, (s32) arg1);
+        }
+    }
+}
+
+void func_00007984(void *arg0, void *arg1) {
+    s32 sp10;
+    void **temp_a0;
+
+    func_00010104(3, 1);
+    func_000065FC(3);
+    temp_a0 = M2C_FIELD(arg1, void ***, 0x1C);
+    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008DC4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007E9C);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
+
+#if FW_VERSION == 100
+void func_00009438(void *arg0, void *arg1) {
+    if (arg1 != NULL) {
+        func_00010104(2, 1);
+        func_00010260(M2C_FIELD(arg1, void **, 0x2C));
+        func_000081E4(arg1, 0);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
+#endif
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000080E0);
+
+void func_000081E4(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    void **temp_a0;
+    void **temp_a0_2;
+    void **temp_s0;
+
+    func_00010104(3, 0);
+    if (arg0 != NULL) {
+        func_00010260(M2C_FIELD(arg0, s32 *, 0x2C));
+        temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+        temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) (&D_000221AC)));
+        if (temp_v0 == 0) {
+
+        } else {
+            func_0000E180(temp_v0, (s32) arg0, 0);
+            temp_a0_2 = M2C_FIELD(arg0, void ***, 0x1C);
+            M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 0x1C)(temp_a0_2);
+            temp_s0 = M2C_FIELD(arg0, void ***, 0x1C);
+            func_00011224(temp_s0, M2C_FIELD(*temp_s0, s32 (**)(void **), 0x24)(temp_s0), (s32) &D_00021FAC, (s32) &D_00022088);
+            func_00000F20((s32) arg0);
+            func_00001E10(1);
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000097D4);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009868);
+
+Str_00011150::~Str_00011150() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+void func_00008448(void *arg0) {
+    if (arg0 != NULL) {
+        func_00006504();
+        func_0000283C(arg0, 0x80101003);
+        func_00000B18(arg0, 0x80101003);
+    }
+}
+
+void func_00008494(void *arg0) {
+    if (arg0 != NULL) {
+        func_00010260(M2C_FIELD(arg0, void **, 0x2C));
+        func_00001ED0(arg0, 0);
+    }
+}
+
+void func_000099B0(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+
+    } else {
+        func_00008DC4(temp_v0, (s32) arg0);
+    }
+}
+
+void func_00009A08(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+
+    } else {
+        func_00008E98(temp_v0, (s32) arg0);
+    }
+}
+
+void func_00009A60(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+
+    } else {
+        func_00008DC4(temp_v0, (s32) arg0);
+    }
+}
+
+void func_00009AB8(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+
+    } else {
+        func_00008E98(temp_v0, (s32) arg0);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009B10);
+
+void func_000086E8(void) {
+    func_00009B10();
+}
+
+void func_00009BA0(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+
+    } else {
+        func_00007984(temp_v0, (s32) arg0);
+    }
+}
+
+void func_00008770(void *arg0) {
+    func_00009BA0(arg0);
+}
+
+void func_0000878C(void *arg0) {
+    func_00009BA0(arg0);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00022378);
+
+void func_00009CC8(s32 arg0, s32 arg1, void *arg2) {
+    static const char str1[] = "ope_title_name";
+    static const char str2[] = "ope_size";
+    static const char str3[] = "ope_makedate";
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 5, (s32) str1);
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 6, (s32) str2);
+    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 7, (s32) str3);
+}
+#endif

@@ -1,4 +1,4 @@
-/* cflags: -Os -ffunction-sections */
+/* cflags: -Os -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -81,7 +81,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_0001099C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012D94);
 
+#if FW_VERSION == 100
+void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg) {
+    ((paf::PhWidget *) w)->SetInterval(0x70, 16.0f, func_00012D94, (void *) arg);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FED4", D_00021298);
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012ECC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012EF8);
 

@@ -86,7 +86,31 @@ s32 func_0000B0FC(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_0000B124);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009680);
+#if FW_VERSION == 100
+s32 func_00009680(void *arg0) {
+    s32 r;
 
+    if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
+        return 0x80101010;
+    }
+    r = func_00013630(M2C_FIELD(arg0, s32 *, 0xA38), M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
+    return (r < 0) ? r : 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009680);
+#endif
+
+#if FW_VERSION == 100
+s32 func_000096D8(void *arg0) {
+    s32 r;
+
+    if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
+        return 0x80101011;
+    }
+    r = func_0001378C(M2C_FIELD(arg0, s32 *, 0xA38), M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
+    return (r < 0) ? r : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_000096D8);
+#endif
 #endif

@@ -112,17 +112,35 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001EE54);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F248);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002108C);
+PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
+    VAlloc a;
+    u32 i;
+
+    func_00021854(ret, &a);
+    for (i = 0; i < src->arr.Size(); i++) {
+        s32 v = ((Arr_0000970C &) src->arr).Word(i);
+
+        func_000218D8(ret, &v);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F6D0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F770);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250E8D2Ev);
+/* the base dtor is out of line in another TU and inline here */
+inline Class_00024EC8::~Class_00024EC8() {
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250E8D1Ev);
+Class_000250E8::~Class_000250E8() {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250E8D0Ev);
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);
 
@@ -138,11 +156,19 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FA64_v100);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250D0D2Ev);
+__asm__(".globl _ZN10PhOwnedMapD1Ev\n_ZN10PhOwnedMapD1Ev = func_000206AC\n");
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250D0D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN14Class_000250D0D0Ev);
+Class_000250D0::~Class_000250D0() {
+    delete this->map0;
+    if (this->map1 != NULL) {
+        delete this->map1;
+        this->map1 = NULL;
+    }
+    if (this->map2 != NULL) {
+        delete this->map2;
+        this->map2 = NULL;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FD28);
 
@@ -156,7 +182,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020620);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000206AC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020738);
+u32 func_00020738(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
+
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
+
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
+        }
+    }
+    return v;
+}
 
 /* two path strings, constructed and destroyed by this TU's static initialization (func_000216C4, called by
    _GLOBAL__I/_D func_00021790/func_000217B0 from .ctors/.dtors) */

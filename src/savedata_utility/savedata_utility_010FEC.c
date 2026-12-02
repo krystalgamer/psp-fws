@@ -202,7 +202,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A190);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000A1BC(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+        func_0000A46C((u8 *) arg0 + 4, &arg1);
+        M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A1BC);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -256,7 +265,23 @@ SuMem_00011F6C::~SuMem_00011F6C() {
     }
 }
 
+#if FW_VERSION == 100
+void SuMem_00011F6C::Clear() {
+    VArrElem *p = (VArrElem *) this->unk0;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->unk4; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->unk0 = NULL;
+        this->unk4 = 0;
+        this->unk8 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012000);
 
@@ -755,9 +780,15 @@ void func_0000B850(void) {
     sce_paf_private_free();
 }
 
+#if FW_VERSION == 100
+void func_0000B86C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
+    sce_paf_private_qsort(base, n, size, cmp);
+}
+#else
 void func_0000B86C(s32 arg0) {
     sce_paf_private_qsort();
 }
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
