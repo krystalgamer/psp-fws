@@ -182,7 +182,53 @@ s32 sceMeWrapper_driver_06F0236A(s32 mode, s32 *ctx) {
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_176BBE07);
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_DE2E7E89);
+typedef struct {
+    u8 unk0[0x24];
+    void *unk24;
+    void *unk28;
+} MeAuBuf;
+s32 sceMeWrapper_driver_DE2E7E89(s32 mode, s32 *ctx) {
+    s32 ret;
+    s32 r;
+    s32 i;
+    MeAuBuf *b;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        switch (mode) {
+        case 0:
+            i = ctx[15] - 1;
+            if ((u32)i >= 4) {
+                ret = -1;
+                goto end;
+            }
+            b = (MeAuBuf *)ctx[11];
+            if (ctx[14] == 0) {
+                do {
+                    b[i].unk24 = NULL;
+                    b[i].unk28 = NULL;
+                } while (--i >= 0);
+            } else {
+                do {
+                    b[i].unk24 = (u8 *)ctx[14] + i * 0x148;
+                    b[i].unk28 = (u8 *)ctx[14] + i * 0x148 + 0xA4;
+                } while (--i >= 0);
+            }
+            i = ctx[3];
+            r = func_00000D14(0, ctx, sceMeWrapper_driver_D1EA3DFD(3, i, ctx[4], ctx[11]));
+            break;
+        case 1:
+            r = func_00000D14(1, ctx, sceMeWrapper_driver_D1EA3DFD(0xA1, ctx[3]));
+            break;
+        default:
+            r = -1;
+            break;
+        }
+        ret = r;
+    }
+end:
+    return ret;
+}
 
 s32 sceMeWrapper_driver_E67F4E0A(s32 mode, s32 *ctx) {
     s32 ret;
