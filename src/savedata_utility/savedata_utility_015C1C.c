@@ -370,8 +370,8 @@ VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
-    node->next = node;
-    this->head->prev = this->head;
+    node->prev = node;
+    this->head->next = this->head;
 }
 #endif
 

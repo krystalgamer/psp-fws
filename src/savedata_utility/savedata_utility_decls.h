@@ -104,8 +104,8 @@ public:
 
 #ifdef __cplusplus
 struct VListNode {
-    VListNode *next;
     VListNode *prev;
+    VListNode *next;
     void *value;
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
@@ -114,6 +114,25 @@ public:
     VListNode *head;
     s32 count;
     VList(const VAlloc &a = VAlloc());
+    ~VList();
+    void Clear() __asm__("func_00017068");
+
+    class iterator {
+    public:
+        iterator(VListNode *n) : node(n) {}
+        iterator(const iterator &o) : node(o.node) {}
+        bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator operator++(int) {
+            iterator t = *this;
+            node = node->next;
+            return t;
+        }
+        void *operator*() const { return node->value; }
+
+        VListNode *node;
+    };
+    iterator begin() { return iterator(head->next); }
+    iterator end() { return iterator(head); }
 };
 #endif
 
@@ -610,6 +629,9 @@ public:
     s32 unk14;
     Class_00025148 unk18;   /* 0x18 */
     s32 owner;              /* 0x38 */
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 #endif
 
@@ -617,7 +639,7 @@ public:
 /* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
 class Class_00024FA8 : public Class_00025348 {
 public:
-    u8 pad3C[0x14];
+    u8 pad48[0x8];
     UnkPolyObj *unk50;
     s32 unk54;
     UnkPolyObj *unk58;
@@ -1889,7 +1911,11 @@ struct Class_00024FA8 {
     s32 unk8;
     u8 padC[0x8];
     s32 unk14;
-    u8 pad18[0x38];
+    u8 pad18[0x24];
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
+    u8 pad48[0x8];
     UnkPolyObj *unk50;
     s32 unk54;
     UnkPolyObj *unk58;
@@ -1990,6 +2016,10 @@ struct Class_00025348 {
     s32 unk8;
     u8 padC[0x8];
     s32 unk14;
+    u8 pad18[0x24];
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 struct Class_00025348_2 {
     void *vptr;
