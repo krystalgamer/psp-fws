@@ -24,7 +24,7 @@ void func_0000138C(VMap *m) {
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
 
 // symbol: func_000011EC
-VStr &VStr::operator=(const char *s) {
+Str_000010D4 &Str_000010D4::operator=(const char *s) {
     s32 n;
 
     n = 0;
@@ -34,7 +34,7 @@ VStr &VStr::operator=(const char *s) {
     return Assign(s, n);
 }
 
-VStr &VStr::operator=(const VStr &o) {
+Str_000010D4 &Str_000010D4::operator=(const Str_000010D4 &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -64,7 +64,7 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
 // symbol: func_0000150C
 
-VStr &VStr::Assign(const char *s, s32 n) {
+Str_000010D4 &Str_000010D4::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);
     }

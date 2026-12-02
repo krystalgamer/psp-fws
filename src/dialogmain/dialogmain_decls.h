@@ -183,11 +183,16 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class Str_000010D4 {
 public:
     char *buf;
+    s32 len;
+    s32 unk8;
     ~Str_000010D4();
+    Str_000010D4 &operator=(const Str_000010D4 &o) __asm__("_ZN4VStraSERKS_");
+    Str_000010D4 &operator=(const char *s) __asm__("func_000011EC");
+    Str_000010D4 &Assign(const char *s, s32 n) __asm__("func_0000150C");
 };
 #endif
 
@@ -246,7 +251,6 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_000010D4 str;
-    s32 unkC[2];
 };
 #endif
 
@@ -254,7 +258,6 @@ struct VMapVal {
 /* key/value pair of VMap (destroyed inline: value, then key) */
 struct VMapPair {
     Str_000010D4 key;
-    s32 keyRest[2];
     VMapVal val;
 };
 #endif
@@ -296,18 +299,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &operator=(const char *s) __asm__("func_000011EC");
-    VStr &Assign(const char *s, s32 n) __asm__("func_0000150C");
-};
-#endif
-
 typedef void (*func_ptr)(void);
 
 typedef float f32;
@@ -326,7 +317,6 @@ typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
-typedef struct VStr VStr;
 struct DateTime {
     void *vptr;
 };
@@ -359,14 +349,13 @@ struct RebootLock {
 };
 struct Str_000010D4 {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_000059C0 {
     void *vptr;
 };
 struct VMap {
-    void *vptr;
-};
-struct VStr {
     void *vptr;
 };
 #endif
