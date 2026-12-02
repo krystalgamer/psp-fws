@@ -2727,6 +2727,7 @@ s32 func_000162CC(s32, s32, s32, s32);
 s32 func_0001646C(s32);
 s32 func_00016470(void);
 void func_00016560(s32 arg0, s8 arg1);
+s32 func_00016578(void);
 s32 func_00016800(u8 *arg0, s32 arg1);
 void func_00016828(s32 *arg0, s32 arg1, s32 arg2);
 void func_00016944(s32 *arg0, s32 arg1, s32 arg2);

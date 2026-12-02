@@ -1253,6 +1253,7 @@ extern s32 D_00020A20;
 extern u8 D_00020A24;
 extern u8 D_00020A25;
 extern s32 D_00020A2C;
+extern s32 D_00020A30;
 extern s8 D_000214A9;
 extern s32 (*D_00047D24)(void);
 extern s32 (*D_00047D28)(void);
@@ -1419,7 +1420,11 @@ M2C_UNK func_000001A4(...);
 s32 func_00000228(void);
 M2C_UNK func_00000238(...);
 s32 func_000002A4(s32 arg0);
+#if FW_VERSION == 100
+void func_000002B4(s32 arg0, void *arg1, s32 arg2, s32 err);
+#else
 s32 func_000002B4(s32 arg0);
+#endif
 void func_000002E0(void);
 void func_000002EC(void);
 s32 func_000002FC(void);
@@ -1469,6 +1474,8 @@ void func_0000187C(s32 arg0);
 s32 func_00001888(void);
 void func_00001EA4(void *arg0);
 s32 func_00001EC8(s32, s32);
+void *func_00001F34(s32 err);
+s32 func_00002140(void *arg0, s32 arg1);
 void func_00002490(void);
 void func_000024C4(void);
 u8 func_000024E8(void);
@@ -1949,6 +1956,7 @@ s32 func_000157F4(s8 *arg0);
 s32 func_00015D54(void);
 void func_00015E84(s8 *arg0);
 void func_00015FF8(s32 arg0, s8 arg1);
+s32 func_00016010(void);
 s32 func_00016014(s32 arg0);
 s32 func_00016634(s32 x);
 SfFile *func_00016678(s32 a, s32 size);

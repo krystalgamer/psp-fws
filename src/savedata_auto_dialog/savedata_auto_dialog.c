@@ -271,12 +271,23 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000680);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000002B4(s32 arg0, void *arg1, s32 arg2, s32 err) {
+    if (err < 0) {
+        M2C_FIELD(arg1, s32 *, 0x1C) = func_00002140(func_00001F34(err), M2C_FIELD(arg1, s32 *, 0x30));
+    } else {
+        M2C_FIELD(arg1, s32 *, 0x1C) = 0;
+    }
+    D_00020A00 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002B4);
+#endif
 #endif
 
 #if FW_VERSION == 100
 void func_00000304(void) {
-    Job_Start(0, func_0000015C, D_00020A04, -1, -1, func_000002B4);
+    Job_Start(0, func_0000015C, D_00020A04, -1, -1, (s32 (*)(s32)) func_000002B4);
 }
 #endif
 

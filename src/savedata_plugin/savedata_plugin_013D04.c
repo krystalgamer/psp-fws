@@ -406,7 +406,20 @@ void func_00016560(s32 arg0, s8 arg1) {
     M2C_FIELD(((arg0 * 8) + D_00021CB8), s8 *, 6) = arg1;
 }
 
+#if FW_VERSION == 100
+s32 func_00016578(void) {
+    s32 i;
+
+    for (i = 0; i < D_00021CBC; i++) {
+        if (M2C_FIELD(((i * 8) + D_00021CB8), u8 *, 6) == 0) {
+            return i;
+        }
+    }
+    return 0x80084007;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00016578);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000229A0);
 
