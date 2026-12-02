@@ -35,6 +35,10 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
 class FixedAlloc {
 public:
     static FixedAlloc *Instance();
@@ -605,6 +609,7 @@ typedef struct Class_0001EF18 Class_0001EF18;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
+typedef struct MessageDialog MessageDialog;
 typedef struct PhClock PhClock;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -635,6 +640,9 @@ struct DateTime {
     void *vptr;
 };
 struct FixedAlloc {
+    void *vptr;
+};
+struct MessageDialog {
     void *vptr;
 };
 struct PhClock {
@@ -785,6 +793,9 @@ extern paf::PhWidget *D_00014F7C;
 #endif
 extern s32 D_00015040;
 extern SceUtilityOskData D_00015084;
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_0001521C;
+#endif
 extern s32 D_00015220;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00015224;
@@ -842,8 +853,11 @@ extern const char D_0001BB84[];
 extern const char D_0001BBBC[];
 extern const u16 D_0001BBDC[];
 extern const u16 D_0001BC3C[];
+extern const u16 D_0001BC58[];
 extern const char D_0001BD2C[];
 extern const char D_0001BDEC[];
+extern const char D_0001BDF8[];
+extern const char D_0001BE10[];
 extern const char D_0001BE38[];
 extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
@@ -910,7 +924,7 @@ extern s32 func_00009750;
 extern M2C_UNK func_00009B00;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
-s32 InputDevice_PspPad_Unlock(void);
+void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
@@ -1193,6 +1207,9 @@ void func_00008AEC(paf::PhWidget *w);
 void func_00008BC4(void);
 M2C_UNK func_00008DE0(M2C_UNK);
 s32 func_00008F64(void);
+#ifdef __cplusplus
+void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err);
+#endif
 void func_0000930C(void);
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -1559,6 +1576,7 @@ s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
 s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
 #endif
 s32 scePowerGetBatteryLifePercent(void);
+s32 scePowerGetBatteryLifeTime(void);
 s32 sceRegRemoveRegistry(struct RegParam *param);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceRtcGetCurrentTick(u64 *tick);
@@ -1577,6 +1595,9 @@ s32 sceUsbstorBootSetStatus(s32 status);
 s32 sceUsbstorBootUnregisterNotify(s32 evf);
 s32 sceUsbstorGetStatus(void);
 M2C_UNK sceVshBridge_C62E0B0D(s32);
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000B48 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
+#endif
 #ifdef __cplusplus
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *title, s32 flags, const char *list, s32 e);
 #endif
