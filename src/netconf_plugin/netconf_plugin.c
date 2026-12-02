@@ -7033,7 +7033,21 @@ void func_00005E9C(void *arg0) {
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005F00);
 
+#if FW_VERSION == 100
+void func_00005F7C(void) {
+    if (D_000206E4 == 0) {
+        char buf[0x80];
+        VWStrLocal s;
+        s32 n = func_00006014((VWStr *) &s);
+        sce_paf_private_memset(buf, 0, 0x40);
+        sceCccUTF16toUTF8(buf, n * 4, ((VWStr *) &s)->buf);
+        func_00001088(0, buf);
+    }
+    func_0000BD9C();
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005F7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006014);
 #endif
@@ -8053,7 +8067,27 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000BE74);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000BEE8);
 
+#if FW_VERSION == 100
+void func_0000C03C(paf::PhWidget *w) {
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    u32 info[0x20];
+
+    func_00000F18(4, info);
+    switch (info[0]) {
+    case 0:
+        l->SetSelected(0);
+        break;
+    case 1:
+        l->SetSelected(1);
+        break;
+    case 2:
+        l->SetSelected(2);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C03C);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C0EC);
 

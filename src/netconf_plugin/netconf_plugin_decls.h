@@ -1593,6 +1593,9 @@ void func_00005E80(void);
 void func_00005E9C(void *arg0);
 void func_00005F00(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00005F7C(void);
+#ifdef __cplusplus
+s32 func_00006014(VWStr *s);
+#endif
 void func_0000608C(void);
 void func_000060D4(void);
 void func_00006108(void);
