@@ -812,6 +812,15 @@ extern paf::PhXmList *D_00014F58;
 #endif
 extern u8 D_00014F5C;
 #ifdef __cplusplus
+extern paf::PhWidget *D_00014F64;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F6C;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F74;
+#endif
+#ifdef __cplusplus
 extern paf::PhWidget *D_00014F78;
 #endif
 #ifdef __cplusplus

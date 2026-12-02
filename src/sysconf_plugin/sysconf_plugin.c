@@ -4112,7 +4112,29 @@ s32 func_00006CFC(struct Unk_func_00006CFC_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00006D38(void)
+{
+    if (D_0001309C == 0) {
+        D_00014F64->HideFade(0.0f, true, 0);
+        D_00014F6C->ShowFade(0.0f, true, 0);
+        D_00014F74->vfuncB0(&Str_00000B48Local((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgsysconf_initsetup_lang_direction_r", -1)).str, 0);
+        D_00014F74->vfunc6C(0x24, 0);
+    } else if (D_0001309C == 4) {
+        D_00014F64->ShowFade(0.0f, true, 0);
+        D_00014F6C->HideFade(0.0f, true, 0);
+        D_00014F74->vfuncB0(&Str_00000B48Local((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_direction_l", -1)).str, 0);
+        D_00014F74->vfunc6C(0x24, 1);
+    } else {
+        D_00014F64->ShowFade(0.0f, true, 0);
+        D_00014F6C->ShowFade(0.0f, true, 0);
+        D_00014F74->vfuncB0(&Str_00000B48Local((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_direction_lr", -1)).str, 0);
+        D_00014F74->vfunc6C(0x24, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006D38);
+#endif
 
 #if FW_VERSION == 100
 void func_00005014(void)
