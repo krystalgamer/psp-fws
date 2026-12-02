@@ -163,9 +163,10 @@ void func_000084EC(struct Unk_func_000084EC_0 *arg0, s32 arg1) {
 
 /* this unit's copy of the vtable was a discarded COMDAT: its references resolved to 0 (vptr = 8) */
 __asm__("_ZTV14Class_00012158 = 0\n");
+__asm__("_ZTV11PageManager = 0\n");
 
-Class_00012158::~Class_00012158() {
-    func_00000DEC((u8 *) this + 0x20);
+Class_00012158::~Class_00012158()
+{
 }
 
 #if FW_VERSION < 282

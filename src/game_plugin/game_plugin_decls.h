@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#include "vsh_pagemanager.h"
 #pragma interface
 extern "C" {
 #endif
@@ -24,16 +25,6 @@ public:
     int KillTimerCB(int);
 };
 }
-class PageManager {
-public:
-    PageManager();
-    /* polymorphic (derived classes share its vptr), destructor trivial (none called) */
-    PAF_VSLOT(00);
-    PageManager(int);
-    int ReturnTopmenu(int);
-    static int Clear();
-    static int Exit();
-};
 #endif
 
 #ifdef __cplusplus
@@ -77,13 +68,12 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00012158 is data (D_00012158 - 8); D2 not in the binary */
+/* D_0001157C: the plugin's page manager (vtable D_00012158 - 8; D2 not in the binary) */
 class Class_00012158 : public PageManager {
 public:
-    u8 pad4[0x2C];
-    s32 unk30;
     Class_00012158(s32 arg1);
     virtual ~Class_00012158();
+    s32 unk30;              /* +0x30 page mode (-1: none) */
 };
 #endif
 
@@ -359,7 +349,6 @@ typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
-typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Str_00000E88 Str_00000E88;
@@ -393,9 +382,6 @@ struct Class_00012158 {
 struct Class_00019308 {
     void *vptr;
 };
-struct PageManager {
-    void *vptr;
-};
 struct PhHandler {
     void *vptr;
 };
@@ -423,7 +409,9 @@ extern M2C_UNK D_00010C3C;
 extern s32 D_00010E80;
 extern M2C_UNK D_00011530;
 extern func_ptr D_00011564[];
-extern M2C_UNK D_0001157C;
+#ifdef __cplusplus
+extern Class_00012158 D_0001157C;
+#endif
 extern s32 D_00011580;
 extern M2C_UNK D_000115B0;
 extern s32 D_000115D8;
@@ -459,7 +447,9 @@ extern u8 D_00011DB0;
 extern s32 D_00011DEC;
 extern s32 D_00012094;
 extern M2C_UNK D_00012158;
-extern M2C_UNK D_0001247C;
+#ifdef __cplusplus
+extern Class_00012158 D_0001247C;
+#endif
 extern s32 D_000125F0;
 extern s32 D_000125F4;
 extern s32 D_000125F8;
@@ -572,7 +562,6 @@ void func_00000CEC(void);
 void func_00000D3C(s32 *arg0, s32 arg1);
 void func_00000D5C(s32 *arg0, s32 arg1);
 void func_00000D7C(s32 *arg0, s32 arg1);
-void func_00000DEC(void *);
 void func_00000E68(M2C_UNK **arg0);
 void func_00000E6C(s32 arg0);
 void func_00000E78(s32 **arg0);
@@ -659,10 +648,16 @@ void func_0000731C(s32 *arg0, s32 arg1);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 s32 func_0000744C(s32);
-s32 func_00007490(s32 arg0);
+#ifdef __cplusplus
+void func_00007490(Class_00012158 *mgr);
+#endif
 s32 func_000074D0(M2C_UNK *);
-void func_000074E0(void *arg0, s32 arg1);
-void func_00007500(void *arg0);
+#ifdef __cplusplus
+void func_000074E0(Class_00012158 *mgr, s32 mode);
+#endif
+#ifdef __cplusplus
+void func_00007500(Class_00012158 *mgr);
+#endif
 void func_00007584(void **arg0);
 void func_000075DC(struct Unk_func_000075DC_0 *arg0);
 s32 func_000075F4(void *arg0);
@@ -694,10 +689,16 @@ void func_00007F88(s32 *arg0, s32 arg1);
 M2C_UNK func_00008020(...);
 void func_00008040(struct Unk_func_00008040_0 *arg0, s32 arg1);
 void func_00008078(struct Unk_func_00008078_0 *arg0, s32 arg1);
-void func_000080FC(struct Unk_func_000080FC_0 *arg0);
+#ifdef __cplusplus
+void func_000080FC(Class_00012158 *mgr);
+#endif
 M2C_UNK func_00008120(...);
-void func_00008160(struct Unk_func_00008160_0 *arg0, s32 arg1);
-void func_00008180(struct Unk_func_00008180_0 *arg0);
+#ifdef __cplusplus
+void func_00008160(Class_00012158 *mgr, s32 mode);
+#endif
+#ifdef __cplusplus
+void func_00008180(Class_00012158 *mgr);
+#endif
 s32 func_000081A4(s32);
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);

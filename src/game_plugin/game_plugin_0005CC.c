@@ -168,7 +168,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000BB8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DA8);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
+INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
 
 Class_00011890::~Class_00011890() {
 }
@@ -669,7 +669,7 @@ Str_00000EA0::~Str_00000EA0() {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
+INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
 
 Class_00011890::~Class_00011890() {
 }
@@ -1191,7 +1191,7 @@ void func_00002880(s32 arg0) {
         D_00011678 = 0;
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        ((PageManager *) (&D_0001157C))->PageManager::ReturnTopmenu(2);
+        D_0001157C.PageManager::ReturnTopmenu(2);
         InputDevice_PspPad_Unlock();
     }
 }

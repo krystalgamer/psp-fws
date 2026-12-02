@@ -250,49 +250,55 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007FA8);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008020);
 
 #if FW_VERSION < 282
-Class_00012158::Class_00012158(s32 arg1) : PageManager((int) (arg1)) {
-    M2C_FIELD(this, s32 *, 0x30) = -1;
+Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
+{
 }
 #else
-Class_00012158::Class_00012158(s32 arg1) : PageManager((int) (arg1)) {
-    this->unk30 = -1;
+Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
+{
 }
 #endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
 
 #if FW_VERSION < 282
-s32 func_00007490(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    return ((M2C_UNK) PageManager::Exit());
+void func_00007490(Class_00012158 *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->PageManager::Exit();
 }
 #else
-void func_000080FC(struct Unk_func_000080FC_0 *arg0) {
-    arg0->unk30 = -1;
-    PageManager::Exit();
+void func_000080FC(Class_00012158 *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->PageManager::Exit();
 }
 #endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008120);
 
 #if FW_VERSION < 282
-void func_000074E0(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+void func_000074E0(Class_00012158 *mgr, s32 mode)
+{
+    mgr->unk30 = mode;
     func_00008120();
 }
 
-void func_00007500(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    PageManager::Clear();
+void func_00007500(Class_00012158 *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->PageManager::Clear();
 }
 #else
-void func_00008160(struct Unk_func_00008160_0 *arg0, s32 arg1) {
-    arg0->unk30 = arg1;
+void func_00008160(Class_00012158 *mgr, s32 mode)
+{
+    mgr->unk30 = mode;
     func_00008120();
 }
 
-void func_00008180(struct Unk_func_00008180_0 *arg0) {
-    arg0->unk30 = -1;
-    PageManager::Clear();
+void func_00008180(Class_00012158 *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->PageManager::Clear();
 }
 #endif
