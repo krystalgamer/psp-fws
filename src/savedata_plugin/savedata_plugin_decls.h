@@ -2619,6 +2619,7 @@ void func_00012D94(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);
 void func_00013048(void **arg0);
 void func_000130A0(struct Unk_func_000130A0_0 *arg0);
+s32 func_000131E0(const char *path, u32 size);
 void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg2);
 void func_00013324(void *arg0);
 void func_00013360(void *arg0);

@@ -110,7 +110,21 @@ s32 func_00015068(const char *path) {
     return 1;
 }
 
+#if FW_VERSION == 100
+s32 func_000131E0(const char *path, u32 size) {
+    u8 stat[0x58];
+
+    if (sceIoGetstat(path, stat) < 0) {
+        return 0;
+    }
+    if (M2C_FIELD(stat, s64 *, 8) == size) {
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000131E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00013234);
 

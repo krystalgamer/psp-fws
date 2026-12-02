@@ -529,6 +529,7 @@
   "func_00012ECC": "void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);",
   "func_00013048": "void func_00013048(void **arg0);",
   "func_000130A0": "void func_000130A0(struct Unk_func_000130A0_0 *arg0);",
+  "func_000131E0": "s32 func_000131E0(const char *path, u32 size);",
   "func_000132BC": "void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg2);",
   "func_00013324": "void func_00013324(void *arg0);",
   "func_00013360": "void func_00013360(void *arg0);",
