@@ -370,7 +370,18 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000924);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000005F4);
+void func_000005F4(s32 arg0) {
+    vsh::ShowButtonNavigation_Enter(0);
+    vsh::ShowButtonNavigation_Back(0);
+    if (func_00001E4C() != 0) {
+        sce_paf_private_printf("Error : vshGameNetplayExitServer\n");
+    }
+    D_00003D18 = 4;
+    vsh::Infobar_Close();
+    D_00003D0C->unk4C = arg0;
+    D_00003D10->PageCloseAll();
+    D_00003D14 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000678_v100);
 #endif
@@ -527,11 +538,34 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000012A0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000820);
+void func_00000820(paf::PhWidget *w) {
+    if (D_00003D18 != 0) {
+        w->KillTimerCB(1);
+        if (D_00003D18 != 3) {
+            Job_Start(0, (M2C_UNK *) func_00000B70, (s32) w, -1, -1, (M2C_UNK *) func_00000B90);
+        }
+    }
+}
+
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000089C);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000A38);
+s32 func_00000A38(void) {
+    s32 ret = 0;
+
+    if (D_00003D18 == 0) {
+        ret = func_00001B50();
+        if (ret != 0) {
+            sce_paf_private_printf("Error: failed initializing netplay client library\n");
+        } else {
+            ret = func_00002534(D_00003D0C->unk30, D_00003D0C->unk34, (s32) D_00003D0C->unk38);
+            if (ret != 0) {
+                sce_paf_private_printf("Error: failed to start client\n");
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150

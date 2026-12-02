@@ -15,6 +15,8 @@ extern "C" {
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Back(bool);
+    void Infobar_Close();
 }
 }
 extern "C++" {
@@ -76,6 +78,11 @@ public:
 struct Unk_D_00003D0C {
     u8 pad0[0x1C];
     s32 unk1C;
+    u8 pad20[0x10];
+    s32 unk30;
+    s32 unk34;
+    u8 unk38[0x14];
+    s32 unk4C;
 };
 
 struct Unk_func_00001EC8_0 {
@@ -272,6 +279,9 @@ extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
 extern paf::View *D_00003D10;
 extern u8 D_00003D14;
+#if FW_VERSION == 100
+extern s32 D_00003D18;
+#endif
 extern M2C_UNK D_00003D24;
 extern s32 D_00003D28;
 extern s32 D_00003E2C;
@@ -326,16 +336,25 @@ void func_000004DC(s32 arg0);
 M2C_UNK func_00000500(M2C_UNK, M2C_UNK);
 void func_0000058C(void);
 void func_000005AC(void);
+#if FW_VERSION == 100
+void func_000005F4(s32);
+#else
 s32 func_000005F4(s32);
+#endif
 s32 func_00000634(s32);
 void func_00000678(s32 arg0, s32 arg1);
 M2C_UNK func_000006D4(M2C_UNK);
 void func_000007E8(void);
 void func_00000804(void);
+#if FW_VERSION == 100
+void func_00000820(paf::PhWidget *w);
+#endif
 void func_000008EC(void);
 void func_00000908(void);
 void func_00000928(void);
+s32 func_00000A38(void);
 void func_00000B70(void);
+void func_00000B90(void);
 void func_00000D4C(void);
 void func_00000F3C(void);
 s32 func_00001048(void);
@@ -382,9 +401,11 @@ void func_00001A78(u8 ok);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
+s32 func_00001B50(void);
 s32 func_00001CC4(s32 arg0);
 s32 func_00001E08(NsuInfo16 *out);
 void func_00001E34(Class_00004490_2 *p, paf::View *view);
+s32 func_00001E4C(void);
 void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
@@ -439,6 +460,7 @@ M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+int sce_paf_private_printf(const char *, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 
