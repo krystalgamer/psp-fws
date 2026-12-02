@@ -548,6 +548,19 @@ struct PhListOwner {
 };
 #endif
 
+/* a node of a callback list (callback +0x0, argument +0x4, next +0x8; real type unknown) */
+typedef struct PhCbNode {
+    void (*cb)(s32 ctx, s32 arg);
+    s32 arg;
+    struct PhCbNode *next;
+} PhCbNode;
+/* a heap record holding a node at +0x8 (real type unknown) */
+typedef struct PhListenerRec {
+    s32 unk0;
+    s32 unk4;
+    s32 node;
+} PhListenerRec;
+
 #ifdef __cplusplus
 /* a listener notified with the node (vtable slot 2) */
 class PhNotifier {
@@ -1913,6 +1926,7 @@ extern s32 D_000302C8;
 extern s32 D_000305F4;
 extern s32 D_00030680;
 extern M2C_UNK D_0003075C;
+extern char D_00030C68[];
 extern s32 D_00030C74;
 extern s32 D_00030C94;
 extern s32 D_00030CAC;
@@ -2429,11 +2443,13 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000181D4(void *);
 void func_000182F8(void *arg0);
 void func_000182F8_v100(void *arg0);
+void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, s32 a, s32 b);
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
 void func_00018AE0(void *arg0);
-s32 func_00018B64(s32);
+void func_00018B64(s32 obj);
 void func_00018C2C(void *arg0);
+void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode);
 s32 func_00018CFC(void *arg0, void *arg1);
 #if FW_VERSION == 100
 void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -2459,11 +2475,12 @@ s32 func_0001A5EC(s32, s32);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
 void func_0001A738(u8 *obj, const Quad *q);
 void func_0001A7F0(u8 *obj, s32 v);
-s32 func_0001A814(s32, s32);
+void func_0001A814(s32, s32);
 s32 func_0001A8A8(s32, s32, s32);
 s32 func_0001A984(s32);
 s32 func_0001AC08(s32);
 void func_0001AC50(void *arg0);
+void func_0001ACB0(void *obj);
 void func_0001AD18(void ***arg0);
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

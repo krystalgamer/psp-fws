@@ -593,7 +593,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A984);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00018B64(s32 obj) {
+    PhCbNode *n;
+
+    for (n = M2C_FIELD(obj, PhCbNode **, 0x3C); n != NULL; n = n->next) {
+        if (n->cb != NULL) {
+            n->cb(M2C_FIELD(obj, s32 *, 0x24), n->arg);
+        }
+    }
+    func_0001ACB0((void *) obj);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018B64);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -612,7 +625,15 @@ void func_00018C2C(void *arg0) {
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x34)(temp_v0, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4));
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018C60);
+void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode) {
+    if (flag == 0) {
+        func_0001A814(rec->node, x);
+        if (mode == 1) {
+            func_00017DC4(rec->node);
+        }
+    }
+    operator delete(rec);
+}
 #endif
 
 #if FW_VERSION == 103

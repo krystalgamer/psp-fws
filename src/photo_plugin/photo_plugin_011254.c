@@ -302,7 +302,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000121D8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021390);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021450);
+void func_00021450(s32 arg0) {
+    struct Unk_D_00031B40 *p = D_00031B40;
+
+    ((u8 *) arg0)[0x18] ^= 1;
+    if (__builtin_expect(p != NULL, 0)) {
+        func_000183B8(p, D_00030C68, ((u8 *) arg0)[0x18], 1, 0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000214B8);
 
