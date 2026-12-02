@@ -20,7 +20,7 @@
   "module_bootstart": "s32 module_bootstart(void);",
   "sceKernelGetActiveDefaultExceptionHandler": "s32 sceKernelGetActiveDefaultExceptionHandler(void);",
   "sceKernelRegisterExceptionHandler": "void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1);",
-  "sceKernelRegisterPriorityExceptionHandler": "s32 sceKernelRegisterPriorityExceptionHandler(s32, s32, s32);"
+  "sceKernelRegisterPriorityExceptionHandler": "s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func);"
  },
  "types": {
   "SceExceptionHandler": "typedef struct SceExceptionHandler {\n    struct SceExceptionHandler *next;\n    u32 cb;\n} SceExceptionHandler;",

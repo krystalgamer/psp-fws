@@ -118,7 +118,49 @@ void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION < 282
+s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func) {
+    s32 intr = func_00000A80();
+    SceExceptionHandler *ex;
+    SceExceptionHandler *prev;
+    SceExceptionHandler *cur;
+    SceExceptionHandler *next;
+
+    if (func->next != NULL) {
+        func_00000AAC(intr);
+        return 0x80020034;
+    }
+    if ((u32)n >= 32) {
+        func_00000AAC(intr);
+        return 0x80020032;
+    }
+    prio &= 3;
+    ex = func_000004AC();
+    ex->cb = ((u32)func & ~3) | prio;
+    prev = (SceExceptionHandler *)&ExcepManCB.hdlr2[n];
+    cur = prev->next;
+    if (cur == NULL)
+        goto found;
+    for (;;) {
+        if ((s32)(cur->cb & 3) >= prio)
+            goto found;
+        next = cur->next;
+        prev = cur;
+        if (next == NULL)
+            break;
+        cur = next;
+    }
+    cur = NULL;
+found:
+    ex->next = cur;
+    prev->next = ex;
+    func_00000470();
+    func_00000AAC(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterPriorityExceptionHandler);
+#endif
 
 INCLUDE_ASM("nonmatchings/exceptionman", sceKernelRegisterDefaultExceptionHandler);
 

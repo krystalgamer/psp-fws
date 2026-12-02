@@ -45,6 +45,6 @@ void func_00000C80(void);
 s32 module_bootstart(void);
 s32 sceKernelGetActiveDefaultExceptionHandler(void);
 void sceKernelRegisterExceptionHandler(s32 arg0, s32 arg1);
-s32 sceKernelRegisterPriorityExceptionHandler(s32, s32, s32);
+s32 sceKernelRegisterPriorityExceptionHandler(s32 n, s32 prio, SceExceptionHandler *func);
 
 #endif
