@@ -1477,7 +1477,7 @@ s32 func_0000D720(const void *a, const void *b);
 s32 func_0000D9A4(void *arg0);
 s32 func_0000DCB8(void *arg0, void *arg1, u32 arg2);
 s32 func_0000DFC8(void *arg0, s32 arg1, s32 *arg2);
-s32 func_0000E0DC(s32, s32, s32, s32, s32);
+s32 func_0000E0DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000E3F0(void *arg0);
 s32 func_0000E50C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 s32 func_0000E5A0(void *arg0, s8 *arg1, u32 arg2, u16 arg3, u32 arg4, s32 arg5);
