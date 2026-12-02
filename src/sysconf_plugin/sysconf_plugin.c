@@ -3682,7 +3682,109 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003B10);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+static inline Str_00000B48 operator+(const Str_00000B48 &l, const u16 *r)
+{
+    Str_00000B48 t = l;
+    return t.Append(r, sce_paf_private_wcslen(r));
+}
+
+static inline Str_00000B48 operator+(const Str_00000B48 &l, const Str_00000B48 &r)
+{
+    return Str_00000B48(l).Append((const u16 *) r.buf, r.len);
+}
+
+void func_00003BD8(paf::PhXmList *list, void *arg, s32 item)
+{
+    static const u16 newline[] = { '\n', 0 };
+    Str_00000B48 label = Str_00000B48(VAlloc());
+
+    func_0000D89C((s32) arg, item, &label);
+    switch (D_00013074[item]) {
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 6: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        bool found = false;
+        for (s32 i = 0; i < 2; i++) {
+            if (D_00013088[i] == v) {
+                v = i;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 7: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        bool found = false;
+        for (s32 i = 0; i < 3; i++) {
+            if (D_00013090[i] == v) {
+                v = i;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 8: {
+        char name[0x31];
+        s32 v = 0;
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = func_00000AE8(D_00013060[item], 3, 0x31, name);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        err = func_00016C3C(name, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        Str_00000B48 a = value.Mid(0, 9);
+        Str_00000B48 b = value.Mid(10, -1);
+        value = a + newline + b;
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 0:
+    default:
+        func_0000DAB0(list, item, &label, &Str_00000B48(D_00011188), 0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003BD8);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

@@ -345,6 +345,7 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_00000B48(const Str_00000B48 &o) : buf((char *) &PRX_ZERO), len(0) { *this = o; }
     explicit Str_00000B48(const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) {}
     Str_00000B48(const u16 *s, s32 n, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s, n); }
     Str_00000B48 Mid(s32 start, s32 n) const __asm__("func_00004B44");
@@ -835,14 +836,26 @@ public:
     s32 unk4C;
 };
 #endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhPlane : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+}
+#endif
 extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];
 extern const char D_00010A0C[];
 extern const char D_00010A90[];
 extern const char D_00010A9C[];
+extern const char D_00010ABC[];
 extern const char D_000110F4[];
 extern const char D_0001117C[];
+extern const u16 D_00011188[];
 extern const char D_000114C8[];
 extern const u16 D_0001158C[];
 extern const u16 D_00011704[];
@@ -868,6 +881,7 @@ extern s32 D_00012FD0[];
 extern const char *D_00012FE0[];
 extern const char *D_00013020[];
 extern s32 D_00013060[];
+extern s32 D_00013074[];
 extern s32 D_00013088[];
 extern s32 D_00013090[];
 extern s32 D_0001309C;
@@ -1009,6 +1023,14 @@ extern const char D_0001A710[];
 extern const char D_0001A728[];
 extern const char D_0001A73C[];
 extern const char D_0001A744[];
+extern const char D_0001A758[];
+extern const char D_0001A76C[];
+extern const char D_0001A784[];
+extern const char D_0001A7A0[];
+extern const char D_0001A7BC[];
+extern const char D_0001A7E0[];
+extern const char D_0001A804[];
+extern const char D_0001A818[];
 extern const char D_0001A904[];
 extern const char D_0001A908[];
 extern const char D_0001A91C[];
@@ -1253,6 +1275,9 @@ void func_00001C1C(M2C_UNK **arg0);
 s32 func_00001C44(void);
 void func_00001C54(M2C_UNK **arg0);
 void func_00001C64(M2C_UNK **arg0);
+#ifdef __cplusplus
+void func_00001C9C(paf::PhWidget *w);
+#endif
 s32 func_00001CD0(void);
 #ifdef __cplusplus
 void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg);
@@ -1884,8 +1909,8 @@ s32 sceUsbGetState(void);
 s32 sceUsbStart(void *, u32, void *);
 s32 sceUsbStop(void *, u32, void *);
 s32 sceUsbstorBootGetDataSize(s32 *size);
-M2C_UNK sceUsbstorBootRegisterNotify(s32);
-M2C_UNK sceUsbstorBootSetCapacity(M2C_UNK);
+s32 sceUsbstorBootRegisterNotify(s32 evf);
+s32 sceUsbstorBootSetCapacity(u32 size);
 s32 sceUsbstorBootSetLoadAddr(void *addr);
 s32 sceUsbstorBootSetStatus(s32 status);
 s32 sceUsbstorBootUnregisterNotify(s32 evf);
@@ -1947,7 +1972,7 @@ s32 vshRtcSetCurrentTick(u64 *tick);
 M2C_UNK vshUsbstorMsUnregisterEventFlag(s32);
 s32 vsh_2695A5B8(s32 a);
 s32 vsh_3E00F3B4(void);
-M2C_UNK vsh_4A619A1D(...);
+s32 vsh_4A619A1D(void);
 M2C_UNK vsh_53120F49(s32, s32);
 M2C_UNK vsh_7485813E(M2C_UNK);
 M2C_UNK vsh_8F76CA2A(...);
