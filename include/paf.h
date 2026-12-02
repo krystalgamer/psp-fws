@@ -242,7 +242,9 @@ public:
     s32 unkBC;                      /* 0xBC (1.00; game_plugin: cleared on load; vshmain: cleared by a plugin's load callback) */
     u8 unkC0[0xD0 - 0xC0];
     s32 unkD0;                      /* 0xD0 (1.00; sysconf_plugin: cleared on load) */
-    u8 unkD4[0x1C8 - 0xD4];
+    u8 unkD4[0x1B4 - 0xD4];
+    s32 unk1B4;                     /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
+    u8 unk1B8[0x1C8 - 0x1B8];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));
