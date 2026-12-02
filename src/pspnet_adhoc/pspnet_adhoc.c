@@ -4801,7 +4801,41 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc", sceNetAdhocGameModeDeleteReplica);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION < 150
+s32 gameModeCreate(const SceNetEtherAddr *addr, void *ptr, s32 size)
+{
+    s32 found;
+    SceNetAdhocGameMode *gm;
+    s32 id;
+    SceNetAdhocGameMode **pgm;
+
+    id = sceWlanGPPrevEstablishActive(addr);
+    if (id < 0)
+        return id;
+    for (gm = g_gameModeList.first; gm != NULL; gm = gm->next) {
+        if (gm->id == id)
+            break;
+    }
+    found = gm != NULL;
+    if (found)
+        return 0x8041071A;
+    gm = sceNetMallocInternal(sizeof(SceNetAdhocGameMode));
+    if (gm == NULL)
+        return 0x80410001;
+    gm->id = id;
+    gm->addr = *addr;
+    gm->ptr = ptr;
+    pgm = &gm; /* FAKE */
+    gm->size = size;
+    gm->next = NULL;
+    (*pgm)->prev = g_gameModeList.last;
+    *g_gameModeList.last = gm;
+    g_gameModeList.last = &gm->next;
+    return id;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc", gameModeCreate);
+#endif
 
 s32 gameModeDelete(s32 id) {
     SceNetAdhocGameMode *gm;
