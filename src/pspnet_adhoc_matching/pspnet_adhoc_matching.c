@@ -2036,7 +2036,36 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_000032A8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002BD0);
+typedef struct {
+    s8 b[6];
+} AmMac;
+typedef struct AmNode2 {
+    struct AmNode2 *next;
+    s32 state;
+    AmMac mac;
+} AmNode2;
+void func_00002BD0(u8 *ctx, s32 min, u8 *out, s32 *count) {
+    AmNode2 *p;
+    u8 *q;
+    s32 n = 0;
+
+    p = *(AmNode2 **)(ctx + 0x6C);
+    if (p != NULL) {
+        q = out;
+        do {
+            if (p->state < min)
+                continue;
+            if (out != NULL) {
+                if (n >= *count)
+                    break;
+                *(AmMac *)q = p->mac;
+            }
+            n++;
+            q += 6;
+        } while ((p = p->next) != NULL);
+    }
+    *count = n;
+}
 #endif
 
 #if FW_VERSION >= 282

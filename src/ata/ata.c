@@ -993,7 +993,37 @@ s32 sceAtaAhbSetMDMATiming(s32 mode, s32 arg) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetAHBCtl);
+s32 sceAtaAhbSetAHBCtl(s32 a0, s32 a1, s32 a2)
+{
+	u32 val, b;
+
+	asm volatile("sync");
+	val = ATA_AHB_REG(4);
+	b = a1 != 0;
+	val = b << 24;
+	val = 0x3020002 + val;
+	switch (a2) {
+	case 1:
+		val |= 0x4000;
+		break;
+	case 2:
+		val |= 0x8000;
+		break;
+	case 3:
+		val |= 0xC000;
+		break;
+	default:
+		val &= 0xFFFF3FFF;
+		break;
+	}
+	if (a0 == 0)
+		val |= 0x1000000;
+	else
+		val &= 0xFEFFFFFF;
+	ATA_AHB_REG(4) = val;
+	asm volatile("sync");
+	return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
