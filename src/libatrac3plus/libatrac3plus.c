@@ -993,21 +993,7 @@ s32 func_00002014(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002044);
 
-#if FW_VERSION == 100
-s32 func_000020B4(s32 arg, s32 pos)
-{
-	AtracInfo *info = (AtracInfo *)arg;
-	unsigned int blk = 0x800;
-	unsigned int end;
-
-	if (info->codec == 0x1001)
-		blk = 0x400;
-	end = ((unsigned int)pos / blk + 1) * info->sampleSize - 1;
-	return end + info->unk2C;
-}
-#else
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_000020B4);
-#endif
 
 int func_000020FC(AtracInfo *info, unsigned int pos)
 {
