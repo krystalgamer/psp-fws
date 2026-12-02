@@ -42,6 +42,17 @@ typedef struct NcpCallbacks {
     void (*unk18)(s32 event);
 } NcpCallbacks;
 
+/* SceKernelLMOption */
+typedef struct NcpLMOption {
+    u32 size;
+    s32 mpIdText;
+    s32 mpIdData;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 cReserved[2];
+} NcpLMOption;
+
 /* the receive request handed to sceNetAdhocDownloadRecv (func_000043E8) */
 typedef struct NcpRecvCtx {
     s32 unk0;
@@ -49,6 +60,11 @@ typedef struct NcpRecvCtx {
     u8 *buf;
     u32 size;
 } NcpRecvCtx;
+
+/* a sceNetAdhocDownloadGetServerList entry (linked list) */
+typedef struct NcpServerEntry {
+    struct NcpServerEntry *next;
+} NcpServerEntry;
 
 /* topmenu_plugin interface 1 */
 typedef struct NcpSysIface {
@@ -145,8 +161,85 @@ public:
 class Str_00000480 {
 public:
     char *buf;
+    s32 unk4;
+    s32 unk8;
     ~Str_00000480();
 };
+#endif
+
+#ifdef __cplusplus
+/* the (empty) allocator the array ctor takes */
+class VAlloc {
+};
+class Str_00000480;
+/* an array of Str_00000480 (template instance; real class unknown) */
+class Arr_00006CF4 {
+public:
+    Str_00000480 *data;
+    s32 count;
+    s32 capacity;
+#if FW_VERSION == 100
+    Arr_00006CF4(const VAlloc &a = VAlloc());
+    ~Arr_00006CF4();
+    void Reserve(s32 n) __asm__("func_00006D04");
+#else
+    Arr_00006CF4();
+#endif
+};
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+/* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
+class Class_0000E6C0_2 {
+public:
+    Class_0000E6C0_2(int n);
+    /* inline (inlined into ~Class_0000E6C0); out of line in netplay_client_plugin_pmbase.c */
+#ifdef NCP_CLASS_0000E6C0_2_DTOR
+    virtual ~Class_0000E6C0_2();
+#else
+    virtual ~Class_0000E6C0_2() {}
+#endif
+    /* vtable slots 8..14 (the vtable itself is data; slot 14 is PageManager::ReturnTopmenu(int) in later versions) */
+    virtual void vfunc8();
+    virtual void vfuncC();
+    virtual void vfunc10();
+    virtual int ReturnTopmenu(int a);
+
+    paf::View *unk4;
+    paf::View *unk8; /* system_plugin */
+    paf::View *unkC; /* topmenu_plugin */
+    struct NcpListener {
+        void *unk0[7];
+        void (*unk1C)(paf::View *view);
+        void (*unk20)(paf::View *view);
+        void *unk24[2];
+        void (*unk2C)(u8 a, float f);
+        void *unk30;
+        void (*unk34)(u8 a);
+    } *unk10;          /* system_plugin interface 1 */
+    NcpSysIface *unk14; /* topmenu_plugin interface 1 */
+    s32 unk18;
+    s32 unk1C;
+    Arr_00006CF4 arr; /* 0x20 */
+};
+class Class_0000E6C0 : public Class_0000E6C0_2 {
+public:
+    Class_0000E6C0(int n);
+    virtual ~Class_0000E6C0();
+};
+#else
+/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0_2 {
+public:
+    virtual ~Class_0000E6C0_2();
+};
+/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0 {
+public:
+    virtual ~Class_0000E6C0();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -271,85 +364,11 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
-/* the (empty) allocator the array ctor takes */
-class VAlloc {
-};
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00006CF4 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-#if FW_VERSION == 100
-    Arr_00006CF4(const VAlloc &a = VAlloc());
-    ~Arr_00006CF4();
-    void Reserve(s32 n) __asm__("func_00006D04");
-#else
-    Arr_00006CF4();
-#endif
-};
-#endif
-
-#ifdef __cplusplus
-#if FW_VERSION == 100
-/* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
-class Class_0000E6C0_2 {
-public:
-    Class_0000E6C0_2(int n);
-    /* inline (inlined into ~Class_0000E6C0); out of line in netplay_client_plugin_pmbase.c */
-#ifdef NCP_CLASS_0000E6C0_2_DTOR
-    virtual ~Class_0000E6C0_2();
-#else
-    virtual ~Class_0000E6C0_2() {}
-#endif
-    /* vtable slots 8..10 (the vtable itself is data) */
-    virtual void vfunc8();
-    virtual void vfuncC();
-    virtual void vfunc10();
-
-    paf::View *unk4;
-    paf::View *unk8; /* system_plugin */
-    paf::View *unkC; /* topmenu_plugin */
-    struct NcpListener {
-        void *unk0[7];
-        void (*unk1C)(paf::View *view);
-        void (*unk20)(paf::View *view);
-        void *unk24[2];
-        void (*unk2C)(u8 a, float f);
-        void *unk30;
-        void (*unk34)(u8 a);
-    } *unk10;          /* system_plugin interface 1 */
-    NcpSysIface *unk14; /* topmenu_plugin interface 1 */
-    s32 unk18;
-    s32 unk1C;
-    Arr_00006CF4 arr; /* 0x20 */
-};
-class Class_0000E6C0 : public Class_0000E6C0_2 {
-public:
-    Class_0000E6C0(int n);
-    virtual ~Class_0000E6C0();
-};
-#else
-/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
-class Class_0000E6C0_2 {
-public:
-    virtual ~Class_0000E6C0_2();
-};
-/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
-class Class_0000E6C0 {
-public:
-    virtual ~Class_0000E6C0();
-};
-#endif
-#endif
-
-#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_00000480 str;
-    s32 unkC[2];
 };
 #endif
 
@@ -357,7 +376,6 @@ struct VMapVal {
 /* key/value pair of VMap (destroyed inline: value, then key) */
 struct VMapPair {
     Str_00000480 key;
-    s32 keyRest[2];
     VMapVal val;
 };
 #endif
@@ -475,6 +493,8 @@ struct PhScene {
 };
 struct Str_00000480 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Str_00003E08 {
     void *vptr;
@@ -725,12 +745,14 @@ s32 func_00003B78(void);
 s32 func_00003C0C(void);
 void func_00003C3C(void);
 s32 func_00003C60(void);
+s32 func_00003CC0(s32 *count);
 s32 func_00003E08(s32);
 s32 func_00003E44(void);
 s32 func_00003E94(u8 *ctx);
 s32 func_00003ECC(void);
 s32 func_00004008(void);
 s32 func_00004080(NcpVersion *out);
+s32 func_000040C4(void);
 s32 func_000042B4(void);
 M2C_UNK func_00004338(...);
 void func_000043E0(void);
@@ -787,6 +809,7 @@ s32 func_0000638C(void);
 void func_0000641C(void);
 s32 func_000064A8(void);
 s32 func_00006514(void);
+s32 func_000067F4(const char *path, s32 mpid, s32 *out);
 s32 func_000068C0(s32 arg0);
 #if FW_VERSION == 100
 void func_000069EC(Class_0000E6C0_2 *p, paf::View *view);
@@ -795,9 +818,14 @@ M2C_UNK func_000069EC();
 #endif
 void func_00006A80(Class_0000E6C0_2 *p);
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00006C30(Class_0000E6C0_2 *p);
+#else
+
+#endif
 void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1);
 void func_00006D38(void *arr);
-void func_00006E54(struct Unk_func_00006E54_0 *arg0);
+void func_00006E54(Arr_00006CF4 *a);
 s32 func_00006EC8(s32, s32);
 void func_00006FEC(M2C_UNK **arg0);
 void func_00007014(s32 **arg0);
@@ -809,16 +837,20 @@ u32 sceCccDecodeUTF8(const char **src);
 void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceKernelDelayThread(u32 usec);
 M2C_UNK sceKernelPowerTick(M2C_UNK);
+s32 sceKernelStartModule(s32, u32, void *, s32 *, void *);
 s32 sceKernelStopModule(s32, u32, void *, void *, void *);
 s32 sceKernelUnloadModule(s32);
 s32 sceNetAdhocDownloadAbortRecv(...);
 s32 sceNetAdhocDownloadAbortRequestSession(void);
 s32 sceNetAdhocDownloadCreateClient(void (*cb)(void), s32 arg);
+s32 sceNetAdhocDownloadDeleteClient(void);
+s32 sceNetAdhocDownloadGetServerList(s32 *size, NcpServerEntry *buf);
 s32 sceNetAdhocDownloadInitClient(s32);
 s32 sceNetAdhocDownloadRecv(s32, s32, NcpRecvCtx *, s32 (*)(NcpRecvCtx *, u32, const void *, u32));
 s32 sceNetAdhocDownloadRequestSession(void *req);
 s32 sceNetAdhocDownloadStartClient(s32 a, s32 b, s32 c, s32 d);
-M2C_UNK sceNetAdhocDownloadStopClient(...);
+s32 sceNetAdhocDownloadStopClient(void);
+s32 sceNetAdhocDownloadTermClient(void);
 M2C_UNK sceNetAdhocMatchingTerm(...);
 s32 sceNetAdhocTerm(void);
 M2C_UNK sceNetAdhocctlDelHandler(s32);
@@ -832,12 +864,14 @@ s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 #endif
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc(unsigned int size);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *, s32, u32);
 int sce_paf_private_printf(const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
+s32 vshKernelLoadModuleVSH(const char *path, s32 flags, NcpLMOption *opt);
 
 #ifdef __cplusplus
 }
