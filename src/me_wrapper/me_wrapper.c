@@ -276,7 +276,65 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00000FEC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D14);
+s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
+s32 func_00000D14(u32 mode, s32 *ctx, s32 err) {
+    s32 ret = 0;
+
+    switch (mode) {
+    case 0:
+        if (err == 1) {
+            ctx[2] = 0;
+        } else {
+            ret = (err == -8) ? -4 : -3;
+            ctx[2] = err;
+        }
+        break;
+    case 1:
+        if (err == 0) {
+            ctx[2] = 0;
+        } else {
+            ret = (err < 0) ? -4 : -3;
+            ctx[2] = err;
+        }
+        break;
+    case 0x1000:
+        if (err >= 0) {
+            ctx[2] = 0;
+        } else {
+            ret = (err >= 0x100) ? -4 : -3;
+            sceMeWrapper_driver_D1EA3DFD(0x2A, ctx + 2, ctx[3]);
+        }
+        break;
+    case 0x1001:
+        if (err >= 0) {
+            ctx[2] = 0;
+        } else {
+            ret = (err >= 0x100) ? -4 : -3;
+            sceMeWrapper_driver_D1EA3DFD(0x41, ctx + 2, ctx[3]);
+        }
+        break;
+    case 0x1002:
+        if (err == 0) {
+            ctx[2] = 0;
+        } else {
+            ret = -3;
+            ctx[2] = err;
+        }
+        break;
+    case 0x1003:
+        if (err >= 0) {
+            ctx[2] = 0;
+        } else {
+            ret = (err >= 0x100) ? -4 : -3;
+            sceMeWrapper_driver_D1EA3DFD(0x81, ctx + 2, ctx[3]);
+        }
+        break;
+    default:
+        ret = -1;
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
@@ -416,6 +474,7 @@ s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *t
 
 /* 1.00 takes nine fixed arguments; callers use the variadic prototype */
 s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_3D5F109C");
+
 s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     volatile s32 *rpc = (volatile s32 *)0xBFC00600;
     s32 ret;
@@ -441,6 +500,7 @@ s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s
 s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
 
 s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_D1EA3DFD");
+
 s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     volatile s32 *rpc = (volatile s32 *)0xBFC00600;
     s32 ret;
@@ -579,6 +639,7 @@ s32 func_00001200(void);
 s32 func_00000EE4(void);
 s32 func_00001368(void);
 s32 func_0000145C(void);
+
 s32 func_000012D8(s32 ev_id) {
     switch (ev_id) {
     case 0x400B:
