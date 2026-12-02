@@ -9,6 +9,13 @@ extern s32 D_00001670;
 extern u8 D_00003040[];
 s32 sceKernelEnableIntr(s32 intno);
 s32 sceKernelDisableIntr(s32 intno);
+extern const char D_00002AF0[];
+s32 sceKernelRegisterIntrHandler(s32 intno, s32 no, void *handler, void *arg, void *opt);
+s32 sceKernelRegisterSysEventHandler(void *handler);
+SceUID sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
+SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 bits, void *opt);
+s32 sceKernelDeleteSema(SceUID id);
+s32 sceKernelDeleteEventFlag(SceUID id);
 
 extern s32 *D_00002BC0;
 s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
@@ -216,7 +223,45 @@ s32 func_00001414(void) {
 INCLUDE_ASM("nonmatchings/memlmd", func_00001414);
 #endif
 
-INCLUDE_ASM("nonmatchings/memlmd", func_0000145C);
+s32 func_0000145C(void) {
+    u32 i;
+
+    D_0000305C.unk0 = 0;
+    if (sceKernelRegisterIntrHandler(0x18, 1, func_00001198, &D_0000305C, NULL) != 0)
+        return 1;
+    if (sceKernelEnableIntr(0x18) != 0)
+        goto release;
+    if (sceKernelRegisterSysEventHandler(&D_00002B44) != 0) {
+disable:
+        sceKernelDisableIntr(0x18);
+release:
+        sceKernelReleaseIntrHandler(0x18);
+        return 1;
+    }
+    D_0000305C.sema = sceKernelCreateSema(D_00002AF0, 0, 1, 1, NULL);
+    if (D_0000305C.sema <= 0) {
+        sceKernelUnregisterSysEventHandler(&D_00002B44);
+        goto disable;
+    }
+    D_0000305C.evf = sceKernelCreateEventFlag(D_00002AF0, 0, 0, NULL);
+    if (D_0000305C.evf <= 0) {
+        sceKernelUnregisterSysEventHandler(&D_00002B44);
+        sceKernelDisableIntr(0x18);
+        sceKernelReleaseIntrHandler(0x18);
+        sceKernelDeleteSema(D_0000305C.sema);
+        return 1;
+    }
+    for (i = 0; i < 0x1C; i++)
+        D_00003040[i] = 0;
+    if (sceUtilsBufferCopyByPolling(D_00003040, D_00003040, 0xF) == 0)
+        return 0;
+    sceKernelUnregisterSysEventHandler(&D_00002B44);
+    sceKernelDisableIntr(0x18);
+    sceKernelReleaseIntrHandler(0x18);
+    sceKernelDeleteSema(D_0000305C.sema);
+    sceKernelDeleteEventFlag(D_0000305C.evf);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
 
