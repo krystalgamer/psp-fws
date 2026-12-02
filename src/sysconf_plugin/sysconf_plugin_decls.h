@@ -328,10 +328,12 @@ extern "C++" {
 enum Locale {};
 namespace vsh {
     const wchar_t *GetString_Enter(Locale l);
+    const wchar_t *GetString_Back(Locale l);
 }
 }
 /* vsh::SetButtonNavigationString_Enter returns the previous string (a Str_00000B48) */
 Str_00000B48 SysconfSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+Str_00000B48 SysconfSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 #endif
 #ifdef __cplusplus
 /* paf::FormatString(fmt, a1..a9) returns the formatted string */
@@ -994,12 +996,17 @@ void func_00003B10(paf::PhXmList *list);
 #ifdef __cplusplus
 void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
 #endif
-void func_0000407C(void);
+#ifdef __cplusplus
+void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00004084(s32 arg0);
 void func_00004128(s32 arg0);
 void func_0000413C(paf::PhWidget *w);
 void func_00004244(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004248(const char *name, s32 *idx);
+#ifdef __cplusplus
+void func_00004334(paf::PhWidget *w);
+#endif
 void func_000043B4(void);
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);

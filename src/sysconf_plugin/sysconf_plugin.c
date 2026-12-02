@@ -3263,12 +3263,12 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000054FC);
 #endif
 
 #if FW_VERSION < 260
-void func_0000407C(void) {
+void func_0000407C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 
 }
 
 void func_00004084(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000407C), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
 }
 #endif
 
@@ -3362,7 +3362,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C48);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00004128(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_0000407C), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
 }
 #endif
 

@@ -170,13 +170,13 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     vec4 GetPos(paf::PhWidget*, vec4 const&);
-    void ShowFade(float, bool, int);
+    int ShowFade(float, bool, int);
     int SetStyle(int, int, float);
     int GetStyle(int, int, float&);
     int GetTexture(paf::SurfaceRCPtr<paf::Surface>&, int) const;
     void PauseAnim(bool);
     void StartAnim(bool);
-    void HideFade(float, bool, int);
+    int HideFade(float, bool, int);
     int RemoveChild(int);
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
