@@ -5,6 +5,14 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+/* the module's instances of paf::MiconRCPtr (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000A78>::AddRef();
+template <> void paf::MiconRCPtr<Mp_00000AA8>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
+template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
+
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002BB0);
 
 #if FW_VERSION >= 350
@@ -186,9 +194,37 @@ template <> paf::SurfaceRCPtr<Rc_00000A58> &paf::SurfaceRCPtr<Rc_00000A58>::oper
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf12SurfaceRCPtrI11Rc_00000A58EaSEPS1_);
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EC0);
+#if FW_VERSION == 100
+// symbol: _ZN3paf10MiconRCPtrI11Mp_00000A78EaSEPS1_
+template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            this->ptr->Release();
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf10MiconRCPtrI11Mp_00000A78EaSEPS1_);
+#endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F1C);
+#if FW_VERSION == 100
+// symbol: _ZN3paf10MiconRCPtrI11Mp_00000AA8EaSEPS1_
+template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            this->ptr->Release();
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf10MiconRCPtrI11Mp_00000AA8EaSEPS1_);
+#endif
 
 #if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);

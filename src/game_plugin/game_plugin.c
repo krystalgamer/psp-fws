@@ -5,6 +5,14 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+/* the module's instances of paf::MiconRCPtr (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000A78>::AddRef();
+template <> void paf::MiconRCPtr<Mp_00000AA8>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
+template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
+
 /* the module's instance of the paf smart pointer for Rc_00000A58 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p);
@@ -213,14 +221,12 @@ template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p
     AddRef();
 }
 
-void func_00000998(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000A78();
+template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p) : ptr(p) {
+    AddRef();
 }
 
-void func_000009B8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000AA8();
+template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_000009D8);
@@ -231,9 +237,9 @@ template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000A78);
+INCLUDE_ASM("nonmatchings/game_plugin", _ZN3paf10MiconRCPtrI11Mp_00000A78E6AddRefEv);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000AA8);
+INCLUDE_ASM("nonmatchings/game_plugin", _ZN3paf10MiconRCPtrI11Mp_00000AA8E6AddRefEv);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000AD8);
 

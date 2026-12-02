@@ -28,6 +28,41 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+/* refcounted resource base (paf) */
+class MiconPointee {
+public:
+    virtual ~MiconPointee();
+    void AddRef();
+    void Release();
+
+    s32 refCount;
+};
+/* paf's smart pointer for MiconPointee-derived resources */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    ~MiconRCPtr() {
+        if (ptr != 0) {
+            ptr->Release();
+        }
+    }
+    MiconRCPtr &operator=(T *p);
+    void AddRef();
+
+    T *ptr;
+};
+}
+/* MiconPointee-derived resources held by the module's MiconRCPtr instances (real classes unknown; named after their AddRef) */
+class Mp_00000A78 : public paf::MiconPointee {
+};
+class Mp_00000AA8 : public paf::MiconPointee {
+};
+}
+#endif
+
+#ifdef __cplusplus
 /* a field at a byte offset, addressed like a struct member (-O0 code folds the offset into the load) */
 extern "C++" {
 template <class T, int N> struct PafAt { u8 pad[N]; T f; };
@@ -434,6 +469,9 @@ typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
+typedef struct MiconPointee MiconPointee;
+typedef struct Mp_00000A78 Mp_00000A78;
+typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Rc_00000A58 Rc_00000A58;
@@ -470,6 +508,15 @@ struct Class_00012158 {
     s32 unk30;
 };
 struct Class_00019308 {
+    void *vptr;
+};
+struct MiconPointee {
+    void *vptr;
+};
+struct Mp_00000A78 {
+    void *vptr;
+};
+struct Mp_00000AA8 {
     void *vptr;
 };
 struct PhEvent {
@@ -668,18 +715,12 @@ s32 func_00000948(s32 arg0);
 #endif
 void func_00000958(void);
 void func_00000978(s32 *arg0, s32 arg1);
-void func_00000998(s32 *arg0, s32 arg1);
-void func_000009B8(s32 *arg0, s32 arg1);
 M2C_UNK func_00000A58(...);
-M2C_UNK func_00000A78(...);
-M2C_UNK func_00000AA8(...);
 void func_00000BC8(void);
 s32 func_00000C20(s32, s32);
 void func_00000CCC(void);
 void func_00000CEC(void);
 void func_00000D3C(s32 *arg0, s32 arg1);
-void func_00000D5C(s32 *arg0, s32 arg1);
-void func_00000D7C(s32 *arg0, s32 arg1);
 void func_00000E68(M2C_UNK **arg0);
 #ifdef __cplusplus
 void func_00000E6C(VMap *map);
