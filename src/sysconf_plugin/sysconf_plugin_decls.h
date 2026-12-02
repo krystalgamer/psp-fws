@@ -342,6 +342,7 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
+    explicit Str_00000B48(const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) {}
     Str_00000B48(const u16 *s, s32 n, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { Assign(s, n); }
     Str_00000B48 Mid(s32 start, s32 n) const __asm__("func_00004B44");
     Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
@@ -830,6 +831,7 @@ extern const u16 D_000117C4[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
 extern const char D_00011D18[];
+extern const u16 D_00011DFC[];
 extern const u16 D_00011E4C[];
 extern const char D_00012030[];
 #ifdef __cplusplus
@@ -863,6 +865,7 @@ extern Locale D_00013150[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];
 extern s32 D_00013160;
+extern s32 D_00013164[];
 extern s32 D_0001316C[];
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
@@ -1004,6 +1007,7 @@ extern const char D_0001CC74[];
 extern const char D_0001CC80[];
 extern const u16 D_0001CC8C[];
 extern const char D_0001CCE4[];
+extern const u16 D_0001CE8C[];
 extern M2C_UNK D_0001CE90;
 extern const char D_0001CF48[];
 extern SysconfCity D_0001D0AC[];

@@ -8542,7 +8542,71 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013540);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000C220(paf::PhXmList *list, void *arg, s32 item)
+{
+    Str_00000B48 label = Str_00000B48(VAlloc());
+
+    func_0000D89C((s32) arg, item, &label);
+    switch (D_00013164[item]) {
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_0001315C[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 11: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_0001315C[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        bool found = false;
+        for (s32 i = 0; i < 12; i++) {
+            if (D_0001316C[i] == v) {
+                v = i;
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 2: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_0001315C[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        u16 num[0x40];
+        Str_00000B48 value;
+        sce_paf_private_swprintf(num, 0x40, D_00011DFC, v);
+        value = num;
+        func_0000DAB0(list, item, &label, &value, 1);
+        break;
+    }
+    case 0:
+    default: {
+        Str_00000B48 value;
+        value = D_0001CE8C;
+        func_0000DAB0(list, item, &label, &value, 0);
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C220);
+#endif
 #endif
 
 #if FW_VERSION == 100
