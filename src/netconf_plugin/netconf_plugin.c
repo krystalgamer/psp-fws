@@ -2983,7 +2983,28 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001CE3C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000034BC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000354C(void) {
+    NetconfName8 tmp;
+    s32 id;
+
+    if (D_0001FFDC >= 0) {
+        return 0;
+    }
+    id = sceNetAdhocctlAddHandler((void *) func_00000B10, 0);
+    if (id < 0) {
+        return id;
+    }
+    D_0001FFDC = id;
+    sce_paf_private_memset(&D_00012C30, 0, 8);
+    if (func_00000254(&tmp) != 0) {
+        sce_paf_private_memcpy(&D_00012C30, &tmp, 8);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000354C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000035F0(void)
@@ -13028,7 +13049,21 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CDF8);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000CE80(void)
+{
+    if (D_000131C0 == 0 || D_000131C4.count == 0) {
+        return -1;
+    }
+    while ((u32) D_000131C4.count >= 2) {
+        D_000131C0->PageClose(D_000131C4.top().name);
+        func_0000DFB4(&D_000131C4);
+    }
+    return func_0000CB30_0();
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CE80);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CF24);
 
