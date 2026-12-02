@@ -203,9 +203,28 @@ Class_00012158::~Class_00012158()
 {
 }
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
+#if FW_VERSION == 100
+s32 func_000078EC(s32 mode)
+{
+    switch (mode) {
+    case 1:
+        return func_0000896C();
+    case 2:
+        return func_000089A0();
+    case 3:
+        return func_00007D98();
+    case 4:
+        return func_00007DA0();
+    }
+    return 0x801085F2;
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
+#endif
+
+#if FW_VERSION < 282
 s32 func_0000797C(void *p) {
     sce_paf_private_free(p);
     return 0;
