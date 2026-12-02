@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_auto_dialog]
+      - [0xB41C, c, savedata_auto_dialog_00B39C]
       - [0xC008, c, savedata_auto_dialog_00BF88]
       - [0xC034, c, savedata_auto_dialog_00BFB4]
       - [0x11510, c, savedata_auto_dialog_011490]

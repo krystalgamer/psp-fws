@@ -58,6 +58,7 @@ segments:
       - [0x8884, c, savedata_plugin_008804]
       - [0x88AC, c, savedata_plugin_00882C]
       - [0x97B0, c, savedata_plugin_00CE3C]
+      - [0xC068, c, savedata_plugin_00BFE8]
       - [0xCC54, c, savedata_plugin_00CBD4]
       - [0xCC80, c, savedata_plugin_00CC00]
       - [0xF7D8, c, savedata_plugin_011C54]
