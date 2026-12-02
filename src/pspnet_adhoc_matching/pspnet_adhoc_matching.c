@@ -485,13 +485,32 @@ void func_0000181C(void *arg0) {
     sceNetAdhocPdpDelete(M2C_FIELD(arg0, s32 *, 0x34), 0);
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
 }
-#endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000184C);
+s32 func_0000184C(u8 *ctx, u8 *peer, s32 type, s32 len, void *data) {
+    u8 *buf;
+    u16 l;
+    s32 ret;
+
+    buf = (u8 *)func_00003104(len + 4);
+    if (buf == NULL)
+        return 0x80410809;
+    buf[0] = 1;
+    buf[1] = type;
+    l = __builtin_allegrex_wsbh((u16)len);
+    __builtin_memcpy(buf + 2, &l, 2);
+    if (len > 0)
+        func_00002ED8(buf + 4, data, len);
+    ret = sceNetAdhocPdpSend(*(s32 *)(ctx + 0x34), peer + 8, *(u16 *)(ctx + 0x14), buf, len + 4, 0, 1);
+    func_00002824((s32)buf);
+    if (ret == (s32)0x80410709)
+        ret = 0;
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000184C);
+
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00001F3C);
 #endif
 
@@ -1840,8 +1859,8 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003104);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00002824(s32 arg0) {
-    return sceKernelFreeVpl((u32) D_00003DB0, (void *) arg0);
+void func_00002824(s32 arg0) {
+    sceKernelFreeVpl((u32) D_00003DB0, (void *) arg0);
 }
 #endif
 

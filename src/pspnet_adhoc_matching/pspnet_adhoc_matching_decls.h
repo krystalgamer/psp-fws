@@ -201,7 +201,7 @@ s32 func_00002708(void);
 void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1);
 void func_000027D8(void);
 s32 func_000027FC(SceSize args, void *argp);
-s32 func_00002824(s32 arg0);
+void func_00002824(s32 arg0);
 s32 func_000028B4(void);
 void func_000029F8(struct Unk_func_000029F8_0 *arg0, struct Unk_func_000029F8_1 *arg1);
 void func_00002AF4(struct Unk_func_00002AF4_0 *arg0, u32 arg1);
