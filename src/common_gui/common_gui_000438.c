@@ -3,14 +3,14 @@
 #include "common.h"
 #include "common_gui_decls.h"
 
-void func_00000438(s32 arg0, s32 arg1) {
-    s32 var_v0;
+VWStr &VWStr::operator=(const u16 *s) {
+    s32 n;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_wcslen(s);
     }
-    func_00000488(arg0, arg1, var_v0);
+    return Assign(s, n);
 }
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000488);
@@ -383,10 +383,17 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00004FEC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p) {
+    r->ptr = p;
+    r->AddRef();
+}
+#else
 void func_00003508(void **arg0, void *arg1) {
     *arg0 = arg1;
     func_000008A8(arg0);
 }
+#endif
 
 void func_00003528(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
@@ -398,6 +405,13 @@ void func_00003548(s32 *arg0, s32 arg1) {
     func_000035B8((s32) arg0);
 }
 
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (ptr != 0) {
+        ptr->refCount++;
+    }
+}
+#else
 void func_000008A8(void **arg0) {
     void *temp_a0;
 
@@ -406,6 +420,7 @@ void func_000008A8(void **arg0) {
         M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) + 1);
     }
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003588);
 

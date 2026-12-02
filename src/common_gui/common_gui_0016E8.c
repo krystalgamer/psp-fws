@@ -8,7 +8,20 @@
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh13MessageDialog20ResetDialogCloseTimeEv);
 #endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000173C);
+#endif
 
 void func_000044F8(void) {
 

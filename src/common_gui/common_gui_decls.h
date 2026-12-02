@@ -12,6 +12,16 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
+/* this module's SurfaceRCPtr<Surface> template instances (defined in common_gui_000438/0016E8) */
+extern "C++" {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+}
+#endif
+#endif
+
+#ifdef __cplusplus
 extern "C" {
 extern char PRX_ZERO;
 }
@@ -25,14 +35,15 @@ public:
 class VWStr {
 public:
     VWStr(const wchar_t *s, const VAlloc &a = VAlloc()) {
-        buf = (wchar_t *) &PRX_ZERO;
+        buf = (u16 *) &PRX_ZERO;
         len = 0;
-        *this = s;
+        *this = (const u16 *) s;
     }
     ~VWStr();
-    VWStr &operator=(const wchar_t *s) __asm__("func_00000438");
+    VWStr &operator=(const u16 *s) __asm__("func_00000438");
+    VWStr &Assign(const u16 *s, s32 n) __asm__("func_00000488");
 
-    wchar_t *buf;
+    u16 *buf;   /* 16-bit characters (the compiler's wchar_t is 32-bit) */
     s32 len;
     s32 unk8;
 };
@@ -110,6 +121,14 @@ typedef struct CgSysIface {
     VWStr (*unk7C)(const wchar_t *s);   /* option */
 #endif
 } CgSysIface;
+
+#ifdef __cplusplus
+/* a text with its focus texture */
+struct CgTextItem {
+    VWStr text;
+    paf::SurfaceRCPtr<paf::Surface> tex;  /* 0xC */
+};
+#endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000037F0 is data (vptr = label - 8 + 8) */
@@ -272,8 +291,6 @@ void _ZN3vsh15GetString_EnterEv(void);
 void _ZN3vsh16GetString_CancelEv(void);
 void _ZN3vsh16GetString_OptionEv(void);
 M2C_UNK func_00000000(...);
-void func_00000438(s32 arg0, s32 arg1);
-s32 func_00000488(s32, s32, s32);
 #if FW_VERSION < 260
 const wchar_t *func_000005CC(const char *name, Locale locale);
 #else
@@ -286,6 +303,7 @@ void func_00000888(void **arg0, void **arg1);
 void func_000008A8(void **arg0);
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 func_00000AC8(s32 type, CgTextItem *item);
 void func_00000D4C(s32 kind);
 void func_00000E24(s32 result, CgDialogCtx *ctx);
 void func_00000EB4(CgDialogCtx *ctx);
@@ -305,7 +323,11 @@ void func_00002D28(M2C_UNK **arg0);
 void func_00002D38(M2C_UNK **arg0);
 void func_00002D60(void);
 M2C_UNK func_00002DB8(...);
+#if FW_VERSION == 100
+void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p);
+#else
 void func_00003508(void **arg0, void *arg1);
+#endif
 void func_00003528(s32 *arg0, s32 arg1);
 void func_00003548(s32 *arg0, s32 arg1);
 s32 func_00003588(s32);
@@ -367,7 +389,10 @@ void sceVshCommonGui_DDDE22B1(s32 *arg0);
 void sceVshCommonGui_E9B8D6AB(void);
 M2C_UNK *sceVshCommonGui_EBB7B7DE(void);
 void sceVshCommonGui_EC899EBE(void);
-s32 sce_paf_private_wcslen(s32);
+void sce_paf_private_free2(void *p);
+void *sce_paf_private_malloc2(u32 size);
+void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
+s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
 }

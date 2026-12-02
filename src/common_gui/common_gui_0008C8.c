@@ -38,7 +38,26 @@ INCLUDE_RODATA("nonmatchings/common_gui_0008C8", D_00003314);
 
 INCLUDE_RODATA("nonmatchings/common_gui_0008C8", D_00003324);
 
+#if FW_VERSION == 100
+s32 func_00000AC8(s32 type, CgTextItem *item) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003324);
+
+    switch (type) {
+    case 0:
+        item->text = (const u16 *) sceVshCommonGui_473110B6((Locale) -1);
+        break;
+    case 1:
+        item->text = (const u16 *) sceVshCommonGui_CC7BFDB1((Locale) -1);
+        break;
+    default:
+        return 0;
+    }
+    item->tex = sys->GetTexture("tex_default_text_focus");
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000AC8);
+#endif
 
 #if FW_VERSION < 260
 bool func_00003A50(s32 type) {
