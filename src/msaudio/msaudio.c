@@ -416,7 +416,45 @@ INCLUDE_RODATA("nonmatchings/msaudio", D_00006A88);
 INCLUDE_RODATA("nonmatchings/msaudio", D_000069F0);
 #endif
 
+#if FW_VERSION < 152
+s32 sceMgrInit(void);
+s32 sceMgrMSInit(void);
+s32 sceMSAudioInit(void)
+{
+    MsaudioState *st = &D_00003080;
+    s32 ret = 0;
+    s32 i;
+
+    if (st->state == 0) {
+        st->sema = 0;
+        st->slots[0].unk0 = 0;
+        st->slots[0].id = -1;
+        st->state = 0;
+        *(s32 *)&st->unk118[8] = 0;
+        st->flags = -1;
+        memset(&st->slots[0].used, 0, 0x108);
+        for (i = 0; i < 3; i++)
+            D_00003080.slots[i].keyreg = -1;
+        ret = sceMgrInit();
+        if (ret < 0)
+            goto end;
+        ret = sceMgrMSInit();
+        if (ret < 0)
+            goto end;
+        ret = func_00001938("SceMSAudio", &D_00003080.sema, 1, 1);
+        if (ret < 0)
+            goto end;
+        ret = func_00001938("SceMSAudioKb", &D_00003080.slots[0].unk0, 2, 2);
+        if (ret < 0)
+            goto end;
+        D_00003080.state = 1;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioInit);
+#endif
 
 #if FW_VERSION < 152
 M2C_UNK sceMSAudioEnd(void)
@@ -670,6 +708,7 @@ INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetInitialEKB);
 #if FW_VERSION < 152
 extern u8 D_000031B8[];
 s32 func_00005780(s32, void *, void *, void *);
+
 s32 sceMSAudioFormatICV(void)
 {
     MsaudioState *st = &D_00003080;
