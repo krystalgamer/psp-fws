@@ -7,7 +7,9 @@ Functions and sizes come from the build's symbol table (tmp/build/VER/MOD.elf,
 so build first: every sized function symbol in code, whatever TU or name it
 comes from); a function is asm when splat wrote it to
 tmp/asm/VER/MOD/nonmatchings (an INCLUDE_ASM entry for VER), C otherwise.
-Prints `ADDR SIZE NAME c|asm` per function and a summary line.
+Prints `ADDR SIZE NAME c|hw|asm` per function and a summary line. `hw` = asm tagged as
+original hand-written assembly in config/VER/handwritten.MOD.txt; a module is COMPLETE
+when every function is C or hw. --asm lists hw and asm.
 """
 import argparse
 import sys
@@ -29,6 +31,15 @@ def compiled_functions(build, mod):
         if sf.exists():
             out.update(re.findall(r"^\s*\.ent\s+(\S+)", sf.read_text(), re.M))
     return out
+
+
+def handwritten(ver, mod):
+    """Functions tagged as original hand-written assembly in config/VER/handwritten.MOD.txt
+    (one name per line, `# reason` comments). They stay INCLUDE_ASM but count as done."""
+    p = ROOT / "config" / ver / f"handwritten.{mod}.txt"
+    if not p.exists():
+        return set()
+    return {ln.split("#")[0].strip() for ln in p.read_text().splitlines()} - {""}
 
 
 def main():
@@ -59,18 +70,24 @@ def main():
     cnames = compiled_functions(ROOT / "tmp/build" / a.version, a.module)
     # neither C nor a split asm function: import stubs (sceStub) and other non-function code
     funcs = {n: (v, size) for v, (n, size) in byaddr.items() if n in cnames or n in asm_names}
-    kind = {n: "c" if n in cnames else "asm" for n in funcs}
-    asm = {n for n, k in kind.items() if k == "asm"}
-    tot = cn = cb = 0
+    hw = handwritten(a.version, a.module)
+    kind = {n: "c" if n in cnames else "hw" if n in hw else "asm" for n in funcs}
+    tot = cn = cb = hn = hb = 0
     for n, (addr, size) in sorted(funcs.items(), key=lambda kv: kv[1][0]):
-        st = "asm" if n in asm else "c"
+        st = kind[n]
         tot += size
         if st == "c":
             cn += 1
             cb += size
-        if (a.asm and st == "asm") or (a.c and st == "c") or not (a.asm or a.c):
+        elif st == "hw":
+            hn += 1
+            hb += size
+        if (a.asm and st != "c") or (a.c and st == "c") or not (a.asm or a.c):
             print(f"{addr:08X} 0x{size:x} {n} {st}")
-    print(f"{a.version}:{a.module}: C {cn}/{len(funcs)} functions, 0x{cb:x}/0x{tot:x} bytes ({100 * cb / max(tot, 1):.1f}%)")
+    done = cn + hn
+    print(f"{a.version}:{a.module}: C {cn}/{len(funcs)} functions, 0x{cb:x}/0x{tot:x} bytes "
+          f"({100 * cb / max(tot, 1):.1f}%), handwritten {hn} (0x{hb:x}), done {done}/{len(funcs)}"
+          f"{' COMPLETE' if done == len(funcs) else ''}")
 
 
 if __name__ == "__main__":

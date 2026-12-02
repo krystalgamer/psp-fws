@@ -28,7 +28,21 @@ void func_0000B34C(void) {
     func_00002C90(2);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B370);
+void func_0000B370(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
+                              ((paf::PhWidget *) w->FindChild("ilist_status_apnet", 0))->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000B2CC(0);
+        func_00005BBC();
+        func_00001C4C(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
@@ -74,9 +88,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2A8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2C0);
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F2F0\nD_0001F2F0:\n.float 1.0\n.popsection");
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F2F4\nD_0001F2F4:\n.float 200.0\n.popsection");
 
 void func_0000B478(s32 arg0) {
     s32 temp_v0;
@@ -94,7 +106,21 @@ void func_0000B478(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B500);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_00016B70);
+s32 func_00016B70(paf::PhWidget *w, s32 a)
+{
+    char info[0x80];
+    u16 text[0x10];
+    s32 r;
+
+    r = sceNetApctlGetInfo(0, (s32) info);
+    if (r == 0) {
+        sceCccUTF8toUTF16(text, sizeof(text), info);
+        VWStrLocal s;
+        s.str.Assign(text);
+        r = w->vfuncB0(&s.str, a);
+    }
+    return r;
+}
 
 s32 func_00016C30(s32 w, s32 a) {
     char info[0x80];
@@ -120,7 +146,27 @@ s32 func_0000B8DC(s32 w, s32 a) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B950);
+s32 func_0000B950(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = sceNetApctlGetInfo(4, (s32) info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            const u16 *t = (const u16 *) func_0000D230(D_0001F1F8, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_0001F208, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
 s32 func_00016E6C(s32 w, s32 a) {
     u8 info[0x80];
@@ -199,13 +245,97 @@ s32 func_00017084(s32 w, s32 a) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_000170E0);
+s32 func_000170E0(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_000171C0);
+    r = sceNetApctlGetInfo(0xD, (s32) info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            const u16 *t = (const u16 *) func_0000D230(D_0001F248, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_0001F258, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_000172A8);
+s32 func_000171C0(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_000174C0);
+    r = sceNetApctlGetInfo(0xD, (s32) info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            r = sceNetApctlGetInfo(0xE, (s32) info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x80, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_0001F258, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
+
+s32 func_000172A8(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = sceNetApctlGetInfo(0xD, (s32) info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            r = sceNetApctlGetInfo(0xF, (s32) info);
+            if (r == 0) {
+                r = func_000064AC(w, *(u16 *) info, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_0001F258, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
+
+s32 func_000174C0(paf::PhWidget *w, s32 a)
+{
+    s32 r;
+
+    switch (func_0000B2D8()) {
+    case 1: {
+        const u16 *t = (const u16 *) func_0000D230(D_0001F2A8, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    case 2: {
+        const u16 *t = (const u16 *) func_0000D230(D_0001F2C0, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    default:
+        r = 0;
+        break;
+    }
+    return r;
+}
 
 void func_0000C02C(NetconfPage *page)
 {

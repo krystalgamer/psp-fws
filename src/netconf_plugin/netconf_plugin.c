@@ -12177,8 +12177,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017E98);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_0000EAC8(const char *arg0) {
-    func_0000EAEC(D_00012BE0, arg0);
+s32 func_0000EAC8(const char *arg0) {
+    return func_0000EAEC(D_00012BE0, arg0);
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000EAEC);
