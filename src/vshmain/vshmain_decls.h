@@ -840,6 +840,12 @@ typedef struct VmCtrlData {
     u8 rsrv[6];
 } VmCtrlData;
 
+/* interface 1 of the plugin view D_0001A814 */
+typedef struct VmIface1A814 {
+    void *unk0[11];
+    s32 (*unk2C)(s32);
+} VmIface1A814;
+
 /* interface 1 of the plugin view passed to func_00002BC4 */
 typedef struct VmIface2BC4 {
     void (*unk0)(s32, s32);
@@ -871,6 +877,8 @@ typedef struct VmStopOpt {
     s32 priority;
     u32 attribute;
 } VmStopOpt;
+
+typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
 
 typedef struct VshDims {
     s32 unk0;
@@ -1069,7 +1077,7 @@ extern s32 D_0001AAA0;
 extern s32 D_0001AAA4;
 extern s32 D_0001AAA8;
 extern s32 D_0001AAAC;
-extern void (*D_0001AAC0)(void);
+extern VmUmdInfoFunc D_0001AAC0;
 extern u8 D_0001AAC4;
 extern void *D_0001AAC8;
 extern M2C_UNK D_0001C944;
@@ -1407,6 +1415,7 @@ s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
 void func_0000010C(s32 a);
 s32 func_000002B4(void);
+void func_000002DC(void);
 void func_00000310(void);
 s32 func_00000374(void);
 void func_00000458(s32 arg0);
@@ -1505,7 +1514,7 @@ void func_00005504(s32 arg0);
 s32 func_00005640(void);
 s32 func_000056B4(void);
 s32 func_00005738(void);
-void func_00005758(void);
+s32 func_00005758(s32 *a, s32 *b);
 void func_00005864(s32 arg0);
 void func_00005944(void);
 s32 func_00005A04(s32 *x, s32 *y);
@@ -1551,6 +1560,7 @@ void func_00007E44(s32 arg0);
 s32 func_00007EC4(s32, s32);
 s32 func_00008224(void);
 s32 func_00008304(s32 kind);
+s32 func_0000837C(s32 kind);
 u8 func_00008D18(u8 arg0);
 void func_00008D2C(s32 kind, s32 arg);
 void func_000090AC(void);
@@ -1785,7 +1795,7 @@ void func_00014EBC(s32 arg0);
 #if FW_VERSION == 100
 void func_0001505C(s32 arg0);
 #endif
-void func_00015254(void (*func)(void));
+void func_00015254(VmUmdInfoFunc func);
 void func_00015260(s32 arg0);
 void func_00015364(s32 arg0);
 s32 func_0001542C(void);
@@ -2048,6 +2058,7 @@ M2C_UNK vshCtrlGetSamplingMode(...);
 s32 vshCtrlReadBufferPositive(VmCtrlData *data, s32 count);
 M2C_UNK vshCtrlSetSamplingMode(...);
 s32 vshImposeGetParam(M2C_UNK);
+s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 M2C_UNK vshMSAudioEnd(...);
 M2C_UNK vshMeBootStart(M2C_UNK);
 M2C_UNK vshMePowerControlAvcPower(M2C_UNK);

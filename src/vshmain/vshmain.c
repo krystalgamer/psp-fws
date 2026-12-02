@@ -379,7 +379,16 @@ void func_00000310(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_000002DC);
+void func_000002DC(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x7B);
+    if (D_0001A814 != 0) {
+        VmIface1A814 *iface = (VmIface1A814 *) D_0001A814->GetInterface(1);
+        if (iface != 0) {
+            sce_paf_private_printf(D_00027854, D_00027848, 0x82);
+            iface->unk2C(0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5150,7 +5159,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00005C74);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00005758);
+s32 func_00005758(s32 *a, s32 *b) {
+    s32 info[4];
+    s32 ret;
+
+    ret = vshIoDevctl("umd0:", 0x1E280DA, 0, 0, info, sizeof(info));
+    if (ret < 0) {
+        sce_paf_private_printf("vshIoDevctl failed : 0x%x\n", ret);
+        return ret;
+    }
+    *a = info[1];
+    *b = info[2];
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -7158,7 +7179,23 @@ s32 func_00008304(s32 kind) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00008304);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 152
+s32 func_0000837C(s32 kind) {
+    switch (kind) {
+    case 1:
+        return func_0000A620(D_0003089C, 0);
+    case 2:
+        return func_0000A620(D_0003089C, 2);
+    case 3:
+        return func_0000A620(D_0003089C, 5);
+    case 4:
+        return func_0000A620(D_0003089C, 9);
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/vshmain", func_0000837C);
 #endif
 
@@ -13427,7 +13464,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00015078);
 #endif
 
 #if FW_VERSION < 201
-void func_00015254(void (*arg0)(void)) {
+void func_00015254(VmUmdInfoFunc arg0) {
     D_0001AAC0 = arg0;
 }
 #endif
