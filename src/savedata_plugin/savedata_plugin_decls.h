@@ -156,36 +156,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00021340 is data (vptr = label - 8 + 8) */
-class Class_00021340 {
-public:
-    Class_00021340();
-    virtual ~Class_00021340();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00020768 is data (vptr = label - 8 + 8) */
-class Class_00020768 : public Class_00021340 {
-public:
-    Class_00020768();
-    virtual ~Class_00020768();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00021340_2 is data (vptr = label - 8 + 8) */
 class Class_00021340_2 {
 public:
     virtual ~Class_00021340_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00021CA0 is data (vptr = label - 8 + 8) */
-class Class_00021CA0 : public Class_00021340 {
-public:
-    virtual ~Class_00021CA0();
 };
 #endif
 
@@ -672,6 +646,43 @@ public:
     char *buf;
     s32 len;
     s32 unk8;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00021340 is data (vptr = label - 8 + 8) */
+class Class_00021340 {
+public:
+    Class_00021340();
+    virtual ~Class_00021340();
+    Str_00011150 unk4;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020768 is data (vptr = label - 8 + 8) */
+class Class_00020768 : public Class_00021340 {
+public:
+    Class_00020768();
+    virtual ~Class_00020768();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00021CA0 is data (vptr = label - 8 + 8) */
+class Class_00021CA0 : public Class_00021340 {
+public:
+    virtual ~Class_00021CA0();
 };
 #endif
 
@@ -1546,6 +1557,17 @@ struct Arr_00011180 {
 };
 struct Class_00020768 {
     void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_00020A08 {
     void *vptr;
@@ -1587,6 +1609,17 @@ struct Class_000212C0_2 {
 };
 struct Class_00021340 {
     void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_00021340_2 {
     void *vptr;
@@ -1596,6 +1629,17 @@ struct Class_00021950 {
 };
 struct Class_00021CA0 {
     void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_00021CA0_2 {
     void *vptr;

@@ -643,9 +643,16 @@ void func_000105F0(void *arg0, s32 *arg1) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageRoot((char const*) (arg1));
 }
 
+#if FW_VERSION == 100
+Class_00020138::Class_00020138() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138C2Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138C1Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D2Ev);
 

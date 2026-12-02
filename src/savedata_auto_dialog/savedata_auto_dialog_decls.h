@@ -317,30 +317,10 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00020138 is data (vptr = label - 8 + 8) */
-class Class_00020138 {
-public:
-    Class_00020138();
-    virtual ~Class_00020138();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_000201C8_2 is data (vptr = label - 8 + 8) */
 class Class_000201C8_2 {
 public:
     virtual ~Class_000201C8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
-class Class_000201C8_v102 : public Class_00020138 {
-public:
-    u8 pad4[0x54];
-    s32 unk58;
-    Class_000201C8_v102();
-    virtual ~Class_000201C8_v102();
 };
 #endif
 
@@ -433,6 +413,37 @@ public:
     Class_0001F5F8_2();
     virtual ~Class_0001F5F8_2();
     virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020138 is data (vptr = label - 8 + 8) */
+class Class_00020138 {
+public:
+    Class_00020138();
+    virtual ~Class_00020138();
+    Str_0000053C unk4;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
+class Class_000201C8_v102 : public Class_00020138 {
+public:
+    u8 pad54[0x4];
+    s32 unk58;
+    Class_000201C8_v102();
+    virtual ~Class_000201C8_v102();
 };
 #endif
 
@@ -1021,6 +1032,17 @@ struct Class_000200D0 {
 };
 struct Class_00020138 {
     void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
 };
 struct Class_000201C8 {
     void *vptr;
@@ -1037,7 +1059,18 @@ struct Class_000201C8_2 {
 };
 struct Class_000201C8_v102 {
     void *vptr;
-    u8 pad4[0x54];
+    u8 pad4[0xC];
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    u8 pad28[0x28];
+    u8 unk50;
+    u8 unk51;
+    u8 unk52;
+    u8 pad53[0x5];
     s32 unk58;
 };
 struct MessageDialog {
