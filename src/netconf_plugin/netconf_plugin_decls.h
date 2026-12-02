@@ -340,7 +340,13 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -349,6 +355,12 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 typedef void (*func_ptr)(void);
@@ -546,6 +558,7 @@ extern s32 D_0001FEE8;
 extern s32 D_0001FF40;
 extern s32 D_0001FF54;
 extern M2C_UNK D_0001FFCC;
+extern s32 D_0001FFDC;
 extern s8 D_0001FFE8;
 extern M2C_UNK *D_0001FFEC;
 extern s32 D_0001FFF0;
@@ -1130,6 +1143,7 @@ s32 func_00009E7C(void);
 s32 func_00009FC8(s32 arg0);
 s32 func_0000A018(s32 arg0);
 void func_0000A028(void);
+void func_0000A048(void);
 s32 func_0000A090(s32 v);
 s32 func_0000A094(s32, s32);
 s32 func_0000A0A8(void);
@@ -1246,6 +1260,7 @@ void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
 void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
+void func_0000DDA8(const vec4 &color, float time);
 s32 func_0000DE28(s32, s32);
 void func_0000DEB8(void);
 void func_0000DED8(void);
@@ -1272,9 +1287,10 @@ s32 func_0000E724(void);
 void func_0000E878(void);
 void func_0000EA70(void);
 s32 func_0000EA98(s32 arg0);
-void func_0000EAC8(s32 arg0);
-s32 func_0000EAEC(s32, s32);
+void func_0000EAC8(const char *url);
+s32 func_0000EAEC(s32 tmpl, const char *url);
 s32 func_0000EB2C(s32 arg0);
+s32 func_0000EB5C(s32 conn, const char *url);
 s32 func_0000EB9C(s32 arg0);
 s32 func_0000EBCC(s32 arg0);
 void func_0000EBFC(void *arg0, s32 arg1);
@@ -1439,6 +1455,8 @@ s32 necApConfigGetState(s32);
 s32 necApConfigStart(s32, s32, s32, s32, s32, s32, s32);
 s32 sceCccUTF8toUTF16(void *, s32, void *);
 s32 sceHttpAbortRequest(s32);
+s32 sceHttpCreateConnectionWithURL(s32 tmpl, const char *url, s32 keepAlive);
+s32 sceHttpCreateRequestWithURL(s32 conn, s32 method, const char *url, u64 contentLength);
 s32 sceHttpCreateTemplate(void *, s32, s32);
 s32 sceHttpDeleteConnection(s32);
 s32 sceHttpDeleteRequest(s32);
@@ -1460,6 +1478,7 @@ s32 sceNetAOSSTerm(...);
 M2C_UNK sceNetAdhocctlConnect(M2C_UNK *);
 M2C_UNK sceNetAdhocctlCreate(M2C_UNK *);
 M2C_UNK sceNetAdhocctlDisconnect(...);
+s32 sceNetAdhocctlGetState(s32 *state);
 M2C_UNK sceNetAdhocctlJoin(M2C_UNK *);
 M2C_UNK sceNetAdhocctlScan(...);
 s32 sceNetApctlAddHandler(M2C_UNK *, M2C_UNK);

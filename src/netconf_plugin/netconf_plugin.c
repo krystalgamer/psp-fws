@@ -2941,7 +2941,24 @@ void func_00003960(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00003980(void)
+{
+    s32 state;
+    s32 ret;
+
+    if (D_0001FFDC < 0) {
+        return 0;
+    }
+    ret = sceNetAdhocctlGetState(&state);
+    if (ret != 0) {
+        return ret;
+    }
+    return state == 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003980);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00000CE4(s32 arg0) {
@@ -9427,7 +9444,15 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009E88);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009FE0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000A048(void)
+{
+    func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    func_000060D4();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A048);
 #endif
 
@@ -12097,12 +12122,26 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017E98);
 #endif
 
 #if FW_VERSION < 201
-void func_0000EAC8(s32 arg0) {
+void func_0000EAC8(const char *arg0) {
     func_0000EAEC(D_00012BE0, arg0);
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000EAEC(s32 tmpl, const char *url)
+{
+    if (tmpl < 0 || url == 0) {
+        return 0x80000216;
+    }
+    return sceHttpCreateConnectionWithURL(tmpl, url, 1);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000EAEC);
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000EB2C(s32 arg0) {
     s32 var_v1;
 
@@ -12112,9 +12151,23 @@ s32 func_0000EB2C(s32 arg0) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000EB5C(s32 conn, const char *url)
+{
+    if (conn < 0) {
+        return 0x80000216;
+    }
+    return sceHttpCreateRequestWithURL(conn, 0, url, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000EB5C);
+#endif
 
+#if FW_VERSION < 201
 s32 func_0000EB9C(s32 arg0) {
     s32 var_v1;
 
