@@ -226,6 +226,8 @@ public:
 #ifdef __cplusplus
 /* the (empty) allocator the array ctor takes */
 class VAlloc {
+public:
+    ~VAlloc() {}
 };
 class Str_00000480;
 /* an array of Str_00000480 (template instance; real class unknown) */
@@ -344,6 +346,11 @@ struct StrArr_00003E08 {
     s32 count;
     s32 capacity;
 #if FW_VERSION == 100
+    VAlloc alloc;           /* empty: the globals are 0x10 apart */
+    StrArr_00003E08(const VAlloc &a = VAlloc());
+    ~StrArr_00003E08() {
+        Destroy();
+    }
     void Clear() __asm__("func_00002CC4");
     void Destroy() __asm__("func_00004C08");
 #endif
