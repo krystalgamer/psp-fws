@@ -139,6 +139,7 @@
   "func_00004248": "s32 func_00004248(const char *name, s32 *idx);",
   "func_00004334": "#ifdef __cplusplus\nvoid func_00004334(paf::PhWidget *w);\n#endif",
   "func_000043B4": "void func_000043B4(void);",
+  "func_0000443C": "#ifdef __cplusplus\nvoid func_0000443C(paf::PhWidget *w);\n#endif",
   "func_00004648": "void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_000046F4": "void func_000046F4(void);",
   "func_00004A78": "void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
@@ -630,7 +631,8 @@
   "hand_func_000067E0": "typedef float f32;",
   "hand_func_00017B7C": "typedef void (*func_ptr)(void);",
   "regparam": "struct RegParam {\n    unsigned int regtype;   /* 0x000: 1 = system */\n    char name[256];         /* 0x004 */\n    unsigned int namelen;   /* 0x104 */\n    unsigned int unk2;      /* 0x108 */\n    unsigned int unk3;      /* 0x10C */\n};",
-  "sysconf_osk_result": "/* D_000152D0: the on-screen keyboard request (1.00) */\ntypedef struct SysconfOskData {\n    u8 unk00[0x28];\n    const u16 *text;    /* +0x28 the entered text */\n    s32 result;         /* +0x2C 1: cancelled, 2: entered */\n} SysconfOskData;"
+  "sysconf_osk_result": "/* D_000152D0: the on-screen keyboard request (1.00) */\ntypedef struct SysconfOskData {\n    u8 unk00[0x28];\n    const u16 *text;    /* +0x28 the entered text */\n    s32 result;         /* +0x2C 1: cancelled, 2: entered */\n} SysconfOskData;",
+  "sysconf_value_index": "#ifdef __cplusplus\n/* map a registry value to its index in a list's value table (false: not in the table) */\nstatic inline bool SysconfValueToIndex(const s32 *tab, s32 n, s32 *v)\n{\n    s32 i;\n    bool found = false;\n\n    for (i = 0; i < n; i++) {\n        if (tab[i] == *v) {\n            *v = i;\n            found = true;\n            break;\n        }\n    }\n    return found;\n}\n#endif"
  },
  "vars": {
   "D_000108D4": "extern char D_000108D4[];",
@@ -656,6 +658,9 @@
   "D_00012FD0": "extern s32 D_00012FD0[];",
   "D_00012FE0": "extern const char *D_00012FE0[];",
   "D_00013020": "extern const char *D_00013020[];",
+  "D_00013060": "extern s32 D_00013060[];",
+  "D_00013088": "extern s32 D_00013088[];",
+  "D_00013090": "extern s32 D_00013090[];",
   "D_0001309C": "extern s32 D_0001309C;",
   "D_000130A0": "extern const char *D_000130A0[];",
   "D_000130B4": "extern const char *D_000130B4[];",

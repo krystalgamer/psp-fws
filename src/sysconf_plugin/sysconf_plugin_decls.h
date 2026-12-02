@@ -623,6 +623,24 @@ typedef struct SysconfOskData {
     s32 result;         /* +0x2C 1: cancelled, 2: entered */
 } SysconfOskData;
 
+#ifdef __cplusplus
+/* map a registry value to its index in a list's value table (false: not in the table) */
+static inline bool SysconfValueToIndex(const s32 *tab, s32 n, s32 *v)
+{
+    s32 i;
+    bool found = false;
+
+    for (i = 0; i < n; i++) {
+        if (tab[i] == *v) {
+            *v = i;
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
+#endif
+
 #ifndef __cplusplus
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
@@ -773,6 +791,9 @@ extern s32 D_00012FC0[];
 extern s32 D_00012FD0[];
 extern const char *D_00012FE0[];
 extern const char *D_00013020[];
+extern s32 D_00013060[];
+extern s32 D_00013088[];
+extern s32 D_00013090[];
 extern s32 D_0001309C;
 extern const char *D_000130A0[];
 extern const char *D_000130B4[];
@@ -1151,6 +1172,9 @@ s32 func_00004248(const char *name, s32 *idx);
 void func_00004334(paf::PhWidget *w);
 #endif
 void func_000043B4(void);
+#ifdef __cplusplus
+void func_0000443C(paf::PhWidget *w);
+#endif
 void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
 void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);

@@ -3624,7 +3624,47 @@ void func_00004334(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004334);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000443C(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    switch (D_0001F3FC) {
+    case 2: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[2], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        if (!SysconfValueToIndex(D_00013088, 2, &v)) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(v);
+        break;
+    }
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[1], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        if (!SysconfValueToIndex(D_00013090, 3, &v)) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(v);
+        break;
+    }
+    case 3:
+        func_0000E228(list, D_00013060[3]);
+        break;
+    default:
+        func_000162B8(list, D_00013060[D_0001F3FC]);
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000443C);
 #endif
 
@@ -5505,22 +5545,6 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007E80);
 #endif
 
 #if FW_VERSION == 100
-/* map a registry value to its list index (the values are D_000130F4) */
-static inline bool SysconfValueToIndex(s32 *v)
-{
-    s32 i;
-
-    bool found = false;
-    for (i = 0; i < 4; i++) {
-        if (D_000130F4[i] == *v) {
-            *v = i;
-            found = true;
-            break;
-        }
-    }
-    return found;
-}
-
 void func_00007C88(paf::PhWidget *w)
 {
     paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
@@ -5532,7 +5556,7 @@ void func_00007C88(paf::PhWidget *w)
         if (err != 0) {
             func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
         }
-        if (!SysconfValueToIndex(&v)) {
+        if (!SysconfValueToIndex(D_000130F4, 4, &v)) {
             func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
         }
         list->SetSelected(v);
@@ -5544,7 +5568,7 @@ void func_00007C88(paf::PhWidget *w)
         if (err != 0) {
             func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
         }
-        if (!SysconfValueToIndex(&v)) {
+        if (!SysconfValueToIndex(D_000130F4, 4, &v)) {
             func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
         }
         list->SetSelected(v);
