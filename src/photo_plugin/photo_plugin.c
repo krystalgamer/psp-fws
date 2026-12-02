@@ -667,9 +667,21 @@ void func_0000104C(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001088);
+void func_00001088(void) {
+    void *p = (void *)func_00012D5C();
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000010B8);
+    if (p != NULL) {
+        func_0000CAFC((s32)p, 1);
+    }
+}
+
+void func_000010B8(void) {
+    void *p = (void *)func_00012D5C();
+
+    if (p != NULL) {
+        func_0000CAFC((s32)p, 0);
+    }
+}
 
 void func_000010E8(s32 arg0, void *arg1) {
     s32 temp_v0;
@@ -967,9 +979,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002874);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002914);
+void func_00002914(void *arg0, void *arg1) {
+    void *p = (void *)D_00031DE0;
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002940);
+    if (p != NULL) {
+        func_00021B78((s32)p, M2C_FIELD(arg1, s32 *, 0xC));
+    }
+}
+
+void func_00002940(void *arg0, void *arg1) {
+    void *p = (void *)D_00031DE0;
+
+    if (p != NULL) {
+        func_00021E58((s32)p, M2C_FIELD(arg1, s32 *, 0xC));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000296C);
 

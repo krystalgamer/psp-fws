@@ -1071,6 +1071,14 @@ struct Unk_vt_func_0002550C_arg1 {
 };
 
 #ifdef __cplusplus
+/* the (empty) allocator object of the paf containers: a local or default-argument temporary takes a 16-byte frame slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+#endif
+
+#ifdef __cplusplus
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
 struct VArrElem {
     s32 v;
@@ -1312,6 +1320,7 @@ typedef struct PhXmList PhXmList;
 typedef struct Rc_00003814 Rc_00003814;
 typedef struct Str_0000389C Str_0000389C;
 typedef struct Str_000038CC Str_000038CC;
+typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
@@ -1521,6 +1530,9 @@ struct Str_0000389C {
     void *vptr;
 };
 struct Str_000038CC {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VMap {
@@ -1735,6 +1747,8 @@ void func_00000EBC(s32 arg0);
 void func_00000FC0(void);
 void func_00001038(s32 arg0, void *arg1);
 void func_0000104C(s32 arg0, void *arg1);
+void func_00001088(void);
+void func_000010B8(void);
 void func_000010E8(s32 arg0, void *arg1);
 void func_000011A0(s32 arg0, void *arg1);
 void func_000013C8(s32 arg0, void *arg1);
@@ -1758,6 +1772,8 @@ void func_000023AC(s32 arg0, void *arg1);
 void func_000023F8(s32 arg0, void *arg1);
 void func_00002444(s32 arg0, void *arg1);
 void func_000027FC(s32 arg0, void *arg1);
+void func_00002914(void *arg0, void *arg1);
+void func_00002940(void *arg0, void *arg1);
 void func_00002E40(s32 arg0);
 void func_00002E6C(void **arg0);
 void func_00002E94(void **arg0);
@@ -1901,6 +1917,7 @@ s32 func_0000C650(void);
 void func_0000C758(void *arg0, s32 arg1);
 void func_0000C77C(void *arg0, s32 arg1);
 void func_0000C974(...);
+void func_0000CAFC(s32 arg0, s32 arg1);
 M2C_UNK func_0000CBD8(void *);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
@@ -1936,6 +1953,7 @@ s32 func_0000F190(s32);
 void func_0000F280(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(void *arg0);
+void func_0000F680(void);
 void func_0000F87C(void *arg0);
 void func_0000FE80(void);
 void func_0000FE88(void);
@@ -2014,6 +2032,7 @@ void func_0001366C(s32 arg0);
 void func_00013688(s32 arg0);
 void func_00013694(s32 arg0);
 s32 func_000136B0(void);
+void func_00013BA8(s32 arg0);
 void func_00014AE8(void);
 void func_00015390(void);
 void func_00015440(void);
@@ -2104,6 +2123,7 @@ void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0);
 void func_0001C92C(void ***);
 void func_0001C948(M2C_UNK **arg0);
 void func_0001C970(M2C_UNK **arg0);
+u64 func_0001C9E8(void *self);
 s32 func_0001CB00(void);
 s32 func_0001CC7C(s32);
 s32 func_0001CDD4(void *arg0);
@@ -2177,6 +2197,7 @@ void func_00021844(void *arg0);
 void func_00021854(void *arg0);
 void func_000219C0(void *arg0);
 void func_000219D0(void *arg0);
+void func_00021B78(s32 arg0, s32 arg1);
 void func_00021CE0(M2C_UNK **arg0);
 void func_00021D18(M2C_UNK **arg0);
 void func_00021D40(M2C_UNK **arg0);
@@ -2186,6 +2207,7 @@ void func_00021DC8(M2C_UNK **arg0);
 void func_00021E00(s32 **arg0);
 void func_00021E38(s32 **arg0);
 s32 func_00021E50(s32, s32, s32, s32);
+void func_00021E58(s32 arg0, s32 arg1);
 s32 func_00021F20(s32);
 s32 func_00021FDC(s32, s32);
 s32 func_00022604(s32, void *);
@@ -2196,6 +2218,7 @@ void func_00022F64(s32 arg0);
 s32 func_00022F88(s32, s32);
 void func_00024690(s32 arg0, s32 arg1);
 void func_00024724(void);
+void func_00024760(void);
 void func_00024B7C(void);
 void func_00024BD0(void);
 void func_00024C30(void);
