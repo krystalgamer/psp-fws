@@ -646,7 +646,20 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005028);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004DF8);
 #endif
 
+#if FW_VERSION == 100
+void func_00004EB0(paf::PhWidget *plane)
+{
+    vsh::OptionMenu::Hide();
+    GameSetEnterString(vsh::GetString_Enter((Locale) -1));
+    GameSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    D_0001157C.unk8->PlaySound(D_00011B3C);
+    sceVshCommonGui_1A6F3382(plane, &Str_00000E88Local(scePaf_BB3CBD19(D_0001157C.view, D_00010CC8, -1)).str, 0, func_00004A54, 2, 1, plane);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004EB0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000051CC);

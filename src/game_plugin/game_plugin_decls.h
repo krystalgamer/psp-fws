@@ -333,6 +333,16 @@ public:
     Str_00000E88 str;
     s32 unk08[3];
 };
+extern "C++" {
+enum Locale {};
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale l);
+    const wchar_t *GetString_Back(Locale l);
+}
+}
+/* vsh::SetButtonNavigationString_* return the previous string */
+Str_00000E88Local GameSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+Str_00000E88Local GameSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 /* set a label's text through a string temporary (built after the branches that pick the text) */
 static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
 {
@@ -799,6 +809,7 @@ struct VStr {
 
 extern const char D_00010698[];
 extern M2C_UNK D_00010C3C;
+extern const char D_00010CC8[];
 extern s32 D_00010E80;
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
@@ -851,6 +862,7 @@ extern M2C_UNK D_00011AE8;
 extern const char D_00011AF0[];
 extern const char D_00011AFC[];
 extern const char D_00011B0C[];
+extern const char D_00011B3C[];
 extern const char D_00011B84[];
 extern const u16 D_00011B98[];
 extern s32 D_00011CA0;
@@ -1078,6 +1090,7 @@ s32 func_00004248(void);
 void func_000042D8(void);
 void func_000043D4(void);
 void func_00004638(void);
+void func_00004A54(void);
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1089,6 +1102,9 @@ void func_00004C54(paf::PhWidget *label, const GameEntry *e);
 #endif
 #ifdef __cplusplus
 void func_00004D08(paf::PhWidget *label, const GameEntry *e);
+#endif
+#ifdef __cplusplus
+void func_00004EB0(paf::PhWidget *plane);
 #endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000577C(s32 page);
@@ -1295,6 +1311,9 @@ s32 sceKernelTryAllocateVpl(s32, u32, void *);
 M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
+#endif
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, void *arg);
 #endif
 void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 void sceVshCommonGui_57F57F40(s32 gui);
