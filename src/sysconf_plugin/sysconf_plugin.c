@@ -7065,7 +7065,30 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000973C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DAD4);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_000098E0(paf::PhWidget *w)
+{
+    if (D_000152D0.result == 2) {
+        Str_00000B48Local text(D_000152D0.text);
+        char name[0x81];
+
+        sceCccUTF16toUTF8(name, sizeof(name), (const u16 *) text.str.buf);
+        sceVshCommonUtil_75477C22(name, sce_paf_private_strlen(name));
+        D_0001F5C0->vfuncB0(&Str_00000B48((const u16 *) text.str.buf), 6);
+        D_0001F5C0->ShowFade(200.0f, true, 0);
+        D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        func_0000E054(true);
+        w->KillTimerCB(0x3000003);
+    } else if (D_000152D0.result == 1) {
+        D_0001F5C0->ShowFade(200.0f, true, 0);
+        D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        func_0000E054(true);
+        w->KillTimerCB(0x3000003);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000098E0);
 #endif
 
@@ -7941,7 +7964,7 @@ void func_000144FC(paf::PhNumSpin *w)
     vsh::ShowButtonNavigation_Enter(true);
     vsh::ShowButtonNavigation_Back(true);
     D_0001F31C.unk8->PlaySound(D_0001CC74);
-    sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 0, func_00014368, 0, 1, (s32) w->unk1D0);
+    sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 0, (void (*)(void)) func_00014368, 0, 1, (s32) w->unk1D0);
 }
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000144FC);

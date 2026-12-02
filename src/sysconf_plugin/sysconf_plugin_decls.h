@@ -616,6 +616,13 @@ struct RegParam {
     unsigned int unk3;      /* 0x10C */
 };
 
+/* D_000152D0: the on-screen keyboard request (1.00) */
+typedef struct SysconfOskData {
+    u8 unk00[0x28];
+    const u16 *text;    /* +0x28 the entered text */
+    s32 result;         /* +0x2C 1: cancelled, 2: entered */
+} SysconfOskData;
+
 #ifndef __cplusplus
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
@@ -750,6 +757,7 @@ extern const u16 D_0001158C[];
 extern const u16 D_000117C4[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
+extern const char D_00011D18[];
 extern const u16 D_00011E4C[];
 extern const char D_00012030[];
 #ifdef __cplusplus
@@ -829,6 +837,7 @@ extern u8 D_00015248;
 #ifdef __cplusplus
 extern paf::PhWidget *D_0001524C;
 #endif
+extern SysconfOskData D_000152D0;
 extern s32 D_00015344;
 #ifdef __cplusplus
 extern SysconfStrTable D_00015348;
@@ -1263,6 +1272,9 @@ void func_00009518(void);
 void func_000096BC(void);
 void func_00009718(void);
 s32 func_00009828(s32 arg0);
+#ifdef __cplusplus
+void func_000098E0(paf::PhWidget *w);
+#endif
 void func_00009974(void);
 void func_00009A78(void);
 #ifdef __cplusplus
@@ -1514,7 +1526,9 @@ void func_0001418C(void);
 void func_00014240(paf::PhNumSpin *spin);
 #endif
 void func_00014338(void);
-void func_00014368(void);
+#ifdef __cplusplus
+void func_00014368(s32 result, paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_000144FC(paf::PhNumSpin *w);
 #endif
@@ -1672,6 +1686,7 @@ s32 sceVshCommonUtil_8727574A(void *buf, s32 *a);
 s32 sceVshCommonUtil_9845E69B(s32 *summerTime);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 sceVshCommonUtil_BA7237F4(char *name);
+s32 sceVshCommonUtil_CFB4A59E(const char *password);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
