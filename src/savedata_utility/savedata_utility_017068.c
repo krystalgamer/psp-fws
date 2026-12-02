@@ -43,9 +43,16 @@ void ***func_0000FC68(void ***arg0, void *arg1, void **arg2) {
 }
 #endif
 
+#if FW_VERSION == 100
+Class_0001FC98::Class_0001FC98(s32 n) : Class_000202C8(n), unk30(-1), unk34(0) {
+}
+#endif
+
 #if FW_VERSION < 271
+#if FW_VERSION != 100
 Class_0001FC98::Class_0001FC98() : unk30(-1), unk34(0) {
 }
+#endif
 
 Class_000202C8::~Class_000202C8() {
     func_00010078((s32) ((u8 *) this + 0x20));
