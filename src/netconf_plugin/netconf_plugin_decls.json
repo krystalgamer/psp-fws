@@ -360,6 +360,7 @@
   "func_00006A50": "s32 func_00006A50(void);",
   "func_00006AE4": "#ifdef __cplusplus\nvoid func_00006AE4(paf::PhWidget *w);\n#endif",
   "func_00006B60": "void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
+  "func_00006BA4": "#if FW_VERSION == 100 && defined(__cplusplus)\nvoid func_00006BA4(paf::PhWidget *root);\n#endif",
   "func_00006BE4": "void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_00006D20": "void func_00006D20(s32 arg0, void *arg1);",
   "func_00006D54": "void func_00006D54(s32 arg0);",

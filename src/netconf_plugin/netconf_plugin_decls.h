@@ -1945,6 +1945,9 @@ s32 func_00006A50(void);
 void func_00006AE4(paf::PhWidget *w);
 #endif
 void func_00006B60(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00006BA4(paf::PhWidget *root);
+#endif
 void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006D20(s32 arg0, void *arg1);
 void func_00006D54(s32 arg0);
