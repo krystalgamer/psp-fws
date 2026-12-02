@@ -262,27 +262,6 @@ typedef struct GameIface {
     void (*unk0)(s32 a, void (*cb)(void), s32 b);
 } GameIface;
 
-/* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
-typedef struct GameItemDetail {
-    s32 data[0x58 / 4];
-} GameItemDetail;
-typedef struct GameItemInfo {
-    u8 unk0[0x20];
-    u8 unk20[0x30];     /* +0x20 */
-    u32 size;           /* +0x50: total size in bytes */
-    u8 unk54[0x60 - 0x54];
-    s32 unk60;          /* +0x60 */
-    s32 unk64;
-    GameItemDetail detail;  /* +0x68 */
-} GameItemInfo;
-typedef struct GameItem {
-    u32 magic;          /* +0x00: the EBOOT.PBP header */
-    u32 version;
-    u32 offsets[8];     /* +0x08: PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
-    u8 unk28[0x120 - 0x28];
-    GameItemInfo *info; /* +0x120 */
-} GameItem;
-
 /* interface 1 of the D_00011CFC view */
 typedef struct GameNotifyIface {
     void *unk0;
@@ -334,9 +313,43 @@ public:
 };
 #endif
 
+typedef struct SceIoStatTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} SceIoStatTime;
 typedef struct SceIoStat {
-    u8 data[0x60];
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    SceIoStatTime st_ctime;     /* +0x10 */
+    SceIoStatTime st_atime;     /* +0x20 */
+    SceIoStatTime st_mtime;     /* +0x30 */
+    u32 st_private[6];          /* +0x40 */
 } SceIoStat;
+
+/* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
+typedef SceIoStat GameItemDetail;
+typedef struct GameItemInfo {
+    char name[0x20];    /* +0x00: the directory name */
+    char unk20[0x30];   /* +0x20: the path */
+    u32 size;           /* +0x50: total size in bytes */
+    u8 unk54[0x60 - 0x54];
+    s32 unk60;          /* +0x60 */
+    s32 unk64;
+    GameItemDetail detail;  /* +0x68 */
+} GameItemInfo;
+typedef struct GameItem {
+    u32 magic;          /* +0x00: the EBOOT.PBP header */
+    u32 version;
+    u32 offsets[8];     /* +0x08: PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
+    u8 unk28[0x120 - 0x28];
+    GameItemInfo *info; /* +0x120 */
+} GameItem;
 
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
@@ -850,6 +863,7 @@ extern const char D_00010698[];
 extern M2C_UNK D_00010C3C;
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
+extern const char D_00011378[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
 #endif
@@ -922,6 +936,7 @@ extern s32 D_00011DEC;
 extern s32 D_00012094;
 extern M2C_UNK D_00012158;
 extern const char D_0001222C[];
+extern const char D_00012258[];
 extern const char D_000122A0[];
 extern s8 D_000122C8;
 extern u8 D_000122D0;
@@ -1292,6 +1307,7 @@ s32 func_00008DB0(void);
 s32 func_00008DC8(const char *path);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
+void func_00008F5C(GameItemInfo *info);
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
 s32 func_000090C0(s32 idx, s32 kind, u32 *size);
 s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);

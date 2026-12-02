@@ -94,7 +94,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000095C4);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008DC8);
 
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008F5C);
+void func_00008F5C(GameItemInfo *info)
+{
+    SceIoStat st;
+    char path[0x40];
+
+    if (sceIoGetstat(info->unk20, &st) == 0) {
+        info->detail = st;
+        return;
+    }
+    sce_paf_private_sprintf(path, D_00012258, D_0001222C, info->name, D_00011378);
+    if (sceIoGetstat(path, &st) == 0) {
+        info->detail = st;
+    }
+    info->unk60 = 3;
+}
 
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
 {
