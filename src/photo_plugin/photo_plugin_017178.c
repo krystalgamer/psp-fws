@@ -1781,7 +1781,28 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FF2C);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00009B50(s32 arg0, s32 arg1) {
+    const char *page = (const char *) arg1;
+    s32 p;
+    paf::PhWidget *w;
+
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000CC30(p, 1, vec4(-80.0f, 85.0f, 0.0f, 1.0f));
+    }
+    ((paf::View *) D_00031B30)->PageOpen(page, 0, 0);
+    ((paf::View *) D_00031B30)->PageActivate(page);
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(page);
+    if (w != NULL) {
+        w->ShowFade(200.0f, true, 0);
+    }
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009B50);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009BCC);
 #endif
@@ -2382,9 +2403,30 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F680);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F6C0);
+#if FW_VERSION == 100
+void func_0000F6C0(PhListHolder *h) {
+    PhotoMode *m = (PhotoMode *) func_00012DE4();
 
+    if (m != NULL) {
+        vec4 p = m->GetPos(1);
+
+        h->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-190.0f, p.y, p.z, 1.0f));
+        h->list->SelectIn(200.0f, 48.0f, 6.0f);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F6C0);
+#endif
+
+#if FW_VERSION < 150
+void func_0000F7C0(PhWidgetHolder *h, float x) {
+    vec4 p = h->widget->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+
+    h->widget->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(x, p.y, p.z, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F7C0);
+#endif
 #endif
 
 #if FW_VERSION == 103

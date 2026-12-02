@@ -1235,7 +1235,17 @@ void func_0000293C(s32 close) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000029C4);
+void func_000029C4(paf::PhWidget *w) {
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, w);
+
+    if (scene != NULL) {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00021DE8, -1));
+
+        sceVshCommonGui_1A6F3382(scene, &msg, 0, (void (*)(s32)) func_0000293C, 2, 1, 0);
+    }
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+}
 #endif
 
 #if FW_VERSION >= 201

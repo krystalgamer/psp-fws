@@ -46,6 +46,7 @@ public:
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
     int InsertItem(int);
+    int SelectIn(float, float, float);
     int SetItemNum(int);
     int Redraw(int);
     int FocusGlobal(float);
@@ -627,10 +628,18 @@ public:
 };
 #endif
 
-/* the object returned by func_00012DE4: starts with a callback */
+/* the interface returned by func_00012DE4 (a table of callbacks; real type unknown) */
+#ifdef __cplusplus
+typedef struct PhotoMode {
+    void (*cb)(s32 state);
+    void *unk4[8];
+    vec4 (*GetPos)(s32 which); /* +0x24 */
+} PhotoMode;
+#else
 typedef struct PhotoMode {
     void (*cb)(s32 state);
 } PhotoMode;
+#endif
 
 #ifdef __cplusplus
 /* the object in D_00031B48 (real class unknown): vtable slot 1 shuts it down, then it is deleted
@@ -2301,6 +2310,7 @@ struct VWStrC {
 extern char D_00021DA4[];
 extern char D_00021DBC[];
 extern char D_00021DD0[];
+extern char D_00021DE8[];
 extern char D_00022654[];
 extern char D_00022664[];
 extern char D_00022A0C[];
@@ -2391,8 +2401,8 @@ extern char D_00030818[];
 extern char D_000308D0[];
 extern char D_00030C68[];
 extern char D_00030C74[];
-extern s32 D_00030C94;
-extern s32 D_00030CAC;
+extern char D_00030C94[];
+extern char D_00030CAC[];
 extern char D_00030CC0[];
 extern char D_00030CCC[];
 extern M2C_UNK D_000314C0;
@@ -2593,6 +2603,9 @@ void func_00002914(void *arg0, void *arg1);
 void func_0000293C(s32 close);
 void func_00002940(void *arg0, void *arg1);
 void func_0000296C(void);
+#ifdef __cplusplus
+void func_000029C4(paf::PhWidget *w);
+#endif
 void func_00002B54(void);
 void func_00002B70(s32 action);
 void func_00002E40(s32 arg0);
@@ -2678,7 +2691,7 @@ void func_00009538(struct Unk_func_00009538_0 *arg0);
 void func_00009648(struct Unk_func_00009648_0 *arg0);
 s32 func_00009658(s32);
 s32 func_00009A68(s32);
-s32 func_00009B50(s32, s32);
+void func_00009B50(s32 arg0, s32 arg1);
 void func_00009BCC(...);
 void func_00009C28(void *arg0, void **arg1);
 s32 func_00009C30(void);
@@ -2770,6 +2783,9 @@ void func_0000CAFC(PhListHolder *h, u8 global);
 #endif
 void func_0000CB80(PhWidgetHolder *h);
 void func_0000CBD8(PhWidgetHolder *h);
+#ifdef __cplusplus
+void func_0000CC30(s32 p, s32 a, const vec4 &v);
+#endif
 void func_0000CD38(s32 p, s32 a);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
@@ -2821,6 +2837,12 @@ void func_0000F280(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(void *arg0);
 void func_0000F680(void);
+#ifdef __cplusplus
+void func_0000F6C0(PhListHolder *h);
+#endif
+#ifdef __cplusplus
+void func_0000F7C0(PhWidgetHolder *h, float x);
+#endif
 void func_0000F87C(void *arg0);
 void func_0000FAD4(s32 a0, s32 a1, s32 a2, const char *page);
 void func_0000FE80(void);
