@@ -436,7 +436,31 @@ void func_000107F8(struct ifnet *ifp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_000107F8);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00010930(struct ifnet *ifp, void *a, void *b) {
+    s32 i;
+
+    D_0002EB8C = 0;
+    D_0002EB94 = (s32)ifp;
+    D_0002EB90 = 1;
+    i = 20;
+    while (i--) {
+        func_000107F8(ifp);
+        if (_sce_pspnet_tsleep(D_0002EBA8, 50) != 11) {
+            break;
+        }
+    }
+    D_0002EB90 = 0;
+    if (D_0002EB8C == 0) {
+        return 0x72;
+    }
+    func_0002C9B8(D_0002EBAC, a, 4);
+    func_0002C9B8(D_0002EBA8, b, 4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_00010930);
+#endif
 
 #if FW_VERSION < 271
 void func_00010A28(void *arg) {

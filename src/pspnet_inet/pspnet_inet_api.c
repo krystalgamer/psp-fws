@@ -639,7 +639,50 @@ void func_00007E78(struct SceNetInetWaiter *w, struct SceNetInetPollfd *fds, s32
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", _sce_pspnet_ioctl_wait);
 
+#if FW_VERSION < 201
+s32 sceNetInet_lib_B3FF98EB(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen) {
+    s32 mib[12];
+    u32 oldlen = 0;
+    u32 *lenp;
+    s32 error;
+    struct SceNetInetWaiter *w;
+    s32 (*fn)(s32 *, u32, void *, u32 *, void *, u32);
+
+    w = _sce_pspnet_thread_enter();
+    if (w == NULL) {
+        return -1;
+    }
+    if (namelen > 12 || namelen < 2) {
+        error = 0x16;
+        goto out;
+    }
+    func_0002C9B8(name, mib, namelen * sizeof(s32));
+    switch (mib[0]) {
+    case 4:
+        fn = net_sysctl;
+        break;
+    default:
+        error = 0x5F;
+        goto out;
+    }
+    lenp = oldlenp;
+    if (oldlenp != NULL) {
+        func_0002C9B8(oldlenp, &oldlen, sizeof(oldlen));
+        lenp = &oldlen;
+    }
+    error = (*fn)(mib + 1, namelen - 1, oldp, lenp, newp, newlen);
+    if (error != 0) {
+        goto out;
+    }
+    if (oldlenp != NULL) {
+        func_0002C9B8(&oldlen, oldlenp, sizeof(oldlen));
+    }
+out:
+    return _sce_pspnet_thread_leave(w, error);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInet_lib_B3FF98EB);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSocket);
