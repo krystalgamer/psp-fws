@@ -14,68 +14,6 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
-    int ShowButtonNavigation_Enter(bool);
-}
-}
-namespace paf {
-class Framework {
-public:
-    static int Instance();
-    ~Framework();
-};
-}
-extern "C++" {
-namespace vsh {
-    int DeallocateCccBuffer();
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
-class PhXmBar {
-public:
-    int GetFocusedItemIndex(int);
-};
-}
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
-namespace paf {
-class PhList {
-public:
-    int SetItemNum(int);
-};
-}
-#endif
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class DateTime {
-public:
-    static DateTime Now();
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
     void RaiseFatalError(unsigned int);
 }
 }
@@ -253,6 +191,91 @@ class Mp_000094E4 : public paf::MiconPointee {
 /* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00009514) */
 class Mp_00009514 : public paf::MiconPointee {
 };
+#endif
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    union {
+        u32 type;
+        u16 typeLo; /* low half of type */
+    };
+    union {
+        u32 unk8;
+        u8 code;   /* low byte of unk8 */
+    };
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+namespace paf {
+class Framework {
+public:
+    static int Instance();
+    ~Framework();
+};
+}
+extern "C++" {
+namespace vsh {
+    int DeallocateCccBuffer();
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace paf {
+class PhXmBar {
+public:
+    int GetFocusedItemIndex(int);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace paf {
+class PhList {
+public:
+    int SetItemNum(int);
+};
+}
+#endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -917,6 +940,7 @@ typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
 typedef struct Mp_00009514 Mp_00009514;
 typedef struct PageManager PageManager;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhXmBar PhXmBar;
@@ -981,6 +1005,16 @@ struct PageManager {
     s32 unk18;
     s32 unk1C;
     s32 unk20;
+};
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PhHandler {
     void *vptr;
@@ -1068,6 +1102,7 @@ extern s32 D_0001A988;
 extern s32 D_0001A98C;
 extern s32 D_0001A9A0;
 extern s32 D_0001A9A4;
+extern s32 D_0001A9A8;
 extern VmCtrlData D_0001A9B0;
 extern s32 D_0001A9C0;
 extern s32 D_0001A9F0;
@@ -1082,7 +1117,7 @@ extern s32 D_0001AAA0;
 extern s32 D_0001AAA4;
 extern s32 D_0001AAA8;
 extern s32 D_0001AAAC;
-extern s32 D_0001AAC0;
+extern void (*D_0001AAC0)(void);
 extern u8 D_0001AAC4;
 extern void *D_0001AAC8;
 extern M2C_UNK D_0001C944;
@@ -1382,7 +1417,6 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_0000155C;
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;
-extern M2C_UNK func_0000FBA8;
 extern M2C_UNK func_0000FC30;
 extern M2C_UNK func_0000FE28;
 extern M2C_UNK func_00010174;
@@ -1447,6 +1481,8 @@ void func_00001290(void);
 void func_000014E0(paf::View *view);
 void func_00001544(void);
 void func_00001798(void);
+void func_000017C4(s32 mode);
+void func_00001870(void);
 void func_00001AD4(void);
 void func_00001AF4(void);
 void func_00001B44(VMap *m);
@@ -1518,6 +1554,7 @@ void func_00005504(s32 arg0);
 s32 func_00005640(void);
 s32 func_000056B4(void);
 s32 func_00005738(void);
+void func_00005758(void);
 void func_00005864(s32 arg0);
 void func_00005944(void);
 s32 func_00005A04(s32 *x, s32 *y);
@@ -1549,6 +1586,9 @@ s32 func_00006378(s32, s32);
 void func_00006654(s32, s32);
 void func_000074EC(s32 arg0);
 void func_00007554(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_0000775C(paf::PhEvent *ev);
+#endif
 void func_00007AE4(void);
 s32 func_00007BE0(s32 arg0, s32 arg1);
 s32 func_00007CDC(s32);
@@ -1653,9 +1693,11 @@ void func_0000E30C(void *arg0, s32 arg1);
 void func_0000E340(void);
 s32 func_0000E688(void);
 s32 func_0000E770(s32, s32);
+void func_0000E884(void);
 void func_0000E8B4(void *arg0);
 void func_0000E918(void);
-M2C_UNK func_0000EAB4(M2C_UNK, M2C_UNK);
+s32 func_0000E934(u32 argsize, void *argp);
+s32 func_0000EAB4(s32 a, s32 b);
 s32 func_0000EB4C(void);
 void func_0000EBD8(void);
 M2C_UNK func_0000EBE4(M2C_UNK, M2C_UNK);
@@ -1685,6 +1727,9 @@ void func_0000F640(void *arg0);
 void func_0000F6A0(M2C_UNK **arg0);
 #endif
 void func_0000F6B0(M2C_UNK **arg0);
+#ifdef __cplusplus
+void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+#endif
 void func_0000FC8C(s32 arg0);
 s32 func_0000FCC8(s32);
 s32 func_0000FD24(s32);
@@ -1776,7 +1821,7 @@ void func_00014EBC(s32 arg0);
 #if FW_VERSION == 100
 void func_0001505C(s32 arg0);
 #endif
-void func_00015254(s32 arg0);
+void func_00015254(void (*func)(void));
 void func_00015260(s32 arg0);
 void func_00015364(s32 arg0);
 s32 func_0001542C(void);
@@ -1903,6 +1948,7 @@ void func_00023E78(void *arg0, s32 *arg1);
 void func_00023E9C(struct Unk_func_00023E9C_0 *arg0, s32 arg1);
 void func_00023EB8(struct Unk_func_00023EB8_0 *arg0, s32 arg1);
 void func_00023ED4(struct Unk_func_00023ED4_0 *arg0, s32 arg1);
+void func_00023EF0(s32 n, void (*a)(void), s32 (*b)(void), s32 (*c)(void));
 M2C_UNK func_00024048(...);
 s32 func_00024150(void);
 s32 func_0002415C(void);
@@ -1962,10 +2008,13 @@ M2C_UNK sceIoClose(s32);
 s32 sceIoRemove(void *);
 s32 sceKernelCreateCallback(void *, s32, void *);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
+s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);
 s32 sceKernelDeleteCallback(s32);
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteFpl(s32);
+s32 sceKernelDeleteThread(s32 tid);
 s32 sceKernelResumeDispatchThread(s32);
+s32 sceKernelStartThread(s32 tid, u32 argsize, void *argp);
 s32 sceKernelStopModule(s32 mod, u32 argsize, void *argp, s32 *status, VmStopOpt *opt);
 s32 sceKernelSuspendDispatchThread(void);
 s32 sceKernelUnloadModule(s32 mod);
@@ -2052,6 +2101,7 @@ u8 vsh_2695A5B8(u8 arg0);
 void *vsh_36C11185(void);
 void vsh_388428D3(void);
 void vsh_3B9060A8(s32 arg0);
+s32 vsh_3E00F3B4(void);
 void vsh_3E6BFF60(void *arg0, s32 arg1, s32 arg2);
 void vsh_475ABD41(void);
 s32 vsh_4A619A1D(void);

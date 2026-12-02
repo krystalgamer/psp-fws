@@ -5229,7 +5229,16 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00029B8C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E6A8);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if FW_VERSION == 100
+void func_0000E884(void) {
+    func_00023EF0(3, func_00001870, vsh_3E00F3B4, vsh_4A619A1D);
+    func_00015254(func_00005758);
+    vsh_2695A5B8(1);
+    func_000017C4(D_0001A9A8 == 1 ? 1 : (func_00005738() == 1) * 2);
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E884);
 #endif
 
@@ -5254,7 +5263,22 @@ void func_0000E918(void) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E934);
 
+#if FW_VERSION < 201
+s32 func_0000EAB4(s32 a, s32 b) {
+    s32 tid = sceKernelCreateThread("SCE_VSH_GRAPHICS", func_0000E934, 0x20, 0x10000, 0, 0);
+
+    if (tid <= 0) {
+        return 1;
+    }
+    if (sceKernelStartThread(tid, 0, 0) != 0) {
+        sceKernelDeleteThread(tid);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000EAB4);
+#endif
 
 #if FW_VERSION == 103
 s32 func_000060EC(void) {
@@ -5454,7 +5478,7 @@ void func_0000EC84(void) {
 
 #if FW_VERSION < 250
 void func_0000ECA4(s32 arg0) {
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FBA8), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, func_0000FBA8, (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FE28), (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
 }
@@ -5502,7 +5526,11 @@ void func_00005ED8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000FBA8);
+void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    if ((u32) (ev->typeLo - 0x400) < 2) {
+        func_0000775C(ev);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FC30);
 
@@ -13308,7 +13336,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00015078);
 #endif
 
 #if FW_VERSION < 201
-void func_00015254(s32 arg0) {
+void func_00015254(void (*arg0)(void)) {
     D_0001AAC0 = arg0;
 }
 #endif
