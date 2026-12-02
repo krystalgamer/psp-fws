@@ -806,7 +806,11 @@ Class_00021038::~Class_00021038() {
     void *temp_s1;
 
     temp_s1 = ((char *)this + 0x24);
+#if FW_VERSION == 100
+    ((Arr_0000E83C *) temp_s1)->Clear();
+#else
     func_0000B420((s32) temp_s1);
+#endif
     func_0000DDBC((s32) temp_s1);
 #if FW_VERSION == 100
     ((Arr_0000E83C *) ((char *) this + 4))->~Arr_0000E83C();
@@ -1015,7 +1019,21 @@ void Arr_0000DDFC::Clear() {
     }
 }
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void Arr_0000E83C::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B420);
 #endif
 
