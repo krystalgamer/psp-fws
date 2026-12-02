@@ -1,0 +1,14 @@
+# 1.00 utils: cache maintenance leaves (cache/mfc0/mtc0 + mfie/mtie .word, t-regs first, frameless); C attempts failed (kern2 report)
+sceKernelDcacheWritebackAll  # cache loop + mfie/mtie
+sceKernelDcacheWritebackInvalidateAll  # mfc0 config + cache 0x14 loop
+sceKernelDcacheInvalidateAll  # mtc0 taglo/taghi + cache loop, mfie/mtie
+sceKernelDcacheWritebackRange  # cache line loop, mfie/mtie, sync
+sceKernelDcacheWritebackInvalidateRange  # cache line loop, mfie/mtie, sync
+func_000013B4  # cache line loop, mfie/mtie, sync
+sceKernelDcacheProbe  # cache hit-probe + mfc0 taglo, mfie/mtie
+sceKernelDcacheReadTag  # cache index-load-tag + mfc0, mfie/mtie
+sceKernelIcacheInvalidateAll  # mtc0 taglo/taghi + cache loop, mfie/mtie
+sceKernelIcacheInvalidateRange  # cache line loop, mfie/mtie
+sceKernelIcacheProbe  # cache hit-probe + mfc0, mfie/mtie
+sceKernelIcacheReadTag  # cache index-load-tag + mfc0, mfie/mtie
+func_00001824  # `move ra,t9; eret` trampoline
