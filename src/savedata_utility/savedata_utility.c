@@ -2058,7 +2058,13 @@ s32 func_00002B10(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00002B10(void *arg0, s32 arg1) {
+    return __builtin_allegrex_min(func_00008E9C(M2C_FIELD(arg0, s32 *, 0x28), arg1), 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002B10);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

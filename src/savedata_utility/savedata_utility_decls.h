@@ -2550,7 +2550,11 @@ s32 func_00008A68(void *arg0, u32 arg1);
 #endif
 s32 func_00008E24(s32);
 s32 func_00008E40(s32 arg0);
+#if FW_VERSION == 100
+s32 func_00008E9C(s32 arg0, s32 arg1);
+#else
 s32 func_00008E9C(s32, s32, s32);
+#endif
 s32 func_00008F10(void *arg0);
 s32 func_00008F18(void *arg0, s32 arg1);
 s32 func_00008FEC(s32 arg0);
