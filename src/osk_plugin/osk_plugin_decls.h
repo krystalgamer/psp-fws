@@ -570,10 +570,55 @@ extern const char D_0000C010[];
 extern const char D_0000C020[];
 extern const char D_0000C02C[];
 #if FW_VERSION == 100
+extern const char D_0000C03C[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C050[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C064[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C070[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C07C[];
+#endif
+#if FW_VERSION == 100
 extern M2C_UNK D_0000C08C;
 #endif
 #if FW_VERSION == 100
 extern M2C_UNK D_0000C09C;
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C0AC[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C0B8[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C0CC[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C0D8[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C0E4[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C0F4[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C100[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C110[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C118[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0000C128[];
 #endif
 #if FW_VERSION == 100
 extern M2C_UNK D_0000C138;
@@ -811,6 +856,8 @@ void func_00001194(void);
 #endif
 void func_00001244(void);
 void func_000012F4(void);
+void func_000013F4(void);
+void func_000015B0(void);
 #if FW_VERSION == 100
 void func_000017EC(void);
 #endif
