@@ -1,0 +1,16 @@
+# 1.00 emc_ddr: leaf register accessors written in asm (t-registers $8/$9 first, `lw $0` reads, bal/$1 linkage); C attempts failed (w-c8)
+sceDdrFlush  # sp-relative tricks, sync, $8 first
+sceDdrSetPowerDownCounter  # $8 base, sync
+sceDdrGetPowerDownCounter  # $8 used as base before v0/v1 (gcc never allocates t0 first)
+sceDdrReadDllDelay  # $8/$9 temporaries, sync
+sceDdrExecSeqCmd  # $8/$9 temporaries, `lw $0` dummy reads, sync
+sceDdrSetup  # ra kept in $15, args in $14/$15, `bal` calls (no frame)
+sceDdr_driver_5B5831E5  # $8/$9, sync
+sceDdr_driver_F23B7983  # $8/$9 temporaries in a leaf
+sceDdrResetDevice  # ra saved in $15, `bal` calls (no frame)
+func_000002A0  # cache ops + sync, movn
+func_00000390  # trapping `addi`, sync, t-regs (gcc emits addiu)
+sceDdr_driver_7251F5AB  # ra saved in $1, `bal` call
+sceDdrWriteMaxAllocate  # `lw $0` dummy reads, unfilled `bnez; nop` slots
+sceDdr_driver_6955346C  # $8/$9, sync
+func_00000480  # $8/$9, sync
