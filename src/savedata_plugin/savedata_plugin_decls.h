@@ -114,6 +114,13 @@ public:
 };
 }
 namespace paf {
+class PhMenuList : public PhWidget {
+public:
+    int SetSelected(int);
+    static const char *WidgetType();
+};
+}
+namespace paf {
 class PhAppear {
 public:
     static int ShadowRender();
@@ -1579,6 +1586,7 @@ typedef struct Mp_00005BC4 Mp_00005BC4;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhMenuList PhMenuList;
 typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
@@ -1892,6 +1900,9 @@ struct PhAppear {
 struct PhHandler {
     void *vptr;
 };
+struct PhMenuList {
+    void *vptr;
+};
 struct PhSRender {
     void *vptr;
 };
@@ -1943,6 +1954,8 @@ struct VWStr {
 extern const char D_00020738[];  /* "page_listdata" */
 extern char D_00020748;  /* "savedata_plugin" */
 extern M2C_UNK D_00020768;
+extern const char D_000207C4[];  /* "JobSetDirNames" */
+extern const char D_000207D4[];  /* "======= %s, %d\n" */
 #if FW_VERSION == 100
 extern s32 D_00020A08;
 #endif
@@ -2167,6 +2180,7 @@ M2C_UNK func_00000D10(void *, M2C_UNK);
 void func_00000DBC(void *arg0);
 void func_00000E40(void *arg0);
 s32 func_00000F20(s32);
+s32 func_00001124(void *arg0, s32 job);
 s32 func_00001340(void *arg0, s32 arg1);
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
 s32 func_00001964(s32, s32);
@@ -2186,6 +2200,7 @@ void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, void *arg1);
 s32 func_0000273C(s32);
 M2C_UNK func_0000283C(void *, M2C_UNK);
+void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
 void func_00002C00(s32 arg0, void *arg1);
 s32 func_00002D74(s32);
@@ -2362,6 +2377,7 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2);
 s32 func_00009FAC(void *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
 s32 func_0000A088(s32 arg0);
+s32 func_0000A0AC(s32 a, s32 b, s32 c);
 s32 func_0000A168(s32 arg0, s32 idx, s32 n);
 #if FW_VERSION == 100
 s32 func_0000A408(void *arg0, s32 arg1);

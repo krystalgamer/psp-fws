@@ -825,7 +825,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001820);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00001124(void *arg0, s32 job) {
+    if (Job_isCanceled(job) != 0) {
+        sce_paf_private_printf(D_000207D4, D_000207C4, 0x167);
+        return -1;
+    }
+    return func_0000A0AC(M2C_FIELD(arg0, s32 *, 0x28), 0, 0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001124);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -1192,7 +1202,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000273C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000283C);
 
+#if FW_VERSION == 100
+void func_000028C8(paf::PhWidget *w) {
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+
+    if (list != NULL) {
+        list->SetSelected(0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000028C8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000279C);
