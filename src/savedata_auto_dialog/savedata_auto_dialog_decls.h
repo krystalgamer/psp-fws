@@ -47,6 +47,7 @@ namespace vsh {
 class Class_0001F5F8_2 {
 public:
     virtual ~Class_0001F5F8_2();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
 };
 #endif
 
