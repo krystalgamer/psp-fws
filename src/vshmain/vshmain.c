@@ -10151,7 +10151,33 @@ s32 func_0001BF38(Unk_D_0003089C *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000DCC0);
+void func_0000DCC0(Unk_D_0003089C *m) {
+    VmBarItem *item;
+    s32 id = 0;
+
+    item = func_0000A82C(m);
+    if (item != 0) {
+        id = item->unk0;
+    }
+    if (m->unkC0 == 0) {
+        VmMainC0 *c = (VmMainC0 *) operator new(sizeof(VmMainC0));
+        func_0001C6D8(c, m->view->unk1B4);
+        c->unk0 = id;
+        m->unkC0 = c;
+    } else if (m->unkC0->unk0 != id) {
+        m->unkC0->Reset();
+        m->unkC0->unk0 = id;
+    } else {
+        return;
+    }
+    if (m->unk50 == 6 && func_0001B030(m, 6) == 0) {
+        m->unk34 = 3;
+    } else if (m->cur.column == 3) {
+        m->unk34 = 1;
+    } else {
+        m->unk34 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

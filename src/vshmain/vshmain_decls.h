@@ -920,6 +920,12 @@ typedef struct VmRegParam {
     s32 unk10C;
 } VmRegParam;
 
+/* a PARAM.SFO reader of vshcommonutil (0x10 bytes; real type unknown) */
+typedef struct VmSfo {
+    u8 loaded;
+    u8 unk1[0xF];
+} VmSfo;
+
 typedef struct VmSlot {
     s32 unk0;
     s32 state;
@@ -1459,6 +1465,7 @@ extern const f32 D_00017918; /* 80.0f */
 extern const f32 D_0001791C; /* 1000.0f */
 extern const char D_000179DC[];
 extern const char D_00017FF0[];
+extern const char D_000184BC[]; /* "TITLE" */
 extern const char D_000186C8[];
 extern const char D_00018768[];
 extern s32 D_00018CA0;
@@ -2231,9 +2238,15 @@ s32 func_0000D914(Unk_D_0003089C *m);
 #ifdef __cplusplus
 void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 #endif
+#ifdef __cplusplus
+s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path);
+#endif
 void func_0000DC08(void *arg0);
 #ifdef __cplusplus
 void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
+#endif
+#ifdef __cplusplus
+void func_0000DCC0(Unk_D_0003089C *m);
 #endif
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
@@ -2713,9 +2726,12 @@ void sceVshCommonGui_57F57F40(VmMainContent *c);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
 s32 sceVshCommonGui_68778E5A(void);
+s32 sceVshCommonUtil_0F553311(VmSfo *sfo);
 s32 sceVshCommonUtil_107EDCD9(void);
+s32 sceVshCommonUtil_3088B748(VmSfo *sfo, const char *key, u16 *buf, s32 size);
 s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
+void sceVshCommonUtil_9E7D761E(VmSfo *sfo, const char *path);
 void *sceVshCommonUtil_B55DCA45(void);
 s32 sceVshCommonUtil_C403411C(void);
 M2C_UNK sce_paf_private_acosf(...);
