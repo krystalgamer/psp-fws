@@ -705,7 +705,7 @@
   "sce_paf_private_memalign": "M2C_UNK sce_paf_private_memalign();",
   "sce_paf_private_memcpy": "void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);",
   "sce_paf_private_memset": "M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);",
-  "sce_paf_private_printf": "M2C_UNK sce_paf_private_printf(M2C_UNK *);",
+  "sce_paf_private_printf": "s32 sce_paf_private_printf(const void *fmt, ...);",
   "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();",
   "sce_paf_private_strcmp": "s32 sce_paf_private_strcmp(s32, M2C_UNK *);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",

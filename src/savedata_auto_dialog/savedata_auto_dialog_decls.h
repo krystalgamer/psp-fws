@@ -181,6 +181,7 @@ public:
 class Class_00020010 {
 public:
     virtual ~Class_00020010();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
 };
 #endif
 
@@ -1398,7 +1399,6 @@ void func_0000E834(void *arg0);
 void func_0000E9F8(void *arg0);
 s32 func_0000EA3C(s32, s32);
 s32 func_0000EBB4(s32, s32);
-void func_0000EC00(void);
 void func_0000EC20(void *arg0, s32 arg1, s32 arg2);
 void func_0000EC78(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000EE7C(s32);
@@ -1766,7 +1766,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);

@@ -4186,7 +4186,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000778C);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007824);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void Class_00020010::Print() {
+    sce_paf_private_printf("CFileSd\n");
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EC00);
 #endif
 
@@ -4231,6 +4237,10 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_000200B8_2D0Ev);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_000200B8D0Ev);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020008);
 #endif
 
 #if FW_VERSION < 150

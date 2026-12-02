@@ -330,3 +330,5 @@ _ZN3paf12SurfaceRCPtrI11Rc_0000E65CEaSEPS1_ = 0x0000E400; // type:func
 _ZN12Arr_0000B438D1Ev = 0x0000B438; // type:func
 _ZN12Arr_000042105ClearEv = 0x00004210; // type:func
 _ZN12Arr_0000B4785ClearEv = 0x0000B478; // type:func
+D_00020008 = 0x00020008; // vtable header of Class_00020010
+_ZN14Class_000200105PrintEv = 0x0000EC00; // type:func
