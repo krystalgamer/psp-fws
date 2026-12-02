@@ -485,6 +485,8 @@ extern s32 D_00011620;
 extern s32 D_00011678;
 extern s32 D_0001167C;
 extern u8 D_00011680;
+extern s32 D_00011694;
+extern s32 D_00011698;
 extern s32 D_000116AC_v100;
 extern s32 D_000116C4;
 extern s32 D_000116C8;
@@ -568,6 +570,7 @@ extern M2C_UNK func_00007058;
 M2C_UNK D_000122E8(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
+s32 Job_Cancel(s32 a, s32 job);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -661,6 +664,9 @@ s32 func_0000270C(s32 arg0, u32 arg1);
 void func_00002880(s32 arg0);
 s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2);
 void func_00002A98(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_00002ADC(paf::PhWidget *w, bool start);
+#endif
 void func_00002B1C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00002B38(void);
 s32 func_00002B8C(void);
@@ -687,6 +693,10 @@ void func_0000412C(M2C_UNK **arg0);
 M2C_UNK func_000042D8(...);
 void func_000043D4(void);
 void func_00004638(void);
+void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
+void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00005C88(void);
 void func_00005D88(void);
 void func_00005E1C(s32 arg0);

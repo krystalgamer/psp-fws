@@ -1,6 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
@@ -371,11 +371,41 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004A54);
 
+#if FW_VERSION == 100
+void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_00011694 == 0) {
+        w->KillTimerCB(3);
+        func_00002ADC(w, true);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004B84);
+#endif
 
+#if FW_VERSION == 100
+void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg)
+{
+    w->SetInterval(3, 100.0f, cb, arg);
+    if (D_00011698 != 0) {
+        Job_Cancel(0, D_00011698);
+    }
+    D_00011698 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004BB8);
+#endif
 
+#if FW_VERSION == 100
+void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((u16) e->type == 0x401 && e->unkC == 0) {
+        func_00004BB8(w, func_00004B84, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C10);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
 
@@ -411,7 +441,16 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005264);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D78);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((u16) e->type == 0x401 && e->unkC == 0) {
+        func_00002ADC(w, true);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004FAC);
 #endif
 
