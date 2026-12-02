@@ -390,6 +390,7 @@ extern char D_00002B18[];
 extern char D_00002B48[];
 extern char D_00002B54[];
 extern char D_00002B88[];
+
 s32 func_00000DAC(void)
 {
     struct {
@@ -445,7 +446,62 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000EB0);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", func_00001148);
+typedef struct {
+    u32 addr;
+    u32 size;
+    u32 type;
+    u8 unkC[0x10];
+} LoadExecSegW;
+typedef struct {
+    u8 unk0[0x1C];
+    u32 nsegs;
+    LoadExecSegW *segs;
+    u8 unk24[4];
+    u32 argSeg;
+} LoadExecCtx;
+typedef struct {
+    s32 unk0;
+    u32 argSize;
+    void *argp;
+    s32 unkC;
+    u32 bufSize;
+    void *buf;
+} LoadExecArgs;
+void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a)
+{
+    LoadExecSegW *seg;
+    s32 chunk;
+    u32 n;
+    void *addr;
+    u32 size;
+
+    if (a->argSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->argp;
+        seg->size = a->argSize;
+        seg->type = 0x100;
+        n = ctx->nsegs;
+        ctx->nsegs = n + 1;
+        ctx->argSeg = n;
+    }
+    if (a->bufSize != 0) {
+        seg = &ctx->segs[ctx->nsegs];
+        seg->addr = (u32)a->buf;
+        seg->size = a->bufSize;
+        seg->type = 4;
+    } else {
+        chunk = sceKernelGetChunk(0);
+        if (chunk <= 0)
+            return;
+        seg = &ctx->segs[ctx->nsegs];
+        addr = sceKernelGetBlockHeadAddr(chunk);
+        seg->addr = (u32)addr;
+        size = sceKernelQueryBlockSize(addr);
+        seg->size = size;
+        seg->type = 4;
+    }
+    ctx->nsegs++;
+}
 
 INCLUDE_ASM("nonmatchings/loadexec", func_00001250);
 #endif
