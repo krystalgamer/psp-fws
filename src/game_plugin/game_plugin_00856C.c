@@ -298,7 +298,23 @@ s32 func_00009574(s32 idx, s32 *out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009574);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000095DC(s32 mode)
+{
+    if (D_000116D8_v100 == 0) {
+        return 0x801085DD;
+    }
+    if (D_000116D0 == 0) {
+        return 0x801085DC;
+    }
+    if (mode == 1) {
+        func_0000906C((void **) D_000116D8_v100, 0, D_000116D0 - 1, func_00009318);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000095DC);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00008940(s32 arg0) {

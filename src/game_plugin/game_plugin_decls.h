@@ -283,6 +283,8 @@ public:
     s32 len;
     ~Str_00000E88();
     Str_00000E88 &operator=(const Str_00000E88 &o);
+    Str_00000E88 &Assign(const u16 *s, s32 n) __asm__("func_00003F78");
+    Str_00000E88 &operator=(const u16 *s) __asm__("func_00003B64");
 };
 #endif
 
@@ -993,7 +995,6 @@ void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000036CC(void);
 void func_000036D4(void);
 void func_000039C4(void);
-void func_00003B64(s32 str, const u16 *s);
 #ifdef __cplusplus
 void func_00003D58(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1002,6 +1003,7 @@ void func_00003DF8(s32 arg0, s32 arg1);
 void func_00003F08(M2C_UNK **arg0);
 #endif
 void func_00003F18(M2C_UNK **arg0);
+/* 2.82-3.40 callers (C-style) */
 M2C_UNK func_00003F78(s32 str, const u16 *s, s32 len);
 void func_0000403C(M2C_UNK **arg0);
 void func_000040DC(M2C_UNK **arg0);
@@ -1150,8 +1152,10 @@ s32 func_00008EB0(void);
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
 s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
+s32 func_00009318(void *a, void *b);
 s32 func_000093B4(s32 idx, void **out);
 s32 func_00009574(s32 idx, s32 *out);
+s32 func_000095DC(s32 mode);
 s32 func_00009644(s32 arg0);
 s32 func_0000A14C(s32 arg0);
 s32 func_0000A190(s32 arg0, s32 arg1);
