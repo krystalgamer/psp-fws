@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #pragma interface
 #include "common.h"
@@ -1157,7 +1158,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000DEC);
 void func_00000E78(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000EA8);
@@ -1243,7 +1244,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000DD8);
 void func_00000E64(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 #endif
 
@@ -1251,7 +1252,7 @@ void func_00000E64(void) {
 void func_00000E64(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    func_00017A18((Unk_func_00017A18_0*) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 #endif
 
@@ -1769,14 +1770,14 @@ void func_000037C4(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000037E0);
 #endif
 
-void func_000038AC(s32 arg0, s32 arg1) {
-    s32 var_v0;
+void func_000038AC(s32 str, const char *s)
+{
+    s32 len = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_strlen(arg1);
+    if (s != 0) {
+        len = sce_paf_private_strlen(s);
     }
-    func_00003BCC(arg0, arg1, var_v0);
+    func_00003BCC(str, s, len);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000038FC);
@@ -2431,14 +2432,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003890);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003970);
 
-void func_00003A0C(s32 arg0, s32 arg1) {
-    s32 var_v0;
+void func_00003A0C(s32 str, const u16 *s)
+{
+    s32 len = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    if (s != 0) {
+        len = sce_paf_private_wcslen(s);
     }
-    func_00003A5C(arg0, arg1, var_v0);
+    func_00003A5C(str, s, len);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003A5C);
@@ -5378,7 +5379,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009408);
 #endif
 
 #if FW_VERSION == 100
-void func_00009408(void) {
+void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     vsh_7485813E(8);
 }
 #endif
@@ -6085,7 +6086,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014240);
 void func_0000FF64(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000FF94);
@@ -6096,7 +6097,7 @@ void func_0000BB8C(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
     ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CC14));
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 #endif
 
@@ -6136,7 +6137,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014240);
 void func_00014338(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 #endif
 
@@ -6144,7 +6145,7 @@ void func_00014338(void) {
 void func_00014338(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
-    func_00017A18((Unk_func_00017A18_0*) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
 }
 #endif
 
@@ -6345,7 +6346,7 @@ void func_0000CE70(void) {
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000F7C0(void) {
     ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_00015040));
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -6431,7 +6432,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015484);
 #if FW_VERSION >= 350
 void func_000155D8(void) {
     ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CE90));
-    func_00017A18((struct Unk_func_00017A18_0 *) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -6439,7 +6440,7 @@ void func_000155D8(void) {
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_000155D8(void) {
     ((paf::View *) (D_0001F31C.unk8))->paf::View::PlaySound((char const*) (&D_0001CE90));
-    func_00017A18((Unk_func_00017A18_0*) &D_0001F31C);
+    func_00017A18(&D_0001F31C);
     InputDevice_PspPad_Unlock();
 }
 #endif
@@ -7102,8 +7103,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EAF0);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
-    s32 temp_s1;
+s32 func_00017A18(SysconfPageMgr *arg0) {
+    const char *temp_s1;
     s32 var_v0;
 
     var_v0 = -1;
@@ -7117,15 +7118,13 @@ s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
 #endif
 
 #if FW_VERSION < 260
-s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
-    s32 var_v1;
-
-    var_v1 = -1;
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
-        vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (arg0->unk34), (char const*) (func_00017728()));
-        var_v1 = 0;
+s32 func_00017A18(SysconfPageMgr *mgr)
+{
+    if (mgr->unk38 == 0) {
+        return -1;
     }
-    return var_v1;
+    vsh::OptionMenu::Close(mgr->unk4, mgr->unk34, (const char *) func_00017728());
+    return 0;
 }
 #endif
 
@@ -7174,8 +7173,8 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000178A8);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017924);
 
-s32 func_00017A18(struct Unk_func_00017A18_0 *arg0) {
-    s32 temp_s1;
+s32 func_00017A18(SysconfPageMgr *arg0) {
+    const char *temp_s1;
     s32 var_v0;
 
     var_v0 = -1;
