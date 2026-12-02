@@ -9011,10 +9011,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009128);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00009630);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00009B38);
+Unk_D_0003089C::~Unk_D_0003089C() {
+    this->unk68 = 0;
+    this->unk6C = 0;
+    delete this->unk70;
+    func_0000DD94(this);
+    this->resume.valid = 1;
+    this->resume.column = this->unk30 >> 16;
+    this->resume.item = this->unk30 & 0xFFFF;
+    sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
+}
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00015394);
 #endif
 
@@ -9962,7 +9971,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000F190);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D6C0);
 
 s32 func_0000D738(struct Unk_D_0003089C *m) {
-    if (m->unk54 == 0 || m->unk55 == 0 || m->unkC4[0] != 0) {
+    if (m->unk54 == 0 || m->unk55 == 0 || m->resume.valid != 0) {
         return 0;
     }
     if (m->view->PageRoot(D_0002A66C) == 0) {

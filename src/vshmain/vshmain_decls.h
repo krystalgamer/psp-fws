@@ -926,6 +926,13 @@ typedef struct VmRegParam {
     s32 unk10C;
 } VmRegParam;
 
+/* the bar position vshmain saves on exit (1.00) */
+typedef struct VmResumeInfo {
+    u8 valid;
+    s32 column;
+    s32 item;
+} VmResumeInfo;
+
 /* a PARAM.SFO reader of vshcommonutil (0x10 bytes; real type unknown) */
 typedef struct VmSfo {
     u8 loaded;
@@ -1168,6 +1175,11 @@ public:
 template <class T> class MiconRCPtr {
 public:
     MiconRCPtr(T *p = 0);
+    ~MiconRCPtr() {
+        if (ptr != 0) {
+            ptr->Release();
+        }
+    }
     MiconRCPtr &operator=(T *p);
     void AddRef();
 
@@ -1245,10 +1257,15 @@ typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 
 #ifdef __cplusplus
 /* the main object's unk70 (0x60 bytes, set up by sceVshCommonGui_35D57A35; real type unknown) */
+struct VmMainContent;
+void sceVshCommonGui_57F57F40(VmMainContent *c);
 struct VmMainContent {
     u8 unk0[0x18];
     paf::PhMicon *micon;
     u8 unk1C[0x60 - 0x1C];
+    ~VmMainContent() {
+        sceVshCommonGui_57F57F40(this);
+    }
 };
 #endif
 
@@ -1293,15 +1310,15 @@ struct Unk_D_0003089C {
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
     VmMainIfaceBC *unkBC;   /* interface 1 of view */
     VmMainC0 *unkC0;
-    u8 unkC4[0xC];
+    VmResumeInfo resume;    /* 0xC4: saved for sceVshCommonUtil_2B8B7775(9) */
     paf::View *view;        /* 0xD0 */
-    VList lists[5];         /* 0xD4 */
-    s32 unk110[3];
+    VList lists[6];         /* 0xD4: the item lists of the bar columns */
     u8 unk11C;
     u8 unk11D;
     u8 unk11E;
     s32 unk120;
     s32 unk124;
+    ~Unk_D_0003089C();
     /* the item list of the focused bar column */
     VList &CurList() { return lists[xmbar->curList]; }
 };
@@ -2837,6 +2854,7 @@ void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
 s32 sceVshCommonGui_68778E5A(void);
 s32 sceVshCommonUtil_0F553311(VmSfo *sfo);
 s32 sceVshCommonUtil_107EDCD9(void);
+void sceVshCommonUtil_2B8B7775(s32 id, void *data, s32 size);
 s32 sceVshCommonUtil_3088B748(VmSfo *sfo, const char *key, u16 *buf, s32 size);
 s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
