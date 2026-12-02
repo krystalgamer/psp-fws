@@ -2624,7 +2624,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
