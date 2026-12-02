@@ -162,10 +162,12 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* a string-like buffer (empty = the PRX_ZERO sentinel); 12 bytes */
 class Str_00000EA0 {
 public:
     char *buf;
+    s32 len;
+    s32 unk8;
     ~Str_00000EA0();
 };
 #endif
@@ -363,7 +365,6 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_00000EA0 str;
-    s32 unkC[2];
 };
 #endif
 
@@ -371,7 +372,6 @@ struct VMapVal {
 /* key/value pair of VMap (destroyed inline: value, then key) */
 struct VMapPair {
     Str_00000EA0 key;
-    s32 keyRest[2];
     VMapVal val;
 };
 #endif
@@ -478,6 +478,8 @@ struct Str_00000E88 {
 };
 struct Str_00000EA0 {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VList {
     void *vptr;
