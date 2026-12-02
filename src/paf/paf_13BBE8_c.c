@@ -409,13 +409,84 @@ fail:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104660);
+s32 func_00104660(void *arg0, u16 arg1, u8 arg2, s32 *arg3) {
+    PafO0Entry12 *tbl;
+    s32 *r;
+    u8 *e;
+    u8 t;
+    s32 off;
+
+    if (arg3 == 0) {
+        goto fail;
+    }
+    if ((u32) func_00103A6C(arg0) <= arg1) {
+        goto fail;
+    }
+    tbl = (PafO0Entry12 *) ((u8 *) arg0 + 0x20);
+    e = func_00104F6C_r(arg0, tbl[arg1].unk4);
+    if (e != 0) {
+        off = 0;
+        do {
+            if ((t = M2C_AT(e, u8, 3)) == 0) {
+                goto found;
+            }
+            if (t == arg2) {
+                off = *(u32 *) e & 0xFFFFFF;
+                goto found;
+            }
+            e = func_00104FB4_r(arg0, tbl[arg1].unk4);
+        } while (e != 0);
+    }
+    goto fail;
+found:
+    if (off == 0) {
+        return 0;
+    }
+    r = func_00104460(arg0, off);
+    if (r != 0) {
+        *arg3 = off;
+        return *r;
+    }
+fail:
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001047F8);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001049F0);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104BEC);
+s32 func_00104BEC(void *arg0, u32 arg1, u32 arg2) {
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    PafO0ByteCache *c = (PafO0ByteCache *) ((u8 *) arg0 + 0x1F5C);
+
+    if (arg1 == c->base) {
+        lo = c->lo;
+        hi = c->hi;
+    }
+    if (arg2 < lo || hi < arg2) {
+        avail = M2C_AT(arg0, u32, 0x1C) - arg1;
+        if (arg2 >= avail) {
+            return 0xFF;
+        }
+        lo = arg2;
+        cnt = (avail - lo) < 0x14 ? (avail - lo) : 0x14;
+        addr = arg1 + lo;
+        n = cnt;
+        if (func_00104200((s32) arg0, addr, n, (s32) c->data) != n) {
+            return 0xFF;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    return c->data[arg2 - c->lo];
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104DA8);
 

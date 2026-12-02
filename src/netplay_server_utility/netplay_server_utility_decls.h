@@ -15,6 +15,12 @@ extern "C" {
 extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
+    class MessageDialog {
+    public:
+        int HideDelete();
+    };
+    int ShowButtonNavigation_Back(bool);
+    void Infobar_Close();
 }
 }
 extern "C++" {
@@ -24,7 +30,7 @@ namespace vsh {
 }
 extern "C++" {
 namespace paf {
-    int Sleep(int);
+    void Sleep(int);
 }
 }
 extern "C++" {
@@ -34,11 +40,63 @@ namespace vsh {
 }
 #endif
 
-/* callback table handed in by the caller (D_00003CF0) */
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+}
+#define NSU_WIDGET_CAST(T, w) ((w) != 0 && (w)->vIsInherit(T::WidgetType()) ? (T *) (w) : (T *) 0)
+#endif
+
+/* callback table handed in by the caller (D_00003CF0, D_00003CEC) */
 typedef struct NsuCallbacks {
     void *unk0[6];
     void (*unk18)(s32 event);
+    void *unk1C[4];
+    void (*unk2C)(u8, float);
+    void *unk30;
+    void (*unk34)(u8);
 } NsuCallbacks;
+
+typedef struct NsuEvent {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+} NsuEvent;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} NsuInfo16;
+
+/* the 12-byte job args of func_00001D30 */
+typedef struct NsuSendJob {
+    s32 size;
+    s32 arg;
+    s32 (*read)(s32 arg);
+} NsuSendJob;
+
+typedef struct NsuSysIface {
+    void (*unk0)(s32);
+} NsuSysIface;
+
+typedef struct NsuViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *);
+    void (*unk20)(paf::View *);
+} NsuViewHooks;
+
+/* the wide string behind Str_000017D0 (buf, len) */
+typedef struct NsuWStr {
+    u16 *buf;
+    s32 len;
+} NsuWStr;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -61,6 +119,11 @@ public:
 struct Unk_D_00003D0C {
     u8 pad0[0x1C];
     s32 unk1C;
+    u8 pad20[0x10];
+    s32 unk30;
+    s32 unk34;
+    u8 unk38[0x14];
+    s32 unk4C;
 };
 
 struct Unk_func_00001EC8_0 {
@@ -127,11 +190,38 @@ struct Unk_func_00003514_0 {
 };
 
 #ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &Assign(const char *s, s32 n);
+    VStr &operator=(const VStr &o) __asm__("func_0000385C");
+};
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+extern "C" char PRX_ZERO;
+/* an array element (1.00: a VStr-like string + one word); real type unknown. The member string is destroyed
+   through Str_000005CC's D1 */
+struct VArrElem {
+    Str_000005CC str;
+    s32 len;
+    s32 unk8;
+    VArrElem(const VArrElem &o) {
+        str.buf = &PRX_ZERO;
+        len = 0;
+        *(VStr *) this = *(const VStr *) &o;
+    }
+};
+#else
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
 struct VArrElem {
     s32 v;
     ~VArrElem() {}
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -148,6 +238,8 @@ public:
     void Reserve(int n) __asm__("func_00003524");
     void Grow(int n) __asm__("func_00003738");
     void Clear() __asm__("func_00003558");
+    void PopBack() __asm__("func_00003674");
+    void PushBack(const VArrElem &e) __asm__("func_000035E0");
     ~Arr_00003514();
 };
 #endif
@@ -186,22 +278,13 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &Assign(const char *s, s32 n);
-};
-#endif
-
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Arr_00003514 Arr_00003514;
 typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
+typedef struct PhScene PhScene;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
 typedef struct VAlloc VAlloc;
@@ -229,6 +312,9 @@ struct Class_00004490_2 {
     s32 unk18;
     s32 unk1C;
 };
+struct PhScene {
+    void *vptr;
+};
 struct Str_000005CC {
     void *vptr;
 };
@@ -247,16 +333,48 @@ extern s8 D_0000375C;
 extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
+#if FW_VERSION == 100
+extern const char D_0000381C[];
+#endif
+#if FW_VERSION == 100
+extern u8 D_00003BD8;
+#endif
+#if FW_VERSION == 100
+extern u8 D_00003C8C;
+#endif
+#if FW_VERSION == 100
+extern paf::View *D_00003CE0;
+#endif
+#if FW_VERSION == 100
+extern NsuCallbacks *D_00003CEC;
+#endif
 extern NsuCallbacks *D_00003CF0;
 extern struct Unk_D_00003D0C *D_00003D0C;
 extern paf::View *D_00003D10;
 extern u8 D_00003D14;
+#if FW_VERSION == 100
+extern s32 D_00003D18;
+#endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+extern vsh::MessageDialog *D_00003D20;
+#endif
+#endif
 extern M2C_UNK D_00003D24;
 extern s32 D_00003D28;
 extern s32 D_00003E2C;
 extern M2C_UNK D_00003E30;
 extern u8 D_00003E38[0x80];
+#if FW_VERSION == 100
+extern s32 D_00003EB8;
+#endif
+#if FW_VERSION == 100
+extern s32 D_00003ECC;
+#endif
 extern s32 D_00003ED0;
+#if FW_VERSION == 100
+extern s32 D_00003ED4;
+#endif
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
 extern s8 D_0000409C;
@@ -264,6 +382,9 @@ extern s8 D_00004154;
 extern s32 D_00004160;
 extern M2C_UNK D_0000416C;
 extern s8 D_00004174;
+#if FW_VERSION == 100
+extern const char D_000041CC[];
+#endif
 extern M2C_UNK D_000043B8;
 extern s32 D_00004490;
 extern M2C_UNK D_00004570;
@@ -275,12 +396,16 @@ extern s32 D_000045E4;
 extern s32 D_000045F0;
 extern s32 D_00004600;
 extern s32 D_00004608;
+#if FW_VERSION == 100
+extern NsuInfo16 D_000046A0;
+#endif
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000E38;
 extern s32 func_00000E6C;
 extern M2C_UNK func_00000F58;
 extern s32 func_00000FD8;
 
+s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
 void _ZN14Class_00004490D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);
@@ -292,6 +417,9 @@ void func_000001AC(void);
 u8 func_000001E4(void);
 s32 func_000001F0(void);
 s32 func_000001FC(void);
+#if FW_VERSION == 100
+void func_0000021C(paf::View *view);
+#endif
 void func_00000388(void);
 void func_000003CC(void);
 void func_00000430(void);
@@ -302,18 +430,45 @@ void func_000004DC(s32 arg0);
 M2C_UNK func_00000500(M2C_UNK, M2C_UNK);
 void func_0000058C(void);
 void func_000005AC(void);
+#if FW_VERSION == 100
+void func_000005F4(s32);
+#else
 s32 func_000005F4(s32);
+#endif
 s32 func_00000634(s32);
 void func_00000678(s32 arg0, s32 arg1);
 M2C_UNK func_000006D4(M2C_UNK);
+#if FW_VERSION == 100
+void func_0000073C(s32, paf::PhWidget *);
+#endif
 void func_000007E8(void);
 void func_00000804(void);
+#if FW_VERSION == 100
+void func_00000820(paf::PhWidget *w);
+#endif
 void func_000008EC(void);
 void func_00000908(void);
 void func_00000928(void);
+s32 func_00000A38(void);
+#if FW_VERSION == 100
+void func_00000AB8(s32, paf::PhWidget *, s32, s32);
+#endif
 void func_00000B70(void);
+#if FW_VERSION == 100
+void func_00000B90(s32, paf::PhWidget *, s32, s32);
+#else
+void func_00000B90(void);
+#endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00000C28(paf::PhScene *, s32, s32);
+#endif
+#endif
 void func_00000D4C(void);
 void func_00000F3C(void);
+#if FW_VERSION == 100
+void func_00000F44(paf::PhWidget *w, NsuEvent *e);
+#endif
 s32 func_00001048(void);
 void func_0000116C(void);
 void func_00001174(void);
@@ -321,7 +476,14 @@ void func_0000117C(void);
 void func_00001360(void);
 void func_00001430(void);
 void func_00001438(void);
+#if FW_VERSION == 100
+void func_00001440(paf::PhWidget *w);
+#endif
+#if FW_VERSION == 100
+void func_0000149C(paf::PhWidget *w);
+#else
 void func_0000149C(void);
+#endif
 void func_00001528(s32 arg0, s32 arg1);
 void func_000016C8(void);
 void func_000016D4(void);
@@ -332,7 +494,12 @@ void func_0000172C(s32 arg0);
 void func_00001790(s32 arg0);
 s32 func_000017D0(s32);
 void func_00001800(s32 arg0, s32 arg1);
-s32 func_0000186C(s32);
+#if FW_VERSION == 100
+NsuWStr *func_00001850(NsuWStr *dst, const NsuWStr *src);
+#endif
+void func_0000186C(u8 arg0, float arg1);
+/* func_000018CC passes only the first argument (f12 left as is) */
+void func_0000186C_1(s32) __asm__("func_0000186C");
 void func_000018CC(void);
 M2C_UNK func_000018EC(s32, s32, s32);
 void func_0000192C(void);
@@ -349,11 +516,21 @@ void func_00001A78(u8 ok);
 void func_00001A98(void *arg0, s32 arg1);
 void func_00001AB4(void *arg0, s32 arg1);
 void func_00001AD0(void *arg0, s32 arg1);
+s32 func_00001B50(void);
+s32 func_00001CC4(s32 arg0);
+#if FW_VERSION == 100
+s32 func_00001D30(s32, s32, s32);
+#endif
+s32 func_00001E08(NsuInfo16 *out);
 void func_00001E34(Class_00004490_2 *p, paf::View *view);
+s32 func_00001E4C(void);
 void func_00001E50(Class_00004490_2 *p);
 s32 func_00001EC8(struct Unk_func_00001EC8_0 *arg0);
 s32 func_00001ED0(struct Unk_func_00001ED0_0 *arg0);
 s32 func_00001ED8(struct Unk_func_00001ED8_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00001EDC(void);
+#endif
 s32 func_00001EE0(struct Unk_func_00001EE0_0 *arg0);
 s32 func_00001EE8(struct Unk_func_00001EE8_0 *arg0);
 s32 func_00001EF0(struct Unk_func_00001EF0_0 *arg0);
@@ -366,7 +543,14 @@ void func_00001F5C(struct Unk_func_00001F5C_0 *arg0, s32 arg1);
 void func_00001F78(M2C_UNK **arg0);
 void func_00001FA0(M2C_UNK **arg0);
 s32 func_00001FB4(void);
+s32 func_00002110(void);
+#if FW_VERSION == 100
+s32 func_00002248(void);
+#endif
 void func_000022D4(void);
+#if FW_VERSION == 100
+void func_000022E8(s32, s32);
+#endif
 s32 func_00002370(void);
 s32 func_000023A8(void);
 s32 func_000023E0(void);
@@ -378,6 +562,14 @@ s32 func_00002638(void);
 s32 func_000026F8(void);
 s32 func_00002A38(void);
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *arg2);
+#endif
+#if FW_VERSION == 100
+s32 func_00002DB4(NsuSendJob *job);
+#else
+void func_00002DB4(s32 arg0);
+#endif
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
 void func_0000320C(Class_00004490_2 *p, paf::View *view);
@@ -396,13 +588,29 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceKernelDelayThread(u32 usec);
 s32 sceNetAdhocDownloadAbortReplySession(...);
+s32 sceNetAdhocDownloadAbortSend(void);
 s32 sceNetAdhocDownloadCreateServer(s32 a, s32 b, s32 c, void (*cb)(s32, s32, s32), s32 e);
+s32 sceNetAdhocDownloadDeleteServer(void);
+s32 sceNetAdhocDownloadInitServer(s32);
+s32 sceNetAdhocDownloadReplySession(void *, s32);
+s32 sceNetAdhocDownloadSend(s32, void *, s32 (*)(NsuSendJob *, s32, s32 *));
 s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
+s32 sceNetAdhocDownloadStopServer(void);
+s32 sceNetAdhocDownloadTermServer(void);
+s32 sceNetAdhocMatchingTerm(void);
+s32 sceNetAdhocTerm(void);
+s32 sceNetAdhocctlDelHandler(s32);
+s32 sceNetAdhocctlDisconnect(void);
+s32 sceNetAdhocctlTerm(void);
+s32 sceNetTerm(void);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc(unsigned int size);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+void *sce_paf_private_memset(void *, s32, u32);
+int sce_paf_private_printf(const char *, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 

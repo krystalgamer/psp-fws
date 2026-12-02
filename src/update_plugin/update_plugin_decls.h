@@ -189,6 +189,8 @@ public:
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000029F0");
     VMapInsertResult Insert(const VMapPair &kv);
+    VMapNode *FindNode(const VStr &key) __asm__("func_00002920");
+    VMapIter Find(const VStr &key) __asm__("func_000038C8");
 };
 #endif
 
@@ -201,6 +203,8 @@ public:
     s32 capacity;
     void Reserve(s32 n) __asm__("func_00005130");
     void PushBack(const VStr &s);
+    void Clear() __asm__("func_00004E40");
+    void Destroy() __asm__("func_00006170");
 };
 #endif
 
@@ -238,10 +242,16 @@ struct UpdApp {
 extern "C" {
 extern char PRX_ZERO;
 }
+/* the (empty) allocator a string ctor takes (only its stack temporary is visible) */
+class UpdAlloc {
+public:
+    ~UpdAlloc() {}
+};
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
     VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const UpdAlloc &a) : buf((u16 *) &PRX_ZERO), len(0) {}
     VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
         Assign(s);
     }
@@ -320,6 +330,7 @@ typedef void (*func_ptr)(void);
 typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct UpdAlloc UpdAlloc;
 typedef struct UpdPlane UpdPlane;
 typedef struct UpdStrLocal UpdStrLocal;
 typedef struct UpdWStrLocal UpdWStrLocal;
@@ -341,6 +352,9 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct UpdAlloc {
     void *vptr;
 };
 struct UpdPlane {
@@ -381,6 +395,11 @@ extern const char D_0000555C[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
+#if FW_VERSION == 100
+#ifdef __cplusplus
+extern VWStr D_00005AB0;
+#endif
+#endif
 #if FW_VERSION == 100
 extern u8 D_00005AC4;
 #endif
@@ -453,7 +472,6 @@ extern M2C_UNK func_0000231C;
 extern s32 func_000025CC;
 extern s32 func_00002614;
 extern s32 func_0000269C;
-extern M2C_UNK func_00002870;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
@@ -530,6 +548,7 @@ void func_00002824(s32 arg0);
 void func_00002828(s32 arg0);
 void func_0000283C(void);
 void func_00002858(void);
+void func_00002870(s32 arg0);
 void func_00002870_v152(s32 arg0);
 void func_00002874_v150(s32 arg0);
 void func_000028A8(s32 result);
@@ -555,7 +574,9 @@ s32 func_000034F0(s32);
 void func_00003520(void);
 s32 func_000036EC(s32);
 void func_00003838(VMap *m);
-M2C_UNK func_000038C8(...);
+#if FW_VERSION != 100
+M2C_UNK func_000038C8();
+#endif
 void func_00003C04(UpdApp *app);
 #if FW_VERSION == 100
 s32 func_00003C64(void);
