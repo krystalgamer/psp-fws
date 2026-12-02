@@ -1603,24 +1603,6 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002D84);
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D14);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D20);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D2C);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D40);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D50);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D64);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D74);
-
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001D84);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001FB4);
 
