@@ -11,6 +11,37 @@
 extern "C" {
 #endif
 
+/* callback table handed in by the caller (D_00006CA0) */
+typedef struct NcpCallbacks {
+    void *unk0[6];
+    void (*unk18)(s32 event);
+} NcpCallbacks;
+
+/* 16-byte record copied out of D_00006EAC */
+typedef struct NcpVersion {
+    u32 unk0[4];
+} NcpVersion;
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;
+    union {
+        u32 unk8;
+        u8 code;   /* low byte of unk8 */
+    };
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
@@ -42,12 +73,6 @@ namespace vsh {
 }
 }
 #endif
-
-/* callback table handed in by the caller (D_00006CA0) */
-typedef struct NcpCallbacks {
-    void *unk0[6];
-    void (*unk18)(s32 event);
-} NcpCallbacks;
 
 #ifdef __cplusplus
 /* PageManager's callback table (real name unknown) */
@@ -336,6 +361,7 @@ typedef struct Arr_00006CF4 Arr_00006CF4;
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct PageManager PageManager;
+typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
@@ -373,6 +399,16 @@ struct PageManager {
     s32 unkC;
     s32 unk10;
 };
+struct PhEvent {
+    void *vptr;
+    u8 pad4[0x4];
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
 struct PhHandler {
     void *vptr;
 };
@@ -408,7 +444,7 @@ extern M2C_UNK D_00006CFC;
 extern s32 D_00006D40;
 extern s32 D_00006D48;
 extern s32 D_00006D9C;
-extern M2C_UNK D_00006EAC;
+extern NcpVersion D_00006EAC;
 extern s32 D_00006EC4;
 extern s32 D_00006ECC;
 extern s32 D_00006F38;
@@ -464,7 +500,6 @@ extern s32 func_00001374;
 extern M2C_UNK func_000014F4;
 extern M2C_UNK func_00001540;
 extern s32 func_000015D4;
-extern M2C_UNK func_000023B0;
 extern s32 func_00002528;
 
 s32 Job_Cancel(M2C_UNK, s32);
@@ -530,6 +565,7 @@ void func_00002140(s32 arg0, void *arg1);
 void func_00002204(void);
 void func_0000220C(void);
 void func_00002210(void);
+void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000023F8(void);
 void func_00002478(void);
 void func_00002480(s32 arg0, void *arg1);
@@ -545,10 +581,10 @@ void func_00002998(void);
 void func_000029A0(void);
 void func_000029B8(void);
 void func_000029D8(void);
-void func_000029F8(void);
+void func_000029F8(VMap *m);
 void func_00002C70(void);
 s32 func_00002CC4(s32);
-s32 func_00002D4C(void);
+void func_00002D4C(VMap *m);
 s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00002F04(void);
 s32 func_000031B0(M2C_UNK, M2C_UNK);
@@ -584,6 +620,7 @@ s32 func_00003E44(void);
 s32 func_00003E94(u8 *ctx);
 s32 func_00003ECC(void);
 s32 func_00004008(void);
+s32 func_00004080(NcpVersion *out);
 s32 func_000042B4(void);
 M2C_UNK func_00004338(...);
 void func_000043E0(void);

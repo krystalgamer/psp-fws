@@ -482,7 +482,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000874);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000009DC(void) {
-    func_0000052C((s32) &D_00007748, (s32) &D_0000E158);
+    func_0000052C((const char *) &D_00007748, (const char *) &D_0000E158);
 }
 #endif
 
@@ -529,7 +529,7 @@ void func_0000083C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000864);
 
 void func_000008D0(void) {
-    func_0000052C((s32) &D_0000E0B0, (s32) &D_0000E0C4);
+    func_0000052C((const char *) &D_0000E0B0, (const char *) &D_0000E0C4);
 }
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E0B0);
@@ -793,7 +793,7 @@ void func_00000C10(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000C2C);
 
 void func_00000CCC(void) {
-    func_0000052C((s32) &D_000077FC, (s32) &D_00007814);
+    func_0000052C((const char *) &D_000077FC, (const char *) &D_00007814);
 }
 #endif
 
@@ -848,7 +848,7 @@ void func_00000BAC(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000BC8);
 
 void func_00000C50(void) {
-    func_0000052C((s32) &D_0000E140, (s32) &D_0000E158);
+    func_0000052C((const char *) &D_0000E140, (const char *) &D_0000E158);
 }
 #endif
 
@@ -1585,8 +1585,8 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003868);
 #endif
 
 #if FW_VERSION < 282
-void func_000029F8(void) {
-    func_00002D4C();
+void func_000029F8(VMap *m) {
+    func_00002D4C(m);
 }
 #endif
 
@@ -1703,7 +1703,13 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003E50);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002CC4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 260
+void func_00002D4C(VMap *m) {
+    m->Clear();
+}
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002D4C);
 #endif
 
@@ -2256,7 +2262,13 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004008);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004080);
+s32 func_00004080(NcpVersion *out) {
+    if (D_0000EAD0 < 0) {
+        return D_0000EAD0;
+    }
+    *out = D_00006EAC;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
