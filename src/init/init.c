@@ -267,8 +267,66 @@ INCLUDE_ASM("nonmatchings/init", func_00000248);
 INCLUDE_RODATA("nonmatchings/init", D_00002010);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 attr;
+    s32 blockId;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} SceInitMod;
+typedef struct {
+    u32 unk0[4];
+    u32 addr;
+    u32 unk14;
+    u32 unk18;
+    u32 numMods;
+    SceInitMod *mods;
+    s32 curMod;
+    s32 argMod;
+} SceInitBoot;
+extern char D_00002010[];
+extern u32 D_00002634;
+s32 func_00000598(SceInitBoot *bi) {
+    SceInitMod *m = &bi->mods[bi->curMod];
+    s32 ret;
+    s32 modid;
+    s32 status;
+
+    if (m->attr & 2) {
+        D_00002634 |= 4;
+        /* permuter: *& keeps the load after the store */
+        ret = sceKernelLoadModuleWithApitype((const char *)*&m->unk0, 0, D_00002620, NULL);
+    } else
+        ret = sceKernelLoadModuleBufferWithApitype((void *)m->unk0, 0, D_00002620, NULL);
+    if (ret < 0) {
+        modid = ret;
+        Kprintf("init.c:%s:sceKernelLoadModuleXXX failed: 0x%08x\n", "load_start_anchor", ret);
+        if (m->attr & 2)
+            Kprintf("init.c:%s:anchor filename [%s]\n", "load_start_anchor", m->unk0);
+        func_0000013C(modid);
+        return 0;
+    }
+    modid = ret;
+    if (bi->argMod != -1)
+        m = &bi->mods[bi->argMod];
+    if (m->blockId != 0 && m->unk4 != 0)
+        ret = sceKernelStartModule(modid, m->unk4, sceKernelGetBlockHeadAddr(m->blockId), &status, NULL);
+    else
+        ret = sceKernelStartModule(modid, 0, NULL, &status, NULL);
+    if (ret < 0) {
+        Kprintf(D_00002010, "load_start_anchor", ret);
+        func_0000013C(ret);
+    }
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_00000598);
+#endif
+
+#if FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/init", func_00000720);
 #endif
@@ -295,23 +353,6 @@ INCLUDE_ASM("nonmatchings/init", func_00001088);
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 attr;
-    s32 blockId;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} SceInitMod;
-typedef struct {
-    u32 unk0[4];
-    u32 addr;
-    u32 unk14;
-    u32 unk18;
-    u32 numMods;
-    SceInitMod *mods;
-} SceInitBoot;
 extern s32 D_000024B0;
 extern char D_00002184[];
 extern char D_0000213C[];
