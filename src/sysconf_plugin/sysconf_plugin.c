@@ -2032,7 +2032,34 @@ void func_00002780(void)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002780);
 #endif
 
+#if FW_VERSION == 100
+void func_0000283C(void)
+{
+    if (D_00012730 == 0) {
+        D_00014F2C[0]->SetSize(vec4(90.0f, 38.0f, 0.0f, 1.0f));
+        D_00014F2C[0]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00014F2C[0]->SetAnim(0x1000004, 533.3f, 0.0f, 3, vec4(344.0f, 38.0f, 0.0f, 1.0f));
+        D_00014F34[0]->SetSize(vec4(90.0f, 48.0f, 0.0f, 1.0f));
+        D_00014F34[0]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00014F34[0]->SetAnim(0x1000004, 533.3f, 0.0f, 3, vec4(344.0f, 48.0f, 0.0f, 1.0f));
+        D_00014F2C[1]->SetAnim(0x1000002, 533.3f, 0.0f, 3, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_00014F34[1]->SetAnim(0x1000002, 533.3f, 0.0f, 3, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_00012730 = 1;
+    } else if (D_00012730 == 1) {
+        D_00014F2C[1]->SetSize(vec4(90.0f, 38.0f, 0.0f, 1.0f));
+        D_00014F2C[1]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00014F2C[1]->SetAnim(0x1000004, 533.3f, 0.0f, 3, vec4(344.0f, 38.0f, 0.0f, 1.0f));
+        D_00014F34[1]->SetSize(vec4(90.0f, 48.0f, 0.0f, 1.0f));
+        D_00014F34[1]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00014F34[1]->SetAnim(0x1000004, 533.3f, 0.0f, 3, vec4(344.0f, 48.0f, 0.0f, 1.0f));
+        D_00014F2C[0]->SetAnim(0x1000002, 533.3f, 0.0f, 3, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_00014F34[0]->SetAnim(0x1000002, 533.3f, 0.0f, 3, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_00012730 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000283C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001774);
