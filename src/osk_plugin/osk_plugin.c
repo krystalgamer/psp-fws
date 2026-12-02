@@ -321,7 +321,27 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011720);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011730);
 
+#if FW_VERSION == 100
+void func_0000025C(paf::View *view)
+{
+    SceUtilityOskParams *param = (SceUtilityOskParams *) (int) OskViewGetArg(view, "common_dialog_param");
+
+    D_0000F16C = 0;
+    D_0000F0B0 = 0;
+    func_00000790();
+    if (param != 0) {
+        D_0000F164 = 1;
+        D_0000F168 = param;
+    } else {
+        SceUtilityOskParams *osk = (SceUtilityOskParams *) (int) OskViewGetArg(view, "osk_param");
+        D_0000F168 = osk;
+        D_0000F164 = 0;
+        func_000048D8();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000025C);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000032C);
@@ -2368,9 +2388,25 @@ void func_00001244(void)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001244);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
+#if FW_VERSION == 100
+void func_000012F4(void)
+{
+    D_0000F290 = 0;
+    D_0000F330 = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000F158));
+    if (D_0000F330 == 0) {
+        func_00000440();
+    } else {
+        func_000035EC(D_0000F140->FindWidget(D_0000F158));
+        D_0000F330->SetFocus(0, false);
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000013F4);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000015B0);
@@ -4168,7 +4204,29 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000B024);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008618);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text)
+{
+    s32 len = o->text418->GetTextLength();
+    s32 n = text->len;
+
+    if (limit != 0 && o->unk480 + o->unk484 < len - (s32) count + n) {
+        n = o->unk480 + o->unk484 - len + count;
+        if (n <= 0) {
+            func_0000B1C0(o, o->unk480);
+        } else {
+            func_000088B0(text, n, -1);
+            scePaf_8D7FC7DB(o->text418, pos, count, text);
+            n = 0;
+        }
+    } else {
+        scePaf_8D7FC7DB(o->text418, pos, count, text);
+    }
+    return n;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008658);
 #endif
 

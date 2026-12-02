@@ -276,6 +276,21 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the
+   string member (same workaround as opening_plugin's OpArg) */
+class OskArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000053AC str;
+    s32 strLen;
+    u8 unk10[0x10];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+OskArg OskViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
 struct Unk_D_0001D580 {
     u8 pad0[0x10];
     s32 unk10;
@@ -404,6 +419,7 @@ typedef void (*func_ptr)(void);
 typedef struct Class_00010920 Class_00010920;
 typedef struct Class_00010920_2 Class_00010920_2;
 typedef struct Class_00012220 Class_00012220;
+typedef struct OskArg OskArg;
 typedef struct PhAppear PhAppear;
 typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
@@ -420,6 +436,11 @@ struct Class_00010920_2 {
 };
 struct Class_00012220 {
     void *vptr;
+};
+struct OskArg {
+    void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x10];
 };
 struct PhAppear {
     void *vptr;
@@ -488,6 +509,7 @@ extern OskStrList D_0000EA74[0x15];
 extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
 extern s32 D_0000F05C[6];
+extern u8 D_0000F0B0;
 extern vec4 D_0000F0C0;
 extern vec4 D_0000F0D0;
 extern vec4 D_0000F0E0;
@@ -505,8 +527,10 @@ extern OskEdit *D_0000F144;
 extern OskRepeat *D_0000F148;
 #endif
 extern s8 D_0000F156;
+extern char D_0000F158[];
 extern s32 D_0000F164;
 extern SceUtilityOskParams *D_0000F168;
+extern s32 D_0000F16C;
 extern s8 D_0000F170;
 extern s32 D_0000F178;
 extern s32 D_0000F17C;
@@ -526,6 +550,7 @@ extern s32 D_0000F2AC;
 #endif
 extern paf::PhWidget *D_0000F2B0;
 extern u16 D_0000F2B4[];
+extern paf::PhButton *D_0000F330;
 extern s32 D_0000F360;
 extern OskHostFuncs D_0000F364;
 extern const char *D_0000F388;
@@ -628,6 +653,7 @@ s32 _ZN3paf4View12PageActivateEPKc(void);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
 s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_func_0000C800_0 *arg0);
 M2C_UNK func_00000000(...);
+void func_0000025C(paf::View *view);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);
 void func_00000368(void);
@@ -645,6 +671,7 @@ void func_0000044C(void);
 void func_00000468(s32 arg0);
 void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000006D8(const u16 *text);
+void func_00000790(void);
 s32 func_00000A98(s32);
 void func_000010D8(void);
 void func_000010E4(void);
@@ -654,7 +681,7 @@ void func_00001188(void);
 void func_00001194(void);
 #endif
 void func_00001244(void);
-s32 func_000012F4(void);
+void func_000012F4(void);
 #if FW_VERSION == 100
 void func_000017EC(void);
 #endif
@@ -787,7 +814,9 @@ u32 func_00008210(OskEdit *o, s32 cur);
 void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
+s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
+void func_000088B0(VWStr *text, s32 n, s32 a);
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
 void func_00009724(s32 mode);
@@ -824,6 +853,7 @@ void func_0000AF50(struct Unk_func_0000AF50_0 *arg0);
 s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1);
 void func_0000B01C(s32 arg0);
 s32 func_0000B074(void);
+void func_0000B1C0(OskEdit *o, s32 max);
 void func_0000B328(void);
 M2C_UNK func_0000B80C(s32);
 s32 func_0000B868(s32, s32);
@@ -928,6 +958,7 @@ s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRead(SceUID fd, void *buf, u32 size);
 M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerUnlock(M2C_UNK);
+s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK scePaf_F93D4E1F(s32);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
