@@ -667,7 +667,38 @@ s32 sceMSAudioGetInitialEKB(void *a, void *b)
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetInitialEKB);
 #endif
 
+#if FW_VERSION < 152
+extern u8 D_000031B8[];
+s32 func_00005780(s32, void *, void *, void *);
+s32 sceMSAudioFormatICV(void)
+{
+    MsaudioState *st = &D_00003080;
+    s32 ret;
+
+    if (st->state < 2)
+        ret = 0x80508004;
+    else if ((st->flags >> 1) & 1)
+        ret = 0x8050800A;
+    else if (st->flags & 1)
+        ret = 0x8050800B;
+    else if ((st->flags >> 2) & 1)
+        ret = 0x80508007;
+    else {
+        ret = func_00005780(st->slots[0].id, D_000031B8, D_000031B8 + 0x1000, st);
+        if (ret < 0) {
+            ret = func_00000000(ret);
+        } else {
+            st->state = 3;
+            ret = 0;
+        }
+    }
+    if (ret == (s32)0x80508007 || ret == (s32)0x80508008)
+        D_00003088 = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioFormatICV);
+#endif
 
 INCLUDE_ASM("nonmatchings/msaudio", sceMSAudioGetICVInfo);
 
