@@ -1064,7 +1064,29 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000428);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000400);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_000004C0(paf::View *view)
+{
+    int init = SysconfViewGetArg(view, D_000108E4);
+
+    switch (init) {
+    case 1:
+        InputDevice_PspPad_Lock();
+        vsh::BusyIcon_Inc();
+        Job_Start(0, (s32 (*)()) func_0000015C, 0, -1, -1, (void (*)()) func_00000178);
+        break;
+    case 2:
+        D_0001F31C.Push(D_000108EC);
+        break;
+    case 0:
+    default:
+        func_0000E6A4(&D_0001F31C);
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000004C0);
 #endif
 
