@@ -406,7 +406,7 @@
   "func_00014DF4": "s32 func_00014DF4(s32 arg0);",
   "func_00014E8C": "s32 func_00014E8C(void);",
   "func_00014E90": "void func_00014E90(s32 arg0);",
-  "func_00014EBC": "void func_00014EBC(s32 arg0);",
+  "func_00014EBC": "#if FW_VERSION < 150\ns32 func_00014EBC(void);\n#else\nvoid func_00014EBC(s32 arg0);\n#endif",
   "func_0001505C": "#if FW_VERSION == 100\nvoid func_0001505C(s32 arg0);\n#endif",
   "func_00015078": "s32 func_00015078(void);",
   "func_00015254": "void func_00015254(VmUmdInfoFunc func);",

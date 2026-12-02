@@ -2026,7 +2026,11 @@ void func_00014D94(void);
 s32 func_00014DF4(s32 arg0);
 s32 func_00014E8C(void);
 void func_00014E90(s32 arg0);
+#if FW_VERSION < 150
+s32 func_00014EBC(void);
+#else
 void func_00014EBC(s32 arg0);
+#endif
 #if FW_VERSION == 100
 void func_0001505C(s32 arg0);
 #endif
