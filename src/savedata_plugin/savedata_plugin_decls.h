@@ -2465,6 +2465,7 @@ void func_0000D2D0(M2C_UNK **arg0);
 s32 func_0000D3D4(s32, s32, s32, s32, s32);
 s32 func_0000D47C(void *arg0, u32 arg1);
 void ***func_0000D4E8(void ***arg0, void *arg1, void **arg2);
+s32 func_0000D5E4(const char *a, const char *b);
 void func_0000D6C8(void);
 s32 func_0000D718(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);

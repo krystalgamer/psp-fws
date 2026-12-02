@@ -2560,6 +2560,7 @@ s32 func_00008F18(void *arg0, s32 arg1);
 s32 func_00008FEC(s32 arg0);
 s32 func_00009010(s32, s32, s32);
 s32 func_000090CC(s32, s32, s32);
+s32 func_00009188(const char *a, const char *b);
 u32 func_00009198(s32 arg0, void *arg1, u32 arg2);
 s32 func_00009288(s32, s32, s32, M2C_UNK);
 s32 func_0000936C(void *arg0, s32 arg1);

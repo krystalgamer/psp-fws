@@ -320,6 +320,7 @@
   "func_00008FEC": "s32 func_00008FEC(s32 arg0);",
   "func_00009010": "s32 func_00009010(s32, s32, s32);",
   "func_000090CC": "s32 func_000090CC(s32, s32, s32);",
+  "func_00009188": "s32 func_00009188(const char *a, const char *b);",
   "func_00009198": "u32 func_00009198(s32 arg0, void *arg1, u32 arg2);",
   "func_00009288": "s32 func_00009288(s32, s32, s32, M2C_UNK);",
   "func_0000936C": "s32 func_0000936C(void *arg0, s32 arg1);",

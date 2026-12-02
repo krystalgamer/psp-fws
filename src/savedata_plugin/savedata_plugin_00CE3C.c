@@ -558,7 +558,29 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D530);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D588);
 
+#if FW_VERSION == 100
+s32 func_0000D5E4(const char *a, const char *b) {
+    const char *p = a;
+
+    do {
+        s8 c = *p++;
+        s8 d = *b++;
+
+        if (c < d) {
+            return 1;
+        }
+        if (c > d) {
+            return -1;
+        }
+        if (c == 0) {
+            return 0;
+        }
+    } while (p - a < 0x21);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D5E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D630);
 
