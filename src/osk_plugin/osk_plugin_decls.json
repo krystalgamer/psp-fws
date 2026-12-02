@@ -27,6 +27,7 @@
   "func_00000440": "void func_00000440(void);",
   "func_0000044C": "void func_0000044C(void);",
   "func_00000468": "void func_00000468(s32 arg0);",
+  "func_00000500": "void func_00000500(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_00000664": "void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);",
   "func_000006D8": "void func_000006D8(const u16 *text);",
   "func_00000790": "void func_00000790(void);",
@@ -346,7 +347,9 @@
   "Unk_func_0000D824_0": "struct Unk_func_0000D824_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n};",
   "Unk_func_0000D824_1": "struct Unk_func_0000D824_1 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n};",
   "Unk_func_0000D85C_0": "struct Unk_func_0000D85C_0 {\n    u8 pad0[0x14];\n    u16 unk14;\n};",
-  "VWStr": "#ifdef __cplusplus\nextern char PRX_ZERO;\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}\n    ~VWStr();\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n    const u16 *c_str() const { return buf; }\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\nextern char PRX_ZERO;\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}\n    ~VWStr();\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s);\n    const u16 *c_str() const { return buf; }\n};\n#endif",
+  "VWStrLocal": "#ifdef __cplusplus\n/* a named wide-string local: the originals reserve 0x14 bytes (frame layout) for what is used as a VWStr; the\n   member VWStr is destroyed through its D1 (_ZN5VWStrD1Ev). Real class unknown */\nclass VWStrLocal {\npublic:\n    VWStr str;\n    s32 unk08[3];\n};\n#endif",
+  "hand_func_00000664": "#ifdef __cplusplus\n#endif",
   "hand_func_0000FBD8": "typedef void (*func_ptr)(void);"
  },
  "vars": {
@@ -394,6 +397,7 @@
   "D_0000F168": "extern SceUtilityOskParams *D_0000F168;",
   "D_0000F16C": "extern s32 D_0000F16C;",
   "D_0000F170": "extern s8 D_0000F170;",
+  "D_0000F174": "extern paf::PhWidget *D_0000F174;",
   "D_0000F178": "extern s32 D_0000F178;",
   "D_0000F17C": "extern s32 D_0000F17C;",
   "D_0000F180": "extern s32 D_0000F180;",

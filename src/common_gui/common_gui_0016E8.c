@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -8,7 +9,20 @@
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh13MessageDialog20ResetDialogCloseTimeEv);
 #endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000173C);
+#endif
 
 void func_000044F8(void) {
 
@@ -66,7 +80,15 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006994);
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_);
 
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu8SetAlphaEf);
+// symbol: _ZN3vsh10OptionMenu8SetAlphaEf
+
+void vsh::OptionMenu::SetAlpha(float alpha) {
+    if (D_00003934 != 0) {
+        D_00003934->SetAnim(0x1000003, D_000061B0, 0.0f, 0, vec4(alpha, 0.0f, 0.0f, D_000061B4));
+    } else {
+        sce_paf_private_printf("OptionMenu::Show\toptionmenu page not opened\n");
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -204,17 +226,90 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006ADC);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006C44);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu4ShowEv
+
+void vsh::OptionMenu::Show() {
+    paf::View *sys;
+    CgSysIface *iface;
+
+    SetAlpha(1.0f);
+    sys = (paf::View *) paf::View::Find(D_00003438);
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(0, 100.0f);
+            D_00006544++;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4ShowEv);
+#endif
 
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu4HideEv
+
+void vsh::OptionMenu::Hide() {
+    paf::View *sys;
+    CgSysIface *iface;
+
+    SetAlpha(0.0f);
+    sys = (paf::View *) paf::View::Find(D_00003438);
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            iface->unk34(1, 100.0f);
+            D_00006544--;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu4HideEv);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_ADB52779);
+#endif
 
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu10SetItemNumEi
+
+void vsh::OptionMenu::SetItemNum(int n) {
+    bool hd = paf::Framework::Instance()->unk90 != 0;
+
+    if (D_0000653C != 0) {
+        D_0000653C->SetItemNum(n);
+        D_0000653C->vfunc80(3, 0x1B, D_00003768[hd]);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu10SetItemNumEi);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION < 150
+// symbol: _ZN3vsh10OptionMenu11UpdateItemsEv
+void vsh::OptionMenu::UpdateItems() {
+    bool hd = paf::Framework::Instance()->unk90 != 0;
+
+    if (D_0000653C != 0) {
+        D_0000653C->vfunc80(3, 0x1B, D_00003768[hd]);
+        D_0000653C->Redraw();
+    }
+    if (D_00006540 != 0) {
+        D_00006540->vfunc80(3, 0x1B, D_00003768[hd]);
+        D_00006540->Redraw();
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu11UpdateItemsEv);
 #endif
 
@@ -258,7 +353,9 @@ M2C_UNK *_ZN3vsh10OptionMenu12ShadowRenderEv(void) {
 #endif
 
 #if FW_VERSION < 350
-void func_0000295C(s32 a0, s32 a1, s32 a2, paf::View *view) {
+void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    paf::View *view = (paf::View *) arg;
+
     if (view != 0) {
         view->PageClose(D_0000393C);
     }

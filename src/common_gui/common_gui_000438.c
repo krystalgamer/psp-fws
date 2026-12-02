@@ -3,14 +3,14 @@
 #include "common.h"
 #include "common_gui_decls.h"
 
-void func_00000438(s32 arg0, s32 arg1) {
-    s32 var_v0;
+VWStr &VWStr::operator=(const u16 *s) {
+    s32 n;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_wcslen(s);
     }
-    func_00000488(arg0, arg1, var_v0);
+    return Assign(s, n);
 }
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00000488);
@@ -169,17 +169,15 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_000026F8);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC_v100);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_35D57A35);
-
-INCLUDE_ASM("nonmatchings/common_gui_000438", func_0000164C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfoD1Ev);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo7InitPosEv);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000018B0);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4ShowEff);
@@ -193,11 +191,9 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003048);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003044);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/common_gui_000438", func_00001C78);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/common_gui_000438", func_00001C78);
+
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003418);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000035BC);
@@ -213,21 +209,13 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003EF4);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000041A0);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4HideEff);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002128);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4HideEff);
+
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4FullEff);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4HalfEff);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4HomeEff);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4MenuEff);
@@ -237,7 +225,7 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo4InfoEff);
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo6DeleteEff);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002BF0);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002DC0);
@@ -247,11 +235,11 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002DC0);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00004634);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo12DeleteMotionEff);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00002F78);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003028);
@@ -309,7 +297,7 @@ INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00007B98);
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00007B9C);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo8SetMusicERKN3paf10MiconRCPtrINS1_13MusicResourceEEE);
@@ -327,15 +315,13 @@ INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00007C50);
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00007C40);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi);
+
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00007BC0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_B97EAE7A);
 #endif
 
@@ -351,7 +337,7 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo11SetAnimIconE
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh11ContentInfo12PlayAnimIconEb);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x20) = arg2;
@@ -382,7 +368,7 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00004F24);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00004FEC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00003508(void **arg0, void *arg1) {
     *arg0 = arg1;
     func_000008A8(arg0);
@@ -412,7 +398,7 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003588);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000035B8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 102 && FW_VERSION < 260
 const wchar_t *func_000005CC(const char *name, Locale locale) {
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
     const wchar_t *s = D_00003284;
@@ -422,11 +408,15 @@ const wchar_t *func_000005CC(const char *name, Locale locale) {
     }
     return s;
 }
-#else
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000005CC);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/common_gui_000438", D_00003284);
+#endif
 
 #if FW_VERSION >= 260
 void func_0000061C(void) {
@@ -500,7 +490,7 @@ void func_000006DC(void) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 102 && FW_VERSION < 260
 const wchar_t *sceVshCommonGui_473110B6(Locale locale) {
     return func_000005CC("msgsystem_yes", locale);
 }
@@ -534,7 +524,7 @@ void sceVshCommonGui_E9B8D6AB(void) {
 }
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_000438", sceVshCommonGui_D4353F96);
 #endif
 
@@ -546,29 +536,16 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00005244);
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh13Infobar_CloseEb);
 #endif
 
-#if FW_VERSION == 100
-void vsh::Infobar_Close() {
-    s32 temp_v0;
-    void *temp_v0_2;
-
-    temp_v0 = ((s32) paf::View::Find((char const*) (&D_00003314)));
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((void *) ((paf::View *) (temp_v0))->paf::View::GetInterface(1));
-        if (temp_v0_2 != NULL) {
-            M2C_FIELD(temp_v0_2, M2C_UNK (**)(), 0x3C)();
-        }
-    }
-}
-#endif
-
-#if FW_VERSION < 350
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh16Infobar_IsOpenedEv);
 #endif
 
+#if FW_VERSION >= 102
 void func_00000888(void **arg0, void **arg1) {
     *arg0 = *arg1;
     func_000008A8(arg0);
 }
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_0000530C);
@@ -603,33 +580,15 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00005458);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000008D4);
 #endif
 
-#if FW_VERSION == 100
-void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg4;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg4;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xC) = arg5;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000038B0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000009F0);
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_000008A8(void **arg0) {
     struct Unk_func_000008A8_temp_a0 *temp_a0;
 
