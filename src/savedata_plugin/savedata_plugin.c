@@ -323,7 +323,17 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021918);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000280);
 #endif
 
+#if FW_VERSION == 100
+void func_0000030C(void) {
+    s32 g = (s32) D_00022EE0;
+
+    if (g != 0) {
+        M2C_FIELD(*(void ***) g, void (**)(void *), 4)((void *) g);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000030C);
+#endif
 
 #if FW_VERSION < 350
 void func_00000348(s32 arg0) {

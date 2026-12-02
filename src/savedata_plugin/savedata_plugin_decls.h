@@ -2137,6 +2137,7 @@ void func_0000015C_v250(void);
 void func_0000015C_v260(void);
 void func_00000164(void);
 u8 func_00000170(void);
+void func_0000030C(void);
 void func_00000348(s32 arg0);
 void func_0000036C(M2C_UNK **arg0);
 void func_000003A8(M2C_UNK **arg0);

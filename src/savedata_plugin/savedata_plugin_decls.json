@@ -87,6 +87,7 @@
   "func_0000015C_v260": "void func_0000015C_v260(void);",
   "func_00000164": "void func_00000164(void);",
   "func_00000170": "u8 func_00000170(void);",
+  "func_0000030C": "void func_0000030C(void);",
   "func_00000348": "void func_00000348(s32 arg0);",
   "func_0000036C": "void func_0000036C(M2C_UNK **arg0);",
   "func_000003A8": "void func_000003A8(M2C_UNK **arg0);",
