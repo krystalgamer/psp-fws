@@ -299,7 +299,16 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0002005C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00013970);
 
+#if FW_VERSION == 100
+s32 func_00013A48(s32 arg0) {
+    char path[0xE0];
+
+    sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, arg0, D_000254A4);
+    return func_000189DC(path) == 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00013A48);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00013A90);
 

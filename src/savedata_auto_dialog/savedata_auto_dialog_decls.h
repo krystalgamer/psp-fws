@@ -1234,7 +1234,9 @@ extern M2C_UNK D_000200B8;
 extern M2C_UNK D_000200D0;
 extern s32 D_000201C8;
 extern M2C_UNK D_000202BC;
+extern char D_00020400[];  /* "%s/%s/%s" */
 extern M2C_UNK D_00020530;
+extern const char D_0002053C[];  /* "PARAM.SFO" */
 extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
@@ -1910,7 +1912,7 @@ s32 func_00014554(s32);
 s32 func_0001456C(s32, s32, s32);
 s32 func_00014630(s32, s32);
 s32 func_000146A8(s32);
-s32 func_000146CC(s32);
+s32 func_000146CC(s32 arg0);
 s32 func_000147C0(s32 arg0);
 s32 func_000147F4(s32, s32, s32, s32);
 M2C_UNK func_000149A0(...);
@@ -2144,6 +2146,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
+s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 s32 xp_func_00019514(void *fd, void *data, u32 size);

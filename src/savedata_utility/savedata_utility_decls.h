@@ -2185,6 +2185,7 @@ extern M2C_UNK D_00025348;
 extern M2C_UNK D_00025370;
 extern const char D_00025458[];
 extern M2C_UNK D_00025498;
+extern const char D_000254A4[];  /* "PARAM.SFO" */
 extern M2C_UNK D_000256A8;
 extern const char D_000256C0[]; /* "\0PSF" */
 extern const char D_000256C8[]; /* default SFO magic */

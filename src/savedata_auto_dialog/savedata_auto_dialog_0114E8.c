@@ -303,7 +303,16 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0002056C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000145F4);
 
+#if FW_VERSION == 100
+s32 func_000146CC(s32 arg0) {
+    char path[0xE0];
+
+    sce_paf_private_sprintf(path, D_00020400, D_0001AE90, arg0, D_0002053C);
+    return func_00009330(path) == 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000146CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00014714);
 
