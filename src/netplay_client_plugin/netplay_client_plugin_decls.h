@@ -18,7 +18,11 @@ class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
 };
-class PhMenuList : public PhWidget {
+class PhList : public PhWidget {
+public:
+    int PushBackItem(int n);
+};
+class PhMenuList : public PhList {
 public:
     static const char *WidgetType();
 
@@ -34,6 +38,18 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+    void Assign(const char *s);
+};
 #endif
 
 #ifdef __cplusplus
@@ -81,6 +97,13 @@ typedef struct NcpServerEntry {
     void *sfo;      /* PARAM.SFO image */
     char unkC[1];   /* name */
 } NcpServerEntry;
+
+/* a download session (server entry) */
+typedef struct NcpSession {
+    u8 unk0[0x8C];
+    s32 ibss;       /* 0x8C */
+    u8 macaddr[8];  /* 0x90 */
+} NcpSession;
 
 /* topmenu_plugin interface 1 */
 typedef struct NcpSysIface {
@@ -173,12 +196,24 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00000480 {
+/* the string VStr with its destructor (only its D1 is in the binary) */
+class Str_00000480 : public VStr {
 public:
-    char *buf;
-    s32 unk4;
     s32 unk8;
+    Str_00000480() {
+        buf = &PRX_ZERO;
+        len = 0;
+    }
+    Str_00000480(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    Str_00000480(const Str_00000480 &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
     ~Str_00000480();
 };
 #endif
@@ -259,6 +294,19 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
+class NcpArg {
+public:
+    s32 type;
+    s32 value;
+    Str_00000480 str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+NcpArg NcpViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
+#ifdef __cplusplus
 /* the wide string VWStr with its destructor (only its D1 is in the binary) */
 class Str_00003E08 : public VWStr {
 public:
@@ -271,6 +319,16 @@ public:
         buf = (u16 *) &PRX_ZERO;
         len = 0;
         Assign(s);
+    }
+    Str_00003E08(const VWStr &o) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        VWStr::operator=(o);
+    }
+    Str_00003E08(const Str_00003E08 &o) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        VWStr::operator=(o);
     }
     ~Str_00003E08();
 };
@@ -287,6 +345,8 @@ struct StrArr_00003E08 {
 extern "C++" {
 namespace vsh {
     Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
+    Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
+    int GetString_Enter(Locale locale);
 }
 }
 #endif
@@ -367,17 +427,6 @@ struct Unk_func_00006CF4_0 {
     s32 unk8;
 };
 
-struct Unk_func_00006D04_0 {
-    u8 pad0[0x8];
-    s32 unk8;
-};
-
-struct Unk_func_00006E54_0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-
 #ifdef __cplusplus
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
 struct VArrElem {
@@ -440,29 +489,34 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
-};
-#endif
-
 typedef float f32;
 
 typedef void (*func_ptr)(void);
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+class FixedAlloc {
+public:
+    static FixedAlloc *Instance();
+    int Lock(const char *name);
+    int Unlock(const char *name);
+};
+    int BusyIcon_Dec();
+}
+}
+#endif
 
 #ifndef __cplusplus
 typedef struct Arr_00006CF4 Arr_00006CF4;
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
+typedef struct FixedAlloc FixedAlloc;
+typedef struct NcpArg NcpArg;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhScene PhScene;
 typedef struct Str_00000480 Str_00000480;
@@ -473,6 +527,14 @@ typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Arr_00006CF4 {
     void *vptr;
+};
+struct FixedAlloc {
+    void *vptr;
+};
+struct NcpArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct PageManager {
     void *vptr;
@@ -494,6 +556,9 @@ struct PhEvent {
 struct PhHandler {
     void *vptr;
 };
+struct PhList {
+    void *vptr;
+};
 struct PhMenuList {
     void *vptr;
     u8 pad4[0x6CC];
@@ -504,7 +569,7 @@ struct PhScene {
 };
 struct Str_00000480 {
     void *vptr;
-    s32 unk4;
+    u8 pad4[0x4];
     s32 unk8;
 };
 struct Str_00003E08 {
@@ -526,7 +591,7 @@ struct VWStr {
 };
 #endif
 
-extern s8 D_00006278;
+extern char D_00006278[];
 extern char D_0000643C[];
 extern char D_000064AC[];
 extern char D_00006588[];
@@ -538,12 +603,22 @@ extern s32 D_00006730;
 extern M2C_UNK D_00006748;
 extern const paf::EventFunctionEntry D_00006A88[];
 extern u8 D_00006C2C[];
+extern s32 D_00006C48;
+extern u8 D_00006C4C[];
+extern u8 D_00006C5C[];
 extern NcpCallbacks *D_00006CA0;
+extern s32 D_00006CC8;
+extern s32 D_00006CCC;
 extern s32 D_00006CD0;
-extern M2C_UNK D_00006CEC;
-extern M2C_UNK D_00006CFC;
+extern paf::PhWidget *D_00006CE8;
+extern StrArr_00003E08 D_00006CEC;
+extern StrArr_00003E08 D_00006CFC;
+extern NcpSession *D_00006D0C[];
 extern s32 D_00006D40;
 extern s32 D_00006D48;
+extern s32 D_00006D8C;
+extern paf::PhMenuList *D_00006D90;
+extern s32 D_00006D94;
 extern s32 D_00006D9C;
 extern NcpServerEntry *D_00006EA0;
 extern s32 D_00006EA4;
@@ -571,7 +646,8 @@ extern M2C_UNK D_000077FC;
 extern M2C_UNK D_00007814;
 extern s32 D_000081B0;
 extern func_ptr D_0000DD68[];
-extern s32 D_0000E000;
+extern char D_0000E000[];
+extern char D_0000E028[];
 extern M2C_UNK D_0000E0B0;
 extern M2C_UNK D_0000E0C4;
 extern char D_0000E140[];
@@ -584,6 +660,11 @@ extern char D_0000E1E0[];
 extern char D_0000E240[];
 extern const char D_0000E250[]; /* "page_ready" */
 extern char D_0000E25C[];
+extern char D_0000E274[];
+extern char D_0000E28C[];
+extern char D_0000E2AC[];
+extern char D_0000E2C0[];
+extern char D_0000E300[];
 extern char D_0000E378[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
@@ -622,7 +703,6 @@ extern s32 func_00001374;
 extern M2C_UNK func_000014F4;
 extern M2C_UNK func_00001540;
 extern s32 func_000015D4;
-extern s32 func_00002528;
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
@@ -641,6 +721,7 @@ void func_000001AC(void);
 u8 func_000001D4(void);
 s32 func_000001E0(void);
 void func_0000025C(paf::View *view);
+void func_000002C0(paf::View *view);
 void func_00000368(void);
 void func_00000390(s32 arg0);
 M2C_UNK func_000003B4(M2C_UNK, M2C_UNK);
@@ -664,16 +745,18 @@ void func_00000A2C(s32 arg0, paf::PhWidget *w);
 void func_00000AB0(s32 arg0, paf::PhWidget *w);
 void func_00000BAC(void);
 void func_00000C10(void);
+void func_00000C18(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 void func_00000C50(void);
 void func_00000C78(paf::PhScene *scene, s32 a, void *w);
 void func_00000CCC(void);
 void func_00001144(void);
 void func_00001190(void);
-void func_00001260(s32 arg0, void *arg1);
+void func_00001260(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001318(s32 arg0, void *arg1);
 s32 func_000014B4(void);
 void func_00001524(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00001608(void);
+void func_00001658(paf::PhWidget *w);
 s32 func_00001700(void);
 void func_00001720(void);
 void func_00001814(void);
@@ -682,6 +765,7 @@ void func_00001824(s32 arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, void *arg1);
 void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00001A28(paf::PhWidget *w);
 void func_00001B30(void);
 void func_00001B38(s32 arg0, void *arg1);
 void func_00001B7C(s32 arg0);
@@ -698,6 +782,7 @@ void func_000023F8(void);
 void func_00002478(void);
 void func_00002480(s32 arg0, void *arg1);
 void func_000024C8(s32 arg0);
+s32 func_00002528(void);
 void func_00002530(void);
 void func_000025AC(void);
 s32 func_0000260C(void);
@@ -720,10 +805,20 @@ void func_00002CC4(StrArr_00003E08 *a);
 #else
 s32 func_00002CC4(s32);
 #endif
+void func_00002CE8(paf::PhWidget *w);
 void func_00002D4C(VMap *m);
+#if FW_VERSION < 250
+VMapIter func_00002D68(VMap *m, const VStr &key);
+#else
 s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
+#endif
 void func_00002F04(void);
+void func_00002F9C(paf::PhWidget *list, paf::PhEvent *e);
+#if FW_VERSION < 250
+VMapNode *func_000031B0(VMap *m, const VStr &key);
+#else
 s32 func_000031B0(M2C_UNK, M2C_UNK);
+#endif
 void *func_000034B8(void **arg0);
 void func_000035E8(void);
 void func_0000365C(paf::PhWidget *w);
@@ -762,12 +857,14 @@ s32 func_00003CC0(s32 *count);
 s32 func_00003D9C(s32 index, const char **name, const char **title, s32 *level, NcpServerEntry **entry);
 s32 func_00003E08(s32);
 s32 func_00003E44(void);
-s32 func_00003E94(u8 *ctx);
+s32 func_00003E94(NcpSession *s);
 s32 func_00003ECC(void);
 s32 func_00003F00(u8 *buf, u32 size);
+void func_00003F24(StrArr_00003E08 *a, const VWStr &s);
 s32 func_00004008(void);
 s32 func_00004080(NcpVersion *out);
 s32 func_000040C4(void);
+s32 func_00004178(NcpSession *s, void **out, s32 *outSize);
 s32 func_000042AC(void *sfo, const char **title, s32 *level);
 s32 func_000042B4(void);
 M2C_UNK func_00004338(...);
@@ -779,6 +876,7 @@ s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len);
 s32 func_00004580(void);
 s32 func_000046B8(void);
 void func_00004744(void);
+void func_000047C8(StrArr_00003E08 *a, s32 capacity);
 s32 func_000047E0(void);
 void func_00004924(void *arg0);
 s32 func_00004A18(void);
@@ -839,10 +937,11 @@ s32 func_00006C30(Class_0000E6C0_2 *p);
 #else
 
 #endif
-void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1);
+void func_00006D04(Arr_00006CF4 *a, s32 n);
 void func_00006D38(void *arr);
+void func_00006DC0(Arr_00006CF4 *a, const VStr &s);
 void func_00006E54(Arr_00006CF4 *a);
-s32 func_00006EC8(s32, s32);
+void func_00006EC8(Arr_00006CF4 *a, s32 capacity);
 void func_00006FEC(M2C_UNK **arg0);
 void func_00007014(s32 **arg0);
 void func_0000D310(void);
@@ -867,23 +966,36 @@ s32 sceNetAdhocDownloadRequestSession(void *req);
 s32 sceNetAdhocDownloadStartClient(s32 a, s32 b, s32 c, s32 d);
 s32 sceNetAdhocDownloadStopClient(void);
 s32 sceNetAdhocDownloadTermClient(void);
+s32 sceNetAdhocInit(void);
+s32 sceNetAdhocMatchingInit(s32);
 M2C_UNK sceNetAdhocMatchingTerm(...);
 s32 sceNetAdhocTerm(void);
+s32 sceNetAdhocctlAddHandler(void (*h)(s32, s32), void *arg);
+s32 sceNetAdhocctlConnect(const void *name);
 M2C_UNK sceNetAdhocctlDelHandler(s32);
 M2C_UNK sceNetAdhocctlDisconnect(...);
+s32 sceNetAdhocctlInit(s32, s32, void *);
 M2C_UNK sceNetAdhocctlTerm(...);
+s32 sceNetInit(s32, s32, s32, s32, s32);
 M2C_UNK sceNetTerm(...);
 #if FW_VERSION < 150
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #else
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 #endif
+s32 sceSystemFileAddIndexW(void *h, const char *key, const void *value, s32 size, s32 type, s32 max);
+s32 sceSystemFileCalcSizeW(void *h, s32 *size);
 s32 sceSystemFileFree(void *h);
 s32 sceSystemFileGetIndex(void *h, const char *key, s32 *idx);
 s32 sceSystemFileGetValue(void *h, s32 idx, s32 *out);
 s32 sceSystemFileGetValuePtr(void *h, s32 idx, const char **out);
+s32 sceSystemFileInitFormatW(void **h);
 s32 sceSystemFileLoadAll(void *data, void **h);
+s32 sceSystemFileSaveToMemW(void *buf, s32 size, void *h);
+s32 sceUtilityGetSystemParamString(s32 id, char *buf, s32 len);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const wchar_t *text, s32 a);
+s32 sceVshCommonUtil_5A3449D5(s32 *p);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc(unsigned int size);
@@ -891,6 +1003,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *, s32, u32);
 int sce_paf_private_printf(const char *fmt, ...);
+int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 s32 vshKernelLoadModuleVSH(const char *path, s32 flags, NcpLMOption *opt);
