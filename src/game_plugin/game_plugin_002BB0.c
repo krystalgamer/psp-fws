@@ -532,7 +532,42 @@ void func_00004638(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000465C(void *arg)
+{
+    GameDelReq *req = (GameDelReq *) arg;
+    vsh::PowerLock lock;
+    s32 r;
+
+    r = func_00004154();
+    if (r > 0) {
+        return 0x80108507;
+    }
+    if (r < 0) {
+        return r;
+    }
+    r = func_00004248();
+    if (r > 0) {
+        return 0x80108505;
+    }
+    if (r < 0) {
+        return r;
+    }
+    r = func_000041B4();
+    if (r > 0) {
+        return 0x80108507;
+    }
+    if (r < 0) {
+        return r;
+    }
+    if (func_000094D4(req->item->id) != 0) {
+        return 0x80108506;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000465C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);

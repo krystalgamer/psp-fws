@@ -956,7 +956,7 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
-s32 Job_Start(s32 a0, void (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
+s32 Job_Start(s32 a0, s32 (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -975,7 +975,7 @@ void _ZN16Class_00011AE8_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, s32, s32);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
-void func_0000015C(void *arg);
+s32 func_0000015C(void *arg);
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00000458(void);
 void func_0000045C(void);
@@ -1107,7 +1107,7 @@ void func_000042D8(void);
 void func_000043D4(void);
 void func_000044E4(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00004638(void);
-void func_0000465C(void *arg);
+s32 func_0000465C(void *arg);
 #ifdef __cplusplus
 void func_00004970(paf::PhWidget *w);
 #endif
@@ -1264,6 +1264,7 @@ s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
 s32 func_00009318(void *a, void *b);
 s32 func_000093B4(s32 idx, void **out);
+s32 func_000094D4(s32 idx);
 s32 func_00009574(s32 idx, s32 *out);
 s32 func_000095DC(s32 mode);
 s32 func_00009644(s32 arg0);
