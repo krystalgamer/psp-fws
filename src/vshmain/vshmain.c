@@ -6174,7 +6174,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00008224);
 
 #if FW_VERSION == 152
 void func_000090AC(void) {
-    func_0000E204((s32) D_0003089C, 0);
+    func_0000E204(D_0003089C, 0);
     func_0001228C((s32) D_0003089C, 0);
     M2C_FIELD(D_0003089C, s32 *, 0x2C) = (s32) (M2C_FIELD(D_0003089C, s32 *, 0x2C) & ~0x200);
     if (D_0003089C->pad0[0x68] != 0) {
@@ -6187,7 +6187,7 @@ void func_000090AC(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 void func_000090AC(void) {
-    func_0000E204((s32) D_0003089C, 0);
+    func_0000E204(D_0003089C, 0);
     func_0001228C((s32) D_0003089C, 0);
     M2C_FIELD(D_0003089C, s32 *, 0x2C) = (s32) (M2C_FIELD(D_0003089C, s32 *, 0x2C) & ~0x200);
     if (D_0003089C->pad0[0x64] != 0) {

@@ -18,6 +18,7 @@ extern "C++" {
 namespace vsh {
     void RaiseFatalError(unsigned int);
     void BusyIcon_Dec();
+    void ShowButtonNavigation_Back(bool);
 }
 }
 namespace vsh {
@@ -245,9 +246,12 @@ public:
 };
 }
 namespace paf {
+void Sleep(int);
 class PhXmBar {
 public:
     int GetFocusedItemIndex(int);
+    void Redraw(int, int);
+    void SetTopAlpha(float, float, float);
 };
 }
 namespace vsh {
@@ -839,6 +843,29 @@ typedef struct VmLoadIface {
     void (*unk4)(void (*)(void));
 } VmLoadIface;
 
+typedef struct VmMainC0Item {
+    s32 unk0[4];
+    s32 unk10;
+} VmMainC0Item;
+
+typedef struct VmMainC0 {
+    s32 unk0[9];
+    VmMainC0Item *unk24;
+    VmMainC0Item *unk28;
+} VmMainC0;
+
+/* interface 1 of the main object's unk5C view */
+typedef struct VmMainIfaceB8 {
+    void *unk0[21];
+    void (*unk54)(void);
+} VmMainIfaceB8;
+
+/* interface 1 of the main object's view */
+typedef struct VmMainIfaceBC {
+    void (*unk0)(void);
+    void (*unk4)(void);
+} VmMainIfaceBC;
+
 /* interface 1 of the opening plugin view */
 typedef struct VmOpeningIface {
     void (*unk0)(s32 arg);
@@ -895,7 +922,7 @@ struct Unk_D_0003089C {
     s32 unk64;
     s32 unk68;
     s32 unk6C;
-    s32 unk70;
+    void *unk70;
     s32 unk74;
     VshDims dims;           /* 0x78 */
     s32 unk8C[2];
@@ -904,9 +931,9 @@ struct Unk_D_0003089C {
     s32 unkA4;
     Str_00003E3C unkA8;
     s32 unkB4;
-    void *unkB8;            /* interface 1 of unk5C */
-    void *unkBC;            /* interface 1 of view */
-    void *unkC0;
+    VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
+    VmMainIfaceBC *unkBC;   /* interface 1 of view */
+    VmMainC0 *unkC0;
     u8 unkC4[0xC];
     paf::View *view;        /* 0xD0 */
     VList lists[5];         /* 0xD4 */
@@ -1442,6 +1469,7 @@ extern M2C_UNK func_0001FC94;
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
+void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager4ExitEv(void *arg0);
@@ -1602,6 +1630,7 @@ void func_000065EC(paf::PhWidget *w);
 #endif
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
+void func_0000722C(void);
 void func_000074EC(s32 arg0);
 void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
@@ -1611,10 +1640,13 @@ void func_00007AE4(void);
 s32 func_00007BE0(s32 arg0, s32 arg1);
 s32 func_00007CDC(s32);
 void func_00007E44(s32 arg0);
+void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
 s32 func_00008224(void);
+void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);
+void func_0000840C(s32 a);
 u8 func_00008D18(u8 arg0);
 void func_00008D2C(s32 kind, s32 arg);
 void func_000090AC(void);
@@ -1677,6 +1709,7 @@ void func_0000C61C(s32 arg0);
 void func_0000C638(void);
 void func_0000C7D8(void *m, s32 mode, s32 arg);
 s32 func_0000C958(void);
+void func_0000C99C(void *a, Unk_D_0003089C *m);
 s32 func_0000C9CC(void *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_0000CA04(s32);
@@ -1691,6 +1724,8 @@ s32 func_0000CAFC(s32);
 M2C_UNK func_0000CD00(...);
 s32 func_0000CD88(void);
 s32 func_0000D094(void);
+void func_0000D560(Unk_D_0003089C *m);
+void func_0000D5B0(Unk_D_0003089C *m);
 u8 func_0000D5F4(void *arg0);
 s32 func_0000D738(s32);
 #if FW_VERSION == 100
@@ -1700,6 +1735,8 @@ s32 func_0000D7C4(void *arg0);
 s32 func_0000D804(void *arg0);
 #endif
 void func_0000D844(void *arg0);
+s32 func_0000D8EC(Unk_D_0003089C *m);
+s32 func_0000D914(Unk_D_0003089C *m);
 void func_0000DC08(void *arg0);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
@@ -1710,7 +1747,7 @@ void func_0000E07C(VStrArray *a);
 #if FW_VERSION == 100
 s32 func_0000E1AC(s32 arg0);
 #endif
-s32 func_0000E204(s32, s32);
+s32 func_0000E204(Unk_D_0003089C *m, s32 kind);
 #if FW_VERSION == 100
 void func_0000E30C(void *arg0, s32 arg1);
 #endif
@@ -2080,6 +2117,8 @@ M2C_UNK sceVshBridge_4EC06FA4(M2C_UNK);
 M2C_UNK sceVshBridge_5434B104(M2C_UNK, s32);
 M2C_UNK sceVshBridge_543DF545(M2C_UNK);
 M2C_UNK sceVshBridge_A9574AF7(...);
+void sceVshCommonGui_1BCCB74A(void *p, f32 a, f32 b);
+void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 #if FW_VERSION == 100
 M2C_UNK sceVshCommonGui_57F57F40(s32);
 #endif
