@@ -440,8 +440,21 @@ extern char D_00008960[];
 extern u8 D_00008960_v100;
 extern s32 D_00008964;
 extern s32 D_00008968;
+extern s32 D_000089A4;
 extern s32 D_000089A8;
 extern char D_000089B4[];
+#ifdef __cplusplus
+extern paf::Module *D_000089C0;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089C4;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089C8;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089CC;
+#endif
 extern s32 D_000089D0;
 extern s32 D_000089D4;
 extern s32 D_000089D8;
@@ -735,6 +748,7 @@ void func_00004F40(void);
 #ifdef __cplusplus
 void func_00004F48(paf::View *view);
 #endif
+s32 func_00005130(void);
 u8 func_00005204(void);
 s32 func_00005420(void);
 void func_000054D8(void);
@@ -750,6 +764,7 @@ s32 func_00005A14(void);
 void func_00005A40(s32 *arg0, s32 *arg1);
 void func_00005B4C(s32 arg0);
 s32 func_00005B74(s32);
+s32 func_00005C48(void);
 s32 func_00005D70(void);
 s32 func_00005DD8(void);
 s32 func_00005DE4(void);
@@ -830,6 +845,10 @@ s32 sceKernelDeleteThread(s32 id);
 s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelStartThread(s32 id, u32 len, void *arg);
 s32 sceNetAdhocctlTerm(...);
+s32 sceNetInetInit(void);
+s32 sceNetInetTerm(void);
+s32 sceNetInit(s32, s32, s32, s32, s32);
+s32 sceNetTerm(void);
 #ifdef __cplusplus
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #endif

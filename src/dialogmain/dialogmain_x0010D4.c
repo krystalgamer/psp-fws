@@ -1276,11 +1276,66 @@ template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef() {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00005C48(void) {
+    s32 ret = 0;
+
+    sce_paf_private_printf("_Net_Attach %d\n", ++D_000089A4);
+    if (D_000089A4 == 1) {
+        D_000089C0 = new paf::Module("flash0:/kd/ifhandle.prx", 0, 0);
+        D_000089C8 = new paf::Module("flash0:/kd/pspnet.prx", 0, 0);
+        D_000089CC = new paf::Module("flash0:/kd/pspnet_inet.prx", 0, 0);
+        ret = sceNetInit(0x20000, 0x1E, 0x1000, 0x1E, 0x1000);
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetInit() failed. ret = 0x%x\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetInit() OK.\n");
+        ret = sceNetInetInit();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetInetInit() failed. ret = 0x%x\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetInetInit() OK.\n");
+    }
+    return ret;
+}
+
+s32 func_00005130(void) {
+    s32 ret = 0;
+
+    if (D_000089A4 == 1) {
+        ret = sceNetInetTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetInetTerm() failed. ret = 0x%x\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetInetInit() OK.\n");
+        ret = sceNetTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetTerm() failed. ret = %d\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetTerm() OK.\n");
+        delete D_000089CC;
+        D_000089CC = 0;
+        delete D_000089C8;
+        D_000089C8 = 0;
+        delete D_000089C4;
+        D_000089C4 = 0;
+        delete D_000089C0;
+        D_000089C0 = 0;
+    }
+    sce_paf_private_printf("_Net_Detach %d\n", --D_000089A4);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005C48);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00007A6C);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005130);
+#endif
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005EB0);
 #endif
