@@ -4657,7 +4657,17 @@ void func_00004DA0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004D58);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+VMapVal &VMap::Get(const Str_000032BC &key) {
+    VMapIter it = Find(key);
+
+    if (it == VMapIter(0)) {
+        VMapPair kv(key);
+        return Insert(kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002390);
 #endif
 
@@ -4790,7 +4800,25 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005280);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+VMapNode *VMap::FindNode(const Str_000032BC &key) {
+    VMapNode *n = this->root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000271C);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000027EC);
 #endif

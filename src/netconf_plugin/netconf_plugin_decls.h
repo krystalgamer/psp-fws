@@ -250,11 +250,17 @@ typedef void (*NetconfOskDoneCb)(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskDa
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* the map/vector string (VStr's layout; empty = the PRX_ZERO sentinel). Its D1 is the one in the binary;
+   assignment is VStr::operator= */
+extern char PRX_ZERO;
 class Str_000032BC {
 public:
-    char *buf;
+    Str_000032BC() : buf(&PRX_ZERO), len(0) {}
     ~Str_000032BC();
+    Str_000032BC &operator=(const Str_000032BC &o) __asm__("_ZN4VStraSERKS_");
+    char *buf;
+    s32 len;
+    s32 unk8;
 };
 #endif
 
@@ -262,7 +268,6 @@ public:
 /* a vector of 12-byte strings (func_0000DF2C clears it) */
 struct NetconfStrItem {
     Str_000032BC str;
-    s32 rest[2];
 };
 struct NetconfStrVec {
     NetconfStrItem *items;
@@ -416,18 +421,24 @@ struct Unk_func_00019D48_0 {
 #ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
+    VMapVal() : unk0(0), unk4(0) {}
     s32 unk0;
     s32 unk4;
     Str_000032BC str;
-    s32 unkC[2];
 };
 #endif
 
 #ifdef __cplusplus
 /* key/value pair of VMap (destroyed inline: value, then key) */
+/* the (empty) allocator the map's constructors take by default; its user-declared destructor makes the
+   default-argument temporary take a 16-byte stack slot */
+struct VMapAlloc {
+    ~VMapAlloc() {}
+};
 struct VMapPair {
+    VMapPair() {}
+    VMapPair(const Str_000032BC &k, const VMapAlloc &a = VMapAlloc()) { key = k; }
     Str_000032BC key;
-    s32 keyRest[2];
     VMapVal val;
 };
 #endif
@@ -442,10 +453,21 @@ struct VMapNode {
 #endif
 
 #ifdef __cplusplus
+extern "C" int sce_paf_private_strcmp(const char *a, const char *b);
+inline bool operator<(const Str_000032BC &a, const Str_000032BC &b)
+{
+    return a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0;
+}
+/* key comparator (an empty functor; its user-declared destructor shapes the frame) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const Str_000032BC &a, const Str_000032BC &b) const { return a < b; }
+};
 struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const { return node == o.node; }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -471,6 +493,8 @@ public:
     VMapIter Find(const Str_000032BC &key) __asm__("func_00004FA8");
     /* the destructor of the map (template instance: only this clone is emitted) */
     void Destroy() __asm__("func_0000252C");
+    /* operator[]: the value of key, inserted (default) if missing */
+    VMapVal &Get(const Str_000032BC &key) __asm__("func_00002390");
 #endif
 };
 #endif
@@ -889,6 +913,8 @@ struct PhSpin {
 };
 struct Str_000032BC {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VMap {
     void *vptr;
