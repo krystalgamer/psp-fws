@@ -151,7 +151,40 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartAtoN);
 #endif
 
+#if FW_VERSION < 150
+int sceNetResolverStop(int rid)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
+
+	ret = 0;
+	if (rid < 0) {
+		ret = 0x80410405;
+		goto end;
+	}
+	s = sceKernelCpuSuspendIntr();
+	ctx = _sce_pspnet_resolver_get_resolver_ctx(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving == 0) {
+		ret = 0x8041040A;
+		sceKernelCpuResumeIntr(s);
+		goto end;
+	}
+	ctx->stopped = 1;
+	sceKernelCpuResumeIntr(s);
+	if (ctx->sockid > 0)
+		sceNetInetSocketAbort(ctx->sockid);
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStop);
+#endif
 
 #if FW_VERSION < 150
 int sceNetResolverInit(void)
