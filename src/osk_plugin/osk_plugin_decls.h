@@ -457,6 +457,20 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* the parent plugin's interface 1 (paf::View::GetInterface(1) of D_00011720): a table of functions */
+struct OskParentIf {
+    u8 unk00[0x10];
+    void (*GetTextColor)(float *r, float *g, float *b, s32 a);                /* +0x10 */
+    u8 unk14[0x1C - 0x14];
+    void (*SetView)(paf::View *view);                                   /* +0x1C */
+    u8 unk20[0x44 - 0x20];
+    paf::SurfaceRCPtr<paf::Surface> (*GetInfobarIcon)();                /* +0x44 */
+    VWStr (*GetInfobarTitle)();                                         /* +0x48 */
+    VWStr (*GetInfobarText)();                                          /* +0x4C */
+};
+#endif
+
+#ifdef __cplusplus
 /* a named wide-string local: the originals reserve 0x14 bytes (frame layout) for what is used as a VWStr; the
    member VWStr is destroyed through its D1 (_ZN5VWStrD1Ev). Real class unknown */
 class VWStrLocal {
@@ -565,8 +579,12 @@ extern M2C_UNK D_0000C1A0;
 #endif
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
+extern u8 D_0000D378[];
 extern OskKeyKind D_0000D384[0x15];
 extern OskKeyDef D_0000D528[0x50];
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_0000E2E8[];
+#endif
 extern M2C_UNK D_0000E3FC;
 extern s32 D_0000E480;
 extern const char D_0000E484[];
@@ -643,6 +661,8 @@ extern s32 D_00010450;
 extern s32 D_00010538;
 extern M2C_UNK D_00010920;
 extern func_ptr D_00011560[];
+extern const char D_00011720[];
+extern const char D_00011730[];
 extern const char D_0001175C[];
 extern const char D_000118B4[];
 #if FW_VERSION == 100
@@ -721,6 +741,14 @@ extern s32 D_0001E390;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000085C;
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int Infobar_IsOpened();
+    void Infobar_Close();
+}
+}
+#endif
 M2C_UNK RebootLock_Lock(...);
 M2C_UNK RebootLock_Unlock(...);
 void _ZN14Class_00010920D0Ev(M2C_UNK **arg0);
