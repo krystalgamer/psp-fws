@@ -1405,7 +1405,44 @@ s32 func_00005708(SceIoIob *iob, SceOff end) {
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005708);
 #endif
 
+#if FW_VERSION < 150
+SceOff func_000057A4(SceIoIob *iob, SceOff ofs, s32 whence)
+{
+    SceMSstorIoCtx *ctx = (SceMSstorIoCtx *)iob->i_private;
+    SceOff pos = 0;
+    SceOff ret;
+    u32 timeout;
+    u32 n;
+
+    if ((ofs & 0x1FF) != 0)
+        return (s32)0x80220183;
+    timeout = ctx->lockTimeout;
+    if (sceKernelWaitSema(ctx->sema, 1, (timeout != 0) ? &timeout : NULL) != 0)
+        return (s32)0x80220184;
+    n = func_00000288();
+    switch (whence) {
+    case 0:
+        pos = 0;
+        break;
+    case 1:
+        pos = iob->i_fpos;
+        break;
+    case 2:
+        pos = (u32)(n << 9);
+        break;
+    }
+    pos += ofs;
+    ret = (s32)0x80220183;
+    if (func_00005684(iob, pos) != 0) {
+        iob->i_fpos = pos;
+        ret = pos;
+    }
+    sceKernelSignalSema(ctx->sema, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000057A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_00005938);
 
