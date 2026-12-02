@@ -286,7 +286,78 @@ release:
 
 INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
 
+#if FW_VERSION < 352
+s32 func_00001760(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all)
+{
+  s32 intr;
+  s32 one; /* permuter: the constant 1 held in a variable */
+  s32 busy;
+  if (all)
+  {
+    sceKernelDcacheWritebackInvalidateAll();
+  }
+  else
+    if (inbuf == outbuf)
+  {
+    if (outsize < insize)
+    {
+      sceKernelDcacheWritebackInvalidateRange(inbuf, insize);
+    }
+    else
+    {
+      sceKernelDcacheWritebackInvalidateRange(inbuf, outsize);
+    }
+  }
+  else
+  {
+    sceKernelDcacheWritebackInvalidateRange(inbuf, insize);
+    sceKernelDcacheWritebackInvalidateRange(outbuf, outsize);
+  }
+  one = 1;
+  busy = one;
+  intr = sceKernelCpuSuspendIntr();
+  *((volatile u32 *) 0xBDE00010) = cmd;
+  D_0000305C.unk0 = busy;
+  *((volatile u32 *) 0xBDE0002C) = ((u32) outbuf) & 0x1FFFFFFF;
+  *((volatile u32 *) 0xBDE00030) = ((u32) inbuf) & 0x1FFFFFFF;
+  *((volatile u32 *) 0xBDE00020) = 0x33;
+  *((volatile u32 *) 0xBDE0000C) = 1;
+  sceKernelCpuResumeIntrWithSync(intr);
+  if (sceKernelWaitEventFlag(D_0000305C.evf, one, 0x21, (void *) 0, (void *) 0) != 0)
+  {
+    return -1;
+  }
+  *((volatile u32 *) 0xBDE00024) = 0x33;
+  if (D_0000305C.result & 0x22)
+  {
+    *((volatile u32 *) 0xBDE00008) = 1;
+    asm volatile("sync");
+    return -one;
+  }
+  if (D_0000305C.result & 0x10)
+  {
+    intr = sceKernelCpuSuspendIntr();
+    *((volatile u32 *) 0xBDE00020) = 2;
+    D_0000305C.unk0 = 1;
+    *((volatile u32 *) 0xBDE0000C) = 2;
+    sceKernelCpuResumeIntrWithSync(intr);
+    if (sceKernelWaitEventFlag(D_0000305C.evf, 1, 0x21, (void *) 0, (void *) 0) != 0)
+    {
+      return -one;
+    }
+    *((volatile u32 *) 0xBDE00024) = 2;
+    if (!(D_0000305C.result & 2))
+    {
+      *((volatile u32 *) 0xBDE00008) = one;
+      asm volatile("sync");
+    }
+    return -one;
+  }
+  return D_0000305C.status;
+}
+#else
 INCLUDE_ASM("nonmatchings/memlmd", func_00001760);
+#endif
 
 s32 sceUtilsBufferCopy(void *inbuf, void *outbuf, s32 cmd) {
     s32 ret = -1;
