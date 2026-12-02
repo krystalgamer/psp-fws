@@ -2021,7 +2021,7 @@ void func_000060E0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000060FC);
 
-void func_000062D8_h(s32 arg0) {
+void func_000062D8_h(DmUmdCheckFunc arg0) {
     D_00008A20 = arg0;
 }
 #endif

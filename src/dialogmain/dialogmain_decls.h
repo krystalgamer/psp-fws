@@ -66,6 +66,10 @@ public:
 };
 #endif
 
+typedef struct DmIoStat {
+    s32 unk0[0x58 / 4];
+} DmIoStat;
+
 /* a job request (func_00002AA0) */
 typedef struct DmJob {
     u8 unk0;
@@ -107,6 +111,8 @@ typedef struct DmDialogCommon {
     s32 soundThread;
     s32 result;
 } DmDialogCommon;
+
+typedef s32 (*DmUmdCheckFunc)(u32 *flags, s32 *arg);
 
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
@@ -610,9 +616,7 @@ extern char D_00008A14[];
 extern void (*D_00008A14_v100)(s32 a);
 extern void (*D_00008A18)(void);
 extern void (*D_00008A1C)(void);
-#if FW_VERSION == 100
-extern s32 D_00008A20;
-#endif
+extern DmUmdCheckFunc D_00008A20;
 extern const DmColorTable D_00008B7C;
 extern s32 D_00008D60;
 extern s32 D_00008D6C;
@@ -643,6 +647,7 @@ extern char D_00009028[];
 extern u8 D_000094FC;
 extern char D_000095A0[];
 extern char D_00009674[];
+extern char D_00009690[];
 extern void **D_0000978C;
 extern void **D_00009798;
 extern void **D_000097A0;
@@ -934,7 +939,7 @@ s32 func_00006164(void);
 s32 func_00006174(void);
 s32 func_000062D8(void);
 #if FW_VERSION == 100
-void func_000062D8_h(s32 arg0);
+void func_000062D8_h(DmUmdCheckFunc func);
 #endif
 void func_000062E4(void);
 s32 func_000062FC(void);
@@ -981,6 +986,7 @@ s32 sceGeRestoreContext(void *ctx);
 s32 sceGeSaveContext(void *ctx);
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoGetstat(const char *path, DmIoStat *stat);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceKernelCheckCallback(void);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, DmThreadOpt *opt);
