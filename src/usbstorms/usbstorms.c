@@ -541,6 +541,11 @@ typedef struct {
     s8 b[3];
 } MsSks;
 
+/* the medium information page (0x60 bytes) behind unk14 */
+typedef struct {
+    u8 b[0x60];
+} MsPage;
+
 /* a flag test that goes through an int parameter (keeps the sltu) */
 static inline s32 msIsSet(s32 v) {
     return v != 0;
@@ -577,7 +582,52 @@ s32 func_00000924(u8 *cdb) {
 
 
 
+#if FW_VERSION == 100
+/* MODE SENSE (10) */
+s32 func_00000A9C(u8 *cdb) {
+    u32 pc = cdb[2] >> 6;
+    u32 page = cdb[2] & 0x3F;
+    u32 len = (cdb[7] << 8) | cdb[8];
+    u8 *buf = (u8 *)D_00002D20.unk50;
+    u32 size;
+
+    if ((pc != 0 && pc != 2) || (page != 0x20 && page != 0x3F)) {
+        msSetSense(5, 0x24, 0);
+        return -1;
+    }
+    buf[1] = 0x6A;
+    buf[0] = 0;
+    if (D_00002D20.flags & MS_MEDIUM_PRESENT) {
+        buf[2] = D_00002D20.unk18;
+        buf[3] = (D_00002D20.unk19 != 0) ? 0x80 : 0;
+    } else {
+        buf[2] = 0;
+        buf[3] = 0;
+    }
+    buf[8] = 0x20;
+    buf[9] = 0x62;
+    buf[4] = 0;
+    buf[5] = 0;
+    buf[6] = 0;
+    buf[7] = 0;
+    if ((D_00002D20.flags & MS_MEDIUM_PRESENT) && (D_00002D20.unk18 & 0x20))
+        buf[10] = ((u8 *)D_00002D20.unk14)[0x30] >> 6;
+    else
+        buf[10] = 0;
+    buf[11] = 0x80;
+    if (D_00002D20.flags & MS_MEDIUM_PRESENT)
+        *(MsPage *)(buf + 12) = *(MsPage *)D_00002D20.unk14;
+    else
+        memset(buf + 12, 0, 0x60);
+    if (len < 0x6C)
+        size = len;
+    else
+        size = 0x6C;
+    return -(sceUsbstorSendData(buf, size, 1000000) < 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000A9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000CA8);
 
