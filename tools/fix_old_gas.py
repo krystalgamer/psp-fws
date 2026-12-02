@@ -7,6 +7,9 @@
 - Old psp-as marks Allegrex as machine 0xA2 with the EABI32 ABI; modern
   binutils uses 0x84 (0xA2 is gs464 there) with O32. Rewrite e_flags to what
   modern GAS emits for -march=allegrex so ld doesn't refuse to merge them.
+- --no-merge: clear SHF_MERGE on the constant sections (.rodata.cst4/.cst8), so ld
+  concatenates them per object as SCE's linker did (duplicates kept, at the end of
+  the object's .rodata) instead of merging equal constants across objects.
 """
 import argparse
 import struct
@@ -23,7 +26,7 @@ def section_name(data, shoff, shentsize, shstrndx, sh):
     return data[strtab_off + name_off:end].decode()
 
 
-def fix(path, text_align=None, data_align=None):
+def fix(path, text_align=None, data_align=None, no_merge=False):
     data = bytearray(open(path, "rb").read())
     flags, = struct.unpack_from("<I", data, 0x24)
     if flags & EF_MIPS_MACH == OLD_ALLEGREX_MACH:
@@ -38,6 +41,10 @@ def fix(path, text_align=None, data_align=None):
             struct.pack_into("<I", data, sh + 0x20, text_align)
         if data_align and name in (".data", ".bss", ".rodata"):
             struct.pack_into("<I", data, sh + 0x20, data_align)
+        if no_merge and name.startswith(".rodata.cst"):
+            sh_flags, = struct.unpack_from("<I", data, sh + 8)
+            struct.pack_into("<I", data, sh + 8, sh_flags & ~0x10)  # SHF_MERGE
+            struct.pack_into("<I", data, sh + 0x24, 0)  # sh_entsize
         if sh_type != 2:  # SHT_SYMTAB
             continue
         off, size, _, info, _, entsize = struct.unpack_from("<IIIIII", data, sh + 0x10)
@@ -74,6 +81,7 @@ if __name__ == "__main__":
     ap.add_argument("objects", nargs="+")
     ap.add_argument("--text-align", type=int)
     ap.add_argument("--data-align", type=int, help="also set .data/.bss/.rodata alignment (asm objects)")
+    ap.add_argument("--no-merge", action="store_true", help="clear SHF_MERGE on .rodata.cst* (see above)")
     args = ap.parse_args()
     for p in args.objects:
-        fix(p, args.text_align, args.data_align)
+        fix(p, args.text_align, args.data_align, args.no_merge)

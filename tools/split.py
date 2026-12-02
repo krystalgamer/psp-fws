@@ -232,6 +232,29 @@ def provide_c_bss_syms(config_path: Path, undef_path: Path):
     undef_path.write_text(old + "".join(l + "\n" for l in lines))
 
 
+def cst4_asm_floats(asm_dir: Path, src_dir: Path):
+    """A C unit marked `/* cst: unmerged */` is compiled with gcc's constant sections (float/double literals
+    in .rodata.cst4/.cst8, linked unmerged at the end of the object's .rodata, see fix_old_gas.py --no-merge).
+    Its asm functions' migrated float/double constants belong there too, in function order."""
+    for c in Path(src_dir).glob("*.c"):
+        if "/* cst: unmerged */" not in c.read_text():
+            continue
+        for f in (Path(asm_dir) / "nonmatchings" / c.stem).glob("func_*.s"):
+            text = f.read_text()
+
+            def blk(m):
+                body = m[1]
+                data = [l for l in body.splitlines() if re.match(r"\s*/\*.*\*/\s*\.\w+", l)]
+                kinds = {re.search(r"\*/\s*(\.\w+)", l)[1] for l in data}
+                if not data or not kinds <= {".float", ".double"}:
+                    return m[0]
+                size = 8 if kinds == {".double"} else 4
+                return f'.pushsection .rodata.cst{size},"aM",@progbits,{size}{body}.popsection'
+            new = re.sub(r"\.pushsection \.rodata(\n.*?)\.popsection", blk, text, flags=re.S)
+            if new != text:
+                f.write_text(new)
+
+
 def prune_undefined_syms(asm_dir: Path, undef_path: Path):
     """Drop auto 'undefined' symbols that the asm defines.
 
@@ -303,6 +326,7 @@ if __name__ == "__main__":
                 roms = Path(str(rp).replace("reloc_addrs.", "reloc_roms."))
                 relocs.update(int(x, 16) for x in roms.read_text().split())
             fix_unsupported(options.opts.asm_path, relocs)
+            cst4_asm_floats(options.opts.asm_path, options.opts.src_path)
             fix_ld_script(options.opts.ld_script_path, Path(sys.argv[-1]))
             prune_undefined_syms(options.opts.asm_path, options.opts.undefined_syms_auto_path)
             provide_c_bss_syms(Path(sys.argv[-1]), options.opts.undefined_syms_auto_path)
