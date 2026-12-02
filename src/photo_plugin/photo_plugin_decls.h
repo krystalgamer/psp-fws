@@ -2375,6 +2375,7 @@ void func_0001E7D4(M2C_UNK **arg0);
 s32 func_0001E80C(void);
 s32 func_0001E814(void *arg0);
 void func_0001EEBC(s32 arg0);
+f32 func_0001F3A8(const f32 *v);
 #if FW_VERSION == 100
 float func_0001F424(void *arg0, void *arg1);
 #endif
@@ -2566,6 +2567,7 @@ s32 scePaf_BB3CBD19(s32, s32, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+f32 sce_paf_private_sqrtf(f32 x);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 s32 sce_paf_private_strlen(s32);

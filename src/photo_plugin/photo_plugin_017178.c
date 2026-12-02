@@ -1659,7 +1659,13 @@ void func_000202FC(void) {
     D_0003318D = 0;
 }
 #else
+#if FW_VERSION < 150
+f32 func_0001F3A8(const f32 *v) {
+    return sce_paf_private_sqrtf((v[0] * v[0] + v[1] * v[1]) / 100.0f) * 10.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3EC);
 #endif
