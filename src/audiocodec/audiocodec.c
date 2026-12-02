@@ -1,6 +1,7 @@
 /* cflags[201]: -O2 -frename-registers */
 /* cflags[152]: -Os -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers -fno-gcse */
+/* cflags[100]: -O2 -frename-registers */
+/* cflags[102,103]: -O2 -frename-registers -fno-gcse */
 /* cflags[150]: -Os -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -106,7 +107,66 @@ INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodec_3DD7EE1A);
 
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecDecode);
 
+#if FW_VERSION == 100
+s32 sceAudiocodecGetInfo(u32 *buf, s32 type) {
+    u32 oldK1;
+    s32 ret;
+    s32 r;
+    u32 addr, size;
+
+    r = 0;
+    ret = 0;
+    if (buf == NULL)
+        return 0x807F0001;
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x68)) < 0) {
+        ret = 0x80000023;
+        goto end;
+    }
+    addr = buf[3];
+    size = buf[4];
+    if (k1IsUserMode() && (s32)(addr | size | (addr + size)) < 0) {
+        ret = 0x80000023;
+        goto end;
+    }
+    switch (type) {
+    case 0x1000:
+        buf[0] = 0x04090701;
+        r = sceMeWrapper_driver_39F06790(type, 4, buf);
+        break;
+    case 0x1001:
+    case 0x1003:
+        ret = 0;
+        break;
+    case 0x1002:
+    case 0x1004:
+        buf[0] = 0x04090701;
+        r = sceMeWrapper_driver_39F06790(type, 2, buf);
+        break;
+    default:
+        ret = 0x807F0001;
+        break;
+    }
+    if (r != 0) {
+        switch (r) {
+        case -1:
+        case -2:
+            ret = 0x807F0001;
+            break;
+        case -3:
+        case -4:
+        default:
+            ret = 0x807F0002;
+            break;
+        }
+    }
+end:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetInfo);
+#endif
 
 #if FW_VERSION < 250
 s32 sceAudiocodec_6CD2A861(u32 *buf, s32 type, s32 *out) {
@@ -162,32 +222,11 @@ s32 sceAudiocodecAlcExtendParameter(u32 *buf, s32 type, s32 *out) {
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecAlcExtendParameter);
 #endif
 
-#if FW_VERSION == 100
-s32 sceAudiocodecGetEDRAM(u32 *buf, s32 type) {
-    s32 ret = 0;
-    u32 oldK1;
-    u32 p;
-
-    if (buf == NULL)
-        return 0x807F0001;
-    oldK1 = shiftK1();
-    if ((u32)(type - 0x1000) >= 5)
-        ret = 0x807F0001;
-    if (ret == 0) {
-        p = sceMeWrapper_driver_A177798D((buf[4] + 0x3F) | 0x3F);
-        buf[26] = p;
-        buf[3] = (p + 0x3F) & ~0x3F;
-        if (buf[3] == 0)
-            ret = 0x807F0003;
-    }
-    setK1(oldK1);
-    return ret;
-}
-#else
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecGetEDRAM);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceAudiocodecReleaseEDRAM(u32 *buf) {
     s32 ret = 0;
     u32 oldK1;
@@ -218,7 +257,9 @@ s32 sceAudiocodecReleaseEDRAM(u32 *buf) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecReleaseEDRAM);
 #endif
 
@@ -250,75 +291,11 @@ INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E74);
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000E94);
 #endif
 
-#if FW_VERSION == 100
-s32 func_000007D4(u32 *buf, s32 type) {
-    s32 ret;
-
-    switch (type) {
-    case 0x1000:
-        if (buf[12] != 0)
-            return 0x100A;
-        return buf[16] + 2;
-    case 0x1001:
-        return buf[12] * 2 + 1;
-    case 0x1002:
-        if (buf[14] == 9999) {
-            ret = sceAudiocodecGetInfo(buf, 0x1002);
-            if (ret < 0)
-                return ret;
-        }
-        return func_00000970(buf[14], buf[15], buf[17], buf[18], &buf[10]);
-    case 0x1003:
-        return 0x600;
-    case 0x1004:
-        return func_00000970(buf[12], buf[13], buf[15], buf[16], &buf[10]);
-    default:
-        return 0x807F0001;
-    }
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/audiocodec", func_000007D4);
-#endif
 
-#if FW_VERSION == 100
-s32 func_000008B4(u32 *buf, s32 type) {
-    s32 ret;
-    u32 v;
-
-    switch (type) {
-    case 0x1000:
-        if (buf[14] == 1)
-            return 0x2000;
-        return buf[18] << 12;
-    case 0x1001:
-    case 0x1003:
-        return 0x1000;
-    case 0x1002:
-        v = buf[14];
-        if (v == 9999) {
-            ret = sceAudiocodecGetInfo(buf, 0x1002);
-            if (ret < 0)
-                return ret;
-            v = buf[14];
-        }
-        if (v == 1)
-            return 0x1200;
-        return 0x900;
-    case 0x1004:
-        return 0x1200;
-    default:
-        return 0x807F0001;
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/audiocodec", func_000008B4);
-#endif
 
-#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/audiocodec", func_00000970);
 
 s32 func_00000A58(s32 a, s32 b) {
@@ -342,7 +319,7 @@ s32 sceAudiocodecStartEntry(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 module_stop(void) {
     return 0;
 }
@@ -354,7 +331,7 @@ s32 func_00000AF8(void) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000D1C);
 
 INCLUDE_RODATA("nonmatchings/audiocodec", D_00000D94);
