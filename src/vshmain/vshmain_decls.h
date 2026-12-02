@@ -1198,6 +1198,8 @@ extern const char D_000186C8[];
 extern const char D_00018768[];
 extern s32 D_00018CA0;
 extern M2C_UNK D_00018CF4;
+extern const char D_00018DAC[];
+extern const f32 D_00018F48;
 extern M2C_UNK D_000193BC;
 #ifdef __cplusplus
 extern paf::View *D_0001A80C;
@@ -1393,7 +1395,7 @@ extern const char D_0002ACC4[];
 extern const char D_0002ACD4[];
 extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
-extern M2C_UNK D_0002AD58;
+extern const char D_0002AD58[];
 extern M2C_UNK D_0002ADF4;
 extern s32 D_0002B1F4;
 extern s32 D_0002B200;
@@ -1401,8 +1403,10 @@ extern s32 D_0002B20C;
 extern s32 D_0002B218;
 extern const char D_0002B22C[];
 extern const char D_0002B25C[];
-extern M2C_UNK D_0002B274;
-extern M2C_UNK D_0002B2B0;
+extern const char D_0002B274[];
+extern const char D_0002B2B0[];
+extern const char D_0002B360[];
+extern const char D_0002B370[];
 extern M2C_UNK D_0002B928;
 extern const paf::EventFunctionEntry D_000301E0[];
 extern const paf::EventFunctionEntry D_00030204[];
@@ -1452,7 +1456,9 @@ extern s32 D_000308B4;
 #ifdef __cplusplus
 extern paf::View *D_000308B8;
 #endif
-extern s32 D_000308BC;
+#ifdef __cplusplus
+extern paf::View *D_000308BC;
+#endif
 extern s32 D_000308C4;
 extern u8 D_000308CC;
 extern s32 D_000308D0;
@@ -1988,6 +1994,7 @@ void func_00011988(void *arg0);
 s32 func_00011AC4(s32);
 s32 func_00011B04(s32, s32, s32);
 void func_00011DE4(void *arg0);
+void func_00012010(void);
 u8 func_00012088(void);
 void func_00012090(void);
 s32 *func_00012094(s32 *arg0);
@@ -1996,6 +2003,7 @@ s32 func_0001228C(s32, s32);
 void func_000122CC(void);
 s32 func_00012304(s32, s32);
 void func_00012AA4(void);
+void func_00012B90(s32 kind);
 void func_00012BF0(s32 result, s32 b, s32 c, void *arg);
 void func_00012C4C(s32 result, s32 b, s32 c, void *arg);
 void func_00012C84(s32 result, s32 b, s32 c, void *arg);
@@ -2171,7 +2179,7 @@ void func_00020B08(u8 a);
 void func_00020B98(u8 a, f32 f);
 void func_00020C5C(u8 a, f32 f);
 void func_00020DC0(s32 motion, f32 t);
-M2C_UNK func_00020E2C(f32, M2C_UNK);
+void func_00020E2C(s32 a, f32 f);
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
 #ifdef __cplusplus

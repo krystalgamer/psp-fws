@@ -11870,7 +11870,13 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00017058);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00012010);
+void func_00012010(void) {
+    if (D_000308BC->PageRoot(D_0002AD58) != 0) {
+        D_000308BC->PlayAnimSequence((paf::PhWidget *) D_000308BC->FindWidget(D_0002B274), D_0002B2B0);
+        D_0001AA00 = 0;
+        func_00020E2C(1, 100.0f);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -12049,7 +12055,20 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00017CB4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00012B90);
+void func_00012B90(s32 kind) {
+    paf::PhWidget *root = (paf::PhWidget *) D_000308BC->PageRoot(D_0002B360);
+
+    if (root != 0) {
+        switch (kind) {
+        case 0:
+            D_000308BC->PlayAnimSequence(root, D_0002B370);
+            break;
+        case 1:
+            D_000308BC->PlayAnimSequence(root, D_00018DAC);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 350
