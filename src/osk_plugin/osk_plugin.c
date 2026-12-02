@@ -5290,7 +5290,7 @@ void func_00009C00(s32 arg0, s32 arg1) {
     D_0000F394 = arg1;
 }
 
-void func_00009C14(s32 arg0) {
+void func_00009C14(void) {
     func_00009F7C();
 }
 #endif

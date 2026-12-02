@@ -216,7 +216,7 @@ struct OskEdit {
     s32 unk43C;                             /* +0x43C */
     s32 unk440;                             /* +0x440 */
     s32 unk444;                             /* +0x444 */
-    s32 unk448;                             /* +0x448 */
+    void (*onCommit)(void *arg, s32 a);    /* +0x448 */
     void (*onScroll418)(void *arg, s32 more); /* +0x44C */
     void (*onScroll410)(void *arg, s32 more); /* +0x450 */
     s32 unk454;                             /* +0x454 */
@@ -875,6 +875,7 @@ void func_00007FB0(void);
 void func_00007FD4(void);
 void func_00007FF0(void);
 void func_00008014(void);
+void func_00008164(OskEdit *o);
 u32 func_00008210(OskEdit *o, s32 cur);
 void func_00008408(OskEdit *o, s32 a);
 void func_00008588(void *arg0);
@@ -889,7 +890,7 @@ void func_0000967C(void);
 void func_00009724(s32 mode);
 const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
-void func_00009C14(s32 arg0);
+void func_00009C14(void);
 s32 func_00009C7C(OskStrList *l);
 #if FW_VERSION < 250
 void func_00009F7C(void);
@@ -922,7 +923,7 @@ s32 func_0000AF88(struct Unk_func_0000AF88_0 *arg0, s32 arg1);
 void func_0000B01C(s32 arg0);
 s32 func_0000B074(void);
 s32 func_0000B0EC(OskEdit *o, s32 limit, u32 pos, VWStr *text);
-void func_0000B1C0(OskEdit *o, s32 max);
+s32 func_0000B1C0(OskEdit *o, s32 max);
 void func_0000B328(void);
 M2C_UNK func_0000B80C(s32);
 s32 func_0000B868(s32, s32);
