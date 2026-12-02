@@ -77,7 +77,22 @@ void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A228);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A600);
+s32 func_0000A600(paf::PhWidget *w, s32 a)
+{
+    char info[0x80];
+    u16 text[0x10];
+    s32 r;
+
+    r = func_00000F18(0, info);
+    if (r == 0) {
+        if (sceCccUTF8toUTF16(text, sizeof(text), info) > 0) {
+            VWStrLocal s;
+            s.str.Assign(text);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
 s32 func_0000A6C4(s32 w, s32 a) {
     char info[0x80];
@@ -90,29 +105,302 @@ s32 func_0000A6C4(s32 w, s32 a) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A720);
+s32 func_0000A720(paf::PhWidget *w, s32 a)
+{
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A7DC);
+    switch (func_000018A0()) {
+    case 1: {
+        const u16 *t = (const u16 *) func_0000D230(D_00011F64, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    case 0:
+    default: {
+        const u16 *t = (const u16 *) func_0000D230(D_00011F54, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A8A0);
+s32 func_0000A7DC(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A98C);
+    r = func_00000F18(2, info);
+    if (r == 0) {
+        if (info[0] - 1 < 2 && func_00001878(3) != 0) {
+            VWStrLocal s;
+            s.str.Assign(D_00011F74);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AA78);
+s32 func_0000A8A0(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AB94);
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 2) {
+            r = func_00000F18(0xB, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x80, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000ACB0);
+s32 func_0000A98C(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000ADCC);
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 2) {
+            r = func_00000F18(0xC, info);
+            if (func_00001878(0xC) != 0) {
+                VWStrLocal s;
+                s.str.Assign(D_00011F74);
+                r = w->vfuncB0(&s.str, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AEE4);
+s32 func_0000AA78(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000B018);
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 0) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F9C, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else if (info[0] == 1) {
+            r = func_00000F18(5, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x10, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000B0FC);
+s32 func_0000AB94(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000B1E8);
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 0) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F9C, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else if (info[0] == 1) {
+            r = func_00000F18(6, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x10, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
+
+s32 func_0000ACB0(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 0) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F9C, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else if (info[0] == 1) {
+            r = func_00000F18(7, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x10, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
+
+s32 func_0000ADCC(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            r = func_00000F18(9, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x10, a);
+            }
+        } else {
+            r = func_00000F18(8, info);
+            if (r == 0) {
+                if (info[0] == 0) {
+                    const u16 *t = (const u16 *) func_0000D230(D_00011F9C, -1);
+                    VWStrLocal s;
+                    s.str.Assign(t);
+                    r = w->vfuncB0(&s.str, a);
+                } else {
+                    r = func_00000F18(9, info);
+                    if (r == 0) {
+                        r = func_000037E0(w, (char *) info, 0x10, a);
+                    }
+                }
+            }
+        }
+    }
+    return r;
+}
+
+s32 func_0000AEE4(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            r = func_00000F18(0xA, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x10, a);
+            }
+        } else {
+            r = func_00000F18(8, info);
+            if (r == 0) {
+                if (info[0] == 0) {
+                    const u16 *t = (const u16 *) scePaf_BB3CBD19((paf::View *) func_0000D204(), D_00011F9C, -1);
+                    VWStrLocal s;
+                    s.str.Assign(t);
+                    r = w->vfuncB0(&s.str, a);
+                } else {
+                    r = func_00000F18(0xA, info);
+                    if (r == 0) {
+                        r = func_000037E0(w, (char *) info, 0x10, a);
+                    }
+                }
+            }
+        }
+    }
+    return r;
+}
+
+s32 func_0000B018(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(0xD, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011FB8, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
+
+s32 func_0000B0FC(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(0xD, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            r = func_00000F18(0xE, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x80, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
+
+s32 func_0000B1E8(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(0xD, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            r = func_00000F18(0xF, info);
+            if (r == 0) {
+                r = func_000064AC(w, info[0], a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
 void func_0000B2CC(s32 arg0) {
     D_00013194 = arg0;
