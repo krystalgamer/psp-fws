@@ -747,7 +747,31 @@ INCLUDE_ASM("nonmatchings/msaudio", func_00005594);
 INCLUDE_ASM("nonmatchings/msaudio", func_000055E8);
 #endif
 
-INCLUDE_ASM("nonmatchings/msaudio", func_0000570C);
+s32 func_0000570C(u32 buf) {
+    s32 ret = 0;
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (*(u8 *)(i + buf + 8) != 0) {
+            ret = -1;
+            goto end;
+        }
+    }
+    for (i = 0; i < 0xFD8; i++) {
+        if (*(u8 *)(i + buf + 0x20) != 0) {
+            ret = -1;
+            goto end;
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        if (*(u8 *)(i + buf + 0xFF8) != 0) {
+            ret = -1;
+            break;
+        }
+    }
+end:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00005780);
 
