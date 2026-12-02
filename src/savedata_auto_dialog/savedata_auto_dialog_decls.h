@@ -34,6 +34,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an object only destroyed through its virtual dtor here */
+class UnkPolyObj {
+public:
+    virtual ~UnkPolyObj();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -308,9 +316,17 @@ public:
 class Class_000200B8_2 : public Class_0001FEA0 {
 public:
     u8 pad4[0x18];
-    s32 unk1C;
-    u8 pad20[0x8];
-    s32 unk28;
+    UnkPolyObj *unk1C;                          /* 0x1C */
+    s32 unk20;                                  /* 0x20 */
+    paf::SurfaceRCPtr<paf::Surface> tex;        /* 0x24 */
+    s32 unk28;                                  /* 0x28 */
+    void LoadTexture() __asm__("func_0000EE7C");
+    void Clear() {
+        if (unk1C != 0) {
+            delete unk1C;
+            unk1C = 0;
+        }
+    }
     Class_000200B8_2(s32 arg1, s32 arg2);
     Class_000200B8_2();
     virtual ~Class_000200B8_2();
@@ -887,6 +903,7 @@ typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
 typedef struct SuObj SuObj;
+typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
 typedef struct VAlloc_0000A670 VAlloc_0000A670;
 typedef struct VAlloc_0000B39C VAlloc_0000B39C;
@@ -953,8 +970,9 @@ struct Class_0001F9F8_2 {
 struct Class_0001FA18 {
     void *vptr;
     u8 pad4[0x18];
-    s32 unk1C;
-    u8 pad20[0x8];
+    UnkPolyObj *unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
     s32 unk28;
 };
 struct Class_0001FA18_2 {
@@ -1031,8 +1049,9 @@ struct Class_000200B8 {
 struct Class_000200B8_2 {
     void *vptr;
     u8 pad4[0x18];
-    s32 unk1C;
-    u8 pad20[0x8];
+    UnkPolyObj *unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
     s32 unk28;
 };
 struct Class_000200D0 {
@@ -1121,6 +1140,9 @@ struct Str_00003AAC {
     void *vptr;
 };
 struct SuObj {
+    void *vptr;
+};
+struct UnkPolyObj {
     void *vptr;
 };
 struct VAlloc {

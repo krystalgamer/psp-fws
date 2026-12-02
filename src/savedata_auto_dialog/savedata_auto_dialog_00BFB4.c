@@ -354,18 +354,15 @@ void Class_00020010::Print() {
     sce_paf_private_printf("CFileSd\n");
 }
 
-Class_000200B8_2::Class_000200B8_2(s32 arg1, s32 arg2) : Class_0001FEA0(arg1) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x24), 0);
-    this->unk28 = arg2;
-    this->unk1C = 0;
-    func_0000EE7C((s32) this);
+Class_000200B8_2::Class_000200B8_2(s32 arg1, s32 arg2) : Class_0001FEA0(arg1), tex(0) {
+    unk28 = arg2;
+    unk1C = 0;
+    LoadTexture();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN16Class_000200B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN16Class_000200B8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN16Class_000200B8_2D0Ev);
+Class_000200B8_2::~Class_000200B8_2() {
+    Clear();
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020008);
 
