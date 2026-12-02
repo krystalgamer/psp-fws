@@ -363,7 +363,50 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D44);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_FEE0A97D);
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_BAC7C2BE);
+s32 sceMeWrapper_driver_BAC7C2BE(u32 codec, s32 *ctx) {
+    s32 ret;
+    s32 r;
+    s32 a = ctx[3];
+    s32 b = ctx[6];
+    s32 c = ctx[8];
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        /* FAKE: both arms are identical; the split fixes scheduling */
+        if (ctx || b) {
+            ctx[9] = 0;
+            sceKernelDcacheWritebackInvalidateRange(ctx, 0x80);
+        } else {
+            ctx[9] = 0;
+            sceKernelDcacheWritebackInvalidateRange(ctx, 0x80);
+        }
+        switch (codec) {
+        case 0x1000:
+            r = func_00000D14(0x1000, ctx, sceMeWrapper_driver_3D5F109C(0x20, c, b, ctx));
+            break;
+        case 0x1001:
+            r = func_00000D14(0x1001, ctx, sceMeWrapper_driver_3D5F109C(0x40, b, c, ctx + 7, ctx + 9, a));
+            if (r == -4)
+                ctx[9] = 0;
+            else
+                ctx[9] <<= 1;
+            break;
+        case 0x1002:
+            r = func_00000D14(0x1002, ctx, sceMeWrapper_driver_3D5F109C(0x6D, c, b, ctx));
+            break;
+        case 0x1003:
+            r = func_00000D14(0x1003, ctx, sceMeWrapper_driver_3D5F109C(0x80, b, ctx + 7, c, ctx + 9, a));
+            if (r == -4)
+                ctx[9] = 0;
+            break;
+        default:
+            r = -1;
+            break;
+        }
+        ret = r;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_39F06790);
 #endif
