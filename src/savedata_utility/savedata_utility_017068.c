@@ -104,7 +104,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", _ZN16Class_00025348_3D0Ev);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000FDD4(s32 a, s32 b, const char *page) {
+    func_00015A90((void *) a, b);
+    if (page != NULL) {
+        func_00015BC8(a, (s32) page);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FDD4);
+#endif
 
 s32 func_0000FE18(void *arg0) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();

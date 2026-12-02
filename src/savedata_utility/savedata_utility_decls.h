@@ -2836,6 +2836,7 @@ s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
 M2C_UNK func_00015834(s32);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
+void func_00015A90(void *arg0, s32 arg1);
 M2C_UNK func_00015AAC(...);
 void func_00015B24(void *arg0);
 void func_00015B44(void *arg0);

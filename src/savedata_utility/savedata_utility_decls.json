@@ -593,6 +593,7 @@
   "func_000157FC": "void func_000157FC(s32 arg0);",
   "func_00015834": "M2C_UNK func_00015834(s32);",
   "func_00015A68": "void func_00015A68(struct Unk_func_00015A68_0 *arg0);",
+  "func_00015A90": "void func_00015A90(void *arg0, s32 arg1);",
   "func_00015AAC": "M2C_UNK func_00015AAC();",
   "func_00015B24": "void func_00015B24(void *arg0);",
   "func_00015B44": "void func_00015B44(void *arg0);",
