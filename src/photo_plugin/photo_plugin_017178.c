@@ -1352,7 +1352,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BFDC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C394);
 #endif
 
+#if FW_VERSION < 150
+s32 func_0001C4F4(s32 item) {
+    PhItemList *l = M2C_FIELD(item, PhItemList **, 0x10);
+    u32 i;
+
+    if (l != NULL) {
+        for (i = 0; i < l->Count(); i++) {
+            if ((s32) l->GetItem(i) == item) {
+                return i - (l->Count() - l->Count2());
+            }
+        }
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C4F4);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007B90);
@@ -1592,7 +1608,23 @@ void func_00008AF8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00008B50);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00008CA8);
+void func_00008CA8(s32 obj, s32 a1, s32 a2, const char *name) {
+    s32 p;
+
+    if (name != NULL && (p = D_00031DE0) != 0 && D_00031B40 != NULL) {
+        if (func_000120D0(p) != 0) {
+            func_000183B8(D_00031B40, name, ((u8 *) p)[0x18], 1, 0);
+        } else {
+            func_000183B8(D_00031B40, D_00030818, 0, 0, 0);
+        }
+        return;
+    }
+    {
+        const char *page = M2C_FIELD(obj, const char **, 4);
+
+        ((paf::View *) D_00031B30)->PageClose(page);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150

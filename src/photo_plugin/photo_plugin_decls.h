@@ -46,6 +46,8 @@ public:
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
     int InsertItem(int);
+    int SetItemNum(int);
+    int Redraw(int);
     int FocusGlobal(float);
     int FocusLocal(float);
     int SetOtherItemAlpha(float, float, float);
@@ -1725,8 +1727,18 @@ public:
     virtual void v0C();
     virtual void v10();
     virtual u32 Count(); /* +0x14 */
-    virtual void v18();
+    virtual u32 Count2(); /* +0x18 */
     virtual PhItem *GetItem(s32 i); /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* a list model: its items at +0x8 (each owning an object at +0x14), its list widget at +0x20 (real class unknown) */
+struct PhListModel {
+    u8 unk0[0x8];
+    Arr_0000970C items;
+    u8 unk18[0x8];
+    paf::PhXmList *list;
 };
 #endif
 
@@ -2248,6 +2260,7 @@ extern char D_0003055C[];
 extern s32 D_000305F4;
 extern s32 D_00030680;
 extern M2C_UNK D_0003075C;
+extern char D_00030818[];
 extern char D_000308D0[];
 extern char D_00030C68[];
 extern char D_00030C74[];
@@ -2524,6 +2537,7 @@ void func_00007974(s32 p);
 void func_00007BF0(void *arg0);
 void func_00007F60(s32 obj);
 void func_00008AF8(s32 arg0);
+void func_00008CA8(s32 obj, s32 a1, s32 a2, const char *name);
 void func_00008CD0(s32 **arg0);
 void func_00008D6C(s32 **arg0);
 M2C_UNK func_0000942C(M2C_UNK, M2C_UNK);
@@ -2659,6 +2673,9 @@ PhItem *func_0000EE48(PhListOwner2 *o);
 #ifdef __cplusplus
 void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list);
 #endif
+#ifdef __cplusplus
+void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items);
+#endif
 void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1);
 void func_0000EFBC(s32 widget, void *event);
 void func_0000F00C(struct Unk_func_0000F00C_0 *arg0);
@@ -2711,7 +2728,7 @@ void func_000115D8(M2C_UNK **arg0);
 s32 func_00011848(void);
 s32 func_00011B28(void);
 s32 func_00011E20(s32, s32, s32);
-void func_0001202C(s32 arg0, s32 arg1);
+void func_0001202C(s32 arg0, u8 notify);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
@@ -2889,6 +2906,7 @@ s32 func_0001BE10(s32);
 s32 func_0001C054(void *arg0);
 void func_0001C0F8(void);
 s32 func_0001C3E0(void **arg0);
+s32 func_0001C4F4(s32 item);
 #ifdef __cplusplus
 s32 func_0001C51C(PhTwoLists *o, u32 i);
 #endif
@@ -3055,7 +3073,12 @@ s32 func_00022734(s32, s32);
 void func_00022BAC(void *arg0);
 void func_00022BF8(void *arg0);
 void func_00022E30(s32 a);
+#ifdef __cplusplus
+void func_00022EB8(PhListModel *o, paf::PhXmList *list);
+#endif
 void func_00022F64(s32 arg0);
+/* (its result, the item count to redraw) */
+s32 func_00022F64_r(s32 arg0) __asm__("func_00022F64");
 s32 func_00022F88(s32, s32);
 void func_00024004(void *ret, Quad *q, s32 dir);
 void func_00024208(void *ret, Quad a, Quad b);

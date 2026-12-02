@@ -201,7 +201,23 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00030C68);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_011254", D_00030C74);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_0001202C);
+void func_0001202C(s32 arg0, u8 notify) {
+    paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+
+    if (w == NULL) {
+        return;
+    }
+    if ((u8) w->IsTimerCB(0) == 0) {
+        return;
+    }
+    w->KillTimerCB(0);
+    if (!notify) {
+        return;
+    }
+    if (D_00031B40 != NULL) {
+        func_000183B8(D_00031B40, "tex_cp_pause", 0, 0, 0);
+    }
+}
 
 s32 func_000120D0(s32 arg0) {
     return ((s32) ((paf::PhHandler *) (((void **) ((paf::View *) (D_00031B30))->paf::View::FindWidget((char const*) (&D_00030C74)))))->paf::PhHandler::IsTimerCB(0)) & 0xFF;
@@ -399,7 +415,19 @@ void func_00022E30(s32 a) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022EB8);
+void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
+    u32 i;
+
+    o->list = list;
+    if (list == NULL) {
+        return;
+    }
+    list->SetItemNum(o->items.Size());
+    for (i = 0; i < o->items.Size(); i++) {
+        delete M2C_FIELD(o->items.At(i), PhOwned **, 0x14);
+    }
+    o->list->Redraw(func_00022F64_r((s32) o));
+}
 
 void func_00022F64(s32 arg0) {
     func_00022F88(arg0, D_00031B40->unk4);
