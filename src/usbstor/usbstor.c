@@ -136,7 +136,60 @@ INCLUDE_RODATA("nonmatchings/usbstor", D_00002510);
 
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstor_internal_2CAFEFF1);
 
+#if FW_VERSION < 152
+s32 sceUsbstorGetString(s32 id, u8 *buf, u32 size)
+{
+    u32 off;
+    u32 len;
+    s32 ascii;
+    u8 *src;
+    u32 i;
+
+    if (buf == NULL)
+        return 0x80243103;
+    switch ((u32)id) {
+    case 0:
+        off = 4;
+        len = 8;
+        ascii = 1;
+        break;
+    case 1:
+        off = 0xC;
+        len = 0x10;
+        ascii = 1;
+        break;
+    case 2:
+        off = 0x1C;
+        len = 4;
+        ascii = 1;
+        break;
+    case 3:
+        off = 0x20;
+        len = 0x80;
+        ascii = 0;
+        break;
+    default:
+        return 0x80243103;
+    }
+    if (len < size)
+        size = len;
+    src = D_00002A70 + off;
+    if (ascii == 1) {
+        for (i = 0; i < size; i++) {
+            if (*src < 0x20 || *src >= 0x7F)
+                buf[i] = ' ';
+            else
+                buf[i] = *src;
+            src++;
+        }
+    } else {
+        memcpy(buf, src, size);
+    }
+    return size;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", sceUsbstorGetString);
+#endif
 
 #if FW_VERSION < 282
 s32 sceUsbstorGetStatus(void)

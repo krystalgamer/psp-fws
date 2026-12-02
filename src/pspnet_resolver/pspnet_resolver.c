@@ -151,7 +151,40 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStartAtoN);
 #endif
 
+#if FW_VERSION < 150
+int sceNetResolverStop(int rid)
+{
+	struct _sce_pspnet_resolver_ctx_list *ctx;
+	int s;
+	int ret;
+
+	ret = 0;
+	if (rid < 0) {
+		ret = 0x80410405;
+		goto end;
+	}
+	s = sceKernelCpuSuspendIntr();
+	ctx = _sce_pspnet_resolver_get_resolver_ctx(rid, NULL);
+	if (ctx == NULL) {
+		sceKernelCpuResumeIntr(s);
+		ret = 0x80410408;
+		goto end;
+	}
+	if (ctx->resolving == 0) {
+		ret = 0x8041040A;
+		sceKernelCpuResumeIntr(s);
+		goto end;
+	}
+	ctx->stopped = 1;
+	sceKernelCpuResumeIntr(s);
+	if (ctx->sockid > 0)
+		sceNetInetSocketAbort(ctx->sockid);
+end:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_resolver", sceNetResolverStop);
+#endif
 
 #if FW_VERSION < 150
 int sceNetResolverInit(void)
@@ -681,7 +714,31 @@ INCLUDE_ASM("nonmatchings/pspnet_resolver", func_000013E8);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/pspnet_resolver", skip_question_section);
+int skip_question_section(const char **top_ptr, const char *border, const char *buf_top, const char *qname, const char *qname_border, u_int16_t qdcount)
+{
+	const char *p;
+	int i;
+	int ret;
+	int match;
+
+	ret = 0;
+	p = *top_ptr;
+	for (i = 0; i < qdcount; i++) {
+		ret = func_000019A4(&p, border, buf_top, border, qname, qname_border, &match);
+		if (ret < 0)
+			goto end;
+		p += 4;
+		if (border < p) {
+			ret = 0x8041040D;
+			goto end;
+		}
+	}
+	if (match == 0)
+		ret = 0x8041040D;
+end:
+	*top_ptr = p;
+	return ret;
+}
 #endif
 
 #if FW_VERSION < 201
