@@ -6990,7 +6990,14 @@ void func_00006458(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000647C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000AB54(paf::PhWidget *w)
+{
+    paf::WidgetCast<paf::PhMenuList>(w)->Redraw();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000AB54);
 #endif
 
@@ -7284,9 +7291,16 @@ void func_0000BE2C(void) {
     func_00005C24(3);
     func_00002C90(4);
 }
+
+void func_0000BE74(paf::PhWidget *w)
+{
+    paf::WidgetCast<paf::PhMenuList>(w)->SetSelected(D_00013104);
+}
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000BE74);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000BEE8);
 
@@ -7812,7 +7826,7 @@ void func_0000D78C(s32 arg0) {
     s32 sp10;
     void **temp_v0;
 
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     if (temp_v0 != NULL) {
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xB0)(temp_v0, &sp10, 0);
@@ -7830,7 +7844,7 @@ void func_0000D78C(s32 arg0) {
     s32 sp10;
     void **temp_v0;
 
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((s32) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, func_0000D230((const char *) &D_0001DE84, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0001DE94), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), (0x6C + LAYOUT_201_P4))(temp_v0, 0xF, 0x20);
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), (0xB0 + LAYOUT_201_P4))(temp_v0, &sp10, 0);
@@ -8404,7 +8418,18 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001C1C4_v201);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008860);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000088C0);
+void func_000088C0(s32 a, NetconfDoneCb cb)
+{
+    D_00013108.unk00 = a;
+    D_00013108.unk04 = 3;
+    D_00013108.unk08 = 0;
+    if (cb != 0) {
+        D_00013108.done = cb;
+    } else {
+        D_00013108.done = func_000089C0;
+    }
+    func_0000D024(D_0001E43C, 0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -11707,9 +11732,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D210);
 paf::View *func_0000D210(void) {
     return (paf::View *) paf::View::Find("system_plugin");
 }
+
+s32 func_0000D230(const char *name, s32 arg)
+{
+    paf::View *view = (paf::View *) func_0000D204();
+
+    if (view == 0) {
+        return 0;
+    }
+    return scePaf_BB3CBD19(view, name, arg);
+}
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D230);
 #endif
 
@@ -12250,9 +12285,28 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017838);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017930);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E9C4);
+#if FW_VERSION == 100
+s32 func_0000E9C4(void)
+{
+    s32 ret = sceNetResolverInit();
 
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceHttpInit(0xA000);
+    if (ret < 0) {
+        return ret;
+    }
+    D_00012BE0 = func_0000EA70();
+    return D_00012BE0 < 0 ? D_00012BE0 : 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E9C4);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000EA18);
 #endif
 
@@ -12265,8 +12319,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000FA1C);
 #endif
 
 #if FW_VERSION == 100
-void func_0000EA70(void) {
-    sceHttpCreateTemplate("PSPHTTP-Test/0.1 libhttp/0.9", 0, 1);
+s32 func_0000EA70(void) {
+    return sceHttpCreateTemplate("PSPHTTP-Test/0.1 libhttp/0.9", 0, 1);
 }
 #endif
 

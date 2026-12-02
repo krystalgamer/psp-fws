@@ -10,6 +10,29 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhList : public PhWidget {
+public:
+    int Redraw();
+};
+class PhMenuList : public PhList {
+public:
+    static const char *WidgetType();
+    int SetSelected(int index);
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
 struct D_000207F0_s {
     u8 pad0[0x1C];
     volatile s32 unk1C;
@@ -383,7 +406,23 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -394,7 +433,6 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
@@ -409,6 +447,8 @@ typedef void (*func_ptr)(void);
 typedef struct Framework Framework;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhList PhList;
+typedef struct PhMenuList PhMenuList;
 typedef struct Str_000032BC Str_000032BC;
 typedef struct Str_000032EC Str_000032EC;
 typedef struct VMap VMap;
@@ -429,6 +469,12 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhList {
+    void *vptr;
+};
+struct PhMenuList {
     void *vptr;
 };
 struct Str_000032BC {
@@ -481,6 +527,7 @@ extern s32 D_000130D4;
 extern s32 D_000130D8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
+extern s32 D_00013104;
 extern NetconfReq13108 D_00013108;
 extern s32 D_0001311C;
 extern M2C_UNK D_00013120;
@@ -1141,6 +1188,7 @@ s32 func_00008198(void);
 s32 func_000082B4(void *arg0);
 void func_000086DC(s32 arg0, void *arg1);
 s32 func_00008860(s32, s32, s32, s32);
+void func_000088C0(s32 a, NetconfDoneCb cb);
 void func_000089C0(void);
 s32 func_00008A40(s32 v);
 s32 func_00008A58(void);
@@ -1228,6 +1276,7 @@ s32 func_0000A6C4(s32 w, s32 a);
 s32 func_0000A7DC(s32, s32);
 void func_0000A9C0(void);
 void func_0000AB30(void);
+void func_0000AB54(paf::PhWidget *w);
 void func_0000B2CC(s32 arg0);
 s32 func_0000B2D8(void);
 void func_0000B34C(void);
@@ -1241,6 +1290,7 @@ void func_0000B920(s32 arg0, struct Unk_func_0000B920_1 *arg1);
 void func_0000BBD0(s32 arg0, struct Unk_func_0000BBD0_1 *arg1);
 void func_0000BC0C(NetconfDoneCb cb);
 void func_0000BE2C(void);
+void func_0000BE74(paf::PhWidget *w);
 void func_0000C038(NetconfDoneCb cb);
 NetconfDoneCb func_0000C05C(void);
 s32 func_0000C0F0(s32 v);
@@ -1292,7 +1342,7 @@ s32 func_0000D204(void);
 paf::View *func_0000D210(void);
 #endif
 #endif
-s32 func_0000D230(s32, s32);
+s32 func_0000D230(const char *name, s32 arg);
 void func_0000D240(void *arg0);
 void func_0000D284(const char *sound);
 s32 func_0000D2BC(s32 arg0);
@@ -1355,7 +1405,8 @@ void func_0000E6E4(void);
 s32 func_0000E724(void);
 void func_0000E878(void);
 s32 func_0000E884(u16 *dst, s32 size, s32 i);
-void func_0000EA70(void);
+s32 func_0000E9C4(void);
+s32 func_0000EA70(void);
 s32 func_0000EA98(s32 arg0);
 void func_0000EAC8(const char *url);
 s32 func_0000EAEC(s32 tmpl, const char *url);
@@ -1536,6 +1587,7 @@ s32 sceHttpDeleteConnection(s32);
 s32 sceHttpDeleteRequest(s32);
 s32 sceHttpDeleteTemplate(s32);
 s32 sceHttpDisableCookie(s32);
+s32 sceHttpInit(u32 poolSize);
 s32 sceHttpSetConnectTimeOut(s32, u32);
 s32 sceHttpSetRecvTimeOut(s32, u32);
 s32 sceHttpSetResolveTimeOut(s32, u32);
@@ -1567,8 +1619,10 @@ s32 sceNetApctlGetState(s32 *state);
 s32 sceNetApctlScan(void);
 M2C_UNK sceNetEtherNtostr(void *, s32);
 s32 sceNetGetLocalEtherAddr(void *);
+s32 sceNetResolverInit(void);
 s32 sceNetWisprStart(s32);
 s32 sceNetWisprStop(...);
+s32 scePaf_BB3CBD19(paf::View *view, const char *name, s32 arg);
 s32 sceUtilityCheckNetParam(s32);
 s32 sceUtilityCopyNetParam(M2C_UNK, s32);
 s32 sceUtilityCreateNetParam(s32);
