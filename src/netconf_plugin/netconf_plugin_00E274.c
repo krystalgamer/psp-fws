@@ -31,7 +31,32 @@ s32 func_0000E378(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_00018E28);
+s32 func_00018E28(void)
+{
+    s32 buf[2];
+    NetconfName8 name;
+    s32 v;
+    s32 r;
+
+    func_00000254(&name);
+    sce_paf_private_memcpy(buf, &name, 8);
+    r = func_00019090(0, buf);
+    if (r != 0) {
+        return r;
+    }
+    D_00020980[0] &= ~1;
+    r = sceUtilityGetSystemParamInt(2, (s32) &v);
+    if (r != 0) {
+        return r;
+    }
+    buf[0] = v;
+    r = func_00019090(1, buf);
+    if (r != 0) {
+        return r;
+    }
+    D_00020980[1] &= ~1;
+    return 0;
+}
 
 void func_00018ED0(Unk_func_00018F10_0 *job, s32 done)
 {

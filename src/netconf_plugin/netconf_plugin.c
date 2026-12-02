@@ -4395,7 +4395,22 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004D00);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000022C4);
+void func_000022C4(paf::PhWidget *w, s32 a, s32 b, u8 *job)
+{
+    u8 *arg = job + 4;
+
+    if (M2C_FIELD(arg, s32 *, 0x2C) == 0) {
+        return;
+    }
+    w->KillTimerCB(3);
+    paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+    if (root != 0) {
+        root->ShowFade(200.0f, true, 0);
+    }
+    func_00005A9C();
+    job[0] = 0;
+    M2C_FIELD(job, void (**)(paf::PhWidget *, s32, s32, u8 *), 0x78)(w, a, b, arg);
+}
 #endif
 
 #if FW_VERSION >= 282
