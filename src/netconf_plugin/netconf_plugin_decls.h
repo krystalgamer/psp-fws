@@ -158,6 +158,16 @@ typedef struct NetconfReq13108 {
 } NetconfReq13108;
 
 #ifdef __cplusplus
+/* a page root widget (PhWidget layout not in paf.h yet; flags at 0x1FE/0x1FF set before UpdateCameras) */
+class NetconfRootWidget : public paf::PhWidget {
+public:
+    u8 unk004[0x1FE - 4];
+    u8 unk1FE;
+    u8 unk1FF;
+};
+#endif
+
+#ifdef __cplusplus
 /* layout as in paf (src/paf) */
 namespace paf {
 class PhEvent {
@@ -790,6 +800,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Framework Framework;
+typedef struct NetconfRootWidget NetconfRootWidget;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhItemSpin PhItemSpin;
@@ -804,6 +815,12 @@ typedef struct VWStr VWStr;
 typedef struct VWStrLocal VWStrLocal;
 struct Framework {
     void *vptr;
+};
+struct NetconfRootWidget {
+    void *vptr;
+    u8 pad4[0x1FA];
+    u8 unk1FE;
+    u8 unk1FF;
 };
 struct PhEvent {
     void *vptr;
@@ -1817,7 +1834,7 @@ void func_0000CA80(s32 arg0);
 void func_0000CAB0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000CAFC(void);
 void func_0000CB1C(s32 arg0);
-M2C_UNK func_0000CB30(void *);
+s32 func_0000CB30(void *arg);
 void func_0000CB4C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000CBB8(s32 arg0);
 void func_0000CBE8(s32 arg0);
