@@ -42,4 +42,7 @@ s32 sceMgrAllocKeyReg(s32 a);
 s32 sceMgrRandom(void *buf, s32 len);
 s32 sceMgrDecryptKicv(s32 kr, void *buf, s32 a);
 s32 sceMgrMSSetRd(s32 ms, void *rd);
+extern s32 D_000051D0;
+s32 func_000040A0(s32 ms, u32 *icv, u8 *page, s32 a3, s32 n);
+s32 func_00004984(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd);
 #endif
