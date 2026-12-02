@@ -441,6 +441,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
     void Assign(const u16 *s);
+    const u16 *c_str() const { return buf; }
 };
 #endif
 
@@ -461,6 +462,9 @@ typedef float f32;
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -952,8 +956,12 @@ extern u8 D_00020658;
 #ifdef __cplusplus
 extern paf::SurfaceRCPtr<paf::Surface> D_0002065C;
 #endif
-extern M2C_UNK D_00020660;
-extern M2C_UNK D_0002066C;
+#ifdef __cplusplus
+extern VWStr D_00020660;
+#endif
+#ifdef __cplusplus
+extern VWStr D_0002066C;
+#endif
 extern s32 D_00020698;
 extern M2C_UNK D_000206A4;
 extern s8 D_000206B4;
@@ -1363,7 +1371,7 @@ M2C_UNK func_000056A8(M2C_UNK);
 s32 func_00005798(void);
 s32 func_000059FC(s32);
 void func_00005A14(void);
-s32 func_00005A9C(void);
+void func_00005A9C(void);
 void func_00005B20(void);
 void func_00005B54(void);
 void func_00005BBC(void);
@@ -1957,6 +1965,7 @@ M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
 M2C_UNK sceUtilitySetNetParamLatestID(...);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *root, VWStr *msg, s32 type, void (*cb)(void), s32 a, s32 b, s32 c);
 M2C_UNK sceVshCommonGui_7B52F0E6(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK);
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, s32, s32);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, s32 (*)(s32, s32));
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);

@@ -4745,7 +4745,16 @@ void func_00005A14(void) {
 }
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+void func_00005A9C(void)
+{
+    if (vsh::Infobar_IsOpened() == 0) {
+        sceVshCommonGui_D4353F96(D_0002065C, D_00020660.c_str(), D_0002066C.c_str());
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005A9C);
 #endif
 
@@ -5078,13 +5087,6 @@ VWStr::~VWStr() {
 }
 #endif
 
-#if FW_VERSION < 282
-template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
-    this->ptr = o.ptr;
-    AddRef();
-}
-#endif
-
 #if FW_VERSION == 282
 void func_00006780(void) {
     func_00006668(1, 0xFFFF);
@@ -5093,14 +5095,14 @@ void func_00006780(void) {
 void func_000067A0(void) {
     func_00006668(0, 0xFFFF);
 }
+#endif
 
+#if FW_VERSION < 300
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
     this->ptr = o.ptr;
     AddRef();
 }
-#endif
 
-#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
@@ -5131,7 +5133,7 @@ void VWStr::Assign(const u16 *s) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 300
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
@@ -5157,26 +5159,15 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 300
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
     this->ptr = p;
     AddRef();
 }
-
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003E0C);
 #endif
 
-#if FW_VERSION == 282
-template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
-    if (this->ptr != 0) {
-        this->ptr->refCount++;
-    }
-}
-
-template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
-    this->ptr = p;
-    AddRef();
-}
+#if FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003E0C);
 #endif
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
