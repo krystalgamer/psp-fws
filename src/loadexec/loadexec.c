@@ -259,7 +259,56 @@ s32 func_00000A68(void)
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/loadexec", func_00000C18);
+extern s32 D_0000305C;
+extern u32 D_00003044;
+extern char D_00003470[];
+s32 func_00000C18(char **file)
+{
+    LoadExecFile *f = (LoadExecFile *)file;
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 ret;
+    s32 chunk = 0x8000;
+
+    Kprintf("flash.c:%s:(pInfo 0x%08p), name[%s], base 0x%08x\n", "sceKernelBootLoadFileFlash", f, f->path, f->buf);
+    if (D_0000305C == 0) {
+        D_0000305C = 1;
+        ret = func_00000A68();
+        if (ret < 0) {
+            Kprintf("flash.c:%s:flash initialize failed: 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
+            return ret;
+        }
+    }
+    if (f->size != 0)
+        chunk = f->size;
+    strcpy(D_00003470, D_00002974);
+    strcat(D_00003470, f->path);
+    fd = sceIoOpen(D_00003470, 1, 0);
+    if (fd < 0) {
+        Kprintf("flash.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFileFlash", fd, D_00003470);
+        return fd;
+    }
+    D_00003044 = ((D_00003044 + 0x3F) >> 6) << 6;
+    D_00003044 = f->buf;
+    do {
+        n = sceIoRead(fd, (void *)D_00003044, chunk);
+        if (n < 0) {
+            Kprintf("flash.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFileFlash", n);
+            goto close;
+        }
+        total += n;
+        D_00003044 += n;
+    } while (n >= chunk);
+    f->size = total;
+close:
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        Kprintf("flash.c:%s:sceIoClose failed 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
+        return ret;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 151
