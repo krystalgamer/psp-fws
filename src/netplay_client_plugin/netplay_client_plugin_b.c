@@ -538,7 +538,15 @@ void func_000029F8(VMap *m) {
     func_00002D4C(m);
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00002A14);
+// symbol: func_00002A14
+VMapVal &VMap::operator[](const VStr &key) {
+    VMapIter it = func_00002D68(this, key);
+    if (it == End()) {
+        VMapPairLocal p(key);
+        return Insert(p.kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
 
 void VStr::Assign(const char *s) {
     s32 n;
@@ -703,7 +711,22 @@ void VMap::Clear() {
     this->count = 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000031B0);
+// symbol: func_000031B0
+VMapNode *VMap::FindNode(const VStr &key) {
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00003280);
 
