@@ -1674,7 +1674,26 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006EF4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007344);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000751C);
-#else
+#endif
+
+#if FW_VERSION == 100
+void func_00006F48(void)
+{
+    D_000116A8 = new paf::Module("flash0:/vsh/module/opening_plugin.prx", "opening_plugin_main", 1);
+    GamePluginIface *iface = (GamePluginIface *) D_000116A8->GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name.Assign("opening_plugin");
+    param.module.Assign("game_plugin");
+    param.iface = *iface;
+    param.unk34 = 0x96;
+    param.rco.Assign("flash0:/vsh/resource/opening_plugin.rco");
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00006030);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F48);
 #endif
 
