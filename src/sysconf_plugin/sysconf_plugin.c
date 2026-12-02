@@ -3398,9 +3398,29 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000549C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005958);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004334);
+#if FW_VERSION == 100
+void func_00004334(paf::PhWidget *w)
+{
+    w->SetCallBack(0x10001, func_0000407C, 0);
+    if (D_0001F3FC == 3) {
+        w->vfunc54(1, 0.0f);
+        w->KillTimerCB(0x1000003);
+        w->ShowFade(200.0f, true, 0);
+        D_0001F3F4->HideFade(200.0f, true, 0);
+        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        func_0000E098();
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004334);
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000443C);
 #endif
 
