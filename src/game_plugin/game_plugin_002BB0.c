@@ -17,7 +17,24 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
+#if FW_VERSION == 100
+void func_00002BB0(float time, float delay)
+{
+    D_0001153C = 1;
+    D_00011674_v100->ShowFade(time, true, 0);
+    D_00011674_v100->SetOtherItemAlpha(0.5f, time, delay);
+    D_00011674_v100->SetLabelAlpha(1.0f, time, 0.0f);
+    VListItem *item = D_000115B0.Find(D_00011674_v100->GetFocus());
+    if (item != 0) {
+        GameListEntry *e = (GameListEntry *) item;
+        if (e->jobB.IsDone()) {
+            sceVshCommonGui_1BCCB74A(D_00011678, time, 0.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002BB0);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000504C);

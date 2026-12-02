@@ -447,6 +447,7 @@ public:
     s32 job;                /* +0x08 */
     s32 unk0C;
     void Cancel() __asm__("func_00007148");
+    bool IsDone() const { return state == 2; }
 };
 /* the entries of D_000115B0's list */
 class GameListEntry : public VListItem {
