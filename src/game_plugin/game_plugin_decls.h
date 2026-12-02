@@ -477,11 +477,14 @@ struct VListNode {
 
 #ifdef __cplusplus
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+/* the list's (empty) allocator, passed by reference to the ctor */
+class VAlloc {
+};
 class VList {
 public:
     VListNode *head;
     s32 count;
-    VList();
+    VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_000066A4");
     void PushBack(void *const &v) __asm__("func_00000D9C");
@@ -516,6 +519,7 @@ public:
 /* D_000115B0: a job/task list owner (vtable _ZTV14Class_00011F38 = D_00011F38 - 8); its list at +0x10 */
 class Class_00011F38 {
 public:
+    Class_00011F38();
     virtual ~Class_00011F38();
     s32 unk04;              /* +0x04 state (1: job running, 3: cancelled) */
     s32 unk08;              /* +0x08 job */
@@ -624,6 +628,7 @@ typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000EA0 Str_00000EA0;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VListItem VListItem;
 typedef struct VMap VMap;
@@ -710,6 +715,9 @@ struct Str_00000EA0 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
+};
+struct VAlloc {
+    void *vptr;
 };
 struct VList {
     void *vptr;

@@ -1604,11 +1604,18 @@ void GameJob::Cancel()
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007148);
 #endif
 
+#if FW_VERSION == 100
+Class_00011F38::Class_00011F38() : unk04(0), unk08(0), unk0C(-1)
+{
+    list.Clear();
+}
+#else
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
 #endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071EC);
+#endif
 
 #if FW_VERSION < 271
 Class_00011F38::~Class_00011F38()
@@ -1688,7 +1695,7 @@ __asm__(".section .rodata\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006578);
 #endif
 
-VList::VList() : count(0) {
+VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
