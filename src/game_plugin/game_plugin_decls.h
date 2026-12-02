@@ -1394,7 +1394,7 @@ void func_0000610C(void);
 void func_0000612C(void *arg0);
 void func_000062D4(void);
 void func_000062F0(s32 arg0, s32 arg1);
-void func_00006330(Class_00011F38 *list, s32 id);
+void func_00006330(Class_00011F38 *mgr, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, s32, s32);
 void func_00006580(void);

@@ -183,7 +183,7 @@
   "func_0000612C": "void func_0000612C(void *arg0);",
   "func_000062D4": "void func_000062D4(void);",
   "func_000062F0": "void func_000062F0(s32 arg0, s32 arg1);",
-  "func_00006330": "void func_00006330(Class_00011F38 *list, s32 id);",
+  "func_00006330": "void func_00006330(Class_00011F38 *mgr, s32 id);",
   "func_00006340": "M2C_UNK func_00006340();",
   "func_0000636C": "M2C_UNK func_0000636C(s32, s32, s32);",
   "func_00006580": "void func_00006580(void);",
