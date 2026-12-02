@@ -934,7 +934,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E274);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B944);
+void func_0000B944(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    arg0[0] = arg4;
+    arg0[1] = arg5;
+    arg0[2] = arg1;
+    arg0[3] = arg2;
+    arg0[4] = arg3;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1568,7 +1574,10 @@ Class_00022560::~Class_00022560() {
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F50C);
+void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+}
 #else
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
     arg0->unk18 = 0;

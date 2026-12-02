@@ -348,6 +348,7 @@
   "func_0000A378": "s32 func_0000A378(void *arg0, u32 arg1);",
   "func_0000A428": "void func_0000A428(void *arg0);",
   "func_0000A8E8": "void func_0000A8E8(void *arg0);",
+  "func_0000A918": "void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);",
   "func_0000A930": "void func_0000A930(void);",
   "func_0000A938": "void func_0000A938(void);",
   "func_0000A940": "s32 func_0000A940(s32, s32, s32);",

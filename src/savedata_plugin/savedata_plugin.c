@@ -3549,7 +3549,15 @@ Class_00022488::~Class_00022488() {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0) {
+    M2C_FIELD(arg0, s32 *, 0xA38) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA3C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA40) = 0;
+}
+#endif
+
+#if FW_VERSION > 100 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000ABBC);
 #endif
 

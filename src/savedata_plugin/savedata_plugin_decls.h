@@ -2000,6 +2000,7 @@ s32 func_0000B5E4(s32, s32, s32, s32, s32);
 s32 func_0000B74C(void *arg0);
 s32 func_0000B75C(s32, s32);
 void func_0000B914(void *arg0);
+void func_0000B944(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000B95C(void);
 void func_0000B964(void);
 void func_0000B9AC(M2C_UNK **arg0);

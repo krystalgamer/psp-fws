@@ -2436,6 +2436,7 @@ void func_0000A2E0(void *arg0);
 s32 func_0000A378(void *arg0, u32 arg1);
 void func_0000A428(void *arg0);
 void func_0000A8E8(void *arg0);
+void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000A930(void);
 void func_0000A938(void);
 s32 func_0000A940(s32, s32, s32);
