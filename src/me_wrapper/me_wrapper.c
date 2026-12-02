@@ -438,7 +438,31 @@ s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_D1EA3DFD);
+s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
+
+s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_D1EA3DFD");
+s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    volatile s32 *rpc = (volatile s32 *)0xBFC00600;
+    s32 ret;
+
+    sceKernelDcacheWritebackInvalidateAll();
+    sceKernelWaitSema(D_00001A30, 1, NULL);
+    rpc[0] = cmd;
+    rpc[2] = a1;
+    rpc[3] = a2;
+    rpc[4] = a3;
+    rpc[5] = a4;
+    rpc[6] = a5;
+    rpc[7] = a6;
+    rpc[8] = a7;
+    rpc[9] = a8;
+    sceDdrFlush(5);
+    sceSysregInterruptToOther();
+    sceKernelWaitEventFlag(D_00001A34, 1, 0x20, NULL, NULL);
+    ret = rpc[10];
+    sceKernelSignalSema(D_00001A30, 1);
+    return ret;
+}
 
 void sceMeWrapper_driver_04AFF68E(void) {
     sceKernelWaitSema(D_00001A30, 1, NULL);
