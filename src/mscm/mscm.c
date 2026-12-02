@@ -229,7 +229,47 @@ s32 func_000001E4(SceMScmHC *hc) {
 INCLUDE_ASM("nonmatchings/mscm", func_0000027C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000244(s32 ev)
+{
+	s32 slot;
+	s32 st;
+
+	for (slot = 0; slot < 1; slot++) {
+		switch (ev) {
+		case 0x400:
+			func_00005094(slot, 2, 0);
+			(&D_00006F0C)[slot] = 1;
+			sceKernelSetEventFlag(g_mediaEvf[slot], 0x80000000);
+			break;
+		case 0x402:
+			if (D_00006ED4[slot] != 1)
+				return 0x80000021;
+			break;
+		case 0x400D:
+			func_00005094(slot, 3, 0);
+			func_00005C58(slot);
+			func_000000AC(slot);
+			(&D_00006F0C)[slot] = 0;
+			break;
+		case 0x1000D:
+			func_00005C58(slot);
+			func_00000000(slot);
+			(&D_00006F0C)[slot] = 0;
+			func_00005094(slot, 3, 1);
+			break;
+		case 0x400000:
+			func_00005C8C(slot, &st);
+			if (st != 0)
+				sceKernelSetEventFlag(g_mainEvf[slot], 0x40000000);
+			break;
+		}
+	}
+	return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mscm", func_00000244);
 #endif
 
@@ -1016,9 +1056,49 @@ s32 func_000018B8(s32 slot) {
 INCLUDE_ASM("nonmatchings/mscm", func_000018B8);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/mscm", func_00001BA0);
+#if FW_VERSION == 100
+s32 func_00001BA0(s32 slot)
+{
+	s32 st = 1;
+	s32 ret = 0;
+	s32 intr;
+	s32 i;
 
+	func_00005C8C(slot, &st);
+	if (st == 0)
+		goto out;
+	sceKernelPowerLock(0);
+	sceMScmSetSlotPower(&D_00006F14[slot], 2);
+	sceKernelDelayThread(20000);
+	sceSysregMsifIoEnable(slot);
+	intr = sceKernelSuspendDispatchThread();
+	for (i = 0; i < 32; i++) {
+		if (g_notifyEvf[slot][i] != 0)
+			sceKernelSetEventFlag(g_notifyEvf[slot][i], 4);
+		if (g_notifyCb[slot][i] != 0) {
+			if (sceKernelNotifyCallback(g_notifyCb[slot][i], 4) == 0x800201A1)
+				g_notifyCb[slot][i] = 0;
+		}
+	}
+	sceKernelResumeDispatchThread(intr);
+	if (D_00006ED8[slot].attached != 0) {
+		D_00006ED4[slot] = 5;
+		sceKernelPowerUnlock(0);
+		ret = 0;
+	} else {
+		ret = func_00001D18(slot);
+		sceKernelPowerUnlock(0);
+	}
+out:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/mscm", func_00001BA0);
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm", func_00001D18);
 
 s32 func_00002194(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
