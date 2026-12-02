@@ -5469,7 +5469,56 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007E80);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007C88);
+/* map a registry value to its list index (the values are D_000130F4) */
+static inline bool SysconfValueToIndex(s32 *v)
+{
+    s32 i;
+
+    bool found = false;
+    for (i = 0; i < 4; i++) {
+        if (D_000130F4[i] == *v) {
+            *v = i;
+            found = true;
+            break;
+        }
+    }
+    return found;
+}
+
+void func_00007C88(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    switch (D_0001F5A8) {
+    case 0: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_000130DC[0], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        if (!SysconfValueToIndex(&v)) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(v);
+        break;
+    }
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_000130DC[1], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        if (!SysconfValueToIndex(&v)) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(v);
+        break;
+    }
+    default:
+        func_000162B8(list, D_000130DC[D_0001F5A8]);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION >= 282

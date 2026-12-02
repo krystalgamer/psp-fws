@@ -216,6 +216,7 @@
   "func_00007A84": "void func_00007A84(paf::PhWidget *w);",
   "func_00007B84": "void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_00007BEC": "void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
+  "func_00007C88": "#ifdef __cplusplus\nvoid func_00007C88(paf::PhWidget *w);\n#endif",
   "func_00007E28": "#ifdef __cplusplus\nvoid func_00007E28(paf::PhWidget *arg);\n#endif",
   "func_00007EB4": "void func_00007EB4(void);",
   "func_00007EBC": "void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);",

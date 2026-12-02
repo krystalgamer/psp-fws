@@ -1239,6 +1239,9 @@ void func_00007A84(paf::PhWidget *w);
 void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
+void func_00007C88(paf::PhWidget *w);
+#endif
+#ifdef __cplusplus
 void func_00007E28(paf::PhWidget *arg);
 #endif
 void func_00007EB4(void);
