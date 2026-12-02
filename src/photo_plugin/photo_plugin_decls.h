@@ -700,14 +700,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
-class Class_00024F70 : public Class_00024FA8 {
-public:
-    virtual ~Class_00024F70();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
 class Class_000260E8 : public Class_00024FA8 {
 public:
@@ -1294,17 +1286,6 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000970C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
-
-#ifdef __cplusplus
 /* its allocator (a type of its own) */
 class Arr_0001362CAlloc {
 public:
@@ -1562,8 +1543,50 @@ typedef float f32;
 
 typedef void (*func_ptr)(void);
 
+#ifdef __cplusplus
+/* its allocator (a type of its own) */
+class Arr_0000970CAlloc {
+public:
+    ~Arr_0000970CAlloc() {}
+};
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000970C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0000970CAlloc alloc;
+    void Clear();
+    u32 Size() const {
+        return count;
+    }
+    /* (F70's arrays hold PhOwned pointers) */
+    class PhOwned *&At(u32 i) {
+        return ((class PhOwned **) data)[i];
+    }
+    ~Arr_0000970C();            /* = func_00009658 (C-named) */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
+/* a polymorphic object owned through a pointer array (deleted through its virtual dtor) */
+class PhOwned {
+public:
+    virtual ~PhOwned();
+};
+class Class_00024F70 : public Class_00024FA8 {
+public:
+    virtual ~Class_00024F70();
+    u8 unk28[0x14];
+    Arr_0000970C items;         /* +0x3C (of PhOwned *) */
+    Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
+};
+#endif
+
 #ifndef __cplusplus
 typedef struct Arr_0000970C Arr_0000970C;
+typedef struct Arr_0000970CAlloc Arr_0000970CAlloc;
 typedef struct Arr_0001362C Arr_0001362C;
 typedef struct Arr_0001362CAlloc Arr_0001362CAlloc;
 typedef struct Arr_0001E1E4 Arr_0001E1E4;
@@ -1626,6 +1649,7 @@ typedef struct PhIntLess PhIntLess;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
+typedef struct PhOwned PhOwned;
 typedef struct PhSRender PhSRender;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhTree PhTree;
@@ -1646,6 +1670,9 @@ typedef struct VStrN VStrN;
 typedef struct VWStr VWStr;
 typedef struct VWStrC VWStrC;
 struct Arr_0000970C {
+    void *vptr;
+};
+struct Arr_0000970CAlloc {
     void *vptr;
 };
 struct Arr_0001362C {
@@ -1724,6 +1751,8 @@ struct Class_00024F70 {
     void *vptr;
     u8 pad4[0xC];
     u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_00024F70_2 {
     void *vptr;
@@ -1866,6 +1895,9 @@ struct PhNotifier {
     void *vptr;
 };
 struct PhNumSpin {
+    void *vptr;
+};
+struct PhOwned {
     void *vptr;
 };
 struct PhSRender {

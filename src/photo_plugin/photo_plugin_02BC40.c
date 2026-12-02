@@ -901,11 +901,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F70D2Ev);
+__asm__(".globl _ZN12Arr_0000970CD1Ev\n_ZN12Arr_0000970CD1Ev = func_00009658\n");
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F70D1Ev);
+Class_00024F70::~Class_00024F70() {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F70D0Ev);
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+    this->items.Clear();
+    for (i = 0; i < this->items2.Size(); i++) {
+        delete this->items2.At(i);
+    }
+    this->items2.Clear();
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019BC0);
 #endif
