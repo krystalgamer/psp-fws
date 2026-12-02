@@ -957,9 +957,23 @@ s32 *func_0000385C(s32 *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004034);
+Str_000059C0 func_00004034(void) {
+    Str_000059C0 text;
+    paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    if (w != 0) {
+        w->vfuncB4(&text, 0);
+    }
+    return text;
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000409C);
+Str_000059C0 func_0000409C(void) {
+    Str_000059C0 text;
+    paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    if (w != 0) {
+        w->vfuncB4(&text, 0);
+    }
+    return text;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1306,7 +1320,14 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000509C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004604);
+void func_00004604(void) {
+    if (D_00008950.mode == 0) {
+        func_00002170();
+    } else {
+        func_000029BC(0, 0);
+    }
+    func_00003998(0, 0.0f);
+}
 #endif
 
 #if FW_VERSION < 201

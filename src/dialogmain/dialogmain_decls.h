@@ -648,7 +648,9 @@ extern s32 D_00008D78;
 extern s32 D_00008D84;
 extern char D_00008D98[];
 extern char D_00008DAC[];
+extern char D_00008DBC[];
 extern s32 D_00008DC8;
+extern char D_00008DD4[];
 extern char D_00008DE0[];
 extern char D_00008E1C[];
 extern char D_00008E30[];
@@ -890,6 +892,12 @@ void func_00003AFC(s32 motion, float t);
 void func_00003B68(u8 show, float t);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
+#ifdef __cplusplus
+Str_000059C0 func_00004034(void);
+#endif
+#ifdef __cplusplus
+Str_000059C0 func_0000409C(void);
+#endif
 u8 func_000042B4(u8 state);
 void func_00004358(s32 kind);
 u8 func_000043A8(u8 state);
