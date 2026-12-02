@@ -770,16 +770,23 @@ public:
 #endif
 
 /* sceLibSysfile structures are packed (their u16/u32 fields are read byte by byte) */
+/* a PARAM.SFO index entry */
 typedef struct __attribute__((packed)) SfIndexEntry {
     u16 keyOffset;
-    u8 unk2[0xE];
+    u8 align;
+    u8 type;
+    u32 size;
+    u32 maxSize;
+    u32 dataOffset;
 } SfIndexEntry;
 typedef struct __attribute__((packed)) SfNamedEntry {
     u32 unk0;
     u32 name;               /* const char * */
 } SfNamedEntry;
 typedef struct __attribute__((packed)) SfTable {
-    u8 unk0[0x10];
+    u32 unk0;
+    s32 version;            /* 0x4: (major << 8) | minor */
+    u8 unk8[8];
     u32 count;
 } SfTable;
 typedef struct __attribute__((packed)) SfFile {
@@ -2762,6 +2769,8 @@ void func_0001C490(s32 arg0, s32 arg1, s32 arg2);
 void func_0001C4B4(SfFile *f, void *entry);
 s32 func_0001C570(s32, s32, s32, s32);
 s32 func_0001C9B0(SfFile *f);
+s32 func_0001CACC(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);
+s32 func_0001CCD0(SfFile *f, s32 *table, s32 *major, s32 *minor);
 s32 func_0001CE7C(SfFile *f, s32 a, s32 b, s32 c);
 s32 func_0001D034(void *arg0);
 s32 func_0001D04C(s32);
