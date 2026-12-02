@@ -2494,7 +2494,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006B1C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00005EF8(s32 arg0) {
+    Class_00020CB8 *p = (Class_00020CB8 *) arg0;
+
+    if (p->unk58 != 0) {
+        delete p->unk58;
+        p->unk58 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005EF8);
+#endif
 #endif
 
 #if FW_VERSION < 271
