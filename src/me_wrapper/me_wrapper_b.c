@@ -1,0 +1,164 @@
+/* cflags: -O2 -frename-registers */
+/* compiler[280]: 1.9.2 */
+/* compiler[271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "k1.h"
+#include "me_wrapper_decls.h"
+
+typedef struct {
+    u8 unk0[0x24];
+    void *unk24;
+    void *unk28;
+} MeAuBuf;
+
+#if FW_VERSION < 150
+extern SceUID D_00001A34;
+s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+
+/* 1.00 takes nine fixed arguments; callers use the variadic prototype */
+s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_3D5F109C");
+
+s32 meRpcCall(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    volatile s32 *rpc = (volatile s32 *)0xBFC00600;
+    s32 ret;
+
+    sceKernelWaitSema(D_00001A30, 1, NULL);
+    rpc[0] = cmd;
+    rpc[2] = a1;
+    rpc[3] = a2;
+    rpc[4] = a3;
+    rpc[5] = a4;
+    rpc[6] = a5;
+    rpc[7] = a6;
+    rpc[8] = a7;
+    rpc[9] = a8;
+    sceDdrFlush(5);
+    sceSysregInterruptToOther();
+    sceKernelWaitEventFlag(D_00001A34, 1, 0x20, NULL, NULL);
+    ret = rpc[10];
+    sceKernelSignalSema(D_00001A30, 1);
+    return ret;
+}
+
+s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
+
+s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("sceMeWrapper_driver_D1EA3DFD");
+
+s32 meRpcCallFlush(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    volatile s32 *rpc = (volatile s32 *)0xBFC00600;
+    s32 ret;
+
+    sceKernelDcacheWritebackInvalidateAll();
+    sceKernelWaitSema(D_00001A30, 1, NULL);
+    rpc[0] = cmd;
+    rpc[2] = a1;
+    rpc[3] = a2;
+    rpc[4] = a3;
+    rpc[5] = a4;
+    rpc[6] = a5;
+    rpc[7] = a6;
+    rpc[8] = a7;
+    rpc[9] = a8;
+    sceDdrFlush(5);
+    sceSysregInterruptToOther();
+    sceKernelWaitEventFlag(D_00001A34, 1, 0x20, NULL, NULL);
+    ret = rpc[10];
+    sceKernelSignalSema(D_00001A30, 1);
+    return ret;
+}
+
+void sceMeWrapper_driver_04AFF68E(void) {
+    sceKernelWaitSema(D_00001A30, 1, NULL);
+}
+
+void sceMeWrapper_driver_B97B15D7(void) {
+    sceKernelSignalSema(D_00001A30, 1);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/me_wrapper_b", func_00001498);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00001200(void) {
+    while (*(volatile s32 *)0xBFC00700 != -2)
+        ;
+    sceDdrFlush(8);
+    sceSysregMeResetEnable();
+    sceSysregMeBusClockDisable();
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 func_00001624(s32 unused, SceUID *evf) {
+    sceKernelSetEventFlag(*evf, 1);
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/me_wrapper_b", sceMeWrapperInit);
+#endif
+
+#if FW_VERSION == 100
+s32 sceMeWrapperInit(void) {
+    func_00001070();
+    sceKernelRegisterSysEventHandler(&D_000019F0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
+s32 sceMeWrapperEnd(void) {
+    sceSysregVmeResetEnable();
+    sceSysregAvcResetEnable();
+    sceSysregMeResetEnable();
+    sceSysregMeBusClockDisable();
+    sceKernelUnregisterSysEventHandler(&D_000019F0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/me_wrapper_b", func_000015EC);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00001200(void);
+s32 func_00000EE4(void);
+s32 func_00001368(void);
+s32 func_0000145C(void);
+
+s32 func_000012D8(s32 ev_id) {
+    switch (ev_id) {
+    case 0x400B:
+        return func_00001200();
+    case 0x402:
+        return func_00000EE4();
+    case 0x1000B:
+        return func_00001368();
+    case 0x100002:
+        return func_0000145C();
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/me_wrapper_b", func_00001368);
+
+s32 func_0000145C(void) {
+    while (*(volatile s32 *)0xBFC00700 == -3)
+        ;
+    sceMeWrapper_driver_B97B15D7();
+    *(volatile s32 *)0xBFC00700 = 0;
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/me_wrapper_b", func_00001918);
+
+INCLUDE_RODATA("nonmatchings/me_wrapper_b", D_00002048);
+#endif
