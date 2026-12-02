@@ -969,7 +969,9 @@ typedef struct VshDims {
 struct Unk_D_0003089C {
     s32 slotCount;
     VmSlot slots[4];
-    u8 unk24[0x14];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
     s32 unk38;
     s32 unk3C;
     s32 unk40;
@@ -1721,7 +1723,7 @@ void func_00005CF8(void);
 void func_00005ED8(s32 arg0);
 void func_000060CC(s32 arg0, void *arg1);
 s32 func_000060EC(void);
-void func_000061D4(s32 a);
+void func_000061D4(u32 mode);
 void func_00006300(s32 arg0, void *arg1);
 void func_00006378(s32, s32);
 #ifdef __cplusplus
@@ -2028,6 +2030,7 @@ M2C_UNK func_00015838(...);
 void func_00015950(Unk_D_0003089C *);
 s32 func_00015A70(s32);
 s32 func_00015B4C(Unk_D_0003089C *m);
+s32 func_00016208(Unk_D_0003089C *m, s32 lo, s32 hi);
 void func_000162C8(struct Unk_func_000162C8_0 *arg0);
 M2C_UNK func_00016310(void *, s32, s32);
 s32 func_000163A0(Unk_D_0003089C *m);
@@ -2066,6 +2069,7 @@ void func_0001AC5C(void *arg0);
 u8 func_0001AE48(struct Unk_D_0003089C *arg0);
 s32 func_0001AE60(void);
 s32 func_0001AE68(void);
+s32 func_0001B030(Unk_D_0003089C *m, s32 a);
 s32 func_0001BCE4(s32, s32);
 s32 func_0001BD80(void);
 s32 func_0001BF38(Unk_D_0003089C *arg0);

@@ -5939,7 +5939,54 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00007480);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_000061D4);
+void func_000061D4(u32 mode) {
+    s32 next;
+
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    default:
+        return;
+    case 5:
+        {
+            s32 hi = D_0003089C->unk30;
+            s32 lo = hi & 0xFFFF;
+            hi >>= 16;
+            D_0003089C->xmbar->Redraw(hi, func_00016208(D_0003089C, lo, hi));
+        }
+        next = 2;
+        break;
+    case 6:
+        if (func_0001B030(D_0003089C, 6) == 2) {
+            D_0003089C->unk50 = 1;
+            return;
+        }
+        next = 4;
+        break;
+    case 7:
+        {
+            s32 hi = D_0003089C->unk30;
+            s32 lo = hi & 0xFFFF;
+            hi >>= 16;
+            D_0003089C->xmbar->Redraw(hi, func_00016208(D_0003089C, lo, hi));
+        }
+        next = 5;
+        break;
+    case 8:
+        {
+            s32 hi = D_0003089C->unk30;
+            s32 lo = hi & 0xFFFF;
+            hi >>= 16;
+            D_0003089C->xmbar->Redraw(hi, func_00016208(D_0003089C, lo, hi));
+        }
+        next = 1;
+        break;
+    }
+    func_00006378(mode, next);
+}
 
 void func_00006300(s32 arg0, void *arg1) {
     s32 temp_s0;
