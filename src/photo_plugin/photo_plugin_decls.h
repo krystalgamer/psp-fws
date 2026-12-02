@@ -46,6 +46,9 @@ public:
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
     int InsertItem(int);
+    int FocusGlobal(float);
+    int FocusLocal(float);
+    int SetOtherItemAlpha(float, float, float);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -531,6 +534,14 @@ typedef struct PhJobRec {
     void (*done)(s32 status, s32 arg);
     s32 arg;
 } PhJobRec;
+
+#ifdef __cplusplus
+/* an object holding its list widget at +0x4 (real class unknown) */
+struct PhListHolder {
+    s32 unk0;
+    paf::PhXmList *list;
+};
+#endif
 
 #ifdef __cplusplus
 /* an object holding its list widget at +0x20 (real class unknown) */
@@ -2052,8 +2063,9 @@ struct VWStrC {
 };
 #endif
 
+extern char D_00021DD0[];
 extern char D_00022A0C[];
-extern s32 D_00022E94;
+extern char D_00022E94[];
 extern s32 D_00022EC0;
 extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00023A2C;
@@ -2321,6 +2333,7 @@ void func_00002838(s32 arg0, void *arg1);
 void func_00002874(s32 arg0, void *arg1);
 void func_000028B0(paf::PhWidget *w);
 void func_00002914(void *arg0, void *arg1);
+void func_0000293C(s32 close);
 void func_00002940(void *arg0, void *arg1);
 void func_0000296C(void);
 void func_00002B54(void);
@@ -2387,6 +2400,7 @@ void func_0000729C(void ***);
 s32 func_000074B8(void *arg0);
 void func_00007820(struct Unk_func_00007820_0 *arg0);
 void func_0000789C(struct Unk_func_0000789C_0 *arg0);
+void func_00007974(s32 p);
 void func_00007F60(s32 obj);
 void func_00008AF8(s32 arg0);
 void func_00008CD0(s32 **arg0);
@@ -2476,15 +2490,18 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 M2C_UNK func_0000C488(void *);
 void func_0000C548(s32 a);
-s32 func_0000C650(void);
+void func_0000C650(void);
 void func_0000C6D4(void);
 void func_0000C758(void *arg0, s32 arg1);
 void func_0000C77C(void *arg0, s32 arg1);
 void func_0000C974(...);
 void func_0000CAA8(PhWidgetHolder *h, u8 show);
-void func_0000CAFC(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+void func_0000CAFC(PhListHolder *h, u8 global);
+#endif
 void func_0000CB80(PhWidgetHolder *h);
 void func_0000CBD8(PhWidgetHolder *h);
+void func_0000CD38(s32 p, s32 a);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
 void func_0000CF88(void *self, s32 x, void *ev, s32 y);
@@ -2495,12 +2512,14 @@ void func_0000D3BC(struct Unk_func_0000D3BC_0 *arg0);
 M2C_UNK func_0000D3F4(void *);
 void func_0000D75C(void);
 void func_0000D990(void *arg0);
-s32 func_0000D9C8(s32);
+void func_0000D9C8(s32 p);
+void func_0000DA8C(s32 p);
 void func_0000DB60(s32 arg0, s32 arg1);
 void func_0000DB98(void *arg0);
 s32 func_0000DBD0(s32);
 M2C_UNK func_0000DDC0(s32);
 void func_0000DE08_v260(s32 arg0, s32 arg1);
+void func_0000DE8C(s32 close);
 void func_0000DF20(void);
 void func_0000DF48(void);
 M2C_UNK func_0000DF58(s32);
@@ -2515,6 +2534,7 @@ void func_0000EE0C(struct Unk_func_0000EE0C_0 *arg0);
 void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list);
 #endif
 void func_0000EFA0(struct Unk_func_0000EFA0_0 *arg0, struct Unk_vt_func_0000EFA0_arg1 **arg1);
+void func_0000EFBC(s32 widget, void *event);
 void func_0000F00C(struct Unk_func_0000F00C_0 *arg0);
 void func_0000F050(struct Unk_func_0000F050_0 *arg0);
 M2C_UNK func_0000F06C(void *);
