@@ -93,11 +93,65 @@ void sceVshCommonGui_68778E5A(void) {
 INCLUDE_ASM("nonmatchings/common_gui", sceVshCommonGui_44961EFA);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION < 201
+// symbol: _ZN3vsh26ShowButtonNavigation_EnterEb
+
+int vsh::ShowButtonNavigation_Enter(bool show) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
+    CgSysIface *iface;
+
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            return iface->unk68(show);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh26ShowButtonNavigation_EnterEb);
+#endif
 
+#if FW_VERSION < 201
+// symbol: _ZN3vsh25ShowButtonNavigation_BackEb
+
+int vsh::ShowButtonNavigation_Back(bool show) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
+    CgSysIface *iface;
+
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            return iface->unk6C(show);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh25ShowButtonNavigation_BackEb);
+#endif
 
+#if FW_VERSION < 201
+// symbol: _ZN3vsh27ShowButtonNavigation_OptionEb
+int vsh::ShowButtonNavigation_Option(bool show) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
+    CgSysIface *iface;
+
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            return iface->unk70(show);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh27ShowButtonNavigation_OptionEb);
 #endif
 

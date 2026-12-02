@@ -40,7 +40,21 @@ INCLUDE_RODATA("nonmatchings/common_gui_0008C8", D_00003324);
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000AC8);
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00003A50);
+bool func_00003A50(s32 type) {
+    bool r;
+    switch (type) {
+    case 0:
+        r = true;
+        break;
+    case 1:
+        r = true;
+        break;
+    default:
+        r = false;
+        break;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 310

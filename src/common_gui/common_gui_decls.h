@@ -31,8 +31,22 @@ namespace vsh {
     void GetString_Cancel();
     void GetString_OK();
     void Infobar_Close();
+    int ShowButtonNavigation_Enter(bool show);
+    int ShowButtonNavigation_Back(bool show);
+    int ShowButtonNavigation_Option(bool show);
+    int Infobar_IsOpened();
 }
 }
+#if FW_VERSION < 260
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale locale);
+    const wchar_t *GetString_Back(Locale locale);
+    const wchar_t *GetString_Option(Locale locale);
+}
+}
+#endif
 namespace vsh {
 class MessageDialog {
 public:
@@ -41,6 +55,16 @@ public:
 };
 }
 #endif
+
+/* interface 1 of the "system_plugin" view (function table) */
+typedef struct CgSysIface {
+    void *unk0[16];
+    int (*unk40)(void);         /* infobar opened? */
+    void *unk44[9];
+    int (*unk68)(bool show);    /* button navigation: enter */
+    int (*unk6C)(bool show);    /* back */
+    int (*unk70)(bool show);    /* option */
+} CgSysIface;
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000037F0 is data (vptr = label - 8 + 8) */
@@ -150,11 +174,16 @@ struct PhList {
 #endif
 
 extern func_ptr D_00003234[];
+extern char D_00003250[];
 extern s32 D_00003264;
-extern s32 D_00003314;
+#if FW_VERSION < 260
+extern const wchar_t D_00003284[];
+#endif
+extern char D_00003314[];
 extern M2C_UNK D_000037F0;
 extern M2C_UNK D_00003920;
 extern s32 D_00003934;
+extern char D_0000393C[];
 extern s32 D_00003B00;
 extern s32 D_00003B04;
 extern s32 D_00004344;
@@ -187,7 +216,11 @@ void _ZN3vsh16GetString_OptionEv(void);
 M2C_UNK func_00000000(...);
 void func_00000438(s32 arg0, s32 arg1);
 s32 func_00000488(s32, s32, s32);
+#if FW_VERSION < 260
+const wchar_t *func_000005CC(const char *name, Locale locale);
+#else
 s32 func_000005CC(s32);
+#endif
 void func_0000061C(void);
 void func_0000063C(void);
 void func_000006DC(void);
@@ -198,9 +231,11 @@ void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
 void func_00000F4C(void *arg0, s32 arg1);
 void func_00000F6C(struct Unk_func_00000F6C_0 *arg0, s32 arg1);
+s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, float f, s32 a8, s32 a9, s32 a10);
 void func_000017BC(void);
 void func_000017C4(void);
 void func_000017CC(void);
+void func_0000295C(s32 a0, s32 a1, s32 a2, paf::View *view);
 M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
 void func_00002CE8(void);
 void func_00002D08(void);
@@ -215,6 +250,7 @@ s32 func_00003588(s32);
 s32 func_000035B8(s32);
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+bool func_00003A50(s32 type);
 void func_000044F8(void);
 void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
 s32 *func_00006DB8(void);
@@ -232,16 +268,23 @@ M2C_UNK scePaf_6615D1B8(s32);
 M2C_UNK scePaf_6C3BBB68(s32);
 M2C_UNK scePaf_7C960C90(s32);
 M2C_UNK scePaf_9ADF22F7(s32);
+#if FW_VERSION < 260
+const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, Locale locale);
+#endif
 M2C_UNK scePaf_D88ADD11(s32);
 M2C_UNK scePaf_FA05BF7B(s32);
 M2C_UNK scePaf_FE575092(s32);
 void sceVshCommonGui_00FBD201(void);
 void sceVshCommonGui_0131C97D(s32 *arg0);
+s32 sceVshCommonGui_1A6F3382(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6);
 void sceVshCommonGui_25AC25C0(void);
 void sceVshCommonGui_30FA68C3(void);
 s32 sceVshCommonGui_37296C55(void **arg0);
 void sceVshCommonGui_3E737100(void);
 void sceVshCommonGui_450F3CF0(s32 *arg0);
+#if FW_VERSION < 260
+const wchar_t *sceVshCommonGui_473110B6(Locale locale);
+#endif
 void sceVshCommonGui_5C700F6F(void);
 void sceVshCommonGui_68778E5A(void);
 void sceVshCommonGui_6BC16C05(void);
@@ -252,8 +295,12 @@ void sceVshCommonGui_87B1CFE5(s32 *arg0);
 void sceVshCommonGui_8F414E35(s32 *arg0);
 void sceVshCommonGui_9F196654(s32 *arg0);
 void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2);
+s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f);
 s32 sceVshCommonGui_C1660004(void);
 void sceVshCommonGui_C9529428(void);
+#if FW_VERSION < 260
+const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale);
+#endif
 void sceVshCommonGui_DDDE22B1(s32 *arg0);
 void sceVshCommonGui_E9B8D6AB(void);
 M2C_UNK *sceVshCommonGui_EBB7B7DE(void);

@@ -7,10 +7,10 @@
 
 #if FW_VERSION >= 152 && FW_VERSION < 271
 /* upstream: libgcc dp-bit.c (_df_to_sf.o), tree: 1.6.1 */
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/__truncdfsf2.c"
 # 1 "<built-in>"
 # 1 "<command line>"
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/__truncdfsf2.c"
 
 
 
@@ -370,7 +370,7 @@ extern SFtype func_00010834 (fp_class_type, unsigned int, int, USItype);
 
 
 
-extern SFtype func_000106F8 (DFtype);
+extern SFtype __truncdfsf2 (DFtype);
 # 51 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c" 2
 # 143 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 extern const fp_number_type __thenan_df;
@@ -425,7 +425,7 @@ extern FLO_type __pack_d ( fp_number_type * );
 extern SFtype func_00010834 (fp_class_type, unsigned int, int, USItype);
 # 1517 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 SFtype
-func_000106F8 (DFtype arg_a)
+__truncdfsf2 (DFtype arg_a)
 {
   fp_number_type in;
   USItype sffrac;
@@ -443,15 +443,15 @@ func_000106F8 (DFtype arg_a)
 
   return func_00010834 (in.class, in.sign, in.normal_exp, sffrac);
 }
-# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c" 2
+# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/__truncdfsf2.c" 2
 #endif
 
 #if FW_VERSION < 152
 /* upstream: libgcc dp-bit.c (_df_to_sf.o), tree: 1.6.1 */
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/__truncdfsf2.c"
 # 1 "<built-in>"
 # 1 "<command line>"
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/__truncdfsf2.c"
 
 
 
@@ -811,7 +811,7 @@ extern SFtype func_00010834 (fp_class_type, unsigned int, int, USItype);
 
 
 
-extern SFtype func_000106F8 (DFtype);
+extern SFtype __truncdfsf2 (DFtype);
 # 51 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c" 2
 # 143 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 extern const fp_number_type __thenan_df;
@@ -866,7 +866,7 @@ extern FLO_type __pack_d ( fp_number_type * );
 extern SFtype func_00010834 (fp_class_type, unsigned int, int, USItype);
 # 1517 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 SFtype
-func_000106F8 (DFtype arg_a)
+__truncdfsf2 (DFtype arg_a)
 {
   fp_number_type in;
   USItype sffrac;
@@ -884,9 +884,9 @@ func_000106F8 (DFtype arg_a)
 
   return func_00010834 (in.class, in.sign, in.normal_exp, sffrac);
 }
-# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000106F8.c" 2
+# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/__truncdfsf2.c" 2
 #endif
 
 #if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/osk_plugin___truncdfsf2", func_000106F8);
+INCLUDE_ASM("nonmatchings/osk_plugin___truncdfsf2", __truncdfsf2);
 #endif

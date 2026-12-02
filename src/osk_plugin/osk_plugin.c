@@ -5,10 +5,10 @@
 #include "common.h"
 #include "osk_plugin_decls.h"
 
-template <> paf::SurfaceRCPtr<Rc_00005664> &paf::SurfaceRCPtr<Rc_00005664>::operator=(Rc_00005664 *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
-/* the module's instance of the paf smart pointer for Rc_00005664 (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000000);
@@ -2200,8 +2200,20 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000664);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000750);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000006D8);
+#endif
+
+#if FW_VERSION == 100
+void func_000006D8(const u16 *text)
+{
+    const float time = 300.0f;
+
+    sce_paf_private_wcscpy(D_0000F2B4, text);
+    D_0000F2B0 = (paf::PhWidget *) D_0000F140->FindWidget(D_0001175C);
+    D_0000F2B0->SetAnim(0x1000002, time, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    D_0000F2B0->SetTimeout(0xF, time, func_00000664, 0);
+}
 #endif
 
 #if FW_VERSION < 260
@@ -2716,9 +2728,28 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002830);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002D00);
+#endif
 
+#if FW_VERSION == 100
+void func_00002EE8(s32 arg)
+{
+    s8 kind = func_00004FB4(D_0000F14C);
+    s8 i;
+
+    for (i = 0; i < 0x50; i++) {
+        if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+            func_00002D00(arg, i + func_00002FA8(D_0000D528[i].kind));
+            return;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002EE8);
+#endif
 
+#if FW_VERSION < 150
 void func_00002F9C(void) {
     D_0000F156 = 0;
 }
@@ -2885,11 +2916,19 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004B30);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003BAC);
+
+void func_00003E90(paf::PhWidget *w)
+{
+    w->SetStyle(0, 0x19, 3);
+    w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
-
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 #endif
 
@@ -3091,18 +3130,34 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004F50);
 #endif
 
 #if FW_VERSION < 260
-s8 func_00004FB4(s32 arg0) {
-    return M2C_FIELD(sce_paf_private_bsearch(arg0, &D_0000D384, 0x15, 0x14, func_00001B34), s8 *, 0x10);
+s8 func_00004FB4(const char *name) {
+    return ((OskKeyKind *) sce_paf_private_bsearch(name, D_0000D384, 0x15, sizeof(OskKeyKind), func_00001B34))->kind;
 }
 
-s32 func_00004FE8(s32 arg0, s32 arg1) {
-    return arg0 != M2C_FIELD(sce_paf_private_bsearch(arg1, &D_0000D384, 0x15, 0x14, func_00001B34), s8 *, 0x10);
+s32 func_00004FE8(s32 kind, const char *name) {
+    return kind != ((OskKeyKind *) sce_paf_private_bsearch(name, D_0000D384, 0x15, sizeof(OskKeyKind), func_00001B34))->kind;
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000503C);
+#endif
 
+#if FW_VERSION == 100
+void func_0000515C(void)
+{
+    if (D_0000F334 != 0) {
+        sceVshCommonGui_D4353F96(D_0000F338, D_0000F33C.c_str(), D_0000F348.c_str());
+    }
+    D_0000F338 = 0;
+    D_0000F33C.Assign(D_00012110);
+    D_0000F348.Assign(D_00012110);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000515C);
+#endif
 
+#if FW_VERSION < 260
 void func_00006B90(s32 arg0) {
     ((paf::Module *) (arg0))->paf::Module::SetInterface(1, (void*) ((s32) &D_0000E3FC));
 }
@@ -3145,28 +3200,28 @@ void VWStr::Assign(const u16 *s) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000547C(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
-    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
+    this->ptr = o.ptr;
+    AddRef();
 }
 #endif
 
 #if FW_VERSION < 260
-void func_0000545C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
+    this->ptr = p;
+    AddRef();
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0000547C(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
-    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
+    this->ptr = o.ptr;
+    AddRef();
 }
 #endif
 
 #if FW_VERSION < 260
-template <> paf::SurfaceRCPtr<Rc_00005664> &paf::SurfaceRCPtr<Rc_00005664>::operator=(Rc_00005664 *p) {
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
             delete this->ptr;
@@ -3208,7 +3263,7 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }
