@@ -12,80 +12,6 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
-namespace paf {
-class DateTime {
-public:
-    static DateTime Now();
-
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class Framework {
-public:
-    ~Framework();
-    int Run(int speed);
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int id, int value);
-};
-class PhAppear {
-public:
-    static PhSRender *ShadowRender();
-};
-class PhAppearXmItem {
-public:
-    static void SetDefaultLabelColor(vec4 const &color);
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhModel : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetPatchDivide(int n);
-    void SetCurrentMotion(int motion, float t);
-};
-class PhScene : public PhWidget {
-public:
-    PhWidget *GetCamera(int i) const;
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
 }
@@ -183,12 +109,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class Str_000010D4 {
 public:
     char *buf;
     s32 len;
     s32 unk8;
+    Str_000010D4() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_000010D4(const char *s) : buf((char *) &PRX_ZERO), len(0) {
+        *this = s;
+    }
     ~Str_000010D4();
     Str_000010D4 &operator=(const Str_000010D4 &o) __asm__("_ZN4VStraSERKS_");
     Str_000010D4 &operator=(const char *s) __asm__("func_000011EC");
@@ -251,6 +182,7 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_000010D4 str;
+    VMapVal(s32 a, s32 b) : unk0(a), unk4(b) {}
 };
 #endif
 
@@ -294,9 +226,109 @@ public:
     s32 count;
     VMapNode *First() __asm__("func_00001A3C");
     void Clear();
+    VMapVal &operator[](const Str_000010D4 &key) __asm__("func_000013A8");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00001804");
     VMapInsertResult Insert(const VMapPair &kv);
 };
+#endif
+
+#ifdef __cplusplus
+void func_0000138C(VMap *m);
+/* 1.00 layout */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_0000138C(&this->map);
+    }
+    Str_000010D4 name;
+    Str_000010D4 module;
+    void (*unk18)(void);
+    s32 unk1C;
+    void (*unk20)(void);
+    Str_000010D4 rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    ~Framework();
+    int Run(int speed);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int id, int value);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(vec4 const &color);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetPatchDivide(int n);
+    void SetCurrentMotion(int motion, float t);
+};
+class PhScene : public PhWidget {
+public:
+    PhWidget *GetCamera(int i) const;
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
 #endif
 
 typedef void (*func_ptr)(void);
@@ -638,7 +670,7 @@ s32 func_0000024C(void);
 void func_00000414(void);
 s32 func_000004B4(void);
 s32 func_000004C8(void);
-s32 func_0000050C(void);
+void func_0000050C(void);
 void func_000005A8(s32 arg0);
 void func_00000D68(void);
 void func_00000DC4(void);

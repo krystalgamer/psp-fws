@@ -196,6 +196,7 @@ public:
         } value;
     };
     class InitParam;    /* defined in the module decls */
+    static void Load(const InitParam &param, void (*cb)(View *));
     SurfaceRCPtr<Surface> GetTexture(const char *name) const;
     void PageOpen(char const*, int, int);
     void PageClose(char const*);
