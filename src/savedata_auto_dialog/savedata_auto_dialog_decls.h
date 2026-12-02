@@ -598,6 +598,8 @@ public:
 class Arr_0000B39C {
 public:
     Arr_0000B39C(const VAlloc_0000B39C &a = VAlloc_0000B39C());
+    ~Arr_0000B39C();
+    void Clear();
     VArrElem *data;
     s32 count;
     s32 capacity;
@@ -606,6 +608,7 @@ public:
 class Arr_0000A670 {
 public:
     Arr_0000A670(const VAlloc_0000A670 &a = VAlloc_0000A670());
+    ~Arr_0000A670();
     VArrElem *data;
     s32 count;
     s32 capacity;

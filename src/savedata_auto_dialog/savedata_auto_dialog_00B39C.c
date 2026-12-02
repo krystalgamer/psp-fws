@@ -18,7 +18,7 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B3AC);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", _ZN12Arr_0000B39CD1Ev);
 
 Arr_0000B438::Arr_0000B438(const VAlloc_0000B438 &) : data(NULL), count(0), capacity(0) {
 }
@@ -48,7 +48,7 @@ void Arr_0000B438::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B4CC);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", _ZN12Arr_0000B39C5ClearEv);
 
 void func_0000B554(SuList *l) {
     SuListNode *n;

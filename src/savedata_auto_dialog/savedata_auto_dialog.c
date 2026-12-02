@@ -3123,7 +3123,7 @@ Class_0001FE30::~Class_0001FE30() {
     temp_s1 = ((char *)this + 0x24);
     func_0000A710((s32) temp_s1);
     func_0000A6D0((s32) temp_s1);
-    func_0000A680((s32) (((char *)this + 4)));
+    ((Arr_0000A670 *) ((char *) this + 4))->~Arr_0000A670();
 }
 #endif
 
@@ -3251,7 +3251,11 @@ void func_0000A670(void *arg0) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN12Arr_0000A670D1Ev);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A680);
+#endif
 
 void func_0000A6C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -3301,11 +3305,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AAFC);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+Class_0001FE50::~Class_0001FE50() {
+    unk28.Clear();
+    unk8.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D0Ev);
+#endif
 
 void func_0000ACC8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
