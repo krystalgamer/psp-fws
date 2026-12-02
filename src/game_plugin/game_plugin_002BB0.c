@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
@@ -144,14 +145,14 @@ Str_00000E88::~Str_00000E88() {
 #endif
 
 #if FW_VERSION < 282
-void func_00003B64(s32 arg0, s32 arg1) {
-    s32 var_v0;
+void func_00003B64(s32 str, const u16 *s)
+{
+    s32 len = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    if (s != 0) {
+        len = sce_paf_private_wcslen(s);
     }
-    func_00003F78(arg0, arg1, var_v0);
+    func_00003F78(str, s, len);
 }
 #endif
 
@@ -1369,7 +1370,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006700);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00006768(void)
+{
+    D_000116C8 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006768);
 #endif
 

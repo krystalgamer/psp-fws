@@ -53,9 +53,33 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000799C);
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000861C);
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000896C);
+#if FW_VERSION == 100
+s32 func_0000896C(void)
+{
+    SceIoStat st;
 
+    if (sceIoGetstat("disc0:/PSP_GAME/SYSDIR", &st) == 0) {
+        return 0;
+    }
+    return 0x801085FF;
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000896C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_000089A0(void)
+{
+    SceIoStat st;
+
+    if (sceIoGetstat("ms0:/PSP/GAME", &st) == 0) {
+        return 0;
+    }
+    return 0x801085FF;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000089A0);
+#endif
 
 #if FW_VERSION < 282
 s32 func_00007D98(void) {

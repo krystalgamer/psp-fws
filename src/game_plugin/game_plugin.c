@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
@@ -230,7 +231,7 @@ INCLUDE_ASM("nonmatchings/game_plugin", func_00000BB8);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000DA8);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000DEC);
+INCLUDE_ASM("nonmatchings/game_plugin", _ZN11PmPageArrayD1Ev);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000E68);
 
@@ -309,7 +310,7 @@ void func_000006B8(void) {
 
 #if FW_VERSION >= 282
 s32 func_000004E8(s32 arg0) {
-    func_00008160(( Unk_func_00008160_0*) &D_0001247C, arg0);
+    func_00008160(&D_0001247C, arg0);
     return 0;
 }
 
