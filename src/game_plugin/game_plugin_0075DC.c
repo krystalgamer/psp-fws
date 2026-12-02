@@ -189,7 +189,39 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_000110D8);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)
+{
+    if (D_000116C8 != 0) {
+        return D_000116C8;
+    }
+    Str_00000E88Local msg;
+
+    switch (err) {
+    case (s32) 0x80108505:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del_ms_locked", -1);
+        break;
+    case (s32) 0x80108506:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del", -1);
+        break;
+    case (s32) 0x80108507:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del_ms_no_access", -1);
+        break;
+    default:
+        msg.str = (const u16 *) scePaf_BB3CBD19(D_0001157C.view, "msgshare_error_del", -1);
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        break;
+    }
+    if (cb == 0) {
+        cb = func_000076A0;
+    }
+    D_0001157C.unk8->PlaySound(D_00010FE4);
+    D_000116C8 = sceVshCommonGui_1A6F3382(w, &msg.str, 2, (void (*)(s32, paf::PhWidget *)) cb, a4, 0, arg);
+    return D_000116C8;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006994);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

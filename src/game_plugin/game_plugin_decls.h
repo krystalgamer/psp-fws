@@ -916,6 +916,7 @@ extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
 extern const float D_00010EA8;
+extern const char D_00010FE4[];
 extern const char D_00011378[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
@@ -1332,6 +1333,9 @@ void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
 #endif
 void func_00006974(void);
 #ifdef __cplusplus
+s32 func_00006994(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4);
+#endif
+#ifdef __cplusplus
 void func_00006B24(bool on, float t);
 #endif
 void func_00006B84(float t);
@@ -1534,6 +1538,9 @@ s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plan
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
+#ifdef __cplusplus
+s32 sceVshCommonUtil_7EEFA381(Str_00000E88 *str, s32 err);
+#endif
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
