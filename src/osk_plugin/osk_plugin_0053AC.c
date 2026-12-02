@@ -388,7 +388,44 @@ s32 func_00007E9C(OskEdit *o, const void *src)
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000AB98);
+void func_0000AB98(OskEdit *o)
+{
+    if (o->view == 0) {
+        return;
+    }
+    if (o->text418 == 0) {
+        o->text418 = (paf::PhText *) o->view->FindWidget(D_00012230);
+    }
+    if (o->text410 == 0) {
+        o->text410 = (paf::PhText *) o->view->FindWidget(D_00012228);
+    }
+    if (o->text418 == 0 || o->text410 == 0) {
+        return;
+    }
+    if (o->unk454 == 1) {
+        o->unk458 = 0;
+        if (o->unk468 > 0) {
+            o->unk460 += o->unk468;
+            o->unk468 = 0;
+        }
+        sce_paf_private_printf(D_0000CAB0, o->unk470);
+        if (o->onCommit != 0) {
+            o->onCommit(o->cbArg, 0);
+        }
+        func_0000B1C0(o, o->unk480);
+        func_00009C14();
+        o->unk484 = 0;
+        if (o->unk468 > 0) {
+            o->unk460 = o->unk464 + o->unk468;
+        }
+        s32 p = o->unk460;
+        o->unk470 = 0;
+        o->unk468 = 0;
+        o->unk464 = p;
+        o->unk46C = p;
+        sce_paf_private_printf(D_0000CAC4, 0);
+    }
+}
 
 void func_00008164(OskEdit *o)
 {
@@ -487,7 +524,45 @@ void func_0000AD44(s32 arg0, void *arg1, s32 arg2, void *arg3) {
     sceCccUTF16toSJIS(arg1, arg2, arg3);
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008408);
+void func_00008408(OskEdit *o, s32 mode)
+{
+    o->text418->vfunc68(0x27, 1);
+    if (o->unk468 > 0) {
+        o->text418->ShowCaret(0);
+    } else {
+        o->text418->ShowCaret(1);
+        func_00008618(o, o->unk460);
+    }
+    if (o->unk470 == 0) {
+        o->unk46C = o->unk460;
+    }
+    if (o->unk468 == 0) {
+        o->unk464 = o->unk460;
+    }
+    func_00008588(o);
+    switch (mode) {
+    case 0:
+        if (o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0) {
+            o->unk470 = 0;
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+        if (o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0) {
+            o->unk470 = 0;
+            o->unk46C = o->unk460;
+        }
+        if (o->unk468 > 0) {
+            o->text418->AddAttr((paf::PhTextAttrType) 0, o->unk464, o->unk468);
+        }
+        if (o->unk470 > 0) {
+            o->text418->AddAttr((paf::PhTextAttrType) 1, o->unk46C, o->unk470);
+        }
+        break;
+    }
+    func_00009C00(o->text418->GetTextLength(), o->unk460);
+}
 
 void func_00008588(void *arg0) {
     ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::RemoveAttr((paf::PhTextAttrType) (0), 0, (unsigned int) (((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength())));
