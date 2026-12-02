@@ -406,6 +406,11 @@ public:
     int SetPatchDivide(int n);
     void SetCurrentMotion(int motion, float t);
 };
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+    void ReleaseSurface();
+};
 class PhScene : public PhWidget {
 public:
     PhWidget *GetCamera(int i) const;
@@ -430,6 +435,7 @@ typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
+typedef struct PhText PhText;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct StrLocal StrLocal;
@@ -457,6 +463,9 @@ struct PhSRender {
     void *vptr;
 };
 struct PhScene {
+    void *vptr;
+};
+struct PhText {
     void *vptr;
 };
 struct Rc_00005B74 {
@@ -569,6 +578,9 @@ extern s32 D_00008964;
 extern s32 D_00008968;
 extern u8 D_0000896C;
 extern const DmBattLevels D_00008970;
+#ifdef __cplusplus
+extern Str_000059C0 D_00008974[3];
+#endif
 extern const char D_00008980[];
 extern const char D_00008998[];
 extern s32 D_000089A4;
@@ -882,10 +894,19 @@ u8 func_000042B4(u8 state);
 void func_00004358(s32 kind);
 u8 func_000043A8(u8 state);
 u8 func_0000449C(u8 state);
+#ifdef __cplusplus
+Str_000059C0 func_0000452C(const u16 *s);
+#endif
 void func_00004604(void);
 void func_00004650(void);
 #ifdef __cplusplus
 void func_00004658(paf::View *view);
+#endif
+#ifdef __cplusplus
+Str_000059C0 func_0000475C(const u16 *s);
+#endif
+#ifdef __cplusplus
+Str_000059C0 func_0000498C(const u16 *s);
 #endif
 void func_000049BC(void);
 const wchar_t *func_00004BFC(u16 key);
@@ -1065,6 +1086,7 @@ M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(...);
 M2C_UNK sce_paf_private_strlen(...);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
+int sce_paf_private_wcscmp(const u16 *a, const u16 *b);
 s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
