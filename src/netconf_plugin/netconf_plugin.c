@@ -4970,9 +4970,37 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000061B4);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003610);
 #endif
 
-#if FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006220);
+#if FW_VERSION == 100
+void func_00006220(paf::PhWidget *w, NetconfListItem *item)
+{
+    s32 index = item->index;
+    const u16 *text;
 
+    func_00003610(w, index, &text);
+    VWStrLocal str;
+    str.str.Assign(text);
+    w->vfuncB0(&str.str, (index << 16) | 0xC8);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006220);
+#endif
+
+#if FW_VERSION == 100
+void func_0000629C(paf::PhWidget *w, NetconfListItem *item)
+{
+    s32 index = item->index;
+    const u16 *text;
+
+    func_00003610(w, index, &text);
+    VWStrLocal str;
+    str.str.Assign(text);
+    w->vfuncB0(&str.str, (index << 16) | 0xC8);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000629C);
 #endif
 

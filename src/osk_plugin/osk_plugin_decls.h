@@ -417,9 +417,22 @@ public:
     s32 len;
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
+    VWStr &Assign(const u16 *s);
     const u16 *c_str() const { return buf; }
 };
+#endif
+
+#ifdef __cplusplus
+/* a named wide-string local: the originals reserve 0x14 bytes (frame layout) for what is used as a VWStr; the
+   member VWStr is destroyed through its D1 (_ZN5VWStrD1Ev). Real class unknown */
+class VWStrLocal {
+public:
+    VWStr str;
+    s32 unk08[3];
+};
+#endif
+
+#ifdef __cplusplus
 #endif
 
 typedef void (*func_ptr)(void);
@@ -436,6 +449,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 typedef struct Str_000053AC Str_000053AC;
 typedef struct VWStr VWStr;
+typedef struct VWStrLocal VWStrLocal;
 struct Class_00010920 {
     void *vptr;
 };
@@ -470,6 +484,11 @@ struct Str_000053AC {
 };
 struct VWStr {
     void *vptr;
+};
+struct VWStrLocal {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
 };
 #endif
 
@@ -539,6 +558,7 @@ extern s32 D_0000F164;
 extern SceUtilityOskParams *D_0000F168;
 extern s32 D_0000F16C;
 extern s8 D_0000F170;
+extern paf::PhWidget *D_0000F174;
 extern s32 D_0000F178;
 extern s32 D_0000F17C;
 extern s32 D_0000F180;
@@ -682,6 +702,7 @@ u8 func_0000042C(void);
 void func_00000440(void);
 void func_0000044C(void);
 void func_00000468(s32 arg0);
+void func_00000500(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000006D8(const u16 *text);
 void func_00000790(void);

@@ -75,6 +75,14 @@ typedef struct NetconfJobResult {
     s32 unk8;               /* +0x08 error code (some jobs) */
 } NetconfJobResult;
 
+/* list item callback argument (func_00006220/629C) */
+typedef struct NetconfListItem {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 index;              /* +0x0C */
+} NetconfListItem;
+
 #ifdef __cplusplus
 /* the page object passed to the dialog launchers (only its root widget at 0x1D0 is used) */
 struct NetconfPage {
@@ -455,6 +463,12 @@ typedef float f32;
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -1219,7 +1233,13 @@ void func_000035F0_v300(void);
 void func_000035F0_v301(void);
 void func_000035F0_v302(void);
 void func_000035F0_v303(void);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00003610(paf::PhWidget *w, s32 index, const u16 **text);
+#endif
+#else
 void func_00003610(void);
+#endif
 s32 func_00003620(void);
 void func_0000364C(void);
 void func_00003660(s32 *arg0, s32 *arg1);
@@ -1341,6 +1361,8 @@ void func_000060D4(void);
 void func_00006108(void);
 void func_00006120(void);
 void func_000061B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00006220(paf::PhWidget *w, NetconfListItem *item);
+void func_0000629C(paf::PhWidget *w, NetconfListItem *item);
 void func_00006318(void **arg0);
 void func_00006434(s32 arg0, s32 arg1);
 void func_00006458(void);
