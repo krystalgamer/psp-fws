@@ -108,7 +108,55 @@ INCLUDE_RODATA("nonmatchings/me_wrapper", D_000029C4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_B655AD4E);
+s32 sceMeWrapper_driver_B655AD4E(s32 mode, s32 *ctx) {
+    s32 ret;
+    s32 a;
+    s32 b;
+    s32 r;
+    s32 err;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        r = 0;
+        ret = -1;
+        if (ctx[4] != 0) {
+            switch (mode) {
+            case 0:
+                a = sceMeWrapper_driver_D1EA3DFD(mode, ctx[4]);
+                if (a == 0) {
+                    r = -3;
+                    err = -8;
+                    goto fail;
+                }
+                ctx[2] = 1;
+                ctx[6] = a;
+                ctx[8] = ((s32 *)ctx[4])[1];
+                break;
+            case 1:
+                a = sceMeWrapper_driver_3D5F109C(0xA4, ctx[4]);
+                b = sceMeWrapper_driver_3D5F109C(0xA3, ctx[11], ctx[12], ctx[13]);
+                if (a != 0 && b != 0) {
+                    ctx[8] = b;
+                    ctx[6] = a;
+                    ctx[2] = 0;
+                    break;
+                }
+                r = -3;
+                err = 0x80000000;
+            fail:
+                ctx[2] = err;
+                ctx[6] = 0;
+                ctx[8] = 0;
+                break;
+            default:
+                r = -1;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_06F0236A);
 
@@ -277,6 +325,7 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00000FEC);
 
 #if FW_VERSION == 100
 s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
+
 s32 func_00000D14(u32 mode, s32 *ctx, s32 err) {
     s32 ret = 0;
 
