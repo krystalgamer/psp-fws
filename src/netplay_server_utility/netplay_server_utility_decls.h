@@ -75,6 +75,13 @@ typedef struct {
     s32 unkC;
 } NsuInfo16;
 
+/* the 12-byte job args of func_00001D30 */
+typedef struct NsuSendJob {
+    s32 size;
+    s32 arg;
+    s32 (*read)(s32 arg);
+} NsuSendJob;
+
 typedef struct NsuSysIface {
     void (*unk0)(s32);
 } NsuSysIface;
@@ -84,6 +91,12 @@ typedef struct NsuViewHooks {
     void (*unk1C)(paf::View *);
     void (*unk20)(paf::View *);
 } NsuViewHooks;
+
+/* the wide string behind Str_000017D0 (buf, len) */
+typedef struct NsuWStr {
+    u16 *buf;
+    s32 len;
+} NsuWStr;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -470,6 +483,9 @@ void func_0000172C(s32 arg0);
 void func_00001790(s32 arg0);
 s32 func_000017D0(s32);
 void func_00001800(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+NsuWStr *func_00001850(NsuWStr *dst, const NsuWStr *src);
+#endif
 void func_0000186C(u8 arg0, float arg1);
 /* func_000018CC passes only the first argument (f12 left as is) */
 void func_0000186C_1(s32) __asm__("func_0000186C");
@@ -535,7 +551,14 @@ s32 func_00002638(void);
 s32 func_000026F8(void);
 s32 func_00002A38(void);
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *arg2);
+#endif
+#if FW_VERSION == 100
+s32 func_00002DB4(NsuSendJob *job);
+#else
 void func_00002DB4(s32 arg0);
+#endif
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
 void func_0000320C(Class_00004490_2 *p, paf::View *view);
@@ -559,6 +582,7 @@ s32 sceNetAdhocDownloadCreateServer(s32 a, s32 b, s32 c, void (*cb)(s32, s32, s3
 s32 sceNetAdhocDownloadDeleteServer(void);
 s32 sceNetAdhocDownloadInitServer(s32);
 s32 sceNetAdhocDownloadReplySession(void *, s32);
+s32 sceNetAdhocDownloadSend(s32, void *, s32 (*)(NsuSendJob *, s32, s32 *));
 s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
 s32 sceNetAdhocDownloadStopServer(void);
 s32 sceNetAdhocDownloadTermServer(void);
