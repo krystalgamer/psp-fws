@@ -5,6 +5,14 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+/* the module's instances of paf::MiconRCPtr (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000A78>::AddRef();
+template <> void paf::MiconRCPtr<Mp_00000AA8>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
+template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
+
 /* the module's instance of the paf smart pointer for Rc_00000A58 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p);
@@ -39,7 +47,27 @@ s32 module_stop(void) {
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000015C);
 
+#if FW_VERSION == 100
+void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled)
+{
+    if (err == 0) {
+        D_000115B0.unk04 = 2;
+        if (cancelled != 0) {
+            D_000115B0.unk08 = 0;
+            func_000075F4(&D_0001157C);
+        } else {
+            D_000115B0.unk08 = *(s32 *) arg;
+            func_000075F4(&D_0001157C);
+        }
+    } else {
+        D_000115B0.unk04 = 4;
+    }
+    operator delete(arg);
+    vsh::BusyIcon_Dec();
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin", func_000003DC);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000480);
@@ -148,10 +176,37 @@ INCLUDE_RODATA("nonmatchings/game_plugin", D_00010698);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_000004D0);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_000005D4);
+void func_000005D4(s32 arg0, s32 result)
+{
+    func_00006768();
+    D_0001157C.Shutdown();
+    if (D_00011670 != 0) {
+        D_00011670->fn(result);
+    }
+}
+
+void func_0000045C(void)
+{
+    switch (D_0001157C.unk30) {
+    case 2: {
+        s32 *result = new s32;
+        *result = 0;
+        Job_Start(0, func_0000015C, result, -1, -1, func_000003DC);
+        vsh::BusyIcon_Inc();
+        break;
+    }
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    case 5:
+        func_000075F4(&D_0001157C);
+        break;
+    }
+}
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/game_plugin", func_0000045C);
 #endif
 
@@ -213,14 +268,12 @@ template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p
     AddRef();
 }
 
-void func_00000998(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000A78();
+template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p) : ptr(p) {
+    AddRef();
 }
 
-void func_000009B8(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00000AA8();
+template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
+    AddRef();
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_000009D8);
@@ -231,9 +284,9 @@ template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000A78);
+INCLUDE_ASM("nonmatchings/game_plugin", _ZN3paf10MiconRCPtrI11Mp_00000A78E6AddRefEv);
 
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000AA8);
+INCLUDE_ASM("nonmatchings/game_plugin", _ZN3paf10MiconRCPtrI11Mp_00000AA8E6AddRefEv);
 
 INCLUDE_ASM("nonmatchings/game_plugin", func_00000AD8);
 

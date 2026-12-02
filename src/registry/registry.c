@@ -1108,9 +1108,31 @@ INCLUDE_ASM("nonmatchings/registry", func_000014A8);
 
 #if FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/registry", func_000012B0);
+
+s32 func_00001560(const char *name, SceRegIregHeader *hdr)
+{
+	s32 fd;
+	s32 ret;
+
+	fd = regCreateFile(name);
+	if (fd == 0) {
+		ret = 0x80084E21;
+		goto err;
+	}
+	ret = func_00001608(fd, hdr->dregSize, 0, 0);
+	if (ret != 0) {
+		ret = 0x80084E23;
+		goto err;
+	}
+	if (regCloseFile(fd) == 0)
+		return 0;
+	ret = 0x80084E26;
+err:
+	return ret;
+}
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 103 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00001560);
 #endif
 
@@ -3051,7 +3073,7 @@ err:
 INCLUDE_ASM("nonmatchings/registry", func_000058D8);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 regCreateFile(const char *name) {
     char *path;
     s32 fd;
@@ -3068,43 +3090,7 @@ s32 regCreateFile(const char *name) {
 fail:
     return -1;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 regCreateFile(const char *name) {
-    char *path;
-    s32 fd;
-
-    path = regAlloc(0x108);
-    if (path == NULL)
-        return 0;
-    sprintf(path, D_00006888, D_00006890, name);
-    fd = sceIoOpen(path, 0x203, 0xFFF);
-    regFree(path);
-    if (fd < 0)
-        goto fail;
-    return fd;
-fail:
-    return -1;
-}
-#endif
-
-#if FW_VERSION == 102
-s32 regOpenFile(const char *name) {
-    char *path;
-    s32 fd;
-
-    path = regAlloc(0x108);
-    if (path == NULL)
-        return 0x80082712;
-    sprintf(path, D_00006888, D_00006890, name);
-    fd = sceIoOpen(path, 3, 0);
-    regFree(path);
-    return fd;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 regOpenFile(const char *name) {
     char *path;
     s32 fd;
@@ -3129,41 +3115,22 @@ s32 regCloseFile(s32 arg0) {
 INCLUDE_ASM("nonmatchings/registry", regCloseFile);
 #endif
 
-#if FW_VERSION == 102
-s32 regRemoveFile(const char *name) {
-    char *path;
-    s32 ret;
-
-    path = regAlloc(0x108);
-    ret = -11;
-    if (path != NULL) {
-        sprintf(path, D_00006888, D_00006890, name);
-        ret = (sceIoRemove(path) < 0) ? -5 : 0;
-    }
-    if (path != NULL)
-        regFree(path);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 regRemoveFile(const char *name) {
-    char *path;
-    s32 ret;
-
-    path = regAlloc(0x108);
-    ret = -11;
-    if (path != NULL) {
-        sprintf(path, D_00006888, D_00006890, name);
-        ret = (sceIoRemove(path) < 0) ? -5 : 0;
-    }
-    if (path != NULL)
-        regFree(path);
-    return ret;
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+s32 regRemoveFile(const char *name) {
+    char *path;
+    s32 ret;
+
+    path = regAlloc(0x108);
+    ret = -11;
+    if (path != NULL) {
+        sprintf(path, D_00006888, D_00006890, name);
+        ret = (sceIoRemove(path) < 0) ? -5 : 0;
+    }
+    if (path != NULL)
+        regFree(path);
+    return ret;
+}
+
 s32 regWriteFile(void *buf, s32 size, s32 count, s32 fd, s32 *nwritten) {
     s32 len = size * count;
     s32 n = sceIoWrite(fd, buf, len);
@@ -3189,9 +3156,7 @@ s32 regReadFile(void *buf, s32 size, s32 count, s32 fd, s32 *nread) {
 s32 regSeekFile(s32 fd, s32 offset, s32 whence) {
     return ((s32)sceIoLseek(fd, offset, func_00006350(whence)) < 0) ? -9 : 0;
 }
-#endif
 
-#if FW_VERSION == 102
 s32 regStatFile(const char *name, u32 *size) {
     SceRegIoStat st;
     char *path;
@@ -3212,32 +3177,7 @@ s32 regStatFile(const char *name, u32 *size) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 regStatFile(const char *name, u32 *size) {
-    SceRegIoStat st;
-    char *path;
-    s32 ret;
-
-    path = regAlloc(0x108);
-    ret = -11;
-    if (path != NULL) {
-        ret = -10;
-        sprintf(path, D_00006888, D_00006890, name);
-        if (sceIoGetstat(path, &st) >= 0) {
-            size[0] = st.st_size; size[1] = 0;
-            ret = 0;
-        }
-    }
-    if (path != NULL) {
-        regFree(path);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00006350(s32 arg0) {
     return arg0;
 }
@@ -3259,27 +3199,14 @@ s32 func_00006358(s32 arg0, s32 size) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 102
 void func_000063C4(void) {
     if (g_vplId >= 0) {
         sceKernelDeleteVpl(g_vplId);
         g_vplId = -1;
     }
 }
-#endif
 
-#if FW_VERSION == 103
-void func_000063C4(void) {
-    if (g_vplId >= 0) {
-        sceKernelDeleteVpl(g_vplId);
-        g_vplId = -1;
-    }
-}
-#endif
-
-#if FW_VERSION == 102
 void *regAlloc(s32 size) {
     void *ptr = NULL;
     SceRegVplInfo info;
@@ -3295,33 +3222,7 @@ void *regAlloc(s32 size) {
     }
     return ptr;
 }
-#endif
 
-#if FW_VERSION == 103
-void *regAlloc(s32 size) {
-    void *ptr = NULL;
-    SceRegVplInfo info;
-    s32 used;
-
-    if (sceKernelTryAllocateVpl(g_vplId, size, &ptr) < 0)
-        return NULL;
-    info.size = sizeof(info);
-    if (sceKernelReferVplStatus(g_vplId, &info) == 0) {
-        used = info.poolSize - info.freeSize;
-        if (g_vplMaxUsed < used)
-            g_vplMaxUsed = used;
-    }
-    return ptr;
-}
-#endif
-
-#if FW_VERSION == 102
-void regFree(void *ptr) {
-    sceKernelFreeVpl(g_vplId, ptr);
-}
-#endif
-
-#if FW_VERSION == 103
 void regFree(void *ptr) {
     sceKernelFreeVpl(g_vplId, ptr);
 }

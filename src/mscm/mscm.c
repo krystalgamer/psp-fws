@@ -229,7 +229,47 @@ s32 func_000001E4(SceMScmHC *hc) {
 INCLUDE_ASM("nonmatchings/mscm", func_0000027C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000244(s32 ev)
+{
+	s32 slot;
+	s32 st;
+
+	for (slot = 0; slot < 1; slot++) {
+		switch (ev) {
+		case 0x400:
+			func_00005094(slot, 2, 0);
+			(&D_00006F0C)[slot] = 1;
+			sceKernelSetEventFlag(g_mediaEvf[slot], 0x80000000);
+			break;
+		case 0x402:
+			if (D_00006ED4[slot] != 1)
+				return 0x80000021;
+			break;
+		case 0x400D:
+			func_00005094(slot, 3, 0);
+			func_00005C58(slot);
+			func_000000AC(slot);
+			(&D_00006F0C)[slot] = 0;
+			break;
+		case 0x1000D:
+			func_00005C58(slot);
+			func_00000000(slot);
+			(&D_00006F0C)[slot] = 0;
+			func_00005094(slot, 3, 1);
+			break;
+		case 0x400000:
+			func_00005C8C(slot, &st);
+			if (st != 0)
+				sceKernelSetEventFlag(g_mainEvf[slot], 0x40000000);
+			break;
+		}
+	}
+	return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mscm", func_00000244);
 #endif
 
@@ -1016,9 +1056,49 @@ s32 func_000018B8(s32 slot) {
 INCLUDE_ASM("nonmatchings/mscm", func_000018B8);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/mscm", func_00001BA0);
+#if FW_VERSION == 100
+s32 func_00001BA0(s32 slot)
+{
+	s32 st = 1;
+	s32 ret = 0;
+	s32 intr;
+	s32 i;
 
+	func_00005C8C(slot, &st);
+	if (st == 0)
+		goto out;
+	sceKernelPowerLock(0);
+	sceMScmSetSlotPower(&D_00006F14[slot], 2);
+	sceKernelDelayThread(20000);
+	sceSysregMsifIoEnable(slot);
+	intr = sceKernelSuspendDispatchThread();
+	for (i = 0; i < 32; i++) {
+		if (g_notifyEvf[slot][i] != 0)
+			sceKernelSetEventFlag(g_notifyEvf[slot][i], 4);
+		if (g_notifyCb[slot][i] != 0) {
+			if (sceKernelNotifyCallback(g_notifyCb[slot][i], 4) == 0x800201A1)
+				g_notifyCb[slot][i] = 0;
+		}
+	}
+	sceKernelResumeDispatchThread(intr);
+	if (D_00006ED8[slot].attached != 0) {
+		D_00006ED4[slot] = 5;
+		sceKernelPowerUnlock(0);
+		ret = 0;
+	} else {
+		ret = func_00001D18(slot);
+		sceKernelPowerUnlock(0);
+	}
+out:
+	return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/mscm", func_00001BA0);
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/mscm", func_00001D18);
 
 s32 func_00002194(s32 (*arg0)(s32, s32, s32, s32, s32), s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -1164,7 +1244,41 @@ s32 sceMScmReadMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceMScmReadMSRegHelper(SceMScmHC *hc, u8 *buf, s32 size, s32 timeout)
+{
+	s32 retry;
+	s32 ret;
+
+	retry = 5;
+	do {
+		ret = sceMScmSendTPC(hc, 4, size, timeout);
+		if (ret < 0)
+			break;
+		ret = sceMScmReadDataPIO(hc, buf, size, timeout);
+		if (ret < 0) {
+			if (ret != 0x80220089)
+				break;
+			continue;
+		}
+		ret = func_000047C0(hc, timeout);
+		if (ret < 0)
+			break;
+		if (sceMScmHCLastStatus(hc) & 0x100) {
+			ret = 0x80220089;
+			break;
+		}
+		if (sceMScmHCLastStatus(hc) & 0x200) {
+			ret = 0x80220088;
+			continue;
+		}
+		break;
+	} while (retry-- != 0);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmReadMSRegHelper);
+#endif
 
 #if FW_VERSION < 282
 s32 sceMScmWriteMSReg(SceMScmHC *hc, s32 addr, s32 size, u8 *buf, s32 force, s32 timeout) {
@@ -2181,7 +2295,39 @@ s32 sceMScmResetHC(SceMScmHC *hc, u32 mode) {
 INCLUDE_ASM("nonmatchings/mscm", sceMScmResetHC);
 #endif
 
+#if FW_VERSION < 250
+s32 sceMScmTPCSetCmd(SceMScmHC *hc, u8 cmd, u8 *intr, s32 timeout)
+{
+	u8 reg[4];
+	s32 ret;
+	u16 busy = 0;
+	s32 restore;
+
+	ret = sceMScmReadMSReg(hc, 2, 3, reg, 1, -1);
+	if (ret < 0)
+		goto out;
+	restore = 0;
+	/* FAKE: the assignment in the condition is only for register allocation */
+	if ((restore = (reg[0] & 2) && reg[2] != 1)) {
+		busy = sceMScmHCSetBusyCount(hc, 0);
+		restore = 1;
+	}
+	ret = sceMScmTPCSetCmdHelper(hc, cmd, timeout);
+	if (ret < 0)
+		goto out;
+	if (restore)
+		sceMScmHCSetBusyCount(hc, busy);
+	if (cmd != 0x3C) {
+		if (reg[2] == 1)
+			timeout += 500000;
+		ret = sceMScmTPCGetInt(hc, intr, 0, timeout);
+	}
+out:
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mscm", sceMScmTPCSetCmd);
+#endif
 
 #if FW_VERSION < 250
 s32 sceMScmTPCSetCmdHelper(SceMScmHC *hc, u8 cmd, s32 timeout) {
