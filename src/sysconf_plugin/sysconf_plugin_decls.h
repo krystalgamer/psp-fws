@@ -1294,6 +1294,9 @@ void func_0000C220(paf::PhXmList *w, void *arg, s32 index);
 #ifdef __cplusplus
 void func_0000C280(Str_00000B48 *out);
 #endif
+#ifdef __cplusplus
+void func_0000C354(Str_00000B48 *out);
+#endif
 void func_0000C49C(s32);
 #ifdef __cplusplus
 void func_0000C4EC(paf::PhMenuList *list, s32 key, s32 value);

@@ -5716,7 +5716,30 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C280);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001BC58);
 
+#if FW_VERSION == 100
+void func_0000C354(Str_00000B48 *out)
+{
+    static const char hourKey[] = "msgshare_time_hour";
+    static const u16 quote[] = { '\'', 0 };
+    u16 hour[0x40];
+    u16 min[0x40];
+    s32 t;
+
+    *out = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1);
+    t = scePowerGetBatteryLifeTime();
+    if (t >= 0) {
+        s32 h = t / 60;
+        s32 m = t % 60;
+
+        sce_paf_private_swprintf(hour, 0x40, D_0001BC3C, h);
+        sce_paf_private_swprintf(min, 0x40, D_0001BC58, m);
+        *out = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, hourKey, -1), hour, min, 0, 0, 0, 0, 0, 0, 0);
+        out->Append(quote, sce_paf_private_wcslen(quote));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C354);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C49C);
 
