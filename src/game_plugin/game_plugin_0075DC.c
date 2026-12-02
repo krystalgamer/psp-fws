@@ -1,7 +1,13 @@
 /* lang: c++ */
-/* cflags: -O2 */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
+
+/* this unit's instance of the paf smart pointer for Rc_00008020 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00008020>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_00008020>::SurfaceRCPtr(Rc_00008020 *p);
+template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::operator=(Rc_00008020 *p);
 
 #if FW_VERSION >= 282
 void func_000075DC(struct Unk_func_000075DC_0 *arg0) {
@@ -190,11 +196,25 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006994);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007BFC);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006B24);
+#if FW_VERSION == 100
+void func_00006B24(bool on, float t)
+{
+    GameFadeIface *f = D_0001158C;
 
+    if (f != 0) {
+        f->unk34(on);
+        f->unk2C(on, t);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006B24);
+#endif
+
+#if FW_VERSION < 201
 void func_00006B84(void) {
-    func_00006B24(0);
+    func_00006B24_on(false);
 }
 #endif
 
@@ -255,27 +275,40 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D118);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D20C);
 #endif
 
-#if FW_VERSION < 282
-void func_0000731C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00008020();
+template <> paf::SurfaceRCPtr<Rc_00008020>::SurfaceRCPtr(Rc_00008020 *p) : ptr(p) {
+    AddRef();
 }
-#else
-void func_00007F88(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00008020();
+
+template <> paf::SurfaceRCPtr<Rc_00008020> &paf::SurfaceRCPtr<Rc_00008020>::operator=(Rc_00008020 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
 }
-#endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007FA8);
-
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00008020);
+template <> void paf::SurfaceRCPtr<Rc_00008020>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 
 Class_00012158::Class_00012158(s32 arg1) : PageManager(arg1), unk30(-1)
 {
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000080B0);
+#if FW_VERSION == 100
+void Class_00012158::Init(paf::View *view)
+{
+    PageManager::Init(view);
+    unk30 = GameViewGetArg(this->view, "action");
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_0075DC", _ZN14Class_000121584InitEPN3paf4ViewE);
+#endif
 
 #if FW_VERSION < 282
 void func_00007490(Class_00012158 *mgr)

@@ -6,14 +6,48 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+#if FW_VERSION == 100
+int Class_00012158::Shutdown()
+{
+    Clear();
+    paf::View::Unload(view, 0);
+    paf::View *v = (paf::View *) paf::View::Find(view->unk10);
+    if (v != 0) {
+        v->PageActivate(v->unk1C8);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000081A4);
+#endif
 
+#if FW_VERSION == 100
+const char *Class_00012158::GetPageName() const
+{
+    switch (unk30) {
+    case 0:
+        return "page_umd_load";
+    case 1:
+        return "page_umd_updater_load";
+    case 2:
+        return "page_ms";
+    case 3:
+        return "page_ms_updater_load";
+    case 4:
+        return "page_usb_load";
+    case 5:
+        return "page_wlan_load";
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000081FC);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000075F4(Class_00012158 *mgr)
 {
-    const char *page = (const char *) func_000081FC();
+    const char *page = mgr->GetPageName();
     s32 ret = -1;
 
     if (page != 0) {
@@ -169,11 +203,35 @@ Class_00012158::~Class_00012158()
 {
 }
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
+#if FW_VERSION == 100
+s32 func_000078EC(s32 mode)
+{
+    switch (mode) {
+    case 1:
+        return func_0000896C();
+    case 2:
+        return func_000089A0();
+    case 3:
+        return func_00007D98();
+    case 4:
+        return func_00007DA0();
+    }
+    return 0x801085F2;
+}
+#endif
 
-s32 func_0000797C(s32 arg0) {
-    sce_paf_private_free();
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000078EC);
+#endif
+
+#if FW_VERSION < 282
+s32 func_0000797C(void *p) {
+    sce_paf_private_free(p);
     return 0;
 }
+#endif
+
+#if FW_VERSION == 100
+/* the jump table above is followed by 12 bytes of rodata padding */
+__asm__(".section .rodata\n.space 12\n.previous");
 #endif

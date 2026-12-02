@@ -13232,7 +13232,35 @@ void func_0000E1E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
+#if FW_VERSION == 100
+void func_0000E1F8(NetconfStrVec *vec)
+{
+    u8 *p = (u8 *) vec->items;
+
+    if (p != 0) {
+        s32 i = vec->count - 1;
+        s32 off = i * sizeof(NetconfStrItem);
+
+        if (i >= 0) {
+            for (;;) {
+                i--;
+                ((NetconfStrItem *) (p + off))->str.~Str_000032BC();
+                off -= sizeof(NetconfStrItem);
+                if (i < 0) {
+                    break;
+                }
+                p = (u8 *) vec->items;
+            }
+            p = (u8 *) vec->items;
+        }
+        sce_paf_private_free2(p);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E1F8);
 #endif
 
