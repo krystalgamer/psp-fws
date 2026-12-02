@@ -21,7 +21,9 @@ typedef struct {
     s32 cbarg;           /* 0x08 */
     UsbstorLun *luns[8]; /* 0x0C */
     s32 nluns;           /* 0x2C */
-    u8 unk30[0x30];
+    u8 unk30[0x24];
+    s32 maxPacket;       /* 0x54 */
+    u8 unk58[8];
     s32 evf;             /* 0x60 */
     s32 busy;            /* 0x64 */
     u32 pos;             /* 0x68 */
