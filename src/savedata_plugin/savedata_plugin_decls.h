@@ -24,6 +24,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an object only destroyed through its virtual dtor here */
+class UnkPolyObj {
+public:
+    virtual ~UnkPolyObj();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -302,6 +310,19 @@ class Class_000212C0 : public Class_00022578 {
 public:
     Class_000212C0(s32 arg1, s32 arg2);
     virtual ~Class_000212C0();
+    void LoadTexture() __asm__("func_00011ED4");
+    void Clear() {
+        if (unk1C != 0) {
+            delete unk1C;
+            unk1C = 0;
+        }
+    }
+
+    u8 pad18[0x4];
+    UnkPolyObj *unk1C;                          /* 0x1C */
+    s32 unk20;                                  /* 0x20 */
+    paf::SurfaceRCPtr<paf::Surface> tex;        /* 0x24 */
+    s32 unk28;                                  /* 0x28 */
 };
 #endif
 
@@ -1535,6 +1556,7 @@ typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
+typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
 typedef struct VAlloc_0000E7B0 VAlloc_0000E7B0;
 typedef struct VAlloc_0000E83C VAlloc_0000E83C;
@@ -1596,6 +1618,11 @@ struct Class_000212C0 {
     s32 unkC;
     s32 unk10;
     s32 unk14;
+    u8 pad18[0x4];
+    UnkPolyObj *unk1C;
+    s32 unk20;
+    u8 pad24[0x4];
+    s32 unk28;
 };
 struct Class_000212C0_2 {
     void *vptr;
@@ -1838,6 +1865,9 @@ struct Str_00011150 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
+};
+struct UnkPolyObj {
+    void *vptr;
 };
 struct VAlloc {
     void *vptr;

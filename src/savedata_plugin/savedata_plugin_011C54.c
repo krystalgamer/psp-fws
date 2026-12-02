@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
@@ -71,12 +72,10 @@ Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1) {
 #endif
 
 #if FW_VERSION == 100
-Class_000212C0::Class_000212C0(s32 arg1, s32 arg2) : Class_00022578(arg1) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x24), 0);
-    M2C_FIELD(this, s32 *, 0x28) = arg2;
-    M2C_FIELD(this, s32 *, 0x1C) = 0;
-    func_00011ED4(this);
-
+Class_000212C0::Class_000212C0(s32 arg1, s32 arg2) : Class_00022578(arg1), tex(0) {
+    unk28 = arg2;
+    unk1C = 0;
+    LoadTexture();
 }
 #endif
 
@@ -118,9 +117,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F91C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D1Ev);
+Class_000212C0::~Class_000212C0() {
+    Clear();
+}
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 282)
@@ -142,7 +141,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FA34);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000212C0D0Ev);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021210);
 #endif
