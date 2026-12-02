@@ -8,7 +8,30 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00101838);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001019E0);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00101F5C);
+s32 func_00101F5C(s32 arg0, s32 arg1) {
+    s32 c;
+
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        if (M2C_AT(arg0, s32, 8) == 0) {
+            return 0;
+        }
+        arg1 = arg0 + M2C_AT(arg0, s32, 8);
+    } else if (arg1 == arg0 + M2C_AT(arg0, s32, 4)) {
+        return 0;
+    }
+    c = *(u8 *) arg1;
+    if (c <= 0) {
+        return 0;
+    }
+    if (arg1 == arg0 + 0xC) {
+        arg1 = arg0 + M2C_AT(arg0, s32, 0);
+    }
+    arg1 -= c;
+    return arg1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00102058);
 
@@ -230,7 +253,37 @@ s32 func_001044F4(s32 arg0, s32 arg1, s32 arg2) {
     return spC;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104544);
+s32 func_00104544(s32 arg0, u16 arg1, s32 *arg2) {
+    PafO0Entry12 *tbl;
+    struct {
+        u16 unk0;
+        u16 unk2;
+        s32 unk4;
+        s32 unk8;
+        s32 unkC;
+    } info;
+    u32 cnt;
+
+    if (arg2 == 0) {
+        goto fail;
+    }
+    *arg2 = 0;
+    cnt = func_00103A6C((void *) arg0);
+    if (arg1 >= cnt) {
+        goto fail;
+    }
+    tbl = (PafO0Entry12 *) (arg0 + 0x20);
+    if (func_00104414(arg0, tbl[arg1].offset, (s32) &info) == 0) {
+        goto fail;
+    }
+    if (info.unk2 >= cnt) {
+        goto fail;
+    }
+    *arg2 = tbl[arg1].offset;
+    return info.unk2;
+fail:
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00104660);
 
@@ -254,7 +307,22 @@ void func_00104FB4(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105008);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105570);
+s32 func_00105570(u8 arg0, u8 arg1, u8 *arg2, s32 arg3) {
+    s32 n = 0;
+
+    arg2[n] = arg0;
+    n++;
+    if (arg3 > n) {
+        if (arg0 == 0xC2 && arg3 > n) {
+            arg2[n] = 0xAF;
+            n++;
+        } else if (arg1 == 0xDE && (u32) (arg0 - 0xCA) < 5) {
+            arg2[n] = 0xB3;
+            n++;
+        }
+    }
+    return n;
+}
 
 s32 func_0010566C(s32 arg0) {
     s32 i;

@@ -1859,7 +1859,22 @@ s16 func_000FAF28(u8 arg0) {
     return sp2;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB080);
+void func_000FB080(u8 *arg0) {
+    s16 c;
+
+    if (D_0017631C == 1) {
+        return;
+    }
+    while (*arg0 != 0) {
+        c = *arg0++ << 8;
+        if (func_000F5210(c) && func_000F562C(*arg0++ + c)) {
+            arg0--;
+            arg0--;
+            *arg0++ = 0x81;
+            *arg0++ = 0xA1;
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB18C);
 
@@ -1934,7 +1949,25 @@ s32 func_000FB634(u8 arg0) {
     return sp4;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB71C);
+s32 func_000FB71C(s32 arg0, s32 arg1, s32 *arg2) {
+    u8 *p;
+
+    p = (u8 *) M2C_AT(arg2, s32, 4);
+    if (M2C_AT(arg2, s32, 4) == 0 || M2C_AT(arg2, s32, 0) == 0) {
+        return 0;
+    }
+    func_00105860((void *) M2C_AT(arg2, s32, 4), 0, M2C_AT(arg2, s32, 0));
+    func_001056C4((s32) &D_0018502C, (s32) arg2, 0x20);
+    func_00100978(arg2);
+    func_001003B8(arg2);
+    M2C_AT(p, u8, 0x3A75) = 1;
+    M2C_AT(p, s32, 0x39F0) = func_001036EC(arg0, p + 0x1964);
+    if (M2C_AT(p, s32, 0x39F0) == 0) {
+        return 0;
+    }
+    arg1 = 0;
+    return (s32) &D_0018502C;
+}
 
 void func_000FB818(s32 arg0) {
     func_000FB850(arg0);
@@ -2168,7 +2201,33 @@ void func_00100A98(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00100B0C);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00100C70);
+s32 func_00100C70(void *arg0) {
+    s32 b = M2C_AT(arg0, s32, 0xC);
+    s32 c;
+    s32 p = 0;
+
+    if (b == 0) {
+        return 0;
+    }
+    if (M2C_AT(b, s32, 8) == 0) {
+        return 0;
+    }
+    p = b + M2C_AT(b, s32, 8);
+    c = *(u8 *) p;
+    if (c <= 0) {
+        return 0;
+    }
+    if (p == b + 0xC) {
+        p = b + M2C_AT(b, s32, 0);
+    }
+    p -= c;
+    if (M2C_AT(b, s32, 4) == p - b) {
+        M2C_AT(b, s32, 8) = 0;
+    } else {
+        M2C_AT(b, s32, 8) = p - b;
+    }
+    return p;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00100D80);
 #endif
