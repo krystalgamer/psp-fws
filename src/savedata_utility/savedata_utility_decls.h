@@ -577,6 +577,7 @@ public:
 /* vtable _ZTV14Class_00025348 is data (vptr = label - 8 + 8) */
 class Class_00025348 {
 public:
+    Class_00025348();
     Class_00025348(s32 owner, s32 arg2);
     virtual ~Class_00025348();
     s32 unk4;
@@ -599,6 +600,8 @@ public:
     UnkPolyObj *unk5C;
     char *unk60;
     s32 unk64;
+    s32 unk68;
+    Class_00024FA8(s32 owner, s32 arg2);
     virtual ~Class_00024FA8();
 };
 #endif
@@ -1842,6 +1845,7 @@ struct Class_00024FA8 {
     UnkPolyObj *unk5C;
     char *unk60;
     s32 unk64;
+    s32 unk68;
 };
 struct Class_00024FA8_2 {
     void *vptr;
@@ -2082,6 +2086,7 @@ extern u8 D_00025B14;
 extern u8 D_00025B15;
 extern s32 D_00025B24;
 extern s32 D_00025B2C;
+extern s32 D_00025B30;
 extern void (*D_00025B34)(s32 arg);
 extern M2C_UNK D_00025B3C;
 extern struct D_00025C48_s D_00025C48;
@@ -2509,6 +2514,7 @@ s32 func_0000BA20(void *arg0, s32 arg1);
 s32 func_0000BA4C(void *arg0);
 void func_0000BA5C(void *arg0);
 void func_0000BAD8(void *arg0);
+void func_0000BBB0(void *self, s32 owner, s32 arg2);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BE0C(s32, s32, s32);
@@ -2680,6 +2686,7 @@ s32 func_0001354C(struct Unk_func_0001354C_0 *arg0);
 s32 func_00013558(struct Unk_func_00013558_0 *arg0);
 s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1);
 void func_00013594(struct Unk_func_00013594_0 *arg0);
+s32 func_000136D8(s32 job);
 #if FW_VERSION == 100
 s32 func_00013898(s32 arg0);
 #endif
@@ -2759,6 +2766,8 @@ void func_000175FC(void);
 void func_00017604(struct Unk_func_00017604_0 *arg0, s8 arg1);
 s32 func_0001760C(struct Unk_func_0001760C_0 *arg0);
 M2C_UNK *func_00017614(void);
+s32 func_00017620(void);
+s32 func_0001764C(void);
 void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);

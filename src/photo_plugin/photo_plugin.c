@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100-103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -252,10 +253,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000518);
 #endif
 
 #if FW_VERSION != 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000678);
+void func_00000678(s32 widget, void *event, void *arg) {
+    if ((((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) || (D_00031B38 == NULL)) {
+        return;
+    }
+    ((PhotoListener *)D_00031B38)->OnEvent(widget, event, arg);
+}
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000006D4);
+void func_000006D4(s32 a, s32 b, s32 c) {
+    if (D_00031B38 == NULL) {
+        return;
+    }
+    ((PhotoListener *)D_00031B38)->OnEvent2(a, b, c);
+}
 
 void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B38 == NULL) {
@@ -544,10 +555,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000007B0);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000007CC);
 #else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000890);
+void func_00000890(s32 widget, void *event, void *arg) {
+    if ((((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) || (D_00031B3C == NULL)) {
+        return;
+    }
+    ((PhotoListener *)D_00031B3C)->OnEvent(widget, event, arg);
+}
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000008EC);
+void func_000008EC(s32 a, s32 b, s32 c) {
+    if (D_00031B3C == NULL) {
+        return;
+    }
+    ((PhotoListener *)D_00031B3C)->OnEvent2(a, b, c);
+}
 
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B3C == NULL) {
@@ -749,9 +770,39 @@ void func_000013C8(s32 arg0, void *arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000140C);
+void func_0000140C(s32 widget, void *event) {
+    void *p;
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001470);
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021390((s32)p, -1);
+        return;
+    }
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_0001B35C(D_00031B40);
+}
+
+void func_00001470(s32 widget, void *event) {
+    void *p;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021390((s32)p, 1);
+        return;
+    }
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_0001B4E8(D_00031B40);
+}
 
 void func_000014D4(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
@@ -777,7 +828,17 @@ void func_00001518(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001518);
 #endif
 
+#if FW_VERSION == 100
+void func_00001560(void) {
+    D_00024318 = 480.0f;
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_0001D0D8((s32)D_00031B40);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001560);
+#endif
 
 #if FW_VERSION >= 260
 void func_000015B0(s32 arg0, s32 arg1) {
@@ -817,7 +878,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001F0C);
 #endif
 
+#if FW_VERSION < 150
+void func_000020B8(paf::PhWidget *w) {
+    w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.7f));
+    func_00001BB0(M2C_FIELD(w, s32 *, 4), 0.6f);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000020B8);
+#endif
 
 #if FW_VERSION == 100
 void func_00001F80(s32 arg0, void *arg1) {
@@ -947,14 +1015,38 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002704);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002764);
+void func_00002764(s32 arg0, void *arg1) {
+    void *p;
+
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021004((s32)p);
+    }
+}
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000026B4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000025C4);
+void func_000025C4(s32 widget, void *event) {
+    void *p;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        if (func_000120D0((s32)p) != 0) {
+            func_0001202C((s32)p, 1);
+        } else {
+            func_00021004((s32)p);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -973,11 +1065,41 @@ void func_000027FC(s32 arg0, void *arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002838);
+void func_00002838(s32 arg0, void *arg1) {
+    void *p;
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002874);
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021450((s32)p);
+    }
+}
 
+void func_00002874(s32 arg0, void *arg1) {
+    void *p;
+
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_000214B8((s32)p);
+    }
+}
+
+#if FW_VERSION < 350
+void func_000028B0(paf::PhWidget *w) {
+    paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, w);
+
+    if (list != 0) {
+        list->SetItemType(8, 0xFFFF);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
+#endif
 
 void func_00002914(void *arg0, void *arg1) {
     void *p = (void *)D_00031DE0;
@@ -995,7 +1117,17 @@ void func_00002940(void *arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION < 350
+void func_0000296C(void) {
+    if (D_00031B48 != NULL) {
+        D_00031B48->Term();
+        delete D_00031B48;
+        D_00031B48 = NULL;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000296C);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000027E8);
@@ -1013,7 +1145,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000029B8);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002A40);
 #endif
 
+#if FW_VERSION < 150
+void func_00002B54(void) {
+    paf::View *view;
+
+    if (D_00031B44 != 0) {
+        func_00020250((void *)D_00031B44);
+        operator delete((void *)D_00031B44);
+        D_00031B44 = 0;
+    }
+    view = (paf::View *)paf::View::Find(D_0002E540);
+    if (view != NULL) {
+        view->PlaySound(D_0002E570);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B98);
 
@@ -1050,7 +1198,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002FE8);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00003384(void) {
+    PhotoMode *t;
+
+    vsh::ShowButtonNavigation_Back(false);
+    func_0000C650();
+    t = (PhotoMode *)func_00012DE4();
+    if (t != NULL) {
+        t->cb(2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000033B4);
@@ -1060,7 +1221,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002DF8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003224);
+void func_00003224(paf::View *view) {
+    func_00002B70(PhotoViewGetArg(view, D_0002EDE4));
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1171,7 +1334,14 @@ void VWStr::Assign(const u16 *s) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
 #endif
 
 void VStr::Assign(const char *s) {
@@ -1219,7 +1389,14 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000394C);
+VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
+    VAlloc a;
+
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return VStrN(s->buf + pos, n);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000372C);
 #endif

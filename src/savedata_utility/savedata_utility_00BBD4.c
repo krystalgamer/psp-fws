@@ -1,0 +1,268 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_utility_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p);
+
+/* the module's instance of the paf smart pointer for Rc_000156E0 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
+#include "paf.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BBD4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BCA8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BD50);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BDD0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013960);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BFFC);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013B28);
+
+Class_000252A0::~Class_000252A0() {
+    void *temp_s0;
+
+    temp_s0 = ((char *)this + 4);
+    func_00015388(temp_s0);
+    func_00015320(temp_s0);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
+
+Class_00025288::Class_00025288(s32 arg1) {
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    func_00013DB8((s32) this);
+}
+
+Class_00025288::~Class_00025288() {
+}
+
+s32 func_00013DB8(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 8) = -1;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    return -1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013DD0);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013F4C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00014034);
+
+void func_0000C69C(void) {
+    void *sp0;
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
+    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1))))));
+    ((Str_000015CC *) (&sp0))->~Str_000015CC();
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_000142C4);
+
+void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824(arg0);
+    M2C_FIELD(arg0, s32 *, (8 + LAYOUT_103_P4)) = arg3;
+    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+}
+
+s32 func_0000C824(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (var_v0 != 0) {
+        var_v0 = ((M2C_UNK) ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete());
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
+    return var_v0;
+}
+
+void func_0000C860(void *arg0) {
+    M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_103_P4)) = 0;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000C868);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000CB70);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_00025148);
+
+__asm__(".globl _ZTV14Class_00025148\n_ZTV14Class_00025148 = D_00025148 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_00025160);
+
+__asm__(".globl _ZTV14Class_00025160\n_ZTV14Class_00025160 = D_00025160 - 8\n");
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000CC04);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000D088);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FA84);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_00025174);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FAA4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FAAC);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FABC);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FAD0);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FAE4);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FAF8);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB0C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB20);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB28);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB30);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB44);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000D154);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00014428);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000D338);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000D48C);
+
+void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FAAC), idx << 16);
+    widget->SetStyle((idx << 16) | 7, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FABC), (idx << 16) | 7);
+    widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FAD0), (idx << 16) | 0xE);
+}
+
+void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FAE4), idx << 16);
+    widget->SetStyle((idx << 16) | 7, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FAF8), (idx << 16) | 7);
+    widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+    widget->SetTexture(view->GetTexture(D_0001FB0C), (idx << 16) | 0xE);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000DAA4);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00014E34);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000DDA0);
+
+Arr_00015310::Arr_00015310() : data(NULL), count(0), capacity(0) {
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015320);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015388);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015404);
+
+template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p) {
+    AddRef();
+}
+
+template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+VWStr &VWStr::Append(const u16 *s, s32 n) {
+    u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_000155C8);
+
+template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+
+Class_000252B8::Class_000252B8() {
+    Init();
+}
+
+Class_000252B8::~Class_000252B8() {
+    Clear();
+}
+
+void func_000157FC(s32 arg0) {
+    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    sce_paf_private_memset(arg0 + 0xA20, 0, 0x10);
+    func_00015834(arg0);
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015834);
+
+void func_0000E454(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA34);
+    if (temp_v0 != 0) {
+        func_00019DE0(temp_v0);
+        M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000E490);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000E520);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_000159B8);
+
+void func_0000E618(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xA20);
+    if (temp_v0 != 0) {
+        operator delete[]((void *) (temp_v0));
+        M2C_FIELD(arg0, s32 *, 0xA20) = 0;
+        M2C_FIELD(arg0, s32 *, 0xA24) = 0;
+        M2C_FIELD(arg0, s32 *, 0xA28) = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015AAC);
+#endif

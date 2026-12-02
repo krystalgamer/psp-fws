@@ -12,6 +12,27 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+/* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList(const VAlloc &a = VAlloc());
+};
+#endif
+
+#ifdef __cplusplus
 /* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
    back() keeps the `count - 1` index unfolded */
 struct Elem12 {
@@ -276,6 +297,8 @@ public:
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
     Class_00022578();
     Class_00022578(s32 arg1);
     virtual ~Class_00022578();
@@ -295,7 +318,7 @@ public:
 /* vtable _ZTV16Class_000212C0_2 is data (vptr = label - 8 + 8) */
 class Class_000212C0_2 : public Class_00022578 {
 public:
-    u8 pad10[0xC];
+    u8 pad18[0x4];
     s32 unk1C;
     u8 pad20[0x4];
     s32 unk24;
@@ -309,7 +332,12 @@ public:
 /* vtable _ZTV14Class_00022560 is data (vptr = label - 8 + 8) */
 class Class_00022560 : public Class_00022578 {
 public:
+    Class_00022560(s32 owner);
     virtual ~Class_00022560();
+    void Init() __asm__("func_0000F50C");
+
+    s32 unk18;  /* 0x18 */
+    s32 unk1C;  /* 0x1C */
 };
 #endif
 
@@ -353,31 +381,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00020CB8 is data (vptr = label - 8 + 8) */
-class Class_00020CB8 : public Class_000226B8_v271 {
-public:
-    virtual ~Class_00020CB8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000226D0 is data (vptr = label - 8 + 8) */
-class Class_000226D0 {
-public:
-    virtual ~Class_000226D0();
-    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00022488 is data (vptr = label - 8 + 8) */
-class Class_00022488 : public Class_000226D0 {
-public:
-    virtual ~Class_00022488();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00022778 is data (vptr = label - 8 + 8) */
 class Class_00022778 {
 public:
@@ -397,7 +400,28 @@ public:
 /* vtable _ZTV14Class_000227B8 is data (vptr = label - 8 + 8) */
 class Class_000227B8 {
 public:
+    Class_000227B8();
+    Class_000227B8(s32 owner, s32 arg2);
     virtual ~Class_000227B8();
+    s32 unk4;
+    s32 unk8;
+    VList list;             /* 0x0C */
+    s32 unk14;
+    Class_00022560 unk18;   /* 0x18 */
+    s32 owner;              /* 0x38 */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020CB8 is data (vptr = label - 8 + 8) */
+class Class_00020CB8 : public Class_000227B8 {
+public:
+    Class_00020CB8(s32 owner, s32 arg2);
+    virtual ~Class_00020CB8();
+    u8 pad3C[0x14];
+    s32 unk50;
+    u8 pad54[0x4];
+    s32 unk58;
 };
 #endif
 
@@ -622,11 +646,38 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00011150 {
 public:
-    char *buf;
+    Str_00011150(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
     ~Str_00011150();
+    char *buf;
+    s32 len;
+    s32 unk8;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000226D0 is data (vptr = label - 8 + 8) */
+class Class_000226D0 {
+public:
+    Class_000226D0();
+    virtual ~Class_000226D0();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
+    void Init() __asm__("func_00011834");
+
+    Str_00011150 unk4;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022488 is data (vptr = label - 8 + 8) */
+class Class_00022488 : public Class_000226D0 {
+public:
+    Class_00022488();
+    virtual ~Class_00022488();
+    void Init() __asm__("func_0000ABBC");
 };
 #endif
 
@@ -1269,24 +1320,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-struct VListNode {
-    VListNode *next;
-    VListNode *prev;
-    void *value;
-};
-#endif
-
-#ifdef __cplusplus
-/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-class VList {
-public:
-    VListNode *head;
-    s32 count;
-    VList();
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -1413,6 +1446,7 @@ typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -1443,6 +1477,14 @@ struct Class_00020A08 {
 };
 struct Class_00020CB8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x38];
+    s32 unk50;
+    u8 pad54[0x4];
+    s32 unk58;
 };
 struct Class_00021038 {
     void *vptr;
@@ -1452,13 +1494,17 @@ struct Class_000212C0 {
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000212C0_2 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
-    u8 pad10[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 pad18[0x4];
     s32 unk1C;
     u8 pad20[0x4];
     s32 unk24;
@@ -1537,12 +1583,18 @@ struct Class_00022560 {
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_00022578 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000226A0 {
     void *vptr;
@@ -1562,6 +1614,10 @@ struct Class_00022778 {
 };
 struct Class_000227B8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
 };
 struct Class_000227B8_2 {
     void *vptr;
@@ -1609,6 +1665,11 @@ struct Str_000020C4 {
     void *vptr;
 };
 struct Str_00011150 {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VList {
@@ -1969,7 +2030,11 @@ void func_00008494(void *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
+#if FW_VERSION == 100
+void func_00008804(void *arg0, void *arg1, s32 arg2);
+#else
 void func_00008804(void);
+#endif
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
 s32 func_00008DC4(s32, s32);
@@ -2185,6 +2250,7 @@ void func_0000F484(s32 **arg0);
 void func_0000F4AC(s32 **arg0);
 void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
+s32 func_0000F518(s32 job);
 void func_0000F644(void *arg0);
 void func_0000F844(void *arg0, s32 arg1);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
@@ -2206,7 +2272,7 @@ M2C_UNK func_00010104(M2C_UNK, M2C_UNK);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);
-s32 func_000102C4(s32 arg0, s32 arg1, s32 arg2);
+void func_000102C4(void *self, s32 arg1, s32 arg2);
 void func_000103B8(void *arg0, s32 arg1);
 s32 func_000104AC(void);
 void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2);
@@ -2311,6 +2377,8 @@ void func_00013C88(void);
 void func_00013C90(struct Unk_func_000008C8_0 *arg0, s8 arg1);
 s32 func_00013C98(struct Unk_func_00013C98_0 *arg0);
 M2C_UNK *func_00013CA0(void);
+s32 func_00013CAC(void);
+s32 func_00013CD8(void);
 void func_00013D04(s32 arg);
 s32 func_00013D74(void);
 s32 func_00013D78(struct Unk_func_00013D78_0 *arg0);
