@@ -153,7 +153,17 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEC0);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DF50);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000A1F8);
+void func_0000A1F8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 id = (e->unkC << 16) | 0xC8;
+
+    w->vfunc84(id, 0x12, vec4(304.0f, 15.0f, 1.0f, 1.0f));
+    w->SetStyle(id, 0xF, 0);
+    func_0000A600(w, id);
+    w->SetStyle(id, 0x24, 1);
+    w->SetStyle(id, 0x22, 1);
+    w->SetStyle(id, 0x2B, false);
+}
 
 void func_0000A2E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -165,7 +175,27 @@ void func_0000A2E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000A368);
+void func_0000A368(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
+{
+    char buf[0x80];
+
+    if (data->result == 2) {
+        if ((u32) (sceCccStrlenUTF16(data->outText) - 1) < 0xF) {
+            if (func_0001961C(data->outText, 0x40, D_000206E4) != 0) {
+                sce_paf_private_memset(buf, 0, 0x40);
+                sceCccUTF16toUTF8(buf, 0x40, data->outText);
+                func_00001088(0, buf);
+                paf::PhMenuList *list = (w != 0 && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : 0;
+                list->Redraw();
+                func_0000A0F8();
+            } else {
+                func_00011718(D_0001DA9C, 0);
+            }
+        } else {
+            func_00011718(D_0001DA80, 0);
+        }
+    }
+}
 
 void func_00006434(s32 arg0, s32 arg1) {
     func_0000647C(M2C_FIELD(arg0, paf::PhWidget **, 0x1D0));
@@ -231,7 +261,17 @@ void func_0000AE00(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000067E0_v100);
+void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 id = (e->unkC << 16) | 0xC8;
+
+    w->vfunc84(id, 0x12, vec4(304.0f, 15.0f, 1.0f, 1.0f));
+    w->SetStyle(id, 0xF, 0);
+    func_0000A6C4(w, id);
+    w->SetStyle(id, 0x24, 1);
+    w->SetStyle(id, 0x22, 1);
+    w->SetStyle(id, 0x2B, false);
+}
 
 void func_000068D0(void **arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(*arg0, M2C_UNK (**)(void *, s32, s32), 0x68)(arg0, 0x31, 1);

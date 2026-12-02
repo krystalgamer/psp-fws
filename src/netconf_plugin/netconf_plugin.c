@@ -2638,7 +2638,40 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001CCC8);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000540);
 
+#if FW_VERSION == 100
+s32 func_00000738(void) {
+    s32 ret = 0;
+
+    func_00005BBC();
+    func_000060D4();
+    func_00008B60();
+    func_00001C7C();
+    func_000035F0();
+    func_00000D34();
+    if (func_0000015C() == 0) {
+        paf::View *view = paf::View::Find(D_0001CCC8);
+
+        if (view == 0) {
+            ret = 0x80110400;
+        } else {
+            NetconfPluginIface *iface = (NetconfPluginIface *) view->GetInterface(1);
+
+            if (iface != 0) {
+                iface->unk98();
+                iface->unk88();
+            }
+        }
+    }
+    if (D_00012C24 != 0) {
+        D_00012C24->unk18(0xA);
+        D_00012C24 = 0;
+    }
+    D_00012C14 = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000738);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -3210,8 +3243,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D18);
 #endif
 
 #if FW_VERSION == 100
-void func_00000D18(void) {
-    func_00000DE0(0);
+s32 func_00000D18(void) {
+    return func_00000DE0(0);
 }
 #endif
 
@@ -11725,7 +11758,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00015CC4);
 #endif
 
 #if FW_VERSION == 260
-s32 func_0000D2BC(s32 arg0) {
+s32 func_0000D2BC(void) {
     s32 var_v0;
 
     var_v0 = -1;
@@ -11757,7 +11790,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D284);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-s32 func_0000D2BC(s32 arg0) {
+s32 func_0000D2BC(void) {
     s32 var_v0;
 
     var_v0 = -1;

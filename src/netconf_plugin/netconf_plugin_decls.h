@@ -164,6 +164,18 @@ typedef struct NetconfPageStack {
 #endif
 } NetconfPageStack;
 
+/* interface 1 of a plugin view (function table) */
+typedef struct NetconfPluginIface {
+    void *unk0[6];
+    void (*unk18)(s32 arg);
+    void *unk1C[(0x84 - 0x1C) / 4];
+    s32 (*unk84)(void);
+    s32 (*unk88)(void);
+    void *unk8C[2];
+    s32 (*unk94)(void);
+    void (*unk98)(void);
+} NetconfPluginIface;
+
 /* D_00013108: the pending message dialog request (func_00008860/88C0/11718) */
 typedef struct NetconfReq13108 {
     const char *msg;        /* +0x00 message id */
@@ -262,6 +274,19 @@ public:
     s32 len;
     s32 unk8;
 };
+#endif
+
+#ifdef __cplusplus
+/* a paf::View::Argument as returned by value (with its string member) */
+class NetconfArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000032BC str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+NetconfArg NetconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -858,6 +883,7 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Framework Framework;
+typedef struct NetconfArg NetconfArg;
 typedef struct NetconfRootWidget NetconfRootWidget;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
@@ -874,6 +900,11 @@ typedef struct VWStr VWStr;
 typedef struct VWStrLocal VWStrLocal;
 struct Framework {
     void *vptr;
+};
+struct NetconfArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct NetconfRootWidget {
     void *vptr;
@@ -974,6 +1005,9 @@ extern volatile s32 D_00012C10;
 extern volatile s32 D_00012C14;
 extern SceUtilityNetconfParams *D_00012C18;
 extern s32 D_00012C1C;
+#if FW_VERSION == 100
+extern NetconfPluginIface *D_00012C24;
+#endif
 extern s32 D_00012C28;
 extern s32 D_00012C2C;
 extern s32 D_00012C30;
@@ -1029,6 +1063,12 @@ extern paf::View *D_000131C0;
 #endif
 extern NetconfPageStack D_000131C4;
 extern s32 D_000131D4;
+#if FW_VERSION == 100
+extern void *D_000131D8;
+#endif
+#if FW_VERSION == 100
+extern s32 D_000131DC;
+#endif
 #ifdef __cplusplus
 extern NetconfFade D_000131E0;
 #endif
@@ -1056,6 +1096,9 @@ extern M2C_UNK D_0001437C;
 extern func_ptr D_0001B0D4[];
 extern M2C_UNK D_0001C004;
 extern M2C_UNK D_0001C498;
+#if FW_VERSION == 100
+extern const char D_0001CCC8[];
+#endif
 extern M2C_UNK D_0001CECC;
 extern M2C_UNK D_0001CF8C;
 extern const char D_0001D078[];
@@ -1082,6 +1125,12 @@ extern const s8 D_0001D9C4[];
 extern float D_0001D9C8;
 extern const char D_0001DA48[];
 extern const char D_0001DA68[];
+#if FW_VERSION == 100
+extern const char D_0001DA80[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001DA9C[];
+#endif
 extern const char D_0001DAF0[];
 extern const char D_0001DB08[];
 extern s32 D_0001DB90;
@@ -1412,7 +1461,7 @@ s32 func_00000C80(void);
 s32 func_00000CE4(s32 arg0);
 s32 func_00000D08(s32 arg0);
 #if FW_VERSION == 100
-void func_00000D18(void);
+s32 func_00000D18(void);
 #endif
 void func_00000D34(void);
 s32 func_00000D50(s32 *out);
@@ -1733,6 +1782,9 @@ s32 func_000065FC(s32);
 M2C_UNK func_00006668(M2C_UNK, M2C_UNK);
 void func_00006780(void);
 void func_000067A0(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00006898(struct Unk_func_00006898_0 *arg0);
 #if FW_VERSION == 100
 void func_000068D0(void **arg0, s32 arg1, s32 arg2);
@@ -1932,6 +1984,9 @@ void func_0000A19C(void);
 void func_0000A1B0(s32 arg0, void *arg1);
 void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A1D0(s32 arg0, void *arg1);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000A1F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000A2E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A318(void *arg0, s32 arg1);
 #ifdef __cplusplus
@@ -2091,7 +2146,7 @@ s32 func_0000D230(const char *name, s32 arg);
 void func_0000D240(void *arg0);
 void func_0000D284(const char *sound);
 void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_0000D2BC(s32 arg0);
+s32 func_0000D2BC(void);
 s32 func_0000D2DC(s32 arg0);
 void func_0000D31C(f32 time);
 void func_0000D368(void);
@@ -2377,6 +2432,7 @@ s32 necApConfigEnd(...);
 s32 necApConfigGetResult(s32);
 s32 necApConfigGetState(s32);
 s32 necApConfigStart(s32, s32, s32, s32, s32, s32, s32);
+s32 sceCccStrlenUTF16(const u16 *str);
 s32 sceCccUTF16toUTF8(char *dst, s32 size, const u16 *src);
 s32 sceCccUTF8toUTF16(void *, s32, void *);
 s32 sceHttpAbortRequest(s32);
