@@ -155,6 +155,24 @@ public:
 };
 #endif
 
+typedef struct SceKernelLMOption {
+    SceSize size;
+    SceUID mpIdText;
+    SceUID mpIdData;
+    u32 flags;
+    u8 position;
+    u8 access;
+    u8 cReserved[2];
+} SceKernelLMOption;
+
+typedef struct SceKernelSMOption {
+    SceSize size;
+    SceUID mpIdStack;
+    SceSize stackSize;
+    s32 priority;
+    u32 attribute;
+} SceKernelSMOption;
+
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
@@ -604,10 +622,26 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* list node: prev at +0, next at +4 (insert func_0000F19C) */
 struct VListNode {
-    VListNode *next;
     VListNode *prev;
+    VListNode *next;
     void *value;
+};
+/* the list's iterator: a node pointer kept in memory (stack slots in the callers) */
+class VListIter {
+public:
+    VListNode *node;
+    VListIter(VListNode *n) : node(n) {}
+    VListIter(const VListIter &o) : node(o.node) {}
+    bool operator==(const VListIter &o) const { return node == o.node; }
+    bool operator!=(const VListIter &o) const { return node != o.node; }
+    VListIter operator++(int) {
+        VListIter t = *this;
+        node = node->next;
+        return t;
+    }
+    void *&operator*() const { return node->value; }
 };
 #endif
 
@@ -619,6 +653,8 @@ public:
     s32 count;
     s32 unk8;
     VList();
+    VListIter begin() const { return VListIter(head->next); }
+    VListIter end() const { return VListIter(head); }
 };
 #endif
 
@@ -752,6 +788,21 @@ typedef struct VmIface2BC4 {
     void (*unk0)(s32, s32);
 } VmIface2BC4;
 
+/* a 0x20-byte label (resource name) entry of the bar item tables */
+typedef struct VmItemLabel {
+    char name[0x20];
+} VmItemLabel;
+
+/* a value of the main object's item lists (real type unknown) */
+typedef struct VmBarItem {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    VmItemLabel *labels;    /* 0xC: name table, ends with an empty name */
+    s32 unk10;
+    s32 unk14;
+} VmBarItem;
+
 typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, void *arg);
 
 typedef s32 (*VmJobFunc)(s32 a, s32 job);
@@ -769,6 +820,12 @@ typedef struct VmLaunchParam {
     s32 unk1C;
     s32 unk20;
 } VmLaunchParam;
+
+/* the item a list-item text callback gets (real type unknown) */
+typedef struct VmListItem {
+    s32 unk0[3];
+    s32 unkC;               /* item index */
+} VmListItem;
 
 /* interface 1 of a plugin view, called back once loaded */
 typedef struct VmLoadIface {
@@ -791,6 +848,8 @@ typedef struct VmMainIfaceB8 {
 typedef struct VmMainIfaceBC {
     void (*unk0)(void);
     void (*unk4)(void);
+    void *unk8[4];
+    void (*unk18)(s32 a);
 } VmMainIfaceBC;
 
 typedef struct VmMusicIface {
@@ -990,6 +1049,14 @@ public:
     int GetFocusedItemIndex(int);
     void Redraw(int, int);
     void SetTopAlpha(float, float, float);
+    void AnimIconStop(int, int);
+    void AnimIconPlay(int, int, float);
+    u8 unk4[0x330 - 4];         /* PhWidget declares no data (vptr only) */
+    s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
+    s32 numColumns;             /* 0x334 (1.00) */
+    s32 curList;                /* 0x338 (1.00): index of the focused column (main object's lists[]) */
+    u8 unk33C[0x360 - 0x33C];
+    PhXmBar **columns;          /* 0x360 (1.00) */
 };
 }
 namespace vsh {
@@ -1107,6 +1174,8 @@ struct Unk_D_0003089C {
     u8 unk11E;
     s32 unk120;
     s32 unk124;
+    /* the item list of the focused bar column */
+    VList &CurList() { return lists[xmbar->curList]; }
 };
 #endif
 #else
@@ -1190,6 +1259,7 @@ typedef struct Str_00003E3CLocal Str_00003E3CLocal;
 typedef struct Str_0000F020 Str_0000F020;
 typedef struct VAlloc VAlloc;
 typedef struct VList VList;
+typedef struct VListIter VListIter;
 typedef struct VMap VMap;
 typedef struct VStrArray VStrArray;
 struct Arr_00004098 {
@@ -1256,6 +1326,8 @@ struct PhModel {
 };
 struct PhXmBar {
     void *vptr;
+    u8 pad4[0x32C];
+    s32 unk330;
 };
 struct Rc_0000F510 {
     void *vptr;
@@ -1281,6 +1353,9 @@ struct VList {
     u8 pad4[0x4];
     s32 unk8;
 };
+struct VListIter {
+    void *vptr;
+};
 struct VMap {
     void *vptr;
 };
@@ -1300,6 +1375,8 @@ extern M2C_UNK D_00018CF4;
 extern const char D_00018DAC[];
 extern const f32 D_00018F48;
 extern M2C_UNK D_000193BC;
+extern s32 D_0001A708; /* last option-menu column (init -1) */
+extern s32 D_0001A70C; /* last option-menu item (init -1) */
 #ifdef __cplusplus
 extern paf::View *D_0001A80C;
 #endif
@@ -1467,6 +1544,7 @@ extern const char D_00028DA8[];
 extern const char D_00028DD8[];
 extern const f32 D_00029C34;
 extern const f32 D_00029C38;
+extern const f32 D_00029C94; /* 99.9f */
 extern const f32 D_00029C98;
 extern const f32 D_00029C9C;
 extern const f32 D_00029CA0;
@@ -1721,7 +1799,6 @@ extern M2C_UNK func_0000155C;
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;
 extern M2C_UNK func_0000FC30;
-extern M2C_UNK func_00010174;
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
 
@@ -1791,7 +1868,7 @@ void func_00001870(void);
 void func_00001AD4(void);
 void func_00001AF4(void);
 void func_00001B44(VMap *m);
-s32 func_00002750(const char *path, s32 flags);
+s32 func_00002750(const char *path, SceUID mpId);
 void func_00002760(void);
 M2C_UNK func_000027AC(...);
 void func_00002850(s32 arg0, s32 arg1);
@@ -1920,6 +1997,7 @@ void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);
 void func_0000840C(s32 a);
+void func_00008AD0(s32 idx, s32 mode, float f);
 #ifdef __cplusplus
 Str_0000F020 func_00008C5C(void);
 #endif
@@ -2100,6 +2178,7 @@ void func_0000FFCC(void);
 void func_0000FFEC(void);
 s32 func_00010088(VshDims *d, s32 *out);
 s32 func_000100BC(VshDims *d, s32 *out);
+void func_00010174(void);
 #if FW_VERSION == 100
 void func_00010208(void);
 #endif
@@ -2231,6 +2310,9 @@ s32 func_00016814(Unk_D_0003089C *m, s32 v);
 s32 func_00016904(void);
 void func_0001691C(void);
 void func_0001696C(s32 arg0);
+#ifdef __cplusplus
+VmItemLabel *func_00016A0C(Unk_D_0003089C *m);
+#endif
 s32 func_00016B4C(void);
 s32 func_00016E18(void);
 void func_00016E84(void);
@@ -2279,9 +2361,12 @@ M2C_UNK func_0001D9BC(...);
 void func_0001D9DC(void *arg0);
 #endif
 void func_0001DB5C(M2C_UNK **arg0);
-s32 func_0001E5E4(VshDims *d);
+s32 func_0001E5E4(VshDims *info);
 void func_0001E734(s32 arg0);
 s32 func_0001E924(s32 arg0);
+#ifdef __cplusplus
+void func_0001E92C(paf::PhWidget *w, VmListItem *item);
+#endif
 #ifdef __cplusplus
 void func_0001EA7C(paf::PhWidget *w);
 #endif
@@ -2416,6 +2501,7 @@ s32 module_start(s32 arg0, struct Unk_module_start_1 *arg1);
 s32 module_stop(void);
 s32 sceAtracReinit(s32, s32);
 M2C_UNK sceIoClose(s32);
+s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoRemove(void *);
 s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
@@ -2425,6 +2511,7 @@ s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteFpl(s32);
 s32 sceKernelDeleteThread(s32 tid);
 s32 sceKernelResumeDispatchThread(s32);
+s32 sceKernelStartModule(SceUID modId, SceSize args, void *argp, s32 *status, SceKernelSMOption *opt);
 s32 sceKernelStartThread(s32 tid, u32 argsize, void *argp);
 s32 sceKernelStopModule(s32 mod, u32 argsize, void *argp, s32 *status, VmStopOpt *opt);
 s32 sceKernelSuspendDispatchThread(void);
@@ -2502,6 +2589,7 @@ s32 vshCtrlReadBufferPositive(VmCtrlData *data, s32 count);
 M2C_UNK vshCtrlSetSamplingMode(...);
 s32 vshImposeGetParam(M2C_UNK);
 s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+SceUID vshKernelLoadModuleVSH(const char *path, s32 flags, SceKernelLMOption *opt);
 M2C_UNK vshMSAudioEnd(...);
 M2C_UNK vshMeBootStart(M2C_UNK);
 M2C_UNK vshMePowerControlAvcPower(M2C_UNK);
