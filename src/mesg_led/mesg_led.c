@@ -3,7 +3,20 @@
 #include "common.h"
 #include "mesg_led_decls.h"
 
-INCLUDE_ASM("nonmatchings/mesg_led", func_00000000);
+extern s32 *D_00006A40;
+s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
+s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
+s32 func_00000000(s32 *buf, s32 size, s32 arg2, s32 poll) {
+    D_00006A40 = buf;
+    buf[0] = 5;
+    buf[3] = arg2;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[4] = size;
+    if (poll != 0)
+        return sceUtilsBufferCopyByPollingWithRange(buf, size + 0x14, buf, size + 0x14, 7);
+    return sceUtilsBufferCopyWithRange(buf, size + 0x14, buf, size + 0x14, 7);
+}
 
 #if FW_VERSION >= 260 && FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/mesg_led", func_0000006C);
