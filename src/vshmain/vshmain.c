@@ -6577,7 +6577,33 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009530);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_000073B8);
+void func_000073B8(void) {
+    paf::View *view = (paf::View *) paf::View::Find(D_0002A178);
+
+    if (view != 0) {
+        VmAuthIface *iface = (VmAuthIface *) view->GetInterface(1);
+        if (iface != 0) {
+            s32 mode;
+            switch (D_0003089C->unk38) {
+            case 1:
+                mode = 1;
+                break;
+            case 2:
+                mode = 2;
+                break;
+            case 3:
+                mode = 3;
+                break;
+            default:
+                mode = 0;
+                break;
+            }
+            func_0000840C(12);
+            iface->unk0(mode, func_0000746C, D_0003089C->unk38);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
 
 void func_0000746C(s32 a) {
     D_0003089C->unk3C = a;

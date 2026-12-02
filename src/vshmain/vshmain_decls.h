@@ -822,6 +822,11 @@ public:
 };
 #endif
 
+/* interface 1 of auth_plugin */
+typedef struct VmAuthIface {
+    void (*unk0)(s32 mode, void (*done)(s32), s32 arg);
+} VmAuthIface;
+
 typedef struct VmCtrlData {
     u32 timeStamp;
     u32 buttons;
@@ -922,7 +927,8 @@ typedef struct VshDims {
 struct Unk_D_0003089C {
     s32 slotCount;
     VmSlot slots[4];
-    u8 unk24[0x18];
+    u8 unk24[0x14];
+    s32 unk38;
     s32 unk3C;
     s32 unk40;
     s32 unk44;
@@ -1667,6 +1673,7 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
 void func_0000722C(void);
+void func_000073B8(void);
 void func_0000746C(s32 a);
 void func_000074EC(const char *who);
 void func_00007554(s32 arg0, void *arg1);
