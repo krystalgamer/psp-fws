@@ -60,21 +60,6 @@ public:
 };
 #endif
 
-struct Unk_func_000002A4_temp_v0 {
-    paf::View *unk0;
-    u8 pad4[0x3C];
-    u8 unk40;
-    u8 pad41[0x3];
-    s32 unk44;
-    u8 pad48[0x4];
-    s32 unk4C;
-    u8 pad50[0x11];
-    u8 unk61;
-    u8 pad62[0x1E];
-    s32 unk80;
-    s8 unk84;
-};
-
 struct Unk_func_00002360_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
@@ -100,9 +85,23 @@ struct Unk_func_00003358_temp_v0 {
     u8 unk84;
 };
 
-struct Unk_func_00004E0C_0 {
-    u8 pad0[0x8];
+#ifdef __cplusplus
+/* element of the string arrays (12 bytes, destroyed through its string) */
+struct UpdStrElem {
+    Str_000034F0 str;
+    s32 unk4;
     s32 unk8;
+};
+#endif
+/* a growable array of UpdStrElem (vector-like) */
+struct Unk_func_00004E0C_0 {
+#ifdef __cplusplus
+    UpdStrElem *data;
+#else
+    void *data;
+#endif
+    s32 count;
+    s32 capacity;
 };
 
 struct Unk_func_00004F5C_0 {
@@ -141,6 +140,24 @@ struct Unk_func_00006160_0 {
 struct Unk_vt_func_0000086C_temp_v0 {
     u8 pad0[0x70];
     M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);
+};
+
+struct UpdApp {
+#ifdef __cplusplus
+    UpdApp();
+#endif
+    paf::View *unk0;
+    u8 pad4[0x3C];
+    u8 unk40;
+    u8 pad41[0x3];
+    s32 unk44;
+    u8 pad48[0x4];
+    s32 unk4C;
+    u8 pad50[0x11];
+    u8 unk61;
+    u8 pad62[0x1E];
+    s32 unk80;
+    s8 unk84;
 };
 
 #ifdef __cplusplus
@@ -293,7 +310,7 @@ extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
 extern M2C_UNK D_000059F8;
 #if FW_VERSION == 100
-extern s32 D_00005AD0;
+extern UpdApp *D_00005AD0;
 #endif
 extern M2C_UNK D_00005BB0;
 extern M2C_UNK D_00005C24;
@@ -437,7 +454,7 @@ void func_00002F68(s32 arg0, void *arg1);
 void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1);
 void func_0000301C(paf::View *view);
 void func_00003084(s32 arg0);
-s32 func_0000309C(struct Unk_func_000002A4_temp_v0 *app);
+s32 func_0000309C(struct UpdApp *app);
 void func_00003358(s32 arg0);
 void func_000033B8(s32 arg0);
 M2C_UNK func_00003408(M2C_UNK, M2C_UNK);
@@ -480,7 +497,7 @@ void func_00004F5C(struct Unk_func_00004F5C_0 *arg0);
 M2C_UNK func_00004FD0(s32, M2C_UNK);
 s32 func_00005130(s32, s32);
 void func_00005138(void *arg0);
-struct Unk_func_000002A4_temp_v0 *func_00005364(...);
+struct UpdApp *func_00005364(void);
 void func_000053BC(void);
 s32 func_00005530(void);
 void func_0000553C(struct Unk_func_0000553C_0 *arg0);
@@ -491,7 +508,7 @@ void func_00005B74(struct Unk_func_00005B74_0 *arg0);
 s32 func_00005BA4(struct Unk_func_00005BA4_0 *arg0);
 void func_00005BD8(void);
 void func_00005BF4(void);
-s32 func_00005CA0(struct Unk_func_000002A4_temp_v0 *arg0);
+s32 func_00005CA0(struct UpdApp *arg0);
 M2C_UNK func_00005D10(s32);
 s32 func_00005DD4(void);
 void func_00005E90(void);

@@ -338,7 +338,7 @@ void func_00000258(void) {
 
 #if FW_VERSION >= 282
 void func_000002A4(void) {
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_v0;
 
     D_00007ED0 = 1;
     temp_v0 = func_00005364();
@@ -1254,7 +1254,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001E88);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_00001E88(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_s0;
+    struct UpdApp *temp_s0;
     void *temp_v0;
 
     temp_s0 = func_00005364();
@@ -1317,8 +1317,8 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000016A4);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000017B4(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_a0;
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_a0;
+    struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     temp_a0 = temp_v0;
@@ -1332,8 +1332,8 @@ void func_000017B4(s32 arg0) {
 
 #if FW_VERSION < 201
 void func_000017B4(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_a0;
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_a0;
+    struct UpdApp *temp_v0;
 
     func_00002128();
     temp_v0 = func_00005364();
@@ -1736,7 +1736,7 @@ void func_00002468(void) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002468);
 
 void func_000027C8(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (temp_v0->pad50[0x20] != 0) {
@@ -1789,7 +1789,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003084);
 
 #if FW_VERSION == 201
 void func_00003084(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (M2C_FIELD(temp_v0, u8 *, 0x88) != 0) {
@@ -1813,7 +1813,7 @@ void func_00002858(void) {
 
 #if FW_VERSION == 152
 void func_00002870_v152(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (temp_v0->pad50[0x20] != 0) {
@@ -1827,7 +1827,7 @@ void func_00002870_v152(s32 arg0) {
 
 #if FW_VERSION == 150
 void func_00002874_v150(s32 arg0) {
-    struct Unk_func_000002A4_temp_v0 *temp_v0;
+    struct UpdApp *temp_v0;
 
     temp_v0 = func_00005364();
     if (temp_v0->pad50[0x20] != 0) {
@@ -2255,7 +2255,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004490);
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000454C);
 
 #if FW_VERSION < 103
-s32 func_0000309C(struct Unk_func_000002A4_temp_v0 *app) {
+s32 func_0000309C(struct UpdApp *app) {
     paf::View *top;
 
     if (app->unk0 == 0) {
@@ -2334,7 +2334,7 @@ void func_00004D0C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004D40);
 
 void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1) {
-    if (arg0->unk8 >= arg1) {
+    if (arg0->capacity >= arg1) {
 
     } else {
         func_00005130((s32) arg0, arg1);
@@ -2391,7 +2391,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003AB4);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004134);
 #endif
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_000052DC);
+INCLUDE_ASM("nonmatchings/update_plugin", _ZN6UpdAppC1Ev);
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005364);
 
@@ -2745,7 +2745,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00005C10);
 #endif
 
 #if FW_VERSION >= 300
-s32 func_00005CA0(struct Unk_func_000002A4_temp_v0 *arg0) {
+s32 func_00005CA0(struct UpdApp *arg0) {
     s32 temp_s1;
 
     if (arg0->unk61 != 0) {
@@ -2765,7 +2765,7 @@ s32 func_00005CA0(struct Unk_func_000002A4_temp_v0 *arg0) {
 #endif
 
 #if FW_VERSION == 282
-s32 func_00005CA0(struct Unk_func_000002A4_temp_v0 *arg0) {
+s32 func_00005CA0(struct UpdApp *arg0) {
     s32 temp_s1;
 
     if (arg0->unk61 != 0) {
