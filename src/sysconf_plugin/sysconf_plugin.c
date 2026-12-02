@@ -1060,7 +1060,33 @@ void func_000003F4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000428);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00000400(paf::View *view)
+{
+    PmListener *l;
+
+    D_0001F31C.Init(view);
+    D_00014F1C = 0;
+    l = D_0001F31C.unk10;
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+    view->unk90 = 0;
+    view->sound98 = 0;
+    view->sound9C = 0;
+    view->unkA8 = 0;
+    view->unkBC = 0;
+    view->unkB8 = 0;
+    view->unkB4 = 0;
+    view->unkD0 = 0;
+    view->SetEventHandler(D_000121A8);
+    view->SetInterface(1, D_00012700);
+    sceUsbStart(D_000108D4, 0, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000400);
 #endif
 

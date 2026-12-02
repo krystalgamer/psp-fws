@@ -584,13 +584,17 @@ struct VMap {
 };
 #endif
 
-extern M2C_UNK D_000108D4;
+extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];
 extern const char D_000110F4[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
 extern const char D_00012030[];
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_000121A8[];
+#endif
+extern u8 D_00012700[];
 extern M2C_UNK D_00012708;
 extern s32 D_00012FBC;
 extern s32 D_00012FC0[];
@@ -757,6 +761,9 @@ void func_00000368(s32 arg0);
 void func_00000374(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_000003CC(s32 arg0);
 void func_000003F4(s32 arg0);
+#ifdef __cplusplus
+void func_00000400(paf::View *view);
+#endif
 #ifdef __cplusplus
 void func_000004C0(paf::View *view);
 #endif
