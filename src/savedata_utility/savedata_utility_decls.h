@@ -2413,6 +2413,7 @@ void func_00002198(void *arg0, s32 arg1);
 s32 func_000021DC(void *arg0);
 void func_000021EC(M2C_UNK **arg0, s32 arg1);
 void func_00002224(M2C_UNK **arg0, s32 arg1);
+void func_000023E4(s32 arg0, void *arg1);
 s32 func_000026C0(s32);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 s32 func_00002738(s32);
@@ -2445,6 +2446,7 @@ void func_00003EEC(s32 arg0);
 void func_00003F08(s32 arg0);
 void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00003FE0(struct Unk_func_00002D04_0 *arg0, s32 arg1);
+void func_000041B8(s32 arg0, void *arg1);
 #if FW_VERSION == 100
 void func_00004220(s32 arg0, s32 arg1);
 #endif
