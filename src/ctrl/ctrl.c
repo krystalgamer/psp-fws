@@ -55,7 +55,40 @@ s32 sceCtrlEnd(void) {
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlEnd);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000001C0(s32 ev) {
+    s32 v; /* permuter: one temp shared by two cases (register renaming) */
+
+    switch (ev) {
+    case 0x400:
+        D_00001D70.unk18 = 1;
+        break;
+    case 0x402:
+        v = D_00001D70.unk14;
+        return v != 0 ? 0x80000021 : 0;
+    case 0x400C:
+        if (D_00001D70.samplingCycle == 0)
+            sceKernelDisableSubIntr(0x1E, 0x13);
+        else
+            sceSTimerStopCount(D_00001D70.timerID);
+        break;
+    case 0x1000C:
+        D_00001D70.unk10 = -1;
+        if (D_00001D70.samplingCycle == 0) {
+            sceKernelEnableSubIntr(0x1E, 0x13);
+        } else {
+            v = D_00001D70.timerID;
+            sceSTimerStartCount(v);
+            sceSTimerSetHandler(D_00001D70.timerID, D_00001D70.samplingCycle, func_00000334, 0);
+        }
+        D_00001D70.unk18 = 0;
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_000001C0);
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/ctrl", func_000002F0);
