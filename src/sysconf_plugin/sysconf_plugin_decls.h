@@ -29,7 +29,16 @@ public:
 };
 class PhClock : public PhWidget {
 public:
+    struct datetime_t {
+        u16 year;
+        u8 month;
+        u8 day;
+        u8 hour;
+        u8 minute;
+        u8 second;
+    };
     static const char *WidgetType();
+    int SetTime(const datetime_t &t);
 };
 class PhXmList : public PhWidget {
 public:
@@ -145,6 +154,16 @@ namespace vsh {
 }
 #endif
 
+typedef struct ScePspDateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} ScePspDateTime;
+
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
 /* the module's narrow string (12 bytes; empty = the PRX_ZERO sentinel) */
@@ -215,6 +234,8 @@ public:
 #ifdef __cplusplus
 /* func_0000EAF0 (1.00) with the three arguments the list callbacks pass */
 s32 func_0000EAF0_3(SysconfPageMgr *mgr, s32 index, s32 flags) __asm__("func_0000EAF0");
+/* func_0000DFD8 for the callers that leave the time in $f12 as it is */
+void func_0000DFD8_1(bool flag) __asm__("func_0000DFD8");
 #endif
 
 struct Unk_func_00000824_temp_a0 {
@@ -346,6 +367,14 @@ public:
 
 typedef float f32;
 
+/* D_00014EEC: display callbacks supplied by the host (1.00) */
+typedef struct SysconfDispFuncs {
+    void *unk00[11];
+    void (*unk2C)(bool flag, f32 t);    /* +0x2C */
+    void *unk30;
+    void (*unk34)(bool flag);           /* +0x34 */
+} SysconfDispFuncs;
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -438,6 +467,7 @@ extern s32 D_00013158;
 extern s32 D_0001319C;
 extern s32 D_000131A0[];
 extern M2C_UNK D_0001386C;
+extern SysconfDispFuncs *D_00014EEC;
 extern SysconfHostFuncs *D_00014EF0;
 extern s32 D_00014F0C;
 extern void (*D_00014F1C)(void);
@@ -449,6 +479,9 @@ extern s32 D_00014F54;
 extern paf::PhXmList *D_00014F58;
 #endif
 extern s32 D_00015040;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00015224;
+#endif
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
@@ -492,7 +525,9 @@ extern M2C_UNK D_0001EC60;
 extern s32 D_0001EE04;
 extern M2C_UNK D_0001EF80;
 extern SysconfPageMgr D_0001F31C;
-extern void *D_0001F320;
+#ifdef __cplusplus
+extern paf::View *D_0001F320;
+#endif
 extern paf::View *D_0001F324;
 extern s32 D_0001F354;
 extern s32 D_0001F394;
@@ -775,6 +810,7 @@ void func_00009A78(void);
 void func_00009A94(paf::PhXmList *w);
 #endif
 void func_00009AC8(void);
+void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_0000A590(s32, s32);
 void func_0000A608(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A60C(void);
@@ -811,6 +847,7 @@ void func_0000BB8C(void);
 M2C_UNK func_0000BC9C(M2C_UNK, M2C_UNK);
 void func_0000BD18(void);
 void func_0000BD38(void);
+void func_0000BF88(s32 err, s32 index);
 #ifdef __cplusplus
 void func_0000C060(paf::PhXmList *w);
 #endif
@@ -873,7 +910,7 @@ void func_0000DA98(s32 a, paf::PhWidget *w);
 s32 func_0000DAEC(void);
 void func_0000DED0(void);
 void func_0000DEF4(...);
-s32 func_0000DFD8(s32);
+void func_0000DFD8(bool flag, f32 t);
 void func_0000E02C(void);
 void func_0000E038(void);
 void func_0000E054(bool flag);
@@ -911,6 +948,7 @@ void func_0000EE2C(void *arg0, s32 arg1);
 void func_0000EE48(void *arg0, s32 arg1);
 void func_0000EEA8(void **arg0);
 M2C_UNK func_0000EF58(...);
+void func_0000F1B8(paf::PhWidget *w);
 void func_0000F560(s32 *arg0, s32 arg1);
 void func_0000F5F8(void **arg0);
 void func_0000F64C(void);
@@ -1042,6 +1080,7 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
+s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 s32 sceUsbActivate(u32);
 s32 sceUsbDeactivate(void);
 s32 sceUsbGetState(void);

@@ -6021,7 +6021,15 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EEA8);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EF2C);
 #endif
 
+#if FW_VERSION == 100
+void func_0000F1B8(paf::PhWidget *w)
+{
+    D_00015224->HideFade(400.0f, true, 0);
+    w->SetTimeout(2, 400.0f, func_0000A3F8, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F1B8);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A548);
@@ -6638,9 +6646,25 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000144FC);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0001467C);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000BF88(s32 err, s32 index)
+{
+    if (err == 0) {
+        func_00016A7C(D_000155E0, 1);
+        if ((u32) index < 2) {
+            func_0000EAF0_3(&D_0001F31C, index, 0);
+        }
+    } else {
+        D_0001F320->PageActivate("page_security_config");
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000BF88);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000146EC);
 #endif
 
@@ -7530,13 +7554,25 @@ void func_00016BEC(void *arg0) {
     vsh::BusyIcon_Inc();
     Job_Start(0, (s32 (*)()) func_0000DED0, (s32) arg0, -1, -1, func_0000DEF4);
 }
+
+void func_0000DFD8(bool flag, f32 t)
+{
+    SysconfDispFuncs *funcs = D_00014EEC;
+
+    if (funcs != 0) {
+        funcs->unk34(flag);
+        funcs->unk2C(flag, t);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DFD8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DFD8);
-
 void func_0000E038(void) {
-    func_0000DFD8(0);
+    func_0000DFD8_1(0);
 }
 #endif
 
@@ -7566,7 +7602,7 @@ void func_0000E098(void) {
 #if FW_VERSION == 100
 void func_0000E0B4(f32 t)
 {
-    func_0000DFD8(1);
+    func_0000DFD8(1, t);
     func_0000E054(1);
     func_0000EC2C(&D_0001F31C, t, 0.0f);
 }
@@ -7649,7 +7685,25 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016D2C);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016DD4);
 
+#if FW_VERSION == 100
+void func_00016EF0(paf::PhClock *clock)
+{
+    ScePspDateTime now;
+    paf::PhClock::datetime_t t;
+
+    if (clock != 0 && sceRtcGetCurrentClockLocalTime(&now) == 0) {
+        t.year = now.year;
+        t.month = now.month;
+        t.day = now.day;
+        t.hour = now.hour;
+        t.minute = now.minute;
+        t.second = now.second;
+        clock->SetTime(t);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016EF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016F78);
 
