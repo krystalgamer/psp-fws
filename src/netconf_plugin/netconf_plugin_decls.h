@@ -938,6 +938,7 @@ extern s32 D_00012030;
 extern u8 D_00012AF8[];
 extern u8 D_00012B08[];
 extern s32 D_00012B38;
+extern const u16 *D_00012B40[];
 extern const char *D_00012B4C[];
 extern s32 D_00012BD4;
 extern s32 D_00012BD8;
@@ -1646,6 +1647,9 @@ M2C_UNK func_000056A8(M2C_UNK);
 s32 func_00005798(void);
 s32 func_000059FC(s32);
 void func_00005A14(void);
+#ifdef __cplusplus
+void func_00005A98(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00005A9C(void);
 void func_00005B20(void);
 void func_00005B54(void);
@@ -2379,6 +2383,7 @@ s32 sceUtilityCheckNetParam(s32);
 s32 sceUtilityCopyNetParam(M2C_UNK, s32);
 s32 sceUtilityCreateNetParam(s32);
 s32 sceUtilityDeleteNetParam(...);
+int sceUtilityGetNetParam(int conf, int param, void *data);
 M2C_UNK sceUtilityGetNetParamLatestID(...);
 M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
 M2C_UNK sceUtilitySetNetParamLatestID(...);

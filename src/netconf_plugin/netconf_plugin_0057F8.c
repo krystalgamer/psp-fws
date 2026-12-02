@@ -63,7 +63,22 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011538);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011540);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00005A98);
+void func_00005A98(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 a = (index << 16) | 0xC8;
+
+    if (index != 0) {
+        VWStrLocal s;
+        s.str.Assign(D_00012B40[index - 1]);
+        w->vfuncB0(&s.str, a);
+    } else {
+        const u16 *t = (const u16 *) func_0000D230("msgshare_auto", -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        w->vfuncB0(&s.str, a);
+    }
+}
 
 void func_000095D4(paf::PhWidget *w)
 {
