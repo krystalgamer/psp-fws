@@ -97,15 +97,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */
-class Class_0001F5F8_2 {
-public:
-    virtual ~Class_0001F5F8_2();
-    virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
 class Class_0001F988_2 {
 public:
@@ -235,23 +226,6 @@ public:
 class Class_0001FFD8 {
 public:
     virtual ~Class_0001FFD8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00020010 is data (vptr = label - 8 + 8) */
-class Class_00020010 {
-public:
-    virtual ~Class_00020010();
-    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_0001F5F8 is data (vptr = label - 8 + 8) */
-class Class_0001F5F8 : public Class_00020010 {
-public:
-    virtual ~Class_0001F5F8();
 };
 #endif
 
@@ -406,11 +380,46 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_0000053C {
 public:
-    char *buf;
+    Str_0000053C(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
     ~Str_0000053C();
+    char *buf;
+    s32 len;
+    s32 unk8;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020010 is data (vptr = label - 8 + 8) */
+class Class_00020010 {
+public:
+    Class_00020010();
+    virtual ~Class_00020010();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
+    void Init() __asm__("func_0000E7A4");
+
+    Str_0000053C unk4;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001F5F8 is data (vptr = label - 8 + 8) */
+class Class_0001F5F8 : public Class_00020010 {
+public:
+    virtual ~Class_0001F5F8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0001F5F8_2 is data (vptr = label - 8 + 8) */
+class Class_0001F5F8_2 : public Class_00020010 {
+public:
+    Class_0001F5F8_2();
+    virtual ~Class_0001F5F8_2();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
 };
 #endif
 
@@ -881,6 +890,8 @@ struct Rc_0000E65C {
 };
 struct Str_0000053C {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_00003AAC {
     void *vptr;

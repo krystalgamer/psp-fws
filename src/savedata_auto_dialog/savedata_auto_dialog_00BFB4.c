@@ -275,13 +275,20 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef() {
     }
 }
 
+#if FW_VERSION == 100
+Class_00020010::Class_00020010() {
+    Init();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E67C);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E6B4);
+#endif
 
 Class_00020010::~Class_00020010() {
     func_0000E834(this);
-    ((Str_0000053C *) ((s32) ((u8 *) (u8 *) this + 4)))->~Str_0000053C();
 }
 
 void func_0000E7A4(void *arg0) {
