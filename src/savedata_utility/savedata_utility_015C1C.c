@@ -162,9 +162,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000161D4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016390);
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_000163E0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0001644C);
+#else
+Class_00025348::Class_00025348(s32 owner, s32 arg2) : unk18(0) {
+    unk4 = -1;
+    this->owner = owner;
+    func_0000F298(this, owner, arg2);
+}
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D2Ev);
@@ -349,7 +357,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016F4C);
 #endif
 
 #if FW_VERSION >= 250
-VList::VList() : count(0) {
+VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;

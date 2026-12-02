@@ -68,6 +68,21 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList(const VAlloc &a = VAlloc());
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);
@@ -529,7 +544,14 @@ public:
 /* vtable _ZTV14Class_00025348 is data (vptr = label - 8 + 8) */
 class Class_00025348 {
 public:
+    Class_00025348(s32 owner, s32 arg2);
     virtual ~Class_00025348();
+    s32 unk4;
+    s32 unk8;
+    VList list;             /* 0x0C */
+    s32 unk14;
+    Class_00025148 unk18;   /* 0x18 */
+    s32 owner;              /* 0x38 */
 };
 #endif
 
@@ -537,7 +559,7 @@ public:
 /* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
 class Class_00024FA8 : public Class_00025348 {
 public:
-    u8 pad4[0x4C];
+    u8 pad3C[0x14];
     UnkPolyObj *unk50;
     s32 unk54;
     UnkPolyObj *unk58;
@@ -1507,24 +1529,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-struct VListNode {
-    VListNode *next;
-    VListNode *prev;
-    void *value;
-};
-#endif
-
-#ifdef __cplusplus
-/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-class VList {
-public:
-    VListNode *head;
-    s32 count;
-    VList();
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -1794,7 +1798,11 @@ struct Class_00024F10 {
 };
 struct Class_00024FA8 {
     void *vptr;
-    u8 pad4[0x4C];
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x38];
     UnkPolyObj *unk50;
     s32 unk54;
     UnkPolyObj *unk58;
@@ -1874,6 +1882,10 @@ struct Class_00025320 {
 };
 struct Class_00025348 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
 };
 struct Class_00025348_2 {
     void *vptr;
@@ -2020,6 +2032,9 @@ extern M2C_UNK D_00025288;
 extern M2C_UNK D_000252A0;
 extern M2C_UNK D_000252B8;
 extern M2C_UNK D_00025300;
+#if FW_VERSION == 100
+extern M2C_UNK D_00025348;
+#endif
 extern M2C_UNK D_00025370;
 extern const char D_00025458[];
 extern M2C_UNK D_00025498;
@@ -2108,6 +2123,9 @@ void _ZN14Class_000250F0D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN14Class_000250F0D2Ev(M2C_UNK);
 void _ZN14Class_00025100D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00025100D1Ev(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void _ZN14Class_00025148C1Ei(void *, M2C_UNK);
+#endif
 void _ZN14Class_00025148D2Ev(void *self);
 void _ZN14Class_000251605ResetEv(void *self);
 void _ZN14Class_00025160C2Ei(void *self, s32 owner);
