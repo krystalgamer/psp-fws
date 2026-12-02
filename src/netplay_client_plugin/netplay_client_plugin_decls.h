@@ -587,7 +587,7 @@ void func_000036E0(void);
 void func_000036F0(void);
 void func_000036FC(void);
 void func_00003894(u8 a, float f);
-void func_000038F4(void);
+void func_000038F4(float f);
 void func_00003954(void);
 void func_000039C0(void);
 void func_000039D0(void);

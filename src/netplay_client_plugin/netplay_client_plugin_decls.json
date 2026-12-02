@@ -99,7 +99,7 @@
   "func_000036F0": "void func_000036F0(void);",
   "func_000036FC": "void func_000036FC(void);",
   "func_00003894": "void func_00003894(u8 a, float f);",
-  "func_000038F4": "void func_000038F4(void);",
+  "func_000038F4": "void func_000038F4(float f);",
   "func_00003954": "void func_00003954(void);",
   "func_000039C0": "void func_000039C0(void);",
   "func_000039D0": "void func_000039D0(void);",
