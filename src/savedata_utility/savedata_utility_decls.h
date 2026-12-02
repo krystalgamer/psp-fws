@@ -19,35 +19,49 @@ class VAlloc {
 public:
     ~VAlloc() {}
 };
+/* the per-element-type allocator of the array members (distinct types: their default-argument
+   temporaries do not share a stack slot) */
+class VAlloc_00012980 {
+public:
+    ~VAlloc_00012980() {}
+};
+class VAlloc_00012A0C {
+public:
+    ~VAlloc_00012A0C() {}
+};
+class VAlloc_00012A5C {
+public:
+    ~VAlloc_00012A5C() {}
+};
 /* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
 class SuMem_00012980 {
 public:
-    SuMem_00012980(const VAlloc &a = VAlloc());
+    SuMem_00012980(const VAlloc_00012980 &a = VAlloc_00012980());
     ~SuMem_00012980();
     void Clear() __asm__("func_00012AF0");
     void *data;
     s32 count;
     s32 capacity;
-    VAlloc alloc;    /* empty allocator: 4 bytes */
+    VAlloc_00012980 alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A0C {
 public:
-    SuMem_00012A0C(const VAlloc &a = VAlloc());
+    SuMem_00012A0C(const VAlloc_00012A0C &a = VAlloc_00012A0C());
     ~SuMem_00012A0C();
     void *unk0;
     s32 unk4;
     s32 unk8;
-    VAlloc alloc;    /* empty allocator: 4 bytes */
+    VAlloc_00012A0C alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A5C {
 public:
-    SuMem_00012A5C(const VAlloc &a = VAlloc());
+    SuMem_00012A5C(const VAlloc_00012A5C &a = VAlloc_00012A5C());
     ~SuMem_00012A5C();
     void Clear() __asm__("func_00012A9C");
     void *unk0;
     s32 unk4;
     s32 unk8;
-    VAlloc alloc;    /* empty allocator: 4 bytes */
+    VAlloc_00012A5C alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00011F6C {
 public:
@@ -411,11 +425,13 @@ public:
 /* vtable _ZTV14Class_00025138 is data (vptr = label - 8 + 8) */
 class Class_00025138 {
 public:
+    Class_00025138(s32 arg1);
     virtual ~Class_00025138();
     s32 unk4;
     SuMem_00012980 unk8;
     SuMem_00012A0C unk18;
     SuMem_00012A5C unk28;
+    s32 unk38;
 };
 #endif
 
@@ -1683,6 +1699,9 @@ typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
+typedef struct VAlloc_00012980 VAlloc_00012980;
+typedef struct VAlloc_00012A0C VAlloc_00012A0C;
+typedef struct VAlloc_00012A5C VAlloc_00012A5C;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -1910,6 +1929,8 @@ struct Class_00025100 {
 struct Class_00025138 {
     void *vptr;
     s32 unk4;
+    u8 pad8[0x30];
+    s32 unk38;
 };
 struct Class_00025148 {
     void *vptr;
@@ -2016,6 +2037,15 @@ struct UnkPolyObj {
     void *vptr;
 };
 struct VAlloc {
+    void *vptr;
+};
+struct VAlloc_00012980 {
+    void *vptr;
+};
+struct VAlloc_00012A0C {
+    void *vptr;
+};
+struct VAlloc_00012A5C {
     void *vptr;
 };
 struct VList {

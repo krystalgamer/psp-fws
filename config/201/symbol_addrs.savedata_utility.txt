@@ -145,4 +145,4 @@ sceVshCommonUtil_2ACAD845 = 0x000243CC; // type:func
 sceVshCommonUtil_98E57F6D = 0x000243D4; // type:func
 _ZN3vsh9PowerLockC1Ei = 0x000243DC; // type:func
 _ZN3vsh9PowerLockD1Ev = 0x000243E4; // type:func
-_ZN14SuMem_00012980C1ERK6VAlloc = 0x00012970; // type:func
+_ZN14SuMem_00012980C1ERK15VAlloc_00012980 = 0x00012970; // type:func

@@ -214,7 +214,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
 
 #if FW_VERSION < 271
-SuMem_00012A0C::SuMem_00012A0C(const VAlloc &) : unk0(NULL), unk4(0), unk8(0) {
+SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
@@ -315,10 +315,20 @@ void func_000121E8(void) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000121F0);
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+Class_00025138::Class_00025138(s32 arg1) {
+    unk4 = arg1;
+    unk38 = 0;
+    unk28.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A6A4);
 #endif
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012268);
+#endif
 
 Class_00025138::~Class_00025138() {
     unk28.Clear();
@@ -471,13 +481,13 @@ void func_00012928(struct Unk_func_00012928_0 *arg0) {
 }
 #endif
 
-SuMem_00012980::SuMem_00012980(const VAlloc &) : data(NULL), count(0), capacity(0) {
+SuMem_00012980::SuMem_00012980(const VAlloc_00012980 &) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012980D1Ev);
 
 #if FW_VERSION >= 271
-SuMem_00012A0C::SuMem_00012A0C(const VAlloc &) : unk0(NULL), unk4(0), unk8(0) {
+SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
@@ -493,7 +503,7 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 }
 #endif
 
-SuMem_00012A5C::SuMem_00012A5C(const VAlloc &) : unk0(NULL), unk4(0), unk8(0) {
+SuMem_00012A5C::SuMem_00012A5C(const VAlloc_00012A5C &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
 SuMem_00012A5C::~SuMem_00012A5C() {
