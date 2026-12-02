@@ -52,6 +52,20 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): the language/region */
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
@@ -249,12 +263,17 @@ typedef struct GameIface {
 } GameIface;
 
 /* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
+typedef struct GameItemDetail {
+    s32 data[0x58 / 4];
+} GameItemDetail;
 typedef struct GameItemInfo {
     u8 unk0[0x20];
     u8 unk20[0x30];     /* +0x20 */
     u32 size;           /* +0x50: total size in bytes */
     u8 unk54[0x60 - 0x54];
     s32 unk60;          /* +0x60 */
+    s32 unk64;
+    GameItemDetail detail;  /* +0x68 */
 } GameItemInfo;
 typedef struct GameItem {
     u8 unk0[0x120];
@@ -691,6 +710,7 @@ typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
 typedef struct DateTime DateTime;
+typedef struct Framework Framework;
 typedef struct GameArg GameArg;
 typedef struct GameJob GameJob;
 typedef struct GameListEntry GameListEntry;
@@ -840,6 +860,7 @@ extern Class_00012158 D_0001157C;
 extern s32 D_00011580;
 extern GameFadeIface *D_0001158C;
 extern GameHostFuncs *D_00011590;
+extern s32 D_00011594;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
@@ -957,6 +978,9 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
 s32 Job_Start(s32 a0, s32 (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -1270,6 +1294,7 @@ s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
 s32 func_00009318(void *a, void *b);
 s32 func_000093B4(s32 idx, void **out);
+s32 func_00009418(s32 idx, GameItemDetail *out);
 s32 func_000094D4(s32 idx);
 s32 func_00009574(s32 idx, s32 *out);
 s32 func_000095DC(s32 mode);
