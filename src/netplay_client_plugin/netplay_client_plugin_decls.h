@@ -18,6 +18,13 @@ class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
 };
+class PhMenuList : public PhWidget {
+public:
+    static const char *WidgetType();
+
+    u8 unk4[0x6D0 - 4];
+    s32 unk6D0; /* 0x6D0 (1.00) */
+};
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
     if (w != 0 && w->vIsInherit(T::WidgetType())) {
@@ -34,6 +41,14 @@ typedef struct NcpCallbacks {
     void *unk0[6];
     void (*unk18)(s32 event);
 } NcpCallbacks;
+
+/* the receive request handed to sceNetAdhocDownloadRecv (func_000043E8) */
+typedef struct NcpRecvCtx {
+    s32 unk0;
+    s32 unk4;
+    u8 *buf;
+    u32 size;
+} NcpRecvCtx;
 
 /* topmenu_plugin interface 1 */
 typedef struct NcpSysIface {
@@ -293,15 +308,18 @@ public:
     virtual void vfunc10();
 
     paf::View *unk4;
-    s32 unk8;
-    s32 unkC;
+    paf::View *unk8; /* system_plugin */
+    paf::View *unkC; /* topmenu_plugin */
     struct NcpListener {
-        void *unk0[11];
+        void *unk0[7];
+        void (*unk1C)(paf::View *view);
+        void (*unk20)(paf::View *view);
+        void *unk24[2];
         void (*unk2C)(u8 a, float f);
         void *unk30;
         void (*unk34)(u8 a);
-    } *unk10;
-    s32 unk14;
+    } *unk10;          /* system_plugin interface 1 */
+    NcpSysIface *unk14; /* topmenu_plugin interface 1 */
     s32 unk18;
     s32 unk1C;
     Arr_00006CF4 arr; /* 0x20 */
@@ -416,6 +434,7 @@ typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhMenuList PhMenuList;
 typedef struct PhScene PhScene;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
@@ -446,6 +465,11 @@ struct PhEvent {
 struct PhHandler {
     void *vptr;
 };
+struct PhMenuList {
+    void *vptr;
+    u8 pad4[0x6CC];
+    s32 unk6D0;
+};
 struct PhScene {
     void *vptr;
 };
@@ -472,6 +496,8 @@ struct VWStr {
 #endif
 
 extern s8 D_00006278;
+extern char D_0000643C[];
+extern char D_000064AC[];
 extern char D_00006588[];
 extern char D_000065BC[];
 extern char D_000065DC[];
@@ -479,6 +505,8 @@ extern char D_000065F0[];
 extern s32 D_00006718;
 extern s32 D_00006730;
 extern M2C_UNK D_00006748;
+extern const paf::EventFunctionEntry D_00006A88[];
+extern u8 D_00006C2C[];
 extern NcpCallbacks *D_00006CA0;
 extern s32 D_00006CD0;
 extern M2C_UNK D_00006CEC;
@@ -580,6 +608,7 @@ void func_0000015C(void);
 void func_000001AC(void);
 u8 func_000001D4(void);
 s32 func_000001E0(void);
+void func_0000025C(paf::View *view);
 void func_00000368(void);
 void func_00000390(s32 arg0);
 M2C_UNK func_000003B4(M2C_UNK, M2C_UNK);
@@ -620,6 +649,7 @@ void func_0000181C(void);
 void func_00001824(s32 arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, void *arg1);
+void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001B30(void);
 void func_00001B38(s32 arg0, void *arg1);
 void func_00001B7C(s32 arg0);
@@ -673,7 +703,11 @@ void func_00003894(u8 a, float f);
 void func_000038F4(float f);
 void func_00003954(void);
 void func_000039C0(void);
+#if FW_VERSION == 100
+void func_000039D0(Class_0000E6C0_2 *p, paf::View *view);
+#else
 void func_000039D0(void);
+#endif
 M2C_UNK func_00003A28(M2C_UNK, M2C_UNK);
 s32 func_00003A64(void *arg0);
 s32 func_00003A6C(void *arg0);
@@ -700,9 +734,10 @@ s32 func_00004080(NcpVersion *out);
 s32 func_000042B4(void);
 M2C_UNK func_00004338(...);
 void func_000043E0(void);
+s32 func_000043E8(NcpRecvCtx *ctx);
 s32 func_00004428(void);
 void func_00004470(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
-void func_000044E8(s32, s32 *, s32, s32);
+s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len);
 s32 func_00004580(void);
 s32 func_000046B8(void);
 void func_00004744(void);
@@ -753,11 +788,15 @@ void func_0000641C(void);
 s32 func_000064A8(void);
 s32 func_00006514(void);
 s32 func_000068C0(s32 arg0);
-M2C_UNK func_000069EC(...);
+#if FW_VERSION == 100
+void func_000069EC(Class_0000E6C0_2 *p, paf::View *view);
+#else
+M2C_UNK func_000069EC();
+#endif
 void func_00006A80(Class_0000E6C0_2 *p);
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0);
 void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1);
-M2C_UNK func_00006D38(void *);
+void func_00006D38(void *arr);
 void func_00006E54(struct Unk_func_00006E54_0 *arg0);
 s32 func_00006EC8(s32, s32);
 void func_00006FEC(M2C_UNK **arg0);
@@ -776,7 +815,7 @@ s32 sceNetAdhocDownloadAbortRecv(...);
 s32 sceNetAdhocDownloadAbortRequestSession(void);
 s32 sceNetAdhocDownloadCreateClient(void (*cb)(void), s32 arg);
 s32 sceNetAdhocDownloadInitClient(s32);
-s32 sceNetAdhocDownloadRecv(s32, s32, s32, void (*)(s32, s32 *, s32, s32));
+s32 sceNetAdhocDownloadRecv(s32, s32, NcpRecvCtx *, s32 (*)(NcpRecvCtx *, u32, const void *, u32));
 s32 sceNetAdhocDownloadRequestSession(void *req);
 s32 sceNetAdhocDownloadStartClient(s32 a, s32 b, s32 c, s32 d);
 M2C_UNK sceNetAdhocDownloadStopClient(...);

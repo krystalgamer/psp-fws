@@ -354,7 +354,20 @@ INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_00006278);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000025C);
+void func_0000025C(paf::View *view) {
+    Class_0000E6C0_2::NcpListener *l;
+
+    sce_paf_private_printf("netplay_init\n");
+    D_0000E900 = view;
+    func_000039D0(&D_0000E8CC, view);
+    l = D_0000E8CC.unk10;
+    if (l != 0) {
+        l->unk1C(view);
+        l->unk20(view);
+    }
+    view->SetEventHandler(D_00006A88);
+    view->SetInterface(1, D_00006C2C);
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000002C0);
@@ -817,6 +830,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000008DC);
 
 #if FW_VERSION == 100
 // symbol: func_00000A2C
+
 void func_00000A2C(s32 arg0, paf::PhWidget *w) {
     w->ShowFade(200.0f, true, 0);
     vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19((paf::View *) paf::View::Find(D_0000E140), D_0000E158, -1));
@@ -1175,9 +1189,23 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000188C);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002998);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000018C0);
+#if FW_VERSION == 100
+void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if (!((e->unk8 >> 8) & 0x80)) {
+        if (paf::WidgetCast<paf::PhMenuList>(w)->unk6D0 == 0) {
+            func_0000052C(D_000064AC, D_0000643C);
+        } else {
+            func_00005874();
+        }
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000018C0);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00001950);
 #endif
 
@@ -2103,11 +2131,19 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000050B8);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000050E8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000039D0(Class_0000E6C0_2 *p, paf::View *view) {
+    func_000069EC(p, view);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 void func_000039D0(void) {
     func_000069EC();
 }
+#endif
 
+#if FW_VERSION < 282
 void func_00005134(Class_0000E6C0_2 *p) {
     func_00006A80(p);
 }
@@ -2526,9 +2562,32 @@ void func_00004470(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004470);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000044E8);
+#if FW_VERSION < 150
+s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len) {
+    s32 ret;
 
+    if (D_0000EAD0 < 0) {
+        ret = D_0000EAD0;
+    } else if (ctx->size < total) {
+        ret = 0x80108508;
+    } else {
+        if (D_00006EAC.unk0[0] != 2) {
+            D_00006EAC.unk0[0] = 2;
+            D_00006EAC.unk0[2] = total;
+        }
+        sce_paf_private_memcpy(ctx->buf + D_00006EAC.unk0[3], src, len);
+        D_00006EAC.unk0[3] += len;
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000044E8);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004580);
 #endif
 
