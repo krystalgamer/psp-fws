@@ -299,7 +299,7 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D94E0);
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9580);
 
 #if FW_VERSION == 100
-void paf::PhWidget::ShowFade(float t, bool b, int n) {
+int paf::PhWidget::ShowFade(float t, bool b, int n) {
     *((u8 *) this + 0x1FE) = 1;
     if (b) {
         *((u8 *) this + 0x1FF) = 1;
@@ -309,7 +309,7 @@ void paf::PhWidget::ShowFade(float t, bool b, int n) {
     fade->start = *(float *) ((u8 *) this + 0x208);
     fade->flag = b;
     fade->target = 1.0f;
-    scePaf_DDA68BE8(this, 0x1000003, t, 0.0f, n, (void *) func_000D9498, fade);
+    return scePaf_DDA68BE8(this, 0x1000003, t, 0.0f, n, (void *) func_000D9498, fade);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8ShowFadeEfbi);
