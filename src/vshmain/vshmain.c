@@ -5516,7 +5516,7 @@ void func_0000EC84(void) {
 #if FW_VERSION < 250
 void func_0000ECA4(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80004, func_0000FBA8, (void*) (0));
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FE28), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_0000FE28, (void*) (0));
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000FC30), (void*) (0));
 }
 #else
@@ -5575,7 +5575,31 @@ void func_000060CC(s32 arg0, void *arg1) {
     func_0000C128(D_0003089C, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10), 0);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000FE28);
+void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    u32 code = ev->unk8;
+
+    if ((code >> 8) & 0x80) {
+        return;
+    }
+    if (D_0003089C->unk56 != 0) {
+        return;
+    }
+    switch (code & 0xFF) {
+    case 5:
+    case 6:
+        if (D_0003089C->unk56 == 0) {
+            func_000061D4(D_0003089C->unk50);
+        }
+        break;
+    case 7:
+    case 0x50:
+        if (D_0003089C->unk56 == 0 && func_00016510(D_0003089C) >= 0) {
+            s32 item = func_000163A0(D_0003089C);
+            func_00006378(item, func_00016510(D_0003089C));
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5924,7 +5948,7 @@ void func_00006300(s32 arg0, void *arg1) {
         if (M2C_FIELD(D_0003089C, s32 *, 0x60) == 0) {
 
         } else {
-            temp_s0 = func_000163A0((s32) D_0003089C);
+            temp_s0 = func_000163A0(D_0003089C);
             func_00006378(temp_s0, func_00016458((s32) D_0003089C));
         }
     }

@@ -1513,7 +1513,6 @@ extern M2C_UNK func_0000155C;
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;
 extern M2C_UNK func_0000FC30;
-extern M2C_UNK func_0000FE28;
 extern M2C_UNK func_00010174;
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
@@ -1676,6 +1675,7 @@ void func_00005CF8(void);
 void func_00005ED8(s32 arg0);
 void func_000060CC(s32 arg0, void *arg1);
 s32 func_000060EC(void);
+void func_000061D4(s32 a);
 void func_00006300(s32 arg0, void *arg1);
 void func_00006378(s32, s32);
 #ifdef __cplusplus
@@ -1863,6 +1863,9 @@ void func_0000FD5C(paf::PhWidget *w);
 s32 func_0000FD84(void *arg0);
 s32 func_0000FDE0(s32, s32);
 void func_0000FDFC(void);
+#ifdef __cplusplus
+void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+#endif
 void func_0000FEF8(void);
 s32 func_0000FF64(s32, s32);
 void func_0000FFCC(void);
@@ -1974,8 +1977,9 @@ s32 func_00015A70(s32);
 s32 func_00015B4C(Unk_D_0003089C *m);
 void func_000162C8(struct Unk_func_000162C8_0 *arg0);
 M2C_UNK func_00016310(void *, s32, s32);
-s32 func_000163A0(s32);
+s32 func_000163A0(Unk_D_0003089C *m);
 s32 func_00016458(s32);
+s32 func_00016510(Unk_D_0003089C *m);
 s32 func_000165C8(s32);
 s32 func_000166FC(Unk_D_0003089C *m, s32 v);
 s32 func_00016814(Unk_D_0003089C *m, s32 v);
