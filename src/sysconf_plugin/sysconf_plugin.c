@@ -4862,7 +4862,28 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000063D8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000053D0(paf::PhMenuList *w)
+{
+    s32 err = func_000050A0();
+
+    if (err != 0) {
+        func_0000D430(w->unk1D0, err, 0, 0);
+    }
+    D_0001309C = 0;
+    D_00014F64 = (paf::PhWidget *) D_0001F31C.view->FindWidget("plane_first_config_arrow_left");
+    D_00014F68 = (paf::PhWidget *) D_0001F31C.view->FindWidget("plane_first_config_arrow_left_shadow");
+    D_00014F68->vfunc6C(6, 9);
+    D_00014F6C = (paf::PhWidget *) D_0001F31C.view->FindWidget("plane_first_config_arrow_right");
+    D_00014F70 = (paf::PhWidget *) D_0001F31C.view->FindWidget("plane_first_config_arrow_right_shadow");
+    D_00014F70->vfunc6C(6, 9);
+    D_00014F74 = WIDGET_CAST_LIKELY(paf::PhText, D_0001F31C.view->FindWidget("text_first_config_direction"));
+    D_00014F80 = 0;
+    sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, -1), 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000053D0);
+#endif
 #endif
 
 #if FW_VERSION >= 282
