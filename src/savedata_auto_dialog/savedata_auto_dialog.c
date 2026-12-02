@@ -1993,7 +1993,13 @@ Class_0001FA18_2::Class_0001FA18_2(s32 arg1, s32 arg2) : Class_000200B8(arg1, ar
 Class_0001FA18::Class_0001FA18(s32 arg1, s32 arg2) : Class_000200B8_2(arg1, arg2) {
 }
 
+#if FW_VERSION == 100
+Class_0001FA18::~Class_0001FA18() {
+    Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FA18D2Ev);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2001,7 +2007,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FA18D1Ev);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2009,7 +2017,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D1Ev);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FA18D0Ev);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
