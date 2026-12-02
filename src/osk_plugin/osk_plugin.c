@@ -2568,7 +2568,9 @@ void func_000026DC(paf::PhWidget *w)
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000026DC);
 #endif
 
@@ -4423,23 +4425,17 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00013420);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00009548);
 
-s32 func_0000967C(void) {
-    s32 var_v0;
-
-    var_v0 = D_0000F360 - 1;
-    D_0000F360 = var_v0;
-    if (var_v0 > 0) {
-
-    } else {
-        func_0000E7F0((s32) &D_0000E48C, 0x15);
-        func_0000E7F0((s32) &D_0000E684, 0x15);
-        func_0000E7F0((s32) &D_0000E87C, 0x15);
-        func_0000E7F0((s32) &D_0000EA74, 0x15);
-        func_0000E7F0((s32) &D_0000EC6C, 0x15);
-        func_0000E7F0((s32) &D_0000EE64, 0x15);
-        var_v0 = func_0000EDB8((s32) &D_0000F364, 0, 0x24);
+void func_0000967C(void) {
+    if (--D_0000F360 > 0) {
+        return;
     }
-    return var_v0;
+    func_0000E7F0((s32) &D_0000E48C, 0x15);
+    func_0000E7F0((s32) &D_0000E684, 0x15);
+    func_0000E7F0((s32) &D_0000E87C, 0x15);
+    func_0000E7F0((s32) &D_0000EA74, 0x15);
+    func_0000E7F0((s32) &D_0000EC6C, 0x15);
+    func_0000E7F0((s32) &D_0000EE64, 0x15);
+    func_0000EDB8(&D_0000F364, 0, sizeof(D_0000F364));
 }
 #endif
 
@@ -5058,7 +5054,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000097DC);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000097DC(void) {
+const char *func_000097DC(void) {
     return D_0000F388;
 }
 #endif

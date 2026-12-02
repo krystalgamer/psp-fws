@@ -104,6 +104,20 @@ public:
 #define LAYOUT_250_P8 0
 #endif
 
+/* host callbacks copied by func_00009548 (1.00: D_0000F364, 0x24 bytes); first arg = D_0001D780 */
+typedef struct OskHostFuncs {
+    void *(*Alloc)(void *ctx, s32 size);                            /* +0x00 */
+    void (*Free)(void *ctx, void *p);                               /* +0x04 */
+    s32 (*cb08)(void *ctx, const char *s);                          /* +0x08 */
+    s32 (*cb0C)(void *ctx, const char *s);                          /* +0x0C */
+    void (*cb10)(void *ctx, s32 a);                                 /* +0x10 */
+    void (*cb14)(void *ctx);                                        /* +0x14 */
+    void (*cb18)(void *ctx, s32 a, s32 b);                          /* +0x18 */
+    void (*Convert)(void *ctx, char *dst, s32 size, const char *src); /* +0x1C */
+    void (*cb20)(void *ctx, void *a, s32 b, s32 c);                 /* +0x20 */
+} OskHostFuncs;
+typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
+
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005664) */
 class Rc_00005664 {
@@ -357,10 +371,8 @@ extern s8 D_0000F2A9;
 extern s32 D_0000F2AC;
 #endif
 extern s32 D_0000F360;
-extern M2C_UNK D_0000F364;
-#if FW_VERSION == 100
-extern s32 D_0000F388;
-#endif
+extern OskHostFuncs D_0000F364;
+extern const char *D_0000F388;
 extern s32 D_0000F390;
 extern s32 D_0000F394;
 extern void *D_000102E0;
@@ -437,6 +449,7 @@ extern s32 D_0001D764;
 extern s32 D_0001D768;
 extern s32 D_0001D76C;
 extern s32 D_0001D77C;
+extern void *D_0001D780;
 extern s32 D_0001D78C;
 extern s32 D_0001E390;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
@@ -580,10 +593,8 @@ void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
 s32 func_000086C8(void);
-s32 func_0000967C(void);
-#if FW_VERSION == 100
-s32 func_000097DC(void);
-#endif
+void func_0000967C(void);
+const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(s32 arg0);
 s32 func_00009C7C(s32);
@@ -688,7 +699,7 @@ s32 func_0000EA70(void);
 s32 func_0000EA7C(void);
 s32 func_0000EAC8(s32);
 s32 func_0000EB68(s32);
-s32 func_0000EDB8(s32, s32, s32);
+void func_0000EDB8(void *dst, s32 c, s32 n);
 s32 func_0000F16C(void);
 s32 func_0000F4E8(void);
 void func_0000F664(void);
