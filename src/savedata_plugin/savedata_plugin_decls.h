@@ -1962,10 +1962,12 @@ extern M2C_UNK D_000213EC;
 extern char D_00021530[];  /* "%s/%s/%s" */
 extern func_ptr D_00021734[];
 extern M2C_UNK D_0002197C;
+extern char D_00021AE8[];  /* "topmenu_plugin" */
 extern s8 D_00021CA4;
 extern s32 D_00021CA8;
 extern s32 D_00021CB0;
 extern s32 D_00021CB8;
+extern s32 D_00021CBC;
 #if FW_VERSION == 100
 extern s32 D_00021DC0;
 #endif
@@ -2175,7 +2177,7 @@ void func_00001F58(s32 arg0, void *arg1);
 void func_0000206C(s32 arg0, struct Unk_func_0000206C_1 *arg1);
 s32 func_000020C4(s32);
 M2C_UNK func_00002144(...);
-s32 func_000022C8(s32);
+void func_000022C8(s32 arg0);
 M2C_UNK func_0000231C(void *, M2C_UNK);
 void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, void *arg1);
@@ -2384,11 +2386,13 @@ void func_0000AE00(struct Unk_func_0000AE00_0 *arg0);
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0);
 s32 func_0000B0FC(void *arg0, s32 arg1);
 void func_0000B22C(void *arg0, s32 arg1, s32 arg2);
+void func_0000B258(void *arg0, s32 arg1);
 s32 func_0000B34C(s32);
 void func_0000B37C(void *arg0);
 M2C_UNK func_0000B420(s32);
 s32 func_0000B50C(void *arg0, s32 arg1);
 void func_0000B518(void *arg0);
+void func_0000B55C(void *arr, const s32 *v);
 s32 func_0000B58C(void *arg0, s32 arg1);
 s32 func_0000B5E4(s32, s32, s32, s32, s32);
 s32 func_0000B74C(void *arg0);

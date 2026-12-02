@@ -1013,7 +1013,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E10);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002218);
 #endif
 
+#if FW_VERSION == 100
+void func_000022C8(s32 arg0) {
+    paf::View *v = paf::View::Find(D_00021AE8);
+
+    if (v != NULL) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != NULL) {
+            ((void (*)(s32)) iface[6])(arg0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000022C8);
+#endif
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
