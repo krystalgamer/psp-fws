@@ -1360,7 +1360,15 @@ void func_00005D88(void) {
     func_00005E1C(0);
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005DBC);
+void func_00005DBC(void)
+{
+    if (D_0001157C.unk10->unk58() == 0) {
+        D_0001157C.ReturnTopmenu(2);
+    } else {
+        func_00006BE4();
+        func_00005D88();
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

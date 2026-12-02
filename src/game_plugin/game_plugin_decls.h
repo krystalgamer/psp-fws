@@ -698,6 +698,10 @@ struct VStr {
 extern const char D_00010698[];
 extern M2C_UNK D_00010C3C;
 extern s32 D_00010E80;
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_000113E8[];
+#endif
+extern u8 D_0001152C[];
 extern M2C_UNK D_00011530;
 extern u8 D_0001153C;
 extern func_ptr D_00011564[];
@@ -710,6 +714,7 @@ extern GameHostFuncs *D_00011590;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
+extern s32 D_000115D4;
 extern s32 D_000115D8;
 extern s32 D_00011620;
 extern GameExitCb *D_00011670;
@@ -875,6 +880,9 @@ void func_00000938(void);
 s32 func_00000948(s32 arg0);
 #endif
 void func_00000958(void);
+#ifdef __cplusplus
+void func_00000970(paf::View *view);
+#endif
 void func_00000978(s32 *arg0, s32 arg1);
 M2C_UNK func_00000A58(...);
 void func_00000BC8(void);
@@ -979,6 +987,7 @@ void func_000059D4(s32 mode);
 void func_00005A78(void);
 void func_00005C88(void);
 void func_00005D88(void);
+void func_00005DBC(void);
 void func_00005E1C(s32 arg0);
 void *func_00005E88(void **arg0);
 void func_00006030(s32 arg0);
