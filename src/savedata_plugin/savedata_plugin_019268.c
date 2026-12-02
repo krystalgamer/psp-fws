@@ -1122,7 +1122,27 @@ s32 func_0001FF3C(const char *a, const char *b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001FFD8);
+void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *)) {
+    const char *base;
+    s32 lim;
+    s32 cmp;
+    const void *p;
+
+
+    lim = (s32)base0;
+    base = (const char *)lim;
+    for (lim = nmemb; lim != 0; lim >>= 1) {
+        p = base + (lim >> 1) * size;
+        cmp = (*compar)(key, p);
+        if (cmp == 0)
+            return (void *)p;
+        if (cmp > 0) {
+            base = (const char *)p + size;
+            lim--;
+        }
+    }
+    return 0;
+}
 
 void func_000200C8(void *a, void *b, u32 n) {
     u8 *p;
@@ -1159,5 +1179,37 @@ void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, cons
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0002033C);
+void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+    char *b;
+    char *last;
+    char *p;
+    u32 i;
+    u32 cnt;
+
+    b = (char *)base;
+    p = b + size;
+    cnt = 0;
+    if (n < 2)
+        return;
+    if (n == 2) {
+        if (compar(b, p) > 0)
+            func_000200C8(b, p, size);
+        return;
+    }
+    func_000200C8(b, b + (n >> 1) * size, size);
+    last = b;
+    for (i = 1; i < n; i++) {
+        if (compar(p, b) < 0) {
+            cnt++;
+            last += size;
+            if (p != last)
+                func_000200C8(p, last, size);
+        }
+        p += size;
+    }
+    if (last != b)
+        func_000200C8(b, last, size);
+    func_0002033C(b, cnt, size, compar);
+    func_0002033C(last + size, n - cnt - 1, size, compar);
+}
 #endif
