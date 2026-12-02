@@ -1598,7 +1598,21 @@ void func_00002824(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00002870(s32 arg0) {
+    struct UpdApp *app;
+
+    func_00002128();
+    app = func_00005364();
+    if (arg0 == 0) {
+        func_00005D10((s32) app);
+    } else {
+        func_00005D10((s32) app);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002870);
+#endif
 
 #if FW_VERSION < 201
 void func_000028A8(s32 result) {
@@ -2243,7 +2257,14 @@ void func_00002730(VMap *m) {
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION == 100
+// symbol: func_000038C8
+VMapIter VMap::Find(const VStr &key) {
+    return VMapIter(FindNode(key));
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000038C8);
+#endif
 #endif
 
 #if FW_VERSION < 250
