@@ -12,6 +12,32 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhNumSpin : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int RaiseFatalError(unsigned int);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000187C8 is data (vptr = label - 8 + 8) */
 class Class_000187C8 {
 public:
@@ -76,6 +102,7 @@ namespace paf {
 class PageManager {
 public:
     int Clear();
+    int Push(const char *page);
     static int Exit();
 };
 namespace paf {
@@ -128,7 +155,7 @@ class SysconfPageMgr : public PageManager {
 public:
     s32 unk0;
     paf::View *unk4;        /* +0x04 */
-    volatile s32 unk8;      /* +0x08 (used as the sound view) */
+    paf::View *unk8;        /* +0x08 the view sounds are played on */
     u8 padC[0x30 - 0xC];
     s32 unk30;              /* +0x30 page mode (-1: none) */
     const char *unk34;      /* +0x34 the page of the open option menu */
@@ -275,6 +302,7 @@ typedef struct Class_0001EF18 Class_0001EF18;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhNumSpin PhNumSpin;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_00000B48 Str_00000B48;
 typedef struct SysconfPageMgr SysconfPageMgr;
@@ -304,6 +332,9 @@ struct PhEvent {
 struct PhHandler {
     void *vptr;
 };
+struct PhNumSpin {
+    void *vptr;
+};
 struct Str_0000077C {
     void *vptr;
 };
@@ -320,6 +351,7 @@ extern const char D_000110F4[];
 extern M2C_UNK D_00012708;
 extern s32 D_0001309C;
 extern M2C_UNK D_000130A0;
+extern const char *D_000130B4[];
 extern M2C_UNK D_0001386C;
 extern SysconfHostFuncs *D_00014EF0;
 extern s32 D_00014F0C;
@@ -352,8 +384,9 @@ extern s32 D_0001B730;
 extern const char D_0001B938[];
 extern const char D_0001BB84[];
 extern s32 D_0001BEA0;
-extern s32 D_0001CC14;
+extern const char D_0001CC14[];
 extern M2C_UNK D_0001CE90;
+extern const char D_0001CF48[];
 extern SysconfCity D_0001D0AC[];
 extern s32 D_0001E0EC;
 extern M2C_UNK D_0001EC60;
@@ -387,7 +420,7 @@ extern s32 func_00009750;
 extern M2C_UNK func_00009B00;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
-M2C_UNK InputDevice_PspPad_Unlock(...);
+s32 InputDevice_PspPad_Unlock(void);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
@@ -400,6 +433,7 @@ M2C_UNK _ZN3paf4View9PageCloseEPKc(void *self, char *);
 M2C_UNK _ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, M2C_UNK, M2C_UNK, void (*)(), M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
+void func_00000178(s32 a, s32 b, s32 c, s32 d);
 s32 func_000001D8(void);
 s32 func_0000030C(s32 arg0);
 void func_00000334(s32 arg0);
@@ -437,6 +471,7 @@ s32 func_00000A60(s32 arg);
 void func_00000A60(s32 arg0);
 #endif
 s32 func_00000A94(void);
+s32 func_00000AE8(s32 a, s32 b, s32 c, s32 d);
 void func_00000B24(s32 arg0);
 s32 func_00000B48(s32);
 void func_00000C00(void);
@@ -476,6 +511,7 @@ void func_000034E4(void);
 void func_000034EC(s32 arg0);
 void func_0000377C(s32 arg0);
 void func_000037C4(void);
+void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
 void func_000038AC(s32 str, const char *s);
 M2C_UNK func_00003990(...);
@@ -488,6 +524,7 @@ void func_00004128(s32 arg0);
 void func_000043B4(void);
 void func_000046F4(void);
 s32 func_00004ACC(s32);
+s32 func_00004D08(void);
 s32 func_00004D34(s32, s32);
 void func_00004DB0(void);
 void func_00004DD0(void);
@@ -565,6 +602,7 @@ void func_0000A62C(void);
 void func_0000A748(void);
 void func_0000A7F4(s32 arg0);
 s32 func_0000A81C(s32);
+void func_0000A848(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000A96C(void);
 M2C_UNK func_0000A9E4(M2C_UNK, M2C_UNK);
 void func_0000A9F0(s32 arg0);
@@ -582,6 +620,7 @@ s32 func_0000B82C(s32, s32);
 s32 func_0000B870(s32, s32);
 void func_0000B8A8(void);
 void func_0000B8C8(void);
+void func_0000B98C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000BB8C(void);
 M2C_UNK func_0000BC9C(M2C_UNK, M2C_UNK);
 void func_0000BD18(void);
@@ -599,8 +638,10 @@ void func_0000CE70(void);
 void func_0000CE78(s32 arg0);
 void func_0000D108(s32 arg0);
 s32 func_0000D194(void *arg0);
+void func_0000D1A0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D1F4(void);
 void func_0000D3BC(void);
+void func_0000D3C8(s32 job, s32 err);
 void func_0000D3F4(void);
 s32 func_0000D604(struct Unk_func_0000D604_0 *arg0);
 void func_0000D864(void);
@@ -617,6 +658,7 @@ void func_0000E02C(void);
 void func_0000E038(void);
 void func_0000E054(bool flag);
 void func_0000E098(void);
+void func_0000E0B4(f32 t);
 void func_0000E0D4(void);
 void func_0000E0F8(f32 t);
 s32 func_0000E680(s32 arg0);
@@ -626,6 +668,9 @@ s32 func_0000E898(...);
 s32 func_0000EAB4(void **arg0);
 s32 func_0000EAF0(s32, s32, s32, s32);
 void func_0000EBEC(...);
+#ifdef __cplusplus
+void func_0000EC2C(SysconfPageMgr *mgr, f32 a, f32 b);
+#endif
 #ifdef __cplusplus
 void func_0000ECF0(SysconfPageMgr *mgr, f32 a, f32 b);
 #endif
@@ -670,12 +715,17 @@ void func_00013EE0(void);
 M2C_UNK func_000140F0(M2C_UNK, M2C_UNK);
 void func_0001416C(void);
 void func_0001418C(void);
+#ifdef __cplusplus
+void func_00014240(paf::PhNumSpin *spin);
+#endif
 void func_00014338(void);
 s32 func_00014640(s32, s32);
 void func_000146BC(void);
 void func_000146DC(void);
 void func_0001494C(void **arg0);
 void func_00014E24(s32 arg0);
+void func_00014F90(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_000151BC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00015278(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 M2C_UNK func_00015314(M2C_UNK, M2C_UNK);
 void func_00015390(void);
@@ -727,6 +777,7 @@ M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
+s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
 s32 sceUsbActivate(u32);
 s32 sceUsbDeactivate(void);
 s32 sceUsbGetState(void);
@@ -739,6 +790,8 @@ M2C_UNK sceVshBridge_C62E0B0D(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
 M2C_UNK sceVshCommonUtil_53120F49(s32, s32);
+s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, s32 d);
+s32 sceVshCommonUtil_79FF29A4(s32 *out);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);

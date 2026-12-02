@@ -215,7 +215,20 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00018DD0);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00018DD4);
 #endif
 
+#if FW_VERSION == 100
+void func_00000178(s32 a, s32 b, s32 c, s32 d)
+{
+    InputDevice_PspPad_Unlock();
+    if (a == 0) {
+        if (d == 0) {
+            D_0001F31C.Push("page_first_config");
+        }
+    }
+    vsh::BusyIcon_Dec();
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000178);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000001D8(void)
@@ -1127,7 +1140,19 @@ s32 func_00000A94(void)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000A94);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00000AE8(s32 a, s32 b, s32 c, s32 d)
+{
+    s32 ret = sceVshCommonUtil_53CF01CA(D_00014F20, a, b, c, d);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000AE8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000A60(s32 arg)
@@ -5505,11 +5530,14 @@ void func_0000DA7C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
 void func_0000DA98(s32 a, paf::PhWidget *w)
 {
     w->SetTimeout(9, 500.0f, func_00009408, 0);
 }
-
+#else
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DA98);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C798);
@@ -6357,7 +6385,14 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014FE4);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0001518C);
 #endif
 
+#if FW_VERSION == 100
+void func_000151BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    func_00014240(paf::WidgetCast<paf::PhNumSpin>(w));
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000151BC);
+#endif
 
 #if FW_VERSION < 201
 void func_0000CB74(void) {
@@ -6562,7 +6597,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D34C);
 void func_0000D3BC(void) {
     D_000155F8 = 0;
 }
+#endif
 
+#if FW_VERSION == 100
+void func_0000D3C8(s32 job, s32 err)
+{
+    func_0000D3BC();
+    if (((err >> 16) & 0xFFF) == 8) {
+        vsh::RaiseFatalError(err);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D3C8);
 #endif
 
@@ -6951,7 +6998,18 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E054);
 void func_0000E098(void) {
     func_0000E054(0);
 }
+#endif
 
+#if FW_VERSION == 100
+void func_0000E0B4(f32 t)
+{
+    func_0000DFD8(1);
+    func_0000E054(1);
+    func_0000EC2C(&D_0001F31C, t, 0.0f);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E0B4);
 #endif
 
