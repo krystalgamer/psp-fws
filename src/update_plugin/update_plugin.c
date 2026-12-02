@@ -2032,7 +2032,7 @@ void func_000034D0(void) {
 }
 #endif
 
-Str_000034F0::~Str_000034F0() {
+VStr::~VStr() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
@@ -2442,8 +2442,8 @@ void func_00004B3C(UpdApp *app, const char *page) {
     s32 n = app->unk4.count;
 
     if (n != 0) {
-        UpdStrElem *e = app->unk4.data + n;
-        top = e[-1].str.buf;
+        VStr *e = app->unk4.data + n;
+        top = e[-1].buf;
     }
     w = (paf::PhWidget *) app->unk0->PageRoot(top);
     func_00004714(app, w);
@@ -2455,14 +2455,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004B3C);
 #endif
 
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_000043D4((s32) arg3, M2C_FIELD(arg3, s32 *, 0x14));
+    func_000043D4((UpdApp *) arg3, ((UpdApp *) arg3)->unk14.buf);
     func_0000493C((s32) arg3);
 }
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004C24);
 
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    func_00004490((s32) arg3);
+    func_00004490((UpdApp *) arg3);
     func_0000493C((s32) arg3);
 }
 
@@ -2486,7 +2486,7 @@ void func_00004D0C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004D40);
 
-void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1) {
+void func_00004E0C(VStrArray *arg0, s32 arg1) {
     if (arg0->capacity >= arg1) {
 
     } else {
@@ -2511,18 +2511,16 @@ void VStrArray::PushBack(const VStr &s) {
     this->count++;
 }
 
-void func_00004F5C(struct Unk_func_00004F5C_0 *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
+void func_00004F5C(VStrArray *a) {
+    s32 n;
+    s32 cap;
 
-    ((Str_000034F0 *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_000034F0();
-    temp_v1 = arg0->unk4 - 1;
-    temp_v0 = arg0->unk8;
-    arg0->unk4 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_00005130((s32) arg0, temp_v0 - 0xA);
+    (a->data + a->count - 1)->~VStr();
+    n = a->count - 1;
+    cap = a->capacity;
+    a->count = n;
+    if (n < cap - 20) {
+        a->Reserve(cap - 10);
     }
 }
 
@@ -2573,9 +2571,9 @@ void func_00003C04(UpdApp *app) {
     if (temp_s0 == 0) {
         D_00005AD0 = 0;
     } else {
-        ((Str_000034F0 *) (temp_s0 + 0x50))->~Str_000034F0();
-        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
-        func_00006170(temp_s0 + 4);
+        ((VStr *) (temp_s0 + 0x50))->~VStr();
+        ((VStr *) (temp_s0 + 0x14))->~VStr();
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00005AD0 = 0;
     }
@@ -2602,9 +2600,9 @@ void func_00003C04(UpdApp *app) {
     if (temp_s0 == 0) {
         D_000076DC = 0;
     } else {
-        ((Str_000034F0 *) (temp_s0 + 0x64))->~Str_000034F0();
-        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
-        func_00006170(temp_s0 + 4);
+        ((VStr *) (temp_s0 + 0x64))->~VStr();
+        ((VStr *) (temp_s0 + 0x14))->~VStr();
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_000076DC = 0;
     }
@@ -2619,9 +2617,9 @@ void func_00003C04(UpdApp *app) {
     if (temp_s0 == 0) {
         D_00007538 = 0;
     } else {
-        ((Str_000034F0 *) (temp_s0 + 0x68))->~Str_000034F0();
-        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
-        func_00006170(temp_s0 + 4);
+        ((VStr *) (temp_s0 + 0x68))->~VStr();
+        ((VStr *) (temp_s0 + 0x14))->~VStr();
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00007538 = 0;
     }
@@ -2680,9 +2678,9 @@ void func_000053BC(void) {
     if (temp_s0 == 0) {
         D_00008570 = 0;
     } else {
-        ((Str_000034F0 *) (temp_s0 + 0x64))->~Str_000034F0();
-        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
-        func_00006170(temp_s0 + 4);
+        ((VStr *) (temp_s0 + 0x64))->~VStr();
+        ((VStr *) (temp_s0 + 0x14))->~VStr();
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00008570 = 0;
     }
@@ -2697,9 +2695,9 @@ void func_000053BC(void) {
     if (temp_s0 == 0) {
         D_00007EDC = 0;
     } else {
-        ((Str_000034F0 *) (temp_s0 + 0x64))->~Str_000034F0();
-        ((Str_000034F0 *) (temp_s0 + 0x14))->~Str_000034F0();
-        func_00006170(temp_s0 + 4);
+        ((VStr *) (temp_s0 + 0x64))->~VStr();
+        ((VStr *) (temp_s0 + 0x14))->~VStr();
+        func_00006170((VStrArray *) (temp_s0 + 4));
         operator delete((void *) (temp_s0));
         D_00007EDC = 0;
     }

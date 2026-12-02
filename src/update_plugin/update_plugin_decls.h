@@ -30,15 +30,6 @@ public:
 }
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000034F0 {
-public:
-    char *buf;
-    ~Str_000034F0();
-};
-#endif
-
 struct Unk_func_00002360_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
@@ -62,31 +53,6 @@ struct Unk_func_00002FE4_1 {
 struct Unk_func_00003358_temp_v0 {
     u8 pad0[0x84];
     u8 unk84;
-};
-
-#ifdef __cplusplus
-/* element of the string arrays (12 bytes, destroyed through its string) */
-struct UpdStrElem {
-    Str_000034F0 str;
-    s32 unk4;
-    s32 unk8;
-};
-#endif
-/* a growable array of UpdStrElem (vector-like) */
-struct Unk_func_00004E0C_0 {
-#ifdef __cplusplus
-    UpdStrElem *data;
-#else
-    void *data;
-#endif
-    s32 count;
-    s32 capacity;
-};
-
-struct Unk_func_00004F5C_0 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
 };
 
 struct Unk_func_0000553C_0 {
@@ -148,20 +114,40 @@ typedef struct UpdSysIface {
 } UpdSysIface;
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    VStr() : buf(&PRX_ZERO), len(0) {}
+    VStr(const char *s) : buf(&PRX_ZERO), len(0) {
+        Assign(s);
+    }
+    ~VStr();
+    char *buf;
+    s32 len;
+    s32 unk8;
+    VStr &operator=(const VStr &o);
+    VStr &Append(const char *s, s32 n);
+    VStr &Assign(const char *s, s32 n);
+    void Assign(const char *s);
+};
+#endif
+
+#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
     s32 unk4;
-    Str_000034F0 str;
-    s32 unkC[2];
+    VStr str;
 };
 #endif
 
 #ifdef __cplusplus
 /* key/value pair of VMap (destroyed inline: value, then key) */
 struct VMapPair {
-    Str_000034F0 key;
-    s32 keyRest[2];
+    VStr key;
     VMapVal val;
 };
 #endif
@@ -204,16 +190,14 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
+/* a growable array of VStr (vector-like), real name unknown */
+class VStrArray {
 public:
-    char *buf;
-    s32 len;
-    s32 unk8;
-    VStr &operator=(const VStr &o);
-    VStr &Append(const char *s, s32 n);
-    VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
+    VStr *data;
+    s32 count;
+    s32 capacity;
+    void Reserve(s32 n) __asm__("func_00005130");
+    void PushBack(const VStr &s);
 };
 #endif
 
@@ -224,7 +208,7 @@ struct UpdApp {
     UpdApp();
 #endif
     paf::View *unk0;
-    struct Unk_func_00004E0C_0 unk4;   /* a growable string array */
+    VStrArray unk4;   /* the page stack */
     s32 unk10;
     VStr unk14;
     u8 pad20[0x20];
@@ -244,18 +228,6 @@ struct UpdApp {
     s32 unk80;
     s8 unk84;
 #endif
-};
-#endif
-
-#ifdef __cplusplus
-/* a growable array of VStr (vector-like), real name unknown */
-class VStrArray {
-public:
-    VStr *data;
-    s32 count;
-    s32 capacity;
-    void Reserve(s32 n) __asm__("func_00005130");
-    void PushBack(const VStr &s);
 };
 #endif
 
@@ -331,7 +303,6 @@ typedef void (*func_ptr)(void);
 typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
-typedef struct Str_000034F0 Str_000034F0;
 typedef struct UpdPlane UpdPlane;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
@@ -351,9 +322,6 @@ struct PhEvent {
     s32 unk1C;
 };
 struct PhHandler {
-    void *vptr;
-};
-struct Str_000034F0 {
     void *vptr;
 };
 struct UpdPlane {
@@ -568,8 +536,8 @@ void func_00004184(void);
 s32 func_000042E4(void);
 void func_0000439C(UpdApp *p, paf::View *view);
 void func_000043A0(void *arg0);
-s32 func_000043D4(s32, s32);
-s32 func_00004490(s32);
+s32 func_000043D4(UpdApp *app, const char *page);
+s32 func_00004490(UpdApp *app);
 void func_0000454C(UpdApp *p, const char *name);
 void func_000046B4(UpdApp *p, paf::PhWidget *w);
 void func_00004714(UpdApp *app, paf::PhWidget *w);
@@ -587,10 +555,10 @@ void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004CC4(UpdApp *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);
 M2C_UNK func_00004D40(...);
-void func_00004E0C(struct Unk_func_00004E0C_0 *arg0, s32 arg1);
-void func_00004E40(struct Unk_func_00004E0C_0 *arr);
+void func_00004E0C(VStrArray *arg0, s32 arg1);
+void func_00004E40(VStrArray *arr);
 s32 func_00004EC0(s32, s32);
-void func_00004F5C(struct Unk_func_00004F5C_0 *arg0);
+void func_00004F5C(VStrArray *a);
 M2C_UNK func_00004FD0(s32, M2C_UNK);
 s32 func_00005130(s32, s32);
 void func_00005138(void *arg0);
@@ -611,7 +579,7 @@ s32 func_00005DD4(void);
 void func_00005E90(void);
 void func_00006118(void);
 void func_00006160(struct Unk_func_00006160_0 *arg0);
-s32 func_00006170(s32);
+void func_00006170(VStrArray *a);
 void func_000062D4(void);
 M2C_UNK func_00006900(...);
 s32 module_start(s32 arg0, s32 *arg1);
