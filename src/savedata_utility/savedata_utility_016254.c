@@ -662,7 +662,57 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B830);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B960);
+#endif
 
+#if FW_VERSION < 152
+s32 func_0001BF48(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize) {
+    SfFile *h;
+    SfEntry *e;
+    u32 len;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    if (h->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    len = func_00023194(key);
+    if (len >= 0x20 || len == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    e = (SfEntry *) func_0001AAC4(h, key);
+    if (e != 0) {
+        ret = 0x80120000;
+        ret |= 6;
+        goto end;
+    }
+    e = func_0001B960(h, key, 1, 1, 0x100);
+    if (e == 0) {
+        ret = 0x80120000;
+        ret |= 1;
+        goto end;
+    }
+    ((SfIndexEntry *) e->unk0)->keyOffset = 0;
+    ((SfIndexEntry *) e->unk0)->fmt = fmt;
+    ((SfIndexEntry *) e->unk0)->size = size;
+    ((SfIndexEntry *) e->unk0)->maxSize = (maxSize + 3) / 4 * 4;
+    ((SfIndexEntry *) e->unk0)->dataOffset = 0;
+    e->value = (u32) value;
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001BF48);
 #endif
 
