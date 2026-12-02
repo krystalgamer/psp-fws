@@ -3277,7 +3277,21 @@ void func_0000A670(void *arg0) {
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+Arr_0000A670::~Arr_0000A670() {
+    VArrElem *d = data;
+
+    if (d != NULL) {
+        s32 i;
+
+        for (i = count - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN12Arr_0000A670D1Ev);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A680);
 #endif

@@ -909,7 +909,21 @@ void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+Arr_0000E83C::~Arr_0000E83C() {
+    VArrElem *d = data;
+
+    if (d != NULL) {
+        s32 i;
+
+        for (i = count - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN12Arr_0000E83CD1Ev);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
