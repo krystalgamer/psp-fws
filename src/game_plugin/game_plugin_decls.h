@@ -344,6 +344,7 @@ public:
     s32 count;
     VList();
     ~VList();
+    void Clear() __asm__("func_000066A4");
 };
 #endif
 
@@ -689,8 +690,10 @@ void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
 void func_00002640(s32 arg0);
+void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_0000270C(s32 arg0, u32 arg1);
 void func_00002880(s32 arg0);
+void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_00002A60(s32 arg0, s32 arg1, s32 arg2);
 void func_00002A98(s32 arg0, void *arg1);
 #ifdef __cplusplus

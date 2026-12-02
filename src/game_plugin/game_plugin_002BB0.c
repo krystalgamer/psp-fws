@@ -1437,9 +1437,35 @@ VList::~VList()
     }
     sce_paf_private_free2(h);
 }
+#endif
 
+#if FW_VERSION == 100
+void VList::Clear()
+{
+    VListNode *h = head;
+    VListNode *node = h->prev;
+
+    if (node != h) {
+        VListNode *prev;
+
+        do {
+            prev = node->prev;
+            sce_paf_private_free2(node);
+            h = head;
+            node = prev;
+        } while (prev != h);
+    }
+    h->prev = h;
+    count = 0;
+    head->next = head;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006700);
 #endif
 
