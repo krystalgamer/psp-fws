@@ -348,11 +348,45 @@ void *func_0001AC00(SfFile *f, const char *key) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AC00);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 152
+SfEntry *func_0001AD04(SfFile *f) {
+    u32 i;
+    SfEntry *e;
+
+    if (f->numEntries >= f->count) {
+        for (e = (SfEntry *) f->entries, i = 0; i < f->count; i++, e++) {
+            if (e->unk0 == 0) {
+                return e;
+            }
+        }
+        return 0;
+    }
+    return (SfEntry *) f->entries + f->numEntries++;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AD04);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+SfIndexEntry *func_0001AF7C(SfFile *f) {
+    u32 i;
+    SfIndexEntry *e;
+
+    if (f->usedIndex >= f->count) {
+        for (e = (SfIndexEntry *) f->index, i = 0; i < f->count; i++, e++) {
+            if (e->keyOffset == 0xFFFF) {
+                return e;
+            }
+        }
+        return 0;
+    }
+    return (SfIndexEntry *) f->index + f->usedIndex++;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001AF7C);
 #endif
 

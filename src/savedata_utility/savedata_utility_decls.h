@@ -796,7 +796,7 @@ typedef struct __attribute__((packed)) SfFile {
     s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
     u32 count;              /* 0x10: number of entries */
     u32 numEntries;         /* 0x14 */
-    u32 unk18;
+    u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
     u8 unk20[0x14];
     u32 entries;            /* 0x34 */
@@ -2758,6 +2758,8 @@ void *func_0001AAC4(SfFile *f, const char *name);
 s32 func_0001AB50(s32, s32, s32, s32);
 s32 func_0001AB90(const void *key, const void *elem);
 void *func_0001AC00(SfFile *f, const char *key);
+SfEntry *func_0001AD04(SfFile *f);
+SfIndexEntry *func_0001AF7C(SfFile *f);
 void func_0001AFBC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0001AFF0(s32, s32, s32, s32);
 s32 func_0001B128(s32, s32, s32);
