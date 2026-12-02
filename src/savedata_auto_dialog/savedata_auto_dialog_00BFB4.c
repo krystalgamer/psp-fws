@@ -654,11 +654,26 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138C2Ev)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138C1Ev);
 #endif
 
+#if FW_VERSION == 100
+Class_00020138::~Class_00020138() {
+    Release();
+    delete unk28;
+    delete unk30;
+    delete unk18;
+    unk1C->mC();
+    delete unk1C;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D2Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D1Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", _ZN14Class_00020138D0Ev);
+#endif
 
 void func_00010930(void *arg0, M2C_UNK arg1) {
     s32 temp_v0;

@@ -24,6 +24,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* owned polymorphic objects of the job classes (only their vtable slots are used here) */
+class SuObj {
+public:
+    virtual ~SuObj();
+    virtual void m8();
+    virtual void mC();
+};
+#endif
+
+#ifdef __cplusplus
 struct VListNode {
     VListNode *next;
     VListNode *prev;
@@ -422,14 +432,18 @@ class Class_00020138 {
 public:
     Class_00020138();
     virtual ~Class_00020138();
+    void Release() __asm__("func_00011710");
     Str_0000053C unk4;
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -872,6 +886,7 @@ typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
+typedef struct SuObj SuObj;
 typedef struct VAlloc VAlloc;
 typedef struct VAlloc_0000A670 VAlloc_0000A670;
 typedef struct VAlloc_0000B39C VAlloc_0000B39C;
@@ -1037,12 +1052,15 @@ struct Class_00020138 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -1064,12 +1082,15 @@ struct Class_000201C8_v102 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -1097,6 +1118,9 @@ struct Str_0000053C {
     s32 unk8;
 };
 struct Str_00003AAC {
+    void *vptr;
+};
+struct SuObj {
     void *vptr;
 };
 struct VAlloc {

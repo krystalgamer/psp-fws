@@ -24,6 +24,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* owned polymorphic objects of the job classes (only their vtable slots are used here) */
+class SuObj {
+public:
+    virtual ~SuObj();
+    virtual void m8();
+    virtual void mC();
+};
+#endif
+
+#ifdef __cplusplus
 /* an object only destroyed through its virtual dtor here */
 class UnkPolyObj {
 public:
@@ -676,14 +686,18 @@ class Class_00021340 {
 public:
     Class_00021340();
     virtual ~Class_00021340();
+    void Release() __asm__("func_00011C78");
     Str_00011150 unk4;
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -1556,6 +1570,7 @@ typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
+typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
 typedef struct VAlloc_0000E7B0 VAlloc_0000E7B0;
@@ -1584,12 +1599,15 @@ struct Class_00020768 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -1641,12 +1659,15 @@ struct Class_00021340 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -1661,12 +1682,15 @@ struct Class_00021CA0 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    u8 pad28[0x28];
+    SuObj *unk14;
+    SuObj *unk18;
+    SuObj *unk1C;
+    SuObj *unk20;
+    SuObj *unk24;
+    SuObj *unk28;
+    SuObj *unk2C;
+    SuObj *unk30;
+    u8 pad34[0x1C];
     u8 unk50;
     u8 unk51;
     u8 unk52;
@@ -1865,6 +1889,9 @@ struct Str_00011150 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
+};
+struct SuObj {
+    void *vptr;
 };
 struct UnkPolyObj {
     void *vptr;
