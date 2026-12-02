@@ -360,17 +360,6 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000613C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    ~Arr_0000613C();
-};
-#endif
-
-#ifdef __cplusplus
 struct VListNode {
     VListNode *prev;
     VListNode *next;
@@ -387,6 +376,7 @@ class VList {
 public:
     VListNode *head;
     s32 count;
+    VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_000066A4");
@@ -419,6 +409,19 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0000613C {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc alloc;           /* the (empty) allocator: 0x10 bytes in all */
+    Arr_0000613C(const VAlloc &a = VAlloc());
+    ~Arr_0000613C();
+};
+#endif
+
+#ifdef __cplusplus
 /* D_000115B0: a job/task list owner (vtable _ZTV14Class_00011F38 = D_00011F38 - 8); its list at +0x10 */
 class Class_00011F38 {
 public:
@@ -444,6 +447,7 @@ public:
     s32 job;                /* +0x08 */
     s32 unk0C;
     void Cancel() __asm__("func_00007148");
+    bool IsDone() const { return state == 2; }
 };
 /* the entries of D_000115B0's list */
 class GameListEntry : public VListItem {
@@ -1000,6 +1004,9 @@ extern paf::Module *D_000116A8;
 #endif
 extern s32 D_000116AC_v100;
 extern s32 D_000116B0;
+#ifdef __cplusplus
+extern Arr_0000613C D_000116B4;
+#endif
 extern s32 D_000116C4;
 extern s32 D_000116C8;
 extern s32 D_000116CC;

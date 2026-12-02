@@ -223,7 +223,7 @@ namespace vsh {
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
-    int BusyIcon_Inc();
+    void BusyIcon_Inc();
     int GetString_Back();
     int GetString_Enter();
     int RemoveConfig(int);
@@ -883,6 +883,7 @@ extern const u16 D_0001158C[];
 extern const u16 D_00011704[];
 extern const u16 D_000117C4[];
 extern const char D_00011980[];
+extern const char D_00011A24[];
 extern const char D_00011AEC[];
 extern const char D_00011D18[];
 extern const u16 D_00011DFC[];
@@ -991,6 +992,9 @@ extern u16 D_00015100[0x82];
 extern paf::PhClock *D_00015208;
 #endif
 #ifdef __cplusplus
+extern paf::PhWidget *D_00015214;
+#endif
+#ifdef __cplusplus
 extern vsh::MessageDialog *D_0001521C;
 #endif
 extern s32 D_00015220;
@@ -1003,7 +1007,7 @@ extern paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
 extern s32 D_00015234;
 extern s32 D_00015238[3];
 extern s32 D_00015244;
-extern u8 D_00015248;
+extern bool D_00015248;
 #ifdef __cplusplus
 extern paf::PhWidget *D_0001524C;
 #endif
@@ -1015,6 +1019,7 @@ extern s32 D_00015344;
 extern SysconfStrTable D_00015348;
 #endif
 extern SysconfTextField D_00015354[4];
+extern u16 D_000154DC[0x82];
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
@@ -1122,10 +1127,23 @@ extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
 extern const char D_0001BF94[];
 extern const char D_0001BFAC[];
+extern const char D_0001BFCC[];
+extern const char D_0001BFE0[];
+extern const char D_0001BFE4[];
+extern const char D_0001BFF4[];
+extern const char D_0001C018[];
+extern const char D_0001C048[];
+extern const char D_0001C090[];
 extern const u16 D_0001C0D8[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const u16 D_0001C228[];
+extern const char D_0001C248[];
+extern const char D_0001C4FC[];
+extern const char D_0001C54C[];
+extern const char D_0001C56C[];
+extern const char D_0001C5BC[];
+extern const char D_0001C5DC[];
 extern const char D_0001CC14[];
 extern const char D_0001CC74[];
 extern const char D_0001CC80[];
@@ -1575,6 +1593,7 @@ void func_0000A250(paf::PhMenuList *list, s32 key, s32 value);
 #endif
 s32 func_0000A360(char *buf, s32 size, s32 n);
 void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+s32 func_0000A548(void);
 s32 func_0000A590(s32, s32);
 void func_0000A608(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A60C(void);
@@ -1604,6 +1623,9 @@ void func_0000AAA8(paf::PhWidget *w);
 void func_0000ABA8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
 void func_0000AC10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
+void func_0000ACD8(paf::PhWidget *w);
 #endif
 s32 func_0000ADCC(s32, s32);
 void func_0000AE48(void);
