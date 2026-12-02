@@ -1959,6 +1959,7 @@ extern const char D_000207D4[];  /* "======= %s, %d\n" */
 #if FW_VERSION == 100
 extern s32 D_00020A08;
 #endif
+extern const char D_00020A4C[];  /* "page_listdata" */
 extern M2C_UNK D_00020CA0;
 extern M2C_UNK D_00020CB8;
 extern SuEntry34 D_00020FF4; /* the empty entry */
@@ -2033,7 +2034,6 @@ extern M2C_UNK func_000011A8;
 #if FW_VERSION == 100
 extern M2C_UNK func_00001F34;
 #endif
-extern M2C_UNK func_00004980;
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
 extern s32 func_000051A0;
@@ -2242,6 +2242,8 @@ void func_0000463C(struct Unk_func_0000463C_0 *arg0, M2C_UNK arg1, s32 arg2, M2C
 void func_00004678(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK func_0000468C(M2C_UNK, s32, M2C_UNK);
 void func_00004950(void *arg0);
+void func_00004980(void *arg0);
+void func_000049E4(void *page, void *arg0, s32 a2);
 void func_00004A10(void *arg0);
 void func_00004A94(struct Unk_func_00004A94_0 *arg0);
 void func_00004C98(paf::PhWidget *w, void *arg);

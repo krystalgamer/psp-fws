@@ -411,7 +411,24 @@ Class_0001F908::~Class_0001F908() {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00005D44(void *arg0) {
+    s32 r;
+
+    if ((r = func_0000E490(arg0)) < 0) {
+        if (M2C_FIELD(arg0, s32 *, 0xA34) != 0) {
+            func_00019DE0(M2C_FIELD(arg0, s32 *, 0xA34));
+            M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+        }
+        return r;
+    }
+    func_00019DE0(M2C_FIELD(arg0, s32 *, 0xA34));
+    M2C_FIELD(arg0, s32 *, 0xA34) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005D44);
+#endif
 #endif
 
 #if FW_VERSION == 102

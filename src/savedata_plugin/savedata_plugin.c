@@ -2061,10 +2061,21 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020ACC);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004670);
 
 void func_00004950(void *arg0) {
-    sceVshCommonGui_FA1DE461(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 0x58), s32 *, 0x1C), &func_00004980, arg0);
+    sceVshCommonGui_FA1DE461(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void **, 0x58), s32 *, 0x1C), (M2C_UNK *) &func_00004980, arg0);
 }
 
+#if FW_VERSION == 100
+void func_00004980(void *arg0) {
+    void **o = M2C_FIELD(arg0, void ***, 0x1C);
+    s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot(D_00020A4C);
+
+    if (page != 0) {
+        func_000049E4((void *) page, arg0, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004980);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000049E4);
 
