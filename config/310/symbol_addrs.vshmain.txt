@@ -1816,5 +1816,5 @@ D_00038518_v310 = 0x00038518; // rom:0x385B8
 func_000001A0_v310 = 0x000001A0; // type:func rom:0x240
 func_0001B8E0_v310 = 0x0001B8E0; // type:func rom:0x1B980
 // shared names (tools/add_version.py) end
-_ZN14Class_0002B928D1Ev = 0x00027FB8; // type:func
-_ZN14Class_0002B928D0Ev = 0x00027FE0; // type:func
+_ZN11PageManagerD1Ev = 0x00027FB8; // type:func
+_ZN11PageManagerD0Ev = 0x00027FE0; // type:func

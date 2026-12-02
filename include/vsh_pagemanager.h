@@ -5,6 +5,11 @@
 
 #include "vsh.h"
 
+#ifdef PM_DTOR_OUTOFLINE
+/* vshmain defines the destructor (the key function); its vtable is data there */
+#pragma interface
+#endif
+
 #ifdef __cplusplus
 
 /* PageManager's page-name stack (a vector of 12-byte strings). Each module has its own out-of-line copy
@@ -35,7 +40,11 @@ struct PmCallbacks {
 class PageManager {
 public:
     PageManager(int);
+#ifdef PM_DTOR_OUTOFLINE
+    virtual ~PageManager();                     /* slots 0, 1 (D1, D0); vshmain emits its own copy */
+#else
     virtual ~PageManager() {}                   /* slots 0, 1 (D1, D0) */
+#endif
     virtual void Init(paf::View *view);         /* slot 2 */
     virtual void Exit();                        /* slot 3 */
     virtual void Clear();                       /* slot 4 */

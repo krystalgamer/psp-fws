@@ -958,5 +958,5 @@ sceSystemFileLoadAll = 0x00018BB8; // type:func
 sceSystemFileLoadIndex = 0x00018BC0; // type:func
 _ZN3vsh9PowerLockC1Ev = 0x00018BC8; // type:func
 _ZN3vsh9PowerLockD1Ev = 0x00018BD0; // type:func
-_ZN14Class_0002B928D1Ev = 0x000171D8; // type:func
-_ZN14Class_0002B928D0Ev = 0x00017200; // type:func
+_ZN11PageManagerD1Ev = 0x000171D8; // type:func
+_ZN11PageManagerD0Ev = 0x00017200; // type:func

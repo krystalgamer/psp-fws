@@ -7,6 +7,8 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#define PM_DTOR_OUTOFLINE 1
+#include "vsh_pagemanager.h"
 #pragma interface
 extern "C" {
 #endif
@@ -16,6 +18,7 @@ extern "C++" {
 namespace vsh {
     void RaiseFatalError(unsigned int);
     void BusyIcon_Dec();
+    void ShowButtonNavigation_Back(bool);
 }
 }
 namespace vsh {
@@ -243,9 +246,12 @@ public:
 };
 }
 namespace paf {
+void Sleep(int);
 class PhXmBar {
 public:
     int GetFocusedItemIndex(int);
+    void Redraw(int, int);
+    void SetTopAlpha(float, float, float);
 };
 }
 namespace vsh {
@@ -280,35 +286,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* PageManager's callback table (real name unknown) */
-struct PmCallbacks {
-    void (*onReturnTop)(int a);
-};
-#endif
-
-#ifdef __cplusplus
-/* the page stack of the VSH UI (vtable order unknown: slot 4 is called on ReturnTopmenu) */
-class PageManager {
-public:
-    virtual void vfunc0();
-    virtual void vfunc1();
-    virtual void vfunc2();
-    virtual void vfunc3();
-    virtual void vfunc4();
-    paf::View *view;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    PmCallbacks *callbacks;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    int ReturnTopmenu(int a);
-    void Clear();
-};
-#endif
-
-#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_0000F510) */
 class Rc_0000F510 {
 public:
@@ -340,27 +317,6 @@ public:
     ~Str_0000F020();
 };
 #endif
-
-struct Unk_D_0003089C {
-    u8 pad0[0x84];
-    s32 unk84;
-    u8 pad88[0x18];
-    s32 unkA0;
-    s32 unkA4;
-    u8 padA8[0x8];
-    s32 unkB0;
-    u8 padB4[0x18];
-    u8 unkCC;
-    u8 padCD[0x4B];
-    struct Unk_func_0001AE48_temp_v1 *unk118;
-    u8 pad11C[0x4];
-    s32 unk120;
-    s32 unk124;
-    u8 pad128[0x384];
-    void *unk4AC;
-    u8 pad4B0[0x70];
-    s32 unk520;
-};
 
 struct Unk_func_00002760_temp_v0 {
     u8 pad0[0xC];
@@ -761,6 +717,7 @@ class VList {
 public:
     VListNode *head;
     s32 count;
+    s32 unk8;
     VList();
 };
 #endif
@@ -847,17 +804,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0002B928 is data (vptr = label - 8 + 8) */
-class Class_0002B928 {
-public:
-    virtual ~Class_0002B928();
-
-    u8 unk4[0x1C];
-    VStrArray list;     /* +0x20 */
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -878,16 +824,47 @@ typedef struct VmCtrlData {
     u8 rsrv[6];
 } VmCtrlData;
 
+/* interface 1 of the plugin view D_0001A814 */
+typedef struct VmIface1A814 {
+    void *unk0[11];
+    s32 (*unk2C)(s32);
+} VmIface1A814;
+
 /* interface 1 of the plugin view passed to func_00002BC4 */
 typedef struct VmIface2BC4 {
     void (*unk0)(s32, s32);
 } VmIface2BC4;
+
+typedef s32 (*VmKernelCallback)(s32 a, s32 b, void *arg);
 
 /* interface 1 of a plugin view, called back once loaded */
 typedef struct VmLoadIface {
     void (*unk0)(s32, void (*)(void), s32);
     void (*unk4)(void (*)(void));
 } VmLoadIface;
+
+typedef struct VmMainC0Item {
+    s32 unk0[4];
+    s32 unk10;
+} VmMainC0Item;
+
+typedef struct VmMainC0 {
+    s32 unk0[9];
+    VmMainC0Item *unk24;
+    VmMainC0Item *unk28;
+} VmMainC0;
+
+/* interface 1 of the main object's unk5C view */
+typedef struct VmMainIfaceB8 {
+    void *unk0[21];
+    void (*unk54)(void);
+} VmMainIfaceB8;
+
+/* interface 1 of the main object's view */
+typedef struct VmMainIfaceBC {
+    void (*unk0)(void);
+    void (*unk4)(void);
+} VmMainIfaceBC;
 
 /* interface 1 of the opening plugin view */
 typedef struct VmOpeningIface {
@@ -902,6 +879,11 @@ typedef struct VmRegParam {
     s32 unk10C;
 } VmRegParam;
 
+typedef struct VmSlot {
+    s32 unk0;
+    s32 state;
+} VmSlot;
+
 typedef struct VmStopOpt {
     u32 size;
     s32 mpidstack;
@@ -910,6 +892,8 @@ typedef struct VmStopOpt {
     u32 attribute;
 } VmStopOpt;
 
+typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
+
 typedef struct VshDims {
     s32 unk0;
     s32 unk4;
@@ -917,6 +901,72 @@ typedef struct VshDims {
     s32 unkC;
     s32 unk10;
 } VshDims;
+
+#if FW_VERSION == 100
+#ifdef __cplusplus
+/* the VSH main object (1.00 layout: 0x128 bytes, constructed by func_00009630) */
+struct Unk_D_0003089C {
+    s32 slotCount;
+    VmSlot slots[4];
+    u8 unk24[0x24];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 unk54;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    s32 unk58;
+    paf::View *unk5C;
+    paf::PhXmBar *xmbar;    /* 0x60 */
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    void *unk70;
+    s32 unk74;
+    VshDims dims;           /* 0x78 */
+    s32 unk8C[2];
+    Str_00003E3C unk94;
+    s32 unkA0;
+    s32 unkA4;
+    Str_00003E3C unkA8;
+    s32 unkB4;
+    VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
+    VmMainIfaceBC *unkBC;   /* interface 1 of view */
+    VmMainC0 *unkC0;
+    u8 unkC4[0xC];
+    paf::View *view;        /* 0xD0 */
+    VList lists[5];         /* 0xD4 */
+    s32 unk110[3];
+    u8 unk11C;
+    u8 unk11D;
+    u8 unk11E;
+    s32 unk120;
+    s32 unk124;
+};
+#endif
+#else
+struct Unk_D_0003089C {
+    u8 pad0[0x84];
+    s32 unk84;
+    u8 pad88[0x18];
+    s32 unkA0;
+    s32 unkA4;
+    u8 padA8[0x8];
+    s32 unkB0;
+    u8 padB4[0x18];
+    u8 unkCC;
+    u8 padCD[0x4B];
+    struct Unk_func_0001AE48_temp_v1 *unk118;
+    u8 pad11C[0x4];
+    s32 unk120;
+    s32 unk124;
+    u8 pad128[0x384];
+    void *unk4AC;
+    u8 pad4B0[0x70];
+    s32 unk520;
+};
+#endif
 
 typedef float f32;
 
@@ -935,7 +985,6 @@ typedef struct Arr_000049F8 Arr_000049F8;
 typedef struct Arr_00004A38 Arr_00004A38;
 typedef struct Class_0002A540 Class_0002A540;
 typedef struct Class_0002ABF0 Class_0002ABF0;
-typedef struct Class_0002B928 Class_0002B928;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
@@ -943,7 +992,6 @@ typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_000094E4 Mp_000094E4;
 typedef struct Mp_00009514 Mp_00009514;
-typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
@@ -973,10 +1021,6 @@ struct Class_0002A540 {
 struct Class_0002ABF0 {
     void *vptr;
 };
-struct Class_0002B928 {
-    void *vptr;
-    u8 unk4[0x1C];
-};
 struct DateTime {
     void *vptr;
 };
@@ -998,17 +1042,6 @@ struct Mp_000094E4 {
 };
 struct Mp_00009514 {
     void *vptr;
-};
-struct PageManager {
-    void *vptr;
-    u8 pad4[0x4];
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    u8 pad14[0x4];
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
 };
 struct PhEvent {
     void *vptr;
@@ -1042,6 +1075,8 @@ struct Str_0000F020 {
 };
 struct VList {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VMap {
     void *vptr;
@@ -1108,7 +1143,9 @@ extern s32 D_0001A9A0;
 extern s32 D_0001A9A4;
 extern s32 D_0001A9A8;
 extern VmCtrlData D_0001A9B0;
-extern s32 D_0001A9C0;
+#ifdef __cplusplus
+extern paf::View *D_0001A9C0;
+#endif
 extern s32 D_0001A9D0;
 extern s32 D_0001A9F0;
 extern u8 D_0001AA00;
@@ -1122,7 +1159,7 @@ extern s32 D_0001AAA0;
 extern s32 D_0001AAA4;
 extern s32 D_0001AAA8;
 extern s32 D_0001AAAC;
-extern void (*D_0001AAC0)(void);
+extern VmUmdInfoFunc D_0001AAC0;
 extern u8 D_0001AAC4;
 extern void *D_0001AAC8;
 extern M2C_UNK D_0001C944;
@@ -1225,6 +1262,7 @@ extern M2C_UNK D_0002ABD0;
 extern M2C_UNK D_0002ABE0;
 #endif
 extern M2C_UNK D_0002ABF0;
+extern const char D_0002AC20[];
 extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern M2C_UNK D_0002AD58;
@@ -1427,11 +1465,11 @@ extern M2C_UNK func_0000FE28;
 extern M2C_UNK func_00010174;
 extern M2C_UNK func_00014A8C;
 extern M2C_UNK func_0001FC94;
-extern M2C_UNK func_00025388;
 
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
+void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(M2C_UNK);
 M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 void _ZN11PageManager4ExitEv(void *arg0);
@@ -1442,8 +1480,6 @@ void _ZN14Class_0002ABF0D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
 void _ZN14Class_0002ABF0D1Ev(M2C_UNK **arg0);
 #endif
-void _ZN14Class_0002B928D0Ev(M2C_UNK **arg0);
-void _ZN14Class_0002B928D1Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc(s32, s32, M2C_UNK *);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(s32, M2C_UNK *);
 M2C_UNK _ZN3paf7PhXmBar6RedrawEii(s32, s32, M2C_UNK, s32);
@@ -1461,6 +1497,7 @@ s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
 void func_0000010C(s32 a);
 s32 func_000002B4(void);
+void func_000002DC(void);
 void func_00000310(void);
 s32 func_00000374(void);
 void func_00000458(s32 arg0);
@@ -1530,7 +1567,7 @@ void func_0000377C(void);
 void func_00003994(void);
 void func_000039B8(void);
 s32 func_00003A3C(void);
-s32 func_00003AA8(s32 arg0, s32 arg1);
+s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00003B58(s32 a);
 s32 func_00003BB4(void);
 #if FW_VERSION == 100
@@ -1559,7 +1596,7 @@ void func_00005504(s32 arg0);
 s32 func_00005640(void);
 s32 func_000056B4(void);
 s32 func_00005738(void);
-void func_00005758(void);
+s32 func_00005758(s32 *a, s32 *b);
 void func_00005864(s32 arg0);
 void func_00005944(void);
 s32 func_00005A04(s32 *x, s32 *y);
@@ -1587,12 +1624,13 @@ void func_00005ED8(s32 arg0);
 void func_000060CC(s32 arg0, void *arg1);
 s32 func_000060EC(void);
 void func_00006300(s32 arg0, void *arg1);
-s32 func_00006378(s32, s32);
+void func_00006378(s32, s32);
 #ifdef __cplusplus
 void func_000065EC(paf::PhWidget *w);
 #endif
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
+void func_0000722C(void);
 void func_000074EC(s32 arg0);
 void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
@@ -1602,9 +1640,15 @@ void func_00007AE4(void);
 s32 func_00007BE0(s32 arg0, s32 arg1);
 s32 func_00007CDC(s32);
 void func_00007E44(s32 arg0);
+void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
 s32 func_00008224(void);
+void func_000082CC(s32 a, s32 b);
+s32 func_00008304(s32 kind);
+s32 func_0000837C(s32 kind);
+void func_0000840C(s32 a);
 u8 func_00008D18(u8 arg0);
+void func_00008D2C(s32 kind, s32 arg);
 void func_000090AC(void);
 void func_000090F0(M2C_UNK **arg0);
 void func_00009100(M2C_UNK **arg0);
@@ -1630,7 +1674,7 @@ s32 func_00009CD8(void);
 void func_00009D4C(void);
 void func_00009D54(s32 arg0);
 s32 func_0000A0A8(s32);
-s32 func_0000A620(s32, s32);
+s32 func_0000A620(void *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
 s32 *func_0000A82C(...);
 M2C_UNK func_0000AC34(M2C_UNK, M2C_UNK);
@@ -1663,7 +1707,9 @@ void func_0000C4DC(Unk_D_0003089C *m);
 void func_0000C600(s32 arg0);
 void func_0000C61C(s32 arg0);
 void func_0000C638(void);
+void func_0000C7D8(void *m, s32 mode, s32 arg);
 s32 func_0000C958(void);
+void func_0000C99C(void *a, Unk_D_0003089C *m);
 s32 func_0000C9CC(void *arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_0000CA04(s32);
@@ -1678,6 +1724,8 @@ s32 func_0000CAFC(s32);
 M2C_UNK func_0000CD00(...);
 s32 func_0000CD88(void);
 s32 func_0000D094(void);
+void func_0000D560(Unk_D_0003089C *m);
+void func_0000D5B0(Unk_D_0003089C *m);
 u8 func_0000D5F4(void *arg0);
 s32 func_0000D738(s32);
 #if FW_VERSION == 100
@@ -1687,6 +1735,8 @@ s32 func_0000D7C4(void *arg0);
 s32 func_0000D804(void *arg0);
 #endif
 void func_0000D844(void *arg0);
+s32 func_0000D8EC(Unk_D_0003089C *m);
+s32 func_0000D914(Unk_D_0003089C *m);
 void func_0000DC08(void *arg0);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
@@ -1697,7 +1747,7 @@ void func_0000E07C(VStrArray *a);
 #if FW_VERSION == 100
 s32 func_0000E1AC(s32 arg0);
 #endif
-s32 func_0000E204(s32, s32);
+s32 func_0000E204(Unk_D_0003089C *m, s32 kind);
 #if FW_VERSION == 100
 void func_0000E30C(void *arg0, s32 arg1);
 #endif
@@ -1738,6 +1788,7 @@ void func_0000F640(void *arg0);
 void func_0000F6A0(M2C_UNK **arg0);
 #endif
 void func_0000F6B0(M2C_UNK **arg0);
+void func_0000FA0C(void);
 #ifdef __cplusplus
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
@@ -1835,7 +1886,7 @@ void func_00014EBC(s32 arg0);
 #if FW_VERSION == 100
 void func_0001505C(s32 arg0);
 #endif
-void func_00015254(void (*func)(void));
+void func_00015254(VmUmdInfoFunc func);
 void func_00015260(s32 arg0);
 void func_00015364(s32 arg0);
 s32 func_0001542C(void);
@@ -1907,7 +1958,7 @@ M2C_UNK func_0001D9BC(...);
 void func_0001D9DC(void *arg0);
 #endif
 void func_0001DB5C(M2C_UNK **arg0);
-M2C_UNK func_0001E5E4(u8 *);
+s32 func_0001E5E4(VshDims *d);
 void func_0001E734(s32 arg0);
 s32 func_0001E924(s32 arg0);
 void func_0001EBF0(void);
@@ -1947,7 +1998,7 @@ s32 func_000233F4(s32, s32, s32, s32);
 s32 func_00023660(void);
 void func_000236E8(s32 arg0);
 void func_00023AF4(struct Unk_func_00023AF4_0 *arg0, s32 arg1);
-M2C_UNK func_00023B28(void *);
+void func_00023B28(void *pages);
 void func_00023C44(struct Unk_func_00023C44_0 *arg0);
 s32 func_00023CB8(s32, s32);
 void func_00023DDC(M2C_UNK **arg0);
@@ -1986,6 +2037,7 @@ void func_00025248(void **arg0);
 void func_00025264(void **arg0);
 void func_000252DC(void);
 s32 func_00025354(void);
+s32 func_00025388(s32 a, s32 b, void *arg);
 M2C_UNK func_000256C8(...);
 M2C_UNK func_000257D8(...);
 M2C_UNK func_000259A8(M2C_UNK, M2C_UNK);
@@ -2021,7 +2073,7 @@ s32 module_stop(void);
 s32 sceAtracReinit(s32, s32);
 M2C_UNK sceIoClose(s32);
 s32 sceIoRemove(void *);
-s32 sceKernelCreateCallback(void *, s32, void *);
+s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);
 s32 sceKernelDeleteCallback(s32);
@@ -2065,6 +2117,8 @@ M2C_UNK sceVshBridge_4EC06FA4(M2C_UNK);
 M2C_UNK sceVshBridge_5434B104(M2C_UNK, s32);
 M2C_UNK sceVshBridge_543DF545(M2C_UNK);
 M2C_UNK sceVshBridge_A9574AF7(...);
+void sceVshCommonGui_1BCCB74A(void *p, f32 a, f32 b);
+void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 #if FW_VERSION == 100
 M2C_UNK sceVshCommonGui_57F57F40(s32);
 #endif
@@ -2098,6 +2152,7 @@ M2C_UNK vshCtrlGetSamplingMode(...);
 s32 vshCtrlReadBufferPositive(VmCtrlData *data, s32 count);
 M2C_UNK vshCtrlSetSamplingMode(...);
 s32 vshImposeGetParam(M2C_UNK);
+s32 vshIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 M2C_UNK vshMSAudioEnd(...);
 M2C_UNK vshMeBootStart(M2C_UNK);
 M2C_UNK vshMePowerControlAvcPower(M2C_UNK);

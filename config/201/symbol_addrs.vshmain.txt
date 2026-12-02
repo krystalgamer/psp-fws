@@ -433,5 +433,5 @@ _ZN3vsh9PowerLockD1Ev = 0x000268A8; // type:func
 _ZN3vsh17AllocateCccBufferEjj = 0x000268B0; // type:func
 _ZN3vsh19DeallocateCccBufferEv = 0x000268B8; // type:func
 sceVshCommonUtil_107EDCD9 = 0x000268C0; // type:func
-_ZN14Class_0002B928D1Ev = 0x00023DDC; // type:func
-_ZN14Class_0002B928D0Ev = 0x00023E04; // type:func
+_ZN11PageManagerD1Ev = 0x00023DDC; // type:func
+_ZN11PageManagerD0Ev = 0x00023E04; // type:func
