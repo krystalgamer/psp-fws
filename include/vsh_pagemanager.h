@@ -31,7 +31,8 @@ struct PmListener {
     void (*unk20)(paf::View *view);             /* +0x20 (game_plugin 1.00: on view load) */
     void *unk24[(0x58 - 0x24) / 4];
     int (*unk58)(void);                         /* +0x58 (game_plugin 1.00) */
-    void *unk5C[(0x80 - 0x5C) / 4];
+    int (*unk5C)(paf::PhWidget *w);              /* +0x5C (game_plugin 1.00: may the info page open) */
+    void *unk60[(0x80 - 0x60) / 4];
     void (*unk80)(int a);                       /* +0x80 (sysconf 1.00: the region changed) */
 };
 
