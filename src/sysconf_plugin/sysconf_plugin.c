@@ -7185,7 +7185,21 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000ABA8);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000B440);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000AC10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhXmList *list = paf::WidgetCast<paf::PhXmList>(w);
+    s32 item = e->unkC;
+
+    if (item == 3) {
+        list->vfunc84(0x30004, 0x12, vec4(324.0f, 0.0f, 0.0f, 1.0f));
+        item = e->unkC;
+    }
+    func_00009FB8(list, arg, item);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000AC10);
 #endif
 

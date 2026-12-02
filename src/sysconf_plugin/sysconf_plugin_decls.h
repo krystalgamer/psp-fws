@@ -1146,6 +1146,9 @@ void func_00009A94(paf::PhXmList *w);
 #endif
 void func_00009AC8(void);
 #ifdef __cplusplus
+void func_00009FB8(paf::PhXmList *list, void *arg, s32 item);
+#endif
+#ifdef __cplusplus
 void func_0000A250(paf::PhMenuList *list, s32 key, s32 value);
 #endif
 s32 func_0000A360(char *buf, s32 size, s32 n);
@@ -1171,6 +1174,9 @@ void func_0000AA60(void);
 void func_0000AA80(void);
 void func_0000AAA8(paf::PhWidget *w);
 void func_0000ABA8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_0000AC10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000ADCC(s32, s32);
 void func_0000AE48(void);
 void func_0000AE68(void);
