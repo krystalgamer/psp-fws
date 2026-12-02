@@ -6864,7 +6864,55 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009810);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0000775C);
+void func_0000775C(paf::PhEvent *ev) {
+    if (ev->typeLo == 0x400) {
+        s32 cur = ev->unkC;
+        if (cur == ev->unk10) {
+            return;
+        }
+        switch (cur) {
+        case 0:
+            func_00013080(1);
+            func_0000B560(D_0003089C);
+            break;
+        case 1:
+            break;
+        case 2:
+            func_0000C7D8(D_0003089C, 4, 0);
+            break;
+        case 4:
+            func_0000C7D8(D_0003089C, 8, 0);
+            break;
+        case 8:
+            func_0000C7D8(D_0003089C, 6, 0);
+            break;
+        case 3:
+        case 5:
+        case 6:
+        case 7:
+        default:
+            D_0003089C->disc.unk0[1] = cur;
+            func_00007CDC(1);
+            break;
+        }
+    } else if (ev->typeLo == 0x401) {
+        s32 cur = ev->unkC;
+        if (cur == ev->unk10) {
+            return;
+        }
+        switch (cur) {
+        case 0:
+            func_00013080(2);
+            func_0000BCA8(D_0003089C);
+            break;
+        case 1:
+            break;
+        case 2:
+            func_00007CDC(2);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
