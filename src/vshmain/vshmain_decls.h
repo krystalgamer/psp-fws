@@ -14,71 +14,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhModel : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetPatchDivide(int n);
-    void SetCurrentMotion(int motion, float t);
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-    void Sleep(int);
-}
-namespace vsh {
-    void RaiseFatalError(unsigned int);
-    void BusyIcon_Dec();
-    void FormatFileSizeString(wchar_t *buf, int n, unsigned int size);
-    void ShowButtonNavigation_Back(bool);
-}
-}
-namespace vsh {
-class FixedAlloc {
-public:
-    void *buffer;
-    s32 unk4;
-    const char *owner;
-    void * Instance();
-    void *Lock(const char *who);
-};
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class MiconPointee {
-public:
-    void AddRef();
-    void Release();
-};
-/* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
-template <class T> class MiconRCPtr {
-public:
-    MiconRCPtr(T *p = 0);
-    MiconRCPtr &operator=(T *p);
-    void AddRef();
-
-    T *ptr;
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0002A540 is data (vptr = label - 8 + 8) */
 class Class_0002A540 {
 public:
@@ -209,109 +144,6 @@ struct D_00030398_s {
 #define LAYOUT_330_P4 (4)
 #else
 #define LAYOUT_330_P4 0
-#endif
-
-#ifdef __cplusplus
-/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_000094E4) */
-class Mp_000094E4 : public paf::MiconPointee {
-};
-#endif
-
-#ifdef __cplusplus
-/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00009514) */
-class Mp_00009514 : public paf::MiconPointee {
-};
-#endif
-
-#ifdef __cplusplus
-/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
-namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    union {
-        u32 type;
-        u16 typeLo; /* low half of type */
-    };
-    union {
-        u32 unk8;
-        u8 code;   /* low byte of unk8 */
-    };
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int ShowButtonNavigation_Enter(bool);
-}
-}
-namespace paf {
-class Framework {
-public:
-    static int Instance();
-    ~Framework();
-};
-}
-extern "C++" {
-namespace vsh {
-    int DeallocateCccBuffer();
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
-class PhMicon {
-public:
-    int IsPlaying(int) const;
-};
-class PhXmBar : public PhWidget {
-public:
-    int GetFocusedItemIndex(int);
-    void Redraw(int, int);
-    void SetTopAlpha(float, float, float);
-};
-}
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
-namespace paf {
-class PhList {
-public:
-    int SetItemNum(int);
-};
-}
-#endif
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class DateTime {
-public:
-    static DateTime Now();
-    u16 year;
-    u16 month;
-    u16 day;
-    u16 hour;
-    u16 minute;
-    u16 second;
-    u32 microsecond;
-};
-}
-}
 #endif
 
 #ifdef __cplusplus
@@ -952,14 +784,6 @@ typedef struct VmMainC0 {
     VmMainC0Item *unk28;
 } VmMainC0;
 
-#ifdef __cplusplus
-/* the main object's unk70 (real type unknown) */
-struct VmMainContent {
-    u8 unk0[0x18];
-    paf::PhMicon *micon;
-};
-#endif
-
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
     void *unk0[21];
@@ -999,6 +823,211 @@ typedef struct VmStopOpt {
 } VmStopOpt;
 
 typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
+
+typedef struct VmViewCallbacks {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+} VmViewCallbacks;
+
+#ifdef __cplusplus
+void func_00001B44(VMap *m);
+/* 1.00 layout */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_00001B44(&this->map);
+    }
+    Str_00003E3C name;
+    Str_00003E3C module;
+    VmViewCallbacks callbacks;  /* +0x18 */
+    Str_00003E3C rco;           /* +0x24 */
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;                   /* +0x40 */
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetPatchDivide(int n);
+    void SetCurrentMotion(int motion, float t);
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+    void Sleep(int);
+}
+namespace vsh {
+    void RaiseFatalError(unsigned int);
+    void BusyIcon_Dec();
+    void FormatFileSizeString(wchar_t *buf, int n, unsigned int size);
+    void ShowButtonNavigation_Back(bool);
+}
+}
+namespace vsh {
+class FixedAlloc {
+public:
+    void *buffer;
+    s32 unk4;
+    const char *owner;
+    void * Instance();
+    void *Lock(const char *who);
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class MiconPointee {
+public:
+    void AddRef();
+    void Release();
+};
+/* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    MiconRCPtr &operator=(T *p);
+    void AddRef();
+
+    T *ptr;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_000094E4) */
+class Mp_000094E4 : public paf::MiconPointee {
+};
+#endif
+
+#ifdef __cplusplus
+/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00009514) */
+class Mp_00009514 : public paf::MiconPointee {
+};
+#endif
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    union {
+        u32 type;
+        u16 typeLo; /* low half of type */
+    };
+    union {
+        u32 unk8;
+        u8 code;   /* low byte of unk8 */
+    };
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+}
+}
+namespace paf {
+class Framework {
+public:
+    static int Instance();
+    ~Framework();
+};
+}
+extern "C++" {
+namespace vsh {
+    int DeallocateCccBuffer();
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace paf {
+class PhMicon {
+public:
+    int IsPlaying(int) const;
+};
+class PhXmBar : public PhWidget {
+public:
+    int GetFocusedItemIndex(int);
+    void Redraw(int, int);
+    void SetTopAlpha(float, float, float);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+namespace paf {
+class PhList {
+public:
+    int SetItemNum(int);
+};
+}
+#endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    static DateTime Now();
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+/* the main object's unk70 (real type unknown) */
+struct VmMainContent {
+    u8 unk0[0x18];
+    paf::PhMicon *micon;
+};
+#endif
 
 typedef struct VshDims {
     s32 unk0;
@@ -1216,6 +1245,7 @@ struct VStrArray {
 
 extern const char D_000178C4[];
 extern const f32 D_0001790C;
+extern const char D_000179DC[];
 extern const char D_00017FF0[];
 extern const char D_000186C8[];
 extern const char D_00018768[];
@@ -1816,6 +1846,7 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
 void func_0000722C(void);
+void func_0000726C(s32 mode);
 void func_000073B8(void);
 void func_0000746C(s32 a);
 void func_000074EC(const char *who);

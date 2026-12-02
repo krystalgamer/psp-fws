@@ -166,6 +166,7 @@
   "func_00006654": "void func_00006654(s32, s32);",
   "func_00006764": "void func_00006764(s32 a, s32 b);",
   "func_0000722C": "void func_0000722C(void);",
+  "func_0000726C": "void func_0000726C(s32 mode);",
   "func_000073B8": "void func_000073B8(void);",
   "func_0000746C": "void func_0000746C(s32 a);",
   "func_000074EC": "void func_000074EC(const char *who);",
@@ -752,6 +753,7 @@
   "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static int Instance();\n    ~Framework();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhMicon {\npublic:\n    int IsPlaying(int) const;\n};\nclass PhXmBar : public PhWidget {\npublic:\n    int GetFocusedItemIndex(int);\n    void Redraw(int, int);\n    void SetTopAlpha(float, float, float);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhList {\npublic:\n    int SetItemNum(int);\n};\n}\n#endif\n#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass DateTime {\npublic:\n    static DateTime Now();\n    u16 year;\n    u16 month;\n    u16 day;\n    u16 hour;\n    u16 minute;\n    u16 second;\n    u32 microsecond;\n};\n}\n}\n#endif",
   "0_cxx_methods": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\n    void Sleep(int);\n}\nnamespace vsh {\n    void RaiseFatalError(unsigned int);\n    void BusyIcon_Dec();\n    void FormatFileSizeString(wchar_t *buf, int n, unsigned int size);\n    void ShowButtonNavigation_Back(bool);\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    void *buffer;\n    s32 unk4;\n    const char *owner;\n    void * Instance();\n    void *Lock(const char *who);\n};\n}\n#endif",
   "0_micon": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass MiconPointee {\npublic:\n    void AddRef();\n    void Release();\n};\n/* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */\ntemplate <class T> class MiconRCPtr {\npublic:\n    MiconRCPtr(T *p = 0);\n    MiconRCPtr &operator=(T *p);\n    void AddRef();\n\n    T *ptr;\n};\n}\n}\n#endif",
+  "1_InitParam": "#ifdef __cplusplus\nvoid func_00001B44(VMap *m);\n/* 1.00 layout */\nclass paf::View::InitParam {\npublic:\n    InitParam();\n    ~InitParam() {\n        func_00001B44(&this->map);\n    }\n    Str_00003E3C name;\n    Str_00003E3C module;\n    VmViewCallbacks callbacks;  /* +0x18 */\n    Str_00003E3C rco;           /* +0x24 */\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 unk3C;\n    VMap map;                   /* +0x40 */\n    s32 unk48;\n    s32 unk4C;\n};\n#endif",
   "Arr_00004098": "#ifdef __cplusplus\n/* an array of VCallback (template instance; real class unknown) */\nclass Arr_00004098 {\npublic:\n    VCallback *data;\n    s32 count;\n    s32 capacity;\n    class Iter {\n    public:\n        VCallback *p;\n        Iter(VCallback *q) : p(q) {}\n        Iter(const Iter &o) : p(o.p) {}\n        bool operator!=(const Iter &o) const {\n            return p != o.p;\n        }\n        Iter operator++(int) {\n            Iter t = *this;\n            p++;\n            return t;\n        }\n        VCallback &operator*() const {\n            return *p;\n        }\n    };\n    Iter Begin() {\n        return Iter(data);\n    }\n    Iter End() {\n        return Iter(data + count);\n    }\n    void Clear();\n    void Reserve(s32 n) __asm__(\"func_000042F8\");\n    void PushBack(const VCallback &v) __asm__(\"func_00004024\");\n};\n#endif",
   "Arr_000040EC": "#ifdef __cplusplus\n/* the pending opening-plugin calls (template instance; real class unknown) */\nclass Arr_000040EC {\npublic:\n    VOpenArg *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n    void Reserve(s32 n) __asm__(\"func_000043B8\");\n    void PushBack(const VOpenArg &v) __asm__(\"func_00004140\");\n};\n#endif",
   "Arr_000049F8": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_000049F8 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    ~Arr_000049F8();\n};\n#endif",
@@ -870,6 +872,7 @@
   "VmSlot": "typedef struct VmSlot {\n    s32 unk0;\n    s32 state;\n} VmSlot;",
   "VmStopOpt": "typedef struct VmStopOpt {\n    u32 size;\n    s32 mpidstack;\n    u32 stacksize;\n    s32 priority;\n    u32 attribute;\n} VmStopOpt;",
   "VmUmdInfoFunc": "typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);",
+  "VmViewCallbacks": "typedef struct VmViewCallbacks {\n    void *unk0;\n    void *unk4;\n    void *unk8;\n} VmViewCallbacks;",
   "VshDims": "typedef struct VshDims {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n} VshDims;",
   "hand_func_000060CC": "typedef float f32;",
   "hand_func_00025D94": "typedef void (*func_ptr)(void);"
@@ -877,6 +880,7 @@
  "vars": {
   "D_000178C4": "extern const char D_000178C4[];",
   "D_0001790C": "extern const f32 D_0001790C;",
+  "D_000179DC": "extern const char D_000179DC[];",
   "D_00017FF0": "extern const char D_00017FF0[];",
   "D_000186C8": "extern const char D_000186C8[];",
   "D_00018768": "extern const char D_00018768[];",
