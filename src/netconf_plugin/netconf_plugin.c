@@ -5103,7 +5103,16 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
     AddRef();
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION < 201
