@@ -295,7 +295,24 @@ Str_000005CC::~Str_000005CC() {
     }
 }
 
+#if FW_VERSION == 100
+Arr_00003514::~Arr_00003514() {
+    if (data != NULL) {
+        s32 i = count - 1;
+
+        if (i < 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                data[i].~VArrElem();
+            }
+            sce_paf_private_free2(data);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", _ZN12Arr_00003514D1Ev);
+#endif
 
 #if FW_VERSION == 100
 void func_00000678(s32 arg0, s32 arg1) {

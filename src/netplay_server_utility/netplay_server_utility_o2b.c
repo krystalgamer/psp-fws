@@ -131,11 +131,44 @@ void Arr_00003514::Reserve(int n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_00003558);
+// symbol: func_00003558
+void Arr_00003514::Clear() {
+    if (data != NULL) {
+        /* the free is written in both arms (the empty case reuses the loaded data pointer) */
+        if (count <= 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (s32 i = 0; i < count; i++) {
+                data[i].~VArrElem();
+            }
+            sce_paf_private_free2(data);
+        }
+        data = NULL;
+        count = 0;
+        capacity = 0;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_000035E0);
+// symbol: func_000035E0
+void Arr_00003514::PushBack(const VArrElem &e) {
+    if (capacity < count + 1) {
+        Grow(capacity + 10);
+    }
+    /* a standard (throw()) placement new: NULL-checked; paf.h's operator new isn't */
+    if (__builtin_expect(&data[count] != NULL, 1)) {
+        new (&data[count]) VArrElem(e);
+    }
+    count++;
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_00003674);
+// symbol: func_00003674
+void Arr_00003514::PopBack() {
+    data[count - 1].~VArrElem();
+    count--;
+    if (count < capacity - 20) {
+        Grow(capacity - 10);
+    }
+}
 
 
 /* Class_00004490's vtable is data (INCLUDE_RODATA D_000043B8, first in this unit's .rodata) */

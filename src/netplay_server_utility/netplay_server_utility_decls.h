@@ -201,18 +201,27 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION == 100
 extern "C" char PRX_ZERO;
-/* an array element (1.00: 12 bytes, a VStr at 0); real type unknown */
+/* an array element (1.00: a VStr-like string + one word); real type unknown. The member string is destroyed
+   through Str_000005CC's D1 */
 struct VArrElem {
-    VStr str;
+    Str_000005CC str;
+    s32 len;
     s32 unk8;
     VArrElem(const VArrElem &o) {
-        str.buf = (char *) &PRX_ZERO;
-        str.len = 0;
-        str = o.str;
+        str.buf = &PRX_ZERO;
+        len = 0;
+        *(VStr *) this = *(const VStr *) &o;
     }
-    ~VArrElem() { ((Str_000005CC *) this)->~Str_000005CC(); }
 };
+#else
+/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -229,6 +238,8 @@ public:
     void Reserve(int n) __asm__("func_00003524");
     void Grow(int n) __asm__("func_00003738");
     void Clear() __asm__("func_00003558");
+    void PopBack() __asm__("func_00003674");
+    void PushBack(const VArrElem &e) __asm__("func_000035E0");
     ~Arr_00003514();
 };
 #endif
