@@ -2715,6 +2715,7 @@ s32 func_00014144(s32 a, s32 b);
 s32 func_00014174(s32 a, s32 b);
 s32 func_000141A4(s32 a, s32 b);
 s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
+s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32);
 s32 func_0001445C(s32, s32, s32);
 s32 func_000145E0(s32 arg0, u32 arg1);
@@ -2861,6 +2862,7 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 ou
 s32 sceIoGetstat(const char *path, void *stat);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRemove(const char *path);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
