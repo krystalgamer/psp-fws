@@ -1,4 +1,5 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
+/* cst: unmerged */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -67,15 +68,40 @@ s32 func_00008E10(void) {
     return D_0001315C;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008E1C);
+s32 func_00008E1C(s32 a, s32 v)
+{
+    func_00004BD4_v(v);
+    func_0000DCA0("page_connecting_apnet", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008E74);
+s32 func_00008E74(s32 a, s32 v)
+{
+    func_00005E40_v(v);
+    func_0000DCA0("page_edit_apcnf", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008ECC);
+s32 func_00008ECC(s32 a, s32 v)
+{
+    func_0000C0F0_v(v);
+    func_0000DCA0("page_testing_apnet", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008F24);
+s32 func_00008F24(s32 a, s32 v)
+{
+    func_0000A090_v(v);
+    func_0000DCA0("page_status_apcnf", 2, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008F7C);
+s32 func_00008F7C(s32 a, s32 v)
+{
+    func_00008A40_v(v);
+    func_0000DCA0("page_delete_apcnf", 0, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+    return 0;
+}
 
 void func_00008FD4(void) {
 
@@ -105,26 +131,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4AC);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4C4);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4E8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E50C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E510);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E514);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E518);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E51C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E520);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E524);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E528);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E52C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E530);
 
 void func_0000908C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
