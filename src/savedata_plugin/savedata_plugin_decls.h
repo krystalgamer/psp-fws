@@ -2311,6 +2311,8 @@ void func_00013C88(void);
 void func_00013C90(struct Unk_func_000008C8_0 *arg0, s8 arg1);
 s32 func_00013C98(struct Unk_func_00013C98_0 *arg0);
 M2C_UNK *func_00013CA0(void);
+s32 func_00013CAC(void);
+s32 func_00013CD8(void);
 void func_00013D04(s32 arg);
 s32 func_00013D74(void);
 s32 func_00013D78(struct Unk_func_00013D78_0 *arg0);
