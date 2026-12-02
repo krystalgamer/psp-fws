@@ -783,7 +783,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD34);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000193F8);
+void func_000193F8(s32 obj) {
+    PhCb1Node *n;
+
+    for (n = M2C_FIELD(obj, PhCb1Node **, 0x34); n != NULL; n = n->next) {
+        if (n->cb != NULL) {
+            n->cb(n->arg);
+        }
+    }
+    func_0001B718(obj);
+    M2C_FIELD(obj, s32 *, 0x38) = 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

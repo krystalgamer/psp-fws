@@ -51,6 +51,12 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
+class PhNumSpin : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+namespace paf {
 class PhHandler {
 public:
     int IsTimerCB(int);
@@ -518,6 +524,13 @@ typedef struct PhArrS32 {
     s32 *data;
     u32 count;
 } PhArrS32;
+
+/* a node of a one-argument callback list (callback +0x0, argument +0x4, next +0x8; real type unknown) */
+typedef struct PhCb1Node {
+    void (*cb)(s32 arg);
+    s32 arg;
+    struct PhCb1Node *next;
+} PhCb1Node;
 
 #ifdef __cplusplus
 /* a binary search tree keyed by an int (left +0x4, right +0x8, key +0xC; real class unknown) */
@@ -1572,6 +1585,7 @@ typedef struct PhHandler PhHandler;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
+typedef struct PhNumSpin PhNumSpin;
 typedef struct PhSRender PhSRender;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
@@ -1795,6 +1809,9 @@ struct PhNodeOwner {
 struct PhNotifier {
     void *vptr;
 };
+struct PhNumSpin {
+    void *vptr;
+};
 struct PhSRender {
     void *vptr;
 };
@@ -1864,6 +1881,7 @@ extern char D_00024244[];
 extern char D_00024250[];
 extern float D_00024318;
 extern M2C_UNK D_00024550;
+extern char D_000245C0[];
 extern char D_000245D0[];
 extern u8 D_000246FC;
 extern s8 D_0002470C;
@@ -2320,6 +2338,7 @@ void func_0000FE80(void);
 void func_0000FE88(void);
 void func_0000FE90(void);
 void func_0000FE98(void);
+void func_0000FF48(void);
 void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4_arg1 **arg1);
 void func_0001036C(struct Unk_func_0001036C_0 *arg0);
 void func_000103F0(struct Unk_func_000103F0_0 *arg0);
@@ -2458,7 +2477,7 @@ void func_000191D0(void);
 s32 func_000191E0(s32);
 M2C_UNK func_00019258(void *);
 #if FW_VERSION == 100
-s32 func_000193F8(s32);
+void func_000193F8(s32 obj);
 #endif
 s32 func_000194C4(PhVObj *o);
 s32 func_0001951C(PhVObj *o);
@@ -2621,6 +2640,9 @@ s32 func_00022F88(s32, s32);
 void func_00024690(s32 arg0, s32 arg1);
 void func_00024724(void);
 void func_00024760(void);
+#ifdef __cplusplus
+paf::PhNumSpin *func_00024B1C(const char *name);
+#endif
 void func_00024B7C(void);
 void func_00024BD0(void);
 void func_00024C30(void);

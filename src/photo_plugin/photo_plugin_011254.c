@@ -391,7 +391,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00015358);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000248FC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024B1C);
+paf::PhNumSpin *func_00024B1C(const char *name) {
+    void *w = ((paf::View *) D_00031B30)->FindWidget(name);
+
+    return PHOTO_WIDGET_CAST(paf::PhNumSpin, w);
+}
 
 void func_000155D8(void) {
     ((paf::View *) (D_00031B30))->paf::View::PageClose((char const*) (&D_00030C94));
