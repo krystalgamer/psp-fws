@@ -258,7 +258,7 @@ s32 func_00000A68(void)
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
 extern s32 D_0000305C;
 extern u32 D_00003044;
 extern char D_00003470[];
@@ -309,6 +309,8 @@ close:
     }
     return 0;
 }
+#elif FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/loadexec", func_00000C18);
 #endif
 
 #if FW_VERSION == 151
