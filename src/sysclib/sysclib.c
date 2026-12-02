@@ -302,7 +302,46 @@ char *atob(char *s, s32 *out) {
 }
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysclib", strtoul);
+unsigned long strtoul(const char *s, char **end, int base)
+{
+    unsigned long ret = 0;
+    int d;
+
+    if (s == NULL)
+        return 0;
+    while (look_ctype_table(*s) & 8)
+        s++;
+    if ((u32)(base - 2) >= 35)
+        base = 0;
+    if (base == 0)
+        base = 10;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            s++;
+            base = 16;
+            break;
+        case 'B':
+        case 'b':
+            s++;
+            base = 2;
+            break;
+        }
+    } else if (toupper(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    while ((d = func_000007A8(*s++)) < (u32)base) {
+        ret *= base;
+        ret += d;
+    }
+    s--;
+    if (end != NULL)
+        *end = (char *)s;
+    return ret;
+}
 #endif
 
 void bcmp(s32 arg0, s32 arg1, s32 arg2) {
