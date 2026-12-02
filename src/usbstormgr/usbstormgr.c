@@ -366,7 +366,56 @@ s32 func_0000085C(u8 *cmd, u8 *sense)
 INCLUDE_ASM("nonmatchings/usbstormgr", func_0000086C);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000105C(void *arg0, u8 *sense);
+s32 func_000012E8(void *arg0, u8 *sense);
+s32 func_00002038(void *arg0, u8 *sense);
+s32 func_00002370(void *arg0, u8 *sense);
+s32 func_00002638(void *arg0, u8 *sense);
+s32 func_00000F68(struct Unk_func_0000019C_0 *arg0, struct Unk_func_0000019C_1 *arg1);
+s32 func_000028E8(void *arg0, u8 *sense);
+s32 func_00002BF0(void *arg0, u8 *sense);
+s32 func_00002E74(void *arg0, u8 *sense);
+s32 func_0000318C(u8 *arg0, u8 *sense);
+
+s32 func_00000968(u8 *cmd, u8 *sense)
+{
+    s32 ret;
+
+    switch (cmd[0xA] & 0x3F) {
+    case 0x22:
+        ret = func_0000105C(cmd, sense);
+        break;
+    case 0x23:
+        return func_000012E8(cmd, sense);
+    case 0x24:
+        return func_00002038(cmd, sense);
+    case 0x26:
+        return func_00002370(cmd, sense);
+    case 0x28:
+        return func_00002638(cmd, sense);
+    case 0x3F:
+        return func_00000F68((void *)cmd, (void *)sense);
+    case 0x31:
+        return func_000028E8(cmd, sense);
+    case 0x33:
+        return func_00002BF0(cmd, sense);
+    case 0x35:
+        return func_00002E74(cmd, sense);
+    case 0x37:
+        return func_0000318C(cmd, sense);
+    default:
+        sense[1] = 5;
+        sense[2] = 0x24;
+        ret = -1;
+        sense[3] = 0;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000968);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00000A78);
 
