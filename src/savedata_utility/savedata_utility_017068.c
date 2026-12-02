@@ -966,11 +966,17 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FFC8);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012F58);
+s32 func_00012F58(s32 a, s32 b) {
+    return func_00012FE8(D_00025458, "_NEW_", a, b);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012F88);
+s32 func_00012F88(s32 a, s32 b) {
+    return func_00012FE8(D_00025458, "_OLD_", a, b);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012FB8);
+s32 func_00012FB8(s32 a, s32 b) {
+    return func_00012FE8(D_00025458, "_OWRITE_", a, b);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00012FE8);
 #endif

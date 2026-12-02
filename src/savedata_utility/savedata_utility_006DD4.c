@@ -378,20 +378,22 @@ VWStr &VWStr::operator=(const VWStr &o) {
     }
     return *this;
 }
+#endif
 
 #if FW_VERSION == 100
 Class_0001F908::Class_0001F908() {
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C5C);
-#endif
 #endif
 
-#if FW_VERSION < 282
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C5C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005C8C);
 #endif
 
+#if FW_VERSION < 282
 Class_0001F908::~Class_0001F908() {
 }
 #endif
@@ -1866,7 +1868,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000966C);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009688);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 150
+SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
+    if (t->count < i) {
+        return &D_00024FF8;
+    }
+    return &t->items[i];
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000098BC);
 #endif
 

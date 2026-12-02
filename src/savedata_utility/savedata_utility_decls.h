@@ -778,6 +778,19 @@ public:
 };
 #endif
 
+/* a 0x34-byte entry of the SuTable10 list (real type unknown) */
+typedef struct SuEntry34 {
+    u8 unk0[0x34];
+} SuEntry34;
+/* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
+typedef struct SuTable10 {
+    s32 unk0;
+    s32 unk4;
+    s32 count;
+    s32 unkC;
+    SuEntry34 *items;
+} SuTable10;
+
 struct Unk_Unk_func_00000B08_0_50 {
     u8 pad0[0x30];
     s32 unk30;
@@ -1894,6 +1907,7 @@ extern M2C_UNK D_00024F40;
 extern s32 D_00024F48;
 extern M2C_UNK D_00024FC8;
 extern M2C_UNK D_00024FE8;
+extern SuEntry34 D_00024FF8; /* the empty entry */
 extern s32 D_000250E0;
 extern s32 D_000250F0;
 extern M2C_UNK D_00025100;
@@ -1904,7 +1918,7 @@ extern M2C_UNK D_000252A0;
 extern M2C_UNK D_000252B8;
 extern M2C_UNK D_00025300;
 extern M2C_UNK D_00025370;
-extern M2C_UNK D_00025458;
+extern const char D_00025458[];
 extern M2C_UNK D_00025498;
 extern M2C_UNK D_000256A8;
 extern M2C_UNK D_00025730;
@@ -2275,6 +2289,7 @@ void func_00009480(M2C_UNK **arg0);
 void func_000094A8(M2C_UNK **arg0);
 void func_000094D0(M2C_UNK **arg0);
 s32 func_000097B0(void *arg0, u32 arg1);
+SuEntry34 *func_000098BC(SuTable10 *t, s32 i);
 s32 func_00009910(void);
 s32 func_0000998C(s32 arg0);
 s32 func_000099E8(s32 arg0);
@@ -2476,6 +2491,10 @@ s32 func_00012CF0(s32 arg0);
 s32 func_00012E04(s32, s32, s32, s32);
 void func_00012ED4(void *arg0);
 void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2);
+s32 func_00012F58(s32 a, s32 b);
+s32 func_00012F88(s32 a, s32 b);
+s32 func_00012FB8(s32 a, s32 b);
+s32 func_00012FE8(const char *dir, const char *tag, s32 a, s32 b);
 s32 func_0001300C(s32, s32);
 s32 func_000131B8(s32 arg0, u32 arg1);
 void func_000132F0(void);
