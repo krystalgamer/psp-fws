@@ -1284,11 +1284,26 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001B78);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+Class_000201C8_v102::~Class_000201C8_v102() {
+    delete unk2C;
+    delete unk20;
+    if (unk14 != NULL) {
+        unk14->mC();
+    }
+    delete unk24;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D2Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D1Ev);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D0Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000016F8);
 
