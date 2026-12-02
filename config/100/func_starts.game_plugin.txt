@@ -140,4 +140,4 @@ func_00003D98 = 0x00003D98; // type:func
 func_00003DF0 = 0x00003DF0; // type:func
 func_00003E50 = 0x00003E50; // type:func
 func_00003EA8 = 0x00003EA8; // type:func
-func_000061D0 = 0x000061D0; // type:func
+_ZN14Class_00011F38C2Ev = 0x000061D0; // type:func
