@@ -9305,7 +9305,22 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001D0AC);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001EDA0);
 #endif
 
+#if FW_VERSION == 100
+void func_000164D4(paf::PhXmList *list)
+{
+    list->SetVisible(1, 0.0f);
+    list->SetItemType(2, 0xFFFF);
+    SysconfHostFuncs *host = D_00014EF0;
+    if (host != 0) {
+        vec4 pos(-110.0f, 0.0f, 0.0f, 1.0f);
+        list->SetPos(vec4(pos.x - 20.0f, 0.0f, 0.0f, 1.0f));
+        list->SetAnim(0x1000001, 170.0f, 30.0f, 4, pos);
+        list->ShowFade(200.0f, true, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000164D4);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014FB0);
