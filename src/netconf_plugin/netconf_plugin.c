@@ -4609,14 +4609,24 @@ VStr &VStr::operator=(const VStr &o) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void VMap::Destroy() {
+    Clear();
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000252C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004F24);
 #else
+#if FW_VERSION == 100
+VMapIter VMap::Find(const Str_000032BC &key) {
+    return VMapIter(FindNode(key));
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004FA8);
+#endif
 #endif
 
 #if FW_VERSION < 250

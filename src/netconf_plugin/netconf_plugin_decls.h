@@ -507,6 +507,12 @@ public:
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000027EC");
     VMapInsertResult Insert(const VMapPair &kv);
+#if FW_VERSION == 100
+    VMapNode *FindNode(const Str_000032BC &key) __asm__("func_0000271C");
+    VMapIter Find(const Str_000032BC &key) __asm__("func_00004FA8");
+    /* the destructor of the map (template instance: only this clone is emitted) */
+    void Destroy() __asm__("func_0000252C");
+#endif
 };
 #endif
 
