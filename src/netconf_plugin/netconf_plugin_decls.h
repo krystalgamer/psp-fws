@@ -75,6 +75,14 @@ typedef struct NetconfJobResult {
     s32 unk8;               /* +0x08 error code (some jobs) */
 } NetconfJobResult;
 
+#ifdef __cplusplus
+/* the page object passed to the dialog launchers (only its root widget at 0x1D0 is used) */
+struct NetconfPage {
+    u8 unk000[0x1D0];
+    paf::PhWidget *root;
+};
+#endif
+
 /* D_000131C4: stack of opened pages (12-byte entries) */
 typedef struct NetconfPageEntry {
     const char *name;
@@ -430,6 +438,16 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a named wide-string local: the originals reserve 0x14 bytes (frame layout) for what is used as a VWStr; the
+   member VWStr is destroyed through its D1 (_ZN5VWStrD1Ev). Real class unknown (a string with extra state?) */
+class VWStrLocal {
+public:
+    VWStr str;
+    s32 unk08[3];
+};
+#endif
+
 typedef float f32;
 
 #ifdef __cplusplus
@@ -482,6 +500,37 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -489,28 +538,6 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
@@ -608,6 +635,7 @@ typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
+typedef struct VWStrLocal VWStrLocal;
 struct Framework {
     void *vptr;
 };
@@ -647,6 +675,11 @@ struct VStrArray {
 struct VWStr {
     void *vptr;
 };
+struct VWStrLocal {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
+};
 #endif
 
 extern const char D_00010C90[];
@@ -684,6 +717,7 @@ extern s32 D_000130BC;
 extern M2C_UNK D_000130C8;
 extern s32 D_000130D4;
 extern s32 D_000130D8;
+extern s32 D_000130E8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
 extern s32 D_00013104;
@@ -704,6 +738,7 @@ extern s32 D_00013194;
 #if FW_VERSION == 100
 extern s32 D_00013198;
 #endif
+extern s32 D_000131A0;
 extern s32 D_000131B4;
 #ifdef __cplusplus
 extern paf::View *D_000131C0;
@@ -1257,6 +1292,7 @@ void func_00004A90(s32 arg0);
 s32 func_00004ACC(s32, s32);
 s32 func_00004BD4(s32 v);
 s32 func_00004BEC(s32 arg0);
+void func_00004BF8(VWStr *out, s32 err);
 void func_00004DA0(s32 arg0);
 void func_00004DDC(void);
 s32 func_00004DDC_v300(s32, s32);
@@ -1276,6 +1312,7 @@ void func_00005354(void);
 void func_0000535C(void *arg0);
 void func_000053E4(void);
 void func_000053E8(void);
+void func_00005414(NetconfPage *page);
 void func_000054B0(void);
 void func_0000554C(void);
 s32 func_00005638(void);
@@ -1502,6 +1539,7 @@ void func_0000BC0C(NetconfDoneCb cb);
 void func_0000BD9C(void);
 void func_0000BE2C(void);
 void func_0000BE74(paf::PhWidget *w);
+void func_0000C02C(NetconfPage *page);
 void func_0000C038(NetconfDoneCb cb);
 NetconfDoneCb func_0000C05C(void);
 s32 func_0000C0F0(s32 v);
@@ -1523,6 +1561,7 @@ void func_0000C8A8(void);
 void func_0000C8DC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000C948(s32 arg0);
 void func_0000C978(s32 arg0, s32 arg1, s32 arg2);
+void func_0000C97C(NetconfPage *page);
 void func_0000C9E4(s32 arg0);
 void func_0000CA14(s32 arg0, s32 arg1, s32 arg2);
 void func_0000CA80(s32 arg0);
@@ -1867,6 +1906,7 @@ s32 sceUtilityDeleteNetParam(...);
 M2C_UNK sceUtilityGetNetParamLatestID(...);
 M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
 M2C_UNK sceUtilitySetNetParamLatestID(...);
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *root, VWStr *msg, s32 type, void (*cb)(void), s32 a, s32 b, s32 c);
 M2C_UNK sceVshCommonGui_7B52F0E6(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, s32, s32);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, s32 (*)(s32, s32));

@@ -6180,7 +6180,18 @@ void func_000053E4(void) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000053E4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00005414(NetconfPage *page)
+{
+    VWStrLocal msg;
+
+    func_00004BF8(&msg.str, D_000130E8);
+    sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00008D44, 1, 1, 0);
+    func_00002C90(2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005414);
 #endif
 
@@ -11491,7 +11502,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00013C98);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00013DC4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000C02C(NetconfPage *page)
+{
+    VWStrLocal msg;
+
+    func_00004BF8(&msg.str, D_00013198);
+    sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00017788, 1, 1, 0);
+    func_00002C90(2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C02C);
 #endif
 
@@ -12134,7 +12156,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0001537C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D838_v150);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000C97C(NetconfPage *page)
+{
+    VWStrLocal msg;
+
+    func_00004BF8(&msg.str, D_000131A0);
+    sceVshCommonGui_1A6F3382(page->root, &msg.str, 2, func_00018DA8, 1, 1, 0);
+    func_00002C90(2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000C97C);
 #endif
 
