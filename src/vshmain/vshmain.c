@@ -8906,7 +8906,7 @@ void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
         var_s0 = func_0000A620(arg0, 0xB);
         var_s2 = 0;
     }
-    if (func_0000D738((s32) arg0) != 0) {
+    if (func_0000D738(arg0) != 0) {
         func_000172DC(arg0, var_s2, var_s0);
     }
 }
@@ -9598,11 +9598,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000F190);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D6C0);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D70C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D71C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D738);
+s32 func_0000D738(struct Unk_D_0003089C *m) {
+    if (m->unk54 == 0 || m->unk55 == 0 || m->unkC4[0] != 0) {
+        return 0;
+    }
+    if (m->view->PageRoot(D_0002A66C) == 0) {
+        if (m->view->PageRoot(D_0002A678) == 0) {
+            if (m->unk57 == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_0000D7C4(void *arg0) {
     s32 var_v1;
@@ -9706,7 +9714,25 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001AFA4);
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/vshmain", func_0001B0B8);
-#else
+#endif
+
+#if FW_VERSION < 201
+s32 func_0001B030(Unk_D_0003089C *m, s32 a) {
+    s32 ret;
+
+    if (a != 6) {
+        return -0x3F3;
+    }
+    ret = 2;
+    VmMusicIface *iface = (VmMusicIface *) ((paf::View *) paf::View::Find(D_0002A9B0))->GetInterface(1);
+    if (iface != 0) {
+        ret = iface->unk4();
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/vshmain", func_0001B030);
 #endif
 
@@ -9942,10 +9968,6 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000DFEC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0000E17C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_0000E194);
-
 s32 func_0000E1AC(s32 arg0) {
     s32 temp_s0;
 

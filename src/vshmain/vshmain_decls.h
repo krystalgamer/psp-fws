@@ -796,6 +796,11 @@ typedef struct VmMainIfaceBC {
     void (*unk4)(void);
 } VmMainIfaceBC;
 
+typedef struct VmMusicIface {
+    void *unk0;
+    s32 (*unk4)(void);
+} VmMusicIface;
+
 /* interface 1 of the opening plugin view */
 typedef struct VmOpeningIface {
     void (*unk0)(s32 arg);
@@ -1441,6 +1446,9 @@ extern const char D_0002A058[];
 extern const char D_0002A098[];
 extern const char D_0002A178[];
 extern M2C_UNK D_0002A540;
+extern const char D_0002A66C[];
+extern const char D_0002A678[];
+extern const char D_0002A9B0[];
 #if FW_VERSION == 100
 extern M2C_UNK D_0002ABD0;
 #endif
@@ -1956,7 +1964,8 @@ s32 func_0000D094(void);
 void func_0000D560(Unk_D_0003089C *m);
 void func_0000D5B0(Unk_D_0003089C *m);
 u8 func_0000D5F4(void *arg0);
-s32 func_0000D738(s32);
+s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
+s32 func_0000D738(struct Unk_D_0003089C *m);
 #if FW_VERSION == 100
 s32 func_0000D7C4(void *arg0);
 #endif
