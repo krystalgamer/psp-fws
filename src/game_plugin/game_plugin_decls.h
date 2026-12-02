@@ -1343,6 +1343,9 @@ void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00005978(void);
 void func_000059D4(s32 mode);
 void func_00005A78(void);
+#ifdef __cplusplus
+void func_00005B04(paf::PhWidget *w);
+#endif
 void func_00005C88(void);
 void func_00005D88(void);
 void func_00005DBC(void);
@@ -1604,6 +1607,7 @@ s32 vsh_7DA81064(s32 a, s32 b);
 s32 vsh_80FB409B(void);
 s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
 s32 vsh_B55C095C(s32 *p);
+s32 vsh_C0CCA5B1(const char *path);
 s32 vsh_EF3DAF7D(const void *sfo, s32 *out, s32 size, const void *data);
 s32 vsh_F1A72B42(s32 *p);
 s32 vsh_FDEE4109(void);

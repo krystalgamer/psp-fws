@@ -167,6 +167,7 @@
   "func_00005978": "void func_00005978(void);",
   "func_000059D4": "void func_000059D4(s32 mode);",
   "func_00005A78": "void func_00005A78(void);",
+  "func_00005B04": "#ifdef __cplusplus\nvoid func_00005B04(paf::PhWidget *w);\n#endif",
   "func_00005C88": "void func_00005C88(void);",
   "func_00005D88": "void func_00005D88(void);",
   "func_00005DBC": "void func_00005DBC(void);",
@@ -392,6 +393,7 @@
   "vsh_80FB409B": "s32 vsh_80FB409B(void);",
   "vsh_A3C7DF11": "s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);",
   "vsh_B55C095C": "s32 vsh_B55C095C(s32 *p);",
+  "vsh_C0CCA5B1": "s32 vsh_C0CCA5B1(const char *path);",
   "vsh_EF3DAF7D": "s32 vsh_EF3DAF7D(const void *sfo, s32 *out, s32 size, const void *data);",
   "vsh_F1A72B42": "s32 vsh_F1A72B42(s32 *p);",
   "vsh_FDEE4109": "s32 vsh_FDEE4109(void);"

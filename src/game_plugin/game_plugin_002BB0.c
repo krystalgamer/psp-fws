@@ -1692,7 +1692,51 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011518);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00005B04(paf::PhWidget *w)
+{
+    if (D_0001157C.unk10->unk5C(w) == 0) {
+        func_00002ADC(w, true);
+        return;
+    }
+    w->SetCallBack(0x80004, func_000058F8, 0);
+    GameListEntry *e = (GameListEntry *) D_000115B0.Find(D_000115B0.unk0C);
+    if (e == 0) {
+        return;
+    }
+    paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+    s32 r = vsh_C0CCA5B1(e->path);
+
+    if (e->type == 3 || r == 1) {
+        GameSetBackString8(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108502, func_00005A78, 0, 0);
+    } else if (r == 3) {
+        GameSetBackString8(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(true);
+        func_00006790(scene, 0x80108508, func_00005A78, 0, 0);
+    } else if (r == 4) {
+        InputDevice_PspPad_Lock();
+        paf::Module mod((const char *) &D_00011D88, 0, 0);
+        GamePluginIface *iface = (GamePluginIface *) mod.GetInterface(1);
+        paf::View::InitParam param;
+
+        param.name.Assign(D_00011CFC);
+        param.module.Assign((const char *) &D_00011DEC);
+        param.iface = *iface;
+        param.rco.Assign((const char *) &D_00010E80);
+        param.unk34 = 0x31;
+        param.unk4C = 0xC;
+        paf::View::Load(param, (void (*)(paf::View *)) func_00005978);
+    } else {
+        func_0000577C(scene);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005B04);
+#endif
 #endif
 
 #if FW_VERSION == 103
