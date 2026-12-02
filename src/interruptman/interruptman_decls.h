@@ -99,6 +99,8 @@ typedef struct SceSyscallTable {
 extern s32 D_00003AA8;
 extern s32 D_00003AAC;
 extern s32 D_00003AB0;
+extern s32 D_00003AEC; /* 1.00 g_intrInfo.hookAfter, compiled as a separate symbol */
+extern s32 D_00003AF0; /* 1.00 g_intrInfo.hookBefore */
 extern s32 D_00003B0C;
 extern s32 D_00003F6C;
 extern s32 D_00003F8C;

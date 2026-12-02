@@ -2135,11 +2135,109 @@ INCLUDE_ASM("nonmatchings/libhttp", RecvResponseHeader);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+int GetHttpReq(int target_id, SceHttpReq **dst) {
+    SceHttpReq *p = &D_0000DF18;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = sceKernelSuspendDispatchThread();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            ret = 0;
+            *dst = p;
+            p->reference_counter++;
+            break;
+        }
+        if (target_id < p->id) {
+            ret = 0x80431100;
+            *dst = NULL;
+            break;
+        }
+        p = p->next;
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (p == NULL) {
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", GetHttpReq);
+#endif
 
-INCLUDE_ASM("nonmatchings/libhttp", GetHttpConnection);
+int GetHttpConnection(int target_id, SceHttpConn **dst) {
+    SceHttpConn *p = &D_0000DDB0;
+    int ret = 0;
+    int intr;
 
-INCLUDE_ASM("nonmatchings/libhttp", GetHttpTmpl);
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = sceKernelSuspendDispatchThread();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            ret = 0;
+            *dst = p;
+            p->reference_counter++;
+            break;
+        }
+        if (target_id < p->id) {
+            ret = 0x80431100;
+            *dst = NULL;
+            break;
+        }
+        p = p->next;
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (p == NULL) {
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
+
+int GetHttpTmpl(int target_id, SceHttpTmpl **dst) {
+    SceHttpTmpl *p = &D_0000DD2C;
+    int ret = 0;
+    int intr;
+
+    *dst = NULL;
+    if (target_id == 0) {
+        ret = 0x80431100;
+        goto end;
+    }
+    intr = sceKernelSuspendDispatchThread();
+    while (p != NULL) {
+        if (p->id == target_id) {
+            ret = 0;
+            *dst = p;
+            p->reference_counter++;
+            break;
+        }
+        if (target_id < p->id) {
+            ret = 0x80431100;
+            *dst = NULL;
+            break;
+        }
+        p = p->next;
+    }
+    sceKernelResumeDispatchThread(intr);
+    if (p == NULL) {
+        *dst = NULL;
+        ret = 0x80431100;
+    }
+end:
+    return ret;
+}
 
 int InsertNewHttpTmpl(SceHttpTmpl *new_template) {
     SceHttpTmpl *p = &D_0000DD2C;
@@ -2478,7 +2576,30 @@ void _sceHttpFreeInternal(void *ptr) {
     D_0000DD28--;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpSetMallocFunction);
+int sceHttpSetMallocFunction(SceHttpMallocFunction malloc_func, SceHttpFreeFunction free_func, SceHttpReallocFunction reallc_func) {
+    int ret = 0;
+
+    if (malloc_func == NULL || free_func == NULL || reallc_func == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (D_0000DD28 > 0) {
+        ret = 0x80431021;
+        goto end;
+    }
+    if (D_0000DCCC.vpl != 0) {
+        ret = sceKernelDeleteVpl(D_0000DCCC.vpl);
+        if (ret < 0) {
+            goto end;
+        }
+        D_0000DCCC.vpl = 0;
+    }
+    D_0000DCC0.free_func = (SceHttpFreeFunction100)free_func;
+    D_0000DCC0.malloc_func = (SceHttpMallocFunction100)malloc_func;
+    D_0000DCC0.realloc_func = (SceHttpReallocFunction100)reallc_func;
+end:
+    return ret;
+}
 
 SceUInt64 _HttpAtoi64(const char *str) {
     SceUInt64 ret = 0;

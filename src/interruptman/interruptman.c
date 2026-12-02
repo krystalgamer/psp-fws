@@ -680,7 +680,14 @@ INCLUDE_ASM("nonmatchings/interruptman", sceKernelResumeIntr);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/interruptman", RegisterContextHooks);
+void RegisterContextHooks(s32 arg0, s32 arg1) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    D_00003AEC = arg1;
+    D_00003AF0 = arg0;
+    sceKernelCpuResumeIntr(intr);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -695,7 +702,14 @@ void RegisterContextHooks(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/interruptman", ReleaseContextHooks);
+void ReleaseContextHooks(void) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    D_00003AEC = (s32)func_00002FDC;
+    D_00003AF0 = (s32)func_00002FE4;
+    sceKernelCpuResumeIntr(intr);
+}
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 271
