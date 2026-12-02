@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, game_plugin_crtbegin]
       - [0x18C, c, game_plugin]
       - [0x758, c, game_plugin_0005CC]
+      - [0xD8C, c, game_plugin_000D0C]
       - [0x2BC4, c, game_plugin_002BB0]
       - [0x61AC, c, game_plugin_00612C]
       - [0x67F4, c, game_plugin_0075DC]
@@ -87,6 +88,7 @@ segments:
       - { start: 0x10714, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x10718, .rodata, game_plugin]
       - [0x10794, .rodata, game_plugin_0005CC]
+      - [0x10A18, .rodata, game_plugin_000D0C]
       - [0x10C04, .rodata, game_plugin_002BB0]
       - [0x11040, .rodata, game_plugin_0075DC]
       - [0x111E4, .rodata, game_plugin_0081A4]
