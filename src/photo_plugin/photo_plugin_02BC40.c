@@ -1453,7 +1453,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0A4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C154);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C328);
+VStrN func_0001C328(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
+    s32 b = func_00011334(&name, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 s32 func_0001C3E0(void **arg0) {
     void *sp0;

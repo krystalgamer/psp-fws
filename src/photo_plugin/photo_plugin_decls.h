@@ -2313,6 +2313,7 @@ extern M2C_UNK D_00023A1C;
 extern M2C_UNK D_00023A2C;
 extern char D_00023DE0[];
 extern char D_00023E04[];
+extern char D_00023F40[];
 extern char D_00023FA8[];
 extern M2C_UNK D_00023FC4;
 extern char D_00024240[];
@@ -2853,6 +2854,9 @@ void func_00010DF4(void **arg0);
 void func_00010FA4(s32 *arg0);
 void func_00010FE0(void);
 s32 func_00011288(s32, s32);
+#ifdef __cplusplus
+s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n);
+#endif
 void func_00011388(struct Unk_func_00011388_0 *arg0, struct Unk_vt_func_00011388_arg1 **arg1);
 void func_00011520(void **arg0);
 void func_00011540(M2C_UNK **arg0);
@@ -3045,6 +3049,9 @@ s32 func_0001C054(void *arg0);
 s32 func_0001C0A4(PhNamedHolder *o);
 #endif
 void func_0001C0F8(void);
+#ifdef __cplusplus
+VStrN func_0001C328(PhNamed *o);
+#endif
 s32 func_0001C3E0(void **arg0);
 s32 func_0001C4F4(s32 item);
 #ifdef __cplusplus
@@ -3114,6 +3121,9 @@ void func_0001EEBC(s32 arg0);
 f32 func_0001F3A8(const f32 *v);
 #if FW_VERSION == 100
 float func_0001F424(void *arg0, void *arg1);
+#endif
+#ifdef __cplusplus
+VStrN func_0001F6A8(PhNamed *o);
 #endif
 s32 func_0001F760(s32, s32);
 void func_0001F7F4(void);
