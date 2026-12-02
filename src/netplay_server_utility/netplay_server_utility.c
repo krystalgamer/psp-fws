@@ -191,10 +191,7 @@ s32 func_000001F0(void) {
     ((paf::View *) ((void *) D_00003D10))->paf::View::PageActivate((char const*) (&D_00003770));
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 282
-#if FW_VERSION == 100
 void func_0000021C(paf::View *view) {
     NsuViewHooks *hooks;
 
@@ -208,12 +205,11 @@ void func_0000021C(paf::View *view) {
     view->SetEventHandler((const paf::EventFunctionEntry *) &D_00003BD8);
     view->SetInterface(1, &D_00003C8C);
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
-#endif
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
+#else
 INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_0000375C);
 #endif
 
@@ -301,7 +297,6 @@ Str_000005CC::~Str_000005CC() {
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", _ZN12Arr_00003514D1Ev);
 
-#if FW_VERSION < 350
 #if FW_VERSION == 100
 void func_00000678(s32 arg0, s32 arg1) {
     paf::View *v = D_00003CE0;
@@ -310,9 +305,10 @@ void func_00000678(s32 arg0, s32 arg1) {
     v->PageOpen((const char *) arg1, 0, 0);
     v->PageActivate((const char *) arg1);
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000678);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000678);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -576,7 +572,6 @@ void func_00000820(paf::PhWidget *w) {
     }
 }
 
-
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000089C);
 
 s32 func_00000A38(void) {
@@ -595,10 +590,7 @@ s32 func_00000A38(void) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 150
-#if FW_VERSION == 100
 void func_00000AB8(s32 arg0, paf::PhWidget *w, s32 arg2, s32 err) {
     vsh::ShowButtonNavigation_Back(1);
     if (err == 0) {
@@ -612,9 +604,10 @@ void func_00000AB8(s32 arg0, paf::PhWidget *w, s32 arg2, s32 err) {
     D_00003D18 = 3;
     func_00000C28(NSU_WIDGET_CAST(paf::PhScene, w), err, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000AB8);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000AB8);
 #endif
 
 #if FW_VERSION == 103
@@ -725,7 +718,6 @@ void func_00000F3C(void) {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000014F0);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
     if (!((e->unk8 >> 8) & 0x80) && D_00003D18 == 1) {
@@ -737,9 +729,10 @@ void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
         func_000005F4(2);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000F44);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00000F44);
 #endif
 
 #if FW_VERSION < 282
@@ -862,13 +855,14 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00004320);
 INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_0000433C);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 void func_00001440(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 0.0f, 0.0f, 1.0f));
     w->KillTimerCB(0x1000002);
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001440);
 #endif
 
@@ -877,9 +871,10 @@ void func_0000149C(paf::PhWidget *w) {
     w->vfunc50(vec4(0.0f, 0.0f, 0.0f, 1.0f));
     w->KillTimerCB(0x1000002);
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000149C);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000149C);
 #endif
 
 #if FW_VERSION >= 282
@@ -1011,7 +1006,6 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000019D0);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001A44_v250);
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 void func_0000186C(u8 arg0, float arg1) {
     NsuCallbacks *cb = D_00003CEC;
@@ -1021,10 +1015,13 @@ void func_0000186C(u8 arg0, float arg1) {
         cb->unk2C(arg0, arg1);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000186C);
 #endif
 
+#if FW_VERSION < 250
 void func_000018CC(void) {
     func_0000186C_1(0);
 }
@@ -1240,7 +1237,6 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000021E4);
 INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 s32 func_00001B50(void) {
     s32 ret;
@@ -1257,9 +1253,10 @@ s32 func_00001B50(void) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001B50);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001B50);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1401,10 +1398,7 @@ fail:
     }
     return err;
 }
-#endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 100
 s32 func_00001E08(NsuInfo16 *out) {
     if (D_00004600 < 0) {
         return D_00004600;
@@ -1412,12 +1406,12 @@ s32 func_00001E08(NsuInfo16 *out) {
     *out = D_000046A0;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E08);
-#endif
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E08);
+#endif
+
 #if FW_VERSION == 100
 s32 func_00001E4C(void) {
     D_000046A0.unk0 = -1;
@@ -1431,7 +1425,9 @@ s32 func_00001E4C(void) {
     sceNetAdhocDownloadTermServer();
     return func_00002248();
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E4C);
 #endif
 
@@ -1449,10 +1445,13 @@ s32 func_00001EDC(void) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001EDC);
 #endif
-#else
+
+#if FW_VERSION >= 282
 s32 func_00002638(void) {
     D_00004608 = 2;
     return 0;
@@ -1529,6 +1528,7 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002110);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00002248(void) {
@@ -1547,9 +1547,10 @@ s32 func_00002248(void) {
     sceNetTerm();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002248);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002248);
 #endif
 
 #if FW_VERSION == 100
@@ -1563,7 +1564,6 @@ void func_000022D4(void) {
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022D4);
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 100
 void func_000022E8(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
@@ -1580,9 +1580,10 @@ void func_000022E8(s32 arg0, s32 arg1) {
         D_00003ED0 |= 8;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022E8);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000022E8);
 #endif
 
 #if FW_VERSION == 100
@@ -1711,8 +1712,6 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003674);
 
 #if FW_VERSION == 100
 /* 1.00: -Os library code inside the -O2 unit (a separate object in the original): asm until split */
-
-INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000036E8);
 #else
 void func_000036E8(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -1723,7 +1722,6 @@ void func_000036E8(s32 arg0, s32 arg1) {
     }
     ((VStr *) arg0)->Assign((const char *) arg1, var_v0);
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);
 
@@ -1731,3 +1729,9 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
 
 /* Class_00004490's vtable is data (INCLUDE_RODATA D_000043B8 above) */
 __asm__(".globl _ZTV14Class_00004490\n_ZTV14Class_00004490 = D_000043B8 - 8\n");
+#endif
+
+#if FW_VERSION == 100
+/* Class_00004490's vtable is data (INCLUDE_RODATA D_000043B8 above) */
+__asm__(".globl _ZTV14Class_00004490\n_ZTV14Class_00004490 = D_000043B8 - 8\n");
+#endif

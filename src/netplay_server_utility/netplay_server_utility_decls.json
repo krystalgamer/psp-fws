@@ -189,8 +189,8 @@
   "Unk_func_00001F5C_0": "struct Unk_func_00001F5C_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
   "Unk_func_000032C0_0": "struct Unk_func_000032C0_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    u8 pad8[0x14];\n    s32 unk1C;\n};",
   "Unk_func_00003514_0": "struct Unk_func_00003514_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
-  "VArrElem": "#ifdef __cplusplus\n/* an array element type with a trivial (inlined, empty) destructor; real type unknown */\nstruct VArrElem {\n    s32 v;\n    ~VArrElem() {}\n};\n#endif",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
+  "VArrElem": "#ifdef __cplusplus\nextern \"C\" char PRX_ZERO;\n/* an array element (1.00: 12 bytes, a VStr at 0); real type unknown */\nstruct VArrElem {\n    VStr str;\n    s32 unk8;\n    VArrElem(const VArrElem &o) {\n        str.buf = (char *) &PRX_ZERO;\n        str.len = 0;\n        str = o.str;\n    }\n    ~VArrElem() { ((Str_000005CC *) this)->~Str_000005CC(); }\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n    VStr &operator=(const VStr &o) __asm__(\"func_0000385C\");\n};\n#endif",
   "hand_func_00003A00": "typedef void (*func_ptr)(void);"
  },
  "vars": {

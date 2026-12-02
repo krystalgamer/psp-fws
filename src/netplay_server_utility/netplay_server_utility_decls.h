@@ -177,10 +177,28 @@ struct Unk_func_00003514_0 {
 };
 
 #ifdef __cplusplus
-/* an array element type with a trivial (inlined, empty) destructor; real type unknown */
+/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &Assign(const char *s, s32 n);
+    VStr &operator=(const VStr &o) __asm__("func_0000385C");
+};
+#endif
+
+#ifdef __cplusplus
+extern "C" char PRX_ZERO;
+/* an array element (1.00: 12 bytes, a VStr at 0); real type unknown */
 struct VArrElem {
-    s32 v;
-    ~VArrElem() {}
+    VStr str;
+    s32 unk8;
+    VArrElem(const VArrElem &o) {
+        str.buf = (char *) &PRX_ZERO;
+        str.len = 0;
+        str = o.str;
+    }
+    ~VArrElem() { ((Str_000005CC *) this)->~Str_000005CC(); }
 };
 #endif
 
@@ -233,16 +251,6 @@ class Class_00004490 : public Class_00004490_2 {
 public:
     Class_00004490(int n);
     virtual ~Class_00004490();
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &Assign(const char *s, s32 n);
 };
 #endif
 
