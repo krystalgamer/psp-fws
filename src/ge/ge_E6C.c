@@ -185,7 +185,34 @@ s32 sceGeListDeQueue(SceGeDisplayList *dl) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/ge_E6C", sceGeListUpdateStallAddr);
+s32 sceGeListUpdateStallAddr(SceGeDisplayList *dl, void *stall) {
+    u32 oldK1 = geShiftK1();
+    s32 oldIntr;
+    s32 ret;
+
+    if ((s32)dl < (s32)&g_AwQueue.lists[0] || (s32)dl > (s32)&g_AwQueue.lists[63]) {
+        setK1(oldK1);
+        return 0x80000100;
+    }
+    ret = 0;
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (dl->state == SCE_GE_DL_STATE_QUEUED) {
+        dl->stall = (u32)stall;
+    } else if (dl->state == SCE_GE_DL_STATE_RUNNING || dl->state == SCE_GE_DL_STATE_PAUSED) {
+        dl->stall = (u32)stall;
+        ret = 29; /* FAKE: dead store, steers regalloc */
+        HW_GE_STALLADDR = __builtin_allegrex_ext((u32)stall, 0, 29);
+        pspSync();
+        ret = 0;
+    } else if (dl->state == SCE_GE_DL_STATE_COMPLETED) {
+        ret = 0x80000020;
+    } else {
+        ret = 0x80000100;
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
 
 s32 sceGeListSync(SceGeDisplayList *dl, s32 mode) {
     u32 oldK1 = geShiftK1();
