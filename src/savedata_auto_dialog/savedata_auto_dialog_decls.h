@@ -639,6 +639,7 @@ class Arr_0000A670 {
 public:
     Arr_0000A670(const VAlloc_0000A670 &a = VAlloc_0000A670());
     ~Arr_0000A670();
+    void Clear();
     VArrElem *data;
     s32 count;
     s32 capacity;

@@ -3394,7 +3394,23 @@ void func_0000A6D0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A6D0);
 #endif
 
+#if FW_VERSION == 100
+void Arr_0000A670::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A710);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A764);
 
