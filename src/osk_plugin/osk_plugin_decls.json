@@ -157,7 +157,7 @@
   "func_00008618": "s32 func_00008618(void *arg0, s32 arg1);",
   "func_00008658": "s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);",
   "func_000086C8": "s32 func_000086C8(void);",
-  "func_000088B0": "void func_000088B0(VWStr *text, s32 n, s32 a);",
+  "func_000088B0": "VWStr *func_000088B0(VWStr *s, u32 pos, u32 n);",
   "func_000089A4": "void func_000089A4(OskSub *s);",
   "func_00008F78": "s32 func_00008F78(OskEdit *o);",
   "func_000090A0": "s32 func_000090A0(OskEdit *o);",

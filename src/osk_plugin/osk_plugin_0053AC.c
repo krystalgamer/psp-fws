@@ -464,7 +464,28 @@ s32 func_0000B0EC(OskEdit *o, s32 limit, u32 pos, VWStr *text)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000B1C0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000088B0);
+static inline u16 *osk_wstr_alloc(u32 n) {
+    return (u16 *) sce_paf_private_malloc2(n * sizeof(u16));
+}
+VWStr *func_000088B0(VWStr *s, u32 pos, u32 n) {
+    u32 avail = s->len - pos;
+    u32 cnt = n;
+    if (avail < n) {
+        cnt = avail;
+    }
+    u16 *p = osk_wstr_alloc(s->len - cnt + 1);
+    s32 newlen = s->len - cnt;
+    sce_paf_private_memcpy(p, s->buf, pos * 2);
+    u32 rest = avail - cnt;
+    sce_paf_private_memcpy(p + pos, s->buf + pos + cnt, rest * 2);
+    p[pos + rest] = 0;
+    if (s->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(s->buf);
+    }
+    s->buf = p;
+    s->len = newlen;
+    return s;
+}
 
 void func_000089A4(OskSub *s)
 {

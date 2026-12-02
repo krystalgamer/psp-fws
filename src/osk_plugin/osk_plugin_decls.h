@@ -953,7 +953,7 @@ void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
-void func_000088B0(VWStr *text, s32 n, s32 a);
+VWStr *func_000088B0(VWStr *s, u32 pos, u32 n);
 void func_000089A4(OskSub *s);
 s32 func_00008F78(OskEdit *o);
 s32 func_000090A0(OskEdit *o);
