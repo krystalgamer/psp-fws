@@ -350,7 +350,9 @@ public:
 class Class_00011F38 {
 public:
     virtual ~Class_00011F38();
-    u8 unk04[0x10 - 4];
+    s32 unk04;              /* +0x04 state (1: job running, 3: cancelled) */
+    s32 unk08;              /* +0x08 job */
+    s32 unk0C;
     VList list;             /* +0x10 */
 };
 #endif
@@ -443,6 +445,9 @@ struct Class_00011AE8_2 {
 };
 struct Class_00011F38 {
     void *vptr;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
 };
 struct Class_00012158 {
     void *vptr;
@@ -591,6 +596,7 @@ M2C_UNK D_000122E8(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
+s32 Job_Cancel2(s32 a, s32 job);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -752,6 +758,9 @@ void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);
 s32 func_00006F48(void);
 void func_00007024(s32 arg0);
+#ifdef __cplusplus
+void func_00007148(Class_00011F38 *obj);
+#endif
 s32 func_000071AC(s32);
 void func_0000731C(s32 *arg0, s32 arg1);
 void func_000073D4(void *arg0, s32 arg1);

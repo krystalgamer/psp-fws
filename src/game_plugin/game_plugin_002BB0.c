@@ -1353,7 +1353,18 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007C08);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007C5C);
 #endif
 
+#if FW_VERSION == 100
+void func_00007148(Class_00011F38 *obj)
+{
+    if (obj->unk04 == 1 && obj->unk08 != 0) {
+        Job_Cancel2(0, obj->unk08);
+        obj->unk04 = 3;
+        obj->unk08 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007148);
+#endif
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
