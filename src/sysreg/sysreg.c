@@ -1111,7 +1111,31 @@ end:
     return ret;
 }
 
+#if FW_VERSION < 271
+s32 sceSysregLcdcClkSelect(u32 a, u32 b) {
+    s32 intr;
+    u32 v;
+    s32 ret;
+
+    if (a >= 2) {
+        return 0x80000102;
+    }
+    ret = 0x80000102;
+    if (b >= 3) {
+        goto end;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100060;
+    *(volatile u32 *)0xBC100060 = (v & 0xFF8FFFFF) | (a << 22) | (b << 20);
+    ret = __builtin_allegrex_ext(v, 20, 3);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcClkSelect);
+#endif
 
 s32 sceSysregAtaClkSelect(u32 sel) {
     s32 intr;
