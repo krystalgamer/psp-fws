@@ -527,15 +527,28 @@ struct Unk_func_00017AFC_0 {
 };
 
 #ifdef __cplusplus
+/* the pair operator[] inserts; its SysconfArg value is 0xC bytes too large, which reproduces
+   operator[]'s frame (the real pair is a VMapEntry; the extra 0x10 bytes are not understood) */
 struct VMapPair {
     Str_0000077C key;
     SysconfArg value;
+};
+/* the mapped value and the key/value pair as stored in a node */
+struct VMapValue {
+    s32 type;
+    s32 value;
+    Str_0000077C str;
+};
+struct VMapEntry {
+    Str_0000077C key;
+    VMapValue value;
 };
 struct VMapNode {
     VMapNode *parent;
     VMapNode *left;
     VMapNode *right;
-    VMapPair kv;
+    VMapEntry kv;
+    char red;
 };
 #endif
 
@@ -575,10 +588,11 @@ public:
     VMapNode *FindNode(const Str_0000077C &key) __asm__("func_00002644");
     VMapIter Find(const Str_0000077C &key) __asm__("func_00003990");
     VMapNode *First() __asm__("func_0000294C");  /* defined as C: func_0000294C */
+    void Rebalance(VMapNode *n) __asm__("func_00002984");
     void Clear() __asm__("func_00002598");
     void Destroy() __asm__("func_00002454");
     VMapIter End() { return VMapIter(0); }
-    SysconfArg &operator[](const Str_0000077C &key) __asm__("func_000022B8");
+    VMapValue &operator[](const Str_0000077C &key) __asm__("func_000022B8");
 };
 #endif
 
@@ -875,7 +889,9 @@ extern const char D_0001BF94[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const char D_0001CC14[];
+extern const char D_0001CC74[];
 extern const char D_0001CC80[];
+extern const u16 D_0001CC8C[];
 extern const char D_0001CCE4[];
 extern M2C_UNK D_0001CE90;
 extern const char D_0001CF48[];
@@ -1493,6 +1509,7 @@ void func_0001418C(void);
 void func_00014240(paf::PhNumSpin *spin);
 #endif
 void func_00014338(void);
+void func_00014368(void);
 #ifdef __cplusplus
 void func_000144FC(paf::PhNumSpin *w);
 #endif
@@ -1630,10 +1647,12 @@ M2C_UNK sceVshBridge_C62E0B0D(s32);
 #ifdef __cplusplus
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000B48 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
 #endif
+const wchar_t *sceVshCommonGui_473110B6(Locale locale);
 #ifdef __cplusplus
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *title, s32 flags, const char *list, s32 e);
 #endif
 s32 sceVshCommonGui_ADB52779(s32 a);
+const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_29278272(char *name);
 s32 sceVshCommonUtil_3412B578(char *pin);

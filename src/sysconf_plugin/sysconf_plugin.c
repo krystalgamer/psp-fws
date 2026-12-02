@@ -2122,7 +2122,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000336C);
 #endif
 
 #if FW_VERSION == 100
-SysconfArg &VMap::operator[](const Str_0000077C &key)
+VMapValue &VMap::operator[](const Str_0000077C &key)
 {
     VMapIter it = Find(key);
 
@@ -2266,7 +2266,7 @@ void VMap::Clear()
                     p->right = 0;
                 }
             }
-            n->kv.~VMapPair();
+            n->kv.~VMapEntry();
             sce_paf_private_free2(n);
             n = p;
         }
@@ -7921,7 +7921,31 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CC80);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CC8C);
 
+#if FW_VERSION == 100
+void func_000144FC(paf::PhNumSpin *w)
+{
+    s32 code = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        code = code * 10 + D_0001F84C[i];
+    }
+
+    Str_00000B48Local msg;
+    u16 num[0x10];
+
+    sce_paf_private_swprintf(num, 0x10, D_0001CC8C, code);
+    msg.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_security_pswd_change_ask", -1), num, 0, 0, 0, 0, 0, 0, 0, 0);
+    SysconfSetEnterString(sceVshCommonGui_473110B6((Locale) -1));
+    SysconfSetBackString(sceVshCommonGui_CC7BFDB1((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    D_0001F31C.unk8->PlaySound(D_0001CC74);
+    sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 0, func_00014368, 0, 1, (s32) w->unk1D0);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000144FC);
+#endif
 
 #if FW_VERSION == 100
 void func_0001467C(paf::PhNumSpin *spin, s32 v)
