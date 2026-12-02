@@ -116,6 +116,7 @@ extern char D_00003370[];
 extern char D_00003064[];
 s32 func_00000280(void *ctx, char **file);
 s32 func_000005F0(char **file, const char *name, char *conf, char *path);
+
 s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
 {
     char *file[4];
@@ -799,7 +800,30 @@ INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecBufferPlain);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecFromHost);
+s32 sceKernelLoadExecFromHost(const char *file, s32 unk1, s32 unk2, s32 unk3, LoadExecOpt *param)
+{
+    LoadExecOpt opt;
+
+    opt.size = sizeof(opt);
+    opt.key = NULL;
+    opt.path = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+        opt.key = param->key;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+    }
+    if (opt.key == NULL && opt.path == NULL)
+        opt.key = D_00002E40;
+    if (opt.path == NULL)
+        opt.path = D_00002FD4;
+    return func_00001B64(0x100, (s32)file, unk1, (s32)&opt, 0);
+}
 #endif
 
 #if FW_VERSION < 201
