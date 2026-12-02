@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -16,7 +17,7 @@ void func_0000B2E4(void)
     func_00003060();
     func_00002C90(0);
     if (func_00001D54() > 0) {
-        func_0000DBB0(D_0001F2E8, "page_status_apnet_list");
+        func_0000DBB0(200.0f, "page_status_apnet_list");
     } else {
         func_00008860("msgnetconf_cmn_error_no_status", 0x80110406, 0, 0);
     }
@@ -73,11 +74,9 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2A8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2C0);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2E8);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F2F0\nD_0001F2F0:\n.float 1.0\n.popsection");
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F4);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001F2F4\nD_0001F2F4:\n.float 200.0\n.popsection");
 
 void func_0000B478(s32 arg0) {
     s32 temp_v0;

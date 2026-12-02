@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -18,9 +19,9 @@ void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     if (err == 0) {
         if (func_0000941C()) {
             func_0000C0F0_v(res->unk4);
-            func_0000DBB0(D_0001E538, "page_saved_apnet");
+            func_0000DBB0(200.0f, "page_saved_apnet");
         } else {
-            func_0000D9FC(D_0001E538);
+            func_0000D9FC(200.0f);
         }
     } else {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
@@ -33,8 +34,6 @@ void func_0000952C(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E534);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E538);
 
 void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -27,7 +28,7 @@ void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(D_0001D9C8, "page_edit_adhoccnf_channel");
+        func_0000DBB0(200.0f, "page_edit_adhoccnf_channel");
     } else {
         func_00008860(D_0001D920, 0x80110404, res->unk4, 0);
     }
@@ -97,13 +98,11 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C8);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D9CC\nD_0001D9CC:\n.float -440.0\n.popsection");
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9CC);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D9D0\nD_0001D9D0:\n.float 1.0\n.popsection");
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D4);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D9D4\nD_0001D9D4:\n.float 200.0\n.popsection");
 
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {

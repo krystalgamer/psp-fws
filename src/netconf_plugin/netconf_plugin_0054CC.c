@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -15,10 +16,10 @@ void func_00008DB8(void)
 {
     func_00002C90(0);
     if (func_00001D54() > 0) {
-        func_0000DBB0(D_0001D8A0, "page_disconnecting_apnet");
+        func_0000DBB0(200.0f, "page_disconnecting_apnet");
     } else {
         func_00001C4C(0x80110406);
-        func_0000D92C(D_0001D8A0);
+        func_0000D92C(200.0f);
     }
 }
 
@@ -27,8 +28,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D8A0);
 
 void func_00008E18(paf::PhWidget *w)
 {

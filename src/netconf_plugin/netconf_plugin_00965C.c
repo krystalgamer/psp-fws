@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -36,11 +37,11 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00011D38);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00011D5C);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E60C);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E60C\nD_0001E60C:\n.float 1000.0\n.popsection");
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E610);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E610\nD_0001E610:\n.float 200.0\n.popsection");
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E614);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E614\nD_0001E614:\n.float 200.0\n.popsection");
 
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

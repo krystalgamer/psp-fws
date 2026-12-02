@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -29,12 +30,17 @@ void func_00008268(NetconfPage *page)
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_000082EC);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D800\nD_0001D800:\n.float 1.0\n.popsection");
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D804\nD_0001D804:\n.float 200.0\n.popsection");
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004EF0);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_000113FC\nD_000113FC:\n.float 1000.0\n.popsection");
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011400\nD_00011400:\n.float 200.0\n.popsection");
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001D7EC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004FF8);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011404\nD_00011404:\n.float 200.0\n.popsection");
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -43,27 +49,13 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         w->KillTimerCB(1);
         vsh::BusyIcon_Dec();
         func_000004B4();
-        func_0000DBB0(D_00011408, "page_connecting_apnet_cancel");
+        func_0000DBB0(200.0f, "page_connecting_apnet_cancel");
     }
 }
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00005174);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001D800);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001D804);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_000113FC);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011400);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011408);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001140C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011410);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001140C\nD_0001140C:\n.float 1000.0\n.popsection");
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_00011410\nD_00011410:\n.float 200.0\n.popsection");
 
 void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {

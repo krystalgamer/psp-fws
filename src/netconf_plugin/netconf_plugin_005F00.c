@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -17,7 +18,7 @@ void func_00005F00(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     func_000004B4();
     if (err == 0) {
         func_00005F7C();
-        func_0000DBB0(D_00011994, "page_edit_apcnf1");
+        func_0000DBB0(200.0f, "page_edit_apcnf1");
     } else {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
     }
@@ -57,7 +58,7 @@ void func_00006144(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0 && func_000018E8()) {
         func_0000D284(D_0001DA48);
-        func_0000DCA0("page_edit_apcnf2", 2, vec4(D_00011998, 0.0f, 0.0f, D_0001199C), D_000119A0);
+        func_0000DCA0("page_edit_apcnf2", 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
     }
 }
 
@@ -136,14 +137,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEAC);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DEC0);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001DF50);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_00011994);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_00011998);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_0001199C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_005F00", D_000119A0);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000A1F8);
 

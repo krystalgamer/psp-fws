@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -29,7 +30,7 @@ void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(D_0001D3D4, D_0001D294);
+        func_0000DBB0(200.0f, D_0001D294);
     } else {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk4, 0);
     }
@@ -60,9 +61,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D3A4);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D3BC);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D3D4);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0047B8", D_0001D41C);
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001D41C\nD_0001D41C:\n.float 1000.0\n.popsection");
 
 void func_0000777C(void) {
     func_00005BBC();

@@ -1,5 +1,6 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -16,7 +17,7 @@ void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(D_00011FC8, "page_status_apcnf_list");
+        func_0000DBB0(200.0f, "page_status_apcnf_list");
     } else if (err == 2) {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
     }
@@ -64,8 +65,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F88);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011FB8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011FC8);
 
 void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
