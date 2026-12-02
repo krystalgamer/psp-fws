@@ -2809,13 +2809,10 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004A18);
 
 #if FW_VERSION == 100
 void func_00004A18(void) {
-    s32 temp_s0;
     void *temp_s0_2;
 
-    temp_s0 = D_0000F144;
-    if (temp_s0 != 0) {
-        func_0000643C((void *) temp_s0);
-        operator delete((void *) ((void *) temp_s0));
+    if (D_0000F144 != 0) {
+        delete D_0000F144;
         D_0000F144 = 0;
     }
     temp_s0_2 = D_0000F148;
@@ -3430,19 +3427,16 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00006F80);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000643C);
+INCLUDE_ASM("nonmatchings/osk_plugin", _ZN7OskEditD1Ev);
 #endif
 
 #if FW_VERSION == 100
-void func_0000643C(void *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_v0 != 0) {
-        operator delete((void *) (temp_v0));
+OskEdit::~OskEdit() {
+    if (sub != 0) {
+        delete sub;
     }
     func_0000967C();
-    scePaf_F93D4E1F(M2C_FIELD(arg0, s32 *, 0x420));
+    scePaf_F93D4E1F(unk420);
 }
 #endif
 

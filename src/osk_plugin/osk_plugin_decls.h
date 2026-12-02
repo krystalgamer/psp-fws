@@ -28,7 +28,7 @@ public:
 namespace paf {
 class PhAppear {
 public:
-    static int ShadowRender();
+    static paf::PhSRender *ShadowRender();
 };
 }
 namespace paf {
@@ -139,6 +139,7 @@ typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
 struct OskSub;
 /* the edit-field state (D_0000F144; func_0000732C initialises it) */
 struct OskEdit {
+    ~OskEdit();
     u8 unk000[8];
     OskSub *sub;                            /* +0x008 */
     u8 unk00C[0x404];
@@ -186,6 +187,43 @@ public:
     s32 refCount;
 };
 #endif
+
+/* utility dialog parameters (pspsdk names) */
+typedef struct SceUtilityDialogCommon {
+    u32 size;               /* +0x00 */
+    s32 language;           /* +0x04 */
+    s32 buttonSwap;         /* +0x08 */
+    s32 graphicsThread;     /* +0x0C */
+    s32 accessThread;       /* +0x10 */
+    s32 fontThread;         /* +0x14 */
+    s32 soundThread;        /* +0x18 */
+    s32 result;             /* +0x1C */
+    s32 reserved[4];        /* +0x20 */
+} SceUtilityDialogCommon;
+typedef struct SceUtilityOskData {
+    s32 unk00;              /* +0x00 */
+    s32 unk04;              /* +0x04 */
+    s32 language;           /* +0x08 */
+    s32 unk0C;              /* +0x0C */
+    s32 inputType;          /* +0x10 */
+    s32 lines;              /* +0x14 */
+    s32 unk18;              /* +0x18 */
+    u16 *desc;              /* +0x1C */
+    u16 *inText;            /* +0x20 */
+    s32 outTextLength;      /* +0x24 */
+    u16 *outText;           /* +0x28 */
+    s32 result;             /* +0x2C */
+    s32 outTextLimit;       /* +0x30 */
+} SceUtilityOskData;
+typedef struct SceUtilityOskParams {
+    SceUtilityDialogCommon base;    /* +0x00 */
+    u32 dataCount;                  /* +0x30 */
+    SceUtilityOskData *data;        /* +0x34 */
+    s32 state;                      /* +0x38 */
+    s32 unk3C;                      /* +0x3C */
+} SceUtilityOskParams;
+typedef char chk_SceUtilityOskData[(sizeof(SceUtilityOskData) == 0x34) ? 1 : -1];
+typedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 : -1];
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -417,12 +455,16 @@ extern vec4 D_0000F0F0;
 extern vec4 D_0000F100;
 extern vec4 D_0000F110;
 extern vec4 D_0000F120;
-extern s32 D_0000F140;
-extern s32 D_0000F144;
+#ifdef __cplusplus
+extern paf::View *D_0000F140;
+#endif
+#ifdef __cplusplus
+extern OskEdit *D_0000F144;
+#endif
 extern void *D_0000F148;
 extern s8 D_0000F156;
 extern s32 D_0000F164;
-extern s32 D_0000F168;
+extern SceUtilityOskParams *D_0000F168;
 extern s8 D_0000F170;
 extern float D_0000F294;
 extern float D_0000F298;
@@ -469,7 +511,7 @@ extern M2C_UNK D_00011AD0;
 #if FW_VERSION == 100
 extern M2C_UNK D_00011F64;
 #endif
-extern M2C_UNK D_000120FC;
+extern const char D_000120FC[];
 extern M2C_UNK D_00012220;
 extern M2C_UNK D_00012228;
 extern M2C_UNK D_00012230;
@@ -492,7 +534,9 @@ extern s32 D_00019A18;
 extern s32 D_00019A20;
 extern s32 D_0001C56C;
 extern s32 D_0001C57C;
-extern s32 D_0001CAA4;
+#ifdef __cplusplus
+extern OskEdit *D_0001CAA4;
+#endif
 extern s32 D_0001CAB0;
 extern s8 D_0001CBD3;
 extern s8 D_0001CBD4;
@@ -623,10 +667,9 @@ void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_000063F0(void *arg0);
 #endif
-void func_0000643C(void *arg0);
 s32 func_000064F0(void);
 s32 func_000065EC(OskEdit *o);
-s32 func_0000664C(s32);
+s32 func_0000664C(OskEdit *o);
 s32 func_000066FC(s32, s32);
 void func_00006860(void);
 void func_00006880(void);
