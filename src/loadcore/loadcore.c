@@ -2197,7 +2197,63 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000031BC);
 #endif
 
 #if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
+s32 func_0000305C(u8 *file, SceLoadCoreExecFileInfo *execInfo)
+{
+    PspHeader *hdr = (PspHeader *)file;
+    u32 buf[4];
+    s32 ret;
+    s32 i;
+
+    execInfo->isDecrypted = 0;
+    if (((u32)file & 0x3F) != 0)
+        return 0;
+    if (hdr->magic == 0x5053507E) {
+        execInfo->execSize = hdr->pspSize;
+        execInfo->modInfoAttribute = hdr->modAttribute;
+        execInfo->decSize = hdr->elfSize;
+        execInfo->execSize = hdr->pspSize;
+        execInfo->execAttribute = hdr->compAttribute;
+        execInfo->entryAddr = hdr->entry;
+        if (hdr->modInfoOffset >= 0) {
+            execInfo->isKernelMod = 1;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset;
+        } else {
+            execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset & 0x7FFFFFFF;
+        }
+        execInfo->bssSize = hdr->bssSize;
+        if (execInfo->modeAttribute & 1) {
+            execInfo->elfType = 1;
+            execInfo->modCodeSize = 0;
+            for (i = 0; i < hdr->nSegments; i++)
+                execInfo->modCodeSize = execInfo->modCodeSize + hdr->segSize[i] + hdr->segAlign[i];
+            return 0;
+        }
+        if ((execInfo->execAttribute & 1) && execInfo->topAddr == NULL) {
+            execInfo->elfType = 1;
+            execInfo->modCodeSize = 0;
+            for (i = 0; i < hdr->nSegments; i++)
+                execInfo->modCodeSize = execInfo->modCodeSize + hdr->segSize[i] + hdr->segAlign[i];
+            return 0;
+        }
+        ret = func_00002AC4(file, execInfo, buf);
+        if (ret < 0)
+            return ret;
+        if (ret == 0x8002013A) {
+            if (D_00007270 == NULL)
+                return 0;
+            ret = ((s32 (*)(u8 *, u32, u32 *))D_00007270)(file, execInfo->execSize, buf);
+            func_00002AA0(execInfo, ret);
+            return ret;
+        }
+        if (ret == 0)
+            return 0;
+        return ret;
+    } else {
+        execInfo->execSize = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
