@@ -2874,9 +2874,34 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004C70);
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004DE0);
+#endif
 
+#if FW_VERSION == 100
+u16 *func_00004F50(u16 *dst, const u16 *src, s32 n)
+{
+    u16 *d;
+
+    if (dst == 0 || src == 0) {
+        return dst;
+    }
+    if (n < 2) {
+        *dst = 0;
+        return dst;
+    }
+    d = dst;
+    while (--n > 0 && *src != 0) {
+        *d++ = *src++;
+    }
+    *d = 0;
+    return dst;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004F50);
+#endif
 
+#if FW_VERSION < 260
 s8 func_00004FB4(s32 arg0) {
     return M2C_FIELD(sce_paf_private_bsearch(arg0, &D_0000D384, 0x15, 0x14, func_00001B34), s8 *, 0x10);
 }
@@ -3322,9 +3347,37 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00007960);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00007A14);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00006318);
+#if FW_VERSION == 100
+void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    OskEdit *o = (OskEdit *) arg;
+    s32 visible = (s32) (o->text418->GetVisibleLines() + 1.0f);
+    s32 more = visible < o->text418->GetLineCount();
 
+    if (o->onScroll418 != 0) {
+        o->onScroll418(o->cbArg, more);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00006318);
+#endif
+
+#if FW_VERSION == 100
+void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    OskEdit *o = (OskEdit *) arg;
+    s32 visible = (s32) (o->text410->GetVisibleLines() + 1.0f);
+    s32 more = visible < o->text410->GetLineCount();
+
+    if (o->onScroll410 != 0) {
+        o->onScroll410(o->cbArg, more);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00006384);
 #endif
 
@@ -5311,7 +5364,16 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E700);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E7F0);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00009F7C(void)
+{
+    D_0000E480 = -1;
+    D_0000F388 = 0;
+    D_0000F38C = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00009F7C);
 #endif
 

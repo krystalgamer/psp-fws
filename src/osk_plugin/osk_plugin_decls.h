@@ -45,6 +45,8 @@ public:
     int EraseText(unsigned int, unsigned int);
     int GetCurrentPos() const;
     int GetTextLength() const;
+    float GetVisibleLines() const;
+    int GetLineCount() const;
     int SetCurrentPos(unsigned int);
     int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
 };
@@ -117,6 +119,64 @@ typedef struct OskHostFuncs {
     void (*cb20)(void *ctx, void *a, s32 b, s32 c);                 /* +0x20 */
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
+
+#ifdef __cplusplus
+/* the text-input helper object (0x141C bytes, created by func_0000732C, OskEdit::sub) */
+struct OskSub {
+    u8 enabled;                             /* +0x000 */
+    s32 unk004;                             /* +0x004 */
+    s32 mode;                               /* +0x008 */
+    u8 unk00C[0x1400];
+    s32 unk140C;                            /* +0x140C (OskEdit::unk420) */
+    paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
+    void *cbArg;                            /* +0x1414 */
+    void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
+};
+typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
+#endif
+
+#ifdef __cplusplus
+struct OskSub;
+/* the edit-field state (D_0000F144; func_0000732C initialises it) */
+struct OskEdit {
+    u8 unk000[8];
+    OskSub *sub;                            /* +0x008 */
+    u8 unk00C[0x404];
+    paf::PhText *text410;                   /* +0x410 */
+    s32 unk414;                             /* +0x414 */
+    paf::PhText *text418;                   /* +0x418 */
+    u8 unk41C;                              /* +0x41C */
+    s32 unk420;                             /* +0x420 */
+    s32 unk424;                             /* +0x424 */
+    void *cbArg;                            /* +0x428 */
+    s32 unk42C;                             /* +0x42C */
+    s32 unk430;                             /* +0x430 */
+    s32 unk434;                             /* +0x434 */
+    s32 unk438;                             /* +0x438 */
+    s32 unk43C;                             /* +0x43C */
+    s32 unk440;                             /* +0x440 */
+    s32 unk444;                             /* +0x444 */
+    s32 unk448;                             /* +0x448 */
+    void (*onScroll418)(void *arg, s32 more); /* +0x44C */
+    void (*onScroll410)(void *arg, s32 more); /* +0x450 */
+    s32 unk454;                             /* +0x454 */
+    s32 unk458;                             /* +0x458 */
+    u8 unk45C;                              /* +0x45C */
+    s32 unk460;                             /* +0x460 */
+    s32 unk464;                             /* +0x464 */
+    s32 unk468;                             /* +0x468 */
+    s32 unk46C;                             /* +0x46C */
+    s32 unk470;                             /* +0x470 */
+    s32 unk474;                             /* +0x474 */
+    s32 unk478;                             /* +0x478 */
+    s32 unk47C;                             /* +0x47C */
+    s32 unk480;                             /* +0x480 */
+    s32 unk484;                             /* +0x484 */
+    s32 unk488;                             /* +0x488 */
+    s32 unk48C;                             /* +0x48C */
+    u8 unk490[6];                           /* +0x490 */
+};
+#endif
 
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005664) */
@@ -532,6 +592,7 @@ s32 func_00004C20(void);
 void func_00004C24(s32 arg0, s32 arg1);
 s32 func_00004CE8(s32, s32, s32);
 s32 func_00004DE0(s32, s32);
+u16 *func_00004F50(u16 *dst, const u16 *src, s32 n);
 s8 func_00004FB4(s32 arg0);
 s32 func_00004FE8(s32 arg0, s32 arg1);
 M2C_UNK func_000051C0(M2C_UNK);
@@ -556,12 +617,15 @@ void func_00005BA4(void);
 void func_00005E8C(void);
 s32 func_0000601C(struct Unk_func_0000601C_0 *arg0, s32 arg1);
 M2C_UNK func_00006134(...);
+void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006344(void);
+void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_000063F0(void *arg0);
 #endif
 void func_0000643C(void *arg0);
 s32 func_000064F0(void);
+s32 func_000065EC(OskEdit *o);
 s32 func_0000664C(s32);
 s32 func_000066FC(s32, s32);
 void func_00006860(void);
@@ -602,7 +666,11 @@ const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(s32 arg0);
 s32 func_00009C7C(s32);
+#if FW_VERSION < 250
+void func_00009F7C(void);
+#else
 s32 func_00009F7C(void);
+#endif
 s32 func_00009FF0(s32, s32);
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1);
 void func_0000A1AC(s32 arg0, s32 arg1);
