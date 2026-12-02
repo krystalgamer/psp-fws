@@ -818,7 +818,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DCAC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E83C);
+void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
@@ -1069,7 +1073,11 @@ Arr_0000E7B0::Arr_0000E7B0() : data(NULL), count(0), capacity(0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E7C0);
 
 #if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E83C);
+void func_0000E83C(struct Unk_func_0000E83C_0 *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
 #endif
 
 #if FW_VERSION >= 282
