@@ -8,27 +8,7 @@
 #include "ifhandle_decls.h"
 #include "ifhandle_tony.h"
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-void sceNetIfhandleTerm(void)
-{
-	struct mbuf *m;
-	int i;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	for (;;) {
-		IF_DEQUEUE(&D_00003534, m);
-		if (m == 0)
-			break;
-		sceNetMFreem(m);
-	}
-	for (i = 0; i < 8; i++)
-		D_00003514[i] = 0;
-	D_000034F0 = 0;
-	K1_RESTORE(oldk1);
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 void sceNetIfhandleTerm(void)
 {
 	struct mbuf *m;
@@ -50,9 +30,39 @@ void sceNetIfhandleTerm(void)
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleTerm);
 #endif
-#endif
 
+#if FW_VERSION < 271
+void sceNetIfhandleIfStart(struct ifinternal *ifp, struct mbuf *m)
+{
+	SceNetIfHandle *h;
+	unsigned int oldk1;
+	int intr;
+	int i;
+
+	K1_SAVE(oldk1);
+	if (ifp == 0)
+		goto end;
+	if (K1_USER() && (((unsigned int)ifp >> 31) ^ 1) == 0)
+		goto end;
+	for (i = 0; i < 8; i++) {
+		h = D_00003514[i];
+		if (h != 0 && h->ifp == ifp)
+			break;
+	}
+	if (i == 8)
+		goto end;
+	if (m == 0)
+		goto end;
+	intr = sceKernelCpuSuspendIntr();
+	IF_ENQUEUE(&h->snd, m);
+	sceKernelCpuResumeIntr(intr);
+	h->start(h);
+end:
+	K1_RESTORE(oldk1);
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfStart);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/ifhandle", D_00003024);
@@ -92,44 +102,7 @@ INCLUDE_RODATA("nonmatchings/ifhandle", D_000033E4);
 INCLUDE_RODATA("nonmatchings/ifhandle", D_0000340C);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetCreateIfhandleEther(SceNetIfHandle *h)
-{
-	struct ifinternal *ifp;
-	int i;
-	int ret;
-
-	if (h == 0)
-		return 0x80000103;
-	for (i = 0; i < 8; i++) {
-		if (D_00003514[i] == 0)
-			break;
-	}
-	if (i == 8)
-		return 0x80000022;
-	h->ifp = sceNetMallocInternal(sizeof(struct ifinternal));
-	if (h->ifp == 0)
-		return 0x80000022;
-	memset(h->ifp, 0, sizeof(struct ifinternal));
-	ifp = h->ifp;
-	ret = sceKernelCreateSema("SceNetIoctlSema", 1, 0, 0xFF, 0);
-	if (ret < 0)
-		goto err1;
-	ifp->ioctlSema = ret;
-	ret = sceKernelCreateSema("SceNetIoctlOKSema", 1, 1, 1, 0);
-	if (ret < 0)
-		goto err2;
-	ifp->ioctlOkSema = ret;
-	D_00003514[i] = h;
-	return 0;
-err2:
-	sceKernelDeleteSema(ifp->ioctlSema);
-err1:
-	sceNetFreeInternal(h->ifp);
-	return ret;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetCreateIfhandleEther(SceNetIfHandle *h)
 {
 	struct ifinternal *ifp;
@@ -168,48 +141,8 @@ err1:
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetCreateIfhandleEther);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetAttachIfhandleEther(SceNetIfHandle *h, const char *mac, const char *name)
-{
-	struct ifinternal *ifp;
-	int i;
-	int sema;
-	int ret;
-
-	if (h == 0 || mac == 0 || name == 0)
-		return 0x80000103;
-	if (D_00003B34 != 0)
-		return 0x80000021;
-	for (i = 0; i < 8; i++) {
-		if (D_00003514[i] == h)
-			break;
-	}
-	if (i == 8)
-		return 0x80000025;
-	ifp = h->ifp;
-	h->snd.ifq_tail = 0;
-	h->snd.ifq_len = 0;
-	h->snd.ifq_maxlen = 0;
-	h->snd.ifq_drops = 0;
-	h->snd.ifq_head = 0;
-	strncpy(ifp->name, name, sizeof(ifp->name));
-	memcpy(ifp->mac, mac, 6);
-	ret = sceKernelCreateSema("SceNetAttachIfhandleEther", 1, 0, 1, 0);
-	if (ret >= 0) {
-		sema = ret;
-		D_00003B34 = ifp;
-		D_00003B38 = sema;
-		ret = sceKernelSetEventFlag(D_000034F0, 1);
-		if (ret >= 0)
-			ret = sceKernelWaitSema(sema, 1, 0);
-		sceKernelDeleteSema(sema);
-	}
-	return ret;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetAttachIfhandleEther(SceNetIfHandle *h, const char *mac, const char *name)
 {
 	struct ifinternal *ifp;
@@ -250,75 +183,8 @@ int sceNetAttachIfhandleEther(SceNetIfHandle *h, const char *mac, const char *na
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetAttachIfhandleEther);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetDetachIfhandleEther(SceNetIfHandle *h)
-{
-	struct ifinternal *ifp;
-	struct ifqueue q;
-	struct mbuf *m;
-	int i;
-	int s;
-	int sema;
-	int ret;
-
-	if (h == 0)
-		return 0x80000103;
-	if (D_00003B3C != 0)
-		return 0x80000021;
-	for (i = 0; i < 8; i++) {
-		if (D_00003514[i] == h)
-			break;
-	}
-	if (i == 8)
-		return 0x80000025;
-	q.ifq_head = 0;
-	q.ifq_tail = 0;
-	q.ifq_len = 0;
-	q.ifq_maxlen = 0;
-	q.ifq_drops = 0;
-	ifp = h->ifp;
-	for (;;) {
-		s = sceKernelCpuSuspendIntr();
-		IF_DEQUEUE(&D_00003534, m);
-		sceKernelCpuResumeIntr(s);
-		if (m == 0)
-			break;
-		if (m->m_pkthdr.rcvif != ifp)
-			IF_ENQUEUE(&q, m);
-		else
-			sceNetMFreem(m);
-	}
-	for (;;) {
-		IF_DEQUEUE(&q, m);
-		if (m == 0)
-			break;
-		s = sceKernelCpuSuspendIntr();
-		IF_ENQUEUE(&D_00003534, m);
-		sceKernelCpuResumeIntr(s);
-	}
-	ret = sceKernelCreateSema("SceNetDetachIfhandleEther", 1, 0, 1, 0);
-	if (ret >= 0) {
-		sema = ret;
-		D_00003B3C = ifp;
-		D_00003B40 = sema;
-		ret = sceKernelSetEventFlag(D_000034F0, 2);
-		if (ret >= 0) {
-			ret = sceKernelWaitSema(sema, 1, 0);
-			for (;;) {
-				IF_DEQUEUE(&h->snd, m);
-				if (m == 0)
-					break;
-				sceNetMFreem(m);
-			}
-		}
-		sceKernelDeleteSema(sema);
-	}
-	return ret;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetDetachIfhandleEther(SceNetIfHandle *h)
 {
 	struct ifinternal *ifp;
@@ -386,36 +252,8 @@ int sceNetDetachIfhandleEther(SceNetIfHandle *h)
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetDetachIfhandleEther);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-void sceNetFlagIfEvent(SceNetIfHandle *h, int a, int b)
-{
-	struct ifinternal *ifp;
-	struct evnode *n = 0;
-	int s;
-
-	if (h == 0)
-		return;
-	ifp = h->ifp;
-	s = sceKernelCpuSuspendIntr();
-	if (ifp->evf != 0 && ifp->evBits != 0) {
-		n = sceNetMallocInternal(sizeof(struct evnode));
-		if (n) {
-			n->a = a;
-			n->prev = ifp->evLast;
-			n->next = 0;
-			n->b = b;
-			*ifp->evLast = n;
-			ifp->evLast = &n->next;
-		}
-	}
-	sceKernelCpuResumeIntr(s);
-	if (n)
-		sceKernelSetEventFlag(ifp->evf, ifp->evBits);
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 void sceNetFlagIfEvent(SceNetIfHandle *h, int a, int b)
 {
 	struct ifinternal *ifp;
@@ -444,38 +282,39 @@ void sceNetFlagIfEvent(SceNetIfHandle *h, int a, int b)
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetFlagIfEvent);
 #endif
-#endif
 
+#if FW_VERSION < 201
+struct mbuf *sceNetIfDequeue(SceNetIfHandle *h)
+{
+	struct mbuf *m;
+	int intr;
+
+	if (h == 0)
+		return 0;
+again:
+	intr = sceKernelCpuSuspendIntr();
+	IF_DEQUEUE(&h->snd, m);
+	sceKernelCpuResumeIntr(intr);
+	sceKernelSetEventFlag(D_000034F0, 8);
+	if (m != 0 && (short)m->m_flags < 0) {
+		if (D_00003504 <= 0 || ((int (*)(struct mbuf *))D_0000350C)(m) < 0) {
+			sceNetMFreem(m);
+			goto again;
+		}
+	}
+	if (func_00001478() > 0) {
+		sceNetMFreem(m);
+		m = 0;
+	}
+	return m;
+}
+#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfDequeue);
+#endif
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfEnqueue);
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetIfhandleInit(int evf)
-{
-	int i;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	D_000034F0 = evf;
-	for (i = 0; i < 8; i++)
-		D_00003514[i] = 0;
-	D_00003534.ifq_head = 0;
-	D_00003534.ifq_tail = 0;
-	D_00003534.ifq_len = 0;
-	D_00003534.ifq_maxlen = 0;
-	D_00003534.ifq_drops = 0;
-	func_000012BC(sceKernelGetSystemTimeLow());
-	D_00003B88 = 0;
-	D_00003B8C = 0;
-	D_00003B90 = 0;
-	D_00003B94 = 0;
-	D_00003B98 = 0;
-	K1_RESTORE(oldk1);
-	return 0;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetIfhandleInit(int evf)
 {
 	int i;
@@ -502,34 +341,8 @@ int sceNetIfhandleInit(int evf)
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleInit);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetIfhandleGetAttachEther(struct ifinternal **pifp, int *psema)
-{
-	int ret;
-	unsigned int oldk1;
-
-	ret = 0;
-	K1_SAVE(oldk1);
-	if (pifp == 0 || !k1ok(pifp) || psema == 0 || !k1ok(psema)) {
-		ret = 0x80410003;
-		goto end;
-	}
-	if (D_00003B34 == 0) {
-		ret = 0x80410004;
-		goto end;
-	}
-	*pifp = D_00003B34;
-	*psema = D_00003B38;
-	D_00003B34 = 0;
-	D_00003B38 = 0;
-end:
-	K1_RESTORE(oldk1);
-	return ret;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetIfhandleGetAttachEther(struct ifinternal **pifp, int *psema)
 {
 	int ret;
@@ -556,34 +369,8 @@ end:
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleGetAttachEther);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetIfhandleGetDetachEther(struct ifinternal **pifp, int *psema)
-{
-	int ret;
-	unsigned int oldk1;
-
-	ret = 0;
-	K1_SAVE(oldk1);
-	if (pifp == 0 || !k1ok(pifp) || psema == 0 || !k1ok(psema)) {
-		ret = 0x80410003;
-		goto end;
-	}
-	if (D_00003B3C == 0) {
-		ret = 0x80410004;
-		goto end;
-	}
-	*pifp = D_00003B3C;
-	*psema = D_00003B40;
-	D_00003B3C = 0;
-	D_00003B40 = 0;
-end:
-	K1_RESTORE(oldk1);
-	return ret;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetIfhandleGetDetachEther(struct ifinternal **pifp, int *psema)
 {
 	int ret;
@@ -610,31 +397,8 @@ end:
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleGetDetachEther);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-void sceNetIfhandleIfUp(struct ifinternal *ifp)
-{
-	SceNetIfHandle *h;
-	int i;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	if (ifp == 0 || !k1ok(ifp))
-		goto end;
-	for (i = 0; i < 8; i++) {
-		h = D_00003514[i];
-		if (h && h->ifp == ifp)
-			break;
-	}
-	if (i == 8)
-		goto end;
-	h->up(h);
-end:
-	K1_RESTORE(oldk1);
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 void sceNetIfhandleIfUp(struct ifinternal *ifp)
 {
 	SceNetIfHandle *h;
@@ -658,31 +422,8 @@ end:
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfUp);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-void sceNetIfhandleIfDown(struct ifinternal *ifp)
-{
-	SceNetIfHandle *h;
-	int i;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	if (ifp == 0 || !k1ok(ifp))
-		goto end;
-	for (i = 0; i < 8; i++) {
-		h = D_00003514[i];
-		if (h && h->ifp == ifp)
-			break;
-	}
-	if (i == 8)
-		goto end;
-	h->down(h);
-end:
-	K1_RESTORE(oldk1);
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 void sceNetIfhandleIfDown(struct ifinternal *ifp)
 {
 	SceNetIfHandle *h;
@@ -706,33 +447,8 @@ end:
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfDown);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-void sceNetIfhandleIfIoctl(struct ifinternal *ifp, int cmd, void *data)
-{
-	SceNetIfHandle *h;
-	int i;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	if (ifp == 0 || !k1ok(ifp))
-		goto end;
-	if (data == 0 || !k1ok(data))
-		goto end;
-	for (i = 0; i < 8; i++) {
-		h = D_00003514[i];
-		if (h && h->ifp == ifp)
-			break;
-	}
-	if (i == 8)
-		goto end;
-	h->ioctl(h, cmd, data);
-end:
-	K1_RESTORE(oldk1);
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 void sceNetIfhandleIfIoctl(struct ifinternal *ifp, int cmd, void *data)
 {
 	SceNetIfHandle *h;
@@ -758,24 +474,8 @@ end:
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfIoctl);
 #endif
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-struct mbuf *sceNetIfhandleIfDequeue(void)
-{
-	struct mbuf *m;
-	int s;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	s = sceKernelCpuSuspendIntr();
-	IF_DEQUEUE(&D_00003534, m);
-	sceKernelCpuResumeIntr(s);
-	K1_RESTORE(oldk1);
-	return m;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 struct mbuf *sceNetIfhandleIfDequeue(void)
 {
 	struct mbuf *m;
@@ -792,10 +492,8 @@ struct mbuf *sceNetIfhandleIfDequeue(void)
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleIfDequeue);
 #endif
-#endif
 
-#if FW_VERSION < 282
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetIfhandleSignalSema(int id, int n)
 {
 	int ret;
@@ -806,11 +504,13 @@ int sceNetIfhandleSignalSema(int id, int n)
 	K1_RESTORE(oldk1);
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleSignalSema);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetIfhandleWaitSema(int id, int n, unsigned int *timeout)
 {
 	int ret;
@@ -824,10 +524,13 @@ int sceNetIfhandleWaitSema(int id, int n, unsigned int *timeout)
 	K1_RESTORE(oldk1);
 	return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandleWaitSema);
 #endif
 
+#if FW_VERSION < 282
 s32 sceNetIfhandlePollSema(void) {
     s32 ret;
     u32 oldK1 = shiftK1Noreorder();
@@ -838,29 +541,7 @@ s32 sceNetIfhandlePollSema(void) {
 }
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetDestroyIfhandleEther(SceNetIfHandle *h)
-{
-	struct ifinternal *ifp;
-	int i;
-
-	if (h == 0)
-		return 0x80000103;
-	for (i = 0; i < 8; i++) {
-		if (D_00003514[i] == h)
-			break;
-	}
-	if (i == 8)
-		return 0x80000025;
-	ifp = h->ifp;
-	sceKernelDeleteSema(ifp->ioctlSema);
-	sceKernelDeleteSema(ifp->ioctlOkSema);
-	sceNetFreeInternal(h->ifp);
-	D_00003514[i] = 0;
-	return 0;
-}
-#else
-#if FW_VERSION == 150
+#if FW_VERSION < 201
 int sceNetDestroyIfhandleEther(SceNetIfHandle *h)
 {
 	struct ifinternal *ifp;
@@ -883,7 +564,6 @@ int sceNetDestroyIfhandleEther(SceNetIfHandle *h)
 }
 #else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetDestroyIfhandleEther);
-#endif
 #endif
 
 void sceNetSendIfEvent(void **arg0, s32 arg1, s32 arg2) {
@@ -935,7 +615,17 @@ s32 sceNetGetIfhandleOpt(struct Unk_sceNetIfhandle_driver_D5AD6DEA_0 *arg0) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_0542835F);
+s32 sceNetIfhandle_driver_0542835F(s32 a0, s32 a1, s32 a2) {
+    s32 intr;
+
+    intr = sceKernelCpuSuspendIntr();
+    D_00003508 = a0;
+    D_0000350C = a1;
+    D_00003510 = a2;
+    D_00003504 = 1;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -990,7 +680,7 @@ s32 sceNetIfhandle_driver_0542835F(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetIfhandle_driver_773FC77C(void)
 {
 	int s;
@@ -1007,7 +697,7 @@ int sceNetIfhandle_driver_773FC77C(void)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_773FC77C);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 SceNetIfHandle *sceNetIfhandle_driver_9CBA24D4(const char *name)
 {
 	int i;
@@ -1023,7 +713,7 @@ SceNetIfHandle *sceNetIfhandle_driver_9CBA24D4(const char *name)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_9CBA24D4);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetIfhandle_driver_C5623112(SceNetIfHandle *h, char *mac)
 {
 	int i;
@@ -1040,7 +730,7 @@ int sceNetIfhandle_driver_C5623112(SceNetIfHandle *h, char *mac)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_C5623112);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetGetDropRate(int *rate, int *duration)
 {
 	int ret;
@@ -1062,7 +752,7 @@ end:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetDropRate);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetSetDropRate(unsigned int rate, int duration)
 {
 	int ret;
@@ -1091,7 +781,6 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetSetDropRate);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
 void func_000012BC(unsigned int seed)
 {
 	int i, j;
@@ -1113,11 +802,7 @@ void func_000012BC(unsigned int seed)
 	rnd521_refresh();
 	D_000043C4 = 520;
 }
-#else
-INCLUDE_ASM("nonmatchings/ifhandle", func_000012BC);
-#endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
 int func_00001478(void)
 {
 	int drop = 0;
@@ -1157,9 +842,6 @@ out:
 	sceKernelCpuResumeIntr(s);
 	return drop;
 }
-#else
-INCLUDE_ASM("nonmatchings/ifhandle", func_00001478);
-#endif
 
 s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
     s32 temp_v0;
@@ -1177,24 +859,7 @@ s32 sceNetIfhandle_driver_0C391E9F(s32 arg0, u32 arg1) {
 #endif
 
 #if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 300
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
-int sceNetIfhandle_driver_0C391E9F(unsigned int size)
-{
-	int ret;
-	unsigned int oldk1;
-
-	K1_SAVE(oldk1);
-	ret = sceKernelCreateVpl("pspnet", 2, 0, size, 0);
-	if (ret >= 0) {
-		D_00003B28 = ret;
-		D_00003B2C = 0;
-	}
-	K1_RESTORE(oldk1);
-	return ret;
-}
-#else
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetIfhandle_driver_0C391E9F);
-#endif
 #endif
 
 #if FW_VERSION < 282
@@ -1241,7 +906,7 @@ s32 sceNetIfhandle_driver_29ED84C5(void) {
 }
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetGetMallocStatInternal(int *stat)
 {
 	int ret;
@@ -1273,7 +938,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetGetMallocStatInternal);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMallocInternal);
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 void sceNetFreeInternal(void *p)
 {
 	int ret;
@@ -1304,7 +969,7 @@ s32 func_00001330(void) {
 }
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMGetclr(int nowait, int type)
 {
 	struct mbuf *m;
@@ -1329,7 +994,7 @@ struct mbuf *sceNetMGetclr(int nowait, int type)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGetclr);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMFree(struct mbuf *m)
 {
 	struct mbuf *n;
@@ -1368,7 +1033,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFree);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMFreem);
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMPrepend(struct mbuf *m, int len, int how)
 {
 	struct mbuf *mn;
@@ -1401,7 +1066,7 @@ fail:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPrepend);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMCopypacket(struct mbuf *m, int how)
 {
 	struct mbuf *top, *n, *o;
@@ -1472,7 +1137,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopydata);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMAdj);
 
-#if FW_VERSION < 104 || FW_VERSION == 150
+#if FW_VERSION < 152
 struct mbuf *sceNetMPullup(struct mbuf *n, int len)
 {
 	struct mbuf *m;
@@ -1535,7 +1200,7 @@ fail:
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMPullup);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *func_00001E90(struct mbuf *m0, int len0, int wait)
 {
 	struct mbuf *m, *n;
@@ -1625,7 +1290,7 @@ void sceNetIfhandle_driver_0FB8AE0D(void) {
 }
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMGet(int nowait, int type)
 {
 	struct mbuf *m;
@@ -1647,7 +1312,7 @@ struct mbuf *sceNetMGet(int nowait, int type)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGet);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMGethdr(int nowait, int type)
 {
 	struct mbuf *m;
@@ -1670,7 +1335,7 @@ struct mbuf *sceNetMGethdr(int nowait, int type)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMGethdr);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMCopym(struct mbuf *m, int off, int len, int wait)
 {
 	struct mbuf *n;
@@ -1689,7 +1354,7 @@ struct mbuf *sceNetMCopym(struct mbuf *m, int off, int len, int wait)
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCopym);
 #endif
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct mbuf *sceNetMDup(struct mbuf *m, int off, int len, int wait)
 {
 	struct mbuf *n;
@@ -1710,7 +1375,7 @@ INCLUDE_ASM("nonmatchings/ifhandle", sceNetMDup);
 
 INCLUDE_ASM("nonmatchings/ifhandle", sceNetMCat);
 
-#if FW_VERSION < 104 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 int sceNetIfhandle_driver_5FB31C72(int *a, int *b, int *c, int *d)
 {
 	unsigned int oldk1;
