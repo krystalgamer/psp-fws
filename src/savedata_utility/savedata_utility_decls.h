@@ -2122,6 +2122,7 @@ struct VWStr {
 };
 #endif
 
+extern const char D_0001F190[];  /* "page_listdata" */
 extern M2C_UNK D_0001F6D0;
 extern M2C_UNK D_0001F908;
 extern s32 D_0001F958;

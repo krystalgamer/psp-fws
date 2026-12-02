@@ -74,7 +74,15 @@ void func_0000015C(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F190);
+
+void func_0000015C(void) {
+    func_0000FDD4(*(s32 *) (D_000205B0 + 0x1C), D_000205AC, D_0001F190);
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000015C);
 #endif
 

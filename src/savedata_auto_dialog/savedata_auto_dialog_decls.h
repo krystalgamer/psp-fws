@@ -1203,6 +1203,7 @@ extern s32 D_0001C6A4;
 extern func_ptr D_0001F564[];
 extern M2C_UNK D_0001F5F8;
 extern M2C_UNK D_0001F618;
+extern const char D_0001F658[];  /* "page_listdata" */
 extern s32 D_0001F790;
 extern s32 D_0001F988;
 extern M2C_UNK D_0001F9E0;
@@ -1468,6 +1469,7 @@ void func_0000187C(s32 arg0);
 s32 func_00001888(void);
 void func_00001EA4(void *arg0);
 s32 func_00001EC8(s32, s32);
+void func_00002490(void);
 void func_000024C4(void);
 u8 func_000024E8(void);
 s32 func_000024F4(void);

@@ -1430,7 +1430,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001F34);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002140);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F658);
+
+void func_00002490(void) {
+    func_000101B4(*(void **) (D_00020A20 + 0x1C), D_00020A1C, (s32) D_0001F658);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002490);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

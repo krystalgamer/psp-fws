@@ -478,3 +478,4 @@ D_0001FBD0 = 0x0001FBD0; // vtable header of Class_000252B8
 _ZN14Class_000252B85PrintEv = 0x0000E820; // type:func
 _ZN14Class_0001F9085PrintEv = 0x00006B0C; // type:func
 D_0001FC58 = 0x0001FC58; // vtable header of Class_00025348
+D_0001F190 = 0x0001F190; // force_not_migration:True
