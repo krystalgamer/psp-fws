@@ -12,7 +12,29 @@
 
 INCLUDE_ASM("nonmatchings/usbstor", func_00000000);
 
+#if FW_VERSION < 201
+void func_00000134(s32 speed)
+{
+    s32 i;
+
+    if (speed == 2) {
+        ((UsbstorCtx *)&D_000029F0)->maxPacket = 0x200;
+        ((UsbstorCtx *)&D_000029F0)->cbarg = speed;
+    } else {
+        ((UsbstorCtx *)&D_000029F0)->maxPacket = 0x40;
+        ((UsbstorCtx *)&D_000029F0)->cbarg = 1;
+    }
+    for (i = 0; i < ((UsbstorCtx *)&D_000029F0)->nluns; i++) {
+        UsbstorLun *l = ((UsbstorCtx *)&D_000029F0)->luns[i];
+        if (l->cb != NULL)
+            l->cb(1, ((UsbstorCtx *)&D_000029F0)->cbarg);
+    }
+    ((UsbstorCtx *)&D_000029F0)->flags |= 1;
+    sceKernelSetEventFlag(((UsbstorCtx *)&D_000029F0)->evf, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstor", func_00000134);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/usbstor", D_000024A4);

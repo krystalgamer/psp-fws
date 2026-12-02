@@ -430,7 +430,50 @@ s32 sceKernelDmaOpEnQueue(SceDmaOp *op)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpEnQueue);
 #endif
 
+#if FW_VERSION < 250
+s32 sceKernelDmaOpDeQueue(SceDmaOp *op)
+{
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    if (op == NULL)
+        ret = 0x800202CF;
+    else if (op->flag & SCE_DMAOP_FREE)
+        ret = 0x800202C3;
+    else if (!(op->flag & SCE_DMAOP_ASSIGNED))
+        ret = 0x800202C1;
+    else if (op->flag & SCE_DMAOP_RUNNING)
+        ret = 0x800202C0;
+    else if (op->flag & SCE_DMAOP_QUEUED) {
+        /* FAKE: both arms are identical; the split gives the branch-likely */
+        if (op)
+            goto dequeue;
+        else
+            goto dequeue;
+    }
+    else
+        ret = 0x800202BF;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+dequeue:
+    if (op->prev != NULL)
+        op->prev->next = op->next;
+    if (op->next != NULL)
+        op->next->prev = op->prev;
+    if (g_dmaQueueTail == op)
+        g_dmaQueueTail = op->prev;
+    if (g_dmaQueueHead == op)
+        g_dmaQueueHead = op->next;
+    op->next = NULL;
+    op->flag &= ~SCE_DMAOP_QUEUED;
+    op->prev = NULL;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpDeQueue);
+#endif
 
 #if FW_VERSION < 250
 s32 sceKernelDmaOpAllCancel(void)
