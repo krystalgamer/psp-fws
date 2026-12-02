@@ -1225,10 +1225,6 @@ const char *func_0000E9EC(SysconfPageMgr *mgr, s32 idx);
 s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);
 #endif
 s32 func_0000EAF0(s32, s32, s32, s32);
-#ifdef __cplusplus
-/* the 1.00 list handlers pass three arguments */
-s32 SysconfOpenMode(SysconfPageMgr *mgr, s32 mode, s32 a) __asm__("func_0000EAF0");
-#endif
 void func_0000EBEC(...);
 #ifdef __cplusplus
 void func_0000EC2C(SysconfPageMgr *mgr, f32 a, f32 b);
@@ -1408,6 +1404,9 @@ M2C_UNK sceUsbstorBootSetCapacity(M2C_UNK);
 s32 sceUsbstorBootUnregisterNotify(s32 evf);
 s32 sceUsbstorGetStatus(void);
 M2C_UNK sceVshBridge_C62E0B0D(s32);
+#ifdef __cplusplus
+s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *title, s32 flags, const char *list, s32 e);
+#endif
 s32 sceVshCommonGui_ADB52779(s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
@@ -1425,6 +1424,7 @@ M2C_UNK sce_paf_private_printf(M2C_UNK *, M2C_UNK *, const char *);
 s32 sce_paf_private_snprintf(char *buf, s32 size, const char *fmt, ...);
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
+const char *sce_paf_private_strstr(const char *s, const char *sub);
 s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);
 s32 sce_paf_private_wcslen(const u16 *s);
 s32 vshIdStorageLookup(u16 key, u32 offset, void *buf, u32 len);

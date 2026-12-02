@@ -2592,7 +2592,7 @@ void func_00002F14(paf::PhXmList *list)
     }
     func_00016A7C(list, 1);
     if ((u32) D_00012FBC < 3) {
-        SysconfOpenMode(&D_0001F31C, D_00012FBC, 0);
+        func_0000EAF0_3(&D_0001F31C, D_00012FBC, 0);
         if (D_00014F5C != 0) {
             sceVshCommonGui_ADB52779(1);
         }
@@ -2600,7 +2600,7 @@ void func_00002F14(paf::PhXmList *list)
             sceVshCommonGui_ADB52779(1);
         }
     } else {
-        SysconfOpenMode(&D_0001F31C, D_00012FBC, 0);
+        func_0000EAF0_3(&D_0001F31C, D_00012FBC, 0);
     }
 }
 #endif
@@ -2931,7 +2931,7 @@ void func_00003B10(paf::PhXmList *list)
         D_0001F31C.unk8->PlaySound(D_0001117C);
         func_0000EAB4(&D_0001F31C, D_0001F3FC);
     } else {
-        SysconfOpenMode(&D_0001F31C, D_0001F3FC, 0);
+        func_0000EAF0_3(&D_0001F31C, D_0001F3FC, 0);
     }
 }
 #endif
@@ -8862,7 +8862,28 @@ s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx)
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000EAF0_3(SysconfPageMgr *mgr, s32 index, s32 flags)
+{
+    const char *page = func_0000E898(mgr, index);
+    const char *title = func_0000E938(mgr, index);
+    const char *list = func_0000E9EC(mgr, index);
+
+    if (list == 0) {
+        sceVshCommonGui_7B52F0E6(mgr->view, page, title, flags, 0, 0);
+    } else if (sce_paf_private_strstr(list, "mlist") == 0) {
+        sceVshCommonGui_7B52F0E6(mgr->view, page, title, flags, 0, 0);
+    } else {
+        sceVshCommonGui_7B52F0E6(mgr->view, page, title, flags, list, 0);
+    }
+    mgr->menuPage.Assign(page);
+    return 0;
+}
+/* three unreferenced empty strings follow "mlist" in 1.00 */
+__asm__(".section .rodata\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.previous");
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EAF0);
 #endif
 
