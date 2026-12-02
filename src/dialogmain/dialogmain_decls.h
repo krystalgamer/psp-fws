@@ -114,6 +114,22 @@ typedef struct DmCtrlData {
     u8 rsrv[6];
 } DmCtrlData;
 
+#ifdef __cplusplus
+/* a scope guard: calls fn(arg) when destroyed */
+class DmGuard {
+public:
+    DmGuard() : fn(0), arg(0) {}
+    ~DmGuard() {
+        if (fn != 0) {
+            fn(arg);
+        }
+    }
+
+    void (*fn)(void *arg);
+    void *arg;
+};
+#endif
+
 /* a job request (func_00002AA0) */
 typedef struct DmJob {
     u8 unk0;
@@ -284,6 +300,7 @@ typedef float f32;
 
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
+typedef struct DmGuard DmGuard;
 typedef struct Framework Framework;
 typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
@@ -296,6 +313,9 @@ typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 struct DateTime {
+    void *vptr;
+};
+struct DmGuard {
     void *vptr;
 };
 struct Framework {
@@ -414,7 +434,10 @@ extern s32 D_000089D0;
 extern s32 D_000089D4;
 extern s32 D_000089D8;
 extern s32 D_000089DC;
+extern s32 D_000089F4;
+extern s32 D_000089F8;
 extern char D_000089FC[];
+extern u32 D_000089FC_v100;
 extern s32 D_00008A00;
 extern s32 D_00008A04;
 extern s32 D_00008A08;
@@ -452,6 +475,8 @@ extern char D_00008EE8[];
 extern char D_00008FE0[];
 extern char D_00008FF4[];
 extern u8 D_000094FC;
+extern char D_000095A0[];
+extern char D_00009674[];
 extern void **D_0000978C;
 extern void **D_00009798;
 extern void **D_000097A0;
@@ -738,6 +763,7 @@ void func_000062D8_h(s32 arg0);
 #endif
 void func_000062E4(void);
 s32 func_000062FC(void);
+s32 func_00006300(void);
 s32 func_00006300_v250(void);
 s32 func_00006430(void);
 M2C_UNK func_00006484(...);
@@ -779,8 +805,11 @@ s32 sceCtrlPeekBufferPositive(DmCtrlData *data, s32 count);
 s32 sceGeRestoreContext(void *ctx);
 s32 sceGeSaveContext(void *ctx);
 s32 sceIoClose(s32);
+s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceKernelCheckCallback(void);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, DmThreadOpt *opt);
+s32 sceKernelDeleteCallback(s32 id);
 s32 sceKernelDeleteThread(s32 id);
 s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelStartThread(s32 id, u32 len, void *arg);
@@ -789,8 +818,13 @@ s32 sceNetAdhocctlTerm(...);
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #endif
 M2C_UNK sceSystemFileFree(...);
+s32 sceSystemFileGetIndex(void *h, const char *key, s32 *idx);
+s32 sceSystemFileGetIndexInfo(void *h, s32 idx, s32 *a, s32 *b, s32 *c);
+s32 sceSystemFileGetValue(void *h, s32 idx, s32 *out);
+s32 sceSystemFileLoadIndex(s32 fd, void **h);
 s32 sceUmdActivate(s32, void *);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
+s32 sceUmdUnRegisterUMDCallBack(s32 id);
 DmDialogCommon *sceUtilityDialogGetParam(void);
 s32 sceUtilityDialogGetSpeed(void);
 s32 sceUtilityDialogGetType(void);

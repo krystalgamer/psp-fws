@@ -1513,9 +1513,42 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00007D28);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_000095A0);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00006BC4(void) {
+    s32 ret;
+
+    if (D_000089FC_v100 & 1) {
+        s32 cb = D_000089F4;
+        ret = sceIoDevctl(D_000095A0, 0x2415822, &cb, 4, 0, 0);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(D_000089F4);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    if (D_000089FC_v100 & 2) {
+        ret = sceUmdUnRegisterUMDCallBack(D_000089F8);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(D_000089F8);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006BC4);
+#endif
 
+#if FW_VERSION < 201
 s32 func_00005DD8(void) {
     return D_00008A04;
 }
@@ -1823,6 +1856,45 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009028_v150);
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_0000904C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00006300(void) {
+    s32 fd;
+    s32 ret;
+    void *h;
+    s32 idx;
+    s32 a, b, c;
+    s32 value;
+
+    fd = sceIoOpen(D_00009674, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    DmGuard g1;
+    ret = sceSystemFileLoadIndex(fd, &h);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    DmGuard g2;
+    ret = sceSystemFileGetIndex(h, "AB_FLAG", &idx);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetIndexInfo(h, idx, &a, &b, &c);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetIndexInfo failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetValue(h, idx, &value);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetValue failed : 0x%x\n", ret);
+        return ret;
+    }
+    return value;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006300);
 #endif
