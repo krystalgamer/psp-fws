@@ -8632,7 +8632,28 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016618);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016728);
 #endif
 
+#if FW_VERSION == 100
+void func_00016A7C(paf::PhXmList *list, s32 a)
+{
+    switch (a) {
+    case 0:
+        list->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->Redraw(list->GetFocus());
+        list->FocusIn(200.0f);
+        list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        break;
+    case 1:
+        list->SetValueLabelAlpha(0.0f, 200.0f, 0.0f);
+        list->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
+        list->FocusOut(200.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00016A7C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_0000DED0(void) {

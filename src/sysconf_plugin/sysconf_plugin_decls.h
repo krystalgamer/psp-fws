@@ -114,6 +114,7 @@ public:
     void SetValueLabelAlpha(float alpha, float time, float delay);
     void SetOtherLabelAlpha(float alpha, float time, float delay);
     void FocusIn(float time);
+    int SetItemType(int type, int mask);
     void FocusOut(float time);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
