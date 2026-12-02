@@ -4860,19 +4860,14 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002BD0);
 
 #if FW_VERSION == 100
 void func_00002BD0(void) {
-    void *sp0;
-    s32 temp_s0;
+    Locale locale = (Locale) M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90);
 
-    temp_s0 = M2C_FIELD(((void *) paf::Framework::Instance()), s32 *, 0x90);
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
-    ((VWStr *) (&sp0))->~VWStr();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
-    ((VWStr *) (&sp0))->~VWStr();
-    new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
-    ((VWStr *) (&sp0))->~VWStr();
-    vsh::ShowButtonNavigation_Enter((bool) 0);
-    vsh::ShowButtonNavigation_Back((bool) 0);
-    vsh::ShowButtonNavigation_Option((bool) 0);
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter(locale));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back(locale));
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option(locale));
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::ShowButtonNavigation_Option(false);
     func_00002C90(0);
 }
 #endif
@@ -4931,7 +4926,28 @@ s32 func_00002C84(void) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00002C90(s32 mode)
+{
+    if (D_0001307C == mode) {
+        return;
+    }
+    if (mode & 2) {
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) M2C_FIELD(paf::Framework::Instance(), s32 *, 0x90)));
+    } else if (mode & 4) {
+        paf::View *v = func_0000D210();
+        if (v != 0) {
+            vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(v, "msgsystem_cancel", -1));
+        }
+    }
+    vsh::ShowButtonNavigation_Enter(mode & 1);
+    vsh::ShowButtonNavigation_Back((mode & 6) != 0);
+    vsh::ShowButtonNavigation_Option(((u32) mode >> 3) & 1);
+    D_0001307C = mode;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002C90);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005290);
 

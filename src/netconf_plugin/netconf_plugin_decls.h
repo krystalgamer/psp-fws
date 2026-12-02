@@ -200,51 +200,6 @@ public:
 }
 #endif
 
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int BusyIcon_Dec();
-    int BusyIcon_Inc();
-    int GetString_Back();
-    int GetString_Enter();
-    int GetString_Option();
-    int Infobar_Close();
-    int Infobar_Close(bool);
-    int Infobar_IsOpened();
-    int ShowButtonNavigation_Back(bool);
-    int ShowButtonNavigation_Enter(bool);
-    int ShowButtonNavigation_Option(bool);
-}
-}
-namespace paf {
-class Framework {
-public:
-    static void * Instance();
-};
-}
-enum Locale {};
-extern "C++" {
-namespace vsh {
-    int GetString_Back(Locale);
-    int GetString_Enter(Locale);
-    int GetString_Option(Locale);
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
-    RetByValue SetButtonNavigationString_Option(wchar_t const*);
-}
-}
-#endif
-
 /* D_00012C18: caller-supplied netconf dialog params (1.00) */
 typedef struct NetconfName8 {
     char s[8];
@@ -559,6 +514,63 @@ public:
     VWStr &Assign(const u16 *s);
     const u16 *c_str() const { return buf; }
 };
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Back();
+    int GetString_Enter();
+    int GetString_Option();
+    int Infobar_Close();
+    int Infobar_Close(bool);
+    int Infobar_IsOpened();
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+namespace paf {
+class Framework {
+public:
+    static void * Instance();
+};
+}
+enum Locale {};
+extern "C++" {
+namespace vsh {
+#if FW_VERSION == 100
+    const wchar_t *GetString_Back(Locale);
+    const wchar_t *GetString_Enter(Locale);
+    const wchar_t *GetString_Option(Locale);
+#else
+    int GetString_Back(Locale);
+    int GetString_Enter(Locale);
+    int GetString_Option(Locale);
+#endif
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+extern "C++" {
+namespace vsh {
+#if FW_VERSION == 100
+    VWStr SetButtonNavigationString_Back(wchar_t const*);
+    VWStr SetButtonNavigationString_Enter(wchar_t const*);
+    VWStr SetButtonNavigationString_Option(wchar_t const*);
+#else
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+    RetByValue SetButtonNavigationString_Option(wchar_t const*);
+#endif
+}
+}
 #endif
 
 #ifdef __cplusplus
