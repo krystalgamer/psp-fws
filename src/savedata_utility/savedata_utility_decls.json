@@ -715,6 +715,7 @@
   "func_0001E7AC": "M2C_UNK func_0001E7AC();",
   "func_0001F558": "M2C_UNK func_0001F558(s32);",
   "func_0001F664": "s32 func_0001F664(s32, s32);",
+  "func_00022684": "char *func_00022684(char *buf, s32 type);",
   "func_0002293C": "const char *func_0002293C(const char *s, s32 *out);",
   "func_00022A0C": "const char *func_00022A0C(const char *s, s32 *out);",
   "func_00022CF0": "s32 func_00022CF0(s32, s32);",

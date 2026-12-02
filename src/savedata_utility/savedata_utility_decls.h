@@ -2795,6 +2795,7 @@ s32 func_0001D8DC(s32, s32, s32);
 M2C_UNK func_0001E7AC(...);
 M2C_UNK func_0001F558(s32);
 s32 func_0001F664(s32, s32);
+char *func_00022684(char *buf, s32 type);
 const char *func_0002293C(const char *s, s32 *out);
 const char *func_00022A0C(const char *s, s32 *out);
 s32 func_00022CF0(s32, s32);

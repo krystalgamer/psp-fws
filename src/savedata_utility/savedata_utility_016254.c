@@ -783,7 +783,65 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_016254", D_000256C0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_016254", D_000256C8);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022684);
+char *func_00022684(char *buf, s32 type) {
+    char *ret;
+
+    switch (type) {
+    case 0x204:
+    case 0x304:
+    case 0x404:
+    case 0x504:
+        buf[0] = 'V';
+        buf[2] = 0;
+        switch (type) {
+        case 0x204:
+        case 0x304:
+            buf[1] = 's';
+            ret = buf;
+            goto end;
+        case 0x404:
+            buf[1] = 'i';
+            ret = buf;
+            goto end;
+        case 0x504:
+            buf[1] = 'f';
+            ret = buf;
+            goto end;
+        }
+        break;
+    }
+    if ((type & 0xFF00) == 0x100) {
+        buf[0] = 'F';
+    } else if ((type & 0xFF00) == 0) {
+        buf[0] = 'R';
+    } else {
+        ret = 0;
+        goto end;
+    }
+    switch (type & 0xFF) {
+    case 4:
+        func_00023120(buf + 1, "4");
+        ret = buf;
+        break;
+    case 8:
+        func_00023120(buf + 1, "8");
+        ret = buf;
+        break;
+    case 0x10:
+        func_00023120(buf + 1, "16");
+        ret = buf;
+        break;
+    case 0x20:
+        func_00023120(buf + 1, "32");
+        ret = buf;
+        break;
+    default:
+        ret = 0;
+        break;
+    }
+end:
+    return ret;
+}
 
 const char *func_0002293C(const char *s, s32 *out) {
     const char *p;
