@@ -522,6 +522,14 @@ namespace vsh {
     int BusyIcon_Dec();
     void BusyIcon_Inc();
     int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+    class MessageDialog {
+    public:
+        int HideDelete();
+    };
+    class ContentInfo {
+    public:
+        static void DeleteMotion(s32 gui, float time, float delay) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff");
+    };
 }
 }
 namespace paf {
@@ -962,6 +970,15 @@ extern s32 D_00011678;
 extern s32 D_0001167C;
 extern u8 D_00011680;
 extern s32 D_00011684;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00011688_v100;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_0001168C;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00011690;
+#endif
 extern s32 D_00011694;
 extern s32 D_00011698;
 extern s32 D_000116A4;
@@ -1002,6 +1019,7 @@ extern const char D_00011B0C[];
 extern const char D_00011B1C[];
 extern const char D_00011B24[];
 extern const char D_00011B3C[];
+extern const char D_00011B50[];
 extern const char D_00011B64[];
 extern const char D_00011B84[];
 extern const u16 D_00011B98[];
@@ -1080,6 +1098,15 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK D_000122E8(...);
+#ifdef __cplusplus
+/* hide a label: clear its two visibility flags (PhWidget +0x1FE/+0x1FF) and update its cameras */
+static inline void GameHideLabel(paf::PhWidget *w)
+{
+    *((u8 *) w + 0x1FE) = 0;
+    *((u8 *) w + 0x1FF) = 0;
+    w->UpdateCameras();
+}
+#endif
 #ifdef __cplusplus
 /* paf::PhHandler::KillTimerCB called as a free function (argument order differs from the member call) */
 int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
@@ -1280,7 +1307,9 @@ s32 func_00004248(void);
 void func_000042D8(void);
 void func_000043A4(void);
 void func_000043D4(void);
-void func_000044E4(s32 err, void *arg, s32 a2, s32 cancelled);
+#ifdef __cplusplus
+void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err);
+#endif
 void func_00004638(void);
 s32 func_0000465C(void *arg);
 #ifdef __cplusplus
@@ -1326,6 +1355,7 @@ void func_0000610C(void);
 void func_0000612C(void *arg0);
 void func_000062D4(void);
 void func_000062F0(s32 arg0, s32 arg1);
+void func_00006330(Class_00011F38 *list, s32 id);
 M2C_UNK func_00006340(...);
 M2C_UNK func_0000636C(s32, s32, s32);
 void func_00006580(void);

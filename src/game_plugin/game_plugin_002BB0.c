@@ -731,7 +731,38 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000465C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
+{
+    InputDevice_PspPad_Unlock();
+    if (cancelled == 0) {
+        ((vsh::MessageDialog *) D_00011684)->HideDelete();
+        if (err != 0) {
+            D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            GameSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Back(true);
+            func_00006994(req->scene, err, func_000043D4, 0, 2);
+        } else {
+            func_00006330(&D_000115B0, req->item->id);
+            D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            vsh::ContentInfo::DeleteMotion(D_00011678, 200.0f, 0.0f);
+            sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
+            GameHideLabel(D_00011688_v100);
+            GameHideLabel(D_0001168C);
+            GameHideLabel(D_00011690);
+            GameSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Back(true);
+            D_0001157C.unk8->PlaySound(D_00011B3C);
+            sceVshCommonGui_1A6F3382(req->scene, &Str_00000E88Local((const u16 *) scePaf_BB3CBD19(D_0001157C.view, D_00011B50, -1)).str, 2, (void (*)(s32, paf::PhWidget *)) func_000043A4, 2, 0, 0);
+        }
+    }
+    delete req;
+    D_00011694--;
+    vsh::BusyIcon_Dec();
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004744);
 #endif
