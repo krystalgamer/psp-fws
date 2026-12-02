@@ -5372,7 +5372,38 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005638);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000056A8);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+void func_00005798(void)
+{
+    if (D_0002065C.ptr != 0) {
+        return;
+    }
+    if (vsh::Infobar_IsOpened()) {
+        paf::View *sys = paf::View::Find("system_plugin");
+
+        if (sys != 0) {
+            NetconfPluginIface *iface = (NetconfPluginIface *) sys->GetInterface(1);
+
+            if (iface != 0) {
+                D_0002065C = iface->unk44();
+                D_00020660 = iface->unk48();
+                D_0002066C = iface->unk4C();
+            }
+        }
+        D_00013080 = 0;
+    } else {
+        paf::View *view = (paf::View *) func_0000D204();
+
+        if (view != 0) {
+            D_0002065C = view->GetTexture("tex_netconf_icon");
+            D_00020660.Assign((const u16 *) scePaf_BB3CBD19(view, "msgnetconf_title", -1));
+            D_0002066C.Assign((const u16 *) &D_0001CF8C);
+            D_00013080 = 1;
+        }
+        func_00005A9C();
+    }
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005798);
 #endif
 
@@ -5612,7 +5643,51 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D098);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D0A8);
 
+#if FW_VERSION == 100
+void func_00005C24(u32 mode)
+{
+    if (D_000130A0 == 0 || D_000130A4 == 0) {
+        return;
+    }
+    if (mode & 1) {
+        D_000130A0->ShowFade(200.0f, true, 0);
+    } else {
+        D_000130A0->HideFade(200.0f, true, 0);
+    }
+    if (mode & 2) {
+        D_000130A4->ShowFade(200.0f, true, 0);
+    } else {
+        D_000130A4->HideFade(200.0f, true, 0);
+    }
+    if (D_000130B0 == 0 || D_000130B4 == 0 || D_000130B8 == 0) {
+        return;
+    }
+    switch (mode) {
+    case 1:
+        D_000130B0->ShowFade(200.0f, true, 0);
+        D_000130B4->HideFade(200.0f, true, 0);
+        D_000130B8->HideFade(200.0f, true, 0);
+        break;
+    case 2:
+        D_000130B0->HideFade(200.0f, true, 0);
+        D_000130B4->ShowFade(200.0f, true, 0);
+        D_000130B8->HideFade(200.0f, true, 0);
+        break;
+    case 3:
+        D_000130B0->HideFade(200.0f, true, 0);
+        D_000130B4->HideFade(200.0f, true, 0);
+        D_000130B8->ShowFade(200.0f, true, 0);
+        break;
+    default:
+        D_000130B0->HideFade(200.0f, true, 0);
+        D_000130B4->HideFade(200.0f, true, 0);
+        D_000130B8->HideFade(200.0f, true, 0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005C24);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005E94);
 #endif
