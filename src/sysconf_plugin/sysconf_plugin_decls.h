@@ -858,6 +858,7 @@ extern s32 D_000130DC[];
 extern s32 D_000130F4[];
 extern s32 D_00013104[];
 extern s32 D_00013118[];
+extern s32 D_00013134[];
 extern Locale D_00013150[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];
@@ -994,6 +995,7 @@ extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
 extern const char D_0001BF94[];
 extern const char D_0001BFAC[];
+extern const u16 D_0001C0D8[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const u16 D_0001C228[];
@@ -1070,8 +1072,9 @@ s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 #ifdef __cplusplus
-/* paf::View::FindWidget returning the widget type */
+/* paf::View::FindWidget returning the widget type, or (the null test of WIDGET_CAST) an int */
 extern "C++" paf::PhWidget *SysconfFindWidget(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
+extern "C++" s32 SysconfFindWidgetI(const paf::View *view, const char *name) __asm__("_ZNK3paf4View10FindWidgetEPKc");
 #endif
 #ifdef __cplusplus
 /* func_00004E4C: the child widget (its second argument is unused) */

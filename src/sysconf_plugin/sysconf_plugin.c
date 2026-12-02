@@ -7430,7 +7430,58 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000AD14);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00009FB8(paf::PhXmList *list, void *arg, s32 item)
+{
+    Str_00000B48Local label;
+
+    func_0000D89C((s32) arg, item, &label.str);
+    switch (D_00013134[item]) {
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013118[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label.str, &value, 1);
+        break;
+    }
+    case 2: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013118[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        u16 num[0x40];
+        Str_00000B48 value;
+        sce_paf_private_swprintf(num, 0x40, D_0001BC3C, v);
+        value = num;
+        func_0000DAB0(list, item, &label.str, &value, 1);
+        break;
+    }
+    case 4: {
+        char name[0x81];
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = func_00000AE8(D_00013118[item], 3, 0x80, name);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        u16 wname[0x81];
+        sceCccUTF8toUTF16(wname, sizeof(wname), name);
+        func_0000DAB0(list, item, &label.str, &Str_00000B48(wname), 1);
+        break;
+    }
+    case 0:
+    default:
+        func_0000DAB0(list, item, &label.str, &Str_00000B48(D_0001C0D8), 0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009FB8);
+#endif
 #endif
 
 #if FW_VERSION == 100
