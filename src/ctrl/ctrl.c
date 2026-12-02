@@ -101,7 +101,36 @@ INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSamplingMode);
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlGetSamplingMode);
 #endif
 
+#if FW_VERSION < 201
+s32 sceCtrlSetSamplingCycle(u32 cycle) {
+    u32 oldK1 = shiftK1();
+    s32 intr = sceKernelCpuSuspendIntr();
+    s32 ret;
+
+    if (cycle == 0) {
+        ret = D_00001D70.samplingCycle;
+        D_00001D70.samplingCycle = 0;
+        sceKernelEnableSubIntr(0x1E, 0x13);
+        sceSTimerSetHandler(D_00001D70.timerID, 0, 0, 0);
+        sceSTimerStopCount(D_00001D70.timerID);
+    } else if (cycle < 5555) {
+        ret = 0x800001FE;
+    } else if (cycle > 200000) {
+        ret = 0x800001FE;
+    } else {
+        ret = D_00001D70.samplingCycle;
+        D_00001D70.samplingCycle = cycle;
+        sceSTimerStartCount(D_00001D70.timerID);
+        sceSTimerSetHandler(D_00001D70.timerID, cycle, func_00000334, 0);
+        sceKernelDisableSubIntr(0x1E, 0x13);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", sceCtrlSetSamplingCycle);
+#endif
 
 #if FW_VERSION < 271
 s32 sceCtrlPeekLatch(u32 *latch) {

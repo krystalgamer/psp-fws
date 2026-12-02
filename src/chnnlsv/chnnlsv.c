@@ -2,6 +2,16 @@
 #include "k1.h"
 #include "chnnlsv_decls.h"
 
+/* user-buffer check; the sign test folds to (p | (p + size)) for small constant sizes */
+static inline s32 k1BufOk(const void *p, u32 size) {
+    if (!k1IsUserMode())
+        return 1;
+    return (((u32)p | size | ((u32)p + size)) >> 31) ^ 1;
+}
+extern u8 D_00001D00[];
+extern u8 *D_00001488;
+extern u8 *D_0000148C;
+
 INCLUDE_ASM("nonmatchings/chnnlsv", func_00000000);
 
 #if FW_VERSION == 260
@@ -90,7 +100,65 @@ INCLUDE_ASM("nonmatchings/chnnlsv", sceSdRemoveValue);
 
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdGetLastIndex);
 
+#if FW_VERSION < 152
+s32 sceSdCreateList(SceSdCtx1 *ctx, s32 mode, s32 genMode, u8 *data, u8 *key) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    u32 i;
+    s32 j;
+    u32 k;
+
+    if (!k1BufOk(data, 16) || !k1BufOk(ctx, sizeof(SceSdCtx1))) {
+        ret = -259;
+        goto out;
+    }
+    if (sceKernelWaitSema(D_00002AD8, 1, NULL) != 0) {
+        ret = -260;
+        goto end;
+    }
+    ctx->mode = mode;
+    ctx->unk4 = 1;
+    if (genMode == 2) {
+        for (i = 0; i < 16; i++)
+            ctx->data[i] = data[i];
+        if (key != NULL) {
+            for (j = 0; j < 16; j++)
+                ctx->data[j] ^= key[j];
+        }
+    } else if (genMode == 1) {
+        ret = _kirk14(D_00001488);
+        if (ret != 0)
+            goto end;
+        for (j = 15; j >= 0; j--)
+            D_00001488[0x14 + j] = D_00001488[j];
+        for (k = 0; k < 4; k++)
+            D_00001488[0x20 + k] = 0;
+        if (ctx->mode == 2)
+            ret = _kirk5(D_00001D00, 16);
+        else
+            ret = _kirk4(D_00001D00, 16, 4);
+        if (ret != 0)
+            goto end;
+        for (i = 0; i < 16; i++)
+            ctx->data[i] = D_0000148C[i];
+        for (i = 0; i < 16; i++)
+            data[i] = D_0000148C[i];
+        if (key != NULL) {
+            for (j = 0; j < 16; j++)
+                ctx->data[j] ^= key[j];
+        }
+    }
+    ret = 0;
+end:
+    if (sceKernelSignalSema(D_00002AD8, 1) != 0)
+        ret = -260;
+out:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdCreateList);
+#endif
 
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdSetMember);
 
