@@ -1045,6 +1045,7 @@ u8 func_0000449C(u8 state) {
     return old;
 }
 
+#if FW_VERSION < 150
 static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
     bool eq = false;
     if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
@@ -1145,6 +1146,13 @@ Str_000059C0 func_0000498C(const u16 *s) {
     D_00008974[2] = s;
     return old;
 }
+#else
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000452C);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000475C);
+
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000498C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
