@@ -164,11 +164,35 @@ typedef struct NetconfPageStack {
 #endif
 } NetconfPageStack;
 
+/* D_00012C48 (1.00): the network configuration being edited */
+typedef struct NetconfParams {
+    u8 pad00[0x64];
+    s32 unk64;
+    u8 pad68[0x10];
+    s32 unk78;
+    char unk7C[0x10];       /* ip address */
+    char unk8C[0x10];       /* netmask */
+    char unk9C[0x10];       /* gateway */
+    s32 unkAC;
+    char unkB0[0x10];       /* primary dns */
+    char unkC0[0x10];       /* secondary dns */
+    u8 padD0[0x1D0 - 0xD0];
+    s32 unk1D0;
+    u8 pad1D4[0x254 - 0x1D4];
+    s32 unk254;             /* proxy port */
+} NetconfParams;
+
 /* interface 1 of a plugin view (function table) */
 typedef struct NetconfPluginIface {
     void *unk0[6];
     void (*unk18)(s32 arg);
-    void *unk1C[(0x84 - 0x1C) / 4];
+#ifdef __cplusplus
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+#else
+    void *unk1C[2];
+#endif
+    void *unk24[(0x84 - 0x24) / 4];
     s32 (*unk84)(void);
     s32 (*unk88)(void);
     void *unk8C[2];
@@ -975,6 +999,9 @@ struct VWStrLocal {
 #endif
 
 extern const char D_00010C90[];
+#if FW_VERSION == 100
+extern const char D_0001102C[];
+#endif
 extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
@@ -998,6 +1025,10 @@ extern const float D_00011FC8;
 #if FW_VERSION == 100
 extern s32 D_00012030;
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern const paf::EventFunctionEntry D_00012408;
+extern u8 D_00012B14[];
+#endif
 extern u8 D_00012AF8[];
 extern u8 D_00012B08[];
 extern s32 D_00012B38;
@@ -1018,6 +1049,9 @@ extern s32 D_00012C28;
 extern s32 D_00012C2C;
 extern s32 D_00012C30;
 extern u8 D_00012C38[0x10];
+#if FW_VERSION == 100
+extern NetconfParams D_00012C48;
+#endif
 #if FW_VERSION == 100
 extern u32 D_00012CAC;
 extern u8 D_00012CB0[0xD];
@@ -1510,6 +1544,9 @@ s32 func_00000738(void);
 void func_00000784(s32 arg0, struct Unk_func_00000784_1 *arg1, s32 arg2);
 s32 func_000007CC(void *);
 s32 func_00000820(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000090C(paf::View *view);
+#endif
 s32 func_0000097C(s32);
 void func_00000A20(void);
 void func_00000AA4(void);
@@ -1722,6 +1759,9 @@ s32 func_000041B0(void);
 void func_000041B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 s32 func_00004224(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000428C(void);
 s32 func_000042F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00004350(s32 arg0, void *arg1);
@@ -2610,6 +2650,7 @@ void *sce_paf_private_memset(void *dst, s32 c, u32 n);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 int sce_paf_private_strncmp(const char *a, const char *b, unsigned int n);
+char *sce_paf_private_strncpy(char *dst, const char *src, int n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus

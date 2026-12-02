@@ -2808,7 +2808,29 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001380);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001430);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000090C(paf::View *view)
+{
+    paf::View *sys = paf::View::Find(D_0001CCC8);
+
+    if (sys != 0) {
+        NetconfPluginIface *iface = (NetconfPluginIface *) sys->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk1C(view);
+            iface->unk20(view);
+        }
+    }
+    view->SetEventHandler(&D_00012408);
+    view->SetInterface(1, D_00012B14);
+    D_000203E4 = (s32) view;
+    s32 param = NetconfViewGetArg(view, "common_dialog_param");
+    D_00012C18 = (SceUtilityNetconfParams *) param;
+    D_00020404 = (NetconfCallback) (int) NetconfViewGetArg(view, "result");
+    D_00012C14 = 1;
+    func_00001C4C(0);
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000090C);
 #endif
 
@@ -3361,7 +3383,40 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00010C90);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000EC8);
 
+#if FW_VERSION == 100
+s32 func_00000FD8(s32 conf)
+{
+    s32 r;
+
+    if (conf == 0) {
+        r = func_00000EC8();
+    } else {
+        r = sceUtilityCheckNetParam(conf);
+        if (r == 0) {
+            func_000010E8(conf, 0);
+            func_000010E8(conf, 1);
+            func_000010E8(conf, 2);
+            func_000010E8(conf, 3);
+            func_000010E8(conf, 4);
+            func_000010E8(conf, 5);
+            func_000010E8(conf, 6);
+            func_000010E8(conf, 7);
+            func_000010E8(conf, 8);
+            func_000010E8(conf, 9);
+            func_000010E8(conf, 10);
+            func_000010E8(conf, 11);
+            func_000010E8(conf, 12);
+            func_000010E8(conf, 13);
+            func_000010E8(conf, 14);
+            func_000010E8(conf, 15);
+            r = sceUtilityCopyNetParam(conf, 0);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000FD8);
+#endif
 #endif
 
 #if FW_VERSION == 201
