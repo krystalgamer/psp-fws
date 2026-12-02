@@ -632,7 +632,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026A4);
 void func_000029BC(s32 b, s32 c) {
     DmJob *job;
 
-    D_00008950 = 1;
+    D_00008950.mode = 1;
     func_0000230C();
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
@@ -657,7 +657,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000029BC);
 void func_00002AA0(s32 a, s32 b, s32 c) {
     DmJob *job;
 
-    D_00008950 = 1;
+    D_00008950.mode = 1;
     func_0000230C();
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
@@ -685,7 +685,7 @@ void func_00002B90(float *r, float *g, float *b, s32 idx) {
     if (idx == 0) {
         idx = 13;
         if (D_0000894C == 0) {
-            idx = (D_0000A2C0 + D_00008954 - 1) % 12 + 1;
+            idx = (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1;
         }
     }
     s32 i = idx - 1;
@@ -701,7 +701,7 @@ void func_00002C84(float *r, float *g, float *b, s32 idx) {
     if (idx == 0) {
         idx = 13;
         if (D_0000894C == 0) {
-            idx = (D_0000A2C0 + D_00008954 - 1) % 12 + 1;
+            idx = (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1;
         }
     }
     s32 i = idx - 1;
@@ -712,7 +712,7 @@ void func_00002C84(float *r, float *g, float *b, s32 idx) {
 }
 
 s32 func_00002D78(void) {
-    return D_00008950;
+    return D_00008950.mode;
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003294);

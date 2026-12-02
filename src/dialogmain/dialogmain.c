@@ -1442,7 +1442,7 @@ void func_00002468(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 INCLUDE_ASM("nonmatchings/dialogmain", func_000024C0);
 
 void func_000026E8(void) {
-    D_00008950 = 0;
+    D_00008950.mode = 0;
     func_0000230C();
     func_000024C0(1);
 }
@@ -1508,7 +1508,7 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_00002DE0);
 INCLUDE_ASM("nonmatchings/dialogmain", func_00002EE4);
 
 s32 func_00002D78(void) {
-    return D_00008950;
+    return D_00008950.mode;
 }
 
 u8 func_00003004(void) {

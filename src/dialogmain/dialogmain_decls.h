@@ -75,6 +75,11 @@ typedef struct DmJob {
     s32 c;
 } DmJob;
 
+typedef struct DmMode {
+    s32 mode;
+    s32 sub;
+} DmMode;
+
 /* interface 1 of the plugin view a dialog type is handled by */
 typedef struct DmPluginIface {
     void (*unk0)(void);
@@ -513,8 +518,7 @@ extern paf::View *D_00008940_v100;
 extern paf::View *D_00008944;
 #endif
 extern s32 D_0000894C;
-extern s32 D_00008950;
-extern s32 D_00008954;
+extern DmMode D_00008950;
 extern s32 D_0000895C;
 extern char D_00008960[];
 extern u8 D_00008960_v100;
@@ -784,7 +788,8 @@ void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 void func_00001EDC(void);
 s32 func_00001F68(void);
 void func_00001FA8(void);
-void func_00002170(s32 a, s32 b);
+DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg);
+void func_00002170(void);
 void func_0000230C(void);
 s32 func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
