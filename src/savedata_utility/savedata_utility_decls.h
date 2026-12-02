@@ -769,6 +769,12 @@ public:
 };
 #endif
 
+/* sysfile output callback + its argument (the -O0 sceLibSysfile code) */
+typedef struct SfWriter {
+    s32 (*write)(u16 *fd, void *data, s32 size);
+    u16 *arg;
+} SfWriter;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000015CC {
@@ -2615,6 +2621,7 @@ void func_00016058(void *arg0);
 s32 func_000160CC(s32, s32);
 void func_000161F0(M2C_UNK **arg0);
 void func_00016218(M2C_UNK **arg0);
+s32 func_00016254(s32 x);
 void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2);
 void func_0001672C(struct Unk_func_0001672C_0 *arg0, s32 arg1);
 s32 func_00016828(void);
@@ -2654,8 +2661,10 @@ s32 func_00018E3C(s32);
 #endif
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
+s32 func_00019514(u16 *fd, void *data, s32 size);
 void func_00019610(s32 arg0, s32 arg1);
 void func_0001962C(s32 arg0, s32 arg1);
+s32 func_00019798(SfWriter *w, s32 a);
 s32 func_00019820(...);
 M2C_UNK func_00019930(s32);
 void func_00019A20(s32 arg0);
@@ -2668,6 +2677,7 @@ void func_0001A2E0(s32 *arg0, s32 arg1);
 void func_0001A2FC(u8 *flags, u8 bits);
 s32 func_0001A30C(s8 *flags, u8 bits);
 void func_0001A320(u8 *flags, u8 bits);
+s32 func_0001A3E4(s32 fd, s32 a);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
 s32 func_0001A848(struct Unk_func_0001A848_0 *arg0);
@@ -2700,6 +2710,8 @@ M2C_UNK func_0001E7AC(...);
 M2C_UNK func_0001F558(s32);
 s32 func_0001F664(s32, s32);
 s32 func_00022CF0(s32, s32);
+s32 func_00022D64(s32 size);
+void func_00022DB8(s32 vpl);
 void func_000237C8(void);
 M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);
@@ -2707,6 +2719,9 @@ s32 module_stop(void);
 s32 sceIoClose(s32);
 s32 sceIoOpen(void *, s32, s32);
 M2C_UNK sceIoUnassign(M2C_UNK *);
+s32 sceIoWrite(s32 fd, const void *data, u32 size);
+s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
+s32 sceKernelDeleteVpl(s32 uid);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);

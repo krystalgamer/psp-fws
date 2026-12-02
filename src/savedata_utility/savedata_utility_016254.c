@@ -5,7 +5,16 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016254);
+s32 func_00016254(s32 x) {
+    s32 ret;
+
+    if (x != 0x101) {
+        ret = -1;
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016298);
 
@@ -77,7 +86,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018F24);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019514);
+s32 func_00019514(u16 *fd, void *data, s32 size) {
+    return sceIoWrite(*fd, data, size);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001955C);
 
@@ -87,7 +98,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019798);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A37C);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A3E4);
+s32 func_0001A3E4(s32 fd, s32 a) {
+    SfWriter w;
+    u16 f;
+
+    f = fd;
+    w.write = func_00019514;
+    w.arg = &f;
+    return func_00019798(&w, a);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -221,9 +240,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001F664);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022D64);
+s32 func_00022D64(s32 size) {
+    s32 uid;
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022DB8);
+    uid = sceKernelCreateVpl("sceLibSysfile", 2, 0, size + 0x100, 0);
+    return uid;
+}
+
+void func_00022DB8(s32 vpl) {
+    if (vpl > 0) {
+        sceKernelDeleteVpl(vpl);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022DF4);
 
