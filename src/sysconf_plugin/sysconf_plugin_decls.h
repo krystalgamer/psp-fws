@@ -883,6 +883,7 @@ extern const u16 D_0001158C[];
 extern const u16 D_00011704[];
 extern const u16 D_000117C4[];
 extern const char D_00011980[];
+extern const char D_00011A24[];
 extern const char D_00011AEC[];
 extern const char D_00011D18[];
 extern const u16 D_00011DFC[];
@@ -1015,6 +1016,7 @@ extern s32 D_00015344;
 extern SysconfStrTable D_00015348;
 #endif
 extern SysconfTextField D_00015354[4];
+extern u16 D_000154DC[0x82];
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
@@ -1122,6 +1124,13 @@ extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
 extern const char D_0001BF94[];
 extern const char D_0001BFAC[];
+extern const char D_0001BFCC[];
+extern const char D_0001BFE0[];
+extern const char D_0001BFE4[];
+extern const char D_0001BFF4[];
+extern const char D_0001C018[];
+extern const char D_0001C048[];
+extern const char D_0001C090[];
 extern const u16 D_0001C0D8[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
