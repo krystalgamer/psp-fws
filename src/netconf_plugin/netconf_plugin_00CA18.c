@@ -324,104 +324,13 @@ void func_0000DDA8(const vec4 &color, float time) {
     func_0000D5B4(&D_000131E0, (void *) func_0000DD58);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
-
-void func_0000DEF8(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
-
-    } else {
-        func_0000E0BC((s32) arg0, arg1);
-    }
-}
-
-void func_0000DF2C(NetconfStrVec *vec) {
-    if (vec->items != 0) {
-        if (vec->count <= 0) {
-            sce_paf_private_free2(vec->items);
-        } else {
-            s32 i;
-            for (i = 0; i < vec->count; i++) {
-                vec->items[i].str.~Str_000032BC();
-            }
-            sce_paf_private_free2(vec->items);
-        }
-        vec->items = 0;
-        vec->count = 0;
-        vec->cap = 0;
-    }
-}
-
-void func_0000DFB4(NetconfPageStack *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    ((Str_000032BC *) ((M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, s32 *, 4) * 0xC)) - 0xC))->~Str_000032BC();
-    temp_v1 = M2C_FIELD(arg0, s32 *, 4) - 1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 4) = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
-
-    } else {
-        func_0000E0BC((s32) arg0, temp_v0 - 0xA);
-    }
-}
-
-void VStrArray::PushBack(const VStr &s) {
-    VStr *p;
-
-    if (this->capacity < this->count + 1) {
-        Reserve(this->capacity + 10);
-    }
-    p = &this->data[this->count];
-    if (p != NULL) {
-        p->buf = &PRX_ZERO;
-        p->len = 0;
-        *p = s;
-    }
-    this->count++;
-}
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000E0BC);
-
-void func_0000E1E0(s32 arg0) {
-
-}
-
-void func_0000E1E8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-void func_0000E1F8(NetconfStrVec *vec)
-{
-    u8 *p = (u8 *) vec->items;
-
-    if (p != 0) {
-        s32 i = vec->count - 1;
-        s32 off = i * sizeof(NetconfStrItem);
-
-        if (i >= 0) {
-            for (;;) {
-                i--;
-                ((NetconfStrItem *) (p + off))->str.~Str_000032BC();
-                off -= sizeof(NetconfStrItem);
-                if (i < 0) {
-                    break;
-                }
-                p = (u8 *) vec->items;
-            }
-            p = (u8 *) vec->items;
-        }
-        sce_paf_private_free2(p);
-    }
-}
+/* this TU's globals (.bss 0x131C0-0x13204, in definition order); the page stack and the transition are
+   constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
+   func_0000DEB8/func_0000DED8 from .ctors/.dtors) */
+paf::View *D_000131C0;
+NetconfPageStack D_000131C4;
+s32 D_000131D4;
+const char **D_000131D8;
+s32 D_000131DC;
+NetconfFade D_000131E0;
 #endif

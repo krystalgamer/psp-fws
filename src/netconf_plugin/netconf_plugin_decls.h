@@ -106,6 +106,7 @@ typedef struct NetconfEntry44 {
 #ifdef __cplusplus
 /* D_000131E0: the page transition in progress (func_0000D3B4/D5B4 run it, then call back) */
 struct NetconfFade {
+    NetconfFade();  /* out of line: func_0000E1E0 */
     float time;     /* +0x00 */
     float elapsed;  /* +0x04 */
     s32 unk08;
@@ -160,12 +161,25 @@ typedef struct NetconfPageEntry {
     s32 unk4;
     s32 unk8;
 } NetconfPageEntry;
+#ifdef __cplusplus
+/* the (empty) allocator of the page stack; its empty user dtor gives callers a stack temporary */
+struct NetconfPageAlloc {
+    ~NetconfPageAlloc() {}
+};
+#endif
 typedef struct NetconfPageStack {
     NetconfPageEntry *items;
     s32 count;
+    s32 capacity;
 #ifdef __cplusplus
+    NetconfPageAlloc alloc;
+    /* out of line: func_0000E1E8 / func_0000E1F8 (a template instance's single clones, netconf_plugin_00DEF8) */
+    NetconfPageStack(const NetconfPageAlloc &a = NetconfPageAlloc());
+    ~NetconfPageStack();
     NetconfPageEntry *end() const { return items + count; }
     NetconfPageEntry &top() const { return end()[-1]; }
+#else
+    u8 alloc[4];
 #endif
 } NetconfPageStack;
 
