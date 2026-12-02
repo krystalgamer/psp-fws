@@ -1,0 +1,135 @@
+/* lang: c++ */
+/* cflags: -O2 */
+#include "common.h"
+#include "common_gui_decls.h"
+
+#if FW_VERSION == 100
+vsh::ContentInfo::~ContentInfo() {
+    func_000018B0(this);
+    if (unk4 != 0) {
+        unk4->DestroyWidget();
+    }
+    if (unk14 != 0) {
+        unk14->DestroyWidget();
+    } else if (unk8 != 0) {
+        unk8->DestroyWidget();
+    }
+    unk0 = 0;
+    unk4 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk1C = 0;
+    unk20 = 0;
+}
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo7InitPosEv);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000018B0);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4ShowEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00001C78);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4HideEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002128);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4HomeEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4MenuEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4InfoEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo6DeleteEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002BF0);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002DC0);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo12DeleteMotionEff);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002F78);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00003028);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMusicERKN3paf10MiconRCPtrINS1_13MusicResourceEEE);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", sceVshCommonGui_B97EAE7A);
+
+void _ZN3vsh11ContentInfo13SetOnplayFuncEPFvPvES1_(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+}
+
+void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p) {
+    r->ptr = p;
+    r->AddRef();
+}
+
+void func_00003528(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_00003588((s32) arg0);
+}
+
+void func_00003548(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_000035B8((s32) arg0);
+}
+
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (ptr != 0) {
+        ptr->refCount++;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00003588);
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000035B8);
+
+const wchar_t *func_000005CC(const char *name, Locale locale) {
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    const wchar_t *s = D_00003284;
+
+    if (sys != 0) {
+        s = scePaf_BB3CBD19(sys, name, locale);
+    }
+    return s;
+}
+
+INCLUDE_RODATA("nonmatchings/common_gui_00164C", D_00003284);
+
+const wchar_t *sceVshCommonGui_473110B6(Locale locale) {
+    return func_000005CC("msgsystem_yes", locale);
+}
+
+const wchar_t *sceVshCommonGui_CC7BFDB1(Locale locale) {
+    return func_000005CC("msgsystem_no", locale);
+}
+
+// symbol: _ZN3vsh15GetString_EnterE6Locale
+
+const wchar_t *vsh::GetString_Enter(Locale locale) {
+    return func_000005CC("msgsystem_enter", locale);
+}
+
+// symbol: _ZN3vsh14GetString_BackE6Locale
+
+const wchar_t *vsh::GetString_Back(Locale locale) {
+    return func_000005CC("msgsystem_back", locale);
+}
+
+// symbol: _ZN3vsh16GetString_OptionE6Locale
+
+const wchar_t *vsh::GetString_Option(Locale locale) {
+    return func_000005CC("msgsystem_option", locale);
+}
+
+INCLUDE_ASM("nonmatchings/common_gui_00164C", sceVshCommonGui_D4353F96);
+#endif

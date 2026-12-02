@@ -178,6 +178,28 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+/* a content information panel (layout checked for 1.00 only) */
+class ContentInfo {
+public:
+    ~ContentInfo();
+
+    s32 unk0;
+    paf::PhWidget *unk4;
+    paf::PhWidget *unk8;
+    s32 unkC;
+    s32 unk10;
+    paf::PhWidget *unk14;
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+};
+}
+}
+#endif
+
 struct Unk_func_000008A8_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
@@ -242,6 +264,7 @@ typedef void (*func_ptr)(void);
 typedef struct Class_000037F0 Class_000037F0;
 typedef struct Class_000037F0_2 Class_000037F0_2;
 typedef struct Class_00008148 Class_00008148;
+typedef struct ContentInfo ContentInfo;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhList PhList;
@@ -365,6 +388,9 @@ s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, 
 void func_000017BC(void);
 void func_000017C4(void);
 void func_000017CC(void);
+#ifdef __cplusplus
+void func_000018B0(vsh::ContentInfo *info);
+#endif
 void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
 void func_00002CE8(void);
