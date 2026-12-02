@@ -10,60 +10,6 @@
 extern "C" {
 #endif
 
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhSpin : public PhWidget {
-public:
-    int SetSelected(int index);
-};
-class PhItemSpin : public PhSpin {
-public:
-    static const char *WidgetType();
-};
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhList : public PhWidget {
-public:
-    int Redraw();
-    int SetShowState(int id, int state);
-    int SetItemNum(int n);
-};
-class PhMenuList : public PhList {
-public:
-    static const char *WidgetType();
-    int SetSelected(int index);
-
-    u8 unk004[0x6D0 - 4];
-    s32 unk6D0;             /* +0x6D0 (1.00) */
-};
-class PhIPAddr : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetValue(unsigned char *addr);
-    int GetValue(unsigned char *addr, int size);
-};
-class PhInfoList : public PhWidget {
-public:
-    static const char *WidgetType();
-    int SetItemNum(int n);
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
 /* the module setters return the old value, but their callers here see void declarations (codegen: v0 stays free) */
 void func_00004BD4_v(s32 v) __asm__("func_00004BD4");
 void func_00005E40_v(s32 v) __asm__("func_00005E40");
@@ -77,11 +23,6 @@ s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
 /* func_0000E2A8 (1.00): format an integer as a wide string */
 void func_0000E2A8_w(s32 v, u16 *out, s32 size) __asm__("func_0000E2A8");
 s32 func_00000D08_0(void) __asm__("func_00000D08");
-
-#ifdef __cplusplus
-/* paf::PhHandler::IsTimerCB on a widget (the callers test the low byte of its result) */
-int NetconfIsTimerCB(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler9IsTimerCBEi");
-#endif
 
 #ifdef __cplusplus
 vec4 operator*(const vec4 &v, float f) __asm__("_ZmlRK4vec4f");
@@ -129,15 +70,6 @@ struct NetconfFade {
 };
 #endif
 
-#ifdef __cplusplus
-/* a job started by func_000193A8 (the caller fills root) */
-typedef struct NetconfJob {
-    paf::PhWidget *root;    /* +0x00 */
-    s32 unk4;
-    s32 unk8;
-} NetconfJob;
-#endif
-
 typedef struct NetconfJobResult {
     s32 unk0;
     s32 unk4;               /* +0x04 error code */
@@ -159,14 +91,6 @@ typedef struct NetconfMenuEntry {
     const char *name;
     s32 value;
 } NetconfMenuEntry;
-
-#ifdef __cplusplus
-/* the page object passed to the dialog launchers (only its root widget at 0x1D0 is used) */
-struct NetconfPage {
-    u8 unk000[0x1D0];
-    paf::PhWidget *root;
-};
-#endif
 
 /* D_000131C4: stack of opened pages (12-byte entries) */
 typedef struct NetconfPageEntry {
@@ -226,41 +150,6 @@ typedef struct NetconfReq13108 {
     NetconfDoneCb done;     /* +0x10 */
 } NetconfReq13108;
 
-#ifdef __cplusplus
-/* a page root widget (PhWidget layout not in paf.h yet; flags at 0x1FE/0x1FF set before UpdateCameras) */
-class NetconfRootWidget : public paf::PhWidget {
-public:
-    u8 unk004[0x1FE - 4];
-    u8 unk1FE;
-    u8 unk1FF;
-};
-#endif
-
-#ifdef __cplusplus
-/* D_00012B54 (1.00): the rows of the connection status list (label, value writer) */
-typedef struct NetconfStatusEntry {
-    const char *name;
-    s32 (*func)(paf::PhWidget *w, s32 id);
-} NetconfStatusEntry;
-#endif
-
-#ifdef __cplusplus
-/* layout as in paf (src/paf) */
-namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
-    u32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-}
-#endif
-
 /* D_00012C18: caller-supplied netconf dialog params (1.00) */
 typedef struct NetconfName8 {
     char s[8];
@@ -307,10 +196,6 @@ typedef struct SceUtilityOskData {
 } SceUtilityOskData;
 
 #ifdef __cplusplus
-typedef void (*NetconfOskDoneCb)(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
-#endif
-
-#ifdef __cplusplus
 /* the map/vector string (VStr's layout; empty = the PRX_ZERO sentinel). Its D1 is the one in the binary;
    assignment is VStr::operator= */
 extern char PRX_ZERO;
@@ -321,6 +206,7 @@ struct StrAlloc {
 class Str_000032BC {
 public:
     Str_000032BC() : buf(&PRX_ZERO), len(0) {}
+    Str_000032BC(const StrAlloc &a) : buf(&PRX_ZERO), len(0) {}
     Str_000032BC(const char *s, const StrAlloc &a = StrAlloc()) : buf(&PRX_ZERO), len(0) { Assign(s); }
     ~Str_000032BC();
     Str_000032BC &operator=(const Str_000032BC &o) __asm__("_ZN4VStraSERKS_");
@@ -329,19 +215,6 @@ public:
     s32 len;
     s32 unk8;
 };
-#endif
-
-#ifdef __cplusplus
-/* a paf::View::Argument as returned by value (with its string member) */
-class NetconfArg {
-public:
-    s32 type;
-    s32 value;
-    Str_000032BC str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-NetconfArg NetconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -502,6 +375,7 @@ struct Unk_func_00019D48_0 {
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     VMapVal() : unk0(0), unk4(0) {}
+    VMapVal(s32 type, s32 value, const StrAlloc &a = StrAlloc()) : unk0(type), unk4(value), str(a) {}
     s32 unk0;
     s32 unk4;
     Str_000032BC str;
@@ -577,6 +451,179 @@ public:
     VMapVal &Get(const Str_000032BC &key) __asm__("func_00002390");
 #endif
 };
+#endif
+
+#ifdef __cplusplus
+/* paf::View::InitParam, 1.00 layout (as sysconf's): the map destructor is func_00004DA0 */
+extern "C" void func_00004DA0(s32 arg0);
+struct NetconfPluginFuncs {
+    void (*unk0)(void);
+    void (*unk4)(void);
+    void (*unk8)(void);
+};
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        func_00004DA0((s32) &this->map);
+    }
+    Str_000032BC name;
+    Str_000032BC module;
+    NetconfPluginFuncs iface;
+    Str_000032BC rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSpin : public PhWidget {
+public:
+    int SetSelected(int index);
+};
+class PhItemSpin : public PhSpin {
+public:
+    static const char *WidgetType();
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhList : public PhWidget {
+public:
+    int Redraw();
+    int SetShowState(int id, int state);
+    int SetItemNum(int n);
+};
+class PhMenuList : public PhList {
+public:
+    static const char *WidgetType();
+    int SetSelected(int index);
+
+    u8 unk004[0x6D0 - 4];
+    s32 unk6D0;             /* +0x6D0 (1.00) */
+};
+class PhIPAddr : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetValue(unsigned char *addr);
+    int GetValue(unsigned char *addr, int size);
+};
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetItemNum(int n);
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+/* paf::PhHandler::IsTimerCB on a widget (the callers test the low byte of its result) */
+int NetconfIsTimerCB(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler9IsTimerCBEi");
+#endif
+
+#ifdef __cplusplus
+/* a paf::View::Argument as returned by value (with its string member) */
+class NetconfArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000032BC str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+NetconfArg NetconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
+#ifdef __cplusplus
+/* a job started by func_000193A8 (the caller fills root) */
+typedef struct NetconfJob {
+    paf::PhWidget *root;    /* +0x00 */
+    s32 unk4;
+    s32 unk8;
+} NetconfJob;
+#endif
+
+#ifdef __cplusplus
+typedef void (*NetconfOskDoneCb)(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
+#endif
+
+#ifdef __cplusplus
+/* D_00012F00 (1.00): the on-screen keyboard request in progress (func_00001F50) */
+typedef struct SceUtilityOskParams {
+    SceUtilityDialogBase base;      /* +0x00 */
+    s32 dataCount;                  /* +0x30 */
+    SceUtilityOskData *data;        /* +0x34 */
+    s32 state;                      /* +0x38 */
+    s32 unk3C;
+} SceUtilityOskParams;
+typedef struct NetconfOskState {
+    u8 active;                      /* +0x00 */
+    SceUtilityOskData data;         /* +0x04 */
+    SceUtilityOskParams params;     /* +0x38 */
+    NetconfOskDoneCb cb;            /* +0x78 */
+} NetconfOskState;
+#endif
+
+#ifdef __cplusplus
+/* the page object passed to the dialog launchers (only its root widget at 0x1D0 is used) */
+struct NetconfPage {
+    u8 unk000[0x1D0];
+    paf::PhWidget *root;
+};
+#endif
+
+#ifdef __cplusplus
+/* a page root widget (PhWidget layout not in paf.h yet; flags at 0x1FE/0x1FF set before UpdateCameras) */
+class NetconfRootWidget : public paf::PhWidget {
+public:
+    u8 unk004[0x1FE - 4];
+    u8 unk1FE;
+    u8 unk1FF;
+};
+#endif
+
+#ifdef __cplusplus
+/* D_00012B54 (1.00): the rows of the connection status list (label, value writer) */
+typedef struct NetconfStatusEntry {
+    const char *name;
+    s32 (*func)(paf::PhWidget *w, s32 id);
+} NetconfStatusEntry;
+#endif
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf) */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;   /* low 16 bits: event, high 16 bits: modifier */
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
 #endif
 
 #ifdef __cplusplus
@@ -1144,7 +1191,11 @@ extern u8 D_00012D98[0x80];
 #endif
 extern s32 D_00012EA0;
 extern s32 D_00012EFC;
+#if FW_VERSION == 100 && defined(__cplusplus)
+extern NetconfOskState D_00012F00;
+#else
 extern s8 D_00012F00;
+#endif
 extern u16 D_00012F7C[0x80];
 extern s32 D_0001307C;
 extern u8 D_00013080;
@@ -1778,7 +1829,7 @@ void func_00001EC4(s32 arg0);
 s32 func_00001ED0(void);
 #if FW_VERSION < 282
 #ifdef __cplusplus
-void func_00001F50(const u16 *text, s32 size, s32 type, paf::PhWidget *w, NetconfOskDoneCb cb, const u16 *title);
+s32 func_00001F50(const u16 *text, s32 size, s32 type, paf::PhWidget *w, NetconfOskDoneCb cb, const u16 *title);
 #endif
 #endif
 s32 func_00001FB0(void);
@@ -2269,6 +2320,9 @@ void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A1D0(s32 arg0, void *arg1);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_0000A1F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000A228(paf::PhWidget *w);
 #endif
 void func_0000A2E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A318(void *arg0, s32 arg1);

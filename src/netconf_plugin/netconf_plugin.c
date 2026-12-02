@@ -4660,7 +4660,11 @@ s32 func_00003BFC(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00001EB8(void) {
+    D_00012F00.active = 0;
+}
+#elif FW_VERSION < 282
 void func_00001EB8(void) {
     D_00012F00 = 0;
 }
