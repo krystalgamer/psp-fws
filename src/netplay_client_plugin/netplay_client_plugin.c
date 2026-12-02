@@ -2164,7 +2164,16 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004F14);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003B78);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003C0C);
+s32 func_00003C0C(void) {
+    s32 ret;
+
+    ret = sceNetAdhocDownloadCreateClient(func_000043E0, 0);
+    if (ret >= 0) {
+        ret = sceNetAdhocDownloadStartClient(0x40, 0x1000, 0x40, 0x1000);
+        ret = (ret < 0) ? ret : 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2181,7 +2190,17 @@ s32 func_00003C0C(void) {
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003C60);
+s32 func_00003C60(void) {
+    if (D_0000EAD0 < 0) {
+        return D_0000EAD0;
+    }
+    if (D_00006EA0 != 0) {
+        sce_paf_private_free(D_00006EA0);
+    }
+    D_00006EA0 = 0;
+    D_00006EA4 = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003CC0);
 #endif
