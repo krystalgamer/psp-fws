@@ -86,17 +86,44 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018F24);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00019514(u16 *fd, void *data, s32 size) {
-    return sceIoWrite(*fd, data, size);
+s32 func_00019514(void *fd, void *data, u32 size) {
+    return sceIoWrite(*(u16 *) fd, data, size);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001955C);
+s32 func_0001955C(void *ctx, void *data, u32 size) {
+    SfMemBuf *b;
+    u32 n;
+
+    b = (SfMemBuf *) ctx;
+    if (b->left == 0) {
+        return -1;
+    }
+    if (b->left < size) {
+        n = b->left;
+    } else {
+        n = size;
+    }
+    func_00022F44(b->base + b->pos, data, n);
+    b->left = b->left - n;
+    b->pos = b->pos + n;
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019640);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019798);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001A37C);
+s32 func_0001A37C(char *buf, u32 size, s32 a) {
+    SfWriter w;
+    SfMemBuf b;
+
+    b.base = buf;
+    b.left = size;
+    b.pos = 0;
+    w.write = func_0001955C;
+    w.ctx = &b;
+    return func_00019798(&w, a);
+}
 
 s32 func_0001A3E4(s32 fd, s32 a) {
     SfWriter w;
@@ -104,7 +131,7 @@ s32 func_0001A3E4(s32 fd, s32 a) {
 
     f = fd;
     w.write = func_00019514;
-    w.arg = &f;
+    w.ctx = &f;
     return func_00019798(&w, a);
 }
 #endif
@@ -253,21 +280,100 @@ void func_00022DB8(s32 vpl) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022DF4);
+void *func_00022DF4(s32 size) {
+    s32 vpl;
+    s32 ret;
+    s32 total;
+    void *p;
+    SfBlockHeader *h;
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022EB0);
+    total = size + 0x20;
+    vpl = func_00022D64(total);
+    if (vpl < 0) {
+        return 0;
+    }
+    ret = sceKernelTryAllocateVpl(vpl, total, &p);
+    if (ret < 0) {
+        p = 0;
+    } else {
+        h = (SfBlockHeader *) p;
+        func_00023120(h->magic, D_000256F0);
+        h->vpl = vpl;
+        p = (char *) p + 0x20;
+    }
+    return p;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022F44);
+s32 func_00022EB0(void *p) {
+    s32 vpl;
+    s32 ret;
+    SfBlockHeader *h;
+
+    h = (SfBlockHeader *) ((char *) p - 0x20);
+    if (func_000231F4(h->magic, D_000256F0) != 0) {
+        return -1;
+    }
+    vpl = h->vpl;
+    p = (char *) p - 0x20;
+    ret = sceKernelFreeVpl(vpl, p);
+    func_00022DB8(vpl);
+    return ret;
+}
+
+void *func_00022F44(void *dst, const void *src, u32 n) {
+    u8 *d;
+    const u8 *s;
+
+    d = (u8 *) dst;
+    s = (const u8 *) src;
+    while (n-- != 0) {
+        *d++ = *s++;
+    }
+    return dst;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022FD8);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023050);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023120);
+char *func_00023120(char *dst, const char *src) {
+    char *d;
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023194);
+    d = dst;
+    while ((*d++ = *src++) != 0) {
+    }
+    return dst;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000231F4);
+s32 func_00023194(const char *s) {
+    s32 n;
+
+    n = 0;
+    while (*s++ != 0) {
+        n++;
+    }
+    return n;
+}
+
+s32 func_000231F4(const char *a, const char *b) {
+    const u8 *p;
+    const u8 *q;
+    s32 d;
+
+    p = (const u8 *) a;
+    q = (const u8 *) b;
+    for (;;) {
+        d = *p - *q;
+        if (d != 0) {
+            return d;
+        }
+        if (*p == 0) {
+            return 0;
+        }
+        p++;
+        q++;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023290);
 

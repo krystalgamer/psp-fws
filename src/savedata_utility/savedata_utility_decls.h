@@ -769,11 +769,23 @@ public:
 };
 #endif
 
-/* sysfile output callback + its argument (the -O0 sceLibSysfile code) */
+/* sysfile output callback + its context (the -O0 sceLibSysfile code) */
 typedef struct SfWriter {
-    s32 (*write)(u16 *fd, void *data, s32 size);
-    u16 *arg;
+    s32 (*write)(void *ctx, void *data, u32 size);
+    void *ctx;
 } SfWriter;
+/* a memory output buffer (func_0001955C) */
+typedef struct SfMemBuf {
+    char *base;
+    s32 pos;
+    u32 left;
+} SfMemBuf;
+/* the 0x20-byte header of a VPL block (func_00022DF4) */
+typedef struct SfBlockHeader {
+    char magic[4];
+    s32 vpl;
+    u8 unk8[0x18];
+} SfBlockHeader;
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
@@ -1967,6 +1979,7 @@ extern M2C_UNK D_00025370;
 extern const char D_00025458[];
 extern M2C_UNK D_00025498;
 extern M2C_UNK D_000256A8;
+extern const char D_000256F0[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00025730;
 extern M2C_UNK D_00025774;
 extern s32 D_00025B10;
@@ -2661,7 +2674,8 @@ s32 func_00018E3C(s32);
 #endif
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
-s32 func_00019514(u16 *fd, void *data, s32 size);
+s32 func_00019514(void *fd, void *data, u32 size);
+s32 func_0001955C(void *ctx, void *data, u32 size);
 void func_00019610(s32 arg0, s32 arg1);
 void func_0001962C(s32 arg0, s32 arg1);
 s32 func_00019798(SfWriter *w, s32 a);
@@ -2677,6 +2691,7 @@ void func_0001A2E0(s32 *arg0, s32 arg1);
 void func_0001A2FC(u8 *flags, u8 bits);
 s32 func_0001A30C(s8 *flags, u8 bits);
 void func_0001A320(u8 *flags, u8 bits);
+s32 func_0001A37C(char *buf, u32 size, s32 a);
 s32 func_0001A3E4(s32 fd, s32 a);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
@@ -2712,6 +2727,12 @@ s32 func_0001F664(s32, s32);
 s32 func_00022CF0(s32, s32);
 s32 func_00022D64(s32 size);
 void func_00022DB8(s32 vpl);
+void *func_00022DF4(s32 size);
+s32 func_00022EB0(void *p);
+void *func_00022F44(void *dst, const void *src, u32 n);
+char *func_00023120(char *dst, const char *src);
+s32 func_00023194(const char *s);
+s32 func_000231F4(const char *a, const char *b);
 void func_000237C8(void);
 M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);
@@ -2722,6 +2743,8 @@ M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
 s32 sceKernelDeleteVpl(s32 uid);
+s32 sceKernelFreeVpl(s32 uid, void *data);
+s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
