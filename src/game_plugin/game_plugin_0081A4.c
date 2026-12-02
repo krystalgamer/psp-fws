@@ -91,9 +91,45 @@ s32 func_00008274(struct Unk_func_00008274_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000082D0);
+#if FW_VERSION == 100
+void func_000082D0(Class_00012158 *mgr, f32 time, f32 delay)
+{
+    /* the loop's test stays at the top (not rotated), with 0.0f loaded once before it */
+    f32 zero = 0.0f;
+    PmPageArray::iterator it;
 
+    it = mgr->pages.begin();
+loop:
+    if (it != mgr->pages.end()) {
+        paf::PhWidget *root = (paf::PhWidget *) mgr->view->PageRoot(it->name);
+        root->ShowFade(time, delay != zero, 0);
+        it++;
+        goto loop;
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000082D0);
+#endif
+
+#if FW_VERSION == 100
+void func_00008394(Class_00012158 *mgr, f32 time, f32 delay)
+{
+    /* the loop's test stays at the top (not rotated), with 0.0f loaded once before it */
+    f32 zero = 0.0f;
+    PmPageArray::iterator it;
+
+    it = mgr->pages.begin();
+loop:
+    if (it != mgr->pages.end()) {
+        paf::PhWidget *root = (paf::PhWidget *) mgr->view->PageRoot(it->name);
+        root->HideFade(time, delay != zero, 0);
+        it++;
+        goto loop;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_00008394);
+#endif
 
 #if FW_VERSION < 282
 s32 func_000077D8(void *arg0) {

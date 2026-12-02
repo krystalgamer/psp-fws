@@ -38,15 +38,12 @@ template <> struct PafLE16<0> { u16 v; } __attribute__((packed));
 #endif
 
 
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
     virtual ~Class_00011860();
 };
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
 class Class_00011890 {
 public:
@@ -58,7 +55,11 @@ public:
 /* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */
 class Class_00011AE8 {
 public:
+#if FW_VERSION == 100
+    virtual ~Class_00011AE8() {}
+#else
     virtual ~Class_00011AE8();
+#endif
 };
 #endif
 
@@ -1136,6 +1137,7 @@ int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTime
 #endif
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");
+s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
@@ -1478,6 +1480,12 @@ void func_00008180(Class_00012158 *mgr);
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
 s32 func_00008284(s32 idx, GameSfoInfo *out);
+#ifdef __cplusplus
+void func_000082D0(Class_00012158 *mgr, f32 time, f32 delay);
+#endif
+#ifdef __cplusplus
+void func_00008394(Class_00012158 *mgr, f32 time, f32 delay);
+#endif
 s32 func_00008458(struct Unk_func_00008458_0 *arg0);
 s32 func_00008460(struct Unk_func_00008460_0 *arg0);
 s32 func_00008468(struct Unk_func_00008468_0 *arg0);

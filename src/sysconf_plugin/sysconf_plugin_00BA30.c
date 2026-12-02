@@ -1089,9 +1089,37 @@ s32 func_00017A18(SysconfPageMgr *mgr)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EC2C);
+void func_0000EC2C(SysconfPageMgr *mgr, f32 time, f32 delay)
+{
+    /* the loop's test stays at the top (not rotated), with 0.0f loaded once before it */
+    f32 zero = 0.0f;
+    PmPageArray::iterator it;
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000ECF0);
+    it = mgr->pages.begin();
+loop:
+    if (it != mgr->pages.end()) {
+        paf::PhWidget *root = (paf::PhWidget *) mgr->view->PageRoot(it->name);
+        root->ShowFade(time, delay != zero, 0);
+        it++;
+        goto loop;
+    }
+}
+
+void func_0000ECF0(SysconfPageMgr *mgr, f32 time, f32 delay)
+{
+    /* the loop's test stays at the top (not rotated), with 0.0f loaded once before it */
+    f32 zero = 0.0f;
+    PmPageArray::iterator it;
+
+    it = mgr->pages.begin();
+loop:
+    if (it != mgr->pages.end()) {
+        paf::PhWidget *root = (paf::PhWidget *) mgr->view->PageRoot(it->name);
+        root->HideFade(time, delay != zero, 0);
+        it++;
+        goto loop;
+    }
+}
 
 s32 func_0000EDB4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);

@@ -14,8 +14,29 @@
 
 /* PageManager's page-name stack (a vector of 12-byte strings). Each module has its own out-of-line copy
    of the destructor; map _ZN11PmPageArrayD1Ev to it with an asm alias while it is still asm. */
+/* an entry of PageManager's page stack */
+struct PmPage {
+    const char *name;
+    s32 unk4;
+    s32 unk8;
+};
 class PmPageArray {
 public:
+    /* (the iterator has a user copy ctor: it lives in memory, as in the original loops) */
+    class iterator {
+    public:
+        iterator() {}
+        iterator(PmPage *q) : p(q) {}
+        iterator(const iterator &o) : p(o.p) {}
+        bool operator!=(const iterator &o) const { return p != o.p; }
+        iterator operator++(int) { iterator t = *this; p++; return t; }
+        PmPage *operator->() const { return p; }
+
+        PmPage *p;
+    };
+    iterator begin() { return iterator((PmPage *) items); }
+    iterator end() { return iterator((PmPage *) items + count); }
+
     void *items;
     s32 count;
     s32 capacity;

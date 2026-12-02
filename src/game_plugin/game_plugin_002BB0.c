@@ -168,7 +168,21 @@ void func_000035AC(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
+{
+    s32 data = e->unkC;
+    s32 id = e->unk10;
+    sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
+    if (!(u8) w->KillTimerCB(id + 0x10000000)) {
+        func_00002A60(w, func_000029F0, (void *) data);
+    } else {
+        w->SetTimeout(data + 0x10000000, 500.0f, func_000026F0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035B4);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005B90);
@@ -445,6 +459,54 @@ Str_00000E88 &Str_00000E88::Assign(const u16 *s, s32 n)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003F78);
 #endif
 
+#if FW_VERSION == 100
+/* heap buffers (real names unknown; named after their vtables D_00011AC8 / D_00010BE8 = vtable + 8) */
+class Class_00011AC8 : public Class_00011AE8 {
+public:
+    virtual ~Class_00011AC8();
+    s32 unk04;
+    void *buf;              /* +0x08 */
+    void *heap;             /* +0x0C */
+};
+class Class_00010BE8 : public Class_00011AE8 {
+public:
+    virtual ~Class_00010BE8();
+    s32 unk04;
+    void *buf;              /* +0x08 */
+    void *heap;             /* +0x0C */
+};
+__asm__(".globl _ZTV14Class_00011AC8\n_ZTV14Class_00011AC8 = D_00011AC8 - 8\n");
+__asm__(".globl _ZTV14Class_00010BE8\n_ZTV14Class_00010BE8 = D_00010BE8 - 8\n");
+
+Class_00011AC8::~Class_00011AC8()
+{
+    if (buf != 0) {
+        Heap_Free(heap, 0, buf);
+    }
+}
+
+Class_00010BE8::~Class_00010BE8()
+{
+    if (buf != 0) {
+        Heap_Free(heap, 0, buf);
+    }
+}
+
+/* Class_00011AE8's destructor is inline (inlined into the two above); its out-of-line copies (the decls'
+   #pragma interface suppresses gcc's) */
+void Class_00011AE8_D1(Class_00011AE8 *p) __asm__("_ZN14Class_00011AE8D1Ev");
+void Class_00011AE8_D1(Class_00011AE8 *p)
+{
+    p->Class_00011AE8::~Class_00011AE8();
+}
+
+void Class_00011AE8_D0(Class_00011AE8 *p) __asm__("_ZN14Class_00011AE8D0Ev");
+void Class_00011AE8_D0(Class_00011AE8 *p)
+{
+    p->Class_00011AE8::~Class_00011AE8();
+    operator delete(p);
+}
+#else
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D98);
 
@@ -458,6 +520,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003EA8);
 #if FW_VERSION < 350
 Class_00011AE8::~Class_00011AE8() {
 }
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

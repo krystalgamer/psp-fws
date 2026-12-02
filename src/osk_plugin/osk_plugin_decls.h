@@ -409,12 +409,19 @@ struct Unk_func_0000D85C_0 {
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+/* the (empty) allocator; its empty user dtor gives callers a stack temporary */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 class VWStr {
 public:
     VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) { Assign(s); }
     ~VWStr();
     u16 *buf;
     s32 len;
+    VAlloc alloc;
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s);

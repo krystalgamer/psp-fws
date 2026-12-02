@@ -1,0 +1,184 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "game_plugin_decls.h"
+
+/* the module's instances of paf::MiconRCPtr (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00000A78>::AddRef();
+template <> void paf::MiconRCPtr<Mp_00000AA8>::AddRef();
+template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
+template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
+template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
+
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_000014BC);
+
+INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00001614);
+
+INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00001CC8);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011980);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011990);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_000119A0);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_000119C4);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_000119D0);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_000119F8);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A08);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A18);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00010B38);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A28);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A30);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A3C);
+
+INCLUDE_RODATA("nonmatchings/game_plugin_0014BC", D_00011A4C);
+
+INCLUDE_ASM("nonmatchings/game_plugin_0014BC", func_00002104);
+
+void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 temp_s1;
+
+    if (func_00002B38() == 0) {
+        if (D_00011680 == 0) {
+
+        } else {
+            w->KillTimerCB(2);
+            temp_s1 = D_00011580;
+            ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
+            ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
+        }
+    }
+}
+
+void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    paf::PhXmList *list = D_00011674_v100;
+    s32 focus = list->GetFocus();
+    s32 start = D_00011674_v100->unk33C - D_00011674_v100->unk338;
+    s32 last = D_00011674_v100->unk33C + (D_00011674_v100->unk334 - D_00011674_v100->unk338) - 1;
+    s32 i;
+
+    if (D_000115B0.unk08 < last + 1 - start) {
+        last = start + D_000115B0.unk08 - 1;
+    }
+    for (i = start; i < last + 1; i++) {
+        GameListEntry *e = (GameListEntry *) D_000115B0.Find(i);
+        if (e == 0) {
+            break;
+        }
+        e->jobA.state = 1;
+        e->jobA.job = Job_Start(0, (s32 (*)(void *)) func_000014BC, e, -1, -1, func_00001614);
+        D_0001167C++;
+        vsh::BusyIcon_Inc();
+    }
+    VListItem *item = D_000115B0.Find(focus);
+    if (item != 0) {
+        GameListEntry *e = (GameListEntry *) item;
+        e->jobB.state = 1;
+        e->jobB.job = Job_Start(0, func_00001CC8, e, -1, -1, func_00002104);
+        D_0001167C++;
+        vsh::BusyIcon_Inc();
+    }
+    D_00011680 = 1;
+}
+
+void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 temp_s0;
+
+    if (D_0001167C != 0) {
+
+    } else {
+        w->KillTimerCB(1);
+        temp_s0 = D_00011678;
+        if (temp_s0 == 0) {
+
+        } else {
+            sceVshCommonGui_57F57F40(temp_s0);
+            operator delete((void *) (temp_s0));
+        }
+        D_00011678 = 0;
+        vsh::ShowButtonNavigation_Enter((bool) 0);
+        vsh::ShowButtonNavigation_Back((bool) 0);
+        D_0001157C.PageManager::ReturnTopmenu(2);
+        InputDevice_PspPad_Unlock();
+    }
+}
+
+void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 gui;
+
+    if (D_0001167C == 0) {
+        w->KillTimerCB(1);
+        gui = D_00011678;
+        if (gui != 0) {
+            sceVshCommonGui_57F57F40(gui);
+            operator delete((void *) gui);
+        }
+        D_00011678 = 0;
+        D_000115B0.Reset();
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_0001157C.ReturnTopmenu(2);
+        InputDevice_PspPad_Unlock();
+    }
+}
+
+void func_000029F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_0001167C == 0) {
+        w->KillTimerCB(1);
+        w->SetTimeout((s32) arg + 0x10000000, 500.0f, func_000026F0, 0);
+        InputDevice_PspPad_Unlock();
+    }
+}
+
+void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
+{
+    InputDevice_PspPad_Lock();
+    w->SetInterval(1, 100.0f, cb, arg);
+    D_000115B0.CancelJobs();
+}
+
+void func_00002A98(s32 arg0, void *arg1) {
+    if (M2C_FIELD(arg1, u16 *, 4) == 0x401) {
+        if (M2C_FIELD(arg1, s32 *, 0xC) == 0) {
+            func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
+        }
+    }
+}
+
+void func_00002ADC(paf::PhWidget *w, bool start)
+{
+    if (start) {
+        func_00002A60(w, func_00002918, 0);
+    } else {
+        func_00002A60(w, func_00002880, 0);
+    }
+}
+
+void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg)
+{
+    func_00002A60(w, cb, arg);
+}
+
+s32 func_00002B38(void) {
+    return D_0001167C;
+}
+#endif
