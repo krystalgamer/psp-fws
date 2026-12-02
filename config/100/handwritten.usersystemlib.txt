@@ -1,0 +1,5 @@
+# 1.00: mfie/mtie as .word + nop padding (no psp-as mnemonic); uOFW usersystemlib/intr.S; C attempts failed (w-c8)
+sceKernelCpuSuspendIntr  # mfie/mtie .word, 7-nop pipeline padding
+sceKernelCpuResumeIntr  # mtie .word + nop padding
+sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word + nop padding
+sceKernelIsCpuIntrEnable  # mfie .word, jr with nop tail padding
