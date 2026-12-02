@@ -38,11 +38,16 @@ namespace vsh {
 }
 }
 namespace paf {
-class PhXmList {
+class PhXmList : public PhWidget {
 public:
     static int UpdateItems();
+    static const char *WidgetType();
+    int SetItemType(int, int);
 };
 }
+/* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
+#define PHOTO_WIDGET_CAST(T, W) \
+    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
 class PhHandler {
 public:
@@ -504,6 +509,16 @@ public:
     virtual ~PhotoListener();
     virtual void OnEvent(s32 widget, void *event, void *arg); /* +0x8 */
     virtual void OnEvent2(s32 a, s32 b, s32 c);             /* +0xC */
+};
+#endif
+
+#ifdef __cplusplus
+/* the object in D_00031B48 (real class unknown): vtable slot 1 shuts it down, then it is deleted
+   (no virtual destructor) */
+class PhotoTask {
+public:
+    virtual void vfunc00();
+    virtual void Term(); /* +0x4 */
 };
 #endif
 
@@ -1329,6 +1344,7 @@ typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
 typedef struct PhotoListener PhotoListener;
+typedef struct PhotoTask PhotoTask;
 typedef struct Rc_00003814 Rc_00003814;
 typedef struct Str_0000389C Str_0000389C;
 typedef struct Str_000038CC Str_000038CC;
@@ -1538,6 +1554,9 @@ struct PhXmList {
 struct PhotoListener {
     void *vptr;
 };
+struct PhotoTask {
+    void *vptr;
+};
 struct Rc_00003814 {
     void *vptr;
 };
@@ -1628,6 +1647,7 @@ extern void *D_00031B38;
 extern void *D_00031B3C;
 extern struct Unk_D_00031B40 *D_00031B40;
 extern s32 D_00031B44;
+extern PhotoTask *D_00031B48;
 extern struct Unk_D_00031B84 *D_00031B84;
 extern u8 D_00031BB9;
 extern s8 D_00031BE4;
@@ -1796,12 +1816,15 @@ void func_00002360(s32 arg0, void *arg1);
 void func_000023AC(s32 arg0, void *arg1);
 void func_000023F8(s32 arg0, void *arg1);
 void func_00002444(s32 arg0, void *arg1);
+void func_000025C4(s32 widget, void *event);
 void func_00002764(s32 arg0, void *arg1);
 void func_000027FC(s32 arg0, void *arg1);
 void func_00002838(s32 arg0, void *arg1);
 void func_00002874(s32 arg0, void *arg1);
+void func_000028B0(paf::PhWidget *w);
 void func_00002914(void *arg0, void *arg1);
 void func_00002940(void *arg0, void *arg1);
+void func_0000296C(void);
 void func_00002E40(s32 arg0);
 void func_00002E6C(void **arg0);
 void func_00002E94(void **arg0);
@@ -2014,6 +2037,7 @@ void func_000115D8(M2C_UNK **arg0);
 s32 func_00011848(void);
 s32 func_00011B28(void);
 s32 func_00011E20(s32, s32, s32);
+void func_0001202C(s32 arg0, s32 arg1);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);

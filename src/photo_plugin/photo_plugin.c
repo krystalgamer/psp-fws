@@ -1032,7 +1032,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000026B4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000025C4);
+void func_000025C4(s32 widget, void *event) {
+    void *p;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        if (func_000120D0((s32)p) != 0) {
+            func_0001202C((s32)p, 1);
+        } else {
+            func_00021004((s32)p);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -1075,7 +1089,17 @@ void func_00002874(s32 arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION < 350
+void func_000028B0(paf::PhWidget *w) {
+    paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, w);
+
+    if (list != 0) {
+        list->SetItemType(8, 0xFFFF);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
+#endif
 
 void func_00002914(void *arg0, void *arg1) {
     void *p = (void *)D_00031DE0;
@@ -1093,7 +1117,17 @@ void func_00002940(void *arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION < 350
+void func_0000296C(void) {
+    if (D_00031B48 != NULL) {
+        D_00031B48->Term();
+        delete D_00031B48;
+        D_00031B48 = NULL;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000296C);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000027E8);
