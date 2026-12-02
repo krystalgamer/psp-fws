@@ -66,11 +66,53 @@ INCLUDE_ASM("nonmatchings/ctrl", func_00000300);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00000294(void) {
+    if (D_00001D70.unk18 != 0) {
+        sceKernelSetAlarm(700, func_00001220, NULL);
+        return -1;
+    }
+    if (D_00001D70.samplingCycle != 0)
+        return -1;
+    if (D_00001D70.unk14 & 1)
+        return -1;
+    D_00001D70.unk14 |= 1;
+    if (D_00001D70.samplingMode == 0)
+        D_00001D70.unk28 = 7;
+    else
+        D_00001D70.unk28 = 8;
+    D_00001D70.unk29 = 2;
+    sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_000003D4, NULL);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_00000294);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00000334(void) {
+    if (D_00001D70.unk18 != 0) {
+        sceKernelSetAlarm(700, func_00001220, NULL);
+        return -1;
+    }
+    if (D_00001D70.samplingCycle == 0)
+        return -1;
+    if (D_00001D70.unk14 & 1)
+        return -1;
+    D_00001D70.unk14 |= 1;
+    if (D_00001D70.samplingMode == 0)
+        D_00001D70.unk28 = 7;
+    else
+        D_00001D70.unk28 = 8;
+    D_00001D70.unk29 = 2;
+    sceSysconCmdExecAsync(D_00001D70.sysconPacket, 1, func_000003D4, NULL);
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/ctrl", func_00000334);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
