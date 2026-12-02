@@ -3591,9 +3591,23 @@ s32 func_00006CFC(struct Unk_func_00006CFC_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006D38);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00005014(void)
+{
+    if ((u32) (D_0001309C - 2) < 3) {
+        SysconfSetEnterString(vsh::GetString_Enter((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+    } else {
+        vsh::ShowButtonNavigation_Enter(false);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005014);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006EDC);
 #endif
 
@@ -5870,7 +5884,23 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A504);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CB48);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000CBBC(void)
+{
+    s32 type;
+    s32 ret = sceIoDevctl(D_0001BDEC, 0x2125802, 0, 0, &type, 4);
+
+    if (ret == 0) {
+        ret = 1;
+        if (type != 0x11) {
+            ret = (type == 0x41) << 1;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CBBC);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CC1C);
 
@@ -6858,7 +6888,17 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CC8C);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000144FC);
 
+#if FW_VERSION == 100
+void func_0001467C(paf::PhNumSpin *spin, s32 v)
+{
+    Str_0000077CLocal name(spin->unk4);
+    s32 i = name.str[name.str.len - 1] - '0';
+
+    D_0001F84C[i] = v;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0001467C);
+#endif
 
 #if FW_VERSION == 100
 void func_0000BF88(s32 err, s32 index)

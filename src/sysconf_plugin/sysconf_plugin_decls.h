@@ -182,9 +182,18 @@ public:
     Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
     Str_0000077C &Assign(const char *s, s32 len) __asm__("func_00003BCC");
     void Assign(const char *s) __asm__("func_000038AC");
+    char operator[](s32 i) const { return buf[i]; }
     char *buf;
     s32 len;
     s32 unk8;
+};
+/* a named Str_0000077C local takes 0x14 bytes (see idioms.md "VWStrLocal") */
+class Str_0000077CLocal {
+public:
+    Str_0000077CLocal() {}
+    Str_0000077CLocal(const char *s) : str(s) {}
+    Str_0000077C str;
+    s32 unk0C[2];
 };
 /* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
 class SysconfArg {
@@ -205,6 +214,14 @@ public:
     char *buf;
     ~Str_00000B48();
 };
+extern "C++" {
+enum Locale {};
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale l);
+}
+}
+/* vsh::SetButtonNavigationString_Enter returns the previous string (a Str_00000B48) */
+Str_00000B48 SysconfSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
 #endif
 
 /* D_0001D0AC: the time zone city table (0x6D entries of 0x44 bytes, "samoa" first) */
@@ -415,6 +432,7 @@ typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
 typedef struct Str_0000077C Str_0000077C;
+typedef struct Str_0000077CLocal Str_0000077CLocal;
 typedef struct Str_00000B48 Str_00000B48;
 typedef struct SysconfArg SysconfArg;
 typedef struct SysconfPageMgr SysconfPageMgr;
@@ -469,6 +487,11 @@ struct Str_0000077C {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
+};
+struct Str_0000077CLocal {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unk0C[2];
 };
 struct Str_00000B48 {
     void *vptr;
@@ -556,6 +579,7 @@ extern s32 D_0001B730;
 extern const char D_0001B938[];
 extern const char D_0001BB84[];
 extern const char D_0001BD2C[];
+extern const char D_0001BDEC[];
 extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
 extern const char D_0001CC14[];
@@ -762,6 +786,7 @@ void func_00004DB0(void);
 void func_00004DD0(void);
 void func_00004E4C(s32 arg0);
 M2C_UNK func_00004FCC(M2C_UNK, M2C_UNK);
+void func_00005014(void);
 void func_0000502C_v260(void);
 void func_00005048(void);
 void func_00005068(void);
@@ -931,6 +956,7 @@ void func_0000CAB0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CB08(void);
 void func_0000CB74(void);
 void func_0000CB7C(void);
+s32 func_0000CBBC(void);
 #ifdef __cplusplus
 void func_0000CC88(paf::PhXmList *list);
 #endif
@@ -1144,6 +1170,7 @@ void func_00017B7C(void);
 M2C_UNK func_00017BD4(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);
