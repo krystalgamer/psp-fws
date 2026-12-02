@@ -2923,7 +2923,23 @@ Str_000032BC::~Str_000032BC() {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00000B10(s32 type, s32 v) {
+    switch (type) {
+    case 0:
+    default:
+        D_00012C2C = v;
+        D_00012C28 |= 8;
+        break;
+    case 1:
+        D_00012C28 |= 2;
+        break;
+    case 2:
+        D_00012C28 |= 1;
+        break;
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000B10);
 #endif
 
@@ -3446,7 +3462,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002ACC);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00001954(void) {
+    char info[0x80];
+
+    func_00000F18(9, info);
+    if (func_00001878(9) != 0 && sce_paf_private_strncmp(info, D_00010C90, 16) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001954);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000019B0);
 #endif
@@ -9507,7 +9535,17 @@ s32 func_00008A58(void) {
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008A64);
 
+#if FW_VERSION == 100
+void func_00008B60(void) {
+    func_00008BEC();
+    D_00013150 = 0;
+    D_00013154 = 0;
+    D_0001315C = 0;
+    D_00013158 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008B60);
+#endif
 #endif
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001E458);
@@ -12865,7 +12903,16 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DB5C_v150);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000CC04);
+s32 func_0000CC04(void)
+{
+    if (D_000131C4.count == 0) {
+        return -1;
+    }
+    const char *name = D_000131C4.top().name;
+    D_000131C0->PageClose(name);
+    func_0000DFB4(&D_000131C4);
+    return 0;
+}
 
 s32 func_0000CC68(void)
 {
@@ -13267,7 +13314,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E1F8);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E274);
 
+#if FW_VERSION == 100
+void func_0000E2A8_w(s32 v, u16 *out, s32 size) {
+    char buf[16];
+
+    sce_paf_private_sprintf(buf, "%ld", v);
+    sceCccUTF8toUTF16(out, size, buf);
+}
+/* an unreferenced empty string literal follows "%ld" */
+__asm__(".section .rodata\n.space 4\n.previous");
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000E2A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B90);
 #endif

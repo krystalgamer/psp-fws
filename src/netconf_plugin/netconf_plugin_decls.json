@@ -55,6 +55,7 @@
   "func_00000820": "s32 func_00000820(void);",
   "func_0000097C": "s32 func_0000097C(s32);",
   "func_00000AA4": "void func_00000AA4(void);",
+  "func_00000B10": "void func_00000B10(s32 type, s32 v);",
   "func_00000C60": "void func_00000C60(void);",
   "func_00000C80": "s32 func_00000C80(void);",
   "func_00000CE4": "s32 func_00000CE4(s32 arg0);",
@@ -390,7 +391,7 @@
   "func_00008AFC": "void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);",
   "func_00008B60": "void func_00008B60(void);",
   "func_00008B9C": "#if FW_VERSION == 100\nvoid func_00008B9C(void);\n#endif",
-  "func_00008BEC": "s32 func_00008BEC(void);",
+  "func_00008BEC": "void func_00008BEC(void);",
   "func_00008CE8": "void func_00008CE8(void);",
   "func_00008D1C": "#ifdef __cplusplus\ns32 func_00008D1C(paf::PhWidget *w, s32 index, s32 a);\n#endif",
   "func_00008D44": "void func_00008D44(void);",
@@ -873,6 +874,7 @@
   "sce_paf_private_memset": "void *sce_paf_private_memset(void *dst, s32 c, u32 n);",
   "sce_paf_private_sprintf": "s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
+  "sce_paf_private_strncmp": "int sce_paf_private_strncmp(const char *a, const char *b, unsigned int n);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {

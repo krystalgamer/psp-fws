@@ -1305,6 +1305,7 @@ s32 func_000007CC(void *);
 s32 func_00000820(void);
 s32 func_0000097C(s32);
 void func_00000AA4(void);
+void func_00000B10(s32 type, s32 v);
 void func_00000C60(void);
 s32 func_00000C80(void);
 s32 func_00000CE4(s32 arg0);
@@ -1672,7 +1673,7 @@ void func_00008B60(void);
 #if FW_VERSION == 100
 void func_00008B9C(void);
 #endif
-s32 func_00008BEC(void);
+void func_00008BEC(void);
 void func_00008CE8(void);
 #ifdef __cplusplus
 s32 func_00008D1C(paf::PhWidget *w, s32 index, s32 a);
@@ -2195,6 +2196,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *dst, s32 c, u32 n);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
+int sce_paf_private_strncmp(const char *a, const char *b, unsigned int n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus
