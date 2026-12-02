@@ -5,10 +5,10 @@
 #include "common.h"
 #include "osk_plugin_decls.h"
 
-template <> paf::SurfaceRCPtr<Rc_00005664> &paf::SurfaceRCPtr<Rc_00005664>::operator=(Rc_00005664 *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
-/* the module's instance of the paf smart pointer for Rc_00005664 (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000000);
@@ -3147,26 +3147,26 @@ void VWStr::Assign(const u16 *s) {
 #if FW_VERSION >= 102 && FW_VERSION < 260
 void func_0000547C(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
+    ((paf::SurfaceRCPtr<paf::Surface> *) arg0)->AddRef();
 }
 #endif
 
 #if FW_VERSION < 260
-void func_0000545C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
+    this->ptr = p;
+    AddRef();
 }
 #endif
 
 #if FW_VERSION == 100
 void func_0000547C(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
-    ((paf::SurfaceRCPtr<Rc_00005664> *) arg0)->AddRef();
+    ((paf::SurfaceRCPtr<paf::Surface> *) arg0)->AddRef();
 }
 #endif
 
 #if FW_VERSION < 260
-template <> paf::SurfaceRCPtr<Rc_00005664> &paf::SurfaceRCPtr<Rc_00005664>::operator=(Rc_00005664 *p) {
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
             delete this->ptr;
@@ -3208,7 +3208,7 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-template <> void paf::SurfaceRCPtr<Rc_00005664>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }

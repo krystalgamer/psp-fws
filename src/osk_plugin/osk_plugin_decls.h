@@ -221,15 +221,6 @@ struct OskEdit {
 };
 #endif
 
-#ifdef __cplusplus
-/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005664) */
-class Rc_00005664 {
-public:
-    virtual ~Rc_00005664();
-    s32 refCount;
-};
-#endif
-
 /* utility dialog parameters (pspsdk names) */
 typedef struct SceUtilityDialogCommon {
     u32 size;               /* +0x00 */
@@ -425,7 +416,6 @@ typedef struct PhButton PhButton;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
-typedef struct Rc_00005664 Rc_00005664;
 typedef struct Str_000053AC Str_000053AC;
 typedef struct VWStr VWStr;
 struct Class_00010920 {
@@ -455,9 +445,6 @@ struct PhSRender {
     void *vptr;
 };
 struct PhText {
-    void *vptr;
-};
-struct Rc_00005664 {
     void *vptr;
 };
 struct Str_000053AC {
@@ -752,7 +739,6 @@ void func_0000538C(void);
 s32 func_000053DC(s32);
 #endif
 void func_000053E8(void);
-void func_0000545C(s32 *arg0, s32 arg1);
 void func_0000547C(s32 *arg0, s32 *arg1);
 s32 func_00005664(s32);
 void func_000057A8(OskRepeat *r);
