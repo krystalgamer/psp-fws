@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, common_gui]
       - [0x4B8, c, common_gui_000438]
+      - [0x3930, c, common_gui_0038B0]
       - [0x39F8, c, common_gui_0008C8]
       - [0x4500, c, common_gui_0016E8]
       - [0x577C, c, common_gui_crtend]

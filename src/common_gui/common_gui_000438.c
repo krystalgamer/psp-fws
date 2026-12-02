@@ -382,19 +382,21 @@ INCLUDE_ASM("nonmatchings/common_gui_000438", func_00004F24);
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00004FEC);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p) {
     r->ptr = p;
     r->AddRef();
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00003508(void **arg0, void *arg1) {
     *arg0 = arg1;
     func_000008A8(arg0);
 }
 #endif
 
+#if FW_VERSION < 201
 void func_00003528(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_00003588((s32) arg0);
@@ -404,6 +406,7 @@ void func_00003548(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_000035B8((s32) arg0);
 }
+#endif
 
 #if FW_VERSION == 100
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
@@ -411,7 +414,9 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
         ptr->refCount++;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000008A8(void **arg0) {
     void *temp_a0;
 
@@ -422,6 +427,7 @@ void func_000008A8(void **arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_00003588);
 
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000035B8);
@@ -645,13 +651,15 @@ void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000038B0);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_000009F0);
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_000008A8(void **arg0) {
     struct Unk_func_000008A8_temp_a0 *temp_a0;
 

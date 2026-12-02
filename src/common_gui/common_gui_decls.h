@@ -107,6 +107,20 @@ struct CgDialogCtx {
 };
 #endif
 
+#ifdef __cplusplus
+/* a page switch done on close: activate one page, close another */
+struct CgPageSwitch {
+    u8 unk0[0x10];
+    paf::View *view;        /* 0x10 */
+    const char *close;      /* 0x14 */
+    const char *activate;   /* 0x18 */
+};
+struct CgTextBox {
+    u8 unk0[0x10];
+    paf::PhWidget *text;    /* 0x10 */
+};
+#endif
+
 /* interface 1 of the "system_plugin" view (function table) */
 typedef struct CgSysIface {
     void *unk0[16];
@@ -307,6 +321,7 @@ void func_00000888(void **arg0, void **arg1);
 void func_000008A8(void **arg0);
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_000009F0(CgPageSwitch *p);
 s32 func_00000AC8(s32 type, CgTextItem *item);
 void func_00000D4C(s32 kind);
 void func_00000E24(s32 result, CgDialogCtx *ctx);
@@ -338,6 +353,7 @@ s32 func_00003588(s32);
 s32 func_000035B8(s32);
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_000038B0(CgPageSwitch *p);
 bool func_00003A50(s32 type);
 void func_000044F8(void);
 void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
@@ -384,6 +400,7 @@ void sceVshCommonGui_8F414E35(s32 *arg0);
 void sceVshCommonGui_9F196654(s32 *arg0);
 void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2);
 s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f);
+s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind);
 s32 sceVshCommonGui_C1660004(void);
 void sceVshCommonGui_C9529428(void);
 #if FW_VERSION < 260
