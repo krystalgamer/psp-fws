@@ -40,6 +40,8 @@ public:
     static FixedAlloc *Instance();
     int Unlock(const char *name);
 };
+/* vsh::OptionMenu::UpdateItems called without an object */
+void OptionMenuUpdateItems() __asm__("_ZN3vsh10OptionMenu11UpdateItemsEv");
 }
 }
 #endif
@@ -689,6 +691,7 @@ extern s32 D_000130DC[];
 extern s32 D_000130F4[];
 extern s32 D_00013104[];
 extern s32 D_00013118[];
+extern Locale D_00013150[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];
 extern s32 D_0001316C[];
