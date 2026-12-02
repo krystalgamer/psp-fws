@@ -845,6 +845,20 @@ typedef struct VmCtrlData {
     u8 rsrv[6];
 } VmCtrlData;
 
+#ifdef __cplusplus
+/* the main object's disc/content info at 0x8C (filled by func_0000D93C) */
+struct VmDiscInfo {
+    s32 unk0[2];
+    Str_0000F020 title;     /* +0x08 */
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    Str_0000F020 unk1C;
+    s32 unk24;
+    u8 unk28;
+};
+#endif
+
 /* interface 1 of the plugin view D_0001A814 */
 typedef struct VmIface1A814 {
     void *unk0[11];
@@ -958,14 +972,7 @@ struct Unk_D_0003089C {
     VmMainContent *unk70;
     s32 unk74;
     VshDims dims;           /* 0x78 */
-    s32 unk8C[2];
-    Str_0000F020 unk94;
-    s32 unk9C;
-    s32 unkA0;
-    s32 unkA4;
-    Str_0000F020 unkA8;
-    s32 unkB0;
-    s32 unkB4;
+    VmDiscInfo disc;        /* 0x8C */
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
     VmMainIfaceBC *unkBC;   /* interface 1 of view */
     VmMainC0 *unkC0;

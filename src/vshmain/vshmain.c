@@ -6640,10 +6640,11 @@ void func_0000746C(s32 a) {
 }
 
 void func_000074EC(const char *arg0) {
-    void *sp0;
+    s32 count;
+
     if (D_0003089C->unk3C == 0) {
-        sceVshCommonUtil_5A3449D5(&sp0);
-        D_0003089C->unkA4 = sp0;
+        sceVshCommonUtil_5A3449D5(&count);
+        D_0003089C->disc.unk18 = count;
         func_00006378(D_0003089C->unk40, D_0003089C->unk44);
     } else {
         func_00008224();
