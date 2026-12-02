@@ -329,6 +329,22 @@ public:
 
 typedef float f32;
 
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -778,6 +794,7 @@ s32 func_00001850(s32 i);
 s32 func_00001878(s32 i);
 s32 func_000018A0(void);
 void func_000018AC(s32 v);
+s32 func_000018E8(void);
 s32 func_00001954(void);
 s32 func_000019A0(void);
 s32 func_000019B0(void);
@@ -790,7 +807,7 @@ s32 func_00001C40(void);
 s32 func_00001C4C(s32 arg0);
 s32 func_00001C5C(void);
 s32 func_00001C68(struct Unk_func_00001C68_0 *arg0);
-s32 func_00001D54(s32 arg0);
+s32 func_00001D54(void);
 void func_00001D60(s32 arg0);
 void func_00001D64(void);
 s32 func_00001D6C(void);
@@ -845,7 +862,7 @@ s32 func_000032EC(s32);
 s32 func_0000331C(s32, s32);
 void func_0000333C(void);
 void func_00003364(s32 arg0);
-s32 func_0000336C(s32 arg0);
+s32 func_0000336C(s32 *state);
 s32 func_00003388(s32, s32);
 void func_000033B4(s32 arg0, s32 arg1);
 s32 func_000033E0(s32 arg0, s32 arg1);
@@ -891,7 +908,7 @@ s32 func_00003CF4(void);
 s32 func_00003D8C(s32 arg0);
 s32 func_00003E08(void);
 s32 func_00003E5C(s32);
-s32 func_00003E74(s32 arg0);
+s32 func_00003E74(s32 *state);
 s32 func_00003EE8(s32 arg0, s32 arg1);
 s32 func_00003F6C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 s32 func_00004040(s32 arg0);
@@ -960,7 +977,7 @@ s32 func_00005A9C(void);
 void func_00005B20(void);
 void func_00005B54(void);
 s32 func_00005BBC(void);
-M2C_UNK func_00005C24(M2C_UNK);
+M2C_UNK func_00005C24(s32 mode);
 void func_00005CB8(s32 arg0, void *arg1);
 void func_00005D08(s32 arg0, void *arg1);
 s32 func_00005E30(s32, s32);
@@ -1050,6 +1067,7 @@ s32 func_00008B60(void);
 void func_00008B9C(void);
 #endif
 s32 func_00008BEC(void);
+void func_00008CE8(void);
 s32 func_00008D1C(s32, s32, s32);
 void func_00008D60(void);
 void func_00008D84(s8 arg0);
@@ -1108,7 +1126,7 @@ s32 func_0000A090(s32 v);
 s32 func_0000A094(s32, s32);
 s32 func_0000A0A8(void);
 void func_0000A0B4(void *arg0);
-s32 func_0000A0F8(void);
+void func_0000A0F8(void);
 void func_0000A19C(void);
 void func_0000A1B0(s32 arg0, void *arg1);
 void func_0000A1D0(s32 arg0, void *arg1);
@@ -1435,12 +1453,12 @@ M2C_UNK sceNetAdhocctlScan(...);
 s32 sceNetApctlAddHandler(M2C_UNK *, M2C_UNK);
 s32 sceNetApctlAddInternalHandler(M2C_UNK *, M2C_UNK);
 s32 sceNetApctlConnect(s32);
-s32 sceNetApctlDisconnect(...);
+s32 sceNetApctlDisconnect(void);
 s32 sceNetApctlGetBSSDescEntry(s32, s32, s32);
 s32 sceNetApctlGetBSSDescIDList(s32, s32);
 s32 sceNetApctlGetInfo(s32, s32);
-s32 sceNetApctlGetState(s32);
-s32 sceNetApctlScan(...);
+s32 sceNetApctlGetState(s32 *state);
+s32 sceNetApctlScan(void);
 M2C_UNK sceNetEtherNtostr(void *, s32);
 s32 sceNetGetLocalEtherAddr(void *);
 s32 sceNetWisprStart(s32);

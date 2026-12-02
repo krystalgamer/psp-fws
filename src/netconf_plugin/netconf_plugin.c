@@ -3330,7 +3330,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00003270);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000032F4);
 
-s32 func_0000336C(s32 arg0) {
+s32 func_0000336C(s32 *arg0) {
     s32 temp_s0;
     s32 var_v0;
 
@@ -3546,7 +3546,22 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001CD0);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001CFC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001D28);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00001D54(void)
+{
+    s32 state;
+    s32 ret = sceNetApctlGetState(&state);
+
+    if (ret != 0) {
+        return ret;
+    }
+    return state == 4;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001D54);
 #endif
 
@@ -3619,7 +3634,7 @@ s32 func_00003E08(void) {
     return var_v0;
 }
 
-s32 func_00003E74(s32 arg0) {
+s32 func_00003E74(s32 *arg0) {
     s32 temp_s0;
     s32 var_v0;
 
@@ -6266,11 +6281,20 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006014);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006574);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A0F8);
+#if FW_VERSION == 100
+void func_0000A0F8(void)
+{
+    if (func_000018E8()) {
+        func_00005C24(2);
+    } else {
+        func_00005C24(0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000A0F8);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00006120);
 #endif
 
@@ -8411,7 +8435,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000105BC);
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008BEC);
+#endif
 
+#if FW_VERSION == 100
+void func_00008CE8(void)
+{
+    if (D_0001315C == 3) {
+        func_00008B9C();
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008CE8);
 #endif
 
@@ -11475,9 +11510,21 @@ s32 func_0000D2DC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D2EC);
+#if FW_VERSION == 100
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w)
+{
+    if (w == 0) {
+        return 0;
+    }
+    return (paf::PhWidget *) w->GetChild(1);
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D2EC);
+#endif
+
+#if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D31C);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D3B4);
