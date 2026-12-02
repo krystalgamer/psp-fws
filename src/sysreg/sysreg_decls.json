@@ -51,6 +51,7 @@
  },
  "vars": {
   "D_000025C0": "extern s32 D_000025C0;",
+  "D_00002BA0": "extern s32 D_00002BA0;",
   "D_00002BD0": "extern M2C_UNK D_00002BD0;",
   "g_pllFrequency": "extern float g_pllFrequency;",
   "g_pllRatio": "extern const float g_pllRatio[16];",

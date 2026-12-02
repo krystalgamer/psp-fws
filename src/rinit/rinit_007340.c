@@ -1,3 +1,4 @@
+/* text-align: 64 (libc/sys/psp object, 64-byte aligned like memmove) */
 /* SCE's __malloc_lock/__malloc_unlock: nested interrupt disabling */
 #include "common.h"
 #include "rinit_decls.h"

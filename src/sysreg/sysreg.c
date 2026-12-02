@@ -83,7 +83,33 @@ end:
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregSetAwEdramSize);
 #endif
 
+#if FW_VERSION < 152
+s32 sceSysregGetTachyonVersion(void) {
+    s32 intr;
+    s32 ver;
+    u32 v;
+    if (D_00002BA0 != -1) {
+        return D_00002BA0;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ver = *(u32 *)0xBC100068 & 0xFFFF0000;
+    if (ver == 0) {
+        ver = *(u32 *)0xBC100040;
+        v = ver & 0xFF000000;
+        ver = 0x100000;
+        if (v != 0) {
+            ver = v >> 8;
+        }
+    } else {
+        ver = (*(u32 *)0xBFC00FFC != 0x20040224) << 16;
+    }
+    D_00002BA0 = ver;
+    sceKernelCpuResumeIntr(intr);
+    return ver;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregGetTachyonVersion);
+#endif
 
 s32 sceSysregVblankIRQPolar(s32 on) {
     s32 intr;
@@ -304,7 +330,23 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbhostResetDisable);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/sysreg", sysregSetResetBit);
+s32 sysregSetResetBit(u32 mask, s32 on) {
+    s32 intr;
+    u32 v;
+    u32 nv;
+    s32 old;
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC10004C;
+    old = (v & mask) != 0;
+    if (!on) {
+        nv = v & ~mask;
+    } else {
+        nv = v | mask;
+    }
+    *(u32 *)0xBC10004C = nv;
+    sceKernelCpuResumeIntr(intr);
+    return old;
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/sysreg", D_00002520);
@@ -610,7 +652,23 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbhostBusClockEnable);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbhostBusClockDisable);
 #else
-INCLUDE_ASM("nonmatchings/sysreg", sysregSetBusClkBit);
+s32 sysregSetBusClkBit(u32 mask, s32 on) {
+    s32 intr;
+    u32 v;
+    u32 nv;
+    s32 old;
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100050;
+    old = (v & mask) != 0;
+    if (!on) {
+        nv = v & ~mask;
+    } else {
+        nv = v | mask;
+    }
+    *(u32 *)0xBC100050 = nv;
+    sceKernelCpuResumeIntr(intr);
+    return old;
+}
 #endif
 
 #if FW_VERSION >= 271
@@ -648,7 +706,23 @@ s32 sceSysregMsifClkDisable(u32 n) {
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregMsifClkDisable);
 #else
-INCLUDE_ASM("nonmatchings/sysreg", sysregSetClk1Bit);
+s32 sysregSetClk1Bit(u32 mask, s32 on) {
+    s32 intr;
+    u32 v;
+    u32 nv;
+    s32 old;
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100054;
+    old = (v & mask) != 0;
+    if (!on) {
+        nv = v & ~mask;
+    } else {
+        nv = v | mask;
+    }
+    *(u32 *)0xBC100054 = nv;
+    sceKernelCpuResumeIntr(intr);
+    return old;
+}
 
 s32 sceSysregAtaClkEnable(void) {
     return sysregSetClk1Bit(0x1, 1);
@@ -868,7 +942,23 @@ INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbClkEnable);
 
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregUsbClkDisable);
 #else
-INCLUDE_ASM("nonmatchings/sysreg", sysregSetClk2Bit);
+s32 sysregSetClk2Bit(u32 mask, s32 on) {
+    s32 intr;
+    u32 v;
+    u32 nv;
+    s32 old;
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100058;
+    old = (v & mask) != 0;
+    if (!on) {
+        nv = v & ~mask;
+    } else {
+        nv = v | mask;
+    }
+    *(u32 *)0xBC100058 = nv;
+    sceKernelCpuResumeIntr(intr);
+    return old;
+}
 
 s32 sceSysregMsifClkSelect(u32 n, u32 sel) {
     s32 intr;
@@ -1021,7 +1111,31 @@ end:
     return ret;
 }
 
+#if FW_VERSION < 271
+s32 sceSysregLcdcClkSelect(u32 a, u32 b) {
+    s32 intr;
+    u32 v;
+    s32 ret;
+
+    if (a >= 2) {
+        return 0x80000102;
+    }
+    ret = 0x80000102;
+    if (b >= 3) {
+        goto end;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100060;
+    *(volatile u32 *)0xBC100060 = (v & 0xFF8FFFFF) | (a << 22) | (b << 20);
+    ret = __builtin_allegrex_ext(v, 20, 3);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysreg", sceSysregLcdcClkSelect);
+#endif
 
 s32 sceSysregAtaClkSelect(u32 sel) {
     s32 intr;
@@ -1314,7 +1428,23 @@ void sceSysregGpioIoDisable(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/sysreg", sysregSetGpioIoBit);
 
-INCLUDE_ASM("nonmatchings/sysreg", sysregSetIoBit);
+s32 sysregSetIoBit(u32 mask, s32 on) {
+    s32 intr;
+    u32 v;
+    u32 nv;
+    s32 old;
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100078;
+    old = (v & mask) != 0;
+    if (!on) {
+        nv = v & ~mask;
+    } else {
+        nv = v | mask;
+    }
+    *(u32 *)0xBC100078 = nv;
+    sceKernelCpuResumeIntr(intr);
+    return old;
+}
 
 s32 sceSysreg_driver_55B18B84(u32 n) {
     if (n < 2) {
@@ -1338,7 +1468,23 @@ s32 sceSysreg_driver_2112E686(u32 n) {
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sysreg", sceSysreg_driver_2112E686);
 #else
-INCLUDE_ASM("nonmatchings/sysreg", sysregSetUnk74Bit);
+s32 sysregSetUnk74Bit(u32 mask, s32 on) {
+    s32 intr;
+    u32 v;
+    u32 nv;
+    s32 old;
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC100074;
+    old = (v & mask) != 0;
+    if (!on) {
+        nv = v & ~mask;
+    } else {
+        nv = v | mask;
+    }
+    *(u32 *)0xBC100074 = nv;
+    sceKernelCpuResumeIntr(intr);
+    return old;
+}
 
 s32 sceSysreg_driver_7B9E9A53(u32 n) {
     if (n < 2) {

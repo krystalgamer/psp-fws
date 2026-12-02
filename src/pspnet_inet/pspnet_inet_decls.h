@@ -1709,7 +1709,8 @@ struct SceNetInetTcpcbstat {
     struct in_addr faddr;           /* 0x10 */
     u16 lport;                      /* 0x14 */
     u16 fport;                      /* 0x16 */
-    s32 t_state;                        /* 0x18 */
+    s16 t_state;                        /* 0x18 */
+    u16 pad1A;                          /* 0x1A */
 };
 
 struct ip_mreq {
