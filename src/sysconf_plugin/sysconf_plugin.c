@@ -4691,7 +4691,60 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007E28);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.unk8->PlaySound(D_0001B3C0);
+        D_00014F80 = 0;
+        s32 v = 0;
+
+        switch (D_0001309C) {
+        case 0: {
+            v = paf::WidgetCast<paf::PhMenuList>(w)->unk6D0;
+            s32 err = sceVshCommonUtil_1815FB1F(&v);
+            if (err != 0) {
+                func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, err, 0, 0);
+                return;
+            }
+            if ((u32) v < 2) {
+                vshImposeSetParam(0x80, v);
+                paf::Framework::Instance()->unk90 = D_000130BC[v];
+                D_0001F31C.unk10->unk80(D_000130BC[v]);
+                sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_000130BC[v]), 0);
+            }
+            break;
+        }
+        case 1: {
+            v = paf::WidgetCast<paf::PhMenuList>(w)->unk6D0;
+            SysconfCity *city = func_00016CD0(v);
+            sceVshCommonUtil_DEB009C6(city->name, sce_paf_private_strlen(city->name));
+            s32 tz = func_00016CFC(v);
+            sceVshCommonUtil_D9E2759B(&tz);
+            break;
+        }
+        case 2:
+            if (D_0001F554 == 0) {
+                func_00016F78(D_0001F550);
+                D_0001F554 = 1;
+            }
+            break;
+        }
+        if (D_0001309C < 5) {
+            paf::PhWidget *c = SysconfGetChild(static_cast<paf::PhXmList *>(w)->unk1D0, D_0001309C);
+            c->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-440.0f, 0.0f, 0.0f, 1.0f));
+            c->HideFade(200.0f, true, 0);
+            InputDevice_PspPad_Lock();
+            c->SetTimeout(3, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00006F58, 0);
+            paf::View *view = D_0001F31C.view;
+            view->PageOpen(D_000130A0[++D_0001309C], 0, 0);
+            view->PageActivate(D_000130A0[D_0001309C]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005D50);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007F0C);
 #endif

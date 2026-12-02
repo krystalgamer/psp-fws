@@ -1334,6 +1334,9 @@ void func_000056B4(void);
 void func_00005734(void);
 s32 func_000057C0(void);
 s32 func_00005814(void);
+#ifdef __cplusplus
+void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00005DBC(void);
 void func_00005DE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006064(void);
