@@ -11,6 +11,8 @@ static inline s32 k1BufOk(const void *p, u32 size) {
 extern u8 D_00001D00[];
 extern u8 *D_00001488;
 extern u8 *D_0000148C;
+extern u8 D_000014C0[];
+extern u8 *D_00001484;
 
 INCLUDE_ASM("nonmatchings/chnnlsv", func_00000000);
 
@@ -96,7 +98,73 @@ s32 sceSdSetIndex(SceSdCtx2 *ctx, s32 mode) {
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdSetIndex);
 #endif
 
+#if FW_VERSION < 152
+s32 sceSdRemoveValue(SceSdCtx2 *ctx, u8 *data, u32 size) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    u32 i;
+    u32 j;
+    u32 k;
+    u32 len;
+    u32 rest;
+    u32 n;
+    s32 mode;
+
+    if (!k1BufOk(data, size) || !k1BufOk(ctx, sizeof(SceSdCtx2))) {
+        ret = -259;
+        goto out;
+    }
+    ret = -260;
+    if (sceKernelWaitSema(D_00002AD4, 1, NULL) != 0)
+        goto end;
+    if (ctx->size >= 17) {
+        ret = -1026;
+        goto end;
+    }
+    if (ctx->size + size < 17) {
+        for (i = 0; i < size; i++)
+            (ctx->key + ctx->size)[i] = data[i];
+        ctx->size += size;
+        ret = 0;
+        goto end;
+    }
+    mode = (ctx->mode == 2) ? 5 : 3;
+    for (j = 0; j < ctx->size; j++)
+        D_00001484[j] = ctx->key[j];
+    len = ctx->size;
+    n = (ctx->size + size) & 0xF;
+    if (n == 0)
+        n = 16;
+    ctx->size = n;
+    rest = size - n;
+    for (k = 0; k < ctx->size; k++)
+        ctx->key[k] = (data + rest)[k];
+    for (size = 0; size < rest; size++) {
+        if (len == 0x800) {
+            ret = _kirk4Xor(D_000014C0, 0x800, ctx->data, mode);
+            if (ret != 0)
+                goto end;
+            len = 0;
+        }
+        D_00001484[len] = data[size];
+        len++;
+    }
+    if (len != 0) {
+        ret = _kirk4Xor(D_000014C0, len, ctx->data, mode);
+        if (ret != 0)
+            goto end;
+    }
+    ret = 0;
+end:
+    if (sceKernelSignalSema(D_00002AD4, 1) != 0)
+        ret = -260;
+out:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdRemoveValue);
+#endif
 
 INCLUDE_ASM("nonmatchings/chnnlsv", sceSdGetLastIndex);
 
