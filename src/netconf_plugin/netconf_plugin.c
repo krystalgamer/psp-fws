@@ -13151,7 +13151,20 @@ void func_0000D910(void) {
     func_0000CDF8();
 }
 
+#if FW_VERSION == 100
+void func_0000D92C(f32 time) {
+    if (D_000131C0 == 0) {
+        return;
+    }
+    D_000131E0.time = time;
+    D_000131E0.arg = 0;
+    D_000131E0.color = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    D_000131E0.elapsed = 0.0f;
+    func_0000D3B4(&D_000131E0, (void *) func_0000D910);
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D92C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
@@ -13169,7 +13182,18 @@ void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000D9FC(f32 time) {
+    if (D_000131C0 == 0) {
+        return;
+    }
+    D_000131E0.time = time;
+    D_000131E0.arg = 0;
+    D_000131E0.color = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    D_000131E0.elapsed = 0.0f;
+    func_0000D3B4(&D_000131E0, (void *) func_0000D9AC);
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000D9FC);
 #endif
 
@@ -13189,7 +13213,18 @@ void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000DAD8(s32 arg, f32 time) {
+    if (D_000131C0 == 0) {
+        return;
+    }
+    D_000131E0.time = time;
+    D_000131E0.color = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+    D_000131E0.arg = (s32) arg;
+    D_000131E0.elapsed = 0.0f;
+    func_0000D3B4(&D_000131E0, (void *) func_0000DA7C);
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DAD8);
 #endif
 
@@ -13247,7 +13282,21 @@ void func_0000DD58(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000DDA8(const vec4 &color, float time) {
+    vec4 c = color;
+    if (D_000131C0 == 0) {
+        return;
+    }
+    D_000131E0.time = time;
+    D_000131E0.color = c;
+    D_000131E0.arg = 0;
+    D_000131E0.elapsed = 0.0f;
+    func_0000D5B4(&D_000131E0, (void *) func_0000DD58);
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DDA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DE28);
 

@@ -95,6 +95,18 @@ typedef struct NetconfEntry44 {
 } NetconfEntry44;
 
 #ifdef __cplusplus
+/* D_000131E0: the page transition in progress (func_0000D3B4/D5B4 run it, then call back) */
+struct NetconfFade {
+    float time;     /* +0x00 */
+    float elapsed;  /* +0x04 */
+    s32 unk08;
+    s32 unk0C;
+    vec4 color;     /* +0x10 */
+    s32 arg;        /* +0x20 */
+};
+#endif
+
+#ifdef __cplusplus
 /* a job started by func_000193A8 (the caller fills root) */
 typedef struct NetconfJob {
     paf::PhWidget *root;    /* +0x00 */
@@ -947,6 +959,9 @@ extern paf::View *D_000131C0;
 #endif
 extern NetconfPageStack D_000131C4;
 extern s32 D_000131D4;
+#ifdef __cplusplus
+extern NetconfFade D_000131E0;
+#endif
 extern NetconfEntry44 D_00013220[];
 extern s32 D_000134C8;
 extern u8 D_0001387C;
@@ -1881,9 +1896,15 @@ s32 func_0000D2BC(s32 arg0);
 s32 func_0000D2DC(s32 arg0);
 void func_0000D31C(f32 time);
 void func_0000D368(void);
+#ifdef __cplusplus
+void func_0000D3B4(NetconfFade *f, void *cb);
+#endif
 void func_0000D498(s32 arg0);
 s32 func_0000D518(void *arg0);
 void func_0000D544(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
+#ifdef __cplusplus
+void func_0000D5B4(NetconfFade *f, void *cb);
+#endif
 void func_0000D5C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000D674(void);
 void func_0000D6D4(void);
@@ -1905,6 +1926,7 @@ void func_0000D9FC(f32 time);
 #if FW_VERSION == 100
 void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
+void func_0000DAD8(s32 arg, f32 time);
 #if FW_VERSION == 100
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
