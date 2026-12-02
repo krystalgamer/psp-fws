@@ -44,7 +44,7 @@ extern u8 D_000067AC[];
 extern s32 D_00006F94;
 extern s32 D_00006F98;
 
-s32 func_0000006C(void *keys, void *keyCount, s32 code, void *buf, s32 size, s32 *newSize, s32 polling);
+s32 func_0000006C(const void *keys, const void *keyCount, s32 code, void *buf, u32 size, void *newSize, s32 polling);
 s32 module_start(void);
 s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 s32 sceKernelDeleteSema(s32);

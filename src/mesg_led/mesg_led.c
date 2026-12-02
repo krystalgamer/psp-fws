@@ -41,7 +41,179 @@ INCLUDE_ASM("nonmatchings/mesg_led", func_0000006C_v201);
 INCLUDE_ASM("nonmatchings/mesg_led", func_0000006C_v152);
 #endif
 
-#if FW_VERSION < 260 || FW_VERSION >= 303
+#if FW_VERSION < 150
+/* 1.00-1.03 PRX header decrypt (KIRK cmd 7/0xB/1), uOFW sub_00E0's ancestor */
+extern u8 D_000024D4[];
+extern u8 D_00002580[];
+extern u8 D_00002594[];
+extern u8 D_000025AC[];
+extern u8 D_00002600[];
+extern u8 D_00002630[];
+extern u8 D_00002650[];
+extern u8 D_00002384[];
+s32 func_0000006C(const void *tagp, const void *keyp, s32 keyId, void *outp, u32 cbIn, void *cbOutp, s32 poll)
+{
+    const s8 *tag = tagp;
+    const u8 *key = keyp;
+    u8 *pOut = outp;
+    u32 *cbOut = cbOutp;
+    s32 ret;
+    s32 r;
+    s32 s1;
+    u32 u2;
+    u32 u3;
+    u32 u4;
+    u32 u5;
+    u32 u6;
+    u32 u7;
+    u32 x8;
+    s32 s9;
+    u32 u11;
+    s32 s12;
+    u32 u13;
+    u32 u14;
+    u32 u15;
+    u32 u16;
+    const s8 *p;
+    const s8 *q;
+    const s8 *p2;
+    const s8 *q2;
+    u32 cb;
+
+    if (pOut == NULL || cbOut == NULL) {
+        ret = -201;
+        goto end;
+    }
+    if (cbIn < 0x160) {
+        ret = -202;
+        goto end;
+    }
+    if (((u32)pOut & 0x3F) != 0) {
+        ret = -203;
+        goto end;
+    }
+    if (!(__builtin_allegrex_ext((u32)pOut, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext((u32)pOut, 29, 3)) & 1))) {
+        ret = -204;
+        goto end;
+    }
+    p = tag;
+    q = (const s8 *)pOut + 0xD0;
+    ret = 0;
+    for (s1 = 0; s1 < 4; s1++) {
+        if (*p != *q) {
+            ret = *p - *q;
+            break;
+        }
+        p++;
+        q++;
+    }
+    if (ret != 0) {
+        ret = -301;
+        goto end;
+    }
+    cb = (pOut[0xB3] << 24) | (pOut[0xB2] << 16) | (pOut[0xB1] << 8) | pOut[0xB0];
+    *cbOut = cb;
+    if (cbIn - 0x150 < cb) {
+        ret = -206;
+        goto end;
+    }
+    for (u2 = 0; u2 < 0x90; u2++)
+        D_00002594[u2] = key[u2];
+    r = func_00000000((s32 *)D_00002580, 0x90, keyId, poll);
+    if (__builtin_expect(r == 0, 0))
+        goto ok1;
+    if (r < 0)
+        ret = -101;
+    else
+        ret = (r == 0xC) ? -107 : -104;
+reset:
+    for (u3 = 0; u3 < 0x150; u3++)
+        pOut[u3] = D_00002384[u3];
+    *cbOut = 0;
+    goto end;
+ok1:
+    for (u4 = 0; u4 < 0x90; u4++)
+        D_000024D4[u4] = D_00002580[u4];
+    for (u5 = 0; u5 < 0x80; u5++)
+        D_00002580[u5] = pOut[0xD0 + u5];
+    for (u6 = 0; u6 < 0x50; u6++)
+        D_00002600[u6] = pOut[0x80 + u6];
+    for (u7 = 0; u7 < 0x80; u7++)
+        D_00002650[u7] = pOut[u7];
+    D_00006A40 = (s32 *)D_00002580;
+    *(s32 *)D_00002580 = 0x14C;
+    for (x8 = 0; x8 < 0x14; x8++)
+        (D_00002580 + 4)[x8] = D_000024D4[x8];
+    if (poll)
+        ret = sceUtilsBufferCopyByPollingWithRange(D_00002580, 0x150, D_00002580, 0x150, 0xB);
+    else
+        ret = sceUtilsBufferCopyWithRange(D_00002580, 0x150, D_00002580, 0x150, 0xB);
+    if (ret == 0)
+        goto ok2;
+    if (ret < 0)
+        ret = -102;
+    else if (ret == 0xC)
+        ret = -107;
+    else
+        ret = -105;
+    goto reset;
+ok2:
+    p2 = (const s8 *)D_00002580;
+    q2 = (const s8 *)pOut + 0xD4;
+    for (s9 = 0; s9 < 0x14; s9++) {
+        if (*p2 != *q2) {
+            ret = *p2 - *q2;
+            break;
+        }
+        p2++;
+        q2++;
+    }
+    if (ret != 0) {
+        ret = -302;
+        goto reset;
+    }
+    for (s12 = 0; s12 < 0x70; s12++)
+        D_00002580[0x40 + s12] ^= D_000024D4[0x14 + s12];
+    ret = func_00000000((s32 *)D_000025AC, 0x70, keyId, poll);
+    if (ret == 0)
+        goto ok3;
+    if (ret < 0)
+        ret = -103;
+    else
+        ret = (ret == 0xC) ? -107 : -106;
+    goto reset;
+ok3:
+    for (u11 = 0; u11 < 0x150; u11++)
+        D_00002384[u11] = pOut[u11];
+    for (s12 = 0; s12 < 0x70; s12++)
+        pOut[0x40 + s12] = D_00002580[0x2C + s12] ^ D_000024D4[0x20 + s12];
+    for (u13 = 0; u13 < 0xA0; u13++)
+        pOut[0xB0 + u13] = D_00002630[u13];
+    if (poll)
+        r = sceUtilsBufferCopyByPollingWithRange(pOut, cbIn, pOut + 0x40, cbIn - 0x40, 1);
+    else
+        r = sceUtilsBufferCopyWithRange(pOut, cbIn, pOut + 0x40, cbIn - 0x40, 1);
+    if (r == 0)
+        goto ok4;
+    if (r < 0)
+        ret = -303;
+    else
+        ret = (r == 0xC) ? -107 : -304;
+    goto reset;
+ok4:
+    if (*cbOut < 0x150) {
+        for (u14 = 0; u14 < 0x150 - *cbOut; u14++)
+            (pOut + *cbOut)[u14] = 0;
+    }
+    ret = 0;
+end:
+    for (u15 = 0; u15 < 0x90; u15++)
+        D_000024D4[u15] = 0;
+    for (u16 = 0; u16 < 0x150; u16++)
+        D_00002580[u16] = 0;
+    return ret;
+}
+#elif FW_VERSION < 260 || FW_VERSION >= 303
 INCLUDE_ASM("nonmatchings/mesg_led", func_0000006C);
 #endif
 

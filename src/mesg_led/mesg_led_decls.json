@@ -1,6 +1,6 @@
 {
  "funcs": {
-  "func_0000006C": "s32 func_0000006C(void *keys, void *keyCount, s32 code, void *buf, s32 size, s32 *newSize, s32 polling);",
+  "func_0000006C": "s32 func_0000006C(const void *keys, const void *keyCount, s32 code, void *buf, u32 size, void *newSize, s32 polling);",
   "module_start": "s32 module_start(void);",
   "sceKernelCreateSema": "s32 sceKernelCreateSema(void *, u32, s32, s32, void *);",
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
