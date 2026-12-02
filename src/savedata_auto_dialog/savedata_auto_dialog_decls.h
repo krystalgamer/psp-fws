@@ -105,14 +105,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001F9F8 is data (vptr = label - 8 + 8) */
-class Class_0001F9F8 {
-public:
-    virtual ~Class_0001F9F8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
 class Class_0001FDF8 {
 public:
@@ -233,6 +225,7 @@ public:
 /* vtable _ZTV14Class_00020098 is data (vptr = label - 8 + 8) */
 class Class_00020098 {
 public:
+    Class_00020098();
     Class_00020098(s32 owner, s32 arg2);
     virtual ~Class_00020098();
     s32 unk4;
@@ -242,6 +235,23 @@ public:
     Class_0001FE90 unk18;   /* 0x18 */
     u8 pad1C[0x1C];
     s32 owner;              /* 0x38 */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001F9F8 is data (vptr = label - 8 + 8) */
+class Class_0001F9F8 : public Class_00020098 {
+public:
+    Class_0001F9F8(s32 owner, s32 arg2);
+    virtual ~Class_0001F9F8();
+    u8 pad3C[0x14];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
 };
 #endif
 
@@ -786,6 +796,18 @@ struct Class_0001F988_2 {
 };
 struct Class_0001F9F8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x38];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
 };
 struct Class_0001F9F8_2 {
     void *vptr;
@@ -1254,6 +1276,7 @@ void func_000046E0(s32 arg0);
 s32 func_00004824(void *);
 s32 func_00004900(void *arg0);
 s32 func_0000494C(s32, s32, s32);
+void func_00004A04(void *self, s32 owner, s32 arg2);
 s32 func_00004BDC(struct Unk_func_00004BDC_0 *arg0);
 u32 func_00004C34(void *arg0, u32 arg1);
 void func_00004CC4(void *d, void *a);

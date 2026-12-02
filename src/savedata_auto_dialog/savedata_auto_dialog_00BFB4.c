@@ -382,9 +382,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F0B0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F198);
 
+#if FW_VERSION == 100
+Class_00020098::Class_00020098() : unk18(0) {
+    func_0000F678(this, 0, 0);
+    unk4 = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F288);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F2E4);
+#endif
 
 Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     unk4 = -1;
