@@ -256,8 +256,10 @@ void func_0000A064(OskEdit *o, VWStr *text)
     func_00008408(o, 0);
 }
 
-void func_000079F0(void *arg0, s32 arg1) {
-    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4)), arg1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength()));
+/* the whole text */
+void func_000079F0(OskEdit *o, VWStr *out)
+{
+    scePaf_D1EE972C(o->text418, out, 0, o->text418->GetTextLength());
 }
 
 void func_0000A1AC(s32 arg0, s32 arg1) {

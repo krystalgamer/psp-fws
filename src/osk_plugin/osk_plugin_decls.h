@@ -140,7 +140,10 @@ typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 typedef struct OskKeyChars {
     s32 count;              /* +0x00 */
     const char **chars;     /* +0x04: UTF-8 strings */
-    u8 unk08[0x18 - 8];
+    const char *unk08;      /* +0x08 */
+    s32 altCount;           /* +0x0C */
+    const char **alt;       /* +0x10: alternative characters */
+    s32 unk14;
 } OskKeyChars;
 
 /* key layout table (D_0000D528, 0x50 entries): widget names per key */
@@ -874,7 +877,13 @@ void func_000078E0(void);
 void func_00007904(void);
 void func_00007920(void);
 void func_00007944(void);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_000079F0(OskEdit *o, VWStr *out);
+#endif
+#else
 void func_000079F0(void *arg0, s32 arg1);
+#endif
 s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
 s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
@@ -1043,7 +1052,14 @@ s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
+#if FW_VERSION == 100
+#ifdef __cplusplus
+/* copy len characters of the text from pos into out */
+void scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
+#endif
+#else
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
+#endif
 M2C_UNK scePaf_F93D4E1F(s32);
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
