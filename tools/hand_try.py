@@ -236,7 +236,7 @@ def member_symbol(body, names):
     sm = re.search(r"(?://|/\*)\s*symbol:\s*(\w+)", body)
     if sm:
         return sm[1], "symbol comment"
-    m = re.search(r"^[^\n;#(]*?\b((?:\w+::)+(?:~?\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+)))\s*\(", body, re.M) or \
+    m = re.search(r"^(?=[A-Za-z_])[^\n;#(=]*?\b((?:\w+::)+(?:~?\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+)))\s*\(", body, re.M) or \
         re.search(r"^(?!static\b)(?!(?:if|while|for|switch|return|else|do)\b)(?=[A-Za-z_])[^\n;#(]*?\b(\w+|operator\s*(?:[^\s(\w][^\s(]*|\w+))\s*\(", body, re.M)
     if not m:
         return None, "C++ member definition not understood"
@@ -600,7 +600,7 @@ def main():
         name = cxx_name(mod, cxx_def[1], bool(cxx_def[2]))
     elif a.name:
         name = a.name
-    elif re.search(r"^[^\n;#(]*?\b(?:\w+::)+~?\w+\s*\(", body, re.M) or re.search(r"(?://|/\*)\s*symbol:", body):
+    elif re.search(r"^(?=[A-Za-z_])[^\n;#(=]*?\b(?:\w+::)+~?\w+\s*\(", body, re.M) or re.search(r"(?://|/\*)\s*symbol:", body):
         name = cxx_member_name(mod, body)
     elif name not in mod.funcs and mod.c_range(name) is None and member_symbol(body, list(mod.funcs))[0]:
         name = cxx_member_name(mod, body)  # a C++ free function: its mangled name

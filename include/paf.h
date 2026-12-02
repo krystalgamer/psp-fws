@@ -62,6 +62,7 @@ public:
 template <class T> class SurfaceRCPtr {
 public:
     SurfaceRCPtr(T *p = 0);
+    SurfaceRCPtr(const SurfaceRCPtr &o);    /* out-of-line instance in the module (osk_plugin 1.00: func_0000547C) */
     ~SurfaceRCPtr() {
         if (ptr != 0 && --ptr->refCount <= 0) {
             delete ptr;
@@ -100,7 +101,8 @@ public:
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
     PAF_VSLOT(20);
     virtual int vfunc84(int id, int type, vec4 const &v); /* +0x84 (1.00; ncp: list column 0x10 position) */
-    PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24); PAF_VSLOT(25);
+    PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24);
+    virtual int vfunc94(int id, float &v);                 /* +0x94 (1.00; osk: style 0x12 = text width?) */
     PAF_VSLOT(26); PAF_VSLOT(27); PAF_VSLOT(28); PAF_VSLOT(29);
 #if FW_VERSION >= 250
     PAF_VSLOT(29b);
@@ -226,7 +228,12 @@ public:
     u8 unk14[0x38 + PAF_P4_150 - 0x14];
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
     s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
-    u8 unk54[0x1C8 - 0x54];
+    u8 unk54[0x90 - 0x54];
+    s32 unk90;                      /* 0x90 (1.00; osk_plugin: cleared on setup) */
+    s32 unk94;                      /* 0x94 (1.00) */
+    s32 sound98;                    /* 0x98 (1.00; osk_plugin: a GetSound() handle) */
+    s32 sound9C;                    /* 0x9C (1.00; osk_plugin: a GetSound() handle) */
+    u8 unkA0[0x1C8 - 0xA0];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
     static void Unload(paf::View*, void (*)(char const*));

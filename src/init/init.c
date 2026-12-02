@@ -222,7 +222,35 @@ INCLUDE_ASM("nonmatchings/init", func_00000358);
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/init", func_00000488);
+s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
+s32 func_00000488(const char *path, u8 *buf, s32 max) {
+    s32 fd;
+    s32 total = 0;
+    s32 n;
+    s32 chunk;
+
+    fd = sceIoOpen(path, 1, 0xABCD);
+    if (fd < 0) {
+        Kprintf("init.c:%s:open error(%d), filename %s\n", "read_file", fd, path);
+        return 0x80020001;
+    }
+    chunk = 0x200;
+    sceIoLseek(fd, 0, 2);
+    sceIoLseek(fd, 0, 0);
+    do {
+        n = sceIoRead(fd, buf, chunk);
+        if (n < 0) {
+            Kprintf("init.c:%s:size[error] = 0x%x\n", "read_file", n);
+            break;
+        }
+        total += n;
+        buf += n;
+        if (total > max)
+            break;
+    } while (n == chunk);
+    sceIoClose(fd);
+    return total;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -299,9 +327,7 @@ s32 func_000012D0(InitModInfo *mod) {
     sceKernelQueryMemoryPartitionInfo(6, &info);
     return ((mod->unk4 + mod->unk8) & 0x1FFFFFFF) >= info.startAddr;
 }
-#endif
 
-#if FW_VERSION < 103
 s32 func_00001328(void)
 {
     s32 ret;
@@ -317,27 +343,7 @@ s32 func_00001328(void)
     memset((void *)0x80010000, 0, 0x4000);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 func_00001328(void)
-{
-    s32 ret;
-    ret = sceKernelFillFreeBlock(1, 0);
-    if (ret < 0)
-        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 1, ret);
-    ret = sceKernelFillFreeBlock(5, 0);
-    if (ret < 0)
-        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 5, ret);
-    ret = sceKernelFillFreeBlock(2, 0);
-    if (ret < 0)
-        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 2, ret);
-    memset((void *)0x80010000, 0, 0x4000);
-    return ret;
-}
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/init", func_00001404);
 #endif
 
