@@ -1,4 +1,6 @@
 /* cflags: -O2 -fno-builtin */
+/* push/pop INCLUDE_RODATA: keeps cc1's idea of the current section (.rdata) right */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 /* newlib locale/locale.c (a newer revision than 1.12.0) */
 #include "rinit_decls.h"
@@ -12,9 +14,8 @@ static const struct lconv lconv = {
     CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX
 };
 
-/* charset's "ISO-8859-1" (charset itself is in the asm .data); push/pop keeps cc1's
-   idea of the current section (.rdata) right for the "C" that follows */
-__asm__(".pushsection .rodata\n.include \"nonmatchings/rinit_0062C8/D_0000BEEC.s\"\n.popsection");
+/* charset's "ISO-8859-1" (charset itself is in the asm .data) */
+INCLUDE_RODATA("nonmatchings/rinit_0062C8", D_0000BEEC);
 
 char *_setlocale_r(struct _reent *p, int category, const char *locale) {
     if (locale) {
