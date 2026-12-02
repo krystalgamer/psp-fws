@@ -251,6 +251,30 @@ public:
     s32 count;
     s32 capacity;
 #if FW_VERSION == 100
+    /* iterator (a class with a user copy ctor: kept in memory) */
+    class Iter {
+    public:
+        VStr *p;
+        Iter(VStr *q) : p(q) {}
+        Iter(const Iter &o) : p(o.p) {}
+        bool operator!=(const Iter &o) const {
+            return p != o.p;
+        }
+        Iter operator++(int) {
+            Iter old(*this);
+            p++;
+            return old;
+        }
+        VStr *operator->() const {
+            return p;
+        }
+    };
+    Iter Begin() {
+        return Iter(data);
+    }
+    Iter End() {
+        return Iter(data + count);
+    }
     VStrArray(const UpdAlloc &a = UpdAlloc());
     ~VStrArray() {
         Destroy();
@@ -530,6 +554,9 @@ extern s32 D_000076CC;
 extern s32 D_000076DC;
 extern M2C_UNK D_00007788;
 extern M2C_UNK D_00007A34;
+extern char D_00007B94[];
+extern char D_00007BA8[];
+extern char D_00007BBC[];
 extern s32 D_00007DF8;
 extern s32 D_00007EBC;
 extern s32 D_00007EC0;
@@ -706,7 +733,13 @@ void func_00004C24(UpdApp *p, const char *s, vec4 v, float f);
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004CC4(UpdApp *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);
-M2C_UNK func_00004D40(...);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00004D40(UpdApp *app);
+#endif
+#else
+M2C_UNK func_00004D40();
+#endif
 void func_00004E0C(VStrArray *arg0, s32 arg1);
 void func_00004E40(VStrArray *arr);
 s32 func_00004EC0(s32, s32);

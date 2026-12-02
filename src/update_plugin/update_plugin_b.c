@@ -320,7 +320,21 @@ void func_00004CC4(UpdApp *p, vec4 v, float f) {
     func_00004740(p, func_00004C94, v, p, f);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004D40);
+void func_00004D40(UpdApp *app) {
+    VStrArray::Iter it = app->unk4.Begin();
+    for (;;) {
+        VStrArray::Iter end = app->unk4.End();
+        if (!(it != end)) {
+            break;
+        }
+        if (sce_paf_private_strcmp(D_00007BA8, it->buf) != 0) {
+            sce_paf_private_printf(D_00007B94, it->buf);
+            app->unk0->PageClose(it->buf);
+        }
+        it++;
+    }
+    app->unk0->PageClose(D_00007BBC);
+}
 
 void func_00004E0C(VStrArray *arg0, s32 arg1) {
     if (arg0->capacity >= arg1) {
