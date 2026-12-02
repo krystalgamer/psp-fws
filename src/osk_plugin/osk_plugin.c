@@ -3675,7 +3675,16 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00007C0C);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A28C);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000A2B8(void *ctx, SceUID fd)
+{
+    s32 pos = sceIoLseek(fd, 0, 1 /* SEEK_CUR */);
+
+    return pos < 0 ? 0 : pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A2B8);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00008990);
@@ -5323,7 +5332,16 @@ s32 func_00009F7C(void) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E870);
 #endif
 
+#if FW_VERSION == 100
+void func_0000E8C4(s32 a, s32 b)
+{
+    if (D_0000F364.cb18 != 0) {
+        D_0000F364.cb18(D_0001D780, a, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E8C4);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00009FD8);
@@ -5343,9 +5361,47 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000E9CC);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000EA98);
 #endif
 
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000EAD8);
+#if FW_VERSION == 100
+void func_0000EAD8(s32 a)
+{
+    OskHostFuncs *f = &D_0000F364;
+    char buf[64];
 
+    if (f->cb0C != 0) {
+        if (f->Convert != 0) {
+            f->cb0C(D_0001D780, func_0000A240(buf, sizeof(buf), D_0000E484));
+        } else {
+            f->cb0C(D_0001D780, D_0000E484);
+        }
+    }
+    if (D_0000F364.cb10 != 0) {
+        D_0000F364.cb10(D_0001D780, a);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/osk_plugin", func_0000EAD8);
+#endif
+
+#if FW_VERSION == 100
+void func_0000EBB8(void)
+{
+    OskHostFuncs *f = &D_0000F364;
+    char buf[64];
+
+    if (f->cb0C != 0) {
+        if (f->Convert != 0) {
+            f->cb0C(D_0001D780, func_0000A240(buf, sizeof(buf), D_0000E488));
+        } else {
+            f->cb0C(D_0001D780, D_0000E488);
+        }
+    }
+    if (D_0000F364.cb14 != 0) {
+        D_0000F364.cb14(D_0001D780);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000EBB8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000D514);
@@ -5357,19 +5413,52 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000D5B4);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A1B8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+char *func_0000A240(char *dst, s32 size, const char *src)
+{
+    if (D_0000F364.Convert != 0) {
+        D_0000F364.Convert(D_0001D780, dst, size, src);
+    }
+    return dst;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000A240);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000EC5C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000ED24);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void *func_0000ED64(void *a, s32 b, s32 c)
+{
+    if (D_0000F364.cb20 != 0) {
+        D_0000F364.cb20(D_0001D780, a, b, c);
+    }
+    return a;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000ED64);
 #endif
 
+#if FW_VERSION == 100
+void func_0000EDB8(void *dst, s32 c, s32 n)
+{
+    u8 *p = (u8 *) dst;
+
+    while (n-- != 0) {
+        *p++ = c;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000EDB8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000D670);
