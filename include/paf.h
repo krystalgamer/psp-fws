@@ -93,7 +93,7 @@ public:
     virtual void vfunc54(int a, float f);                   /* +0x54 (1.00; auth: plane, id 0x1000003) */
     virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
     PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
-    PAF_VSLOT(1A);
+    virtual int vfunc68(int id, bool v);                   /* +0x68 (1.00; SetStyle(int, bool)? osk: text style 0x27) */
     virtual int vfunc6C(int a, int b);                     /* +0x6C (1.00) */
     virtual int vfunc70(int id, float f);                  /* +0x70 (1.00; auth: label style 0x1B) */
     virtual int vfunc74(int id, vec4 const &v);            /* +0x74 (1.00; impose: style 0x17) */
