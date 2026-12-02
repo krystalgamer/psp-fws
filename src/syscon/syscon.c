@@ -379,7 +379,13 @@ s32 _sceSysconGetBaryonVersion(void) {
 }
 #endif
 
+#if FW_VERSION < 282
+u64 _sceSysconGetBaryonTimeStamp(void) {
+    return D_00004600.unk120;
+}
+#else
 INCLUDE_ASM("nonmatchings/syscon", _sceSysconGetBaryonTimeStamp);
+#endif
 
 #if FW_VERSION >= 310
 s32 func_000017C0(void) {
@@ -1152,7 +1158,9 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconReceiveSetParam);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/syscon", sceSysconCtrlTachyonWDT);
-#elif FW_VERSION >= 151
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceSysconCtrlTachyonWDT(u32 arg0) {
     s32 v = 0;
     if (arg0 >= 0x80)
@@ -1161,7 +1169,9 @@ s32 sceSysconCtrlTachyonWDT(u32 arg0) {
         v = arg0 | 0x80;
     return func_0000193C(v, 0x31, 3);
 }
-#else
+#endif
+
+#if FW_VERSION < 151
 s32 sceSysconCtrlTachyonWDT(u32 arg0) {
     s32 var_v0;
     s32 var_v1;
