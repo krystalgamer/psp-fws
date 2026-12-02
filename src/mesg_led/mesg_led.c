@@ -670,7 +670,35 @@ INCLUDE_ASM("nonmatchings/mesg_led", sceMesgLed_driver_7EDF7F6E);
 INCLUDE_ASM("nonmatchings/mesg_led", sceMesgLed_driver_6039ED19);
 #endif
 
+#if FW_VERSION < 152
+s32 sceDbsvrGetData(u8 *out) {
+    s32 ret;
+    u32 i;
+
+    ret = -0x6C;
+    if (sceKernelWaitSema(D_00002718, 1, NULL) != 0)
+        goto end;
+    ret = sceUtilsBufferCopyWithRange(D_00002700, 0x14, NULL, 0, 0xE);
+    if (ret != 0) {
+        if (ret < 0)
+            ret = -0x65;
+        else if (ret == 0xC)
+            ret = -0x6B;
+        else
+            ret = -0x68;
+    } else {
+        for (i = 0; i < 0x14; i++)
+            out[i] = D_00002700[i];
+        ret = 0;
+    }
+end:
+    if (sceKernelSignalSema(D_00002718, 1) != 0)
+        ret = -0x6D;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mesg_led", sceDbsvrGetData);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/mesg_led", func_00003FC0);
