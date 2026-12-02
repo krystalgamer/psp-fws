@@ -6,7 +6,43 @@
 #include "k1.h"
 #include "audiocodec_decls.h"
 
+#if FW_VERSION == 100
+s32 sceAudiocodecCheckNeedMem(u32 *buf, s32 type) {
+    u32 oldK1;
+    s32 ret;
+    s32 r;
+
+    ret = 0;
+    if (buf == NULL)
+        return 0x807F0001;
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x68)) < 0) {
+        ret = 0x80000023;
+    } else if ((u32)(type - 0x1000) < 5) {
+        buf[0] = 0x04090701;
+        r = sceMeWrapper_driver_C00D873B(type, buf);
+        if (r != 0) {
+            switch (r) {
+            case -1:
+            case -2:
+                ret = 0x807F0001;
+                break;
+            case -3:
+            case -4:
+            default:
+                ret = 0x807F0002;
+                break;
+            }
+        }
+    } else {
+        ret = 0x807F0001;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecCheckNeedMem);
+#endif
 
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecInit);
 
