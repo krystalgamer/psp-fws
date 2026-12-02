@@ -484,6 +484,7 @@ public:
     VList();
     ~VList();
     void Clear() __asm__("func_000066A4");
+    void PushBack(void *const &v) __asm__("func_00000D9C");
 
     class iterator {
     public:

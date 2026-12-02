@@ -665,7 +665,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000057B4);
 #endif
 
 #if FW_VERSION == 100
-// symbol: _ZN12Str_00000E88aSERKS_
 Str_00000E88 &Str_00000E88::operator=(const Str_00000E88 &o)
 {
     if (this->buf != &PRX_ZERO) {

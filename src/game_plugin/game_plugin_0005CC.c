@@ -548,9 +548,31 @@ template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p) : ptr(p) {
 template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
     AddRef();
 }
+#endif
 
+#if FW_VERSION == 100
+void VList::PushBack(void *const &v)
+{
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    /* placement construction of the value (with the throw() placement new's NULL check) */
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = v;
+    }
+    count++;
+    n->prev = head->prev;
+    n->next = head;
+    head->prev->next = n;
+    head->prev = n;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000D9C);
+#endif
 
+#if FW_VERSION < 271
 void VStr::Assign(const char *s) {
     s32 n;
 
