@@ -91,6 +91,14 @@ struct Unk_vt_func_0000086C_temp_v0 {
 };
 
 #ifdef __cplusplus
+/* the (empty) allocator a string ctor takes (only its stack temporary is visible) */
+class UpdAlloc {
+public:
+    ~UpdAlloc() {}
+};
+#endif
+
+#ifdef __cplusplus
 /* the main plane widget (two flag bytes at 0x1FE in 1.00) */
 class UpdPlane : public paf::PhWidget {
 public:
@@ -124,6 +132,9 @@ extern char PRX_ZERO;
 class VStr {
 public:
     VStr() : buf(&PRX_ZERO), len(0) {}
+#if FW_VERSION == 100
+    VStr(const UpdAlloc &a) : buf(&PRX_ZERO), len(0) {}
+#endif
     VStr(const char *s) : buf(&PRX_ZERO), len(0) {
         Assign(s);
     }
@@ -239,6 +250,12 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+#if FW_VERSION == 100
+    VStrArray(const UpdAlloc &a = UpdAlloc());
+    ~VStrArray() {
+        Destroy();
+    }
+#endif
     void Reserve(s32 n) __asm__("func_00005130");
     void PushBack(const VStr &s);
     void Clear() __asm__("func_00004E40");
@@ -256,7 +273,13 @@ struct UpdApp {
     VStrArray unk4;   /* the page stack */
     s32 unk10;
     VStr unk14;
+#if FW_VERSION == 100
+    float unk20;
+    u8 pad24[0xC];
+    vec4 unk30;
+#else
     u8 pad20[0x20];
+#endif
 #if FW_VERSION < 103
     paf::PhWidget *unk40;   /* the status text widget */
 #else
@@ -264,11 +287,24 @@ struct UpdApp {
     u8 pad41[0x3];
 #endif
     s32 unk44;
+#if FW_VERSION == 100
+    s32 unk48;
+#else
     u8 pad48[0x4];
+#endif
     s32 unk4C;
+#if FW_VERSION == 100
+    VStr unk50;
+    u8 pad5C[0x5];
+    u8 unk61;
+    u8 pad62[0xA];
+    u8 unk6C;
+    u8 pad6D[0x13];
+#else
     u8 pad50[0x11];
     u8 unk61;
     u8 pad62[0x1E];
+#endif
 #if FW_VERSION >= 201
     s32 unk80;
     s8 unk84;
@@ -280,11 +316,6 @@ struct UpdApp {
 extern "C" {
 extern char PRX_ZERO;
 }
-/* the (empty) allocator a string ctor takes (only its stack temporary is visible) */
-class UpdAlloc {
-public:
-    ~UpdAlloc() {}
-};
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:

@@ -393,18 +393,8 @@ UpdApp *func_00005364(void) {
 }
 
 void func_00003C04(UpdApp *app) {
-    s32 temp_s0;
-
-    temp_s0 = D_00005AD0;
-    if (temp_s0 == 0) {
-        D_00005AD0 = 0;
-    } else {
-        ((VStr *) (temp_s0 + 0x50))->~VStr();
-        ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170((VStrArray *) (temp_s0 + 4));
-        operator delete((void *) (temp_s0));
-        D_00005AD0 = 0;
-    }
+    delete D_00005AD0;
+    D_00005AD0 = 0;
 }
 
 s32 func_00003C64(void) {
@@ -463,10 +453,7 @@ void func_00004184(void) {
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_00005F34);
 
-void func_000043A0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+VStrArray::VStrArray(const UpdAlloc &a) : data(0), count(0), capacity(0) {
 }
 
 // symbol: func_00006170
