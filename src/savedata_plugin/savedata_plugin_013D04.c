@@ -488,7 +488,15 @@ void func_00016D30(void *arg0) {
     func_00013680(arg0 + 0x20);
 }
 
+#if FW_VERSION == 100
+s32 func_00018D78(s32 arg0, s32 arg1) {
+    M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)((void *) arg0);
+    (**M2C_FIELD(arg0, void (***)(s32), 0x14))(arg1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00018D78);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00018DC4);
 
