@@ -197,7 +197,7 @@ OskEdit::~OskEdit() {
         delete sub;
     }
     func_0000967C();
-    scePaf_F93D4E1F(unk420);
+    scePaf_F93D4E1F(ime);
 }
 
 u32 func_00008210(OskEdit *o, s32 cur)

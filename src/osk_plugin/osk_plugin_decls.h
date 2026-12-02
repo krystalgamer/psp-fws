@@ -136,6 +136,14 @@ typedef struct OskHostFuncs {
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
+/* the input-method object at OskEdit+0x420 (created and freed by paf) */
+struct OskIme {
+    u8 unk00[0x10];
+    void (*Put)(OskIme *self, u32 code);    /* +0x10 */
+    void (*unk14)(OskIme *self);            /* +0x14 */
+    void (*Flush)(OskIme *self);            /* +0x18 */
+};
+
 /* a key's character list (6 tables of 21 at D_0000F05C, filled at run time) */
 typedef struct OskKeyChars {
     s32 count;              /* +0x00 */
@@ -216,7 +224,7 @@ struct OskEdit {
     paf::View *view;                        /* +0x414 */
     paf::PhText *text418;                   /* +0x418 */
     u8 unk41C;                              /* +0x41C */
-    s32 unk420;                             /* +0x420 */
+    OskIme *ime;                            /* +0x420 */
     s32 unk424;                             /* +0x424 */
     void *cbArg;                            /* +0x428 */
     s32 unk42C;                             /* +0x42C */
@@ -947,6 +955,7 @@ M2C_UNK func_0000B80C(s32);
 s32 func_0000B868(s32, s32);
 M2C_UNK func_0000B888(...);
 s32 func_0000BDF4(s32);
+s32 func_0000C404(OskEdit *o);
 s32 func_0000C710(struct Unk_func_0000C710_0 *arg0);
 s32 func_0000C79C(s32);
 s32 func_0000C800(struct Unk_func_0000C800_0 *arg0);
@@ -1060,7 +1069,11 @@ void scePaf_D1EE972C(paf::PhText *text, VWStr *out, s32 pos, s32 len);
 #else
 M2C_UNK scePaf_D1EE972C(s32, M2C_UNK, M2C_UNK, s32);
 #endif
+#if FW_VERSION == 100
+void scePaf_F93D4E1F(OskIme *ime);
+#else
 M2C_UNK scePaf_F93D4E1F(s32);
+#endif
 M2C_UNK sceUtilityDialogPowerLock(M2C_UNK);
 M2C_UNK sceUtilityDialogPowerUnlock(M2C_UNK);
 #ifdef __cplusplus
