@@ -282,7 +282,7 @@ s32 sceAtaAhbSetUDMATiming();
 s32 sceAtaAhbTerm(void);
 s32 sceAtaBufferSelectSemaphore(u32 *stat);
 s32 sceAtaCheckDeviceReady(SceAtaDrive *drive);
-s32 sceAtaCheckXferReady(s32 id, s32 a1, s32 mode);
+s32 sceAtaCheckXferReady(s32 id, s32 mode, s32 proto);
 void sceAtaClearDriveStat(s32 arg0, M2C_UNK arg1);
 void sceAtaClearIntrStateFlag(s32 arg0);
 s32 sceAtaDisableClkIo(u32 flags);

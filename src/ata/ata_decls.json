@@ -93,7 +93,7 @@
   "sceAtaAhbTerm": "s32 sceAtaAhbTerm(void);",
   "sceAtaBufferSelectSemaphore": "s32 sceAtaBufferSelectSemaphore(u32 *stat);",
   "sceAtaCheckDeviceReady": "s32 sceAtaCheckDeviceReady(SceAtaDrive *drive);",
-  "sceAtaCheckXferReady": "s32 sceAtaCheckXferReady(s32 id, s32 a1, s32 mode);",
+  "sceAtaCheckXferReady": "s32 sceAtaCheckXferReady(s32 id, s32 mode, s32 proto);",
   "sceAtaClearDriveStat": "void sceAtaClearDriveStat(s32 arg0, M2C_UNK arg1);",
   "sceAtaClearIntrStateFlag": "void sceAtaClearIntrStateFlag(s32 arg0);",
   "sceAtaDisableClkIo": "s32 sceAtaDisableClkIo(u32 flags);",

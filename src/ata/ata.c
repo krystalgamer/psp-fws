@@ -285,7 +285,73 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy2);
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaSelectDevice);
 
+#if FW_VERSION == 100
+s32 sceAtaCheckXferReady(s32 id, s32 mode, s32 proto)
+{
+	s32 i = 0;
+	s32 alarm = 0;
+	s32 intr;
+	u8 ir, st;
+
+	sceAtaWaitBusBusy1();
+	if (mode == 1) {
+		do {
+			st = ATA_ALTSTATUS;
+			sceAtaIsNormalDriveStat(id);
+			if (ATA_ALTSTATUS & 1)
+				return 0x8021101D;
+			if (i != 0)
+				sceKernelDelayThread(100);
+			i++;
+		} while (!(st & 8));
+	} else if (mode == 2) {
+		intr = sceKernelCpuSuspendIntr();
+		D_00004260 = 0;
+		sceKernelCpuResumeIntr(intr);
+		alarm = sceKernelSetAlarm(120000000, func_000018B8, &D_00004260);
+		if (proto == 2 || proto == 8) {
+			do {
+				ir = ATA_NSECTOR;
+				st = ATA_ALTSTATUS;
+				if (st & 1)
+					return 0x8021100F;
+				if (ir == 3 && st == 0x40)
+					return 0x80211017;
+				if (D_00004260 == 1)
+					return 0xC021A004;
+				sceAtaIsNormalDriveStat(id);
+				if (i != 0)
+					sceKernelDelayThread(100);
+				i++;
+			} while ((ir & 7) != 2 || (st & 0x80) || !(st & 8));
+		} else {
+			intr = sceKernelCpuSuspendIntr();
+			D_00004260 = 0;
+			sceKernelCpuResumeIntr(intr);
+			alarm = sceKernelSetAlarm(120000000, func_000018B8, &D_00004260);
+			do {
+				ir = ATA_NSECTOR;
+				st = ATA_ALTSTATUS;
+				if (st & 1)
+					return 0x8021100F;
+				if (D_00004260 == 1)
+					return 0xC021A004;
+				sceAtaIsNormalDriveStat(id);
+				if (i != 0)
+					sceKernelDelayThread(100);
+				i++;
+			} while ((ir & 7) != 0 || (st & 0x80) || !(st & 8));
+		}
+	}
+	intr = sceKernelCpuSuspendIntr();
+	D_00004260 = 0;
+	sceKernelCpuResumeIntr(intr);
+	sceKernelCancelAlarm(alarm);
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckXferReady);
+#endif
 
 #if FW_VERSION < 150
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, s32 mode, s32 a2, u32 size)
@@ -349,7 +415,48 @@ s32 sceAtaAccessDataPort(SceAtaDrive *drive, s32 mode, s32 a2, u32 size)
 INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPort);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive)
+{
+	s32 i = 0;
+	s32 intr, alarm;
+	u8 sect, alt;
+
+	if (drive == NULL)
+		return 0x80010016;
+	sceKernelDelayThread(27);
+	intr = sceKernelCpuSuspendIntr();
+	D_00004260 = 0;
+	sceKernelCpuResumeIntr(intr);
+	alarm = sceKernelSetAlarm(240000000, func_000018B8, &D_00004260);
+	do {
+		sect = ATA_NSECTOR;
+		alt = ATA_ALTSTATUS;
+		if (alt & 1) {
+			intr = sceKernelCpuSuspendIntr();
+			D_00004260 = 0;
+			sceKernelCpuResumeIntr(intr);
+			sceKernelCancelAlarm(alarm);
+			return 0x8021100F;
+		}
+		if ((alt | sect) == 0)
+			break;
+		if (D_00004260 == 1)
+			return 0xC021A004;
+		sceAtaIsNormalDriveStat(drive->driveId);
+		if (i != 0)
+			sceKernelDelayThread(500);
+		i++;
+	} while ((sect & 7) != 3 || (alt & 0x80) || (alt & 8));
+	intr = sceKernelCpuSuspendIntr();
+	D_00004260 = 0;
+	sceKernelCpuResumeIntr(intr);
+	sceKernelCancelAlarm(alarm);
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckPacketCmdComplete);
+#endif
 
 s32 sceAtaScanDevice(SceAtaDrive *drive) {
     s32 ret;
