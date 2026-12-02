@@ -174,6 +174,7 @@ struct Vec20 {
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);
+    int Infobar_Close();
 }
 }
 namespace paf {
@@ -2442,6 +2443,7 @@ void func_00003520(struct Unk_func_00003520_0 *arg0);
 void func_000036EC(struct Unk_func_00002D04_0 *arg0, s32 arg1);
 void func_00003720(struct Unk_func_00002D04_0 *arg0, s32 arg1);
 void func_00003724(void *arg0);
+void func_000038C8(s32 a0, void *arg1);
 void func_000038E8(M2C_UNK **arg0, s32 arg1);
 void func_0000391C(M2C_UNK **arg0, s32 arg1);
 s32 func_000039A8(s32);
