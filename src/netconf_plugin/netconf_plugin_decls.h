@@ -69,6 +69,12 @@ struct D_000207F0_s {
 
 typedef void (*NetconfCallback)(s32 arg);
 
+/* D_00013220 entries (0x44 bytes; func_00019488) */
+typedef struct NetconfEntry44 {
+    s32 unk00;
+    u8 unk04[0x40];
+} NetconfEntry44;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000032BC {
@@ -431,6 +437,7 @@ extern s32 D_00013198;
 extern s32 D_000131B4;
 extern s32 D_000131C0;
 extern s32 D_000131D4;
+extern NetconfEntry44 D_00013220[];
 extern s32 D_000134C8;
 extern u8 D_0001387C;
 extern M2C_UNK *D_00013888;
@@ -834,6 +841,7 @@ s32 func_00002320(void);
 void func_00002340(void);
 s32 func_000023EC(void);
 void func_0000252C(void);
+void func_000025C8(NetconfCallback cb);
 s32 func_00002650(void);
 void func_0000265C(s32 arg0);
 void func_00002668(s8 arg0);
@@ -1062,7 +1070,7 @@ void func_000086DC(s32 arg0, void *arg1);
 s32 func_00008860(s32, s32, s32, s32);
 s32 func_00008A40(s32 v);
 s32 func_00008A58(void);
-s32 func_00008B60(void);
+void func_00008B60(void);
 #if FW_VERSION == 100
 void func_00008B9C(void);
 #endif
@@ -1197,10 +1205,13 @@ s32 func_0000D180(...);
 s32 func_0000D1E4(s32);
 s32 func_0000D204(void);
 #if FW_VERSION == 100
-void func_0000D210(void);
+#ifdef __cplusplus
+paf::View *func_0000D210(void);
+#endif
 #endif
 s32 func_0000D230(s32, s32);
 void func_0000D240(void *arg0);
+void func_0000D284(const char *sound);
 s32 func_0000D2BC(s32 arg0);
 s32 func_0000D2DC(s32 arg0);
 M2C_UNK func_0000D31C(f32);
@@ -1395,7 +1406,7 @@ void func_000189F4(void);
 void func_00018A58(void);
 s32 func_00018DE8(void);
 s32 func_00018E28(...);
-s32 func_00018ED0(s32, s32);
+void func_00018ED0(Unk_func_00018F10_0 *job, s32 done);
 s32 func_00018F10(struct Unk_func_00018F10_0 *arg0);
 void func_00018F44(s32 arg0);
 s32 func_00018F64(...);
@@ -1405,6 +1416,7 @@ s32 func_000191F0(...);
 s32 func_000193A8(s32 arg0, s32 arg1);
 s32 func_000193E4(struct Unk_func_000193E4_0 *arg0);
 void func_00019418(void);
+s32 func_00019488(s32 i);
 s32 func_00019610(void);
 s32 func_000197B4(void);
 s32 func_000199F8(s32 arg0);
