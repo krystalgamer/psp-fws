@@ -1927,6 +1927,7 @@ typedef struct AmNode {
     struct AmNode *next;
     s32 state;
 } AmNode;
+
 s32 func_00003674(u8 *ctx, s32 min) {
     AmNode *p;
     volatile s32 n; /* stack store kept by the target */
@@ -1981,7 +1982,30 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002528);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002D28);
+s32 func_00002D28(u8 *node) {
+    u8 *me = (u8 *)&D_00003410;
+    u32 a;
+    u32 b;
+    s32 ret;
+
+    a = (me[0] << 16) | (me[1] << 8) | me[2];
+    b = (node[8] << 16) | (node[9] << 8) | node[10];
+    if (a < b) {
+        ret = 1;
+    } else if (b < a) {
+        ret = 0;
+    } else {
+        a = (me[3] << 16) | (me[4] << 8) | me[5];
+        b = (node[11] << 16) | (node[12] << 8) | node[13];
+        if (a < b)
+            ret = 1;
+        else if (b < a)
+            ret = 0;
+        else
+            ret = -1;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
