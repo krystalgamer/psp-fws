@@ -634,6 +634,7 @@ public:
     VListNode *node;
     VListIter(VListNode *n) : node(n) {}
     VListIter(const VListIter &o) : node(o.node) {}
+    ~VListIter() {}
     bool operator==(const VListIter &o) const { return node == o.node; }
     bool operator!=(const VListIter &o) const { return node != o.node; }
     VListIter operator++(int) {
@@ -715,6 +716,24 @@ public:
 typedef s32 VOpenArg;
 
 #ifdef __cplusplus
+/* a pointer iterator kept in memory (user copy ctor), as the original's array iterators */
+extern "C++" {
+template <class T> class VArrIter {
+public:
+    T *p;
+    VArrIter(T *q) : p(q) {}
+    VArrIter(const VArrIter &o) : p(o.p) {}
+    ~VArrIter() {}
+    bool operator==(const VArrIter &o) const { return p == o.p; }
+    bool operator!=(const VArrIter &o) const { return p != o.p; }
+    VArrIter operator++(int) {
+        VArrIter t = *this;
+        p++;
+        return t;
+    }
+    T &operator*() const { return *p; }
+};
+}
 /* the pending opening-plugin calls (template instance; real class unknown) */
 class Arr_000040EC {
 public:
@@ -722,6 +741,8 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
+    VArrIter<VOpenArg> begin() const { return VArrIter<VOpenArg>(data); }
+    VArrIter<VOpenArg> end() const { return VArrIter<VOpenArg>(data + count); }
     void Reserve(s32 n) __asm__("func_000043B8");
     void PushBack(const VOpenArg &v) __asm__("func_00004140");
 };
@@ -860,6 +881,7 @@ typedef struct VmMusicIface {
 /* interface 1 of the opening plugin view */
 typedef struct VmOpeningIface {
     void (*unk0)(s32 arg);
+    void (*unk4)(void (*cb)(s32, s32));
 } VmOpeningIface;
 
 typedef struct VmRegParam {
@@ -943,7 +965,7 @@ namespace vsh {
     void RaiseFatalError(unsigned int);
     void BusyIcon_Dec();
     void FormatFileSizeString(wchar_t *buf, int n, unsigned int size);
-    void ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Back(bool);
 }
 }
 namespace vsh {
@@ -1115,10 +1137,11 @@ typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 #endif
 
 #ifdef __cplusplus
-/* the main object's unk70 (real type unknown) */
+/* the main object's unk70 (0x60 bytes, set up by sceVshCommonGui_35D57A35; real type unknown) */
 struct VmMainContent {
     u8 unk0[0x18];
     paf::PhMicon *micon;
+    u8 unk1C[0x60 - 0x1C];
 };
 #endif
 
@@ -1129,6 +1152,14 @@ typedef struct VmSysIface {
     void (*unk1C)(paf::View *view);
     void (*unk20)(paf::View *view);
 } VmSysIface;
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    Str_0000F020 SetButtonNavigationString_Back(const wchar_t *s);
+}
+}
 #endif
 
 typedef struct VshDims {
@@ -1380,7 +1411,7 @@ extern const char D_00017FF0[];
 extern const char D_000186C8[];
 extern const char D_00018768[];
 extern s32 D_00018CA0;
-extern M2C_UNK D_00018CF4;
+extern const char D_00018CF4[]; /* "busy_icon" */
 extern const char D_00018DAC[];
 extern const f32 D_00018F48;
 extern M2C_UNK D_000193BC;
@@ -1450,6 +1481,9 @@ extern paf::View *D_0001A9C4; /* system_plugin */
 #endif
 extern s32 D_0001A9CC;
 extern s32 D_0001A9D0;
+#ifdef __cplusplus
+extern Str_0000F020 D_0001A9D4; /* the back-button label (static init func_0000FF64) */
+#endif
 extern s32 D_0001A9F0;
 extern s32 D_0001A9FC;
 extern u8 D_0001AA00;
@@ -1584,6 +1618,9 @@ extern const char D_0002A178[];
 extern M2C_UNK D_0002A540;
 extern const char D_0002A66C[];
 extern const char D_0002A678[];
+extern const char D_0002A91C[]; /* "Parental OFf!\n" */
+extern const char D_0002A930[]; /* "Parental ON!\n" */
+extern const char D_0002A950[]; /* "page_topmenu" */
 extern const char D_0002A9B0[];
 extern const char D_0002AA00[];
 #if FW_VERSION == 100
@@ -1601,7 +1638,7 @@ extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern const char D_0002AD58[];
 extern const u16 D_0002AD80[]; /* L"" */
-extern M2C_UNK D_0002ADF4;
+extern const char D_0002ADF4[]; /* "busy_icon_shadow" */
 extern const char D_0002AE48[];
 extern s32 D_0002B1F4;
 extern s32 D_0002B200;
@@ -2093,7 +2130,7 @@ s32 func_0000C958(void);
 void func_0000C99C(void *a, Unk_D_0003089C *m);
 s32 func_0000C9CC(void *arg0, s32 arg1);
 #if FW_VERSION == 100
-s32 func_0000CA04(s32);
+void func_0000CA04(Unk_D_0003089C *m);
 #endif
 #if FW_VERSION == 100
 void func_0000CABC(void *arg0);
@@ -2194,7 +2231,12 @@ void func_0000FDFC(void);
 #ifdef __cplusplus
 void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
-void func_0000FEF8(void);
+#ifdef __cplusplus
+void func_0000FE40(paf::PhWidget *w);
+#endif
+#ifdef __cplusplus
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+#endif
 s32 func_0000FF64(s32, s32);
 void func_0000FFCC(void);
 void func_0000FFEC(void);
@@ -2236,6 +2278,7 @@ void func_00012090(void);
 s32 *func_00012094(s32 *arg0);
 s32 func_000120FC(s32 mode);
 s32 func_0001228C(s32, s32);
+void func_000122A4(void);
 void func_000122CC(void);
 s32 func_00012304(s32, s32);
 void func_00012AA4(void);
@@ -2579,6 +2622,9 @@ M2C_UNK sceVshBridge_543DF545(M2C_UNK);
 M2C_UNK sceVshBridge_A9574AF7(...);
 void sceVshCommonGui_01B60A5C(void *p, f32 a, f32 b);
 void sceVshCommonGui_1BCCB74A(void *p, f32 a, f32 b);
+#ifdef __cplusplus
+s32 sceVshCommonGui_35D57A35(VmMainContent *c, void *page, s32 a, s32 size);
+#endif
 void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 #ifdef __cplusplus
 void sceVshCommonGui_57F57F40(VmMainContent *c);

@@ -9297,7 +9297,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000CA04);
 
 void func_0000CABC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
-        func_0000CA04((s32) arg0);
+        func_0000CA04((Unk_D_0003089C *) arg0);
     }
     func_0000CAFC((s32) arg0);
 }
@@ -10958,12 +10958,24 @@ void func_0000FD5C(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000FE40(paf::PhWidget *w) {
+    float time = 200.0f;
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+
+    w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    w->SetTimeout(0x378, time, func_0000FEF8, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FE40);
 #endif
 
 #if FW_VERSION == 100
-void func_0000FEF8(void) {
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
     }
@@ -12318,7 +12330,22 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000172F8);
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_000121C4);
+#endif
 
+#if FW_VERSION == 100
+void func_000122A4(void) {
+    paf::PhWidget *icon;
+
+    if (--D_0001AA04 == 0) {
+        icon = (paf::PhWidget *) D_000308BC->FindWidget(D_00018CF4);
+        icon->HideFade(100.0f, true, 0);
+        ((paf::PhWidget *) D_000308BC->FindWidget(D_0002ADF4))->HideFade(100.0f, true, 0);
+        icon->KillTimerCB(100);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_000122A4);
 #endif
 
