@@ -24,11 +24,22 @@ struct D_000207F0_s {
 
 typedef void (*NetconfCallback)(s32 arg);
 
-/* D_00013220 entries (0x44 bytes; func_00019488) */
+typedef void (*NetconfDoneCb)(void);
+
+/* D_00013220 entries (0x44 bytes; func_00019488/E884) */
 typedef struct NetconfEntry44 {
     s32 unk00;
-    u8 unk04[0x40];
+    char name[0x40];
 } NetconfEntry44;
+
+/* D_00013108 (func_00011718) */
+typedef struct NetconfReq13108 {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    NetconfDoneCb done;
+} NetconfReq13108;
 
 #ifdef __cplusplus
 /* layout as in paf (src/paf) */
@@ -470,6 +481,7 @@ extern s32 D_000130D4;
 extern s32 D_000130D8;
 extern M2C_UNK D_000130EC;
 extern s32 D_000130F8;
+extern NetconfReq13108 D_00013108;
 extern s32 D_0001311C;
 extern M2C_UNK D_00013120;
 extern s32 D_00013150;
@@ -492,13 +504,13 @@ extern s32 D_000131D4;
 extern NetconfEntry44 D_00013220[];
 extern s32 D_000134C8;
 extern u8 D_0001387C;
-extern M2C_UNK *D_00013888;
+extern NetconfDoneCb D_00013888;
 extern s32 D_00013DAC;
 extern s32 D_00013DB0;
 extern u8 D_00013DB4;
 extern s32 D_00013DB8;
 extern u8 D_00013DC0;
-extern M2C_UNK *D_00013DCC;
+extern NetconfDoneCb D_00013DCC;
 extern M2C_UNK D_0001402C;
 extern s32 D_00014290;
 extern M2C_UNK D_0001429C;
@@ -540,6 +552,7 @@ extern s32 D_0001DD94;
 extern s32 D_0001DDF8;
 extern M2C_UNK D_0001DE84;
 extern s32 D_0001DE94;
+extern const char D_0001DEAC[];
 extern M2C_UNK D_0001DEC0;
 extern s32 D_0001E208;
 extern M2C_UNK D_0001E214;
@@ -561,6 +574,7 @@ extern s8 D_0001E3CC;
 extern s32 D_0001E3D0;
 extern s8 D_0001E3DC;
 extern s32 D_0001E3FC;
+extern const char D_0001E43C[];
 extern s32 D_0001E458;
 extern s32 D_0001E468;
 extern M2C_UNK D_0001E4C4;
@@ -600,7 +614,7 @@ extern s32 D_0001FF54;
 extern M2C_UNK D_0001FFCC;
 extern s32 D_0001FFDC;
 extern s8 D_0001FFE8;
-extern M2C_UNK *D_0001FFEC;
+extern NetconfDoneCb D_0001FFEC;
 extern s32 D_0001FFF0;
 extern s32 D_0001FFF4;
 extern M2C_UNK D_0001FFF8;
@@ -745,7 +759,6 @@ extern M2C_UNK func_00013BB4;
 extern M2C_UNK func_00014AF0;
 extern M2C_UNK func_00014CEC;
 extern M2C_UNK func_00014FB8;
-extern M2C_UNK func_00017788;
 extern M2C_UNK func_00018638;
 extern M2C_UNK func_00018928;
 
@@ -1123,6 +1136,7 @@ s32 func_00008198(void);
 s32 func_000082B4(void *arg0);
 void func_000086DC(s32 arg0, void *arg1);
 s32 func_00008860(s32, s32, s32, s32);
+void func_000089C0(void);
 s32 func_00008A40(s32 v);
 s32 func_00008A58(void);
 void func_00008B60(void);
@@ -1218,10 +1232,10 @@ void func_0000B82C(void);
 s32 func_0000B8DC(s32 w, s32 a);
 void func_0000B920(s32 arg0, struct Unk_func_0000B920_1 *arg1);
 void func_0000BBD0(s32 arg0, struct Unk_func_0000BBD0_1 *arg1);
-void func_0000BC0C(M2C_UNK *arg0);
+void func_0000BC0C(NetconfDoneCb cb);
 void func_0000BE2C(void);
-void func_0000C038(M2C_UNK *arg0);
-s32 func_0000C05C(void);
+void func_0000C038(NetconfDoneCb cb);
+NetconfDoneCb func_0000C05C(void);
 s32 func_0000C0F0(s32 v);
 s32 func_0000C3A0(void);
 void func_0000C3D8(void);
@@ -1262,7 +1276,7 @@ void func_0000CCAC(void);
 s32 func_0000CDF8(void);
 s32 func_0000CE80(...);
 s32 func_0000CF24(s32);
-s32 func_0000D024(s32, s32);
+s32 func_0000D024(const char *page, s32 arg);
 s32 func_0000D180(...);
 s32 func_0000D1E4(s32);
 s32 func_0000D204(void);
@@ -1301,7 +1315,7 @@ void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
-M2C_UNK func_0000DBB0(f32, M2C_UNK *);
+M2C_UNK func_0000DBB0(f32 time, const char *page);
 #if FW_VERSION == 100
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
@@ -1333,6 +1347,7 @@ u8 func_0000E66C(void);
 void func_0000E6E4(void);
 s32 func_0000E724(void);
 void func_0000E878(void);
+s32 func_0000E884(u16 *dst, s32 size, s32 i);
 void func_0000EA70(void);
 s32 func_0000EA98(s32 arg0);
 void func_0000EAC8(const char *url);
@@ -1383,7 +1398,7 @@ void func_000113E0(struct Unk_func_000113E0_0 *arg0);
 void func_0001146C(void);
 s32 func_00011488(s32, s32, s32, s32, s32);
 s32 func_000116C8(void);
-s32 func_00011718(s32, s32);
+void func_00011718(s32 a, NetconfDoneCb cb);
 s32 func_0001177C(s32, s32, s32, s32);
 s32 func_00011C54(s32, s32);
 s32 func_00012348(void);
@@ -1433,8 +1448,8 @@ M2C_UNK func_00016268(s32);
 s32 func_00016280(void);
 void func_0001628C(s32 arg0);
 s32 func_00016298(void);
-void func_000162A4(M2C_UNK *arg0);
-s32 func_000162C8(void);
+void func_000162A4(NetconfDoneCb cb);
+NetconfDoneCb func_000162C8(void);
 s32 func_000162D4(void *);
 s32 func_00016C30(s32 w, s32 a);
 #if FW_VERSION == 100
@@ -1451,6 +1466,7 @@ s32 func_00017084(s32 w, s32 a);
 void func_000170EC(void);
 void func_0001710C(void);
 void func_000173B0(void *arg0);
+void func_00017788(void);
 void func_000177F8(s8 arg0);
 u8 func_00017804(void);
 s32 func_00017828(void);
@@ -1559,7 +1575,7 @@ M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_sprintf(void *, M2C_UNK *, s32);
+s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 
