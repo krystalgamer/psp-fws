@@ -5,17 +5,15 @@
 #include "common.h"
 #include "memlmd_decls.h"
 
+extern s32 D_00001670;
+extern u8 D_00003040[];
+s32 sceKernelEnableIntr(s32 intno);
+s32 sceKernelDisableIntr(s32 intno);
+
 extern s32 *D_00002BC0;
 s32 sceUtilsBufferCopyWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
 s32 sceUtilsBufferCopyByPollingWithRange(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd);
 
-typedef struct {
-    s32 busy;
-    s32 unk4;
-    SceUID evf;
-    s32 status;
-    s32 result;
-} MemlmdIntrArg;
 s32 sceKernelSetEventFlag(SceUID evid, u32 bits);
 
 s32 func_00000000(s32 *buf, s32 size, s32 arg2, s32 poll) {
@@ -146,17 +144,17 @@ void module_reboot_before(void) {
     func_00001414();
 }
 
-s32 func_00001198(s32 unused, MemlmdIntrArg *arg) {
+s32 func_00001198(s32 unused, SceMemlmd *arg) {
     s32 v;
 
-    if (arg->busy != 1) {
+    if (arg->unk0 != 1) {
         *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
         asm volatile("sync");
         return -1;
     }
     arg->status = *(volatile u32 *)0xBDE00014;
     arg->result = *(volatile u32 *)0xBDE0001C;
-    arg->busy = 0;
+    arg->unk0 = 0;
     *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
     asm volatile("sync");
     sceKernelSetEventFlag(arg->evf, 1);
@@ -164,7 +162,7 @@ s32 func_00001198(s32 unused, MemlmdIntrArg *arg) {
 }
 
 #if FW_VERSION < 201
-s32 func_00001218(s32 mask, s32 on) {
+void func_00001218(s32 mask, s32 on) {
     s32 intr = sceKernelCpuSuspendIntr();
     u32 v = *(volatile u32 *)0xBC100050;
     u32 n;
@@ -173,7 +171,7 @@ s32 func_00001218(s32 mask, s32 on) {
     if (on)
         n = v | mask;
     *(volatile u32 *)0xBC100050 = n;
-    return sceKernelCpuResumeIntrWithSync(intr);
+    sceKernelCpuResumeIntrWithSync(intr);
 }
 #else
 INCLUDE_ASM("nonmatchings/memlmd", func_00001218);
@@ -181,7 +179,21 @@ INCLUDE_ASM("nonmatchings/memlmd", func_00001218);
 
 INCLUDE_ASM("nonmatchings/memlmd", func_00001270);
 
+#if FW_VERSION == 100
+s32 func_0000133C(void) {
+    func_00001218(0x80, 1);
+    *(volatile u32 *)0xBDE00008 = 1;
+    do {
+    } while (1 == *(volatile u32 *)0xBDE00008);
+    sceKernelEnableIntr(0x18);
+    func_000015E8(D_00003040, 0, D_00003040, 0, 0xF, 1);
+    if (D_00001670 != 1)
+        func_00001218(0x80, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/memlmd", func_0000133C);
+#endif
 
 s32 func_000013C8(s32 ev_id) {
     switch (ev_id) {
