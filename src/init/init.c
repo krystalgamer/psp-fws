@@ -294,7 +294,62 @@ INCLUDE_ASM("nonmatchings/init", func_00001088);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 attr;
+    s32 blockId;
+    u32 unk10;
+    u32 unk14;
+    u32 unk18;
+} SceInitMod;
+typedef struct {
+    u32 unk0[4];
+    u32 addr;
+    u32 unk14;
+    u32 unk18;
+    u32 numMods;
+    SceInitMod *mods;
+} SceInitBoot;
+extern s32 D_000024B0;
+extern char D_00002184[];
+extern char D_0000213C[];
+s32 func_00000908(SceInitBoot *bi) {
+    u32 i;
+    s32 ret;
+    s32 pid;
+    s32 blk;
+    SceInitMod *m;
+
+    if (D_000024B0 > 0)
+        return 0;
+    D_000024B0++;
+    for (i = 0; i < bi->numMods; i++) {
+        m = &bi->mods[i];
+        if ((m->attr & 0xFFFF) == 0x200) {
+            if (m->attr & 0x10000) {
+                sceKernelFreePartitionMemory(m->blockId);
+                m->attr &= ~0x10000;
+            }
+        }
+
+    }
+    if (bi->addr != 0) {
+        ret = sceKernelQueryMemoryInfo(bi->addr, &pid, &blk);
+        if (ret < 0) {
+            Kprintf(D_00002184, "CleanupPhase1", ret);
+            return ret;
+        }
+        ret = sceKernelFreePartitionMemory(blk);
+        if (ret < 0)
+            Kprintf(D_0000213C, "CleanupPhase1", ret);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/init", func_00000908);
+#endif
 
 INCLUDE_RODATA("nonmatchings/init", D_00002184);
 
