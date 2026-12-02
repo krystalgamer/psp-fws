@@ -120,6 +120,17 @@ typedef struct OskHostFuncs {
 } OskHostFuncs;
 typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
+/* two lists of SJIS strings split from double-NUL-terminated sources (func_00009C7C); 0x18 bytes */
+typedef struct OskStrList {
+    s32 count;              /* +0x00 */
+    const char **items;     /* +0x04 */
+    const char *src;        /* +0x08 */
+    s32 count2;             /* +0x0C */
+    const char **items2;    /* +0x10 */
+    const char *src2;       /* +0x14 */
+} OskStrList;
+typedef char chk_OskStrList[(sizeof(OskStrList) == 0x18) ? 1 : -1];
+
 #ifdef __cplusplus
 /* the text-input helper object (0x141C bytes, created by func_0000732C, OskEdit::sub) */
 struct OskSub {
@@ -432,12 +443,13 @@ extern M2C_UNK D_0000E3FC;
 extern s32 D_0000E480;
 extern const char D_0000E484[];
 extern const char D_0000E488[];
-extern M2C_UNK D_0000E48C;
-extern M2C_UNK D_0000E684;
-extern M2C_UNK D_0000E87C;
-extern M2C_UNK D_0000EA74;
-extern M2C_UNK D_0000EC6C;
-extern M2C_UNK D_0000EE64;
+extern OskStrList D_0000E48C[0x15];
+extern OskStrList D_0000E684[0x15];
+extern OskStrList D_0000E87C[0x15];
+extern OskStrList D_0000EA74[0x15];
+extern OskStrList D_0000EC6C[0x15];
+extern OskStrList D_0000EE64[0x15];
+extern s32 D_0000F05C[6];
 extern vec4 D_0000F0C0;
 extern vec4 D_0000F0D0;
 extern vec4 D_0000F0E0;
@@ -474,6 +486,9 @@ extern const char *D_0000F388;
 extern s32 D_0000F38C;
 extern s32 D_0000F390;
 extern s32 D_0000F394;
+extern s32 D_0000F398;
+extern s32 D_0000F3A0[6];
+extern s32 D_0000F3B8;
 extern void *D_000102E0;
 extern s8 D_00010440;
 extern s32 D_0001044C;
@@ -708,16 +723,19 @@ void func_00008588(void *arg0);
 void func_000085E0(void *arg0);
 s32 func_00008618(void *arg0, s32 arg1);
 s32 func_000086C8(void);
+void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
+void func_00009724(s32 mode);
 const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(s32 arg0);
-s32 func_00009C7C(s32);
+s32 func_00009C7C(OskStrList *l);
 #if FW_VERSION < 250
 void func_00009F7C(void);
 #else
 s32 func_00009F7C(void);
 #endif
+s32 func_00009FD8(void);
 s32 func_00009FF0(s32, s32);
 void func_0000A164(struct Unk_func_0000A164_0 *arg0, M2C_UNK arg1);
 void func_0000A1AC(s32 arg0, s32 arg1);
@@ -813,8 +831,8 @@ s32 func_0000E424(void *arg0);
 void func_0000E42C(void *arg0, void *arg1);
 void func_0000E450(void *arg0, s32 arg1);
 u16 func_0000E468(void *arg0);
-s32 func_0000E6A0(s32 arg0, s32 arg1);
-s32 func_0000E7F0(s32, s32);
+s32 func_0000E6A0(OskStrList *lists, s32 n);
+void func_0000E7F0(OskStrList *lists, s32 n);
 M2C_UNK func_0000E870(...);
 void func_0000E8C4(s32 a, s32 b);
 s32 func_0000EA70(void);
