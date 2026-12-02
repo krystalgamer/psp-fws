@@ -2729,8 +2729,22 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000208E0);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FD18);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FD38);
+
+void func_0000757C(s32 arg0) {
+    void **o = M2C_FIELD(arg0, void ***, 0x1C);
+    s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot((const char *) &D_0001FC30);
+
+    if (page != 0) {
+        ((paf::PhWidget *) page)->SetInterval(0x1F4, D_0001FD38, func_000075EC, (void *) arg0);
+    }
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000757C);
+#endif
+
+#if FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000075EC);
 #endif

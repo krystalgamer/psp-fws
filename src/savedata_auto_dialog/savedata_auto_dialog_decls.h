@@ -1211,6 +1211,7 @@ extern M2C_UNK D_0001F9E0;
 extern M2C_UNK D_0001FA18;
 extern M2C_UNK D_0001FA8C;
 extern s32 D_0001FC30;
+extern const float D_0001FD38;  /* 16.0f */
 extern s32 D_0001FDE0;
 extern SuEntry34 D_0001FDE8; /* the empty entry */
 extern s32 D_0001FDF8;
@@ -1329,7 +1330,6 @@ extern M2C_UNK func_00000474;
 extern M2C_UNK func_000005D0;
 extern M2C_UNK func_000005E8;
 extern M2C_UNK func_000007FC;
-extern M2C_UNK func_000075EC;
 extern M2C_UNK func_000109B4;
 extern M2C_UNK func_000492DC;
 extern M2C_UNK func_00049314;
@@ -1571,7 +1571,8 @@ void func_000072DC(void);
 s32 func_000072E4(void *arg0);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(void *arg0, s32 arg1);
-s32 func_0000757C(s32);
+void func_0000757C(s32 arg0);
+void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 #if FW_VERSION < 282
 void func_00007824(void *arg0, s32 arg1);
 #else
