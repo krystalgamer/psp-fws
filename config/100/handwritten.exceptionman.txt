@@ -1,0 +1,15 @@
+# 1.00: exception vector code (uOFW exceptionman/excep.S, intr.S); C attempts failed (w-c9 round 2)
+func_00000470  # rebuilds the handler chains and loads cop0 ctrl reg via ctc0 $11; frameless t-reg loop
+func_000005C0  # ctc0 $8/$9 + mtc0 $25 vector setup
+func_00000600  # exception dispatcher: mfc0/cfc0/ctc0, jr through the vector table
+func_00000690  # NMI-ish entry: mfc0/ctc0 save, branches into func_00000600
+func_000006B8  # vector template: ctc0/mfc0, branch into func_000006F8
+func_000006C8  # vector template: cfc0 $9; jr
+func_000006D8  # nop padding of the copied vector template
+func_000006F8  # `b .` spin + nops (default handler stub)
+func_00000A80  # mfie/mtie .word + 7-nop padding (suspend intr)
+func_00000AAC  # mtie .word + nop padding (resume intr)
+func_00000AD4  # sync;nop;sync + mtie .word (resume intr with sync)
+func_00000B14  # mfie .word; jr
+func_00000C80  # gas `li`/`la` macro patterns (lui+ori, lui+addiu+sw 0), part of the debug handler .S
+func_00000CB0  # debug/NMI handler: full register save, swc1 frame, cfc0, eret, own stack
