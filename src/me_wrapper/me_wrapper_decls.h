@@ -6,10 +6,12 @@
 
 extern s32 D_000019F0;
 extern s32 D_00001A30;
+extern SceUID D_00001A34;
 extern s32 D_00001F60;
 extern s32 D_000020A0;
 
 s32 func_00001070(void);
+s32 func_00001624(s32 unused, SceUID *evf);
 s32 sceDdrFlush(s32 mask);
 M2C_UNK sceKernelRegisterSysEventHandler(M2C_UNK *);
 s32 sceKernelSetEventFlag(SceUID evf, u32 bits);

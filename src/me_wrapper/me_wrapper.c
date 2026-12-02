@@ -650,7 +650,25 @@ void sceMePowerSelectAvcClock(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 150
+s32 func_00001070(void) {
+    s32 ret;
+
+    D_00001A30 = sceKernelCreateSema("SceMediaEngineRpc", 0x101, 1, 1, NULL);
+    if (D_00001A30 < 0)
+        return D_00001A30;
+    D_00001A34 = sceKernelCreateEventFlag("SceMediaEngineRpcWait", 0x201, 0, NULL);
+    if (D_00001A34 < 0)
+        return D_00001A34;
+    sceSysregIntrEnd();
+    ret = sceKernelRegisterIntrHandler(0x1F, 1, func_00001624, &D_00001A34, NULL);
+    if (ret < 0)
+        return ret;
+    return sceKernelEnableIntr(0x1F);
+}
+#else
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001070);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/me_wrapper", func_000010AC);
