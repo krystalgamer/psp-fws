@@ -340,7 +340,7 @@ extern void func_00010ACC (FLO_union_type *, fp_number_type *);
 # 435 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
 extern int func_00010BE0 (fp_number_type *, fp_number_type *);
 # 456 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
-extern SItype func_0001063C (FLO_type, FLO_type);
+extern SItype __gtdf2 (FLO_type, FLO_type);
 # 511 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 51 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c" 2
@@ -395,7 +395,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type __pack_d ( fp_number_type * );
 # 1205 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 SItype
-func_0001063C (FLO_type arg_a, FLO_type arg_b)
+__gtdf2 (FLO_type arg_a, FLO_type arg_b)
 {
   fp_number_type a;
   fp_number_type b;
@@ -749,7 +749,7 @@ extern void func_00010ACC (FLO_union_type *, fp_number_type *);
 # 435 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
 extern int func_00010BE0 (fp_number_type *, fp_number_type *);
 # 456 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
-extern SItype func_0001063C (FLO_type, FLO_type);
+extern SItype __gtdf2 (FLO_type, FLO_type);
 # 511 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.5.1_src/gcc/config/fp-bit.h"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
 # 51 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c" 2
@@ -804,7 +804,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type __pack_d ( fp_number_type * );
 # 1205 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.5.1-head/gcc-bin/gcc/dp-bit.c"
 SItype
-func_0001063C (FLO_type arg_a, FLO_type arg_b)
+__gtdf2 (FLO_type arg_a, FLO_type arg_b)
 {
   fp_number_type a;
   fp_number_type b;
