@@ -144,6 +144,7 @@
   "func_00007ADC": "s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);",
   "func_00007B78": "s32 func_00007B78(void);",
   "func_00007B90": "s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);",
+  "func_00007C0C": "s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin);",
   "func_00007FB0": "void func_00007FB0(void);",
   "func_00007FD4": "void func_00007FD4(void);",
   "func_00007FF0": "void func_00007FF0(void);",

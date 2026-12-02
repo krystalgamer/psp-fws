@@ -940,6 +940,7 @@ void func_000079F0(void *arg0, s32 arg1);
 s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
 s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
+s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin);
 void func_00007FB0(void);
 void func_00007FD4(void);
 void func_00007FF0(void);

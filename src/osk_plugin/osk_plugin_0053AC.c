@@ -216,7 +216,19 @@ u32 func_00008210(OskEdit *o, s32 cur)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000064E0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000065EC);
+s32 func_000065EC(OskEdit *o) {
+    if (o->unk41C != 0) {
+        if ((M2C_FIELD(o->text418, u32 *, 0x10) >> 12) & 1) {
+            return -1;
+        }
+        o->unk41C = 0;
+        s32 pos = o->text418->GetCurrentPos();
+        o->unk460 = pos;
+        o->unk464 = pos;
+        o->unk46C = pos;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000664C);
 
@@ -314,7 +326,22 @@ s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count)
     return n;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007C0C);
+s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin) {
+    s32 whence;
+
+    switch (origin) {
+    case 0:
+        whence = 0;
+        break;
+    case 1:
+        whence = 1;
+        break;
+    case 2:
+        whence = 2;
+        break;
+    }
+    return sceIoLseek(fd, offset, whence) < 0 ? -1 : 0;
+}
 
 s32 func_0000A2B8(void *ctx, SceUID fd)
 {
