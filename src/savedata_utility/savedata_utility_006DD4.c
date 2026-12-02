@@ -680,7 +680,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006E18);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+Class_00024FA8::Class_00024FA8(s32 owner, s32 arg2) : Class_00025348(owner, arg2) {
+    unk58 = 0;
+    unk5C = 0;
+    unk50 = 0;
+    unk60 = 0;
+    unk64 = 0;
+    unk68 = 0;
+    func_0000BBB0(this, owner, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006F08);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
@@ -697,7 +709,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B660);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B718);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B8AC);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D2Ev);
