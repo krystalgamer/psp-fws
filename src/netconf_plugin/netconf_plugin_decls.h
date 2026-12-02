@@ -1024,8 +1024,16 @@ extern const float D_00011994;
 extern const float D_00011998;
 extern const float D_0001199C;
 extern const float D_000119A0;
+#if FW_VERSION == 100
+extern const char D_00011CD0[];
+#endif
 extern const char D_00011CE8[];
 extern const char D_00011CF8[];
+#if FW_VERSION == 100
+extern const char D_00011D08[];
+extern const char D_00011D20[];
+extern const char D_00011D38[];
+#endif
 extern const char D_00011D5C[];
 extern const char D_00011F54[];
 extern const char D_00011F64[];
@@ -2091,9 +2099,18 @@ void func_000097B8(NetconfPage *page);
 void func_00009838(s32 back);
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000098C4(void);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_000098D0(paf::PhWidget *w);
+#endif
+#else
 void func_000098D0(s32 arg0);
+#endif
 void func_000098EC(void);
 void func_000099C8(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00009A48(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 M2C_UNK func_00009BD8(...);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_00009BE0(paf::PhWidget *w, paf::PhEvent *e, void *arg);

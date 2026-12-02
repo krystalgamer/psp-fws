@@ -72,9 +72,39 @@ void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_000098D0);
+void func_000098D0(paf::PhWidget *w)
+{
+    s32 n = func_00001EAC();
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009A48);
+    l->SetItemNum(n);
+    w->SetStyle(0x65, 0xE, 0x30);
+    w->vfunc84(0x65, 0x10, vec4(93.0f, 0.0f, 0.0f, 1.0f));
+    w->SetStyle(0x65, 0x24, 0);
+    w->SetStyle(0x66, 0xE, 0x32);
+    w->vfunc84(0x66, 0x10, vec4(190.0f, 0.0f, 0.0f, 1.0f));
+    w->SetStyle(0x66, 0x24, 2);
+    ((paf::PhWidget *) M2C_FIELD(w, paf::PhWidget **, 0x1D0)->FindChild(D_00011CD0, 0))->vfunc6C(0xF, 0x20);
+}
+
+void func_00009A48(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 h = func_00004760(index);
+    s32 base = index << 16;
+    s32 id = base | 0xC8;
+
+    w->vfunc80(id, 0x1B, 6.435f);
+    w->vfunc84(id, 0x10, vec4(-186.0f, 0.0f, 0.0f, 1.0f));
+    w->vfunc84(id, 0x12, vec4(248.0f, 16.0f, 1.0f, 1.0f));
+    w->SetStyle(id, 0xE, 0x31);
+    w->SetStyle(id, 0xF, 0);
+    func_00009CE8((s32) w, h, id);
+    w->SetStyle(id, 0x24, 1);
+    w->SetStyle(id, 0x22, 1);
+    func_00009D48(w, h, base | 0xC9);
+    func_00009E30((s32) w, h, base | 0xCA);
+}
 
 void func_00009BE0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
