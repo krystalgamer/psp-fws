@@ -12,6 +12,33 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
+/* the wide string (empty = the PRX_ZERO sentinel); assignment is func_00000438 here */
+/* the (empty) allocator the string ctors take by default. Its user-declared destructor makes the
+   default-argument temporary take a 16-byte stack slot (the "extra frame slot" of 1.00 code) */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+class VWStr {
+public:
+    VWStr(const wchar_t *s, const VAlloc &a = VAlloc()) {
+        buf = (wchar_t *) &PRX_ZERO;
+        len = 0;
+        *this = s;
+    }
+    ~VWStr();
+    VWStr &operator=(const wchar_t *s) __asm__("func_00000438");
+
+    wchar_t *buf;
+    s32 len;
+    s32 unk8;
+};
+#endif
+
+#ifdef __cplusplus
 namespace paf {
 class PhList {
 public:
@@ -35,6 +62,9 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool show);
     int ShowButtonNavigation_Option(bool show);
     int Infobar_IsOpened();
+    VWStr SetButtonNavigationString_Enter(const wchar_t *s);
+    VWStr SetButtonNavigationString_Back(const wchar_t *s);
+    VWStr SetButtonNavigationString_Option(const wchar_t *s);
 }
 }
 #if FW_VERSION < 260
@@ -74,6 +104,11 @@ typedef struct CgSysIface {
     int (*unk68)(bool show);    /* button navigation: enter */
     int (*unk6C)(bool show);    /* back */
     int (*unk70)(bool show);    /* option */
+#ifdef __cplusplus
+    VWStr (*unk74)(const wchar_t *s);   /* button navigation strings: enter */
+    VWStr (*unk78)(const wchar_t *s);   /* back */
+    VWStr (*unk7C)(const wchar_t *s);   /* option */
+#endif
 } CgSysIface;
 
 #ifdef __cplusplus
@@ -166,6 +201,8 @@ typedef struct Class_000037F0_2 Class_000037F0_2;
 typedef struct Class_00008148 Class_00008148;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhList PhList;
+typedef struct VAlloc VAlloc;
+typedef struct VWStr VWStr;
 struct Class_000037F0 {
     void *vptr;
 };
@@ -181,10 +218,19 @@ struct MessageDialog {
 struct PhList {
     void *vptr;
 };
+struct VAlloc {
+    void *vptr;
+};
+struct VWStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+};
 #endif
 
 extern func_ptr D_00003234[];
 extern char D_00003250[];
+extern const wchar_t D_00003260[];
 extern s32 D_00003264;
 #if FW_VERSION < 260
 extern const wchar_t D_00003284[];
