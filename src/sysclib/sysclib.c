@@ -289,7 +289,61 @@ char *strtok_r(char *s, const char *delim, char **last)
     return tok;
 }
 
-INCLUDE_ASM("nonmatchings/sysclib", strtol);
+s32 strtol(const char *s, char **end, s32 base)
+{
+    s32 ret = 0;
+    s32 sign = 1;
+    s32 d;
+    s32 dead;
+
+    if (s == NULL)
+        return 0;
+    while (look_ctype_table(*s) & 8)
+        s++;
+    while (*s == '-') {
+        s++;
+        sign = -sign;
+    }
+    if ((u32)(base - 2) >= 35)
+        base = 0;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            if (base == 0 || base == 16) {
+                s++;
+                base = 16;
+            }
+            break;
+        case 'B':
+        case 'b':
+            if (base == 0 || base == 2) {
+                s++;
+                base = 2;
+            }
+            break;
+        default:
+            if (base == 0 || base == 8)
+                base = 8;
+            break;
+        }
+    } else if (toupper(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    if (base == 0)
+        base = 10;
+    while ((d = func_000007A8(*s++)) <= base) {
+        dead = ret / base; /* unused: leaves only the divide-by-zero trap */
+        ret *= base;
+        ret += d;
+    }
+    s--;
+    if (end != NULL)
+        *end = (char *)s;
+    return ret * sign;
+}
 #endif
 
 s32 strtol(const char *s, char **end, s32 base);
