@@ -7,7 +7,34 @@
 #include "common.h"
 #include "libparse_http_decls.h"
 
+#if FW_VERSION < 201
+int sceParseHttpStatusLine(const SceUChar8 *status_line, SceSize line_len, SceInt32 *http_major_ver, SceInt32 *http_minor_ver, SceInt32 *response_code, const SceUChar8 **reason_phrase, SceSize *phrase_len)
+{
+    const SceUChar8 *p;
+    int ret;
+
+    p = status_line;
+    ret = func_000002D8(p, line_len, http_major_ver, http_minor_ver);
+    if (ret < 0)
+        goto end;
+    p += ret;
+    line_len -= ret;
+    ret = func_0000044C(p, line_len, response_code);
+    if (ret < 0)
+        goto end;
+    p += ret;
+    line_len -= ret;
+    ret = func_00000564((u8 *)p, line_len, (u8 **)reason_phrase, phrase_len);
+    if (ret < 0)
+        goto end;
+    p += ret;
+    ret = p - status_line;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libparse_http", sceParseHttpStatusLine);
+#endif
 
 INCLUDE_ASM("nonmatchings/libparse_http", sceParseHttpResponseHeader);
 
