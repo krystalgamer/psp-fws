@@ -103,6 +103,17 @@ public:
 };
 #endif
 
+/* D_00011590: callbacks supplied by the host (1.00) */
+typedef struct GameHostFuncs {
+    void *unk00[6];
+    void (*unk18)(s32 code);    /* +0x18 */
+} GameHostFuncs;
+
+/* the interface a page publishes (View::GetInterface(1)) */
+typedef struct GameIface {
+    void (*unk0)(s32 a, void (*cb)(void), s32 b);
+} GameIface;
+
 /* the search key of the param.sfo index lookup (func_0000C640; 16 bytes like an index entry) */
 typedef struct GameSfoKey {
     u8 *name;               /* +0x00 */
@@ -474,6 +485,7 @@ struct VStr {
 };
 #endif
 
+extern const char D_00010698[];
 extern M2C_UNK D_00010C3C;
 extern s32 D_00010E80;
 extern M2C_UNK D_00011530;
@@ -482,6 +494,7 @@ extern func_ptr D_00011564[];
 extern Class_00012158 D_0001157C;
 #endif
 extern s32 D_00011580;
+extern GameHostFuncs *D_00011590;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
@@ -510,7 +523,7 @@ extern M2C_UNK D_00011AD8;
 extern M2C_UNK D_00011AE8;
 extern s32 D_00011CA0;
 extern s32 D_00011CF8;
-extern M2C_UNK D_00011CFC;
+extern const char D_00011CFC[];
 extern s32 D_00011D78;
 extern s32 D_00011D7C;
 extern s32 D_00011D88;
@@ -597,6 +610,7 @@ M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_00000458(void);
+void func_00000474(void);
 s32 func_000004E8(s32 arg0);
 s32 func_0000050C(s32 arg0);
 void func_00000510(void);
@@ -704,6 +718,8 @@ void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00005978(void);
+void func_000059D4(void);
 void func_00005C88(void);
 void func_00005D88(void);
 void func_00005E1C(s32 arg0);
@@ -730,7 +746,7 @@ void func_00006768(void);
 void func_00006974(void);
 s32 func_00006B24(s32);
 void func_00006B84(void);
-M2C_UNK func_00006BA0(M2C_UNK);
+void func_00006BA0(bool flag);
 void func_00006BE4(void);
 void func_00006BF4(void);
 M2C_UNK func_00006EF4(M2C_UNK);

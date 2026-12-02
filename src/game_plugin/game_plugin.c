@@ -130,7 +130,19 @@ s32 func_00000588(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000474);
+void func_00000474(void)
+{
+    paf::View *view = (paf::View *) paf::View::Find(D_00010698);
+
+    if (view != 0) {
+        GameIface *iface = (GameIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk0(1, func_00000458, 0);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
 
 INCLUDE_RODATA("nonmatchings/game_plugin", D_00010698);
 

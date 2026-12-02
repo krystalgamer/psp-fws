@@ -202,9 +202,24 @@ void func_00006B84(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_000074B4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006BA0);
+#if FW_VERSION == 100
+void func_00006BA0(bool flag)
+{
+    if (D_00011590 != 0) {
+        if (flag) {
+            D_00011590->unk18(10);
+        } else {
+            D_00011590->unk18(11);
+        }
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006BA0);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00006BE4(void) {
     func_00006BA0(0);
 }

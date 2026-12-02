@@ -602,7 +602,23 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000058F8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00005978(void)
+{
+    paf::View *view = (paf::View *) paf::View::Find(D_00011CFC);
+
+    if (view != 0) {
+        GameIface *iface = (GameIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk0(1, func_000059D4, 0);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005978);
 #endif
 
