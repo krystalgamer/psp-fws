@@ -282,6 +282,7 @@
   "func_000050F0": "s32 func_000050F0(s32, s32);",
   "func_000050FC": "void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
   "func_00005108": "s32 func_00005108(s32, s32);",
+  "func_00005174": "#ifdef __cplusplus\nvoid func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);\n#endif",
   "func_00005354": "void func_00005354(void);",
   "func_0000535C": "void func_0000535C(void *arg0);",
   "func_000053E4": "void func_000053E4(void);",

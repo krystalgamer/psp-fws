@@ -1633,6 +1633,9 @@ M2C_UNK func_00004FA8(...);
 s32 func_000050F0(s32, s32);
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00005108(s32, s32);
+#ifdef __cplusplus
+void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00005354(void);
 void func_0000535C(void *arg0);
 void func_000053E4(void);
