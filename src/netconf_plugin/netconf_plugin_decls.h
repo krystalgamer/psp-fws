@@ -926,7 +926,9 @@ extern s32 D_00012030;
 extern u8 D_00012AF8[];
 extern u8 D_00012B08[];
 extern s32 D_00012B38;
+extern s32 D_00012BD4;
 extern s32 D_00012BD8;
+extern const char *D_00012BDC;
 extern s32 D_00012BE0;
 extern volatile s32 D_00012C10;
 extern volatile s32 D_00012C14;
@@ -978,6 +980,7 @@ extern s32 D_00013194;
 extern s32 D_00013198;
 #endif
 extern s32 D_000131A0;
+extern s32 D_000131A8[2];
 extern s32 D_000131B4;
 #ifdef __cplusplus
 extern paf::View *D_000131C0;
@@ -1104,6 +1107,7 @@ extern const char D_0001F2A8[];
 extern const char D_0001F2C0[];
 extern float D_0001F2E8;
 extern const char D_0001F338[];
+extern const char D_0001F368[];
 extern M2C_UNK D_0001F384;
 extern const char D_0001F42C[];
 extern const char D_0001F438[];
@@ -1950,9 +1954,13 @@ void func_0000C418(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000C4A0(s32, s32);
 s32 func_0000C544(s32, s32);
 void func_0000C5E4(void);
+#ifdef __cplusplus
+void func_0000C604(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_0000C610(void);
 void func_0000C644(s32 arg0, s32 arg1, s32 arg2);
 void func_0000C6B0(s32 arg0);
+void func_0000C6C0(s32 job, s32 a, s32 b, s32 err);
 void func_0000C6E0(s32 arg0, s32 arg1, s32 arg2);
 void func_0000C74C(s32 arg0);
 void func_0000C77C(void);
@@ -2093,7 +2101,7 @@ s32 func_0000E9C4(void);
 s32 func_0000EA18(void);
 s32 func_0000EA70(void);
 s32 func_0000EA98(s32 arg0);
-void func_0000EAC8(const char *url);
+s32 func_0000EAC8(const char *url);
 s32 func_0000EAEC(s32 tmpl, const char *url);
 s32 func_0000EB2C(s32 arg0);
 s32 func_0000EB5C(s32 conn, const char *url);

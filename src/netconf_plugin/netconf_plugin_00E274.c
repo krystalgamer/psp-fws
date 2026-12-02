@@ -268,8 +268,8 @@ s32 func_0000EA98(s32 arg0) {
     return var_v1;
 }
 
-void func_0000EAC8(const char *arg0) {
-    func_0000EAEC(D_00012BE0, arg0);
+s32 func_0000EAC8(const char *arg0) {
+    return func_0000EAEC(D_00012BE0, arg0);
 }
 
 s32 func_0000EAEC(s32 tmpl, const char *url)

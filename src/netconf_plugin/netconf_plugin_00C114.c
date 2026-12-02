@@ -91,7 +91,27 @@ void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C604);
+void func_0000C604(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(2);
+    r = func_0000E9C4();
+    if (r == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_000131B4 = 1;
+        D_00012BD4 = func_0000EAC8(D_00012BDC);
+        s32 h = func_0000EB5C(D_00012BD4, D_00012BDC);
+        D_000131A8[1] = h;
+        D_00012BD8 = h;
+        func_0000EBFC(D_000131A8, (s32) func_0000C6C0);
+    } else {
+        D_000131A0 = r;
+        func_0000DBB0(200.0f, D_0001F368);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C6C0);
 
