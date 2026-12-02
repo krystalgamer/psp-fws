@@ -26,7 +26,18 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000050F0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005194);
 #else
+#if FW_VERSION == 100
+static inline void GameLabelFade(paf::PhXmList *l, float alpha, float t) { l->SetLabelAlpha(alpha, t, 0.0f); }
+void func_00002C88(float t)
+{
+    D_0001153C = 0;
+    D_00011674_v100->HideFade(t, true, 0);
+    GameLabelFade(D_00011674_v100, 0.0f, t);
+    sceVshCommonGui_4016357A(D_00011678, t, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002C88);
+#endif
 #endif
 
 #if FW_VERSION == 100
