@@ -6091,7 +6091,31 @@ INCLUDE_ASM("nonmatchings/lfatfs", SegmentGetFreeBlock);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION < 152
+s32 df_init(SceIoDeviceEntry *de) {
+    LFlashDev *dev = &D_0000EED0;
+    s32 ret;
+
+    ret = Initialize(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:Initialize failed\n", "df_init");
+        return ret;
+    }
+    if (dev->nSegments < 4) {
+        Kprintf("lflash.c:%s:Cannot work\n", "df_init");
+        return 0x80270001;
+    }
+    dev->heapId = sceKernelCreateHeap(1, 0x4000, 1, "SceLFlash");
+    dev->semaId = sceKernelCreateSema("SceLFlash", 1, 1, 1, NULL);
+    if (dev->semaId < 0) {
+        Kprintf("lflash.c:%s:sceKernelCreateSema failed: 0x%x\n", "df_init", dev->semaId);
+        return dev->semaId;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/lfatfs", df_init);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 250
