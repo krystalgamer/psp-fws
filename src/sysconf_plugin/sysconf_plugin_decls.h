@@ -50,6 +50,7 @@ class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
     int Redraw(int item);
+    void SetOtherItemAlpha(float alpha, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -504,6 +505,7 @@ extern s32 D_00015040;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00015224;
 #endif
+extern s32 D_00015344;
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
@@ -600,6 +602,7 @@ extern M2C_UNK func_00009B00;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
 s32 InputDevice_PspPad_Unlock(void);
+s32 Job_Cancel(s32 a, s32 job);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
@@ -729,6 +732,7 @@ void func_00004128(s32 arg0);
 void func_0000413C(paf::PhWidget *w);
 void func_00004244(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000043B4(void);
+void func_00004648(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000046F4(void);
 void func_00004A78(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -854,6 +858,7 @@ void func_0000A79C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A7F4(s32 arg0);
 s32 func_0000A81C(s32);
 void func_0000A848(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000A96C(void);
 M2C_UNK func_0000A9E4(M2C_UNK, M2C_UNK);
 void func_0000A9F0(s32 arg0);
@@ -900,8 +905,10 @@ s32 func_0000C718(void);
 void func_0000C778(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C7E0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000C970(void);
+void func_0000C994(void);
 void func_0000C9FC(void);
 void func_0000CA04(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_0000CA48(void);
 void func_0000CAB0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000CB08(void);
 void func_0000CB74(void);
