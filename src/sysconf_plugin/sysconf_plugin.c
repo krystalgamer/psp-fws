@@ -302,7 +302,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000007EC);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000824);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000006F4);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN11PmPageArrayD1Ev);
 
 void func_000008C0(void **arg0, void *arg1) {
     *arg0 = arg1;
@@ -433,7 +433,7 @@ void func_000008C0(void **arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000844);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN11PmPageArrayD1Ev);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 310
@@ -1075,7 +1075,7 @@ void func_00000864(void **arg0) {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000006F4);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN11PmPageArrayD1Ev);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1826,7 +1826,7 @@ void func_000037C4(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000037E0);
 #endif
 
-void func_000038AC(s32 str, const char *s)
+void func_000038AC(Str_0000077C *str, const char *s)
 {
     s32 len = 0;
 
@@ -7483,9 +7483,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015F54);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E57C);
+/* the class's vtable is data; the base PageManager's was a discarded COMDAT (its references resolved to 0) */
+__asm__(".globl _ZTV14SysconfPageMgr\n_ZTV14SysconfPageMgr = D_0001EF18 - 8\n");
+__asm__("_ZTV11PageManager = 0\n");
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000E5D8);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN14SysconfPageMgrC2Ei);
+
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN14SysconfPageMgrC1Ei);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00012030);
 #endif
@@ -7516,18 +7520,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175BC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175F8);
 
 #if FW_VERSION < 282
-s32 func_0000E680(s32 arg0) {
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    return ((M2C_UNK) PageManager::Exit());
+void func_0000E680(SysconfPageMgr *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->PageManager::Exit();
 }
 
 void func_0000E6A4(void *arg0) {
     ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (&D_0001EE04), 0, 0);
 }
 #else
-void func_00017644(struct Unk_func_00017644_0 *arg0) {
-    arg0->unk30 = -1;
-    PageManager::Exit();
+void func_00017644(SysconfPageMgr *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->PageManager::Exit();
 }
 
 void func_00017668(struct Unk_func_00017668_0 *arg0) {
@@ -7541,30 +7547,42 @@ s32 func_00017694(s32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_0000E700(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    ((PageManager *) (arg0))->PageManager::Clear();
+void func_0000E700(SysconfPageMgr *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->unk34 = 0;
+    mgr->PageManager::Clear();
 }
 #endif
 
 #if FW_VERSION < 260
-void func_0000E700(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x30) = -1;
-    func_00003BCC((s32) (arg0 + 0x34), 0, 0);
-    ((PageManager *) (arg0))->PageManager::Clear();
+void func_0000E700(SysconfPageMgr *mgr)
+{
+    mgr->unk30 = -1;
+    func_00003BCC(&mgr->menuPage, 0, 0);
+    mgr->PageManager::Clear();
 }
 #endif
 
 #if FW_VERSION >= 282
-void func_000176C4(struct Unk_func_000176C4_0 *arg0) {
-    arg0->unk30 = -1;
-    arg0->unk34 = 0;
-    ((PageManager *) (arg0))->PageManager::Clear();
+void func_000176C4(SysconfPageMgr *mgr)
+{
+    mgr->unk30 = -1;
+    mgr->unk34 = 0;
+    mgr->PageManager::Clear();
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_000176EC(SysconfPageMgr *mgr)
+{
+    mgr->Clear();
+    paf::View::Unload(mgr->view, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000176EC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001EE04);
 
@@ -7605,7 +7623,7 @@ s32 func_00017A18(SysconfPageMgr *arg0) {
     var_v0 = -1;
     temp_s1 = arg0->unk34;
     if (temp_s1 != 0) {
-        vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (temp_s1), (char const*) (func_00017728()));
+        vsh::OptionMenu::Close(arg0->view, temp_s1, (const char *) func_00017728());
         var_v0 = 0;
     }
     return var_v0;
@@ -7615,10 +7633,10 @@ s32 func_00017A18(SysconfPageMgr *arg0) {
 #if FW_VERSION < 260
 s32 func_00017A18(SysconfPageMgr *mgr)
 {
-    if (mgr->unk38 == 0) {
+    if (mgr->menuPage.len == 0) {
         return -1;
     }
-    vsh::OptionMenu::Close(mgr->unk4, mgr->unk34, (const char *) func_00017728());
+    vsh::OptionMenu::Close(mgr->view, mgr->menuPage.buf, (const char *) func_00017728());
     return 0;
 }
 #endif
@@ -7675,7 +7693,7 @@ s32 func_00017A18(SysconfPageMgr *arg0) {
     var_v0 = -1;
     temp_s1 = arg0->unk34;
     if (temp_s1 != 0) {
-        vsh::OptionMenu::Close((paf::View*) (arg0->unk4), (char const*) (temp_s1), (char const*) (func_00017728()));
+        vsh::OptionMenu::Close(arg0->view, temp_s1, (const char *) func_00017728());
         var_v0 = 0;
     }
     return var_v0;
@@ -7741,19 +7759,19 @@ void func_0000EE48(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EE64);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017B40);
+SysconfPageMgr::~SysconfPageMgr()
+{
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-Class_0001EF18::~Class_0001EF18() {
-    func_000006F4((u8 *) this + 0x20);
+Class_0001EF18::~Class_0001EF18()
+{
 }
 #endif
 
 #if FW_VERSION >= 282
-Class_0001EF18::~Class_0001EF18() {
-    func_00000844((u8 *) this + 0x20);
+Class_0001EF18::~Class_0001EF18()
+{
 }
 #endif

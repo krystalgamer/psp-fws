@@ -7,6 +7,7 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#include "vsh_pagemanager.h"
 #pragma interface
 extern "C" {
 #endif
@@ -69,10 +70,12 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001EF18: D_0001EF18 - 8; D2 not in the binary */
+/* >= 2.60: the inline PageManager destructor's copy (its vtable _ZTV14Class_0001EF18 was a discarded COMDAT) */
 class Class_0001EF18 {
 public:
     virtual ~Class_0001EF18();
+    u8 unk04[0x20 - 4];
+    PmPageArray pages;      /* +0x20 */
 };
 #endif
 
@@ -114,12 +117,6 @@ namespace paf {
     int Sleep(int);
 }
 }
-class PageManager {
-public:
-    int Clear();
-    int Push(const char *page);
-    static int Exit();
-};
 namespace paf {
 class PhHandler {
 public:
@@ -135,12 +132,25 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+extern "C" char PRX_ZERO;
+/* the module's narrow string (12 bytes; empty = the PRX_ZERO sentinel) */
 class Str_0000077C {
 public:
-    char *buf;
+    Str_0000077C() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_0000077C(const char *s);
     ~Str_0000077C();
+    char *buf;
+    s32 len;
+    s32 unk8;
 };
+#endif
+
+#ifdef __cplusplus
+extern "C" void func_000038AC(Str_0000077C *str, const char *s);
+inline Str_0000077C::Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0)
+{
+    func_000038AC(this, s);
+}
 #endif
 
 #ifdef __cplusplus
@@ -165,18 +175,18 @@ typedef struct SysconfHostFuncs {
 } SysconfHostFuncs;
 
 #ifdef __cplusplus
-/* D_0001F31C: the plugin's page manager (PageManager methods; the view at +4) */
+/* D_0001F31C: the plugin's page manager (vtable D_0001EF18 in 1.00) */
 class SysconfPageMgr : public PageManager {
 public:
-    s32 unk0;
-    paf::View *unk4;        /* +0x04 */
-    paf::View *unk8;        /* +0x08 the view sounds are played on */
-    u8 padC[0x30 - 0xC];
+    SysconfPageMgr(int a);
+    virtual ~SysconfPageMgr();
     s32 unk30;              /* +0x30 page mode (-1: none) */
+#if FW_VERSION < 260
+    Str_0000077C menuPage;  /* +0x34 the page of the open option menu */
+#else
     const char *unk34;      /* +0x34 the page of the open option menu */
-    void *unk38;            /* +0x38 (< 2.60) the open option menu */
+#endif
 };
-typedef char chk_SysconfPageMgr[(sizeof(SysconfPageMgr) == 0x3C) ? 1 : -1];
 #endif
 
 struct Unk_func_00000824_temp_a0 {
@@ -314,7 +324,6 @@ typedef void (*func_ptr)(void);
 typedef struct Class_000187C8 Class_000187C8;
 typedef struct Class_0001A668 Class_0001A668;
 typedef struct Class_0001EF18 Class_0001EF18;
-typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
@@ -331,9 +340,6 @@ struct Class_0001A668 {
     void *vptr;
 };
 struct Class_0001EF18 {
-    void *vptr;
-};
-struct PageManager {
     void *vptr;
 };
 struct PhEvent {
@@ -362,9 +368,17 @@ struct PhXmList {
 };
 struct Str_0000077C {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_00000B48 {
     void *vptr;
+};
+struct SysconfPageMgr {
+    void *vptr;
+    u8 pad4[0x2C];
+    s32 unk30;
+    const char *unk34;
 };
 struct VMap {
     void *vptr;
@@ -373,6 +387,7 @@ struct VMap {
 
 extern M2C_UNK D_000108D4;
 extern const char D_000110F4[];
+extern const char D_00012030[];
 extern M2C_UNK D_00012708;
 extern s32 D_00012FBC;
 extern s32 D_0001309C;
@@ -506,14 +521,12 @@ void func_000005EC(s32 arg0);
 M2C_UNK func_00000610(M2C_UNK, M2C_UNK);
 void func_00000684(void);
 void func_000006A4(void);
-void func_000006F4(void *);
 void func_0000070C(void);
 void func_0000073C(void);
 void func_0000075C(void);
 void func_0000075C_v271(void);
 s32 func_00000770(void);
 void func_00000824(void **arg0);
-void func_00000844(void *);
 void func_00000864(void **arg0);
 void func_000008C0(void **arg0, void *arg1);
 s32 func_000008E0(void);
@@ -580,11 +593,15 @@ void func_0000377C(s32 arg0);
 void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
-void func_000038AC(s32 str, const char *s);
+#ifdef __cplusplus
+void func_000038AC(Str_0000077C *str, const char *s);
+#endif
 M2C_UNK func_00003990(...);
 void func_00003A0C(s32 str, const u16 *s);
 s32 func_00003A5C(s32 str, const u16 *s, s32 len);
-M2C_UNK func_00003BCC(s32 str, const char *s, s32 len);
+#ifdef __cplusplus
+void func_00003BCC(Str_0000077C *str, const char *s, s32 len);
+#endif
 #ifdef __cplusplus
 void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
 #endif
@@ -796,9 +813,13 @@ void func_0000E098(void);
 void func_0000E0B4(f32 t);
 void func_0000E0D4(void);
 void func_0000E0F8(f32 t);
-s32 func_0000E680(s32 arg0);
+#ifdef __cplusplus
+void func_0000E680(SysconfPageMgr *mgr);
+#endif
 void func_0000E6A4(void *arg0);
-void func_0000E700(void *arg0);
+#ifdef __cplusplus
+void func_0000E700(SysconfPageMgr *mgr);
+#endif
 s32 func_0000E898(...);
 s32 func_0000EAB4(void **arg0);
 s32 func_0000EAF0(s32, s32, s32, s32);
@@ -903,10 +924,17 @@ void func_00016EF0(s32 arg);
 M2C_UNK func_00016F78(s32);
 void func_000174C8(s32 *arg0, s32 arg1);
 M2C_UNK func_00017560(...);
-void func_00017644(struct Unk_func_00017644_0 *arg0);
+#ifdef __cplusplus
+void func_00017644(SysconfPageMgr *mgr);
+#endif
 void func_00017668(struct Unk_func_00017668_0 *arg0);
 s32 func_00017694(s32 arg0, s32 arg1);
-void func_000176C4(struct Unk_func_000176C4_0 *arg0);
+#ifdef __cplusplus
+void func_000176C4(SysconfPageMgr *mgr);
+#endif
+#ifdef __cplusplus
+s32 func_000176EC(SysconfPageMgr *mgr);
+#endif
 s32 func_00017728(...);
 s32 func_00017A18(SysconfPageMgr *mgr);
 s32 func_00017A68(struct Unk_func_00017A68_0 *arg0);
