@@ -897,6 +897,7 @@ extern const char D_0001BE84[];
 extern s32 D_0001BEA0;
 extern const char D_0001BF70[];
 extern const char D_0001BF94[];
+extern const char D_0001BFAC[];
 extern const char D_0001C0DC[];
 extern const char D_0001C0F0[];
 extern const char D_0001CC14[];
@@ -1275,6 +1276,9 @@ void func_000094FC(void);
 void func_00009518(void);
 void func_000096BC(void);
 void func_00009718(void);
+#ifdef __cplusplus
+void func_0000973C(s32 result, paf::PhXmList *w);
+#endif
 s32 func_00009828(s32 arg0);
 #ifdef __cplusplus
 void func_000098E0(paf::PhWidget *w);
