@@ -265,7 +265,23 @@ SuMem_00011F6C::~SuMem_00011F6C() {
     }
 }
 
+#if FW_VERSION == 100
+void SuMem_00011F6C::Clear() {
+    VArrElem *p = (VArrElem *) this->unk0;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->unk4; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->unk0 = NULL;
+        this->unk4 = 0;
+        this->unk8 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012000);
 

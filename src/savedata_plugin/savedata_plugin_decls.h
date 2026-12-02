@@ -1367,6 +1367,7 @@ class Arr_0000E83C {
 public:
     Arr_0000E83C(const VAlloc_0000E83C &a = VAlloc_0000E83C());
     ~Arr_0000E83C();
+    void Clear();
     VArrElem *data;
     s32 count;
     s32 capacity;
@@ -1939,6 +1940,7 @@ struct VWStr {
 };
 #endif
 
+extern const char D_00020738[];  /* "page_listdata" */
 extern char D_00020748;  /* "savedata_plugin" */
 extern M2C_UNK D_00020768;
 #if FW_VERSION == 100
@@ -2139,6 +2141,7 @@ void func_0000015C_v250(void);
 void func_0000015C_v260(void);
 void func_00000164(void);
 u8 func_00000170(void);
+void func_000002A0(void);
 void func_0000030C(void);
 void func_00000348(s32 arg0);
 void func_0000036C(M2C_UNK **arg0);
@@ -2566,7 +2569,11 @@ void func_00010BE0(void **arg0);
 s32 func_00010C38(s32);
 void ***func_00010E54(void ***arg0, void *arg1, void **arg2);
 s32 func_00011004(void *arg0);
+#if FW_VERSION == 100
+s32 func_00011024(s32 arg0, s32 arg1);
+#else
 s32 func_00011024(void);
+#endif
 void func_00011110(void *arg0);
 s32 func_00011150(s32);
 void func_00011160(void *arg0, s32 arg1, s32 arg2);
@@ -2721,6 +2728,7 @@ s32 func_000162CC(s32, s32, s32, s32);
 s32 func_0001646C(s32);
 s32 func_00016470(void);
 void func_00016560(s32 arg0, s8 arg1);
+s32 func_00016578(void);
 s32 func_00016800(u8 *arg0, s32 arg1);
 void func_00016828(s32 *arg0, s32 arg1, s32 arg2);
 void func_00016944(s32 *arg0, s32 arg1, s32 arg2);
@@ -2750,7 +2758,11 @@ void func_00018BAC(...);
 void func_00018C8C(void *arg0, s32 arg1);
 void func_00018D20(void *arg0);
 void func_00018D40(struct Unk_func_00018D40_0 *arg0);
+#if FW_VERSION == 100
+s32 func_00018D78(s32 arg0, s32 arg1);
+#else
 M2C_UNK func_00018D78(...);
+#endif
 s32 func_00018DC4(s32, s32);
 void func_00018F94(struct Unk_func_00018F94_0 *arg0);
 void func_00018FA4(struct Unk_func_00018FA4_0 *arg0, s32 arg1);

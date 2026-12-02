@@ -74,7 +74,15 @@ void func_0000015C(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F190);
+
+void func_0000015C(void) {
+    func_0000FDD4(*(s32 *) (D_000205B0 + 0x1C), D_000205AC, D_0001F190);
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_0000015C);
 #endif
 
@@ -1980,7 +1988,21 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000214E8);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002248);
 
+#if FW_VERSION == 100
+void func_000023E4(s32 arg0, void *arg1) {
+    if (arg1 != NULL) {
+        func_000142C4(3, 0);
+        func_0000C860(M2C_FIELD(arg1, void **, 0x2C));
+        if (arg0 == 0) {
+            func_00002DA8((s32) arg1);
+        } else {
+            func_00001438(arg1, 0x80103009);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000023E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002454);
 #endif
@@ -2509,7 +2531,22 @@ void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00003FF8(void *arg0) {
+    s32 idx = -1;
+    void *q = M2C_FIELD(arg0, void **, 0x38);
+    void *l = M2C_FIELD(arg0, void **, 0x20);
+    void *r;
+
+    if (M2C_FIELD(q, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(q, s32 *, 0x33C);
+    }
+    r = func_00016C7C(l, idx);
+    return func_0000998C(M2C_FIELD(M2C_FIELD(r, void **, 0x1C), s32 *, 4)) ? 1 : 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003FF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004040);
 #endif
@@ -2523,7 +2560,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00004918);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000041B8(s32 arg0, void *arg1) {
+    func_000142C4(3, 0);
+    func_0000C860(M2C_FIELD(arg1, void **, 0x2C));
+    if (arg0 == 0) {
+        func_00002DA8((s32) arg1);
+    } else {
+        func_00001438(arg1, 0x80103009);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000041B8);
+#endif
 #endif
 
 #if FW_VERSION == 100

@@ -414,7 +414,20 @@ void func_00015FF8(s32 arg0, s8 arg1) {
     M2C_FIELD(((arg0 * 8) + D_00020A2C), s8 *, 6) = arg1;
 }
 
+#if FW_VERSION == 100
+s32 func_00016010(void) {
+    s32 i;
+
+    for (i = 0; i < D_00020A30; i++) {
+        if (M2C_FIELD(((i * 8) + D_00020A2C), u8 *, 6) == 0) {
+            return i;
+        }
+    }
+    return 0x80084007;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00016010);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001AF54);
 

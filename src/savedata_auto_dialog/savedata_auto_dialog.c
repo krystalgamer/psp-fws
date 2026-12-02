@@ -271,12 +271,23 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000680);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000002B4(s32 arg0, void *arg1, s32 arg2, s32 err) {
+    if (err < 0) {
+        M2C_FIELD(arg1, s32 *, 0x1C) = func_00002140(func_00001F34(err), M2C_FIELD(arg1, s32 *, 0x30));
+    } else {
+        M2C_FIELD(arg1, s32 *, 0x1C) = 0;
+    }
+    D_00020A00 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002B4);
+#endif
 #endif
 
 #if FW_VERSION == 100
 void func_00000304(void) {
-    Job_Start(0, func_0000015C, D_00020A04, -1, -1, func_000002B4);
+    Job_Start(0, func_0000015C, D_00020A04, -1, -1, (s32 (*)(s32)) func_000002B4);
 }
 #endif
 
@@ -1430,7 +1441,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001F34);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002140);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F658);
+
+void func_00002490(void) {
+    func_000101B4(*(void **) (D_00020A20 + 0x1C), D_00020A1C, (s32) D_0001F658);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002490);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2822,7 +2841,22 @@ void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_000087CC(void *arg0) {
+    s32 idx = -1;
+    void *q = M2C_FIELD(arg0, void **, 0x38);
+    void *l = M2C_FIELD(arg0, void **, 0x20);
+    void *r;
+
+    if (M2C_FIELD(q, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(q, s32 *, 0x33C);
+    }
+    r = func_0000FC80(l, idx);
+    return func_00009D6C(M2C_FIELD(M2C_FIELD(r, void **, 0x1C), s32 *, 4)) ? 1 : 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000087CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008814);
 #endif
@@ -3179,7 +3213,7 @@ Class_0001FE30::~Class_0001FE30() {
     void *temp_s1;
 
     temp_s1 = ((char *)this + 0x24);
-    func_0000A710((s32) temp_s1);
+    ((Arr_0000A670 *) temp_s1)->Clear();
     func_0000A6D0((s32) temp_s1);
     ((Arr_0000A670 *) ((char *) this + 4))->~Arr_0000A670();
 }
@@ -3360,7 +3394,23 @@ void func_0000A6D0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A6D0);
 #endif
 
+#if FW_VERSION == 100
+void Arr_0000A670::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A710);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A764);
 

@@ -10,8 +10,8 @@ s32 func_00011004(void *arg0) {
     return 0;
 }
 
-s32 func_00011024(void) {
-    func_00018D78();
+s32 func_00011024(s32 arg0, s32 arg1) {
+    func_00018D78(arg0, arg1);
     return 0;
 }
 

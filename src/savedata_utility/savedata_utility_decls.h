@@ -80,6 +80,7 @@ public:
     ~SuMem_00011F6C();
     void *unk0;
     s32 unk4;
+    s32 unk8;
     void Clear() __asm__("func_00011FAC");
 };
 extern char PRX_ZERO;
@@ -2122,6 +2123,7 @@ struct VWStr {
 };
 #endif
 
+extern const char D_0001F190[];  /* "page_listdata" */
 extern M2C_UNK D_0001F6D0;
 extern M2C_UNK D_0001F908;
 extern s32 D_0001F958;
@@ -2143,6 +2145,7 @@ extern s32 D_000205B0;
 extern s8 D_000205B4;
 extern u8 D_000205B5;
 extern s32 D_000205BC;
+extern s32 D_000205C0;
 extern s32 D_00021ABC;
 extern s8 D_000225C4;
 extern s32 D_000225C8;
@@ -2412,6 +2415,7 @@ void func_00002198(void *arg0, s32 arg1);
 s32 func_000021DC(void *arg0);
 void func_000021EC(M2C_UNK **arg0, s32 arg1);
 void func_00002224(M2C_UNK **arg0, s32 arg1);
+void func_000023E4(s32 arg0, void *arg1);
 s32 func_000026C0(s32);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 s32 func_00002738(s32);
@@ -2444,6 +2448,8 @@ void func_00003EEC(s32 arg0);
 void func_00003F08(s32 arg0);
 void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00003FE0(struct Unk_func_00002D04_0 *arg0, s32 arg1);
+s32 func_00003FF8(void *arg0);
+void func_000041B8(s32 arg0, void *arg1);
 #if FW_VERSION == 100
 void func_00004220(s32 arg0, s32 arg1);
 #endif
@@ -2843,6 +2849,7 @@ s32 func_0001492C(void *arg0);
 M2C_UNK func_00015320(void *);
 void func_00015374(s32 arg0, s8 arg1);
 M2C_UNK func_00015388(void *);
+s32 func_0001538C(void);
 void func_0001549C(s32 *arg0, s32 arg1);
 M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
@@ -2857,7 +2864,7 @@ M2C_UNK func_00015AAC();
 #endif
 void func_00015B24(void *arg0);
 void func_00015B44(void *arg0);
-s32 func_00015B7C(s32, s32);
+s32 func_00015B7C(s32 arg0, s32 arg1);
 s32 func_00015BC8(s32, s32);
 void func_00015C14(struct Unk_func_00015C14_0 *arg0, s32 arg1);
 s32 func_00015CEC(void);
@@ -2877,6 +2884,7 @@ void func_00016794(SfFile *f);
 s32 func_00016828(void);
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
+void *func_00016C7C(void *list, s32 index);
 s32 func_00016CE0(s32);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
 void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
