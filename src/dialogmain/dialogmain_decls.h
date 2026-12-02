@@ -157,10 +157,18 @@ public:
 
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+/* empty allocator member: the global array's stride is 0xC */
+class Str_000059C0_Alloc {
+public:
+    ~Str_000059C0_Alloc() {}
+};
 class Str_000059C0 {
 public:
     u16 *buf;
     s32 len;
+    Str_000059C0_Alloc alloc;
+    Str_000059C0(const Str_000059C0_Alloc &a = Str_000059C0_Alloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
+    Str_000059C0(const Str_000059C0 &o) : buf((u16 *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_000059C0();
     Str_000059C0 &operator=(const u16 *s) __asm__("func_000059F0");
     Str_000059C0 &operator=(const Str_000059C0 &o) __asm__("func_00005AD8");
@@ -427,6 +435,7 @@ typedef struct RebootLock RebootLock;
 typedef struct StrLocal StrLocal;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
+typedef struct Str_000059C0_Alloc Str_000059C0_Alloc;
 typedef struct VMap VMap;
 typedef struct VMapPairLocal VMapPairLocal;
 struct DateTime {
@@ -467,6 +476,9 @@ struct Str_000010D4 {
     s32 unk8;
 };
 struct Str_000059C0 {
+    void *vptr;
+};
+struct Str_000059C0_Alloc {
     void *vptr;
 };
 struct VMap {

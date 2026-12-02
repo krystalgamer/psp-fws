@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, dialogmain]
       - [0x1578, c, dialogmain_fiprintf]
       - [0x15AC, c, dialogmain_x0010D4]
+      - [0x59E4, c, dialogmain_x004D54]
       - [0x73C0, c, dialogmain_crtend]
       - { start: 0x7418, type: asm, name: fini, linker_section: .fini }
       - { start: 0x7434, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -77,6 +78,7 @@ segments:
       - { start: 0x7F28, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x7F2C, .rodata, dialogmain]
       - [0x8284, .rodata, dialogmain_x0010D4]
+      - [0x8BA0, .rodata, dialogmain_x004D54]
       - { start: 0x916C, type: prxpad, order: .rodata }
   - name: dialogmain_seg1
     type: code
