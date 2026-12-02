@@ -6613,6 +6613,9 @@ extern s16 D_00176148;
 #if FW_VERSION == 100
 extern u16 D_00176156;
 #endif
+#if FW_VERSION == 100
+extern u16 D_0017615E;
+#endif
 extern u8 D_00176160;
 extern u16 D_00176162;
 extern u16 D_00176166;
@@ -6646,6 +6649,9 @@ extern M2C_UNK D_00176514;
 extern M2C_UNK D_0017657C;
 extern M2C_UNK D_001765E3;
 extern M2C_UNK D_001765E4;
+#if FW_VERSION == 100
+extern u8 D_0017664C;
+#endif
 extern u16 D_0017664E;
 extern M2C_UNK D_00176B14;
 extern M2C_UNK D_00176B7A;
@@ -6655,6 +6661,9 @@ extern u8 D_00176C45;
 extern M2C_UNK D_00176C76;
 extern M2C_UNK D_00176C77;
 extern u8 D_00176C78;
+#if FW_VERSION == 100
+extern u8 D_00176CAA;
+#endif
 extern s8 D_00176CE7;
 #if FW_VERSION == 100
 extern s16 D_00176D5A;
@@ -6666,7 +6675,16 @@ extern s16 D_00176D5C;
 extern u16 D_00176D5E;
 #endif
 extern u16 D_00176D60;
+#if FW_VERSION == 100
+extern u8 D_00176D62;
+#endif
 extern M2C_UNK D_00177550;
+#if FW_VERSION == 100
+extern u8 D_0017755A;
+#endif
+#if FW_VERSION == 100
+extern s16 D_00177564;
+#endif
 #if FW_VERSION == 100
 extern s16 D_00177C62;
 #endif
@@ -9108,7 +9126,7 @@ s32 func_000F3768(s32);
 #endif
 void func_000F3C08(s16 arg0, s16 arg1);
 void func_000F3D48(void);
-M2C_UNK func_000F42B8(...);
+void func_000F42B8(void);
 M2C_UNK func_000F47C0(s16);
 void func_000F4A50(void);
 s32 func_000F4B48(void);
@@ -9218,6 +9236,9 @@ s16 func_000FAF28(u8 arg0);
 void func_000FB22C(void *, float, float, float);
 void func_000FB278(void *, float, float, float);
 s32 func_000FB2DC(s8 arg0);
+/* K&R-style char parameter: callers pass the promoted int */
+s32 func_000FB2DC_kr(s32) __asm__("func_000FB2DC");
+s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2);
 s32 func_000FB634(u8 arg0);
 void func_000FB818(s32 arg0);
 M2C_UNK func_000FB850(s32);
@@ -9394,8 +9415,10 @@ void func_00104F6C(void *arg0, s32 arg1);
 void func_00104FB4(void *arg0, s32 arg1);
 s32 func_0010566C(s32 arg0);
 s32 func_001056C4(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00105748(const s8 *arg0, const s8 *arg1, s32 arg2);
 u8 *func_001057F0(u8 *arg0, u8 *arg1);
 void *func_00105860(void *arg0, s32 arg1, s32 arg2);
+s32 func_001058D4(const u8 *arg0, const u8 *arg1);
 u16 func_0010597C(void *arg0);
 s32 func_00105A28(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4);
 s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

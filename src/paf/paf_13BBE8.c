@@ -1278,7 +1278,16 @@ void func_000F3D48(void) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3EAC);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F42B8);
+void func_000F42B8(void) {
+    if ((s16) D_00176156 == 2) {
+        D_0017615E = D_00176C78;
+        /* lhu + sll/sra: the conversion is done on a register value */
+        func_000CA2D4((s16) (D_0017615E + 0), &D_001765E4, &D_00176CAA);
+    }
+    func_000CA2D4(D_00177C62 = D_0017615E, &D_00176CAA, &D_00176D62);
+    func_000CA2D4(0xC, &D_0017664C, &D_0017755A);
+    D_00177564 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F4378);
 
@@ -1787,7 +1796,18 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB354);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB448);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB580);
+s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2) {
+    s16 i = 0;
+    s16 n = 0;
+
+    for (; i <= arg2; i++) {
+        if (func_000FB2DC_kr(arg0[i])) {
+            i++;
+        }
+        n++;
+    }
+    return n - 1;
+}
 
 s32 func_000FB634(u8 arg0) {
     s32 sp4;
