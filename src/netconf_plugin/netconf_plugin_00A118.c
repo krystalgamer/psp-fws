@@ -191,7 +191,32 @@ s32 func_0000A98C(paf::PhWidget *w, s32 a)
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AA78);
+s32 func_0000AA78(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 0) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F9C, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else if (info[0] == 1) {
+            r = func_00000F18(5, info);
+            if (r == 0) {
+                r = func_000037E0(w, (char *) info, 0x10, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AB94);
 

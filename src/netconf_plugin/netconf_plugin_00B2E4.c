@@ -94,7 +94,21 @@ void func_0000B478(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B500);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_00016B70);
+s32 func_00016B70(paf::PhWidget *w, s32 a)
+{
+    char info[0x80];
+    u16 text[0x10];
+    s32 r;
+
+    r = sceNetApctlGetInfo(0, (s32) info);
+    if (r == 0) {
+        sceCccUTF8toUTF16(text, sizeof(text), info);
+        VWStrLocal s;
+        s.str.Assign(text);
+        r = w->vfuncB0(&s.str, a);
+    }
+    return r;
+}
 
 s32 func_00016C30(s32 w, s32 a) {
     char info[0x80];
@@ -285,7 +299,31 @@ s32 func_000172A8(paf::PhWidget *w, s32 a)
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_000174C0);
+s32 func_000174C0(paf::PhWidget *w, s32 a)
+{
+    s32 r;
+
+    switch (func_0000B2D8()) {
+    case 1: {
+        const u16 *t = (const u16 *) func_0000D230(D_0001F2A8, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    case 2: {
+        const u16 *t = (const u16 *) func_0000D230(D_0001F2C0, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    default:
+        r = 0;
+        break;
+    }
+    return r;
+}
 
 void func_0000C02C(NetconfPage *page)
 {
