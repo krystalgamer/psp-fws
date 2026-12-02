@@ -214,7 +214,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
 
 #if FW_VERSION < 271
-Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
+SuMem_00012A0C::SuMem_00012A0C(const VAlloc &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
@@ -471,13 +471,13 @@ void func_00012928(struct Unk_func_00012928_0 *arg0) {
 }
 #endif
 
-Arr_00012970::Arr_00012970() : data(NULL), count(0), capacity(0) {
+SuMem_00012980::SuMem_00012980(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012980D1Ev);
 
 #if FW_VERSION >= 271
-Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
+SuMem_00012A0C::SuMem_00012A0C(const VAlloc &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
 SuMem_00012A0C::~SuMem_00012A0C() {
@@ -493,7 +493,7 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 }
 #endif
 
-Arr_00012A4C::Arr_00012A4C() : data(NULL), count(0), capacity(0) {
+SuMem_00012A5C::SuMem_00012A5C(const VAlloc &) : unk0(NULL), unk4(0), unk8(0) {
 }
 
 SuMem_00012A5C::~SuMem_00012A5C() {

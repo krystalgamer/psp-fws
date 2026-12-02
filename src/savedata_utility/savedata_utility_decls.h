@@ -13,26 +13,41 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 /* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
 class SuMem_00012980 {
 public:
+    SuMem_00012980(const VAlloc &a = VAlloc());
     ~SuMem_00012980();
     void Clear() __asm__("func_00012AF0");
-    u8 pad[0x10];
+    void *data;
+    s32 count;
+    s32 capacity;
+    VAlloc alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A0C {
 public:
+    SuMem_00012A0C(const VAlloc &a = VAlloc());
     ~SuMem_00012A0C();
     void *unk0;
     s32 unk4;
-    u8 pad8[0x8];
+    s32 unk8;
+    VAlloc alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00012A5C {
 public:
+    SuMem_00012A5C(const VAlloc &a = VAlloc());
     ~SuMem_00012A5C();
+    void Clear() __asm__("func_00012A9C");
     void *unk0;
     s32 unk4;
-    void Clear() __asm__("func_00012A9C");
+    s32 unk8;
+    VAlloc alloc;    /* empty allocator: 4 bytes */
 };
 class SuMem_00011F6C {
 public:
@@ -42,12 +57,6 @@ public:
     void Clear() __asm__("func_00011FAC");
 };
 extern char PRX_ZERO;
-/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
-   default-argument temporary a 16-byte stack slot */
-class VAlloc {
-public:
-    ~VAlloc() {}
-};
 class SuMem_00000464 {
 public:
     SuMem_00000464(const VAlloc &a = VAlloc()) : unk0(&PRX_ZERO), len(0) {}
@@ -1505,39 +1514,6 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_00012970 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_00012970();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_000129FC {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_000129FC();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00012A4C {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_00012A4C();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
 class Arr_00015310 {
 public:
     VArrElem *data;
@@ -1637,9 +1613,6 @@ typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct Arr_00005B6C Arr_00005B6C;
-typedef struct Arr_00012970 Arr_00012970;
-typedef struct Arr_000129FC Arr_000129FC;
-typedef struct Arr_00012A4C Arr_00012A4C;
 typedef struct Arr_00015310 Arr_00015310;
 typedef struct Class_000119A0 Class_000119A0;
 typedef struct Class_0001F6D0 Class_0001F6D0;
@@ -1715,15 +1688,6 @@ typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
 struct Arr_00005B6C {
-    void *vptr;
-};
-struct Arr_00012970 {
-    void *vptr;
-};
-struct Arr_000129FC {
-    void *vptr;
-};
-struct Arr_00012A4C {
     void *vptr;
 };
 struct Arr_00015310 {
