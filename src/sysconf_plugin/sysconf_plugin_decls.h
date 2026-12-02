@@ -751,7 +751,7 @@ extern s32 D_00012FC0[];
 extern const char *D_00012FE0[];
 extern const char *D_00013020[];
 extern s32 D_0001309C;
-extern M2C_UNK D_000130A0;
+extern const char *D_000130A0[];
 extern const char *D_000130B4[];
 extern s32 D_000130D0[];
 extern s32 D_000130D4[];
@@ -795,6 +795,7 @@ extern paf::PhWidget *D_00014F78;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00014F7C;
 #endif
+extern s32 D_00014F80;
 extern s32 D_00015040;
 extern SceUtilityOskData D_00015084;
 #ifdef __cplusplus
@@ -850,6 +851,7 @@ extern M2C_UNK D_0001AEFC;
 extern const char D_0001B1D0[];
 extern const u16 D_0001B320[];
 extern const char D_0001B3C0[];
+extern const char D_0001B5B0[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
@@ -1202,6 +1204,9 @@ void func_00007EB4(void);
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007FD8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params);
+#ifdef __cplusplus
+void func_000082D0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_00008338(Str_00000B48 *out);
 #endif

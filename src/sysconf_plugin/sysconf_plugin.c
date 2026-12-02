@@ -4423,7 +4423,27 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005D50);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007F0C);
 #endif
 
+#if FW_VERSION == 100
+void func_000082D0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.unk8->PlaySound(D_0001B5B0);
+        D_00014F80 = 1;
+        if (D_0001309C > 0) {
+            paf::PhWidget *c = SysconfGetChild(static_cast<paf::PhXmList *>(w)->unk1D0, D_0001309C);
+            c->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(440.0f, 0.0f, 0.0f, 1.0f));
+            c->HideFade(200.0f, true, 0);
+            InputDevice_PspPad_Lock();
+            c->SetTimeout(3, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00006F58, 0);
+            paf::View *view = D_0001F31C.view;
+            view->PageOpen(D_000130A0[--D_0001309C], 0, 0);
+            view->PageActivate(D_000130A0[D_0001309C]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000082D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008430);
 
