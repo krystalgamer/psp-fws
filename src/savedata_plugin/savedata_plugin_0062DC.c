@@ -101,7 +101,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007E9C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
 
+#if FW_VERSION == 100
+void func_00009438(void *arg0, void *arg1) {
+    if (arg1 != NULL) {
+        func_00010104(2, 1);
+        func_00010260(M2C_FIELD(arg1, void **, 0x2C));
+        func_000081E4(arg1, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000080E0);
 
