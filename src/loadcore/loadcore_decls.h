@@ -17,6 +17,63 @@ typedef struct {
     void *stubEnd; /* 0x30 */
 } SceModuleInfo;
 
+/* standard ELF32 structures (loadelf.c; .lib.ent/.lib.stub section scan) */
+typedef struct {
+    u8 e_ident[16]; /* 0x0 */
+    u16 e_type; /* 0x10, 0xFFA0 = PRX */
+    u16 e_machine; /* 0x12 */
+    u32 e_version; /* 0x14 */
+    u32 e_entry; /* 0x18 */
+    u32 e_phoff; /* 0x1C */
+    u32 e_shoff; /* 0x20 */
+    u32 e_flags; /* 0x24 */
+    u16 e_ehsize; /* 0x28 */
+    u16 e_phentsize; /* 0x2A */
+    u16 e_phnum; /* 0x2C */
+    u16 e_shentsize; /* 0x2E */
+    u16 e_shnum; /* 0x30 */
+    u16 e_shstrndx; /* 0x32 */
+} Elf32_Ehdr;
+typedef struct {
+    u32 p_type; /* 0x0 */
+    u32 p_offset; /* 0x4 */
+    u32 p_vaddr; /* 0x8 */
+    u32 p_paddr; /* 0xC */
+    u32 p_filesz; /* 0x10 */
+    u32 p_memsz; /* 0x14 */
+    u32 p_flags; /* 0x18 */
+    u32 p_align; /* 0x1C */
+} Elf32_Phdr;
+typedef struct {
+    u32 sh_name; /* 0x0 */
+    u32 sh_type; /* 0x4 */
+    u32 sh_flags; /* 0x8 */
+    u32 sh_addr; /* 0xC */
+    u32 sh_offset; /* 0x10 */
+    u32 sh_size; /* 0x14 */
+    u32 sh_link; /* 0x18 */
+    u32 sh_info; /* 0x1C */
+    u32 sh_addralign; /* 0x20 */
+    u32 sh_entsize; /* 0x24 */
+} Elf32_Shdr;
+
+/* "~PSP" encrypted module header (fields used by the 1.00 asm; uOFW PSP_Header) */
+typedef struct {
+    u32 magic; /* 0x0 "~PSP" */
+    u16 modAttribute; /* 0x4 */
+    u16 compAttribute; /* 0x6 */
+    u8 unk8[0x1F];
+    s8 nSegments; /* 0x27 */
+    u32 elfSize; /* 0x28 */
+    u32 pspSize; /* 0x2C */
+    u32 entry; /* 0x30 */
+    s32 modInfoOffset; /* 0x34 */
+    u32 bssSize; /* 0x38 */
+    s16 segAlign[4]; /* 0x3C */
+    u32 segAddress[4]; /* 0x44 */
+    u32 segSize[4]; /* 0x54 */
+} PspHeader;
+
 /* loadcore exec file info (1.00 copy in loadelf.c). Offsets 0x8, 0x10, 0x20, 0x28, 0x34-0x3C, 0x48-0x58, 0x70-0x80 confirmed in the 1.00 asm;
    names from uOFW (6.60 layout, same offsets up to here). */
 typedef struct {
@@ -323,6 +380,7 @@ s32 func_00000AEC(SceResidentLibrary *lib, SceStubLibrary *stub);
 s32 func_00000B10(SceResidentLibrary *lib, SceStubLibrary *stub);
 s32 func_00000B28(SceStubLibrary *list, SceStubLibrary *stub);
 s32 func_00000B4C(void);
+void func_00000B98(SceStubLibrary *stub, SceStubLibraryEntryTable *ent);
 SceUID func_00000C08(void);
 void func_00000CC0(SceStubLibrary *stub);
 s32 func_00000EF4(s32, s32);
@@ -330,7 +388,7 @@ s32 func_000014F8(s32, s32);
 s32 func_00001560(s32);
 s32 func_0000175C(s32, s32, s32, s32);
 s32 func_00001830(s32, s32, s32, s32);
-s32 func_00001B6C(s32, s32, s32);
+s32 func_00001B6C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00001D1C(s32);
 s32 func_00001ECC(void);
 s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);
@@ -343,6 +401,7 @@ s32 func_000029D8(void *func);
 s32 func_00002A5C(void);
 void func_00002AA0(SceLoadCoreExecFileInfo *execInfo, s32 ret);
 u32 func_00002AB8(SceModule *mod);
+s32 func_00002AC4(u8 *file, SceLoadCoreExecFileInfo *execInfo, u32 *buf);
 void func_00002B40(void);
 void func_00002B64(void);
 void func_00002B88(void);

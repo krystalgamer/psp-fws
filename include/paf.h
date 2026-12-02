@@ -239,7 +239,7 @@ public:
     u8 unkAC[0xB4 - 0xAC];
     s32 unkB4;                      /* 0xB4 (1.00; game_plugin: cleared on load) */
     s32 unkB8;                      /* 0xB8 (1.00; game_plugin: cleared on load) */
-    s32 unkBC;                      /* 0xBC (1.00; game_plugin: cleared on load) */
+    s32 unkBC;                      /* 0xBC (1.00; game_plugin: cleared on load; vshmain: cleared by a plugin's load callback) */
     u8 unkC0[0xD0 - 0xC0];
     s32 unkD0;                      /* 0xD0 (1.00; sysconf_plugin: cleared on load) */
     u8 unkD4[0x1C8 - 0xD4];
