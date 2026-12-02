@@ -234,6 +234,8 @@ typedef struct GameSfoKey {
     s32 unk0C;
 } GameSfoKey;
 
+typedef s32 (*GameSortCmp)(void *a, void *b);
+
 #ifdef __cplusplus
 /* layout as in paf (src/paf) */
 namespace paf {
@@ -277,8 +279,10 @@ typedef struct SceIoStat {
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000E88 {
 public:
-    char *buf;
+    char *buf;              /* u16 characters */
+    s32 len;
     ~Str_00000E88();
+    Str_00000E88 &operator=(const Str_00000E88 &o);
 };
 #endif
 
@@ -754,6 +758,8 @@ extern u8 D_00011DB0;
 extern s32 D_00011DEC;
 extern s32 D_00012094;
 extern M2C_UNK D_00012158;
+extern const char D_0001222C[];
+extern const char D_000122A0[];
 extern s8 D_000122C8;
 extern u8 D_000122D0;
 extern M2C_UNK D_000122F8;
@@ -1091,10 +1097,15 @@ s32 func_000089D4(void);
 s32 func_000089DC(void);
 s32 func_000089E4(void);
 s32 func_00008A50(void);
+s32 func_00008BB0(s32 idx);
 s32 func_00008D30(s32 idx);
 s32 func_00008DB0(void);
+s32 func_00008DC8(const char *path);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
+void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
+s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
+s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
 s32 func_000093B4(s32 idx, void **out);
 s32 func_00009574(s32 idx, s32 *out);
 s32 func_00009644(s32 arg0);
@@ -1175,6 +1186,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
+s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
 s32 sce_paf_private_wcslen(const u16 *s);

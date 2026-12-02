@@ -664,8 +664,27 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000055D8);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000057B4);
 #endif
 
-#if FW_VERSION < 350
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005900);
+#if FW_VERSION == 100
+// symbol: _ZN12Str_00000E88aSERKS_
+Str_00000E88 &Str_00000E88::operator=(const Str_00000E88 &o)
+{
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN12Str_00000E88aSERKS_);
 #endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CCC);

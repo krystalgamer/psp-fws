@@ -95,11 +95,30 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000095C4);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008DC8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008F5C);
+
+void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
+{
+    s32 p;
+    s32 m;
+
+    if (lo == hi) {
+        return;
+    }
+    p = func_0000911C(arr, lo, hi, cmp);
+    if (p == -1) {
+        return;
+    }
+    m = func_000091E4(arr, lo, hi, arr[p], cmp);
+    func_0000906C(arr, lo, m - 1, cmp);
+    func_0000906C(arr, m, hi, cmp);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000906C);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000906C);
-
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000911C);
 
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000091E4);
