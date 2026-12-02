@@ -882,6 +882,10 @@ extern Class_00011F38 D_000115B0;
 extern s32 D_000115D4;
 extern s32 D_000115D8;
 extern s32 D_00011620;
+extern s32 D_00011660;
+extern s32 D_00011664_v100;
+extern s32 D_00011668;
+extern s32 D_0001166C;
 extern GameExitCb *D_00011670;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00011674_v100;
@@ -894,6 +898,7 @@ extern s32 D_00011694;
 extern s32 D_00011698;
 extern s32 D_000116A4;
 extern s32 D_000116AC_v100;
+extern s32 D_000116B0;
 extern s32 D_000116C4;
 extern s32 D_000116C8;
 extern s32 D_000116CC;
@@ -994,6 +999,12 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK D_000122E8(...);
+#ifdef __cplusplus
+/* paf::PhHandler::KillTimerCB called as a free function (argument order differs from the member call) */
+int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+#endif
+/* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
+void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");
 void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
@@ -1132,6 +1143,9 @@ void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_000033F4(void);
 void func_000035AC(void);
+#ifdef __cplusplus
+void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1426,7 +1440,12 @@ s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
 s32 sce_paf_private_wcslen(const u16 *s);
-M2C_UNK vsh_B55C095C(M2C_UNK *);
+s32 vsh_7DA81064(s32 a, s32 b);
+s32 vsh_80FB409B(void);
+s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
+s32 vsh_B55C095C(s32 *p);
+s32 vsh_F1A72B42(s32 *p);
+s32 vsh_FDEE4109(void);
 
 #ifdef __cplusplus
 }

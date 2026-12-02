@@ -1678,7 +1678,29 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000751C);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006F48);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void GameOnInterfaceEvent(s32 ev)
+{
+    D_000116B0 = ev;
+    if (ev == 1) {
+        if (D_000116C4 == 0) {
+            vsh_FDEE4109();
+        } else if (D_000116C4 == 1) {
+            vsh_80FB409B();
+        } else if (D_000116C4 == 2) {
+            vsh_F1A72B42(&D_000115D8);
+        } else if (D_000116C4 == 3) {
+            vsh_B55C095C(&D_000115D8);
+        } else if (D_000116C4 == 5) {
+            vsh_A3C7DF11(D_00011668, D_0001166C, D_00011660, D_00011664_v100);
+        } else if (D_000116C4 == 4) {
+            vsh_7DA81064(D_00011668, D_0001166C);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F40);
 #endif
 
