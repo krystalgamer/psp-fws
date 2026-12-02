@@ -702,7 +702,7 @@ void func_000EC86C(s16 arg0) {
     func_000E9E30(arg0);
 }
 
-void func_000EC8E0(u16 arg0) {
+void func_000EC8E0(s16 arg0) {
     s16 i;
 
     for (i = arg0; i < 0x1E; i++) {
@@ -998,7 +998,39 @@ void func_000EED0C(void) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EEDA8);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EF4D8);
+void func_000EF4D8(s16 arg0) {
+    s16 t;
+
+    if (D_0017613E < 0x15) {
+        arg0 = 0;
+    }
+    if (arg0 != 0) {
+        while (D_00176140 > 0) {
+            if (arg0 >= ((u8 *) &D_00176C44)[D_00176140]) {
+                break;
+            }
+            D_00176140--;
+        }
+        if (D_00176140 > 0) {
+            D_00176140--;
+        }
+        if (D_00176140 > 0) {
+            D_00176140--;
+        }
+    }
+    D_00176140 = 0;
+    func_000EC8E0(D_00176140);
+    D_00176D5C = ((u8 *) &D_00176C44)[D_00176140];
+    D_00176D5A = D_00176D5C;
+    D_00176142 = ((u8 *) &D_00176C77)[D_00176140];
+    func_000E126C(0);
+    t = D_00176140;
+    if (t < 0xB) {
+        func_000CA3D0((M2C_UNK *) ((u8 *) &D_00175EAE + t * 4), &D_00177C6E);
+        func_000E126C(1);
+    }
+    D_0017616C = 0;
+}
 
 void func_000EF684_v100(void) {
     s16 i;
@@ -1379,7 +1411,39 @@ void func_000F42B8(void) {
     D_00177564 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F4378);
+void func_000F4378(void) {
+    /* volatile: keeps the word load of v for the 16-bit store below (cc1plus narrows it to lhu) */
+    volatile s32 v;
+
+    if (D_00176140 != 0) {
+        if ((s16) D_00176156 == 1) {
+            func_000EC8E0(0);
+        }
+        v = D_0017615A;
+        if (D_00176160 != 0 && D_00176C45 != (u8) D_00176160) {
+            v |= 2;
+        }
+        D_0017615A = v;
+        if (D_00176140 == 1) {
+            D_0017615A &= 1;
+        }
+        if (D_00176140 == 1 || D_00178119 != 0) {
+            if (func_000ECE20(0)) {
+                D_0017615A = 1;
+            }
+        } else if (func_000ED1B0()) {
+            D_0017615A = 2;
+        } else if (func_000ECE20(1)) {
+            D_0017615A = 2;
+        }
+        func_000F3EAC(0);
+        if ((s16) D_00176156 == 3) {
+            D_0017664E |= 0x400;
+            D_00176CE7 = 0;
+        }
+        func_000ED4BC(D_00176140);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F450C);
 

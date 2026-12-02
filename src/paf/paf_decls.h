@@ -538,6 +538,13 @@ struct D_001E0ECC_s {
 #endif
 
 typedef struct {
+    u32 base;
+    u32 lo;
+    u32 hi;
+    u8 data[0x14];
+} PafO0ByteCache;
+
+typedef struct {
     s32 offset;
     s32 unk4;
     s32 unk8;
@@ -9058,10 +9065,12 @@ void func_000EC3B8(s16 arg0);
 void func_000EC4D8(void);
 M2C_UNK func_000EC630(M2C_UNK);
 void func_000EC86C(s16 arg0);
-void func_000EC8E0(u16 arg0);
+void func_000EC8E0(s16 arg0);
 s16 func_000EC978(void);
 s32 func_000ECA10(u8 arg0);
 s32 func_000ECB64(void);
+s32 func_000ECE20(s32);
+s32 func_000ED1B0(void);
 void func_000ED27C(s32 arg0, s32 arg1, s32 arg2);
 void func_000ED4BC(s16 arg0);
 void func_000ED560(s16, s32);
@@ -9116,6 +9125,7 @@ M2C_UNK func_000EF13C(s32);
 s32 func_000EF208(s32 arg0, s32 arg1);
 void func_000EF250(struct Unk_func_000EF250_0 *arg0);
 s32 func_000EF4C0(s32 arg0, s32 arg1);
+void func_000EF4D8(s16 arg0);
 s32 func_000EF4EC(void);
 void func_000EF684(M2C_UNK **arg0);
 void func_000EF684_v100(void);
@@ -9200,7 +9210,9 @@ s32 func_000F3768(s32);
 #endif
 void func_000F3C08(s16 arg0, s16 arg1);
 void func_000F3D48(void);
+void func_000F3EAC(s32);
 void func_000F42B8(void);
+void func_000F4378(void);
 M2C_UNK func_000F47C0(s16);
 void func_000F4A50(void);
 s32 func_000F4B48(void);
@@ -9501,14 +9513,18 @@ s32 func_00104414(s32 arg0, s32 arg1, s32 arg2);
 s32 *func_00104460(void *arg0, s32 arg1);
 s32 func_001044F4(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00104544(s32 arg0, u16 arg1, s32 *arg2);
-s32 func_00104BEC(void *, s32, s32);
+s32 func_00104660(void *arg0, u16 arg1, u8 arg2, s32 *arg3);
+s32 func_00104BEC(void *arg0, u32 arg1, u32 arg2);
 void func_00104C54(void *arg0, float fparg0);
 #if FW_VERSION == 100
 s32 func_00104D9C(s32);
 #endif
 M2C_UNK func_00104DA8(void *, s32, s32);
 void func_00104F6C(void *arg0, s32 arg1);
+/* the -O0 C callee falls off its end with func_00104DA8's result in v0 */
+u8 *func_00104F6C_r(void *, s32) __asm__("func_00104F6C");
 void func_00104FB4(void *arg0, s32 arg1);
+u8 *func_00104FB4_r(void *, s32) __asm__("func_00104FB4");
 s32 func_00105570(u8 arg0, u8 arg1, u8 *arg2, s32 arg3);
 s32 func_0010566C(s32 arg0);
 s32 func_001056C4(s32 arg0, s32 arg1, s32 arg2);
