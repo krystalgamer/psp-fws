@@ -72,6 +72,7 @@ typedef struct NetconfEntry44 {
 typedef struct NetconfJobResult {
     s32 unk0;
     s32 unk4;               /* +0x04 error code */
+    s32 unk8;               /* +0x08 error code (some jobs) */
 } NetconfJobResult;
 
 /* D_000131C4: stack of opened pages (12-byte entries) */
@@ -474,28 +475,6 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -527,6 +506,37 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -546,6 +556,15 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -625,6 +644,7 @@ extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
 extern s32 D_00011730;
+extern const float D_00011994;
 extern const char D_00011D5C[];
 #if FW_VERSION == 100
 extern s32 D_00012030;
@@ -718,6 +738,7 @@ extern float D_0001D8A0;
 extern const char D_0001D920[];
 extern float D_0001D9C8;
 extern const char D_0001DA48[];
+extern const char D_0001DA68[];
 extern const char D_0001DAF0[];
 extern const char D_0001DB08[];
 extern s32 D_0001DB90;
@@ -737,6 +758,7 @@ extern const char D_0001DD08[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
 extern s32 D_0001DDF8;
+extern const char D_0001DE70[];
 extern M2C_UNK D_0001DE84;
 extern s32 D_0001DE94;
 extern const char D_0001DEAC[];
@@ -773,6 +795,8 @@ extern M2C_UNK D_0001EF90;
 extern float D_0001F2E8;
 extern const char D_0001F338[];
 extern M2C_UNK D_0001F384;
+extern const char D_0001F42C[];
+extern const char D_0001F438[];
 extern s32 D_0001F640;
 extern s32 D_0001F644_v250;
 extern s32 D_0001F648;
@@ -803,6 +827,7 @@ extern s32 D_0001FF40;
 extern s32 D_0001FF54;
 extern M2C_UNK D_0001FFCC;
 extern s32 D_0001FFDC;
+extern s32 D_0001FFE4;
 extern s8 D_0001FFE8;
 extern NetconfDoneCb D_0001FFEC;
 extern s32 D_0001FFF0;
@@ -932,11 +957,9 @@ extern s32 D_000266D4;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001B98;
 extern M2C_UNK func_00001D9C;
-extern M2C_UNK func_00005F00;
 extern M2C_UNK func_0000691C;
 extern M2C_UNK func_000082EC;
 extern M2C_UNK func_00009490;
-extern M2C_UNK func_00009730;
 extern M2C_UNK func_0000A118;
 extern M2C_UNK func_0000D534;
 extern M2C_UNK func_0000EF6C;
@@ -1085,7 +1108,13 @@ s32 func_00001E68(s32);
 void func_00001E6C(void);
 s32 func_00001EAC(s32 arg0);
 void func_00001EB8(void);
+#if FW_VERSION < 282
+#ifdef __cplusplus
+void func_00001EC4(void *info, s32 size, s32 a, paf::PhWidget *w, void (*cb)(void), const u16 *title);
+#endif
+#else
 void func_00001EC4(s32 arg0);
+#endif
 s32 func_00001ED0(void);
 s32 func_00001FB0(void);
 s32 func_000020A0(void);
@@ -1257,6 +1286,8 @@ void func_00005E64(s32 arg0);
 void func_00005E70(s32 arg0, void *arg1);
 void func_00005E80(void);
 void func_00005E9C(void *arg0);
+void func_00005F00(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+void func_00005F7C(void);
 void func_0000608C(void);
 void func_000060D4(void);
 void func_00006108(void);
@@ -1292,6 +1323,7 @@ void func_00006964(void *arg0);
 void func_000069AC(void *arg0);
 void func_000069C8(s32 arg0, struct Unk_func_000069C8_1 *arg1, M2C_UNK arg2);
 void func_000069F4(void);
+s32 func_00006A50(void);
 void func_00006BE4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006D20(s32 arg0, void *arg1);
 void func_00006D54(s32 arg0);
@@ -1397,6 +1429,7 @@ s32 func_00009550(s32, s32);
 void func_00009640(void);
 void func_00009688(void);
 void func_000096C4(s32 arg0, void *arg1);
+void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00009838(s32 back);
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000098C4(void);
@@ -1428,7 +1461,9 @@ void func_0000A19C(void);
 void func_0000A1B0(s32 arg0, void *arg1);
 void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A1D0(s32 arg0, void *arg1);
+void func_0000A2E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A318(void *arg0, s32 arg1);
+void func_0000A368(void);
 s32 func_0000A39C(void *arg0);
 s32 func_0000A3F4(s32);
 s32 func_0000A6C4(s32 w, s32 a);
@@ -1523,11 +1558,13 @@ M2C_UNK func_0000D31C(f32);
 void func_0000D368(void);
 void func_0000D498(s32 arg0);
 s32 func_0000D518(void *arg0);
+void func_0000D5C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 void func_0000D674(void);
 void func_0000D6D4(void);
 void func_0000D6D8(void);
 void func_0000D6DC(s8 arg0);
 u8 func_0000D6E8(void);
+void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D760(void);
 void func_0000D78C(s32 arg0);
 M2C_UNK func_0000D7E0(void *);
@@ -1710,6 +1747,7 @@ s32 func_00017ACC(s32 arg0);
 s32 func_00017B48(s32, s32);
 s32 func_00017BC0(s32);
 s32 func_00017CD4(s32);
+void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00017DCC(void *arg0, s32 arg1);
 s32 func_00017E40(void *arg0);
 s32 func_00017E98(s32);
