@@ -584,7 +584,19 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D08);
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00004C18(paf::PhWidget *label, const GameItemInfo *info)
+{
+    u16 text[0x40];
+
+    vsh::FormatFileSizeString((wchar_t *) text, 0x80, info->size);
+    Str_00000E88Local s;
+    s.str = text;
+    label->vfuncB0(&s.str, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C18);
 #endif
 

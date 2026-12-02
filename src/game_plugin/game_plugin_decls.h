@@ -19,6 +19,7 @@ namespace vsh {
     int ShowButtonNavigation_Enter(bool);
     int BusyIcon_Dec();
     int BusyIcon_Inc();
+    int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
 }
 }
 namespace paf {
@@ -212,7 +213,9 @@ typedef struct GameIface {
 /* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
 typedef struct GameItemInfo {
     u8 unk0[0x20];
-    u8 unk20[0x40];     /* +0x20 */
+    u8 unk20[0x30];     /* +0x20 */
+    u32 size;           /* +0x50: total size in bytes */
+    u8 unk54[0x60 - 0x54];
     s32 unk60;          /* +0x60 */
 } GameItemInfo;
 typedef struct GameItem {
@@ -276,15 +279,23 @@ typedef struct SceIoStat {
 } SceIoStat;
 
 #ifdef __cplusplus
+extern "C" char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00000E88 {
 public:
+    Str_00000E88() : buf(&PRX_ZERO), len(0) {}
     char *buf;              /* u16 characters */
     s32 len;
     ~Str_00000E88();
     Str_00000E88 &operator=(const Str_00000E88 &o);
     Str_00000E88 &Assign(const u16 *s, s32 n) __asm__("func_00003F78");
     Str_00000E88 &operator=(const u16 *s) __asm__("func_00003B64");
+};
+/* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
+class Str_00000E88Local {
+public:
+    Str_00000E88 str;
+    s32 unk08[3];
 };
 #endif
 
@@ -629,6 +640,7 @@ typedef struct PhXmList PhXmList;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
+typedef struct Str_00000E88Local Str_00000E88Local;
 typedef struct Str_00000EA0 Str_00000EA0;
 typedef struct VAlloc VAlloc;
 typedef struct VList VList;
@@ -712,6 +724,11 @@ struct Rc_00008020 {
 };
 struct Str_00000E88 {
     void *vptr;
+};
+struct Str_00000E88Local {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
 };
 struct Str_00000EA0 {
     void *vptr;
@@ -1017,6 +1034,9 @@ void func_00004638(void);
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00004C18(paf::PhWidget *label, const GameItemInfo *info);
+#endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000577C(s32 page);
 #ifdef __cplusplus
