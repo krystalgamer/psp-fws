@@ -1252,7 +1252,27 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_00019E20);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001A510);
 
+#if FW_VERSION == 100
+s32 func_0000091C(void)
+{
+    u16 num[0x40];
+    s32 ret;
+
+    sce_paf_private_srand(sceKernelGetSystemTimeLow());
+    sce_paf_private_swprintf(num, 0x40, D_0001A510, sce_paf_private_rand() % 1000);
+    Str_00000B48 name = SysconfFormatString(D_0001A53C, (const u16 *) scePaf_BB3CBD19(D_0001F320, "msgsysconf_initsetup_pspnamedf", -1), num, 0, 0, 0, 0, 0, 0, 0);
+    char utf8[0x81];
+
+    sceCccUTF16toUTF8(utf8, 0x81, (const u16 *) name.buf);
+    ret = sceVshCommonUtil_75477C22(utf8, sce_paf_private_strlen(utf8));
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000091C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00000A34(s32 arg)
