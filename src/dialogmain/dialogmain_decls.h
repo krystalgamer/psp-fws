@@ -99,6 +99,12 @@ public:
 }
 #endif
 
+typedef struct DmAdhocctlProduct {
+    s32 type;
+    char name[9];
+    u8 pad[3];
+} DmAdhocctlProduct;
+
 /* 13 RGB colours (one per month, the last one fixed) */
 typedef struct DmColor {
     float r;
@@ -442,6 +448,8 @@ extern s32 D_00008964;
 extern s32 D_00008968;
 extern s32 D_000089A4;
 extern s32 D_000089A8;
+extern s32 D_000089AC;
+extern DmAdhocctlProduct D_000089B0;
 extern char D_000089B4[];
 #ifdef __cplusplus
 extern paf::Module *D_000089C0;
@@ -455,10 +463,33 @@ extern paf::Module *D_000089C8;
 #ifdef __cplusplus
 extern paf::Module *D_000089CC;
 #endif
-extern s32 D_000089D0;
-extern s32 D_000089D4;
-extern s32 D_000089D8;
-extern s32 D_000089DC;
+#ifdef __cplusplus
+extern paf::Module *D_000089D0;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089D4;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089D8;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089DC;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089E0;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089E4;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089E8;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089EC;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_000089F0;
+#endif
 extern s32 D_000089F4;
 extern s32 D_000089F8;
 extern char D_000089FC[];
@@ -789,6 +820,7 @@ void func_000060E0(s32 arg0);
 #endif
 s32 func_000060FC(void);
 s32 func_00006164(void);
+s32 func_00006174(void);
 #if FW_VERSION == 100
 void func_000062D8_h(s32 arg0);
 #endif
@@ -844,7 +876,9 @@ s32 sceKernelDeleteCallback(s32 id);
 s32 sceKernelDeleteThread(s32 id);
 s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelStartThread(s32 id, u32 len, void *arg);
-s32 sceNetAdhocctlTerm(...);
+s32 sceNetAdhocctlInit(s32, s32, DmAdhocctlProduct *);
+s32 sceNetAdhocctlTerm(void);
+s32 sceNetApctlInit(s32, s32);
 s32 sceNetInetInit(void);
 s32 sceNetInetTerm(void);
 s32 sceNetInit(s32, s32, s32, s32, s32);

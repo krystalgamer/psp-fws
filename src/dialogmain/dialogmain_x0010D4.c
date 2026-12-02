@@ -63,6 +63,7 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 }
 
 // symbol: func_0000150C
+
 VStr &VStr::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -1275,6 +1276,7 @@ template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef() {
         this->ptr->refCount++;
     }
 }
+#endif
 
 #if FW_VERSION == 100
 s32 func_00005C48(void) {
@@ -1329,7 +1331,9 @@ s32 func_00005130(void) {
     sce_paf_private_printf("_Net_Detach %d\n", --D_000089A4);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005C48);
 
 INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00007A6C);
@@ -1337,6 +1341,7 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00007A6C);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005130);
 #endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005EB0);
 #endif
 
@@ -1566,63 +1571,52 @@ s32 func_00005420(void) {
 
 #if FW_VERSION == 100
 s32 func_00005420(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_000089A8 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_000089D0;
-        if (temp_s0 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0))->paf::Module::~Module();
-            operator delete((void *) (temp_s0));
-        }
-        temp_s0_2 = D_000089DC;
+        delete D_000089D0;
         D_000089D0 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_2))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_2));
-        }
-        temp_s0_3 = D_000089D8;
+        delete D_000089DC;
         D_000089DC = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            ((paf::Module *) (temp_s0_3))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_3));
-        }
-        temp_s0_4 = D_000089D4;
+        delete D_000089D8;
         D_000089D8 = 0;
-        if (temp_s0_4 == 0) {
-            D_000089D4 = 0;
-        } else {
-            ((paf::Module *) (temp_s0_4))->paf::Module::~Module();
-            operator delete((void *) (temp_s0_4));
-            D_000089D4 = 0;
-        }
+        delete D_000089D4;
+        D_000089D4 = 0;
     }
-    D_000089A8 -= 1;
-    return var_s2;
+    D_000089A8--;
+    return ret;
+}
+
+s32 func_00006174(void) {
+    s32 ret = 0;
+
+    sce_paf_private_printf("_NetApctl_Attach %d\n", ++D_000089AC);
+    if (D_000089AC == 1) {
+        D_000089E0 = new paf::Module("flash0:/kd/pspnet_apctl.prx", 0, 0);
+        D_000089E4 = new paf::Module("flash0:/kd/pspnet_resolver.prx", 0, 0);
+        D_000089F0 = new paf::Module("flash0:/kd/libparse_http.prx", 0, 0);
+        D_000089EC = new paf::Module("flash0:/kd/libparse_uri.prx", 0, 0);
+        D_000089E8 = new paf::Module("flash0:/kd/libhttp.prx", 0, 0);
+        ret = sceNetApctlInit(0x8000, 0x21);
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetApctlInit() failed. ret = %d\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetApctlInit() OK.\n");
+    }
+    return ret;
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006174);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8);
 
 s32 func_00005838(s32 n) {
