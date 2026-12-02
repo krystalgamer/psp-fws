@@ -885,9 +885,9 @@ void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     switch ((u8) e->unk8) {
     case 3:
         if (D_00015244 >= 0x29) {
-            D_00015248 = 1;
+            D_00015248 = true;
         } else {
-            D_00015248 = 0;
+            D_00015248 = false;
         }
         D_00015244 = 0;
         break;
@@ -895,7 +895,7 @@ void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         if (D_00015248 != 0) {
             D_0001524C->HideFade(200.0f, true, 0);
         }
-        D_00015248 = 0;
+        D_00015248 = false;
         D_00015244 = 0;
         break;
     }
@@ -992,7 +992,7 @@ paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
 s32 D_00015234;
 s32 D_00015238[3];
 s32 D_00015244;
-u8 D_00015248;
+bool D_00015248;
 paf::PhWidget *D_0001524C;
 u16 D_00015250[0x40];
 SysconfOskData D_000152D0;
