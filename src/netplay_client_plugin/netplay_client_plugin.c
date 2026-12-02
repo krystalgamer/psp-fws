@@ -907,7 +907,34 @@ void func_00000C50(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00000C78(paf::PhScene *scene, s32 err, paf::PhWidget *w) {
+    if (w != 0) {
+        w->HideFade(200.0f, true, 0);
+    }
+    switch (err) {
+    case (s32) 0x80410C09: {
+        NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E1E0, -1));
+        sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+    case (s32) 0x80410B03:
+    case (s32) 0x80410D0C: {
+        NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E188, -1));
+        sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+    default: {
+        NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E170, -1));
+        sceVshCommonUtil_7EEFA381(&msg.str, err);
+        sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000009DC, 7, 1, 0);
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000C78);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00000AB0_v102);
@@ -1536,6 +1563,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00002F0C);
 
 #if FW_VERSION == 100
 // symbol: func_00002F9C
+
 void func_00002F9C(paf::PhWidget *list, paf::PhEvent *e) {
     s32 i = e->unkC;
     s32 title = (i << 16) | 0xC8;
@@ -1875,14 +1903,14 @@ Str_00003E08::~Str_00003E08() {
 }
 #endif
 
-void VWStr::Assign(const u16 *s) {
+VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2192,7 +2220,23 @@ u32 func_00004C84(const char *src, s32 unused, u16 *dst, u32 max) {
     return n + 1;
 }
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00003798(paf::PhWidget *plane, s32 n, void (*cb)(void), s32 a3) {
+    if (D_00006D9C != 0) {
+        return D_00006D9C;
+    }
+    NcpWStrLocal msg(D_0000679C);
+    sce_paf_private_swprintf(D_00006DA0, 0x80, D_000067B4, n);
+    msg.str.Assign(D_00006DA0);
+    if (cb == 0) {
+        cb = func_000036FC;
+    }
+    D_00006D9C = sceVshCommonGui_1A6F3382(plane, &msg.str, 2, cb, 0, 0, a3);
+    return D_00006D9C;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003798);
 #endif
 
