@@ -234,10 +234,6 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000664C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006EF0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000077F4);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000078F4);
-
 void func_0000A064(OskEdit *o, VWStr *text)
 {
     s32 len;

@@ -686,6 +686,10 @@ extern const char D_000118B4[];
 extern M2C_UNK D_000118C0;
 #endif
 extern M2C_UNK D_000118CC;
+#if FW_VERSION == 100
+extern const char D_000118D8[];
+extern const char D_000120F4[];
+#endif
 extern const char D_000118E8[];
 #if FW_VERSION == 100
 extern s32 D_000118F4;
@@ -919,6 +923,10 @@ void func_00006D10(M2C_UNK **arg0);
 void func_00006D18(void);
 void func_00006D38(void);
 void func_00006DB8(s32 *arg0, s32 arg1);
+#ifdef __cplusplus
+s32 func_00006EF0(OskEdit *edit, u32 key);
+#endif
+void func_00001988(void);
 void func_00006F1C(void);
 void func_00006F40(void);
 M2C_UNK func_00006F5C(...);

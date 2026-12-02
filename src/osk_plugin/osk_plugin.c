@@ -2959,9 +2959,6 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000040D4);
-#endif
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000489C);
