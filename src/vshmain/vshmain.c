@@ -1901,12 +1901,12 @@ Str_00003E3C::~Str_00003E3C() {
 }
 
 #if FW_VERSION < 201
-void func_00001B44(s32 arg0) {
-    func_000041B4();
+void func_00001B44(VMap *m) {
+    func_000041B4(m);
 }
 #else
-void func_00003E6C(void) {
-    func_000041B4();
+void func_00003E6C(VMap *m) {
+    func_000041B4(m);
 }
 #endif
 
@@ -5088,7 +5088,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000EAB4);
 #if FW_VERSION == 103
 s32 func_000060EC(void) {
     vshCtrlReadBufferPositive(&D_0001A9B0, 1);
-    return M2C_FIELD(&D_0001A9B0, s32 *, 4);
+    return D_0001A9B0.buttons;
 }
 #endif
 
@@ -5123,23 +5123,23 @@ void func_0000F05C(void) {
 #if FW_VERSION >= 201
 s32 func_0000EB4C(void) {
     vshCtrlReadBufferPositive(&D_00030884, 1);
-    D_00030894 = M2C_FIELD(&D_00030884, s32 *, 4);
-    return M2C_FIELD(&D_00030884, s32 *, 4);
+    D_00030894 = D_00030884.buttons;
+    return D_00030884.buttons;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000EB4C(void) {
     vshCtrlReadBufferPositive(&D_00020E6C, 1);
-    D_00020E7C = M2C_FIELD(&D_00020E6C, s32 *, 4);
-    return M2C_FIELD(&D_00020E6C, s32 *, 4);
+    D_00020E7C = D_00020E6C.buttons;
+    return D_00020E6C.buttons;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_0000EB4C(void) {
     vshCtrlReadBufferPositive(&D_0001A9B0, 1);
-    return M2C_FIELD(&D_0001A9B0, s32 *, 4);
+    return D_0001A9B0.buttons;
 }
 #endif
 
