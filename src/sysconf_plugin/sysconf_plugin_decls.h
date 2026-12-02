@@ -186,6 +186,16 @@ public:
     s32 len;
     s32 unk8;
 };
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
+class SysconfArg {
+public:
+    s32 type;
+    s32 value;
+    Str_0000077C str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -229,6 +239,7 @@ class SysconfPageMgr : public PageManager {
 public:
     SysconfPageMgr(int a);
     virtual ~SysconfPageMgr();
+    virtual void Init(paf::View *view);
     s32 unk30;              /* +0x30 page mode (-1: none) */
 #if FW_VERSION < 260
     Str_0000077C menuPage;  /* +0x34 the page of the open option menu */
@@ -405,6 +416,7 @@ typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
 typedef struct Str_0000077C Str_0000077C;
 typedef struct Str_00000B48 Str_00000B48;
+typedef struct SysconfArg SysconfArg;
 typedef struct SysconfPageMgr SysconfPageMgr;
 typedef struct VMap VMap;
 struct Class_000187C8 {
@@ -460,6 +472,11 @@ struct Str_0000077C {
 };
 struct Str_00000B48 {
     void *vptr;
+};
+struct SysconfArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct SysconfPageMgr {
     void *vptr;

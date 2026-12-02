@@ -8042,7 +8042,15 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00017580);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175BC);
 #endif
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000175F8);
+#if FW_VERSION == 100
+void SysconfPageMgr::Init(paf::View *view)
+{
+    PageManager::Init(view);
+    unk30 = SysconfViewGetArg(this->view, "action");
+}
+#else
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN14SysconfPageMgr4InitEPN3paf4ViewE);
+#endif
 
 #if FW_VERSION < 282
 void func_0000E680(SysconfPageMgr *mgr)
