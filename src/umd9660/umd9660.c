@@ -1166,7 +1166,26 @@ INCLUDE_RODATA("nonmatchings/umd9660", D_00005928);
 #endif
 
 #if FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/umd9660", func_00002F24);
+s32 func_00002F24(void *buf, SceUmdLbnParam *param)
+{
+    u32 mode = 0;
+    u32 first;
+    s32 full;
+
+    if (param == NULL || buf == NULL)
+        return 0x80010016;
+    first = param->byteSizeFirst;
+    if (first != 0)
+        mode = 1;
+    if (param->byteSizeMiddle != 0)
+        mode |= 2;
+    if (param->byteSizeLast != 0)
+        mode |= 4;
+    full = mode == 7;
+    if ((mode == 3 || full) && first != 0 && (first < 4 || (first & 3) != 0))
+        return func_00003120(param, buf);
+    return func_00002FCC(param, buf);
+}
 #endif
 
 #if FW_VERSION < 282
