@@ -11896,7 +11896,25 @@ void func_00020DC0(s32 motion, f32 t) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00020DC0);
 #endif
 
+#if FW_VERSION == 100
+void func_00020E2C(u8 show, f32 t) {
+    paf::PhWidget *root = (paf::PhWidget *) D_000308BC->PageRoot(D_0002B240);
+
+    if (root != 0) {
+        if (show) {
+            if (++D_0001A9FC == 1) {
+                root->ShowFade(t, true, 0);
+            }
+        } else {
+            if (--D_0001A9FC == 0) {
+                root->HideFade(t, true, 0);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00020E2C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0001418C);
