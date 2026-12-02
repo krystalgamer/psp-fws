@@ -33,7 +33,32 @@ s32 func_00101F5C(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00102058);
+s32 func_00102058(s32 arg0, s32 arg1) {
+    if (arg0 == 0) {
+        return 0;
+    }
+    if (M2C_AT(arg0, s32, 0) == 0) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        if (M2C_AT(arg0, s32, 8) == 0) {
+            return 0;
+        }
+        arg1 = arg0 + M2C_AT(arg0, s32, 4);
+        return arg1;
+    }
+    if (arg1 == arg0 + M2C_AT(arg0, s32, 8) && arg1 != arg0 + M2C_AT(arg0, s32, 4)) {
+        return 0;
+    }
+    arg1 += func_0010219C_v100((void *) arg1);
+    if (*(u8 *) arg1 == 0xFF) {
+        arg1 = arg0 + 0xC;
+    }
+    if (arg1 == arg0 + M2C_AT(arg0, s32, 8)) {
+        return 0;
+    }
+    return arg1;
+}
 
 s32 func_0010219C_v100(void *arg0) {
     return (*((u8 *) arg0 + 8) & 0xF) + M2C_AT(arg0, u8, 0x6) + 9;

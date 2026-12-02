@@ -2003,7 +2003,30 @@ s32 func_000FB354(u8 *arg0, s16 arg1, s16 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FB448);
+s32 func_000FB448(s32 arg0, s16 arg1, s16 *arg2) {
+    u8 *p = (u8 *) arg0;
+
+    if (arg1 > 0x32) {
+        *arg2 = 0x32;
+        return 1;
+    }
+    do {
+        switch (func_000FB634(*p++)) {
+        case 1:
+            arg1--;
+            if (func_000F56C8(*p++)) {
+                goto found;
+            }
+            break;
+        case 2:
+            goto found;
+        }
+    } while (--arg1 > 0);
+    return 0;
+found:
+    *arg2 = (s16) ((s32) p - arg0 - 1);
+    return 1;
+}
 
 s16 func_000FB580(u8 *arg0, s16 arg1, s16 arg2) {
     s16 i = 0;
