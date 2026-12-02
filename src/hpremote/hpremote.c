@@ -74,7 +74,56 @@ INCLUDE_RODATA("nonmatchings/hpremote", D_000023D8);
 
 INCLUDE_RODATA("nonmatchings/hpremote", D_00001FD8);
 
+#if FW_VERSION < 300
+s32 func_000013F0(void);
+s32 func_00000290(void);
+void func_000001FC(s32 connected, s32 arg1);
+void func_000013AC(s32 v);
+s32 func_00000484(SceSize args, void *argp);
+extern char D_00001FD8[];
+s32 sceHprmInit(void)
+{
+    s32 i;
+    u8 c;
+    s32 r;
+
+    memset(&D_00002080, 0, 0x1F0);
+    for (i = 0; i < 32; i++)
+        D_00002080.cbIds[i] = -1;
+    sceSysregUartClkEnable(4);
+    func_000001B8();
+    sceKernelRegisterIntrHandler(0x24, 1, func_000013F0, NULL, NULL);
+    sceKernelEnableIntr(0x24);
+    sceKernelRegisterSubIntrHandler(0x1E, 0x18, func_00000290, NULL);
+    sceKernelEnableSubIntr(0x1E, 0x18);
+    D_00002080.evf = sceKernelCreateEventFlag("SceHprm", 0x201, 0, NULL);
+    r = sceSysconGetHPConnect();
+    D_00002080.unk1A6 = r;
+    c = r;
+    if (c == 1) {
+        sceKernelSetEventFlag(D_00002080.evf, 1);
+        D_00002080.connect[0] = c;
+        D_00002080.connect[1] = -1;
+        D_00002080.connect[2] = -1;
+    } else if (c == 0) {
+        sceKernelSetEventFlag(D_00002080.evf, 2);
+        D_00002080.connect[0] = 0;
+        D_00002080.connect[1] = 0;
+        D_00002080.connect[2] = 0;
+    }
+    D_00002080.connectPending = 1;
+    D_00002080.unk1A7 = sceSysconGetHRPowerStatus();
+    sceSysconSetHPConnectCallback(func_000001FC, NULL);
+    sceSysconSetHRPowerCallback(func_000013AC, NULL);
+    sceKernelRegisterSysEventHandler(D_00002030);
+    D_00002080.thread = sceKernelCreateThread(D_00001FD8, func_00000484, 0x6F, 0x800, 1, NULL);
+    sceHprmSetIdleCancelKey(0x3D);
+    sceKernelStartThread(D_00002080.thread, 0, NULL);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmInit);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/hpremote", sceHprmResume);
