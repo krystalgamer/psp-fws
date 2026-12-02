@@ -185,12 +185,18 @@ typedef struct SceKernelSMOption {
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot (common_gui idiom) */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 class Str_00003E3C {
 public:
     char *buf;
     s32 len;
     s32 unk8;
-    Str_00003E3C() : buf(&PRX_ZERO), len(0) {}
+    Str_00003E3C(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
     Str_00003E3C(const char *s) : buf(&PRX_ZERO), len(0) {
         *this = s;
     }
@@ -217,12 +223,6 @@ public:
 
 #ifdef __cplusplus
 extern char PRX_ZERO;
-/* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
-   default-argument temporary a 16-byte stack slot (common_gui idiom) */
-class VAlloc {
-public:
-    ~VAlloc() {}
-};
 /* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 {
 public:
@@ -1115,6 +1115,10 @@ public:
     void SetTopAlpha(float, float, float);
     void AnimIconStop(int, int);
     void CloseOff(int, int, float, float);
+    void ScrollRight(float, paf::PhEvent *);
+    void ScrollLeft(float, paf::PhEvent *);
+    void ScrollDown(float, paf::PhEvent *);
+    void ScrollUp(float, paf::PhEvent *);
     void AnimIconPlay(int, int, float);
     u8 unk4[0x330 - 4];         /* PhWidget declares no data (vptr only) */
     s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
@@ -1512,6 +1516,8 @@ extern s32 D_0001A894;
 extern s32 D_0001A898;
 extern VmLaunchParam D_0001A89C;
 extern char D_0001A8C0[0x80];
+extern s32 D_0001A940;
+extern s32 D_0001A944;
 extern s32 D_0001A948;
 extern s32 D_0001A94C;
 #ifdef __cplusplus
@@ -1683,6 +1689,10 @@ extern const char D_0002A058[];
 extern const char D_0002A098[];
 extern const char D_0002A178[];
 extern M2C_UNK D_0002A540;
+extern const char D_0002A590[]; /* "disc0:/UMD_AUDIO/" */
+extern const char D_0002A5D4[]; /* "" */
+extern const char D_0002A5EC[]; /* "disc0:/PSP_GAME/" */
+extern const char D_0002A600[]; /* "disc0:/umd/UMD_VIDEO/" */
 extern const char D_0002A66C[];
 extern const char D_0002A678[];
 extern const char D_0002A91C[]; /* "Parental OFf!\n" */
@@ -2184,6 +2194,9 @@ void func_0000AD08(void);
 s32 *func_0000AD28(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void *func_0000AE30(void **arg0);
 s32 func_0000AF70(M2C_UNK, M2C_UNK);
+#ifdef __cplusplus
+Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name);
+#endif
 void func_0000B084(s32 arg0, s32 arg1);
 s32 func_0000B0F0(s32 arg0);
 void func_0000B150(Unk_D_0003089C *arg0, s32 arg1);
@@ -2816,12 +2829,14 @@ void vsh_7485813E(s32 arg0);
 void vsh_78A67F41(void);
 u8 vsh_7B299FD9(void);
 s32 vsh_7B9AA4D4(void);
+void vsh_7DA81064(s32 a, s32 b);
 void vsh_80FB409B(void);
 void vsh_8419AC80(void);
 void vsh_8432F0B2(void);
 s32 vsh_859122AC(void);
 void vsh_8C1E8A38(void);
 void vsh_8F76CA2A(void);
+void vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
 s32 vsh_A440D5AD(void);
 s32 vsh_B476E6EB(void);
 void vsh_B55C095C(const char *path);

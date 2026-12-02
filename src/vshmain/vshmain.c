@@ -2624,7 +2624,31 @@ s32 func_000096A8(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000286C(void) {
+    if (D_0001A878 != 0) {
+        sceMpegFinish();
+    }
+    sce_paf_private_printf("unload libatrac3plus\n");
+    func_000095F0(D_0001A87C);
+    D_0001A87C = 0;
+    sce_paf_private_printf("unload mpeg_vsh\n");
+    func_000095F0(D_0001A878);
+    D_0001A878 = 0;
+    sce_paf_private_printf("unload mpegbase\n");
+    func_000095F0(D_0001A874);
+    D_0001A874 = 0;
+    sce_paf_private_printf("unload audiocodec\n");
+    func_000095F0(D_0001A870);
+    D_0001A870 = 0;
+    sce_paf_private_printf("unload videocodec\n");
+    func_000095F0(D_0001A86C);
+    D_0001A86C = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000286C);
 #endif
 
@@ -9109,7 +9133,29 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00016B7C);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000D4C4);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 100
+Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
+    Str_00003E3C path;
+
+    switch (m->xmbar->curList) {
+    case 2:
+        path = D_0002A590;
+        break;
+    case 3:
+        path = D_0002A600;
+        break;
+    case 4:
+        path = D_0002A5EC;
+        break;
+    default:
+        path = D_0002A5D4;
+        return path;
+    }
+    return path.Append(name, sce_paf_private_strlen(name));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/vshmain", func_0000B058);
 #endif
 
@@ -9158,7 +9204,27 @@ void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000B22C);
+void func_0000B22C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    paf::PhXmBar *bar = (paf::PhXmBar *) w;
+    s32 target = *(s32 *) arg;
+    s32 col = target >> 16;
+    s32 item = target & 0xFFFF;
+
+    if (bar->curList != col) {
+        if (bar->curList < col) {
+            bar->ScrollRight(100.0f, 0);
+        } else {
+            bar->ScrollLeft(100.0f, 0);
+        }
+    } else if (bar->GetFocusedItemIndex(-1) == item) {
+        bar->KillTimerCB(0x70);
+        InputDevice_PspPad_Unlock();
+    } else if (bar->GetFocusedItemIndex(-1) < item) {
+        bar->ScrollDown(100.0f, 0);
+    } else {
+        bar->ScrollUp(100.0f, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
