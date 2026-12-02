@@ -286,10 +286,16 @@ typedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 :
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
 /* the module's narrow string (12 bytes; empty = the PRX_ZERO sentinel) */
+/* an allocator: empty, but its user-declared destructor gives default-argument temporaries a stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
 class Str_0000077C {
 public:
-    Str_0000077C() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_0000077C(const VAlloc &a = VAlloc()) : buf((char *) &PRX_ZERO), len(0) {}
     Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
+    Str_0000077C(const Str_0000077C &o) : buf((char *) &PRX_ZERO), len(0) { *this = o; }
     ~Str_0000077C();
     Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
     Str_0000077C &Assign(const char *s, s32 len) __asm__("func_00003BCC");
@@ -311,7 +317,7 @@ public:
 class SysconfStrTable {
 public:
     SysconfStrTable();
-    Str_0000077C str[11];
+    Str_0000077C s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10;
     Str_0000077C last;
 };
 /* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
@@ -527,19 +533,14 @@ struct Unk_func_00017AFC_0 {
 };
 
 #ifdef __cplusplus
-/* the pair operator[] inserts; its SysconfArg value is 0xC bytes too large, which reproduces
-   operator[]'s frame (the real pair is a VMapEntry; the extra 0x10 bytes are not understood) */
-struct VMapPair {
-    Str_0000077C key;
-    SysconfArg value;
-};
-/* the mapped value and the key/value pair as stored in a node */
+/* the mapped value and the key/value pair (as stored in a node) */
 struct VMapValue {
     s32 type;
     s32 value;
     Str_0000077C str;
+    VMapValue() : type(0), value(0) {}
 };
-struct VMapEntry {
+struct VMapPair {
     Str_0000077C key;
     VMapValue value;
 };
@@ -547,9 +548,11 @@ struct VMapNode {
     VMapNode *parent;
     VMapNode *left;
     VMapNode *right;
-    VMapEntry kv;
+    VMapPair kv;
     char red;
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
 };
+inline bool VMapIsRed(const VMapNode *n) { return n != 0 && n->red != 0; }
 #endif
 
 #ifdef __cplusplus
@@ -666,6 +669,7 @@ typedef struct Str_00000B48Local Str_00000B48Local;
 typedef struct SysconfArg SysconfArg;
 typedef struct SysconfPageMgr SysconfPageMgr;
 typedef struct SysconfStrTable SysconfStrTable;
+typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 struct Class_000187C8 {
     void *vptr;
@@ -760,6 +764,9 @@ struct SysconfPageMgr {
     const char *unk34;
 };
 struct SysconfStrTable {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VMap {

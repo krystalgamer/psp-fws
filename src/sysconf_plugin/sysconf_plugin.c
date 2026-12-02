@@ -2266,7 +2266,7 @@ void VMap::Clear()
                     p->right = 0;
                 }
             }
-            n->kv.~VMapEntry();
+            n->kv.~VMapPair();
             sce_paf_private_free2(n);
             n = p;
         }
@@ -5881,7 +5881,7 @@ void func_00008418(paf::PhWidget *w)
     func_00008338(&text.str);
     w->vfuncB0(&text.str, 0xC9);
     func_000080C8(&D_00015348);
-    text.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_version", -1), (const u16 *) D_00015348.str[1].buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    text.str = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F320, "msgshare_version", -1), (const u16 *) D_00015348.s1.buf, 0, 0, 0, 0, 0, 0, 0, 0);
     w->vfuncB0(&text.str, 0x100C9);
 
     char name[0x81];
@@ -8079,7 +8079,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00013D68);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+SysconfStrTable::SysconfStrTable()
+{
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN15SysconfStrTableC1Ev);
+#endif
 #endif
 
 #if FW_VERSION < 260
