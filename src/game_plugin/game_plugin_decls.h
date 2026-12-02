@@ -438,11 +438,12 @@ public:
 /* the entries of D_000115B0's list */
 class GameListEntry : public VListItem {
 public:
-    u8 unk08[0xC - 0x8];
+    s32 type;               /* +0x08 */
     GameJob jobA;           /* +0x0C */
     GameJob jobB;           /* +0x1C */
     u8 unk2C[0x3C - 0x2C];
     const char *path;       /* +0x3C */
+    s32 pathLen;            /* +0x40 */
 };
 #endif
 
@@ -891,6 +892,7 @@ extern const char D_00010B38[];
 extern const char D_00010C3C[];
 extern const char D_00010CC8[];
 extern s32 D_00010E80;
+extern const float D_00010EA8;
 extern const char D_00011378[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
@@ -1172,6 +1174,7 @@ void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg);
 s32 func_00002B38(void);
 s32 func_00002B8C(void);
 void func_00002BB0(float time, float delay);
+void func_00002C88(float t);
 s32 func_00002CEC(void);
 u8 func_00002D00(void);
 void func_00002D08(float t);
@@ -1254,7 +1257,9 @@ void func_00004D08(paf::PhWidget *label, const GameEntry *e);
 void func_00004EB0(paf::PhWidget *plane);
 #endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-void func_0000577C(s32 page);
+#ifdef __cplusplus
+void func_0000577C(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1285,13 +1290,14 @@ s32 func_00006768(void);
 #else
 void func_00006768(void);
 #endif
+#ifdef __cplusplus
+void func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), s32 a, s32 b);
+#endif
 void func_00006974(void);
 #ifdef __cplusplus
 void func_00006B24(bool on, float t);
-/* func_00006B84 passes only `on` (t is left in $f12) */
-extern "C++" void func_00006B24_on(bool on) __asm__("func_00006B24");
 #endif
-void func_00006B84(void);
+void func_00006B84(float t);
 void func_00006BA0(bool flag);
 void func_00006BE4(void);
 void func_00006BF4(void);
