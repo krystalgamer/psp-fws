@@ -2394,7 +2394,24 @@ s32 func_00004A80(s32 arg0, paf::PhWidget *w) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004AB8);
 
+#if FW_VERSION == 100
+void func_00004B3C(UpdApp *app, const char *page) {
+    const char *top = 0;
+    paf::PhWidget *w;
+    s32 n = app->unk4.count;
+
+    if (n != 0) {
+        UpdStrElem *e = app->unk4.data + n;
+        top = e[-1].str.buf;
+    }
+    w = (paf::PhWidget *) app->unk0->PageRoot(top);
+    func_00004714(app, w);
+    app->unk14.Assign(page);
+    w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004AB8, app);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00004B3C);
+#endif
 
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_000043D4((s32) arg3, M2C_FIELD(arg3, s32 *, 0x14));
@@ -3057,5 +3074,17 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000045D4);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_00004870);
+const char *func_00004870(const char *src, char *line) {
+    s32 len = sce_paf_private_strlen(src);
+    char *nl = sce_paf_private_strstr(src, "\n");
+    s32 n;
+
+    if (nl == 0) {
+        return 0;
+    }
+    n = len - sce_paf_private_strlen(nl);
+    sce_paf_private_strncpy(line, src, n);
+    line[n + 1] = 0;
+    return nl + 1;
+}
 #endif
