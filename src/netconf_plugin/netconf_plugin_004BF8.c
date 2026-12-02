@@ -12,7 +12,58 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004BF8);
+void func_00004BF8(VWStr *out, s32 err)
+{
+    switch (err) {
+    case (s32) 0x80410106:
+    case (s32) 0x80410107:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_ap_not_found", -1));
+        break;
+    case (s32) 0x80410301:
+    case (s32) 0x80410303:
+    case (s32) 0x80410309:
+    case (s32) 0x8041030A:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_com", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410302:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppep_not_found", -1));
+        break;
+    case (s32) 0x80410304:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_disconnect", -1));
+        break;
+    case (s32) 0x80410305:
+    case (s32) 0x80410306:
+    case (s32) 0x80410307:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_disconnect", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410308:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_wrong_id_pw", -1));
+        break;
+    case (s32) 0x80410501:
+    case (s32) 0x80410503:
+    case (s32) 0x80410505:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_dhcp_com", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410502:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_dhcp_not_found", -1));
+        break;
+    case (s32) 0x80410A06:
+    case (s32) 0x80410D0C:
+        out->Assign((const u16 *) func_0000D230("msgshare_error_lan_off", -1));
+        break;
+    case (s32) 0x80410A07:
+    case (s32) 0x80410A08:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_ap_disconnect", -1));
+        break;
+    default:
+        out->Assign((const u16 *) func_0000D230("msgshare_error_connect", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    }
+}
 
 void func_00008268(NetconfPage *page)
 {
