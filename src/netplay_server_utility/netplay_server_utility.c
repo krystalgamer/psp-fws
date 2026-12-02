@@ -194,7 +194,23 @@ s32 func_000001F0(void) {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_0000021C(paf::View *view) {
+    NsuViewHooks *hooks;
+
+    D_00003D10 = view;
+    func_000019A8(&D_0000459C, view);
+    hooks = (NsuViewHooks *) D_0000459C.unk10;
+    if (hooks != 0) {
+        hooks->unk1C(view);
+        hooks->unk20(view);
+    }
+    view->SetEventHandler((const paf::EventFunctionEntry *) &D_00003BD8);
+    view->SetInterface(1, &D_00003C8C);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000021C);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -1336,7 +1352,22 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E08);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00001E4C(void) {
+    D_000046A0.unk0 = -1;
+    sce_paf_private_memset(&D_00003E30, 0, 6);
+    sce_paf_private_memset(D_00003E38, 0, 0x80);
+    D_00003E2C = 0;
+    sce_paf_private_memset(&D_000046A0, 0, 0x10);
+    D_00003EB8 = 0;
+    sceNetAdhocDownloadStopServer();
+    sceNetAdhocDownloadDeleteServer();
+    sceNetAdhocDownloadTermServer();
+    return func_00002248();
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00001E4C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00001EDC(void) {
@@ -1433,7 +1464,26 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_000043B8);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002110);
 
+#if FW_VERSION == 100
+s32 func_00002248(void) {
+    if (D_00003ED4 != 0) {
+        sceNetAdhocctlDisconnect();
+        func_000023E0();
+        D_00003ED4 = 0;
+    }
+    sceNetAdhocMatchingTerm();
+    if (D_00003ECC >= 0) {
+        sceNetAdhocctlDelHandler(D_00003ECC);
+        D_00003ECC = -1;
+    }
+    sceNetAdhocctlTerm();
+    sceNetAdhocTerm();
+    sceNetTerm();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00002248);
+#endif
 #endif
 
 #if FW_VERSION == 100

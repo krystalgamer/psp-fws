@@ -67,6 +67,12 @@ typedef struct NsuSysIface {
     void (*unk0)(s32);
 } NsuSysIface;
 
+typedef struct NsuViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *);
+    void (*unk20)(paf::View *);
+} NsuViewHooks;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000005CC {
@@ -280,6 +286,12 @@ extern s8 D_00003770;
 extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
 #if FW_VERSION == 100
+extern u8 D_00003BD8;
+#endif
+#if FW_VERSION == 100
+extern u8 D_00003C8C;
+#endif
+#if FW_VERSION == 100
 extern paf::View *D_00003CE0;
 #endif
 #if FW_VERSION == 100
@@ -305,7 +317,13 @@ extern u8 D_00003E38[0x80];
 #if FW_VERSION == 100
 extern s32 D_00003EB8;
 #endif
+#if FW_VERSION == 100
+extern s32 D_00003ECC;
+#endif
 extern s32 D_00003ED0;
+#if FW_VERSION == 100
+extern s32 D_00003ED4;
+#endif
 extern func_ptr D_00004068[];
 extern M2C_UNK D_00004094_v103;
 extern s8 D_0000409C;
@@ -345,6 +363,9 @@ void func_000001AC(void);
 u8 func_000001E4(void);
 s32 func_000001F0(void);
 s32 func_000001FC(void);
+#if FW_VERSION == 100
+void func_0000021C(paf::View *view);
+#endif
 void func_00000388(void);
 void func_000003CC(void);
 void func_00000430(void);
@@ -448,6 +469,9 @@ void func_00001F78(M2C_UNK **arg0);
 void func_00001FA0(M2C_UNK **arg0);
 s32 func_00001FB4(void);
 s32 func_00002110(void);
+#if FW_VERSION == 100
+s32 func_00002248(void);
+#endif
 void func_000022D4(void);
 #if FW_VERSION == 100
 void func_000022E8(s32, s32);
@@ -483,9 +507,18 @@ s32 sceKernelDelayThread(u32 usec);
 s32 sceNetAdhocDownloadAbortReplySession(...);
 s32 sceNetAdhocDownloadAbortSend(void);
 s32 sceNetAdhocDownloadCreateServer(s32 a, s32 b, s32 c, void (*cb)(s32, s32, s32), s32 e);
+s32 sceNetAdhocDownloadDeleteServer(void);
 s32 sceNetAdhocDownloadInitServer(s32);
 s32 sceNetAdhocDownloadReplySession(void *, s32);
 s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
+s32 sceNetAdhocDownloadStopServer(void);
+s32 sceNetAdhocDownloadTermServer(void);
+s32 sceNetAdhocMatchingTerm(void);
+s32 sceNetAdhocTerm(void);
+s32 sceNetAdhocctlDelHandler(s32);
+s32 sceNetAdhocctlDisconnect(void);
+s32 sceNetAdhocctlTerm(void);
+s32 sceNetTerm(void);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
