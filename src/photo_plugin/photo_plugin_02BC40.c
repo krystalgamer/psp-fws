@@ -1205,7 +1205,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E5D8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C9E8);
+/* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
+u64 func_0001C9E8(void *self) {
+    VAlloc a;
+    return 0;
+}
 
 Class_00025008::~Class_00025008() {
     ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();

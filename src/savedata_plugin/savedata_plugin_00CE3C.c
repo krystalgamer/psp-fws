@@ -79,7 +79,17 @@ s32 func_0000CE9C(void *arg0) {
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000978C);
 
+#if FW_VERSION == 100
+s32 func_00009804(void *arg0) {
+    s32 a = 0;
+    s32 b = 0;
+
+    func_00013E84(M2C_FIELD(arg0, void **, 0xA38), &a, &b);
+    return b & 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009804);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -249,7 +259,17 @@ s32 func_0000D47C(void *arg0, u32 arg1) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+s32 func_000098B8(void *arg0) {
+    char buf[0x20];
+
+    func_00013EBC(M2C_FIELD(arg0, s32 *, 0xA38), buf, 0x20);
+    func_000142E8((s32) buf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -383,7 +403,19 @@ Class_000224F8::~Class_000224F8() {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION < 150
+// symbol: func_00009EC0
+void Class_000224F8::Init() {
+    unk4 = 0;
+    unk5 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009EC0);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CEB8);
 
@@ -577,7 +609,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AEF0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A708);
+s32 func_0000A708(void *arg0, s32 arg1) {
+    u8 *p;
+
+    p = M2C_FIELD(arg0, u8 **, 0x14);
+    if (p == NULL) {
+        return 0;
+    }
+    return p[arg1];
+}
 #endif
 
 #if FW_VERSION < 201
@@ -802,7 +842,18 @@ void func_0000C3F0(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000B22C(void *arg0, s32 arg1, s32 arg2) {
+    Elem20 *e;
+
+    M2C_FIELD(arg0, u8 *, 0x21) = 0;
+    e = &((Vec20 *) ((u8 *) arg0 + 0x24))->back();
+    e->unk8 = arg1;
+    e->unkC = arg2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B22C);
+#endif
 #endif
 
 #if FW_VERSION < 271

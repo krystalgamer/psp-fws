@@ -3450,7 +3450,17 @@ void func_00016880(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00024760(void) {
+    void *p = (void *)D_00031DE0;
+
+    if (p != NULL) {
+        func_00013BA8((s32)p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00024760);
+#endif
 #endif
 
 #if FW_VERSION == 103

@@ -192,7 +192,13 @@ void func_000134FC(struct Unk_func_000134FC_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION != 103
+#if FW_VERSION == 100
+s32 func_0001351C(s32 arg0) {
+    return ((Vec12 *) (arg0 + 0x20))->back().unk0;
+}
+#endif
+
+#if FW_VERSION > 100 && FW_VERSION != 103
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001351C);
 #endif
 
@@ -419,7 +425,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", _ZN16Class_000227B8_3D0Ev);
 #endif
 
 #if FW_VERSION < 201
-void func_000139B8(void *arg0, M2C_UNK arg1) {
+void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
@@ -972,7 +978,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013118);
 #endif
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+s32 func_00015068(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00015068);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -1163,11 +1182,29 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00021608);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014040);
 
+#if FW_VERSION == 100
+s32 func_00014144(s32 a, s32 b) {
+    return func_000141D4(&D_000228C8, "_NEW_", a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014144);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00014174(s32 a, s32 b) {
+    return func_000141D4(&D_000228C8, "_OLD_", a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014174);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000141A4(s32 a, s32 b) {
+    return func_000141D4(&D_000228C8, "_OWRITE_", a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000141A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000141D4);
 #endif
