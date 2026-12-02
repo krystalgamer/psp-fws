@@ -3934,9 +3934,45 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006C74);
 s32 func_000050A0(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
+void func_000050A8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params)
+{
+    sce_paf_private_memset(params, 0, sizeof(SceUtilityOskParams));
+    params->base.size = sizeof(SceUtilityOskParams);
+    params->base.language = 0;
+    params->base.buttonSwap = 0;
+    params->base.graphicsThread = 0;
+    params->base.accessThread = 0;
+    params->base.fontThread = 0;
+    params->base.soundThread = 0;
+    params->base.reserved[0] = 0;
+    params->base.reserved[1] = 0;
+    params->dataCount = 1;
+    params->data = data;
+    sce_paf_private_memset(data, 0, sizeof(SceUtilityOskData));
+    data->unk00 = 1;
+    data->unk04 = 0;
+    data->language = 0;
+    data->unk0C = 0;
+    data->inputType = 0;
+    data->lines = 1;
+    data->unk18 = 1;
+    data->desc = desc;
+    data->inText = inText;
+    data->outTextLength = outTextLength;
+    data->outText = outText;
+    data->result = 0;
+    data->outTextLimit = 0x1F;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000050A8);
+#endif
 
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005198);
 #endif
 
@@ -5216,7 +5252,39 @@ void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007F68);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00007FD8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params)
+{
+    sce_paf_private_memset(params, 0, sizeof(SceUtilityOskParams));
+    params->base.size = sizeof(SceUtilityOskParams);
+    params->base.language = 0;
+    params->base.buttonSwap = 0;
+    params->base.graphicsThread = 0;
+    params->base.accessThread = 0;
+    params->base.fontThread = 0;
+    params->base.soundThread = 0;
+    params->base.reserved[0] = 0;
+    params->base.reserved[1] = 0;
+    params->dataCount = 1;
+    params->data = data;
+    sce_paf_private_memset(data, 0, sizeof(SceUtilityOskData));
+    data->unk00 = 1;
+    data->unk04 = 0;
+    data->language = 0;
+    data->unk0C = 0;
+    data->inputType = 0;
+    data->lines = 1;
+    data->unk18 = 1;
+    data->desc = desc;
+    data->inText = inText;
+    data->outTextLength = outTextLength;
+    data->outText = outText;
+    data->result = 0;
+    data->outTextLimit = 0x1F;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007FD8);
 #endif
 

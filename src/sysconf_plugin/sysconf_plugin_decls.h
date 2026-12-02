@@ -236,6 +236,43 @@ typedef struct ScePspDateTime {
     u32 microsecond;
 } ScePspDateTime;
 
+/* utility dialog parameters (pspsdk names) */
+typedef struct SceUtilityDialogCommon {
+    u32 size;               /* +0x00 */
+    s32 language;           /* +0x04 */
+    s32 buttonSwap;         /* +0x08 */
+    s32 graphicsThread;     /* +0x0C */
+    s32 accessThread;       /* +0x10 */
+    s32 fontThread;         /* +0x14 */
+    s32 soundThread;        /* +0x18 */
+    s32 result;             /* +0x1C */
+    s32 reserved[4];        /* +0x20 */
+} SceUtilityDialogCommon;
+typedef struct SceUtilityOskData {
+    s32 unk00;              /* +0x00 */
+    s32 unk04;              /* +0x04 */
+    s32 language;           /* +0x08 */
+    s32 unk0C;              /* +0x0C */
+    s32 inputType;          /* +0x10 */
+    s32 lines;              /* +0x14 */
+    s32 unk18;              /* +0x18 */
+    u16 *desc;              /* +0x1C */
+    u16 *inText;            /* +0x20 */
+    s32 outTextLength;      /* +0x24 */
+    u16 *outText;           /* +0x28 */
+    s32 result;             /* +0x2C */
+    s32 outTextLimit;       /* +0x30 */
+} SceUtilityOskData;
+typedef struct SceUtilityOskParams {
+    SceUtilityDialogCommon base;    /* +0x00 */
+    u32 dataCount;                  /* +0x30 */
+    SceUtilityOskData *data;        /* +0x34 */
+    s32 state;                      /* +0x38 */
+    s32 unk3C;                      /* +0x3C */
+} SceUtilityOskParams;
+typedef char chk_SceUtilityOskData[(sizeof(SceUtilityOskData) == 0x34) ? 1 : -1];
+typedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 : -1];
+
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
 /* the module's narrow string (12 bytes; empty = the PRX_ZERO sentinel) */
@@ -983,6 +1020,7 @@ void func_0000502C_v260(void);
 void func_00005048(void);
 void func_00005068(void);
 s32 func_000050A0(void);
+void func_000050A8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params);
 void func_000050E8(void);
 void func_00005280(void);
 void func_0000528C(void);
@@ -1052,6 +1090,7 @@ void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007EB4(void);
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00007FD8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params);
 #ifdef __cplusplus
 void func_00008338(Str_00000B48 *out);
 #endif
