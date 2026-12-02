@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -9102,7 +9103,11 @@ void func_0001AC5C(void *arg0) {
     func_0000DD94(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D560);
+void func_0000D560(Unk_D_0003089C *m) {
+    if (m->unk70 != 0 && m->unk11C != 0 && m->slots[0].unk0 == 0) {
+        sceVshCommonGui_1BCCB74A(m->unk70, 200.0f, 0.0f);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
