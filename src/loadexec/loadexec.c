@@ -657,7 +657,32 @@ void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a)
     ctx->nsegs++;
 }
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00001250);
+void func_00001250(u32 *opt)
+{
+    u32 addr;
+    u32 i;
+    LoadExecArg *a;
+    u32 size;
+    s32 base;
+
+    base = (sceKernelDipsw(10) == 1) ? 0x0B800000 : 0x0A000000;
+    addr = base;
+    for (i = 0; i < opt[7]; i++) {
+        a = &((LoadExecArg *)opt[8])[i];
+        size = a->size;
+        switch ((u32)a->type) {
+        case 1:
+        case 2:
+        case 4:
+        case 0x100:
+            size = ((size + 0xFF) >> 8) << 8;
+            addr -= size;
+            memmove((void *)addr, a->argp, a->size);
+            a->argp = (void *)addr;
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

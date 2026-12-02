@@ -34,6 +34,7 @@
   "sceKernelSetRebootKernel": "s32 sceKernelSetRebootKernel(void *func);"
  },
  "types": {
+  "LoadExecArg": "typedef struct {\n    void *argp;\n    u32 size;\n    u16 type;\n    u16 unkA;\n    u32 unkC[4];\n} LoadExecArg; /* 1.00 reboot argument entry (0x1C) */",
   "zz_upalign64": "#define UPALIGN64(x) (((x) + 63) & ~63)"
  },
  "vars": {

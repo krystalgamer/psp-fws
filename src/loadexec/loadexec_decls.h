@@ -4,6 +4,14 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+typedef struct {
+    void *argp;
+    u32 size;
+    u16 type;
+    u16 unkA;
+    u32 unkC[4];
+} LoadExecArg; /* 1.00 reboot argument entry (0x1C) */
+
 #define UPALIGN64(x) (((x) + 63) & ~63)
 
 extern char D_00002E78[];
