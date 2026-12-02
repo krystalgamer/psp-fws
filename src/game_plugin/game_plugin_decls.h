@@ -516,7 +516,7 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
     int BusyIcon_Dec();
-    int BusyIcon_Inc();
+    void BusyIcon_Inc();
     int FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
 }
 }
@@ -642,7 +642,8 @@ public:
 
     u8 unk004[0x330 - 4];
     s32 unk330;             /* +0x330 item count? */
-    u8 unk334[0x33C - 0x334];
+    s32 unk334;             /* +0x334 visible items */
+    s32 unk338;             /* +0x338 focus row within the view */
     s32 unk33C;             /* +0x33C focused item */
 };
 }
@@ -872,7 +873,8 @@ struct PhXmList {
     void *vptr;
     u8 pad4[0x32C];
     s32 unk330;
-    u8 pad334[0x8];
+    s32 unk334;
+    s32 unk338;
     s32 unk33C;
 };
 struct Rc_00008020 {
@@ -1178,9 +1180,12 @@ void func_00001374(M2C_UNK **arg0);
 #endif
 void func_000013BC(M2C_UNK **arg0);
 s32 func_000014BC(GameLoadJob *job, s32 jobId);
+void func_00001614(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
+s32 func_00001CC8(void *arg);
+void func_00002104(s32 err, void *arg, s32 a2, s32 cancelled);
 #ifdef __cplusplus
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
