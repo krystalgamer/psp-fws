@@ -79,6 +79,14 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+void FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00024550 is data (vptr = label - 8 + 8) */
 class Class_00024550 {
 public:
@@ -512,10 +520,47 @@ typedef struct PhArrS32 {
 } PhArrS32;
 
 #ifdef __cplusplus
+/* a binary search tree keyed by an int (left +0x4, right +0x8, key +0xC; real class unknown) */
+struct PhIntMapNode {
+    PhIntMapNode *parent;
+    PhIntMapNode *left;
+    PhIntMapNode *right;
+    s32 key;
+};
+/* its key comparator (an empty functor with an empty dtor) */
+class PhIntLess {
+public:
+    ~PhIntLess() {}
+    bool operator()(s32 a, s32 b) const {
+        return a < b;
+    }
+};
+struct PhIntMap {
+    PhIntMapNode *root;
+};
+#endif
+
+#ifdef __cplusplus
 /* an object holding its list widget at +0x20 (real class unknown) */
 struct PhListOwner {
     u8 unk0[0x20];
     paf::PhXmList *list;
+};
+#endif
+
+#ifdef __cplusplus
+/* a listener notified with the node (vtable slot 2) */
+class PhNotifier {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void Notify(void *node); /* +0x8 */
+};
+/* a chain of nodes (next at +0x10, each with an optional notifier at +0x14; real class unknown) */
+struct PhNotifyNode {
+    u8 unk0[0x10];
+    PhNotifyNode *next;
+    PhNotifier *notifier;
 };
 #endif
 
@@ -1407,6 +1452,17 @@ public:
     VWStr &Assign(const u16 *s, s32 n);
     void Assign(const u16 *s);
 };
+extern char PRX_ZERO;
+/* VWStr plus its (inline) construct-from-buffer ctor, for by-value returns */
+class VWStrC : public VWStr {
+public:
+    VWStrC(const u16 *s) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
+    ~VWStrC();
+};
 #endif
 
 typedef float f32;
@@ -1472,6 +1528,8 @@ typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhIntLess PhIntLess;
+typedef struct PhNotifier PhNotifier;
 typedef struct PhSRender PhSRender;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
@@ -1489,6 +1547,7 @@ typedef struct VStr VStr;
 typedef struct VStrC VStrC;
 typedef struct VStrN VStrN;
 typedef struct VWStr VWStr;
+typedef struct VWStrC VWStrC;
 struct Arr_0000970C {
     void *vptr;
 };
@@ -1685,6 +1744,12 @@ struct PhAppear {
 struct PhHandler {
     void *vptr;
 };
+struct PhIntLess {
+    void *vptr;
+};
+struct PhNotifier {
+    void *vptr;
+};
 struct PhSRender {
     void *vptr;
 };
@@ -1736,6 +1801,9 @@ struct VStrN {
     void *vptr;
 };
 struct VWStr {
+    void *vptr;
+};
+struct VWStrC {
     void *vptr;
 };
 #endif
@@ -2210,6 +2278,9 @@ void func_000103F0(struct Unk_func_000103F0_0 *arg0);
 M2C_UNK func_0001040C(void *, void **);
 void func_00010820(struct Unk_func_0001036C_0 *arg0);
 void func_00010864(void *arg0);
+#ifdef __cplusplus
+VWStrC func_00010AAC(u32 bytes);
+#endif
 void func_00010ADC(void);
 M2C_UNK func_00010AF8(...);
 void func_00010B60(void);
@@ -2318,7 +2389,7 @@ void func_00017A3C(void);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
 void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1);
 M2C_UNK func_00017B5C(Unk_D_00031B40 *, M2C_UNK);
-s32 func_00017DC4(s32);
+void func_00017DC4(s32 node);
 s32 func_00017ECC(s32, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
 M2C_UNK func_000181D4(void *);
@@ -2598,7 +2669,9 @@ void func_0002CD94(void *p);
 s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0002CE54(s32 *p);
 void func_0002CE60(void *p);
-s32 func_0002CEC0(M2C_UNK, M2C_UNK);
+#ifdef __cplusplus
+PhIntMapNode *func_0002CEC0(PhIntMap *m, const s32 *key);
+#endif
 void func_0002D1F0(void);
 M2C_UNK func_0002D248(...);
 s32 module_start(s32 arg0, s32 *arg1);

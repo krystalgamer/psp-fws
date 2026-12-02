@@ -2299,7 +2299,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000108FC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010A38);
 
+#if FW_VERSION == 100
+VWStrC func_00010AAC(u32 bytes) {
+    u16 buf[16];
+
+    vsh::FormatFileSizeString((wchar_t *) buf, 7, bytes);
+    return VWStrC(buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AFC);
 #endif

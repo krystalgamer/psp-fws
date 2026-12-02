@@ -279,7 +279,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CD94);
 #endif
 
 s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    *arg0 = func_0002CEC0(arg1, arg2);
+    *arg0 = (s32) func_0002CEC0((PhIntMap *) arg1, (const s32 *) arg2);
     return arg0;
 }
 
@@ -327,7 +327,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CE7C);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CEC0);
+PhIntMapNode *func_0002CEC0(PhIntMap *m, const s32 *key) {
+    PhIntMapNode *n = m->root;
+    PhIntLess less; /* the comparator object (its compares are inlined as plain <) */
+
+    while (n != NULL) {
+        if (*key < n->key) {
+            n = n->left;
+        } else if (n->key < *key) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -369,7 +383,23 @@ void func_0001A2C0(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017DC4);
+void func_00017DC4(s32 node) {
+    PhNotifyNode *n = (PhNotifyNode *) node;
+    PhNotifyNode *next;
+
+    for (;;) {
+        PhNotifier *p = n->notifier;
+
+        if (p != NULL) {
+            p->Notify(n);
+        }
+        next = n->next;
+        if (next == NULL) {
+            break;
+        }
+        n = next;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
