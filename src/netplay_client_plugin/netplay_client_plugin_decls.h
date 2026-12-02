@@ -11,6 +11,24 @@
 extern "C" {
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
 /* callback table handed in by the caller (D_00006CA0) */
 typedef struct NcpCallbacks {
     void *unk0[6];
@@ -73,11 +91,13 @@ public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
+#if FW_VERSION != 100
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
 }
 }
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -119,8 +139,26 @@ public:
 class Str_00003E08 {
 public:
     char *buf;
+    s32 unk4;
+    s32 unk8;
     ~Str_00003E08();
 };
+/* an array of Str_00003E08 */
+struct StrArr_00003E08 {
+    Str_00003E08 *data;
+    s32 count;
+    s32 capacity;
+};
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+extern "C++" {
+namespace vsh {
+    Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
+}
+}
+#endif
 #endif
 
 struct Unk_func_00004BA8_0 {
@@ -378,6 +416,7 @@ typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct PageManager PageManager;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhScene PhScene;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
 typedef struct VAlloc VAlloc;
@@ -407,11 +446,16 @@ struct PhEvent {
 struct PhHandler {
     void *vptr;
 };
+struct PhScene {
+    void *vptr;
+};
 struct Str_00000480 {
     void *vptr;
 };
 struct Str_00003E08 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct VAlloc {
     void *vptr;
@@ -428,7 +472,10 @@ struct VWStr {
 #endif
 
 extern s8 D_00006278;
-extern M2C_UNK D_000065BC;
+extern char D_00006588[];
+extern char D_000065BC[];
+extern char D_000065DC[];
+extern char D_000065F0[];
 extern s32 D_00006718;
 extern s32 D_00006730;
 extern M2C_UNK D_00006748;
@@ -468,10 +515,16 @@ extern func_ptr D_0000DD68[];
 extern s32 D_0000E000;
 extern M2C_UNK D_0000E0B0;
 extern M2C_UNK D_0000E0C4;
-extern s32 D_0000E140;
+extern char D_0000E140[];
+#if FW_VERSION == 100
+extern char D_0000E158[];
+#else
 extern s32 D_0000E158;
+#endif
+extern char D_0000E240[];
 extern const char D_0000E250[]; /* "page_ready" */
-extern s32 D_0000E25C;
+extern char D_0000E25C[];
+extern char D_0000E378[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
 #if FW_VERSION == 100
@@ -546,15 +599,18 @@ void func_0000084C(s32 arg0);
 void func_000008D0(void);
 void func_000009D4(void);
 void func_000009DC(void);
+void func_00000A2C(s32 arg0, paf::PhWidget *w);
 void func_00000AB0(s32 arg0, paf::PhWidget *w);
 void func_00000BAC(void);
 void func_00000C10(void);
 void func_00000C50(void);
+void func_00000C78(paf::PhScene *scene, s32 a, void *w);
 void func_00000CCC(void);
 void func_00001144(void);
 void func_00001190(void);
 void func_00001260(s32 arg0, void *arg1);
 void func_00001318(s32 arg0, void *arg1);
+s32 func_000014B4(void);
 void func_00001524(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00001608(void);
 s32 func_00001700(void);
@@ -596,13 +652,18 @@ void func_000029B8(void);
 void func_000029D8(void);
 void func_000029F8(VMap *m);
 void func_00002C70(void);
+#if FW_VERSION == 100
+void func_00002CC4(StrArr_00003E08 *a);
+#else
 s32 func_00002CC4(s32);
+#endif
 void func_00002D4C(VMap *m);
 s32 *func_00002D68(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00002F04(void);
 s32 func_000031B0(M2C_UNK, M2C_UNK);
 void *func_000034B8(void **arg0);
 void func_000035E8(void);
+void func_0000365C(paf::PhWidget *w);
 void func_00003664(void *arg0);
 void func_000036D8(void);
 void func_000036E0(void);
@@ -651,6 +712,8 @@ s32 func_00004A18(void);
 s32 func_00004B8C(s32 arg0);
 void func_00004BA8(struct Unk_func_00004BA8_0 *arg0);
 void func_00004BB8(struct Unk_func_00004BB8_0 *arg0);
+void func_00004C08(StrArr_00003E08 *a);
+u32 func_00004C84(const char *src, s32 unused, u16 *dst, u32 max);
 void func_00004D5C(u8 ok);
 void func_00004D78(void *arg0);
 void func_00004DA0(void);
@@ -675,6 +738,7 @@ void func_00005240(struct Unk_func_00005240_0 *arg0, s32 arg1);
 void func_0000525C(M2C_UNK **arg0);
 void func_00005284(M2C_UNK **arg0);
 s32 func_000052C0(void);
+void func_000052D4(s32 event, s32 value);
 s32 func_0000535C(void);
 s32 func_0000544C(void);
 void func_000054E4(void);
@@ -702,6 +766,8 @@ void func_0000D310(void);
 M2C_UNK func_0000D368(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+u32 sceCccDecodeUTF8(const char **src);
+void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceKernelDelayThread(u32 usec);
 M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelStopModule(s32, u32, void *, void *, void *);
@@ -720,13 +786,17 @@ M2C_UNK sceNetAdhocctlDelHandler(s32);
 M2C_UNK sceNetAdhocctlDisconnect(...);
 M2C_UNK sceNetAdhocctlTerm(...);
 M2C_UNK sceNetTerm(...);
+#if FW_VERSION < 150
+const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
+#else
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
+#endif
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *, s32, u32);
-M2C_UNK sce_paf_private_printf(M2C_UNK *);
+int sce_paf_private_printf(const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 
