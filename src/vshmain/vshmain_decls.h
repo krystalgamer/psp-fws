@@ -352,7 +352,10 @@ struct Unk_D_0003089C {
     u8 unkCC;
     u8 padCD[0x4B];
     struct Unk_func_0001AE48_temp_v1 *unk118;
-    u8 pad11C[0x390];
+    u8 pad11C[0x4];
+    s32 unk120;
+    s32 unk124;
+    u8 pad128[0x384];
     void *unk4AC;
     u8 pad4B0[0x70];
     s32 unk520;
@@ -1105,6 +1108,7 @@ extern s32 D_0001A9A4;
 extern s32 D_0001A9A8;
 extern VmCtrlData D_0001A9B0;
 extern s32 D_0001A9C0;
+extern s32 D_0001A9D0;
 extern s32 D_0001A9F0;
 extern u8 D_0001AA00;
 extern s32 D_0001AA04;
@@ -1583,7 +1587,11 @@ void func_000060CC(s32 arg0, void *arg1);
 s32 func_000060EC(void);
 void func_00006300(s32 arg0, void *arg1);
 s32 func_00006378(s32, s32);
+#ifdef __cplusplus
+void func_000065EC(paf::PhWidget *w);
+#endif
 void func_00006654(s32, s32);
+void func_00006764(s32 a, s32 b);
 void func_000074EC(s32 arg0);
 void func_00007554(s32 arg0, void *arg1);
 #ifdef __cplusplus
@@ -2024,6 +2032,7 @@ s32 sceNetAdhocctlTerm(...);
 M2C_UNK scePaf_0A4868F1(s32, M2C_UNK);
 M2C_UNK scePaf_0CC722C1(s32, M2C_UNK);
 M2C_UNK scePaf_0D3A3A55(s32, M2C_UNK);
+s32 scePaf_6DD28F44(void);
 s32 scePaf_701BF220(s32);
 M2C_UNK scePaf_95E2FC53(s32, M2C_UNK);
 M2C_UNK scePaf_A80BB01F(s32);

@@ -6023,9 +6023,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000078CC);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/vshmain", func_00006530);
+
+void func_000065EC(paf::PhWidget *w) {
+    if (scePaf_6DD28F44() == 0 || D_0001A9D0 >= 6) {
+        D_0001A9D0 = 0;
+        w->KillTimerCB(0x75);
+        func_00006764(D_0003089C->unk120, D_0003089C->unk124);
+    } else {
+        D_0001A9D0++;
+    }
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_000065EC);
 #endif
 
