@@ -21,7 +21,15 @@ void func_0000138C(VMap *m) {
     func_00001544(m);
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
+// symbol: func_000013A8
+VMapVal &VMap::operator[](const Str_000010D4 &key) {
+    VMapIter it = Find(key);
+    if (it == End()) {
+        VMapPairLocal p(key);
+        return Insert(p.kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
 
 // symbol: func_000011EC
 Str_000010D4 &Str_000010D4::operator=(const char *s) {
@@ -53,7 +61,11 @@ void func_00001544(VMap *m) {
     m->Clear();
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000012D0);
+// symbol: func_000012D0
+
+VMapIter VMap::Find(const Str_000010D4 &key) {
+    return VMapIter(FindNode(key));
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;

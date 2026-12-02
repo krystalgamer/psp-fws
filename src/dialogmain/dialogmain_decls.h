@@ -120,6 +120,9 @@ public:
     Str_000010D4(const char *s) : buf((char *) &PRX_ZERO), len(0) {
         *this = s;
     }
+    Str_000010D4(const Str_000010D4 &o) : buf((char *) &PRX_ZERO), len(0) {
+        *this = o;
+    }
     ~Str_000010D4();
     Str_000010D4 &operator=(const Str_000010D4 &o) __asm__("_ZN4VStraSERKS_");
     Str_000010D4 &operator=(const char *s) __asm__("func_000011EC");
@@ -182,6 +185,7 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_000010D4 str;
+    VMapVal() : unk0(0), unk4(0) {}
     VMapVal(s32 a, s32 b) : unk0(a), unk4(b) {}
 };
 #endif
@@ -191,6 +195,9 @@ struct VMapVal {
 struct VMapPair {
     Str_000010D4 key;
     VMapVal val;
+    VMapPair(const Str_000010D4 &k) {
+        key = k;
+    }
 };
 #endif
 
@@ -208,6 +215,9 @@ struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const {
+        return node == o.node;
+    }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -226,6 +236,11 @@ public:
     s32 count;
     VMapNode *First() __asm__("func_00001A3C");
     void Clear();
+    VMapNode *FindNode(const Str_000010D4 &key) __asm__("func_00001734");
+    VMapIter Find(const Str_000010D4 &key) __asm__("func_000012D0");
+    VMapIter End() {
+        return VMapIter(0);
+    }
     VMapVal &operator[](const Str_000010D4 &key) __asm__("func_000013A8");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00001804");
     VMapInsertResult Insert(const VMapPair &kv);
@@ -331,6 +346,16 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 #endif
 
+#ifdef __cplusplus
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
+public:
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const Str_000010D4 &k) : kv(k) {}
+};
+#endif
+
 typedef void (*func_ptr)(void);
 
 typedef float f32;
@@ -349,6 +374,7 @@ typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
+typedef struct VMapPairLocal VMapPairLocal;
 struct DateTime {
     void *vptr;
 };
@@ -389,6 +415,11 @@ struct Str_000059C0 {
 };
 struct VMap {
     void *vptr;
+};
+struct VMapPairLocal {
+    void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
 };
 #endif
 
