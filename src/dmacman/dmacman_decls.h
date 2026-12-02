@@ -8,7 +8,7 @@
 typedef struct {
     u32 srcAddr;  /* 0x0 */
     u32 dstAddr;  /* 0x4 */
-    volatile u32 next; /* 0x8 next LLI, 0 = end */
+    u32 next;     /* 0x8 next LLI, 0 = end */
     u32 control;  /* 0xC bit31 = terminal count interrupt */
 } SceDmaLLI;
 

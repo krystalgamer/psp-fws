@@ -508,7 +508,7 @@ s32 sceKernelDmaOpAllCancel(void)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAllCancel);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *cookie)
 {
     if (op == NULL)
@@ -525,11 +525,13 @@ s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *coo
     op->cookie = cookie;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetCallback);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceKernelDmaOpSetupMemcpy(SceDmaOp *op, u32 dst, u32 src, u32 size)
 {
     if (op == NULL)
@@ -551,11 +553,13 @@ s32 sceKernelDmaOpSetupMemcpy(SceDmaOp *op, u32 dst, u32 src, u32 size)
     op->config |= 0xC001;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupMemcpy);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 sceKernelDmaOpSetupNormal(SceDmaOp *op, u32 config, u32 dst, u32 src, u32 control)
 {
     if (op == NULL)
@@ -575,13 +579,17 @@ s32 sceKernelDmaOpSetupNormal(SceDmaOp *op, u32 config, u32 dst, u32 src, u32 co
     op->config |= config | 0xC001;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupNormal);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupLink);
 
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSync);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/dmacman", func_00000B28);
@@ -591,7 +599,7 @@ INCLUDE_ASM("nonmatchings/dmacman", func_00000B28);
 INCLUDE_ASM("nonmatchings/dmacman", func_00000B2C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaOpStop);
 #endif
 
@@ -599,7 +607,7 @@ INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaOpStop);
 INCLUDE_ASM("nonmatchings/dmacman", func_00000B10);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceKernelDmaOpQuit(SceDmaOp *op)
 {
     s32 ret;
@@ -683,26 +691,11 @@ s32 sceKernelDmaOpQuit(SceDmaOp *op)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpQuit);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpConcatenate);
 
-#if FW_VERSION < 150
-s32 _sceKernelDmaOpChCheck(SceDmaOp **ops, u32 n) {
-    SceDmaOp *op;
-    u32 count;
-    s32 i;
-
-    op = *ops;
-    count = 0;
-    i = 0;
-    do {
-        count += (((op->chMask1 << 8) | op->chMask0) >> i) & 1;
-        i++;
-    } while (i < 16);
-    return count >= n;
-}
-#endif
-
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAssignMultiple);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/dmacman", D_00001DF0);
@@ -853,19 +846,8 @@ INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAssign);
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpLLIConcatenate);
 #endif
 
+#if FW_VERSION >= 150
 s32 sceKernelDmaOnDebugMode(void) {
-    return 0;
-}
-
-#if FW_VERSION < 150
-s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
-{
-    if (op == NULL)
-        return 0x800202CF;
-    if (op->flag & SCE_DMAOP_FREE)
-        return 0x800202C3;
-    if (!(op->flag & SCE_DMAOP_ASSIGNED))
-        return 0x800202C1;
     return 0;
 }
 #endif
@@ -989,12 +971,6 @@ void _sceKernelDmacClkEnable(u32 dmac)
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmacClkEnable);
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaInterrupt);
-
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaSchedule);
 #endif
 
 #if FW_VERSION >= 282
