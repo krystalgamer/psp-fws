@@ -1122,6 +1122,15 @@ struct VmMainContent {
 };
 #endif
 
+#ifdef __cplusplus
+/* interface 1 of system_plugin (as in auth_plugin) */
+typedef struct VmSysIface {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} VmSysIface;
+#endif
+
 typedef struct VshDims {
     s32 unk0;
     s32 unk4;
@@ -1375,6 +1384,10 @@ extern M2C_UNK D_00018CF4;
 extern const char D_00018DAC[];
 extern const f32 D_00018F48;
 extern M2C_UNK D_000193BC;
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_0001966C[];
+#endif
+extern void *D_00019714[];
 extern s32 D_0001A708; /* last option-menu column (init -1) */
 extern s32 D_0001A70C; /* last option-menu item (init -1) */
 #ifdef __cplusplus
@@ -1386,6 +1399,7 @@ extern paf::View *D_0001A810;
 #ifdef __cplusplus
 extern paf::View *D_0001A814;
 #endif
+extern s32 D_0001A818; /* the boot mode passed to func_000017C4 */
 extern s32 D_0001A85C;
 extern s32 D_0001A860;
 extern s32 D_0001A864;
@@ -1430,6 +1444,9 @@ extern s32 D_0001A9A8;
 extern VmCtrlData D_0001A9B0;
 #ifdef __cplusplus
 extern paf::View *D_0001A9C0;
+#endif
+#ifdef __cplusplus
+extern paf::View *D_0001A9C4; /* system_plugin */
 #endif
 extern s32 D_0001A9CC;
 extern s32 D_0001A9D0;
@@ -1583,6 +1600,7 @@ extern const char D_0002ACD4[];
 extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern const char D_0002AD58[];
+extern const u16 D_0002AD80[]; /* L"" */
 extern M2C_UNK D_0002ADF4;
 extern const char D_0002AE48[];
 extern s32 D_0002B1F4;
@@ -1607,6 +1625,8 @@ extern const char D_0002B338[];
 extern const char D_0002B34C[];
 extern const char D_0002B360[];
 extern const char D_0002B370[];
+extern const char D_0002B424[]; /* "msgsystem_circle" */
+extern const char D_0002B438[]; /* "msgsystem_cross" */
 extern M2C_UNK D_0002B928;
 extern const paf::EventFunctionEntry D_000301E0[];
 extern const paf::EventFunctionEntry D_00030204[];
@@ -1845,6 +1865,7 @@ s32 func_00000464(void);
 void func_00000550(void);
 void func_000005BC(Arr_00004098 *calls);
 void func_00000640(s32 arg0, s32 arg1);
+s32 func_000007B4(s32 a, s32 job);
 void func_0000097C(void);
 s32 func_00000984(void);
 void func_0000099C(void);
@@ -1853,6 +1874,7 @@ s32 func_000009AC(void);
 void func_000009C4(void);
 s32 func_000009C8(void);
 void func_00000A00(void);
+void func_00000A2C(void);
 void func_00000C64(void);
 void func_00000DE4(s32 arg);
 void func_00000E50(paf::View *view);
@@ -2253,6 +2275,9 @@ vec4 func_00014154(s32 kind);
 #endif
 void func_0001429C(s32 arg0);
 void func_000142D8(void);
+#ifdef __cplusplus
+void func_00014348(paf::View *view);
+#endif
 void func_00014488(void);
 s32 func_00014508(void);
 void func_00014610(M2C_UNK **arg0);
@@ -2402,6 +2427,7 @@ Str_0000F020 func_00021364(void);
 u8 func_00021518(u8 on);
 u8 func_0002160C(u8 on);
 u8 func_00021700(u8 on);
+const u16 *func_00021E30(u16 key);
 #ifdef __cplusplus
 void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target);
 #endif

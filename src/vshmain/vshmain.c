@@ -1811,7 +1811,21 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00001600);
 INCLUDE_ASM("nonmatchings/vshmain", func_00001610);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000017C4(s32 mode) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x2ED);
+    D_0001A818 = mode;
+    D_0001A864 = 0;
+    func_00003488();
+    func_0000010C(0);
+    Job_Start(0, func_000007B4, 0, -1, -1, (VmJobDoneFunc) func_0000099C);
+    Job_Start(0, (VmJobFunc) func_000009C8, 0, -1, -1, (VmJobDoneFunc) func_00000A00);
+    func_000034D4();
+    func_00000A2C();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000017C4);
 #endif
 
@@ -7977,7 +7991,28 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00017AE0);
 INCLUDE_ASM("nonmatchings/vshmain", func_00017B30);
 #endif
 
+#if FW_VERSION == 100
+void func_00014348(paf::View *view) {
+    s32 sys;
+    VmSysIface *iface;
+
+    D_0001A9C0 = view;
+    sys = paf::View::Find("system_plugin");
+    D_0001A9C4 = (paf::View *) sys;
+    if (sys != 0) {
+        iface = (VmSysIface *) ((paf::View *) sys)->GetInterface(1);
+        if (iface != 0) {
+            iface->unk1C(D_0001A9C0);
+            iface->unk20(D_0001A9C0);
+        }
+    }
+    D_0001A9C0->unkBC = 0;
+    D_0001A9C0->SetEventHandler(D_0001966C);
+    D_0001A9C0->SetInterface(1, D_00019714);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00014348);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000A800);
@@ -8092,6 +8127,10 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00035EC0);
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/vshmain", D_00037D00);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/vshmain", D_00018114);
 #endif
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002A540);
