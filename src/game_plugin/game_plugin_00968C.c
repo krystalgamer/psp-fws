@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os */
+/* cflags[100]: -O2 */
 #include "common.h"
 #include "game_plugin_decls.h"
 

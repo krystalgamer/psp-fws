@@ -601,13 +601,13 @@ void func_000035AC(void);
 void func_000036CC(void);
 void func_000036D4(void);
 void func_000039C4(void);
-void func_00003B64(s32 arg0, s32 arg1);
+void func_00003B64(s32 str, const u16 *s);
 void func_00003DF8(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00003F08(M2C_UNK **arg0);
 #endif
 void func_00003F18(M2C_UNK **arg0);
-M2C_UNK func_00003F78(s32, s32, s32);
+M2C_UNK func_00003F78(s32 str, const u16 *s, s32 len);
 void func_0000403C(M2C_UNK **arg0);
 void func_000040DC(M2C_UNK **arg0);
 void func_0000412C(M2C_UNK **arg0);
@@ -660,7 +660,9 @@ void func_00007500(Class_00012158 *mgr);
 #endif
 void func_00007584(void **arg0);
 void func_000075DC(struct Unk_func_000075DC_0 *arg0);
-s32 func_000075F4(void *arg0);
+#ifdef __cplusplus
+s32 func_000075F4(Class_00012158 *mgr);
+#endif
 void ***func_00007638(void ***arg0, struct Unk_func_00007638_1 *arg1, void **arg2);
 s32 func_00007678(s32, s32);
 M2C_UNK func_000076A0(...);
@@ -747,7 +749,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
-s32 sce_paf_private_wcslen(s32);
+s32 sce_paf_private_wcslen(const u16 *s);
 M2C_UNK vsh_B55C095C(M2C_UNK *);
 
 #ifdef __cplusplus

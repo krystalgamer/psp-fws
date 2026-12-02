@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #pragma interface
 #include "common.h"
@@ -10,18 +11,17 @@ INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000081A4);
 INCLUDE_ASM("nonmatchings/game_plugin_0081A4", func_000081FC);
 
 #if FW_VERSION < 282
-s32 func_000075F4(void *arg0) {
-    s32 temp_v0;
-    s32 var_v0;
+s32 func_000075F4(Class_00012158 *mgr)
+{
+    const char *page = (const char *) func_000081FC();
+    s32 ret = -1;
 
-    temp_v0 = func_000081FC();
-    var_v0 = -1;
-    if (temp_v0 != 0) {
-        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageOpen((char const*) (temp_v0), 0, 0);
-        ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageActivate((char const*) (temp_v0));
-        var_v0 = 0;
+    if (page != 0) {
+        mgr->view->PageOpen(page, 0, 0);
+        mgr->view->PageActivate(page);
+        ret = 0;
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
