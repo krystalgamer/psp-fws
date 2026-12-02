@@ -1124,7 +1124,33 @@ void func_00000864(void **arg0) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+PmPageArray::~PmPageArray()
+{
+    u8 *p = (u8 *) items;
+
+    if (p != 0) {
+        s32 i = count - 1;
+        s32 off = i * sizeof(Str_0000077C);
+
+        if (i >= 0) {
+            for (;;) {
+                i--;
+                ((Str_0000077C *) (p + off))->~Str_0000077C();
+                off -= sizeof(Str_0000077C);
+                if (i < 0) {
+                    break;
+                }
+                p = (u8 *) items;
+            }
+            p = (u8 *) items;
+        }
+        sce_paf_private_free2(p);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN11PmPageArrayD1Ev);
 #endif
 

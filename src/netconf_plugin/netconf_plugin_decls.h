@@ -1926,6 +1926,7 @@ s32 func_0000E028_v201(s32, s32, s32, s32, s32);
 s32 func_0000E0BC(s32, s32);
 void func_0000E1E0(s32 arg0);
 void func_0000E1E8(void *arg0);
+void func_0000E1F8(NetconfStrVec *vec);
 s32 func_0000E2A8_v201(void);
 s32 func_0000E378(void);
 void func_0000E3B8(NetconfPage *page);
