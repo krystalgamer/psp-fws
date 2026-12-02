@@ -2466,14 +2466,34 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006A08);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006AD4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00006048(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void ***, 0x1C);
+    temp_v0 = (s32) ((paf::View *) (M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0)))->PageRoot("page_listdata");
+    if (temp_v0 != 0) {
+        func_000060B4(temp_v0, 0, 0, (s32) arg0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006048);
+#endif
+
+#if FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000060B4);
 #endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000061EC);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020CB0);
 #endif
 
 #if FW_VERSION < 282
