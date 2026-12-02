@@ -2526,7 +2526,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00009774);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000043C4);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F654);
+
+void func_00003F24(s32 a0, void *arg1) {
+    s32 x = M2C_FIELD(arg1, s32 *, 0x2C);
+
+    func_0000C860((void *) x);
+    if (a0 != 0) {
+        void **o = M2C_FIELD(arg1, void ***, 0x1C);
+        s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot(D_0001F5DC);
+
+        if (page != 0) {
+            func_0000D154(page, arg1, 0);
+            ((paf::PhWidget *) page)->SetTimeout(0x1F6, D_0001F654, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FDC, arg1);
+        }
+    } else if (arg1 != NULL) {
+        func_00002DA8((s32) arg1);
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003F24);
 #endif
 

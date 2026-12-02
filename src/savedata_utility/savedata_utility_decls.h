@@ -2125,6 +2125,8 @@ struct VWStr {
 
 extern const char D_0001F190[];  /* "page_listdata" */
 extern const float D_0001F5B8;  /* 16.0f */
+extern const char D_0001F5DC[];
+extern const float D_0001F654;
 extern M2C_UNK D_0001F6D0;
 extern M2C_UNK D_0001F908;
 extern s32 D_0001F958;
@@ -2447,6 +2449,7 @@ void func_00003AA0(void *arg0);
 s32 func_00003C60(s32);
 void func_00003EEC(s32 arg0);
 void func_00003F08(s32 arg0);
+void func_00003F24(s32 a0, void *arg1);
 void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00003FE0(struct Unk_func_00002D04_0 *arg0, s32 arg1);
 s32 func_00003FF8(void *arg0);
@@ -2672,6 +2675,7 @@ void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0);
 s32 func_0000CF6C(s32);
 s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0);
 void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2);
+void func_0000D154(s32 page, void *arg0, s32 a2);
 void func_0000D1C8(s32 *arg0, s32 *arg1);
 void func_0000D414(void *arg0);
 M2C_UNK func_0000D570(M2C_UNK);
