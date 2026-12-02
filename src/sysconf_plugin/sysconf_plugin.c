@@ -4360,7 +4360,22 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B668);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001B66C);
 
+#if FW_VERSION == 100
+void func_00007E28(paf::PhWidget *arg)
+{
+    paf::PhWidget *w = SysconfGetChild(paf::WidgetCast<paf::PhScene>(arg), D_0001309C);
+
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    w->ShowFade(200.0f, true, 0);
+    w->SetFocus(0, false);
+    func_00006D38();
+    func_00005014();
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007E28);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005D50);

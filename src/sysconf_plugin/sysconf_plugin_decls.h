@@ -916,6 +916,10 @@ const char *PAF_Resource_DOMGetNodeID(s32 res, s32 node);
 s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
+#ifdef __cplusplus
+/* func_00004E4C: the child widget (its second argument is unused) */
+paf::PhWidget *SysconfGetChild(paf::PhWidget *w, s32 id) __asm__("func_00004E4C");
+#endif
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);
@@ -1143,6 +1147,7 @@ void func_00006BB8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006C90(s32 arg0);
 void func_00006CBC(paf::PhWidget *w);
 s32 func_00006CFC(struct Unk_func_00006CFC_0 *arg0);
+void func_00006D38(void);
 void func_00006D7C(void);
 void func_00006D84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1168,6 +1173,9 @@ void func_000079CC(s32 arg0);
 void func_00007A84(paf::PhWidget *w);
 void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007BEC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00007E28(paf::PhWidget *arg);
+#endif
 void func_00007EB4(void);
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
