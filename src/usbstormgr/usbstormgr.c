@@ -760,7 +760,53 @@ INCLUDE_ASM("nonmatchings/usbstormgr", func_00002F1C);
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002CE8);
 #endif
 
+#if FW_VERSION == 100
+typedef struct { u8 b[8]; } UsMac8;
+
+s32 func_00002E74(void *arg0, u8 *sense)
+{
+    UsbstormgrState *s = (UsbstormgrState *)&D_00004B00;
+    u8 *buf = *(u8 **)&s->unk3C[8];
+    UsMac8 mac;
+    s32 ret;
+
+    ret = func_00000170(arg0, (void *)sense, 0xBE);
+    if (ret < 0)
+        goto out;
+    ret = func_000001CC(arg0, (void *)sense, 0xC);
+    if (ret < 0)
+        goto out;
+    if (s->ms < 0)
+        goto err;
+    if (!(s->mode & 4)) {
+        sense[1] = 2;
+        ret = -1;
+        sense[2] = 0x30;
+        sense[3] = 0;
+        goto out;
+    }
+    ret = func_0000050C((s32)buf, 0xC);
+    if (ret < 0)
+        goto out;
+    mac = *(UsMac8 *)(buf + 4);
+    ret = sceMgrMSSetMAC2d(s->ms, &mac);
+    if (ret >= 0)
+        goto out;
+    if (ret == (s32)0x80504000 || ret == (s32)0x80504001) {
+err:
+        sense[1] = 5;
+        ret = -1;
+        sense[2] = 0x6F;
+        sense[3] = 0;
+        goto out;
+    }
+    ret = func_00000000(ret, (s32)sense);
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002E74);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstormgr", func_00002FA0);
 
