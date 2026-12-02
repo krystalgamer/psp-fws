@@ -1258,7 +1258,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EBC);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002EE8);
 #endif
 
+#if FW_VERSION < 150
+void func_00002F10(paf::PhWidget *w) {
+    paf::PhSpin *s = PHOTO_WIDGET_CAST(paf::PhSpin, w);
+
+    if (s != NULL) {
+        s->SetAnimTime(500.0f);
+        s->vfunc80(10, 0x1B, 6.435f);
+        s->SetStyle(10, 0x2B, false);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002F10);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B70);

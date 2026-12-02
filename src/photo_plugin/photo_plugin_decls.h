@@ -55,6 +55,13 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
+class PhSpin : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetAnimTime(float);
+};
+}
+namespace paf {
 class PhNumSpin : public PhWidget {
 public:
     static const char *WidgetType();
@@ -590,6 +597,12 @@ public:
     PhIntMapNode *n;
 };
 #endif
+
+/* an object with its name at +0x20 (real type unknown) */
+typedef struct PhNamedGroup {
+    u8 unk0[0x20];
+    const char *name;
+} PhNamedGroup;
 
 #ifdef __cplusplus
 /* a listener notified with the node (vtable slot 2) */
@@ -1814,6 +1827,7 @@ typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhOwned PhOwned;
 typedef struct PhSRender PhSRender;
+typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
@@ -2083,6 +2097,9 @@ struct PhOwned {
 struct PhSRender {
     void *vptr;
 };
+struct PhSpin {
+    void *vptr;
+};
 struct PhStrObj {
     void *vptr;
     u8 pad4[0x8];
@@ -2149,6 +2166,8 @@ struct VWStrC {
 
 extern char D_00021DA4[];
 extern char D_00021DD0[];
+extern char D_00022654[];
+extern char D_00022664[];
 extern char D_00022A0C[];
 extern char D_00022E94[];
 extern s32 D_00022EC0;
@@ -2435,6 +2454,9 @@ void func_00002B70(s32 action);
 void func_00002E40(s32 arg0);
 void func_00002E6C(void **arg0);
 void func_00002E94(void **arg0);
+#ifdef __cplusplus
+void func_00002F10(paf::PhWidget *w);
+#endif
 void func_00003224(paf::View *view);
 void func_000032A4(void);
 void func_00003384(void);
@@ -2466,7 +2488,11 @@ void func_00004354(s32 arg0, s32 arg1, s32 arg2);
 void func_00004460(struct Unk_func_00004460_0 *arg0);
 s32 func_000044A8(s32, s32, s32);
 M2C_UNK func_0000457C(...);
+#ifdef __cplusplus
+vec4 func_000045F4(const PhNamedGroup *o);
+#endif
 s32 func_0000464C(void *arg0);
+void func_00004690(void *o);
 M2C_UNK func_000049D4(...);
 void func_00004ADC(void ***arg0);
 void func_00004B2C(void *arg0, const char *name);
@@ -3178,6 +3204,7 @@ s32 sce_paf_private_ftell(void *fp);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 f32 sce_paf_private_sqrtf(f32 x);
+char *sce_paf_private_strcat(char *d, const char *s);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 /* the same with both arguments (the one-argument callers forward their second argument) */

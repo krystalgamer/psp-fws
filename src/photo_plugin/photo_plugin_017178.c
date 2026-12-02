@@ -851,7 +851,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017B5C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017ECC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000045F4);
+vec4 func_000045F4(const PhNamedGroup *o) {
+    char buf[0x20];
+    paf::PhWidget *w;
+
+    PhotoStrcpy(buf, o->name);
+    sce_paf_private_strcat(buf, D_00022664);
+    w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
+    if (w != NULL) {
+        return w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    return vec4(0.0f, 0.0f, 0.0f, 1.0f);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004690);
 #endif
