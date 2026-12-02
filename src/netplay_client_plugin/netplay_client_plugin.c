@@ -370,7 +370,24 @@ void func_0000025C(paf::View *view) {
 }
 #endif
 
+#if FW_VERSION < 260
+void func_000002C0(paf::View *view) {
+    s32 param = NcpViewGetArg(view, "common_dialog_param");
+
+    D_0000E8FC = param;
+    if (param == 0) {
+        D_0000E904 = 0;
+        D_0000E900->PageOpen(D_0000E000, 0, 0);
+        D_0000E900->PageActivate(D_0000E000);
+        D_0000E900->PageOpen(D_00006278, 0, 0);
+        D_0000E900->PageActivate(D_00006278);
+    } else {
+        D_0000E904 = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000002C0);
+#endif
 
 #if FW_VERSION == 100
 void func_00000368(void) {
@@ -2511,13 +2528,13 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00003D9C);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00003E94(u8 *ctx) {
+s32 func_00003E94(NcpSession *s) {
     s32 ret;
 
     if (D_0000EAD0 < 0) {
         return D_0000EAD0;
     }
-    ret = sceNetAdhocDownloadRequestSession(ctx + 0x90);
+    ret = sceNetAdhocDownloadRequestSession(s->macaddr);
     ret = (ret < 0) ? ret : 0;
     return ret;
 }
@@ -2724,7 +2741,50 @@ s32 func_000040C4(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004178);
+s32 func_00004178(NcpSession *s, void **out, s32 *outSize) {
+    void *h;
+    s32 size;
+    s32 ret;
+    void *buf;
+
+    ret = sceSystemFileInitFormatW(&h);
+    if (ret != 0) {
+        goto fail;
+    }
+    ret = sceSystemFileAddIndexW(h, "path", "wlan0:", 0x204, 6, 8);
+    if (ret != 0) {
+        goto fail;
+    }
+    ret = sceSystemFileAddIndexW(h, "macaddr", s->macaddr, 4, 6, 8);
+    if (ret != 0) {
+        goto fail;
+    }
+    ret = sceSystemFileAddIndexW(h, "ibss", (const void *) s->ibss, 4, 8, 8);
+    if (ret != 0) {
+        goto fail;
+    }
+    ret = sceSystemFileCalcSizeW(h, &size);
+    if (ret != 0) {
+        goto fail;
+    }
+    buf = sce_paf_private_malloc(size);
+    if (buf == 0) {
+        goto fail;
+    }
+    ret = sceSystemFileSaveToMemW(buf, size, h);
+    if (ret != 0) {
+        sce_paf_private_free(buf);
+        goto fail;
+    }
+    *out = buf;
+    *outSize = size;
+    return 0;
+
+fail:
+    *out = 0;
+    *outSize = 0;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2785,7 +2845,58 @@ s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000044E8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00004580(void) {
+    char nick[128];
+    s32 ret;
+
+    D_00006EC4 = -1;
+    D_0000EAD4 = 0;
+    D_0000EAD0 = 0;
+    D_00006ECC = 0;
+    ret = sceNetInit(0x20000, 0x20, 0x1000, 0x20, 0x1000);
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetAdhocInit();
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetAdhocctlInit(0x2000, 0x30, D_00006C4C);
+    if (ret < 0) {
+        goto fail;
+    }
+    func_00004744();
+    ret = sceNetAdhocctlAddHandler(func_000052D4, 0);
+    if (ret < 0) {
+        goto fail;
+    }
+    D_00006EC4 = ret;
+    ret = sceUtilityGetSystemParamString(1, nick, sizeof(nick));
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetAdhocctlConnect(D_00006C5C);
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = func_000047E0();
+    if (ret < 0) {
+        goto fail;
+    }
+    D_00006ECC = 1;
+    ret = sceNetAdhocMatchingInit(0x1000);
+    if (ret >= 0) {
+        return 0;
+    }
+    sce_paf_private_printf("sceNetAdhocMatchingInit() failed. ret = 0x%x\n", ret);
+fail:
+    func_000046B8();
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004580);
 #endif
 
@@ -3041,7 +3152,33 @@ s32 func_000064A8(void) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000064A8);
 #endif
 
+#if FW_VERSION < 201
+s32 func_00006514(void) {
+    s32 id;
+    s32 ret;
+
+    if ((ret = func_000067F4("flash0:/kd/ifhandle.prx", 1, &id)) != 0) goto out;
+    D_00006ED0 = id;
+    if ((ret = func_000067F4("flash0:/kd/memab.prx", 1, &id)) != 0) goto out;
+    D_00006ED4 = id;
+    if ((ret = func_000067F4("flash0:/kd/pspnet_adhoc_auth.prx", 1, &id)) != 0) goto out;
+    D_00006ED8 = id;
+    if ((ret = func_000067F4("flash0:/kd/pspnet.prx", 2, &id)) != 0) goto out;
+    D_00006EDC = id;
+    if ((ret = func_000067F4("flash0:/kd/pspnet_adhoc.prx", 2, &id)) != 0) goto out;
+    D_00006EE0 = id;
+    if ((ret = func_000067F4("flash0:/kd/pspnet_adhocctl.prx", 2, &id)) != 0) goto out;
+    D_00006EE4 = id;
+    if ((ret = func_000067F4("flash0:/kd/pspnet_adhoc_matching.prx", 2, &id)) != 0) goto out;
+    D_00006EE8 = id;
+    if ((ret = func_000067F4("flash0:/kd/pspnet_adhoc_download.prx", 2, &id)) != 0) goto out;
+    D_00006EEC = id;
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006514);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000060DC);
