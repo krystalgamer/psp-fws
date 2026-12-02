@@ -20,6 +20,7 @@ extern char D_00002ED4[];
 extern char D_00002F20[];
 extern char D_00002F50[];
 extern s32 D_00003060;
+extern char D_00003264[];
 extern s32 D_000101E0[];
 extern s32 D_000101E4;
 
