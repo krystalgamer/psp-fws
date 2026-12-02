@@ -556,13 +556,33 @@ public:
     virtual void v04();
     virtual void Notify(void *node); /* +0x8 */
 };
+/* the object a node is attached to (vtable slot 8 detaches the node) */
+class PhNodeOwner {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void Detach(void *node); /* +0x20 */
+};
 /* a chain of nodes (next at +0x10, each with an optional notifier at +0x14; real class unknown) */
 struct PhNotifyNode {
     u8 unk0[0x10];
-    PhNotifyNode *next;
+    PhNotifyNode *next;     /* (also the owner, for the head) */
     PhNotifier *notifier;
+    u8 closed;
 };
 #endif
+
+/* a width/height pair returned by value */
+typedef struct PhSize {
+    s32 w;
+    s32 h;
+} PhSize;
 
 #ifdef __cplusplus
 /* its allocator (a type of its own, like allocator<node>: default-argument temporaries of different
@@ -597,6 +617,14 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
+};
+#endif
+
+#ifdef __cplusplus
+/* an object holding its widget at +0x4 (real class unknown) */
+struct PhWidgetHolder {
+    s32 unk0;
+    paf::PhWidget *widget;
 };
 #endif
 
@@ -1529,6 +1557,7 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhIntLess PhIntLess;
+typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhSRender PhSRender;
 typedef struct PhTree PhTree;
@@ -1745,6 +1774,9 @@ struct PhHandler {
     void *vptr;
 };
 struct PhIntLess {
+    void *vptr;
+};
+struct PhNodeOwner {
     void *vptr;
 };
 struct PhNotifier {
@@ -2229,8 +2261,10 @@ s32 func_0000C650(void);
 void func_0000C758(void *arg0, s32 arg1);
 void func_0000C77C(void *arg0, s32 arg1);
 void func_0000C974(...);
+void func_0000CAA8(PhWidgetHolder *h, u8 show);
 void func_0000CAFC(s32 arg0, s32 arg1);
-M2C_UNK func_0000CBD8(void *);
+void func_0000CB80(PhWidgetHolder *h);
+void func_0000CBD8(PhWidgetHolder *h);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
 M2C_UNK func_0000CF88(void *, s32, M2C_UNK, M2C_UNK);
@@ -2418,6 +2452,7 @@ void func_00019544(s32 arg0, s32 arg1);
 void func_0001A110(void *arg0);
 void func_0001A174(void *arg0);
 void func_0001A1D8(void *arg0);
+void func_0001A244(PhNotifyNode *n);
 void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(void *arg0);
 s32 func_0001A5EC(s32, s32);
@@ -2432,6 +2467,7 @@ void func_0001AC50(void *arg0);
 void func_0001AD18(void ***arg0);
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+PhSize func_0001B2F8(void *obj);
 void func_0001B350(void);
 void func_0001B35C(void *arg0);
 s32 func_0001B4C4(s32);

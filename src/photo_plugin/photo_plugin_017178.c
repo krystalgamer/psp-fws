@@ -1990,13 +1990,39 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C7A0);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C974);
 
+#if FW_VERSION < 150
+void func_0000CAA8(PhWidgetHolder *h, u8 show) {
+    if (show) {
+        h->widget->ShowFade(100.0f, true, 0);
+    } else {
+        h->widget->HideFade(100.0f, true, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CAA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CAFC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CB80);
+#if FW_VERSION < 150
+void func_0000CB80(PhWidgetHolder *h) {
+    vec4 c(1.0f, 1.0f, 1.0f, 1.0f);
 
+    h->widget->SetAnim(0x1000003, 200.0f, 0.0f, 0, c);
+}
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CB80);
+#endif
+
+#if FW_VERSION < 150
+void func_0000CBD8(PhWidgetHolder *h) {
+    vec4 c(0.3f, 0.3f, 0.3f, 0.3f);
+
+    h->widget->SetAnim(0x1000003, 200.0f, 0.0f, 0, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CBD8);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CC30);
 

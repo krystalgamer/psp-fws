@@ -375,7 +375,18 @@ Class_00025008_2::~Class_00025008_2() {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0001A244(PhNotifyNode *n) {
+    if (n->next != NULL) {
+        ((PhNodeOwner *) n->next)->Detach(n);
+        n->next = NULL;
+    }
+    n->closed = 1;
+    func_00017DC4((s32) n);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A244);
+#endif
 
 void func_0001A2C0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, (0x14 + LAYOUT_150_M4)) = arg1;
