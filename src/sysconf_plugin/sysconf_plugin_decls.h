@@ -176,20 +176,15 @@ extern "C" char PRX_ZERO;
 class Str_0000077C {
 public:
     Str_0000077C() : buf((char *) &PRX_ZERO), len(0) {}
-    Str_0000077C(const char *s);
+    Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0) { Assign(s); }
     ~Str_0000077C();
+    Str_0000077C &operator=(const Str_0000077C &o) __asm__("func_000038FC");
+    Str_0000077C &Assign(const char *s, s32 len) __asm__("func_00003BCC");
+    void Assign(const char *s) __asm__("func_000038AC");
     char *buf;
     s32 len;
     s32 unk8;
 };
-#endif
-
-#ifdef __cplusplus
-extern "C" void func_000038AC(Str_0000077C *str, const char *s);
-inline Str_0000077C::Str_0000077C(const char *s) : buf((char *) &PRX_ZERO), len(0)
-{
-    func_000038AC(this, s);
-}
 #endif
 
 #ifdef __cplusplus
@@ -719,17 +714,11 @@ void func_000037A8(paf::PhWidget *w);
 void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
-#ifdef __cplusplus
-void func_000038AC(Str_0000077C *str, const char *s);
-#endif
 M2C_UNK func_00003990(...);
 void func_00003A0C(s32 str, const u16 *s);
 s32 func_00003A5C(s32 str, const u16 *s, s32 len);
 #ifdef __cplusplus
 void func_00003B10(paf::PhXmList *list);
-#endif
-#ifdef __cplusplus
-void func_00003BCC(Str_0000077C *str, const char *s, s32 len);
 #endif
 #ifdef __cplusplus
 void func_00003BD8(paf::PhXmList *w, void *arg, s32 index);
@@ -1154,6 +1143,8 @@ s32 sceVshCommonUtil_79FF29A4(s32 *out);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sceVshCommonUtil_9E42444E(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc2(u32 size);
+void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
 M2C_UNK sce_paf_private_printf(M2C_UNK *, M2C_UNK *, const char *);
 s32 sce_paf_private_strlen(const char *s);
 s32 sce_paf_private_wcslen(const u16 *s);

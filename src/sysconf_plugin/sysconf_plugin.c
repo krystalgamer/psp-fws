@@ -1889,17 +1889,35 @@ void func_000037C4(void) {
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000037E0);
 #endif
 
-void func_000038AC(Str_0000077C *str, const char *s)
+void Str_0000077C::Assign(const char *s)
 {
     s32 len = 0;
 
     if (s != 0) {
         len = sce_paf_private_strlen(s);
     }
-    func_00003BCC(str, s, len);
+    Assign(s, len);
 }
 
+#if FW_VERSION == 100
+Str_0000077C &Str_0000077C::operator=(const Str_0000077C &o)
+{
+    if (buf != &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (o.len == 0) {
+        buf = (char *) &PRX_ZERO;
+        len = 0;
+        return *this;
+    }
+    buf = (char *) sce_paf_private_malloc2(o.len + 1);
+    len = o.len;
+    sce_paf_private_memcpy(buf, o.buf, len + 1);
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000038FC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00002454(void)
@@ -7962,7 +7980,7 @@ void func_0000E700(SysconfPageMgr *mgr)
 void func_0000E700(SysconfPageMgr *mgr)
 {
     mgr->unk30 = -1;
-    func_00003BCC(&mgr->menuPage, 0, 0);
+    mgr->menuPage.Assign(0, 0);
     mgr->PageManager::Clear();
 }
 #endif
