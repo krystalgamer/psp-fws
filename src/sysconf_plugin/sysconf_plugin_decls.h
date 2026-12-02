@@ -339,6 +339,8 @@ class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
     Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
+    /* the allocator form (its VAlloc temporary takes a 16-byte slot: sysconf 8FCC, 14368) */
+    Str_00000B48(const u16 *s, const VAlloc &a) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
     ~Str_00000B48();
     Str_00000B48 &Assign(const u16 *s, s32 n) __asm__("func_00003A5C");
     Str_00000B48 &operator=(const u16 *s) __asm__("func_00003A0C");

@@ -6961,7 +6961,33 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008F64);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
+{
+    InputDevice_PspPad_Unlock();
+    D_00015344 = 0;
+    if (result == 0) {
+        if (D_0001521C != 0) {
+            D_0001521C->HideDelete();
+        }
+        if (err != 0) {
+            SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(true);
+            func_0000D430(w, err, (void (*)(s32, s32)) func_0000C994, 0);
+        } else {
+            SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(true);
+            D_0001F31C.unk8->PlaySound(D_0001BDF8);
+            sceVshCommonGui_1A6F3382(w, &Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BE10, -1), VAlloc()), 2, func_0000CA48, 1, 0, 0);
+        }
+    }
+    vsh::BusyIcon_Dec();
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008FCC);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CE6C);
 
@@ -8177,7 +8203,43 @@ void func_00014338(void) {
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_00014368(s32 result, paf::PhWidget *w)
+{
+    if (result == 0) {
+        s32 code = 0;
+        s32 i;
+        char buf[5];
+        s32 err;
+
+        for (i = 0; i < 4; i++) {
+            code = code * 10 + D_0001F84C[i];
+        }
+        sce_paf_private_memset(buf, 0, sizeof(buf));
+        sce_paf_private_snprintf(buf, sizeof(buf), "%04d", code);
+        err = sceVshCommonUtil_CFB4A59E(buf);
+        if (err != 0) {
+            func_0000D430(w, err, func_0000D3C8, 0);
+        }
+        SysconfSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(true);
+        D_0001F31C.unk8->PlaySound(D_0001CC74);
+        sceVshCommonGui_1A6F3382(w, &Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_00011D18, -1), VAlloc()), 2, func_0000BB8C, 0, 0, (s32) w);
+    } else {
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        if (result == 1) {
+            D_0001F324->PlaySound(D_0001CC80);
+        }
+        if (result == -1) {
+            D_0001F324->PlaySound(D_0001CC14);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014368);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CC74);
 #endif
