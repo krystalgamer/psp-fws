@@ -3250,11 +3250,16 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A59C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A5F0);
 
+#if FW_VERSION == 100
+Arr_0000A670::Arr_0000A670(const VAlloc_0000A670 &) : data(NULL), count(0), capacity(0) {
+}
+#else
 void func_0000A670(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A680);
 
@@ -3290,9 +3295,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A8C8);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A9C0);
 
+#if FW_VERSION == 100
+Class_0001FE50::Class_0001FE50(s32 arg1) {
+    unk4 = arg1;
+    unk38 = 0;
+    unk28.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AA84);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AAFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE50D2Ev);
 
@@ -3390,19 +3405,29 @@ void func_0000B37C(void) {
     func_0000B2D0(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
+}
+#else
 void func_0000B39C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B3AC);
 
+#if FW_VERSION == 100
+Arr_0000B438::Arr_0000B438(const VAlloc_0000B438 &) : data(NULL), count(0), capacity(0) {
+}
+#else
 void func_0000B428(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
+#endif
 
 Arr_0000B438::~Arr_0000B438() {
     VArrElem *p = this->data;
@@ -3415,7 +3440,7 @@ Arr_0000B438::~Arr_0000B438() {
     }
 }
 
-void Arr_0000B478::Clear() {
+void Arr_0000B438::Clear() {
     VArrElem *p = this->data;
 
     if (p != NULL) {

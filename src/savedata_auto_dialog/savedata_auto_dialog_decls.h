@@ -170,14 +170,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0001FE50 is data (vptr = label - 8 + 8) */
-class Class_0001FE50 {
-public:
-    virtual ~Class_0001FE50();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FEA0 is data (vptr = label - 8 + 8) */
 class Class_0001FEA0 {
 public:
@@ -566,24 +558,45 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
+/* the three array members of Class_0001FE50 (template instances; real classes unknown). Each has its own
+   allocator type: their default-argument temporaries get separate stack slots */
+class VAlloc_0000B39C {
+public:
+    ~VAlloc_0000B39C() {}
+};
+class VAlloc_0000A670 {
+public:
+    ~VAlloc_0000A670() {}
+};
+class VAlloc_0000B438 {
+public:
+    ~VAlloc_0000B438() {}
+};
+class Arr_0000B39C {
+public:
+    Arr_0000B39C(const VAlloc_0000B39C &a = VAlloc_0000B39C());
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000B39C alloc;
+};
+class Arr_0000A670 {
+public:
+    Arr_0000A670(const VAlloc_0000A670 &a = VAlloc_0000A670());
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000A670 alloc;
+};
 class Arr_0000B438 {
 public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
+    Arr_0000B438(const VAlloc_0000B438 &a = VAlloc_0000B438());
     ~Arr_0000B438();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000B478 {
-public:
+    void Clear();
     VArrElem *data;
     s32 count;
     s32 capacity;
-    void Clear();
+    VAlloc_0000B438 alloc;
 };
 #endif
 
@@ -596,6 +609,20 @@ public:
     s32 capacity;
     Arr_0000E254(const VAlloc &a = VAlloc());
     void Clear() __asm__("func_0000E2CC");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0001FE50 is data (vptr = label - 8 + 8) */
+class Class_0001FE50 {
+public:
+    Class_0001FE50(s32 arg1);
+    virtual ~Class_0001FE50();
+    s32 unk4;
+    Arr_0000B39C unk8;
+    Arr_0000A670 unk18;
+    Arr_0000B438 unk28;
+    s32 unk38;
 };
 #endif
 
@@ -780,8 +807,9 @@ typedef struct SuPair120 {
 
 #ifndef __cplusplus
 typedef struct Arr_00004210 Arr_00004210;
+typedef struct Arr_0000A670 Arr_0000A670;
+typedef struct Arr_0000B39C Arr_0000B39C;
 typedef struct Arr_0000B438 Arr_0000B438;
-typedef struct Arr_0000B478 Arr_0000B478;
 typedef struct Arr_0000E254 Arr_0000E254;
 typedef struct Class_0001F5F8 Class_0001F5F8;
 typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
@@ -818,6 +846,9 @@ typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
 typedef struct VAlloc VAlloc;
+typedef struct VAlloc_0000A670 VAlloc_0000A670;
+typedef struct VAlloc_0000B39C VAlloc_0000B39C;
+typedef struct VAlloc_0000B438 VAlloc_0000B438;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -825,10 +856,13 @@ typedef struct VWStr VWStr;
 struct Arr_00004210 {
     void *vptr;
 };
-struct Arr_0000B438 {
+struct Arr_0000A670 {
     void *vptr;
 };
-struct Arr_0000B478 {
+struct Arr_0000B39C {
+    void *vptr;
+};
+struct Arr_0000B438 {
     void *vptr;
 };
 struct Arr_0000E254 {
@@ -922,6 +956,9 @@ struct Class_0001FE30 {
 };
 struct Class_0001FE50 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x30];
+    s32 unk38;
 };
 struct Class_0001FE90 {
     void *vptr;
@@ -1011,6 +1048,15 @@ struct Str_00003AAC {
     void *vptr;
 };
 struct VAlloc {
+    void *vptr;
+};
+struct VAlloc_0000A670 {
+    void *vptr;
+};
+struct VAlloc_0000B39C {
+    void *vptr;
+};
+struct VAlloc_0000B438 {
     void *vptr;
 };
 struct VList {
