@@ -8056,7 +8056,23 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000162B8);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014CA8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_0000D660(paf::PhMenuList *w, void *arg, s32 index)
+{
+    u8 work[0x10];
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = D_00014EF4;
+    s32 child;
+    const u16 *str;
+    s32 len;
+
+    PAF_Resource_DOMGetNodeChildByPos(res, (s32) arg, index, &child);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
+    w->vfuncB0(&Str_00000B48Local(str).str, (index << 16) | 0xC8);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D660);
 #endif
 

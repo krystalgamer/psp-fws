@@ -273,6 +273,8 @@ public:
 /* a named Str_00000B48 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
 class Str_00000B48Local {
 public:
+    Str_00000B48Local() {}
+    Str_00000B48Local(const u16 *s) { str = s; }
     Str_00000B48 str;
     s32 unk08[3];
 };
@@ -630,6 +632,7 @@ extern s32 D_000131A0[];
 extern M2C_UNK D_0001386C;
 extern SysconfDispFuncs *D_00014EEC;
 extern SysconfHostFuncs *D_00014EF0;
+extern s32 D_00014EF4;
 extern s32 D_00014F0C;
 extern void (*D_00014F1C)(void);
 extern s32 D_00014F20;
@@ -764,9 +767,11 @@ s32 InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
 const char *PAF_Resource_DOMGetNodeID(s32 res, s32 node);
 s32 PAF_Resource_DOMGetNodeNext(s32 node, s32 *next);
 s32 PAF_Resource_GetPageNodeByID(s32 res, s32 id, s32 *node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 void _ZN14Class_000187C8D0Ev(M2C_UNK **arg0);
 void _ZN14Class_000187C8D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0001A668D0Ev(M2C_UNK **arg0);
