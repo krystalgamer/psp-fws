@@ -816,6 +816,9 @@ extern paf::PhWidget *D_0001524C;
 #endif
 extern s32 D_00015344;
 #ifdef __cplusplus
+extern SysconfStrTable D_00015348;
+#endif
+#ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
 #endif
 #ifdef __cplusplus
@@ -1205,10 +1208,16 @@ void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007FD8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params);
 #ifdef __cplusplus
+void func_000080C8(SysconfStrTable *t);
+#endif
+#ifdef __cplusplus
 void func_000082D0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00008338(Str_00000B48 *out);
+#endif
+#ifdef __cplusplus
+void func_00008418(paf::PhWidget *w);
 #endif
 void func_000088C8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
@@ -1579,6 +1588,7 @@ M2C_UNK func_00017BD4(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceCccUTF16toUTF8(char *dst, u32 size, const u16 *src);
+s32 sceCccUTF8toUTF16(u16 *dst, u32 size, const char *src);
 s32 sceIoClose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
@@ -1625,6 +1635,7 @@ s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *titl
 #endif
 s32 sceVshCommonGui_ADB52779(s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
+s32 sceVshCommonUtil_29278272(char *name);
 s32 sceVshCommonUtil_3412B578(char *pin);
 s32 sceVshCommonUtil_36BA6A54(s32 *dateFormat, s32 *timeFormat);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
