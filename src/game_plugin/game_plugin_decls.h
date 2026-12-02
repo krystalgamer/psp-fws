@@ -184,11 +184,15 @@ typedef struct GamePbpHeader {
     u32 version;
     u32 offsets[8];     /* PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
 } GamePbpHeader;
+/* the PARAM.SFO values kept for an entry (0xF8 bytes) */
+typedef struct GameSfoInfo {
+    u32 w[0xF8 / 4];
+} GameSfoInfo;
 typedef struct GameItem {
     u32 magic;          /* +0x00: the EBOOT.PBP header */
     u32 version;
     u32 offsets[8];     /* +0x08: PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
-    u8 unk28[0x120 - 0x28];
+    GameSfoInfo sfo;    /* +0x28 */
     GameItemInfo *info; /* +0x120 */
 } GameItem;
 
@@ -1381,6 +1385,7 @@ void func_00007850(void *arg0, s32 arg1);
 void func_0000786C(void *arg0, s32 arg1);
 s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
+s32 func_0000799C(s32 sfo, GameSfoInfo *out);
 void func_00007AF4(void *icon, void *data, u32 size);
 s32 func_00007D98(void);
 s32 func_00007DA0(void);
@@ -1407,7 +1412,7 @@ void func_00008180(Class_00012158 *mgr);
 #endif
 s32 func_000081FC(...);
 s32 func_00008274(struct Unk_func_00008274_0 *arg0);
-s32 func_00008284(s32 idx, void *out);
+s32 func_00008284(s32 idx, GameSfoInfo *out);
 s32 func_00008458(struct Unk_func_00008458_0 *arg0);
 s32 func_00008460(struct Unk_func_00008460_0 *arg0);
 s32 func_00008468(struct Unk_func_00008468_0 *arg0);
@@ -1461,6 +1466,7 @@ s32 func_0000C504(s32 arg0, s32 arg1);
 s32 func_0000C640(void *arg0, s32 arg1);
 s32 func_0000C744(void *arg0);
 s32 func_0000C868(u32 arg0, s32 *arg1);
+s32 func_0000CC24(s32 arg0);
 s32 func_0000D0C8(void *arg0, void *arg1, s32 *arg2);
 s32 func_0000D184(void *arg0);
 s32 func_0000D270(s32 *arg0);

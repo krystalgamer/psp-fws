@@ -431,7 +431,29 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000D414);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000CC24(s32 arg0) {
+    u32 sp4;
+    s32 sp8;
+    s32 spC;
+    if (LE32(arg0, 0x1C) >= LE32(arg0, 0x10)) {
+        sp8 = LE32(arg0, 0x38);
+        for (sp4 = 0; sp4 < LE32(arg0, 0x10); sp4 += 1, sp8 += 0x20) {
+            if (*(s8 *) sp8 == 0) {
+                spC = sp8;
+                goto end;
+            }
+        }
+        spC = 0;
+    } else {
+        spC = LE32(arg0, 0x38) + (LE32(arg0, 0x1C)++) * 0x20;
+    }
+end:
+    return spC;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000CC24);
+#endif
 #endif
 
 #if FW_VERSION >= 282
