@@ -12,7 +12,29 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000965C);
+void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001D28();
+    if (r == 0) {
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230("msgnetconf_searching", -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 3, 0, 0, 0, 0);
+        }
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00009750, 0);
+    } else {
+        D_00013180 = r;
+        func_0000DBB0(200.0f, D_0001E53C);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E53C);
 
@@ -37,9 +59,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00011D38);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00011D5C);
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E60C\nD_0001E60C:\n.float 1000.0\n.popsection");
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E610\nD_0001E610:\n.float 200.0\n.popsection");
 
 __asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E614\nD_0001E614:\n.float 200.0\n.popsection");
 

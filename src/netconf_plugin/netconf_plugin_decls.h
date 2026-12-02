@@ -970,6 +970,7 @@ extern s32 D_00013160;
 extern s32 D_0001316C;
 extern u8 D_00013170;
 extern s32 D_00013174;
+extern s32 D_00013180;
 extern s32 D_00013184;
 extern s32 D_00013188;
 extern s32 D_00013194;
@@ -1090,6 +1091,7 @@ extern const char D_0001E4AC[];
 extern M2C_UNK D_0001E4C4;
 extern const char D_0001E4E8[];
 extern f32 D_0001E538;
+extern const char D_0001E53C[];
 extern M2C_UNK D_0001E8F8;
 extern s32 D_0001EC18;
 extern M2C_UNK D_0001EE70;
@@ -1813,9 +1815,15 @@ s32 func_00009550(s32, s32);
 #endif
 void func_000095D4(paf::PhWidget *w);
 void func_00009640(void);
+#ifdef __cplusplus
+void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00009688(void);
 void func_000096C4(s32 arg0, void *arg1);
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#ifdef __cplusplus
+void func_00009750(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000097B8(NetconfPage *page);
 void func_00009838(s32 back);
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg);
