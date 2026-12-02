@@ -58,7 +58,42 @@ s32 func_00006A50(void)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001D11C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00006BA4);
+void func_00006BA4(paf::PhWidget *root)
+{
+    paf::PhMenuList *list = (root->FindChild(D_0001D11C, 0) != 0 &&
+                             ((paf::PhWidget *) root->FindChild(D_0001D11C, 0))->vIsInherit(paf::PhMenuList::WidgetType()))
+                                ? (paf::PhMenuList *) root->FindChild(D_0001D11C, 0) : 0;
+    paf::PhWidget *text = (paf::PhWidget *) root->FindChild("text_config_apnet_msg", 0);
+
+    if (list != 0 && text != 0) {
+        s32 n = func_00019610();
+        s32 mode = func_00008E04();
+        const u16 *t;
+
+        list->SetItemNum(n + 1);
+        if (n > 0) {
+            list->SetSelected(func_00006A50() + 1);
+        }
+        if (mode == 1) {
+            if (n > 0) {
+                t = (const u16 *) func_0000D230("msgnetconf_cmn_choose_connect", -1);
+            } else {
+                t = (const u16 *) func_0000D230("msgnetconf_cmn_go_netconf", -1);
+            }
+        } else if (mode == 2) {
+            if (n > 0) {
+                t = (const u16 *) func_0000D230("msgnetconf_start_edit", -1);
+            } else {
+                t = (const u16 *) func_0000D230("msgnetconf_start_new", -1);
+            }
+        } else {
+            return;
+        }
+        VWStrLocal s;
+        s.str.Assign(t);
+        text->vfuncB0(&s.str, 0);
+    }
+}
 
 void func_00007258(void) {
     func_00005C24(0);

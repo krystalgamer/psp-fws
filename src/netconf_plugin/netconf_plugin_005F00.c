@@ -237,7 +237,25 @@ void func_0000653C(paf::PhWidget *w)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000065C4);
+void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+    paf::PhItemSpin *spin = (root->FindChild(D_000116DC, 0) != 0 &&
+                             ((paf::PhWidget *) root->FindChild(D_000116DC, 0))->vIsInherit(paf::PhItemSpin::WidgetType()))
+                                ? (paf::PhItemSpin *) root->FindChild(D_000116DC, 0) : 0;
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001DA48);
+        switch (M2C_FIELD(spin, s32 *, 0x344)) {
+        case 0:
+            func_0000DCA0(D_0001170C, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        case 1:
+            func_0000DCA0(D_000116F8, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        }
+    }
+}
 
 void func_0000AD80(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -442,7 +460,30 @@ void func_0000BE74(paf::PhWidget *w)
     paf::WidgetCast<paf::PhMenuList>(w)->SetSelected(D_00013104);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BEE8);
+void func_0000BEE8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) == 4) {
+            func_0000D284(D_0001DA48);
+        }
+        s32 sel = l->unk6D0;
+        D_00013104 = sel;
+        if (sel == 0) {
+            info[0] = 0;
+            func_00001088(4, info);
+            info[0] = 0;
+            func_00001088(8, info);
+            info[0] = 0;
+            func_00001088(0xD, info);
+            func_0000DCA0(D_0001DCE0, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+        } else if (sel == 1) {
+            func_0000DCA0(D_0001DCCC, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+        }
+    }
+}
 
 void func_0000C03C(paf::PhWidget *w) {
     paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
@@ -462,7 +503,35 @@ void func_0000C03C(paf::PhWidget *w) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C0EC);
+void func_0000C0EC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) == 4) {
+            func_0000D284(D_0001DA48);
+        }
+        switch (sel) {
+        case 0:
+            info[0] = 0;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DD08, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        case 1:
+            info[0] = sel;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DD1C, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        case 2:
+            info[0] = sel;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DCF4, 2, vec4(-440.0f, 0.0f, 0.0f, 1.0f), 200.0f);
+            break;
+        }
+    }
+}
 
 void func_0000C214(paf::PhWidget *w)
 {

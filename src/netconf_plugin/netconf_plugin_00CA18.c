@@ -205,7 +205,17 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D3B4);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D5B4);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D7E0);
+void func_0000D7E0(void *arg)
+{
+    if (D_000131C4.count != 0) {
+        paf::PhWidget *p = func_0000D2EC((paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name));
+
+        p->SetAnim(0x1000003, D_000131E0.time, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        p->SetPos_ontimer(D_000131E0.color * -1.0f, 0);
+        p->KillTimerCB(0x1000001);
+        p->SetAnim(0x1000001, D_000131E0.time, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
 
 void func_0000D910(void) {
     func_0000CDF8();

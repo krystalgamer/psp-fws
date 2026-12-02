@@ -3548,7 +3548,48 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000128C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000023C8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_000013A8(s32 conf, s32 type)
+{
+    s32 buf[0x20];
+    s32 ret = 0;
+
+    if (conf != 0) {
+        return 0x80000100;
+    }
+    if (func_00001850(type) != 0) {
+        switch (type) {
+        case 3:
+            if (D_00012EA0 == 1) {
+                sce_paf_private_memcpy(buf, D_00012CB0, 0xD);
+            } else {
+                sce_paf_private_memset(buf, 0, 0xD);
+            }
+            break;
+        case 0xC:
+            sce_paf_private_memcpy(buf, D_00012D98, 0x80);
+            break;
+        case 2:
+            if (D_00012EA0 != 1) {
+                buf[0] = 0;
+                break;
+            }
+            ret = func_00000F18(2, buf);
+            break;
+        default:
+            ret = func_00000F18(type, buf);
+            break;
+        }
+        if (ret == 0) {
+            ret = sceUtilitySetNetParam(type, buf);
+            if (ret == 0) {
+                D_00012C38[type] &= 0xFE;
+            }
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000013A8);
 #endif
 
@@ -3583,9 +3624,168 @@ s32 func_0000151C(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00000F18(s32 code, void *info)
+{
+    if (info == 0) {
+        return 0x80000100;
+    }
+    switch (code) {
+    case 0:
+        sce_paf_private_memcpy(info, D_00012C48.name, 0x40);
+        break;
+    case 1:
+        sce_paf_private_memcpy(info, D_00012C48.ssid, 0x21);
+        break;
+    case 2:
+        *(s32 *) info = D_00012C48.unk64;
+        break;
+    case 4:
+        *(s32 *) info = D_00012C48.unk78;
+        break;
+    case 5:
+        sce_paf_private_memcpy(info, D_00012C48.unk7C, 0x10);
+        break;
+    case 6:
+        sce_paf_private_memcpy(info, D_00012C48.unk8C, 0x10);
+        break;
+    case 7:
+        sce_paf_private_memcpy(info, D_00012C48.unk9C, 0x10);
+        break;
+    case 8:
+        *(s32 *) info = D_00012C48.unkAC;
+        break;
+    case 9:
+        sce_paf_private_memcpy(info, D_00012C48.unkB0, 0x10);
+        break;
+    case 10:
+        sce_paf_private_memcpy(info, D_00012C48.unkC0, 0x10);
+        break;
+    case 11:
+        sce_paf_private_memcpy(info, D_00012C48.unkD0, 0x80);
+        break;
+    case 13:
+        *(s32 *) info = D_00012C48.unk1D0;
+        break;
+    case 14:
+        sce_paf_private_memcpy(info, D_00012C48.unk1D4, 0x80);
+        break;
+    case 15:
+        *(s32 *) info = D_00012C48.unk254;
+        break;
+    default:
+        return 0x80000100;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000F18);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00001088(s32 type, const void *info)
+{
+    s32 set = 0;
+
+    if (info == 0) {
+        return 0x80000100;
+    }
+    switch (type) {
+    case 0:
+        sce_paf_private_memcpy(D_00012C48.name, info, 0x40);
+        if (D_00012C48.name[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 1:
+        sce_paf_private_memcpy(D_00012C48.ssid, info, 0x21);
+        if (D_00012C48.ssid[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 2:
+        D_00012C48.unk64 = *(const s32 *) info;
+        break;
+    case 3:
+        sce_paf_private_memcpy(D_00012C48.unk68, info, 0xD);
+        if (D_00012C48.unk68[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 4:
+        D_00012C48.unk78 = *(const s32 *) info;
+        break;
+    case 5:
+        sce_paf_private_memcpy(D_00012C48.unk7C, info, 0x10);
+        if (D_00012C48.unk7C[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 6:
+        sce_paf_private_memcpy(D_00012C48.unk8C, info, 0x10);
+        if (D_00012C48.unk8C[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 7:
+        sce_paf_private_memcpy(D_00012C48.unk9C, info, 0x10);
+        if (D_00012C48.unk9C[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 8:
+        D_00012C48.unkAC = *(const s32 *) info;
+        break;
+    case 9:
+        sce_paf_private_memcpy(D_00012C48.unkB0, info, 0x10);
+        if (D_00012C48.unkB0[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 10:
+        sce_paf_private_memcpy(D_00012C48.unkC0, info, 0x10);
+        if (D_00012C48.unkC0[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 11:
+        sce_paf_private_memcpy(D_00012C48.unkD0, info, 0x80);
+        if (D_00012C48.unkD0[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 12:
+        sce_paf_private_memcpy(D_00012C48.unk150, info, 0x80);
+        if (D_00012C48.unkD0[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 13:
+        D_00012C48.unk1D0 = *(const s32 *) info;
+        break;
+    case 14:
+        sce_paf_private_memcpy(D_00012C48.unk1D4, info, 0x80);
+        if (D_00012C48.unk1D4[0] != 0) {
+            set = 1;
+        }
+        break;
+    case 15:
+        D_00012C48.unk254 = *(const s32 *) info;
+        break;
+    default:
+        return 0x80000100;
+    }
+    D_00012C38[type] |= 1;
+    if (set) {
+        D_00012C38[type] |= 2;
+    } else {
+        D_00012C38[type] &= ~2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001088);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -3746,7 +3946,43 @@ u32 func_00001A24(s32 arg0) {
     return var_a2;
 }
 
+#if FW_VERSION == 100
+s32 func_000015CC(const char *s, void *info)
+{
+    s32 len = func_0000E274(s, 0x1A);
+    const char *p = s;
+    u8 *q = (u8 *) info;
+    s32 n;
+
+    if (len == 10 || len == 26) {
+        len >>= 1;
+        n = len;
+        while (n-- != 0) {
+            s32 hi = func_00001A24(*p++);
+            s32 lo = func_00001A24(*p++);
+
+            if ((lo | hi) < 0) {
+                return -1;
+            }
+            *q++ = (hi << 4) | lo;
+        }
+        return len;
+    }
+    if (len == 5 || len == 13) {
+        n = len;
+        while (n-- != 0) {
+            if ((sce_paf_private_look_ctype_table(*p) & 7) == 0) {
+                return -1;
+            }
+            *q++ = *p++;
+        }
+        return len;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000015CC);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -5136,7 +5372,38 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005638);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000056A8);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+void func_00005798(void)
+{
+    if (D_0002065C.ptr != 0) {
+        return;
+    }
+    if (vsh::Infobar_IsOpened()) {
+        paf::View *sys = paf::View::Find("system_plugin");
+
+        if (sys != 0) {
+            NetconfPluginIface *iface = (NetconfPluginIface *) sys->GetInterface(1);
+
+            if (iface != 0) {
+                D_0002065C = iface->unk44();
+                D_00020660 = iface->unk48();
+                D_0002066C = iface->unk4C();
+            }
+        }
+        D_00013080 = 0;
+    } else {
+        paf::View *view = (paf::View *) func_0000D204();
+
+        if (view != 0) {
+            D_0002065C = view->GetTexture("tex_netconf_icon");
+            D_00020660.Assign((const u16 *) scePaf_BB3CBD19(view, "msgnetconf_title", -1));
+            D_0002066C.Assign((const u16 *) &D_0001CF8C);
+            D_00013080 = 1;
+        }
+        func_00005A9C();
+    }
+}
+#elif FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005798);
 #endif
 
@@ -5376,7 +5643,51 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D098);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D0A8);
 
+#if FW_VERSION == 100
+void func_00005C24(u32 mode)
+{
+    if (D_000130A0 == 0 || D_000130A4 == 0) {
+        return;
+    }
+    if (mode & 1) {
+        D_000130A0->ShowFade(200.0f, true, 0);
+    } else {
+        D_000130A0->HideFade(200.0f, true, 0);
+    }
+    if (mode & 2) {
+        D_000130A4->ShowFade(200.0f, true, 0);
+    } else {
+        D_000130A4->HideFade(200.0f, true, 0);
+    }
+    if (D_000130B0 == 0 || D_000130B4 == 0 || D_000130B8 == 0) {
+        return;
+    }
+    switch (mode) {
+    case 1:
+        D_000130B0->ShowFade(200.0f, true, 0);
+        D_000130B4->HideFade(200.0f, true, 0);
+        D_000130B8->HideFade(200.0f, true, 0);
+        break;
+    case 2:
+        D_000130B0->HideFade(200.0f, true, 0);
+        D_000130B4->ShowFade(200.0f, true, 0);
+        D_000130B8->HideFade(200.0f, true, 0);
+        break;
+    case 3:
+        D_000130B0->HideFade(200.0f, true, 0);
+        D_000130B4->HideFade(200.0f, true, 0);
+        D_000130B8->ShowFade(200.0f, true, 0);
+        break;
+    default:
+        D_000130B0->HideFade(200.0f, true, 0);
+        D_000130B4->HideFade(200.0f, true, 0);
+        D_000130B8->HideFade(200.0f, true, 0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005C24);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00005E94);
 #endif
