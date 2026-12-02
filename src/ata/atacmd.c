@@ -892,7 +892,30 @@ INCLUDE_ASM("nonmatchings/atacmd", func_000036FC);
 INCLUDE_ASM("nonmatchings/atacmd", func_00003818);
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 282
+s32 func_000039AC(SceAtaDrive *drive, s32 a1, u8 *out)
+{
+	SceAtaAhbBlock *b = sceAtaAhbGetAtaBlock();
+	s32 dma = (a1 == 8 || a1 == 16);
+	s32 n;
+
+	if (drive->unk8 == 0xB0)
+		n = 8;
+	else if (drive->unk8 == 0xC0)
+		n = 1;
+	else {
+		*out = 0;
+		return 0x8021101D;
+	}
+	if (dma)
+		*out = b->flags;
+	else
+		*out = b->pioArg | n;
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/atacmd", func_000039AC);
+#endif
 
 #if FW_VERSION < 150
 s32 func_00002E58(u32 cmd, u32 id) {
@@ -1088,7 +1111,23 @@ void sceAtaDisplayReqSense(void) {
 }
 #endif
 
+#if FW_VERSION < 152
+typedef struct { char c[8]; } IpdS8;
+typedef struct { char c[20]; } IpdS20;
+void sceAtaDisplayIPD(u8 *p)
+{
+	char a[8] = {0};
+
+	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
+	{
+		char b[32] = {0};
+
+		*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
+	}
+}
+#else
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaDisplayIPD);
+#endif
 
 #if FW_VERSION == 271
 void func_00003C58(void) {
