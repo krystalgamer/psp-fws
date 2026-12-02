@@ -670,7 +670,7 @@
   "func_00022EB8": "#ifdef __cplusplus\nvoid func_00022EB8(PhListModel *o, paf::PhXmList *list);\n#endif",
   "func_00022F64": "void func_00022F64(s32 arg0);",
   "func_00022F64_r": "/* func_00022F64's result (the item count to redraw) */\ns32 func_00022F64_r(s32 arg0) __asm__(\"func_00022F64\");",
-  "func_00022F88": "s32 func_00022F88(s32, s32);",
+  "func_00022F88": "s32 func_00022F88(s32 arg0, s32 arg1);",
   "func_00024004": "void func_00024004(void *ret, Quad *q, s32 dir);",
   "func_00024208": "void func_00024208(void *ret, Quad a, Quad b);",
   "func_00024690": "void func_00024690(s32 arg0, s32 arg1);",

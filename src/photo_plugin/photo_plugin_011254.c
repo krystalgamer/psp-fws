@@ -384,7 +384,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021A70);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021B78);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021E58);
+void func_00021E58(s32 arg0, s32 arg1) {
+    PhListModel *m = (PhListModel *) arg0;
+    s32 e;
+    PhotoTask *t;
+
+    if (m->list == NULL) {
+        return;
+    }
+    e = m->items.Word(arg1);
+    t = M2C_FIELD(e, PhotoTask **, 0x14);
+    if (t == NULL) {
+        return;
+    }
+    t->Term();
+    delete t;
+    func_0001A2C0((void *) e, 0);
+}
 
 void func_00021EC4(PhListOwner *obj) {
     if (obj->list != NULL) {
@@ -447,7 +463,19 @@ void func_00022F64(s32 arg0) {
     func_00022F88(arg0, D_00031B40->unk4);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022F88);
+s32 func_00022F88(s32 arg0, s32 arg1) {
+    PhListModel *m = (PhListModel *) arg0;
+    u32 i;
+
+    if (arg1 != 0) {
+        for (i = 0; i < m->items.Size(); i++) {
+            if (m->items.Word(i) == arg1) {
+                return i;
+            }
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013D8C);
 

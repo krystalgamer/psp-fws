@@ -3080,7 +3080,7 @@ void func_00022EB8(PhListModel *o, paf::PhXmList *list);
 void func_00022F64(s32 arg0);
 /* func_00022F64's result (the item count to redraw) */
 s32 func_00022F64_r(s32 arg0) __asm__("func_00022F64");
-s32 func_00022F88(s32, s32);
+s32 func_00022F88(s32 arg0, s32 arg1);
 void func_00024004(void *ret, Quad *q, s32 dir);
 void func_00024208(void *ret, Quad a, Quad b);
 void func_00024690(s32 arg0, s32 arg1);
