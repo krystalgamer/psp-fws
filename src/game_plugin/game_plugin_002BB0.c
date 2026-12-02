@@ -1695,7 +1695,21 @@ void VList::Clear()
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+VList::iterator VList::Erase(iterator pos)
+{
+    VListNode *n = pos.node;
+    VListNode *next = n->next;
+
+    next->prev = n->prev;
+    n->prev->next = next;
+    sce_paf_private_free2(n);
+    count--;
+    return iterator(next);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006700);
 #endif
 

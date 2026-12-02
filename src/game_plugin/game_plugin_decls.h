@@ -502,6 +502,7 @@ public:
     };
     iterator begin() { return iterator(head->next); }
     iterator end() { return iterator(head); }
+    iterator Erase(iterator pos) __asm__("func_00006700");
 };
 /* the polymorphic objects the lists own (deleted through their virtual dtor) */
 class VListItem {
