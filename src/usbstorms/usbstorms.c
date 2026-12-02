@@ -519,13 +519,56 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+#define MS_MEDIUM_PRESENT 1
+#else
+#define MS_MEDIUM_PRESENT 2
+#endif
+
+s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout);
+
+static inline void msSetSense(u8 key, u8 asc, u8 ascq) {
+    u8 *s = D_00002D20.sense;
+
+    s[1] = key;
+    s[2] = asc;
+    s[3] = ascq;
+}
+
+/* sense-key specific bytes, copied as one 3-byte struct */
+typedef struct {
+    s8 b[3];
+} MsSks;
+
+/* a flag test that goes through an int parameter (keeps the sltu) */
+static inline s32 msIsSet(s32 v) {
+    return v != 0;
+}
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000924);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000A9C);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00000CA8);
 
-INCLUDE_ASM("nonmatchings/usbstorms", func_00001058);
+/* READ CAPACITY */
+s32 func_00001058(void) {
+    u32 *buf = (u32 *)D_00002D20.unk50;
+
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (D_00002D20.unk10 == 0) {
+        msSetSense(3, 0x30, 0);
+        return -1;
+    }
+    buf[0] = __builtin_allegrex_wsbw(D_00002D20.unk10 - 1);
+    buf[1] = __builtin_allegrex_wsbw(0x200);
+    return -(sceUsbstorSendData(buf, 8, 1000000) < 0);
+}
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001104);
 #endif
@@ -539,7 +582,20 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001238);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/usbstorms", func_000011F0);
+/* START STOP UNIT */
+s32 func_000011F0(u8 *cdb) {
+    s32 loej = msIsSet(cdb[4] & 2);
+
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (loej == 1) {
+        msSetSense(5, 0x24, 0);
+        return -1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -547,11 +603,62 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001264);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_000014E0);
 
+#if FW_VERSION == 100
+/* vendor command 'MGfmt': format the medium */
+s32 func_00001914(u8 *cdb) {
+    if (cdb[2] != 0xA0 || cdb[3] != 'M' || cdb[4] != 'G' || cdb[5] != 'f' || cdb[6] != 'm' || cdb[7] != 't') {
+        msSetSense(5, 0x24, 0);
+        return -1;
+    }
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (D_00002D20.unk19 == 1) {
+        msSetSense(7, 0x27, 0);
+        return -1;
+    }
+    if (D_00002D20.flags & 0x30) {
+        msSetSense(2, 4, 4);
+        return -1;
+    }
+    sceKernelWaitSema(D_00002D20.unk48, 1, NULL);
+    if (cdb[8] == 0)
+        D_00002D20.flags |= 0x10;
+    else
+        D_00002D20.flags |= 0x20;
+    sceKernelSignalSema(D_00002D20.unk48, 1);
+    sceKernelSetEventFlag(D_00002D20.unk44, 4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001A84);
 
-INCLUDE_ASM("nonmatchings/usbstorms", func_00001B54);
+/* REQUEST SENSE */
+s32 func_00001B54(u8 *cdb) {
+    UsbStorMsState *ms = &D_00002D20;
+    u8 *buf = (u8 *)ms->unk50;
+    u8 len = cdb[4];
+    u32 size;
+
+    memset(buf, 0, 0x12);
+    if (ms->sense[0] != 0)
+        buf[0] = 0x71;
+    else
+        buf[0] = 0x70;
+    buf[7] = 0xA;
+    buf[2] = D_00002D20.sense[1];
+    buf[12] = D_00002D20.sense[2];
+    buf[13] = D_00002D20.sense[3];
+    *(MsSks *)(buf + 15) = *(MsSks *)D_00002D20.unk5C;
+    size = len;
+    if (len >= 0x12)
+        size = 0x12;
+    return -(sceUsbstorSendData(buf, size, 1000000) < 0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
