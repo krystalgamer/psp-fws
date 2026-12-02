@@ -446,7 +446,26 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00006DB0);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006DB8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 150
+// symbol: func_00000320
+void func_00000320(paf::PhWidget *w) {
+    paf::View *sys;
+    const wchar_t *cancel;
+
+    func_00000F5C();
+    sys = (paf::View *) paf::View::Find(D_000073F8);
+    if (sys != 0) {
+        cancel = scePaf_BB3CBD19(sys, "msgsystem_cancel", -1);
+    }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(cancel);
+    vsh::ShowButtonNavigation_Back(true);
+    vsh::BusyIcon_Inc();
+    w->SetCallBack(0x10001, func_00001DE0, 0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000320);
 #endif
 
@@ -455,7 +474,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_0000598C);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_00000320(s32 arg0) {
+void func_00000320(paf::PhWidget *arg0) {
     void *sp0;
     void **temp_v0;
 
@@ -467,7 +486,7 @@ void func_00000320(s32 arg0) {
     ((Str_000036EC *) (&sp0))->~Str_000036EC();
     vsh::ShowButtonNavigation_Back((bool) 1);
     vsh::BusyIcon_Inc();
-    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (func_00001DE0), (void*) (0));
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10001, func_00001DE0, (void*) (0));
     temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) ("update_network_check_version_text"), 0));
     M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK), 0x70)(temp_v0, 0xF, 0x20);
 }
@@ -1714,11 +1733,11 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002F68);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
-void func_00001DE0(s32 arg0, void *arg1) {
+void func_00001DE0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
     if ((u32) (M2C_FIELD(arg1, u8 *, 8) - 5) >= 2U) {
 
     } else {
-        func_00000AB4(arg0, (s32) arg1);
+        func_00000AB4((s32) arg0, (s32) arg1);
     }
 }
 #endif

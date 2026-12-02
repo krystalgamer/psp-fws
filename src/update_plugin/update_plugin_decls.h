@@ -11,6 +11,24 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000034F0 {
+public:
+    char *buf;
+    ~Str_000034F0();
+};
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000036EC {
+public:
+    char *buf;
+    ~Str_000036EC();
+};
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
@@ -34,6 +52,16 @@ public:
     int HideDelete();
 };
 }
+#if FW_VERSION < 260
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale locale);
+    Str_000036EC SetButtonNavigationString_Back(wchar_t const*);
+    Str_000036EC SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
+#else
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -41,23 +69,6 @@ namespace vsh {
 }
 }
 #endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000034F0 {
-public:
-    char *buf;
-    ~Str_000034F0();
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000036EC {
-public:
-    char *buf;
-    ~Str_000036EC();
-};
 #endif
 
 struct Unk_func_00002360_temp_v0 {
@@ -432,7 +443,7 @@ void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page);
 void func_00000290(paf::PhWidget *w);
 void func_000002A4(void);
 void func_00000314(void);
-void func_00000320(s32 arg0);
+void func_00000320(paf::PhWidget *w);
 void func_0000086C(s32 arg0);
 void func_000008A4(void);
 void func_000008C4(void);
@@ -455,7 +466,7 @@ s32 func_00001D14(void);
 void func_00001D54(void);
 void func_00001DD8(void);
 void func_00001DDC(void);
-void func_00001DE0(s32 arg0, void *arg1);
+void func_00001DE0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00001E14(s32 a, s32 b);
 void func_00001E88(s32 arg0);
 M2C_UNK func_00001EB4(s32, s32);
@@ -580,6 +591,7 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelPowerUnlock(s32);
 s32 sceKernelSignalSema(s32, s32);
 s32 sceKernelWaitSema(s32, s32, void *);
+const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 arg2);
 M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceUpdateDownloadAbort(...);
 s32 sceUpdateDownloadEnd(void);
