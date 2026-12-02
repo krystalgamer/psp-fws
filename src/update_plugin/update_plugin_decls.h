@@ -16,7 +16,10 @@ namespace paf {
 class PhEvent {
 public:
     virtual ~PhEvent();
-    u32 type;
+    union {
+        u32 type;
+        u16 typeLo; /* low half of type */
+    };
     union {
         u32 unk8;
         u8 code;   /* low byte of unk8 */
@@ -248,7 +251,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
+    VWStr &Assign(const u16 *s);
 };
 #endif
 
@@ -295,6 +298,20 @@ namespace vsh {
 #endif
 #endif
 
+#ifdef __cplusplus
+/* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
+class UpdStrLocal {
+public:
+    VStr str;
+    s32 unk0C[2];
+};
+class UpdWStrLocal {
+public:
+    VWStr str;
+    s32 unk08[3];
+};
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -304,6 +321,8 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct UpdPlane UpdPlane;
+typedef struct UpdStrLocal UpdStrLocal;
+typedef struct UpdWStrLocal UpdWStrLocal;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -329,6 +348,16 @@ struct UpdPlane {
     u8 pad4[0x1FA];
     u8 unk1FE;
     u8 unk1FF;
+};
+struct UpdStrLocal {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unk0C[2];
+};
+struct UpdWStrLocal {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
 };
 struct VMap {
     void *vptr;
@@ -428,7 +457,7 @@ extern M2C_UNK func_00002870;
 
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
-M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *);
+s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
@@ -510,7 +539,9 @@ void func_00002960(s32 arg0);
 void func_000029A0(void);
 void *func_00002C28(void **arg0);
 s32 func_00002D84(void);
-void func_00002F68(s32 arg0, void *arg1);
+#ifdef __cplusplus
+void func_00002F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00002FE4(s32 arg0, struct Unk_func_00002FE4_1 *arg1, void *arg2);
 void func_0000301C(paf::View *view);
 void func_00003084(s32 arg0);
@@ -538,7 +569,7 @@ void func_0000439C(UpdApp *p, paf::View *view);
 void func_000043A0(void *arg0);
 s32 func_000043D4(UpdApp *app, const char *page);
 s32 func_00004490(UpdApp *app);
-void func_0000454C(UpdApp *p, const char *name);
+s32 func_0000454C(UpdApp *app, const char *page);
 void func_000046B4(UpdApp *p, paf::PhWidget *w);
 void func_00004714(UpdApp *app, paf::PhWidget *w);
 void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
@@ -606,6 +637,7 @@ M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_printf(const char *);
+int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
 char *sce_paf_private_strncpy(char *d, const char *s, s32 n);
 char *sce_paf_private_strstr(const char *s, const char *t);
