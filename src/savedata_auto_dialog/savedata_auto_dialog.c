@@ -1932,11 +1932,18 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
+#if FW_VERSION == 100
+Class_0001F988_2::Class_0001F988_2(s32 arg1, s32 arg2) : Class_0001FE30(arg1, arg2) {
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C20);
+#endif
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003C50);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1945,13 +1952,7 @@ Class_0001F988::~Class_0001F988() {
 #endif
 
 #if FW_VERSION == 100
-void func_00003C80(M2C_UNK **arg0) {
-    *arg0 = &D_0001F988;
-    _ZN14Class_0001FE30D2Ev((s32) arg0);
-}
-
 Class_0001F988_2::~Class_0001F988_2() {
-    _ZN14Class_0001FE30D2Ev((s32) this);
 }
 #endif
 
@@ -2034,7 +2035,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000045EC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+Class_0001F9F8::Class_0001F9F8(s32 owner, s32 arg2) : Class_00020098(owner, arg2) {
+    unk58 = 0;
+    unk5C = 0;
+    unk50 = 0;
+    unk60 = 0;
+    unk64 = 0;
+    unk68 = 0;
+    func_00004A04(this, owner, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000046DC);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2042,7 +2055,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004F90);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000474C);
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -2839,11 +2854,30 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000098B0);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008ADC);
 
+#if FW_VERSION == 100
+Class_0001FE08::Class_0001FE08(s32 arg1, bool arg2, bool arg3) {
+    unk8 = arg1;
+    unk4 = 0;
+    unk1C = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk29 = 0;
+    unk1D = (arg2 == 1) | ((arg3 == 1) << 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008C4C);
+#endif
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008CAC);
+#endif
 
 Class_0001FE08::~Class_0001FE08() {
 }
@@ -3083,9 +3117,17 @@ VStr &VStr::operator=(const VStr &o) {
 Class_0001FE18::~Class_0001FE18() {
 }
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30C2Eii);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A09C);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30C1Eii);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A13C);
+#endif
 #endif
 
 #if FW_VERSION == 100

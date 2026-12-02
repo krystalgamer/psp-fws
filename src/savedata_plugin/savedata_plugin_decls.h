@@ -270,7 +270,20 @@ public:
 /* vtable _ZTV14Class_00022508 is data (vptr = label - 8 + 8) */
 class Class_00022508 {
 public:
+    Class_00022508(s32 arg1, bool arg2, bool arg3);
     virtual ~Class_00022508();
+    u8 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 unk29;
 };
 #endif
 
@@ -365,14 +378,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000226B8 is data (vptr = label - 8 + 8) */
-class Class_000226B8 {
-public:
-    virtual ~Class_000226B8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV19Class_000226B8_v271 is data (vptr = label - 8 + 8) */
 class Class_000226B8_v271 {
 public:
@@ -446,14 +451,6 @@ public:
 class Class_00021950 : public Class_000227B8_3 {
 public:
     virtual ~Class_00021950();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00022B58 is data (vptr = label - 8 + 8) */
-class Class_00022B58 {
-public:
-    virtual ~Class_00022B58();
 };
 #endif
 
@@ -561,6 +558,22 @@ class Mp_00005B94 : public paf::MiconPointee {
 #ifdef __cplusplus
 /* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00005BC4) */
 class Mp_00005BC4 : public paf::MiconPointee {
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00021DA8 is data (vptr = label - 8 + 8) */
+class Class_00021DA8 : public Class_00022578 {
+public:
+    Class_00021DA8(s32 owner);
+    virtual ~Class_00021DA8();
+    void Init() __asm__("func_00004048");
+
+    u8 pad18[0x8];
+    paf::SurfaceRCPtr<paf::Surface> tex;    /* 0x20 */
+    paf::MiconRCPtr<Mp_00005B94> unk24;
+    paf::MiconRCPtr<Mp_00005BC4> unk28;
+    u8 pad2C[0x8];
 };
 #endif
 
@@ -1315,7 +1328,19 @@ public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_00011180();
+    Arr_00011180(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_000111F8");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000226B8 is data (vptr = label - 8 + 8) */
+class Class_000226B8 {
+public:
+    Class_000226B8();
+    virtual ~Class_000226B8();
+
+    Arr_00011180 unk4;
 };
 #endif
 
@@ -1337,8 +1362,39 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n) __asm__("func_000190E0");
+    void ReserveAtLeast(s32 n) __asm__("func_0001717C");
     void PushBack(const VStr &s);
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022B58 is data (vptr = label - 8 + 8) */
+class Class_00022B58 {
+public:
+    Class_00022B58(s32 n);
+    virtual ~Class_00022B58();
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00022738 is data (vptr = label - 8 + 8) */
+class Class_00022738 : public Class_00022B58 {
+public:
+    Class_00022738(s32 n);
+    virtual ~Class_00022738();
+    u8 pad2C[0x4];
+    s32 unk30;
+    s8 unk34;
 };
 #endif
 
@@ -1411,6 +1467,7 @@ typedef struct Class_00021950 Class_00021950;
 typedef struct Class_00021CA0 Class_00021CA0;
 typedef struct Class_00021CA0_2 Class_00021CA0_2;
 typedef struct Class_00021CA0_3 Class_00021CA0_3;
+typedef struct Class_00021DA8 Class_00021DA8;
 typedef struct Class_00021DC0 Class_00021DC0;
 typedef struct Class_00021DD0 Class_00021DD0;
 typedef struct Class_00021E38 Class_00021E38;
@@ -1429,6 +1486,7 @@ typedef struct Class_000226A0 Class_000226A0;
 typedef struct Class_000226B8 Class_000226B8;
 typedef struct Class_000226B8_v271 Class_000226B8_v271;
 typedef struct Class_000226D0 Class_000226D0;
+typedef struct Class_00022738 Class_00022738;
 typedef struct Class_00022778 Class_00022778;
 typedef struct Class_000227B8 Class_000227B8;
 typedef struct Class_000227B8_2 Class_000227B8_2;
@@ -1528,6 +1586,14 @@ struct Class_00021CA0_2 {
 struct Class_00021CA0_3 {
     void *vptr;
 };
+struct Class_00021DA8 {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+};
 struct Class_00021DC0 {
     void *vptr;
 };
@@ -1571,6 +1637,20 @@ struct Class_000224F8 {
 };
 struct Class_00022508 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 pad1E[0x2];
+    s32 unk20;
+    s32 unk24;
+    u8 unk28;
+    u8 unk29;
 };
 struct Class_00022518 {
     void *vptr;
@@ -1609,6 +1689,19 @@ struct Class_000226B8_v271 {
 struct Class_000226D0 {
     void *vptr;
 };
+struct Class_00022738 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 pad20[0x10];
+    s32 unk30;
+    s8 unk34;
+};
 struct Class_00022778 {
     void *vptr;
 };
@@ -1627,6 +1720,13 @@ struct Class_000227B8_3 {
 };
 struct Class_00022B58 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_00022B58_2 {
     void *vptr;

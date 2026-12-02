@@ -384,9 +384,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015654);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015758);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", _ZN14Class_000202C8C2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015A20);
+Class_000202C8::Class_000202C8(s32 n) : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
+    unk20.ReserveAtLeast(n);
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_00025560);
 
@@ -454,10 +454,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015D98);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015EDC);
 
-void func_00015F80(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
 void func_00015F90(void *arg0, s32 arg1) {
