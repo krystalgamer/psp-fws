@@ -1337,7 +1337,11 @@ s32 func_0001E7A4(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CBD4);
+VStrC func_0001CBD4(void) {
+    VAlloc a;
+
+    return VStrC(D_00024E98);
+}
 #endif
 
 #if FW_VERSION < 201

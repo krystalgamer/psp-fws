@@ -43,6 +43,8 @@ public:
     static int UpdateItems();
     static const char *WidgetType();
     int SetItemType(int, int);
+    int ScrollUp(float, PhEvent *);
+    int ScrollDown(float, PhEvent *);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -498,6 +500,14 @@ public:
     s32 capacity;
     void Reserve(s32 n) __asm__("func_00009C34");
     void PushBack(const s32 &v);
+};
+#endif
+
+#ifdef __cplusplus
+/* an object holding its list widget at +0x20 (real class unknown) */
+struct PhListOwner {
+    u8 unk0[0x20];
+    paf::PhXmList *list;
 };
 #endif
 
@@ -1691,6 +1701,7 @@ extern u8 D_0002470D;
 extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern M2C_UNK D_00024E8C;
+extern char D_00024E98[];
 extern s32 D_00024EC8;
 extern M2C_UNK D_00024EF0;
 extern s32 D_00025008;
@@ -1981,6 +1992,7 @@ void func_00006BF4(void ***);
 void func_00006C40(struct Unk_vt_func_00006C40_arg0 **arg0, struct Unk_vt_func_00006C40_arg1 **arg1);
 s32 func_00006E78(s32);
 void func_00006EA8(void *arg0);
+s32 func_00006F04(void *arg0, f32 time);
 M2C_UNK func_00007000(...);
 void func_000071D8(s32 arg0, s32 arg1, s32 arg2);
 void func_0000729C(void ***);
@@ -2169,13 +2181,18 @@ s32 func_00012C1C(void);
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00012CEC(void *p, s32 *v);
 s32 func_00012D5C(void);
+void func_00012D60(s32 a);
 s32 func_00012D7C(s32 *arg0, s32 arg1);
+void func_00012D9C(PhListOwner *obj);
 s32 func_00012DC0_v260(void);
 s32 func_00012DC8(void);
 s32 func_00012DD0(void);
 void *func_00012DE4(...);
 M2C_UNK func_00012E58(s32);
-s32 func_00012E9C(M2C_UNK, M2C_UNK);
+s32 func_00012E9C(s32, s32);
+/* the same function called with one argument (a C++ default argument?) */
+void *func_00012E9C_1(s32) __asm__("func_00012E9C");
+void func_00012F24(s32 a, s32 b);
 M2C_UNK func_00013074(s32, s32, M2C_UNK);
 s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
@@ -2279,8 +2296,8 @@ void func_0001B4E8(void *arg0);
 void func_0001B52C(s32 arg0);
 void func_0001B674(struct Unk_func_0001B674_0 *arg0);
 s32 func_0001B718(s32);
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0);
-s32 func_0001B778(s32);
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time);
+s32 func_0001B778(s32 arg0);
 s32 func_0001B7B4(s32);
 void func_0001B880(s32 arg0, s32 arg1);
 void func_0001B8BC(void);
@@ -2299,6 +2316,9 @@ u64 func_0001C9E8(void *self);
 VStrC func_0001CA60(const PhStrHolder *h);
 #endif
 s32 func_0001CB00(void);
+#ifdef __cplusplus
+VStrC func_0001CBD4(void);
+#endif
 s32 func_0001CC7C(s32);
 s32 func_0001CDD4(void *arg0);
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
@@ -2390,6 +2410,7 @@ void func_00021E00(s32 **arg0);
 void func_00021E38(s32 **arg0);
 s32 func_00021E50(s32, s32, s32, s32);
 void func_00021E58(s32 arg0, s32 arg1);
+void func_00021EC4(PhListOwner *obj);
 s32 func_00021F20(s32);
 s32 func_00021FDC(s32, s32);
 s32 func_00022604(s32, void *);

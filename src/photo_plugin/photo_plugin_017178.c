@@ -1254,41 +1254,51 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B6D0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close((bool) 0);
     arg0->pad0[0x1E] = 0;
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close();
     arg0->pad0[0x1D] = 0;
 }
 #endif
 
 #if FW_VERSION >= 271
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close((bool) 0);
     M2C_FIELD(arg0, s8 *, 0x52) = 0;
 }
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close((bool) 0);
     M2C_FIELD(arg0, s8 *, 0x2F) = 0;
 }
 #endif
 
 #if FW_VERSION == 201
-void func_0001B74C(struct Unk_func_0001B74C_0 *arg0) {
+void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
     vsh::Infobar_Close((bool) 0);
     arg0->unk1F = 0;
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0001B778(s32 arg0) {
+    if (((u8 *) arg0)[0x1D]) {
+        func_0001B74C((struct Unk_func_0001B74C_0 *) arg0, 0.0f);
+        return;
+    }
+    return func_00006F04((void *) arg0, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B778);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B7B4);
 
@@ -2743,7 +2753,13 @@ s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012CEC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D60);
+void func_00012D60(s32 a) {
+    void *r = func_00012E9C_1(a);
+
+    if (r != NULL) {
+        func_00012F24(a, (s32) r);
+    }
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;
@@ -3290,7 +3306,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021B78);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021E58);
 
+#if FW_VERSION < 150
+void func_00021EC4(PhListOwner *obj) {
+    if (obj->list != NULL) {
+        obj->list->ScrollUp(500.0f, NULL);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021EC4);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00013FEC);
@@ -3339,7 +3363,11 @@ void func_00022BF8(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D9C);
+void func_00012D9C(PhListOwner *obj) {
+    if (obj->list != NULL) {
+        obj->list->ScrollDown(500.0f, NULL);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012DD4);
 
