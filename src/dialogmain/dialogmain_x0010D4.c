@@ -572,7 +572,40 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026F0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EDC);
+void func_00001EDC(void) {
+    s32 percent;
+    s32 charging;
+    paf::PhWidget *battery;
+    paf::PhWidget *shadow;
+    s32 i;
+
+    percent = scePowerGetBatteryLifePercent();
+    if (percent < 0) {
+        return;
+    }
+    charging = scePowerIsBatteryCharging();
+    if (charging < 0) {
+        return;
+    }
+    battery = (paf::PhWidget *) D_0000A288->FindWidget(D_00007288);
+    shadow = (paf::PhWidget *) D_0000A288->FindWidget(D_00007290);
+    DmBattLevels levels = D_00008970;
+    for (i = 0; i < 4; i++) {
+        if (percent >= levels.v[i]) {
+            f32 y = i * 0.25f;
+            battery->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            shadow->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            break;
+        }
+    }
+    if (charging != D_0000896C) {
+        if ((D_0000896C = (charging != 0)) != 0) {
+            D_0000A288->PlayAnimSequence(battery, D_00008980);
+        } else {
+            D_0000A288->PlayAnimSequence(battery, D_00008998);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201

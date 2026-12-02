@@ -131,6 +131,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a named Str_000010D4 local takes 0x14 bytes (VWStrLocal idiom) */
+class StrLocal {
+public:
+    Str_000010D4 str;
+    s32 unkC[2];
+    StrLocal(const char *s) : str(s) {}
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000059C0 {
 public:
@@ -356,6 +366,10 @@ public:
 };
 #endif
 
+typedef struct DmBattLevels {
+    s32 v[4];
+} DmBattLevels;
+
 typedef void (*func_ptr)(void);
 
 typedef float f32;
@@ -371,6 +385,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
+typedef struct StrLocal StrLocal;
 typedef struct Str_000010D4 Str_000010D4;
 typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
@@ -405,6 +420,11 @@ struct Rc_00005B74 {
 struct RebootLock {
     void *vptr;
 };
+struct StrLocal {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unkC[2];
+};
 struct Str_000010D4 {
     void *vptr;
     u8 pad4[0x4];
@@ -427,6 +447,8 @@ extern char D_00006FF0[];
 extern char D_00007074[];
 extern char D_000070A8[];
 extern char D_000070DC[];
+extern const char D_00007288[];
+extern const char D_00007290[];
 extern const DmColorTable D_0000740C;
 extern s32 D_000076E8;
 extern char D_000077F4[];
@@ -498,6 +520,10 @@ extern char D_00008960[];
 extern u8 D_00008960_v100;
 extern s32 D_00008964;
 extern s32 D_00008968;
+extern u8 D_0000896C;
+extern const DmBattLevels D_00008970;
+extern const char D_00008980[];
+extern const char D_00008998[];
 extern s32 D_000089A4;
 extern s32 D_000089A8;
 extern s32 D_000089AC;
@@ -755,6 +781,7 @@ void *func_00001A3C(void **arg0);
 #ifdef __cplusplus
 void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
+void func_00001EDC(void);
 s32 func_00001F68(void);
 void func_00001FA8(void);
 void func_00002170(s32 a, s32 b);
@@ -940,6 +967,8 @@ s32 sceNetTerm(void);
 #ifdef __cplusplus
 const wchar_t *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
 #endif
+s32 scePowerGetBatteryLifePercent(void);
+s32 scePowerIsBatteryCharging(void);
 M2C_UNK sceSystemFileFree(...);
 s32 sceSystemFileGetIndex(void *h, const char *key, s32 *idx);
 s32 sceSystemFileGetIndexInfo(void *h, s32 idx, s32 *a, s32 *b, s32 *c);
