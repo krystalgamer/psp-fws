@@ -521,8 +521,14 @@ s32 func_00006B04(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006B0C);
+#if FW_VERSION == 100
+void Class_0001F908::Print() {
+    sce_paf_private_printf("CFileSdUtil\n");
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_0001F9085PrintEv);
 #endif
 
 #if FW_VERSION >= 282
@@ -738,6 +744,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007638);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007320);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F8FC);
 #endif
 
 #if FW_VERSION < 282
@@ -1832,6 +1840,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000093A4);
 
 #if FW_VERSION < 150
 // symbol: func_0000966C
+
 u8 Class_000250E0::Get(s32 i) {
     u8 v = 0;
 

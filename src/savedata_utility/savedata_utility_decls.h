@@ -490,6 +490,7 @@ public:
 class Class_000252B8 {
 public:
     virtual ~Class_000252B8();
+    virtual void Print();       /* slot 2: prints the class name ("CFileSd") */
     void Clear() __asm__("func_0000E454");
     SuMem_00000464 unk4;
 };
@@ -500,6 +501,7 @@ public:
 class Class_0001F908 : public Class_000252B8 {
 public:
     virtual ~Class_0001F908();
+    virtual void Print();       /* "CFileSdUtil" */
 };
 #endif
 

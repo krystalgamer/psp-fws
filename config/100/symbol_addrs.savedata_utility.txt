@@ -473,3 +473,7 @@ _ZN14Class_0001FD00D0Ev = 0x0001046C; // type:func
 _ZN14Class_00025348D2Ev = 0x0000F050; // type:func
 _ZN14Class_00025348D1Ev = 0x0000F110; // type:func
 _ZN14Class_00025348D0Ev = 0x0000F1D0; // type:func
+D_0001F8FC = 0x0001F8FC; // padding + vtable header of Class_0001F908
+D_0001FBD0 = 0x0001FBD0; // vtable header of Class_000252B8
+_ZN14Class_000252B85PrintEv = 0x0000E820; // type:func
+_ZN14Class_0001F9085PrintEv = 0x00006B0C; // type:func

@@ -51,8 +51,14 @@ void func_0000E818(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000E820);
+#if FW_VERSION == 100
+void Class_000252B8::Print() {
+    sce_paf_private_printf("CFileSd\n");
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_000252B85PrintEv);
 #endif
 
 /* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
@@ -94,6 +100,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 #endif
 
 #if FW_VERSION != 271
