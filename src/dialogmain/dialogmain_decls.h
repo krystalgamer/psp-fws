@@ -32,6 +32,18 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class Framework {
+public:
+    ~Framework();
+    int Run(int speed);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhModel : public PhWidget {
 public:
     static const char *WidgetType();
@@ -75,7 +87,7 @@ typedef struct DmCtrlData {
 
 /* interface 1 of the plugin view a dialog type is handled by */
 typedef struct DmPluginIface {
-    void *unk0;
+    void (*unk0)(void);
     void (*unk4)(void);
     s32 (*unk8)(void);
 } DmPluginIface;
@@ -234,6 +246,7 @@ typedef float f32;
 
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
+typedef struct Framework Framework;
 typedef struct PhModel PhModel;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
@@ -242,6 +255,9 @@ typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 struct DateTime {
+    void *vptr;
+};
+struct Framework {
     void *vptr;
 };
 struct PhModel {
@@ -283,7 +299,11 @@ extern const paf::EventFunctionEntry D_00007FA4[];
 #endif
 extern s32 D_00007FEC;
 extern s32 D_00008034;
+#ifdef __cplusplus
+extern paf::Framework *D_000080C0;
+#endif
 extern s32 D_000080C4;
+extern u8 D_00008100[];
 extern void *D_00008204;
 extern s32 D_00008240;
 extern s32 D_00008244;
@@ -299,11 +319,29 @@ extern s32 D_00008900;
 extern DmDialogCommon *D_00008904;
 extern u8 D_00008908_v100;
 extern u8 D_00008909;
-extern void *D_0000890C;
+extern void (*D_0000890C)(void);
 extern void (*D_00008910)(void);
 extern s32 (*D_00008914)(void);
 extern s32 D_00008918;
 extern s32 D_0000891C;
+#ifdef __cplusplus
+extern paf::Module *D_00008920;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_00008924;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_00008928_v100;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0000892C;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_00008930;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_00008934;
+#endif
 extern s32 D_00008940_v100;
 #ifdef __cplusplus
 extern paf::View *D_00008944;
@@ -445,7 +483,7 @@ void func_00000130(void);
 void func_000001DC(void);
 s32 func_000001F0(void);
 s32 func_0000024C(void);
-s32 func_00000414(void);
+void func_00000414(void);
 s32 func_000004B4(void);
 s32 func_000004C8(void);
 s32 func_0000050C(void);
@@ -641,7 +679,10 @@ s32 module_start(void);
 s32 module_stop(void);
 M2C_UNK sceCccSetCTable(s32, s32);
 s32 sceCtrlPeekBufferPositive(DmCtrlData *data, s32 count);
+s32 sceGeRestoreContext(void *ctx);
+s32 sceGeSaveContext(void *ctx);
 s32 sceIoClose(s32);
+s32 sceKernelCheckCallback(void);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, DmThreadOpt *opt);
 s32 sceKernelDeleteThread(s32 id);
 s32 sceKernelExitDeleteThread(s32 status);
@@ -670,6 +711,8 @@ M2C_UNK sce_paf_private_memalign(...);
 M2C_UNK sce_paf_private_memcmp(...);
 M2C_UNK sce_paf_private_memcpy(...);
 M2C_UNK sce_paf_private_memset(...);
+void sce_paf_private_mtrim(void);
+void sce_paf_private_mtrim2(void);
 M2C_UNK sce_paf_private_printf(const char *, s32);
 M2C_UNK sce_paf_private_qsort(...);
 #if FW_VERSION == 100

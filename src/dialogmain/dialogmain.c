@@ -247,7 +247,25 @@ INCLUDE_ASM("nonmatchings/dialogmain", func_0000024C);
 INCLUDE_ASM("nonmatchings/dialogmain", func_000004B4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_00000414(void) {
+    delete D_000080C0;
+    delete D_00008920;
+    D_00008920 = 0;
+    delete D_00008924;
+    D_00008924 = 0;
+    delete D_00008928_v100;
+    D_00008928_v100 = 0;
+    delete D_0000892C;
+    D_0000892C = 0;
+    delete D_00008934;
+    D_00008934 = 0;
+    delete D_00008930;
+    D_00008930 = 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000414);
 #endif
 
@@ -386,7 +404,48 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_0000715C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+static inline void BindPlugin(const char *name) {
+    paf::View *view = (paf::View *) paf::View::Find(name);
+
+    if (view != 0) {
+        DmPluginIface *iface = (DmPluginIface *) view->GetInterface(1);
+        if (iface != 0) {
+            void (*a)(void) = iface->unk0;
+            void (*b)(void) = iface->unk4;
+            s32 (*c)(void) = iface->unk8;
+            D_0000890C = a;
+            D_00008910 = b;
+            D_00008914 = c;
+        }
+    }
+}
+
+void func_00000D68(void) {
+    D_00008908_v100 = 1;
+    switch (D_00008900) {
+    case 3:
+        BindPlugin("netplay_client_plugin");
+        break;
+    case 1:
+        BindPlugin(D_00006FF0);
+        break;
+    case 4:
+        BindPlugin(D_00007074);
+        func_00000130();
+        break;
+    case 5:
+        BindPlugin(D_000070DC);
+        break;
+    case 6:
+        BindPlugin(D_000070A8);
+        func_00000130();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000D68);
+#endif
 
 void func_00000E78(void) {
     func_00006BC4();
@@ -415,7 +474,24 @@ void func_00000DE0(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00000E04(s32 speed) {
+    sceGeSaveContext(D_00008100);
+    if (D_00008908_v100 != 0) {
+        D_00008908_v100 = 0;
+        if (D_0000890C != 0) {
+            D_0000890C();
+        }
+    }
+    sce_paf_private_mtrim();
+    sce_paf_private_mtrim2();
+    D_000080C0->Run(speed);
+    sceKernelCheckCallback();
+    sceGeRestoreContext(D_00008100);
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain", func_00000E04);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00000F4C(void) {
