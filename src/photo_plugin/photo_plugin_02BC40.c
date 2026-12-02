@@ -1179,7 +1179,18 @@ s32 func_0001A738_v100(void **a, void **b) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+Class_00024F30::~Class_00024F30() {
+    u32 i;
+
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+    this->items.Clear();
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D2Ev);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
@@ -1189,7 +1200,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D1Ev);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A84C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
 #endif
 
@@ -1519,7 +1530,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E518);
 
 #if FW_VERSION == 103
 Class_00024EC8::~Class_00024EC8() {
-    ((Str_0000389C *) ((s32) ((u8 *) this + 4)))->~Str_0000389C();
 }
 
 VStrC func_0001E5D8(const PhStrHolder *h) {

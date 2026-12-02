@@ -23,6 +23,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_000250E8);
 
 #if FW_VERSION < 150
 __asm__(".globl _ZTV14Class_000250E8\n_ZTV14Class_000250E8 = D_000250E8 - 8\n");
+__asm__(".globl _ZTV14Class_000250D0\n_ZTV14Class_000250D0 = D_000250D0 - 8\n");
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

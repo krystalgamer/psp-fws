@@ -155,30 +155,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
-class Class_00024EC8 {
-public:
-    virtual ~Class_00024EC8();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_00024F30 {
-public:
-    virtual ~Class_00024F30();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00024EF0 is data (vptr = label - 8 + 8) */
-class Class_00024EF0 : public Class_00024F30 {
-public:
-    virtual ~Class_00024EF0();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
 class Class_00024FA8_2 {
 public:
@@ -215,62 +191,6 @@ public:
 class Class_00024EC8_2 : public Class_00024FE0_2 {
 public:
     virtual ~Class_00024EC8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00025068 is data (vptr = label - 8 + 8) */
-class Class_00025068 : public Class_00024F30 {
-public:
-    virtual ~Class_00025068();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_000250D0 {
-public:
-    virtual ~Class_000250D0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
-class Class_00025020 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00025020_2 is data (vptr = label - 8 + 8) */
-class Class_00025020_2 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00025020_3 is data (vptr = label - 8 + 8) */
-class Class_00025020_3 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020_3();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
-class Class_000250E8 {
-public:
-    virtual ~Class_000250E8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
-class Class_000250E8_2 : public Class_000250D0 {
-public:
-    virtual ~Class_000250E8_2();
 };
 #endif
 
@@ -759,6 +679,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
+class Class_00024EC8 {
+public:
+    virtual ~Class_00024EC8();
+    Str_0000389C name;          /* +0x04 */
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
 class Class_00025008 {
 public:
@@ -774,6 +703,55 @@ public:
     virtual ~Class_00024FA8();
     u8 unk10[0xC];
     Str_0000389C name2;         /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* owns three maps */
+/* a map owned by it (the map dtor is func_000206AC) */
+class PhOwnedMap {
+public:
+    ~PhOwnedMap();
+};
+class Class_000250D0 : public Class_00024EC8 {
+public:
+    virtual ~Class_000250D0();
+    u8 unk10[0x4];
+    PhOwnedMap *map0;           /* +0x14 */
+    PhOwnedMap *map1;           /* +0x18 */
+    PhOwnedMap *map2;           /* +0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
+class Class_00025020 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025020_2 is data (vptr = label - 8 + 8) */
+class Class_00025020_2 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00025020_3 is data (vptr = label - 8 + 8) */
+class Class_00025020_3 : public Class_000250D0 {
+public:
+    virtual ~Class_00025020_3();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
+class Class_000250E8_2 : public Class_000250D0 {
+public:
+    virtual ~Class_000250E8_2();
 };
 #endif
 
@@ -1402,17 +1380,6 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
-class Arr_0001E1E4 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    ~Arr_0001E1E4();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001E224 {
 public:
     VArrElem *data;
@@ -1436,17 +1403,6 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0001F8C4 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    ~Arr_0001F8C4();
 };
 #endif
 
@@ -1699,6 +1655,89 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Arr_0001E1E4Alloc {
+public:
+    ~Arr_0001E1E4Alloc() {}
+};
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001E1E4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0001E1E4Alloc alloc;
+    ~Arr_0001E1E4();
+    /* (the same instance as Arr_0001E364) */
+    void Clear() __asm__("_ZN12Arr_0001E3645ClearEv");
+    u32 Size() const {
+        return count;
+    }
+    class PhOwned *&At(u32 i) {
+        return ((class PhOwned **) data)[i];
+    }
+};
+#endif
+
+#ifdef __cplusplus
+class Arr_0001F8C4Alloc {
+public:
+    ~Arr_0001F8C4Alloc() {}
+};
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001F8C4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    Arr_0001F8C4Alloc alloc;
+    ~Arr_0001F8C4();
+    u32 Size() const {
+        return count;
+    }
+    class PhOwned *&At(u32 i) {
+        return ((class PhOwned **) data)[i];
+    }
+};
+#endif
+
+#ifdef __cplusplus
+/* owns the objects of its array */
+class Class_00024F30 : public Class_00024FA8 {
+public:
+    virtual ~Class_00024F30();
+    u8 unk28[0x14];
+    Arr_0001E1E4 items;         /* +0x3C */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00024EF0 is data (vptr = label - 8 + 8) */
+class Class_00024EF0 : public Class_00024F30 {
+public:
+    virtual ~Class_00024EF0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00025068 is data (vptr = label - 8 + 8) */
+class Class_00025068 : public Class_00024F30 {
+public:
+    virtual ~Class_00025068();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
+class Class_000250E8 : public Class_00024EC8 {
+public:
+    virtual ~Class_000250E8();
+    u8 unk10[0x4];
+    PhOwned *child;             /* +0x14 */
+    Arr_0001F8C4 items;         /* +0x18 */
+};
+#endif
+
+#ifdef __cplusplus
 /* an object with a word array at +0x10 (real class unknown) */
 struct PhArrAt10 {
     u8 unk0[0x10];
@@ -1773,9 +1812,11 @@ typedef struct Arr_0000970CAlloc Arr_0000970CAlloc;
 typedef struct Arr_0001362C Arr_0001362C;
 typedef struct Arr_0001362CAlloc Arr_0001362CAlloc;
 typedef struct Arr_0001E1E4 Arr_0001E1E4;
+typedef struct Arr_0001E1E4Alloc Arr_0001E1E4Alloc;
 typedef struct Arr_0001E224 Arr_0001E224;
 typedef struct Arr_0001E364 Arr_0001E364;
 typedef struct Arr_0001F8C4 Arr_0001F8C4;
+typedef struct Arr_0001F8C4Alloc Arr_0001F8C4Alloc;
 typedef struct Arr_0001F994 Arr_0001F994;
 typedef struct Arr_0001FA64 Arr_0001FA64;
 typedef struct Arr_0001FAA4 Arr_0001FAA4;
@@ -1838,6 +1879,7 @@ typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
 typedef struct PhOwned PhOwned;
+typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhSRender PhSRender;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
@@ -1874,6 +1916,9 @@ struct Arr_0001362CAlloc {
 struct Arr_0001E1E4 {
     void *vptr;
 };
+struct Arr_0001E1E4Alloc {
+    void *vptr;
+};
 struct Arr_0001E224 {
     void *vptr;
 };
@@ -1881,6 +1926,9 @@ struct Arr_0001E364 {
     void *vptr;
 };
 struct Arr_0001F8C4 {
+    void *vptr;
+};
+struct Arr_0001F8C4Alloc {
     void *vptr;
 };
 struct Arr_0001F994 {
@@ -1933,9 +1981,17 @@ struct Class_00024EC8_2 {
 };
 struct Class_00024EF0 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_00024F30 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_00024F70 {
     void *vptr;
@@ -1971,24 +2027,40 @@ struct Class_00025008_2 {
 };
 struct Class_00025020 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_00025020_2 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_00025020_3 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_00025068 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0xC];
+    u8 pad1C[0xC];
+    u8 unk28[0x14];
 };
 struct Class_000250D0 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_000250E8 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_000250E8_2 {
     void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x4];
 };
 struct Class_000260E8 {
     void *vptr;
@@ -2104,6 +2176,9 @@ struct PhNumSpin {
     void *vptr;
 };
 struct PhOwned {
+    void *vptr;
+};
+struct PhOwnedMap {
     void *vptr;
 };
 struct PhSRender {
