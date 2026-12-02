@@ -55,7 +55,11 @@ public:
 /* vtable _ZTV14Class_00011AE8 is data (vptr = label - 8 + 8) */
 class Class_00011AE8 {
 public:
+#if FW_VERSION == 100
+    virtual ~Class_00011AE8() {}
+#else
     virtual ~Class_00011AE8();
+#endif
 };
 #endif
 
@@ -1133,6 +1137,7 @@ int GameKillTimer(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler11KillTime
 #endif
 /* func_00005F40: the callback registered with View::GetInterface(1) (1.00); func_00006030 takes its address as data */
 void GameOnInterfaceEvent(s32 ev) __asm__("func_00005F40");
+s32 Heap_Free(void *heap, s32 a, void *p);
 void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
