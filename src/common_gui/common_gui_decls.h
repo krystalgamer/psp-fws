@@ -12,10 +12,130 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
 namespace paf {
-class PhList {
+/* refcounted resource base */
+class MiconPointee {
+public:
+    void AddRef();
+    void Release();
+};
+class MovieResource : public MiconPointee {
+};
+class MusicResource : public MiconPointee {
+public:
+    u8 unk0[0x10];
+    u32 size;   /* 0x10 */
+};
+/* paf's smart pointer for MiconPointee-derived resources */
+template <class T> class MiconRCPtr {
+public:
+    MiconRCPtr(T *p = 0);
+    ~MiconRCPtr() {
+        if (ptr != 0) {
+            ptr->Release();
+        }
+    }
+    void AddRef();
+
+    T *ptr;
+};
+/* a cross-media-bar item */
+class PhXmItem : public PhWidget {
+public:
+    int SetLabelAlpha(float a, float t1, float t2);
+    int BlinkStart(float t);
+};
+class PhMicon : public PhWidget {
+public:
+    int GetMovie(MiconRCPtr<MovieResource> &movie) const;
+    int GetMusic(MiconRCPtr<MusicResource> &music) const;
+    bool IsPlaying(int a) const;
+    int Play();
+    int Stop();
+    int SetMovie(MiconRCPtr<MovieResource> const &movie, bool b);
+    int SetMusic(MiconRCPtr<MusicResource> const &music);
+};
+#if FW_VERSION == 100
+/* this module's template instances (common_gui_00164C) */
+template <> MiconRCPtr<MovieResource>::MiconRCPtr(MovieResource *p);
+template <> MiconRCPtr<MusicResource>::MiconRCPtr(MusicResource *p);
+template <> void MiconRCPtr<MovieResource>::AddRef();
+template <> void MiconRCPtr<MusicResource>::AddRef();
+template <> SurfaceRCPtr<Surface>::SurfaceRCPtr(Surface *p);
+#endif
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    int SetModel(void *model, int a);
+    void SetCurrentMotion(int motion, float t);
+    int SetFrameRepeat(int n);
+    int GetCurrentMotion() const;
+    float GetFrame() const;
+    int SetFrameRate(float rate);
+    int SetFrame(float frame);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+/* this module's SurfaceRCPtr<Surface> template instances (defined in common_gui_000438/0016E8) */
+extern "C++" {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+}
+#endif
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
+/* the wide string (empty = the PRX_ZERO sentinel); assignment is func_00000438 here */
+/* the (empty) allocator the string ctors take by default. Its user-declared destructor makes the
+   default-argument temporary take a 16-byte stack slot (the "extra frame slot" of 1.00 code) */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+class VWStr {
+public:
+    VWStr(const wchar_t *s, const VAlloc &a = VAlloc()) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        *this = (const u16 *) s;
+    }
+    ~VWStr();
+    VWStr &operator=(const u16 *s) __asm__("func_00000438");
+    VWStr &Assign(const u16 *s, s32 n) __asm__("func_00000488");
+
+    u16 *buf;   /* 16-bit characters (the compiler's wchar_t is 32-bit) */
+    s32 len;
+    s32 unk8;
+};
+#endif
+
+#ifdef __cplusplus
+namespace paf {
+class PhList : public PhWidget {
 public:
     int Redraw();
+    int SetItemNum(int n);
+};
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): non-zero selects the second list item height */
 };
 }
 #endif
@@ -35,6 +155,9 @@ namespace vsh {
     int ShowButtonNavigation_Back(bool show);
     int ShowButtonNavigation_Option(bool show);
     int Infobar_IsOpened();
+    VWStr SetButtonNavigationString_Enter(const wchar_t *s);
+    VWStr SetButtonNavigationString_Back(const wchar_t *s);
+    VWStr SetButtonNavigationString_Option(const wchar_t *s);
 }
 }
 #if FW_VERSION < 260
@@ -56,15 +179,54 @@ public:
 }
 #endif
 
+#ifdef __cplusplus
+/* message dialog context: the paf box and the user callbacks */
+struct CgDialogCtx {
+    paf::MessageBox *box;
+    void (*done)(s32 result, s32 arg);
+    void (*space)(paf::MessageBox::SpaceInfo *info, s32 arg);
+    s32 arg;
+};
+#endif
+
+#ifdef __cplusplus
+/* a page switch done on close: activate one page, close another */
+struct CgPageSwitch {
+    u8 unk0[0x10];
+    paf::View *view;        /* 0x10 */
+    const char *close;      /* 0x14 */
+    const char *activate;   /* 0x18 */
+};
+struct CgTextBox {
+    u8 unk0[0x10];
+    paf::PhWidget *text;    /* 0x10 */
+};
+#endif
+
 /* interface 1 of the "system_plugin" view (function table) */
 typedef struct CgSysIface {
-    void *unk0[16];
+    void *unk0[13];
+    void (*unk34)(s32 a, float f);  /* option menu shown (0) / hidden (1) */
+    void *unk38[2];
     int (*unk40)(void);         /* infobar opened? */
     void *unk44[9];
     int (*unk68)(bool show);    /* button navigation: enter */
     int (*unk6C)(bool show);    /* back */
     int (*unk70)(bool show);    /* option */
+#ifdef __cplusplus
+    VWStr (*unk74)(const wchar_t *s);   /* button navigation strings: enter */
+    VWStr (*unk78)(const wchar_t *s);   /* back */
+    VWStr (*unk7C)(const wchar_t *s);   /* option */
+#endif
 } CgSysIface;
+
+#ifdef __cplusplus
+/* a text with its focus texture */
+struct CgTextItem {
+    VWStr text;
+    paf::SurfaceRCPtr<paf::Surface> tex;  /* 0xC */
+};
+#endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000037F0 is data (vptr = label - 8 + 8) */
@@ -88,6 +250,40 @@ class Class_00008148 {
 public:
     virtual ~Class_00008148();
 };
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+/* a content information panel (layout checked for 1.00 only) */
+class ContentInfo {
+public:
+    ~ContentInfo();
+    void Show(float a, float b);
+    void InitPos();
+    void Home(float t1, float t2);
+    void Hide(float t1, float t2);
+    void DeleteMotion(float t1, float t2);
+    int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
+    int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
+
+    s32 unk0;
+    paf::PhWidget *unk4;
+    paf::PhWidget *unk8;
+    paf::PhWidget *unkC;
+    paf::PhXmItem *unk10;
+    paf::PhModel *unk14;
+    paf::PhMicon *unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    u8 unk2C;   /* shown */
+    vec4 unk30; /* icon position */
+    vec4 unk40;
+};
+}
+}
 #endif
 
 struct Unk_func_000008A8_temp_a0 {
@@ -154,8 +350,18 @@ typedef void (*func_ptr)(void);
 typedef struct Class_000037F0 Class_000037F0;
 typedef struct Class_000037F0_2 Class_000037F0_2;
 typedef struct Class_00008148 Class_00008148;
+typedef struct ContentInfo ContentInfo;
+typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
+typedef struct MiconPointee MiconPointee;
+typedef struct MovieResource MovieResource;
+typedef struct MusicResource MusicResource;
 typedef struct PhList PhList;
+typedef struct PhMicon PhMicon;
+typedef struct PhModel PhModel;
+typedef struct PhXmItem PhXmItem;
+typedef struct VAlloc VAlloc;
+typedef struct VWStr VWStr;
 struct Class_000037F0 {
     void *vptr;
 };
@@ -168,27 +374,73 @@ struct Class_00008148 {
 struct MessageDialog {
     void *vptr;
 };
+struct MiconPointee {
+    void *vptr;
+};
+struct MovieResource {
+    void *vptr;
+};
 struct PhList {
     void *vptr;
+};
+struct PhMicon {
+    void *vptr;
+};
+struct PhModel {
+    void *vptr;
+};
+struct PhXmItem {
+    void *vptr;
+};
+struct VAlloc {
+    void *vptr;
+};
+struct VWStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 #endif
 
 extern func_ptr D_00003234[];
 extern char D_00003250[];
+extern const wchar_t D_00003260[];
 extern s32 D_00003264;
 #if FW_VERSION < 260
 extern const wchar_t D_00003284[];
 #endif
 extern char D_00003314[];
+extern char D_00003324[];
+extern char D_00003438[];
+extern const float D_00003768[];
 extern M2C_UNK D_000037F0;
 extern M2C_UNK D_00003920;
-extern s32 D_00003934;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00003934;
+#endif
 extern char D_0000393C[];
 extern s32 D_00003B00;
 extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern const float D_000061A0;
+extern const float D_000061A4;
+extern const float D_000061A8;
+extern const float D_000061AC;
+extern const float D_000061B0;
+extern const float D_000061B4;
+extern s32 D_00006300;
+#ifdef __cplusplus
+extern paf::PhWidget *D_000064F4;
+#endif
+#ifdef __cplusplus
+extern paf::PhList *D_0000653C;
+#endif
+#ifdef __cplusplus
+extern paf::PhList *D_00006540;
+#endif
+extern s32 D_00006544;
 extern M2C_UNK D_00008148;
 extern s32 D_0000826C;
 extern s32 D_000082A0;
@@ -214,8 +466,6 @@ void _ZN3vsh15GetString_EnterEv(void);
 void _ZN3vsh16GetString_CancelEv(void);
 void _ZN3vsh16GetString_OptionEv(void);
 M2C_UNK func_00000000(...);
-void func_00000438(s32 arg0, s32 arg1);
-s32 func_00000488(s32, s32, s32);
 #if FW_VERSION < 260
 const wchar_t *func_000005CC(const char *name, Locale locale);
 #else
@@ -224,18 +474,34 @@ s32 func_000005CC(s32);
 void func_0000061C(void);
 void func_0000063C(void);
 void func_000006DC(void);
+#if FW_VERSION == 100
+void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<paf::Surface> *o);
+#else
 void func_00000888(void **arg0, void **arg1);
+#endif
 void func_000008A8(void **arg0);
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_000009F0(CgPageSwitch *p);
+s32 func_00000AC8(s32 type, CgTextItem *item);
+void func_00000D4C(s32 kind);
+void func_00000E24(s32 result, CgDialogCtx *ctx);
+void func_00000EB4(CgDialogCtx *ctx);
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
+void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx);
 void func_00000F4C(void *arg0, s32 arg1);
 void func_00000F6C(struct Unk_func_00000F6C_0 *arg0, s32 arg1);
-s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, float f, s32 a8, s32 a9, s32 a10);
+s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, float f);
 void func_000017BC(void);
 void func_000017C4(void);
 void func_000017CC(void);
-void func_0000295C(s32 a0, s32 a1, s32 a2, paf::View *view);
+#ifdef __cplusplus
+void func_000018B0(vsh::ContentInfo *info);
+#endif
+#ifdef __cplusplus
+void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info);
+#endif
+void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
 void func_00002CE8(void);
 void func_00002D08(void);
@@ -243,13 +509,33 @@ void func_00002D28(M2C_UNK **arg0);
 void func_00002D38(M2C_UNK **arg0);
 void func_00002D60(void);
 M2C_UNK func_00002DB8(...);
+#ifdef __cplusplus
+void func_00002DC0(vsh::ContentInfo *info, const vec4 &v, float t1, float t2);
+#endif
+#ifdef __cplusplus
+void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
+#ifdef __cplusplus
+s32 func_00003028(vsh::ContentInfo *info, void *model);
+#endif
+#if FW_VERSION != 100
 void func_00003508(void **arg0, void *arg1);
+#endif
+#if FW_VERSION != 100
 void func_00003528(s32 *arg0, s32 arg1);
+#endif
+#if FW_VERSION != 100
 void func_00003548(s32 *arg0, s32 arg1);
+#endif
+#if FW_VERSION != 100
 s32 func_00003588(s32);
+#endif
+#if FW_VERSION != 100
 s32 func_000035B8(s32);
+#endif
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_00003894(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_000038B0(CgPageSwitch *p);
 bool func_00003A50(s32 type);
 void func_000044F8(void);
 void func_00005F5C(struct Unk_sceVshCommonGui_88F5E3A8_0 *arg0, s32 arg1, s32 arg2);
@@ -296,6 +582,7 @@ void sceVshCommonGui_8F414E35(s32 *arg0);
 void sceVshCommonGui_9F196654(s32 *arg0);
 void sceVshCommonGui_9F41313E(void *arg0, s32 arg1, s32 arg2);
 s32 sceVshCommonGui_A06734FF(s32 plane, s32 msg, s32 type, s32 cb, s32 a4, s32 a5, s32 a6, s32 a7, float f);
+s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind);
 s32 sceVshCommonGui_C1660004(void);
 void sceVshCommonGui_C9529428(void);
 #if FW_VERSION < 260
@@ -305,7 +592,12 @@ void sceVshCommonGui_DDDE22B1(s32 *arg0);
 void sceVshCommonGui_E9B8D6AB(void);
 M2C_UNK *sceVshCommonGui_EBB7B7DE(void);
 void sceVshCommonGui_EC899EBE(void);
-s32 sce_paf_private_wcslen(s32);
+void sce_paf_private_free2(void *p);
+void *sce_paf_private_malloc2(u32 size);
+void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
+int sce_paf_private_printf(const char *fmt, ...);
+int sce_paf_private_strcmp(const char *a, const char *b);
+s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
 }

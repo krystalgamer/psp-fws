@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -16,13 +17,22 @@ Str_000010D4::~Str_000010D4() {
     }
 }
 
-void func_0000138C(void) {
-    func_00001544();
+void func_0000138C(VMap *m) {
+    func_00001544(m);
 }
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000011EC);
+// symbol: func_000011EC
+VStr &VStr::operator=(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
+    }
+    return Assign(s, n);
+}
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
@@ -39,7 +49,9 @@ VStr &VStr::operator=(const VStr &o) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001544);
+void func_00001544(VMap *m) {
+    m->Clear();
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000012D0);
 
@@ -148,7 +160,13 @@ s32 module_reboot_before(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000018F0);
+void func_000018F0(paf::PhWidget *w) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(w);
+
+    if (model != 0) {
+        model->SetPatchDivide(4);
+    }
+}
 
 void func_00001A08(void) {
     ((paf::View *) (D_0000A288))->paf::View::PageClose((char const*) (&D_000088C4));
@@ -510,7 +528,9 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EDC);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000230C);
+void func_0000230C(void) {
+    D_0000A2C0 = paf::DateTime::Now().month;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000020AC);
 
@@ -633,10 +653,27 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003824);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000038C4);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003998);
+void func_00003998(u8 a, float f) {
+    func_00003824(a, f);
+    func_000038C4(a, f);
+}
+#endif
 
+#if FW_VERSION == 100
+void func_00003AFC(s32 motion, float t) {
+    paf::PhModel *model = (paf::PhModel *) D_00008944->FindWidget(D_00008D98);
+
+    if (__builtin_expect(model != 0, 0)) {
+        model->SetCurrentMotion(motion, t);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003AFC);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003B68);
 #endif
 
@@ -661,7 +698,13 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000402C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000037D8);
+void func_000037D8(void) {
+    if (D_0000A288->PageRoot(D_000088C4) != 0) {
+        D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0), D_00008E1C);
+        D_00008960_v100 = 0;
+        func_00003B68(100.0f, 1);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -740,13 +783,28 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C88);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004358);
+void func_00004358(s32 kind) {
+    paf::PhWidget *root = (paf::PhWidget *) D_0000A288->PageRoot(D_00008ED8);
+
+    if (root != 0) {
+        switch (kind) {
+        case 0:
+            D_0000A288->PlayAnimSequence(root, D_00008EE8);
+            break;
+        case 1:
+            D_0000A288->PlayAnimSequence(root, D_000077F4);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BFC);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C98);
+void func_00004C98(paf::PhWidget *w, s32 a1, s32 a2, paf::PhWidget *target) {
+    w->LookAt(target, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
 #endif
@@ -1202,7 +1260,14 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006174);
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005838);
+s32 func_00005838(s32 n) {
+    s32 r = (n * 3) % 4;
+
+    if (r > 0) {
+        return 4 - r;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005874);
 
@@ -1366,7 +1431,19 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000069B8);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006BB8);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_00005F40(void) {
+    s32 r = func_000060FC();
+    s32 a = 2;
+    if (r >= 0) {
+        a = r;
+    }
+    func_00005E78(a);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005F40);
 #endif
 
@@ -1398,11 +1475,29 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00007178);
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000071BC);
 #endif
 
-#if FW_VERSION < 103
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005F74);
+#if FW_VERSION == 100
+s32 func_00005F74(s32 a, s32 event) {
+    switch (event) {
+    case 1:
+        if (D_00008A18 != 0) {
+            D_00008A18();
+        }
+        func_00005E08(2);
+        break;
+    case 2:
+        if (D_00008A1C != 0) {
+            D_00008A1C();
+        }
+        func_00005E08(0);
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005F74);
+
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006A98);
 #endif
 

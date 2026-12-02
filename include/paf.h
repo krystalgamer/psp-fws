@@ -99,7 +99,7 @@ public:
     virtual int vfunc74(int id, vec4 const &v);            /* +0x74 (1.00; impose: style 0x17) */
     virtual int SetStyle(int, int, bool);                  /* +0x78 */
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
-    PAF_VSLOT(20);
+    virtual int vfunc80(int id, int style, float value);   /* +0x80 (1.00; common_gui: list style 0x1B) */
     virtual int vfunc84(int id, int type, vec4 const &v); /* +0x84 (1.00; ncp: list column 0x10 position) */
     PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24);
     virtual int vfunc94(int id, float &v);                 /* +0x94 (1.00; osk: style 0x12 = text width?) */
@@ -258,6 +258,10 @@ public:
 
 class MessageBox {
 public:
+    struct SpaceInfo {
+        u8 unk0[0x10];              /* size not verified (<= 0x10: common_gui 1.00) */
+    };
+    int GetSpaceInfo(SpaceInfo *info);
     int HideDelete();
     void SetColor(float, float, float, float);
 };

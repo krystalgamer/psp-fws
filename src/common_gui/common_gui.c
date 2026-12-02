@@ -137,6 +137,7 @@ INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh25ShowButtonNavigation_BackEb);
 
 #if FW_VERSION < 201
 // symbol: _ZN3vsh27ShowButtonNavigation_OptionEb
+
 int vsh::ShowButtonNavigation_Option(bool show) {
     paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
     CgSysIface *iface;
@@ -159,10 +160,64 @@ INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh27ShowButtonNavigation_OptionEb);
 INCLUDE_ASM("nonmatchings/common_gui", sceVshCommonGui_DE8FC339);
 #endif
 
-#if FW_VERSION < 350
+#if FW_VERSION < 201
+// symbol: _ZN3vsh31SetButtonNavigationString_EnterEPKw
+
+VWStr vsh::SetButtonNavigationString_Enter(const wchar_t *s) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
+    CgSysIface *iface;
+
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            return iface->unk74(s);
+        }
+    }
+    return VWStr(D_00003260);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh31SetButtonNavigationString_EnterEPKw);
+#endif
 
+#if FW_VERSION < 201
+// symbol: _ZN3vsh30SetButtonNavigationString_BackEPKw
+
+VWStr vsh::SetButtonNavigationString_Back(const wchar_t *s) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
+    CgSysIface *iface;
+
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            return iface->unk78(s);
+        }
+    }
+    return VWStr(D_00003260);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh30SetButtonNavigationString_BackEPKw);
+#endif
 
+#if FW_VERSION < 201
+// symbol: _ZN3vsh32SetButtonNavigationString_OptionEPKw
+VWStr vsh::SetButtonNavigationString_Option(const wchar_t *s) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00003250);
+    CgSysIface *iface;
+
+    if (sys != 0) {
+        iface = (CgSysIface *) sys->GetInterface(1);
+        if (iface != 0) {
+            return iface->unk7C(s);
+        }
+    }
+    return VWStr(D_00003260);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/common_gui", _ZN3vsh32SetButtonNavigationString_OptionEPKw);
 #endif
