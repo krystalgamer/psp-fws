@@ -1266,7 +1266,27 @@ s32 func_000231F4(const char *a, const char *b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023290);
+void *func_00023290(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *)) {
+    const char *base;
+    s32 lim;
+    s32 cmp;
+    const void *p;
+
+
+    lim = (s32)base0;
+    base = (const char *)lim;
+    for (lim = nmemb; lim != 0; lim >>= 1) {
+        p = base + (lim >> 1) * size;
+        cmp = (*compar)(key, p);
+        if (cmp == 0)
+            return (void *)p;
+        if (cmp > 0) {
+            base = (const char *)p + size;
+            lim--;
+        }
+    }
+    return 0;
+}
 
 void func_00023380(void *a, void *b, u32 n) {
     u8 *p;
