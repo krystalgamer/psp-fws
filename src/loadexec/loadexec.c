@@ -467,6 +467,7 @@ typedef struct {
     u32 bufSize;
     void *buf;
 } LoadExecArgs;
+
 void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a)
 {
     LoadExecSegW *seg;
@@ -512,9 +513,36 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001568);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/loadexec", func_00001350);
+
+s32 func_00001350(SceSize args, void *argp);
+s32 func_0000162C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
+{
+    s32 args[5];
+    s32 thid;
+    s32 ret;
+
+    args[0] = a0;
+    args[1] = a1;
+    args[2] = a2;
+    args[3] = a3;
+    args[4] = a4;
+    thid = sceKernelCreateThread("SceKernelLoadExecThread", func_00001350, 0x20, 0x8000, 0, NULL);
+    if (thid < 0) {
+        Kprintf("loadexec.c:%s:sceKernelCreateThread failed: res=0x%08x\n", "LoadExec", thid);
+        return thid;
+    }
+    ret = sceKernelStartThread(thid, sizeof(args), args);
+    if (ret < 0)
+        Kprintf("loadexec.c:%s:sceKernelCreateThread failed: res=0x%08x\n", "LoadExec", ret);
+    ret = sceKernelWaitThreadEnd(thid, NULL);
+    if (ret < 0)
+        Kprintf("loadexec.c:%s:sceKernelWaitThreadEnd failed: res=0x%08x\n", "LoadExec", ret);
+    sceKernelExitThread(0);
+    return ret;
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadexec", func_0000162C);
 #endif
 
