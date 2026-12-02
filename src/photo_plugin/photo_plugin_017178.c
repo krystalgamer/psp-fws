@@ -1720,7 +1720,9 @@ void func_00009C88(void) {
     ((paf::View *) (D_00031B30))->paf::View::PageActivate((char const*) (&D_0003075C));
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009CB8);
+void func_00009CB8(s32 a, s32 b) {
+    func_00009CDC(b, a);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009CDC);
 
@@ -2308,7 +2310,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000109A0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000FAD4);
+void func_0000FAD4(s32 a0, s32 a1, s32 a2, const char *page) {
+    ((paf::View *)D_00031B30)->PageClose(page);
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -2826,7 +2830,9 @@ void func_00013694(s32 arg0) {
     func_000136B0();
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000136B0);
+s32 func_000136B0(void) {
+    return func_00012C1C();
+}
 #endif
 
 #if FW_VERSION < 150

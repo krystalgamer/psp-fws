@@ -502,6 +502,24 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a widget-like object whose vtable slots 0x24/0x28 take no args (real class unknown) */
+class PhVObj {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+};
+#endif
+
+#ifdef __cplusplus
 /* the objects in D_00031B38/D_00031B3C/D_00031B40 (real class unknown): the photo_plugin event
    callbacks forward to vtable slots 2/3 */
 class PhotoListener {
@@ -526,6 +544,11 @@ public:
     virtual void Term(); /* +0x4 */
 };
 #endif
+
+/* four words copied as one value (real type unknown) */
+typedef struct Quad {
+    s32 w[4];
+} Quad;
 
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00003814) */
@@ -1294,6 +1317,34 @@ public:
     }
     ~VStrN(); /* = one of the Str_* D1s (not called here) */
 };
+/* VStr plus its (inline) copy ctors */
+class VStrC : public VStr {
+public:
+    VStrC(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    VStrC(const char *s) {
+        len = 0;
+        buf = &PRX_ZERO;
+        Assign(s);
+    }
+    ~VStrC();
+};
+#endif
+
+#ifdef __cplusplus
+/* an object with a VStr at +0x4 (real class unknown) */
+struct PhStrHolder {
+    s32 unk0;
+    VStr str;
+};
+/* an object with a C string at +0x4 (real class unknown) */
+struct PhCStrHolder {
+    s32 unk0;
+    const char *str;
+};
 #endif
 
 #ifdef __cplusplus
@@ -1372,6 +1423,7 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct PhVObj PhVObj;
 typedef struct PhXmList PhXmList;
 typedef struct PhotoArg PhotoArg;
 typedef struct PhotoListener PhotoListener;
@@ -1382,6 +1434,7 @@ typedef struct Str_000038CC Str_000038CC;
 typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
+typedef struct VStrC VStrC;
 typedef struct VStrN VStrN;
 typedef struct VWStr VWStr;
 struct Arr_0000970C {
@@ -1580,6 +1633,9 @@ struct PhHandler {
 struct PhSRender {
     void *vptr;
 };
+struct PhVObj {
+    void *vptr;
+};
 struct PhXmList {
     void *vptr;
 };
@@ -1610,6 +1666,9 @@ struct VMap {
     void *vptr;
 };
 struct VStr {
+    void *vptr;
+};
+struct VStrC {
     void *vptr;
 };
 struct VStrN {
@@ -1728,7 +1787,6 @@ extern M2C_UNK func_00004B04;
 extern s32 func_00006C34;
 extern s32 func_0000738C;
 extern s32 func_000076C0;
-extern M2C_UNK func_00009CB8;
 extern M2C_UNK func_0000F304;
 extern M2C_UNK func_00011470;
 extern s32 func_0001AD40;
@@ -1945,6 +2003,8 @@ void func_00009C28(void *arg0, void **arg1);
 s32 func_00009C30(void);
 s32 func_00009C34(s32, s32);
 void func_00009C88(void);
+void func_00009CB8(s32 a, s32 b);
+void func_00009CDC(s32 a, s32 b);
 void func_00009DB4(struct Unk_func_00009DB4_0 *arg0);
 void func_00009DF4(struct Unk_func_00009DF4_0 *arg0);
 s32 func_00009E34(void);
@@ -2056,6 +2116,7 @@ M2C_UNK func_0000F2A4(M2C_UNK, s32);
 void func_0000F2DC(void *arg0);
 void func_0000F680(void);
 void func_0000F87C(void *arg0);
+void func_0000FAD4(s32 a0, s32 a1, s32 a2, const char *page);
 void func_0000FE80(void);
 void func_0000FE88(void);
 void func_0000FE90(void);
@@ -2104,7 +2165,9 @@ void func_00012A48(void);
 void func_00012A68(void);
 s32 func_00012A8C(void);
 void *func_00012B74(void **arg0);
+s32 func_00012C1C(void);
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
+void func_00012CEC(void *p, s32 *v);
 s32 func_00012D5C(void);
 s32 func_00012D7C(s32 *arg0, s32 arg1);
 s32 func_00012DC0_v260(void);
@@ -2187,6 +2250,8 @@ M2C_UNK func_00019258(void *);
 #if FW_VERSION == 100
 s32 func_000193F8(s32);
 #endif
+s32 func_000194C4(PhVObj *o);
+s32 func_0001951C(PhVObj *o);
 #if FW_VERSION == 100
 void func_00019544(s32 arg0, s32 arg1);
 #endif
@@ -2197,6 +2262,8 @@ void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(void *arg0);
 s32 func_0001A5EC(s32, s32);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
+void func_0001A738(u8 *obj, const Quad *q);
+void func_0001A7F0(u8 *obj, s32 v);
 s32 func_0001A814(s32, s32);
 s32 func_0001A8A8(s32, s32, s32);
 s32 func_0001A984(s32);
@@ -2228,6 +2295,9 @@ void func_0001C92C(void ***);
 void func_0001C948(M2C_UNK **arg0);
 void func_0001C970(M2C_UNK **arg0);
 u64 func_0001C9E8(void *self);
+#ifdef __cplusplus
+VStrC func_0001CA60(const PhStrHolder *h);
+#endif
 s32 func_0001CB00(void);
 s32 func_0001CC7C(s32);
 s32 func_0001CDD4(void *arg0);
@@ -2248,6 +2318,9 @@ void func_0001E194(void);
 void func_0001E1B4(void);
 void func_0001E1D4(void *arg0);
 void func_0001E428(void);
+#ifdef __cplusplus
+VStrC func_0001E5D8(const PhStrHolder *h);
+#endif
 void func_0001E614(s32 **arg0);
 void func_0001E63C(s32 **arg0);
 void func_0001E674(void *arg0);
@@ -2417,14 +2490,18 @@ void func_0002CA60(void *arg0);
 u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0);
 s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0);
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);
+#ifdef __cplusplus
+VStrC func_0002CAC0(const PhCStrHolder *h);
+#endif
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0);
 M2C_UNK func_0002CC08(M2C_UNK, s32);
 void func_0002CC40(s32 arg0);
 void func_0002CC5C(s32 arg0);
 void *func_0002CCEC(void **arg0);
+void func_0002CD94(void *p);
 s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-M2C_UNK func_0002CE54(...);
-M2C_UNK func_0002CE60(...);
+void func_0002CE54(s32 *p);
+void func_0002CE60(void *p);
 s32 func_0002CEC0(M2C_UNK, M2C_UNK);
 void func_0002D1F0(void);
 M2C_UNK func_0002D248(...);

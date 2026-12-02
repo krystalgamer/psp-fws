@@ -223,11 +223,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC08);
 #endif
 
 void func_0002CC40(s32 arg0) {
-    func_0002CE54();
+    func_0002CE54((s32 *) arg0);
 }
 
 void func_0002CC5C(s32 arg0) {
-    func_0002CE60();
+    func_0002CE60((void *) arg0);
 }
 
 #if FW_VERSION == 103
@@ -287,9 +287,22 @@ s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000179C8);
 #endif
 
+#if FW_VERSION < 260
+void func_0002CE54(s32 *p) {
+    p[0] = 0;
+    p[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CE54);
+#endif
 
+#if FW_VERSION < 260
+void func_0002CE60(void *p) {
+    func_0002CD94(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CE60);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019484);
@@ -461,11 +474,25 @@ void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A6C8);
 
+#if FW_VERSION < 150
+void func_0001A738(u8 *obj, const Quad *q) {
+    Quad t = *q;
+
+    *(Quad *) (obj + 0x2C) = t;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00004460);
 
+#if FW_VERSION < 150
+void func_0001A7F0(u8 *obj, s32 v) {
+    func_00012CEC(obj + 0x40, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A7F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A814);
 #endif
@@ -702,7 +729,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AE3C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000194C4);
+s32 func_000194C4(PhVObj *o) {
+    o->v24();
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -736,7 +766,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AF78);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001951C);
+s32 func_0001951C(PhVObj *o) {
+    o->v28();
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1201,7 +1234,13 @@ Class_00024EC8::~Class_00024EC8() {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+VStrC func_0001E5D8(const PhStrHolder *h) {
+    return VStrC(h->str);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001E5D8);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1222,7 +1261,9 @@ Class_00025020_2::~Class_00025020_2() {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CA60);
+VStrC func_0001CA60(const PhStrHolder *h) {
+    return VStrC(h->str);
+}
 #endif
 
 #if FW_VERSION < 201
