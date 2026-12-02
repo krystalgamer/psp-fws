@@ -805,7 +805,7 @@ typedef struct __attribute__((packed)) SfEntry {
     u32 unk0;
     u32 name;
     u32 value;              /* 0x8 */
-    u32 offset;             /* 0xC */
+    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
 } SfEntry;
 /* the key-lookup context of func_0001AB90 */
 typedef struct SfKeyCtx {
@@ -2708,6 +2708,7 @@ s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
 s32 func_000179AC(s32, s32, s32, s32, s32);
 s32 func_00017DD0(s32, s32, s32);
+s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018A4C(s32, s32);
 s32 func_00018BC0(void *arg0);
@@ -2817,6 +2818,7 @@ M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceIoClose(s32);
+s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);

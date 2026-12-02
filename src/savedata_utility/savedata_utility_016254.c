@@ -655,7 +655,33 @@ s32 func_0001C3C4(SfFile *f, const char *name) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C3C4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152 || (FW_VERSION >= 250 && FW_VERSION < 282)
+void func_0001C4B4(SfFile *f, void *entry) {
+    if (f == 0 || entry == 0) {
+        return;
+    }
+    if (f->flags & 2) {
+        return;
+    }
+    if (((SfEntry *) entry)->unk0 != 0 && (((SfEntry *) entry)->offset & 2)) {
+        if (((SfEntry *) entry)->name != 0) {
+            *(char *) ((SfEntry *) entry)->name = 0;
+            ((SfEntry *) entry)->name = 0;
+        }
+        ((SfIndexEntry *) ((SfEntry *) entry)->unk0)->keyOffset = 0xFFFF;
+        ((SfEntry *) entry)->unk0 = 0;
+    }
+    ((SfEntry *) entry)->value = 0;
+    ((SfEntry *) entry)->offset = 0;
+    ((SfTable *) f->table)->count = ((SfTable *) f->table)->count - 1;
+    if (f->flags & 4) {
+        f->flags ^= 4;
+    }
+    f->flags |= 0x40;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C4B4);
 #endif
 
