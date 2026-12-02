@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cst[100]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -1612,15 +1613,15 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E648);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E684);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C688);
-#endif
-
 #if FW_VERSION < 260 || FW_VERSION >= 282
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
 #endif
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012114);
@@ -2022,13 +2023,21 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000128CC);
 #endif
 
 #if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C4);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C8);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121CC);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2172,13 +2181,21 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00007310);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00007320);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121F8);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121FC);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012200);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012204);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011D48);
@@ -2955,7 +2972,65 @@ void func_00003E90(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003E90);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    u32 key = M2C_FIELD(e, u8 *, 8);
+    s32 r = func_00006EF0(D_0000F144, key);
+    paf::View *view = paf::View::Find(D_00011720);
+
+    if (r == 0) {
+        if (key == 0x1B) {
+            func_000032F0(w, e, arg);
+        }
+    } else {
+        switch (key) {
+        case 29:
+            func_000057A8(D_0000F148);
+            D_0000F140->PlaySound(D_000120F4);
+            break;
+        case 30:
+        case 31:
+            view->PlaySound(D_00011730);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            view->PlaySound(D_00011730);
+            break;
+        case 27:
+            if (view != 0) {
+                view->PlaySound((const char *) &D_000118CC);
+            }
+            break;
+        case 26:
+        case 28:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        }
+    }
+    if (*(u8 *) &D_0000F2A9 != 0) {
+        func_000032F0(w, e, arg);
+        return;
+    }
+    if (*(u8 *) &D_0000F2A8 != 0) {
+        func_00004AE8(D_0000F16C, 1);
+        u32 n = D_0000F16C + 1;
+        D_0000F16C = n;
+        if (n < D_0000F168->dataCount) {
+            D_0000F2A8 = 0;
+            func_00001988(D_0000F168, n);
+        } else {
+            func_00004A18();
+            paf::View *v = paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound(D_000118D8);
+            }
+        }
+    }
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 #endif
 
@@ -5686,4 +5761,18 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000F970);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FB4C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FBA4);
+#endif
+
+#if FW_VERSION == 100
+/* file-scope constants: output at the end of the unit's .rodata, before the float pool */
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C0);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C4);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C8);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121CC);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121F8);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121FC);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012200);
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012204);
 #endif

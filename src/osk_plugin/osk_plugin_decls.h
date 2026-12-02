@@ -855,6 +855,9 @@ void func_000035EC(void *w);
 void func_0000382C(void);
 void func_00003AFC(paf::PhWidget *w);
 void func_00003E90(paf::PhWidget *w);
+#ifdef __cplusplus
+void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
 s32 func_000047B8(void);
@@ -926,7 +929,7 @@ void func_00006DB8(s32 *arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_00006EF0(OskEdit *edit, u32 key);
 #endif
-void func_00001988(void);
+void func_00001988(SceUtilityOskParams *p, u32 idx);
 void func_00006F1C(void);
 void func_00006F40(void);
 M2C_UNK func_00006F5C(...);
