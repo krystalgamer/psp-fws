@@ -485,6 +485,7 @@
   "SceUmdSpkParam": "/* SPK DMA descriptor block (sceUmdManSPKSetupCmd): four buffers -> 0xBDF00040.. (addr, len) pairs */\ntypedef struct {\n    u8 *addr[4];\n    u32 len[4];\n} SceUmdSpkParam;",
   "UmdCbSlot": "/* D_00019AB0 (1.50): insert/eject callback slot */\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n} UmdCbSlot;",
   "UmdInquiryId": "/* 0x14-byte vendor/product id from the INQUIRY data (1.50: D_00019940) */\ntypedef struct {\n    u8 id[0x14];\n} UmdInquiryId;",
+  "UmdLbaRange": "/* func_00008374 table entry (0x18 bytes); read volatile (no delay-slot fill from the loop head) */\ntypedef struct {\n    s32 a;\n    s32 b;\n    u8 pad[0x10];\n} UmdLbaRange;",
   "UmdQueue": "typedef struct UmdQItem {\n    s32 unk0;\n    s32 unk4;\n    struct UmdQItem *next;\n} UmdQItem;\n\ntypedef struct {\n    s32 count;\n    s32 unk4;\n    s32 unk8;\n    UmdQItem *head;\n    UmdQItem *tail;\n} UmdQueue;",
   "Unk_func_0000888C_0": "struct Unk_func_0000888C_0 {\n    u8 pad0[0x18];\n    struct Unk_func_0000888C_temp_v0 *unk18;\n};",
   "Unk_func_0000888C_temp_v0": "struct Unk_func_0000888C_temp_v0 {\n    u8 pad0[0xC];\n    s8 *unkC;\n};",

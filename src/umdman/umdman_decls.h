@@ -112,6 +112,13 @@ typedef struct {
     u8 id[0x14];
 } UmdInquiryId;
 
+/* func_00008374 table entry (0x18 bytes); read volatile (no delay-slot fill from the loop head) */
+typedef struct {
+    s32 a;
+    s32 b;
+    u8 pad[0x10];
+} UmdLbaRange;
+
 typedef struct UmdQItem {
     s32 unk0;
     s32 unk4;
