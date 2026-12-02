@@ -116,10 +116,13 @@ public:
         u8 minute;
         u8 second;
     };
+    PhClock(PhWidget *parent);
     static const char *WidgetType();
     int SetTime(const datetime_t &t);
     int SetDateFormat(int fmt);
     int GetTime(datetime_t &t);
+
+    u8 unk004[0x400 - 4];   /* sizeof 0x400 (1.00: sysconf new) */
 };
 class PhXmList : public PhWidget {
 public:
@@ -966,6 +969,9 @@ extern SceUtilityOskData D_00015084;
 extern SceUtilityOskParams D_000150B8;
 extern u16 D_00015100[0x82];
 #ifdef __cplusplus
+extern paf::PhClock *D_00015208;
+#endif
+#ifdef __cplusplus
 extern vsh::MessageDialog *D_0001521C;
 #endif
 extern s32 D_00015220;
@@ -1067,6 +1073,10 @@ extern const char D_0001B608[];
 extern M2C_UNK D_0001B720;
 extern s32 D_0001B730;
 extern const char D_0001B938[];
+extern const f32 D_0001BA14;
+extern const f32 D_0001BA18;
+extern const f32 D_0001BA1C;
+extern const f32 D_0001BA20;
 extern const u16 D_0001BA24[];
 extern const char D_0001BB84[];
 extern const char D_0001BBBC[];
@@ -1556,6 +1566,9 @@ M2C_UNK func_0000A9E4(M2C_UNK, M2C_UNK);
 void func_0000A9F0(s32 arg0);
 void func_0000AA60(void);
 void func_0000AA80(void);
+#ifdef __cplusplus
+void func_0000AAA0(paf::PhWidget *w);
+#endif
 void func_0000AAA8(paf::PhWidget *w);
 void func_0000ABA8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
@@ -1889,6 +1902,10 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
 s32 sceKernelWaitEventFlag(s32 evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
+#ifdef __cplusplus
+/* PhClock setup (paf; name unknown) */
+s32 scePaf_16033F84(paf::PhClock *clock, f32 time, const paf::PhClock::datetime_t *dt, s32 fmt, const Str_00000B48 *am, const Str_00000B48 *pm, s32 a6, s32 a7);
+#endif
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
 #ifdef __cplusplus
 s32 scePaf_C6CF9352(paf::PhClock *clock, s32 fmt);
