@@ -30,7 +30,7 @@ void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(200.0f, D_0001D294);
+        func_0000DBB0(D_0001D294, 200.0f);
     } else {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk4, 0);
     }
@@ -93,7 +93,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_0047B8", func_00004A44);
 
 void func_000078A4(s32 arg0) {
     if (arg0 == 0) {
-        func_0000DBB0(200.0f, (const char *) &D_0001D294);
+        func_0000DBB0((const char *) &D_0001D294, 200.0f);
     } else {
         func_00005BBC();
         func_00001C4C(1);

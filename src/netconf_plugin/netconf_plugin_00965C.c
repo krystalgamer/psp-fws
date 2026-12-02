@@ -32,7 +32,7 @@ void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         w->SetInterval(1, 1000.0f, func_00009750, 0);
     } else {
         D_00013180 = r;
-        func_0000DBB0(200.0f, D_0001E53C);
+        func_0000DBB0(D_0001E53C, 200.0f);
     }
 }
 
@@ -125,7 +125,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009E88);
 void func_00009FE0(s32 back)
 {
     if (back == 0) {
-        func_0000DBB0(200.0f, D_00011D5C);
+        func_0000DBB0(D_00011D5C, 200.0f);
     } else {
         func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
         func_000060D4();

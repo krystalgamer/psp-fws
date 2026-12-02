@@ -49,7 +49,18 @@ void func_000045DC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_00004628);
+void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if (sel != 0) {
+            func_0000DBB0(D_0001D288, 200.0f);
+        } else {
+            func_0000DBB0(D_0001D28C, 200.0f);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_000073F0);
 #endif

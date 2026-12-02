@@ -17,7 +17,7 @@ void func_0000B2E4(void)
     func_00003060();
     func_00002C90(0);
     if (func_00001D54() > 0) {
-        func_0000DBB0(200.0f, "page_status_apnet_list");
+        func_0000DBB0("page_status_apnet_list", 200.0f);
     } else {
         func_00008860("msgnetconf_cmn_error_no_status", 0x80110406, 0, 0);
     }
@@ -100,7 +100,7 @@ void func_0000B478(s32 arg0) {
         _ZN3paf9PhHandler11KillTimerCBEi(arg0, 1);
         func_0000B2CC(0);
         D_00013198 = temp_v0;
-        func_0000DBB0(200.0f, (const char *) &D_00012030);
+        func_0000DBB0((const char *) &D_00012030, 200.0f);
     }
 }
 

@@ -24,7 +24,7 @@ s32 func_0000CA18(s32 a, s32 b, void *c) {
     } else {
         D_000131D4 = NetconfViewGetArg((paf::View *) a, "action");
         D_000131DC = b;
-        D_000131D8 = c;
+        D_000131D8 = (const char **) c;
     }
     func_0000DEF8(&D_000131C4, 0x10);
     func_0000DF2C((NetconfStrVec *) &D_000131C4);
@@ -272,7 +272,7 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     }
 }
 
-void func_0000DBB0(f32 time, const char *page) {
+void func_0000DBB0(const char *page, f32 time) {
     if (D_000131C0 != 0 && page != 0) {
         D_000131E0.time = time;
         D_000131E0.color = vec4(0.0f, 0.0f, 0.0f, 1.0f);

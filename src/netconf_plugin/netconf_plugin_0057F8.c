@@ -28,7 +28,7 @@ void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (err == 0) {
-        func_0000DBB0(200.0f, "page_edit_adhoccnf_channel");
+        func_0000DBB0("page_edit_adhoccnf_channel", 200.0f);
     } else {
         func_00008860(D_0001D920, 0x80110404, res->unk4, 0);
     }

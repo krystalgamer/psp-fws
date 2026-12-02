@@ -33,7 +33,7 @@ void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         w->SetInterval(1, 1000.0f, func_0000C21C, 0);
     } else {
         D_000131A0 = r;
-        func_0000DBB0(200.0f, D_0001F338);
+        func_0000DBB0(D_0001F338, 200.0f);
     }
 }
 
@@ -68,11 +68,33 @@ void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         w->KillTimerCB(1);
         vsh::BusyIcon_Dec();
         func_000004B4();
-        func_0000DBB0(200.0f, D_0001F438);
+        func_0000DBB0(D_0001F438, 200.0f);
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017DEC);
+void func_00017DEC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001CFC();
+    if (r == 0) {
+        {
+            paf::PhWidget *root = M2C_FIELD(w, paf::PhWidget **, 0x1D0);
+            const u16 *text = (const u16 *) func_0000D230(D_0001F454, -1);
+            VWStrLocal msg;
+            msg.str.Assign(text);
+            sceVshCommonGui_1A6F3382(root, &msg.str, 3, 0, 0, 0, 0);
+        }
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00017EDC, 0);
+    } else {
+        D_000131A0 = r;
+        func_0000DBB0(D_0001F338, 200.0f);
+    }
+}
 
 void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
@@ -97,7 +119,7 @@ void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     } else {
         D_000131A0 = r;
         func_0000CC04_v();
-        func_0000DBB0(200.0f, D_0001F338);
+        func_0000DBB0(D_0001F338, 200.0f);
     }
 }
 
@@ -108,7 +130,7 @@ void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         vsh::BusyIcon_Dec();
         func_000004B4();
         func_0000CC04_v();
-        func_0000DBB0(200.0f, D_0001F338);
+        func_0000DBB0(D_0001F338, 200.0f);
     }
 }
 
@@ -130,11 +152,33 @@ void func_0000C604(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         func_0000EBFC(D_000131A8, (s32) func_0000C6C0);
     } else {
         D_000131A0 = r;
-        func_0000DBB0(200.0f, D_0001F368);
+        func_0000DBB0(D_0001F368, 200.0f);
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C6C0);
+void func_0000C6C0(s32 job, s32 a, s32 b, s32 err)
+{
+    func_0000EB9C(D_00012BD8);
+    D_00012BD8 = -1;
+    func_0000EB2C(D_00012BD4);
+    D_00012BD4 = -1;
+    func_0000EA18();
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (D_000131B4 == 1) {
+        if (err == 0) {
+            func_0000B2CC(1);
+        } else if (err == 2) {
+            func_0000B2CC(2);
+        }
+        func_0000CC04();
+        func_0000DBB0(D_0001F484, 200.0f);
+    } else {
+        func_0000CC04();
+        func_0000DBB0(D_0001F438, 200.0f);
+    }
+    D_000131B4 = 0;
+}
 
 void func_000183E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -155,7 +199,7 @@ void func_00018A7C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         if (l != 0) {
             l->KillTimerCB(1);
         }
-        func_0000DBB0(200.0f, D_0001F564);
+        func_0000DBB0(D_0001F564, 200.0f);
     }
 }
 
@@ -172,7 +216,7 @@ void func_00018BBC(paf::PhWidget *w)
         w->SetInterval(1, 1000.0f, func_00017EDC, 0);
     } else {
         D_000131A0 = err;
-        func_0000DBB0(200.0f, D_0001F338);
+        func_0000DBB0(D_0001F338, 200.0f);
     }
 }
 

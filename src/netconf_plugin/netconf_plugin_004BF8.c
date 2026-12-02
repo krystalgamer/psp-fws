@@ -63,7 +63,7 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         w->SetInterval(1, 1000.0f, func_00004FF8, 0);
     } else {
         D_000130E8 = r;
-        func_0000DBB0(200.0f, D_0001D7EC);
+        func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
 
@@ -79,7 +79,7 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         w->KillTimerCB(1);
         vsh::BusyIcon_Dec();
         func_000004B4();
-        func_0000DBB0(200.0f, "page_connecting_apnet_cancel");
+        func_0000DBB0("page_connecting_apnet_cancel", 200.0f);
     }
 }
 
@@ -103,7 +103,7 @@ void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         w->SetInterval(1, 1000.0f, func_00008838, 0);
     } else {
         D_000130E8 = r;
-        func_0000DBB0(200.0f, D_0001D7EC);
+        func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
 
@@ -131,7 +131,7 @@ void func_00008A34(paf::PhWidget *w)
     } else {
         D_000130E8 = err;
         func_0000CC04_v();
-        func_0000DBB0(200.0f, D_0001D7EC);
+        func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
 
@@ -143,7 +143,7 @@ void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         func_000004B4();
         D_000130E8 = 0x80110482;
         func_0000CC04_v();
-        func_0000DBB0(200.0f, D_0001D7EC);
+        func_0000DBB0(D_0001D7EC, 200.0f);
     }
 }
 

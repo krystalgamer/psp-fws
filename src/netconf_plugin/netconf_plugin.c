@@ -4228,7 +4228,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004484);
 #endif
 
 #if FW_VERSION < 282
-s32 func_00001DB0(s32 arg0) {
+s32 func_00001DB0(void) {
     s32 temp_v0;
 
     temp_v0 = D_00012EFC;
@@ -4300,7 +4300,7 @@ s32 func_00004760(s32 arg0) {
 }
 
 #if FW_VERSION < 282
-s32 func_00001EAC(s32 arg0) {
+s32 func_00001EAC(void) {
     return D_000204C4;
 }
 #endif

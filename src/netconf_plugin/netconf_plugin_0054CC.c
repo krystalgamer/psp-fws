@@ -16,7 +16,7 @@ void func_00008DB8(void)
 {
     func_00002C90(0);
     if (func_00001D54() > 0) {
-        func_0000DBB0(200.0f, "page_disconnecting_apnet");
+        func_0000DBB0("page_disconnecting_apnet", 200.0f);
     } else {
         func_00001C4C(0x80110406);
         func_0000D92C(200.0f);
@@ -37,7 +37,7 @@ void func_00008E18(paf::PhWidget *w)
         vsh::BusyIcon_Inc();
         w->SetInterval(1, 1000.0f, func_00008EA8, 0);
     } else {
-        func_0000DBB0(200.0f, D_0001D858);
+        func_0000DBB0(D_0001D858, 200.0f);
     }
 }
 
@@ -50,9 +50,9 @@ void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         vsh::BusyIcon_Dec();
         func_000004B4();
         if (bits & 4) {
-            func_0000DBB0(200.0f, D_0001D870);
+            func_0000DBB0(D_0001D870, 200.0f);
         } else {
-            func_0000DBB0(200.0f, D_0001D858);
+            func_0000DBB0(D_0001D858, 200.0f);
         }
     }
 }
@@ -60,7 +60,7 @@ void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 void func_00008F48(void) {
     func_00002C90(0);
     if (func_00003980() > 0) {
-        func_0000DBB0(200.0f, (const char *) &D_0001D884);
+        func_0000DBB0((const char *) &D_0001D884, 200.0f);
     } else {
         func_00001C4C(0x80110406);
         func_0000D92C(200.0f);
@@ -75,7 +75,7 @@ void func_00008FA8(paf::PhWidget *w)
         vsh::BusyIcon_Inc();
         w->SetInterval(1, 1000.0f, func_00009038, 0);
     } else {
-        func_0000DBB0(200.0f, D_0001D858);
+        func_0000DBB0(D_0001D858, 200.0f);
     }
 }
 
@@ -88,9 +88,9 @@ void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         vsh::BusyIcon_Dec();
         func_000004B4();
         if (state == 1) {
-            func_0000DBB0(200.0f, D_0001D870);
+            func_0000DBB0(D_0001D870, 200.0f);
         } else {
-            func_0000DBB0(200.0f, D_0001D858);
+            func_0000DBB0(D_0001D858, 200.0f);
         }
     }
 }

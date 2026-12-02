@@ -18,7 +18,7 @@ void func_00005F00(s32 job, NetconfJobResult *res, s32 arg, s32 err)
     func_000004B4();
     if (err == 0) {
         func_00005F7C();
-        func_0000DBB0(200.0f, "page_edit_apcnf1");
+        func_0000DBB0("page_edit_apcnf1", 200.0f);
     } else {
         func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
     }
@@ -384,7 +384,34 @@ void func_0000B944(paf::PhWidget *w, paf::PhEvent *e, void *arg)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000B9C8);
+void func_0000B9C8(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
+{
+    s32 res = data->result;
+
+    if (res == 2) {
+        s32 info[0x20];
+        char str[0x20];
+        s32 r;
+
+        sceCccUTF16toUTF8(str, 0x1B, data->outText);
+        sce_paf_private_memset(info, 0, 0xD);
+        r = func_000015CC(str, info);
+        if (r == -1) {
+            func_00011718(D_0001DC80, 0);
+            return;
+        }
+        func_00001088(3, info);
+        if (r == 5) {
+            info[0] = 1;
+        } else {
+            info[0] = 2;
+        }
+        func_00001088(2, info);
+        paf::PhMenuList *list = (w != 0 && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : 0;
+        list->Redraw();
+        func_0000B7FC();
+    }
+}
 
 void func_0000BD9C(void)
 {
@@ -622,7 +649,22 @@ void func_0000CCE4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000CD6C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000CE74);
+void func_0000CE74(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if (sel != 0) {
+            sce_paf_private_memset(info, 0, 0x80);
+            func_00001EC4(info, 0x80, 2, w, func_0000CF60, (const u16 *) func_0000D230(D_0001DDA8, -1));
+        } else {
+            func_00000F18(0xB, info);
+            func_00001EC4(info, 0x80, 2, w, func_0000CFE0, (const u16 *) func_0000D230(D_0001DDBC, -1));
+        }
+    }
+}
 
 void func_0000CF60(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
 {
@@ -688,7 +730,25 @@ void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D328);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D430);
+void func_0000D430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *list = (w != 0 && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : 0;
+    s32 info[0x20];
+    char buf[0x10];
+
+    s32 mode = list->unk6D0;
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if (mode != 0) {
+            func_00000F18(0xF, info);
+            sce_paf_private_sprintf(buf, D_0001DE0C, info[0]);
+            func_00001EC4(buf, 6, 1, w, func_0000D544, (const u16 *) func_0000D230(D_0001DE10, -1));
+        } else {
+            func_00000F18(0xE, info);
+            func_00001EC4(info, 0x80, 2, w, func_0000D5C8, (const u16 *) func_0000D230(D_0001DE30, -1));
+        }
+    }
+}
 
 void func_0000D544(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data)
 {
@@ -753,7 +813,7 @@ void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
         func_000093DC_v(func_00005E58());
-        func_0000DBB0(200.0f, D_0001DEAC);
+        func_0000DBB0(D_0001DEAC, 200.0f);
     }
 }
 

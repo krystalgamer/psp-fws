@@ -166,7 +166,7 @@ void func_00009110_v100(paf::PhWidget *w, NetconfListItem *item)
 void func_00009194(s32 back)
 {
     if (back == 0) {
-        func_0000DBB0(200.0f, D_0001E488);
+        func_0000DBB0(D_0001E488, 200.0f);
         func_00002C90(0);
     } else {
         func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f);
@@ -193,7 +193,7 @@ void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3) {
     vsh::BusyIcon_Dec();
     func_000004B4();
     if (a3 == 0) {
-        func_0000DBB0(200.0f, (const char *) &D_0001E4C4);
+        func_0000DBB0((const char *) &D_0001E4C4, 200.0f);
     } else {
         func_0000D9FC(200.0f);
     }
