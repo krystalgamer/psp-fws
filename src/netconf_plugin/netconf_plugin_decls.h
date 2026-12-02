@@ -2111,6 +2111,9 @@ void func_00017DCC(void *arg0, s32 arg1);
 s32 func_00017E40(void *arg0);
 s32 func_00017E98(s32);
 void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#ifdef __cplusplus
+void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00018030(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000183E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00018448(void);
@@ -2129,6 +2132,7 @@ void func_00018F44(s32 arg0);
 s32 func_00018F64(...);
 void func_0001901C(struct Unk_func_0001901C_0 *arg0, s32 arg1);
 s32 func_0001905C(struct Unk_func_0001905C_0 *arg0);
+s32 func_00019090(s32 id, const void *in);
 s32 func_00019130(s32 id, void *out);
 s32 func_000191A0(s32 i);
 s32 func_000191C8(s32 i);
@@ -2140,6 +2144,7 @@ s32 func_000193E4(struct Unk_func_000193E4_0 *arg0);
 void func_00019418(void);
 s32 func_00019488(s32 i);
 s32 func_00019610(void);
+s32 func_0001961C(const u16 *name, s32 size, s32 id);
 s32 func_000197B4(void);
 s32 func_000199F8(s32 arg0);
 s32 func_00019A48(s32 arg0);
