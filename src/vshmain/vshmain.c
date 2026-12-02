@@ -10266,9 +10266,20 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001E550);
 
 #if FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F8EC);
+#endif
 
+#if FW_VERSION == 100
+void func_0000FA0C(void) {
+    func_00006378(1, 4);
+    D_0001A9C0->PageClose(D_0002AC20);
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FA0C);
+#endif
 
+#if FW_VERSION < 103
 INCLUDE_ASM("nonmatchings/vshmain", func_0000FA40);
 #endif
 
@@ -10384,7 +10395,7 @@ void func_0001E734(s32 arg0) {
     if (M2C_FIELD(D_0003089C, s32 *, 0x60) == 0) {
 
     } else {
-        temp_v0 = ((void **) ((paf::View *) (D_0001A9C0))->paf::View::FindWidget((char const*) ("mlist_optionmenu")));
+        temp_v0 = ((void **) D_0001A9C0->FindWidget((char const*) ("mlist_optionmenu")));
         if (temp_v0 != NULL) {
             ((paf::PhList *) (temp_v0))->paf::PhList::SetItemNum((int) (func_000165C8((s32) D_0003089C)));
         }

@@ -1053,7 +1053,9 @@ extern s32 D_0001A9A0;
 extern s32 D_0001A9A4;
 extern s32 D_0001A9A8;
 extern VmCtrlData D_0001A9B0;
-extern s32 D_0001A9C0;
+#ifdef __cplusplus
+extern paf::View *D_0001A9C0;
+#endif
 extern s32 D_0001A9D0;
 extern s32 D_0001A9F0;
 extern u8 D_0001AA00;
@@ -1170,6 +1172,7 @@ extern M2C_UNK D_0002ABD0;
 extern M2C_UNK D_0002ABE0;
 #endif
 extern M2C_UNK D_0002ABF0;
+extern const char D_0002AC20[];
 extern const char D_0002ACEC[];
 extern const char D_0002AD04[];
 extern M2C_UNK D_0002AD58;
@@ -1530,7 +1533,7 @@ void func_00005ED8(s32 arg0);
 void func_000060CC(s32 arg0, void *arg1);
 s32 func_000060EC(void);
 void func_00006300(s32 arg0, void *arg1);
-s32 func_00006378(s32, s32);
+void func_00006378(s32, s32);
 #ifdef __cplusplus
 void func_000065EC(paf::PhWidget *w);
 #endif
@@ -1684,6 +1687,7 @@ void func_0000F640(void *arg0);
 void func_0000F6A0(M2C_UNK **arg0);
 #endif
 void func_0000F6B0(M2C_UNK **arg0);
+void func_0000FA0C(void);
 #ifdef __cplusplus
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
