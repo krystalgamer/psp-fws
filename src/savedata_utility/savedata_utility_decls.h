@@ -785,7 +785,8 @@ typedef struct __attribute__((packed)) SfNamedEntry {
 typedef struct __attribute__((packed)) SfTable {
     u32 unk0;
     s32 version;            /* 0x4: (major << 8) | minor */
-    u8 unk8[8];
+    u32 keyTable;           /* 0x8 */
+    u32 dataTable;          /* 0xC */
     u32 count;
 } SfTable;
 typedef struct __attribute__((packed)) SfFile {
@@ -2023,6 +2024,7 @@ extern M2C_UNK D_00025370;
 extern const char D_00025458[];
 extern M2C_UNK D_00025498;
 extern M2C_UNK D_000256A8;
+extern const char D_000256C0[]; /* "\0PSF" */
 extern const char D_000256C8[]; /* default SFO magic */
 extern const char D_000256F0[]; /* "\0PSF" block magic */
 extern M2C_UNK D_00025730;
@@ -2710,6 +2712,7 @@ s32 func_000179AC(s32, s32, s32, s32, s32);
 s32 func_00017DD0(s32, s32, s32);
 s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
+s32 func_00018198(void *buf, SfFile **out);
 s32 func_000187B0(SfFile *f, void *entry, const void *data, u32 size);
 s32 func_00018A4C(s32, s32);
 s32 func_00018BC0(void *arg0);

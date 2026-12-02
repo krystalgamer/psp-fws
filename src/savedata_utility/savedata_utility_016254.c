@@ -132,7 +132,61 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00020F9C);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00017DD8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_00018198(void *buf, SfFile **out) {
+    SfFile *f;
+    u32 idxStart;
+    u32 idxSize;
+    u32 keyTable;
+    s32 err;
+    s32 ret;
+
+    f = 0;
+    if (out == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    *out = 0;
+    f = func_00016298(1, 0);
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 1;
+        goto end;
+    }
+    f->flags |= 4;
+    f->table = (u32) buf;
+    if (func_00023050((const char *) f->table, D_000256C0, 4) != 0) {
+        err = 0x80120004;
+        goto fail;
+    }
+    if (func_00016254(((SfTable *) f->table)->version) != 0) {
+        err = 0x80120007;
+        goto fail;
+    }
+    if (((SfTable *) f->table)->dataTable < ((SfTable *) f->table)->keyTable) {
+        goto fail;
+    }
+    idxStart = (u32) buf + 0x14;
+    idxSize = ((SfTable *) f->table)->count << 4;
+    keyTable = idxSize;
+    keyTable += idxStart;
+    f->unkC = keyTable;
+    f->count = f->table + ((SfTable *) f->table)->dataTable;
+    f->index = idxStart;
+    func_00016794(f);
+    *out = f;
+    ret = 0;
+    goto end;
+fail:
+    func_00018C48(f);
+    ret = err;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018198);
 #endif
 
