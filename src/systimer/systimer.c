@@ -45,7 +45,34 @@ INCLUDE_ASM("nonmatchings/systimer", systimerhandler);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/systimer", sceSTimerSetHandler);
+s32 sceSTimerSetHandler(s32 timerId, s32 compareValue, SceSTimerCb timeUpHandler, void *common) {
+    SceSTimerInfo *timer = &g_timerCB.SYSTMR[timerId & 3];
+    s32 oldIntr;
+    u32 cmp;
+    if (timer->timid != timerId)
+        return 0x80020097;
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (timeUpHandler == NULL) {
+        timer->cb = NULL;
+        timer->totalcount = 0;
+        timer->common = NULL;
+        _sceSTimerStopCount(timer);
+        sceKernelDisableIntr(timer->intrcode);
+    } else {
+        timer->cb = timeUpHandler;
+        timer->common = common;
+        if ((u32)compareValue > 0x3FFFFF)
+            cmp = 0x3FFFFF;
+        else
+            cmp = compareValue;
+        timer->regadr->timerData = timer->regadr->nowData & 0xFFC00000;
+        timer->regadr->timerData |= cmp;
+        timer->regadr->timerData = timer->regadr->nowData | 0x80400000;
+        sceKernelEnableIntr(timer->intrcode);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    return 0;
+}
 
 void _sceSTimerStopCount(SceSTimerInfo *timer) {
     timer->regadr->timerData = timer->regadr->nowData & 0x7F7FFFFF;
@@ -240,7 +267,34 @@ stop:
     return -2;
 }
 
-INCLUDE_ASM("nonmatchings/systimer", sceSTimerSetHandler);
+s32 sceSTimerSetHandler(s32 timerId, s32 compareValue, SceSTimerCb timeUpHandler, void *common) {
+    SceSTimerInfo *timer = &g_timerCB.SYSTMR[timerId & 3];
+    s32 oldIntr;
+    u32 cmp;
+    if (timer->timid != timerId)
+        return 0x80020097;
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (timeUpHandler == NULL) {
+        timer->cb = NULL;
+        timer->totalcount = 0;
+        timer->common = NULL;
+        _sceSTimerStopCount(timer);
+        sceKernelDisableIntr(timer->intrcode);
+    } else {
+        timer->cb = timeUpHandler;
+        timer->common = common;
+        if ((u32)compareValue > 0x3FFFFF)
+            cmp = 0x3FFFFF;
+        else
+            cmp = compareValue;
+        timer->regadr->timerData = timer->regadr->nowData & 0xFFC00000;
+        timer->regadr->timerData |= cmp;
+        timer->regadr->timerData = timer->regadr->nowData | 0x80400000;
+        sceKernelEnableIntr(timer->intrcode);
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    return 0;
+}
 #endif
 
 s32 sceSTimerStartCount(s32 timerId) {
