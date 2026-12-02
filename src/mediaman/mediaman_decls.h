@@ -101,7 +101,9 @@ extern s32 D_00002B60;
 extern s32 D_00002B70;
 extern s32 D_00002B80;
 extern s32 D_00002B90;
-extern M2C_UNK D_00002BC0;
+extern char D_00002BC0[] __attribute__((aligned(4)));
+extern char D_00002C00[] __attribute__((aligned(4)));
+extern const char D_000028FC[] __attribute__((aligned(4)));
 #if FW_VERSION == 103
 extern s32 D_00002D70;
 #endif
@@ -116,6 +118,7 @@ extern SceMediaMan g_mediaMan;
 s32 func_00000000(s32 *out);
 s32 func_00000138(void);
 s32 func_0000042C(void);
+s32 func_000004AC(s32 args, void *argp);
 s32 func_0000098C();
 #if FW_VERSION == 103
 s32 func_00000A00(void);
