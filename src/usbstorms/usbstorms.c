@@ -603,7 +603,37 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_00001264);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_000014E0);
 
+#if FW_VERSION == 100
+/* vendor command 'MGfmt': format the medium */
+s32 func_00001914(u8 *cdb) {
+    if (cdb[2] != 0xA0 || cdb[3] != 'M' || cdb[4] != 'G' || cdb[5] != 'f' || cdb[6] != 'm' || cdb[7] != 't') {
+        msSetSense(5, 0x24, 0);
+        return -1;
+    }
+    if (!(D_00002D20.flags & MS_MEDIUM_PRESENT)) {
+        msSetSense(2, 0x3A, 0);
+        return -1;
+    }
+    if (D_00002D20.unk19 == 1) {
+        msSetSense(7, 0x27, 0);
+        return -1;
+    }
+    if (D_00002D20.flags & 0x30) {
+        msSetSense(2, 4, 4);
+        return -1;
+    }
+    sceKernelWaitSema(D_00002D20.unk48, 1, NULL);
+    if (cdb[8] == 0)
+        D_00002D20.flags |= 0x10;
+    else
+        D_00002D20.flags |= 0x20;
+    sceKernelSignalSema(D_00002D20.unk48, 1);
+    sceKernelSetEventFlag(D_00002D20.unk44, 4);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001914);
+#endif
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001A84);
 
