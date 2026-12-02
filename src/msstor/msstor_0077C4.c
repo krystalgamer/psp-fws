@@ -210,7 +210,55 @@ INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000080E4);
 
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_000086F4);
 
+#if FW_VERSION < 103
+s32 func_00008A54(SceMSstorDev *dev, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5)
+{
+    SceMScmHCReg *reg;
+    u8 *extra = (u8 *)a5;
+    u16 n;
+    s32 ret;
+
+    ret = -1;
+    if (a2 < 0)
+        goto end;
+    if (a3 < a2)
+        goto end;
+    ret = -13;
+    if (dev->writable == 0)
+        goto end;
+    ret = -12;
+    if (dev->wpSwitch != 0)
+        goto end;
+    sceMScmClearALEvents(dev->hc);
+    reg = NULL;
+    if (dev->parallel == 1)
+        sceMScmIconLoadUcode(dev->hc, 0, D_00009758, 0x48);
+    else
+        sceMScmIconLoadUcode(dev->hc, 0, D_00009588, 0x52);
+    reg = dev->hc->reg;
+    ret = a2; /* FAKE */
+    n = a3 - ret + 1;
+    reg->unk10 = n;
+    reg->unk14 = a1;
+    reg->unk16 = a2;
+    reg->unk18 = (extra[0] << 8) | extra[1];
+    reg->unk1A = (extra[2] << 8) | extra[3];
+    reg->unk0 = 0x10;
+    asm volatile("sync");
+    sceMScmStartWriteDataDMA(dev->hc, 0, 0, (void *)a4, n << 9, 2, 4, (n << 10) + 0x18A88);
+    ret = sceMScmIconStartUcode(dev->hc, 0, 1000);
+    if (ret < 0) {
+        sceMScmWaitAndEndDMA(dev->hc, 2, 1);
+    } else {
+        ret = func_000019C8(dev, 5000, 4);
+        sceMScmWaitAndEndDMA(dev->hc, 2, 0);
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msstor_0077C4", func_00008A54);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msstor_0077C4", D_0000930C);
 
