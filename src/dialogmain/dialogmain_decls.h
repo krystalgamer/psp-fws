@@ -31,6 +31,25 @@ public:
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetPatchDivide(int n);
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
 namespace vsh {
     int DeallocateCccBuffer();
 }
@@ -179,6 +198,8 @@ public:
     char *buf;
     s32 len;
     VStr &operator=(const VStr &o);
+    VStr &operator=(const char *s) __asm__("func_000011EC");
+    VStr &Assign(const char *s, s32 n) __asm__("func_0000150C");
 };
 #endif
 
@@ -188,6 +209,7 @@ typedef float f32;
 
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
+typedef struct PhModel PhModel;
 typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct Str_000010D4 Str_000010D4;
@@ -195,6 +217,9 @@ typedef struct Str_000059C0 Str_000059C0;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 struct DateTime {
+    void *vptr;
+};
+struct PhModel {
     void *vptr;
 };
 struct Rc_00005B74 {
@@ -419,11 +444,15 @@ void func_0000138C(VMap *m);
 void func_00001544(VMap *m);
 #endif
 void func_00001888(void);
+#ifdef __cplusplus
+void func_000018F0(paf::PhWidget *w);
+#endif
 void func_00001950(void);
 void func_00001A08(void);
 void *func_00001A3C(void **arg0);
 s32 func_00001F68(void);
 void func_00001FA8(void);
+void func_00002170(s32 a, s32 b);
 void func_0000230C(void);
 s32 func_00002400(void);
 void func_0000243C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -441,6 +470,7 @@ void func_00002808(void);
 s32 func_000028B8(void);
 void func_00002910(void);
 void func_00002970(void);
+void func_000029BC(s32 a, s32 b);
 void func_000029CC(void);
 void func_000029D4(void);
 void func_00002A98(void);
@@ -458,6 +488,7 @@ void func_00003998(u8 a, float f);
 M2C_UNK func_00003B68(f32, M2C_UNK);
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
+void func_00004604(void);
 void func_00004650(void);
 #ifdef __cplusplus
 void func_00004658(paf::View *view);
@@ -465,6 +496,9 @@ void func_00004658(paf::View *view);
 void func_000049BC(void);
 void func_00004C64(void);
 s32 func_00004C6C(s32, s32);
+#ifdef __cplusplus
+void func_00004C98(paf::PhWidget *w, s32 a1, s32 a2, paf::PhWidget *target);
+#endif
 void func_00004CE0(s32 arg0);
 void func_00004D14(void);
 void func_00004D34(void);

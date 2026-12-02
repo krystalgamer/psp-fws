@@ -22,7 +22,16 @@ void func_0000138C(VMap *m) {
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000013A8);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000011EC);
+// symbol: func_000011EC
+VStr &VStr::operator=(const char *s) {
+    s32 n;
+
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
+    }
+    return Assign(s, n);
+}
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
@@ -150,7 +159,13 @@ s32 module_reboot_before(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000018F0);
+void func_000018F0(paf::PhWidget *w) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(w);
+
+    if (model != 0) {
+        model->SetPatchDivide(4);
+    }
+}
 
 void func_00001A08(void) {
     ((paf::View *) (D_0000A288))->paf::View::PageClose((char const*) (&D_000088C4));
@@ -753,7 +768,9 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004358);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BFC);
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004C98);
+void func_00004C98(paf::PhWidget *w, s32 a1, s32 a2, paf::PhWidget *target) {
+    w->LookAt(target, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
 #endif
