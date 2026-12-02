@@ -1371,7 +1371,7 @@ void func_000017B4(s32 arg0) {
     temp_v0 = func_00005364();
     temp_a0 = temp_v0;
     if (arg0 == 0) {
-        func_00004B3C((s32) temp_a0, (s32) &D_00005224);
+        func_00004B3C(temp_a0, (const char *) &D_00005224);
     } else {
         func_00005D10((s32) temp_v0);
     }
@@ -1387,7 +1387,7 @@ void func_000017B4(s32 arg0) {
     temp_v0 = func_00005364();
     temp_a0 = temp_v0;
     if (arg0 == 0) {
-        func_00004B3C((s32) temp_a0, (s32) &D_00005224);
+        func_00004B3C(temp_a0, (const char *) &D_00005224);
     } else {
         func_00005D10((s32) temp_v0);
     }
@@ -1534,7 +1534,7 @@ void func_00002824(s32 arg0) {
     temp_v0 = func_00005364();
     temp_a0 = temp_v0;
     if (arg0 == 0) {
-        func_00004B3C(temp_a0, (s32) &D_00007520);
+        func_00004B3C((UpdApp *) temp_a0, (const char *) &D_00007520);
     } else {
         func_00005D10(temp_v0);
     }
@@ -2023,7 +2023,7 @@ void VStr::Assign(const char *s) {
 
     n = 0;
     if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
+        n = sce_paf_private_strlen(s);
     }
     Assign(s, n);
 }
@@ -2099,7 +2099,7 @@ void VStr::Assign(const char *s) {
 
     n = 0;
     if (s != NULL) {
-        n = sce_paf_private_strlen((s32) s);
+        n = sce_paf_private_strlen(s);
     }
     Assign(s, n);
 }
