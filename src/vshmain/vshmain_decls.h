@@ -1218,7 +1218,13 @@ struct Unk_D_0003089C {
     u8 unk24[4];
     s32 unk28;
     u8 unk2C[4];
-    s32 unk30;
+    union {
+        s32 unk30;              /* (column << 16) | item id of the focused bar item */
+        struct {
+            u16 item;
+            s16 column;
+        } cur;
+    };
     s32 unk34;
     s32 unk38;
     s32 unk3C;
@@ -2151,7 +2157,9 @@ void func_00009D74(void);
 s32 func_0000A0A8(s32);
 s32 func_0000A620(void *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
-s32 *func_0000A82C(...);
+#ifdef __cplusplus
+VmBarItem *func_0000A82C(Unk_D_0003089C *m);
+#endif
 M2C_UNK func_0000AC34(M2C_UNK, M2C_UNK);
 void func_0000ACE8(void);
 void func_0000AD08(void);
@@ -2215,7 +2223,9 @@ s32 func_0000D7C4(void *arg0);
 #if FW_VERSION == 100
 s32 func_0000D804(void *arg0);
 #endif
-void func_0000D844(void *arg0);
+#ifdef __cplusplus
+void func_0000D844(Unk_D_0003089C *m);
+#endif
 s32 func_0000D8EC(Unk_D_0003089C *m);
 s32 func_0000D914(Unk_D_0003089C *m);
 #ifdef __cplusplus

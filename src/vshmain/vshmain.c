@@ -9872,11 +9872,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000D844);
 #endif
 
 #if FW_VERSION == 100
-void func_0000D844(void *arg0) {
-    s32 temp_s0;
+void func_0000D844(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
 
-    temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), s32 *, 0x338);
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) ((temp_s0 << 0x10) | *func_0000A82C());
+    m->unk30 = (col << 16) | func_0000A82C(m)->unk0;
 }
 #endif
 
