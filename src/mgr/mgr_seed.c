@@ -1816,7 +1816,45 @@ fail:
 }
 #endif
 
+#if FW_VERSION < 250
+s32 sceMgr_driver_D3A061BE(s32 arg0, s32 arg1)
+{
+    u64 leaf[2];
+    u64 rnd;
+    u64 a;
+    u64 b;
+    u8 *ekb = (u8 *)&D_000095A0 + 0x210;
+    MgrId16 *key = (MgrId16 *)&D_000095A0;
+    s32 ret;
+
+    ret = sceMgrGetLeafID(leaf);
+    if (ret < 0)
+        return ret;
+    ret = sceMgrRandom((s32)&rnd, arg1);
+    if (ret < 0)
+        return ret;
+    ret = sceMgrMSSetLeafID(arg0, leaf);
+    if (ret >= 0) {
+        ret = sceMgrMSGetLocalEKB(arg0, (s32)ekb, 0x428);
+        if (ret >= 0) {
+            ret = sceMgrMSSetRd(arg0, &rnd);
+            if (ret >= 0) {
+                ret = sceMgr_driver_D1023CC2(arg0, &a, &b);
+                if (ret >= 0) {
+                    ret = func_00003578((u8 *)&a, key, &rnd, &b, ekb);
+                    if (ret >= 0)
+                        ret = sceMgrMSSetMAC2d(arg0, &a);
+                }
+            }
+        }
+    }
+    if (ret == 0x80504000)
+        ret = 0x80503002;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/mgr_seed", sceMgr_driver_D3A061BE);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 340
 s32 sceMgrMSDeauth(s32 arg0) {
