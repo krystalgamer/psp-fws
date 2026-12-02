@@ -315,6 +315,7 @@ SysconfArg SysconfViewGetArg(const paf::View *view, const char *name) __asm__("_
 class Str_00000B48 {
 public:
     Str_00000B48() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_00000B48(const u16 *s) : buf((char *) &PRX_ZERO), len(0) { *this = s; }
     ~Str_00000B48();
     Str_00000B48 &Assign(const u16 *s, s32 n) __asm__("func_00003A5C");
     Str_00000B48 &operator=(const u16 *s) __asm__("func_00003A0C");
@@ -725,9 +726,13 @@ extern paf::PhXmList *D_00014F58;
 #endif
 extern u8 D_00014F5C;
 #ifdef __cplusplus
+extern paf::PhWidget *D_00014F78;
+#endif
+#ifdef __cplusplus
 extern paf::PhWidget *D_00014F7C;
 #endif
 extern s32 D_00015040;
+extern SceUtilityOskData D_00015084;
 extern s32 D_00015220;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00015224;
@@ -1044,6 +1049,9 @@ void func_00005068(void);
 s32 func_000050A0(void);
 void func_000050A8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceUtilityOskData *data, SceUtilityOskParams *params);
 void func_000050E8(void);
+#ifdef __cplusplus
+void func_00005198(paf::PhWidget *w);
+#endif
 void func_00005280(void);
 void func_0000528C(void);
 void func_000052A4(void);

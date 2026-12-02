@@ -4044,7 +4044,27 @@ void func_000050A8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceU
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000050A8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00005198(paf::PhWidget *w)
+{
+    SceUtilityOskData *d = &D_00015084;
+
+    if (d->result == 2) {
+        Str_00000B48Local name;
+        char utf8[0x81];
+
+        name.str = d->outText;
+        sceCccUTF16toUTF8(utf8, 0x81, (const u16 *) name.str.buf);
+        sceVshCommonUtil_75477C22(utf8, sce_paf_private_strlen(utf8));
+        D_00014F78->vfuncB0(&Str_00000B48((const u16 *) name.str.buf), 0);
+        w->KillTimerCB(0x3000003);
+    } else if (d->result == 1) {
+        w->KillTimerCB(0x3000003);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00005198);
 #endif
 
