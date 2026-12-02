@@ -2225,7 +2225,7 @@ Str_00011150::~Str_00011150() {
 #endif
 
 #if FW_VERSION >= 102
-Arr_00011180::Arr_00011180() : data(NULL), count(0), capacity(0) {
+Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011190);

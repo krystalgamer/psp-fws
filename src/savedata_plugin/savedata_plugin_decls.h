@@ -365,14 +365,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000226B8 is data (vptr = label - 8 + 8) */
-class Class_000226B8 {
-public:
-    virtual ~Class_000226B8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV19Class_000226B8_v271 is data (vptr = label - 8 + 8) */
 class Class_000226B8_v271 {
 public:
@@ -1315,7 +1307,19 @@ public:
     VArrElem *data;
     s32 count;
     s32 capacity;
-    Arr_00011180();
+    Arr_00011180(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_000111F8");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000226B8 is data (vptr = label - 8 + 8) */
+class Class_000226B8 {
+public:
+    Class_000226B8();
+    virtual ~Class_000226B8();
+
+    Arr_00011180 unk4;
 };
 #endif
 
