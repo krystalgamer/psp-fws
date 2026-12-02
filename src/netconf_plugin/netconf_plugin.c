@@ -1671,7 +1671,31 @@ void func_00001C10(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00000348(void)
+{
+    s32 r;
+
+    if (D_000203E4 == 0) {
+        func_00001C4C(0x80110400);
+        return;
+    }
+    if (D_00012C18 == 0) {
+        func_00001C4C(0x80110400);
+        return;
+    }
+    func_0000CA18(D_000203E4, 3, D_00012B08);
+    func_0000D2DC(D_00012C18->action);
+    r = func_0000CCF0();
+    if (r != 0) {
+        func_00001C4C(r);
+        func_0000CDF8();
+        return;
+    }
+    D_00012C14 |= 4;
+    func_00001C4C(0);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000348);
 #endif
 
@@ -2667,7 +2691,33 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002320);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000023EC);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000024FC(s32 a)
+{
+    s32 r;
+
+    if (D_000203E4 == 0) {
+        func_00001C4C(0x80110400);
+        return -1;
+    }
+    if (D_00012C18 != 0) {
+        func_00001C4C(0x80110400);
+        return -1;
+    }
+    func_0000CA18(D_000203E4, 4, D_00012AF8);
+    func_0000D2DC(a);
+    r = func_0000CCF0();
+    if (r != 0) {
+        func_00001C4C(r);
+        func_0000CDF8();
+        return -1;
+    }
+    func_00001C4C(0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000024FC);
+#endif
 
 #if FW_VERSION == 100
 void func_000025C8(NetconfCallback cb)
@@ -2733,7 +2783,29 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000090C);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000A10);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00000A20(void)
+{
+    s32 r;
+
+    if (D_000203E4 == 0) {
+        func_00001C4C(0x80110400);
+        return;
+    }
+    if (D_00012C18 != 0) {
+        func_00001C4C(0x80110400);
+        return;
+    }
+    func_0000CA18(D_000203E4, 4, D_00012AF8);
+    r = func_0000CCF0();
+    if (r != 0) {
+        func_00001C4C(r);
+        func_0000CDF8();
+        return;
+    }
+    func_00001C4C(0);
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000A20);
 #endif
 
