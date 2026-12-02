@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 */
+/* cflags: -O2 -fno-merge-constants */
 #include "common.h"
 #include "common_gui_decls.h"
 
@@ -47,13 +47,46 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo6DeleteEff);
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002BF0);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002DC0);
+void func_00002DC0(vsh::ContentInfo *info, const vec4 &v, float t1, float t2) {
+    paf::PhWidget *icon;
+
+    icon = info->unk10;
+    if (__builtin_expect(icon != 0, 0)) {
+        icon->SetAnim(0x1000005, t1, t2, 4, v);
+    }
+    icon = info->unk18;
+    if (__builtin_expect(icon != 0, 0)) {
+        icon->SetAnim(0x1000005, t1, t2, 4, v);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo12DeleteMotionEff);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002F78);
+void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    vsh::ContentInfo *info = (vsh::ContentInfo *) arg;
+    paf::PhWidget *icon;
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00003028);
+    icon = info->unk10;
+    if (__builtin_expect(icon != 0, 0)) {
+        icon->SetScale_ontimer(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        icon->KillTimerCB(0x1000005);
+    }
+    icon = info->unk18;
+    if (__builtin_expect(icon != 0, 0)) {
+        icon->SetScale_ontimer(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        icon->KillTimerCB(0x1000005);
+    }
+}
+
+s32 func_00003028(vsh::ContentInfo *info, void *model) {
+    if (info->unk14 == 0) {
+        return -1000;
+    }
+    info->unk14->SetModel(model, 0);
+    info->unk14->SetCurrentMotion(2, 0.0f);
+    info->unk14->SetFrameRepeat(0);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb);
 

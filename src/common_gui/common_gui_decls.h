@@ -12,6 +12,19 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhModel : public PhWidget {
+public:
+    int SetModel(void *model, int a);
+    int SetCurrentMotion(int motion, float t);
+    int SetFrameRepeat(int n);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 #if FW_VERSION == 100
 /* this module's SurfaceRCPtr<Surface> template instances (defined in common_gui_000438/0016E8) */
 extern "C++" {
@@ -190,9 +203,9 @@ public:
     paf::PhWidget *unk4;
     paf::PhWidget *unk8;
     s32 unkC;
-    s32 unk10;
-    paf::PhWidget *unk14;
-    s32 unk18;
+    paf::PhWidget *unk10;
+    paf::PhModel *unk14;
+    paf::PhWidget *unk18;
     s32 unk1C;
     s32 unk20;
 };
@@ -268,6 +281,7 @@ typedef struct ContentInfo ContentInfo;
 typedef struct Framework Framework;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhList PhList;
+typedef struct PhModel PhModel;
 typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
 struct Class_000037F0 {
@@ -283,6 +297,9 @@ struct MessageDialog {
     void *vptr;
 };
 struct PhList {
+    void *vptr;
+};
+struct PhModel {
     void *vptr;
 };
 struct VAlloc {
@@ -399,6 +416,15 @@ void func_00002D28(M2C_UNK **arg0);
 void func_00002D38(M2C_UNK **arg0);
 void func_00002D60(void);
 M2C_UNK func_00002DB8(...);
+#ifdef __cplusplus
+void func_00002DC0(vsh::ContentInfo *info, const vec4 &v, float t1, float t2);
+#endif
+#ifdef __cplusplus
+void func_00002F78(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
+#ifdef __cplusplus
+s32 func_00003028(vsh::ContentInfo *info, void *model);
+#endif
 #if FW_VERSION == 100
 void func_00003508(paf::SurfaceRCPtr<paf::Surface> *r, paf::Surface *p);
 #else
