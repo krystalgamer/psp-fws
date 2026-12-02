@@ -285,16 +285,30 @@ extern char D_00003438[];
 extern const float D_00003768[];
 extern M2C_UNK D_000037F0;
 extern M2C_UNK D_00003920;
-extern s32 D_00003934;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00003934;
+#endif
 extern char D_0000393C[];
 extern s32 D_00003B00;
 extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern const float D_000061A0;
+extern const float D_000061A4;
+extern const float D_000061A8;
+extern const float D_000061AC;
+extern const float D_000061B0;
+extern const float D_000061B4;
 extern s32 D_00006300;
 #ifdef __cplusplus
+extern paf::PhWidget *D_000064F4;
+#endif
+#ifdef __cplusplus
 extern paf::PhList *D_0000653C;
+#endif
+#ifdef __cplusplus
+extern paf::PhList *D_00006540;
 #endif
 extern s32 D_00006544;
 extern M2C_UNK D_00008148;
@@ -351,7 +365,7 @@ s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, 
 void func_000017BC(void);
 void func_000017C4(void);
 void func_000017CC(void);
-void func_0000295C(s32 a0, s32 a1, s32 a2, paf::View *view);
+void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
 void func_00002CE8(void);
 void func_00002D08(void);
@@ -430,6 +444,8 @@ void sceVshCommonGui_EC899EBE(void);
 void sce_paf_private_free2(void *p);
 void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
+int sce_paf_private_printf(const char *fmt, ...);
+int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
