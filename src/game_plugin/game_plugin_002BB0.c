@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -Os -ffunction-sections */
+/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "game_plugin_decls.h"
@@ -144,14 +145,14 @@ Str_00000E88::~Str_00000E88() {
 #endif
 
 #if FW_VERSION < 282
-void func_00003B64(s32 arg0, s32 arg1) {
-    s32 var_v0;
+void func_00003B64(s32 str, const u16 *s)
+{
+    s32 len = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    if (s != 0) {
+        len = sce_paf_private_wcslen(s);
     }
-    func_00003F78(arg0, arg1, var_v0);
+    func_00003F78(str, s, len);
 }
 #endif
 
@@ -370,11 +371,41 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004A54);
 
+#if FW_VERSION == 100
+void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (D_00011694 == 0) {
+        w->KillTimerCB(3);
+        func_00002ADC(w, true);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004B84);
+#endif
 
+#if FW_VERSION == 100
+void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg)
+{
+    w->SetInterval(3, 100.0f, cb, arg);
+    if (D_00011698 != 0) {
+        Job_Cancel(0, D_00011698);
+    }
+    D_00011698 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004BB8);
+#endif
 
+#if FW_VERSION == 100
+void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((u16) e->type == 0x401 && e->unkC == 0) {
+        func_00004BB8(w, func_00004B84, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C10);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
 
@@ -410,7 +441,16 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005264);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D78);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((u16) e->type == 0x401 && e->unkC == 0) {
+        func_00002ADC(w, true);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004FAC);
 #endif
 
@@ -562,7 +602,23 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000058F8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00005978(void)
+{
+    paf::View *view = (paf::View *) paf::View::Find(D_00011CFC);
+
+    if (view != 0) {
+        GameIface *iface = (GameIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk0(1, func_000059D4, 0);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005978);
 #endif
 
@@ -1297,7 +1353,18 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007C08);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007C5C);
 #endif
 
+#if FW_VERSION == 100
+void func_00007148(Class_00011F38 *obj)
+{
+    if (obj->unk04 == 1 && obj->unk08 != 0) {
+        Job_Cancel2(0, obj->unk08);
+        obj->unk04 = 3;
+        obj->unk08 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00007148);
+#endif
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
@@ -1305,11 +1372,18 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000061D0);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071EC);
 
+#if FW_VERSION < 271
+Class_00011F38::~Class_00011F38()
+{
+    func_0000744C(this);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D2Ev);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D1Ev);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D0Ev);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006FDC);
@@ -1346,22 +1420,22 @@ VList::VList() : count(0) {
 }
 
 #if FW_VERSION < 282
-void func_0000664C(void **arg0) {
-    void *temp_s0;
-    void *var_a0;
-    void *var_v0;
+VList::~VList()
+{
+    VListNode *h = head;
+    VListNode *node = h->prev;
 
-    var_a0 = *arg0;
-    var_v0 = M2C_FIELD(var_a0, void **, 4);
-    if (var_v0 != var_a0) {
+    if (node != h) {
+        VListNode *prev;
+
         do {
-            temp_s0 = M2C_FIELD(var_v0, void **, 4);
-            sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+            prev = node->prev;
+            sce_paf_private_free2(node);
+            h = head;
+            node = prev;
+        } while (prev != h);
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(h);
 }
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
@@ -1369,7 +1443,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000066A4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006700);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00006768(void)
+{
+    D_000116C8 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006768);
 #endif
 

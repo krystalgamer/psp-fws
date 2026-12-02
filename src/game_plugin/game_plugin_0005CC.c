@@ -168,7 +168,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000BB8);
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DA8);
 
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
+INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
 
 Class_00011890::~Class_00011890() {
 }
@@ -486,7 +486,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000008A0);
 void func_00000BC8(void) {
     func_00007E08();
     func_00007490((s32) &D_0001157C);
-    func_0000744C((s32) &D_000115B0);
+    func_0000744C(&D_000115B0);
 }
 #endif
 
@@ -551,8 +551,8 @@ void VStr::Assign(const char *s) {
 #endif
 
 #if FW_VERSION == 100
-void func_00000E6C(s32 arg0) {
-    func_00000FE4();
+void func_00000E6C(VMap *map) {
+    func_00000FE4(map);
 }
 
 Str_00000E88::~Str_00000E88() {
@@ -591,7 +591,10 @@ VStr &VStr::Assign(const char *s, s32 n) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000FE4);
+void func_00000FE4(VMap *map)
+{
+    map->Clear();
+}
 
 void VMap::Clear() {
     VMapNode *n = First();
@@ -669,7 +672,7 @@ Str_00000EA0::~Str_00000EA0() {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000DEC);
+INCLUDE_ASM("nonmatchings/game_plugin_0005CC", _ZN11PmPageArrayD1Ev);
 
 Class_00011890::~Class_00011890() {
 }
@@ -1191,7 +1194,7 @@ void func_00002880(s32 arg0) {
         D_00011678 = 0;
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
-        ((PageManager *) (&D_0001157C))->PageManager::ReturnTopmenu(2);
+        D_0001157C.PageManager::ReturnTopmenu(2);
         InputDevice_PspPad_Unlock();
     }
 }

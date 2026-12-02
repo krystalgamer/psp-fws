@@ -62,6 +62,7 @@ segments:
       - [0x7F84, c, game_plugin_0081A4]
       - [0x83FC, c, game_plugin_00856C]
       - [0x93B8, c, game_plugin_00968C]
+      - [0x9F4C, c, game_plugin_00968C_o0]
       - [0x106D4, c, game_plugin_crtend]
       - { start: 0x1072C, type: asm, name: fini, linker_section: .fini }
       - { start: 0x10748, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -87,6 +88,7 @@ segments:
       - [0x11D48, .rodata, game_plugin_0081A4]
       - [0x11DD0, .rodata, game_plugin_00856C]
       - [0x11F0C, .rodata, game_plugin_00968C]
+      - [0x11F30, .rodata, game_plugin_00968C_o0]
       - [0x11F60, .rodata, game_plugin_crtend]
       - { start: 0x11F68, type: prxpad, order: .rodata }
   - name: game_plugin_seg1
