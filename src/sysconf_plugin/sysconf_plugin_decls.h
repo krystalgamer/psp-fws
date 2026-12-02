@@ -604,6 +604,7 @@ extern char D_000108D4[];
 extern const char D_000108E4[];
 extern const char D_000108EC[];
 extern const char D_000110F4[];
+extern const char D_0001117C[];
 extern const char D_00011980[];
 extern const char D_00011AEC[];
 extern const char D_00012030[];
@@ -878,6 +879,9 @@ void func_000031C8(paf::PhMenuList *list, s32 key);
 #ifdef __cplusplus
 void func_00003278(paf::PhMenuList *w, void *arg, s32 index);
 #endif
+#ifdef __cplusplus
+void func_000033D0(paf::PhMenuList *list, s32 key, s32 value);
+#endif
 void func_000034E4(void);
 void func_000034EC(s32 arg0);
 void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -893,6 +897,9 @@ void func_000037A8(paf::PhWidget *w);
 void func_000037C4(void);
 void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00003888(void);
+#ifdef __cplusplus
+void func_00003890(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_00003970(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1165,9 +1172,17 @@ void func_0000E6A4(void *arg0);
 #ifdef __cplusplus
 void func_0000E700(SysconfPageMgr *mgr);
 #endif
-s32 func_0000E898(...);
-s32 func_0000EAB4(void **arg0);
+#ifdef __cplusplus
+const char *func_0000E898(SysconfPageMgr *mgr, s32 idx);
+#endif
+#ifdef __cplusplus
+s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);
+#endif
 s32 func_0000EAF0(s32, s32, s32, s32);
+#ifdef __cplusplus
+/* the 1.00 list handlers pass three arguments */
+s32 SysconfOpenMode(SysconfPageMgr *mgr, s32 mode, s32 a) __asm__("func_0000EAF0");
+#endif
 void func_0000EBEC(...);
 #ifdef __cplusplus
 void func_0000EC2C(SysconfPageMgr *mgr, f32 a, f32 b);
@@ -1346,6 +1361,7 @@ M2C_UNK sceUsbstorBootSetCapacity(M2C_UNK);
 s32 sceUsbstorBootUnregisterNotify(s32 evf);
 s32 sceUsbstorGetStatus(void);
 M2C_UNK sceVshBridge_C62E0B0D(s32);
+s32 sceVshCommonGui_ADB52779(s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);
 s32 sceVshCommonUtil_53120F49(s32 h, s32 key, s32 size, void *in);
