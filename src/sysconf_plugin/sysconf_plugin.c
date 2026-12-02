@@ -1141,9 +1141,9 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000A94);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00000AE8(s32 a, s32 b, s32 c, s32 d)
+s32 func_00000AE8(s32 a, s32 b, s32 c, void *out)
 {
-    s32 ret = sceVshCommonUtil_53CF01CA(D_00014F20, a, b, c, d);
+    s32 ret = sceVshCommonUtil_53CF01CA(D_00014F20, a, b, c, out);
 
     if (ret != 0) {
         return ret;
@@ -2375,9 +2375,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000047DC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004814);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000036A4);
+#if FW_VERSION == 100
+void func_000036A4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00002F14(paf::WidgetCast<paf::PhXmList>(w));
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000036A4);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000370C);
 #endif
 
@@ -3937,7 +3948,16 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000081A8);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000081E0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00006BB8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00006814(paf::WidgetCast<paf::PhXmList>(w));
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006BB8);
 #endif
 
@@ -3957,7 +3977,14 @@ void func_00006C90(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00006CBC(paf::PhWidget *w)
+{
+    func_000162B8(paf::WidgetCast<paf::PhMenuList>(w), D_000130D0[D_0001F584]);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006CBC);
 #endif
 
@@ -4254,9 +4281,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009070);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000090A8);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007B84);
+#if FW_VERSION == 100
+void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_000074F0(paf::WidgetCast<paf::PhXmList>(w));
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007B84);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007BEC);
 #endif
 
@@ -5834,7 +5872,16 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C8EC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D728);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000ABA8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00009A94(paf::WidgetCast<paf::PhXmList>(w));
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000ABA8);
 #endif
 
@@ -6329,9 +6376,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F02C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F064);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C778);
+#if FW_VERSION == 100
+void func_0000C778(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000C060(paf::WidgetCast<paf::PhXmList>(w));
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C778);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C7E0);
 #endif
 
@@ -6404,7 +6462,16 @@ void func_0000CB7C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00015210(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_000144FC(paf::WidgetCast<paf::PhNumSpin>(w));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00015210);
+#endif
 
 #if FW_VERSION == 100
 void func_00015278(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -6489,9 +6556,20 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F960);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F998);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D030);
+#if FW_VERSION == 100
+void func_0000D030(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000CC88(paf::WidgetCast<paf::PhXmList>(w));
+    }
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D030);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000D098);
 #endif
 
@@ -6837,7 +6915,20 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CF60);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000160C4);
 #endif
 
+#if FW_VERSION == 100
+void func_000162B8(paf::PhMenuList *list, s32 key)
+{
+    s32 value = 0;
+    s32 err = func_00000AE8(key, 2, 4, &value);
+
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    list->SetSelected(value);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000162B8);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014CA8);
