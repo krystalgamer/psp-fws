@@ -446,23 +446,20 @@ void func_0000AF9C(void) {
 }
 #endif
 
-#if FW_VERSION < 282
-Arr_00012970::Arr_00012970() : data(NULL), count(0), capacity(0) {
-}
-#else
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012848);
 
 void func_00012928(struct Unk_func_00012928_0 *arg0) {
     arg0->unk38 = Job_Start(0, &func_000124B8, arg0, -1, -1, &func_0001250C);
 }
+#endif
 
 Arr_00012970::Arr_00012970() : data(NULL), count(0), capacity(0) {
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14SuMem_00012980D1Ev);
 
-#if FW_VERSION == 271
+#if FW_VERSION >= 271
 Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
 }
 
@@ -479,28 +476,8 @@ SuMem_00012A0C::~SuMem_00012A0C() {
 }
 #endif
 
-#if FW_VERSION < 282
 Arr_00012A4C::Arr_00012A4C() : data(NULL), count(0), capacity(0) {
 }
-#else
-Arr_000129FC::Arr_000129FC() : data(NULL), count(0), capacity(0) {
-}
-
-SuMem_00012A0C::~SuMem_00012A0C() {
-    void *data = this->unk0;
-
-    if (data != NULL) {
-        s32 i;
-
-        for (i = this->unk4 - 1; i >= 0; i--) {
-        }
-        sce_paf_private_free2(data);
-    }
-}
-
-Arr_00012A4C::Arr_00012A4C() : data(NULL), count(0), capacity(0) {
-}
-#endif
 
 SuMem_00012A5C::~SuMem_00012A5C() {
     void *data = this->unk0;
@@ -518,7 +495,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012A9C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012AF0);
 
+#if FW_VERSION < 260
+void func_00012B78(SuList *l) {
+    SuListNode *n;
+
+    l->count = 0;
+    n = (SuListNode *) sce_paf_private_malloc2(sizeof(SuListNode));
+    l->head = n;
+    n->next = n;
+    l->head->prev = l->head;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012B78);
+#endif
 
 #if FW_VERSION < 282 || FW_VERSION >= 350
 void func_00012BB4(void **arg0) {
@@ -1468,17 +1457,14 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00027890);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015E74);
 #endif
 
-#if FW_VERSION < 282
-Arr_00015310::Arr_00015310() : data(NULL), count(0), capacity(0) {
-}
-#else
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00014EEC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00014FA8);
+#endif
 
 Arr_00015310::Arr_00015310() : data(NULL), count(0), capacity(0) {
 }
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015320);
 
@@ -1486,15 +1472,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015388);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015404);
 
-#if FW_VERSION < 282
 template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p) {
     AddRef();
 }
-#else
-template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p) {
-    AddRef();
-}
-#endif
 
 template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p) {
     if (this->ptr != p) {
@@ -1553,13 +1533,17 @@ template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef() {
 Class_000252B8::Class_000252B8() {
     Init();
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000E29C);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015700);
 #endif
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015738);
 #endif
 

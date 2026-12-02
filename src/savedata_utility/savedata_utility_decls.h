@@ -804,6 +804,17 @@ typedef struct SuKeyTable {
     s32 count;
 } SuKeyTable;
 
+/* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
+typedef struct SuListNode {
+    struct SuListNode *next;
+    struct SuListNode *prev;
+    u8 data[0x14];
+} SuListNode;
+typedef struct SuList {
+    SuListNode *head;
+    s32 count;
+} SuList;
+
 /* two (a, b) pairs compared by func_00012C64 (real type unknown) */
 typedef struct SuPair120 {
     u8 unk0[0x11C];
@@ -2511,6 +2522,7 @@ s32 func_000124E0(s32, s32);
 void func_00012504(void *arg0, s8 arg1);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
+void func_00012B78(SuList *l);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
 s32 func_00012C64(SuPair120 *p);
