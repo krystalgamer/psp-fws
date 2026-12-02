@@ -16,6 +16,7 @@ namespace paf {
 class PhList : public PhWidget {
 public:
     int Redraw();
+    int SetItemNum(int n);
 };
 class PhMenuList : public PhList {
 public:
@@ -60,6 +61,17 @@ typedef struct NetconfEntry44 {
     s32 unk00;
     char name[0x40];
 } NetconfEntry44;
+
+/* D_000131C4: stack of opened pages (12-byte entries) */
+typedef struct NetconfPageEntry {
+    const char *name;
+    s32 unk4;
+    s32 unk8;
+} NetconfPageEntry;
+typedef struct NetconfPageStack {
+    NetconfPageEntry *items;
+    s32 count;
+} NetconfPageStack;
 
 /* D_00013108 (func_00011718) */
 typedef struct NetconfReq13108 {
@@ -418,6 +430,25 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -428,16 +459,6 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -448,6 +469,9 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 
 #ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -567,7 +591,10 @@ extern s32 D_00013194;
 extern s32 D_00013198;
 #endif
 extern s32 D_000131B4;
-extern s32 D_000131C0;
+#ifdef __cplusplus
+extern paf::View *D_000131C0;
+#endif
+extern NetconfPageStack D_000131C4;
 extern s32 D_000131D4;
 extern NetconfEntry44 D_00013220[];
 extern s32 D_000134C8;
@@ -891,7 +918,7 @@ s32 func_0000040C(void);
 s32 func_00000448(void);
 s32 func_00000480(void);
 void func_00000490(void);
-s32 func_000004B4(void);
+void func_000004B4(void);
 s32 func_000004BC(s32 arg0);
 M2C_UNK func_00000624(s32, M2C_UNK);
 void func_00000784(s32 arg0, struct Unk_func_00000784_1 *arg1, s32 arg2);
@@ -1211,7 +1238,8 @@ void func_00008178(s32 arg0);
 s32 func_00008198(void);
 s32 func_000082B4(void *arg0);
 void func_000086DC(s32 arg0, void *arg1);
-s32 func_00008860(s32, s32, s32, s32);
+void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_00008860(s32 a, s32 b, s32 c, NetconfDoneCb cb);
 void func_000088C0(s32 a, NetconfDoneCb cb);
 void func_000089C0(void);
 s32 func_00008A40(s32 v);
@@ -1239,6 +1267,7 @@ void func_00008F48(void);
 #endif
 void func_00008FD4(void);
 void func_00008FDC(s32 arg0, void *arg1);
+void func_00009010(paf::PhWidget *w);
 void func_00009070(void);
 void func_000090D8(void);
 void func_00009110(void);
@@ -1419,7 +1448,7 @@ void func_0000DEB8(void);
 void func_0000DED8(void);
 void func_0000DEF8(void *arg0, s32 arg1);
 s32 func_0000DFA0(s32, s32);
-void func_0000DFB4(void *arg0);
+void func_0000DFB4(NetconfPageStack *stack);
 void func_0000DFE4(void);
 void func_0000DFEC(void);
 s32 func_0000E028_v201(s32, s32, s32, s32, s32);
@@ -1571,6 +1600,7 @@ s32 func_00017CD4(s32);
 void func_00017DCC(void *arg0, s32 arg1);
 s32 func_00017E40(void *arg0);
 s32 func_00017E98(s32);
+void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00018448(void);
 void func_00018530(void);
 s32 func_00018584(void *);

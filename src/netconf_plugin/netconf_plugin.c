@@ -6044,7 +6044,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008398);
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008564);
 #endif
 
+#if FW_VERSION == 100
+void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (func_00004484(0xC) & 4) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000D9FC(200.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008838);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000088B8);
@@ -8487,7 +8499,19 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001C1C4_v201);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008860);
+void func_00008860(s32 a, s32 b, s32 c, NetconfDoneCb cb)
+{
+    D_00013108.unk00 = a;
+    D_00013108.unk08 = c;
+    D_00013108.unk04 = 2;
+    if (cb != 0) {
+        D_00013108.done = cb;
+    } else {
+        D_00013108.done = func_000089C0;
+    }
+    D_00013108.unk0C = b;
+    func_0000D024(D_0001E43C, 0);
+}
 
 void func_000088C0(s32 a, NetconfDoneCb cb)
 {
@@ -8820,9 +8844,18 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00008FDC);
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00012A18);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009010);
+#if FW_VERSION == 100
+void func_00009010(paf::PhWidget *w)
+{
+    paf::WidgetCast<paf::PhMenuList>(w)->SetItemNum(func_00008DEC());
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009010);
+#endif
+
+#if FW_VERSION < 250
 void func_00009070(void) {
     func_00002C90(3);
 }
@@ -11363,7 +11396,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0001C120);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017DEC);
 
+#if FW_VERSION == 100
+void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (func_00004484(0xC) & 4) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000D9FC(200.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017EDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00017F68);
 
@@ -12014,7 +12059,7 @@ void func_0000DEF8(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DF2C);
 
-void func_0000DFB4(void *arg0) {
+void func_0000DFB4(NetconfPageStack *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
