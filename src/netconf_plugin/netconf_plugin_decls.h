@@ -169,22 +169,25 @@ typedef struct NetconfPageStack {
 #endif
 } NetconfPageStack;
 
-/* D_00012C48 (1.00): the network configuration being edited */
+/* D_00012C48 (1.00): the network configuration being edited (sceUtilityGet/SetNetParam values) */
 typedef struct NetconfParams {
-    u8 pad00[0x64];
-    s32 unk64;
-    u8 pad68[0x10];
-    s32 unk78;
-    char unk7C[0x10];       /* ip address */
-    char unk8C[0x10];       /* netmask */
-    char unk9C[0x10];       /* gateway */
-    s32 unkAC;
-    char unkB0[0x10];       /* primary dns */
-    char unkC0[0x10];       /* secondary dns */
-    u8 padD0[0x1D0 - 0xD0];
-    s32 unk1D0;
-    u8 pad1D4[0x254 - 0x1D4];
-    s32 unk254;             /* proxy port */
+    char name[0x40];        /* +0x000 */
+    char ssid[0x21];        /* +0x040 */
+    u8 pad61[3];
+    s32 unk64;              /* +0x064 security */
+    char unk68[0x10];       /* +0x068 WEP key */
+    s32 unk78;              /* +0x078 */
+    char unk7C[0x10];       /* +0x07C ip address */
+    char unk8C[0x10];       /* +0x08C netmask */
+    char unk9C[0x10];       /* +0x09C gateway */
+    s32 unkAC;              /* +0x0AC */
+    char unkB0[0x10];       /* +0x0B0 primary dns */
+    char unkC0[0x10];       /* +0x0C0 secondary dns */
+    char unkD0[0x80];       /* +0x0D0 */
+    char unk150[0x80];      /* +0x150 */
+    s32 unk1D0;             /* +0x1D0 */
+    char unk1D4[0x80];      /* +0x1D4 proxy server */
+    s32 unk254;             /* +0x254 proxy port */
 } NetconfParams;
 
 /* interface 1 of a plugin view (function table) */
@@ -1595,7 +1598,11 @@ s32 func_00000EC8(void);
 s32 func_00000EE0(struct Unk_func_00000EE0_0 *arg0);
 s32 func_00000F18(s32 code, void *info);
 s32 func_00000FD8(s32);
+#if FW_VERSION == 100
+s32 func_00001088(s32 type, const void *info);
+#else
 M2C_UNK func_00001088(...);
+#endif
 #if FW_VERSION == 100
 s32 func_000010E8(s32 conf, s32 type);
 #endif
