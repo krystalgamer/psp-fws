@@ -58,6 +58,7 @@ segments:
       - [0xA564, c, savedata_plugin_00CE3C]
       - [0x109A4, c, savedata_plugin_011C54]
       - [0x11F64, c, savedata_plugin_0130A0]
+      - [0x1896C, c, savedata_plugin_019268]
       - [0x20940, c, savedata_plugin_crtend]
       - [0x20998, c, savedata_plugin_divdi3]
       - { start: 0x20F48, type: asm, name: fini, linker_section: .fini }
@@ -82,6 +83,7 @@ segments:
       - [0x22678, .rodata, savedata_plugin_00CE3C]
       - [0x22878, .rodata, savedata_plugin_011C54]
       - [0x228E8, .rodata, savedata_plugin_0130A0]
+      - [0x22E20, .rodata, savedata_plugin_019268]
       - [0x22EA8, .rodata, savedata_plugin_divdi3]
   - name: savedata_plugin_seg1
     type: code

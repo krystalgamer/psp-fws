@@ -8165,7 +8165,17 @@ s32 func_0000834C(void) {
 #endif
 
 #if FW_VERSION != 150
-INCLUDE_ASM("nonmatchings/umdman", func_00008374);
+s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
+    u32 i;
+    volatile UmdLbaRange *e = (volatile UmdLbaRange *)((u8 *)p + 0x10);
+
+    for (i = 0; i < n; i++) {
+        if (func_000084A0(e[i].a, e[i].b, a, b) == 1) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_00008410);
 #endif

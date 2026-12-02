@@ -76,11 +76,39 @@ int _write(int fd, const void *buf, size_t n) {
     return ret;
 }
 
-SceUID func_00001288(const char *file, int flags, int mode) {
-    return sceIoOpen(file, flags, mode);
+/* K&R definition (as in SCE's kernel_bridge.c): no prototype, so _open's
+   two-argument call compiles */
+int _sys_open(name, flags, mode)
+    const char *name;
+    int flags;
+    int mode;
+{
+    return sceIoOpen(name, flags, mode);
 }
 
-INCLUDE_ASM("nonmatchings/rinit_001140", _open);
+int _open(const char *path, int flags, ...) {
+    int sflags = 0;
+
+    switch ((unsigned int)flags & 3) {
+    case 0:
+        sflags = 1;
+        break;
+    case 1:
+        sflags = 2;
+        break;
+    case 2:
+        sflags = 3;
+        break;
+    default:
+        break;
+    }
+    if (flags & 0x0008) sflags |= 0x0100;
+    if (flags & 0x0200) sflags |= 0x0200;
+    if (flags & 0x0400) sflags |= 0x0400;
+    if (flags & 0x0800) sflags |= 0x0800;
+    if (flags & 0x4000) sflags |= 0x0004;
+    return _sys_open(path, sflags);
+}
 
 int _close(int fd) {
     SceUID uid;

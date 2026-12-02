@@ -521,7 +521,7 @@ s32 func_00006290(s32 a0, s32 a1);
 s32 func_00006968(const u8 *a, const char *b);
 M2C_UNK func_000069D4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00006E34(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-s32 func_0000724C(s32);
+s32 func_0000724C(s32 arg0);
 s32 func_00007428();
 s32 func_00007D00();
 s32 func_00007E4C(void);

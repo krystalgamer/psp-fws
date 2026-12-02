@@ -357,7 +357,6 @@ int func_00000F00(void *out);
 int func_00000F84(const void *buf);
 int func_00001004(void *dateFormat, void *timeFormat);
 int func_000010BC(void *out);
-SceUID func_00001288(const char *file, int flags, int mode);
 _off_t func_000013C4(int fd, _off_t offset, int whence);
 int func_000015A4(void);
 int func_000015AC(void);

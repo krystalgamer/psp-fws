@@ -84,7 +84,7 @@
   "func_00007978": "s32 func_00007978(const u8 *a, const char *b);",
   "func_000079E4": "M2C_UNK func_000079E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);",
   "func_00007E50": "M2C_UNK func_00007E50(s32, M2C_UNK, M2C_UNK, M2C_UNK);",
-  "func_00008268": "s32 func_00008268(s32);",
+  "func_00008268": "s32 func_00008268(s32 arg0);",
   "func_00008444": "s32 func_00008444();",
   "func_00008D1C": "s32 func_00008D1C();",
   "func_00008E68": "s32 func_00008E68(void);",

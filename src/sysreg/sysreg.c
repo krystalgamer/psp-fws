@@ -1426,7 +1426,29 @@ void sceSysregGpioIoDisable(s32 arg0) {
     sysregSetGpioIoBit(arg0, 0);
 }
 
+#if FW_VERSION < 150
+s32 sysregSetGpioIoBit(u32 bit, s32 on) {
+    s32 intr;
+    u32 v;
+    s32 ret;
+    if (bit >= 32) {
+        return 0x80000102;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    v = *(u32 *)0xBC10007C;
+    if (!on) {
+        *(u32 *)0xBC10007C = v & ~(1 << bit);
+    } else {
+        *(u32 *)0xBC10007C = v | (1 << bit);
+    }
+    sceKernelCpuResumeIntr(intr);
+    ret = v;
+    ret = ((u32)ret >> bit) & 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysreg", sysregSetGpioIoBit);
+#endif
 
 s32 sysregSetIoBit(u32 mask, s32 on) {
     s32 intr;

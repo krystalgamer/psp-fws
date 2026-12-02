@@ -279,7 +279,76 @@ INCLUDE_RODATA("nonmatchings/rinit_000128", D_0000BAE4);
 
 INCLUDE_RODATA("nonmatchings/rinit_000128", D_0000BAF0);
 
-INCLUDE_ASM("nonmatchings/rinit_000128", func_000002F0);
+/* 3 words off: loads of name/type/size scheduled type,size,name */
+int func_000002F0(void) {
+    struct RegParam reg;
+    u32 h;
+    u32 cat;
+    u32 value;
+    const char *name;
+    int type;
+    SceSize size;
+    int ret;
+    int i;
+    int j;
+
+    memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    strcpy(reg.name, D_0000BAF0);
+    reg.namelen = strlen(D_0000BAF0);
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    ret = sceRegOpenRegistry(&reg, 1, &h);
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; D_0000C168[i] != NULL; i++) {
+        ret = sceRegOpenCategory(h, D_0000C168[i], 1, &cat);
+        if (ret != 0) {
+            goto close_reg;
+        }
+        for (j = 0; D_0000C1F8[i][j].name != NULL; j++) {
+            {
+                /* the entry read as words (keeps the original load order) */
+                const char *const *e = (const char *const *)&D_0000C1F8[i][j];
+                name = e[0];
+                type = (int)e[1];
+                size = (SceSize)e[2];
+                value = (u32)e[3];
+            }
+            ret = sceRegCreateKey(cat, name, type, size);
+            if (ret != 0) {
+                goto close_cat;
+            }
+            switch (type) {
+            case REG_TYPE_INT:
+                ret = sceRegSetKeyValue(cat, name, &value, size);
+                break;
+            case REG_TYPE_STR:
+                ret = sceRegSetKeyValue(cat, name, (const char *)value, strlen((const char *)value) + 1);
+                break;
+            case REG_TYPE_BIN:
+                ret = sceRegSetKeyValue(cat, name, (const void *)value, size);
+                break;
+            }
+            if (ret != 0) {
+                goto close_cat;
+            }
+        }
+        sceRegFlushCategory(cat);
+        sceRegCloseCategory(cat);
+        printf(".");
+    }
+    sceRegFlushRegistry(h);
+    sceRegCloseRegistry(h);
+    return 0;
+
+close_cat:
+    sceRegCloseCategory(cat);
+close_reg:
+    sceRegCloseRegistry(h);
+    return ret;
+}
 
 int func_00000574(struct RegParam *reg, u32 *h) {
     int ret;

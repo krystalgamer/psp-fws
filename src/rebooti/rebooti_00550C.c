@@ -145,7 +145,52 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006D10);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006E34);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000724C);
+s32 func_0000724C(s32 arg0) {
+    SceIoIob *iob = (SceIoIob *)arg0;
+    void *node = iob->i_private;
+    void **prev;
+    void **prev2;
+    void *next;
+    void *owner;
+    UFatUnit *u;
+    u32 buf[2];
+    s32 ret;
+
+    if (M2C_FIELD(node, s32 *, 0x50) != 0) {
+        u = M2C_FIELD(node, UFatUnit **, 8);
+        ret = func_000088A0(u);
+        if (ret < 0)
+            return ret;
+        if (M2C_FIELD(u, s32 *, 0x58) != 0) {
+            buf[0] = M2C_FIELD(u, u32 *, 0x5C);
+            buf[1] = M2C_FIELD(u, u32 *, 0x60);
+            func_000084F8(u, (M2C_FIELD(u, s32 *, 0x58) << M2C_FIELD(u, s32 *, 0x24)) + 0x1E8, buf, 8);
+        }
+        ret = func_0000917C(node, -1);
+        if (ret < 0)
+            return ret;
+    }
+    if (node != NULL) {
+        owner = M2C_FIELD(node, void **, 8);
+        next = M2C_FIELD(node, void **, 0);
+        prev = M2C_FIELD(node, void ***, 4);
+        M2C_FIELD(owner, s32 *, 8) = (s32) (M2C_FIELD(owner, s32 *, 8) - 1);
+        if (next != NULL) {
+            M2C_FIELD(next, void ***, 4) = prev;
+        } else {
+            D_00015478 = prev;
+        }
+        prev2 = M2C_FIELD(node, void ***, 4);
+        if (prev2 != NULL) {
+            *prev2 = next;
+        } else {
+            D_00015474 = next;
+        }
+        M2C_FIELD(node, void **, 0) = (void *) D_0001547C;
+        D_0001547C = node;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001390C);
 
