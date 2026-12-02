@@ -31,6 +31,7 @@ namespace paf {
 class PhList : public PhWidget {
 public:
     int Redraw();
+    int SetShowState(int id, int state);
     int SetItemNum(int n);
 };
 class PhMenuList : public PhList {
@@ -69,6 +70,10 @@ s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
 /* func_0000E2A8 (1.00): format an integer as a wide string */
 void func_0000E2A8_w(s32 v, u16 *out, s32 size) __asm__("func_0000E2A8");
 s32 func_00000D08_0(void) __asm__("func_00000D08");
+
+#ifdef __cplusplus
+vec4 operator*(const vec4 &v, float f) __asm__("_ZmlRK4vec4f");
+#endif
 
 struct D_000207F0_s {
     u8 pad0[0x1C];
@@ -1002,9 +1007,16 @@ extern const char D_00010C90[];
 #if FW_VERSION == 100
 extern const char D_0001102C[];
 #endif
+#if FW_VERSION == 100
+extern const char D_0001103C[];
+#endif
 extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
+#if FW_VERSION == 100
+extern const char D_000116F8[];
+extern const char D_0001DCCC[];
+#endif
 extern const char D_0001170C[];
 extern const char D_00011720[];
 extern s32 D_00011730;
@@ -1203,6 +1215,11 @@ extern const char D_0001DC80[];
 #if FW_VERSION == 100
 extern const char D_0001DCE0[];
 extern const char D_0001DDE4[];
+#endif
+#if FW_VERSION == 100
+extern const char D_0001DCF4[];
+extern const char D_0001DD08[];
+extern const char D_0001DD1C[];
 #endif
 extern const char D_0001DD08[];
 #if FW_VERSION == 100
@@ -1891,6 +1908,9 @@ s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a);
 s32 func_00006538(s32 w, s32 v, s32 a);
 void func_0000653C(paf::PhWidget *w);
 s32 func_000065A0(s32, s32);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000065E0(s32 arg0, void *arg1);
 s32 func_000065FC(s32);
 M2C_UNK func_00006668(M2C_UNK, M2C_UNK);
@@ -2187,10 +2207,16 @@ void func_0000BC0C(NetconfDoneCb cb);
 void func_0000BD9C(void);
 void func_0000BE2C(void);
 void func_0000BE74(paf::PhWidget *w);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000BEE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000C02C(NetconfPage *page);
 void func_0000C038(NetconfDoneCb cb);
 void func_0000C03C(paf::PhWidget *w);
 NetconfDoneCb func_0000C05C(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_0000C0EC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_0000C0F0(s32 v);
 #ifdef __cplusplus
 void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -2309,7 +2335,11 @@ u8 func_0000D6E8(void);
 void func_0000D714(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D760(void);
 void func_0000D78C(s32 arg0);
+#if FW_VERSION == 100
+void func_0000D7E0(void *arg);
+#else
 M2C_UNK func_0000D7E0(void *);
+#endif
 void func_0000D838(void);
 void func_0000D880(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000D910(void);
