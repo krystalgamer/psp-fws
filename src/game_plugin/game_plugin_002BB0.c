@@ -580,9 +580,47 @@ void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C10);
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
+#if FW_VERSION == 100
+void func_00004C54(paf::PhWidget *label, const GameEntry *e)
+{
+    if (e->type == 4) {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    } else if (e->type == 3) {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    } else {
+        u16 buf[0x81];
 
+        sceCccUTF8toUTF16(buf, 0x102, e->title);
+        GameSetLabelText(label, buf);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
+#endif
+
+#if FW_VERSION == 100
+void func_00004D08(paf::PhWidget *label, const GameEntry *e)
+{
+    if (e->year != 0) {
+        paf::DateTime dt;
+        u16 buf[0x40];
+
+        dt.year = e->year;
+        dt.month = e->month;
+        dt.day = e->day;
+        dt.hour = e->hour;
+        dt.minute = e->minute;
+        dt.second = e->second;
+        dt.microsecond = 0;
+        dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_00011B98);
+        GameSetLabelText(label, buf);
+    } else {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D08);
+#endif
 
 #if FW_VERSION == 100
 void func_00004C18(paf::PhWidget *label, const GameItemInfo *info)

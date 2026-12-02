@@ -33,6 +33,25 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class DateTime {
+public:
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -186,6 +205,21 @@ public:
 };
 #endif
 
+/* a game list entry as shown in the info page (the struct func_00004D78 fills the labels from) */
+typedef struct GameEntry {
+    u8 unk0[0x8];
+    s32 type;           /* +0x08: 3, 4: no title of its own */
+    u8 unkC[0x78 - 0xC];
+    u16 year;           /* +0x78: modification time */
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u8 unk84[0xA0 - 0x84];
+    u8 title[0x80];     /* +0xA0: UTF-8 */
+} GameEntry;
+
 /* D_00011670 (1.00): the "callback" view argument; called with the dialog result on exit */
 typedef struct GameExitCb {
     void (*fn)(s32 result);
@@ -294,9 +328,16 @@ public:
 /* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
 class Str_00000E88Local {
 public:
+    Str_00000E88Local() {}
+    Str_00000E88Local(const u16 *s) { str = s; }
     Str_00000E88 str;
     s32 unk08[3];
 };
+/* set a label's text through a string temporary (built after the branches that pick the text) */
+static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
+{
+    label->vfuncB0(&Str_00000E88Local(text).str, 0);
+}
 #endif
 
 #ifdef __cplusplus
@@ -627,6 +668,7 @@ typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
+typedef struct DateTime DateTime;
 typedef struct GameArg GameArg;
 typedef struct GameJob GameJob;
 typedef struct GameListEntry GameListEntry;
@@ -674,6 +716,9 @@ struct Class_00012158 {
     s32 unk30;
 };
 struct Class_00019308 {
+    void *vptr;
+};
+struct DateTime {
     void *vptr;
 };
 struct GameArg {
@@ -806,6 +851,8 @@ extern M2C_UNK D_00011AE8;
 extern const char D_00011AF0[];
 extern const char D_00011AFC[];
 extern const char D_00011B0C[];
+extern const char D_00011B84[];
+extern const u16 D_00011B98[];
 extern s32 D_00011CA0;
 extern s32 D_00011CF8;
 extern const char D_00011CFC[];
@@ -1037,6 +1084,12 @@ void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
 void func_00004C18(paf::PhWidget *label, const GameItemInfo *info);
 #endif
+#ifdef __cplusplus
+void func_00004C54(paf::PhWidget *label, const GameEntry *e);
+#endif
+#ifdef __cplusplus
+void func_00004D08(paf::PhWidget *label, const GameEntry *e);
+#endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000577C(s32 page);
 #ifdef __cplusplus
@@ -1229,6 +1282,7 @@ void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceCccUTF8toUTF16(u16 *dst, u32 size, const u8 *src);
 s32 sceIoClose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
@@ -1239,6 +1293,9 @@ s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceKernelTryAllocateVpl(s32, u32, void *);
 M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
+#ifdef __cplusplus
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
+#endif
 void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 void sceVshCommonGui_57F57F40(s32 gui);
 void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
