@@ -576,6 +576,10 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
@@ -583,6 +587,9 @@ public:
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
+
+    u8 unk004[0x1D0 - 4];
+    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
@@ -805,6 +812,7 @@ typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhScene PhScene;
+typedef struct PhText PhText;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
@@ -879,8 +887,13 @@ struct PhHandler {
 };
 struct PhMenuList {
     void *vptr;
+    u8 pad4[0x1CC];
+    paf::PhWidget *unk1D0;
 };
 struct PhScene {
+    void *vptr;
+};
+struct PhText {
     void *vptr;
 };
 struct PhXmList {
@@ -1023,6 +1036,9 @@ extern const char D_00011B50[];
 extern const char D_00011B64[];
 extern const char D_00011B84[];
 extern const u16 D_00011B98[];
+extern const char D_00011BA0[];
+extern const char D_00011BBC[];
+extern const char D_00011BD8[];
 extern s32 D_00011CA0;
 extern s32 D_00011CF8;
 extern const char D_00011CFC[];
@@ -1329,6 +1345,9 @@ void func_00004C54(paf::PhWidget *label, const GameEntry *e);
 #endif
 #ifdef __cplusplus
 void func_00004D08(paf::PhWidget *label, const GameEntry *e);
+#endif
+#ifdef __cplusplus
+void func_00004D78(paf::PhMenuList *w);
 #endif
 #ifdef __cplusplus
 void func_00004EB0(paf::PhWidget *plane);
