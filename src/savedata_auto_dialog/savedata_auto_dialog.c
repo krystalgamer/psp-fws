@@ -3288,7 +3288,21 @@ void func_0000A6C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+void func_0000A6D0(s32 arg0) {
+    void *data = M2C_FIELD(arg0, void **, 0);
+
+    if (data != NULL) {
+        s32 i;
+
+        for (i = M2C_FIELD(arg0, s32 *, 4) - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(data);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A6D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A710);
 
