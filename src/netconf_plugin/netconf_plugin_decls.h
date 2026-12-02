@@ -1930,7 +1930,7 @@ void func_0000DAD8(s32 arg, f32 time);
 #if FW_VERSION == 100
 void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
-M2C_UNK func_0000DBB0(f32 time, const char *page);
+void func_0000DBB0(f32 time, const char *page);
 #if FW_VERSION == 100
 void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
@@ -1945,6 +1945,9 @@ s32 func_0000DE28(s32, s32);
 void func_0000DEB8(void);
 void func_0000DED8(void);
 void func_0000DEF8(void *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_0000DF2C(NetconfStrVec *vec);
+#endif
 s32 func_0000DFA0(s32, s32);
 void func_0000DFB4(NetconfPageStack *stack);
 void func_0000DFE4(void);

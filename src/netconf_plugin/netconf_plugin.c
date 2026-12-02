@@ -13243,7 +13243,17 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000DBB0(f32 time, const char *page) {
+    if (D_000131C0 != 0 && page != 0) {
+        D_000131E0.time = time;
+        D_000131E0.color = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+        D_000131E0.arg = (s32) page;
+        D_000131E0.elapsed = 0.0f;
+        func_0000D5B4(&D_000131E0, (void *) func_0000DB5C);
+    }
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DBB0);
 #endif
 
@@ -13316,7 +13326,26 @@ void func_0000DEF8(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0000DF2C(NetconfStrVec *vec) {
+    if (vec->items != 0) {
+        if (vec->count <= 0) {
+            sce_paf_private_free2(vec->items);
+        } else {
+            s32 i;
+            for (i = 0; i < vec->count; i++) {
+                vec->items[i].str.~Str_000032BC();
+            }
+            sce_paf_private_free2(vec->items);
+        }
+        vec->items = 0;
+        vec->count = 0;
+        vec->cap = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000DF2C);
+#endif
 
 void func_0000DFB4(NetconfPageStack *arg0) {
     s32 temp_v0;
