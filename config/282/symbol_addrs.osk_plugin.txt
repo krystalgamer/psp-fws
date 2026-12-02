@@ -96,3 +96,7 @@ RebootLock_Lock = 0x00011168; // type:func
 sceVshCommonUtil_68EB85B4 = 0x00011170; // type:func
 RebootLock_Unlock = 0x00011178; // type:func
 _ZN14Class_00012220D0Ev = 0x000071C8; // type:func
+__extendsfdf2 = 0x0000FC30; // type:func
+__divdf3 = 0x00010418; // type:func
+__gtdf2 = 0x0001063C; // type:func
+__truncdfsf2 = 0x000106F8; // type:func

@@ -141,7 +141,7 @@ typedef unsigned int UDItype __attribute__ ((mode (DI)));
 #		define add 		__adddf3
 #		define sub 		__subdf3
 #		define multiply 	__muldf3
-#		define divide 		func_00010418
+#		define divide 		__divdf3
 #		define compare 		__cmpdf2
 #		define _eq_f2 		__eqdf2
 #		define _ne_f2 		__nedf2

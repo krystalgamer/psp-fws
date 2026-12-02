@@ -7,10 +7,10 @@
 
 #if FW_VERSION >= 152 && FW_VERSION < 271
 /* upstream: libgcc fp-bit.c (_sf_to_df.o), tree: 1.6.1 */
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/__extendsfdf2.c"
 # 1 "<built-in>"
 # 1 "<command line>"
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/__extendsfdf2.c"
 
 
 
@@ -358,7 +358,7 @@ extern int __fpcmp_parts_f (fp_number_type *, fp_number_type *);
 # 500 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/fp-bit.h"
 extern DFtype func_000106C4 (fp_class_type, unsigned int, int, UDItype);
 
-extern DFtype func_0000FC30 (SFtype);
+extern DFtype __extendsfdf2 (SFtype);
 # 52 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c" 2
 # 142 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c"
 extern const fp_number_type __thenan_sf;
@@ -413,7 +413,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type __pack_f ( fp_number_type * );
 # 1467 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c"
 DFtype
-func_0000FC30 (SFtype arg_a)
+__extendsfdf2 (SFtype arg_a)
 {
   fp_number_type in;
   FLO_union_type au;
@@ -424,15 +424,15 @@ func_0000FC30 (SFtype arg_a)
   return func_000106C4 (in.class, in.sign, in.normal_exp,
                     ((UDItype) in.fraction.ll) << (52+8-(23+7)));
 }
-# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c" 2
+# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/__extendsfdf2.c" 2
 #endif
 
 #if FW_VERSION < 152
 /* upstream: libgcc fp-bit.c (_sf_to_df.o), tree: 1.6.1 */
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/__extendsfdf2.c"
 # 1 "<built-in>"
 # 1 "<command line>"
-# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c"
+# 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/__extendsfdf2.c"
 
 
 
@@ -780,7 +780,7 @@ extern int __fpcmp_parts_f (fp_number_type *, fp_number_type *);
 # 500 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/fp-bit.h"
 extern DFtype func_000106C4 (fp_class_type, unsigned int, int, UDItype);
 
-extern DFtype func_0000FC30 (SFtype);
+extern DFtype __extendsfdf2 (SFtype);
 # 52 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c" 2
 # 142 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c"
 extern const fp_number_type __thenan_sf;
@@ -835,7 +835,7 @@ flip_sign ( fp_number_type * x)
 extern FLO_type __pack_f ( fp_number_type * );
 # 1467 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/fp-bit.c"
 DFtype
-func_0000FC30 (SFtype arg_a)
+__extendsfdf2 (SFtype arg_a)
 {
   fp_number_type in;
   FLO_union_type au;
@@ -846,9 +846,9 @@ func_0000FC30 (SFtype arg_a)
   return func_000106C4 (in.class, in.sign, in.normal_exp,
                     ((UDItype) in.fraction.ll) << (52+8-(23+7)));
 }
-# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/func_0000FC30.c" 2
+# 6 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/fp-bit/__extendsfdf2.c" 2
 #endif
 
 #if FW_VERSION >= 271
-INCLUDE_ASM("nonmatchings/osk_plugin___extendsfdf2", func_0000FC30);
+INCLUDE_ASM("nonmatchings/osk_plugin___extendsfdf2", __extendsfdf2);
 #endif
