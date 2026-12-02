@@ -262,7 +262,20 @@ s32 func_00013480(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018EE8);
 
+#if FW_VERSION == 100
+s32 func_00018F68(void) {
+    s32 out;
+    s32 ret;
+
+    ret = sceIoDevctl((const char *) &D_00025498, 0x2125802, 0, 0, &out, 4);
+    if (ret != 0) {
+        return ret;
+    }
+    return out == 0x11 || out == 0x41;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018F68);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018FC4);
 

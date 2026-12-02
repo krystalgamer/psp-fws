@@ -3021,7 +3021,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000093F0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000094AC);
 
+#if FW_VERSION == 100
+s32 func_0000950C(const char *a, const char *b) {
+    s32 r;
+
+    if ((r = func_000095B4(a + 0x20, b + 0x20)) != 0) {
+        return r;
+    }
+    return func_00009568(a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000950C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00009568(const char *a, const char *b) {

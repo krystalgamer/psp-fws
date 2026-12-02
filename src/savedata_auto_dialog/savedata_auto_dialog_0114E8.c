@@ -266,7 +266,20 @@ s32 func_00014104(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00014148);
 
+#if FW_VERSION == 100
+s32 func_000141C8(void) {
+    s32 out;
+    s32 ret;
+
+    ret = sceIoDevctl((const char *) &D_00020530, 0x2125802, 0, 0, &out, 4);
+    if (ret != 0) {
+        return ret;
+    }
+    return out == 0x11 || out == 0x41;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000141C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00014224);
 

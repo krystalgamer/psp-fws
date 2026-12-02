@@ -1863,7 +1863,18 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000090CC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_0000912C(const char *a, const char *b) {
+    s32 r;
+
+    if ((r = func_000091D4(a + 0x20, b + 0x20)) != 0) {
+        return r;
+    }
+    return func_00009188(a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000912C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00009188(const char *a, const char *b) {
