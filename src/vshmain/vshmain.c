@@ -404,13 +404,26 @@ void func_000002DC(void) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00000374);
+void func_00000374(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x8A);
+    if (D_0001A814 != 0) {
+        VmIface1A814 *iface = (VmIface1A814 *) D_0001A814->GetInterface(1);
+        if (iface != 0) {
+            sce_paf_private_printf(D_00027854, D_00027848, 0x91);
+            iface->unk4();
+            iface->unk2C(1);
+            Job_Start(0, (VmJobFunc) func_000002B4, 0, -1, -1, (VmJobDoneFunc) func_000002DC);
+        }
+    } else {
+        D_0003032C.PushBack(VCallback(func_00000374));
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain", func_00000374);
+
 INCLUDE_ASM("nonmatchings/vshmain", func_00000458);
 #endif
 

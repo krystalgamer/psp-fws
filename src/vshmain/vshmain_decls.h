@@ -833,8 +833,11 @@ struct VmDiscInfo {
 
 /* interface 1 of the plugin view D_0001A814 */
 typedef struct VmIface1A814 {
-    void *unk0[11];
+    void *unk0;
+    void (*unk4)(void);
+    void *unk8[9];
     s32 (*unk2C)(s32);
+    s32 (*unk30)(s32, s32);
 } VmIface1A814;
 
 /* a 0x20-byte label (resource name) entry of the bar item tables */
@@ -850,6 +853,8 @@ typedef struct VmBarItem {
     VmItemLabel *labels;    /* 0xC: name table, ends with an empty name */
     s32 unk10;
     s32 unk14;
+    u8 unk18;
+    u8 unk19;
 } VmBarItem;
 
 typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, void *arg);
@@ -1546,6 +1551,7 @@ extern s32 D_0001A9F0;
 extern s32 D_0001A9FC;
 extern u8 D_0001AA00;
 extern s32 D_0001AA04;
+extern s32 D_0001AA08; /* busy icon animation frame */
 extern s32 D_0001AA48;
 extern s32 D_0001AA70;
 extern s32 D_0001AA74;
@@ -1958,9 +1964,9 @@ void func_0000010C(s32 a);
 s32 func_000002B4(void);
 void func_000002DC(void);
 void func_00000310(void);
-s32 func_00000374(void);
+void func_00000374(void);
 void func_00000458(s32 arg0);
-s32 func_00000464(void);
+void func_00000464(void);
 void func_00000550(void);
 void func_000005BC(Arr_00004098 *calls);
 void func_00000640(s32 arg0, s32 arg1);
@@ -1974,9 +1980,14 @@ void func_000009C4(void);
 s32 func_000009C8(void);
 void func_00000A00(void);
 void func_00000A2C(void);
+#ifdef __cplusplus
+void func_00000B84(paf::View *view);
+#endif
 void func_00000C64(void);
 void func_00000DE4(s32 arg);
 void func_00000E50(paf::View *view);
+void func_00000EA4(void);
+void func_00001068(void);
 void func_000011FC(s32 arg0);
 void func_0000122C(paf::View *view);
 s32 func_00001238(void);
@@ -2362,6 +2373,7 @@ u8 func_00012088(void);
 void func_00012090(void);
 s32 *func_00012094(s32 *arg0);
 s32 func_000120FC(s32 mode);
+void func_000121C4(void);
 s32 func_0001228C(s32, s32);
 void func_000122A4(void);
 void func_000122CC(void);
@@ -2528,6 +2540,9 @@ void func_0001EB90(paf::PhWidget *w);
 #endif
 void func_0001EBF0(void);
 void func_0001ECA8(void);
+#ifdef __cplusplus
+void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 M2C_UNK func_0001F208(...);
 void func_0001F248(void);
 void func_0001F5B0(void);
