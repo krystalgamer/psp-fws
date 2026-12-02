@@ -110,7 +110,34 @@ s32 func_00018C48(SfFile *f) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018C48);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 152
+s32 func_00018D88(SfFile **out) {
+    SfFile *f;
+    s32 ret;
+
+    f = 0;
+    if (out == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+        goto end;
+    }
+    f = func_00016298(0, 0x200);
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 1;
+        goto end;
+    }
+    f->unkC = -1;
+    f->flags |= 0x40;
+    func_0001CE7C(f, 0, 1, 1);
+    *out = f;
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018D88);
 #endif
 
