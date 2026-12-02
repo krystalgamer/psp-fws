@@ -2830,7 +2830,22 @@ void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_000087CC(void *arg0) {
+    s32 idx = -1;
+    void *q = M2C_FIELD(arg0, void **, 0x38);
+    void *l = M2C_FIELD(arg0, void **, 0x20);
+    void *r;
+
+    if (M2C_FIELD(q, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(q, s32 *, 0x33C);
+    }
+    r = func_0000FC80(l, idx);
+    return func_00009D6C(M2C_FIELD(M2C_FIELD(r, void **, 0x1C), s32 *, 4)) ? 1 : 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000087CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00008814);
 #endif

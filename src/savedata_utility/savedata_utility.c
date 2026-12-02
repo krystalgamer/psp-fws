@@ -2531,7 +2531,22 @@ void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00003FF8(void *arg0) {
+    s32 idx = -1;
+    void *q = M2C_FIELD(arg0, void **, 0x38);
+    void *l = M2C_FIELD(arg0, void **, 0x20);
+    void *r;
+
+    if (M2C_FIELD(q, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(q, s32 *, 0x33C);
+    }
+    r = func_00016C7C(l, idx);
+    return func_0000998C(M2C_FIELD(M2C_FIELD(r, void **, 0x1C), s32 *, 4)) ? 1 : 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003FF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004040);
 #endif

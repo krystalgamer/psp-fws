@@ -480,7 +480,15 @@ void func_00015B44(void *arg0) {
     func_000100F4((s32) (arg0 + 0x20));
 }
 
+#if FW_VERSION == 100
+s32 func_00015B7C(s32 arg0, s32 arg1) {
+    M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)((void *) arg0);
+    (**M2C_FIELD(arg0, void (***)(s32), 0x14))(arg1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015B7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00015BC8);
 
