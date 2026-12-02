@@ -572,12 +572,19 @@ public:
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+/* the (empty) allocator; its empty user dtor gives callers a stack temporary */
+class VWAlloc {
+public:
+    ~VWAlloc() {}
+};
 class VWStr {
 public:
     VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const u16 *s, const VWAlloc &a = VWAlloc()) : buf((u16 *) &PRX_ZERO), len(0) { Assign(s); }
     ~VWStr();
     u16 *buf;
     s32 len;
+    VWAlloc alloc;
     VWStr &operator=(const VWStr &o);
     VWStr &Assign(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s);
@@ -684,7 +691,7 @@ typedef struct NetconfPluginIface {
 class VWStrLocal {
 public:
     VWStr str;
-    s32 unk08[3];
+    s32 unk0C[2];
 };
 #endif
 
@@ -942,6 +949,7 @@ typedef struct Str_000032BC Str_000032BC;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
+typedef struct VWAlloc VWAlloc;
 typedef struct VWStr VWStr;
 typedef struct VWStrLocal VWStrLocal;
 struct Framework {
@@ -1004,13 +1012,16 @@ struct VStr {
 struct VStrArray {
     void *vptr;
 };
+struct VWAlloc {
+    void *vptr;
+};
 struct VWStr {
     void *vptr;
 };
 struct VWStrLocal {
     void *vptr;
-    u8 pad4[0x4];
-    s32 unk08[3];
+    u8 pad4[0x8];
+    s32 unk0C[2];
 };
 #endif
 
