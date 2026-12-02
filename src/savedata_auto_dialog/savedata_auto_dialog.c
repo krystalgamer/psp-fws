@@ -3023,7 +3023,29 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000094AC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000950C);
 
+#if FW_VERSION == 100
+s32 func_00009568(const char *a, const char *b) {
+    const char *p = a;
+
+    do {
+        s8 c = *p++;
+        s8 d = *b++;
+
+        if (c < d) {
+            return 1;
+        }
+        if (c > d) {
+            return -1;
+        }
+        if (c == 0) {
+            return 0;
+        }
+    } while (p - a < 0x21);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009568);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000095B4);
 
@@ -3257,7 +3279,16 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A570);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000A59C(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+        func_0000A84C((u8 *) arg0 + 4, &arg1);
+        M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A59C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A5F0);
 #endif

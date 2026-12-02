@@ -114,7 +114,21 @@ s32 func_00009330(const char *path) {
     return 1;
 }
 
+#if FW_VERSION == 100
+s32 func_00012C78(const char *path, u32 size) {
+    u8 stat[0x58];
+
+    if (sceIoGetstat(path, stat) < 0) {
+        return 0;
+    }
+    if (M2C_FIELD(stat, s64 *, 8) == size) {
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012C78);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012CCC);
 

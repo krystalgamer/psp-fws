@@ -202,7 +202,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A190);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000A1BC(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
+        func_0000A46C((u8 *) arg0 + 4, &arg1);
+        M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A1BC);
+#endif
 #endif
 
 #if FW_VERSION >= 282
