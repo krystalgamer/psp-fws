@@ -141,7 +141,24 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035B4);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005B90);
-#else
+#endif
+
+#if FW_VERSION == 100
+void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0 && D_000115B0.unk08 > 0) {
+        D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        sceVshCommonGui_7B52F0E6(D_0001157C.view, D_00011A08, D_00011A18, 0, D_000119F8, 0);
+        D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
+        D_00011674_v100->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        D_00011674_v100->FocusOut(200.0f);
+        sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+        D_0001157C.callbacks->unk18(8);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003698);
 #endif
 
@@ -208,6 +225,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003D44);
 void func_000039C4(void) {
 
 }
+#endif
 
 #if FW_VERSION == 100
 void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -238,11 +256,13 @@ void func_000039CC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
+
 /* the zero words after its float literals in the target rodata */
 __asm__(".section .rodata\n.space 12\n.previous");
-#else
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000039CC);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000039CC);
 #endif
 
 #if FW_VERSION >= 282

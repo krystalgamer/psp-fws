@@ -625,6 +625,7 @@ public:
     void SetLabelAlpha(float alpha, float time, float delay);
     void SetOtherItemAlpha(float alpha, float time, float delay);
     int ItemScale(int item, const vec4 &scale, float time, float delay);
+    void FocusOut(float time);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -945,6 +946,9 @@ extern s32 D_00011890;
 extern M2C_UNK D_00011980;
 extern const char D_000119C4[];
 extern const char D_000119D0[];
+extern const char D_000119F8[];
+extern const char D_00011A08[];
+extern const char D_00011A18[];
 extern const char D_00011A30[];
 extern const char D_00011A3C[];
 extern const char D_00011A4C[];
@@ -1185,6 +1189,9 @@ void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 #ifdef __cplusplus
 void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_000036CC(void);
 void func_000036D4(void);
@@ -1460,6 +1467,9 @@ void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 void sceVshCommonGui_57F57F40(s32 gui);
 void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
 void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
+#ifdef __cplusplus
+s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
+#endif
 void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
