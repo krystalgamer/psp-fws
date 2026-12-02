@@ -249,7 +249,7 @@ public:
 };
 }
 namespace paf {
-class PhXmBar {
+class PhXmBar : public PhWidget {
 public:
     int GetFocusedItemIndex(int);
     void Redraw(int, int);
@@ -1092,6 +1092,7 @@ struct VWStr {
 #endif
 
 extern const char D_000178C4[];
+extern const char D_00017FF0[];
 extern s32 D_00018CA0;
 extern M2C_UNK D_00018CF4;
 extern M2C_UNK D_000193BC;
@@ -1253,6 +1254,8 @@ extern const char D_00027848[];
 extern const char D_00027854[];
 extern s32 D_000283F4;
 extern M2C_UNK D_00028D50;
+extern const f32 D_00029C34;
+extern const f32 D_00029C38;
 extern M2C_UNK D_00029CAC;
 extern M2C_UNK D_00029CC4;
 extern M2C_UNK D_00029D9C;
@@ -1644,7 +1647,7 @@ s32 func_00007CDC(s32);
 void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
-s32 func_00008224(void);
+void func_00008224(void);
 void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);
@@ -1861,6 +1864,7 @@ s32 func_00014134(void);
 s32 func_00014144(void);
 void func_0001429C(s32 arg0);
 void func_000142D8(void);
+void func_00014488(void);
 s32 func_00014508(void);
 void func_00014610(M2C_UNK **arg0);
 s32 func_00014A3C(void *arg0);

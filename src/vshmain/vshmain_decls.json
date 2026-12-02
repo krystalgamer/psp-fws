@@ -169,7 +169,7 @@
   "func_00007E44": "void func_00007E44(s32 arg0);",
   "func_00007EA0": "void func_00007EA0(s32 id);",
   "func_00007EC4": "s32 func_00007EC4(s32, s32);",
-  "func_00008224": "s32 func_00008224(void);",
+  "func_00008224": "void func_00008224(void);",
   "func_000082CC": "void func_000082CC(s32 a, s32 b);",
   "func_00008304": "s32 func_00008304(s32 kind);",
   "func_0000837C": "s32 func_0000837C(s32 kind);",
@@ -358,6 +358,7 @@
   "func_00014144": "s32 func_00014144(void);",
   "func_0001429C": "void func_0001429C(s32 arg0);",
   "func_000142D8": "void func_000142D8(void);",
+  "func_00014488": "void func_00014488(void);",
   "func_00014508": "s32 func_00014508(void);",
   "func_00014610": "void func_00014610(M2C_UNK **arg0);",
   "func_00014A3C": "s32 func_00014A3C(void *arg0);",
@@ -696,7 +697,7 @@
   "vsh_FDEE4109": "s32 vsh_FDEE4109(void);"
  },
  "types": {
-  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static int Instance();\n    ~Framework();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhXmBar {\npublic:\n    int GetFocusedItemIndex(int);\n    void Redraw(int, int);\n    void SetTopAlpha(float, float, float);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhList {\npublic:\n    int SetItemNum(int);\n};\n}\n#endif\n#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass DateTime {\npublic:\n    static DateTime Now();\n    u16 year;\n    u16 month;\n    u16 day;\n    u16 hour;\n    u16 minute;\n    u16 second;\n    u32 microsecond;\n};\n}\n}\n#endif",
+  "0_cxx_calls": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\n    int ShowButtonNavigation_Enter(bool);\n}\n}\nnamespace paf {\nclass Framework {\npublic:\n    static int Instance();\n    ~Framework();\n};\n}\nextern \"C++\" {\nnamespace vsh {\n    int DeallocateCccBuffer();\n}\n}\nnamespace paf {\nclass PhHandler {\npublic:\n    int KillTimerCB(int);\n    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);\n};\n}\nnamespace paf {\nclass PhXmBar : public PhWidget {\npublic:\n    int GetFocusedItemIndex(int);\n    void Redraw(int, int);\n    void SetTopAlpha(float, float, float);\n};\n}\nnamespace vsh {\nclass MessageDialog {\npublic:\n    int HideDelete();\n};\n}\nnamespace paf {\nclass PhList {\npublic:\n    int SetItemNum(int);\n};\n}\n#endif\n#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass DateTime {\npublic:\n    static DateTime Now();\n    u16 year;\n    u16 month;\n    u16 day;\n    u16 hour;\n    u16 minute;\n    u16 second;\n    u32 microsecond;\n};\n}\n}\n#endif",
   "0_cxx_methods": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\n    void Sleep(int);\n}\nnamespace vsh {\n    void RaiseFatalError(unsigned int);\n    void BusyIcon_Dec();\n    void ShowButtonNavigation_Back(bool);\n}\n}\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    void *buffer;\n    s32 unk4;\n    const char *owner;\n    void * Instance();\n    void *Lock(const char *who);\n};\n}\n#endif",
   "0_micon": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass MiconPointee {\npublic:\n    void AddRef();\n};\n/* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */\ntemplate <class T> class MiconRCPtr {\npublic:\n    MiconRCPtr(T *p = 0);\n    void AddRef();\n\n    T *ptr;\n};\n}\n}\n#endif",
   "Arr_00004098": "#ifdef __cplusplus\n/* an array of VCallback (template instance; real class unknown) */\nclass Arr_00004098 {\npublic:\n    VCallback *data;\n    s32 count;\n    s32 capacity;\n    class Iter {\n    public:\n        VCallback *p;\n        Iter(VCallback *q) : p(q) {}\n        Iter(const Iter &o) : p(o.p) {}\n        bool operator!=(const Iter &o) const {\n            return p != o.p;\n        }\n        Iter operator++(int) {\n            Iter t = *this;\n            p++;\n            return t;\n        }\n        VCallback &operator*() const {\n            return *p;\n        }\n    };\n    Iter Begin() {\n        return Iter(data);\n    }\n    Iter End() {\n        return Iter(data + count);\n    }\n    void Clear();\n    void Reserve(s32 n) __asm__(\"func_000042F8\");\n    void PushBack(const VCallback &v) __asm__(\"func_00004024\");\n};\n#endif",
@@ -815,6 +816,7 @@
  },
  "vars": {
   "D_000178C4": "extern const char D_000178C4[];",
+  "D_00017FF0": "extern const char D_00017FF0[];",
   "D_00018CA0": "extern s32 D_00018CA0;",
   "D_00018CF4": "extern M2C_UNK D_00018CF4;",
   "D_000193BC": "extern M2C_UNK D_000193BC;",
@@ -966,6 +968,8 @@
   "D_00027854": "extern const char D_00027854[];",
   "D_000283F4": "extern s32 D_000283F4;",
   "D_00028D50": "extern M2C_UNK D_00028D50;",
+  "D_00029C34": "extern const f32 D_00029C34;",
+  "D_00029C38": "extern const f32 D_00029C38;",
   "D_00029CAC": "extern M2C_UNK D_00029CAC;",
   "D_00029CC4": "extern M2C_UNK D_00029CC4;",
   "D_00029D9C": "extern M2C_UNK D_00029D9C;",
