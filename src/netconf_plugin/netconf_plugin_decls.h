@@ -156,6 +156,23 @@ namespace vsh {
 }
 #endif
 
+/* sceUtility OSK input field (pspsdk names) */
+typedef struct SceUtilityOskData {
+    s32 unk00;
+    s32 unk04;
+    s32 language;           /* +0x08 */
+    s32 unk0C;
+    s32 inputType;          /* +0x10 */
+    s32 lines;              /* +0x14 */
+    s32 unk18;
+    u16 *desc;              /* +0x1C */
+    u16 *inText;            /* +0x20 */
+    s32 outTextLength;      /* +0x24 */
+    u16 *outText;           /* +0x28 */
+    s32 result;             /* +0x2C */
+    s32 outTextLimit;       /* +0x30 */
+} SceUtilityOskData;
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000032BC {
@@ -504,6 +521,18 @@ paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
 paf::PhWidget *func_0000D2EC(paf::PhWidget *w);
 #endif
 
@@ -675,6 +704,7 @@ extern M2C_UNK D_0001D884;
 extern float D_0001D8A0;
 extern const char D_0001D920[];
 extern float D_0001D9C8;
+extern const char D_0001DA48[];
 extern const char D_0001DAF0[];
 extern const char D_0001DB08[];
 extern s32 D_0001DB90;
@@ -689,6 +719,7 @@ extern s32 D_0001DBE8;
 extern u8 D_0001DBEC;
 extern s32 D_0001DBF4;
 extern s8 D_0001DC10;
+extern const char D_0001DCE0[];
 extern M2C_UNK D_0001DD88;
 extern s32 D_0001DD94;
 extern s32 D_0001DDF8;
@@ -1450,7 +1481,10 @@ void func_0000CCAC(void);
 s32 func_0000CDF8(void);
 s32 func_0000CE80(...);
 s32 func_0000CF24(s32);
+void func_0000CF60(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
+void func_0000CFE0(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
 s32 func_0000D024(const char *page, s32 arg);
+void func_0000D060(paf::PhWidget *w);
 s32 func_0000D180(...);
 #ifdef __cplusplus
 void func_0000D1E4(paf::PhWidget *w);
@@ -1464,6 +1498,7 @@ paf::View *func_0000D210(void);
 s32 func_0000D230(const char *name, s32 arg);
 void func_0000D240(void *arg0);
 void func_0000D284(const char *sound);
+void func_0000D2B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_0000D2BC(s32 arg0);
 s32 func_0000D2DC(s32 arg0);
 M2C_UNK func_0000D31C(f32);
@@ -1705,6 +1740,7 @@ s32 necApConfigEnd(...);
 s32 necApConfigGetResult(s32);
 s32 necApConfigGetState(s32);
 s32 necApConfigStart(s32, s32, s32, s32, s32, s32, s32);
+s32 sceCccUTF16toUTF8(char *dst, s32 size, const u16 *src);
 s32 sceCccUTF8toUTF16(void *, s32, void *);
 s32 sceHttpAbortRequest(s32);
 s32 sceHttpCreateConnectionWithURL(s32 tmpl, const char *url, s32 keepAlive);
@@ -1769,7 +1805,7 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
-M2C_UNK sce_paf_private_memset(M2C_UNK *, M2C_UNK, M2C_UNK);
+void *sce_paf_private_memset(void *dst, s32 c, u32 n);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
