@@ -4,6 +4,8 @@
 #include "common.h"
 #include "m2c_macros.h"
 
+#define UPALIGN64(x) (((x) + 63) & ~63)
+
 extern s32 D_00003060;
 extern s32 D_000101E0[];
 extern s32 D_000101E4;

@@ -33,6 +33,9 @@
   "sceKernelRegisterExitCallback": "s32 sceKernelRegisterExitCallback(s32 arg0);",
   "sceKernelSetRebootKernel": "s32 sceKernelSetRebootKernel(void *func);"
  },
+ "types": {
+  "zz_upalign64": "#define UPALIGN64(x) (((x) + 63) & ~63)"
+ },
  "vars": {
   "D_00003060": "extern s32 D_00003060;",
   "D_000101E0": "extern s32 D_000101E0[];",
