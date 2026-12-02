@@ -105,7 +105,29 @@ s32 func_0000A6C4(s32 w, s32 a) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A720);
+s32 func_0000A720(paf::PhWidget *w, s32 a)
+{
+    s32 r;
+
+    switch (func_000018A0()) {
+    case 1: {
+        const u16 *t = (const u16 *) func_0000D230(D_00011F64, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    case 0:
+    default: {
+        const u16 *t = (const u16 *) func_0000D230(D_00011F54, -1);
+        VWStrLocal s;
+        s.str.Assign(t);
+        r = w->vfuncB0(&s.str, a);
+        break;
+    }
+    }
+    return r;
+}
 
 s32 func_0000A7DC(paf::PhWidget *w, s32 a)
 {
@@ -179,7 +201,27 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000ADCC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AEE4);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000B018);
+s32 func_0000B018(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(0xD, info);
+    if (r == 0) {
+        if (info[0] == 1) {
+            const u16 *t = (const u16 *) func_0000D230(D_00011FB8, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 
 s32 func_0000B0FC(paf::PhWidget *w, s32 a)
 {

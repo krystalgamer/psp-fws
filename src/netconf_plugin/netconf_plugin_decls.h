@@ -903,8 +903,11 @@ extern const float D_00011998;
 extern const float D_0001199C;
 extern const float D_000119A0;
 extern const char D_00011D5C[];
+extern const char D_00011F54[];
+extern const char D_00011F64[];
 extern const u16 D_00011F74[];
 extern const char D_00011F88[];
+extern const char D_00011FB8[];
 extern const float D_00011FC8;
 #if FW_VERSION == 100
 extern s32 D_00012030;
@@ -1840,6 +1843,9 @@ s32 func_0000A600(paf::PhWidget *w, s32 a);
 #endif
 s32 func_0000A6C4(s32 w, s32 a);
 #ifdef __cplusplus
+s32 func_0000A720(paf::PhWidget *w, s32 a);
+#endif
+#ifdef __cplusplus
 s32 func_0000A7DC(paf::PhWidget *w, s32 a);
 #endif
 #ifdef __cplusplus
@@ -1853,6 +1859,9 @@ void func_0000AB30(void);
 void func_0000AB54(paf::PhWidget *w);
 void func_0000AD80(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000AE00(paf::PhWidget *w, s32 a, s32 b, SceUtilityOskData *data);
+#ifdef __cplusplus
+s32 func_0000B018(paf::PhWidget *w, s32 a);
+#endif
 #ifdef __cplusplus
 s32 func_0000B0FC(paf::PhWidget *w, s32 a);
 #endif
