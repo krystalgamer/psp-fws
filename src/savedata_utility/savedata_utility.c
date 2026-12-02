@@ -545,7 +545,15 @@ __asm__(".globl _ZTV14Class_000243B0\n_ZTV14Class_000243B0 = D_000212F8 - 8\n");
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000243F0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 103
+void func_00000C78(s32 a, SuEvent8 *ev) {
+    if (!((ev->flags >> 8) & 0x80)) {
+        func_00001438((void *) D_000205B0, 0x80103009);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000C78);
 #endif
 

@@ -791,6 +791,13 @@ typedef struct SuTable10 {
     SuEntry34 *items;
 } SuTable10;
 
+/* a callback event with flags at 8 (real type unknown) */
+typedef struct SuEvent8 {
+    s32 unk0;
+    s32 unk4;
+    u32 flags;
+} SuEvent8;
+
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {
     s32 key;
@@ -2125,6 +2132,7 @@ void func_00000B34(struct Unk_func_00000B34_0 *arg0);
 M2C_UNK func_00000B9C(void *, s32);
 s32 func_00000BCC(M2C_UNK, s32);
 s32 func_00000C70(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);
+void func_00000C78(s32 a, SuEvent8 *ev);
 s32 func_00000C8C(void *arg0, s32 arg1);
 M2C_UNK func_00000CC8(void *);
 s32 func_00000D58(struct Unk_func_00000D58_0 *arg0);
