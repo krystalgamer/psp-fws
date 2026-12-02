@@ -396,7 +396,44 @@ s32 audioOutput(SceAudioChannel *channel, s32 leftVol, s32 rightVol, void *buf) 
 INCLUDE_ASM("nonmatchings/audio", audioOutput);
 #endif
 
+#if FW_VERSION == 100
+s32 sceAudioSetFrequency(s32 freq) {
+    s32 hwFreq;
+    s32 intr;
+    s32 flags;
+
+    if (freq == g_audio.freq)
+        return 0;
+    switch (freq) {
+    case 44100:
+        hwFreq = 0x80;
+        break;
+    case 48000:
+        hwFreq = 0x100;
+        break;
+    default:
+        return 0x8026000A;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    g_audio.freq = freq;
+    HW(0xBE000004) = 0;
+    flags = (s8)g_audio.flags;
+    g_audio.flags = 0;
+    while (HW(0xBE00000C) != 0)
+        ;
+    HW(0xBE000040) = 1;
+    HW(0xBE000038) = hwFreq;
+    HW(0xBE00003C) = hwFreq;
+    sceKernelCpuResumeIntr(intr);
+    sceClockgenAudioClkSetFreq(freq);
+    sceCodecSetFrequency(freq);
+    g_audio.flags = flags;
+    HW(0xBE000004) = (s8)g_audio.flags;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/audio", sceAudioSetFrequency);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/audio", sceAudioEnd);
