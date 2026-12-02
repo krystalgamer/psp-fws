@@ -5188,7 +5188,20 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00012BB0);
 #endif
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+s32 func_00009330(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009330);
+#endif
 #endif
 
 #if FW_VERSION < 260

@@ -793,7 +793,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011F2C);
 #endif
 
 #if FW_VERSION < 350
+#if FW_VERSION == 100
+s32 func_000189DC(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000189DC);
+#endif
 #endif
 
 #if FW_VERSION < 260
