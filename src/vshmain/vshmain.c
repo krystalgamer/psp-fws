@@ -5552,7 +5552,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000698C);
 void func_00005ED8(s32 arg0) {
     if (M2C_FIELD(D_0003089C, s32 *, 0xC) == 0) {
         if (M2C_FIELD(D_0003089C, s32 *, 0x14) == 0) {
-            if (D_0003089C->pad0[0x55] == 0) {
+            if (D_0003089C->unk55 == 0) {
 
             } else {
                 func_0000A0A8((s32) D_0003089C);
@@ -5919,7 +5919,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000061D4);
 void func_00006300(s32 arg0, void *arg1) {
     s32 temp_s0;
 
-    if ((D_0003089C->pad0[0x56] == 0) && (M2C_FIELD(arg1, s32 *, 0x10) >= 0)) {
+    if ((D_0003089C->unk56 == 0) && (M2C_FIELD(arg1, s32 *, 0x10) >= 0)) {
         if (M2C_FIELD(D_0003089C, s32 *, 0x60) == 0) {
 
         } else {
@@ -6566,7 +6566,7 @@ void func_000074EC(s32 arg0) {
     } else {
         func_00008224();
     }
-    D_0003089C->pad0[0x57] = 0;
+    D_0003089C->unk57 = 0;
 }
 #endif
 
@@ -6576,7 +6576,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00007554);
 
 #if FW_VERSION == 100
 void func_00007554(s32 arg0, void *arg1) {
-    if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) && (D_0003089C->pad0[0x56] == 0) && (M2C_FIELD(arg1, s32 *, 0x10) >= 0)) {
+    if (!(((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) && (D_0003089C->unk56 == 0) && (M2C_FIELD(arg1, s32 *, 0x10) >= 0)) {
         if (func_00015A70((s32) D_0003089C) == 0) {
 
         } else {
@@ -7375,8 +7375,8 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00008C5C);
 u8 func_00008D18(u8 arg0) {
     u8 temp_v0;
 
-    temp_v0 = D_0003089C->pad0[0x56];
-    D_0003089C->pad0[0x56] = arg0;
+    temp_v0 = D_0003089C->unk56;
+    D_0003089C->unk56 = arg0;
     return temp_v0;
 }
 
@@ -9460,7 +9460,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0001BF38);
 
 #if FW_VERSION == 100
 s32 func_0001BF38(Unk_D_0003089C *arg0) {
-    func_0001E5E4(&arg0->pad0[0x78]);
+    func_0001E5E4(&arg0->dims);
     return 0;
 }
 

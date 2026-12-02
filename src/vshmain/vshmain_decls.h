@@ -314,27 +314,6 @@ public:
 };
 #endif
 
-struct Unk_D_0003089C {
-    u8 pad0[0x84];
-    s32 unk84;
-    u8 pad88[0x18];
-    s32 unkA0;
-    s32 unkA4;
-    u8 padA8[0x8];
-    s32 unkB0;
-    u8 padB4[0x18];
-    u8 unkCC;
-    u8 padCD[0x4B];
-    struct Unk_func_0001AE48_temp_v1 *unk118;
-    u8 pad11C[0x4];
-    s32 unk120;
-    s32 unk124;
-    u8 pad128[0x384];
-    void *unk4AC;
-    u8 pad4B0[0x70];
-    s32 unk520;
-};
-
 struct Unk_func_00002760_temp_v0 {
     u8 pad0[0xC];
     M2C_UNK (*unkC)(M2C_UNK);
@@ -734,6 +713,7 @@ class VList {
 public:
     VListNode *head;
     s32 count;
+    s32 unk8;
     VList();
 };
 #endif
@@ -872,6 +852,11 @@ typedef struct VmRegParam {
     s32 unk10C;
 } VmRegParam;
 
+typedef struct VmSlot {
+    s32 unk0;
+    s32 state;
+} VmSlot;
+
 typedef struct VmStopOpt {
     u32 size;
     s32 mpidstack;
@@ -889,6 +874,72 @@ typedef struct VshDims {
     s32 unkC;
     s32 unk10;
 } VshDims;
+
+#if FW_VERSION == 100
+#ifdef __cplusplus
+/* the VSH main object (1.00 layout: 0x128 bytes, constructed by func_00009630) */
+struct Unk_D_0003089C {
+    s32 slotCount;
+    VmSlot slots[4];
+    u8 unk24[0x24];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    u8 unk54;
+    u8 unk55;
+    u8 unk56;
+    u8 unk57;
+    s32 unk58;
+    paf::View *unk5C;
+    paf::PhXmBar *xmbar;    /* 0x60 */
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    VshDims dims;           /* 0x78 */
+    s32 unk8C[2];
+    Str_00003E3C unk94;
+    s32 unkA0;
+    s32 unkA4;
+    Str_00003E3C unkA8;
+    s32 unkB4;
+    void *unkB8;            /* interface 1 of unk5C */
+    void *unkBC;            /* interface 1 of view */
+    void *unkC0;
+    u8 unkC4[0xC];
+    paf::View *view;        /* 0xD0 */
+    VList lists[5];         /* 0xD4 */
+    s32 unk110[3];
+    u8 unk11C;
+    u8 unk11D;
+    u8 unk11E;
+    s32 unk120;
+    s32 unk124;
+};
+#endif
+#else
+struct Unk_D_0003089C {
+    u8 pad0[0x84];
+    s32 unk84;
+    u8 pad88[0x18];
+    s32 unkA0;
+    s32 unkA4;
+    u8 padA8[0x8];
+    s32 unkB0;
+    u8 padB4[0x18];
+    u8 unkCC;
+    u8 padCD[0x4B];
+    struct Unk_func_0001AE48_temp_v1 *unk118;
+    u8 pad11C[0x4];
+    s32 unk120;
+    s32 unk124;
+    u8 pad128[0x384];
+    void *unk4AC;
+    u8 pad4B0[0x70];
+    s32 unk520;
+};
+#endif
 
 typedef float f32;
 
@@ -997,6 +1048,8 @@ struct Str_0000F020 {
 };
 struct VList {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VMap {
     void *vptr;
@@ -1868,7 +1921,7 @@ M2C_UNK func_0001D9BC(...);
 void func_0001D9DC(void *arg0);
 #endif
 void func_0001DB5C(M2C_UNK **arg0);
-M2C_UNK func_0001E5E4(u8 *);
+s32 func_0001E5E4(VshDims *d);
 void func_0001E734(s32 arg0);
 s32 func_0001E924(s32 arg0);
 void func_0001EBF0(void);
