@@ -404,7 +404,11 @@ s32 _sceGeQueueEnd(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/ge_E6C", _sceGeQueueStatus);
+s32 _sceGeQueueStatus(void) {
+    s32 busy = (g_AwQueue.active_first != NULL);
+
+    return -busy;
+}
 
 s32 sceGeListEnQueue(void *arg0, void *arg1, s32 arg2, void *arg3) {
     return _sceGeListEnQueue((s32) arg0, (s32) arg1, arg2, (s32) arg3, 0);
