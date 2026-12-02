@@ -596,6 +596,7 @@ extern const paf::EventFunctionEntry D_000121A8[];
 #endif
 extern u8 D_00012700[];
 extern M2C_UNK D_00012708;
+extern s32 D_0001272C;
 extern s32 D_00012FBC;
 extern s32 D_00012FC0[];
 extern s32 D_0001309C;
@@ -616,6 +617,9 @@ extern void (*D_00014F1C)(void);
 extern s32 D_00014F20;
 extern u8 D_00014F24;
 extern s32 D_00014F28;
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F2C[2];
+#endif
 extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
@@ -658,6 +662,8 @@ extern M2C_UNK D_0001A160;
 extern M2C_UNK D_0001A668;
 extern M2C_UNK D_0001A670;
 extern M2C_UNK D_0001A690;
+extern const char D_0001A73C[];
+extern const char D_0001A744[];
 extern const char D_0001AEC8[];
 extern M2C_UNK D_0001AEE0;
 extern M2C_UNK D_0001AEFC;
@@ -827,12 +833,16 @@ s32 func_00001C44(void);
 void func_00001C54(M2C_UNK **arg0);
 void func_00001C64(M2C_UNK **arg0);
 s32 func_00001CD0(void);
+#ifdef __cplusplus
+void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg);
+#endif
 s32 func_000021C4(void);
 void func_000021F8(void);
 void func_00002294(void);
 void func_0000229C(s32 arg0);
 s32 func_00002454(void);
 s32 func_00002598(void);
+void func_00002780(void);
 void *func_0000294C(void **arg0);
 #ifdef __cplusplus
 void func_00002F14(paf::PhXmList *w);
@@ -852,6 +862,9 @@ void func_00003518(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000035A4(paf::PhWidget *w);
 void func_00003624(paf::PhWidget *w);
 void func_000036A4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00003708(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_0000370C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000377C(s32 arg0);
 void func_000037A8(paf::PhWidget *w);
@@ -967,6 +980,9 @@ void func_00007EB4(void);
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000088C8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00008AEC(paf::PhWidget *w);
+#endif
 void func_00008BC4(void);
 M2C_UNK func_00008DE0(M2C_UNK);
 s32 func_00008F64(void);
@@ -1297,6 +1313,7 @@ s32 sceKernelResumeDispatchThread(s32 state);
 s32 sceKernelSuspendDispatchThread(void);
 s32 scePaf_BB3CBD19(void *h, const char *s, s32 n);
 s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+s32 sceRtcGetCurrentTick(u64 *tick);
 s32 sceUsbActivate(u32);
 s32 sceUsbDeactivate(void);
 s32 sceUsbGetState(void);
@@ -1305,6 +1322,7 @@ s32 sceUsbStop(void *, u32, void *);
 M2C_UNK sceUsbstorBootRegisterNotify(s32);
 M2C_UNK sceUsbstorBootSetCapacity(M2C_UNK);
 M2C_UNK sceUsbstorBootUnregisterNotify(s32);
+s32 sceUsbstorGetStatus(void);
 M2C_UNK sceVshBridge_C62E0B0D(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 s32 sceVshCommonUtil_3E95607D(s32 a, s32 b);

@@ -1865,7 +1865,25 @@ void func_000021F8(void) {
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002214);
 
+#if FW_VERSION == 100
+void func_00002780(void)
+{
+    s32 st = sceUsbstorGetStatus();
+
+    if (D_0001272C != st) {
+        D_0001272C = st;
+        if (st & 3) {
+            D_00014F2C[0]->ShowFade(500.0f, true, 0);
+            D_00014F2C[1]->ShowFade(500.0f, true, 0);
+        } else {
+            D_00014F2C[0]->HideFade(500.0f, true, 0);
+            D_00014F2C[1]->HideFade(500.0f, true, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002780);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000283C);
 
@@ -1929,7 +1947,22 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00001C9C);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002FFC);
 #endif
 
+#if FW_VERSION == 100
+void func_00003708(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        w->SetCallBack(0x10001, 0, 0);
+        vshIoDevctl(D_0001A73C, 0x240D81E, 0, 0, 0, 0);
+        sceKernelDelayThread(10000);
+        D_0001F324->PlaySound(D_0001A744);
+        vsh::Infobar_Close();
+        w->KillTimerCB(4);
+        func_00001DF0(w, func_00000AC4, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003708);
+#endif
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003BA8);
@@ -3995,7 +4028,31 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00006544);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000893C);
 #endif
 
+#if FW_VERSION == 100
+void func_00008AEC(paf::PhWidget *w)
+{
+    u64 tick;
+
+    D_0001F550 = paf::WidgetCast<paf::PhClock>(w);
+    func_00016DD4(D_0001F550);
+    if (sceRtcGetCurrentTick(&tick) != 0) {
+        paf::PhClock::datetime_t t;
+
+        t.year = 2004;
+        t.month = 1;
+        t.day = 1;
+        t.hour = 0;
+        t.minute = 0;
+        t.second = 0;
+        D_0001F550->SetTime(t);
+        D_0001F554 = 0;
+    } else {
+        D_0001F554 = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008AEC);
+#endif
 
 #if FW_VERSION == 100
 void func_00008BC4(void)
