@@ -276,7 +276,23 @@ s32 sceGpioEnableIntr(u32 port) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/gpio", sceGpioDisableIntr);
+s32 sceGpioDisableIntr(u32 port) {
+    s32 intr;
+    u32 old;
+    u32 v;
+    s32 ret;
+
+    if (port >= 32)
+        return 0x80000102;
+    intr = sceKernelCpuSuspendIntr();
+    old = D_00000E80.intrEnable;
+    ret = (old >> port) & 1;
+    v = old & ~(1 << port);
+    D_00000E80.intrEnable = v;
+    *(volatile u32 *)0xBE24001C = v;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
 
 s32 sceGpioQueryIntr(u32 port) {
     if (port >= 32)
