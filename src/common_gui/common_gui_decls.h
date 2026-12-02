@@ -445,6 +445,7 @@ extern s32 D_00006300;
 #ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif
+extern s32 D_00006538;
 #ifdef __cplusplus
 extern paf::PhList *D_0000653C;
 #endif
@@ -515,6 +516,9 @@ void func_000018B0(vsh::ContentInfo *info);
 void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info);
 #endif
 void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg);
+#endif
 M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
 void func_00002CE8(void);
 void func_00002D08(void);

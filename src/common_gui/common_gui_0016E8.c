@@ -364,7 +364,45 @@ void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_0000295C);
 #endif
 
+#if FW_VERSION == 100
+struct CgSysIface34 {
+    void *unk00[0x34 / 4];
+    void (*unk34)(s32 dir, float time);
+};
+
+void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg) {
+    paf::View *view = (paf::View *) arg;
+
+    if (view != 0) {
+        view->PageClose(D_0000393C);
+    }
+    D_00003934 = 0;
+    D_000064F4 = 0;
+    D_0000393C[0] = 0;
+    D_00006538 = 0;
+    D_0000653C = 0;
+    D_00006540 = 0;
+    paf::View *sys = paf::View::Find(D_00003438);
+    if (sys == 0) {
+        return;
+    }
+    CgSysIface34 *iface = (CgSysIface34 *) sys->GetInterface(1);
+    if (iface == 0) {
+        return;
+    }
+    while (D_00006544 != 0) {
+        if (D_00006544 > 0) {
+            iface->unk34(1, 100.0f);
+            D_00006544--;
+        } else if (D_00006544 < 0) {
+            iface->unk34(0, 100.0f);
+            D_00006544++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002988);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_429664DE);
