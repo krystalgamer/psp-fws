@@ -2681,6 +2681,7 @@ s32 func_0001354C(struct Unk_func_0001354C_0 *arg0);
 s32 func_00013558(struct Unk_func_00013558_0 *arg0);
 s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1);
 void func_00013594(struct Unk_func_00013594_0 *arg0);
+s32 func_000136D8(s32 job);
 #if FW_VERSION == 100
 s32 func_00013898(s32 arg0);
 #endif

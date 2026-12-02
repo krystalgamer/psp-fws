@@ -375,6 +375,7 @@
   "func_0000BF1C": "void func_0000BF1C(s32 **arg0);",
   "func_0000BF44": "void func_0000BF44(s32 **arg0);",
   "func_0000BF7C": "void func_0000BF7C(void *arg0);",
+  "func_0000BF88": "s32 func_0000BF88(s32 job);",
   "func_0000C3E4": "void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2);",
   "func_0000C45C": "void func_0000C45C(M2C_UNK **arg0);",
   "func_0000C498": "void func_0000C498(M2C_UNK **arg0);",

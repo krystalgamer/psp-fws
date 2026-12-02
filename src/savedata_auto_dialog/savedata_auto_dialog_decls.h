@@ -1445,6 +1445,7 @@ s32 func_0000BEF4(s32);
 void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(void *arg0);
+s32 func_0000BF88(s32 job);
 void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2);
 void func_0000C45C(M2C_UNK **arg0);
 void func_0000C498(M2C_UNK **arg0);

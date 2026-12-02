@@ -553,6 +553,7 @@
   "func_00013558": "s32 func_00013558(struct Unk_func_00013558_0 *arg0);",
   "func_00013568": "s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1);",
   "func_00013594": "void func_00013594(struct Unk_func_00013594_0 *arg0);",
+  "func_000136D8": "s32 func_000136D8(s32 job);",
   "func_00013898": "#if FW_VERSION == 100\ns32 func_00013898(s32 arg0);\n#endif",
   "func_000138D0": "s32 func_000138D0(s32);",
   "func_00013A48": "s32 func_00013A48(s32);",

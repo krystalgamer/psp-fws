@@ -1969,7 +1969,11 @@ void func_00008494(void *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
+#if FW_VERSION == 100
+void func_00008804(void *arg0, void *arg1, s32 arg2);
+#else
 void func_00008804(void);
+#endif
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
 s32 func_00008DC4(s32, s32);
@@ -2185,6 +2189,7 @@ void func_0000F484(s32 **arg0);
 void func_0000F4AC(s32 **arg0);
 void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
+s32 func_0000F518(s32 job);
 void func_0000F644(void *arg0);
 void func_0000F844(void *arg0, s32 arg1);
 void func_0000F86C(s32 arg0, s32 arg1, s32 arg2);
