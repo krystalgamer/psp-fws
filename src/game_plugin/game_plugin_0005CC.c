@@ -1248,7 +1248,29 @@ void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 gui;
+
+    if (D_0001167C == 0) {
+        w->KillTimerCB(1);
+        gui = D_00011678;
+        if (gui != 0) {
+            sceVshCommonGui_57F57F40(gui);
+            operator delete((void *) gui);
+        }
+        D_00011678 = 0;
+        func_0000744C(&D_000115B0);
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_0001157C.ReturnTopmenu(2);
+        InputDevice_PspPad_Unlock();
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002918);
 #endif
 

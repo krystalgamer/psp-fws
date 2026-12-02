@@ -452,7 +452,20 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011BF4);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011C0C);
 #endif
 
+#if FW_VERSION == 100
+void func_000042D8(void)
+{
+    sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+    D_0001157C.view->PageClose(D_00011AFC);
+    func_00006BA0(true);
+    func_00002BB0(200.0f, 0.0f);
+    vsh::OptionMenu::Show();
+    D_0001157C.view->PageActivate(D_00011B0C);
+    D_00011684 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000042D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000043A4);
 
@@ -785,7 +798,27 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005978);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005F18);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000059D4(s32 mode)
+{
+    paf::View *v;
+
+    func_00006BA0(true);
+    if (mode == 0) {
+        func_0000577C(((paf::View *) D_00011580)->PageRoot(D_00011D08));
+    } else if (mode == 1) {
+        v = (paf::View *) D_00011580;
+        v->PageClose(D_00011D08);
+        if (D_000116A4 == 0) {
+            v->PageActivate(D_00011D18);
+        } else {
+            v->PageActivate(D_00011D20);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000059D4);
 #endif
 
@@ -1263,11 +1296,31 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071AC);
 
 #if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010EA8);
+#endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005A78);
+#if FW_VERSION == 100
+void func_00005A78(void)
+{
+    paf::View *v;
+
+    func_00006768();
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    func_00006BA0(true);
+    func_00002BB0(200.0f, 0.0f);
+    v = (paf::View *) D_00011580;
+    v->PageClose(D_00011D08);
+    if (D_000116A4 == 0) {
+        v->PageActivate(D_00011D18);
+    } else {
+        v->PageActivate(D_00011D20);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005A78);
+
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011510);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011518);
