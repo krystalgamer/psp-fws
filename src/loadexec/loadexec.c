@@ -109,7 +109,47 @@ s32 func_00000214(char **path)
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_000005F0);
+#endif
 
+#if FW_VERSION == 100
+extern char D_00003370[];
+extern char D_00003064[];
+s32 func_00000280(void *ctx, char **file);
+s32 func_000005F0(char **file, const char *name, char *conf, char *path);
+s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
+{
+    char *file[4];
+    s32 ret;
+    s32 r;
+
+    if (name != NULL) {
+        file[0] = "/kd/pspcnf_tbl.txt";
+        if (func_00000214(file) >= 0 && file[2] != NULL) {
+            file[0] = (char *)name;
+            D_00003370[0] = '\0';
+            D_00003064[0] = '\0';
+            if (func_000005F0(file, name, D_00003370, D_00003064) >= 0) {
+                conf = D_00003370;
+                *(char **)(ctx + 0x38) = D_00003064;
+                goto load;
+            }
+        }
+    }
+    if (conf == NULL)
+        conf = "/kd/pspbtcnf_game.txt";
+    *(s32 *)(ctx + 0x38) = arg3;
+load:
+    file[0] = conf;
+    ret = func_00000214(file);
+    if (ret >= 0) {
+        func_00000280(ctx, file);
+        return 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/loadexec", func_0000083C);
 #endif
 
