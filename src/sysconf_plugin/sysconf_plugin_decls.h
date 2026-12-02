@@ -853,6 +853,7 @@ extern u8 D_00012700[];
 extern M2C_UNK D_00012708;
 extern const char *D_00012714[];
 extern s32 D_0001272C;
+extern s32 D_00012730;
 extern const char *D_00012734[];
 extern s32 D_00012FBC;
 extern s32 D_00012FC0[];
@@ -898,9 +899,19 @@ extern s32 D_00014F28;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00014F2C[2];
 #endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F34[2];
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F3C;
+#endif
+#ifdef __cplusplus
+extern paf::PhWidget *D_00014F40;
+#endif
 extern s32 D_00014F44;
 extern void *D_00014F48;
 extern s32 D_00014F4C;
+extern s32 D_00014F50;
 extern s32 D_00014F54;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00014F58;
@@ -1107,7 +1118,7 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 s32 InputDevice_PspPad_SetModifierKey(s32 key, s32 index);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
-M2C_UNK Job_Start(M2C_UNK, s32 (*)(), M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
+s32 Job_Start(s32 a, s32 (*job)(void), void *arg, s32 b, s32 c, void (*done)(void));
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
 s32 PAF_Resource_DOMGetNodeData(s32 node);
 const char *PAF_Resource_DOMGetNodeID(s32 res, s32 node);
@@ -1200,6 +1211,7 @@ void func_00000E78(void);
 void func_00001008(void);
 void func_00001028(void);
 void func_00001110(void);
+void func_000016C8(void);
 void func_00001954(s32 arg0, s32 arg1);
 s32 func_000019A4(s32, s32, s32);
 M2C_UNK func_000019CC(M2C_UNK, M2C_UNK);
@@ -1224,11 +1236,15 @@ void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *
 #endif
 s32 func_000021C4(void);
 void func_000021F8(void);
+#ifdef __cplusplus
+void func_00002214(paf::PhWidget *w);
+#endif
 void func_00002294(void);
 void func_0000229C(s32 arg0);
 s32 func_00002454(void);
 s32 func_00002598(void);
 void func_00002780(void);
+void func_0000283C(void);
 void *func_0000294C(void **arg0);
 #ifdef __cplusplus
 void func_00002F14(paf::PhXmList *w);

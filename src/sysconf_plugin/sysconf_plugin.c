@@ -287,7 +287,7 @@ void func_00000274(paf::PhWidget *w)
 
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
-    Job_Start(0, (s32 (*)()) func_000001D8, (s32) req, -1, -1, (void (*)()) func_00000214);
+    Job_Start(0, (s32 (*)()) func_000001D8, req, -1, -1, (void (*)()) func_00000214);
 }
 #else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000274);
@@ -1957,7 +1957,60 @@ void func_000021F8(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00002214(paf::PhWidget *w)
+{
+    s32 state = func_000021C4();
+
+    if (state == D_00014F28) {
+        return;
+    }
+    switch (state) {
+    case 1:
+        D_00014F3C->ShowFade(200.0f, true, 0);
+        D_00014F40->HideFade(200.0f, true, 0);
+        D_00014F2C[0]->SetVisible(1, 0.0f);
+        D_00014F34[0]->SetVisible(1, 0.0f);
+        D_00014F2C[1]->SetVisible(1, 0.0f);
+        D_00014F34[1]->SetVisible(1, 0.0f);
+        D_00014F2C[0]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00014F2C[0]->SetAnim(0x1000004, 533.3f, 0.0f, 3, vec4(344.0f, 38.0f, 0.0f, 1.0f));
+        D_00014F34[0]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        D_00014F34[0]->SetAnim(0x1000004, 533.3f, 0.0f, 3, vec4(344.0f, 38.0f, 0.0f, 1.0f));
+        D_00014F2C[1]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_00014F34[1]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        D_0001272C = -1;
+        D_00012730 = state;
+        w->SetInterval(0x3000001, 16.66f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000C34, 0);
+        w->SetInterval(7, 533.3f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000283C, 0);
+        w->SetInterval(5, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002780, 0);
+        D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, func_000016C8);
+        D_00014F54++;
+        break;
+    case 2:
+        w->KillTimerCB(0x3000001);
+        w->KillTimerCB(7);
+        w->KillTimerCB(5);
+        if (D_00014F50 != 0) {
+            Job_Cancel(0, D_00014F50);
+            D_00014F50 = 0;
+        }
+        D_00014F3C->HideFade(200.0f, true, 0);
+        D_00014F40->ShowFade(200.0f, true, 0);
+        D_00014F2C[0]->SetVisible(1, 0.0f);
+        D_00014F34[0]->SetVisible(1, 0.0f);
+        D_00014F2C[1]->SetVisible(1, 0.0f);
+        D_00014F34[1]->SetVisible(1, 0.0f);
+        break;
+    case 0:
+    default:
+        return;
+    }
+    D_00014F28 = state;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002214);
+#endif
 
 #if FW_VERSION == 100
 void func_00002780(void)
