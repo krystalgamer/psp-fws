@@ -580,10 +580,17 @@ void vsh::Infobar_Close() {
 INCLUDE_ASM("nonmatchings/common_gui_000438", _ZN3vsh16Infobar_IsOpenedEv);
 #endif
 
+#if FW_VERSION == 100
+void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<paf::Surface> *o) {
+    r->ptr = o->ptr;
+    r->AddRef();
+}
+#else
 void func_00000888(void **arg0, void **arg1) {
     *arg0 = *arg1;
     func_000008A8(arg0);
 }
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_gui_000438", func_0000530C);

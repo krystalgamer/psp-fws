@@ -299,7 +299,11 @@ s32 func_000005CC(s32);
 void func_0000061C(void);
 void func_0000063C(void);
 void func_000006DC(void);
+#if FW_VERSION == 100
+void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<paf::Surface> *o);
+#else
 void func_00000888(void **arg0, void **arg1);
+#endif
 void func_000008A8(void **arg0);
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
