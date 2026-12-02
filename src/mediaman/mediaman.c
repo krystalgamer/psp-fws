@@ -177,6 +177,7 @@ s32 func_0000042C(void) {
 
 #if FW_VERSION == 100
 /* 1C60/1CA4 are void(void) in mediaman_1BE8.c; this unit called them with an arg and used v0 */
+
 s32 func_00000000_v100(s32 ev, s32 arg1, s32 arg2, s32 arg3) {
     s32 ef;
     s32 ret;
@@ -282,9 +283,62 @@ void func_00000248(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/mediaman", D_000028C0);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000002E0(void) {
+    s32 ret;
+
+    ret = sceKernelCreateThread("SceMediaManUMD", func_000004AC, 0x28, 0x1000, 0x200001, 0);
+    if (ret >= 0)
+        D_00002B70 = ret;
+    ret = sceKernelCreateSema("SceMediaManUMD", 0, 1, 1, 0);
+    if (ret < 0)
+        goto err_thread;
+    D_00002B80 = ret;
+    ret = sceKernelCreateEventFlag("SceMediaManUMD", 0, 0, 0);
+    if (ret < 0)
+        goto err_sema;
+    D_00002B90 = ret;
+    ret = sceKernelCreateEventFlag("SceMediaManUser", 0x200, 0, 0);
+    if (ret < 0)
+        goto err_ef;
+    D_00002B50 = ret;
+    ret = sceKernelCreateEventFlag("SceMediaManIntr", 0x200, 0, 0);
+    if (ret < 0)
+        goto err_user;
+    D_00002B60 = ret;
+    __builtin_memcpy(D_00002BC0, D_000028FC, 7);
+    __builtin_memcpy(D_00002C00, D_000028FC, 7);
+    sceKernelStartThread(D_00002B70, 0, 0);
+    return 0;
+
+err_user:
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteSema(D_00002B80);
+    sceKernelDeleteEventFlag(D_00002B90);
+    sceKernelDeleteEventFlag(D_00002B50);
+    return ret;
+err_ef:
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteSema(D_00002B80);
+    sceKernelDeleteEventFlag(D_00002B90);
+    return ret;
+err_sema:
+    sceKernelDeleteThread(D_00002B70);
+    sceKernelDeleteSema(D_00002B80);
+    return ret;
+err_thread:
+    sceKernelDeleteThread(D_00002B70);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_000002E0);
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
 #endif
 
@@ -662,7 +716,7 @@ s32 sceUmdSetDeactivateData(s32 arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0x80010013;
-    if (strcmp(arg1, &D_00002BC0) == 0) {
+    if (strcmp(arg1, D_00002BC0) == 0) {
         D_00002B10 = arg0;
         var_v1 = 0;
     }
