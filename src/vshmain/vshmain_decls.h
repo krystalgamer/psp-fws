@@ -837,11 +837,6 @@ typedef struct VmIface1A814 {
     s32 (*unk2C)(s32);
 } VmIface1A814;
 
-/* interface 1 of the plugin view passed to func_00002BC4 */
-typedef struct VmIface2BC4 {
-    void (*unk0)(s32, s32);
-} VmIface2BC4;
-
 /* a 0x20-byte label (resource name) entry of the bar item tables */
 typedef struct VmItemLabel {
     char name[0x20];
@@ -1080,6 +1075,9 @@ class Framework {
 public:
     static int Instance();
     ~Framework();
+    int Begin(int);
+    int Run(int);
+    int End(int);
 };
 }
 extern "C++" {
@@ -1144,6 +1142,13 @@ public:
 };
 }
 }
+#endif
+
+#ifdef __cplusplus
+/* interface 1 of impose_plugin */
+typedef struct VmIface2BC4 {
+    void (*unk0)(s32 mode, void (*done)(paf::View *view));
+} VmIface2BC4;
 #endif
 
 #ifdef __cplusplus
@@ -1905,6 +1910,7 @@ extern M2C_UNK func_0001FC94;
 #if FW_VERSION == 100
 M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 #endif
+void InputDevice_PspHprm_Lock(void);
 s32 InputDevice_PspPad_GetKeyAssign(void);
 void InputDevice_PspPad_Lock(void);
 void InputDevice_PspPad_Unlock(void);
@@ -1992,7 +1998,11 @@ void func_00002AC8(s32 arg0);
 void func_00002B14(void);
 void func_00002B18(s32 arg0);
 void func_00002BC4(paf::View *view);
-s32 func_00002C28(s32 arg0);
+#if FW_VERSION == 100
+void func_00002C28(void);
+#else
+s32 func_00002C28(void);
+#endif
 void func_00002CA4(s32 arg0);
 s32 func_00002CFC(void);
 void func_00002DD4(void);
@@ -2035,13 +2045,14 @@ void func_000049E8(struct Unk_func_000049E8_0 *arg0);
 #if FW_VERSION == 100
 void func_00005078(void);
 #endif
-void func_00005504(s32 arg0);
+void func_000053F0(void);
+void func_00005504(void);
 void func_0000557C(void);
 s32 func_00005640(void);
 s32 func_000056B4(void);
 s32 func_00005738(void);
 s32 func_00005758(s32 *a, s32 *b);
-void func_00005864(s32 arg0);
+void func_00005864(void);
 void func_00005944(void);
 s32 func_00005A04(s32 *x, s32 *y);
 void func_00005A38(void);
@@ -2136,6 +2147,7 @@ void func_00009C18(void);
 s32 func_00009CD8(void);
 void func_00009D4C(void);
 void func_00009D54(s32 arg0);
+void func_00009D74(void);
 s32 func_0000A0A8(s32);
 s32 func_0000A620(void *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
@@ -2618,6 +2630,7 @@ s32 func_0002AA10(void);
 s32 func_0002AB80(void);
 s32 module_start(s32 arg0, struct Unk_module_start_1 *arg1);
 s32 module_stop(void);
+s32 paf_fini(void);
 s32 sceAtracReinit(s32, s32);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
@@ -2627,6 +2640,7 @@ s32 sceIoOpen(const char *file, s32 flags, s32 mode);
 s32 sceIoRead(s32 fd, void *data, u32 size);
 s32 sceIoRemove(void *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
+s32 sceKernelCheckCallback(void);
 s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);
@@ -2688,6 +2702,8 @@ void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 void sceVshCommonGui_57F57F40(VmMainContent *c);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
+s32 sceVshCommonGui_68778E5A(void);
+s32 sceVshCommonUtil_107EDCD9(void);
 s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
 void *sceVshCommonUtil_B55DCA45(void);
@@ -2704,6 +2720,8 @@ M2C_UNK sce_paf_private_memalign(...);
 M2C_UNK sce_paf_private_memcmp(...);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *d, s32 c, u32 n);
+s32 sce_paf_private_mtrim(void);
+s32 sce_paf_private_mtrim2(void);
 s32 sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 M2C_UNK sce_paf_private_sinf(...);
