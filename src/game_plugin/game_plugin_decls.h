@@ -922,10 +922,6 @@ extern s32 D_00010E80;
 extern const float D_00010EA8;
 extern const char D_00010FE4[];
 extern const char D_00011378[];
-extern s8 D_000113AC[];
-extern s8 D_000113B0[];
-extern s8 D_000113B4[];
-extern s8 D_000113B8[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
 #endif

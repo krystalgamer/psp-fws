@@ -819,7 +819,67 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00968C_o0", D_000122C8);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C_o0", D_000122D0);
 
+#if FW_VERSION == 100
+s8 *func_0000F2C8(s8 *arg0, s32 arg1) {
+    s8 *sp8;
+    switch (arg1) {
+    case 0x204:
+    case 0x304:
+    case 0x404:
+    case 0x504:
+        arg0[0] = 0x56;
+        arg0[2] = 0;
+        switch (arg1) {
+        case 0x204:
+        case 0x304:
+            arg0[1] = 0x73;
+            sp8 = arg0;
+            goto end;
+        case 0x404:
+            arg0[1] = 0x69;
+            sp8 = arg0;
+            goto end;
+        case 0x504:
+            arg0[1] = 0x66;
+            sp8 = arg0;
+            goto end;
+        }
+    }
+    if ((arg1 & 0xFF00) == 0x100) {
+        arg0[0] = 0x46;
+    } else if ((arg1 & 0xFF00) == 0) {
+        arg0[0] = 0x52;
+    } else {
+        sp8 = 0;
+        goto end;
+    }
+    switch (arg1 & 0xFF) {
+    case 4:
+        func_0000FD64(arg0 + 1, (s8 *) "4");
+        sp8 = arg0;
+        break;
+    case 8:
+        func_0000FD64(arg0 + 1, (s8 *) "8");
+        sp8 = arg0;
+        break;
+    case 0x10:
+        func_0000FD64(arg0 + 1, (s8 *) "16");
+        sp8 = arg0;
+        break;
+    case 0x20:
+        func_0000FD64(arg0 + 1, (s8 *) "32");
+        sp8 = arg0;
+        break;
+    default:
+        sp8 = 0;
+        break;
+    }
+end:
+    return sp8;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000F2C8);
+#endif
 
 #if FW_VERSION == 100
 s8 *func_0000F580(s8 *arg0, s32 *arg1) {
