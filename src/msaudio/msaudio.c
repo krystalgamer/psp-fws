@@ -218,9 +218,44 @@ INCLUDE_ASM("nonmatchings/msaudio", func_0000145C);
 INCLUDE_ASM("nonmatchings/msaudio", func_0000150C);
 
 INCLUDE_ASM("nonmatchings/msaudio", func_00001600);
+#else
+s32 func_00001820(u8 *buf, s32 kbArg, void *mac)
+{
+    u32 kb[2];
+    s32 ret;
+    s32 reg;
+    s32 r;
+
+    ret = func_000003A4(&D_00003080.slots[0].unk0);
+    if (ret < 0)
+        return ret;
+    reg = sceMgrAllocKeyReg(2);
+    if (reg < 0) {
+        ret = func_00000000(reg);
+    } else {
+        kb[0] = 0;
+        kb[1] = 0;
+        ret = sceMgrGenerateKb(reg, (M2C_UNK *)kb, (M2C_UNK *)kb, kbArg);
+        if (ret >= 0)
+            ret = sceMgrGenerateMACWithKbCBC((s32)mac, (s32)(buf + 0x28), (M2C_UNK)kb, 0x28, reg);
+        if (ret < 0)
+            ret = func_00000000(ret);
+    }
+    if (reg >= 0) {
+        r = sceMgrFreeKeyReg(reg);
+        if (r < 0) {
+            if (ret >= 0)
+                ret = func_00000000(r);
+        }
+    }
+    func_00000424(&D_00003080.slots[0].unk0);
+    return ret;
+}
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msaudio", func_00001820);
+#endif
 
 #if FW_VERSION < 340
 s32 func_000002D8(void *arg0) {
@@ -660,6 +695,7 @@ typedef struct {
     u8 b[0xC80];
 } MsaudioMacList;
 s32 sceMgrMSReadSeqPage(s32, void *, s32);
+
 s32 sceMSAudioReadMACList(void *out)
 {
     extern u8 D_000031B8[];
