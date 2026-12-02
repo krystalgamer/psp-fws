@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -O2 */
+/* cflags[100]: -O2 -fno-delete-null-pointer-checks */
 /* cflags: -O1 */
 #include "common.h"
 #include "common_gui_decls.h"
@@ -128,7 +128,20 @@ void func_00000E24(s32 result, CgDialogCtx *ctx) {
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E24);
 #endif
 
+#if FW_VERSION == 100
+void func_00000E54(CgPageSwitch *p) {
+    paf::PhWidget *w = M2C_FIELD(*(void **) p, paf::PhWidget **, 0x84);
+    if (w != 0) {
+        w->SetTimeout(0, 0.0f, 0, 0);
+    }
+    if (p != 0) {
+        func_000009F0(p);
+        operator delete(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E54);
+#endif
 
 #if FW_VERSION == 100
 void func_00000EB4(CgDialogCtx *ctx) {

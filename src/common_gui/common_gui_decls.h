@@ -486,6 +486,7 @@ void func_000009F0(CgPageSwitch *p);
 s32 func_00000AC8(s32 type, CgTextItem *item);
 void func_00000D4C(s32 kind);
 void func_00000E24(s32 result, CgDialogCtx *ctx);
+void func_00000E54(CgPageSwitch *p);
 void func_00000EB4(CgDialogCtx *ctx);
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
 void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx);
