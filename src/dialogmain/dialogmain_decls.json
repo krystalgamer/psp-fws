@@ -256,7 +256,8 @@
   "sce_paf_private_strcmp": "M2C_UNK sce_paf_private_strcmp();",
   "sce_paf_private_strcpy": "M2C_UNK sce_paf_private_strcpy();",
   "sce_paf_private_strlen": "M2C_UNK sce_paf_private_strlen();",
-  "sce_paf_private_vsprintf": "s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);"
+  "sce_paf_private_vsprintf": "s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);",
+  "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(const u16 *s);"
  },
  "types": {
   "0_DateTime": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass DateTime {\npublic:\n    static DateTime Now();\n\n    u16 year;\n    u16 month;\n    u16 day;\n    u16 hour;\n    u16 minute;\n    u16 second;\n    u32 microsecond;\n};\n}\n}\n#endif",
@@ -272,7 +273,7 @@
   "DmThreadOpt": "/* SceKernelThreadOptParam */\ntypedef struct DmThreadOpt {\n    u32 size;\n    s32 stackMpid;\n} DmThreadOpt;\n/* the common utility dialog parameters (pspUtilityDialogCommon) */\ntypedef struct DmDialogCommon {\n    u32 size;\n    s32 language;\n    s32 buttonSwap;\n    s32 graphicsThread;     /* 0xC */\n    s32 accessThread;\n    s32 fontThread;\n    s32 soundThread;\n    s32 result;\n} DmDialogCommon;",
   "Rc_00005B74": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */\nclass Rc_00005B74 {\npublic:\n    virtual ~Rc_00005B74();\n    s32 refCount;\n};\n#endif",
   "Str_000010D4": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000010D4 {\npublic:\n    char *buf;\n    ~Str_000010D4();\n};\n#endif",
-  "Str_000059C0": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000059C0 {\npublic:\n    char *buf;\n    ~Str_000059C0();\n};\n#endif",
+  "Str_000059C0": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000059C0 {\npublic:\n    u16 *buf;\n    s32 len;\n    ~Str_000059C0();\n    Str_000059C0 &operator=(const u16 *s) __asm__(\"func_000059F0\");\n    Str_000059C0 &operator=(const Str_000059C0 &o) __asm__(\"func_00005AD8\");\n    Str_000059C0 &Assign(const u16 *s, s32 n) __asm__(\"func_00005B94\");\n};\n#endif",
   "Unk_func_00003660_0": "struct Unk_func_00003660_0 {\n    u8 pad0[0x98];\n    s32 unk98;\n    s32 unk9C;\n    s32 unkA0;\n    s32 unkA4;\n    s32 unkA8;\n    s32 unkAC;\n    s32 unkB0;\n    s32 unkB4;\n    s32 unkB8;\n    s32 unkBC;\n    s32 unkC0;\n    s32 unkC4;\n    s32 unkC8;\n    s32 unkCC;\n    s32 unkD0;\n    s32 unkD4;\n    s32 unkD8;\n    s32 unkDC;\n    s32 unkE0;\n    s32 unkE4;\n    s32 unkE8;\n    s32 unkEC;\n};",
   "Unk_vt_func_00001950_temp_v0": "struct Unk_vt_func_00001950_temp_v0 {\n    u8 pad0[0x70];\n    M2C_UNK (*unk70)(void **, M2C_UNK, M2C_UNK);\n};",
   "Unk_vt_func_00003FD4_temp_v0": "struct Unk_vt_func_00003FD4_temp_v0 {\n    u8 pad0[0xB0];\n    M2C_UNK (*unkB0)(void **, s32 *, M2C_UNK);\n};",

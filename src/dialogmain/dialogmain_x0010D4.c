@@ -62,7 +62,22 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
     return VMapInsertResult(it, inserted);
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_0000150C);
+// symbol: func_0000150C
+VStr &VStr::Assign(const char *s, s32 n) {
+    if (buf != &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        buf = (char *) sce_paf_private_malloc2(n + 1);
+        len = n;
+        sce_paf_private_memcpy(buf, s, n);
+        buf[n] = 0;
+    } else {
+        buf = &PRX_ZERO;
+        len = 0;
+    }
+    return *this;
+}
 
 void VMap::Clear() {
     VMapNode *n = First();
@@ -1189,12 +1204,21 @@ void func_00004D34(void) {
 }
 
 Str_000059C0::~Str_000059C0() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000059F0);
+// symbol: func_000059F0
+Str_000059C0 &Str_000059C0::operator=(const u16 *s) {
+    s32 n;
+
+    n = 0;
+    if (s != 0) {
+        n = sce_paf_private_wcslen(s);
+    }
+    return Assign(s, n);
+}
 
 void func_00004DD4(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
@@ -1212,9 +1236,39 @@ template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::oper
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005AD8);
+// symbol: func_00005AD8
+Str_000059C0 &Str_000059C0::operator=(const Str_000059C0 &o) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (o.len == 0) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    } else {
+        buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        len = o.len;
+        sce_paf_private_memcpy(buf, o.buf, (len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00005B94);
+// symbol: func_00005B94
+
+Str_000059C0 &Str_000059C0::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (s != 0 && s[0] != 0) {
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, s, n << 1);
+        buf[n] = 0;
+    } else {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    }
+    return *this;
+}
 
 template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef() {
     if (this->ptr != 0) {

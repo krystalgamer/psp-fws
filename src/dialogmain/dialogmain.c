@@ -2059,7 +2059,7 @@ void func_00005A40(s32 *arg0, s32 *arg1) {
 
 #if FW_VERSION >= 201
 Str_000059C0::~Str_000059C0() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

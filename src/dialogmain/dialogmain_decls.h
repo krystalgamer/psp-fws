@@ -189,8 +189,12 @@ public:
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000059C0 {
 public:
-    char *buf;
+    u16 *buf;
+    s32 len;
     ~Str_000059C0();
+    Str_000059C0 &operator=(const u16 *s) __asm__("func_000059F0");
+    Str_000059C0 &operator=(const Str_000059C0 &o) __asm__("func_00005AD8");
+    Str_000059C0 &Assign(const u16 *s, s32 n) __asm__("func_00005B94");
 };
 #endif
 
@@ -870,6 +874,7 @@ M2C_UNK sce_paf_private_strcmp(...);
 M2C_UNK sce_paf_private_strcpy(...);
 M2C_UNK sce_paf_private_strlen(...);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
+s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus
 }
