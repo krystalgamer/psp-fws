@@ -27,8 +27,8 @@ s32 func_0000856C(s32 arg0) {
     return var_v0;
 }
 
-s32 func_000085FC(void) {
-    sce_paf_private_free();
+s32 func_000085FC(void *p) {
+    sce_paf_private_free(p);
     return 0;
 }
 #endif
@@ -133,7 +133,7 @@ s32 func_00008EB0(void) {
     D_000116CC = -1;
     func_00008E14();
     if (D_00012AF4 != 0) {
-        sce_paf_private_free(D_00012AF4);
+        sce_paf_private_free((void *) D_00012AF4);
         D_00012AF4 = 0;
     }
     return 0;
@@ -149,7 +149,7 @@ s32 func_00008A50(void) {
     D_0001266C = -1;
     func_00008DB0();
     if (D_0001A5C4 != 0) {
-        sce_paf_private_free(D_0001A5C4);
+        sce_paf_private_free((void *) D_0001A5C4);
         D_0001A5C4 = 0;
     }
     return 0;
@@ -161,7 +161,7 @@ s32 func_00008A50(void) {
     D_0001266C = -1;
     func_00008DB0();
     if (D_00012678 != 0) {
-        sce_paf_private_free(D_00012678);
+        sce_paf_private_free((void *) D_00012678);
         D_00012678 = 0;
     }
     return 0;

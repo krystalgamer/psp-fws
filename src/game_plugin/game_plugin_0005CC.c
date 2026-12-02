@@ -500,7 +500,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000008A0);
 void func_00000BC8(void) {
     func_00007E08();
     func_00007490((s32) &D_0001157C);
-    func_0000744C(&D_000115B0);
+    D_000115B0.Reset();
 }
 #endif
 
@@ -1261,7 +1261,7 @@ void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
             operator delete((void *) gui);
         }
         D_00011678 = 0;
-        func_0000744C(&D_000115B0);
+        D_000115B0.Reset();
         vsh::ShowButtonNavigation_Enter(false);
         vsh::ShowButtonNavigation_Back(false);
         D_0001157C.ReturnTopmenu(2);

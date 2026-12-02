@@ -64,9 +64,24 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A1D0);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008BB0);
+
+s32 func_00008D30(s32 idx)
+{
+    s32 i;
+
+    sce_paf_private_free(D_000116D8_v100[idx]);
+    D_000116D8_v100[idx] = 0;
+    if (idx != D_000116D0 - 1) {
+        for (i = idx; i < D_000116D0; i++) {
+            D_000116D8_v100[i] = D_000116D8_v100[i + 1];
+        }
+    }
+    D_000116D0--;
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008D30);
 #endif
 

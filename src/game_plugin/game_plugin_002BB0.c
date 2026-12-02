@@ -1587,7 +1587,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000071EC);
 #if FW_VERSION < 271
 Class_00011F38::~Class_00011F38()
 {
-    func_0000744C(this);
+    Reset();
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN14Class_00011F38D2Ev);
@@ -1627,25 +1627,25 @@ VList::VList() : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
-    node->next = node;
-    this->head->prev = this->head;
+    node->prev = node;
+    this->head->next = this->head;
 }
 
 #if FW_VERSION < 282
 VList::~VList()
 {
     VListNode *h = head;
-    VListNode *node = h->prev;
+    VListNode *node = h->next;
 
     if (node != h) {
-        VListNode *prev;
+        VListNode *next;
 
         do {
-            prev = node->prev;
+            next = node->next;
             sce_paf_private_free2(node);
             h = head;
-            node = prev;
-        } while (prev != h);
+            node = next;
+        } while (next != h);
     }
     sce_paf_private_free2(h);
 }
@@ -1655,21 +1655,21 @@ VList::~VList()
 void VList::Clear()
 {
     VListNode *h = head;
-    VListNode *node = h->prev;
+    VListNode *node = h->next;
 
     if (node != h) {
-        VListNode *prev;
+        VListNode *next;
 
         do {
-            prev = node->prev;
+            next = node->next;
             sce_paf_private_free2(node);
             h = head;
-            node = prev;
-        } while (prev != h);
+            node = next;
+        } while (next != h);
     }
-    h->prev = h;
+    h->next = h;
     count = 0;
-    head->next = head;
+    head->prev = head;
 }
 #endif
 

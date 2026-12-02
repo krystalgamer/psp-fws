@@ -465,8 +465,8 @@ public:
 
 #ifdef __cplusplus
 struct VListNode {
-    VListNode *next;
     VListNode *prev;
+    VListNode *next;
     void *value;
 };
 #endif
@@ -480,6 +480,28 @@ public:
     VList();
     ~VList();
     void Clear() __asm__("func_000066A4");
+
+    class iterator {
+    public:
+        iterator(VListNode *n) : node(n) {}
+        iterator(const iterator &o) : node(o.node) {}
+        bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator operator++(int) {
+            iterator t = *this;
+            node = node->next;
+            return t;
+        }
+        void *operator*() const { return node->value; }
+
+        VListNode *node;
+    };
+    iterator begin() { return iterator(head->next); }
+    iterator end() { return iterator(head); }
+};
+/* the polymorphic objects the lists own (deleted through their virtual dtor) */
+class VListItem {
+public:
+    virtual ~VListItem();
 };
 #endif
 
@@ -492,6 +514,7 @@ public:
     s32 unk08;              /* +0x08 job */
     s32 unk0C;
     VList list;             /* +0x10 */
+    void Reset() __asm__("func_0000744C");    /* delete the items, clear the list and the state */
 };
 #endif
 
@@ -569,6 +592,7 @@ typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000EA0 Str_00000EA0;
 typedef struct VList VList;
+typedef struct VListItem VListItem;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 struct Arr_0000613C {
@@ -652,6 +676,9 @@ struct Str_00000EA0 {
     s32 unk8;
 };
 struct VList {
+    void *vptr;
+};
+struct VListItem {
     void *vptr;
 };
 struct VMap {
@@ -985,9 +1012,6 @@ s32 func_000071AC(s32);
 void func_000073D4(void *arg0, s32 arg1);
 void func_0000740C(void *arg0, s32 arg1);
 #ifdef __cplusplus
-s32 func_0000744C(Class_00011F38 *obj);
-#endif
-#ifdef __cplusplus
 void func_00007490(Class_00012158 *mgr);
 #endif
 #ifdef __cplusplus
@@ -1021,7 +1045,7 @@ void func_00007810(void *arg0, s32 arg1);
 void func_00007834(void *arg0, s32 arg1);
 void func_00007850(void *arg0, s32 arg1);
 void func_0000786C(void *arg0, s32 arg1);
-s32 func_0000797C(s32 arg0);
+s32 func_0000797C(void *p);
 s32 func_00007D98(void);
 s32 func_00007DA0(void);
 s32 func_00007DF0(s32, s32);
@@ -1059,7 +1083,7 @@ void func_000084B4(struct Unk_func_000084B4_0 *arg0, s32 arg1);
 void func_000084D0(struct Unk_func_000084D0_0 *arg0, s32 arg1);
 void func_000084EC(struct Unk_func_000084EC_0 *arg0, s32 arg1);
 s32 func_0000856C(s32 arg0);
-s32 func_000085FC(void);
+s32 func_000085FC(void *p);
 s32 func_00008940(s32 arg0);
 s32 func_0000896C(void);
 s32 func_000089A0(void);
@@ -1067,6 +1091,7 @@ s32 func_000089D4(void);
 s32 func_000089DC(void);
 s32 func_000089E4(void);
 s32 func_00008A50(void);
+s32 func_00008D30(s32 idx);
 s32 func_00008DB0(void);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
@@ -1143,7 +1168,7 @@ void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
-M2C_UNK sce_paf_private_free(...);
+void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc(u32 size);
 void *sce_paf_private_malloc2(unsigned int size);
