@@ -538,6 +538,7 @@ extern s32 D_0000F2AC;
 #endif
 extern paf::PhWidget *D_0000F2B0;
 extern u16 D_0000F2B4[];
+extern float D_0000F320;
 extern paf::PhButton *D_0000F330;
 extern s8 D_0000F334;
 extern paf::SurfaceRCPtr<paf::Surface> D_0000F338;

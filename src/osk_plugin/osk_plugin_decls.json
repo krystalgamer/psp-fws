@@ -405,6 +405,7 @@
   "D_0000F2AC": "#if FW_VERSION == 100\nextern s32 D_0000F2AC;\n#endif",
   "D_0000F2B0": "extern paf::PhWidget *D_0000F2B0;",
   "D_0000F2B4": "extern u16 D_0000F2B4[];",
+  "D_0000F320": "extern float D_0000F320;",
   "D_0000F330": "extern paf::PhButton *D_0000F330;",
   "D_0000F334": "extern s8 D_0000F334;",
   "D_0000F338": "extern paf::SurfaceRCPtr<paf::Surface> D_0000F338;",
