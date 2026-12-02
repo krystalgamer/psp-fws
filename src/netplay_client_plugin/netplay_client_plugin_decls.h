@@ -248,7 +248,12 @@ public:
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
-    s32 unk10;
+    struct NcpListener {
+        void *unk0[11];
+        void (*unk2C)(u8 a, float f);
+        void *unk30;
+        void (*unk34)(u8 a);
+    } *unk10;
     s32 unk14;
     s32 unk18;
     s32 unk1C;
@@ -372,26 +377,6 @@ typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Arr_00006CF4 {
     void *vptr;
-};
-struct Class_0000E6C0 {
-    void *vptr;
-    paf::View *unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-struct Class_0000E6C0_2 {
-    void *vptr;
-    paf::View *unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
 };
 struct PageManager {
     void *vptr;
@@ -601,7 +586,7 @@ void func_000036D8(void);
 void func_000036E0(void);
 void func_000036F0(void);
 void func_000036FC(void);
-s32 func_00003894(s32);
+void func_00003894(u8 a, float f);
 void func_000038F4(void);
 void func_00003954(void);
 void func_000039C0(void);
