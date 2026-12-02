@@ -1829,8 +1829,8 @@ void func_00006880(void) {
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000068A0);
 
-Str_000053DC::~Str_000053DC() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }
@@ -2723,7 +2723,7 @@ void func_0000338C(void) {
     ((paf::View *) (D_0000F140))->paf::View::PageActivate((char const*) (&D_00011F64));
     ((paf::View *) (D_0000F140))->paf::View::PlaySound((char const*) (&D_000118C0));
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((M2C_UNK) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_000053DC *) (&sp0))->~Str_000053DC();
+    ((VWStr *) (&sp0))->~VWStr();
     vsh::ShowButtonNavigation_Back((bool) 1);
     ((paf::PhSRender *) (((M2C_UNK) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, (int) (D_0000F2AC));
 }
@@ -2980,8 +2980,8 @@ Str_000053AC::~Str_000053AC() {
     }
 }
 
-Str_000053DC::~Str_000053DC() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

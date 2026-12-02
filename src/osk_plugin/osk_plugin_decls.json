@@ -33,7 +33,7 @@
   "func_00001244": "s32 func_00001244(void);",
   "func_000012F4": "s32 func_000012F4(void);",
   "func_000017EC": "#if FW_VERSION == 100\nvoid func_000017EC(void);\n#endif",
-  "func_0000192C": "s32 func_0000192C(s32, s32);",
+  "func_0000192C": "#if FW_VERSION < 150\n#ifdef __cplusplus\nvoid func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text);\n#endif\n#else\ns32 func_0000192C(s32, s32);\n#endif",
   "func_00001B18": "void func_00001B18(s32 arg0);",
   "func_00001B34": "void func_00001B34(void);",
   "func_00001B64": "void func_00001B64(void);",
@@ -298,7 +298,6 @@
   "Rc_00005664": "#ifdef __cplusplus\n/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005664) */\nclass Rc_00005664 {\npublic:\n    virtual ~Rc_00005664();\n    s32 refCount;\n};\n#endif",
   "SceUtilityOskParams": "/* utility dialog parameters (pspsdk names) */\ntypedef struct SceUtilityDialogCommon {\n    u32 size;               /* +0x00 */\n    s32 language;           /* +0x04 */\n    s32 buttonSwap;         /* +0x08 */\n    s32 graphicsThread;     /* +0x0C */\n    s32 accessThread;       /* +0x10 */\n    s32 fontThread;         /* +0x14 */\n    s32 soundThread;        /* +0x18 */\n    s32 result;             /* +0x1C */\n    s32 reserved[4];        /* +0x20 */\n} SceUtilityDialogCommon;\ntypedef struct SceUtilityOskData {\n    s32 unk00;              /* +0x00 */\n    s32 unk04;              /* +0x04 */\n    s32 language;           /* +0x08 */\n    s32 unk0C;              /* +0x0C */\n    s32 inputType;          /* +0x10 */\n    s32 lines;              /* +0x14 */\n    s32 unk18;              /* +0x18 */\n    u16 *desc;              /* +0x1C */\n    u16 *inText;            /* +0x20 */\n    s32 outTextLength;      /* +0x24 */\n    u16 *outText;           /* +0x28 */\n    s32 result;             /* +0x2C */\n    s32 outTextLimit;       /* +0x30 */\n} SceUtilityOskData;\ntypedef struct SceUtilityOskParams {\n    SceUtilityDialogCommon base;    /* +0x00 */\n    u32 dataCount;                  /* +0x30 */\n    SceUtilityOskData *data;        /* +0x34 */\n    s32 state;                      /* +0x38 */\n    s32 unk3C;                      /* +0x3C */\n} SceUtilityOskParams;\ntypedef char chk_SceUtilityOskData[(sizeof(SceUtilityOskData) == 0x34) ? 1 : -1];\ntypedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 : -1];",
   "Str_000053AC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000053AC {\npublic:\n    char *buf;\n    ~Str_000053AC();\n};\n#endif",
-  "Str_000053DC": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */\nclass Str_000053DC {\npublic:\n    char *buf;\n    ~Str_000053DC();\n};\n#endif",
   "Unk_D_0001D580": "struct Unk_D_0001D580 {\n    u8 pad0[0x10];\n    s32 unk10;\n};",
   "Unk_func_0000601C_0": "struct Unk_func_0000601C_0 {\n    s32 unk0;\n    u8 pad4[0x30];\n    s32 unk34;\n};",
   "Unk_func_00006344_temp_v0": "struct Unk_func_00006344_temp_v0 {\n    u8 pad0[0x1B8];\n    s32 unk1B8;\n};",
@@ -317,7 +316,7 @@
   "Unk_func_0000D824_0": "struct Unk_func_0000D824_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n    s32 unk14;\n};",
   "Unk_func_0000D824_1": "struct Unk_func_0000D824_1 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n};",
   "Unk_func_0000D85C_0": "struct Unk_func_0000D85C_0 {\n    u8 pad0[0x14];\n    u16 unk14;\n};",
-  "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
+  "VWStr": "#ifdef __cplusplus\nextern char PRX_ZERO;\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}\n    ~VWStr();\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_0000FBD8": "typedef void (*func_ptr)(void);"
  },
  "vars": {

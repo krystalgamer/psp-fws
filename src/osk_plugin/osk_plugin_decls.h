@@ -234,15 +234,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000053DC {
-public:
-    char *buf;
-    ~Str_000053DC();
-};
-#endif
-
 struct Unk_D_0001D580 {
     u8 pad0[0x10];
     s32 unk10;
@@ -351,9 +342,12 @@ struct Unk_func_0000D85C_0 {
 };
 
 #ifdef __cplusplus
+extern char PRX_ZERO;
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~VWStr();
     u16 *buf;
     s32 len;
     VWStr &operator=(const VWStr &o);
@@ -374,7 +368,6 @@ typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
 typedef struct Rc_00005664 Rc_00005664;
 typedef struct Str_000053AC Str_000053AC;
-typedef struct Str_000053DC Str_000053DC;
 typedef struct VWStr VWStr;
 struct Class_00010920 {
     void *vptr;
@@ -401,9 +394,6 @@ struct Rc_00005664 {
     void *vptr;
 };
 struct Str_000053AC {
-    void *vptr;
-};
-struct Str_000053DC {
     void *vptr;
 };
 struct VWStr {
@@ -602,7 +592,13 @@ s32 func_000012F4(void);
 #if FW_VERSION == 100
 void func_000017EC(void);
 #endif
+#if FW_VERSION < 150
+#ifdef __cplusplus
+void func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text);
+#endif
+#else
 s32 func_0000192C(s32, s32);
+#endif
 void func_00001B18(s32 arg0);
 void func_00001B34(void);
 void func_00001B64(void);
