@@ -227,7 +227,39 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EC4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001CBC);
+void func_00001CBC(paf::PhWidget *w) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    const wchar_t *fmt = D_000088EC;
+
+    switch (g_DmDateFmt.time) {
+    case 0:
+    case 1:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_00008928;
+            break;
+        case 1:
+            fmt = D_00008940;
+            break;
+        }
+        break;
+    case 2:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_000088F0;
+            break;
+        case 1:
+            fmt = D_00008908;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, fmt);
+    Str_000059C0 text;
+    text = buf;
+    w->vfuncB0(&text, 0);
+}
 #endif
 
 #if FW_VERSION < 201

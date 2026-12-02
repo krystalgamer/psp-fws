@@ -50,6 +50,12 @@ typedef struct DmCtrlData {
     u8 rsrv[6];
 } DmCtrlData;
 
+/* date/time display settings read through an absolute-0 (unresolved weak) symbol in 1.00 */
+typedef struct DmDateFmt {
+    s32 date;   /* +0 */
+    s32 time;   /* +4 */
+} DmDateFmt;
+
 #ifdef __cplusplus
 /* a scope guard: calls fn(arg) when destroyed */
 class DmGuard {
@@ -322,6 +328,7 @@ namespace paf {
 class DateTime {
 public:
     static DateTime Now();
+    int Format(wchar_t *buf, unsigned int n, const wchar_t *fmt);
 
     u16 year;
     u16 month;
@@ -554,8 +561,10 @@ extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
 extern char D_000088C4[];
 extern const wchar_t D_000088EC[];
+extern const wchar_t D_000088F0[];
 extern s32 D_00008900;
 extern DmDialogCommon *D_00008904;
+extern const wchar_t D_00008908[];
 extern u8 D_00008908_v100;
 extern u8 D_00008909;
 extern void (*D_0000890C)(void);
@@ -569,6 +578,7 @@ extern paf::Module *D_00008920;
 #ifdef __cplusplus
 extern paf::Module *D_00008924;
 #endif
+extern const wchar_t D_00008928[];
 #ifdef __cplusplus
 extern paf::Module *D_00008928_v100;
 #endif
@@ -581,6 +591,7 @@ extern paf::Module *D_00008930;
 #ifdef __cplusplus
 extern paf::Module *D_00008934;
 #endif
+extern const wchar_t D_00008940[];
 #ifdef __cplusplus
 extern paf::View *D_00008940_v100;
 #endif
@@ -786,6 +797,7 @@ extern s32 D_0000A3D4;
 extern s32 D_0000A3D8;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000292C;
+extern DmDateFmt g_DmDateFmt __asm__("PRX_ZERO");
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 InputDevice_PspPad_GetKeyAssign(void);
@@ -860,6 +872,9 @@ void func_00001A08(void);
 void *func_00001A3C(void **arg0);
 #ifdef __cplusplus
 void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00001CBC(paf::PhWidget *w);
 #endif
 void func_00001EDC(void);
 s32 func_00001F68(void);
