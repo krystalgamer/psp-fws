@@ -197,7 +197,7 @@ OskEdit::~OskEdit() {
         delete sub;
     }
     func_0000967C();
-    scePaf_F93D4E1F(unk420);
+    scePaf_F93D4E1F(ime);
 }
 
 u32 func_00008210(OskEdit *o, s32 cur)
@@ -256,8 +256,10 @@ void func_0000A064(OskEdit *o, VWStr *text)
     func_00008408(o, 0);
 }
 
-void func_000079F0(void *arg0, s32 arg1) {
-    scePaf_D1EE972C(M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4)), arg1, 0, ((s32) ((paf::PhText *) (M2C_FIELD(arg0, s32 *, (0x418 + LAYOUT_102_P4))))->paf::PhText::GetTextLength()));
+/* the whole text */
+void func_000079F0(OskEdit *o, VWStr *out)
+{
+    scePaf_D1EE972C(o->text418, out, 0, o->text418->GetTextLength());
 }
 
 void func_0000A1AC(s32 arg0, s32 arg1) {
@@ -437,7 +439,39 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000B1C0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000088B0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000089A4);
+void func_000089A4(OskSub *s)
+{
+    if (s->text == 0) {
+        return;
+    }
+    s->text->RemoveAllAttrs();
+    if (s->unk004 >= 0) {
+        if (s->enabled && s->onEnable != 0) {
+            s->onEnable(s->cbArg, 1);
+        }
+        s->text->AddAttr((paf::PhTextAttrType) 0, s->seg[s->unk004].start, s->seg[s->unk004].len);
+        s->text->SetCurrentPos(s->seg[s->unk004].start);
+        s->text->EnsureVisible();
+        if (s->unk004 >= 3) {
+            s->text->SetCurrentPos(s->seg[s->unk004].start + s->seg[s->unk004].len);
+            s->text->EnsureVisible();
+        }
+    }
+    if (s->onEnable == 0) {
+        return;
+    }
+    if (s->mode == 1) {
+        if (s->enabled) {
+            s->onEnable(s->cbArg, 1);
+        } else {
+            s->onEnable(s->cbArg, 0);
+        }
+    } else if (s->enabled && s->mode > 0 && s->unk004 >= 0) {
+        s->onEnable(s->cbArg, 1);
+    } else {
+        s->onEnable(s->cbArg, 0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008AE0);
 
@@ -708,7 +742,7 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00013090);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00013094);
 
-void func_00009724(s32 mode)
+void func_00009724(s32 mode, s32, s32, s32)
 {
     func_00009FD8();
     switch (mode) {

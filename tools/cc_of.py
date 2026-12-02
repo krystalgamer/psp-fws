@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-FLAGS = r"-O[0-3s](?: -[fm][\w-]+)*"
+FLAGS = r"-O[0-3s](?: -(?:[fm][\w-]+|g\w*))*"
 
 
 def _pick(text, key, value_re, ver, default):
