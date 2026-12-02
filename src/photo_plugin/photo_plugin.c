@@ -252,10 +252,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000518);
 #endif
 
 #if FW_VERSION != 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000678);
+void func_00000678(s32 widget, void *event, void *arg) {
+    if ((((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) || (D_00031B38 == NULL)) {
+        return;
+    }
+    ((PhotoListener *)D_00031B38)->OnEvent(widget, event, arg);
+}
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000006D4);
+void func_000006D4(s32 a, s32 b, s32 c) {
+    if (D_00031B38 == NULL) {
+        return;
+    }
+    ((PhotoListener *)D_00031B38)->OnEvent2(a, b, c);
+}
 
 void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B38 == NULL) {
@@ -544,10 +554,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000007B0);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000007CC);
 #else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000890);
+void func_00000890(s32 widget, void *event, void *arg) {
+    if ((((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) || (D_00031B3C == NULL)) {
+        return;
+    }
+    ((PhotoListener *)D_00031B3C)->OnEvent(widget, event, arg);
+}
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000008EC);
+void func_000008EC(s32 a, s32 b, s32 c) {
+    if (D_00031B3C == NULL) {
+        return;
+    }
+    ((PhotoListener *)D_00031B3C)->OnEvent2(a, b, c);
+}
 
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     if (D_00031B3C == NULL) {
@@ -749,9 +769,39 @@ void func_000013C8(s32 arg0, void *arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_0000140C);
+void func_0000140C(s32 widget, void *event) {
+    void *p;
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001470);
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021390((s32)p, -1);
+        return;
+    }
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_0001B35C(D_00031B40);
+}
+
+void func_00001470(s32 widget, void *event) {
+    void *p;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021390((s32)p, 1);
+        return;
+    }
+    if (D_00031B40 == NULL) {
+        return;
+    }
+    func_0001B4E8(D_00031B40);
+}
 
 void func_000014D4(s32 arg0, void *arg1) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00031B40 == NULL)) {
@@ -947,7 +997,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002704);
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002764);
+void func_00002764(s32 arg0, void *arg1) {
+    void *p;
+
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021004((s32)p);
+    }
+}
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000026B4);
@@ -973,9 +1033,29 @@ void func_000027FC(s32 arg0, void *arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002838);
+void func_00002838(s32 arg0, void *arg1) {
+    void *p;
 
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002874);
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_00021450((s32)p);
+    }
+}
+
+void func_00002874(s32 arg0, void *arg1) {
+    void *p;
+
+    if (((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    p = (void *)D_00031DE0;
+    if (p != NULL) {
+        func_000214B8((s32)p);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
 

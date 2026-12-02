@@ -497,6 +497,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* the objects in D_00031B38/D_00031B3C/D_00031B40 (real class unknown): the photo_plugin event
+   callbacks forward to vtable slots 2/3 */
+class PhotoListener {
+public:
+    virtual ~PhotoListener();
+    virtual void OnEvent(s32 widget, void *event, void *arg); /* +0x8 */
+    virtual void OnEvent2(s32 a, s32 b, s32 c);             /* +0xC */
+};
+#endif
+
+#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00003814) */
 class Rc_00003814 {
 public:
@@ -1317,6 +1328,7 @@ typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
+typedef struct PhotoListener PhotoListener;
 typedef struct Rc_00003814 Rc_00003814;
 typedef struct Str_0000389C Str_0000389C;
 typedef struct Str_000038CC Str_000038CC;
@@ -1521,6 +1533,9 @@ struct PhSRender {
     void *vptr;
 };
 struct PhXmList {
+    void *vptr;
+};
+struct PhotoListener {
     void *vptr;
 };
 struct Rc_00003814 {
@@ -1735,8 +1750,12 @@ s32 _ZdlPv(s32);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
 void func_000004EC(s32 arg0);
+void func_00000678(s32 widget, void *event, void *arg);
+void func_000006D4(s32 a, s32 b, s32 c);
 void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0000076C(s32 arg0, void *arg1);
+void func_00000890(s32 widget, void *event, void *arg);
+void func_000008EC(s32 a, s32 b, s32 c);
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_00000984(s32 arg0, void *arg1);
 void func_000009D0(s32 arg0);
@@ -1752,6 +1771,8 @@ void func_000010B8(void);
 void func_000010E8(s32 arg0, void *arg1);
 void func_000011A0(s32 arg0, void *arg1);
 void func_000013C8(s32 arg0, void *arg1);
+void func_0000140C(s32 widget, void *event);
+void func_00001470(s32 widget, void *event);
 void func_000014D4(s32 arg0, void *arg1);
 void func_00001518(s32 arg0, void *arg1);
 void func_000015B0(s32 arg0, s32 arg1);
@@ -1771,7 +1792,10 @@ void func_00002360(s32 arg0, void *arg1);
 void func_000023AC(s32 arg0, void *arg1);
 void func_000023F8(s32 arg0, void *arg1);
 void func_00002444(s32 arg0, void *arg1);
+void func_00002764(s32 arg0, void *arg1);
 void func_000027FC(s32 arg0, void *arg1);
+void func_00002838(s32 arg0, void *arg1);
+void func_00002874(s32 arg0, void *arg1);
 void func_00002914(void *arg0, void *arg1);
 void func_00002940(void *arg0, void *arg1);
 void func_00002E40(s32 arg0);
@@ -2104,7 +2128,9 @@ void func_0001AD18(void ***arg0);
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0001B350(void);
+void func_0001B35C(void *arg0);
 s32 func_0001B4C4(s32);
+void func_0001B4E8(void *arg0);
 void func_0001B52C(s32 arg0);
 void func_0001B674(struct Unk_func_0001B674_0 *arg0);
 s32 func_0001B718(s32);
@@ -2187,6 +2213,10 @@ void func_00020E78(void);
 void func_00020E98(s32 *arg0, s32 arg1);
 s32 func_00020EB8(s32 arg0, void *arg1);
 void func_00020F80(s32 arg0);
+void func_00021004(s32 arg0);
+void func_00021390(s32 arg0, s32 arg1);
+void func_00021450(s32 arg0);
+void func_000214B8(s32 arg0);
 s32 func_0002158C(s32);
 void func_000215CC(void *arg0);
 void func_0002160C(void *arg0);
