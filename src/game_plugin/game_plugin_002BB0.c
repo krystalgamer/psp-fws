@@ -260,11 +260,67 @@ Class_00011AE8_2::~Class_00011AE8_2() {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_00004154(void)
+{
+    s32 type;
+    s32 ret = sceIoDevctl(D_00011AF0, 0x2125802, 0, 0, &type, 4);
+
+    if (ret == 0) {
+        ret = 1;
+        if (type != 0x11) {
+            ret = (type == 0x41) << 1;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004154);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000041B4(void)
+{
+    s32 val = 0;
+    SceUID fd = sceIoOpen(D_00011AF0, 1, 0);
+    s32 ret;
+
+    if (fd < 0) {
+        return fd;
+    }
+    ret = sceIoIoctl(fd, 0x2125008, 0, 0, &val, 4);
+    if (ret < 0) {
+        sceIoClose(fd);
+        return ret;
+    }
+    sceIoClose(fd);
+    return val == 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000041B4);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00004248(void)
+{
+    s32 val = 0;
+    SceUID fd = sceIoOpen(D_00011AF0, 1, 0);
+    s32 ret;
+
+    if (fd < 0) {
+        return fd;
+    }
+    ret = sceIoIoctl(fd, 0x2125009, 0, 0, &val, 4);
+    if (ret < 0) {
+        sceIoClose(fd);
+        return ret;
+    }
+    sceIoClose(fd);
+    return val;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004248);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010BE8);

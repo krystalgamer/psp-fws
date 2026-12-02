@@ -196,11 +196,25 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006994);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007BFC);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006B24);
+#if FW_VERSION == 100
+void func_00006B24(bool on, float t)
+{
+    GameFadeIface *f = D_0001158C;
 
+    if (f != 0) {
+        f->unk34(on);
+        f->unk2C(on, t);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006B24);
+#endif
+
+#if FW_VERSION < 201
 void func_00006B84(void) {
-    func_00006B24(0);
+    func_00006B24_on(false);
 }
 #endif
 

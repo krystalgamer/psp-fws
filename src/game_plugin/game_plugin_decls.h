@@ -150,6 +150,14 @@ typedef struct GameExitCb {
     void (*fn)(s32 result);
 } GameExitCb;
 
+/* D_0001158C (1.00): an interface published by the host */
+typedef struct GameFadeIface {
+    u8 unk0[0x2C];
+    void (*unk2C)(bool on, float t);    /* +0x2C */
+    void *unk30;
+    void (*unk34)(bool on);             /* +0x34 */
+} GameFadeIface;
+
 /* D_00011590: callbacks supplied by the host (1.00) */
 typedef struct GameHostFuncs {
     void *unk00[6];
@@ -160,6 +168,17 @@ typedef struct GameHostFuncs {
 typedef struct GameIface {
     void (*unk0)(s32 a, void (*cb)(void), s32 b);
 } GameIface;
+
+/* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
+typedef struct GameItemInfo {
+    u8 unk0[0x20];
+    u8 unk20[0x40];     /* +0x20 */
+    s32 unk60;          /* +0x60 */
+} GameItemInfo;
+typedef struct GameItem {
+    u8 unk0[0x120];
+    GameItemInfo *info; /* +0x120 */
+} GameItem;
 
 /* the search key of the param.sfo index lookup (func_0000C640; 16 bytes like an index entry) */
 typedef struct GameSfoKey {
@@ -594,6 +613,7 @@ extern func_ptr D_00011564[];
 extern Class_00012158 D_0001157C;
 #endif
 extern s32 D_00011580;
+extern GameFadeIface *D_0001158C;
 extern GameHostFuncs *D_00011590;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
@@ -611,6 +631,8 @@ extern s32 D_000116C4;
 extern s32 D_000116C8;
 extern s32 D_000116CC;
 extern s32 D_000116D0;
+extern void *D_000116D4;
+extern GameItem **D_000116D8_v100;
 extern s32 D_000116F8;
 extern s32 D_000116FC;
 extern s32 D_00011710;
@@ -622,6 +644,7 @@ extern M2C_UNK D_00011980;
 extern M2C_UNK D_00011AC8;
 extern M2C_UNK D_00011AD8;
 extern M2C_UNK D_00011AE8;
+extern const char D_00011AF0[];
 extern s32 D_00011CA0;
 extern s32 D_00011CF8;
 extern const char D_00011CFC[];
@@ -818,6 +841,9 @@ M2C_UNK func_00003F78(s32 str, const u16 *s, s32 len);
 void func_0000403C(M2C_UNK **arg0);
 void func_000040DC(M2C_UNK **arg0);
 void func_0000412C(M2C_UNK **arg0);
+s32 func_00004154(void);
+s32 func_000041B4(void);
+s32 func_00004248(void);
 M2C_UNK func_000042D8(...);
 void func_000043D4(void);
 void func_00004638(void);
@@ -851,7 +877,11 @@ s32 func_00006768(void);
 void func_00006768(void);
 #endif
 void func_00006974(void);
-s32 func_00006B24(s32);
+#ifdef __cplusplus
+void func_00006B24(bool on, float t);
+/* func_00006B84 passes only `on` (t is left in $f12) */
+extern "C++" void func_00006B24_on(bool on) __asm__("func_00006B24");
+#endif
 void func_00006B84(void);
 void func_00006BA0(bool flag);
 void func_00006BE4(void);
@@ -943,10 +973,13 @@ s32 func_0000896C(void);
 s32 func_000089A0(void);
 s32 func_000089D4(void);
 s32 func_000089DC(void);
+s32 func_000089E4(void);
 s32 func_00008A50(void);
 s32 func_00008DB0(void);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
+s32 func_000093B4(s32 idx, void **out);
+s32 func_00009574(s32 idx, s32 *out);
 s32 func_00009644(s32 arg0);
 s32 func_0000A14C(s32 arg0);
 s32 func_0000A190(s32 arg0, s32 arg1);
@@ -1000,7 +1033,11 @@ void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceIoClose(SceUID fd);
+s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
+s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
@@ -1012,8 +1049,10 @@ M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
+void *sce_paf_private_malloc(u32 size);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+void *sce_paf_private_memset(void *p, s32 c, u32 n);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
