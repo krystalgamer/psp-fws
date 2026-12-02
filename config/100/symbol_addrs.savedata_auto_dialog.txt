@@ -340,3 +340,4 @@ D_0001FC44 = 0x0001FC44; // force_not_migration:True
 D_0001FC5C = 0x0001FC5C; // force_not_migration:True
 D_0001FC74 = 0x0001FC74; // force_not_migration:True
 D_0001FC94 = 0x0001FC94; // force_not_migration:True
+D_0001FDD4 = 0x0001FDD4; // force_not_migration:True

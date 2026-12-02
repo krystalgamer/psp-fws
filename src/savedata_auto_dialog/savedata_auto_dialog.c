@@ -2858,7 +2858,28 @@ void func_000086DC(s32 arg0) {
     func_00008434(arg0);
 }
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FDD4);
+
+void func_000086F8(s32 a0, void *arg1) {
+    s32 x = M2C_FIELD(arg1, s32 *, 0x2C);
+
+    func_0000CC40((void *) x);
+    if (a0 != 0) {
+        void **o = M2C_FIELD(arg1, void ***, 0x1C);
+        s32 page = (s32) ((paf::View *) (M2C_FIELD(*o, void *(**)(void **), 0x24)(o)))->PageRoot(D_0001FD5C);
+
+        if (page != 0) {
+            func_0000D534(page, arg1, 0);
+            ((paf::PhWidget *) page)->SetTimeout(0x1F6, D_0001FDD4, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000087B0, arg1);
+        }
+    } else if (arg1 != NULL) {
+        func_0000757C((s32) arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000086F8);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

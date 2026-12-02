@@ -1212,6 +1212,8 @@ extern M2C_UNK D_0001FA18;
 extern M2C_UNK D_0001FA8C;
 extern s32 D_0001FC30;
 extern const float D_0001FD38;  /* 16.0f */
+extern const char D_0001FD5C[];
+extern const float D_0001FDD4;
 extern s32 D_0001FDE0;
 extern SuEntry34 D_0001FDE8; /* the empty entry */
 extern s32 D_0001FDF8;
@@ -1588,6 +1590,7 @@ s32 func_0000817C(s32);
 void func_00008274(void *arg0);
 s32 func_00008434(s32);
 void func_000086DC(s32 arg0);
+void func_000086F8(s32 a0, void *arg1);
 s32 func_00008724(s32, s32, s32);
 void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000087CC(void *arg0);
@@ -1771,6 +1774,7 @@ s32 func_0000CC04(s32 arg0);
 void func_0000CC40(void *arg0);
 M2C_UNK *func_0000CD0C(s32 arg0);
 M2C_UNK *func_0000CD48(s32 arg0);
+void func_0000D534(s32 page, void *arg0, s32 a2);
 void func_0000DA54(s32 arg0, void **arg1, s32 arg2);
 void func_0000DC6C(s32 arg0, void **arg1, s32 arg2);
 void func_0000E254(void *arg0);
