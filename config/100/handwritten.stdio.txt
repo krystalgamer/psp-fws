@@ -1,0 +1,1 @@
+func_000006A0  # `syscall 21; jr ra` stub, no gcc frame; C attempt failed (w-c8)
