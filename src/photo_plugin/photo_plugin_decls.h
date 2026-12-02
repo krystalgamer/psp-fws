@@ -468,6 +468,32 @@ struct PhIntMap {
 };
 #endif
 
+/* the kernel's ScePspDateTime / SceIoStat / SceIoDirent */
+typedef struct PhDateTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} PhDateTime;
+typedef struct PhIoStat {
+    u32 st_mode;
+    u32 st_attr;
+    u8 st_size[8];
+    PhDateTime st_ctime;
+    PhDateTime st_atime;
+    PhDateTime st_mtime;
+    u32 st_private[6];
+} PhIoStat;
+typedef struct PhIoDirent {
+    PhIoStat d_stat;
+    char d_name[256];
+    void *d_private;
+    s32 dummy;
+} PhIoDirent;
+
 /* the 12-byte record of a job (node, completion callback, its argument; real type unknown) */
 typedef struct PhJobRec {
     s32 node;
@@ -2894,6 +2920,7 @@ void func_0001202C(s32 arg0, u8 notify);
 void func_0001206C(struct Unk_func_0001206C_0 *arg0, struct Unk_vt_func_0001206C_arg1 **arg1);
 void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
+void func_00012108(s32 p, u8 notify);
 s32 func_00012174(s32);
 void func_000121D8(s32 p);
 s32 func_00012230(void *arg0, s32 arg1);
@@ -3044,12 +3071,15 @@ s32 func_0001AC08(s32);
 void func_0001AC50(void *arg0);
 void func_0001ACB0(void *obj);
 void func_0001AD18(void ***arg0);
-void func_0001ADD0(void *obj, s32 arg1);
+#ifdef __cplusplus
+s32 func_0001ADD0(PhNamedHolder *o, s32 arg1);
+#endif
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 PhSize func_0001B2F8(void *obj);
 void func_0001B350(void);
 void func_0001B35C(void *arg0);
+s32 func_0001B47C(const char *path);
 void func_0001B4C4(s32 obj);
 void func_0001B4E8(void *arg0);
 void func_0001B52C(s32 arg0);
@@ -3375,7 +3405,11 @@ s32 module_stop(void);
 s32 sceCccSJIStoUTF16(u16 *dst, s32 size, const char *src);
 s32 sceCccStrlenSJIS(const char *s);
 s32 sceIoClose(u32);
+s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
+s32 sceIoDopen(const char *path);
+s32 sceIoDread(s32 fd, PhIoDirent *d);
+s32 sceIoGetstat(const char *path, PhIoStat *st);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 u32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);
