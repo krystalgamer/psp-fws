@@ -1,0 +1,17 @@
+# 1.00 threadman; C attempts failed (kern2 report)
+sceKernelWaitThreadEnd  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelDelayThread  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelDelaySysClockThread  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelWaitSema  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelWaitEventFlag  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelReceiveMbx  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelSendMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelReceiveMsgPipe  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelAllocateVpl  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+sceKernelAllocateFpl  # 2-insn stub: sets t3 ($11) and `j`s into the body of its *CB twin
+func_00000A74  # VFPU context save: mtc0 status + raw sv.q .words
+func_00000B88  # VFPU context restore: mtc0 status + vsync/raw lv.q .words
+func_00000C98  # VFPU sync: mtc0 status + vsync/vflush/vnop .words
+func_0000A9F4  # reads systimer then eret
+func_0000EE28  # idle loop: mfc0 + cache + sleep .word, endless j
+sysClockDivMod  # gas `divu` macro expansion (bnez/break 7 before mflo), not cc1 output
