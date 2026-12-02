@@ -12,6 +12,27 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+struct VListNode {
+    VListNode *next;
+    VListNode *prev;
+    void *value;
+};
+/* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
+   default-argument temporary a 16-byte stack slot */
+class VAlloc {
+public:
+    ~VAlloc() {}
+};
+/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
+class VList {
+public:
+    VListNode *head;
+    s32 count;
+    VList(const VAlloc &a = VAlloc());
+};
+#endif
+
+#ifdef __cplusplus
 /* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
    back() keeps the `count - 1` index unfolded */
 struct Elem12 {
@@ -276,6 +297,8 @@ public:
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
     Class_00022578();
     Class_00022578(s32 arg1);
     virtual ~Class_00022578();
@@ -295,7 +318,7 @@ public:
 /* vtable _ZTV16Class_000212C0_2 is data (vptr = label - 8 + 8) */
 class Class_000212C0_2 : public Class_00022578 {
 public:
-    u8 pad10[0xC];
+    u8 pad18[0x4];
     s32 unk1C;
     u8 pad20[0x4];
     s32 unk24;
@@ -309,7 +332,12 @@ public:
 /* vtable _ZTV14Class_00022560 is data (vptr = label - 8 + 8) */
 class Class_00022560 : public Class_00022578 {
 public:
+    Class_00022560(s32 owner);
     virtual ~Class_00022560();
+    void Init() __asm__("func_0000F50C");
+
+    s32 unk18;  /* 0x18 */
+    s32 unk1C;  /* 0x1C */
 };
 #endif
 
@@ -353,14 +381,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00020CB8 is data (vptr = label - 8 + 8) */
-class Class_00020CB8 : public Class_000226B8_v271 {
-public:
-    virtual ~Class_00020CB8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000226D0 is data (vptr = label - 8 + 8) */
 class Class_000226D0 {
 public:
@@ -397,7 +417,27 @@ public:
 /* vtable _ZTV14Class_000227B8 is data (vptr = label - 8 + 8) */
 class Class_000227B8 {
 public:
+    Class_000227B8(s32 owner, s32 arg2);
     virtual ~Class_000227B8();
+    s32 unk4;
+    s32 unk8;
+    VList list;             /* 0x0C */
+    s32 unk14;
+    Class_00022560 unk18;   /* 0x18 */
+    s32 owner;              /* 0x38 */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00020CB8 is data (vptr = label - 8 + 8) */
+class Class_00020CB8 : public Class_000227B8 {
+public:
+    Class_00020CB8(s32 owner, s32 arg2);
+    virtual ~Class_00020CB8();
+    u8 pad3C[0x14];
+    s32 unk50;
+    u8 pad54[0x4];
+    s32 unk58;
 };
 #endif
 
@@ -1269,24 +1309,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-struct VListNode {
-    VListNode *next;
-    VListNode *prev;
-    void *value;
-};
-#endif
-
-#ifdef __cplusplus
-/* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-class VList {
-public:
-    VListNode *head;
-    s32 count;
-    VList();
-};
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -1413,6 +1435,7 @@ typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
 typedef struct Str_000020C4 Str_000020C4;
 typedef struct Str_00011150 Str_00011150;
+typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
@@ -1443,6 +1466,14 @@ struct Class_00020A08 {
 };
 struct Class_00020CB8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x38];
+    s32 unk50;
+    u8 pad54[0x4];
+    s32 unk58;
 };
 struct Class_00021038 {
     void *vptr;
@@ -1452,13 +1483,17 @@ struct Class_000212C0 {
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000212C0_2 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
-    u8 pad10[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 pad18[0x4];
     s32 unk1C;
     u8 pad20[0x4];
     s32 unk24;
@@ -1537,12 +1572,18 @@ struct Class_00022560 {
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_00022578 {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
     s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000226A0 {
     void *vptr;
@@ -1562,6 +1603,10 @@ struct Class_00022778 {
 };
 struct Class_000227B8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
 };
 struct Class_000227B8_2 {
     void *vptr;
@@ -1609,6 +1654,9 @@ struct Str_000020C4 {
     void *vptr;
 };
 struct Str_00011150 {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VList {
@@ -2211,7 +2259,7 @@ M2C_UNK func_00010104(M2C_UNK, M2C_UNK);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);
-s32 func_000102C4(s32 arg0, s32 arg1, s32 arg2);
+void func_000102C4(void *self, s32 arg1, s32 arg2);
 void func_000103B8(void *arg0, s32 arg1);
 s32 func_000104AC(void);
 void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2);

@@ -223,9 +223,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001220C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000123C8);
 
+#if FW_VERSION == 100
+Class_000227B8::Class_000227B8(s32 owner, s32 arg2) : unk18(0) {
+    unk4 = -1;
+    this->owner = owner;
+    func_000102C4(this, owner, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012418);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012484);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001112C);
@@ -266,7 +274,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN19Class_000226B8_v271D0Ev)
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN14Class_000227B8D0Ev);
 
-s32 func_000102C4(s32 arg0, s32 arg1, s32 arg2) {
+void func_000102C4(void *self, s32 arg1, s32 arg2) {
+    s32 arg0 = (s32) self;
+
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
     M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -275,7 +285,6 @@ s32 func_000102C4(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
     M2C_FIELD(arg0, s8 *, 0x4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    return -1;
 }
 #endif
 
@@ -405,7 +414,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011D6C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012F84);
 #endif
 
-VList::VList() : count(0) {
+VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;

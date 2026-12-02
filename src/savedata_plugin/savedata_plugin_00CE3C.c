@@ -1620,11 +1620,17 @@ void func_0000F3D4(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F3D4);
 #endif
 
+#if FW_VERSION == 100
+Class_00022560::Class_00022560(s32 owner) : Class_00022578(owner) {
+    Init();
+}
+#else
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CAD0);
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F44C);
+#endif
 
 Class_00022560::~Class_00022560() {
 }

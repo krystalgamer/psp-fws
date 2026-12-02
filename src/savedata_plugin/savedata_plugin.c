@@ -2072,7 +2072,7 @@ void func_00006CD8(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    func_000102C4(arg0, arg1, arg2);
+    func_000102C4((void *) arg0, arg1, arg2);
     temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
     func_00003D14(temp_v0, arg1);
     M2C_FIELD(arg0, s32 *, 0x24) = temp_v0;
@@ -2342,7 +2342,15 @@ void func_00005AA8(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005AEC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+Class_00020CB8::Class_00020CB8(s32 owner, s32 arg2) : Class_000227B8(owner, arg2) {
+    unk58 = 0;
+    unk50 = 0;
+    func_00005DEC((s32) this, owner, arg2);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00005BB0(void *arg0, s32 arg1, s32 arg2) {
     func_00012418();
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00020CB8;
@@ -2377,7 +2385,7 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    func_000102C4(arg0, arg1, arg2);
+    func_000102C4((void *) arg0, arg1, arg2);
     temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
     func_00003D14(temp_v0, arg1);
     M2C_FIELD(arg0, s32 *, 0x44) = temp_v0;
@@ -2394,13 +2402,17 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-    func_000102C4(arg0, arg1, arg2);
+    func_000102C4((void *) arg0, arg1, arg2);
     temp_v0 = ((s32) operator new((unsigned int) (0x34)));
     func_00003D14(temp_v0, arg1);
     M2C_FIELD(arg0, s32 *, 0x58) = temp_v0;
     if (temp_v0 != 0) {
+#if FW_VERSION == 100
+        temp_v0_2 = (s32) new Class_00022560(arg1);
+#else
         temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
         func_0000F44C(temp_v0_2, arg1);
+#endif
         M2C_FIELD(arg0, s32 *, 0x50) = temp_v0_2;
     }
 }
@@ -2536,6 +2548,10 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020CB0);
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020CB8);
+#endif
+
+#if FW_VERSION == 100
+__asm__(".globl _ZTV14Class_00020CB8\n_ZTV14Class_00020CB8 = D_00020CB8 - 8\n");
 #endif
 
 #if FW_VERSION == 271
