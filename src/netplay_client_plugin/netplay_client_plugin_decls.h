@@ -44,22 +44,6 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
-class Class_0000E6C0 {
-public:
-    virtual ~Class_0000E6C0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
-class Class_0000E6C0_2 {
-public:
-    virtual ~Class_0000E6C0_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* PageManager's callback table (real name unknown) */
 struct PmCallbacks {
     void (*onReturnTop)(int a);
@@ -197,14 +181,64 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
+/* the (empty) allocator the array ctor takes */
+class VAlloc {
+};
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_00006CF4 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+#if FW_VERSION == 100
+    Arr_00006CF4(const VAlloc &a = VAlloc());
+    ~Arr_00006CF4();
+    void Reserve(s32 n) __asm__("func_00006D04");
+#else
     Arr_00006CF4();
+#endif
 };
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+/* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
+class Class_0000E6C0_2 {
+public:
+    Class_0000E6C0_2(int n);
+    /* inline (inlined into ~Class_0000E6C0); out of line in netplay_client_plugin_pmbase.c */
+#ifdef NCP_CLASS_0000E6C0_2_DTOR
+    virtual ~Class_0000E6C0_2();
+#else
+    virtual ~Class_0000E6C0_2() {}
+#endif
+
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    Arr_00006CF4 arr; /* 0x20 */
+};
+class Class_0000E6C0 : public Class_0000E6C0_2 {
+public:
+    Class_0000E6C0(int n);
+    virtual ~Class_0000E6C0();
+};
+#else
+/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0_2 {
+public:
+    virtual ~Class_0000E6C0_2();
+};
+/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0 {
+public:
+    virtual ~Class_0000E6C0();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -299,6 +333,7 @@ typedef struct PageManager PageManager;
 typedef struct PhHandler PhHandler;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
+typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
@@ -307,9 +342,23 @@ struct Arr_00006CF4 {
 };
 struct Class_0000E6C0 {
     void *vptr;
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct Class_0000E6C0_2 {
     void *vptr;
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
 };
 struct PageManager {
     void *vptr;
@@ -325,6 +374,9 @@ struct Str_00000480 {
     void *vptr;
 };
 struct Str_00003E08 {
+    void *vptr;
+};
+struct VAlloc {
     void *vptr;
 };
 struct VMap {

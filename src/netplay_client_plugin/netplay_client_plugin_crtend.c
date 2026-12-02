@@ -24,7 +24,9 @@ INCLUDE_RODATA("nonmatchings/netplay_client_plugin_crtend", D_0000E6C0);
 
 __asm__(".globl _ZTV16Class_0000E6C0_2\n_ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8\n");
 
+#if FW_VERSION != 100
 __asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E6C0 - 8\n");
+#endif
 #endif
 
 #if FW_VERSION >= 282

@@ -396,7 +396,11 @@ Str_00000480::~Str_00000480() {
     }
 }
 
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/netplay_client_plugin", _ZN12Arr_00006CF4D1Ev);
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000004B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000052C);
 
@@ -1965,9 +1969,14 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004DBC);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00005030);
 #endif
 
+#if FW_VERSION == 100
+Class_0000E6C0::Class_0000E6C0(int n) : Class_0000E6C0_2(n) {
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000050B8);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000050E8);
+#endif
 
 #if FW_VERSION < 282
 void func_000039D0(void) {
@@ -2092,7 +2101,9 @@ void func_00005240(struct Unk_func_00005240_0 *arg0, s32 arg1) {
 #endif
 
 Class_0000E6C0::~Class_0000E6C0() {
+#if FW_VERSION != 100
     func_000004B0((s32) ((u8 *) this + 0x20));
+#endif
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2501,9 +2512,16 @@ s32 func_000068C0(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+Class_0000E6C0_2::Class_0000E6C0_2(int n)
+    : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0) {
+    arr.Reserve(n);
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000690C);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000697C);
+#endif
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000069EC);
 
@@ -2539,8 +2557,8 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00004FCC);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00005110);
 #endif
 
-#if FW_VERSION < 282
-Arr_00006CF4::Arr_00006CF4() : data(NULL), count(0), capacity(0) {
+#if FW_VERSION == 100
+Arr_00006CF4::Arr_00006CF4(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }
 #else
 Arr_00006CF4::Arr_00006CF4() : data(NULL), count(0), capacity(0) {
@@ -2576,9 +2594,11 @@ void func_00006E54(struct Unk_func_00006E54_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006EC8);
 
+#if FW_VERSION >= 102
 Class_0000E6C0_2::~Class_0000E6C0_2() {
     func_000004B0((s32) ((u8 *) this + 0x20));
 }
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006F68);
@@ -2834,4 +2854,9 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000CEC8);
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000CFCC);
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000D13C);
+#endif
+
+#if FW_VERSION == 100
+/* Class_0000E6C0's vtable is data (INCLUDE_RODATA D_0000E490 above) */
+__asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E490 - 8\n");
 #endif
