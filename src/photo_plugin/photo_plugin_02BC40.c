@@ -480,7 +480,22 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001820C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0001A5EC(s32 self, const char **path) {
+    void *fp = sce_paf_private_fopen(*path, "rb");
+    s32 size;
+
+    if (fp == NULL) {
+        return 0;
+    }
+    sce_paf_private_fseek(fp, 0, 2);
+    size = sce_paf_private_ftell(fp);
+    sce_paf_private_fclose(fp);
+    return size;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A5EC);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1067,7 +1082,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024F30D0Ev);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A6B8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A738_v100);
+s32 func_0001A738_v100(void **a, void **b) {
+    void *pa = *a;
+    void *pb = *b;
+    Quad qa = func_0001A6C8(pa);
+    Quad qb = func_0001A6C8(pb);
+
+    if (func_00018CFC(&qa, &qb) != 0) {
+        return -1;
+    }
+    return func_00018CFC(&qb, &qa) != 0;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -1242,7 +1267,7 @@ s32 func_0001DC68(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, void ***, 0x4C);
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, &sp0);
+    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
@@ -1292,7 +1317,7 @@ s32 func_0001C054(void *arg0) {
 
     temp_a1 = M2C_FIELD(arg0, void ***, (0x54 + LAYOUT_103_M4));
     M2C_FIELD(*temp_a1, M2C_UNK (**)(void *, void **), 8)(&sp0, temp_a1);
-    temp_s0 = func_0001A5EC((s32) arg0, &sp0);
+    temp_s0 = func_0001A5EC((s32) arg0, (const char **) &sp0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }

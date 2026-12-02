@@ -2083,7 +2083,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D1D4);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D2F4);
 
+#if FW_VERSION == 100
+void func_0000CF88(void *self, s32 x, void *ev, s32 y) {
+    PhItem *it = M2C_FIELD(self, PhItemList **, 8)->GetItem(M2C_FIELD(ev, s32 *, 0xC));
+
+    if (__builtin_expect(it->owned != NULL, 1)) {
+        delete it->owned;
+    }
+    if (it->IsBusy() == 0) {
+        func_00004460((struct Unk_func_00004460_0 *) it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CF88);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2326,7 +2339,18 @@ void *func_00012DE4(void) {
     return NULL;
 }
 
+#if FW_VERSION == 100
+void func_00010424(s32 code, void (*cb)(void)) {
+    func_0000C6D4();
+    if (cb == NULL) {
+        cb = func_00010FE0;
+    }
+    sceVshCommonGui_D27E08EE(D_00031B30, D_00024260, code, 2, cb, 0, 0, 0, 0);
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010424);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000104AC);
 

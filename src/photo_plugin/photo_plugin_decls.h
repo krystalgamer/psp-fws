@@ -1591,6 +1591,32 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* a list item: owns an object at +0x14; vtable slot 4 tells whether it is still in use (real class unknown) */
+class PhItem {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual int IsBusy(); /* +0x10 */
+    u8 unk4[0x10];
+    PhOwned *owned;             /* +0x14 */
+};
+/* a list whose vtable slot 7 returns an item by index (real class unknown) */
+class PhItemList {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual PhItem *GetItem(s32 i); /* +0x1C */
+};
+#endif
+
 #ifndef __cplusplus
 typedef struct Arr_0000970C Arr_0000970C;
 typedef struct Arr_0000970CAlloc Arr_0000970CAlloc;
@@ -1653,6 +1679,8 @@ typedef struct PhAppear PhAppear;
 typedef struct PhBusyObj PhBusyObj;
 typedef struct PhHandler PhHandler;
 typedef struct PhIntLess PhIntLess;
+typedef struct PhItem PhItem;
+typedef struct PhItemList PhItemList;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
@@ -1895,6 +1923,13 @@ struct PhHandler {
 struct PhIntLess {
     void *vptr;
 };
+struct PhItem {
+    void *vptr;
+    u8 unk4[0x10];
+};
+struct PhItemList {
+    void *vptr;
+};
 struct PhNodeOwner {
     void *vptr;
 };
@@ -1979,6 +2014,7 @@ extern M2C_UNK D_00023FC4;
 extern char D_00024240[];
 extern char D_00024244[];
 extern char D_00024250[];
+extern char D_00024260[];
 extern float D_00024318;
 extern M2C_UNK D_00024550;
 extern char D_000245C0[];
@@ -2391,6 +2427,7 @@ void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
 M2C_UNK func_0000C488(void *);
 s32 func_0000C650(void);
+void func_0000C6D4(void);
 void func_0000C758(void *arg0, s32 arg1);
 void func_0000C77C(void *arg0, s32 arg1);
 void func_0000C974(...);
@@ -2400,7 +2437,7 @@ void func_0000CB80(PhWidgetHolder *h);
 void func_0000CBD8(PhWidgetHolder *h);
 void func_0000CE48(void *arg0);
 void func_0000CEB8(void *arg0);
-M2C_UNK func_0000CF88(void *, s32, M2C_UNK, M2C_UNK);
+void func_0000CF88(void *self, s32 x, void *ev, s32 y);
 void func_0000D128(struct Unk_func_0000D128_0 *arg0);
 M2C_UNK func_0000D160(void *);
 void func_0000D1D4(s32 p);
@@ -2448,6 +2485,7 @@ void func_000102F4(struct Unk_func_000102F4_0 *arg0, struct Unk_vt_func_000102F4
 void func_0001036C(struct Unk_func_0001036C_0 *arg0);
 void func_000103F0(struct Unk_func_000103F0_0 *arg0);
 M2C_UNK func_0001040C(void *, void **);
+void func_00010424(s32 code, void (*cb)(void));
 void func_00010820(struct Unk_func_0001036C_0 *arg0);
 void func_00010864(void *arg0);
 #ifdef __cplusplus
@@ -2607,12 +2645,15 @@ void func_0001A1D8(void *arg0);
 void func_0001A244(PhNotifyNode *n);
 void func_0001A2C0(void *arg0, s32 arg1);
 s32 func_0001A420(void *arg0);
-s32 func_0001A5EC(s32, s32);
+s32 func_0001A5EC(s32 self, const char **path);
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2);
 #ifdef __cplusplus
 Quad func_0001A6C8(void *obj);
 #endif
 void func_0001A738(u8 *obj, const Quad *q);
+#ifdef __cplusplus
+s32 func_0001A738_v100(void **a, void **b);
+#endif
 void func_0001A7F0(u8 *obj, s32 v);
 void func_0001A814(s32, s32);
 s32 func_0001A8A8(s32, s32, s32);
@@ -2923,7 +2964,12 @@ s32 sceNetAdhocctlDisconnect(...);
 s32 sceNetAdhocctlInit(M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 sceNetInit(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 scePaf_BB3CBD19(s32, s32, M2C_UNK);
+s32 sceVshCommonGui_D27E08EE(s32 view, const char *page, s32 code, s32 type, void (*cb)(void), s32 a5, s32 a6, s32 a7, s32 a8);
+s32 sce_paf_private_fclose(void *fp);
+void *sce_paf_private_fopen(const char *path, const char *mode);
 M2C_UNK sce_paf_private_free2(void *);
+s32 sce_paf_private_fseek(void *fp, s32 off, s32 whence);
+s32 sce_paf_private_ftell(void *fp);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 f32 sce_paf_private_sqrtf(f32 x);
