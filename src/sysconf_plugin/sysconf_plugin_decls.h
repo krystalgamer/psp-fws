@@ -560,6 +560,7 @@ inline bool operator<(const Str_0000077C &a, const Str_0000077C &b)
 }
 /* key comparator (an empty functor) */
 struct VMapLess {
+    ~VMapLess() {}
     bool operator()(const Str_0000077C &a, const Str_0000077C &b) const { return a < b; }
 };
 struct VMapIter {

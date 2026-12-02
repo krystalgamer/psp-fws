@@ -2285,7 +2285,26 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003894);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+VMapNode *VMap::FindNode(const Str_0000077C &key)
+{
+    VMapNode *n = this->root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002644);
+#endif
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00002714);
 #endif
