@@ -686,6 +686,8 @@ extern M2C_UNK D_000130A0;
 extern const char *D_000130B4[];
 extern s32 D_000130D0[];
 extern s32 D_000130DC[];
+extern s32 D_000130F4[];
+extern s32 D_00013104[];
 extern s32 D_00013118[];
 extern s32 D_00013158;
 extern s32 D_0001315C[];

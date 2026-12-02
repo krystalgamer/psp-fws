@@ -5066,7 +5066,39 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001BA24);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00007578);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_000078BC(paf::PhMenuList *list, s32 key, s32 value)
+{
+    s32 v = value;
+    s32 err;
+
+    switch (D_0001F5A8) {
+    case 0:
+        if ((u32) value < 4) {
+            v = D_000130F4[value];
+            vshImposeSetParam(0x200, v);
+        } else {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        break;
+    case 1:
+        if ((u32) value >= 4) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        } else {
+            v = D_00013104[value];
+            vshImposeSetParam(0x100, v);
+        }
+        break;
+    }
+    err = func_00000A60(key, 2, 4, &v);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    func_00017A18(&D_0001F31C);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000078BC);
 #endif
 
