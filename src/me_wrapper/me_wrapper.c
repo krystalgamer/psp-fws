@@ -408,7 +408,56 @@ s32 sceMeWrapper_driver_BAC7C2BE(u32 codec, s32 *ctx) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapper_driver_39F06790);
+s32 sceMeWrapper_driver_39F06790(u32 codec, u32 op, s32 *ctx) {
+    s32 ret;
+    s32 r;
+    s32 cmd;
+
+    ret = -2;
+    if (ctx[0] == 0x04090701) {
+        r = 0;
+        switch (op) {
+        case 3:
+            switch (codec) {
+            case 0x1000:
+                cmd = 0x21;
+                break;
+            case 0x1001:
+                cmd = 0x44;
+                break;
+            case 0x1002:
+                cmd = 0x61;
+                break;
+            case 0x1003:
+                cmd = 0x84;
+                break;
+            default:
+                r = -1;
+                goto out;
+            }
+            ctx[1] = sceMeWrapper_driver_3D5F109C(cmd);
+            break;
+        case 4:
+            if (codec == 0x1000)
+                r = func_00000D14(0x1000, ctx, sceMeWrapper_driver_D1EA3DFD(0x23, ctx + 13, ctx + 15, ctx + 16, ctx + 10));
+            else
+                r = -1;
+            break;
+        case 2:
+            if (codec == 0x1002)
+                r = func_00000D14(0x1002, ctx, sceMeWrapper_driver_D1EA3DFD(0x62, ctx[6], ctx + 11, ctx + 14, ctx[3]));
+            else
+                r = -1;
+            break;
+        default:
+            r = -1;
+            break;
+        }
+out:
+        ret = r;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
