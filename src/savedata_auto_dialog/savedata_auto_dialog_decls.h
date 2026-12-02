@@ -1775,6 +1775,7 @@ void func_000100EC(void *arg0);
 void func_00010128(M2C_UNK **arg0);
 void func_00010150(M2C_UNK **arg0);
 void func_00010178(s32 **arg0);
+void func_000101B4(void *arg0, s32 arg1, s32 arg2);
 s32 func_000101F8(void *arg0);
 s32 func_00010218(s32 arg0, s32 arg1);
 void func_00010304(void *arg0);
