@@ -156,8 +156,10 @@ struct UpdApp {
     u8 pad50[0x11];
     u8 unk61;
     u8 pad62[0x1E];
+#if FW_VERSION >= 201
     s32 unk80;
     s8 unk84;
+#endif
 };
 
 #ifdef __cplusplus
@@ -497,7 +499,7 @@ void func_00004F5C(struct Unk_func_00004F5C_0 *arg0);
 M2C_UNK func_00004FD0(s32, M2C_UNK);
 s32 func_00005130(s32, s32);
 void func_00005138(void *arg0);
-struct UpdApp *func_00005364(void);
+UpdApp *func_00005364(void);
 void func_000053BC(void);
 s32 func_00005530(void);
 void func_0000553C(struct Unk_func_0000553C_0 *arg0);

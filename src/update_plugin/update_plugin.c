@@ -2393,7 +2393,20 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00004134);
 
 INCLUDE_ASM("nonmatchings/update_plugin", _ZN6UpdAppC1Ev);
 
+#if FW_VERSION == 100
+UpdApp *func_00005364(void) {
+    UpdApp *app = D_00005AD0;
+
+    if (app != 0) {
+        return app;
+    }
+    app = new UpdApp();
+    D_00005AD0 = app;
+    return app;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00005364);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_00003C04);
