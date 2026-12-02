@@ -3098,7 +3098,27 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004C04);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00004A7C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00003890(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    static const char snd[] = "snd_decide";
+
+    if (!((e->unk8 >> 8) & 0x80)) {
+        D_0001F31C.unk8->PlaySound(snd);
+        paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+        if ((u32) D_00012FBC < 3) {
+            s32 val = e->unkC;
+            func_000033D0(list, D_00012FC0[D_00012FBC], val);
+        } else {
+            s32 val = e->unkC;
+            func_0000D738(list, D_00012FC0[D_00012FBC], val);
+            func_00017A18(&D_0001F31C);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00003890);
 #endif
 
