@@ -126,14 +126,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV14Class_0002B928 is data (vptr = label - 8 + 8) */
-class Class_0002B928 {
-public:
-    virtual ~Class_0002B928();
-};
-#endif
-
 struct D_00030398_s {
     volatile s32 unk0;
     volatile s32 unk4;
@@ -828,6 +820,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0002B928 is data (vptr = label - 8 + 8) */
+class Class_0002B928 {
+public:
+    virtual ~Class_0002B928();
+
+    u8 unk4[0x1C];
+    VStrArray list;     /* +0x20 */
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -944,6 +947,7 @@ struct Class_0002ABF0 {
 };
 struct Class_0002B928 {
     void *vptr;
+    u8 unk4[0x1C];
 };
 struct DateTime {
     void *vptr;
@@ -1562,7 +1566,7 @@ M2C_UNK func_000094C4(...);
 M2C_UNK func_000094E4(...);
 M2C_UNK func_00009514(...);
 s32 func_00009544(s32, s32, s32, s32);
-s32 func_000095F0(s32);
+s32 func_000095F0(s32 mod);
 s32 func_0000966C(void);
 s32 func_000096A8(void);
 s32 func_00009704(void);
@@ -1636,7 +1640,9 @@ void func_0000DC08(void *arg0);
 void func_0000DD70(void);
 void func_0000DD94(void *arg0);
 void func_0000E06C(struct Unk_func_0000E06C_0 *arg0);
-M2C_UNK func_0000E07C(void *);
+#ifdef __cplusplus
+void func_0000E07C(VStrArray *a);
+#endif
 #if FW_VERSION == 100
 s32 func_0000E1AC(s32 arg0);
 #endif

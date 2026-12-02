@@ -2468,7 +2468,26 @@ template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
 INCLUDE_ASM("nonmatchings/vshmain", func_00009544);
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000095F0);
+s32 func_000095F0(s32 mod) {
+    VmStopOpt opt;
+    s32 status;
+    s32 ret;
+
+    if (mod == 0) {
+        return 0;
+    }
+    opt.size = sizeof(opt);
+    opt.mpidstack = 0;
+    opt.stacksize = 0x800;
+    opt.priority = 0x42;
+    opt.attribute = 0;
+    ret = sceKernelStopModule(mod, 0, 0, &status, &opt);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelUnloadModule(mod);
+    return ret < 0 ? ret : 0;
+}
 
 #if FW_VERSION >= 270
 s32 func_000096A8(void) {
@@ -5071,9 +5090,30 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000061BC);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000557C);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00005640);
+s32 func_00005640(void) {
+    VmRegParam param;
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000056B4);
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_000178C4);
+    param.namelen = sce_paf_private_strlen(D_000178C4);
+    param.unk108 = 1;
+    param.unk10C = 1;
+    return sceRegRemoveRegistry(&param) == 0 ? 0 : -1;
+}
+
+s32 func_000056B4(void) {
+    VmRegParam param;
+    s32 h;
+
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    param.regtype = 1;
+    sce_paf_private_strcpy(param.name, D_000178C4);
+    param.namelen = sce_paf_private_strlen(D_000178C4);
+    param.unk108 = 1;
+    param.unk10C = 1;
+    return sceRegOpenRegistry(&param, 2, &h) == (s32) 0x80082714;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -12825,7 +12865,7 @@ void func_00023C44(struct Unk_func_00023C44_0 *arg0) {
 INCLUDE_ASM("nonmatchings/vshmain", func_00023CB8);
 
 Class_0002B928::~Class_0002B928() {
-    func_0000E07C((u8 *) this + 0x20);
+    func_0000E07C(&this->list);
 }
 
 #if FW_VERSION < 201
