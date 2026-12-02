@@ -11805,7 +11805,10 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00020B08);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00020B98);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00020C5C);
+void func_00020C5C(u8 a, f32 f) {
+    func_00020B08(a);
+    func_00020B98(a, f);
+}
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00020C9C);
@@ -12144,7 +12147,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000180C8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00012E3C);
+void func_00012E3C(void) {
+    if (D_0001A9F0 == 0) {
+        func_000109A8(0, 0);
+    } else {
+        func_000111F4();
+    }
+    func_00020C5C(0, 0.0f);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -13286,7 +13296,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00026B40);
 #endif
 
 #if FW_VERSION < 270
-INCLUDE_ASM("nonmatchings/vshmain", func_000233B8);
+s32 func_000233B8(s32 n) {
+    s32 r = (n * 3) % 4;
+
+    return r > 0 ? 4 - r : 0;
+}
 #endif
 
 #if FW_VERSION < 300
