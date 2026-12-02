@@ -6,10 +6,10 @@
 #include "common.h"
 #include "sysconf_plugin_decls.h"
 
-/* the module's instance of the paf smart pointer for Rc_000074D0 (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_000074D0>::AddRef();
-template <> paf::SurfaceRCPtr<Rc_000074D0>::SurfaceRCPtr(Rc_000074D0 *p);
-template <> paf::SurfaceRCPtr<Rc_000074D0> &paf::SurfaceRCPtr<Rc_000074D0>::operator=(Rc_000074D0 *p);
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 #if FW_VERSION >= 260
 /* this unit's copy of the vtable was a discarded COMDAT: its references resolved to 0 (vptr = 8) */
@@ -4917,13 +4917,13 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008BC0);
 #endif
 
 #if FW_VERSION < 201
-template <> paf::SurfaceRCPtr<Rc_000074D0>::SurfaceRCPtr(Rc_000074D0 *p) : ptr(p) {
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
     AddRef();
 }
 #endif
 
 #if FW_VERSION == 100
-template <> paf::SurfaceRCPtr<Rc_000074D0> &paf::SurfaceRCPtr<Rc_000074D0>::operator=(Rc_000074D0 *p) {
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
             delete this->ptr;
@@ -4936,11 +4936,11 @@ template <> paf::SurfaceRCPtr<Rc_000074D0> &paf::SurfaceRCPtr<Rc_000074D0>::oper
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN3paf12SurfaceRCPtrI11Rc_000074D0EaSEPS1_);
+INCLUDE_ASM("nonmatchings/sysconf_plugin", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
 #if FW_VERSION < 201
-template <> void paf::SurfaceRCPtr<Rc_000074D0>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }
@@ -6696,9 +6696,27 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A6A8);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A898);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    D_00015220++;
+    if (D_00015220 < 3) {
+        D_00015224->SetTexture(D_00015228[D_00015220], 0);
+        D_00015224->ShowFade(400.0f, true, 0);
+        D_00015228[D_00015220] = 0;
+        w->SetTimeout(2, 1400.0f, func_0000F1B8, 0);
+    } else {
+        func_0000E0B4(100.0f);
+        D_0001F31C.Pop();
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A3F8);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DD88);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000DF44);
@@ -6730,7 +6748,7 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000EF2C);
 #endif
 
 #if FW_VERSION == 100
-void func_0000F1B8(paf::PhWidget *w)
+void func_0000F1B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     D_00015224->HideFade(400.0f, true, 0);
     w->SetTimeout(2, 400.0f, func_0000A3F8, 0);
@@ -6742,7 +6760,22 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000F1B8);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A548);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A658);
+void func_0000A658(s32 err, paf::PhXmList *w, s32 a2, s32 code)
+{
+    if (err == 0) {
+        if (code != 0) {
+            func_0000D430(w->unk1D0, code, 0, 0);
+        } else {
+            D_00015220 = 0;
+            D_00015224->SetTexture(D_00015228[D_00015220], 0);
+            D_00015224->ShowFade(400.0f, true, 0);
+            D_00015228[D_00015220] = 0;
+            w->SetTimeout(2, 1400.0f, func_0000F1B8, 0);
+        }
+    }
+    D_00015234--;
+    vsh::BusyIcon_Dec();
+}
 #endif
 
 #if FW_VERSION < 260
