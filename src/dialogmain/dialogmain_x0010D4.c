@@ -1616,9 +1616,38 @@ s32 func_00006174(void) {
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00006174);
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8);
+#if FW_VERSION == 100
+s32 func_000062D8(void) {
+    s32 ret = 0;
 
+    if (D_000089AC == 1) {
+        ret = sceNetApctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetApctlTerm() failed. ret = %d\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetApctlTerm() OK.\n");
+        delete D_000089E8;
+        D_000089E8 = 0;
+        delete D_000089EC;
+        D_000089EC = 0;
+        delete D_000089F0;
+        D_000089F0 = 0;
+        delete D_000089E4;
+        D_000089E4 = 0;
+        delete D_000089E0;
+        D_000089E0 = 0;
+    }
+    sce_paf_private_printf("_NetApctl_Detach %d\n", --D_000089AC);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000062D8);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00005838(s32 n) {
     s32 r = (n * 3) % 4;
 

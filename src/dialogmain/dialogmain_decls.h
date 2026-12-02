@@ -821,6 +821,7 @@ void func_000060E0(s32 arg0);
 s32 func_000060FC(void);
 s32 func_00006164(void);
 s32 func_00006174(void);
+s32 func_000062D8(void);
 #if FW_VERSION == 100
 void func_000062D8_h(s32 arg0);
 #endif
@@ -879,6 +880,7 @@ s32 sceKernelStartThread(s32 id, u32 len, void *arg);
 s32 sceNetAdhocctlInit(s32, s32, DmAdhocctlProduct *);
 s32 sceNetAdhocctlTerm(void);
 s32 sceNetApctlInit(s32, s32);
+s32 sceNetApctlTerm(void);
 s32 sceNetInetInit(void);
 s32 sceNetInetTerm(void);
 s32 sceNetInit(s32, s32, s32, s32, s32);
