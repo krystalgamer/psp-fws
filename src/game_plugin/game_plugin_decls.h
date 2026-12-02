@@ -638,6 +638,8 @@ public:
     int ItemScale(int item, const vec4 &scale, float time, float delay);
     void FocusOut(float time);
     void FocusIn(float time);
+    void DeleteItem(int item, float time);
+    void SetItemNum(int n);
     void ShowItems(float time, float delay);
     void BlinkStart(float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
@@ -942,6 +944,7 @@ extern s32 D_00011594;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
+extern s32 D_000115B8;
 extern s32 D_000115C8[];
 extern s32 D_000115D4;
 extern s32 D_000115D8;
@@ -996,6 +999,8 @@ extern M2C_UNK D_00011AE8;
 extern const char D_00011AF0[];
 extern const char D_00011AFC[];
 extern const char D_00011B0C[];
+extern const char D_00011B1C[];
+extern const char D_00011B24[];
 extern const char D_00011B3C[];
 extern const char D_00011B64[];
 extern const char D_00011B84[];
@@ -1273,6 +1278,7 @@ s32 func_00004154(void);
 s32 func_000041B4(void);
 s32 func_00004248(void);
 void func_000042D8(void);
+void func_000043A4(void);
 void func_000043D4(void);
 void func_000044E4(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00004638(void);

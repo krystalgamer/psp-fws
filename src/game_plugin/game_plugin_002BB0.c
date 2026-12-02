@@ -616,7 +616,38 @@ void func_000042D8(void)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000042D8);
 #endif
 
+#if FW_VERSION == 100
+void func_000043A4(void)
+{
+    vsh::ShowButtonNavigation_Back(false);
+    D_0001157C.view->PageClose(D_00011AFC);
+    D_0001157C.unk8->PlaySound(D_00010C3C);
+    func_00006BA0(true);
+    func_00002BB0(200.0f, 0.0f);
+    vsh::OptionMenu::Close(D_0001157C.view, D_00011B0C, D_00011B1C);
+    D_00011674_v100->DeleteItem(D_00011674_v100->GetFocus(), 0.0f);
+    D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-148.0f, 0.0f, 0.0f, 1.0f));
+    D_00011674_v100->ShowItems(200.0f, 0.0f);
+    D_00011674_v100->FocusIn(200.0f);
+    D_00011674_v100->BlinkStart(0.0f);
+    sceVshCommonGui_01B60A5C(D_00011678, 200.0f, 0.0f);
+    if (D_000115B8 > 0) {
+        D_0001157C.callbacks->unk18(3);
+    } else if (D_000115B8 == 0) {
+        paf::PhXmList *list = D_00011674_v100;
+        list->SetPos_ontimer(vec4(-58.0f, 0.0f, 0.0f, 1.0f), 0);
+        list->KillTimerCB(0x1000001);
+        D_0001157C.callbacks->unk18(1);
+        D_00011674_v100->SetItemNum(1);
+        D_00011674_v100->vfunc6C(0x30, 4);
+        D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *) scePaf_BB3CBD19(D_0001157C.view, D_00011B24, -1)).str, 4);
+        D_00011674_v100->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+    }
+    D_00011684 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000043A4);
+#endif
 
 #if FW_VERSION == 103
 void func_000043D4(void) {
