@@ -93,6 +93,26 @@ typedef void (*GameTimerCb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+/* the game list widget (layout as in sysconf_plugin) */
+class PhXmList : public PhWidget {
+public:
+    void SetLabelAlpha(float alpha, float time, float delay);
+    void SetOtherItemAlpha(float alpha, float time, float delay);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+
+    u8 unk004[0x330 - 4];
+    s32 unk330;             /* +0x330 item count? */
+    u8 unk334[0x33C - 0x334];
+    s32 unk33C;             /* +0x33C focused item */
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
@@ -516,6 +536,7 @@ typedef struct Mp_00000A78 Mp_00000A78;
 typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
+typedef struct PhXmList PhXmList;
 typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
@@ -579,6 +600,13 @@ struct PhEvent {
 struct PhHandler {
     void *vptr;
 };
+struct PhXmList {
+    void *vptr;
+    u8 pad4[0x32C];
+    s32 unk330;
+    u8 pad334[0x8];
+    s32 unk33C;
+};
 struct Rc_00000A58 {
     void *vptr;
 };
@@ -608,6 +636,7 @@ extern const char D_00010698[];
 extern M2C_UNK D_00010C3C;
 extern s32 D_00010E80;
 extern M2C_UNK D_00011530;
+extern u8 D_0001153C;
 extern func_ptr D_00011564[];
 #ifdef __cplusplus
 extern Class_00012158 D_0001157C;
@@ -621,11 +650,15 @@ extern Class_00011F38 D_000115B0;
 extern s32 D_000115D8;
 extern s32 D_00011620;
 extern GameExitCb *D_00011670;
+#ifdef __cplusplus
+extern paf::PhXmList *D_00011674_v100;
+#endif
 extern s32 D_00011678;
 extern s32 D_0001167C;
 extern u8 D_00011680;
 extern s32 D_00011694;
 extern s32 D_00011698;
+extern s32 D_000116A4;
 extern s32 D_000116AC_v100;
 extern s32 D_000116C4;
 extern s32 D_000116C8;
@@ -799,7 +832,9 @@ void func_000013BC(M2C_UNK **arg0);
 void func_000016B8(void);
 void func_00001730(s32 arg0);
 s32 func_0000179C(void);
-void func_00002640(s32 arg0);
+#ifdef __cplusplus
+void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_0000270C(s32 arg0, u32 arg1);
 #ifdef __cplusplus
@@ -823,7 +858,9 @@ s32 func_00002B38(void);
 s32 func_00002B8C(void);
 s32 func_00002CEC(void);
 u8 func_00002D00(void);
+void func_00002D08(float t);
 u8 func_00002D08_v150(void);
+void func_00002D88(float t);
 void func_000031CC(void);
 void func_00003244(void);
 void func_000033F4(void);
@@ -1043,7 +1080,10 @@ s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceKernelTryAllocateVpl(s32, u32, void *);
 M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
+void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonGui_57F57F40(s32);
+void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
+void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);

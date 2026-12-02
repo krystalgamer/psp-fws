@@ -23,9 +23,33 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000050F0);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005194);
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002C88);
+#endif
 
+#if FW_VERSION == 100
+void func_00002D08(float t)
+{
+    D_0001153C = 0;
+    D_00011674_v100->SetOtherItemAlpha(0.0f, t, 0.0f);
+    D_00011674_v100->SetLabelAlpha(0.0f, t, 0.0f);
+    sceVshCommonGui_5D36BCE6(D_00011678, t, 0.0f);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002D08);
+#endif
 
+#if FW_VERSION == 100
+void func_00002D88(float t)
+{
+    D_0001153C = 0;
+    D_00011674_v100->SetOtherItemAlpha(0.0f, t, 0.0f);
+    D_00011674_v100->SetLabelAlpha(0.0f, t, 0.0f);
+    sceVshCommonGui_9C50A821(D_00011678, t, 0.0f);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002D88);
 #endif
 

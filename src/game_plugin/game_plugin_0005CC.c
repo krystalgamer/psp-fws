@@ -1132,14 +1132,14 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002034);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00002640(s32 arg0) {
+void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s1;
 
     if (func_00002B38() == 0) {
         if (D_00011DB0 == 0) {
 
         } else {
-            ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
+            w->KillTimerCB(2);
             temp_s1 = D_00011CA0;
             ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
             ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
@@ -1154,13 +1154,13 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00002640);
 #endif
 
 #if FW_VERSION == 201
-void func_00002640(s32 arg0) {
+void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s1;
 
     if (func_00002CEC() == 0) {
 
     } else {
-        ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
+        w->KillTimerCB(2);
         temp_s1 = D_00011620;
         ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
         ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
@@ -1170,14 +1170,14 @@ void func_00002640(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002640(s32 arg0) {
+void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s1;
 
     if (func_00002B38() == 0) {
         if (D_00012A98 == 0) {
 
         } else {
-            ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
+            w->KillTimerCB(2);
             temp_s1 = D_00011580;
             ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
             ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
@@ -1188,14 +1188,14 @@ void func_00002640(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_00002640(s32 arg0) {
+void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s1;
 
     if (func_00002B38() == 0) {
         if (D_00011680 == 0) {
 
         } else {
-            ((paf::PhHandler *) (arg0))->paf::PhHandler::KillTimerCB(2);
+            w->KillTimerCB(2);
             temp_s1 = D_00011580;
             ((paf::View *) (temp_s1))->paf::View::PageOpen((char const*) ((s32) &D_00011980), 0, 0);
             ((paf::View *) (temp_s1))->paf::View::PageActivate((char const*) ((s32) &D_00011980));
