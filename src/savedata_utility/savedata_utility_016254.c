@@ -15,7 +15,49 @@ s32 func_00016254(s32 x) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION < 150
+SfFile *func_00016298(s32 a, s32 size) {
+    SfFile *f;
+    u32 total;
+    u32 entSize;
+    u32 idxSize;
+    u32 nameSize;
+    SfFile *g;
+    u32 i;
+
+    if (a != 0) {
+        total = 0x14;
+    } else {
+        total = 0x3C;
+        entSize = size << 4;
+        idxSize = size << 4;
+        nameSize = size << 5;
+        total = total + (entSize + idxSize + nameSize);
+    }
+    f = (SfFile *) func_00022DF4(total);
+    if (f != 0) {
+        func_00022FD8(f, 0, total);
+        if (a != 0) {
+            f->flags |= 2;
+        } else {
+            g = f;
+            f->table = (u32) f + 0x20;
+            g->count = size;
+            g->entries = (u32) f + 0x3C;
+            f->index = g->entries + entSize;
+            for (i = 0; i < (u32) size; i++) {
+                ((SfIndexEntry *) f->index)[i].keyOffset = 0xFFFF;
+            }
+            g->names = f->index + idxSize;
+        }
+    }
+    return f;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016298);
 #endif
 
