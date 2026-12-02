@@ -112,7 +112,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001EE54);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F248);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002108C);
+PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
+    VAlloc a;
+    u32 i;
+
+    func_00021854(ret, &a);
+    for (i = 0; i < src->arr.Size(); i++) {
+        s32 v = ((Arr_0000970C &) src->arr).Word(i);
+
+        func_000218D8(ret, &v);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F6D0);
 

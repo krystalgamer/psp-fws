@@ -2111,7 +2111,7 @@ void func_00021844(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-void func_00021854(void *arg0) {
+void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;

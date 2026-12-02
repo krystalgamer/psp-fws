@@ -323,7 +323,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012108);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000121D8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00021390);
+s32 func_00021390(s32 arg0, s32 arg1) {
+    s32 r = 0;
+
+    if (func_000136B8(arg0, arg1, 0) != 0) {
+        if (D_00031B40 != NULL) {
+            if (arg1 == -1) {
+                func_000183B8(D_00031B40, D_00030CC0, 0, 1, (s32) D_00030C68);
+            } else if (arg1 == 1) {
+                func_000183B8(D_00031B40, D_00030CCC, 0, 1, (s32) D_00030C68);
+            }
+        }
+        r = 1;
+    }
+    return r;
+}
 
 void func_00021450(s32 arg0) {
     struct Unk_D_00031B40 *p = D_00031B40;
@@ -407,7 +421,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023F14);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024004);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024208);
+void func_00024208(void *ret, Quad a, Quad b) {
+    func_00024004(ret, &b, func_00018CFC(&a, &b) ? -1 : 1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024298);
 

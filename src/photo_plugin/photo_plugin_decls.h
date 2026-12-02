@@ -1684,6 +1684,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* an object with a word array at +0x10 (real class unknown) */
+struct PhArrAt10 {
+    u8 unk0[0x10];
+    Arr_0000970C arr;
+};
+#endif
+
+#ifdef __cplusplus
 /* a list item: owns an object at +0x14; vtable slot 4 tells whether it is still in use (real class unknown) */
 class PhItem {
 public:
@@ -2225,6 +2233,8 @@ extern char D_00030C68[];
 extern char D_00030C74[];
 extern s32 D_00030C94;
 extern s32 D_00030CAC;
+extern char D_00030CC0[];
+extern char D_00030CCC[];
 extern M2C_UNK D_000314C0;
 extern M2C_UNK D_000314D0;
 extern M2C_UNK D_000315F4;
@@ -2954,7 +2964,10 @@ void func_00020E98(s32 *arg0, s32 arg1);
 s32 func_00020EB8(s32 arg0, void *arg1);
 void func_00020F80(s32 arg0);
 void func_00021004(s32 arg0);
-void func_00021390(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src);
+#endif
+s32 func_00021390(s32 arg0, s32 arg1);
 void func_00021450(s32 arg0);
 void func_000214B8(s32 arg0);
 s32 func_0002158C(s32);
@@ -2967,7 +2980,9 @@ void func_000217B0(void);
 void func_000217D0(PArr_00018B30 *a, const s32 *v);
 #endif
 void func_00021844(void *arg0);
-void func_00021854(void *arg0);
+#ifdef __cplusplus
+void func_00021854(PArr_00018B30 *a, const VAlloc *alloc);
+#endif
 #ifdef __cplusplus
 void func_00021864(PArr_00018B30 *a, const s32 *v);
 #endif
@@ -3012,6 +3027,8 @@ void func_00022BF8(void *arg0);
 void func_00022E30(s32 a);
 void func_00022F64(s32 arg0);
 s32 func_00022F88(s32, s32);
+void func_00024004(void *ret, Quad *q, s32 dir);
+void func_00024208(void *ret, Quad a, Quad b);
 void func_00024690(s32 arg0, s32 arg1);
 void func_00024724(void);
 void func_00024760(void);
