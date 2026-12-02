@@ -1660,9 +1660,19 @@ s32 func_0000040C(void) {
 }
 #endif
 
-#if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000490);
+#if FW_VERSION == 100
+void func_00000490(void)
+{
+    D_00012C10++;
+    D_00012C14 |= 8;
+}
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000490);
+#endif
+
+#if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000004B4);
 #endif
 
@@ -3602,11 +3612,49 @@ s32 func_00001C7C(void)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C7C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00001CD0(s32 index)
+{
+    s32 ret = sceNetApctlConnect(index);
+
+    if (ret == 0) {
+        D_000204C8 = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001CD0);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00001CFC(void)
+{
+    s32 ret = sceNetApctlDisconnect();
+
+    if (ret == 0) {
+        D_000204C8 = 0;
+    }
+    return ret;}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001CFC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00001D28(void)
+{
+    s32 ret = sceNetApctlScan();
+
+    if (ret == 0) {
+        D_000204C8 = 0;
+    }
+    return ret;}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001D28);
 #endif
 
@@ -9050,9 +9098,21 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00012B20);
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00012B24);
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009550);
+#if FW_VERSION == 100
+void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_00002C90(0);
+        func_0000D9FC(200.0f);
+    }
+}
+#endif
 
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 282)
+INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009550);
+#endif
+
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009594);
 #endif
 
