@@ -12,6 +12,10 @@ template <> paf::MiconRCPtr<Mp_00000A78>::MiconRCPtr(Mp_00000A78 *p);
 template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
 template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
 template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
+/* paf::SurfaceRCPtr<paf::Surface> (its AddRef and ctor are in game_plugin_0005CC / game_plugin) */
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002BB0);
 
@@ -75,7 +79,19 @@ void func_000031CC(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003438);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000031D4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        func_00002A60(w, func_00002880, 0);
+        if (D_000115B0.unk08 > 0) {
+            D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000031D4);
 #endif
 
@@ -89,7 +105,24 @@ void func_00003244(void) {
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003304);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if FW_VERSION == 100
+void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::SurfaceRCPtr<paf::Surface> tex(0);
+    paf::View *view = (paf::View *) D_00011580;
+    s32 item = e->unkC;
+    paf::PhXmList *list = paf::WidgetCast<paf::PhXmList>(w);
+
+    if (D_000115B0.unk08 > 0) {
+        tex = view->GetTexture(D_000119C4);
+        list->SetTexture(tex, item << 16);
+        tex = view->GetTexture(D_000119D0);
+        list->SetTexture(tex, (item << 16) | 0xE);
+    }
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003390);
 #endif
 
@@ -118,11 +151,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000038FC);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003988);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035E4);
+#if FW_VERSION == 100
+void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (!((e->unk8 >> 8) & 0x80)) {
+        func_00002A60(w, func_00002880, 0);
+        if (D_000115B0.unk08 > 0) {
+            D_000115B0.unk0C = D_00011674_v100->GetFocus();
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000035E4);
+
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003460);
 #endif
 
@@ -217,7 +260,7 @@ void func_00003DF8(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-template <> paf::SurfaceRCPtr<Rc_00000A58> &paf::SurfaceRCPtr<Rc_00000A58>::operator=(Rc_00000A58 *p) {
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
             delete this->ptr;
@@ -228,7 +271,7 @@ template <> paf::SurfaceRCPtr<Rc_00000A58> &paf::SurfaceRCPtr<Rc_00000A58>::oper
     return *this;
 }
 #else
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf12SurfaceRCPtrI11Rc_00000A58EaSEPS1_);
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
 #if FW_VERSION == 100
@@ -532,7 +575,42 @@ void func_00004638(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000465C(void *arg)
+{
+    GameDelReq *req = (GameDelReq *) arg;
+    vsh::PowerLock lock;
+    s32 r;
+
+    r = func_00004154();
+    if (r > 0) {
+        return 0x80108507;
+    }
+    if (r < 0) {
+        return r;
+    }
+    r = func_00004248();
+    if (r > 0) {
+        return 0x80108505;
+    }
+    if (r < 0) {
+        return r;
+    }
+    r = func_000041B4();
+    if (r > 0) {
+        return 0x80108507;
+    }
+    if (r < 0) {
+        return r;
+    }
+    if (func_000094D4(req->item->id) != 0) {
+        return 0x80108506;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000465C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);
@@ -540,9 +618,47 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004744);
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
+#if FW_VERSION == 100
+void func_00004970(paf::PhWidget *w)
+{
+    if (func_00002B38() == 0) {
+        paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+        GameDelReq *req;
+        VListItem *item;
 
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Inc();
+        InputDevice_PspPad_Unlock();
+        item = D_000115B0.Find(D_000115B0.unk0C);
+        req = new GameDelReq;
+        req->scene = scene;
+        req->item = item;
+        D_00011698 = Job_Start(0, func_0000465C, req, -1, -1, func_000044E4);
+        D_00011694++;
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004970);
+#endif
+
+#if FW_VERSION == 100
+void func_00004A54(s32 result, paf::PhWidget *plane)
+{
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    if (result == 0) {
+        D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(0.5f, 0.5f, 1.0f, 1.0f), 200.0f, 0.0f);
+        InputDevice_PspPad_Lock();
+        D_00011684 = sceVshCommonGui_1A6F3382(plane, &Str_00000E88Local(scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B64, -1)).str, 3, 0, 2, 0, 0);
+        func_00002B1C(plane, func_00004970, 0);
+    } else {
+        D_00011584->PlaySound(D_00010C3C);
+        func_000042D8();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004A54);
+#endif
 
 #if FW_VERSION == 100
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
@@ -580,9 +696,47 @@ void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C10);
 #endif
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
+#if FW_VERSION == 100
+void func_00004C54(paf::PhWidget *label, const GameEntry *e)
+{
+    if (e->type == 4) {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    } else if (e->type == 3) {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    } else {
+        u16 buf[0x81];
 
+        sceCccUTF8toUTF16(buf, 0x102, e->title);
+        GameSetLabelText(label, buf);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
+#endif
+
+#if FW_VERSION == 100
+void func_00004D08(paf::PhWidget *label, const GameEntry *e)
+{
+    if (e->year != 0) {
+        paf::DateTime dt;
+        u16 buf[0x40];
+
+        dt.year = e->year;
+        dt.month = e->month;
+        dt.day = e->day;
+        dt.hour = e->hour;
+        dt.minute = e->minute;
+        dt.second = e->second;
+        dt.microsecond = 0;
+        dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_00011B98);
+        GameSetLabelText(label, buf);
+    } else {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D08);
+#endif
 
 #if FW_VERSION == 100
 void func_00004C18(paf::PhWidget *label, const GameItemInfo *info)
@@ -608,7 +762,20 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005028);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004DF8);
 #endif
 
+#if FW_VERSION == 100
+void func_00004EB0(paf::PhWidget *plane)
+{
+    vsh::OptionMenu::Hide();
+    GameSetEnterString(vsh::GetString_Enter((Locale) -1));
+    GameSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    D_0001157C.unk8->PlaySound(D_00011B3C);
+    sceVshCommonGui_1A6F3382(plane, &Str_00000E88Local(scePaf_BB3CBD19(D_0001157C.view, D_00010CC8, -1)).str, 0, func_00004A54, 2, 1, plane);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004EB0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000051CC);

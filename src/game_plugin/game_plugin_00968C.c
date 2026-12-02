@@ -94,7 +94,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000095C4);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008DC8);
 
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00008F5C);
+void func_00008F5C(GameItemInfo *info)
+{
+    SceIoStat st;
+    char path[0x40];
+
+    if (sceIoGetstat(info->unk20, &st) == 0) {
+        info->detail = st;
+        return;
+    }
+    sce_paf_private_sprintf(path, D_00012258, D_0001222C, info->name, D_00011378);
+    if (sceIoGetstat(path, &st) == 0) {
+        info->detail = st;
+    }
+    info->unk60 = 3;
+}
 
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp)
 {
@@ -120,7 +134,36 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000906C);
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000911C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp)
+{
+    s32 l = lo;
+    s32 r = hi;
+    void *t;
+
+    while (l <= r) {
+        while (l <= hi && cmp(arr[l], pivot) < 0) {
+            l++;
+        }
+        while (r >= lo && cmp(arr[r], pivot) >= 0) {
+            r--;
+        }
+        if (r < l) {
+            break;
+        }
+        t = arr[l];
+        arr[l] = arr[r];
+        arr[r] = t;
+        l++;
+        r--;
+    }
+    return l;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_000091E4);
 #endif
 
@@ -139,7 +182,39 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_0000A698);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_00011378);
 
-INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009318);
+#define CMP_FIELD(f) \
+    if (r == 0) { \
+        if (p->detail.st_mtime.f < q->detail.st_mtime.f) { \
+            r = 1; \
+        } else if (q->detail.st_mtime.f < p->detail.st_mtime.f) { \
+            r = -1; \
+        } \
+    }
+s32 func_00009318(void *a, void *b)
+{
+    GameItem *x = (GameItem *) a;
+    GameItem *y = (GameItem *) b;
+    GameItemInfo *p;
+    GameItemInfo *q;
+    s32 r;
+
+    sce_paf_private_printf("arg1=0x%x, arg2=0x%x\n", x->info, y->info);
+    p = x->info;
+    r = 0;
+    if (p != 0) {
+        q = y->info;
+        if (q != 0) {
+            CMP_FIELD(year)
+            CMP_FIELD(month)
+            CMP_FIELD(day)
+            CMP_FIELD(hour)
+            CMP_FIELD(minute)
+            CMP_FIELD(second)
+        }
+    }
+    return r;
+}
+#undef CMP_FIELD
 #endif
 
 #if FW_VERSION >= 282

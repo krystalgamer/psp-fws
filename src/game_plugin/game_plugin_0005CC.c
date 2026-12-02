@@ -12,9 +12,9 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p);
 template <> paf::MiconRCPtr<Mp_00000A78> &paf::MiconRCPtr<Mp_00000A78>::operator=(Mp_00000A78 *p);
 template <> paf::MiconRCPtr<Mp_00000AA8> &paf::MiconRCPtr<Mp_00000AA8>::operator=(Mp_00000AA8 *p);
 
-/* the module's instance of the paf smart pointer for Rc_00000A58 (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef();
-template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p);
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION >= 282
 void func_000005CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -160,7 +160,7 @@ Str_00000EA0::~Str_00000EA0() {
 #endif
 
 #if FW_VERSION >= 282
-template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p) {
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
     AddRef();
 }
 
@@ -174,7 +174,7 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000009D8);
 
-template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }
@@ -555,7 +555,7 @@ Str_00000EA0::~Str_00000EA0() {
 #endif
 
 #if FW_VERSION < 271
-template <> paf::SurfaceRCPtr<Rc_00000A58>::SurfaceRCPtr(Rc_00000A58 *p) : ptr(p) {
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
     AddRef();
 }
 
@@ -615,7 +615,7 @@ Str_00000E88::~Str_00000E88() {
 #endif
 
 #if FW_VERSION < 271
-template <> void paf::SurfaceRCPtr<Rc_00000A58>::AddRef() {
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->refCount++;
     }

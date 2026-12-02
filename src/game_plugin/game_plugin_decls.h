@@ -33,6 +33,43 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class DateTime {
+public:
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): the language/region */
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -119,8 +156,10 @@ namespace paf {
 /* the game list widget (layout as in sysconf_plugin) */
 class PhXmList : public PhWidget {
 public:
+    static const char *WidgetType();
     void SetLabelAlpha(float alpha, float time, float delay);
     void SetOtherItemAlpha(float alpha, float time, float delay);
+    int ItemScale(int item, const vec4 &scale, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
@@ -186,6 +225,21 @@ public:
 };
 #endif
 
+/* a game list entry as shown in the info page (the struct func_00004D78 fills the labels from) */
+typedef struct GameEntry {
+    u8 unk0[0x8];
+    s32 type;           /* +0x08: 3, 4: no title of its own */
+    u8 unkC[0x78 - 0xC];
+    u16 year;           /* +0x78: modification time */
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u8 unk84[0xA0 - 0x84];
+    u8 title[0x80];     /* +0xA0: UTF-8 */
+} GameEntry;
+
 /* D_00011670 (1.00): the "callback" view argument; called with the dialog result on exit */
 typedef struct GameExitCb {
     void (*fn)(s32 result);
@@ -209,19 +263,6 @@ typedef struct GameHostFuncs {
 typedef struct GameIface {
     void (*unk0)(s32 a, void (*cb)(void), s32 b);
 } GameIface;
-
-/* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
-typedef struct GameItemInfo {
-    u8 unk0[0x20];
-    u8 unk20[0x30];     /* +0x20 */
-    u32 size;           /* +0x50: total size in bytes */
-    u8 unk54[0x60 - 0x54];
-    s32 unk60;          /* +0x60 */
-} GameItemInfo;
-typedef struct GameItem {
-    u8 unk0[0x120];
-    GameItemInfo *info; /* +0x120 */
-} GameItem;
 
 /* interface 1 of the D_00011CFC view */
 typedef struct GameNotifyIface {
@@ -257,15 +298,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00000A58) */
-class Rc_00000A58 {
-public:
-    virtual ~Rc_00000A58();
-    s32 refCount;
-};
-#endif
-
-#ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr in game_plugin_0075DC (real class unknown; AddRef func_00008020) */
 class Rc_00008020 {
 public:
@@ -274,9 +306,49 @@ public:
 };
 #endif
 
+typedef struct SceIoStatTime {
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+} SceIoStatTime;
 typedef struct SceIoStat {
-    u8 data[0x60];
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    SceIoStatTime st_ctime;     /* +0x10 */
+    SceIoStatTime st_atime;     /* +0x20 */
+    SceIoStatTime st_mtime;     /* +0x30 */
+    u32 st_private[6];          /* +0x40 */
 } SceIoStat;
+typedef struct SceIoDirent {
+    SceIoStat d_stat;
+    char d_name[256];           /* +0x58 */
+    void *d_private;
+    s32 dummy;
+} SceIoDirent;
+
+/* D_000116D8 (1.00): the game list entries (0x2000-byte table at D_000116D4) */
+typedef SceIoStat GameItemDetail;
+typedef struct GameItemInfo {
+    char name[0x20];    /* +0x00: the directory name */
+    char unk20[0x30];   /* +0x20: the path */
+    u32 size;           /* +0x50: total size in bytes */
+    u8 unk54[0x60 - 0x54];
+    s32 unk60;          /* +0x60 */
+    s32 unk64;
+    GameItemDetail detail;  /* +0x68 */
+} GameItemInfo;
+typedef struct GameItem {
+    u32 magic;          /* +0x00: the EBOOT.PBP header */
+    u32 version;
+    u32 offsets[8];     /* +0x08: PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
+    u8 unk28[0x120 - 0x28];
+    GameItemInfo *info; /* +0x120 */
+} GameItem;
 
 #ifdef __cplusplus
 extern "C" char PRX_ZERO;
@@ -294,9 +366,26 @@ public:
 /* a named Str_00000E88 local takes 0x14 bytes (see idioms.md "VWStrLocal") */
 class Str_00000E88Local {
 public:
+    Str_00000E88Local() {}
+    Str_00000E88Local(const u16 *s) { str = s; }
     Str_00000E88 str;
     s32 unk08[3];
 };
+extern "C++" {
+enum Locale {};
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale l);
+    const wchar_t *GetString_Back(Locale l);
+}
+}
+/* vsh::SetButtonNavigationString_* return the previous string */
+Str_00000E88Local GameSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+Str_00000E88Local GameSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+/* set a label's text through a string temporary (built after the branches that pick the text) */
+static inline void GameSetLabelText(paf::PhWidget *label, const u16 *text)
+{
+    label->vfuncB0(&Str_00000E88Local(text).str, 0);
+}
 #endif
 
 #ifdef __cplusplus
@@ -546,6 +635,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* the job argument of the delete job (func_0000465C / func_000044E4) */
+struct GameDelReq {
+    paf::PhScene *scene;
+    VListItem *item;
+};
+#endif
+
+#ifdef __cplusplus
 /* a cancellable job slot (state 1: running, 3: cancelled) */
 class GameJob {
 public:
@@ -627,6 +724,8 @@ typedef struct Class_00011AE8_2 Class_00011AE8_2;
 typedef struct Class_00011F38 Class_00011F38;
 typedef struct Class_00012158 Class_00012158;
 typedef struct Class_00019308 Class_00019308;
+typedef struct DateTime DateTime;
+typedef struct Framework Framework;
 typedef struct GameArg GameArg;
 typedef struct GameJob GameJob;
 typedef struct GameListEntry GameListEntry;
@@ -636,8 +735,8 @@ typedef struct Mp_00000AA8 Mp_00000AA8;
 typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhMenuList PhMenuList;
+typedef struct PhScene PhScene;
 typedef struct PhXmList PhXmList;
-typedef struct Rc_00000A58 Rc_00000A58;
 typedef struct Rc_00008020 Rc_00008020;
 typedef struct Str_00000E88 Str_00000E88;
 typedef struct Str_00000E88Local Str_00000E88Local;
@@ -676,6 +775,9 @@ struct Class_00012158 {
 struct Class_00019308 {
     void *vptr;
 };
+struct DateTime {
+    void *vptr;
+};
 struct GameArg {
     void *vptr;
     u8 pad4[0x10];
@@ -709,15 +811,15 @@ struct PhHandler {
 struct PhMenuList {
     void *vptr;
 };
+struct PhScene {
+    void *vptr;
+};
 struct PhXmList {
     void *vptr;
     u8 pad4[0x32C];
     s32 unk330;
     u8 pad334[0x8];
     s32 unk33C;
-};
-struct Rc_00000A58 {
-    void *vptr;
 };
 struct Rc_00008020 {
     void *vptr;
@@ -753,8 +855,10 @@ struct VStr {
 #endif
 
 extern const char D_00010698[];
-extern M2C_UNK D_00010C3C;
+extern const char D_00010C3C[];
+extern const char D_00010CC8[];
 extern s32 D_00010E80;
+extern const char D_00011378[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
 #endif
@@ -766,8 +870,12 @@ extern func_ptr D_00011564[];
 extern Class_00012158 D_0001157C;
 #endif
 extern s32 D_00011580;
+#ifdef __cplusplus
+extern paf::View *D_00011584;
+#endif
 extern GameFadeIface *D_0001158C;
 extern GameHostFuncs *D_00011590;
+extern s32 D_00011594;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
 #endif
@@ -800,12 +908,18 @@ extern s32 D_0001176C;
 extern M2C_UNK D_00011860;
 extern s32 D_00011890;
 extern M2C_UNK D_00011980;
+extern const char D_000119C4[];
+extern const char D_000119D0[];
 extern M2C_UNK D_00011AC8;
 extern M2C_UNK D_00011AD8;
 extern M2C_UNK D_00011AE8;
 extern const char D_00011AF0[];
 extern const char D_00011AFC[];
 extern const char D_00011B0C[];
+extern const char D_00011B3C[];
+extern const char D_00011B64[];
+extern const char D_00011B84[];
+extern const u16 D_00011B98[];
 extern s32 D_00011CA0;
 extern s32 D_00011CF8;
 extern const char D_00011CFC[];
@@ -823,6 +937,9 @@ extern s32 D_00011DEC;
 extern s32 D_00012094;
 extern M2C_UNK D_00012158;
 extern const char D_0001222C[];
+extern const char D_0001223C[];
+extern const char D_00012240[];
+extern const char D_00012258[];
 extern const char D_000122A0[];
 extern s8 D_000122C8;
 extern u8 D_000122D0;
@@ -877,11 +994,14 @@ extern M2C_UNK func_00006F0C;
 extern M2C_UNK func_00007058;
 
 M2C_UNK D_000122E8(...);
-M2C_UNK InputDevice_PspPad_Lock(...);
+void InputDevice_PspPad_Lock(void);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Cancel(s32 a, s32 job);
 s32 Job_Cancel2(s32 a, s32 job);
-s32 Job_Start(s32 a0, void (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
+s32 Job_Start(s32 a0, s32 (*fn)(void *arg), void *arg, s32 a3, s32 a4, void (*done)(s32 err, void *arg, s32 a2, s32 cancelled));
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 M2C_UNK _ZN11PageManagerC2Ei(void *self, s32);
 void _ZN14Class_00011860D0Ev(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -900,7 +1020,7 @@ void _ZN16Class_00011AE8_2D0Ev(M2C_UNK **arg0);
 M2C_UNK _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_(f32, s32, M2C_UNK, s32, s32);
 M2C_UNK _ZN3vsh26ShowButtonNavigation_EnterEb(M2C_UNK);
 M2C_UNK func_00000000(...);
-void func_0000015C(void *arg);
+s32 func_0000015C(void *arg);
 void func_000003DC(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00000458(void);
 void func_0000045C(void);
@@ -1003,9 +1123,18 @@ void func_00002D08(float t);
 u8 func_00002D08_v150(void);
 void func_00002D88(float t);
 void func_000031CC(void);
+#ifdef __cplusplus
+void func_000031D4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00003244(void);
+#ifdef __cplusplus
+void func_00003390(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_000033F4(void);
 void func_000035AC(void);
+#ifdef __cplusplus
+void func_000035E4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 #ifdef __cplusplus
 void func_00003654(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -1030,12 +1159,29 @@ s32 func_000041B4(void);
 s32 func_00004248(void);
 void func_000042D8(void);
 void func_000043D4(void);
+void func_000044E4(s32 err, void *arg, s32 a2, s32 cancelled);
 void func_00004638(void);
+s32 func_0000465C(void *arg);
+#ifdef __cplusplus
+void func_00004970(paf::PhWidget *w);
+#endif
+#ifdef __cplusplus
+void func_00004A54(s32 result, paf::PhWidget *plane);
+#endif
 void func_00004B84(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004BB8(paf::PhWidget *w, void (*cb)(paf::PhWidget *, paf::PhTimer *, int, void *), void *arg);
 void func_00004C10(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #ifdef __cplusplus
 void func_00004C18(paf::PhWidget *label, const GameItemInfo *info);
+#endif
+#ifdef __cplusplus
+void func_00004C54(paf::PhWidget *label, const GameEntry *e);
+#endif
+#ifdef __cplusplus
+void func_00004D08(paf::PhWidget *label, const GameEntry *e);
+#endif
+#ifdef __cplusplus
+void func_00004EB0(paf::PhWidget *plane);
 #endif
 void func_00004FAC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000577C(s32 page);
@@ -1169,14 +1315,19 @@ s32 func_00008DB0(void);
 s32 func_00008DC8(const char *path);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
+void func_00008F5C(GameItemInfo *info);
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
+s32 func_000090C0(s32 idx, s32 kind, u32 *size);
 s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
 s32 func_00009318(void *a, void *b);
 s32 func_000093B4(s32 idx, void **out);
+s32 func_00009418(s32 idx, GameItemDetail *out);
+s32 func_000094D4(s32 idx);
 s32 func_00009574(s32 idx, s32 *out);
 s32 func_000095DC(s32 mode);
 s32 func_00009644(s32 arg0);
+s32 func_000097A4(const char *path, u32 offset, u32 size, void **out);
 s32 func_0000A14C(s32 arg0);
 s32 func_0000A190(s32 arg0, s32 arg1);
 void func_0000A618(void *arg0);
@@ -1229,16 +1380,31 @@ void func_00010788(s32 arg0, s32 arg1);
 M2C_UNK func_00010A38(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+s32 sceCccUTF8toUTF16(u16 *dst, u32 size, const u8 *src);
 s32 sceIoClose(SceUID fd);
+s32 sceIoDclose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+SceUID sceIoDopen(const char *path);
+s32 sceIoDread(SceUID fd, SceIoDirent *ent);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
 SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRead(SceUID fd, void *buf, u32 size);
+s32 sceIoRemove(const char *path);
+s32 sceIoRmdir(const char *path);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceKernelTryAllocateVpl(s32, u32, void *);
 M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
+#ifdef __cplusplus
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
+#endif
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(s32 result, paf::PhWidget *plane), s32 a4, s32 a5, void *arg);
+#endif
+void sceVshCommonGui_1BCCB74A(s32 gui, float time, float delay);
 void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 void sceVshCommonGui_57F57F40(s32 gui);
 void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
@@ -1256,6 +1422,7 @@ void *sce_paf_private_memset(void *p, s32 c, u32 n);
 s32 sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(M2C_UNK *, s32, M2C_UNK);
 s32 sce_paf_private_wcslen(const u16 *s);

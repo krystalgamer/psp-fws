@@ -31,12 +31,16 @@ struct PmListener {
     void (*unk20)(paf::View *view);             /* +0x20 (game_plugin 1.00: on view load) */
     void *unk24[(0x58 - 0x24) / 4];
     int (*unk58)(void);                         /* +0x58 (game_plugin 1.00) */
+    void *unk5C[(0x80 - 0x5C) / 4];
+    void (*unk80)(int a);                       /* +0x80 (sysconf 1.00: the region changed) */
 };
 
 /* PageManager's callback table (real name unknown) */
 struct PmCallbacks {
     void (*onReturnTop)(int a);
-    void *unk4[(0x18 - 0x4) / 4];
+    void *unk4;
+    void (*unk8)(int a);                        /* +0x08 (sysconf 1.00: the region changed) */
+    void *unkC[(0x18 - 0xC) / 4];
     void (*unk18)(int a);                       /* +0x18 (sysconf 1.00: before pushing the mode's page) */
 };
 
