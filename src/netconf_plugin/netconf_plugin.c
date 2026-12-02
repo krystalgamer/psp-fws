@@ -7566,7 +7566,19 @@ void func_0000B920(s32 arg0, struct Unk_func_0000B920_1 *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_0000B944(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    char buf[0x1B];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        sce_paf_private_memset(buf, 0, sizeof(buf));
+        func_00001EC4(buf, sizeof(buf), 2, w, func_0000B9C8, (const u16 *) func_0000D230(D_0001DC6C, -1));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000B944);
+#endif
 
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000B9C8);
 
