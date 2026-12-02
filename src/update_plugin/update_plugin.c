@@ -1091,7 +1091,18 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001328);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000013D8);
 #endif
 
+#if FW_VERSION < 150
+void func_000015D8(paf::PhWidget *w) {
+    VWStr text = UpdFormatString(scePaf_BB3CBD19(func_00005364()->unk0, D_0000541C, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+    ((paf::PhWidget *) w->FindChild(D_00005430, 0))->vfuncB0(&text, 0);
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000015D8);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00000F5C(void) {
@@ -1731,7 +1742,33 @@ void func_000029A0(void) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_000029C4);
 #endif
 
+#if FW_VERSION == 100
+void func_00002B24(s32 arg0, s32 *result) {
+    UpdApp *app = func_00005364();
+    const char *page = 0;
+
+    switch (*result) {
+    case 0:
+        if (app->unk4.count != 0) {
+            VStr *top = app->unk4.data + app->unk4.count;
+            page = top[-1].buf;
+        }
+        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(page));
+        func_000028A8((s32) func_00002870);
+        D_00005AC5 = 0;
+        break;
+    case 1:
+    case 2:
+        sce_paf_private_printf(D_0000556C, D_00005AB0.buf);
+        vsh::SetButtonNavigationString_Back((const wchar_t *) D_00005AB0.buf);
+        vsh::ShowButtonNavigation_Enter(D_00005AAC);
+        vsh::ShowButtonNavigation_Back(D_00005AAD);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);

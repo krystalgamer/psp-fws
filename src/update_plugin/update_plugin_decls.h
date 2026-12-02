@@ -363,6 +363,8 @@ enum Locale {};
 extern "C++" {
 namespace vsh {
     const wchar_t *GetString_Enter(Locale locale);
+    const wchar_t *GetString_Back(Locale locale);
+    int ShowButtonNavigation_Enter(bool);
     VWStr SetButtonNavigationString_Back(wchar_t const*);
     VWStr SetButtonNavigationString_Enter(wchar_t const*);
 }
@@ -374,6 +376,15 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
 }
 }
+#endif
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION < 260
+/* paf::FormatString(fmt, a1..a9) returns the formatted string */
+VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                      const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9)
+    __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 #endif
 #endif
 
@@ -466,10 +477,19 @@ struct VWStr {
 
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
+extern char D_0000541C[];
+extern char D_00005430[];
 extern const char D_0000555C[];
+extern char D_0000556C[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
+#ifdef __cplusplus
+extern bool D_00005AAC;
+#endif
+#ifdef __cplusplus
+extern bool D_00005AAD;
+#endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
 extern VWStr D_00005AB0;
@@ -478,6 +498,7 @@ extern VWStr D_00005AB0;
 #if FW_VERSION == 100
 extern u8 D_00005AC4;
 #endif
+extern u8 D_00005AC5;
 #if FW_VERSION == 100
 extern paf::Module *D_00005AC8;
 #endif
@@ -578,6 +599,9 @@ void func_000010B0(paf::PhWidget *w);
 void func_00001210(paf::PhWidget *w);
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000142C(s32, s32);
+#ifdef __cplusplus
+void func_000015D8(paf::PhWidget *w);
+#endif
 void func_00001714(void);
 void func_000017B4(s32 arg0);
 void func_000018C0(s32 arg0);
@@ -631,6 +655,7 @@ void func_000028D4(s32 arg0);
 void func_0000292C(s32 arg0);
 void func_00002960(s32 arg0);
 void func_000029A0(void);
+void func_00002B24(s32 arg0, s32 *result);
 void *func_00002C28(void **arg0);
 s32 func_00002D84(void);
 #ifdef __cplusplus
@@ -732,7 +757,7 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
-M2C_UNK sce_paf_private_printf(const char *);
+int sce_paf_private_printf(const char *fmt, ...);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
 char *sce_paf_private_strncpy(char *d, const char *s, s32 n);
