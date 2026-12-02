@@ -757,7 +757,57 @@ INCLUDE_ASM("nonmatchings/usbstorms", func_000025E4);
 
 INCLUDE_ASM("nonmatchings/usbstorms", func_000026A8);
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern char D_00003424[];
+
+/* command thread: data transfer and format requests */
+s32 func_00001E38(void) {
+    s32 ret;
+    s32 arg;
+    u32 bits;
+    u8 *st = (u8 *)&D_00002D00;
+    u8 *sense;
+
+    for (;;) {
+        if (sceKernelWaitEventFlag(D_00002D20.unk44, 7, 0x21, &bits, NULL) < 0)
+            break;
+        if (bits & 1) {
+            D_00002D20.unk24 = sceUsbstorSendData((void *)D_00002D20.unk1C, D_00002D20.unk20, 1000000);
+            sceKernelSetEventFlag(D_00002D20.unk44, 0x10);
+        } else if (bits & 2) {
+            D_00002D20.unk24 = sceIoWrite(D_00002D20.unkC, (void *)D_00002D20.unk1C, D_00002D20.unk20);
+            sceKernelSetEventFlag(D_00002D20.unk44, 0x20);
+        } else if (bits & 4) {
+            st[2] = 1;
+            if (D_00002D20.flags & 0x10) {
+                arg = 0;
+                ret = sceIoDevctl(D_00003424, 0x0211D814, &arg, 4, NULL, 0);
+            } else if (D_00002D20.flags & 0x20) {
+                arg = 1;
+                ret = sceIoDevctl(D_00003424, 0x0211D814, &arg, 4, NULL, 0);
+            } else {
+                ret = -1;
+            }
+            sceKernelWaitSema(D_00002D20.unk48, 1, NULL);
+            if (ret >= 0) {
+                msSetSense(0, 0, 0);
+            } else {
+                sense = D_00002D20.sense;
+                sense[1] = 3;
+                sense[2] = 0x31;
+                D_00002D20.sense[0] = 1;
+                sense[3] = 1;
+            }
+            D_00002D20.unk5C[0] = 0;
+            D_00002D20.flags = (D_00002D20.flags & ~0x30) | 2;
+            sceKernelSignalSema(D_00002D20.unk48, 1);
+            st[2] = 0;
+        }
+    }
+    Kprintf("%serror - failed to wait event for command\n", &D_00003460);
+    return 1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/usbstorms", func_00001E38);
 #endif
 
