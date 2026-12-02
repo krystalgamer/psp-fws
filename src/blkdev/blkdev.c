@@ -89,7 +89,44 @@ s32 sceBLKInit(void) {
 }
 #endif
 
+#if FW_VERSION < 260
+s32 sceBLKRegister(const char *name, s32 a1, s32 a2, s32 a3, void *dev) {
+    s32 *e;
+    SceBlkEntry *ent;
+
+    sceKernelWaitSema(D_00000F10, 1, NULL);
+    if (D_00000F20 != 0) {
+        sceKernelSignalSema(D_00000F10, 1);
+        return 0x80213004;
+    }
+    if (strncmp(name, "NULL", 4) != 0) {
+        if (name == NULL || strlen(name) >= 32 || a2 < 0 || a1 < 0) {
+            sceKernelSignalSema(D_00000F10, 1);
+            return 0x80213001;
+        }
+    }
+    if ((D_00001000[D_00000F30] = (s32 *)sceKernelAllocHeapMemory(D_00000F00, 0x30)) == NULL) {
+        sceKernelSignalSema(D_00000F10, 1);
+        return 0x80213002;
+    }
+    memset(D_00001000[D_00000F30], 0, 0x20);
+    strncpy((char *)D_00001000[D_00000F30], name, strlen(name));
+    ent = (SceBlkEntry *)D_00001000[D_00000F30];
+    ent->name[strlen(name) + 1] = '\0';
+    e = D_00001000[D_00000F30];
+    e[8] = a1;
+    e[9] = a2;
+    e[11] = a3;
+    e[10] = (s32)dev;
+    ((void **)dev)[33] = (void *)pspGetGp();
+    if (++D_00000F30 >= 16)
+        D_00000F20 = 1;
+    sceKernelSignalSema(D_00000F10, 1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/blkdev", sceBLKRegister);
+#endif
 
 #if FW_VERSION < 201
 s32 sceBLKStart(const char *name, s32 unit, s32 a2, s32 a3, s32 a4, s32 a5) {

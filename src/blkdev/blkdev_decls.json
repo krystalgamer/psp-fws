@@ -19,6 +19,7 @@
   "strtol": "s32 strtol(const char *s, char **end, s32 base);"
  },
  "types": {
+  "SceBlkEntry": "typedef struct {\n    char name[32];\n    s32 a1;\n    s32 a2;\n    u32 dev; /* device ops table address */\n    s32 a3;\n} SceBlkEntry;\ntypedef char chk_SceBlkEntry[(sizeof(SceBlkEntry) == 0x30) ? 1 : -1];",
   "pspGp": "static inline u32 pspGetGp(void) {\n    u32 gp;\n    asm volatile(\"move %0, $gp\" : \"=r\"(gp));\n    return gp;\n}\nstatic inline u32 pspSetGp(u32 gp) {\n    u32 old;\n    asm volatile(\"move %0, $gp\\n\\tmove $gp, %1\" : \"=&r\"(old) : \"r\"(gp) : \"memory\");\n    return old;\n}"
  },
  "vars": {
