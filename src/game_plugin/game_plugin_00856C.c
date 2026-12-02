@@ -267,7 +267,40 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012258);
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012264);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000090C0(s32 idx, s32 kind, u32 *size)
+{
+    s32 ret = func_00008940(idx);
+    u32 n;
+
+    if (ret == 0) {
+        n = 0;
+        switch (kind) {
+        case 1:
+            n = D_000116D8_v100[idx]->offsets[2] - D_000116D8_v100[idx]->offsets[1];
+            break;
+        case 2:
+            n = D_000116D8_v100[idx]->offsets[3] - D_000116D8_v100[idx]->offsets[2];
+            break;
+        case 3:
+            n = D_000116D8_v100[idx]->offsets[4] - D_000116D8_v100[idx]->offsets[3];
+            break;
+        case 4:
+            n = D_000116D8_v100[idx]->offsets[5] - D_000116D8_v100[idx]->offsets[4];
+            break;
+        case 5:
+            n = D_000116D8_v100[idx]->offsets[6] - D_000116D8_v100[idx]->offsets[5];
+            break;
+        }
+        *size = n;
+        return 0;
+    }
+    *size = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000090C0);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009158);

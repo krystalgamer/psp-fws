@@ -276,7 +276,10 @@ typedef struct GameItemInfo {
     GameItemDetail detail;  /* +0x68 */
 } GameItemInfo;
 typedef struct GameItem {
-    u8 unk0[0x120];
+    u32 magic;          /* +0x00: the EBOOT.PBP header */
+    u32 version;
+    u32 offsets[8];     /* +0x08: PARAM.SFO, ICON0, ICON1, PIC0, PIC1, SND0, DATA.PSP, DATA.PSAR */
+    u8 unk28[0x120 - 0x28];
     GameItemInfo *info; /* +0x120 */
 } GameItem;
 
@@ -1290,6 +1293,7 @@ s32 func_00008DC8(const char *path);
 s32 func_00008E14(void);
 s32 func_00008EB0(void);
 void func_0000906C(void **arr, s32 lo, s32 hi, GameSortCmp cmp);
+s32 func_000090C0(s32 idx, s32 kind, u32 *size);
 s32 func_0000911C(void **arr, s32 i, s32 hi, GameSortCmp cmp);
 s32 func_000091E4(void **arr, s32 lo, s32 hi, void *pivot, GameSortCmp cmp);
 s32 func_00009318(void *a, void *b);
@@ -1299,6 +1303,7 @@ s32 func_000094D4(s32 idx);
 s32 func_00009574(s32 idx, s32 *out);
 s32 func_000095DC(s32 mode);
 s32 func_00009644(s32 arg0);
+s32 func_000097A4(const char *path, u32 offset, u32 size, void **out);
 s32 func_0000A14C(s32 arg0);
 s32 func_0000A190(s32 arg0, s32 arg1);
 void func_0000A618(void *arg0);
@@ -1356,7 +1361,9 @@ s32 sceIoClose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
 SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
+s32 sceIoRead(SceUID fd, void *buf, u32 size);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
@@ -1368,6 +1375,7 @@ const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #ifdef __cplusplus
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, void *arg);
 #endif
+void sceVshCommonGui_1BCCB74A(s32 gui, float time, float delay);
 void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
 void sceVshCommonGui_57F57F40(s32 gui);
 void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
