@@ -91,7 +91,9 @@ void func_0000015C(s32 arg0) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000019C);
 
-INCLUDE_ASM("nonmatchings/update_plugin", func_0000023C);
+void func_0000023C(void) {
+    func_00003C04(func_00005364());
+}
 
 void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page) {
     func_00005364()->unk0->PageActivate(page);
@@ -2413,7 +2415,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00003C04);
 #endif
 
 #if FW_VERSION == 100
-void func_00003C04(void) {
+void func_00003C04(UpdApp *app) {
     s32 temp_s0;
 
     temp_s0 = D_00005AD0;
@@ -2442,7 +2444,7 @@ s32 func_000042E4(void) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_00003C04(void) {
+void func_00003C04(UpdApp *app) {
     s32 temp_s0;
 
     temp_s0 = D_000076DC;
@@ -2459,7 +2461,7 @@ void func_00003C04(void) {
 #endif
 
 #if FW_VERSION == 201
-void func_00003C04(void) {
+void func_00003C04(UpdApp *app) {
     s32 temp_s0;
 
     temp_s0 = D_00007538;

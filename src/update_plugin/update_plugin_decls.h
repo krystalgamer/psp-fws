@@ -384,6 +384,7 @@ void func_0000015C(s32 arg0);
 s32 func_00000180(void);
 void func_00000210(void);
 void func_00000214_v250(void);
+void func_0000023C(void);
 void func_00000258(void);
 void func_0000025C(void);
 void func_00000260(s32 arg0, s32 arg1, s32 arg2, const char *page);
@@ -467,7 +468,7 @@ void func_00003520(void);
 s32 func_000036EC(s32);
 void func_00003838(VMap *m);
 M2C_UNK func_000038C8(...);
-void func_00003C04(void);
+void func_00003C04(UpdApp *app);
 #if FW_VERSION == 100
 s32 func_00003C64(void);
 #endif
