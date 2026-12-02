@@ -246,7 +246,23 @@ s32 func_000001D8(void)
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000001D8);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_00000214(s32 err, SysconfSceneReq *req, s32 a, s32 code)
+{
+    if (err == 0) {
+        if (code != 0) {
+            func_0000D430(req->scene, code, func_0000D3C8, 0);
+        } else {
+            func_000177D0(&D_0001F31C);
+        }
+    }
+    delete req;
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000214);
 #endif
 
@@ -258,7 +274,19 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000001CC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000218);
 #endif
 
+#if FW_VERSION == 100
+void func_00000274(paf::PhWidget *w)
+{
+    paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+    SysconfSceneReq *req = new SysconfSceneReq(scene);
+
+    InputDevice_PspPad_Lock();
+    vsh::BusyIcon_Inc();
+    Job_Start(0, (s32 (*)()) func_000001D8, (s32) req, -1, -1, (void (*)()) func_00000214);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00000274);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 s32 func_00000340(s32 arg0) {
@@ -5689,7 +5717,17 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000C994);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CA48);
 
+#if FW_VERSION == 100
+s32 func_0000CB08(void)
+{
+    s32 status = 0;
+    s32 *out = &status;
+
+    return vshIoDevctl(D_0001BD2C, 0x0241D813, &out, 4, 0, 0) == 0 ? 0 : 0x80108321;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000CB08);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000A504);
@@ -5727,7 +5765,24 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000093CC);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00009420);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_00008F64(void)
+{
+    vsh::PowerLock lock;
+    s32 err = func_0000CB08();
+
+    if (err != 0) {
+        return err;
+    }
+    err = func_0000CE0C();
+    if (err != 0) {
+        return err;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00008F64);
 #endif
 
@@ -6668,7 +6723,23 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin", func_0000BF88);
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_000146EC);
 #endif
 
+#if FW_VERSION == 100
+void func_00014798(void)
+{
+    paf::View *view = (paf::View *) paf::View::Find(D_0001CCE4);
+
+    if (view != 0) {
+        SysconfIface *iface = (SysconfIface *) view->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk0(0, func_0000BF88, D_00013158);
+        }
+    }
+    InputDevice_PspPad_Unlock();
+}
+#else
 INCLUDE_ASM("nonmatchings/sysconf_plugin", func_00014798);
+#endif
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin", D_0001CCE4);
 
