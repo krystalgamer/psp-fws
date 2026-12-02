@@ -7777,7 +7777,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000B1F8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00008C5C);
+Str_0000F020 func_00008C5C(void) {
+    s32 n;
+    s32 x;
+
+    n = D_0003089C->disc.unk18 < D_0003089C->disc.unk14 ? D_0003089C->disc.unk18 : D_0003089C->disc.unk14;
+    sceVshCommonUtil_5A3449D5(&x);
+    if (x < n && x != 0) {
+        return Str_0000F020(scePaf_BB3CBD19(D_0001A9C0, "msgshare_info_none", -1));
+    }
+    return D_0003089C->disc.title;
+}
 
 u8 func_00008D18(u8 arg0) {
     u8 temp_v0;
@@ -10829,13 +10839,13 @@ void func_0000FD5C(paf::PhWidget *w) {
 
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
     {
-        Str_0000F020Local s(text);
-        w->vfuncB0(&s.str, 0xC9);
+        Str_0000F020 s(text);
+        w->vfuncB0(&s, 0xC9);
     }
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
     {
-        Str_0000F020Local s(text);
-        w->vfuncB0(&s.str, 0x100C9);
+        Str_0000F020 s(text);
+        w->vfuncB0(&s, 0x100C9);
     }
 }
 #endif

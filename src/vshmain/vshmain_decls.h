@@ -205,7 +205,7 @@ public:
     Str_0000F020(const Str_0000F020 &o) : buf((u16 *) &PRX_ZERO), len(0) {
         *this = o;
     }
-    Str_0000F020(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+    Str_0000F020(const u16 *s, const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {
         Assign(s);
     }
     ~Str_0000F020();
@@ -213,16 +213,6 @@ public:
     Str_0000F020 &Append(const u16 *s, s32 n) __asm__("_ZN5VWStr6AppendEPKti");
     Str_0000F020 &Assign(const u16 *s, s32 n) __asm__("_ZN5VWStr6AssignEPKti");
     void Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
-};
-#endif
-
-#ifdef __cplusplus
-/* a named wide-string local takes 0x14 bytes (VWStrLocal idiom) */
-class Str_0000F020Local {
-public:
-    Str_0000F020 str;
-    s32 unk08[3];
-    Str_0000F020Local(const u16 *s) : str(s) {}
 };
 #endif
 
@@ -1152,7 +1142,6 @@ typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
 typedef struct Str_00003E3CLocal Str_00003E3CLocal;
 typedef struct Str_0000F020 Str_0000F020;
-typedef struct Str_0000F020Local Str_0000F020Local;
 typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VMap VMap;
@@ -1237,11 +1226,6 @@ struct Str_00003E3CLocal {
 };
 struct Str_0000F020 {
     void *vptr;
-};
-struct Str_0000F020Local {
-    void *vptr;
-    u8 pad4[0x4];
-    s32 unk08[3];
 };
 struct VAlloc {
     void *vptr;
