@@ -5614,7 +5614,20 @@ void func_00007508(void) {
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001D294);
 
+#if FW_VERSION == 100
+void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
+{
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (err == 0) {
+        func_0000DBB0(D_0001D3D4, D_0001D294);
+    } else {
+        func_00008860("msgshare_error_internal", 0x80110404, res->unk4, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000757C);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001CB00_v271);
@@ -6313,9 +6326,20 @@ void func_000091FC(void) {
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
 }
-#endif
 
+void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err)
+{
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (err == 0) {
+        func_0000DBB0(D_0001D9C8, "page_edit_adhoccnf_channel");
+    } else {
+        func_00008860(D_0001D920, 0x80110404, res->unk4, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00009270);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00005CB8(s32 arg0, void *arg1) {
@@ -12229,7 +12253,7 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B90);
 
 #if FW_VERSION < 282
 s32 func_0000E378(void) {
-    sce_paf_private_memset(&D_00020984, 0, 0xC);
+    sce_paf_private_memset((M2C_UNK *) &D_00020984, 0, sizeof(D_00020984));
     sce_paf_private_memset((M2C_UNK *) D_00020980, 1, 2);
     return 0;
 }
@@ -12237,7 +12261,7 @@ s32 func_0000E378(void) {
 
 #if FW_VERSION == 282
 s32 func_00018DE8(void) {
-    sce_paf_private_memset(&D_00020984, 0, 0xC);
+    sce_paf_private_memset((M2C_UNK *) &D_00020984, 0, sizeof(D_00020984));
     sce_paf_private_memset((M2C_UNK *) D_00020980, 1, 2);
     return 0;
 }
@@ -12349,7 +12373,27 @@ s32 func_0000E630(void *arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019090);
 #endif
 
-#if FW_VERSION < 300
+#if FW_VERSION == 100
+s32 func_00019130(s32 id, void *out)
+{
+    if (out == 0) {
+        return 0x80000100;
+    }
+    switch (id) {
+    case 0:
+        sce_paf_private_memcpy(out, D_00020984.nick, sizeof(D_00020984.nick));
+        break;
+    case 1:
+        *(s32 *) out = D_00020984.channel;
+        break;
+    default:
+        return 0x80000100;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00019130);
 #endif
 

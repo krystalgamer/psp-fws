@@ -52,6 +52,12 @@ struct D_000207F0_s {
 #define LAYOUT_201_P4 0
 #endif
 
+/* D_00020984: adhoc settings being edited (system params) */
+typedef struct NetconfAdhocParam {
+    char nick[8];           /* +0x00 */
+    s32 channel;            /* +0x08 */
+} NetconfAdhocParam;
+
 typedef void (*NetconfCallback)(s32 arg);
 
 typedef void (*NetconfDoneCb)(void);
@@ -61,6 +67,11 @@ typedef struct NetconfEntry44 {
     s32 unk00;
     char name[0x40];
 } NetconfEntry44;
+
+typedef struct NetconfJobResult {
+    s32 unk0;
+    s32 unk4;               /* +0x04 error code */
+} NetconfJobResult;
 
 /* D_000131C4: stack of opened pages (12-byte entries) */
 typedef struct NetconfPageEntry {
@@ -661,9 +672,12 @@ extern const char D_0001D0A8[];
 extern s32 D_0001D1D8;
 extern s32 D_0001D20C;
 extern s32 D_0001D228;
-extern M2C_UNK D_0001D294;
+extern const char D_0001D294[];
+extern float D_0001D3D4;
 extern M2C_UNK D_0001D884;
 extern float D_0001D8A0;
+extern const char D_0001D920[];
+extern float D_0001D9C8;
 extern const char D_0001DAF0[];
 extern const char D_0001DB08[];
 extern s32 D_0001DB90;
@@ -826,7 +840,7 @@ extern s8 D_00020960;
 extern s32 D_00020978;
 extern s32 D_0002097C;
 extern u8 D_00020980[2];
-extern s32 D_00020984;
+extern NetconfAdhocParam D_00020984;
 extern s32 D_00020E18;
 extern M2C_UNK D_000231B4;
 extern s32 D_0002431C;
@@ -877,9 +891,7 @@ extern M2C_UNK func_00001B98;
 extern M2C_UNK func_00001D9C;
 extern M2C_UNK func_00005F00;
 extern M2C_UNK func_0000691C;
-extern M2C_UNK func_0000757C;
 extern M2C_UNK func_000082EC;
-extern M2C_UNK func_00009270;
 extern M2C_UNK func_00009490;
 extern M2C_UNK func_00009730;
 extern M2C_UNK func_0000A118;
@@ -1256,6 +1268,7 @@ void func_000071EC(s32 arg0);
 void func_00007258(void);
 s32 func_00007294(s32, s32);
 void func_00007508(void);
+void func_0000757C(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00007704(s32 arg0);
 void func_0000777C(void);
 void func_00007794(s32 arg0);
@@ -1317,6 +1330,7 @@ void func_0000916C(void);
 void func_0000918C(s32 arg0, struct Unk_func_0000918C_1 *arg1, M2C_UNK arg2);
 void func_00009194(s32 back);
 void func_000091FC(void);
+void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_000092D8(void *arg0);
 void func_000092E8(void);
@@ -1662,6 +1676,7 @@ void func_00018F44(s32 arg0);
 s32 func_00018F64(...);
 void func_0001901C(struct Unk_func_0001901C_0 *arg0, s32 arg1);
 s32 func_0001905C(struct Unk_func_0001905C_0 *arg0);
+s32 func_00019130(s32 id, void *out);
 s32 func_000191A0(s32 i);
 s32 func_000191C8(s32 i);
 s32 func_000191F0(...);
