@@ -523,7 +523,8 @@ public:
     VList list;             /* +0x10 */
     void Reset() __asm__("func_0000744C");
     VListItem *Find(s32 id) __asm__("func_00007400");
-    void CancelJobs() __asm__("func_000074D0");    /* delete the items, clear the list and the state */
+    void CancelJobs() __asm__("func_000074D0");
+    void Dump() __asm__("func_00006578");    /* delete the items, clear the list and the state */
 };
 #endif
 
@@ -543,6 +544,8 @@ public:
     u8 unk08[0xC - 0x8];
     GameJob jobA;           /* +0x0C */
     GameJob jobB;           /* +0x1C */
+    u8 unk2C[0x3C - 0x2C];
+    const char *path;       /* +0x3C */
 };
 #endif
 
@@ -1218,6 +1221,7 @@ void *sce_paf_private_malloc(u32 size);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *p, s32 c, u32 n);
+s32 sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_snprintf(M2C_UNK *, M2C_UNK, const char *);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);

@@ -1668,7 +1668,23 @@ void Class_00011F38::CancelJobs()
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000074D0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void Class_00011F38::Dump()
+{
+    VList::iterator it = list.begin();
+
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", list.count);
+    for (; it != list.end(); it++) {
+        GameListEntry *e = (GameListEntry *) *it;
+        sce_paf_private_printf("id[%d] ; path=[%s]\n", e->id, e->path);
+    }
+    sce_paf_private_printf("----- dump ----------------------A--\n");
+}
+/* two unreferenced empty strings follow the dump strings in 1.00 (literals of code optimised away) */
+__asm__(".section .rodata\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.previous");
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006578);
 #endif
 
