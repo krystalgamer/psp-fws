@@ -43,6 +43,12 @@ namespace vsh {
 }
 #endif
 
+/* callback table handed in by the caller (D_00006CA0) */
+typedef struct NcpCallbacks {
+    void *unk0[6];
+    void (*unk18)(s32 event);
+} NcpCallbacks;
+
 #ifdef __cplusplus
 /* PageManager's callback table (real name unknown) */
 struct PmCallbacks {
@@ -395,6 +401,7 @@ extern M2C_UNK D_000065BC;
 extern s32 D_00006718;
 extern s32 D_00006730;
 extern M2C_UNK D_00006748;
+extern NcpCallbacks *D_00006CA0;
 extern s32 D_00006CD0;
 extern M2C_UNK D_00006CEC;
 extern M2C_UNK D_00006CFC;
@@ -422,7 +429,12 @@ extern s32 D_0000E158;
 extern s32 D_0000E25C;
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
+#if FW_VERSION == 100
+extern Class_0000E6C0 D_0000E8CC;
+#else
 extern M2C_UNK D_0000E8CC;
+#endif
+extern s32 D_0000E8FC;
 extern s32 D_0000E900;
 extern u8 D_0000E904;
 extern s32 D_0000E90C;
@@ -471,6 +483,7 @@ void func_0000015C(void);
 void func_000001AC(void);
 u8 func_000001D4(void);
 s32 func_000001E0(void);
+void func_00000368(void);
 void func_00000390(s32 arg0);
 M2C_UNK func_000003B4(M2C_UNK, M2C_UNK);
 void func_00000440(void);
@@ -488,6 +501,7 @@ void func_0000084C(s32 arg0);
 void func_000008D0(void);
 void func_000009D4(void);
 void func_000009DC(void);
+void func_00000AB0(s32 arg0, paf::PhWidget *w);
 void func_00000BAC(void);
 void func_00000C10(void);
 void func_00000C50(void);
@@ -567,6 +581,7 @@ s32 func_00003C0C(void);
 void func_00003C3C(void);
 s32 func_00003E08(s32);
 s32 func_00003E44(void);
+s32 func_00003E94(u8 *ctx);
 s32 func_00003ECC(void);
 s32 func_00004008(void);
 s32 func_000042B4(void);
@@ -579,11 +594,11 @@ void func_00004924(void *arg0);
 s32 func_00004B8C(s32 arg0);
 void func_00004BA8(struct Unk_func_00004BA8_0 *arg0);
 void func_00004BB8(struct Unk_func_00004BB8_0 *arg0);
-M2C_UNK func_00004D5C(M2C_UNK);
+void func_00004D5C(u8 ok);
 void func_00004D78(void *arg0);
 void func_00004DA0(void);
 void func_00005118(void);
-void func_00005134(void);
+void func_00005134(Class_0000E6C0_2 *p);
 s32 func_00005150(s32);
 s32 func_000051AC(struct Unk_func_000051AC_0 *arg0);
 s32 func_000051B4(struct Unk_func_000051B4_0 *arg0);
@@ -613,7 +628,7 @@ void func_0000641C(void);
 s32 func_000064A8(void);
 s32 func_000068C0(s32 arg0);
 M2C_UNK func_000069EC(...);
-M2C_UNK func_00006A80(...);
+void func_00006A80(Class_0000E6C0_2 *p);
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0);
 void func_00006D04(struct Unk_func_00006D04_0 *arg0, s32 arg1);
 M2C_UNK func_00006D38(void *);
@@ -629,7 +644,8 @@ M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelStopModule(s32, u32, void *, void *, void *);
 s32 sceKernelUnloadModule(s32);
 s32 sceNetAdhocDownloadAbortRecv(...);
-s32 sceNetAdhocDownloadAbortRequestSession(...);
+s32 sceNetAdhocDownloadAbortRequestSession(void);
+s32 sceNetAdhocDownloadRequestSession(void *req);
 s32 sceNetAdhocDownloadStartClient(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK sceNetAdhocDownloadStopClient(...);
 M2C_UNK sceNetAdhocMatchingTerm(...);
