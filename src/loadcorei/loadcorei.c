@@ -226,7 +226,43 @@ void func_00000690(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/loadcorei", func_000006AC);
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_000008D0);
+s32 func_000008D0(s32 arg0, s32 arg1, s32 arg2)
+{
+    SceResidentLibraryEntryTable *lib = (SceResidentLibraryEntryTable *)arg0;
+    SceStubLibraryEntryTable *stub = (SceStubLibraryEntryTable *)arg1;
+    s32 nStub = stub->vStubCount;
+    s32 nLib = lib->vStubCount;
+    u32 *nids;
+    u32 *addrs;
+    struct { u32 addr; u32 nid; } *vtab;
+    s32 pass, i, j;
+
+    if (nStub == 0)
+        return 0;
+    if (nLib < nStub)
+        return 0x80020001;
+    if (nLib == 0)
+        return 0;
+    if (stub->len < 6)
+        return 0;
+    nids = lib->entryTable;
+    nids += lib->stubCount;
+    addrs = nids + lib->stubCount + nLib;
+    vtab = (void *)stub->vStubTable;
+    for (pass = 0; pass < 2; pass++) {
+        for (i = 0; i < nStub; i++) {
+            for (j = 0; j < nLib; j++) {
+                if (nids[j] == vtab[i].nid)
+                    break;
+            }
+            if (j == nLib)
+                return 0x80020001;
+            if (pass == 1)
+                func_000006AC(vtab[i].addr, addrs[j], arg2);
+        }
+    }
+    return 0;
+}
 
 s32 func_00000A3C(void) {
     u32 f;
@@ -523,7 +559,42 @@ s32 sceKernelCanReleaseLibrary(SceResidentLibraryEntryTable *ent) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00001B6C);
+s32 func_00001B6C(s32 arg0, s32 arg1, s32 arg2)
+{
+    SceStubLibraryEntryTable *ent = (SceStubLibraryEntryTable *)arg0;
+    void *end = (void *)(arg0 + (((u32)arg1 >> 2) << 2));
+    char *dupFmt;
+    SceStubLibrary *stub;
+
+    while ((void *)ent < end) {
+        stub = func_00000154();
+        func_00000B98(stub, ent);
+        stub->unk28 = arg2;
+        if ((stub->status & 7) == 0) {
+            if (func_000013AC(stub) != 0) {
+                if (!(stub->attribute & 8)) {
+                    Kprintf("loadcore.c:%s:Cannot link library [%s]\n", "doLinkLibraryEntries", stub->libName);
+                    sceKernelUnLinkLibraryEntries((u32)ent, arg1);
+                    return 0x80020001;
+                } else {
+                    dupFmt = "loadcore.c:%s:libstub 0x%p duplicated\n";
+                    if (func_00000B28(g_loadCore.unLinkedStubLibs, stub) != 0) {
+                        Kprintf(dupFmt, "doLinkLibraryEntries", stub);
+                        func_000001A0(stub);
+                    } else {
+                        stub->next = g_loadCore.unLinkedStubLibs;
+                        g_loadCore.unLinkedStubLibs = stub;
+                        func_000012EC(stub);
+                    }
+                }
+            }
+        } else {
+            Kprintf("loadcore.c:%s:cp %p [0x%08x] is not free\n", "doLinkLibraryEntries", stub, stub->attribute);
+        }
+        ent = (SceStubLibraryEntryTable *)((u32 *)ent + ent->len);
+    }
+    return 0;
+}
 
 void sceKernelLinkLibraryEntries(s32 arg0, s32 arg1) {
     func_00001B6C(arg0, arg1, 0);

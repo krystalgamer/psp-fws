@@ -140,7 +140,30 @@ s32 func_00008EB0(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
+s32 func_00007E08(void)
+{
+    s32 i;
+
+    D_000116CC = -1;
+    for (i = 0; i < D_000116D0; i++) {
+        sce_paf_private_free(((void **) D_000116D4)[i]);
+        sce_paf_private_free(D_000116D8_v100[i]);
+    }
+    if (D_000116D4 != 0) {
+        sce_paf_private_free(D_000116D4);
+        D_000116D4 = 0;
+    }
+    if (D_000116D8_v100 != 0) {
+        sce_paf_private_free(D_000116D8_v100);
+        D_000116D8_v100 = 0;
+    }
+    D_000116D0 = -1;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00007E08);
 #endif
 
@@ -244,7 +267,40 @@ INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012258);
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012264);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000090C0(s32 idx, s32 kind, u32 *size)
+{
+    s32 ret = func_00008940(idx);
+    u32 n;
+
+    if (ret == 0) {
+        n = 0;
+        switch (kind) {
+        case 1:
+            n = D_000116D8_v100[idx]->offsets[2] - D_000116D8_v100[idx]->offsets[1];
+            break;
+        case 2:
+            n = D_000116D8_v100[idx]->offsets[3] - D_000116D8_v100[idx]->offsets[2];
+            break;
+        case 3:
+            n = D_000116D8_v100[idx]->offsets[4] - D_000116D8_v100[idx]->offsets[3];
+            break;
+        case 4:
+            n = D_000116D8_v100[idx]->offsets[5] - D_000116D8_v100[idx]->offsets[4];
+            break;
+        case 5:
+            n = D_000116D8_v100[idx]->offsets[6] - D_000116D8_v100[idx]->offsets[5];
+            break;
+        }
+        *size = n;
+        return 0;
+    }
+    *size = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000090C0);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009158);
@@ -278,7 +334,21 @@ s32 func_000093B4(s32 idx, void **out)
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000093B4);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00009418(s32 idx, GameItemDetail *out)
+{
+    s32 ret = func_00008940(idx);
+
+    if (ret == 0) {
+        *out = D_000116D8_v100[idx]->info->detail;
+        return 0;
+    }
+    sce_paf_private_memset(out, 0, sizeof(GameItemDetail));
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00009418);
+#endif
 
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_000094D4);
 

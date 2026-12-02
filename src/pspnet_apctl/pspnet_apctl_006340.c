@@ -8,7 +8,33 @@
 #include "common.h"
 #include "pspnet_apctl_decls.h"
 
-#if FW_VERSION < 151 || FW_VERSION >= 282
+#if FW_VERSION < 151
+s32 func_00006340(SceNetDhcpCtx *dc, void *addr)
+{
+    u32 spa;
+    s32 n;
+    s32 tries;
+    u8 *buf;
+
+    spa = dc->lease->yiaddr.s_addr;
+    if (func_0000487C(dc, &spa, addr) < 0)
+        return -1;
+    for (tries = 4, buf = dc->unk5F8; tries > 0; tries--) {
+        n = sceNetBpfRead(dc->arpBpf, buf, dc->unkBD4);
+        if (n < 0)
+            return -1;
+        if (sceKernelPollSema(dc->sema, 1) == 0)
+            return 0;
+        if (n > 0) {
+            __builtin_memcpy(dc->arpAddr, (u8 *)dc + *(u16 *)(buf + 0x10) + 0x60E, 6);
+            break;
+        }
+    }
+    if (tries == 0)
+        return -1;
+    return 1;
+}
+#elif FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00006340);
 #endif
 
@@ -41,7 +67,33 @@ s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+s32 func_000045B8(SceNetDhcpCtx *dc, void *addr)
+{
+    u8 buf[0x2A] = { 0 };
+    SceNetEtherHdr *eh = (SceNetEtherHdr *)buf;
+    SceNetArpHdr *ah = (SceNetArpHdr *)(buf + sizeof(SceNetEtherHdr));
+    s32 i;
+    u8 c;
+
+    ah->hrd = (u16)__builtin_allegrex_wsbh(1);
+    ah->pro = (u16)__builtin_allegrex_wsbh(0x800);
+    ah->hln = 6;
+    ah->pln = 4;
+    ah->op = (u16)__builtin_allegrex_wsbh(2);
+    for (i = 0; i < 6; i++) {
+        c = dc->hwaddr[i];
+        ah->sha[i] = eh->src[i] = c;
+        ah->tha[i] = c;
+        eh->dst[i] = 0xFF;
+    }
+    func_000074D0(ah->spa, addr, ah->pln);
+    func_000074D0(ah->tpa, addr, ah->pln);
+    eh->type = (u16)__builtin_allegrex_wsbh(0x806);
+    sceNetBpfWrite(dc->arpBpf, buf, sizeof(buf));
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000045B8);
 #endif
 
@@ -119,7 +171,38 @@ s32 func_000047D8(SceNetDhcpCtx *dc) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 151
+s32 func_0000487C(SceNetDhcpCtx *dc, void *spa, void *tpa)
+{
+    u8 buf[0x2A] = { 0 };
+    SceNetEtherHdr *eh = (SceNetEtherHdr *)buf;
+    SceNetArpHdr *ah = (SceNetArpHdr *)(buf + sizeof(SceNetEtherHdr));
+    s32 ret;
+    s32 i;
+    s32 *pbpf;
+
+    D_000081FC = __builtin_allegrex_wsbw(((SceNetInAddrPacked *)tpa)->s_addr);
+    pbpf = &dc->arpBpf; /* FAKE */
+    ret = sceNetBpfIoctl(*pbpf, 0x80084267, D_00008210);
+    if (ret < 0)
+        return 0;
+    ah->hrd = (u16)__builtin_allegrex_wsbh(1);
+    ah->pro = (u16)__builtin_allegrex_wsbh(0x800);
+    ah->hln = 6;
+    ah->pln = 4;
+    ah->op = (u16)__builtin_allegrex_wsbh(1);
+    for (i = 0; i < 6; i++) {
+        ah->sha[i] = dc->hwaddr[i];
+        eh->src[i] = dc->hwaddr[i];
+        ah->tha[i] = 0;
+        eh->dst[i] = 0xFF;
+    }
+    func_000074D0(ah->spa, spa, ah->pln);
+    func_000074D0(ah->tpa, tpa, ah->pln);
+    eh->type = (u16)__builtin_allegrex_wsbh(0x806);
+    return sceNetBpfWrite(dc->arpBpf, buf, sizeof(buf));
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000487C);
 #else
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000646C);

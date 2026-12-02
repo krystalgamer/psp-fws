@@ -267,7 +267,23 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CF20);
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007AF4);
 #endif
 
+#if FW_VERSION == 100
+void func_00007ED0(paf::PhMenuList *list, void *arg, s32 item)
+{
+    u8 work[0x10];
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = D_00011594;
+    s32 child;
+    const u16 *str;
+    s32 len;
+
+    PAF_Resource_DOMGetNodeChildByPos(res, (s32) arg, item, &child);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
+    list->vfuncB0(&Str_00000E88Local(str).str, (item << 16) | 0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007ED0);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000D118);
