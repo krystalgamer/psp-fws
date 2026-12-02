@@ -710,7 +710,7 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00013090);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00013094);
 
-void func_00009724(s32 mode)
+void func_00009724(s32 mode, s32, s32, s32)
 {
     func_00009FD8();
     switch (mode) {

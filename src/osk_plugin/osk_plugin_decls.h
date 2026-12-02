@@ -171,6 +171,15 @@ typedef struct OskKeyKind {
 } OskKeyKind;
 typedef char chk_OskKeyKind[(sizeof(OskKeyKind) == 0x14) ? 1 : -1];
 
+/* the input modes (D_0000E408): the keyboard setup handed to func_00009724 and the host */
+typedef struct OskModeDef {
+    s32 keys;               /* +0x00 */
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+} OskModeDef;
+
 #ifdef __cplusplus
 /* key auto-repeat: two widget timers (D_0000F148) */
 struct OskRepeat {
@@ -227,8 +236,8 @@ struct OskEdit {
     OskIme *ime;                            /* +0x420 */
     s32 unk424;                             /* +0x424 */
     void *cbArg;                            /* +0x428 */
-    s32 unk42C;                             /* +0x42C */
-    s32 unk430;                             /* +0x430 */
+    void (*onReset)(void *arg, s32 a);      /* +0x42C */
+    void (*onMode)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d); /* +0x430 */
     s32 unk434;                             /* +0x434 */
     s32 unk438;                             /* +0x438 */
     s32 unk43C;                             /* +0x43C */
@@ -586,6 +595,7 @@ extern OskKeyDef D_0000D528[0x50];
 extern const paf::EventFunctionEntry D_0000E2E8[];
 #endif
 extern M2C_UNK D_0000E3FC;
+extern OskModeDef D_0000E408[];
 extern s32 D_0000E480;
 extern const char D_0000E484[];
 extern const char D_0000E488[];
@@ -939,7 +949,7 @@ void func_000088B0(VWStr *text, s32 n, s32 a);
 s32 func_000090A0(OskEdit *o);
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
-void func_00009724(s32 mode);
+void func_00009724(s32 mode, s32 a, s32 b, s32 c);
 const char *func_000097DC(void);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(void);
