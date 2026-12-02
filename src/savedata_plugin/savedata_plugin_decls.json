@@ -738,6 +738,7 @@
   "xp_func_0001AB90": "s32 xp_func_0001AB90(const void *key, const void *elem);"
  },
  "types": {
+  "0_FixedAlloc": "#ifdef __cplusplus\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    int Lock(const char *owner);\n    void Unlock(const char *owner);\n    static FixedAlloc *Instance();\n};\n}\n#endif",
   "0_PafMutex": "#ifdef __cplusplus\ns32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);\ns32 sceKernelDeleteSema(s32 id);\n/* a global semaphore (\"ScePafMutex\") made by its TU's static init and deleted at exit */\nclass PafMutex {\npublic:\n    PafMutex(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }\n    ~PafMutex() { sceKernelDeleteSema(id); }\n    s32 id;\n};\n#endif",
   "0_SuObj": "#ifdef __cplusplus\n/* owned polymorphic objects of the job classes (only their vtable slots are used here) */\nclass SuObj {\npublic:\n    virtual ~SuObj();\n    virtual void m8();\n    virtual void mC();\n};\n#endif",
   "0_UnkPolyObj": "#ifdef __cplusplus\n/* an object only destroyed through its virtual dtor here */\nclass UnkPolyObj {\npublic:\n    virtual ~UnkPolyObj();\n};\n#endif",
@@ -914,6 +915,7 @@
   "x_savedata_utility_SuPair120": "/* two (a, b) pairs compared by func_00012C64 (real type unknown) */\ntypedef struct SuPair120 {\n    u8 unk0[0x11C];\n    s32 unk11C;\n    s32 unk120;\n    s32 unk124;\n    s32 unk128;\n} SuPair120;"
  },
  "vars": {
+  "D_00020748": "extern char D_00020748;  /* \"savedata_plugin\" */",
   "D_00020768": "extern M2C_UNK D_00020768;",
   "D_00020A08": "#if FW_VERSION == 100\nextern s32 D_00020A08;\n#endif",
   "D_00020CA0": "extern M2C_UNK D_00020CA0;",

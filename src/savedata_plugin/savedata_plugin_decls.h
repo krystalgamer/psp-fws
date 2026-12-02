@@ -12,6 +12,17 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+namespace vsh {
+class FixedAlloc {
+public:
+    int Lock(const char *owner);
+    void Unlock(const char *owner);
+    static FixedAlloc *Instance();
+};
+}
+#endif
+
+#ifdef __cplusplus
 s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
 s32 sceKernelDeleteSema(s32 id);
 /* a global semaphore ("ScePafMutex") made by its TU's static init and deleted at exit */
@@ -1559,6 +1570,7 @@ typedef struct Class_000227B8_3 Class_000227B8_3;
 typedef struct Class_00022B58 Class_00022B58;
 typedef struct Class_00022B58_2 Class_00022B58_2;
 typedef struct Class_00023078 Class_00023078;
+typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
 typedef struct Mp_00005B94 Mp_00005B94;
@@ -1855,6 +1867,9 @@ struct Class_00023078 {
     s32 unk8;
     s32 unkC;
 };
+struct FixedAlloc {
+    void *vptr;
+};
 struct MessageDialog {
     void *vptr;
 };
@@ -1924,6 +1939,7 @@ struct VWStr {
 };
 #endif
 
+extern char D_00020748;  /* "savedata_plugin" */
 extern M2C_UNK D_00020768;
 #if FW_VERSION == 100
 extern s32 D_00020A08;

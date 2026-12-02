@@ -343,18 +343,31 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000036C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003A8);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D2Ev);
-#endif
-
 #if FW_VERSION == 100
+Class_00020768::~Class_00020768() {
+    delete unk2C;
+    delete unk20;
+    if (unk14 != NULL) {
+        unk14->mC();
+    }
+    delete unk24;
+    vsh::FixedAlloc::Instance()->Unlock(&D_00020748);
+}
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020748);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D2Ev);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020768D0Ev);
+#endif
+
+#if FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000064C);
 #endif
