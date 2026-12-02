@@ -6,6 +6,10 @@
 
 #define UPALIGN64(x) (((x) + 63) & ~63)
 
+extern char D_00002E78[];
+extern char D_00002EA4[];
+extern char D_00002ED4[];
+extern char D_00002F20[];
 extern s32 D_00003060;
 extern s32 D_000101E0[];
 extern s32 D_000101E4;

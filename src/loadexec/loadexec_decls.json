@@ -37,6 +37,10 @@
   "zz_upalign64": "#define UPALIGN64(x) (((x) + 63) & ~63)"
  },
  "vars": {
+  "D_00002E78": "extern char D_00002E78[];",
+  "D_00002EA4": "extern char D_00002EA4[];",
+  "D_00002ED4": "extern char D_00002ED4[];",
+  "D_00002F20": "extern char D_00002F20[];",
   "D_00003060": "extern s32 D_00003060;",
   "D_000101E0": "extern s32 D_000101E0[];",
   "D_000101E4": "extern s32 D_000101E4;"
