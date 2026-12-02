@@ -520,6 +520,24 @@ struct PhListOwner {
 #endif
 
 #ifdef __cplusplus
+/* its allocator (a type of its own, like allocator<node>: default-argument temporaries of different
+   allocator types get separate frame slots) */
+class PhTreeAlloc {
+public:
+    ~PhTreeAlloc() {}
+};
+/* a tree container (root, count, the empty allocator; real class unknown) with out-of-line ctor/dtor */
+class PhTree {
+public:
+    s32 root;
+    s32 count;
+    PhTreeAlloc alloc;
+    PhTree(const PhTreeAlloc &a = PhTreeAlloc());
+    ~PhTree();
+};
+#endif
+
+#ifdef __cplusplus
 /* a widget-like object whose vtable slots 0x24/0x28 take no args (real class unknown) */
 class PhVObj {
 public:
@@ -1190,12 +1208,19 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* its allocator (a type of its own) */
+class Arr_0001362CAlloc {
+public:
+    ~Arr_0001362CAlloc() {}
+};
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001362C {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+    Arr_0001362CAlloc alloc;
+    Arr_0001362C(const Arr_0001362CAlloc &a = Arr_0001362CAlloc());
     ~Arr_0001362C();
 };
 #endif
@@ -1391,6 +1416,7 @@ typedef void (*func_ptr)(void);
 #ifndef __cplusplus
 typedef struct Arr_0000970C Arr_0000970C;
 typedef struct Arr_0001362C Arr_0001362C;
+typedef struct Arr_0001362CAlloc Arr_0001362CAlloc;
 typedef struct Arr_0001E1E4 Arr_0001E1E4;
 typedef struct Arr_0001E224 Arr_0001E224;
 typedef struct Arr_0001E364 Arr_0001E364;
@@ -1447,6 +1473,8 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
+typedef struct PhTree PhTree;
+typedef struct PhTreeAlloc PhTreeAlloc;
 typedef struct PhVObj PhVObj;
 typedef struct PhXmList PhXmList;
 typedef struct PhotoArg PhotoArg;
@@ -1465,6 +1493,9 @@ struct Arr_0000970C {
     void *vptr;
 };
 struct Arr_0001362C {
+    void *vptr;
+};
+struct Arr_0001362CAlloc {
     void *vptr;
 };
 struct Arr_0001E1E4 {
@@ -1657,6 +1688,12 @@ struct PhHandler {
 struct PhSRender {
     void *vptr;
 };
+struct PhTree {
+    void *vptr;
+};
+struct PhTreeAlloc {
+    void *vptr;
+};
 struct PhVObj {
     void *vptr;
 };
@@ -1711,9 +1748,11 @@ extern M2C_UNK D_00023FC4;
 extern char D_00024250[];
 extern float D_00024318;
 extern M2C_UNK D_00024550;
+extern char D_000245D0[];
 extern u8 D_000246FC;
 extern s8 D_0002470C;
 extern u8 D_0002470D;
+extern void *D_00024738;
 extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern M2C_UNK D_00024E8C;

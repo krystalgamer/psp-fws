@@ -167,13 +167,14 @@ void func_000127FC(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012838);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012978);
-
-void func_00012A48(void) {
-    func_00012978(1, 0xFFFF);
-}
-
-void func_00012A68(void) {
-    func_00012978(0, 0xFFFF);
-}
+/* this TU's globals; the static initialization (func_00012978, called by _GLOBAL__I/_D
+   func_00012A48/func_00012A68 from .ctors/.dtors) constructs the string and the two containers, whose
+   ctors/dtor are C-named functions */
+__asm__(".globl _ZN6PhTreeC1ERK11PhTreeAlloc\n_ZN6PhTreeC1ERK11PhTreeAlloc = func_0001366C\n"
+        ".globl _ZN6PhTreeD1Ev\n_ZN6PhTreeD1Ev = func_00013694\n"
+        ".globl _ZN12Arr_0001362CC1ERK17Arr_0001362CAlloc\n_ZN12Arr_0001362CC1ERK17Arr_0001362CAlloc = func_0001361C\n");
+Str_0000389C D_00025540(D_000245D0);
+PhTree D_0002554C;
+Arr_0001362C D_00025558;
+void *D_00024738;
 #endif
