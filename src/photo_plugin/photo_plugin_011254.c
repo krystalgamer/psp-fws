@@ -569,9 +569,88 @@ void PhArrOwnerDtor(PhArrOwner *o) {
     PhArrDestroy(&o->arr);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022604);
+// symbol: func_00022604
+void PhSlideKey(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00015358");
+void PhSlideTick(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) __asm__("func_00024C30");
+void PhSlideLoadConfig(void *s) __asm__("func_00021A70");
+s32 PhSlideStart(void *s, s32 item) __asm__("func_00022604");
+s32 PhSlideStart(void *s, s32 item) {
+    if (__builtin_expect(item == 0, 0)) {
+        if (M2C_FIELD(s, s32 *, 0xC) == 0) {
+            return 0;
+        }
+        item = *M2C_FIELD(s, s32 **, 8);
+    }
+    if (__builtin_expect(D_00031B40 != NULL, 0)) {
+        func_00003F04((s32) D_00031B40, item, 1);
+    } else {
+        Class_000245B8 *v = new Class_000245B8();
+        D_00031B40 = (struct Unk_D_00031B40 *) v;
+        func_00003BA4((s32) v, item);
+    }
+    PhSlideLoadConfig(s);
+    func_00021004((s32) s);
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, PhSlideKey, 0);
+    }
+    PhSetAnalog((s32) D_00031B40, false);
+    if (w != NULL) {
+        w->SetInterval(2, 1000.0f, PhSlideTick, 0);
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022734);
+// symbol: func_00022734
+extern const char D_00030DE8[];
+s32 PhSlideIndexOf(PhListModel *s, PhItem *it) __asm__("func_00022F88");
+void PhSlideStop(PhListModel *s, s32 item) __asm__("func_00022734");
+void PhSlideStop(PhListModel *s, s32 item) {
+    paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
+
+    if (w != NULL) {
+        if ((u8) w->IsTimerCB(0)) {
+            w->KillTimerCB(0);
+        }
+        w->KillTimerCB(2);
+    }
+    if (D_000248C0 != 0) {
+        func_00027044(D_000248C0);
+        D_000248C0 = 0;
+    }
+    if (M2C_FIELD(s, s32 *, 0x1C) > 0) {
+        ((paf::View *) D_00031B30)->PageClose(D_00030C94);
+        ((paf::View *) D_00031B30)->PageClose(D_00030CAC);
+        for (u32 i = 0; i < s->items.Size(); i++) {
+            void *e = s->items.At(i);
+            PhotoTask *t = M2C_FIELD(e, PhotoTask **, 0x14);
+            if (t != NULL) {
+                func_0001A2C0(e, 0);
+                t->Term();
+                delete t;
+            }
+        }
+        func_00022EB8(s, 0);
+        M2C_FIELD(s, s32 *, 0x1C) = 0;
+    }
+    if (D_00031B40 != NULL) {
+        func_000183B8(D_00031B40, D_00030DE8, 0, 1, 0);
+        PhItem *cur = M2C_FIELD(D_00031B40, PhItem **, 4);
+        if (cur->IsBusy() == 2) {
+            item = (s32) s->items.At(PhSlideIndexOf(s, cur) + 1);
+        }
+        if (item != 0) {
+            PhViewerPrepare(D_00031B40);
+            PhListFocus3(item, 0, 1);
+        } else {
+            PhViewerBack((void **) D_00031B40);
+        }
+        if (D_00031B40 != NULL) {
+            ((PhotoTask *) D_00031B40)->Term();
+        }
+        D_00031B40 = NULL;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000136B8);
 
