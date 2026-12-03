@@ -485,9 +485,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012DD4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013074);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000225C8);
+// symbol: func_000225C8
+void PhArrOwnerDtor2(PhArrOwner *o) {
+    o->unk0 = 0;
+    o->unk4 = 0;
+    o->arr.Clear();
+    PhArrDestroy(&o->arr);
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013350);
+// symbol: func_00013350
+void PhArrOwnerDtor(PhArrOwner *o) {
+    o->unk0 = 0;
+    o->unk4 = 0;
+    o->arr.Clear();
+    PhArrDestroy(&o->arr);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022604);
 

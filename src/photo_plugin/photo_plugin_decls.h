@@ -1876,6 +1876,18 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+void PhArrDestroy(Arr_0000970C *a) __asm__("func_00009658");
+/* the object func_00013074 builds (0x24 bytes): two words and an array */
+struct PhArrOwner {
+    s32 unk0;
+    s32 unk4;
+    Arr_0000970C arr;
+};
+void PhArrOwnerDtor(PhArrOwner *o) __asm__("func_00013350");
+void PhArrOwnerDtor2(PhArrOwner *o) __asm__("func_000225C8");
+#endif
+
 #ifndef __cplusplus
 typedef struct Arr_0000970C Arr_0000970C;
 typedef struct Arr_0000970CAlloc Arr_0000970CAlloc;
