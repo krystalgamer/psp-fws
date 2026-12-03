@@ -6263,7 +6263,15 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00016848);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+extern "C" void func_00016890(s32 arg0, void *arg1) {
+    if (arg1) {
+        ((void (*)(void *, s32))func_000153F8)(arg1, arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016890);
+#endif
 
 void func_000168BC(s32 arg0) {
     D_00045B40 = func_00013B44(arg0);
