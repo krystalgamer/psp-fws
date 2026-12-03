@@ -8960,9 +8960,13 @@ void func_00020AE0(s32 arg0, s32 arg1) {
     func_0001DB58(arg0 - 0x38, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00020AFC);
+void func_00020AFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_0001DC44(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00020B70);
+void func_00020B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_0001DD24(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
 void func_00020BE4(s32 arg0) {
     func_0001DE04(arg0 - 0x38);
@@ -9030,9 +9034,13 @@ void func_00020E18(s32 arg0, s32 arg1) {
     func_0001E520(arg0 - 0x38, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00020E34);
+void func_00020E34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_0001E584(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00020EA8);
+void func_00020EA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_0001E9DC(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
 void func_00020F1C(s32 arg0) {
     func_0001EDBC(arg0 - 0x38);

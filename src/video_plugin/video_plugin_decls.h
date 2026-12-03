@@ -1396,6 +1396,17 @@ extern "C" void func_000350D0(s32);
 
 extern "C" s32 func_0001CF80(void);
 
+struct S40 { s32 w[10]; };
+extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+
+extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
 extern "C" s32 func_0001F088(s32, u8);
@@ -1405,6 +1416,16 @@ extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
 extern "C" s32 func_0001F088(s32, u8);
 extern "C" s32 func_0001F2E8(s32, u8);
+
+extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
+
+extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
+extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
@@ -2958,6 +2979,8 @@ void func_00020A8C(s32 arg0);
 void func_00020AA8(s32 arg0);
 void func_00020AC4(s32 arg0);
 void func_00020AE0(s32 arg0, s32 arg1);
+void func_00020AFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5);
+void func_00020B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5);
 void func_00020BE4(s32 arg0);
 void func_00020C00(s32 arg0);
 void func_00020C1C(s32 a, u8 b);
@@ -2975,6 +2998,8 @@ void func_00020DC4(s32 arg0, s32 arg1);
 void func_00020DE0(s32 arg0, s32 arg1);
 void func_00020DFC(s32 arg0, s32 arg1);
 void func_00020E18(s32 arg0, s32 arg1);
+void func_00020E34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5);
+void func_00020EA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5);
 void func_00020F1C(s32 arg0);
 void func_00020F38(s32 arg0);
 void func_00020F54(s32 a, u8 b);
