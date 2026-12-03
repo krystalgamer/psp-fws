@@ -225,7 +225,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000001BC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000300);
+// symbol: func_00000300
+__asm__(".globl _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_\n_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98\n");
+extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
+                     const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
+/* -1.0f (a literal placed with the later functions' rodata) */
+extern const float D_0002EE18;
+void PhSetPlayingIcon(paf::PhWidget *w) __asm__("func_00000300");
+void PhSetPlayingIcon(paf::PhWidget *w) {
+    paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
+    paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00031B30)->GetTexture("tex_listitem_playing");
+    paf::SurfaceRCPtr<paf::Surface> none(0);
+
+    scePaf_98A6C193(l, tex, none, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
+                    vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18), 60, 30);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
