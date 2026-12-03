@@ -1856,6 +1856,10 @@ struct PhPArrIt {
     PhPArrIt(const PhPArrIt &o) : p(o.p) {}
     s32 operator-(const PhPArrIt &o) const { return p - o.p; }
     PhPArrIt operator+(s32 n) const { return PhPArrIt(p + n); }
+    bool operator==(const PhPArrIt &o) const { return p == o.p; }
+    bool operator!=(const PhPArrIt &o) const { return p != o.p; }
+    PhPArrIt &operator++() { ++p; return *this; }
+    s32 &operator*() const { return *p; }
 };
 PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_00012A88");
 PhPArrIt PhPArrErase2(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E278");
