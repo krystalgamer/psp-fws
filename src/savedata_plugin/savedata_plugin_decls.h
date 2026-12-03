@@ -54,8 +54,8 @@ public:
 
 #ifdef __cplusplus
 struct VListNode {
-    VListNode *next;
     VListNode *prev;
+    VListNode *next;
     void *value;
 };
 /* the (empty) allocator the list ctor takes by default; its user-declared dtor gives the
@@ -70,6 +70,25 @@ public:
     VListNode *head;
     s32 count;
     VList(const VAlloc &a = VAlloc());
+    ~VList();
+    void Clear() __asm__("func_00010C38");
+
+    class iterator {
+    public:
+        iterator(VListNode *n) : node(n) {}
+        iterator(const iterator &o) : node(o.node) {}
+        bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator operator++(int) {
+            iterator t = *this;
+            node = node->next;
+            return t;
+        }
+        void *operator*() const { return node->value; }
+
+        VListNode *node;
+    };
+    iterator begin() { return iterator(head->next); }
+    iterator end() { return iterator(head); }
 };
 #endif
 
@@ -464,6 +483,16 @@ public:
     s32 unk14;
     Class_00022560 unk18;   /* 0x18 */
     s32 owner;              /* 0x38 */
+};
+#endif
+
+#ifdef __cplusplus
+/* the job-list class's tail (the derived classes pad it) */
+class Class_000227B8Ex : public Class_000227B8 {
+public:
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 #endif
 
@@ -1659,6 +1688,7 @@ typedef struct Class_000226D0 Class_000226D0;
 typedef struct Class_00022738 Class_00022738;
 typedef struct Class_00022778 Class_00022778;
 typedef struct Class_000227B8 Class_000227B8;
+typedef struct Class_000227B8Ex Class_000227B8Ex;
 typedef struct Class_000227B8_2 Class_000227B8_2;
 typedef struct Class_000227B8_3 Class_000227B8_3;
 typedef struct Class_00022B58 Class_00022B58;
@@ -1940,6 +1970,17 @@ struct Class_000227B8 {
     s32 unk8;
     u8 padC[0x8];
     s32 unk14;
+};
+struct Class_000227B8Ex {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x24];
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
 };
 struct Class_000227B8_2 {
     void *vptr;
