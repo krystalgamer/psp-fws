@@ -2360,6 +2360,7 @@ public:
 struct PhSortKey {
     s32 hi;
     s32 lo;
+    PhSortKey(s32 h, s32 l) { hi = h; lo = l; }
 };
 PhSortKey PhGetSortKey(void *o) __asm__("func_0001EF68");
 s32 PhCompareKeys(void **a, void **b) __asm__("func_0001D3F8");
@@ -4157,6 +4158,7 @@ const u16 *scePaf_BB3CBD19(s32 view, const char *name, s32 a);
 s32 sceVshCommonGui_1A6F3382(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(s32), s32 a4, s32 a5, s32 a6);
 #endif
 s32 sceVshCommonGui_D27E08EE(s32 view, const char *page, s32 code, s32 type, void (*cb)(void), s32 a5, s32 a6, s32 a7, s32 a8);
+s32 sce_paf_private_atoi(const char *s);
 s32 sce_paf_private_fclose(void *fp);
 void *sce_paf_private_fopen(const char *path, const char *mode);
 M2C_UNK sce_paf_private_free2(void *);

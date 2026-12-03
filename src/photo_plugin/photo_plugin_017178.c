@@ -1186,7 +1186,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001AC60);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 
+#if FW_VERSION == 100
+// symbol: func_0001B2F8
+struct PhSizeC : PhSize {
+    PhSizeC(s32 a, s32 b) { w = a; h = b; }
+};
+PhSizeC func_0001B2F8x(void *obj) __asm__("func_0001B2F8");
+/* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
+PhSizeC func_0001B2F8x(void *obj) {
+    if ((*(s32 *) ((u8 *) obj + 0x14) & 1) == 0)
+        return PhSizeC(0x1E0, 0x110);
+    return PhSizeC(0x110, 0x1E0);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B2F8);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000065C4);

@@ -262,7 +262,31 @@ void PhSortItems(PhSortOwner *o) {
     o->unk28 = 4;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
+// symbol: func_0001EF68
+class PhSortItem {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual Str_0000389C GetName(); /* +0x08 */
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual PhNamed *Parent();      /* +0x24 */
+};
+Str_0000389C PhMid(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
+
+/* (folder number, file number) parsed from the names */
+PhSortKey PhGetSortKey(void *o) {
+    PhSortItem *it = (PhSortItem *) o;
+    Str_0000389C dir = it->Parent()->GetName();
+    Str_0000389C a = PhMid(&dir, dir.len - 0x15, 3);
+    Str_0000389C b = PhMid(&it->GetName(), 4, 4);
+
+    return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
+}
 
 // symbol: func_0001D3F8
 s32 PhCompareKeys(void **a, void **b) {

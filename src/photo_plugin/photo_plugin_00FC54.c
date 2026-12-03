@@ -35,7 +35,24 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011334);
+s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n) {
+    if (n == 0) {
+        u32 len = s->len;
+        return (u32) pos < len ? pos : len;
+    }
+    if ((u32) n <= (u32) s->len) {
+        u32 i = s->len - n;
+        if ((u32) pos < i)
+            i = pos;
+        for (const char *p = s->buf + i; ; p--) {
+            if (*sub == *p && sce_paf_private_strncmp(p, sub, n) == 0)
+                return p - s->buf;
+            if (p == s->buf)
+                break;
+        }
+    }
+    return -1;
+}
 
 void func_0000FE80(void) {
 
@@ -107,7 +124,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011C94);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012168);
+// symbol: func_00012168
+paf::ImageExtent PhFitExtent(paf::ImageExtent src, paf::ImageExtent dst, bool fit) __asm__("func_00012168");
+paf::ImageExtent PhFitExtent(paf::ImageExtent src, paf::ImageExtent dst, bool fit) {
+    bool wide = src.h * dst.w < src.w * dst.h;
+
+    if (fit ? wide : !wide) {
+        dst.w = dst.h * src.w / src.h;
+    } else {
+        dst.h = dst.w * src.h / src.w;
+    }
+    return paf::ImageExtent(dst.w, dst.h);
+}
 
 s32 func_00012230(void *arg0, s32 arg1) {
     s32 temp_v0;
