@@ -6392,9 +6392,13 @@ void func_00012B48(s32 arg0, s32 arg1) {
     func_0000FFF0(arg0 - 0x38, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012B64);
+void func_00012B64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_00013994(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012BD8);
+void func_00012BD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_00013A74(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
 void func_00012C4C(s32 arg0) {
     func_00010264(arg0 - 0x38);
@@ -6462,9 +6466,13 @@ void func_00012E80(s32 arg0, s32 arg1) {
     func_00010980(arg0 - 0x38, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012E9C);
+void func_00012E9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_000109E4(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012F10);
+void func_00012F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_00010E3C(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
 
 void func_00012F84(s32 arg0) {
     func_0001121C(arg0 - 0x38);
