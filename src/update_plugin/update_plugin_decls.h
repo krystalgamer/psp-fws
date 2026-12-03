@@ -518,6 +518,19 @@ s32 UpdCheckFile(UpdApp *app) __asm__("func_000058D8");
 s32 UpdWriteData(UpdApp *app, void *buf, s32 n) __asm__("func_00003F30");
 #endif
 
+#ifdef __cplusplus
+s32 UpdMkdirs(UpdApp *app, const char *path) __asm__("func_00005E1C");
+#endif
+
+#ifdef __cplusplus
+s32 UpdStrlen(const char *s) __asm__("sce_paf_private_strlen");
+inline VStr operator+(const VStr &a, const char *b) {
+    VStr r(a);
+    return r.Append(b, UpdStrlen(b));
+}
+void UpdMakeTempDir(UpdApp *app, char *name) __asm__("func_00005F34");
+#endif
+
 #ifndef __cplusplus
 typedef struct MessageDialog MessageDialog;
 typedef struct PhEvent PhEvent;
@@ -607,6 +620,7 @@ extern char D_000055D0[];
 extern char D_00005800[];
 extern char D_00005828[];
 extern char D_00005850[];
+extern char D_00005904[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
@@ -693,6 +707,9 @@ extern char D_00007AF4[];
 extern char D_00007B94[];
 extern char D_00007BA8[];
 extern char D_00007BBC[];
+extern char D_00007C68[];
+extern char D_00007C84[];
+extern char D_00007C88[];
 extern s32 D_00007DF8;
 extern s32 D_00007EBC;
 extern s32 D_00007EC0;
@@ -927,12 +944,15 @@ s32 module_stop(void);
 s32 sceHttpEnd(void);
 s32 sceHttpInit(u32 poolSize);
 M2C_UNK sceIoClose(s32);
+s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
+s32 sceIoDopen(const char *path);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceIoRename(const char *from, const char *to);
 s32 sceIoWrite(s32);
 M2C_UNK sceKernelDelayThread(M2C_UNK);
+s32 sceKernelGetSystemTime(void *clock);
 s32 sceKernelPowerLock(s32);
 M2C_UNK sceKernelPowerTick(M2C_UNK);
 s32 sceKernelPowerUnlock(s32);
@@ -959,8 +979,11 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *d, s32 c, s32 n);
 int sce_paf_private_printf(const char *fmt, ...);
+int sce_paf_private_sprintf(char *buf, const char *fmt, ...);
+char *sce_paf_private_strcat(char *d, const char *s);
 char *sce_paf_private_strchr(const char *s, int c);
 int sce_paf_private_strcmp(const char *a, const char *b);
+char *sce_paf_private_strcpy(char *d, const char *s);
 s32 sce_paf_private_strlen(const char *s);
 int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 char *sce_paf_private_strncpy(char *d, const char *s, s32 n);

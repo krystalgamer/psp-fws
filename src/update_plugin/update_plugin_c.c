@@ -7,7 +7,30 @@
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C68);
 
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_000058D8);
+// symbol: func_000058D8
+s32 UpdCheckFile(UpdApp *app) {
+    char name[0x100];
+
+    sce_paf_private_memset(name, 0, sizeof(name));
+    UpdMakeTempDir(app, name);
+    UpdStrLocal root(D_00007C68);
+    VStr sub(name);
+    VStr dir(app->unk50);
+    VStr path = VStr(app->unk50) + D_00007C84 + "EBOOT.PBP";
+    sce_paf_private_printf(D_00005904, path.buf);
+    s32 fd = sceIoDopen(D_00007C88);
+    sceIoDclose(fd);
+    if (fd < 0) {
+        UpdMkdirs(app, (dir + D_00007C84).buf);
+    } else {
+        sceIoRename(D_00007C88, name);
+    }
+    app->unk4C = sceIoOpen(path.buf, 0x202, 0xF0FFF);
+    if (app->unk4C < 0) {
+        return 0xE;
+    }
+    return 0;
+}
 
 void func_00003F14(void *arg0) {
     sceIoClose(M2C_FIELD(arg0, s32 *, 0x4C));
@@ -76,7 +99,36 @@ void func_00004184(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_00005F34);
+// symbol: func_00005F34
+void UpdMakeTempDir(UpdApp *app, char *name) {
+    bool renamed = false;
+
+    sce_paf_private_strcpy(name, "_UPDATE");
+    UpdStrLocal base(D_00007C68);
+    char num[0x100];
+    app->unk50 = base.str + name;
+    for (;;) {
+        s32 fd = sceIoDopen(app->unk50.buf);
+        if (fd < 0) {
+            break;
+        }
+        sceIoDclose(fd);
+        struct {
+            u32 low;
+            u32 hi;
+        } clock;
+        if (sceKernelGetSystemTime(&clock) != 0) {
+            continue;
+        }
+        sce_paf_private_sprintf(num, "%010d%010d", clock.hi, clock.low);
+        renamed = true;
+        app->unk50 = base.str + name;
+        app->unk50.Append(num, sce_paf_private_strlen(num));
+    }
+    if (renamed) {
+        sce_paf_private_strcat(name, num);
+    }
+}
 
 VStrArray::VStrArray(const UpdAlloc &a) : data(0), count(0), capacity(0) {
 }

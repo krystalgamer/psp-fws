@@ -460,7 +460,31 @@ void func_00004F5C(VStrArray *a) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00005130);
+// symbol: func_00005130
+void VStrArray::Reserve(s32 n) {
+    if (data == 0) {
+        data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
+        capacity = n;
+        return;
+    }
+    VStr *nd = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
+    for (s32 i = 0; i < count; i++) {
+        VStr *src = &data[i];
+        VStr *p = &nd[i];
+        if (p != 0) {
+            new (p) VStr(*src);
+        }
+    }
+    for (s32 i = 0; i < count; i++) {
+        data[i].~VStr();
+    }
+    {
+        VStr *old = data;
+        sce_paf_private_free2(old);
+    }
+    data = nd;
+    capacity = n;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_00003AB4);
 

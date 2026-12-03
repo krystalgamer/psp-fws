@@ -155,7 +155,30 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000047C8);
+void func_000047C8(StrArr_00003E08 *a, s32 n) {
+    if (a->data == 0) {
+        a->data = (Str_00003E08 *) sce_paf_private_malloc2(n * sizeof(Str_00003E08));
+        a->capacity = n;
+        return;
+    }
+    Str_00003E08 *nd = (Str_00003E08 *) sce_paf_private_malloc2(n * sizeof(Str_00003E08));
+    for (s32 i = 0; i < a->count; i++) {
+        Str_00003E08 *src = &a->data[i];
+        Str_00003E08 *p = &nd[i];
+        if (p != 0) {
+            new (p) Str_00003E08((const VWStr &) *src);
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        a->data[i].~Str_00003E08();
+    }
+    {
+        Str_00003E08 *old = a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = nd;
+    a->capacity = n;
+}
 
 void VMap::Clear() {
     VMapNode *n = First();

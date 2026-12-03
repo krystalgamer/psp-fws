@@ -1135,7 +1135,7 @@ s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len);
 s32 func_00004580(void);
 s32 func_000046B8(void);
 void func_00004744(void);
-void func_000047C8(StrArr_00003E08 *a, s32 capacity);
+void func_000047C8(StrArr_00003E08 *a, s32 n);
 s32 func_000047E0(void);
 void func_00004924(void *arg0);
 s32 func_00004A18(void);
