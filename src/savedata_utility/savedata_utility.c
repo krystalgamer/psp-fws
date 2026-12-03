@@ -547,7 +547,21 @@ VStr &VStr::Assign(const char *s, s32 n) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00000BEC(s32 arg0) {
+    s32 o;
+    s32 a;
+
+    func_00009F14(*(void **) (D_000205B0 + 0x14), (paf::PhWidget *) arg0, (s32) func_00001700, D_000205B0);
+    ((void (*)(s32, s32, s32)) func_0001732C)(D_000205B0, arg0, D_000205B0);
+    func_00008E24(*(s32 *) (D_000205B0 + 0x28));
+    o = *(s32 *) (D_000205B0 + 0x1C);
+    a = *(s32 *) (D_000205B0 + 0x24);
+    func_00008974(a, arg0, (*(s32 (**)(s32)) (*(s32 *) o + 0x30))(o));
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000BEC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

@@ -2508,6 +2508,7 @@ void func_00000B14(void *arg0);
 void func_00000B34(struct Unk_func_00000B34_0 *arg0);
 M2C_UNK func_00000B9C(void *, s32);
 s32 func_00000BCC(M2C_UNK, s32);
+void func_00000BEC(s32 arg0);
 s32 func_00000C70(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);
 void func_00000C78(s32 a, SuEvent8 *ev);
 s32 func_00000C8C(void *arg0, s32 arg1);
@@ -2533,6 +2534,7 @@ void func_00001668(void *arg0, s32 arg1);
 void func_00001674(void);
 s32 func_00001680(s32);
 void func_000016F0(s32 arg0);
+void func_00001700(void);
 void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1);
 void func_000017BC(struct Unk_func_000017BC_0 *arg0, M2C_UNK arg1);
 M2C_UNK func_0000181C(void *, M2C_UNK);
@@ -2704,12 +2706,13 @@ s32 func_000082A4(s32 arg0);
 s32 func_000082C4(void *arg0, s32 arg1);
 s32 func_000084B0(s32, s32);
 s32 func_00008754(void *arg0, s32 arg1);
+void func_00008974(s32 a, s32 b, s32 c);
 #if FW_VERSION == 100
 s32 func_00008A68(void *arg0, u32 arg1);
 #endif
 s32 func_00008B84(void *arg0);
 void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_00008E24(s32);
+void func_00008E24(s32);
 s32 func_00008E40(s32 arg0);
 #if FW_VERSION == 100
 s32 func_00008E9C(s32 a0, s32 arg1);
