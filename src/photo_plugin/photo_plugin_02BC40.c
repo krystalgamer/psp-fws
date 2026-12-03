@@ -238,7 +238,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019210);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000177B4);
+// symbol: func_000177B4
+PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    PhIntMapPair kv;
+    kv.key = key;
+    return PhMapInsert(m, &kv).it.Value();
+}
 #endif
 
 #if FW_VERSION >= 150

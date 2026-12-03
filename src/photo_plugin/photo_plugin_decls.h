@@ -152,8 +152,21 @@ public:
 };
 class Class_000245B8 {
 public:
+    Class_000245B8();
     virtual ~Class_000245B8();
     PhBusyObj *obj;             /* +0x04 */
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    const char *plane;          /* +0x20 */
+    s32 unk24;
+    char name[0x14];            /* +0x28 */
+    u8 unk3C;
 };
 #endif
 
@@ -1690,6 +1703,11 @@ struct PhMapInsertResult {
 };
 PhIntMapNode *PhMapInsertNode(PhIntMap *m, const void *kv, bool *inserted) __asm__("func_0002CF10");
 PhMapInsertResult PhMapInsert(PhIntMap *m, const void *kv) __asm__("func_000179C8");
+struct PhIntMapPair {
+    s32 key;
+    PhMapVal *val;
+};
+PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) __asm__("func_000177B4");
 #endif
 
 typedef float f32;
@@ -2078,6 +2096,19 @@ struct Class_00024550_2 {
 };
 struct Class_000245B8 {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 pad1F[0x5];
+    s32 unk24;
+    u8 pad28[0x14];
+    u8 unk3C;
 };
 struct Class_000245B8_2 {
     void *vptr;
@@ -2373,6 +2404,7 @@ extern char D_00021DA4[];
 extern char D_00021DBC[];
 extern char D_00021DD0[];
 extern char D_00021DE8[];
+extern char D_000225F0[];
 extern char D_00022654[];
 extern char D_00022664[];
 extern char D_00022A0C[];
