@@ -2266,7 +2266,7 @@ M2C_UNK func_00003090(...);
 void func_0000328C(void);
 void func_00003488(void);
 void func_000034D4(void);
-s32 func_000035B0(void);
+void func_000035B0(void);
 void func_0000362C(s32 arg0);
 s32 func_00003668(void);
 void func_0000377C(void);

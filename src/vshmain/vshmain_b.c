@@ -676,7 +676,17 @@ void func_000034D4(void) {
     D_0001A978 = (s32) new paf::Module("flash0:/vsh/module/sysconf_plugin.prx", "sysconf_plugin_main", 1);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_b", func_000035B0);
+void func_000035B0(void) {
+    D_0001A95C = (s32) new paf::Module("flash0:/vsh/module/music_plugin.prx", "music_plugin_main", 1);
+    D_0001A960 = (s32) new paf::Module("flash0:/vsh/module/video_plugin.prx", "video_plugin_main", 1);
+    D_0001A964 = (s32) new paf::Module("flash0:/vsh/module/msvideo_plugin.prx", "msvideo_plugin_main", 1);
+    D_0001A96C = (s32) new paf::Module("flash0:/vsh/module/photo_plugin.prx", "photo_plugin_main", 1);
+    D_0001A970 = (s32) new paf::Module("flash0:/vsh/module/netconf_plugin.prx", "netconf_plugin_main", 1);
+    D_0001A974 = (s32) new paf::Module("flash0:/vsh/module/game_plugin.prx", "game_plugin_main", 1);
+    D_0001A968 = (s32) new paf::Module("flash0:/vsh/module/savedata_plugin.prx", "savedata_plugin_main", 1);
+    D_0001A97C = (s32) new paf::Module("flash0:/vsh/module/update_plugin.prx", "update_plugin_main", 1);
+    D_0001A984 = (s32) new paf::Module("flash0:/vsh/module/netplay_client_plugin.prx", "netplay_plugin_main", 1);
+}
 
 void func_0000377C(void) {
     s32 temp_s0;
