@@ -43,18 +43,29 @@ public:
 /* a cross-media-bar item */
 class PhXmItem : public PhWidget {
 public:
-    int SetLabelAlpha(float a, float t1, float t2);
+    PhXmItem(PhWidget *parent, PhAppear *appear);
+    void SetLabelAlpha(float a, float t1, float t2);
     int BlinkStart(float t);
+    int BlinkEnd(float t);
+    int IconSize(const vec4 &size, float t1, float t2);
+
+    u8 unk4[0x340 - 4];
 };
 class PhMicon : public PhWidget {
 public:
+    PhMicon(PhWidget *parent, PhAppear *appear);
     int GetMovie(MiconRCPtr<MovieResource> &movie) const;
     int GetMusic(MiconRCPtr<MusicResource> &music) const;
-    bool IsPlaying(int a) const;
+    int IsPlaying(int a) const;
     int Play();
     int Stop();
-    int SetMovie(MiconRCPtr<MovieResource> const &movie, bool b);
+    int SetMovie(MiconRCPtr<MovieResource> const &movie);
+    int SetChannels(int n);
     int SetMusic(MiconRCPtr<MusicResource> const &music);
+    void SetRepeat(int n);
+    void SetVolume(float v);
+
+    u8 unk4[0x330 - 4];
 };
 #if FW_VERSION == 100
 /* this module's template instances (common_gui_00164C) */
@@ -71,8 +82,15 @@ template <> SurfaceRCPtr<Surface>::SurfaceRCPtr(Surface *p);
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhPlane : public PhWidget {
+public:
+    PhPlane(PhWidget *parent, PhAppear *appear);
+
+    u8 unk4[0x330 - 4];
+};
 class PhModel : public PhWidget {
 public:
+    PhModel(PhWidget *parent, PhAppear *appear);
     int SetModel(void *model, int a);
     void SetCurrentMotion(int motion, float t);
     int SetFrameRepeat(int n);
@@ -80,6 +98,8 @@ public:
     float GetFrame() const;
     int SetFrameRate(float rate);
     int SetFrame(float frame);
+
+    u8 unk4[0x340 - 4];
 };
 }
 }
@@ -267,29 +287,35 @@ namespace vsh {
 /* a content information panel (layout checked for 1.00 only) */
 class ContentInfo {
 public:
+    ContentInfo(paf::PhWidget *parent, void *model, int type);
     ~ContentInfo();
     void Show(float a, float b);
     void InitPos();
     void Home(float t1, float t2);
+    void Menu(float t1, float t2);
+    void Info(float t1, float t2);
+    void Delete(float t1, float t2);
     void Hide(float t1, float t2);
     void DeleteMotion(float t1, float t2);
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
+    int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
 
-    s32 unk0;
+    paf::PhWidget *unk0;   /* parent */
     paf::PhWidget *unk4;
     paf::PhWidget *unk8;
     paf::PhWidget *unkC;
     paf::PhXmItem *unk10;
     paf::PhModel *unk14;
     paf::PhMicon *unk18;
-    s32 unk1C;
-    s32 unk20;
+    void (*unk1C)(void *arg);
+    void *unk20;
     s32 unk24;
     s32 unk28;
-    u8 unk2C;   /* shown */
+    bool unk2C; /* shown */
     vec4 unk30; /* icon position */
     vec4 unk40;
+    vec4 unk50;
 };
 }
 }
@@ -368,6 +394,7 @@ typedef struct MusicResource MusicResource;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
+typedef struct PhPlane PhPlane;
 typedef struct PhXmItem PhXmItem;
 typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
@@ -396,6 +423,9 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
+    void *vptr;
+};
+struct PhPlane {
     void *vptr;
 };
 struct PhXmItem {
@@ -433,6 +463,7 @@ extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern const char D_0000614C[];
 extern const float D_000061A0;
 extern const float D_000061A4;
 extern const float D_000061A8;
@@ -442,6 +473,18 @@ extern const float D_000061B4;
 extern void *D_00006228[];
 extern void *D_00006294[];
 extern s32 D_00006300;
+#ifdef __cplusplus
+extern vec4 D_00006330[2][3];
+#endif
+#ifdef __cplusplus
+extern vec4 D_00006390[2][3];
+#endif
+#ifdef __cplusplus
+extern vec4 D_000063F0[2][4];
+#endif
+#ifdef __cplusplus
+extern vec4 D_00006470[2][4];
+#endif
 #ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif
@@ -519,7 +562,7 @@ void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg);
 #endif
-M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
+void func_00002C7C(s32 initialize, s32 priority);
 void func_00002CE8(void);
 void func_00002D08(void);
 void func_00002D28(M2C_UNK **arg0);

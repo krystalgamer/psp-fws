@@ -418,7 +418,9 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 __asm__(".globl _ZTV14Class_00008148\n_ZTV14Class_00008148 = D_00008148 - 8\n");
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00002C7C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00007FB8);
@@ -430,9 +432,34 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 __asm__(".globl _ZTV14Class_00008148\n_ZTV14Class_00008148 = D_00008148 - 8\n");
 #endif
 
+#if FW_VERSION == 100
+/* the OptionMenu layout tables ([hd][type]): their constructors are this TU's static initialization
+   (func_00002C7C, called by _GLOBAL__I func_00002CE8 from .ctors); the unit owns their .bss and .ctors entry */
+vec4 D_00006330[2][3] = {
+    {vec4(370.0f, 0.0f, 0.0f, 1.0f), vec4(330.0f, 0.0f, 0.0f, 1.0f), vec4(185.0f, 0.0f, 0.0f, 1.0f)},
+    {vec4(360.0f, 0.0f, 0.0f, 1.0f), vec4(330.0f, 0.0f, 0.0f, 1.0f), vec4(175.0f, 0.0f, 0.0f, 1.0f)},
+};
+vec4 D_00006390[2][3] = {
+    {vec4(100.0f, 0.0f, 0.0f, 1.0f), vec4(140.0f, 0.0f, 0.0f, 1.0f), vec4(100.0f, 0.0f, 0.0f, 1.0f)},
+    {vec4(110.0f, 0.0f, 0.0f, 1.0f), vec4(140.0f, 0.0f, 0.0f, 1.0f), vec4(110.0f, 0.0f, 0.0f, 1.0f)},
+};
+vec4 D_000063F0[2][4] = {
+    {vec4(-166.0f, 0.0f, 0.0f, 1.0f), vec4(-240.0f, 0.0f, 0.0f, 1.0f), vec4(-56.0f, 0.0f, 0.0f, 1.0f),
+     vec4(-130.0f, 0.0f, 0.0f, 1.0f)},
+    {vec4(-166.0f, 0.0f, 0.0f, 1.0f), vec4(-240.0f, 0.0f, 0.0f, 1.0f), vec4(-46.0f, 0.0f, 0.0f, 1.0f),
+     vec4(-120.0f, 0.0f, 0.0f, 1.0f)},
+};
+vec4 D_00006470[2][4] = {
+    {vec4(36.0f, 272.0f, 0.0f, 1.0f), vec4(74.0f, 272.0f, 0.0f, 1.0f), vec4(296.0f, 272.0f, 0.0f, 1.0f),
+     vec4(74.0f, 272.0f, 0.0f, 1.0f)},
+    {vec4(46.0f, 272.0f, 0.0f, 1.0f), vec4(74.0f, 272.0f, 0.0f, 1.0f), vec4(286.0f, 272.0f, 0.0f, 1.0f),
+     vec4(74.0f, 272.0f, 0.0f, 1.0f)},
+};
+#else
 void func_00002CE8(void) {
     func_00002C7C(1, 0xFFFF);
 }
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000072AC(void) {

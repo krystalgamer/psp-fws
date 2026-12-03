@@ -10,7 +10,7 @@ _ZN3vsh30SetButtonNavigationString_BackEPKw = 0x00000318; // type:func
 _ZN3vsh32SetButtonNavigationString_OptionEPKw = 0x000003A8; // type:func
 _ZN3vsh12BusyIcon_IncEv = 0x0000053C; // type:func
 _ZN3vsh12BusyIcon_DecEv = 0x00000584; // type:func
-sceVshCommonGui_35D57A35 = 0x00000E0C; // type:func
+_ZN3vsh11ContentInfoC1EPN3paf8PhWidgetEPvi = 0x00000E0C; // type:func
 _ZN3vsh11ContentInfoD1Ev = 0x000016D8; // type:func
 _ZN3vsh11ContentInfo7InitPosEv = 0x00001764; // type:func
 _ZN3vsh11ContentInfo4ShowEff = 0x00001B7C; // type:func
@@ -166,5 +166,5 @@ func_00002C7C = 0x000053C8; // type:func rom:0x5448
 func_00002CE8 = 0x000056DC; // type:func rom:0x575C
 func_00002D60 = 0x000056FC; // type:func rom:0x577C
 func_00002DB8 = 0x00005754; // type:func rom:0x57D4
-func_000005CC_v100 = 0x000005CC; // type:func rom:0x64C
+_ZN3vsh11ContentInfoC2EPN3paf8PhWidgetEPvi = 0x000005CC; // type:func rom:0x64C
 // shared names (tools/add_version.py) end

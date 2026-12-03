@@ -1609,6 +1609,33 @@ struct D_00065E24_s {
 #define LAYOUT_250_P12 0
 #endif
 
+/* interface 1 of the D_000615CC plugin */
+typedef struct MvOsdIface {
+    void (*unk0)(s32 mode);
+    void *unk4[5];
+    void (*unk18)(s32 event);
+    void *unk1C;
+    void (*unk20)(s32 a, s32 b, float t);
+} MvOsdIface;
+
+/* the system_plugin's interface 1 as seen by the player (OSD/infobar control) */
+typedef struct MvSysIface {
+    void *unk0[6];
+    void (*unk18)(s32 event);
+    void *unk1C[3];
+    void (*unk28)(s32 a, float t);
+    void (*unk2C)(s32 a, float t);
+    void *unk30;
+    void (*unk34)(s32 a, float t);
+} MvSysIface;
+
+/* the system_plugin's interface 1 (page attach hooks) */
+typedef struct MvViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} MvViewHooks;
+
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100
@@ -1671,7 +1698,9 @@ struct Unk_D_00065E04 {
 };
 
 struct Unk_D_000663E8 {
-    u8 pad0[0x20];
+    u8 pad0[0x4];
+    s32 unk4;       /* the player view */
+    u8 pad8[0x18];
     s32 unk20;
     u8 pad24[0x1F];
     u8 unk43;
@@ -4589,6 +4618,12 @@ extern M2C_UNK D_0004920C;
 #if FW_VERSION == 100
 extern M2C_UNK D_000493E0;
 #endif
+#if FW_VERSION == 100
+extern const paf::EventFunctionEntry D_000493F8[];
+#endif
+#if FW_VERSION == 100
+extern u8 D_0004959C[];
+#endif
 extern s32 D_000495C8;
 extern s32 D_0004965C;
 extern s32 D_000496A4;
@@ -4608,7 +4643,14 @@ extern s32 D_0004E51C;
 extern s32 D_0004E520;
 extern s32 D_0004E524;
 extern func_ptr D_0006124C[];
+#if FW_VERSION == 100
+extern const char D_000615CC[];
+#else
 extern M2C_UNK D_000615CC;
+#endif
+#if FW_VERSION == 100
+extern const char D_000615DC[];
+#endif
 extern M2C_UNK D_00061A80;
 extern s32 D_00061AA8;
 extern s32 D_00061BA0;
@@ -4618,6 +4660,18 @@ extern s32 D_00062138;
 extern s32 D_00062180;
 extern s32 D_000621A8;
 extern M2C_UNK D_000621C8;
+#if FW_VERSION == 100
+extern const char D_00062330[];
+#endif
+#if FW_VERSION == 100
+extern char D_00062510[];
+#endif
+#if FW_VERSION == 100
+extern char D_00062528[];
+#endif
+#if FW_VERSION == 100
+extern char D_00062550[];
+#endif
 extern M2C_UNK D_00062608;
 extern s32 D_000628C0;
 extern s32 D_00062998;
@@ -4911,6 +4965,9 @@ s32 func_000004F8(void);
 M2C_UNK func_000009D0(s32, M2C_UNK, M2C_UNK);
 s32 func_00000AD0(void);
 void func_00000BF0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+void func_00000C38(s32 text, s32 flags, void (*cb)(void));
+#endif
 s32 func_00000CF4(void);
 s32 func_00000E24(void);
 void func_00000E5C(void);
@@ -4931,13 +4988,34 @@ void func_0000148C(void);
 M2C_UNK func_000014C0(M2C_UNK);
 s32 func_00001980(s32);
 s32 func_0000198C(s32);
-M2C_UNK func_00001A44(s32);
+#if FW_VERSION == 100
+void func_00001A44(s32 mode);
+#endif
 void func_00001A70(void);
+#if FW_VERSION == 100
+void func_00001AD0(u8 show, s32 mode);
+#else
 s32 func_00001AD0(s32, s32);
+#endif
+#if FW_VERSION == 100
+void func_00001B80(u8 show, s32 mode);
+#endif
 void func_00001C08(void **arg0);
 void func_00001C30(void **arg0);
 s32 func_00001E3C(s32, s32, s32);
+#if FW_VERSION == 100
+void func_00001ED0(u8 show);
+#endif
 void func_00001F84(void);
+#if FW_VERSION == 100
+s32 func_000020D0(s32 mode);
+#endif
+#if FW_VERSION == 100
+void func_000021FC(void);
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00002254(paf::View *view);
+#endif
 void func_00002844(s32 arg0);
 void func_00002868(s32 *arg0, s32 arg1);
 M2C_UNK func_00002888(...);
@@ -5085,10 +5163,17 @@ M2C_UNK func_0000D698(s32);
 void func_0000D69C(void *arg0);
 s32 func_0000D6DC(s32, s32);
 void func_0000D72C(void);
+#if FW_VERSION == 100
+void func_0000D938(Unk_D_000663E8 *o, s32 mode);
+#else
 M2C_UNK func_0000D938(Unk_D_000663E8 *, M2C_UNK);
+#endif
 void func_0000D944(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000D9A0(void *arg0);
 s32 func_0000D9D8(s32, s32);
+#if FW_VERSION == 100
+void func_0000DA00(void);
+#endif
 void func_0000DA28(void);
 void func_0000DA48(s32 **arg0);
 void func_0000DA58(s32 **arg0);

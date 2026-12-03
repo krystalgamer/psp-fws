@@ -13007,7 +13007,14 @@ u8 func_00025B24(void) {
 }
 #endif
 
+#if FW_VERSION < 250
+void func_000220D0(paf::View *view) {
+    D_000308B8 = view;
+    view->SetEventHandler(D_000301E0);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_000220D0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000180C8);
@@ -13040,7 +13047,14 @@ void func_00022164(void) {
 }
 #endif
 
+#if FW_VERSION < 350
+void func_0002216C(paf::View *view) {
+    D_000308BC = view;
+    view->SetEventHandler(D_00030204);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0002216C);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain", func_00015544);

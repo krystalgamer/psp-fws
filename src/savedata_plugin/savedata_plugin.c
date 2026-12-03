@@ -1051,7 +1051,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002130);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00001E10(u8 ok) {
+    paf::View *v = paf::View::Find(D_00021AE8);
+    if (v != 0) {
+        SuSysIf *i = (SuSysIf *) v->GetInterface(1);
+        if (i != 0) {
+            if (ok) {
+                i->unk18(10);
+            } else {
+                i->unk18(11);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E10);
+#endif
 #endif
 
 #if FW_VERSION >= 282
