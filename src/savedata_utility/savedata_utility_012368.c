@@ -427,7 +427,20 @@ s32 func_00013388(const char *a, const char *b) {
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013388);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00018E3C(s32 arg0) {
+    const char *name = (const char *) arg0;
+    if (name[0] == '.') {
+        return 0;
+    }
+    if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
+        return 0;
+    }
+    return name[0] == '_' ? 2 : 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00018E3C);
+#endif
 
 s32 func_00013480(void) {
     s32 temp_v0;

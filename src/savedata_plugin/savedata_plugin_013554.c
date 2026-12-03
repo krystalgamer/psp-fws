@@ -403,7 +403,16 @@ s32 func_00014574(const char *a, const char *b) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000154C8);
+s32 func_000154C8(s32 arg0) {
+    const char *name = (const char *) arg0;
+    if (name[0] == '.') {
+        return 0;
+    }
+    if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
+        return 0;
+    }
+    return name[0] == '_' ? 2 : 1;
+}
 
 s32 func_0001466C(void) {
     s32 temp_v0;

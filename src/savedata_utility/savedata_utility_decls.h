@@ -3261,6 +3261,7 @@ s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
+s32 sceIoRmdir(const char *path);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
@@ -3286,6 +3287,7 @@ s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
+s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus

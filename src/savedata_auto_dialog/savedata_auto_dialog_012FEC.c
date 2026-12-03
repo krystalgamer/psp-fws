@@ -405,7 +405,16 @@ s32 func_0001400C(const char *a, const char *b) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_0001409C);
+s32 func_0001409C(s32 arg0) {
+    const char *name = (const char *) arg0;
+    if (name[0] == '.') {
+        return 0;
+    }
+    if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
+        return 0;
+    }
+    return name[0] == '_' ? 2 : 1;
+}
 
 s32 func_00014104(void) {
     s32 temp_v0;

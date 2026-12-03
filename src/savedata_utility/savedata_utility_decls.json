@@ -862,6 +862,7 @@
   "sceIoRead": "s32 sceIoRead(s32 fd, void *buf, s32 size);",
   "sceIoRemove": "s32 sceIoRemove(const char *path);",
   "sceIoRename": "s32 sceIoRename(const char *from, const char *to);",
+  "sceIoRmdir": "s32 sceIoRmdir(const char *path);",
   "sceIoUnassign": "M2C_UNK sceIoUnassign(M2C_UNK *);",
   "sceIoWrite": "s32 sceIoWrite(s32 fd, const void *data, u32 size);",
   "sceKernelCreateVpl": "s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);",
@@ -887,6 +888,7 @@
   "sce_paf_private_qsort": "M2C_UNK sce_paf_private_qsort();",
   "sce_paf_private_sprintf": "s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);",
   "sce_paf_private_strlen": "s32 sce_paf_private_strlen(s32);",
+  "sce_paf_private_strncmp": "s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);",
   "sce_paf_private_wcslen": "s32 sce_paf_private_wcslen(s32);"
  },
  "types": {
