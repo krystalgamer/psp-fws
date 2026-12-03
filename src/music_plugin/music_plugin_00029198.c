@@ -4735,7 +4735,14 @@ s32 func_00035D38(void *arg0, s32 arg1) {
     return var_a2;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035D8C);
+s32 func_00035D8C(const char *arg0) {
+    s32 buf[0x18];
+    s32 r = sceIoGetstat(arg0, buf);
+    if (r < 0) {
+        return r;
+    }
+    return buf[2];
+}
 
 Class_0005E738::Class_0005E738() {
     M2C_FIELD(this, s32 *, 0x28) = 0;

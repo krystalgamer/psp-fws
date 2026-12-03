@@ -1457,7 +1457,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000420D8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003E870);
+s32 func_0003E870(const char *arg0) {
+    char buf[0x60];
+    return sceIoGetstat(arg0, buf) == 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003E890);
 #endif

@@ -2756,7 +2756,12 @@ s32 func_00015B1C(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/music_plugin", func_000145F0);
+s32 func_000145F0(paf::PhWidget *arg0, const char *arg1) {
+    if ((const char *) D_0006158C == arg1) {
+        return 1;
+    }
+    return arg0->IsInherit(arg1);
+}
 
 s32 func_0001461C(void) {
     return D_0006158C;
@@ -3167,7 +3172,11 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000171A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001727C);
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_000172D0);
+s32 func_000172D0(u8 *arg0, s32 arg1) {
+    s32 out[8];
+    func_000186A0(out, arg0 + 0xC, &arg1);
+    return out[0] != 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
