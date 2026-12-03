@@ -263,6 +263,8 @@ __asm__(".globl _ZTV14Class_0005CF08\n_ZTV14Class_0005CF08 = D_0005CF08 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001B61C", D_0005CF20);
 
+__asm__(".globl _ZTV14Class_0005CF20\n_ZTV14Class_0005CF20 = D_0005CF20 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0001B61C", D_0005CF38);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001B61C", D_0005CF3C);

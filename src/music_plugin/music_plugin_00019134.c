@@ -233,11 +233,12 @@ void _ZN14Class_0005CF20C1Ev(void *arg0) {
     sce_paf_private_memset(arg0 + 0x14, 0, 0x41);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", _ZN14Class_0005CF20D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", _ZN14Class_0005CF20D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", _ZN14Class_0005CF20D0Ev);
+Class_0005CF20::~Class_0005CF20() {
+    if (M2C_FIELD(this, char **, 0x10)) {
+        delete[] M2C_FIELD(this, char **, 0x10);
+        M2C_FIELD(this, char **, 0x10) = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A128);
 
