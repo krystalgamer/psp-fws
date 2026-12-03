@@ -428,6 +428,8 @@ public:
 };
 class UpdWStrLocal {
 public:
+    UpdWStrLocal() {}
+    UpdWStrLocal(const u16 *s) : str(s) {}
     VWStr str;
     s32 unk08[3];
 };
@@ -435,6 +437,9 @@ public:
 
 #ifdef __cplusplus
 void UpdShowError(void) __asm__("func_00002D84");
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -524,6 +529,8 @@ extern char D_00005500[];
 extern char D_0000551C[];
 extern const char D_0000555C[];
 extern char D_0000556C[];
+extern const u16 D_00005584[];
+extern const u16 D_00005588[];
 extern char D_00005594[];
 extern char D_000055B4[];
 extern char D_000055D0[];
@@ -548,6 +555,7 @@ extern u8 D_00005AC5;
 #if FW_VERSION == 100
 extern paf::Module *D_00005AC8;
 #endif
+extern s32 D_00005ACC;
 #if FW_VERSION == 100
 extern UpdApp *D_00005AD0;
 #endif
@@ -635,8 +643,11 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 void UpdCancel(s32 arg) __asm__("func_000003D4");
+void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
+bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
@@ -831,6 +842,7 @@ s32 sceUpdateDownloadEnd(void);
 s32 sceUpdateDownloadInit(void);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 M2C_UNK sce_paf_private_free(...);
@@ -845,6 +857,7 @@ s32 sce_paf_private_strlen(const char *s);
 int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 char *sce_paf_private_strncpy(char *d, const char *s, s32 n);
 char *sce_paf_private_strstr(const char *s, const char *t);
+s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);
 s32 sce_paf_private_wcslen(s32);
 M2C_UNK vsh_388428D3(s32);
 M2C_UNK vsh_475ABD41(s32);

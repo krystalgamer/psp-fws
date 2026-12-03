@@ -1889,7 +1889,48 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002B24);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+// symbol: func_000019CC
+void UpdErrorDialog(const char *msg, s32 err, s32 flag) {
+    UpdApp *app;
+    paf::View *view;
+    const char *page;
+    paf::PhWidget *w;
+
+    if (D_00005AC5 != 0) {
+        return;
+    }
+    if (flag == 0) {
+        D_00005AC5 = 1;
+    }
+    app = func_00005364();
+    view = app->unk0;
+    page = 0;
+    if (app->unk4.count != 0) {
+        VStr *top = app->unk4.data + app->unk4.count;
+        page = top[-1].buf;
+    }
+    if (page == 0) {
+        page = D_0000743C;
+    }
+    w = (paf::PhWidget *) view->PageRoot(page);
+    D_00005ACC = flag;
+    UpdWStrLocal text((const u16 *) scePaf_BB3CBD19(view, msg, -1));
+    if (err != 0) {
+        u16 buf[0xC];
+        text.str.Append(D_00005584, sce_paf_private_wcslen((s32) D_00005584));
+        sce_paf_private_swprintf(buf, 0xC, D_00005588, err);
+        VWStr num(buf);
+        text.str.Append(num.buf, num.len);
+    }
+    D_00005AB0 = UpdSetBackString(vsh::GetString_Back((Locale) -1));
+    D_00005AAC = UpdShowEnter(false);
+    D_00005AAD = UpdShowBack(true);
+    sceVshCommonGui_1A6F3382(w, &text.str, 2, func_00002B24, 0, 0, &D_00005ACC);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000019CC);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002BFC);
 #endif
