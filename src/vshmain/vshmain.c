@@ -7342,7 +7342,25 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00009DA8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00007A58);
+// symbol: func_00007A58
+static inline bool VmPlaying(VmMainContent *c) {
+    if (c->micon != NULL) {
+        return c->micon->IsPlaying(0);
+    }
+    return false;
+}
+void func_00007A58(s32 result, s32 b, s32 c, void *arg) {
+    if (result == 0) {
+        if (arg == NULL) {
+            if (func_00015B4C(D_0003089C) && D_0003089C->unk54) {
+                if (!VmPlaying(D_0003089C->unk70)) {
+                    func_0000CAFC(D_0003089C);
+                }
+            }
+        }
+    }
+    func_00013170(0);
+}
 #endif
 
 #if FW_VERSION < 103

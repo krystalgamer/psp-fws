@@ -1067,7 +1067,7 @@ public:
 namespace paf {
 class PhMicon {
 public:
-    int IsPlaying(int) const;
+    bool IsPlaying(int) const;
 };
 class PhXmBar : public PhWidget {
 public:
