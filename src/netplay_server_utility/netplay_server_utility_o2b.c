@@ -88,37 +88,154 @@ Class_00004490_2::Class_00004490_2(int n)
     arr.Reserve(n);
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_0000320C);
-
-void func_000032A0(Class_00004490_2 *p) {
-    p->unk4 = 0;
-    p->unk8 = 0;
-    p->unkC = 0;
-    p->unk10 = 0;
-    p->unk14 = 0;
-    p->unk18 = 0;
-    p->unk1C = 0;
+void Class_00004490_2::Init(paf::View *view) {
+    unk4 = view;
+    unk8 = paf::View::Find("system_plugin");
+    if (unk8 != 0) {
+        unk10 = ((paf::View *) unk8)->GetInterface(1);
+    }
+    unkC = paf::View::Find("topmenu_plugin");
+    if (unkC != 0) {
+        unk14 = (NsuHandler *) ((paf::View *) unkC)->GetInterface(1);
+    }
+    unk1C = 0;
+    unk18 = unk4->resource;
+    unk1C = 0;
+    arr.Clear();
 }
 
-void func_000025E4(void *arg0) {
-    ((paf::View *) (M2C_FIELD(arg0, s32 *, 4)))->paf::View::PageCloseAll();
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    func_00003558(arg0 + 0x20);
+void Class_00004490_2::Term() {
+    unk4 = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk1C = 0;
 }
 
-s32 func_000032F8(Class_00004490_2 *p, s32 arg) {
-    p->vfunc10();
-    p->unk14->unk0(arg);
+void Class_00004490_2::CloseAll() {
+    unk4->PageCloseAll();
+    unk1C = 0;
+    arr.Clear();
+}
+
+int Class_00004490_2::ReturnTopmenu(int arg) {
+    CloseAll();
+    unk14->unk0(arg);
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_00003344);
+s32 Class_00004490_2::PushPage(const char *page) {
+    Arr_00003514 *a = &arr;
+    s32 root;
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_00003450);
+    if (a->count == 0) {
+        NsuStrLocal s;
+        s.str.Assign(page);
+        a->PushBack(s.str);
+    } else {
+        Str_000005CC *top = arr.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
+            NsuStrLocal s;
+            s.str.Assign(page);
+            a->PushBack(s.str);
+        }
+    }
+    unk4->PageOpen(page, 0, 0);
+    root = unk4->PageRoot(page);
+    if (root != 0) {
+        unk1C = root;
+        unk4->PageActivate(page);
+    } else {
+        Str_000005CC *top = arr.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
+            a->PopBack();
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_00002838);
+s32 Class_00004490_2::PopPage() {
+    Arr_00003514 *a = &arr;
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_0000297C);
+    if ((u32) a->count < 2) {
+        ReturnTopmenu(2);
+    } else {
+        Str_000005CC *top = arr.data + a->count;
+        const char *name;
+        s32 page;
+
+        unk4->PageClose(top[-1].buf);
+        a->PopBack();
+        Str_000005CC *top2 = arr.data + a->count;
+        name = top2[-1].buf;
+        page = unk4->PageRoot(name);
+        if (__builtin_expect(page != 0, 1)) {
+            unk1C = page;
+            unk4->PageActivate(name);
+        } else {
+            unk1C = 0;
+        }
+    }
+    return 0;
+}
+
+s32 Class_00004490_2::ReplacePage(const char *page) {
+    Arr_00003514 *a = &arr;
+    s32 root;
+
+    if (__builtin_expect(a->count != 0, 0)) {
+        Str_000005CC *top = arr.data + a->count;
+        unk4->PageClose(top[-1].buf);
+        a->PopBack();
+    }
+
+    if (a->count == 0) {
+        NsuStrLocal s;
+        s.str.Assign(page);
+        a->PushBack(s.str);
+    } else {
+        Str_000005CC *top = arr.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
+            NsuStrLocal s;
+            s.str.Assign(page);
+            a->PushBack(s.str);
+        }
+    }
+    unk4->PageOpen(page, 0, 0);
+    root = unk4->PageRoot(page);
+    if (__builtin_expect(root != 0, 1)) {
+        unk1C = root;
+        unk4->PageActivate(page);
+    } else {
+        Str_000005CC *top = arr.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
+            a->PopBack();
+        }
+    }
+    return 0;
+}
+
+void Class_00004490_2::Dump() {
+    Arr_00003514 *a = &arr;
+    Arr_00003514::Iter it;
+
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", a->count);
+    it = arr.Begin();
+    for (;;) {
+        Arr_00003514::Iter end = arr.End();
+        if (!(it != end)) {
+            break;
+        }
+        sce_paf_private_printf("\t%s\n", it->buf);
+        it++;
+    }
+    sce_paf_private_printf("----- dump ----------------------A--\n");
+}
+
+/* two zero words end this object's rodata */
+__asm__(".section .rodata\n.space 8\n.previous");
 
 Arr_00003514::Arr_00003514(const VAlloc &a) : data(NULL), count(0), capacity(0) {
 }

@@ -205,7 +205,7 @@ void func_0000149C(paf::PhWidget *w) {
 }
 
 Str_000017D0::~Str_000017D0() {
-    if (this->buf != &PRX_ZERO) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

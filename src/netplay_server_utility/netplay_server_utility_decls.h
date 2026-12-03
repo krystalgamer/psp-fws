@@ -92,28 +92,47 @@ typedef struct NsuViewHooks {
     void (*unk20)(paf::View *);
 } NsuViewHooks;
 
-/* the wide string behind Str_000017D0 (buf, len) */
-typedef struct NsuWStr {
+#ifdef __cplusplus
+#if FW_VERSION == 100
+extern "C" char PRX_ZERO;
+/* a wide string (VWStr; empty = the PRX_ZERO sentinel); real name unknown */
+class Str_000017D0 {
+public:
     u16 *buf;
     s32 len;
-} NsuWStr;
-
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_000005CC {
-public:
-    char *buf;
-    ~Str_000005CC();
+    Str_000017D0() {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+    }
+    ~Str_000017D0();
+    Str_000017D0 &Assign(const u16 *s) __asm__("func_00001528");
+    Str_000017D0 &Assign(const u16 *s, s32 n) __asm__("func_000018EC");
+    Str_000017D0 &operator=(const Str_000017D0 &o) __asm__("func_00001850");
 };
-#endif
-
-#ifdef __cplusplus
+#else
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000017D0 {
 public:
     char *buf;
     ~Str_000017D0();
 };
+#endif
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+/* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
+class NsuWStrLocal {
+public:
+    NsuWStrLocal() {}
+    NsuWStrLocal(const u16 *s) {
+        str.Assign(s);
+    }
+
+    Str_000017D0 str;
+    s32 unk08[3];
+};
+#endif
 #endif
 
 struct Unk_D_00003D0C {
@@ -190,31 +209,56 @@ struct Unk_func_00003514_0 {
 };
 
 #ifdef __cplusplus
+extern "C" char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
     char *buf;
     s32 len;
     VStr &Assign(const char *s, s32 n);
+#if FW_VERSION == 100
+    VStr &Assign(const char *s) __asm__("func_000036E8");
+#endif
     VStr &operator=(const VStr &o) __asm__("func_0000385C");
 };
 #endif
 
 #ifdef __cplusplus
 #if FW_VERSION == 100
-extern "C" char PRX_ZERO;
-/* an array element (1.00: a VStr-like string + one word); real type unknown. The member string is destroyed
-   through Str_000005CC's D1 */
-struct VArrElem {
-    Str_000005CC str;
-    s32 len;
+/* a VStr with one more word: the page-stack element (only its D1 is in the binary) */
+class Str_000005CC : public VStr {
+public:
     s32 unk8;
-    VArrElem(const VArrElem &o) {
-        str.buf = &PRX_ZERO;
+    Str_000005CC() {
+        buf = &PRX_ZERO;
         len = 0;
-        *(VStr *) this = *(const VStr *) &o;
     }
+    Str_000005CC(const Str_000005CC &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    ~Str_000005CC();
 };
+/* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
+class NsuStrLocal {
+public:
+    Str_000005CC str;
+    s32 unk0C[2];
+};
+#else
+/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
+class Str_000005CC {
+public:
+    char *buf;
+    ~Str_000005CC();
+};
+#endif
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+typedef Str_000005CC VArrElem;
 #else
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
 struct VArrElem {
@@ -235,6 +279,33 @@ public:
     s32 count;
     s32 capacity;
     Arr_00003514(const VAlloc &a = VAlloc());
+#if FW_VERSION == 100
+    /* iterator (a class with a user copy ctor: kept in memory) */
+    class Iter {
+    public:
+        VArrElem *p;
+        Iter() {}
+        Iter(VArrElem *q) : p(q) {}
+        Iter(const Iter &o) : p(o.p) {}
+        bool operator!=(const Iter &o) const {
+            return p != o.p;
+        }
+        Iter operator++(int) {
+            Iter old(*this);
+            p++;
+            return old;
+        }
+        VArrElem *operator->() const {
+            return p;
+        }
+    };
+    Iter Begin() {
+        return Iter(data);
+    }
+    Iter End() {
+        return Iter(data + count);
+    }
+#endif
     void Reserve(int n) __asm__("func_00003524");
     void Grow(int n) __asm__("func_00003738");
     void Clear() __asm__("func_00003558");
@@ -245,7 +316,8 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtables are data: _ZTV16Class_00004490_2 = D_00004490 - 8, _ZTV14Class_00004490 = D_000043B8 - 8 */
+/* the page manager (twin of netplay_client_plugin's Class_0000E6C0_2).
+   vtables are data: _ZTV16Class_00004490_2 = D_00004490 - 8, _ZTV14Class_00004490 = D_000043B8 - 8 */
 class Class_00004490_2 {
 public:
     Class_00004490_2(int n);
@@ -255,10 +327,21 @@ public:
 #else
     virtual ~Class_00004490_2() {}
 #endif
+#if FW_VERSION == 100
+    virtual void Init(paf::View *view) __asm__("func_0000320C");
+    virtual void Term() __asm__("func_000032A0");
+    virtual void CloseAll() __asm__("func_000025E4");
+    virtual int ReturnTopmenu(int arg) __asm__("func_000032F8");
+    virtual s32 PushPage(const char *page) __asm__("func_00003344");
+    virtual s32 PopPage() __asm__("func_00003450");
+    virtual s32 ReplacePage(const char *page) __asm__("func_00002838");
+    void Dump() __asm__("func_0000297C");
+#else
     virtual void vfunc08();                 /* func_0000320C */
     virtual void vfunc0C();                 /* func_000032A0: clear */
     virtual void vfunc10();                 /* func_000025E4: close */
     virtual int vfunc14(int arg);           /* func_000032F8 */
+#endif
 
     paf::View *unk4;
     s32 unk8;  /* the system_plugin view */
@@ -275,6 +358,10 @@ class Class_00004490 : public Class_00004490_2 {
 public:
     Class_00004490(int n);
     virtual ~Class_00004490();
+#if FW_VERSION == 100
+    virtual void Init(paf::View *view) __asm__("func_000019A8");
+    virtual void Term() __asm__("func_000019C4");
+#endif
 };
 #endif
 
@@ -284,6 +371,8 @@ typedef void (*func_ptr)(void);
 typedef struct Arr_00003514 Arr_00003514;
 typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
+typedef struct NsuStrLocal NsuStrLocal;
+typedef struct NsuWStrLocal NsuWStrLocal;
 typedef struct PhScene PhScene;
 typedef struct Str_000005CC Str_000005CC;
 typedef struct Str_000017D0 Str_000017D0;
@@ -312,11 +401,23 @@ struct Class_00004490_2 {
     s32 unk18;
     s32 unk1C;
 };
+struct NsuStrLocal {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unk0C[2];
+};
+struct NsuWStrLocal {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
+};
 struct PhScene {
     void *vptr;
 };
 struct Str_000005CC {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct Str_000017D0 {
     void *vptr;
@@ -335,6 +436,12 @@ extern M2C_UNK D_000037C0;
 extern M2C_UNK D_000037E4;
 #if FW_VERSION == 100
 extern const char D_0000381C[];
+#endif
+#if FW_VERSION == 100
+extern const u16 D_00003A24[];
+#endif
+#if FW_VERSION == 100
+extern const u16 D_00003A3C[];
 #endif
 #if FW_VERSION == 100
 extern u8 D_00003BD8;
@@ -362,6 +469,9 @@ extern vsh::MessageDialog *D_00003D20;
 #endif
 extern M2C_UNK D_00003D24;
 extern s32 D_00003D28;
+#if FW_VERSION == 100
+extern u16 D_00003D2C[];
+#endif
 extern s32 D_00003E2C;
 extern M2C_UNK D_00003E30;
 extern u8 D_00003E38[0x80];
@@ -484,27 +594,36 @@ void func_0000149C(paf::PhWidget *w);
 #else
 void func_0000149C(void);
 #endif
+#if FW_VERSION != 100
 void func_00001528(s32 arg0, s32 arg1);
+#endif
 void func_000016C8(void);
 void func_000016D4(void);
 void func_00001714(void);
 void func_0000171C(void);
 void func_00001724(void);
 void func_0000172C(s32 arg0);
+#ifdef __cplusplus
+s32 func_00001770(paf::PhWidget *plane, s32 n, void (*cb)(void), s32 a3);
+#endif
 void func_00001790(s32 arg0);
 s32 func_000017D0(s32);
 void func_00001800(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
-NsuWStr *func_00001850(NsuWStr *dst, const NsuWStr *src);
-#endif
 void func_0000186C(u8 arg0, float arg1);
 /* func_000018CC passes only the first argument (f12 left as is) */
 void func_0000186C_1(s32) __asm__("func_0000186C");
 void func_000018CC(void);
+#if FW_VERSION != 100
 M2C_UNK func_000018EC(s32, s32, s32);
+#endif
 void func_0000192C(void);
+u32 func_000019A0(const char *src, s32 unused, u16 *dst, u32 max);
+#if FW_VERSION != 100
 void func_000019A8(Class_00004490_2 *p, paf::View *view);
+#endif
+#if FW_VERSION != 100
 void func_000019C4(Class_00004490_2 *p);
+#endif
 s32 func_00001A3C(void *arg0);
 s32 func_00001A44(void *arg0);
 s32 func_00001A4C(void *arg0);
@@ -557,7 +676,9 @@ s32 func_000023E0(void);
 s32 func_00002468(void);
 s32 func_00002534(s32 a, s32 b, s32 c);
 s32 func_000025AC(u8 **out);
+#if FW_VERSION != 100
 void func_000025E4(void *arg0);
+#endif
 s32 func_00002638(void);
 s32 func_000026F8(void);
 s32 func_00002A38(void);
@@ -572,13 +693,23 @@ void func_00002DB4(s32 arg0);
 #endif
 void func_00002E64(s32 arg0, s32 arg1);
 M2C_UNK func_00002F64(...);
+#if FW_VERSION != 100
 void func_0000320C(Class_00004490_2 *p, paf::View *view);
+#endif
+#if FW_VERSION != 100
 void func_000032A0(Class_00004490_2 *p);
+#endif
 void func_000032C0(struct Unk_func_000032C0_0 *arg0);
+#if FW_VERSION != 100
 s32 func_000032F8(Class_00004490_2 *p, s32 arg);
+#endif
 M2C_UNK func_00003520(...);
+#if FW_VERSION != 100
 M2C_UNK func_00003558(void *);
+#endif
+#if FW_VERSION != 100
 void func_000036E8(s32 arg0, s32 arg1);
+#endif
 M2C_UNK func_000038F0(s32, s32, s32);
 void func_0000399C(M2C_UNK **arg0);
 void func_000039C4(s32 **arg0);
@@ -586,6 +717,8 @@ void func_00003A00(void);
 M2C_UNK func_00003A58(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+u32 sceCccDecodeUTF8(const char **src);
+void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceKernelDelayThread(u32 usec);
 s32 sceNetAdhocDownloadAbortReplySession(...);
 s32 sceNetAdhocDownloadAbortSend(void);
@@ -604,6 +737,9 @@ s32 sceNetAdhocctlDisconnect(void);
 s32 sceNetAdhocctlTerm(void);
 s32 sceNetTerm(void);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
+#ifdef __cplusplus
+s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_000017D0 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
+#endif
 M2C_UNK sce_paf_private_free(s32);
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc(unsigned int size);
@@ -611,8 +747,18 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *, s32, u32);
 int sce_paf_private_printf(const char *, ...);
+s32 sce_paf_private_strcmp(const char *a, const char *b);
+#if FW_VERSION == 100
+s32 sce_paf_private_strlen(const char *s);
+#else
 s32 sce_paf_private_strlen(s32);
+#endif
+s32 sce_paf_private_swprintf(u16 *buf, s32 n, const u16 *fmt, ...);
+#if FW_VERSION == 100
+s32 sce_paf_private_wcslen(const u16 *s);
+#else
 s32 sce_paf_private_wcslen(s32);
+#endif
 
 #ifdef __cplusplus
 }

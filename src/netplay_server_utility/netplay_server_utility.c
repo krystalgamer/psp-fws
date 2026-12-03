@@ -196,7 +196,7 @@ void func_0000021C(paf::View *view) {
     NsuViewHooks *hooks;
 
     D_00003D10 = view;
-    func_000019A8(&D_0000459C, view);
+    D_0000459C.Init(view);
     hooks = (NsuViewHooks *) D_0000459C.unk10;
     if (hooks != 0) {
         hooks->unk1C(view);
@@ -243,7 +243,7 @@ void func_00000388(void) {
 
 #if FW_VERSION == 100
 void func_000003CC(void) {
-    func_000019C4(&D_0000459C);
+    D_0000459C.Term();
     D_00003D0C = 0;
     D_00003D14 = 0;
 }

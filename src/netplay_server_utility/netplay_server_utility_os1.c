@@ -5,13 +5,12 @@
 #include "netplay_server_utility_decls.h"
 
 #if FW_VERSION == 100
-void func_00001528(s32 arg0, s32 arg1) {
-    s32 var_v0;
+Str_000017D0 &Str_000017D0::Assign(const u16 *s) {
+    s32 n = 0;
 
-    var_v0 = 0;
-    if (arg1 != 0) {
-        var_v0 = sce_paf_private_wcslen(arg1);
+    if (s != 0) {
+        n = sce_paf_private_wcslen(s);
     }
-    func_000018EC(arg0, arg1, var_v0);
+    return Assign(s, n);
 }
 #endif
