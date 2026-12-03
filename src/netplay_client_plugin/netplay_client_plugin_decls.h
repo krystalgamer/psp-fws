@@ -619,6 +619,26 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhProgress : public PhWidget {
+public:
+    static const char *WidgetType();
+    int SetValue(float v);
+};
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+}
+extern paf::PhProgress *D_00006CE0;
+extern paf::PhText *D_00006CE4;
+void NcpOnDownloadPage(paf::PhWidget *w) __asm__("func_000036E8");
+void NcpDownloadTimer(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) __asm__("func_00000F40");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -651,7 +671,9 @@ typedef struct PhEvent PhEvent;
 typedef struct PhHandler PhHandler;
 typedef struct PhList PhList;
 typedef struct PhMenuList PhMenuList;
+typedef struct PhProgress PhProgress;
 typedef struct PhScene PhScene;
+typedef struct PhText PhText;
 typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
 typedef struct VAlloc VAlloc;
@@ -708,7 +730,13 @@ struct PhMenuList {
     u8 pad4[0x6CC];
     s32 unk6D0;
 };
+struct PhProgress {
+    void *vptr;
+};
 struct PhScene {
+    void *vptr;
+};
+struct PhText {
     void *vptr;
 };
 struct Str_00000480 {
@@ -767,6 +795,8 @@ extern NcpCallbacks *D_00006CA0;
 extern s32 D_00006CC8;
 extern s32 D_00006CCC;
 extern s32 D_00006CD0;
+extern s32 D_00006CD8;
+extern s32 D_00006CDC;
 extern paf::PhWidget *D_00006CE8;
 extern StrArr_00003E08 D_00006CEC;
 extern StrArr_00003E08 D_00006CFC;
@@ -818,6 +848,7 @@ extern s32 D_0000E158;
 extern char D_0000E170[];
 extern char D_0000E188[];
 extern char D_0000E1E0[];
+extern const u16 D_0000E234[];
 extern char D_0000E240[];
 extern const char D_0000E250[]; /* "page_ready" */
 extern char D_0000E25C[];
@@ -829,6 +860,9 @@ extern char D_0000E300[];
 extern char D_0000E314[];
 extern char D_0000E338[];
 extern char D_0000E378[];
+extern char D_0000E39C[];
+extern char D_0000E3B0[];
+extern char D_0000E3C8[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
 #if FW_VERSION == 100

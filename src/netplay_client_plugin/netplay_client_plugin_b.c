@@ -486,7 +486,35 @@ void func_0000220C(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000036E8);
+// symbol: func_000036E8
+void NcpOnDownloadPage(paf::PhWidget *w) {
+    u16 buf[5];
+    paf::PhWidget *x;
+    s32 r;
+
+    D_00006CE0 = (__builtin_expect(w->FindChild(D_0000E39C, 0) != 0, 0)
+                  && ((paf::PhWidget *) w->FindChild(D_0000E39C, 0))->vIsInherit(paf::PhProgress::WidgetType()))
+                     ? (paf::PhProgress *) w->FindChild(D_0000E39C, 0) : 0;
+    D_00006CDC = 0;
+    D_00006CE0->SetValue(0.0f);
+    D_00006CE4 = (__builtin_expect(w->FindChild(D_0000E3B0, 0) != 0, 0)
+                  && ((paf::PhWidget *) w->FindChild(D_0000E3B0, 0))->vIsInherit(paf::PhText::WidgetType()))
+                     ? (paf::PhText *) w->FindChild(D_0000E3B0, 0) : 0;
+    D_00006CD8 = 0;
+    x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000E3C8);
+    sce_paf_private_swprintf(buf, 5, D_0000E234, D_00006CDC);
+    {
+        NcpWStrLocal s(buf);
+        D_00006CE4->vfuncB0(&s.str, 0);
+    }
+    r = func_00003F00((u8 *) D_00006D94, 0x800000);
+    if (r != 0) {
+        sce_paf_private_printf((const char *) &D_00006718);
+        func_00000C78(paf::WidgetCast<paf::PhScene>(w), r, x);
+    }
+    w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00001318, 0);
+    w->SetInterval(4, 100.0f, NcpDownloadTimer, x);
+}
 
 void func_00002478(void) {
 
