@@ -476,7 +476,7 @@
   "VMapNode": "#ifdef __cplusplus\nstruct VMapNode {\n    VMapNode *parent;\n    VMapNode *left;\n    VMapNode *right;\n    VMapPair kv;\n};\n#endif",
   "VMapPair": "#ifdef __cplusplus\n/* key/value pair of VMap (destroyed inline: value, then key) */\nstruct VMapPair {\n    Str_00000EA0 key;\n    VMapVal val;\n};\n#endif",
   "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8) */\nstruct VMapVal {\n    s32 unk0;\n    s32 unk4;\n    Str_00000EA0 str;\n};\n#endif",
-  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n    void Assign(const char *s);\n};\n#endif",
+  "VStr": "#ifdef __cplusplus\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n    VStr &Assign(const char *s);\n};\n#endif",
   "game_load_job": "/* the job that reads a game entry's PBP data (1.00 func_000014BC) */\ntypedef struct GameLoadJob {\n    s32 unk00;\n    s32 idx;                /* +0x04 */\n    s32 type;               /* +0x08 */\n    s32 unk0C;\n    s32 state;              /* +0x10 */\n    s32 unk14;\n    u8 icon[0x48 - 0x18];   /* +0x18 */\n    GameItemDetail detail;  /* +0x48 */\n    u8 unkA0[4];            /* +0xA0 */\n} GameLoadJob;",
   "hand_func_00000458": "typedef float f32;",
   "hand_func_0001040C": "typedef void (*func_ptr)(void);"
