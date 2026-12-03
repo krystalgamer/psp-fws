@@ -2198,6 +2198,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_0000970CAlloc alloc;
+    Arr_0000970C(const Arr_0000970CAlloc &a = Arr_0000970CAlloc());
     void Clear();
     u32 Size() const {
         return count;
@@ -2222,10 +2223,13 @@ public:
 };
 class Class_00024F70 : public Class_00024FA8 {
 public:
+    Class_00024F70(Str_0000389C path);
     virtual ~Class_00024F70();
     Arr_0000970C items;         /* +0x3C (of PhOwned *) */
     Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
 };
+void func_00019BC0(Class_00024F70 *self);
+void func_0001A384(Class_00024F70 *self);
 #endif
 
 #ifdef __cplusplus

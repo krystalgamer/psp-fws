@@ -1261,10 +1261,14 @@ void func_00019544(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019574);
+Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
+    ((PArr_00018B30 *) &items)->PushBack((s32) new Class_00025068(name2, (s32) this));
+    func_00019BC0(this);
+    func_0001A384(this);
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019710);
 #endif
 

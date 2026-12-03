@@ -5,10 +5,10 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_00018AE0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
 // symbol: func_00009658
