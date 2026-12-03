@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags: -O2 -fno-merge-constants -ffunction-sections -fno-thread-jumps */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -57,14 +57,14 @@ VMapVal &VMap::operator[](const VStr &key) {
     return it.node->kv.val;
 }
 
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen(s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 
 VStr &VStr::operator=(const VStr &o) {
@@ -245,7 +245,36 @@ s32 func_000043D4(UpdApp *app, const char *page) {
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004490);
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_0000454C);
+s32 func_0000454C(UpdApp *app, const char *page) {
+    VStrArray *stack;
+
+    if (app->unk0 == 0) {
+        return -1;
+    }
+    stack = &app->unk4;
+    if (__builtin_expect(stack->count != 0, 0)) {
+        VStr *top = app->unk4.data + stack->count;
+        app->unk0->PageClose(top[-1].buf);
+        func_00004F5C(stack);
+    }
+    if (stack->count == 0) {
+        UpdStrLocal s;
+        s.str.Assign(page);
+        stack->PushBack(s.str);
+    } else {
+        VStr *top = app->unk4.data + stack->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
+            UpdStrLocal s;
+            s.str.Assign(page);
+            stack->PushBack(s.str);
+        }
+    }
+    app->unk0->PageOpen(page, 0, 0);
+    if (app->unk0->PageRoot(page) == 0) {
+        func_00004F5C(stack);
+    }
+    return 0;
+}
 
 s32 func_0000309C(struct UpdApp *app) {
     paf::View *top;

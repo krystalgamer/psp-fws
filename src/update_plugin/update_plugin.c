@@ -2139,14 +2139,14 @@ INCLUDE_ASM("nonmatchings/update_plugin", _ZN4VStr6AssignEPKc);
 #endif
 
 #if FW_VERSION >= 282
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen(s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 
@@ -2217,14 +2217,14 @@ void func_000023F8(VMap *m) {
 
 INCLUDE_ASM("nonmatchings/update_plugin", func_00002414);
 
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen(s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 
 VStr &VStr::operator=(const VStr &o) {

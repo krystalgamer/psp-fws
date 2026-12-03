@@ -145,7 +145,7 @@ public:
     VStr &operator=(const VStr &o);
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
+    VStr &Assign(const char *s);
 #if FW_VERSION == 100
     s32 Find(const char *s, u32 pos, u32 n) const __asm__("func_000061EC");
 #endif
