@@ -179,6 +179,9 @@ struct VMapVal {
     s32 unk4;
     VStr str;
     VMapVal() : unk0(0), unk4(0) {}
+#if FW_VERSION == 100
+    VMapVal(s32 a, s32 b) : unk0(a), unk4(b), str(UpdAlloc()) {}
+#endif
 };
 #endif
 
@@ -453,6 +456,16 @@ void UpdShowError(void) __asm__("func_00002D84");
 #ifdef __cplusplus
 #endif
 
+typedef struct UpdMsInfo {
+    u32 maxClusters;
+    u32 freeClusters;
+    u32 maxSectors;
+    u32 sectorSize;
+    u32 sectorCount;
+} UpdMsInfo;
+#ifdef __cplusplus
+#endif
+
 #ifdef __cplusplus
 #endif
 
@@ -537,6 +550,7 @@ struct VWStr {
 
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
+extern char D_000052F0[];
 extern char D_0000541C[];
 extern char D_00005430[];
 extern const u16 D_000054F4[];
@@ -589,7 +603,12 @@ extern const char D_0000743C[];
 extern s32 D_0000751C;
 extern M2C_UNK D_00007520;
 extern s32 D_00007538;
+extern char D_0000756C[];
+extern char D_00007584[];
+extern char D_000075A0[];
 extern M2C_UNK D_000075BC;
+extern char D_000075DC[];
+extern char D_000075F4[];
 extern char D_0000760C[];
 extern const char D_00007624[];
 extern const u16 D_00007648[];
@@ -664,7 +683,9 @@ void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 void UpdCancel(s32 arg) __asm__("func_000003D4");
 int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
+s32 UpdGetState(UpdApp *app) __asm__("func_00004010");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
+void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000006B8");
 void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) __asm__("func_0000142C");
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
@@ -848,6 +869,8 @@ s32 sceHttpEnd(void);
 s32 sceHttpInit(u32 poolSize);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
+s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceIoRename(const char *from, const char *to);
 s32 sceIoWrite(s32);
 M2C_UNK sceKernelDelayThread(M2C_UNK);
