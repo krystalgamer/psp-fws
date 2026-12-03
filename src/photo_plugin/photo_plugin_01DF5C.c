@@ -5,7 +5,19 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F834);
+void func_0001F834(PArr_00018B30 *d, const PArr_00018B30 *o) {
+    typedef void *T;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
 
 Arr_0001F8C4::~Arr_0001F8C4() {
     VArrElem *p = this->data;
@@ -18,7 +30,19 @@ Arr_0001F8C4::~Arr_0001F8C4() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F904);
+void func_0001F904(PArr_00018B30 *d, const PArr_00018B30 *o) {
+    typedef void *T;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
 
 Arr_0001F994::~Arr_0001F994() {
     VArrElem *p = this->data;
@@ -31,7 +55,19 @@ Arr_0001F994::~Arr_0001F994() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F9D4);
+void func_0001F9D4(PArr_00018B30 *d, const PArr_00018B30 *o) {
+    typedef void *T;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
 
 Arr_0001FA64::~Arr_0001FA64() {
     VArrElem *p = this->data;
