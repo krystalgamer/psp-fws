@@ -1371,7 +1371,34 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001290);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_00000F94
+s32 func_00000F94(void) {
+    char buf[0x100];
+    s32 ver;
+    s32 region;
+    s32 a;
+    s32 b;
+    s32 r;
+
+    if (func_000045D4(D_00007744, buf, &ver, (u8*)&region) > 0) {
+        sceUpdateDownloadSetVersion(ver);
+        sceUpdateDownloadSetServerRegion(*(u8 *) &region, 0);
+    }
+    if (D_00005AC4 != 0) {
+        return 0x805F0009;
+    }
+    r = sceUpdateDownloadConnectServer(&a, &b);
+    if (r == 0) {
+        func_00005364()->unk44 = a;
+    } else {
+        func_00005364()->unk68 = b;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000F94);
+#endif
 #endif
 
 #if FW_VERSION == 103

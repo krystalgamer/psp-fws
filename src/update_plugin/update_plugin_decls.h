@@ -739,7 +739,7 @@ extern s8 D_00008584;
 extern s8 D_00008586;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000D8C;
-extern s32 func_00000F94;
+s32 func_00000F94(void);
 extern s32 func_00001040;
 extern s32 func_00001164;
 extern s32 func_000011A8;
