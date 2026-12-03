@@ -129,7 +129,11 @@ s32 func_0001FCC4(void) {
     return 2;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FCCC);
+// symbol: func_0001FCCC
+Str_0000389C PhJoinPath(const char *dir, const char *name) __asm__("func_0001FCCC");
+Str_0000389C PhJoinPath(const char *dir, const char *name) {
+    return Str_0000389C(dir) + D_00025728 + Str_0000389C(name);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001E4C8);
 

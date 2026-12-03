@@ -769,7 +769,12 @@ public:
     }
     Str_0000389C &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
     Str_0000389C &Set(const Str_0000389C &o) __asm__("_ZN4VStraSERKS_");
+    Str_0000389C &Append(const char *s, s32 n) __asm__("_ZN4VStr6AppendEPKci");
 };
+inline Str_0000389C operator+(const Str_0000389C &a, const Str_0000389C &b) {
+    Str_0000389C r(a);
+    return r.Append(b.buf, b.len);
+}
 #endif
 
 #ifdef __cplusplus
@@ -3226,6 +3231,9 @@ extern vec4 D_00025510; // size:0x10
 #endif
 extern u8 D_0002553E;
 extern s8 D_0002553F;
+#ifdef __cplusplus
+extern Str_0000389C D_00025728;
+#endif
 extern s32 D_00026710;
 extern s32 D_00026714;
 extern u8 D_0002672E;
@@ -4013,6 +4021,7 @@ s32 func_0001E80C(void);
 s32 func_0001E814(void *arg0);
 void func_0001EEBC(s32 arg0);
 f32 func_0001F3A8(const f32 *v);
+f32 func_0001F3EC(const f32 *v, f32 lim);
 #if FW_VERSION == 100
 float func_0001F424(void *arg0, void *arg1);
 #endif

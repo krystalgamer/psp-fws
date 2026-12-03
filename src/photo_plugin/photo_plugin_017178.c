@@ -1816,7 +1816,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3A8);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3EC);
+/* the length of v (func_0001F3A8), clamped to lim */
+f32 func_0001F3EC(const f32 *v, f32 lim) {
+    f32 len = func_0001F3A8(v);
+    return lim < len ? lim : len;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
