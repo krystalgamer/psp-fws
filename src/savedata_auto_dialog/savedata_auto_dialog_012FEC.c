@@ -636,22 +636,4 @@ s32 func_000146CC(s32 arg0) {
     sce_paf_private_sprintf(path, "%s/%s/%s", D_0001AE90, arg0, D_0002053C);
     return func_00009330(path) == 1;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014714);
-
-s32 func_000147C0(s32 arg0) {
-    return __builtin_allegrex_max(func_00011AB8(0, 0, arg0, 0, 0), -1);
-}
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000147F4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014A00);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014BE0);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020610);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020618);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_0000A734);
 #endif
