@@ -34,7 +34,50 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00023EF0);
+/* (the callers' prototype differs: its callbacks are other types) */
+s32 func_00023EF0_body(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) __asm__("func_00023EF0");
+s32 func_00023EF0_body(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
+    s32 ret;
+
+    D_0001AAB4 = a;
+    D_0001AAB8 = b;
+    D_0001AABC = c;
+    D_0001AAC0 = 0;
+    D_0001AAA0 = 0;
+    D_0001AAA4 = 0;
+    D_0001AAA8 = 0;
+    D_0001AAAC = 0;
+    D_0001AA9C = flags;
+    if (flags & 1) {
+        ret = sceKernelCreateCallback("SceVshMediaDetectMS", (VmKernelCallback) func_00014EF0, 0);
+        D_0001AA94 = ret;
+        if (ret < 0) {
+            return ret;
+        }
+        s32 cbid = ret;
+        ret = sceIoDevctl(D_0002B9AC, 0x2415821, &cbid, 4, 0, 0);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (D_0001AA9C & 2) {
+        s32 cbid = sceKernelCreateCallback("SceVshMediaDetectUMD", (VmKernelCallback) func_00014F74, 0);
+        D_0001AA98 = cbid;
+        if (cbid < 0) {
+            return cbid;
+        }
+        ret = sceUmdRegisterUMDCallBack(cbid);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = sceUmdActivate(1, &D_000193BC);
+        if (ret < 0) {
+            return ret;
+        }
+        D_0001AAB0 = 1;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_000193BC);
 
@@ -181,7 +224,59 @@ INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA80);
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA9C);
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00024910);
+extern const char D_0002BA80[];
+
+/* a scope guard: calls fn(arg) when destroyed */
+class VGuard {
+public:
+    VGuard() : fn(0), arg(0) {}
+    ~VGuard() {
+        if (fn != 0) {
+            fn(arg);
+        }
+    }
+
+    void (*fn)(void *arg);
+    void *arg;
+};
+
+s32 func_00024910(void) {
+    s32 fd;
+    s32 ret;
+    void *h;
+    s32 idx;
+    s32 a, c;
+    u32 b;
+    s32 value;
+
+    fd = sceIoOpen(D_0002BA80, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    VGuard g1;
+    ret = sceSystemFileLoadIndex(fd, &h);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    VGuard g2;
+    ret = sceSystemFileGetIndex(h, "AB_FLAG", &idx);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetIndexInfo(h, idx, &a, &b, &c);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetIndexInfo failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetValue(h, idx, &value);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetValue failed : 0x%x\n", ret);
+        return ret;
+    }
+    return value;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_f", vsh_3E00F3B4);
 

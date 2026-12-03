@@ -606,11 +606,115 @@ u8 func_00021700(u8 on) {
     return old;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021790);
+struct VStrSlot {
+    Str_0000F020 str;
+    VAlloc alloc;
+};
+extern VStrSlot D_0001AA14[3];
+extern const char D_0002B2C4[];
+extern const char D_0002B2F0[];
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000219C0);
+static inline bool StrEq(const Str_0000F020 &a, const u16 *s) {
+    bool eq = false;
+    if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
+        eq = true;
+    }
+    return eq;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021BF0);
+static inline bool StrNe(const Str_0000F020 &a, const u16 *s) {
+    return !StrEq(a, s);
+}
+Str_0000F020 func_00021790(const u16 *s) {
+    Str_0000F020 old;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 1:
+        old = D_0001AA14[0].str;
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B2C4);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_0000F020 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_0001AA14[0].str = s;
+        break;
+    case 0:
+        old = D_0001AA14[1].str;
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B2F0);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_0000F020 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_0001AA14[1].str = s;
+        break;
+    }
+    return old;
+}
+
+Str_0000F020 func_000219C0(const u16 *s) {
+    Str_0000F020 old;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 1:
+        old = D_0001AA14[1].str;
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B2F0);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_0000F020 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_0001AA14[1].str = s;
+        break;
+    case 0:
+        old = D_0001AA14[0].str;
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B2C4);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_0000F020 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_0001AA14[0].str = s;
+        break;
+    }
+    return old;
+}
+
+extern const char D_0002B328[];
+
+Str_0000F020 func_00021BF0(const u16 *s) {
+    Str_0000F020 old(D_0001AA14[2].str);
+
+    if (StrNe(old, s)) {
+        paf::PhWidget *w = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B328);
+        paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+        if (text != 0) {
+            text->ReleaseSurface();
+            Str_0000F020 tmp;
+            tmp = s;
+            text->vfuncB0(&tmp, 0);
+        }
+    }
+    D_0001AA14[2].str = s;
+    return old;
+}
 
 void func_00012B90(s32 kind) {
     paf::PhWidget *root = (paf::PhWidget *) D_000308BC->PageRoot(D_0002B360);

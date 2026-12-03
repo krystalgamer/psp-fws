@@ -1384,6 +1384,11 @@ class PhSRender {
 public:
     int SetStyle(int, int);
 };
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+    void ReleaseSurface();
+};
 class PhScene : public PhWidget {
 public:
     PhWidget *GetCamera(int i) const;
@@ -1454,6 +1459,7 @@ typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
+typedef struct PhText PhText;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
@@ -1535,6 +1541,9 @@ struct PhSRender {
     void *vptr;
 };
 struct PhScene {
+    void *vptr;
+};
+struct PhText {
     void *vptr;
 };
 struct PhXmBar {
@@ -2766,6 +2775,15 @@ Str_0000F020 func_00021364(void);
 u8 func_00021518(u8 on);
 u8 func_0002160C(u8 on);
 u8 func_00021700(u8 on);
+#ifdef __cplusplus
+Str_0000F020 func_00021790(const u16 *s);
+#endif
+#ifdef __cplusplus
+Str_0000F020 func_000219C0(const u16 *s);
+#endif
+#ifdef __cplusplus
+Str_0000F020 func_00021BF0(const u16 *s);
+#endif
 const u16 *func_00021E30(u16 key);
 #ifdef __cplusplus
 void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target);
@@ -2831,6 +2849,7 @@ void func_00024560(s32 arg0);
 M2C_UNK func_0002457C(...);
 void func_000248E8(s32 arg0);
 void func_000248F4(s32 arg0);
+s32 func_00024910(void);
 void func_000251F4(struct Unk_func_000251F4_0 *arg0, s32 arg1);
 void func_00025248(void **arg0);
 void func_00025264(void **arg0);
@@ -2931,9 +2950,11 @@ M2C_UNK sceSystemFileFree(s32);
 s32 sceSystemFileGetIndex(void *sf, const char *key, s32 *index);
 s32 sceSystemFileGetIndexInfo(void *sf, s32 index, s32 *a, u32 *type, s32 *b);
 s32 sceSystemFileGetValue(void *sf, s32 index, void *value);
+s32 sceSystemFileLoadIndex(s32 fd, void **sf);
 s32 sceUmdActivate(s32, void *);
 s32 sceUmdCheckMedium(void);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
+s32 sceUmdRegisterUMDCallBack(s32 cbid);
 s32 sceUmdUnRegisterUMDCallBack(s32 id);
 s32 sceVshBridge_21FEB14D(M2C_UNK);
 M2C_UNK sceVshBridge_3007DFB3(...);
@@ -2986,6 +3007,7 @@ char *sce_paf_private_strcpy(void *d, const void *s);
 s32 sce_paf_private_strlen(const void *s);
 char *sce_paf_private_strncpy(void *d, const void *s, s32 n);
 s32 sce_paf_private_vsprintf(char *buf, const char *fmt, __builtin_va_list ap);
+int sce_paf_private_wcscmp(const u16 *a, const u16 *b);
 s32 sce_paf_private_wcslen(s32);
 M2C_UNK vshCtrlGetSamplingMode(...);
 s32 vshCtrlReadBufferPositive(VmCtrlData *data, s32 count);
