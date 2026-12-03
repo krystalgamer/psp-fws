@@ -55,7 +55,9 @@ public:
     int Redraw(int);
     int FocusGlobal(float);
     int FocusLocal(float);
-    int SetOtherItemAlpha(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void SetLabelAlpha(float alpha, float time, float delay);
+    void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -2043,6 +2045,19 @@ struct PhHostFade {
     void (*FadeB)(s32 a, float t);  /* +0x34 */
 };
 void PhCloseAll(bool f) __asm__("func_0000C548");
+#endif
+
+#ifdef __cplusplus
+/* a list page: its list, an option-menu flag and a holder (real class unknown) */
+struct PhListPage {
+    s32 unk0;
+    paf::PhXmList *list;        /* +0x4 */
+    s32 unk8;
+    u8 menu;                    /* +0xC */
+    PhWidgetHolder *holder;     /* +0x10 */
+};
+void PhListHide(PhListPage *pg, bool anim, vec4 pos) __asm__("func_0000CC30");
+void PhListShow(PhListPage *pg, bool anim) __asm__("func_0000CD38");
 #endif
 
 #ifdef __cplusplus

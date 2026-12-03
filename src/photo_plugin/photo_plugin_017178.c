@@ -2360,7 +2360,26 @@ void func_0000CBD8(PhWidgetHolder *h) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CBD8);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0000CC30
+void PhListHide(PhListPage *pg, bool anim, vec4 pos) {
+    pg->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    pg->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+    if (anim) {
+        paf::PhXmList *l = pg->list;
+        pg->list->IconMove(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, pos, 200.0f, 0.0f, true);
+    }
+    if (pg->holder != NULL) {
+        func_0000CAA8(pg->holder, 0);
+    }
+    func_00010BC8(0xB);
+    if (pg->menu != 0) {
+        vsh::OptionMenu::Hide();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CC30);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CD38);
 #endif
