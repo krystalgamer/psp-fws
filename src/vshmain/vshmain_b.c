@@ -865,7 +865,33 @@ s32 func_0000BB08(void *arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_b", func_00003B58);
+s32 func_00003B58(s32 flags) {
+    sce_paf_private_printf("TRACE : %s - %d\n", "removeconfig.cpp", 0x38);
+    s32 ret;
+    if (flags & 1) {
+        VmRegParam param;
+        sce_paf_private_printf("TRACE : %s - %d\n", "removeconfig.cpp", 0x3C);
+        sce_paf_private_memset(&param, 0, sizeof(param));
+        param.regtype = 1;
+        sce_paf_private_strcpy(param.name, "/system");
+        param.namelen = sce_paf_private_strlen("/system");
+        param.unk108 = 1;
+        param.unk10C = 1;
+        ret = sceRegRemoveRegistry(&param);
+        if (ret != 0) {
+            sce_paf_private_printf("Error: sceRegRemoveRegistry failed 0x%x\n", ret);
+            return ret;
+        }
+    }
+    if (flags & 2) {
+        ret = func_0000BB08((void *) "flash1:/dic/atokl0.dat");
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    sce_paf_private_printf("TRACE : %s - %d\n", "removeconfig.cpp", 0x63);
+    return 0;
+}
 
 void func_00003C78(s32 arg0) {
     sceIoClose(arg0);
