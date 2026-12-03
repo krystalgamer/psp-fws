@@ -1597,7 +1597,18 @@ s32 func_0003F6A0(void *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003F6D4(s32 arg0) {
+    s32 r = -1;
+    s32 p = M2C_VFIELD(arg0, s32, 4);
+    if (p != 0) {
+        r = ((s32 (*)(s32))func_00040624)(p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003F6D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003F708);
 
