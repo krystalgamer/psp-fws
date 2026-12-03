@@ -847,7 +847,26 @@ public:
 /* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
 class Class_00025020 : public Class_000250D0 {
 public:
+    Class_00025020(Str_0000389C n, s32 v) : Class_000250D0(n), unk20(v) {}
     virtual ~Class_00025020();
+    s32 unk20;
+};
+/* the two kinds of DCF image file (unk20 0 / 1; real classes unknown) */
+class Class_00025130 : public Class_00025020 {
+public:
+    Class_00025130(Str_0000389C n) : Class_00025020(n, 0) {}
+    virtual ~Class_00025130();
+};
+class Class_00025118 : public Class_00025020 {
+public:
+    Class_00025118(Str_0000389C n) : Class_00025020(n, 1) {}
+    virtual ~Class_00025118();
+};
+/* any other file of a DCF folder */
+class Class_00025100 : public Class_00024EC8 {
+public:
+    Class_00025100(Str_0000389C n) : Class_00024EC8(n) {}
+    virtual ~Class_00025100();
 };
 #endif
 
@@ -1545,11 +1564,17 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001F994Alloc {
+public:
+    ~Arr_0001F994Alloc() {}
+};
 class Arr_0001F994 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+    Arr_0001F994Alloc alloc;
+    Arr_0001F994(const Arr_0001F994Alloc &a = Arr_0001F994Alloc());
     ~Arr_0001F994();
 };
 #endif
@@ -1670,6 +1695,14 @@ public:
     PhRootDir(Str_0000389C p);
     PhDcimDir *dcim;            /* +0x0C */
 };
+/* a DCF folder ("100MSDCF"): its image files (the ctor scans the directory) */
+class PhDcfDir : public PhDirBase {
+public:
+    PhDcfDir(Str_0000389C p);
+    s32 unkC;
+    Arr_0001F994 files;         /* +0x10 */
+};
+typedef char chk_PhDcfDir[(sizeof(PhDcfDir) == 0x20) ? 1 : -1];
 typedef char chk_PhRootDir[(sizeof(PhRootDir) == 0x10) ? 1 : -1];
 extern Str_0000389C D_00024904;
 #endif
@@ -2698,6 +2731,7 @@ typedef struct Arr_0001E364 Arr_0001E364;
 typedef struct Arr_0001F8C4 Arr_0001F8C4;
 typedef struct Arr_0001F8C4Alloc Arr_0001F8C4Alloc;
 typedef struct Arr_0001F994 Arr_0001F994;
+typedef struct Arr_0001F994Alloc Arr_0001F994Alloc;
 typedef struct Arr_0001FA64 Arr_0001FA64;
 typedef struct Arr_0001FA64Alloc Arr_0001FA64Alloc;
 typedef struct Arr_0001FAA4 Arr_0001FAA4;
@@ -2730,6 +2764,9 @@ typedef struct Class_00025068 Class_00025068;
 typedef struct Class_000250D0 Class_000250D0;
 typedef struct Class_000250E8 Class_000250E8;
 typedef struct Class_000250E8_2 Class_000250E8_2;
+typedef struct Class_00025100 Class_00025100;
+typedef struct Class_00025118 Class_00025118;
+typedef struct Class_00025130 Class_00025130;
 typedef struct Class_000260E8 Class_000260E8;
 typedef struct Class_00026158 Class_00026158;
 typedef struct Class_0002F050 Class_0002F050;
@@ -2754,6 +2791,7 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhAsyncLoader PhAsyncLoader;
 typedef struct PhBusyObj PhBusyObj;
+typedef struct PhDcfDir PhDcfDir;
 typedef struct PhDcimDir PhDcimDir;
 typedef struct PhDirBase PhDirBase;
 typedef struct PhHandler PhHandler;
@@ -2840,6 +2878,9 @@ struct Arr_0001F8C4Alloc {
     void *vptr;
 };
 struct Arr_0001F994 {
+    void *vptr;
+};
+struct Arr_0001F994Alloc {
     void *vptr;
 };
 struct Arr_0001FA64 {
@@ -3006,6 +3047,8 @@ struct Class_00025020 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
+    u8 pad14[0xC];
+    s32 unk20;
 };
 struct Class_00025020_2 {
     void *vptr;
@@ -3060,6 +3103,23 @@ struct Class_000250E8_2 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
+};
+struct Class_00025100 {
+    void *vptr;
+};
+struct Class_00025118 {
+    void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    u8 pad14[0xC];
+    s32 unk20;
+};
+struct Class_00025130 {
+    void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    u8 pad14[0xC];
+    s32 unk20;
 };
 struct Class_000260E8 {
     void *vptr;
@@ -3153,6 +3213,11 @@ struct PhAsyncLoader {
 };
 struct PhBusyObj {
     void *vptr;
+};
+struct PhDcfDir {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unkC;
 };
 struct PhDcimDir {
     void *vptr;

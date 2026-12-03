@@ -84,10 +84,10 @@ void func_0002194C(PArr_00018B30 *a, const s32 *v) {
     a->count = n + 1;
 }
 
-void func_000219C0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0001F994::Arr_0001F994(const Arr_0001F994Alloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
 void func_000219D0(void *arg0) {

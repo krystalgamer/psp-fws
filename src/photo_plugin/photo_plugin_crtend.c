@@ -36,6 +36,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025100);
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025118);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025130);
+
+__asm__(".globl _ZTV14Class_00025100\n_ZTV14Class_00025100 = D_00025100 - 8\n"
+        ".globl _ZTV14Class_00025118\n_ZTV14Class_00025118 = D_00025118 - 8\n"
+        ".globl _ZTV14Class_00025130\n_ZTV14Class_00025130 = D_00025130 - 8\n");
 #endif
 
 #if FW_VERSION < 150
