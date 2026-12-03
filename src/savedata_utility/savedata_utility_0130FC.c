@@ -344,7 +344,37 @@ s32 func_00014710(void *sfo) {
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00014710);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0001486C(const char *s, char *out, s32 size) {
+    s32 n;
+    s32 i;
+
+    n = sce_paf_private_strlen((s32) s);
+    if (n == 0) {
+        return -1;
+    }
+    for (i = n; i > 0; i--) {
+        if (s[i - 1] == '/') {
+            if (i == n) {
+                continue;
+            }
+            break;
+        }
+    }
+    n -= i;
+    if (n < 0) {
+        return 0;
+    }
+    if (size < n) {
+        return 0;
+    }
+    sce_paf_private_memcpy(out, s + i, n);
+    out[n] = 0;
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_0001486C);
+#endif
 
 s32 func_0001492C(void *arg0) {
     s32 var_v0;

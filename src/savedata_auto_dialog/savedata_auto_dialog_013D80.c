@@ -326,7 +326,33 @@ s32 func_00015394(void *sfo) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_000154F0);
+s32 func_000154F0(const char *s, char *out, s32 size) {
+    s32 n;
+    s32 i;
+
+    n = sce_paf_private_strlen((s32) s);
+    if (n == 0) {
+        return -1;
+    }
+    for (i = n; i > 0; i--) {
+        if (s[i - 1] == '/') {
+            if (i == n) {
+                continue;
+            }
+            break;
+        }
+    }
+    n -= i;
+    if (n < 0) {
+        return 0;
+    }
+    if (size < n) {
+        return 0;
+    }
+    sce_paf_private_memcpy(out, s + i, n);
+    out[n] = 0;
+    return n;
+}
 
 s32 func_000155B0(void *arg0) {
     s32 var_v0;

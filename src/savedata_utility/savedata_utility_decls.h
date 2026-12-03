@@ -1080,6 +1080,14 @@ typedef struct SuRdr {
     s32 count;
 } SuRdr;
 
+typedef struct SuSfo {
+    void *buf;
+    u32 size;
+    SfFile *f;
+    char dir[0xF0];
+    u16 unkFC;
+} SuSfo;
+
 #ifdef __cplusplus
 /* a 16-byte array element: a word and a string (real type unknown) */
 struct SuStrEntry {
@@ -3162,6 +3170,7 @@ s32 func_0001A3E4(s32 fd, s32 a);
 s32 func_0001A43C(SfFile *f, u32 *out);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
+s32 func_0001A618(u8 *out, const void *data, u32 size, u32 asize, s32 mode);
 s32 func_0001A6EC(const void *a, const void *b);
 void func_0001A7BC(SfFile *f);
 s32 func_0001A848(struct Unk_func_0001A848_0 *arg0);
