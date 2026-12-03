@@ -127,21 +127,37 @@ struct VListNode {
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
 class VList {
 public:
+    class iterator;
     VListNode *head;
     s32 count;
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_00017068");
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_0000D108");
 
     class iterator {
     public:
         iterator(VListNode *n) : node(n) {}
         iterator(const iterator &o) : node(o.node) {}
         bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator &operator++() {
+            node = node->next;
+            return *this;
+        }
+        void advance(s32 n) {
+            while (n > 0) {
+                ++*this;
+                n--;
+            }
+        }
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
             return t;
+        }
+        iterator operator--() {
+            node = node->prev;
+            return *this;
         }
         void *operator*() const { return node->value; }
 
@@ -664,6 +680,7 @@ public:
     Class_00025348();
     Class_00025348(s32 owner, s32 arg2);
     virtual ~Class_00025348();
+    virtual s32 vfunc08();
     s32 unk4;
     s32 unk8;
     VList list;             /* 0x0C */
@@ -3137,12 +3154,13 @@ s32 func_00016254(s32 x);
 SfFile *func_00016298(s32 a, s32 size);
 void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2);
 void func_0001672C(struct Unk_func_0001672C_0 *arg0, s32 arg1);
+s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c);
 void func_00016794(SfFile *f);
 s32 func_00016828(void);
 void func_000169EC(s32 arg0, s32 arg1);
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
-void *func_00016C7C(void *list, s32 index);
+void *func_00016C7C(Class_00025348 *o, s32 idx);
 s32 func_00016CE0(s32);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
 void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);

@@ -558,7 +558,11 @@ void func_0000FA24(s32 arg0, s32 arg1)
     ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FEA0, (void *) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FA7C);
+void func_0000FA7C(s32 arg0, s32 arg1) {
+    if (__builtin_expect(arg1 != 0, 1)) {
+        func_0000FEA0(arg1, 0, 0, arg0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FAB0);
 

@@ -24,7 +24,31 @@ void func_0000F38C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
 }
 
+#if FW_VERSION == 100
+s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
+{
+    Class_00025160 *p = new Class_0001FC80(o->owner, c);
+
+    if (p == 0) {
+        return 0;
+    }
+    p->Reset();
+    func_00013458(p, pos, 1);
+    func_0000EB30(p, b);
+    s32 idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    }
+    if (pos < idx) {
+        func_0000D1E8(&o->list, (void *const *) &p);
+    } else {
+        func_0000D268(&o->list, (void *const *) &p);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016734);
+#endif
 
 s32 func_0000F480(void) {
     return 1;
@@ -73,7 +97,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F7E8);
 
+#if FW_VERSION == 100
+void *func_00016C7C(Class_00025348 *o, s32 idx)
+{
+    void *r = 0;
+
+    if (o->list.count != 0) {
+        VList::iterator it = o->list.begin();
+        s32 n = idx - ((Class_00025160 *) *it)->unk10;
+        if (!(o->list.count < n)) {
+            it.advance(n);
+            r = *it;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016C7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016CE0);
 
