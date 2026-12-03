@@ -1928,6 +1928,7 @@
   "sceKernelDeleteSema": "s32 sceKernelDeleteSema(s32);",
   "sceKernelDeleteThread": "s32 sceKernelDeleteThread(s32);",
   "sceKernelDeleteVpl": "s32 sceKernelDeleteVpl(s32);",
+  "sceKernelExitDeleteThread": "s32 sceKernelExitDeleteThread(s32);",
   "sceKernelExitThread": "s32 sceKernelExitThread(s32);",
   "sceKernelFreeFpl": "s32 sceKernelFreeFpl(s32, void *);",
   "sceKernelFreeVpl": "s32 sceKernelFreeVpl(s32, void *);",

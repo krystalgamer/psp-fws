@@ -6460,6 +6460,7 @@ s32 sceKernelDeleteMbx(s32);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelDeleteThread(s32);
 s32 sceKernelDeleteVpl(s32);
+s32 sceKernelExitDeleteThread(s32);
 s32 sceKernelExitThread(s32);
 s32 sceKernelFreeFpl(s32, void *);
 s32 sceKernelFreeVpl(s32, void *);

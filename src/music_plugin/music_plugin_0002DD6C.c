@@ -6,7 +6,7 @@
 
 #if FW_VERSION == 100
 extern "C" void func_0002DD6C(s32 arg0, s32 arg1, s32 arg2) {
-    if (sceKernelSetEventFlag(M2C_FIELD(arg0, s32 *, 4), D_00061B1C) != 0) {
+    if (sceKernelSetEventFlag(M2C_FIELD(arg0, s32 *, 4), D_00061B1C) == 0) {
         sceKernelExitDeleteThread(1);
     }
 }

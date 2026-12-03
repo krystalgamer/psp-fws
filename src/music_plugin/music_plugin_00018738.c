@@ -9,5 +9,10 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00018738", func_00018738);
+extern "C" void func_00018738(s32 arg0, s32 *arg1) {
+    s32 v = *arg1;
+    if (v != 0) {
+        ((void (*)(s32, s32))func_000186D8)(arg0, v + 0xC);
+    }
+}
 #endif
