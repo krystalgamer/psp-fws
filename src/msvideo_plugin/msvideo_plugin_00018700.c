@@ -1662,7 +1662,9 @@ void func_0002098C(struct Unk_func_0002098C_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020994);
+void func_00020994(s32 arg0, s32 arg1, bool arg2) {
+    ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), arg2);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3966,7 +3968,15 @@ s32 func_00021D98(void *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00021DA8(volatile s32 *arg0) {
+    arg0[0x70 / 4] = arg0[0x78 / 4];
+    arg0[0x74 / 4] = arg0[0x78 / 4];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00021DA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00021DC0);
 

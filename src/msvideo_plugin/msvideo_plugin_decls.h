@@ -48,6 +48,7 @@ public:
     int SetStyle(int, vec4 const&);
     int GetStyle(int, float&) const;
     int SetStyle(int, float);
+    int SetStyle(int, bool);
 };
 }
 enum Locale {};
@@ -68,6 +69,7 @@ namespace paf {
 class PhButton {
 public:
     virtual ~PhButton();
+    int IsInherit(char const *) const;
 };
 }
 #endif
@@ -3781,6 +3783,12 @@ extern "C" {
 }
 #endif
 
+extern "C" s32 func_00025458(s32, s32 *);
+
+extern "C" s32 func_00025458(s32, s32 *);
+
+extern "C" s32 func_00025458(s32, s32 *);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -3914,12 +3922,9 @@ extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
+extern "C" s32 func_00025458(s32, s32 *);
+
+extern "C" s32 func_00025458(s32, s32 *);
 
 #ifdef __cplusplus
 extern "C" {
@@ -3927,16 +3932,6 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-
-extern "C" void func_00020180(s32);
-extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
-
-extern "C" void func_00020180(s32);
-extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 #ifdef __cplusplus
 extern "C" {
@@ -3950,10 +3945,33 @@ extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
+extern "C" s32 func_00025458(s32, s32 *);
+
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
+
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
+extern "C" s32 func_00025458(s32, s32 *);
+
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
+extern "C" s32 func_00025458(s32, s32 *);
 
 typedef void (*func_ptr)(void);
 
@@ -5365,6 +5383,7 @@ void func_0000C9D8(s32 **arg0);
 s32 func_0000C9E8(s32, s32);
 void func_0000D2A4(void);
 void func_0000D344(void *arg0, s32 arg1);
+void func_0000D428(s32 *arg0, s32 *arg1);
 M2C_UNK func_0000D504(s32);
 M2C_UNK func_0000D59C(s32);
 void func_0000D638(s32 **arg0);
@@ -6134,6 +6153,7 @@ void func_00020808(s32 **arg0);
 void func_00020844(s32 **arg0);
 s32 func_000208B4(void);
 void func_0002098C(struct Unk_func_0002098C_0 *arg0, s32 arg1);
+void func_00020994(s32 arg0, s32 arg1, bool arg2);
 void func_000209B4(s32 arg0, s32 arg1, s32 arg2);
 void func_000209D0(s32 arg0, s32 arg1, float farg0);
 void func_000209EC(s32 arg0, s32 arg1, s32 arg2);
@@ -6186,6 +6206,7 @@ void func_00021B48(struct Unk_func_00021B48_0 *arg0, struct Unk_func_00021B48_1 
 s32 func_00021B64(void *arg0);
 s32 func_00021BF0(void *arg0);
 s32 func_00021D98(void *arg0);
+s32 func_00021DA8(volatile s32 *arg0);
 s32 func_00021DC0(s32, s32);
 void func_00022174(s32 arg0);
 s32 func_00022190(s32);
@@ -6569,7 +6590,7 @@ s32 func_0002E4CC(struct Unk_func_000396F4_0 *arg0, s32 *arg1);
 s32 func_0002E4EC(s32);
 M2C_UNK func_0002E508(s32);
 s32 func_0002E540(s32, s32, s32);
-s32 func_0002E5BC(s32);
+s32 func_0002E5BC(s32 arg0, s32 *arg1);
 s32 func_0002E5DC(s32);
 void func_0002E62C(void *arg0);
 s32 func_0002E820(s32);
@@ -6603,7 +6624,7 @@ s32 func_000309FC(struct Unk_func_000309FC_0 *arg0);
 s32 func_00030A1C(struct Unk_func_00030A1C_0 *arg0);
 s32 func_00030A3C(s32);
 s32 func_00030AF8(struct Unk_func_00030AF8_0 *arg0);
-M2C_UNK func_00030B34(s32);
+void func_00030B34(s32);
 s32 func_00030C80(struct Unk_func_00030C80_0 *arg0, s32 *arg1);
 s32 func_00030C90(struct Unk_func_00030C90_0 *arg0);
 s32 func_00030CCC(s32 arg0);
@@ -6615,6 +6636,7 @@ s32 func_00030E34(s32);
 s32 func_00030F2C(struct Unk_func_00030F2C_0 *arg0);
 s32 func_00030F3C(struct Unk_func_00030F3C_0 *arg0);
 void func_00030F48(u32 arg0);
+s32 func_00030F74(s32 *arg0, s32 *arg1);
 s32 func_000310BC(s32 **arg0);
 s32 func_000310FC(s32 arg0);
 s32 func_0003111C(s32 *arg0, s32 arg1);
@@ -6907,6 +6929,7 @@ void func_00041EBC(void *arg0);
 void func_00041EE4(void *arg0);
 #endif
 s32 func_00041FA8(void *arg0, s32 arg1);
+s32 func_00041FCC(s32 arg0);
 void func_0004215C(s32 arg0);
 s32 func_00042164(void);
 void func_0004216C(void);
@@ -6965,6 +6988,7 @@ void func_0004BA0C(s32 a, s32 b, s32 c);
 s32 func_0004CFA0(s32);
 s32 func_0004D028(s32, s32, s32);
 s32 func_0004D0F4(s32, s32, s32);
+s32 func_0004D224(s32 arg0, s32 *arg1, s32 *arg2);
 s32 func_0004D60C(s32 arg0);
 s32 func_0004EEB4(s32, s32);
 void func_0004EFEC(s32 arg0, s32 arg1);

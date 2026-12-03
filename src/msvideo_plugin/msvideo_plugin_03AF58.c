@@ -120,7 +120,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0002E4EC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0002E540);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0002E5BC);
+s32 func_0002E5BC(s32 arg0, s32 *arg1) {
+    s32 ret = 0x2003;
+    if (*(s32 *) (arg0 + 0x180) != 0) {
+        *arg1 = *(s32 *) (arg0 + 0x18C);
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0002E5DC);
 #endif
