@@ -421,6 +421,8 @@ VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, 
 /* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
 class UpdStrLocal {
 public:
+    UpdStrLocal() {}
+    UpdStrLocal(const char *s) : str(s) {}
     VStr str;
     s32 unk0C[2];
 };
@@ -508,6 +510,8 @@ extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
 extern char D_0000541C[];
 extern char D_00005430[];
+extern char D_00005500[];
+extern char D_0000551C[];
 extern const char D_0000555C[];
 extern char D_0000556C[];
 extern M2C_UNK D_000059F8;
@@ -559,6 +563,7 @@ extern s32 D_000076CC;
 extern s32 D_000076DC;
 extern char D_00007744[];
 extern M2C_UNK D_00007788;
+extern char D_00007804[];
 extern M2C_UNK D_00007A34;
 extern char D_00007B94[];
 extern char D_00007BA8[];
@@ -781,6 +786,7 @@ M2C_UNK func_00006900(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceHttpEnd(void);
+s32 sceHttpInit(u32 poolSize);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
 s32 sceIoWrite(s32);
@@ -795,6 +801,7 @@ M2C_UNK scePowerCancelRequest(...);
 M2C_UNK sceUpdateDownloadAbort(...);
 s32 sceUpdateDownloadConnectServer(s32 *info, s32 *err);
 s32 sceUpdateDownloadEnd(void);
+s32 sceUpdateDownloadInit(void);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
