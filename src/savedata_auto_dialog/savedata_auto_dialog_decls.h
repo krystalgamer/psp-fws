@@ -24,6 +24,21 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int id, int value);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* owned polymorphic objects of the job classes (only their vtable slots are used here) */
 class SuObj {
 public:
@@ -947,7 +962,9 @@ typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct DateTime DateTime;
 typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
+typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
@@ -1175,7 +1192,13 @@ struct MessageDialog {
 struct PafMutex {
     void *vptr;
 };
+struct PhAppear {
+    void *vptr;
+};
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct Rc_00003B4C {
@@ -1232,6 +1255,7 @@ extern s32 D_00010848;
 extern M2C_UNK D_0001AD94;
 extern const char D_0001ADA0[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_0001ADEC[];  /* "libsavedata.c" */
+extern const char D_0001AE30[];  /* "pDirName != NULL" */
 extern M2C_UNK D_0001AE7C;
 extern const char D_0001AE90[];
 extern const char D_0001AF08[];  /* "%s/%s" */
@@ -1301,10 +1325,13 @@ extern const char D_000202C8[];  /* "%s/%s/%s" */
 extern char D_00020400[];  /* "%s/%s/%s" */
 extern M2C_UNK D_00020530;
 extern const char D_0002053C[];  /* "PARAM.SFO" */
+extern const char D_00020558[];  /* "pDirName != NULL" */
+extern const char D_0002056C[];  /* "libsavedata_util.c" */
 extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
 #endif
+extern const char *const D_000209AC[];  /* file names */
 extern s32 D_000209FC;
 extern s8 D_00020A00;
 extern u8 D_00020A01;
@@ -1397,14 +1424,19 @@ extern M2C_UNK func_00049314;
 extern M2C_UNK xp_D_0001FD24;
 extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
+extern char xp_D_0001FEF0[];  /* "%s/%s/%s" */
+extern const char xp_D_0002005C[];  /* "libsavedata_util.c" */
+extern const char *const xp_D_00020560[];  /* file names */
 extern s32 xp_D_000205B0;
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
 extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_000253C8[];  /* "libsavedata.c" */
+extern const char xp_D_0002540C[];  /* "pDirName != NULL" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
+extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 #if FW_VERSION == 100
@@ -1558,6 +1590,7 @@ void func_000024C4(void);
 u8 func_000024E8(void);
 s32 func_000024F4(void);
 void func_000026EC(s32 arg0);
+void func_00002718(void);
 #if FW_VERSION == 100
 void func_0000276C(s32 arg0);
 #endif
@@ -1668,7 +1701,7 @@ s32 func_00008434(s32);
 s32 func_0000869C(const char *pFilePath, s32 *size);
 void func_000086DC(s32 arg0);
 void func_000086F8(s32 a0, void *arg1);
-s32 func_00008724(s32, s32, s32);
+s32 func_00008724(s32 arg0, s32 arg1, s32 arg2);
 void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000087CC(void *arg0);
 s32 func_000088A8(s32 arg0, u32 arg1);
@@ -1957,6 +1990,7 @@ s32 func_000117A0(void);
 void func_00011814(void);
 s32 func_00011AB8(s32, s32, s32, s32, s32);
 s32 func_00011E08(const char *name, void *out);
+s32 func_00012000(const char *pDirName, s32 type, s32 *size);
 s32 func_0001212C(s32 a, s32 cb, s32 c, s32 d, s32 e);
 u32 func_000125E8(u16 mode);
 void func_000126B0(s32 *arg0);
@@ -1980,6 +2014,7 @@ void func_00012FC8(s32 arg0, s32 arg1);
 char *func_00012FD8(char *buf, s32 type);
 const char *func_00013290(const char *s, s32 *out);
 const char *func_00013360(const char *s, s32 *out);
+s32 func_0001345C(s32 arg0);
 s32 func_000134CC(void *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);
@@ -2044,14 +2079,16 @@ s32 func_000144B8(s32 arg0);
 #if FW_VERSION == 100
 s32 func_0001451C(s32 arg0);
 #endif
-s32 func_00014554(s32);
+s32 func_00014554(s32 arg0);
 s32 func_0001456C(s32, s32, s32);
+s32 func_000145F4(const char *pDirName, const char *pFileName);
 s32 func_00014630(s32, s32);
 s32 func_000146A8(s32);
 s32 func_000146CC(s32 arg0);
 s32 func_000147C0(s32 arg0);
 s32 func_000147F4(s32, s32, s32, s32);
 M2C_UNK func_000149A0(...);
+s32 func_00014A00(void);
 s32 func_00014AA4(s32, s32, s32, s32, s32, s32);
 s32 func_00014BA4(void);
 void func_00014E7C(struct Unk_func_00014E7C_0 *arg0);

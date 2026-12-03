@@ -25,6 +25,21 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int id, int value);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* the (empty) allocator the string ctors take by default; its user-declared dtor gives the
    default-argument temporary a 16-byte stack slot */
 class VAlloc {
@@ -1008,6 +1023,8 @@ typedef struct SuEvent8 {
     u32 flags;
 } SuEvent8;
 
+typedef struct SuExtBuf { s32 buf; s32 size; s32 read; } SuExtBuf;
+
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {
     s32 key;
@@ -1783,7 +1800,9 @@ typedef struct Class_000279C8 Class_000279C8;
 typedef struct DateTime DateTime;
 typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
+typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_000156E0 Rc_000156E0;
 typedef struct Str_000015CC Str_000015CC;
@@ -2133,7 +2152,13 @@ struct MessageDialog {
 struct PafMutex {
     void *vptr;
 };
+struct PhAppear {
+    void *vptr;
+};
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct PhXmList {
@@ -2204,7 +2229,9 @@ extern M2C_UNK D_0001FD24;
 extern const char D_0001FDAC[];
 extern const char D_0001FDB8[];  /* "%s/%s/%s" */
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
+extern const char D_0002005C[];  /* "libsavedata_util.c" */
 extern M2C_UNK D_000202C8;
+extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
 extern s32 D_000205B0;
 extern s8 D_000205B4;
@@ -2255,10 +2282,17 @@ extern M2C_UNK D_00025348;
 extern M2C_UNK D_00025370;
 extern const char D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_000253C8[];  /* "libsavedata.c" */
+extern const char D_0002540C[];  /* "pDirName != NULL" */
 extern const char D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025464[];  /* "%s/%s" */
 extern M2C_UNK D_00025498;
 extern const char D_000254A4[];  /* "PARAM.SFO" */
+extern const char D_000254C4[];  /* "pDirName != NULL" */
+extern const char D_00025560[];  /* "%s/%s/%s" */
+extern const char D_0002556C[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char D_00025580[];  /* "sceSdReadExternalFile" */
+extern const char D_00025598[];  /* "pExt != NULL" */
+extern const char D_000255A8[];  /* "pDirName != NULL" */
 extern M2C_UNK D_000256A8;
 extern const char D_000256C0[]; /* "\0PSF" */
 extern const char D_000256C8[]; /* default SFO magic */
@@ -2426,6 +2460,7 @@ s32 func_000001C0(void);
 u8 func_000001D8(void);
 void func_000003B8(s32 arg0);
 void func_000003D8(void);
+void func_00000404(void);
 void func_00000440(s32 arg0);
 void func_00000494(void *arg0);
 void func_000004D8(void *arg0);
@@ -2858,6 +2893,7 @@ void func_00011150(s32 arg0);
 void func_000112D4(M2C_UNK **arg0);
 void func_000112FC(M2C_UNK **arg0);
 s32 func_00011324(s32);
+s32 func_0001137C(const char *pDirName, s32 type, s32 *size);
 M2C_UNK func_000113AC(s32);
 M2C_UNK func_000113C4(s32);
 s32 func_000114A8(s32 a, s32 cb, s32 c, s32 d, s32 e);
@@ -2892,6 +2928,7 @@ s32 func_000124D0(void *arg0);
 s32 func_000124E0(s32, s32);
 void func_00012504(void *arg0, s8 arg1);
 void func_000126C0(void *arg0, s32 arg1);
+s32 func_000127D8(s32 arg0);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 void func_00012B78(SuList *l);
@@ -2936,8 +2973,9 @@ s32 func_000136D8(s32 job);
 #if FW_VERSION == 100
 s32 func_00013898(s32 arg0);
 #endif
-s32 func_000138D0(s32);
+s32 func_000138D0(s32 arg0);
 void func_00013960(void *arg0, s32 arg1);
+s32 func_00013970(const char *pDirName, const char *pFileName);
 s32 func_00013A48(s32 arg0);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);
@@ -3034,7 +3072,7 @@ s32 func_00017760(void);
 s32 func_000179AC(s32, s32, s32, s32, s32);
 s32 func_00017CCC(const char *name, void *out);
 s32 func_00017D48(const char *pFilePath, s32 *size);
-s32 func_00017DD0(s32, s32, s32);
+s32 func_00017DD0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018198(void *buf, SfFile **out);
@@ -3110,6 +3148,7 @@ s32 func_0001B438(SfFile *f, void *entry, u32 size);
 s32 func_0001B688(SfFile *f, void *entry, void **out);
 s32 func_0001B830(SfFile *f, const char *key, void **out);
 SfEntry *func_0001B960(SfFile *f, const char *key, u32 flags, u32 n, s32 c);
+s32 func_0001BA70(const char *path, s32 buf, s32 size);
 s32 func_0001BCC8(s32, s32, s32);
 void func_0001BE68(s32 arg0, s32 arg1);
 s32 func_0001BF48(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize);

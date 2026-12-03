@@ -101,13 +101,48 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0130FC", D_00025498);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_0130FC", D_000254A4);
 
+#if FW_VERSION == 100
+s32 func_000138D0(s32 arg0) {
+    const char *pDirName = (const char *) arg0;
+    char path[0xE0];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002005C, 0x536, "sceSdIsExistDir", D_000254C4);
+    }
+    sce_paf_private_sprintf(path, D_00025464, D_00025458, pDirName);
+    if (func_000189DC(path) != 1 || func_00018E3C((s32) pDirName) == 0) {
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_000138D0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_0130FC", D_000254C4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_0130FC", D_0002005C);
 
+#if FW_VERSION == 100
+s32 func_00013970(const char *pDirName, const char *pFileName) {
+    char path[0x100];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002005C, 0x54F, "sceSdIsExistFile", D_000254C4);
+    }
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_0002005C, 0x550, "sceSdIsExistFile", "pFileName != NULL");
+    }
+    sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, pDirName, pFileName);
+    if (func_000189DC(path) != 1) {
+        if (((s32 (*)(const char *)) func_00013D7C)(pFileName) < 0) return -1;
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00013970);
+#endif
 
 s32 func_00013A48(s32 arg0) {
     char path[0xE0];
