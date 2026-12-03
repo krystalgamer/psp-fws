@@ -1861,6 +1861,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char D_00030568[];
+extern char D_00030584[];
+/* the photo viewer state (its zoom page flag at +0x1E; real class unknown) */
+struct PhViewer {
+    u8 unk0[0x1E];
+    u8 zoomOpen;                /* +0x1E */
+    void CloseZoom() __asm__("func_0001D298");
+};
+#endif
+
+#ifdef __cplusplus
 /* a 0x14-byte string temporary (real class unknown; only the frame layout is known) */
 class PhStrTmp14 {
 public:
@@ -1950,6 +1961,29 @@ s32 InputDevice_PspPad_DisableAnalog(void);
 void func_0001F444(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void PhStopAndWaitCb(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0001FBB0");
 void PhSetAnalog(s32 unused, bool on) __asm__("func_0001DABC");
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+enum Locale {};
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale l);
+    const wchar_t *GetString_Back(Locale l);
+}
+}
+/* vsh::SetButtonNavigationString_* return the previous string */
+Str_000038CC PhSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+Str_000038CC PhSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+/* the interface the main view publishes as interface 1 (real type unknown) */
+struct PhHostIface {
+    u8 unk0[0x1C];
+    void (*Attach)(paf::View *v);   /* +0x1C */
+    void (*Show)(paf::View *v);     /* +0x20 */
+};
+extern char D_0002432C[];
+extern char D_0002431C[];
+s32 sceVshCommonUtil_741C9BE1(s32 a, void *buf, s32 n);
+void PhPluginStart(paf::View *v) __asm__("func_000033B4");
 #endif
 
 #ifdef __cplusplus

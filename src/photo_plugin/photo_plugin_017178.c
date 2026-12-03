@@ -1551,7 +1551,27 @@ void func_0001D0D8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D144);
 
+#if FW_VERSION == 100
+// symbol: func_0001D298
+void PhViewer::CloseZoom() {
+    if (zoomOpen == 0) {
+        return;
+    }
+    const char *name = __builtin_expect(D_00031DE0 != 0, 1) ? D_00030568 : D_00030584;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, 0, 0);
+        ((u32 *) w)[5] &= ~0x20;
+        w->SetCallBack(0x10006, 0, 0);
+        w->SetCallBack(0x10007, 0, 0);
+    }
+    ((paf::View *) D_00031B30)->PageClose(name);
+    ((paf::View *) D_00031B30)->PageActivate((const char *) &D_000301C4);
+    zoomOpen = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D298);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000890C);
@@ -1861,7 +1881,23 @@ void func_00009B50(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009B50);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00009BCC
+void PhBackOut(void **x) __asm__("func_00009BCC");
+
+void PhBackOut(void **x) {
+    if (x[1] != 0) {
+        func_00020778(200.0f, (M2C_UNK *) x[1]);
+    }
+    vsh::ShowButtonNavigation_Back(false);
+    s32 p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000CD38(p, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009BCC);
+#endif
 #endif
 
 #if FW_VERSION == 103
