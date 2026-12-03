@@ -69,6 +69,10 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
+class PhButton : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhText : public PhWidget {
 public:
     static const char *WidgetType();
@@ -2914,6 +2918,7 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhAsyncLoader PhAsyncLoader;
 typedef struct PhBusyObj PhBusyObj;
+typedef struct PhButton PhButton;
 typedef struct PhDcfDir PhDcfDir;
 typedef struct PhDcimDir PhDcimDir;
 typedef struct PhDirBase PhDirBase;
@@ -3342,6 +3347,9 @@ struct PhAsyncLoader {
     void *vptr;
 };
 struct PhBusyObj {
+    void *vptr;
+};
+struct PhButton {
     void *vptr;
 };
 struct PhDcfDir {

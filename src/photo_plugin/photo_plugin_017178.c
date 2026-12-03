@@ -2093,7 +2093,31 @@ void func_0001FCA4(paf::PhWidget *w, u8 on) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCA4);
 #endif
 
+#if FW_VERSION < 350
+// symbol: func_0001FCEC
+extern const char D_00030828[];
+extern const char D_00030844[];
+extern const char D_00030864[];
+extern const char D_00030884[];
+#define PH_BUTTON(n) PHOTO_WIDGET_CAST(paf::PhButton, ((paf::View *) D_00031B30)->FindWidget((const char *) &(n)))
+void PhSetArrows(bool lr, bool ud) __asm__("func_0001FCEC");
+void PhSetArrows(bool lr, bool ud) {
+    paf::PhButton *l = PH_BUTTON(D_00030828);
+    paf::PhButton *r = PH_BUTTON(D_00030844);
+    paf::PhButton *u = PH_BUTTON(D_00030864);
+    paf::PhButton *d = PH_BUTTON(D_00030884);
+
+    if ((l != NULL) & (r != NULL) && (u != NULL) & (d != NULL)) {
+        func_0001FCA4((paf::PhWidget *) l, lr);
+        func_0001FCA4((paf::PhWidget *) r, lr);
+        func_0001FCA4((paf::PhWidget *) u, ud);
+        func_0001FCA4((paf::PhWidget *) d, ud);
+    }
+}
+#undef PH_BUTTON
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
+#endif
 
 #if FW_VERSION == 100
 /* SurfaceRCPtr<Surface>(T *) is the out-of-line instance func_00020E98 */
