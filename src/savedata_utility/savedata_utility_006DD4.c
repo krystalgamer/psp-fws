@@ -490,7 +490,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B64C);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0000608C(void *o, void *x, u16 *src) {
+    void *p = M2C_FIELD(x, void **, 0x5C4);
+    if (p != 0 && M2C_FIELD(p, char **, 0x10) != 0 && *M2C_FIELD(p, char **, 0x10) != 0) {
+        s32 n = sce_paf_private_strlen(M2C_FIELD(p, char **, 0x10));
+        s32 r = func_0000E794(M2C_FIELD(M2C_FIELD(x, void **, 0x5C4), char **, 0x10), n, (u16 *) ((u8 *) o + 0x14), 0x80);
+        M2C_FIELD(o, s32 *, 0x114) = r;
+        if (r <= 0) {
+            M2C_FIELD(o, u16 *, 0x14) = 0;
+        }
+        return;
+    }
+    M2C_FIELD(o, s32 *, 0x114) = func_00006A98(o, (u16 *) ((u8 *) o + 0x14), src, 0x80);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000608C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
