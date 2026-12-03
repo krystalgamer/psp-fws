@@ -1057,7 +1057,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000181D4);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BE10);
 #else
+#if FW_VERSION == 100
+// symbol: func_000182F8
+void func_000182F8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x18) = 2;
+    *(bool *) &D_000246FC = !*(bool *) &D_000246FC;
+    func_00005534(arg0);
+    func_00004B2C(arg0, D_00030234);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000182F8);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
@@ -1551,7 +1561,27 @@ void func_0001D0D8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D144);
 
+#if FW_VERSION == 100
+// symbol: func_0001D298
+void PhViewer::CloseZoom() {
+    if (zoomOpen == 0) {
+        return;
+    }
+    const char *name = __builtin_expect(D_00031DE0 != 0, 1) ? D_00030568 : D_00030584;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, 0, 0);
+        ((u32 *) w)[5] &= ~0x20;
+        w->SetCallBack(0x10006, 0, 0);
+        w->SetCallBack(0x10007, 0, 0);
+    }
+    ((paf::View *) D_00031B30)->PageClose(name);
+    ((paf::View *) D_00031B30)->PageActivate((const char *) &D_000301C4);
+    zoomOpen = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D298);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000890C);
@@ -1579,7 +1609,30 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D7EC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001DA04);
 #endif
 
+#if FW_VERSION < 271
+// symbol: func_0001DABC
+void PhSetAnalog(s32 unused, bool on) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
+
+    if (w == NULL) {
+        return;
+    }
+    if (on) {
+        InputDevice_PspPad_EnableAnalog();
+        InputDevice_PspPad_EnableAnalogThreshold(0x30);
+        ((u32 *) w)[5] |= 0x20;
+        w->SetCallBack(0x10006, func_0001F444, 0);
+        w->SetCallBack(0x10007, PhStopAndWaitCb, 0);
+    } else {
+        InputDevice_PspPad_DisableAnalog();
+        ((u32 *) w)[5] &= ~0x20;
+        w->SetCallBack(0x10006, 0, 0);
+        w->SetCallBack(0x10007, 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001DABC);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00008CF4);
@@ -1838,7 +1891,23 @@ void func_00009B50(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009B50);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00009BCC
+void PhBackOut(void **x) __asm__("func_00009BCC");
+
+void PhBackOut(void **x) {
+    if (x[1] != 0) {
+        func_00020778(200.0f, (M2C_UNK *) x[1]);
+    }
+    vsh::ShowButtonNavigation_Back(false);
+    s32 p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000CD38(p, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00009BCC);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2120,7 +2189,36 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BDE0);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C2A8);
 
+#if FW_VERSION == 100
+// symbol: func_0000C548
+void PhCloseAll(bool f) {
+    if (D_00031B3C != NULL) {
+        func_0000E904(D_00031B3C, f);
+        if (D_00031B3C != NULL) {
+            ((PhotoTask *) D_00031B3C)->Term();
+        }
+        D_00031B3C = NULL;
+    }
+    if (D_00031B38 != NULL) {
+        PhCloseF680(D_00031B38, f);
+        if (D_00031B38 != NULL) {
+            ((PhotoTask *) D_00031B38)->Term();
+        }
+        D_00031B38 = NULL;
+    }
+    func_00010BC8(0xB);
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        PhHostFade *i = (PhHostFade *) v->GetInterface(1);
+        if (i != NULL) {
+            i->FadeB(0, 200.0f);
+            i->FadeA(0, 200.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C548);
+#endif
 
 #if FW_VERSION == 100
 void func_0000C650(void) {
@@ -2294,7 +2392,28 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D1D4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000D2F4
+void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) {
+    PhItem *it = o->items->GetItem(ip->item);
+
+    if (__builtin_expect(it->owned == 0, 0)) {
+        void *v;
+
+        if (it->IsBusy() == 0) {
+            v = new PhItemView0(o->list);
+        } else {
+            v = new PhItemView1(o->list);
+        }
+        func_0001A2C0(it, (s32) v);
+    }
+    if (__builtin_expect(it->owned != 0, 1)) {
+        ((PhNotifier *) it->owned)->OnClosed(it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D2F4);
+#endif
 
 #if FW_VERSION == 100
 void func_0000CF88(void *self, s32 x, void *ev, s32 y) {
@@ -2430,7 +2549,35 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E66C);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E974);
 
+#if FW_VERSION == 100
+// symbol: func_0000ED4C
+void PhDeleteDone(s32 r, PhDelReq *q) {
+    if (r != -1) {
+        return;
+    }
+    ((paf::View *) D_00031B30)->PageClose(D_00022E94);
+    ((paf::View *) D_00031B30)->PageActivate((void *) ((paf::View *) D_00031B30)->GetTopPage());
+    vsh::ShowButtonNavigation_Back(false);
+    if (q->refresh == 0) {
+        paf::PhXmList *l = q->list;
+        q->list->DeleteItem(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, 0.0f);
+    } else {
+        q->list->UpdateItemsOf();
+    }
+    delete q;
+    s32 p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000CD38(p, 0);
+        func_0000D1D4(p);
+    }
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        v->PlaySound(D_0002266C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ED4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EE48);
 
@@ -2462,7 +2609,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F034);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E904);
 
+#if FW_VERSION < 150
+// symbol: func_0000F3EC
+void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
+    if (o->items->Count() == 0) {
+        ((paf::PhWidget *) o->list)->vfunc6C(0x30, 4);
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023FE0, -1));
+
+        ((paf::PhWidget *) o->list)->vfuncB0(&msg, 4);
+    } else {
+        PhShowItem4(o, a, ip, d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F3EC);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -2609,7 +2770,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000100B8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D5C);
+// symbol: func_00012D5C
+s32 func_00012D5C(void) {
+    if (D_00031B3C != 0) {
+        return (s32) D_00031B3C;
+    }
+    if (__builtin_expect(D_00031B38 != 0, 1)) {
+        return (s32) D_00031B38;
+    }
+    return 0;
+}
 
 static inline s32 PhSjisLen(const char *p) {
     return sceCccStrlenSJIS(p);

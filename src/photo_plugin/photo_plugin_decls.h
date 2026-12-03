@@ -42,6 +42,9 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     static int UpdateItems();
+    /* (the same, called on a list) */
+    int UpdateItemsOf() __asm__("_ZN3paf8PhXmList11UpdateItemsEv");
+    void DeleteItem(int item, float time);
     static const char *WidgetType();
     int SetItemType(int, int);
     int ScrollUp(float, PhEvent *);
@@ -681,7 +684,8 @@ public:
 #ifdef __cplusplus
 typedef struct PhotoMode {
     void (*cb)(s32 state);
-    void *unk4[8];
+    void *unk4[7];
+    void (*Fade)(s32 a, s32 b, float t); /* +0x20 */
     vec4 (*GetPos)(s32 which); /* +0x24 */
 } PhotoMode;
 #else
@@ -1751,6 +1755,8 @@ struct PhPArrIt {
     PhPArrIt operator+(s32 n) const { return PhPArrIt(p + n); }
 };
 PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_00012A88");
+PhPArrIt PhPArrErase2(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E278");
+PhPArrIt PhPArrErase3(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E3B8");
 #endif
 
 #ifdef __cplusplus
@@ -1858,6 +1864,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern char D_00030568[];
+extern char D_00030584[];
+/* the photo viewer state (its zoom page flag at +0x1E; real class unknown) */
+struct PhViewer {
+    u8 unk0[0x1E];
+    u8 zoomOpen;                /* +0x1E */
+    void CloseZoom() __asm__("func_0001D298");
+};
+#endif
+
+#ifdef __cplusplus
 /* a 0x14-byte string temporary (real class unknown; only the frame layout is known) */
 class PhStrTmp14 {
 public:
@@ -1907,6 +1924,13 @@ Str_000038CC PhFormatDate(const PhDateTime *p) __asm__("func_000205C0");
 #endif
 
 #ifdef __cplusplus
+extern char D_00030CD8[];
+void func_00023A5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void PhSlideOut1(void) __asm__("func_00023E24");
+void PhSlideOut0(void) __asm__("func_00023F14");
+#endif
+
+#ifdef __cplusplus
 extern vec4 D_00025620[];
 extern const char D_00030F88[];
 void PhFadeTo(s32 idx, float t) __asm__("func_000248FC");
@@ -1931,7 +1955,64 @@ void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
 #endif
 
 #ifdef __cplusplus
+extern PhotoTask *D_000248E8;
+void func_00011714(void);
+s32 sceVshCommonUtil_2B8B7775(s32 a, void *buf, s32 n);
+s32 InputDevice_PspPad_EnableAnalog(void);
+s32 InputDevice_PspPad_EnableAnalogThreshold(s32 t);
+s32 InputDevice_PspPad_DisableAnalog(void);
+void func_0001F444(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void PhStopAndWaitCb(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0001FBB0");
+void PhSetAnalog(s32 unused, bool on) __asm__("func_0001DABC");
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+enum Locale {};
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale l);
+    const wchar_t *GetString_Back(Locale l);
+}
+}
+/* vsh::SetButtonNavigationString_* return the previous string */
+Str_000038CC PhSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+Str_000038CC PhSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+/* the interface the main view publishes as interface 1 (real type unknown) */
+struct PhHostIface {
+    u8 unk0[0x1C];
+    void (*Attach)(paf::View *v);   /* +0x1C */
+    void (*Show)(paf::View *v);     /* +0x20 */
+};
+extern char D_0002432C[];
+extern char D_0002431C[];
+s32 sceVshCommonUtil_741C9BE1(s32 a, void *buf, s32 n);
+void PhPluginStart(paf::View *v) __asm__("func_000033B4");
+#endif
+
+#ifdef __cplusplus
 s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000372C");
+#endif
+
+#ifdef __cplusplus
+void PhCloseF680(void *p, s32 a) __asm__("func_0000F680");
+/* the host interface's fade callbacks (+0x2C/+0x34) */
+struct PhHostFade {
+    u8 unk0[0x2C];
+    void (*FadeA)(s32 a, float t);  /* +0x2C */
+    void *unk30;
+    void (*FadeB)(s32 a, float t);  /* +0x34 */
+};
+void PhCloseAll(bool f) __asm__("func_0000C548");
+#endif
+
+#ifdef __cplusplus
+/* a delete request: its list and whether to just refresh (real class unknown) */
+struct PhDelReq {
+    paf::PhXmList *list;
+    s32 refresh;
+};
+extern char D_0002266C[];
+void PhDeleteDone(s32 r, PhDelReq *q) __asm__("func_0000ED4C");
 #endif
 
 #ifdef __cplusplus
@@ -2053,6 +2134,7 @@ public:
     s32 capacity;
     Arr_0001F8C4Alloc alloc;
     Arr_0001F8C4(const Arr_0001F8C4Alloc &a = Arr_0001F8C4Alloc());
+    Arr_0001F8C4(const Arr_0001F8C4 &o);    /* = func_0001F834 (C-named) */
     ~Arr_0001F8C4();
     u32 Size() const {
         return count;
@@ -2196,6 +2278,17 @@ void PhSortItems(PhSortOwner *o) __asm__("func_0001D1F4");
 #endif
 
 #ifdef __cplusplus
+/* an object totalling a count over its entry's files (+0x54: the entry; real class unknown) */
+struct PhEntryUser {
+    u8 unk0[0x54];
+    Class_000250E8 *entry;      /* +0x54 */
+};
+s32 PhCountName(PhEntryUser *u, const Str_0000389C *name) __asm__("func_0001A5EC");
+s32 PhEntryTotal(PhEntryUser *u) __asm__("func_0001D9C8");
+bool PhEntryAny(PhEntryUser *u) __asm__("func_0001DC34");
+#endif
+
+#ifdef __cplusplus
 /* an owner of Class_000250E8 entries at +0x10 (real class unknown) */
 struct PhEntryOwner {
     u8 unk0[0x10];
@@ -2272,6 +2365,28 @@ public:
     PhItemTask1(paf::PhXmList *l) : PhItemTask(l) {}
     virtual void Start(PhItem *it);
 };
+/* the item views attached to an item (vtables D_00024578 / D_00024568; real classes unknown) */
+class PhItemView0 {
+public:
+    virtual void Show(PhItem *it);
+    s32 unk4;
+    paf::PhXmList *list;        /* +0x8 */
+    s32 unkC;
+    PhItemView0(paf::PhXmList *l) : unk4(0), list(l), unkC(0) {}
+};
+class PhItemView1 {
+public:
+    virtual void Show(PhItem *it);
+    s32 unk4;
+    s32 unk8;
+    paf::PhXmList *list;        /* +0xC */
+    s32 unk10;
+    PhItemView1(paf::PhXmList *l) : unk4(0), unk8(0), list(l), unk10(0) {}
+};
+void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_0000D2F4");
+void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
+void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000F3EC");
+extern char D_00023FE0[];
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
@@ -2347,6 +2462,8 @@ typedef struct PhItemList PhItemList;
 typedef struct PhItemTask PhItemTask;
 typedef struct PhItemTask0 PhItemTask0;
 typedef struct PhItemTask1 PhItemTask1;
+typedef struct PhItemView0 PhItemView0;
+typedef struct PhItemView1 PhItemView1;
 typedef struct PhJobBuf PhJobBuf;
 typedef struct PhLoadedMap PhLoadedMap;
 typedef struct PhMapIt PhMapIt;
@@ -2675,6 +2792,19 @@ struct PhItemTask1 {
     s32 unk4;
     u8 pad8[0x4];
     s32 unkC;
+};
+struct PhItemView0 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+};
+struct PhItemView1 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x4];
+    s32 unk10;
 };
 struct PhJobBuf {
     void *vptr;

@@ -36,7 +36,26 @@ void Arr_0001E224::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E278);
+// symbol: func_0001E278
+PhPArrIt PhPArrErase2(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+    typedef void *T;
+    PhPArrIt b(a->data);
+    s32 l = last - b;
+    s32 f = first - b;
+    s32 n = l - f;
+
+    for (s32 i = l; i < a->count; i++) {
+        ((T *) a->data)[f + (i - l)] = ((T *) a->data)[i];
+    }
+    for (s32 i = a->count - n; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    a->count -= n;
+    if (a->count < a->capacity - 20) {
+        a->Reserve(a->capacity - 10);
+    }
+    return PhPArrIt(a->data) + f;
+}
 
 void Arr_0001E364::Clear() {
     VArrElem *p = this->data;
@@ -52,7 +71,26 @@ void Arr_0001E364::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E3B8);
+// symbol: func_0001E3B8
+PhPArrIt PhPArrErase3(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+    typedef void *T;
+    PhPArrIt b(a->data);
+    s32 l = last - b;
+    s32 f = first - b;
+    s32 n = l - f;
+
+    for (s32 i = l; i < a->count; i++) {
+        ((T *) a->data)[f + (i - l)] = ((T *) a->data)[i];
+    }
+    for (s32 i = a->count - n; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    a->count -= n;
+    if (a->count < a->capacity - 20) {
+        func_0001E518(a, a->capacity - 10);
+    }
+    return PhPArrIt(a->data) + f;
+}
 
 /* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
 void func_0001E4A4(PArr_00018B30 *a, const s32 *v) {
@@ -322,7 +360,18 @@ u16 PhOrientItem2::GetOrient2() {
     return GetOrient();
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D9C8);
+// symbol: func_0001D9C8
+__asm__("_ZN12Arr_0001F8C4C1ERKS_ = func_0001F834\n");
+
+s32 PhEntryTotal(PhEntryUser *u) {
+    s32 total = PhCountName(u, &((PhNamed *) u->entry->child)->GetName());
+    Arr_0001F8C4 list(u->entry->items);
+
+    for (u32 i = 0; i < list.Size(); i++) {
+        total += PhCountName(u, &((PhNamed *) list.At(i))->GetName());
+    }
+    return total;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
 
@@ -339,7 +388,22 @@ s32 func_0001DBF8(void *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
+// symbol: func_0001DC34
+bool PhEntryAny(PhEntryUser *u) {
+    if (u->entry != 0) {
+        if (func_0001DBF8(((PhNamed *) u->entry->child)->GetName().buf) != 0) {
+            return true;
+        }
+        Arr_0001F8C4 list(u->entry->items);
+
+        for (u32 i = 0; i < list.Size(); i++) {
+            if (func_0001DBF8(((PhNamed *) list.At(i))->GetName().buf) != 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
 

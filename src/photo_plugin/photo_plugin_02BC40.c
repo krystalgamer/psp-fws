@@ -977,7 +977,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B280);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_00005100
+void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
+    s32 j;
+
+    func_0001B4C4((s32) arg0);
+    func_0001B718((s32) arg0);
+    j = M2C_FIELD(arg0, s32 *, 0x38);
+    if (j != 0) {
+        Job_Cancel2(0, j);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00005100);
+#endif
 #endif
 
 #if FW_VERSION == 103

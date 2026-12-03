@@ -1356,7 +1356,31 @@ void func_00003384(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 #endif
 
+#if FW_VERSION < 150
+// symbol: func_000033B4
+void PhPluginStart(paf::View *v) {
+    u8 b;
+
+    D_00031B30 = (s32) v;
+    paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
+    if (host != NULL) {
+        PhHostIface *i = (PhHostIface *) host->GetInterface(1);
+        if (i != NULL) {
+            i->Attach((paf::View *) D_00031B30);
+            i->Show((paf::View *) D_00031B30);
+        }
+    }
+    ((paf::View *) D_00031B30)->SetEventHandler((const paf::EventFunctionEntry *) D_0002432C);
+    ((paf::View *) D_00031B30)->SetInterface(1, D_0002431C);
+    sceVshCommonUtil_741C9BE1(1, &b, 1);
+    D_000246FC = b;
+    func_0000FF48();
+    PhSetEnterString(vsh::GetString_Enter((Locale) -1));
+    PhSetBackString(vsh::GetString_Back((Locale) -1));
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000033B4);
+#endif
 
 #if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002DF8);
@@ -1377,7 +1401,33 @@ void func_000032A4(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00003264);
+// symbol: func_00003264
+void PhTerminate(void) __asm__("func_00003264");
+
+void PhTerminate(void) {
+    u8 b = D_000246FC;
+    PhotoMode *t;
+
+    sceVshCommonUtil_2B8B7775(1, &b, 1);
+    if (D_00031B40 != NULL) {
+        if (((u8 *) D_00031B40)[0x1C] == 0) {
+            t = (PhotoMode *) func_00012DE4();
+            if (t != NULL) {
+                t->Fade(1, 1, 99.9f);
+            }
+        }
+        if (D_00031B40 != NULL) {
+            ((PhotoTask *) D_00031B40)->Term();
+        }
+        D_00031B40 = NULL;
+    }
+    if (D_000248E8 != NULL) {
+        D_000248E8->Term();
+    }
+    D_000248E8 = NULL;
+    func_00011714();
+    D_00031B30 = 0;
+}
 #endif
 
 #if FW_VERSION == 103
