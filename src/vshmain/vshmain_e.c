@@ -34,11 +34,58 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00022BC4);
+s32 func_00022BC4(void) {
+    s32 ret = 0;
 
-INCLUDE_RODATA("nonmatchings/vshmain_e", D_00019024);
+    sce_paf_private_printf("_Net_Attach %d\n", ++D_0001AA44);
+    if (D_0001AA44 == 1) {
+        D_0001AA60 = new paf::Module("flash0:/kd/ifhandle.prx", 0, 0);
+        D_0001AA68 = new paf::Module("flash0:/kd/pspnet.prx", 0, 0);
+        D_0001AA6C = new paf::Module("flash0:/kd/pspnet_inet.prx", 0, 0);
+        ret = sceNetInit(0x20000, 0x1E, 0x1000, 0x1E, 0x1000);
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetInit() failed. ret = 0x%x\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetInit() OK.\n");
+        ret = sceNetInetInit();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetInetInit() failed. ret = 0x%x\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetInetInit() OK.\n");
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00022CF8);
+s32 func_00022CF8(void) {
+    s32 ret = 0;
+
+    if (D_0001AA44 == 1) {
+        ret = sceNetInetTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetInetTerm() failed. ret = 0x%x\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetInetInit() OK.\n");
+        ret = sceNetTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetTerm() failed. ret = %d\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetTerm() OK.\n");
+        delete D_0001AA6C;
+        D_0001AA6C = 0;
+        delete D_0001AA68;
+        D_0001AA68 = 0;
+        delete D_0001AA64;
+        D_0001AA64 = 0;
+        delete D_0001AA60;
+        D_0001AA60 = 0;
+    }
+    sce_paf_private_printf("_Net_Detach %d\n", --D_0001AA44);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_e", func_00022E48);
 
@@ -96,9 +143,50 @@ s32 func_000139D0(void) {
     return var_s2;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_e", func_000230FC);
+s32 func_000230FC(void) {
+    s32 ret = 0;
 
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00023260);
+    sce_paf_private_printf("_NetApctl_Attach %d\n", ++D_0001AA4C);
+    if (D_0001AA4C == 1) {
+        D_0001AA80 = new paf::Module("flash0:/kd/pspnet_apctl.prx", 0, 0);
+        D_0001AA84 = new paf::Module("flash0:/kd/pspnet_resolver.prx", 0, 0);
+        D_0001AA90 = new paf::Module("flash0:/kd/libparse_http.prx", 0, 0);
+        D_0001AA8C = new paf::Module("flash0:/kd/libparse_uri.prx", 0, 0);
+        D_0001AA88 = new paf::Module("flash0:/kd/libhttp.prx", 0, 0);
+        ret = sceNetApctlInit(0x8000, 0x21);
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetApctlInit() failed. ret = %d\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetApctlInit() OK.\n");
+    }
+    return ret;
+}
+
+s32 func_00023260(void) {
+    s32 ret = 0;
+
+    if (D_0001AA4C == 1) {
+        ret = sceNetApctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetApctlTerm() failed. ret = %d\n", ret);
+            return ret;
+        }
+        sce_paf_private_printf("sceNetApctlTerm() OK.\n");
+        delete D_0001AA88;
+        D_0001AA88 = 0;
+        delete D_0001AA8C;
+        D_0001AA8C = 0;
+        delete D_0001AA90;
+        D_0001AA90 = 0;
+        delete D_0001AA84;
+        D_0001AA84 = 0;
+        delete D_0001AA80;
+        D_0001AA80 = 0;
+    }
+    sce_paf_private_printf("_NetApctl_Detach %d\n", --D_0001AA4C);
+    return ret;
+}
 
 s32 func_000233B8(s32 n) {
     s32 r = (n * 3) % 4;
@@ -275,7 +363,32 @@ INCLUDE_RODATA("nonmatchings/vshmain_e", D_000193BC);
 
 INCLUDE_RODATA("nonmatchings/vshmain_e", D_0002B9AC);
 
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00024048);
+s32 func_00024048(void) {
+    s32 ret;
+
+    if (D_0001AA9C & 1) {
+        s32 cb = D_0001AA94;
+        ret = sceIoDevctl(D_0002B9AC, 0x2415822, &cb, 4, 0, 0);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(D_0001AA94);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    if (D_0001AA9C & 2) {
+        ret = sceUmdUnRegisterUMDCallBack(D_0001AA98);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(D_0001AA98);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    return 0;
+}
 
 s32 func_00014D54(void) {
     return D_0001AAA4;

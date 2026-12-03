@@ -1642,11 +1642,43 @@ extern s32 D_0001A9FC;
 extern u8 D_0001AA00;
 extern s32 D_0001AA04;
 extern s32 D_0001AA08; /* busy icon animation frame */
+extern s32 D_0001AA44;
 extern s32 D_0001AA48;
+extern s32 D_0001AA4C;
+#ifdef __cplusplus
+extern paf::Module *D_0001AA60;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA64;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA68;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA6C;
+#endif
 extern s32 D_0001AA70;
 extern s32 D_0001AA74;
 extern s32 D_0001AA78;
 extern s32 D_0001AA7C;
+#ifdef __cplusplus
+extern paf::Module *D_0001AA80;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA84;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA88;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA8C;
+#endif
+#ifdef __cplusplus
+extern paf::Module *D_0001AA90;
+#endif
+extern s32 D_0001AA94;
+extern s32 D_0001AA98;
+extern u32 D_0001AA9C;
 extern s32 D_0001AAA0;
 extern s32 D_0001AAA4;
 extern s32 D_0001AAA8;
@@ -1831,6 +1863,7 @@ extern const char D_0002B370[];
 extern const char D_0002B424[]; /* "msgsystem_circle" */
 extern const char D_0002B438[]; /* "msgsystem_cross" */
 extern M2C_UNK D_0002B928;
+extern char D_0002B9AC[];
 extern const paf::EventFunctionEntry D_000301E0[];
 extern const paf::EventFunctionEntry D_00030204[];
 extern s32 D_00030304;
@@ -2697,9 +2730,13 @@ void func_000229EC(void);
 M2C_UNK func_000229F4(M2C_UNK, M2C_UNK);
 void func_00022B84(void);
 void func_00022BA4(void);
+s32 func_00022BC4(void);
+s32 func_00022CF8(void);
 s32 func_00022E04(void);
 s32 func_00022FC4(void);
 s32 func_000230C8(void);
+s32 func_000230FC(void);
+s32 func_00023260(void);
 s32 func_00023394(void);
 s32 func_000233B8(s32 n);
 s32 func_000233F4(s32, s32, s32, s32);
@@ -2727,7 +2764,7 @@ void func_00023E9C(struct Unk_func_00023E9C_0 *arg0, s32 arg1);
 void func_00023EB8(struct Unk_func_00023EB8_0 *arg0, s32 arg1);
 void func_00023ED4(struct Unk_func_00023ED4_0 *arg0, s32 arg1);
 void func_00023EF0(s32 n, void (*a)(void), s32 (*b)(void), s32 (*c)(void));
-M2C_UNK func_00024048(...);
+s32 func_00024048(void);
 s32 func_00024150(void);
 s32 func_0002415C(void);
 s32 func_00024168(void);
@@ -2786,7 +2823,7 @@ s32 paf_fini(void);
 s32 sceAtracReinit(s32, s32);
 void sceCccSetTable(void *jis2ucs, void *ucs2jis);
 M2C_UNK sceIoClose(s32);
-s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoGetstat(const char *file, SceIoStat *stat);
 s32 sceIoMkdir(const char *dir, s32 mode);
 s32 sceIoOpen(const char *file, s32 flags, s32 mode);
@@ -2797,7 +2834,7 @@ s32 sceKernelCheckCallback(void);
 s32 sceKernelCreateCallback(const void *name, VmKernelCallback func, void *arg);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, void *opt);
-s32 sceKernelDeleteCallback(s32);
+s32 sceKernelDeleteCallback(s32 id);
 s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteFpl(s32);
 s32 sceKernelDeleteThread(s32 tid);
@@ -2810,6 +2847,12 @@ s32 sceKernelUnloadModule(s32 mod);
 s32 sceMpegFinish(void);
 s32 sceMpegInit(void);
 s32 sceNetAdhocctlTerm(...);
+s32 sceNetApctlInit(s32, s32);
+s32 sceNetApctlTerm(void);
+s32 sceNetInetInit(void);
+s32 sceNetInetTerm(void);
+s32 sceNetInit(s32, s32, s32, s32, s32);
+s32 sceNetTerm(void);
 M2C_UNK scePaf_0A4868F1(s32, M2C_UNK);
 M2C_UNK scePaf_0CC722C1(s32, M2C_UNK);
 M2C_UNK scePaf_0D3A3A55(s32, M2C_UNK);
@@ -2839,7 +2882,7 @@ s32 sceSystemFileGetValue(void *sf, s32 index, void *value);
 s32 sceUmdActivate(s32, void *);
 s32 sceUmdCheckMedium(void);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
-s32 sceUmdUnRegisterUMDCallBack(s32);
+s32 sceUmdUnRegisterUMDCallBack(s32 id);
 s32 sceVshBridge_21FEB14D(M2C_UNK);
 M2C_UNK sceVshBridge_3007DFB3(...);
 M2C_UNK sceVshBridge_4EC06FA4(M2C_UNK);
@@ -2880,7 +2923,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 void *sce_paf_private_memset(void *d, s32 c, u32 n);
 s32 sce_paf_private_mtrim(void);
 s32 sce_paf_private_mtrim2(void);
-s32 sce_paf_private_printf(const char *fmt, ...);
+int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 M2C_UNK sce_paf_private_sinf(...);
 s32 sce_paf_private_snprintf(s32 buf, s32 n, const void *fmt, ...);
