@@ -200,7 +200,24 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_0001FB7C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000D154);
 
+#if FW_VERSION == 100
+void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
+    paf::DateTime dt;
+    u16 buf[0x40];
+
+    dt.year = t->year;
+    dt.month = t->month;
+    dt.day = t->day;
+    dt.hour = t->hour;
+    dt.minute = t->minute;
+    dt.second = t->second;
+    dt.usec = 0;
+    dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_00025174);
+    out->Assign(buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00014428);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000D338);
 

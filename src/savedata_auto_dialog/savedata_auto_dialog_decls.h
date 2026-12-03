@@ -128,6 +128,19 @@ namespace vsh {
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    u16 year, month, day, hour, minute, second;
+    s32 usec;
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
     int ShowButtonNavigation_Back(bool);
@@ -906,6 +919,7 @@ typedef struct Class_00020138 Class_00020138;
 typedef struct Class_000201C8 Class_000201C8;
 typedef struct Class_000201C8_2 Class_000201C8_2;
 typedef struct Class_000201C8_v102 Class_000201C8_v102;
+typedef struct DateTime DateTime;
 typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
 typedef struct PhHandler PhHandler;
@@ -1127,6 +1141,9 @@ struct Class_000201C8_v102 {
     u8 pad53[0x5];
     s32 unk58;
 };
+struct DateTime {
+    void *vptr;
+};
 struct MessageDialog {
     void *vptr;
 };
@@ -1188,6 +1205,7 @@ extern s8 D_00010839;
 extern s32 D_0001083C;
 extern s32 D_00010848;
 extern M2C_UNK D_0001AD94;
+extern const char D_0001ADA0[];  /* "ms0:/PSP/SAVEDATA" */
 extern M2C_UNK D_0001AE7C;
 extern const char D_0001AE90[];
 extern M2C_UNK D_0001B0CC;
@@ -1232,6 +1250,7 @@ extern s32 D_0001FE18;
 extern M2C_UNK D_0001FE30;
 extern s32 D_0001FE90;
 extern s32 D_0001FEA0;
+extern const u16 D_0001FED4[];
 extern M2C_UNK D_0001FEE4;
 extern M2C_UNK D_0001FEF4;
 extern M2C_UNK D_0001FF08;
@@ -1251,6 +1270,7 @@ extern M2C_UNK D_000200D0;
 extern s32 D_000201C8;
 extern M2C_UNK D_00020234;
 extern M2C_UNK D_000202BC;
+extern const char D_000202C8[];  /* "%s/%s/%s" */
 extern char D_00020400[];  /* "%s/%s/%s" */
 extern M2C_UNK D_00020530;
 extern const char D_0002053C[];  /* "PARAM.SFO" */
@@ -1349,7 +1369,9 @@ extern M2C_UNK func_000492DC;
 extern M2C_UNK func_00049314;
 extern M2C_UNK xp_D_0001FD24;
 extern s32 xp_D_000205B0;
+extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
+extern M2C_UNK xp_D_00025498;
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 #if FW_VERSION == 100
@@ -1551,9 +1573,10 @@ s32 func_00004BDC(struct Unk_func_00004BDC_0 *arg0);
 u32 func_00004C34(void *arg0, u32 arg1);
 void func_00004C6C(s32 arg0, s32 arg1);
 void func_00004CC4(void *d, void *a);
-s32 func_00004CF8(void *a, s32 b, s32 c, void *d);
+void func_00004CF8(void *a, s32 b, s32 c, void *d);
 void func_00004D0C(s32 arg0);
 void func_00004D50(s32 arg0);
+void func_00004D74(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00004D94(s32 arg0);
 void func_00004DD8(s32 arg0);
 s32 func_00004EB0(void *, M2C_UNK, s32);
@@ -1803,6 +1826,7 @@ void func_0000CC40(void *arg0);
 M2C_UNK *func_0000CD0C(s32 arg0);
 M2C_UNK *func_0000CD48(s32 arg0);
 void func_0000D534(s32 page, void *arg0, s32 a2);
+void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out);
 void func_0000DA54(s32 arg0, void **arg1, s32 arg2);
 void func_0000DC6C(s32 arg0, void **arg1, s32 arg2);
 void func_0000E254(void *arg0);
@@ -1956,6 +1980,7 @@ s32 func_00014104(void);
 s32 func_00014148(void);
 s32 func_000141C8(void);
 void func_00014200(s32 *arg0);
+s32 func_00014224(void);
 void func_0001425C(s32 arg0, s32 arg1);
 M2C_UNK func_00014270(...);
 s32 func_000142A8(s32 arg0, s32 arg1);
@@ -2171,6 +2196,7 @@ s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, 
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoGetstat(const char *path, void *stat);
+s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);
@@ -2217,6 +2243,7 @@ s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
 s32 sce_paf_private_wcslen(s32);
 void xp_func_000015C0(void *arg0);
+void xp_func_000075A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 xp_func_0000BEC0(void *a, s32 b, s32 c, void *d);
 s32 xp_func_000136D8(s32 job);
 void xp_func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg);

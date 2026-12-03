@@ -187,7 +187,20 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CC00", D_000211BC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000E180);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00010268);
+void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out) {
+    paf::DateTime dt;
+    u16 buf[0x40];
+
+    dt.year = t->year;
+    dt.month = t->month;
+    dt.day = t->day;
+    dt.hour = t->hour;
+    dt.minute = t->minute;
+    dt.second = t->second;
+    dt.usec = 0;
+    dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_0002258C);
+    out->Assign(buf);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000E364);
 

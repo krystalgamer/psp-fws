@@ -869,7 +869,28 @@ void func_0000BE8C(void *d, void *a) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0000BEC0(void *a, s32 b, s32 c, void *d) {
+    void *x;
+
+    if (d == 0) {
+        return;
+    }
+    x = M2C_FIELD(d, void **, 0x38);
+    if (x == 0) {
+        return;
+    }
+    if (M2C_FIELD(x, u8 *, 0x51) != 0) {
+        return;
+    }
+    if (func_0000ABD8(M2C_FIELD(x, void **, 0x18)) != 0) {
+        return;
+    }
+    ((paf::PhWidget *) a)->SetInterval(0x70, 16.0f, func_000075A0, d);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C4A4);

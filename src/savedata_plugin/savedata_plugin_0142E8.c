@@ -26,7 +26,19 @@ s32 func_0001466C(void) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015574);
+s32 func_00015574(void) {
+    s32 v;
+    s32 fd = sceIoOpen((void *) &D_00022908, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    v = 0;
+    if (sceIoIoctl(fd, 0x2125009, 0, 0, &v, 4) != 0) {
+        return fd;
+    }
+    sceIoClose(fd);
+    return v;
+}
 
 s32 func_000155F4(void) {
     s32 out;
@@ -39,7 +51,19 @@ s32 func_000155F4(void) {
     return out == 0x11 || out == 0x41;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00015650);
+s32 func_00015650(void) {
+    s32 v;
+    s32 fd = sceIoOpen((void *) &D_00022908, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    v = 0;
+    if (sceIoIoctl(fd, 0x2125008, 0, 0, &v, 4) != 0) {
+        return fd;
+    }
+    sceIoClose(fd);
+    return v == 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000156D4);
 

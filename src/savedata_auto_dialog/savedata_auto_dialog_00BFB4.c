@@ -184,7 +184,20 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FFB4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000D534);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000D694);
+void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out) {
+    paf::DateTime dt;
+    u16 buf[0x40];
+
+    dt.year = t->year;
+    dt.month = t->month;
+    dt.day = t->day;
+    dt.hour = t->hour;
+    dt.minute = t->minute;
+    dt.second = t->second;
+    dt.usec = 0;
+    dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_0001FED4);
+    out->Assign(buf);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000D718);
 

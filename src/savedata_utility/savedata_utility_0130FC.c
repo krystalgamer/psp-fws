@@ -26,7 +26,23 @@ s32 func_00013480(void) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+s32 func_00018EE8(void) {
+    s32 v;
+    s32 fd = sceIoOpen((void *) &D_00025498, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    v = 0;
+    if (sceIoIoctl(fd, 0x2125009, 0, 0, &v, 4) != 0) {
+        return fd;
+    }
+    sceIoClose(fd);
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00018EE8);
+#endif
 
 s32 func_00018F68(void) {
     s32 out;
@@ -39,7 +55,23 @@ s32 func_00018F68(void) {
     return out == 0x11 || out == 0x41;
 }
 
+#if FW_VERSION == 100
+s32 func_00018FC4(void) {
+    s32 v;
+    s32 fd = sceIoOpen((void *) &D_00025498, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    v = 0;
+    if (sceIoIoctl(fd, 0x2125008, 0, 0, &v, 4) != 0) {
+        return fd;
+    }
+    sceIoClose(fd);
+    return v == 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00018FC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00019048);
 

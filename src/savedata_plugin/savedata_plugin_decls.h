@@ -184,6 +184,19 @@ public:
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    u16 year, month, day, hour, minute, second;
+    s32 usec;
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
     int ShowButtonNavigation_Back(bool);
@@ -1588,6 +1601,7 @@ typedef struct Class_000227B8_3 Class_000227B8_3;
 typedef struct Class_00022B58 Class_00022B58;
 typedef struct Class_00022B58_2 Class_00022B58_2;
 typedef struct Class_00023078 Class_00023078;
+typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct MessageDialog MessageDialog;
 typedef struct MiconPointee MiconPointee;
@@ -1886,6 +1900,9 @@ struct Class_00023078 {
     s32 unk8;
     s32 unkC;
 };
+struct DateTime {
+    void *vptr;
+};
 struct FixedAlloc {
     void *vptr;
 };
@@ -1986,6 +2003,7 @@ extern M2C_UNK D_000212D8;
 extern M2C_UNK D_00021364;
 extern M2C_UNK D_000213E4;
 extern M2C_UNK D_000213EC;
+extern const char D_000213F8[];  /* "%s/%s/%s" */
 extern char D_00021530[];  /* "%s/%s/%s" */
 extern func_ptr D_00021734[];
 extern M2C_UNK D_0002197C;
@@ -2013,6 +2031,7 @@ extern s32 D_00022508;
 extern M2C_UNK D_00022518;
 extern s32 D_00022560;
 extern s32 D_00022578;
+extern const u16 D_0002258C[];
 extern M2C_UNK D_000226A0;
 extern M2C_UNK D_000226B8;
 extern M2C_UNK D_000226D0;
@@ -2020,6 +2039,7 @@ extern M2C_UNK D_000226D8;
 extern M2C_UNK D_00022718;
 extern M2C_UNK D_00022738;
 extern M2C_UNK D_000227E0;
+extern const char D_000227EC[];  /* "ms0:/PSP/SAVEDATA" */
 extern M2C_UNK D_000228C8;
 extern M2C_UNK D_00022908;
 extern char D_00022914[];  /* "PARAM.SFO" */
@@ -2057,7 +2077,9 @@ extern M2C_UNK func_0000E34C;
 extern M2C_UNK func_0000E950;
 extern M2C_UNK func_00013A3C;
 extern M2C_UNK xp_D_0001FD24;
+extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
+extern M2C_UNK xp_D_00025498;
 
 #if FW_VERSION == 100
 M2C_UNK D_00020CD0();
@@ -2609,6 +2631,7 @@ void func_00010104(u8 mask, bool on);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);
+void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out);
 void func_000102C4(void *self, s32 arg1, s32 arg2);
 void func_000103B8(void *arg0, s32 arg1);
 s32 func_000104AC(void);
@@ -2766,9 +2789,11 @@ void func_000152BC(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_000154C8(s32);
 #endif
+s32 func_00015574(void);
 void func_000155D8(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_000155F4(void);
 void func_000155FC(s32 *arg0, s32 arg1);
+s32 func_00015650(void);
 s32 func_000156D4(s32 arg0, s32 arg1);
 void func_000157E8(void *arg0);
 M2C_UNK func_000159A4(s32, s32, s32, s32);
@@ -2892,6 +2917,7 @@ s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, 
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoGetstat(const char *path, void *stat);
+s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);

@@ -70,7 +70,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010D44);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000179AC);
 
+#if FW_VERSION == 100
+s32 func_00017CCC(const char *name, void *out) {
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_0001FDB8, D_0002537C, name, D_0001FDAC);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017CCC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDAC);
 

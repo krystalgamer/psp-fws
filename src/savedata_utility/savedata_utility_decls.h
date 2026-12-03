@@ -222,6 +222,19 @@ namespace vsh {
 
 #ifdef __cplusplus
 extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    u16 year, month, day, hour, minute, second;
+    s32 usec;
+    int Format(wchar_t *buf, unsigned int size, const wchar_t *fmt);
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
 namespace vsh {
     int ShowButtonNavigation_Enter(bool);
     int ShowButtonNavigation_Back(bool);
@@ -1749,6 +1762,7 @@ typedef struct Class_00027328_8 Class_00027328_8;
 typedef struct Class_00027400 Class_00027400;
 typedef struct Class_00027578 Class_00027578;
 typedef struct Class_000279C8 Class_000279C8;
+typedef struct DateTime DateTime;
 typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
 typedef struct PhHandler PhHandler;
@@ -2092,6 +2106,9 @@ struct Class_00027578 {
 struct Class_000279C8 {
     void *vptr;
 };
+struct DateTime {
+    void *vptr;
+};
 struct MessageDialog {
     void *vptr;
 };
@@ -2167,6 +2184,7 @@ extern M2C_UNK D_0001FC80;
 extern M2C_UNK D_0001FC98;
 extern M2C_UNK D_0001FD24;
 extern const char D_0001FDAC[];
+extern const char D_0001FDB8[];  /* "%s/%s/%s" */
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern M2C_UNK D_000202C8;
 extern s32 D_000205AC;
@@ -2207,6 +2225,7 @@ extern s32 D_000250F0;
 extern M2C_UNK D_00025100;
 extern s32 D_00025148;
 extern s32 D_00025160;
+extern const u16 D_00025174[];
 extern M2C_UNK D_00025288;
 extern M2C_UNK D_000252A0;
 extern const char D_000252A8[];  /* "" (1.00: in 015C1C rodata) */
@@ -2216,6 +2235,7 @@ extern M2C_UNK D_00025300;
 extern M2C_UNK D_00025348;
 #endif
 extern M2C_UNK D_00025370;
+extern const char D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025458[];
 extern M2C_UNK D_00025498;
 extern const char D_000254A4[];  /* "PARAM.SFO" */
@@ -2576,6 +2596,7 @@ void func_00007200(M2C_UNK **arg0);
 void func_00007210(M2C_UNK **arg0);
 M2C_UNK func_000072DC(s32);
 void func_00007320(s32 arg0, s32 arg1);
+void func_000075A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 M2C_UNK func_000075F4(s32);
 s32 func_00007758(s32);
 void func_000078B8(struct Unk_func_00000B08_0 *arg0, s32 arg1);
@@ -2697,7 +2718,7 @@ s32 func_0000BE0C(s32, s32, s32);
 void func_0000BE34(s32 arg0, s32 arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
-s32 func_0000BEC0(void *a, s32 b, s32 c, void *d);
+void func_0000BEC0(void *a, s32 b, s32 c, void *d);
 void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2);
 void func_0000BF98(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 s32 func_0000C0F8(void *, M2C_UNK, s32);
@@ -2909,6 +2930,7 @@ void func_000143E4(struct Unk_func_00014344_0 *arg0);
 void func_000143EC(s32 *arg0, s32 arg1, s32 arg2);
 void func_00014410(s32 *arg0, s32 arg1);
 void func_00014420(struct Unk_func_00014420_0 *arg0);
+void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out);
 void func_000145FC(void *arg0);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001492C(void *arg0);
@@ -2976,6 +2998,7 @@ void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
 s32 func_000179AC(s32, s32, s32, s32, s32);
+s32 func_00017CCC(const char *name, void *out);
 s32 func_00017DD0(s32, s32, s32);
 s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
@@ -2998,8 +3021,10 @@ s32 func_00018D88(SfFile **out);
 #if FW_VERSION == 100
 s32 func_00018E3C(s32);
 #endif
+s32 func_00018EE8(void);
 void func_00018F24(SfFile *f, u32 *keySize);
 s32 func_00018F68(void);
+s32 func_00018FC4(void);
 s32 func_00019048(s32 arg0, s32 arg1);
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
@@ -3097,6 +3122,8 @@ void func_000237C8(void);
 M2C_UNK func_00023820(...);
 s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
+u32 sceCccDecodeUTF8(const char **src);
+void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
