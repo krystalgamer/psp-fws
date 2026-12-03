@@ -3400,6 +3400,31 @@ s32 func_0002DAB0(s32 *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+s32 func_0002DAEC(s32 *arg0, const char *arg1) {
+    arg0[0] = (s32) &D_0005E098;
+    arg0[1] = sceKernelCreateSema(arg1, 0x100, 1, 1, 0);
+    return *(volatile s32 *) &arg0[1];
+}
+
+s32 func_0002DB38(s32 *arg0, const char *arg1) {
+    arg0[0] = (s32) &D_0005E098;
+    arg0[1] = sceKernelCreateSema(arg1, 0x100, 1, 1, 0);
+    return *(volatile s32 *) &arg0[1];
+}
+
+void func_0002DB84(s32 *arg0, s32 *arg1) {
+    arg0[1] = arg1[1];
+    (void) *(volatile s32 *) &arg0[1];
+    arg0[0] = (s32) &D_0005E098;
+}
+
+void func_0002DBA0(s32 *arg0, s32 *arg1) {
+    arg0[1] = arg1[1];
+    (void) *(volatile s32 *) &arg0[1];
+    arg0[0] = (s32) &D_0005E098;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DAEC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DB38);
@@ -3407,6 +3432,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DB38);
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DB84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DBA0);
+#endif
 
 Class_0005E098::~Class_0005E098() {
     sceKernelDeleteSema(M2C_FIELD(this, s32 *, 4));
