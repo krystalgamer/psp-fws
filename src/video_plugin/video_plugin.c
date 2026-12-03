@@ -2186,7 +2186,54 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000698C);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005360);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00005430);
+static inline bool VMapBothRed(const VMapNode *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+
+// symbol: func_00005430
+VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+    VMapNode *parent = 0;
+    s32 dir = 0;
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        parent = n;
+        if (VMapBothRed(n)) {
+            Rebalance(n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (VMapNode *)sce_paf_private_malloc2(sizeof(VMapNode));
+    if (n != 0) {
+        new (n) VMapNode(parent, kv);
+    }
+    if (dir == 0) {
+        root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    count++;
+    Rebalance(n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 #endif
 
 #if FW_VERSION < 260

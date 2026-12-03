@@ -376,8 +376,9 @@ struct Unk_func_00019D48_0 {
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     VMapVal() : unk0(0), unk4(0) {}
-    VMapVal(s32 type, s32 value, const StrAlloc &a = StrAlloc()) : unk0(type), unk4(value), str(a) {}
-    s32 unk0;
+    enum Type { Int, Float, String };
+    VMapVal(s32 type, s32 value, const StrAlloc &a = StrAlloc()) : unk0((Type)type), unk4(value), str(a) {}
+    Type unk0;  /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_000032BC str;
 };
@@ -405,6 +406,7 @@ struct VMapNode {
     VMapNode *right;
     VMapPair kv;
     s8 red;         /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
 };
 #endif
 

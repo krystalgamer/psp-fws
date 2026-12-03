@@ -672,7 +672,8 @@ public:
 #ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
-    s32 unk0;
+    enum Type { Int, Float, String };
+    Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_00003E3C str;
 };
@@ -692,6 +693,8 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;                 /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
 };
 #endif
 
@@ -720,6 +723,7 @@ public:
     VMapNode *FindNode(const Str_00003E3C &key) __asm__("func_00004524");
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000045F4");
+    void Rebalance(VMapNode *n) __asm__("func_00004864");
     VMapInsertResult Insert(const VMapPair &kv);
 };
 #endif
