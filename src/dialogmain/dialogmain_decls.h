@@ -423,16 +423,22 @@ struct ImageBuffer {
     void *pixels;
     s32 unk4;
 };
-struct ImageSize {
-    s32 width;
-    s32 height;
+struct ImageExtent {
+    ImageExtent() {}
+    ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}
+    s32 w;
+    s32 h;
 };
+enum ImageFormat {};
+enum OpResizeType {};
 class Image {
 public:
     u8 unk0[0x2C];
-    ImageSize size; /* 0x2C */
+    ImageExtent size; /* 0x2C */
+    static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
+    int SetExtent(const ImageExtent &ext, OpResizeType type);
     ImageBuffer ToBuffer(bool);
-    ImageSize GetSize() const { return size; }
+    ImageExtent GetSize() const { return size; }
 };
 }
 }

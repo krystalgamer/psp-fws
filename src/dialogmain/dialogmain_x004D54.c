@@ -468,10 +468,10 @@ s32 func_00005838(s32 n) {
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005874);
 
 void func_000069E0(s32 arg0, paf::Image *img) {
-    paf::ImageSize sz;
+    paf::ImageExtent sz;
     sz = img->GetSize();
     paf::ImageBuffer buf = img->ToBuffer(true);
-    func_00005874(arg0, sz.width, sz.height, (s32)buf.pixels);
+    func_00005874(arg0, sz.w, sz.h, (s32)buf.pixels);
 }
 
 void func_00005B4C(s32 arg0) {
