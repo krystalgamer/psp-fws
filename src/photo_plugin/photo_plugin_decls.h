@@ -1752,6 +1752,8 @@ struct PhPArrIt {
     PhPArrIt operator+(s32 n) const { return PhPArrIt(p + n); }
 };
 PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_00012A88");
+PhPArrIt PhPArrErase2(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E278");
+PhPArrIt PhPArrErase3(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E3B8");
 #endif
 
 #ifdef __cplusplus
@@ -1935,6 +1937,12 @@ void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
 extern PhotoTask *D_000248E8;
 void func_00011714(void);
 s32 sceVshCommonUtil_2B8B7775(s32 a, void *buf, s32 n);
+s32 InputDevice_PspPad_EnableAnalog(void);
+s32 InputDevice_PspPad_EnableAnalogThreshold(s32 t);
+s32 InputDevice_PspPad_DisableAnalog(void);
+void func_0001F444(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void PhStopAndWaitCb(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0001FBB0");
+void PhSetAnalog(s32 unused, bool on) __asm__("func_0001DABC");
 #endif
 
 #ifdef __cplusplus
@@ -2060,6 +2068,7 @@ public:
     s32 capacity;
     Arr_0001F8C4Alloc alloc;
     Arr_0001F8C4(const Arr_0001F8C4Alloc &a = Arr_0001F8C4Alloc());
+    Arr_0001F8C4(const Arr_0001F8C4 &o);    /* = func_0001F834 (C-named) */
     ~Arr_0001F8C4();
     u32 Size() const {
         return count;
@@ -2203,6 +2212,16 @@ void PhSortItems(PhSortOwner *o) __asm__("func_0001D1F4");
 #endif
 
 #ifdef __cplusplus
+/* an object totalling a count over its entry's files (+0x54: the entry; real class unknown) */
+struct PhEntryUser {
+    u8 unk0[0x54];
+    Class_000250E8 *entry;      /* +0x54 */
+};
+s32 PhCountName(PhEntryUser *u, const Str_0000389C *name) __asm__("func_0001A5EC");
+s32 PhEntryTotal(PhEntryUser *u) __asm__("func_0001D9C8");
+#endif
+
+#ifdef __cplusplus
 /* an owner of Class_000250E8 entries at +0x10 (real class unknown) */
 struct PhEntryOwner {
     u8 unk0[0x10];
@@ -2298,6 +2317,9 @@ public:
     PhItemView1(paf::PhXmList *l) : unk4(0), unk8(0), list(l), unk10(0) {}
 };
 void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_0000D2F4");
+void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
+void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000F3EC");
+extern char D_00023FE0[];
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 

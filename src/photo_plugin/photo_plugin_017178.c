@@ -1579,7 +1579,30 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D7EC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001DA04);
 #endif
 
+#if FW_VERSION < 271
+// symbol: func_0001DABC
+void PhSetAnalog(s32 unused, bool on) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
+
+    if (w == NULL) {
+        return;
+    }
+    if (on) {
+        InputDevice_PspPad_EnableAnalog();
+        InputDevice_PspPad_EnableAnalogThreshold(0x30);
+        ((u32 *) w)[5] |= 0x20;
+        w->SetCallBack(0x10006, func_0001F444, 0);
+        w->SetCallBack(0x10007, PhStopAndWaitCb, 0);
+    } else {
+        InputDevice_PspPad_DisableAnalog();
+        ((u32 *) w)[5] &= ~0x20;
+        w->SetCallBack(0x10006, 0, 0);
+        w->SetCallBack(0x10007, 0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001DABC);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00008CF4);
@@ -2483,7 +2506,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F034);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E904);
 
+#if FW_VERSION < 150
+// symbol: func_0000F3EC
+void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
+    if (o->items->Count() == 0) {
+        ((paf::PhWidget *) o->list)->vfunc6C(0x30, 4);
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023FE0, -1));
+
+        ((paf::PhWidget *) o->list)->vfuncB0(&msg, 4);
+    } else {
+        PhShowItem4(o, a, ip, d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F3EC);
+#endif
 #endif
 
 #if FW_VERSION < 150
