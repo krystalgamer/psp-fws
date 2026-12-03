@@ -2269,13 +2269,36 @@ void func_0000A91C(void *arg0) {
     }
 }
 
-void func_0000A960(void *arg0) {
-    func_00010C00(M2C_FIELD(arg0, s32 *, 4));
+/* the item index */
+s32 func_0000A960(void *arg0) {
+    return func_00010C00(M2C_FIELD(arg0, s32 *, 4));
 }
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_0000A810
+extern const char D_00023A58[];
+extern const char D_00023A6C[];
+void PhItemSetIcons(void *o) __asm__("func_0000A810");
+void PhItemSetIcons(void *o) {
+    s32 idx = func_0000A960(o);
+    s32 base = idx << 16;
+
+    M2C_FIELD(o, paf::PhWidget **, 8)->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023A58), base);
+    M2C_FIELD(o, paf::PhWidget **, 8)->SetTexture(((paf::View *) D_00031B30)->GetTexture(D_00023A6C), base | 0xE);
+    M2C_FIELD(o, paf::PhWidget **, 8)->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), base | 7);
+    PhItem *it = M2C_FIELD(o, PhItem **, 4);
+    if (M2C_FIELD(it->data, s32 *, 0x28) >= 4) {
+        if (D_00031B40 != NULL && M2C_FIELD(D_00031B40, u8 *, 0x1C) == 0 && M2C_FIELD(D_00031B40, PhItem **, 4) == M2C_FIELD(o, PhItem **, 4)) {
+            M2C_FIELD(o, paf::PhXmList **, 8)->AnimIconPlay(idx, 0.5f);
+        }
+        PhWhenLoaded((PhLoadable *) M2C_FIELD(o, PhItem **, 4), (void (*)(s32, s32)) func_0000AB90, (s32) o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A810);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2316,8 +2339,9 @@ void func_0000B6DC(void *arg0) {
     }
 }
 
-void func_0000B720(void *arg0) {
-    func_00010C00(M2C_FIELD(arg0, s32 *, 4));
+/* the item index */
+s32 func_0000B720(void *arg0) {
+    return func_00010C00(M2C_FIELD(arg0, s32 *, 4));
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000B73C);
