@@ -222,7 +222,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018EF4);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019014);
+s32 func_00019014(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_0007E540;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x24)));
+        func_000190BC((s32 *) temp_v0, arg0);
+        D_0007E540 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000140E8_h);
 
@@ -518,7 +530,19 @@ void func_0001B4A4(void) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B4C4);
+s32 func_0001B4C4(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_0007E590;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x30)));
+        func_0001B578((s32 *) temp_v0, arg0);
+        D_0007E590 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 
 #if FW_VERSION == 100
 void func_000164D0(s32 *a, s32 b) {
@@ -582,7 +606,19 @@ Class_00063BC8::~Class_00063BC8() {
     D_0007E590 = NULL;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BAD4);
+s32 func_0001BAD4(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_0007E594;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x34)));
+        func_0001BB90((s32 *) temp_v0, arg0);
+        D_0007E594 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 
 #if FW_VERSION == 100
 void func_00016AE0(s32 *a, s32 b) {
@@ -660,7 +696,19 @@ Class_00063C38::~Class_00063C38() {
     D_0007E594 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C08C);
+s32 func_0001C08C(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_0007E598;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x110)));
+        func_0001C1FC((s32 *) temp_v0, arg0, arg1);
+        D_0007E598 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00017044);
 
