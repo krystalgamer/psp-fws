@@ -38,7 +38,15 @@ __asm__(".globl _ZTV14Class_00021340\n_ZTV14Class_00021340 = D_00021340 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011C78);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011D08);
+s32 func_00011D08(void) {
+    s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
+    if (fd < 0) {
+        return -1;
+    }
+    sceIoClose(fd);
+    sceIoAssign((const char *) &D_000227E0, "msstor0p1:/", (const char *) &D_00021364, 0, 0, 0);
+    return 0;
+}
 
 void func_00011D7C(void) {
     sceIoUnassign(&D_000227E0);

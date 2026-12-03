@@ -1216,9 +1216,41 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D1E8);
+#if FW_VERSION == 100
+void func_0000D1E8(VList *l, void *const *v) {
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
 
+    if (slot != 0) {
+        *slot = *v;
+    }
+    n->prev = l->head;
+    l->count++;
+    n->next = l->head->next;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D1E8);
+#endif
+
+#if FW_VERSION == 100
+void func_0000D268(VList *l, void *const *v) {
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = *v;
+    }
+    l->count++;
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D268);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000923C);

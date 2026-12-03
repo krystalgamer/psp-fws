@@ -1239,6 +1239,7 @@ extern M2C_UNK D_00020098;
 extern M2C_UNK D_000200B8;
 extern M2C_UNK D_000200D0;
 extern s32 D_000201C8;
+extern M2C_UNK D_00020234;
 extern M2C_UNK D_000202BC;
 extern char D_00020400[];  /* "%s/%s/%s" */
 extern M2C_UNK D_00020530;
@@ -1336,7 +1337,9 @@ extern M2C_UNK func_000007FC;
 extern M2C_UNK func_000109B4;
 extern M2C_UNK func_000492DC;
 extern M2C_UNK func_00049314;
+extern M2C_UNK xp_D_0001FD24;
 extern s32 xp_D_000205B0;
+extern M2C_UNK xp_D_00025370;
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 #if FW_VERSION == 100
@@ -1870,6 +1873,7 @@ void func_0001142C(s32 **arg0);
 void func_00011454(s32 **arg0);
 void func_0001151C(s32 arg0);
 s32 func_00011710(void);
+s32 func_000117A0(void);
 void func_00011814(void);
 s32 func_00011AB8(s32, s32, s32, s32, s32);
 u32 func_000125E8(u16 mode);
@@ -2150,6 +2154,7 @@ s32 sceGuDrawBezier(s32, s32, s32, s32, s32);
 s32 sceGuDrawSpline(s32, s32, s32, s32, s32, s32, s32);
 s32 sceGumLoadIdentity(void);
 s32 sceGumMatrixMode(s32);
+s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoGetstat(const char *path, void *stat);

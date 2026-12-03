@@ -509,6 +509,7 @@
   "func_00011454": "void func_00011454(s32 **arg0);",
   "func_0001151C": "void func_0001151C(s32 arg0);",
   "func_00011710": "s32 func_00011710(void);",
+  "func_000117A0": "s32 func_000117A0(void);",
   "func_00011814": "void func_00011814(void);",
   "func_00011AB8": "s32 func_00011AB8(s32, s32, s32, s32, s32);",
   "func_000125E8": "u32 func_000125E8(u16 mode);",
@@ -779,6 +780,7 @@
   "sceGuDrawSpline": "s32 sceGuDrawSpline(s32, s32, s32, s32, s32, s32, s32);",
   "sceGumLoadIdentity": "s32 sceGumLoadIdentity(void);",
   "sceGumMatrixMode": "s32 sceGumMatrixMode(s32);",
+  "sceIoAssign": "s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);",
   "sceIoClose": "s32 sceIoClose(s32);",
   "sceIoDevctl": "s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);",
   "sceIoGetstat": "s32 sceIoGetstat(const char *path, void *stat);",
@@ -977,6 +979,7 @@
   "D_000200B8": "extern M2C_UNK D_000200B8;",
   "D_000200D0": "extern M2C_UNK D_000200D0;",
   "D_000201C8": "extern s32 D_000201C8;",
+  "D_00020234": "extern M2C_UNK D_00020234;",
   "D_000202BC": "extern M2C_UNK D_000202BC;",
   "D_00020400": "extern char D_00020400[];  /* \"%s/%s/%s\" */",
   "D_00020530": "extern M2C_UNK D_00020530;",
@@ -1070,6 +1073,8 @@
   "func_000109B4": "extern M2C_UNK func_000109B4;",
   "func_000492DC": "extern M2C_UNK func_000492DC;",
   "func_00049314": "extern M2C_UNK func_00049314;",
-  "xp_D_000205B0": "extern s32 xp_D_000205B0;"
+  "xp_D_0001FD24": "extern M2C_UNK xp_D_0001FD24;",
+  "xp_D_000205B0": "extern s32 xp_D_000205B0;",
+  "xp_D_00025370": "extern M2C_UNK xp_D_00025370;"
  }
 }

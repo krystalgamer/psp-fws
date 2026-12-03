@@ -38,7 +38,15 @@ __asm__(".globl _ZTV16Class_000201C8_2\n_ZTV16Class_000201C8_2 = D_000201C8 - 8\
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011710);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000117A0);
+s32 func_000117A0(void) {
+    s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
+    if (fd < 0) {
+        return -1;
+    }
+    sceIoClose(fd);
+    sceIoAssign((const char *) &D_0001AD94, "msstor0p1:/", (const char *) &D_00020234, 0, 0, 0);
+    return 0;
+}
 
 void func_00011814(void) {
     sceIoUnassign(&D_0001AD94);

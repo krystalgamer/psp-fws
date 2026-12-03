@@ -527,6 +527,7 @@
   "func_00011C4C": "void func_00011C4C(struct Unk_func_00011C4C_0 *arg0, s32 arg1);",
   "func_00011C54": "void func_00011C54(struct Unk_func_00011C54_0 *arg0, s32 arg1, s32 arg2);",
   "func_00011CAC": "void func_00011CAC(struct Unk_func_00011CAC_0 *arg0, s32 arg1, s32 arg2);",
+  "func_00011D08": "s32 func_00011D08(void);",
   "func_00011D7C": "void func_00011D7C(void);",
   "func_00011ED4": "s32 func_00011ED4(s32);",
   "func_00011F54": "void func_00011F54(struct Unk_func_00011F54_0 *arg0, s32 arg1);",
@@ -746,6 +747,7 @@
   "func_00020B3C": "M2C_UNK func_00020B3C();",
   "module_start": "#if FW_VERSION == 100\ns32 module_start(s32 arg0, s32 *arg1);\n#endif",
   "module_stop": "s32 module_stop(void);",
+  "sceIoAssign": "s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);",
   "sceIoClose": "s32 sceIoClose(s32);",
   "sceIoDevctl": "s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);",
   "sceIoGetstat": "s32 sceIoGetstat(const char *path, void *stat);",
@@ -986,6 +988,7 @@
   "D_00021204": "extern M2C_UNK D_00021204;",
   "D_000212C0": "extern M2C_UNK D_000212C0;",
   "D_000212D8": "extern M2C_UNK D_000212D8;",
+  "D_00021364": "extern M2C_UNK D_00021364;",
   "D_000213E4": "extern M2C_UNK D_000213E4;",
   "D_000213EC": "extern M2C_UNK D_000213EC;",
   "D_00021530": "extern char D_00021530[];  /* \"%s/%s/%s\" */",
@@ -1053,6 +1056,8 @@
   "func_0000E2F8": "extern M2C_UNK func_0000E2F8;",
   "func_0000E34C": "extern M2C_UNK func_0000E34C;",
   "func_0000E950": "extern M2C_UNK func_0000E950;",
-  "func_00013A3C": "extern M2C_UNK func_00013A3C;"
+  "func_00013A3C": "extern M2C_UNK func_00013A3C;",
+  "xp_D_0001FD24": "extern M2C_UNK xp_D_0001FD24;",
+  "xp_D_00025370": "extern M2C_UNK xp_D_00025370;"
  }
 }

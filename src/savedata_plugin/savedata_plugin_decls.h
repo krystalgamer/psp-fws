@@ -1973,6 +1973,7 @@ extern const char D_0002114C[];
 extern M2C_UNK D_00021204;
 extern M2C_UNK D_000212C0;
 extern M2C_UNK D_000212D8;
+extern M2C_UNK D_00021364;
 extern M2C_UNK D_000213E4;
 extern M2C_UNK D_000213EC;
 extern char D_00021530[];  /* "%s/%s/%s" */
@@ -2045,6 +2046,8 @@ extern M2C_UNK func_0000E2F8;
 extern M2C_UNK func_0000E34C;
 extern M2C_UNK func_0000E950;
 extern M2C_UNK func_00013A3C;
+extern M2C_UNK xp_D_0001FD24;
+extern M2C_UNK xp_D_00025370;
 
 #if FW_VERSION == 100
 M2C_UNK D_00020CD0();
@@ -2642,6 +2645,7 @@ void func_00011AE4(void *arg0, void *buf);
 void func_00011C4C(struct Unk_func_00011C4C_0 *arg0, s32 arg1);
 void func_00011C54(struct Unk_func_00011C54_0 *arg0, s32 arg1, s32 arg2);
 void func_00011CAC(struct Unk_func_00011CAC_0 *arg0, s32 arg1, s32 arg2);
+s32 func_00011D08(void);
 void func_00011D7C(void);
 s32 func_00011ED4(s32);
 void func_00011F54(struct Unk_func_00011F54_0 *arg0, s32 arg1);
@@ -2871,6 +2875,7 @@ M2C_UNK func_00020B3C(...);
 s32 module_start(s32 arg0, s32 *arg1);
 #endif
 s32 module_stop(void);
+s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoGetstat(const char *path, void *stat);

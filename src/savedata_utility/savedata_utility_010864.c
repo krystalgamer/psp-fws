@@ -38,7 +38,19 @@ __asm__(".globl _ZTV14Class_0001FD00\n_ZTV14Class_0001FD00 = D_0001FD00 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010A8C);
 
+#if FW_VERSION == 100
+s32 func_00010B1C(void) {
+    s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
+    if (fd < 0) {
+        return -1;
+    }
+    sceIoClose(fd);
+    sceIoAssign((const char *) &D_00025370, "msstor0p1:/", (const char *) &D_0001FD24, 0, 0, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010B1C);
+#endif
 
 void func_00010B90(void) {
     sceIoUnassign(&D_00025370);
