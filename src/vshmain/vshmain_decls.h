@@ -679,6 +679,7 @@ struct VMapVal {
     Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_00003E3C str;
+    VMapVal(Type a) : unk0(a), str(Str_00003E3C::kNoAlloc) {}
     VMapVal(Type a, s32 b) : unk0(a), unk4(b), str(VAlloc()) {}
     VMapVal() : unk0((Type) 0), unk4(0), str(Str_00003E3C::kNoAlloc) {}
 };
