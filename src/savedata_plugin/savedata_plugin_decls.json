@@ -624,11 +624,13 @@
   "func_00014284": "s32 func_00014284(const char *dir, const char *file);",
   "func_000142E8": "s32 func_000142E8(s32 arg0);",
   "func_00014358": "s32 func_00014358(const char *name, void *out);",
+  "func_000143B4": "s32 func_000143B4(const char *path, s32 depth);",
   "func_000143D4": "s32 func_000143D4(const char *pFilePath, s32 *size);",
   "func_0001445C": "s32 func_0001445C(s32 arg0, s32 arg1, s32 arg2);",
   "func_00014574": "s32 func_00014574(const char *a, const char *b);",
   "func_000145E0": "s32 func_000145E0(s32 arg0, u32 arg1);",
   "func_0001466C": "s32 func_0001466C(void);",
+  "func_00014900": "s32 func_00014900(u8 *out, s32 max, s32 skip);",
   "func_00014A84": "#if FW_VERSION == 100\ns32 func_00014A84(s32 arg0);\n#endif",
   "func_00014ABC": "s32 func_00014ABC(s32 arg0);",
   "func_00014B5C": "s32 func_00014B5C(const char *pDirName, const char *pFileName);",
@@ -766,7 +768,10 @@
   "module_stop": "s32 module_stop(void);",
   "sceIoAssign": "s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);",
   "sceIoClose": "s32 sceIoClose(s32);",
+  "sceIoDclose": "s32 sceIoDclose(s32 fd);",
   "sceIoDevctl": "s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);",
+  "sceIoDopen": "s32 sceIoDopen(const char *dir);",
+  "sceIoDread": "s32 sceIoDread(s32 fd, void *dirent);",
   "sceIoGetstat": "s32 sceIoGetstat(const char *path, void *stat);",
   "sceIoIoctl": "s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);",
   "sceIoLseek": "s64 sceIoLseek(s32 fd, s64 offset, s32 whence);",
@@ -1108,6 +1113,7 @@
   "xp_D_00025458": "extern const char xp_D_00025458[];  /* \"ms0:/PSP/SAVEDATA\" */",
   "xp_D_00025464": "extern const char xp_D_00025464[];  /* \"%s/%s\" */",
   "xp_D_00025498": "extern M2C_UNK xp_D_00025498;",
+  "xp_D_000254A4": "extern const char xp_D_000254A4[];  /* \"PARAM.SFO\" */",
   "xp_D_000254C4": "extern const char xp_D_000254C4[];  /* \"pDirName != NULL\" */"
  }
 }

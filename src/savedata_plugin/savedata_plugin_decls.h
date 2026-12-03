@@ -2136,6 +2136,7 @@ extern const char xp_D_0002540C[];  /* "pDirName != NULL" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
+extern const char xp_D_000254A4[];  /* "PARAM.SFO" */
 extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
 
 #if FW_VERSION == 100
@@ -2831,11 +2832,13 @@ s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
 s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32 arg0);
 s32 func_00014358(const char *name, void *out);
+s32 func_000143B4(const char *path, s32 depth);
 s32 func_000143D4(const char *pFilePath, s32 *size);
 s32 func_0001445C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00014574(const char *a, const char *b);
 s32 func_000145E0(s32 arg0, u32 arg1);
 s32 func_0001466C(void);
+s32 func_00014900(u8 *out, s32 max, s32 skip);
 #if FW_VERSION == 100
 s32 func_00014A84(s32 arg0);
 #endif
@@ -2983,7 +2986,10 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
+s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoDopen(const char *dir);
+s32 sceIoDread(s32 fd, void *dirent);
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);

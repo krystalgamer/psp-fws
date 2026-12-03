@@ -1049,6 +1049,13 @@ typedef struct SuList {
     s32 count;
 } SuList;
 
+typedef struct SuLog {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    s32 (*printf)(const char *fmt, ...);
+} SuLog;
+
 /* two (a, b) pairs compared by func_00012C64 (real type unknown) */
 typedef struct SuPair120 {
     u8 unk0[0x11C];
@@ -2947,6 +2954,7 @@ void func_000126C0(void *arg0, s32 arg1);
 s32 func_000127D8(s32 arg0);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
+s32 func_00012950(SuRdr *p);
 void func_00012B78(SuList *l);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
@@ -2972,6 +2980,7 @@ s32 func_00013098(const char *dir, const char *file);
 s32 func_000130FC(s32 arg0);
 void func_0001311C(void *dst, const void *src);
 s32 func_000131B8(s32 arg0, u32 arg1);
+s32 func_000131C8(const char *path, s32 depth);
 void func_000132F0(void);
 void func_0001330C(void);
 void func_00013328(void);
@@ -2987,6 +2996,7 @@ s32 func_00013558(struct Unk_func_00013558_0 *arg0);
 s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1);
 void func_00013594(struct Unk_func_00013594_0 *arg0);
 s32 func_000136D8(s32 job);
+s32 func_00013714(u8 *out, s32 max, s32 skip);
 #if FW_VERSION == 100
 s32 func_00013898(s32 arg0);
 #endif
@@ -3218,7 +3228,10 @@ u32 sceCccDecodeUTF8(const char **src);
 void sceCccEncodeUTF16(u16 **dst, u32 c);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
+s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoDopen(const char *dir);
+s32 sceIoDread(s32 fd, void *dirent);
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);

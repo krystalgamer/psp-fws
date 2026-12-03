@@ -15,7 +15,24 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00013D80);
+s32 func_00013D80(s32 arg0) {
+    const char *name = (const char *) arg0;
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+    s32 r;
+
+    sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
+    r = 0x80082106;
+    if (__builtin_expect(func_00013C6C(D_0001AE90, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
+        sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
+        r = sceIoRename(src, dst);
+        if (r == 0) {
+            r = func_00013E4C(dst, 0);
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00013E4C);
 
@@ -89,7 +106,68 @@ s32 func_00014224(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_000142A8);
 
+#if FW_VERSION == 100
+s32 func_00014398(u8 *out, s32 max, s32 skip) {
+    u8 de[0x160];
+    char path[0x10];
+    u8 st[0x60];
+    s32 fd;
+    s32 r;
+    s32 n;
+    s32 count;
+    u8 *p;
+
+    sce_paf_private_memset(de, 0, 0x160);
+    fd = sceIoDopen(D_0001AE90);
+    if (fd < 0) {
+        return fd;
+    }
+    p = out;
+    n = 0;
+    count = 0;
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((*(s32 *) de & 0xF000) != 0x1000) {
+            continue;
+        }
+        if (func_0001409C((s32) (de + 0x58)) <= 0) {
+            continue;
+        }
+        if (n < skip) {
+            n++;
+            continue;
+        }
+        if (count > max) {
+            break;
+        }
+        sce_paf_private_memcpy(p, de + 0x58, 0x20);
+        sce_paf_private_sprintf(path, D_00020400, D_0001AE90, de + 0x58, D_0002053C);
+        if (sceIoGetstat(path, st) != 0) {
+            sce_paf_private_memset(p + 0x20, 0, 0x10);
+        } else {
+            sce_paf_private_memcpy(p + 0x20, st + 0x30, 0x10);
+        }
+        n++;
+        count++;
+        p += 0x34;
+    }
+    {
+        s32 e = sceIoDclose(fd);
+        if (e >= 0) {
+            e = count;
+        }
+        return e;
+    }
+err:
+    sceIoDclose(fd);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00014398);
+#endif
 
 s32 func_0001451C(s32 arg0) {
     return (-(func_0001409C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
