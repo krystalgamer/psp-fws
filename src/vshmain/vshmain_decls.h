@@ -2714,6 +2714,7 @@ M2C_UNK func_00015838(...);
 void func_00015950(Unk_D_0003089C *);
 s32 func_00015A70(s32);
 s32 func_00015B4C(Unk_D_0003089C *m);
+s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n);
 s32 func_00016208(Unk_D_0003089C *m, s32 lo, s32 hi);
 void func_000162C8(struct Unk_func_000162C8_0 *arg0);
 M2C_UNK func_00016310(void *, s32, s32);

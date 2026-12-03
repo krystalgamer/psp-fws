@@ -70,7 +70,20 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
+s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
+    if ((*(VList *) ((char *) m->lists + ((col * 3) << 2))).count == 0) {
+        return 0;
+    }
+    s32 i = 0;
+    VListIter it = (*(VList *) ((char *) m->lists + ((col * 3) << 2))).begin();
+    for (; it != (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end() && i < n; i++) {
+        it++;
+    }
+    if (it == (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end()) {
+        return 0;
+    }
+    return ((VmBarItem *) *it)->unk19;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
 

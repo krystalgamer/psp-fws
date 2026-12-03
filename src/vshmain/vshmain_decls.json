@@ -467,6 +467,7 @@
   "func_00015950": "void func_00015950(Unk_D_0003089C *);",
   "func_00015A70": "s32 func_00015A70(s32);",
   "func_00015B4C": "s32 func_00015B4C(Unk_D_0003089C *m);",
+  "func_00015C24": "s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n);",
   "func_00016208": "s32 func_00016208(Unk_D_0003089C *m, s32 lo, s32 hi);",
   "func_000162C8": "void func_000162C8(struct Unk_func_000162C8_0 *arg0);",
   "func_00016310": "M2C_UNK func_00016310(void *, s32, s32);",
