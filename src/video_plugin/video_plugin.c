@@ -1514,7 +1514,32 @@ void func_00004D78(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_00003FA4(paf::View *view) {
+    D_00045A24 = -1;
+    D_00045A1C = 0;
+    D_00045A22 = 0;
+    D_00045A21 = 0;
+    D_00045A38 = 0;
+    D_00045A34 = 0;
+    D_00045A30 = (s32) view;
+    D_00045A3C = 0;
+    D_00045A40 = 0;
+    vsh_78A67F41();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+    if (sys != 0) {
+        ViViewHooks *hooks = (ViViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C((paf::View *) D_00045A30);
+            hooks->unk20((paf::View *) D_00045A30);
+        }
+    }
+    ((paf::View *) D_00045A30)->SetEventHandler(D_00040E20);
+    ((paf::View *) D_00045A30)->SetInterface(1, D_00045304);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000407C);
 #endif

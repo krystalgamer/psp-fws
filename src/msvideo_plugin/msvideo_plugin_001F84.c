@@ -51,7 +51,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002188);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000021FC);
 
+#if FW_VERSION == 100
+void func_00002254(paf::View *view) {
+    D_00065DDC = (s32) view;
+    paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
+    if (sys != 0) {
+        MvViewHooks *hooks = (MvViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    view->unkBC = 0;
+    view->SetEventHandler(D_000493F8);
+    view->SetInterface(1, D_0004959C);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002254);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 

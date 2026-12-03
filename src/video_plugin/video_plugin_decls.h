@@ -1228,6 +1228,13 @@ public:
 };
 #endif
 
+/* the system_plugin's interface 1 (page attach hooks) */
+typedef struct ViViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} ViViewHooks;
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -1733,6 +1740,9 @@ extern s8 D_00004CC0;
 extern s32 D_0004095C;
 extern s32 D_00040A98;
 extern M2C_UNK D_00040AA8;
+#if FW_VERSION == 100
+extern const paf::EventFunctionEntry D_00040E20[];
+#endif
 extern s32 D_00040E98;
 extern s32 D_00040EB8;
 extern M2C_UNK D_00040F88;
@@ -1796,12 +1806,24 @@ extern M2C_UNK D_00044E38;
 extern s32 D_00044E58;
 extern M2C_UNK D_00045238;
 extern M2C_UNK D_000452E8;
+#if FW_VERSION == 100
+extern u8 D_00045304[];
+#endif
 extern s32 D_00045308;
 extern s32 D_000453A8;
 extern M2C_UNK D_00045924;
 extern s32 D_0004595C;
 extern s32 D_00045994;
 extern s32 D_00045998;
+#if FW_VERSION == 100
+extern s32 D_00045A1C;
+#endif
+#if FW_VERSION == 100
+extern u8 D_00045A21;
+#endif
+#if FW_VERSION == 100
+extern u8 D_00045A22;
+#endif
 extern s32 D_00045A24;
 extern s32 D_00045A30;
 extern s32 D_00045A34;
@@ -2137,6 +2159,9 @@ void func_00002674(void);
 void func_00002A18(void);
 void func_00002AF8(s32 arg0);
 void func_00003F9C(void);
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00003FA4(paf::View *view);
+#endif
 void func_00004320(...);
 s32 func_00004714(void);
 void func_00004B8C(s32 *arg0, s32 *arg1);
@@ -3476,6 +3501,9 @@ M2C_UNK sce_paf_private_printf(const char *);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(s32, s32, s32);
 s32 sce_paf_private_wcslen(s32);
+#if FW_VERSION == 100
+void vsh_78A67F41(void);
+#endif
 
 #ifdef __cplusplus
 }

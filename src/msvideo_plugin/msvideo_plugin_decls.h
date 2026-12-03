@@ -1609,6 +1609,13 @@ struct D_00065E24_s {
 #define LAYOUT_250_P12 0
 #endif
 
+/* the system_plugin's interface 1 (page attach hooks) */
+typedef struct MvViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} MvViewHooks;
+
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100
@@ -4589,6 +4596,12 @@ extern M2C_UNK D_0004920C;
 #if FW_VERSION == 100
 extern M2C_UNK D_000493E0;
 #endif
+#if FW_VERSION == 100
+extern const paf::EventFunctionEntry D_000493F8[];
+#endif
+#if FW_VERSION == 100
+extern u8 D_0004959C[];
+#endif
 extern s32 D_000495C8;
 extern s32 D_0004965C;
 extern s32 D_000496A4;
@@ -4609,6 +4622,9 @@ extern s32 D_0004E520;
 extern s32 D_0004E524;
 extern func_ptr D_0006124C[];
 extern M2C_UNK D_000615CC;
+#if FW_VERSION == 100
+extern const char D_000615DC[];
+#endif
 extern M2C_UNK D_00061A80;
 extern s32 D_00061AA8;
 extern s32 D_00061BA0;
@@ -4938,6 +4954,9 @@ void func_00001C08(void **arg0);
 void func_00001C30(void **arg0);
 s32 func_00001E3C(s32, s32, s32);
 void func_00001F84(void);
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00002254(paf::View *view);
+#endif
 void func_00002844(s32 arg0);
 void func_00002868(s32 *arg0, s32 arg1);
 M2C_UNK func_00002888(...);
