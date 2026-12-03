@@ -2415,6 +2415,26 @@ extern "C" s32 sceVshCommonGui_FE305D6D(paf::PhScene *scene, Str_000038CC *msg, 
 
 
 #ifdef __cplusplus
+/* an entry with a name (slot 2) and a has-file test (slot 11) (real class unknown) */
+class PhNamedFile {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual Str_0000389C GetName(); /* +0x08 */
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual int HasFile();          /* +0x2C */
+};
+#endif
+
+
+#ifdef __cplusplus
 vec4 PhImageExtentOf(void *o) __asm__("func_000086F0");
 /* an object with the name of its image widget at +0x20 (real class unknown) */
 struct PhNamedView {
@@ -2910,6 +2930,7 @@ typedef struct PhMapIt PhMapIt;
 typedef struct PhMapVal PhMapVal;
 typedef struct PhNamed PhNamed;
 typedef struct PhNamedEntry PhNamedEntry;
+typedef struct PhNamedFile PhNamedFile;
 typedef struct PhNamedHolder PhNamedHolder;
 typedef struct PhNodeList PhNodeList;
 typedef struct PhNodeOwner PhNodeOwner;
@@ -3406,6 +3427,9 @@ struct PhNamedEntry {
     void *vptr;
     u8 unk4[0x1C];
     s32 unk20;
+};
+struct PhNamedFile {
+    void *vptr;
 };
 struct PhNamedHolder {
     void *vptr;

@@ -5319,7 +5319,23 @@ Str_000038CC func_000101C4(const char *const *s) {
     return Str_000038CC(buf);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F110);
+// symbol: func_0000F110
+extern const char D_00030A70[];
+extern const char D_00030A94[];
+Str_000038CC PhDisplayName(PhNamedFile *f) __asm__("func_0000F110");
+Str_000038CC PhDisplayName(PhNamedFile *f) {
+    VAlloc a;
+    if (f->HasFile() == 0) {
+        const u16 *s = scePaf_BB3CBD19(D_00031B30, D_00030A70, -1);
+        if (s != NULL) {
+            return Str_000038CC(s, a);
+        }
+        Str_0000389C n(D_00030A94);
+        return func_000101C4((const char *const *) &n.buf);
+    }
+    Str_0000389C n = f->GetName();
+    return func_000101C4((const char *const *) &n.buf);
+}
 
 void *func_00012DE4(void) {
     paf::View *v = (paf::View *) paf::View::Find(D_00024250);
