@@ -835,6 +835,12 @@ typedef struct SuRdr {
     s32 count;
 } SuRdr;
 
+/* the topmenu_plugin's interface 1 (event notifications) */
+typedef struct SuSysIf {
+    void *unk0[6];
+    void (*unk18)(s32 event);
+} SuSysIf;
+
 /* the system_plugin's interface 1 (page attach hooks) */
 typedef struct SuViewHooks {
     void *unk0[7];
@@ -2315,7 +2321,11 @@ s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
 s32 func_00001964(s32, s32);
 void func_00001A74(void);
 void func_00001DE4(s32 arg0, void *arg1);
+#if FW_VERSION == 100
+void func_00001E10(u8 ok);
+#else
 s32 func_00001E10(s32);
+#endif
 void func_00001E88(void);
 void func_00001E90(s32 arg0, void *arg1);
 void func_00001ED0(void *arg0, s32 arg1);

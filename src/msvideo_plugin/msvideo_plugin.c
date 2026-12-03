@@ -2506,7 +2506,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C30);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00001A44(s32 mode) {
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
+        if (i != 0) {
+            i->unk0(mode);
+            i->unk20(3, 1, mode == 3 ? 0.5f : 99.9f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001A44);
+#endif
 
 #if FW_VERSION == 100
 void func_00001AD0(u8 show, s32 mode) {

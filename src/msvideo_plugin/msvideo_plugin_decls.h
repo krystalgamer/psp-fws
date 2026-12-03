@@ -1611,7 +1611,8 @@ struct D_00065E24_s {
 
 /* interface 1 of the D_000615CC plugin */
 typedef struct MvOsdIface {
-    void *unk0[8];
+    void (*unk0)(s32 mode);
+    void *unk4[7];
     void (*unk20)(s32 a, s32 b, float t);
 } MvOsdIface;
 
@@ -4971,7 +4972,9 @@ void func_0000148C(void);
 M2C_UNK func_000014C0(M2C_UNK);
 s32 func_00001980(s32);
 s32 func_0000198C(s32);
-M2C_UNK func_00001A44(s32);
+#if FW_VERSION == 100
+void func_00001A44(s32 mode);
+#endif
 void func_00001A70(void);
 #if FW_VERSION == 100
 void func_00001AD0(u8 show, s32 mode);
