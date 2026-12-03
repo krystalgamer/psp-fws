@@ -403,7 +403,6 @@ s32 func_0000E870(void *o) {
     return 0;
 }
 
-#if FW_VERSION == 100
 void func_0000E900(void *arg0) {
     u8 buf[0x504];
 
@@ -414,9 +413,6 @@ void func_0000E900(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xA30) = buf[0x500];
     func_0000EA3C((s32) arg0, (s32) buf);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E900);
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E95C);
 

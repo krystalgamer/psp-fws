@@ -208,15 +208,11 @@ void func_00010D80(void *arg0) {
     func_000104D4((s32) (arg0 + 0x20));
 }
 
-#if FW_VERSION == 100
 s32 func_00010DB8(s32 arg0, s32 arg1) {
     M2C_FIELD(*(void ***) arg0, void (**)(void *), 0x10)((void *) arg0);
     (**M2C_FIELD(arg0, void (***)(s32), 0x14))(arg1);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010DB8);
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010E04);
 
