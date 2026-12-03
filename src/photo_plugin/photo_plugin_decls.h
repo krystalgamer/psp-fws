@@ -68,6 +68,11 @@ public:
 #define PHOTO_WIDGET_CAST(T, W) \
     (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(T::WidgetType())) ? (T *) (W) : (T *) 0)
 namespace paf {
+class PhText : public PhWidget {
+public:
+    static const char *WidgetType();
+    float GetTextWidth() const;
+};
 class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();
@@ -2894,6 +2899,7 @@ typedef struct PhSortItem PhSortItem;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhStrTmp14 PhStrTmp14;
+typedef struct PhText PhText;
 typedef struct PhThumbEntry PhThumbEntry;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
@@ -3434,6 +3440,9 @@ struct PhStrTmp14 {
     u8 pad4[0x8];
     s32 unk0C[2];
 };
+struct PhText {
+    void *vptr;
+};
 struct PhThumbEntry {
     void *vptr;
 };
@@ -3746,6 +3755,7 @@ void func_00000678(s32 widget, void *event, void *arg);
 void func_000006D4(s32 a, s32 b, s32 c);
 void func_00000724(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_0000076C(s32 arg0, void *arg1);
+void func_000007B0(s32 widget, void *event);
 void func_00000890(s32 widget, void *event, void *arg);
 void func_000008EC(s32 a, s32 b, s32 c);
 void func_0000093C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);

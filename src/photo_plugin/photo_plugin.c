@@ -550,7 +550,45 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FD84);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EE18);
 
+#if FW_VERSION == 100
+void func_000007B0(s32 widget, void *event) {
+    paf::View *v;
+    PhotoMode *t;
+
+    if (((u32) M2C_FIELD(event, u32 *, 8) >> 8) & 0x80) {
+        return;
+    }
+    if (D_00031B38 != NULL) {
+        PhCloseF680(D_00031B38, 1);
+        if (D_00031B38 != NULL) {
+            ((PhotoTask *) D_00031B38)->Term();
+        }
+        D_00031B38 = NULL;
+    }
+    if (D_00031B40 == NULL) {
+        if (__builtin_expect(D_000248E8 != NULL, 1)) {
+            D_000248E8->Term();
+            D_000248E8 = NULL;
+        }
+        func_00011714();
+    }
+    v = (paf::View *) paf::View::Find(D_0002E540);
+    if (v != NULL) {
+        v->PlaySound(D_0002E570);
+    }
+    t = (PhotoMode *) func_00012DE4();
+    if (t != NULL) {
+        if (D_00031B40 != NULL) {
+            t->cb(3);
+            t->Fade(1, 1, 0.5f);
+        } else {
+            t->cb(2);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000007B0);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000007CC);
