@@ -1,4 +1,5 @@
-/* cflags: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
+/* cflags: -O2 -ffunction-sections -fno-thread-jumps */
+/* cst: unmerged */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -179,7 +180,7 @@ void func_00000AB8(s32 arg0, paf::PhWidget *w, s32 arg2, s32 err) {
 }
 
 void func_00000B70(void) {
-    func_000025AC((s32) &D_00003D24);
+    func_000025AC(&D_00003D24);
 }
 
 void func_00000B90(s32 arg0, paf::PhWidget *w, s32 arg2, s32 err) {
@@ -234,7 +235,7 @@ void func_00000D3C(paf::PhWidget *w) {
     NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, "msgnetplay_cmn_waiting", -1));
     paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
     D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 3, 0, 1, 0, scene);
-    w->SetInterval(1, D_00004320, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000820, 0);
+    w->SetInterval(1, 2000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000820, 0);
 }
 
 void func_00000F3C(void) {
@@ -252,7 +253,24 @@ void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000FC8);
+void func_00000FC8(paf::PhWidget *w) {
+    vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(1);
+    Str_000017D0 msg;
+    u16 name[0x90];
+
+    if (sce_paf_private_strlen((const char *) D_00003D24) == 0) {
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0000459C.unk4, "msgnetplay_cmn_send_req_ask", -1),
+                                (const wchar_t *) scePaf_BB3CBD19(D_0000459C.unk4, "msgshare_info_none", -1), 0, 0, 0, 0,
+                                0, 0, 0, 0);
+    } else {
+        func_000019A0((const char *) D_00003D24, sce_paf_private_strlen((const char *) D_00003D24), name, 0x102);
+        msg = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00003CE0, "msgnetplay_cmn_send_req_ask", -1),
+                                (const wchar_t *) name, 0, 0, 0, 0, 0, 0, 0, 0);
+    }
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    sceVshCommonGui_1A6F3382(scene, &msg, 0, (void (*)(void)) func_00000678_v100, 1, 0, scene);
+}
 
 void func_0000116C(void) {
 
@@ -266,13 +284,40 @@ void func_0000117C(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00001184);
+void func_00001184(paf::PhWidget *w) {
+    s32 err;
+
+    err = func_00001CC4(1);
+    if (err != 0) {
+        sce_paf_private_printf(D_000037F8);
+        func_00000C28(NSU_WIDGET_CAST(paf::PhScene, w), err, 0);
+        return;
+    }
+    err = func_00001D30(D_00003D0C->unk40, D_00003D0C->unk44, D_00003D0C->unk48);
+    if (err != 0) {
+        paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+        sce_paf_private_printf("vshGameNetplayStartUpload error\n");
+        func_00000C28(scene, err, 0);
+        return;
+    }
+    NsuSetBackString((const wchar_t *) scePaf_BB3CBD19((paf::View *) paf::View::Find(D_000037C0), D_000037E4, -1));
+    vsh::ShowButtonNavigation_Enter(0);
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, "msgnetplay_cmn_sending", -1));
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 4, (void (*)(void)) func_0000073C, 1, 0, scene);
+    w->SetInterval(2, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000089C, 0);
+}
 
 void func_00001360(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00001368);
+void func_00001368(paf::PhWidget *w) {
+    NsuSetBackString((const wchar_t *) vsh::GetString_Back((Locale) -1));
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003CE0, "msgnetplay_cmn_send", -1));
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000007E8, 1, 0, scene);
+}
 
 void func_00001430(void) {
 
@@ -281,10 +326,6 @@ void func_00001430(void) {
 void func_00001438(void) {
 
 }
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_00004320);
-
-INCLUDE_RODATA("nonmatchings/netplay_server_utility_b", D_0000433C);
 
 void func_00001440(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 0.0f, 0.0f, 1.0f));

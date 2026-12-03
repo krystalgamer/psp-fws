@@ -232,7 +232,25 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility", D_00003770);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000002F8(paf::View *view) {
+    s32 param = NsuViewGetArg(view, "common_dialog_param");
+
+    D_00003D0C = (struct Unk_D_00003D0C *) param;
+    if (param == 0) {
+        D_00003D14 = 0;
+        D_00003D10->PageOpen(D_0000375C, 0, 0);
+        D_00003D10->PageActivate(D_0000375C);
+        D_00003D10->PageOpen(D_00003770, 0, 0);
+        D_00003D10->PageActivate(D_00003770);
+    } else {
+        D_00003D14 = 1;
+        func_0000015C();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_000002F8);
+#endif
 #endif
 
 #if FW_VERSION == 103

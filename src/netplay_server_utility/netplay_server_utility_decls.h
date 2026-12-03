@@ -126,9 +126,19 @@ namespace vsh {
     Str_000017D0 SetButtonNavigationString_Enter(wchar_t const*);
     int GetString_Enter(Locale locale);
     Str_000017D0 SetButtonNavigationString_Back(wchar_t const*);
+    int GetString_Back(Locale locale);
 #else
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
 #endif
+}
+}
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+extern "C++" {
+namespace paf {
+/* fills in up to nine arguments of the format; returns the result string */
+Str_000017D0 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
 }
 }
 #endif
@@ -155,7 +165,10 @@ struct Unk_D_00003D0C {
     u8 pad20[0x10];
     s32 unk30;
     s32 unk34;
-    u8 unk38[0x14];
+    u8 unk38[8];
+    s32 unk40;
+    s32 unk44;
+    s32 unk48;
     s32 unk4C;
 };
 
@@ -268,6 +281,18 @@ public:
     ~Str_000005CC();
 };
 #endif
+#endif
+
+#if defined(__cplusplus) && FW_VERSION == 100
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
+class NsuArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000005CC str;
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+NsuArg NsuViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
 #endif
 
 #ifdef __cplusplus
@@ -385,6 +410,7 @@ typedef void (*func_ptr)(void);
 typedef struct Arr_00003514 Arr_00003514;
 typedef struct Class_00004490 Class_00004490;
 typedef struct Class_00004490_2 Class_00004490_2;
+typedef struct NsuArg NsuArg;
 typedef struct NsuStrLocal NsuStrLocal;
 typedef struct NsuWStrLocal NsuWStrLocal;
 typedef struct PhScene PhScene;
@@ -415,6 +441,9 @@ struct Class_00004490_2 {
     s32 unk18;
     s32 unk1C;
 };
+struct NsuArg {
+    void *vptr;
+};
 struct NsuStrLocal {
     void *vptr;
     u8 pad4[0x8];
@@ -444,8 +473,16 @@ struct VStr {
 };
 #endif
 
+#if FW_VERSION == 100
+extern const char D_0000375C[];
+#else
 extern s8 D_0000375C;
+#endif
+#if FW_VERSION == 100
+extern const char D_00003770[];
+#else
 extern s8 D_00003770;
+#endif
 #if FW_VERSION == 100
 extern const char D_000037C0[];
 #else
@@ -500,7 +537,11 @@ extern u32 D_00003D1C;
 extern vsh::MessageDialog *D_00003D20;
 #endif
 #endif
+#if FW_VERSION == 100
+extern u8 *D_00003D24;
+#else
 extern M2C_UNK D_00003D24;
+#endif
 extern s32 D_00003D28;
 #if FW_VERSION == 100
 extern u16 D_00003D2C[];
@@ -527,12 +568,6 @@ extern M2C_UNK D_0000416C;
 extern s8 D_00004174;
 #if FW_VERSION == 100
 extern const char D_000041CC[];
-#endif
-#if FW_VERSION == 100
-extern const float D_00004320;
-#endif
-#if FW_VERSION == 100
-extern const float D_0000433C;
 #endif
 extern M2C_UNK D_000043B8;
 extern s32 D_00004490;
@@ -573,6 +608,9 @@ s32 func_000001F0(void);
 s32 func_000001FC(void);
 #if FW_VERSION == 100
 void func_0000021C(paf::View *view);
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_000002F8(paf::View *view);
 #endif
 void func_00000388(void);
 void func_000003CC(void);
@@ -636,11 +674,20 @@ void func_00000F3C(void);
 #if FW_VERSION == 100
 void func_00000F44(paf::PhWidget *w, NsuEvent *e);
 #endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00000FC8(paf::PhWidget *w);
+#endif
 s32 func_00001048(void);
 void func_0000116C(void);
 void func_00001174(void);
 void func_0000117C(void);
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00001184(paf::PhWidget *w);
+#endif
 void func_00001360(void);
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00001368(paf::PhWidget *w);
+#endif
 void func_00001430(void);
 void func_00001438(void);
 #if FW_VERSION == 100
