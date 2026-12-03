@@ -1979,6 +1979,7 @@ s32 func_000138E8(SuPair120 *p);
 s32 func_0001391C(void *arg0, s32 *arg1, s32 *arg2);
 #endif
 void *func_0001392C(void *dst, s32 c, u32 n);
+s32 func_00013954(void *o, char *buf, s32 size);
 s32 func_000139A4(const char *a, const char *b, u32 n);
 s32 func_00013A10(void);
 char *func_00013A74(char *dst, const char *src);
