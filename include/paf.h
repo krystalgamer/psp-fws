@@ -91,7 +91,7 @@ public:
     PAF_VSLOT(0E); PAF_VSLOT(0F); PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13);
     virtual int vfunc50(vec4 const &v);                    /* +0x50 (1.00; opening: rotation?) */
     virtual void vfunc54(int a, float f);                   /* +0x54 (1.00; auth: plane, id 0x1000003) */
-    virtual int vfunc58(vec4 const &v);                    /* +0x58 (1.00; impose: position) */
+    virtual void vfunc58(vec4 const &v);                   /* +0x58 (1.00; impose: position) */
     PAF_VSLOT(17); PAF_VSLOT(18); PAF_VSLOT(19);
     virtual int vfunc68(int id, bool v);                   /* +0x68 (1.00; SetStyle(int, bool)? osk: text style 0x27) */
     virtual int vfunc6C(int a, int b);                     /* +0x6C (1.00) */
@@ -169,6 +169,7 @@ public:
     int GetStyle(int, int, int&);
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
+    int ReorderChildren(const PhWidget *child, const PhWidget *before, int a);
     vec4 GetPos(paf::PhWidget*, vec4 const&);
     int ShowFade(float, bool, int);
     int SetStyle(int, int, float);

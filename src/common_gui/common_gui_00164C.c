@@ -75,7 +75,7 @@ void func_000018B0(vsh::ContentInfo *info) {
 // symbol: _ZN3vsh11ContentInfo4ShowEff
 
 void vsh::ContentInfo::Show(float a, float b) {
-    unk2C = 1;
+    unk2C = true;
     if (unk18 == 0) {
         return;
     }
@@ -95,7 +95,7 @@ void vsh::ContentInfo::Show(float a, float b) {
 }
 
 void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info) {
-    if (info->unk2C == 0) {
+    if (!info->unk2C) {
         return;
     }
     if ((u32)(info->unk28 - 2) >= 3) {
@@ -140,7 +140,7 @@ void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info) {
 // symbol: _ZN3vsh11ContentInfo4HideEff
 
 void vsh::ContentInfo::Hide(float t1, float t2) {
-    unk2C = 0;
+    unk2C = false;
     if (__builtin_expect(unk14 != 0, 0)) {
         unk14->SetAnim(0x1000003, t1, t2, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     } else if (__builtin_expect(unk8 != 0, 0)) {
@@ -161,7 +161,7 @@ void vsh::ContentInfo::Hide(float t1, float t2) {
 
 /* 1.50 calls this ContentInfo::Half */
 void func_00002128(vsh::ContentInfo *info, float t1, float t2) {
-    if (info->unk2C == 0) {
+    if (!info->unk2C) {
         return;
     }
     if ((u32)(info->unk28 - 2) >= 3) {

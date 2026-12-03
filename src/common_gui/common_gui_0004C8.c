@@ -36,7 +36,4 @@ INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003260);
 
 INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003264);
 
-INCLUDE_ASM("nonmatchings/common_gui_0004C8", func_000005CC_v100);
-
-INCLUDE_ASM("nonmatchings/common_gui_0004C8", sceVshCommonGui_35D57A35);
 #endif

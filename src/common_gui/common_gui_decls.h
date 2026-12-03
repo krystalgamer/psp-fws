@@ -43,13 +43,17 @@ public:
 /* a cross-media-bar item */
 class PhXmItem : public PhWidget {
 public:
+    PhXmItem(PhWidget *parent, PhAppear *appear);
     void SetLabelAlpha(float a, float t1, float t2);
     int BlinkStart(float t);
     int BlinkEnd(float t);
     int IconSize(const vec4 &size, float t1, float t2);
+
+    u8 unk4[0x340 - 4];
 };
 class PhMicon : public PhWidget {
 public:
+    PhMicon(PhWidget *parent, PhAppear *appear);
     int GetMovie(MiconRCPtr<MovieResource> &movie) const;
     int GetMusic(MiconRCPtr<MusicResource> &music) const;
     int IsPlaying(int a) const;
@@ -58,6 +62,10 @@ public:
     int SetMovie(MiconRCPtr<MovieResource> const &movie);
     int SetChannels(int n);
     int SetMusic(MiconRCPtr<MusicResource> const &music);
+    void SetRepeat(int n);
+    void SetVolume(float v);
+
+    u8 unk4[0x330 - 4];
 };
 #if FW_VERSION == 100
 /* this module's template instances (common_gui_00164C) */
@@ -74,8 +82,15 @@ template <> SurfaceRCPtr<Surface>::SurfaceRCPtr(Surface *p);
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhPlane : public PhWidget {
+public:
+    PhPlane(PhWidget *parent, PhAppear *appear);
+
+    u8 unk4[0x330 - 4];
+};
 class PhModel : public PhWidget {
 public:
+    PhModel(PhWidget *parent, PhAppear *appear);
     int SetModel(void *model, int a);
     void SetCurrentMotion(int motion, float t);
     int SetFrameRepeat(int n);
@@ -83,6 +98,8 @@ public:
     float GetFrame() const;
     int SetFrameRate(float rate);
     int SetFrame(float frame);
+
+    u8 unk4[0x340 - 4];
 };
 }
 }
@@ -270,6 +287,7 @@ namespace vsh {
 /* a content information panel (layout checked for 1.00 only) */
 class ContentInfo {
 public:
+    ContentInfo(paf::PhWidget *parent, void *model, int type);
     ~ContentInfo();
     void Show(float a, float b);
     void InitPos();
@@ -283,7 +301,7 @@ public:
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
     int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
 
-    s32 unk0;
+    paf::PhWidget *unk0;   /* parent */
     paf::PhWidget *unk4;
     paf::PhWidget *unk8;
     paf::PhWidget *unkC;
@@ -294,7 +312,7 @@ public:
     void *unk20;
     s32 unk24;
     s32 unk28;
-    u8 unk2C;   /* shown */
+    bool unk2C; /* shown */
     vec4 unk30; /* icon position */
     vec4 unk40;
     vec4 unk50;
@@ -376,6 +394,7 @@ typedef struct MusicResource MusicResource;
 typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
+typedef struct PhPlane PhPlane;
 typedef struct PhXmItem PhXmItem;
 typedef struct VAlloc VAlloc;
 typedef struct VWStr VWStr;
@@ -404,6 +423,9 @@ struct PhMicon {
     void *vptr;
 };
 struct PhModel {
+    void *vptr;
+};
+struct PhPlane {
     void *vptr;
 };
 struct PhXmItem {
