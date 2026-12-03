@@ -2307,6 +2307,27 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a buffer view (pointer and size) returned by value */
+struct PhBufRef {
+    u32 ptr;
+    u32 size;
+};
+/* the entry view used by the image loaders: its name (+0x08) and its embedded thumbnail (+0x10) */
+class PhThumbEntry {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual Str_0000389C GetName(); /* +0x08 */
+    virtual void v0C();
+    virtual PhBufRef GetThumb();    /* +0x10 */
+};
+struct PhThumbOwner {
+    u8 unk0[0x54];
+    PhThumbEntry *entry;            /* +0x54 */
+};
+#endif
+
+#ifdef __cplusplus
 /* its allocator (a type of its own) */
 class Arr_0000970CAlloc {
 public:
@@ -2764,6 +2785,7 @@ typedef struct PhSortItem PhSortItem;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhStrTmp14 PhStrTmp14;
+typedef struct PhThumbEntry PhThumbEntry;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
 typedef struct PhTwoLists PhTwoLists;
@@ -3264,6 +3286,9 @@ struct PhStrTmp14 {
     void *vptr;
     u8 pad4[0x8];
     s32 unk0C[2];
+};
+struct PhThumbEntry {
+    void *vptr;
 };
 struct PhTree {
     void *vptr;

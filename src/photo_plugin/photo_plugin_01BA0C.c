@@ -64,7 +64,46 @@ s32 func_0001C0A4(PhNamedHolder *o) {
     return 4;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01BA0C", func_0001C154);
+// symbol: func_0001C154
+s32 PhLoadThumbImage(PhThumbOwner *o, s32 w, s32 h) __asm__("func_0001C154");
+/* load the entry's image at w x h; use the embedded thumbnail when it is big enough and has the same aspect */
+s32 PhLoadThumbImage(PhThumbOwner *o, s32 w, s32 h) {
+    paf::Image *img = paf::Image::Open(o->entry->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
+    PhBufRef t = o->entry->GetThumb();
+
+    if (t.ptr != 0 && t.size != 0) {
+        paf::Image *th = paf::Image::Open(o->entry->GetName().buf, 0, (paf::ImageFormat) 0, t.ptr, t.size);
+
+        if (th != NULL) {
+            paf::ImageExtent te = th->GetOriginalExtent();
+
+            if (te.w >= w) {
+                if (te.h >= h) {
+                    if (img != NULL) {
+                        paf::ImageExtent ie = img->GetOriginalExtent();
+
+                        if (te.w * ie.h == te.h * ie.w) {
+                            if (te.w < ie.w || te.h < ie.h) {
+                                delete img;
+                                img = th;
+                            }
+                        }
+                    }
+                }
+            }
+            if (img != th) {
+                delete th;
+            }
+        }
+    }
+    if (img == NULL) {
+        return -1;
+    }
+    img->SetExtent(paf::ImageExtent(w, h), (paf::OpResizeType) 0);
+    img->Load(true);
+    PhSetImage((PhImageHolder *) o, img);
+    return 1;
+}
 
 VStrN func_0001C328(PhNamed *o) {
     Str_0000389C name = o->GetName();
