@@ -566,7 +566,26 @@ void func_0000FA7C(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FAB0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FBC8);
+s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
+{
+    VList *l = &o->list;
+    VList::iterator it = l->begin();
+    s32 n = idx - ((SdJobView *) *it)->unk10;
+    if (n > l->count) {
+        n = l->count;
+    }
+    it.advance(n);
+    UnkPolyObj *v = ((Class_000200B8_2 *) *it)->unk1C;
+    s32 r = func_0000EB0C(v);
+    if (r < 0) {
+        return r;
+    }
+    if (v != 0) {
+        delete v;
+    }
+    l->erase(it);
+    return 0;
+}
 
 void *func_0000FC80(Class_00020098Ex *o, s32 idx)
 {
@@ -606,7 +625,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FEA0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FEA8);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FECC);
+void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
+{
+    s32 idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    }
+    VList::iterator it = o->list.begin();
+    s32 first = ((SdJobView *) *it)->unk10;
+    it.advance(idx - first);
+    if (o->unk50 != 0) {
+        func_0000BFB4((s32) o->unk50, o->owner, M2C_FIELD(((Class_000200B8_2 *) *it)->unk1C, s32 *, 4), first);
+    }
+}
 
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));

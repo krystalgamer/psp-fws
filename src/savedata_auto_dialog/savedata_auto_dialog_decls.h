@@ -77,6 +77,7 @@ public:
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_0000FFEC");
+    iterator erase(iterator pos) __asm__("func_00010048");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_00005B90");
 
     class iterator {
@@ -298,6 +299,15 @@ class Class_0001FDE0 : public Class_0001FE90 {
 public:
     Class_0001FDE0(s32 arg1);
     virtual ~Class_0001FDE0();
+};
+#endif
+
+#ifdef __cplusplus
+/* view of a job slot used to call its vtable +0xC entry */
+class Class_0001FEA0V : public Class_0001FEA0 {
+public:
+    virtual s32 vfunc08();
+    virtual s32 vfunc0C();
 };
 #endif
 
@@ -1055,6 +1065,7 @@ typedef struct Class_0001FE30 Class_0001FE30;
 typedef struct Class_0001FE50 Class_0001FE50;
 typedef struct Class_0001FE90 Class_0001FE90;
 typedef struct Class_0001FEA0 Class_0001FEA0;
+typedef struct Class_0001FEA0V Class_0001FEA0V;
 typedef struct Class_0001FFC8 Class_0001FFC8;
 typedef struct Class_0001FFD8 Class_0001FFD8;
 typedef struct Class_00020010 Class_00020010;
@@ -1200,6 +1211,9 @@ struct Class_0001FE90 {
     void *vptr;
 };
 struct Class_0001FEA0 {
+    void *vptr;
+};
+struct Class_0001FEA0V {
     void *vptr;
 };
 struct Class_0001FFC8 {
@@ -1708,10 +1722,12 @@ s32 func_00000944(s32);
 void func_00000974(void *arg0, void *arg1);
 void func_0000099C(void *o, void *x, u16 *src);
 s32 func_00000A10(void);
+s32 func_00000A2C(void *self, void *p);
 void func_00000A5C(void);
 void func_00000A64(void);
 s32 func_00000AD8(void);
 u32 func_00000CE4(s32 arg0, void *arg1, u32 arg2);
+s32 func_00000FCC(s32 a);
 s32 func_000013A8(void *arg0, u16 *dst, u16 *src, u32 size);
 s32 func_00001414(s32 arg0);
 void func_0000143C(void *arg0);
@@ -1741,6 +1757,8 @@ s32 func_000027E8(void);
 void func_00002800(M2C_UNK **arg0);
 void func_00002828(M2C_UNK **arg0);
 void func_00002850(s32 **arg0);
+void func_00002A08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_00002A98(void *w, void *o);
 s32 func_00002FAC(s32 arg0, u32 arg1);
 void func_00003328(s32 arg0);
 void func_0000335C(s32 arg0);
@@ -1766,7 +1784,9 @@ s32 func_0000420C(void);
 s32 func_00004218(void *arg0);
 void func_00004300(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void func_00004330(M2C_UNK **arg0, s32 arg1, s32 arg2);
+s32 func_00004470(void *self, SuTable10 *t);
 s32 func_00004504(void);
+void func_00004518(void);
 void func_0000456C(M2C_UNK arg0);
 s32 func_00004578(void);
 s32 func_00004584(struct Unk_func_00004584_0 *arg0);
@@ -1795,6 +1815,7 @@ void func_000052B4(s32 arg0);
 s32 func_000052D0(void *arg0);
 s32 func_00005508(void *arg0);
 s32 func_00005608(s32, s32);
+void func_000056A8(void *o);
 void func_000056E8(s32 arg0);
 void func_00005704(s32 arg0);
 s32 func_00005720(struct Unk_func_00005720_0 *arg0);
@@ -1818,8 +1839,10 @@ s32 func_000067C8(void *);
 s32 func_000069B0(void *arg0);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, void *arg1);
-s32 func_00006E94(s32);
+s32 func_00006C28(void *self);
+s32 func_00006E94(void *self);
 s32 func_00006F0C(s32);
+s32 func_00007034(void *self);
 void func_000072DC(void);
 s32 func_000072E4(void *arg0);
 s32 func_00007440(s32 arg0);
@@ -1862,6 +1885,7 @@ void func_00008D54(s32 a, s32 b, s32 c);
 #if FW_VERSION == 100
 s32 func_00008E48(void *arg0, u32 arg1);
 #endif
+s32 func_00008E80(void *x);
 s32 func_00008F64(void *arg0);
 void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00009020(s32 h, void *buf);
@@ -1872,6 +1896,7 @@ s32 func_0000927C(s32);
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
 s32 func_00009330(const char *path);
+void func_00009338(void *t, s32 idx);
 s32 func_0000935C(const char *a, const char *b, s32 len);
 void func_000093C0(const char *src, char *dst);
 s32 func_000093CC(s32 arg0);
@@ -1888,6 +1913,7 @@ s32 func_000095B4(const char *a, const char *b);
 s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
 s32 func_0000974C(void *arg0, s32 arg1);
+s32 func_00009784(s32 a, void *b, s32 c);
 s32 func_000097E8(s32, s32, s32);
 s32 func_0000983C(...);
 s32 func_000098BC(...);
@@ -1895,6 +1921,7 @@ s32 func_00009918(...);
 void func_0000996C(s32 arg0, s32 arg1);
 void func_00009988(s32 arg0, s32 arg1);
 s32 func_00009A4C(void *arg0, s32 arg1);
+s32 func_00009A68(s32 a, void *b, s32 c);
 s32 func_00009B78(void);
 s32 func_00009C88(s32);
 SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
@@ -2023,6 +2050,7 @@ void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(void *arg0);
 s32 func_0000BF88(s32 job);
+void func_0000BFB4(s32 obj, s32 owner, s32 b, s32 c);
 s32 func_0000C130(void *o, s32 job);
 void func_0000C2A0(void *arg0, s32 arg1);
 void func_0000C378(s32 arg0, s32 arg1, s32 arg2, void *arg3);
@@ -2079,11 +2107,13 @@ s32 func_0000F860(void);
 void func_0000F9C0(Class_00020098Ex *o);
 void func_0000FA24(s32 arg0, s32 arg1);
 void func_0000FA7C(s32 arg0, s32 arg1);
+s32 func_0000FBC8(Class_00020098Ex *o, s32 idx);
 void *func_0000FC80(Class_00020098Ex *o, s32 idx);
 s32 func_0000FD48(void *arg0);
 void func_0000FD50(Class_00020098Ex *o);
 void func_0000FEA0(s32 w, s32 arg1, s32 arg2, s32 arg);
 M2C_UNK func_0000FEAC(s32);
+void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o);
 void func_0000FF94(void **arg0);
 void func_0000FFEC(void *arg0);
 void ***func_00010048(void ***arg0, void *arg1, void **arg2);

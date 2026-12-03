@@ -73,6 +73,7 @@ public:
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_00010C38");
+    iterator erase(iterator pos) __asm__("func_00010E54");
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_000131FC");
 
     class iterator {
@@ -436,6 +437,15 @@ public:
 
     s32 unk18;  /* 0x18 */
     s32 unk1C;  /* 0x1C */
+};
+#endif
+
+#ifdef __cplusplus
+/* view of a job slot used to call its vtable +0xC entry */
+class Class_00022578V : public Class_00022578 {
+public:
+    virtual s32 vfunc08();
+    virtual s32 vfunc0C();
 };
 #endif
 
@@ -1701,6 +1711,7 @@ typedef struct Class_00022518 Class_00022518;
 typedef struct Class_00022550 Class_00022550;
 typedef struct Class_00022560 Class_00022560;
 typedef struct Class_00022578 Class_00022578;
+typedef struct Class_00022578V Class_00022578V;
 typedef struct Class_000226A0 Class_000226A0;
 typedef struct Class_000226B8 Class_000226B8;
 typedef struct Class_000226B8_v271 Class_000226B8_v271;
@@ -1948,6 +1959,14 @@ struct Class_00022560 {
     s32 unk1C;
 };
 struct Class_00022578 {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+};
+struct Class_00022578V {
     void *vptr;
     u8 pad4[0x4];
     s32 unk8;
@@ -2584,6 +2603,7 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2);
 s32 func_00009F38(s32 a0, s32 arg1);
 s32 func_00009FAC(void *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
+void func_00009FF4(void *t, s32 idx);
 s32 func_0000A088(s32 arg0);
 s32 func_0000A0AC(s32 a, s32 b, s32 c);
 s32 func_0000A168(s32 arg0, s32 idx, s32 n);
@@ -2682,6 +2702,7 @@ s32 func_0000CB48(s32);
 s32 func_0000CB80(void);
 s32 func_0000CB90_v150(void);
 s32 func_0000CBB8(void);
+void func_0000CC00(void *obj, s32 owner, s32 b, s32 c);
 void func_0000CCA4(void *arg0, s32 arg1);
 s32 func_0000CD7C(void *o, s32 job);
 s32 func_0000CD88(struct Unk_func_0000CD88_0 *arg0, u32 arg1);
@@ -2811,6 +2832,7 @@ void func_000103B8(void *arg0, s32 arg1);
 s32 func_000104AC(void);
 void func_0001060C(Class_000227B8Ex *o);
 void func_00010664(s32 arg0, struct Unk_vt_func_00010664_arg1 **arg1, s32 arg2);
+s32 func_00010814(Class_000227B8Ex *o, s32 idx);
 s32 func_00010994(void *arg0);
 void func_0001099C(Class_000227B8Ex *o);
 void func_00010BE0(void **arg0);
@@ -2882,6 +2904,7 @@ void *func_00012CB4(Class_000227B8Ex *o, s32 idx);
 s32 func_00012D8C(struct Unk_func_00012D8C_0 *arg0);
 void func_00012D94(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);
+void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o);
 void func_00013048(void **arg0);
 void func_000130A0(struct Unk_func_000130A0_0 *arg0);
 void func_000130FC(VList *l, void *const *v);

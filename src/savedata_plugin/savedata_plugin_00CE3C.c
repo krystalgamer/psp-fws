@@ -570,7 +570,30 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B740);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+void func_00009FF4(void *t, s32 idx)
+{
+    u8 *e;
+
+    if (idx < 0) {
+        goto clr;
+    }
+    if (idx > M2C_FIELD(t, s32 *, 8)) {
+        goto clr;
+    }
+    if (M2C_FIELD(t, u8 **, 0xC) == 0) {
+        goto clr;
+    }
+    e = M2C_FIELD(t, u8 **, 0xC) + idx * 0x34;
+    if (func_00014358((const char *) e, e + 0x20) >= 0) {
+        return;
+    }
+clr:
+    sce_paf_private_memset(M2C_FIELD(t, u8 **, 0xC) + idx * 0x34 + 0x20, 0, 0x10);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009FF4);
+#endif
 #endif
 
 #if FW_VERSION < 150

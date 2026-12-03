@@ -95,7 +95,30 @@ void func_00016A44(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016A78);
 
+#if FW_VERSION == 100
+s32 func_0000F7E8(Class_00025348 *o, s32 idx)
+{
+    VList *l = &o->list;
+    VList::iterator it = l->begin();
+    s32 n = idx - ((Class_00025160 *) *it)->unk10;
+    if (n > l->count) {
+        n = l->count;
+    }
+    it.advance(n);
+    UnkPolyObj *v = ((Class_0001FC80 *) *it)->unk1C;
+    s32 r = func_0000E72C(v);
+    if (r < 0) {
+        return r;
+    }
+    if (v != 0) {
+        delete v;
+    }
+    l->erase(it);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F7E8);
+#endif
 
 #if FW_VERSION == 100
 void *func_00016C7C(Class_00025348 *o, s32 idx)
@@ -161,7 +184,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016E94);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o)
+{
+    s32 idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    }
+    VList::iterator it = o->list.begin();
+    s32 first = ((Class_00025160 *) *it)->unk10;
+    it.advance(idx - first);
+    if (o->unk50 != 0) {
+        func_0000BBD4(o->unk50, o->owner, M2C_FIELD(((Class_0001FC80 *) *it)->unk1C, s32 *, 4), first);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016EC0);
+#endif
 #endif
 
 #if FW_VERSION == 103
