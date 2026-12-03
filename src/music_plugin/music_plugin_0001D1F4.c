@@ -88,7 +88,17 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001D1F4", D_0005D0C0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001D1F4", D_0005D0E8);
 
+#if FW_VERSION == 100
+extern "C" const char D_0005D10C[0x2C] = "UMDAudioPowerSaverTimerThread";
+extern "C" s32 func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
+extern "C" s32 func_0001E3D0(void *);
+extern "C" s32 func_0001E324(s32 *arg0) {
+    s32 *self = arg0;
+    return func_0002DCD4(D_0005D10C, arg0 + 2, (void *) func_0001E3D0, 4, &self, 0x64, 0x1000);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001D1F4", func_0001E324);
+#endif
 
 void func_0001E368(void *arg0) {
     s32 temp_s1;
