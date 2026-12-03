@@ -147,6 +147,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024588);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024598);
 
+__asm__(".globl _ZTV11PhItemTask1\n_ZTV11PhItemTask1 = D_00024588 - 8\n"
+        ".globl _ZTV11PhItemTask0\n_ZTV11PhItemTask0 = D_00024598 - 8\n");
+
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245B8);
 
 __asm__(".globl _ZTV14Class_000245B8\n_ZTV14Class_000245B8 = D_000245B8 - 8\n");

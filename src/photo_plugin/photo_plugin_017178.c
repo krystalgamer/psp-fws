@@ -1748,7 +1748,29 @@ float func_0001F424(void *arg0, void *arg1) {
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F444);
 
+#if FW_VERSION == 100
+// symbol: func_0001FBB0
+void PhStopAndWait(paf::PhWidget *w) {
+    char buf[0x20];
+    paf::PhWidget *c;
+
+    PhotoStrcpy(buf, ((const PhNamedGroup *) D_00031B40)->name);
+    sce_paf_private_strcat(buf, D_00022664);
+    c = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
+    if (c != NULL) {
+        c->KillTimerCB(0x1000001);
+    }
+    PhotoStrcpy(buf, ((const PhNamedGroup *) D_00031B40)->name);
+    sce_paf_private_strcat(buf, D_000226AC);
+    c = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(buf);
+    if (c != NULL) {
+        c->KillTimerCB(0x1000005);
+    }
+    w->SetTimeout(1, 150.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0001FC40, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FBB0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2037,7 +2059,24 @@ void func_0000BCE8(s32 arg0) {
     func_0000BD04(arg0);
 }
 
+#if FW_VERSION == 100
+// symbol: func_0000BD04
+void PhBrowseOpenFirst(PhBrowse *b) {
+    u32 i;
+
+    for (i = 0; i < b->list->Count(); i++) {
+        if (func_0001A984((s32) b->list->At(i)) >= 0) {
+            break;
+        }
+    }
+    if (i < b->list->Count()) {
+        b->cur = b->list->At(i);
+        b->view = PhNewList((s32) b->cur, 0x26, 0x1D, 0, (void *) func_0000BAA4, b, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BD04);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2047,7 +2086,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BE68);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BAA4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BEE8);
+// symbol: func_0000BEE8
+void PhShowBusyMsg(void) __asm__("func_0000BEE8");
+
+void PhShowBusyMsg(void) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00022E94);
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, w);
+
+    if (scene != NULL) {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00022EA0, -1));
+
+        sceVshCommonGui_1A6F3382(scene, &msg, 3, 0, 2, 0, 0);
+    }
+    vsh::BusyIcon_Inc();
+}
 
 void func_0000BFBC(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 0x18) == 0) {
@@ -2303,7 +2355,25 @@ void func_0000DB98(void *arg0) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBD0);
 
+#if FW_VERSION == 100
+// symbol: func_0000DDC0
+void PhStartItemTask(PhListOwner2 *o) {
+    PhItem *it = func_0000EE48(o);
+
+    if (it == 0) {
+        return;
+    }
+    if (it->IsBusy() == 0) {
+        D_00031B48 = (PhotoTask *) new PhItemTask0(o->list);
+        ((PhItemTask *) D_00031B48)->Start(it);
+    } else if (it->IsBusy() == 1) {
+        D_00031B48 = (PhotoTask *) new PhItemTask1(o->list);
+        ((PhItemTask *) D_00031B48)->Start(it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DDC0);
+#endif
 
 #if FW_VERSION == 100
 void func_0000DE8C(s32 close) {

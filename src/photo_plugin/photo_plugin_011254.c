@@ -633,7 +633,19 @@ void func_00024760(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00015358);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000248FC);
+// symbol: func_000248FC
+void PhFadeTo(s32 idx, float t) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F88);
+
+    if (w == 0) {
+        return;
+    }
+    if (t > 0.0f) {
+        w->SetAnim(0x1000002, t, 0.0f, 0, D_00025620[idx - 1]);
+    } else {
+        w->SetColor(D_00025620[idx - 1]);
+    }
+}
 
 paf::PhNumSpin *func_00024B1C(const char *name) {
     void *w = ((paf::View *) D_00031B30)->FindWidget(name);
