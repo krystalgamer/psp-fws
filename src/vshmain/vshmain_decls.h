@@ -665,7 +665,11 @@ public:
     VListNode *head;
     s32 count;
     s32 unk8;
+#if FW_VERSION == 100
+    VList(const VAlloc &a = VAlloc());
+#else
     VList();
+#endif
     ~VList();
     VListIter Insert(VListIter pos, void *const &value) __asm__("func_0000F19C");
     VListIter begin() const { return VListIter(head->next); }
