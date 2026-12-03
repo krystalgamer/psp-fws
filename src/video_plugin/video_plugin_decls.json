@@ -244,6 +244,7 @@
   "func_00002188": "s32 func_00002188(s32);",
   "func_000021F4": "s32 func_000021F4(s32 arg0);",
   "func_00002474": "s32 func_00002474(void);",
+  "func_000024EC": "#if FW_VERSION == 100\nvoid func_000024EC(u8 show);\n#endif",
   "func_000025A0": "void func_000025A0(s32 arg0);",
   "func_0000260C": "#if FW_VERSION == 100\nvoid func_0000260C(void);\n#else\ns32 func_0000260C(void);\n#endif",
   "func_00002674": "void func_00002674(void);",
@@ -1718,7 +1719,7 @@
   "VMapInsertResult": "#ifdef __cplusplus\nstruct VMapIter {\n    VMapNode *node;\n    VMapIter(VMapNode *n) : node(n) {}\n    VMapIter(const VMapIter &o) : node(o.node) {}\n};\n/* pair<iterator, inserted> */\nstruct VMapInsertResult {\n    VMapIter it;\n    bool inserted;\n    VMapInsertResult(const VMapIter &i, const bool &b) : it(i), inserted(b) {}\n    VMapInsertResult(const VMapInsertResult &o) : it(o.it), inserted(o.inserted) {}\n};\n#endif",
   "VStr": "#ifdef __cplusplus\n/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &operator=(const VStr &o);\n    VStr &Assign(const char *s, s32 n);\n};\n#endif",
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Assign(const u16 *s, s32 n);\n};\n#endif",
-  "ViSysIface": "/* the system_plugin's interface 1 as seen by the player */\ntypedef struct ViSysIface {\n    void *unk0[6];\n    void (*unk18)(s32 event);\n    void *unk1C[14];\n    void (*unk54)(void);\n} ViSysIface;",
+  "ViSysIface": "/* the system_plugin's interface 1 as seen by the player */\ntypedef struct ViSysIface {\n    void *unk0[6];\n    void (*unk18)(s32 event);\n    void *unk1C[4];\n    void (*unk2C)(s32 a, float t);\n    void *unk30;\n    void (*unk34)(s32 a, float t);\n    void *unk38[7];\n    void (*unk54)(void);\n} ViSysIface;",
   "ViViewHooks": "/* the system_plugin's interface 1 (page attach hooks) */\ntypedef struct ViViewHooks {\n    void *unk0[7];\n    void (*unk1C)(paf::View *view);\n    void (*unk20)(paf::View *view);\n} ViViewHooks;",
   "hand_func_00001F04": "typedef float f32;",
   "hand_func_000020A0": "typedef void (*func_ptr)(void);"

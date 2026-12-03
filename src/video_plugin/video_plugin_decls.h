@@ -1232,7 +1232,11 @@ public:
 typedef struct ViSysIface {
     void *unk0[6];
     void (*unk18)(s32 event);
-    void *unk1C[14];
+    void *unk1C[4];
+    void (*unk2C)(s32 a, float t);
+    void *unk30;
+    void (*unk34)(s32 a, float t);
+    void *unk38[7];
     void (*unk54)(void);
 } ViSysIface;
 
@@ -2161,6 +2165,9 @@ M2C_UNK func_000020F8(...);
 s32 func_00002188(s32);
 s32 func_000021F4(s32 arg0);
 s32 func_00002474(void);
+#if FW_VERSION == 100
+void func_000024EC(u8 show);
+#endif
 void func_000025A0(s32 arg0);
 #if FW_VERSION == 100
 void func_0000260C(void);

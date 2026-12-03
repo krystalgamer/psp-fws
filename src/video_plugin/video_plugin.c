@@ -1,7 +1,8 @@
 /* lang: c++ */
 /* cflags[152]: -O2 -ffunction-sections */
 /* cflags[150]: -O2 -ffunction-sections */
-/* cflags[100,103]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections */
 /* cflags[201,250]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -1261,7 +1262,29 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E70);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/video_plugin", func_000023F0);
 
+#if FW_VERSION == 100
+void func_000024EC(u8 show) {
+    if (show != 0) {
+        paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+        if (sys != 0) {
+            ViSysIface *i = (ViSysIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk34(0, 100.0f);
+                i->unk2C(0, 0.0f);
+            }
+        }
+    }
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        ViSysIface *o = (ViSysIface *) v->GetInterface(1);
+        if (o != 0) {
+            o->unk18(11);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000024EC);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
