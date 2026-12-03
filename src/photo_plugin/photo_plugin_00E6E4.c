@@ -5,9 +5,74 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_0000E2CC);
+// symbol: func_0000E2CC
+extern char D_00023FA4[];
+extern char D_00023FB8[];
+void PhListOpen(PhListOwner2 *o, PhAsyncLoader *items, bool slide) __asm__("func_0000E2CC");
+void PhListOpen(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
+    ((paf::View *) D_00031B30)->PageOpen(D_00023FA4, 0, 0);
+    ((paf::View *) D_00031B30)->PageActivate(D_00023FA4);
+    paf::PhWidget *lw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00023FB8);
+    paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, lw);
+    if (list != NULL) {
+        PhListAttach((PhListView *) o, items, list);
+    }
+    if (o->items->Count() == 0) {
+        o->list->SetItemNum(1);
+    }
+    paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget(D_00023FA4);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000EFBC, 0);
+    }
+    PhotoMode *m = (PhotoMode *) func_00012DE4();
+    if (m != NULL) {
+        m->Done(4);
+        o->list->SetVisible(1, 0.0f);
+        o->list->ShowFade(200.0f, true, 0);
+        if (slide) {
+            vec4 p = m->GetPos(1);
+            o->list->SetPos(vec4(p.x - 30.0f, p.y, p.z, 1.0f));
+            o->list->SetAnim(0x1000001, 170.0f, 30.0f, 4, p);
+        }
+    }
+    if (D_00031B38 != NULL) {
+        func_0000F6C0((PhListHolder *) D_00031B38);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_0000E904);
+// symbol: func_0000E904
+extern char D_00023FA4[];
+extern char D_00023FD4[];
+void PhListClose(PhListOwner2 *o, bool anim) __asm__("func_0000E904");
+void PhListClose(PhListOwner2 *o, bool anim) {
+    PhListReset(o);
+    for (u32 i = 0; i < o->items->Count(); i++) {
+        PhItem *it = o->items->GetItem(i);
+        if (it->IsBusy() == 0) {
+            func_00004460((struct Unk_func_00004460_0 *) it);
+        }
+    }
+    ((paf::View *) D_00031B30)->PageActivate((const char *) &D_00023FC4);
+    func_00020778(80.0f, (M2C_UNK *) D_00023FA4);
+    paf::PhWidget *lw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00023FD4);
+    paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, lw);
+    if (list != NULL) {
+        PhotoMode *m = (PhotoMode *) func_00012DE4();
+        if (m != NULL) {
+            vec4 p = m->GetPos(1);
+            if (anim) {
+                list->SetAnim(0x1000001, 200.0f, 0.0f, 4, p);
+            } else {
+                list->SetPos(p);
+            }
+            list->SelectOut(200.0f);
+            if (anim) {
+                list->UpdateItemsOf();
+            }
+            m->Done(1);
+        }
+    }
+}
 
 // symbol: func_0000F3EC
 void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
