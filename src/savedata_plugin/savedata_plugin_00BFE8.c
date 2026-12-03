@@ -96,7 +96,17 @@ void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0) {
     *temp_v0 = temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000EAA8);
+void func_0000EAA8(void *arg0, const void *e) {
+    Vec12 *v = (Vec12 *) arg0;
+    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
+        func_0000EE4C((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+    }
+    Elem12 *p = &v->data[v->count];
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000EF5C(p, e);
+    }
+    v->count++;
+}
 
 s32 func_0000EB30(s32 arg0) {
     s32 temp_v0;

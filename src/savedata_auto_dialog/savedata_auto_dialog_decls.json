@@ -374,6 +374,7 @@
   "func_0000B554": "void func_0000B554(SuList *l);",
   "func_0000B590": "void func_0000B590(void **arg0);",
   "func_0000B5E8": "void func_0000B5E8(void *arg0);",
+  "func_0000B644": "void func_0000B644(void *arg0, const void *e);",
   "func_0000B6CC": "s32 func_0000B6CC(s32 arg0);",
   "func_0000B740": "void ***func_0000B740(void ***arg0, void *arg1, void **arg2);",
   "func_0000B7A8": "void func_0000B7A8(void *arg0);",

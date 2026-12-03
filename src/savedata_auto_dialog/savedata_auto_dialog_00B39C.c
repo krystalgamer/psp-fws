@@ -100,7 +100,17 @@ void func_0000B5E8(void *arg0) {
     *temp_v0 = temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B644);
+void func_0000B644(void *arg0, const void *e) {
+    Vec12 *v = (Vec12 *) arg0;
+    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
+        func_0000B914((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+    }
+    Elem12 *p = &v->data[v->count];
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000BA24(p, e);
+    }
+    v->count++;
+}
 
 s32 func_0000B6CC(s32 arg0) {
     s32 temp_v0;

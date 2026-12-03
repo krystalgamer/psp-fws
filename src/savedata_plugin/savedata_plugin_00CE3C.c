@@ -1139,7 +1139,16 @@ void func_0000B518(void *arg0) {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B55C);
+void func_0000B55C(void *arr, const s32 *v) {
+    if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
+        func_00005AEC((s32) arr, M2C_FIELD(arr, s32 *, 8) + 10);
+    }
+    s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
+    if (__builtin_expect(slot != 0, 1)) {
+        *slot = *v;
+    }
+    M2C_FIELD(arr, s32 *, 4) = M2C_FIELD(arr, s32 *, 4) + 1;
+}
 #endif
 
 #if FW_VERSION >= 282

@@ -327,7 +327,7 @@ void func_0000A428(void *arg0) {
 #if FW_VERSION == 100
 void func_0000A46C(void *arr, const s32 *v) {
     if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
-        func_000121F0(arr, M2C_FIELD(arr, s32 *, 8) + 10);
+        func_000121F0((s32) arr, M2C_FIELD(arr, s32 *, 8) + 10);
     }
     s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
     if (__builtin_expect(slot != 0, 1)) {

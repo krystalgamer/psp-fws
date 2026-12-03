@@ -1787,6 +1787,7 @@ s32 func_0000B4A4(s32, s32, s32, s32);
 void func_0000B554(SuList *l);
 void func_0000B590(void **arg0);
 void func_0000B5E8(void *arg0);
+void func_0000B644(void *arg0, const void *e);
 s32 func_0000B6CC(s32 arg0);
 void ***func_0000B740(void ***arg0, void *arg1, void **arg2);
 void func_0000B7A8(void *arg0);

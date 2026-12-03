@@ -2603,6 +2603,7 @@ void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
 void func_0000E9B8(SuList *l);
 void func_0000E9F4(void **arg0);
 void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0);
+void func_0000EAA8(void *arg0, const void *e);
 s32 func_0000EB30(s32 arg0);
 void func_0000ECAC(void *dst, void *src);
 void ***func_0000ED50(void ***arg0, struct Unk_func_0000ED50_1 *arg1, void **arg2);

@@ -432,6 +432,7 @@
   "func_0000E9B8": "void func_0000E9B8(SuList *l);",
   "func_0000E9F4": "void func_0000E9F4(void **arg0);",
   "func_0000EA4C": "void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0);",
+  "func_0000EAA8": "void func_0000EAA8(void *arg0, const void *e);",
   "func_0000EB30": "s32 func_0000EB30(s32 arg0);",
   "func_0000ECAC": "void func_0000ECAC(void *dst, void *src);",
   "func_0000ED50": "void ***func_0000ED50(void ***arg0, struct Unk_func_0000ED50_1 *arg1, void **arg2);",

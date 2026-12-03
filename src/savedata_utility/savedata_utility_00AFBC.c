@@ -124,7 +124,7 @@ void func_00012C0C(struct Unk_func_00012C0C_0 *arg0) {
 void func_00012C68(void *arg0, const void *e) {
     Vec12 *v = (Vec12 *) arg0;
     if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
-        func_0001300C(v, M2C_FIELD(v, s32 *, 8) + 10);
+        func_0001300C((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
     }
     Elem12 *p = &v->data[v->count];
     if (__builtin_expect(p != 0, 1)) {
