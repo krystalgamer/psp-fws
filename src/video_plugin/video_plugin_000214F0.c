@@ -6010,7 +6010,20 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00044158);
 
 __asm__(".globl _ZTV14Class_00044158\n_ZTV14Class_00044158 = D_00044158 - 8\n");
 
+#if FW_VERSION == 100
+extern "C" void func_0002DA5C(s32 *);
+extern "C" void func_0002C87C(const char *, s32 *, s32 *, s32 *, s32, s32 *, s32);
+extern "C" s32 func_0002C76C(s32 *arg0, s32 *arg1, s32 arg2, s32 *arg3) {
+    s32 x;
+    func_0002CC54();
+    func_0002DA5C(&x);
+    func_0002C87C("ASSERT FAIL:%s file:%s func:%s line:%d msg:%s\n", func_0002DB20(x), arg1, arg0, arg2, arg3, 0);
+    for (;;) {
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C76C);
+#endif
 
 void func_0002C7D4(s32 arg0) {
     sce_paf_private_printf("%s\n", arg0);
@@ -6256,7 +6269,19 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_000442F0);
 
 __asm__(".globl _ZTV14Class_000442F0\n_ZTV14Class_000442F0 = D_000442F0 - 8\n");
 
+#if FW_VERSION == 100
+extern s32 D_0004432C[];
+extern const char k_000442F8[0x28] __asm__("D_000442F8") = "int osw_task_entry(unsigned int, void*)";
+extern const char k_00044320[0xC] __asm__("D_00044320") = "size == 4";
+extern "C" s32 func_0002D56C(s32 arg0, s32 **arg1) {
+    if (arg0 != 4) {
+        func_0002C76C((s32 *) k_000442F8, D_0004432C, 0x45, (s32 *) k_00044320);
+    }
+    return ((s32 (*)(s32))(*arg1)[9])(**arg1) , 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D56C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D5D0);
 
@@ -6270,7 +6295,29 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D768);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D828);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelSuspendThread(s32);
+extern s32 D_0004432C[];
+extern s32 D_00044388[];
+extern "C" s32 func_0002D8B0(s32 arg0) {
+    s32 x;
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    s32 r;
+    if (obj != 0) {
+        s32 t = sceKernelSuspendThread(*(s32 *) (obj + 0x34));
+        r = -5;
+        if (t == 0) {
+            r = 0;
+        }
+    } else {
+        func_0002C76C((s32 *) "OSW_ER osw_task_suspend(long unsigned int)", D_0004432C, 0xD5, D_00044388);
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D8B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D914);
 #endif
