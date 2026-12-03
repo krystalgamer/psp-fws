@@ -368,22 +368,7 @@ Class_0005FB00_2::~Class_0005FB00_2() {
         unk5C = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 150
-Class_0005FB00::~Class_0005FB00() {
-    if (unk58 != 0) {
-        delete unk58;
-        unk58 = 0;
-    }
-    if (unk5C != 0) {
-        delete unk5C;
-        unk58 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_0004392C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043B24);
