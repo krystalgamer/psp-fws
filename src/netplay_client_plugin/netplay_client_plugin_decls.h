@@ -327,6 +327,7 @@ public:
     Arr_00006CF4 arr; /* 0x20 */
     void Dump() __asm__("func_00005110");
     s32 PopPage() __asm__("func_00006C30");
+    void Init(paf::View *view) __asm__("func_000069EC");
 };
 class Class_0000E6C0 : public Class_0000E6C0_2 {
 public:

@@ -139,12 +139,17 @@ public:
 #ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class Str_000010D4_Alloc {
+public:
+    ~Str_000010D4_Alloc() {}
+};
 class Str_000010D4 {
 public:
     char *buf;
     s32 len;
     s32 unk8;
     Str_000010D4() : buf((char *) &PRX_ZERO), len(0) {}
+    Str_000010D4(const Str_000010D4_Alloc &a) : buf((char *) &PRX_ZERO), len(0) {}
     Str_000010D4(const char *s) : buf((char *) &PRX_ZERO), len(0) {
         *this = s;
     }
@@ -247,7 +252,7 @@ struct VMapVal {
     s32 unk4;
     Str_000010D4 str;
     VMapVal() : unk0(0), unk4(0) {}
-    VMapVal(s32 a, s32 b) : unk0(a), unk4(b) {}
+    VMapVal(s32 a, s32 b) : unk0(a), unk4(b), str(Str_000010D4_Alloc()) {}
 };
 #endif
 
@@ -493,6 +498,7 @@ typedef struct Rc_00005B74 Rc_00005B74;
 typedef struct RebootLock RebootLock;
 typedef struct StrLocal StrLocal;
 typedef struct Str_000010D4 Str_000010D4;
+typedef struct Str_000010D4_Alloc Str_000010D4_Alloc;
 typedef struct Str_000059C0 Str_000059C0;
 typedef struct Str_000059C0_Alloc Str_000059C0_Alloc;
 typedef struct VMap VMap;
@@ -539,8 +545,9 @@ struct StrLocal {
 };
 struct Str_000010D4 {
     void *vptr;
-    u8 pad4[0x4];
-    s32 unk8;
+};
+struct Str_000010D4_Alloc {
+    void *vptr;
 };
 struct Str_000059C0 {
     void *vptr;
@@ -592,6 +599,9 @@ extern s32 D_00008248;
 extern s32 D_00008278;
 extern s32 D_0000827C;
 extern func_ptr D_00008488[];
+extern char D_00008604[];
+extern char D_00008610[];
+extern char D_00008638[];
 extern M2C_UNK D_00008858;
 extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
@@ -871,6 +881,9 @@ s32 func_000004B4(void);
 s32 func_000004C8(void);
 void func_0000050C(void);
 void func_000005A8(s32 arg0);
+#ifdef __cplusplus
+void func_000006D4(paf::View *view);
+#endif
 void func_00000D68(void);
 void func_00000DC4(void);
 void func_00000DE0(void);
