@@ -94,7 +94,48 @@ void vsh::ContentInfo::Show(float a, float b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00001C78);
+void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info) {
+    if (info->unk2C == 0) {
+        return;
+    }
+    if ((u32)(info->unk28 - 2) >= 3) {
+        if (info->unk14 != 0) {
+            float delay = 200.0f;
+            info->unk14->SetAnim(0x1000003, delay, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        } else if (info->unk8 != 0) {
+            info->unk8->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        }
+        if (info->unkC != 0) {
+            info->unkC->SetAnim(0x1000002, 200.0f, 300.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        }
+        if (info->unk10 != 0) {
+            info->unk10->SetLabelAlpha(1.0f, 200.0f, 300.0f);
+        }
+    }
+    if (info->unk10 != 0) {
+        if (info->unk24 == 0x100) {
+            info->unk10->SetAnim(0x1000001, 120.0f, 0.0f, 0, vec4(0.0f, -10.0f, 0.0f, 1.0f));
+        }
+        info->unk10->SetAnim(0x1000003, 300.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        if (info->unk24 != 0x1000) {
+            info->unk10->IconSize(info->unk40, 0.0f, 0.0f);
+        }
+        if (info->unk18 != 0 && info->unk24 == 0x100) {
+            info->unk18->SetAnim(0x1000001, 120.0f, 0.0f, 0, vec4(0.0f, -10.0f, 0.0f, 1.0f));
+        }
+        if (info->unk28 == 0) {
+            info->unk10->BlinkStart(200.0f);
+        }
+    } else if (info->unk18 != 0) {
+        info->unk18->SetAnim(0x1000001, 120.0f, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (info->unk18 != 0) {
+        info->unk18->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (info->unk1C != 0) {
+        info->unk1C(info->unk20);
+    }
+}
 
 // symbol: _ZN3vsh11ContentInfo4HideEff
 
