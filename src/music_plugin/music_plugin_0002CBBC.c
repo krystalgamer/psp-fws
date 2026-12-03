@@ -55,7 +55,10 @@ s32 func_0002CE34(void *arg0, void *arg1, u32 arg2, s32 *arg3) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002CBBC", func_0002CE88);
+extern "C" s32 func_0002CE88(s32 arg0, s32 off, s32 whence) {
+    s64 r = sceIoLseek(((s32 *)arg0)[2], off, whence);
+    return r < 0 ? -0x7FFFBFFB : 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002CBBC", func_0002CECC);
 
