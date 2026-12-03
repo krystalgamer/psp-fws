@@ -1668,6 +1668,14 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* 1.00 list-item adders: forwarders with a by-value Quad; the callee's int result passes through */
+s32 PhAddItemEx(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f) __asm__("func_00011910");
+s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) __asm__("func_000118C0");
+s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
+void PhItemCb124CC(void) __asm__("func_000124CC");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
