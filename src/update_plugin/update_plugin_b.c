@@ -289,7 +289,18 @@ s32 func_00004A80(s32 arg0, paf::PhWidget *w) {
     return child;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004AB8);
+void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app) {
+    const char *page = app->unk14.buf;
+    paf::View *v;
+
+    func_0000454C(app, page);
+    v = app->unk0;
+    if (v->PageRoot(page) != 0) {
+        v->PageActivate(page);
+    }
+    paf::View *v2 = app->unk0;
+    func_000046B4(app, (paf::PhWidget *) v2->PageRoot(page));
+}
 
 void func_00004B3C(UpdApp *app, const char *page) {
     const char *top = 0;

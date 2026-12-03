@@ -729,7 +729,7 @@ const char *func_00004870(const char *src, char *line);
 s32 func_0000493C(s32);
 M2C_UNK func_0000495C(...);
 s32 func_00004A80(s32 arg0, paf::PhWidget *w);
-void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *item);
+void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app);
 void func_00004B3C(UpdApp *app, const char *page);
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004BFC(s32 arg0);

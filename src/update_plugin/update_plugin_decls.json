@@ -121,7 +121,7 @@
   "func_0000493C": "s32 func_0000493C(s32);",
   "func_0000495C": "M2C_UNK func_0000495C();",
   "func_00004A80": "s32 func_00004A80(s32 arg0, paf::PhWidget *w);",
-  "func_00004AB8": "void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *item);",
+  "func_00004AB8": "void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app);",
   "func_00004B3C": "void func_00004B3C(UpdApp *app, const char *page);",
   "func_00004BF0": "void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3);",
   "func_00004BFC": "void func_00004BFC(s32 arg0);",
