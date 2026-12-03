@@ -434,7 +434,7 @@ s32 func_0002852C(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00028538);
+void func_00028538(s32 a, s32 b, s32 c) { func_00032F9C(a, b, c, 0); }
 #endif
 
 #if FW_VERSION == 201

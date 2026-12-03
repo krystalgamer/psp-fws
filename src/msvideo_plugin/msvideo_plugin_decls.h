@@ -3890,12 +3890,10 @@ extern "C" s32 func_00013D38(s32, u8);
 extern "C" s32 func_000114E8(s32, u8);
 extern "C" s32 func_00011748_v100(s32, u8);
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-#ifdef __cplusplus
-}
-#endif
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 #ifdef __cplusplus
 extern "C" {
@@ -3911,6 +3909,11 @@ extern "C" {
 }
 #endif
 
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -3924,6 +3927,33 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
+
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+#ifdef __cplusplus
+}
+#endif
+
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
+
+extern "C" void func_00020180(s32);
+extern "C" void func_00032F9C(s32, s32, s32, s32);
+extern "C" void func_00050864(void);
+extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 typedef void (*func_ptr)(void);
 
@@ -5750,7 +5780,7 @@ s32 func_00016300(s32 arg0);
 s32 func_00016320(s32 arg0);
 s32 func_00016340(struct Unk_func_00016340_0 *arg0);
 M2C_UNK func_0001636C(s32);
-M2C_UNK func_000163A0(s32);
+void func_000163A0(s32 a);
 void func_000163D0(struct Unk_func_000163D0_0 *arg0, M2C_UNK arg1);
 s32 func_000163EC(s32, s32);
 void func_00016438(s32 arg0);
@@ -6062,6 +6092,7 @@ void func_0001E4AC(void);
 void func_0001E844(void *arg0, s32 arg1);
 s32 func_0001E8B8(struct Unk_func_0001E8B8_0 *arg0);
 void func_0001EA58(struct Unk_func_0001EA58_0 *arg0);
+s32 func_0001EC68(void);
 void func_0001EF04(void);
 void func_0001EF24(void);
 s32 func_0001EF68(s32 *arg0);
@@ -6338,6 +6369,7 @@ s32 func_00028438(struct Unk_func_00028438_0 *arg0, s32 arg1);
 s32 func_00028444(struct Unk_func_00028444_0 *arg0, s32 arg1);
 s32 func_00028498(void *arg0, s32 arg1);
 s32 func_0002852C(void *arg0);
+void func_00028538(s32 a, s32 b, s32 c);
 void func_00028678(void);
 s32 func_00028784(void *arg0);
 s32 func_000287A4(void *arg0, s32 arg1, s32 arg2);
@@ -6632,6 +6664,7 @@ s32 func_00033FFC(s32 arg0, void *arg1);
 void func_000341C0(struct Unk_func_000341C0_0 *arg0);
 void func_000341DC(s32 arg0);
 void func_000341F8(s32 arg0);
+void func_0003420C(void);
 void func_00034214(s32 arg0);
 void func_00034230(s32 arg0);
 void func_0003424C(s32 arg0);
@@ -6818,6 +6851,7 @@ s32 func_0003E62C(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_0003E788(void *arg0, s32 *arg1);
 s32 func_0003EB78(s32 arg0);
 void func_0003EB88(...);
+s32 func_0003ED44(s32 a, s32 *b);
 s32 func_0003F09C(s32, s32, s32);
 void func_0003F1A8(struct Unk_func_0003F1A8_0 *arg0, M2C_UNK arg1);
 void func_0003F1F0(struct Unk_func_0003F1F0_0 *arg0, s32 arg1);
@@ -6927,6 +6961,7 @@ void func_0004A274(void);
 M2C_UNK func_0004A290(...);
 s32 func_0004B7A0(struct Unk_func_0004B7A0_0 *arg0, u32 arg1, s32 arg2);
 s32 func_0004B8C8(struct Unk_func_0004B8C8_0 *arg0, u32 arg1, s32 arg2);
+void func_0004BA0C(s32 a, s32 b, s32 c);
 s32 func_0004CFA0(s32);
 s32 func_0004D028(s32, s32, s32);
 s32 func_0004D0F4(s32, s32, s32);

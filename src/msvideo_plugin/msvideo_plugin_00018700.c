@@ -2989,7 +2989,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020A10);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001EBDC);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001EC68);
+s32 func_0001EC68(void) { sceKernelDelayThread(1); return 0; }
 #endif
 
 #if FW_VERSION < 250

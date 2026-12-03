@@ -5544,7 +5544,11 @@ void func_00013E04(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION == 100
+void func_000163A0(s32 a) { func_00020180(a + 0x40); }
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000163A0);
+#endif
 #endif
 
 #if FW_VERSION < 201
