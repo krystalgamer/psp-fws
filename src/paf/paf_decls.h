@@ -9538,6 +9538,7 @@ s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00105B10_v100(s32, s32, u8, u8, s32);
 s32 func_00105C48(s32 arg0, s32 arg1, u8 *arg2, s32 arg3);
 s32 func_00105CF0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
+s32 func_00105DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #if FW_VERSION == 100
 void func_00106210(void *arg0, float fparg0);
 #endif
