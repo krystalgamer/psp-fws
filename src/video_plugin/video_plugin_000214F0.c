@@ -3345,7 +3345,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B68);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B74);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025C0C);
+s32 func_00025C0C(void *a) { void *p = M2C_FIELD(a, void **, 4); s32 r = 0; if (p) { r = M2C_FIELD(p, s32 *, 0x34); } return r; }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025C24);
 
@@ -6116,7 +6116,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002F0F8);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D9B0);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DA3C);
+s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }
 #endif
 
 #if FW_VERSION < 271
