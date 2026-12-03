@@ -1989,7 +1989,7 @@ public:
     virtual void v04();
     virtual void v08();
     virtual void v0C();
-    virtual void v10();
+    virtual int IsValid();         /* +0x10 */
     virtual s32 Result();           /* +0x14 */
     u8 unk4[0x24];
     s32 state;                      /* +0x28: 1 loading, 2+ done */

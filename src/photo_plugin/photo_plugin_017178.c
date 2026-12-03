@@ -2314,7 +2314,31 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C824);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C508);
+// symbol: func_0000C508
+void PhListAttach(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) __asm__("func_0000C508");
+/* attach a (loading) item list to a list widget */
+void PhListAttach(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) {
+    v->list = list;
+    list->SetItemType(3, 0xFFFF);
+    if (items->IsValid()) {
+        v->items = (PhItemList *) items;
+        if (items->state < 4) {
+            if (items->state < 2) {
+                items->When((void (*)(PhAsyncLoader *, s32, s32)) func_0000EED4, (s32) list);
+                list->SetInterval(2, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000EF8C, v->items);
+            }
+            ((PhAsyncLoader *) v->items)->LoadStage((void (*)(s32)) func_0000E208, (s32) list);
+        }
+        s32 n = v->items->Count();
+        list->SetItemNum(n);
+        list->FocusIn(0.0f);
+        list->SetLabelAlpha(1.0f, 0.0f, 0.0f);
+        s32 pos = ((PhAsyncLoader *) v->items)->unk2C;
+        if (pos > 0 && !(n < pos)) {
+            list->Redraw(pos);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
