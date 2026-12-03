@@ -49,7 +49,7 @@ public:
     int SetItemType(int, int);
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
-    int InsertItem(int);
+    void InsertItem(int);
     int SelectIn(float, float, float);
     int SetItemNum(int);
     int Redraw(int);
@@ -623,6 +623,13 @@ struct PhNotifyNode {
     u8 closed;
 };
 #endif
+
+/* a red-black tree node (parent/left/right; payload and colour follow) */
+typedef struct PhRbNode {
+    struct PhRbNode *parent;
+    struct PhRbNode *left;
+    struct PhRbNode *right;
+} PhRbNode;
 
 /* a width/height pair returned by value */
 typedef struct PhSize {
@@ -1573,6 +1580,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00025040 is data (vptr = label - 8 + 8); owns a child object at +0x54 */
+class Class_00025040 : public Class_00024FE0 {
+public:
+    virtual ~Class_00025040();
+    u8 unk50[0x4];
+    Class_00024FE0 *child;      /* +0x54 */
+};
+#endif
+
+#ifdef __cplusplus
 /* an object with the ids of its running jobs at +0x40 (real class unknown) */
 struct PhJobOwner {
     u8 unk0[0x40];
@@ -2004,6 +2021,10 @@ void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
 #endif
 
 #ifdef __cplusplus
+void func_00002704(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+
+#ifdef __cplusplus
 extern PhotoTask *D_000248E8;
 void func_00011714(void);
 s32 sceVshCommonUtil_2B8B7775(s32 a, void *buf, s32 n);
@@ -2122,6 +2143,11 @@ void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) __asm__(
 typedef float f32;
 
 typedef void (*func_ptr)(void);
+
+#ifdef __cplusplus
+/* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */
+s32 PafStrcmp(const char *a, const char *b) __asm__("sce_paf_private_strcmp");
+#endif
 
 #ifdef __cplusplus
 /* its allocator (a type of its own) */
@@ -2499,6 +2525,7 @@ typedef struct Class_00025008_2 Class_00025008_2;
 typedef struct Class_00025020 Class_00025020;
 typedef struct Class_00025020_2 Class_00025020_2;
 typedef struct Class_00025020_3 Class_00025020_3;
+typedef struct Class_00025040 Class_00025040;
 typedef struct Class_00025068 Class_00025068;
 typedef struct Class_000250D0 Class_000250D0;
 typedef struct Class_000250E8 Class_000250E8;
@@ -2727,6 +2754,13 @@ struct Class_00025020_3 {
     void *vptr;
     u8 pad4[0xC];
     u8 unk10[0x4];
+};
+struct Class_00025040 {
+    void *vptr;
+    u8 pad4[0xC];
+    u8 unk10[0x30];
+    u8 pad40[0x10];
+    u8 unk50[0x4];
 };
 struct Class_00025068 {
     void *vptr;

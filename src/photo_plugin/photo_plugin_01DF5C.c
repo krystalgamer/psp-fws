@@ -116,9 +116,10 @@ s32 func_0001FBF4(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FBFC);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FC58);
+Class_00025040::~Class_00025040() {
+    delete child;
+    child = NULL;
+}
 
 s32 func_0001FCBC(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_M8));
@@ -185,6 +186,8 @@ Class_000250E8::~Class_000250E8() {
 }
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);
+
+__asm__(".globl _ZTV14Class_00025040\n_ZTV14Class_00025040 = D_00025040 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025068);
 

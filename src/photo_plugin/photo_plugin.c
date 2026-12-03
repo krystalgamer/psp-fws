@@ -1111,7 +1111,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
 
+#if FW_VERSION < 150
+void func_00002704(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
+    w->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002704);
+#endif
 
 void func_00002764(s32 arg0, void *arg1) {
     void *p;

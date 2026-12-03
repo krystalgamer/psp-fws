@@ -169,7 +169,28 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013244);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013428);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_0001359C);
+// symbol: func_0001359C
+void PhRbRotateLeft(PhRbNode **root, PhRbNode *n) __asm__("func_0001359C");
+void PhRbRotateLeft(PhRbNode **root, PhRbNode *n) {
+    PhRbNode *c = n->right;
+    PhRbNode *p = n->parent;
+    PhRbNode *cl = c->left;
+
+    n->parent = c;
+    c->left = n;
+    n->right = cl;
+    if (cl != NULL) {
+        cl->parent = n;
+    }
+    if (p == NULL) {
+        *root = c;
+    } else if (p->left == n) {
+        p->left = c;
+    } else {
+        p->right = c;
+    }
+    c->parent = p;
+}
 
 void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_a2;
