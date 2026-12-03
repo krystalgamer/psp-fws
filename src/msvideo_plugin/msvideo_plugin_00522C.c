@@ -11,7 +11,14 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION < 300
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000522C);
+void func_0000522C(s32 a) {
+    s32 v = *(s32 *)(a + 0x38) + 1;
+    *(s32 *)(a + 0x38) = v;
+    if (v >= 2) {
+        *(s32 *)(a + 0x38) = 0;
+    }
+    ((void (*)(s32, s32))func_00004C04)(a, *(s32 *)(a + 0x38));
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005264);
 
@@ -66,9 +73,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005648);
 #if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005684);
 
+#if FW_VERSION == 100
+s32 func_000056C0(s32 a) {
+    s32 o = *(s32 *)(a + 8);
+    if (o) {
+        return ((s32 (*)(s32))(*(s32 **)o)[0xE4 / 4])(o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000056C0);
+#endif
 
+#if FW_VERSION < 201
+s32 func_000056F8(s32 a) {
+    s32 o = *(s32 *)(a + 8);
+    if (o) {
+        return ((s32 (*)(s32))(*(s32 **)o)[0xE8 / 4])(o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000056F8);
+#endif
 #endif
 
 #if FW_VERSION == 103
