@@ -2521,7 +2521,26 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBCC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CFF4);
+// symbol: func_0000CFF4
+/* refresh the list after its items changed: drop the items' objects, redraw from item n */
+void PhListRefresh(PhListView *v, u32 n, bool focus) __asm__("func_0000CFF4");
+void PhListRefresh(PhListView *v, u32 n, bool focus) {
+    if (n < v->items->Count()) {
+        if (focus) {
+            v->list->FocusOut(0.0f);
+        }
+        for (s32 i = 0; i < v->items->Count(); i++) {
+            PhItem *it = v->items->GetItem(i);
+            if (it->owned != NULL) {
+                delete it->owned;
+            }
+        }
+        v->list->Redraw(n);
+        if (focus) {
+            v->list->FocusIn(0.0f);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D0F8);
 #endif

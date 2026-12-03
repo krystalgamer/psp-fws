@@ -55,6 +55,8 @@ public:
     int Redraw(int);
     int FocusGlobal(float);
     int FocusLocal(float);
+    int FocusIn(float);
+    int FocusOut(float);
     void SetOtherItemAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
@@ -2419,6 +2421,15 @@ struct PhListModel {
 #ifdef __cplusplus
 /* an object with its list widget at +0x4 and the item list at +0x8 (real class unknown) */
 struct PhListOwner2 {
+    s32 unk0;
+    paf::PhXmList *list;
+    PhItemList *items;
+};
+#endif
+
+#ifdef __cplusplus
+/* an object with its list widget at +0x4 and its item list at +0x8 (real class unknown) */
+struct PhListView {
     s32 unk0;
     paf::PhXmList *list;
     PhItemList *items;
