@@ -85,7 +85,28 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000000AC);
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION == 100
+void func_0000010C(s32 arg) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x55);
+    paf::Module mod("flash0:/vsh/module/opening_plugin.prx", 0, 0);
+    VmViewCallbacks *iface = (VmViewCallbacks *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "opening_plugin";
+    param.module = D_000285E4;
+    param.callbacks = *iface;
+    param.unk34 = 0x96;
+    param.rco = D_000285F0;
+    param.unk4C = 0xC;
+    {
+        Str_00003E3CLocal key(D_00028640);
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, arg);
+    }
+    paf::View::Load(param, func_00000700);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000010C);
+#endif
 #endif
 
 #if FW_VERSION >= 350
@@ -1391,11 +1412,52 @@ void func_00000A00(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x177);
 }
 
+#if FW_VERSION == 100
+void func_00000A2C(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x17C);
+    paf::View::InitParam param;
+
+    param.name = "system_plugin";
+    param.module = D_000285E4;
+    param.callbacks.unk0 = (void *) func_000131FC;
+    param.callbacks.unk8 = (void *) func_0001349C;
+    param.rco = "flash0:/vsh/resource/system_plugin.rco";
+    {
+        Str_00003E3CLocal key("main_module");
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, 0);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00000B84);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00000A2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000B84);
 
+#if FW_VERSION == 100
+void func_00000C64(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x1B0);
+    if (!(*(u8 *) &D_0001A864 & 1)) {
+        paf::View::InitParam param;
+
+        param.name = "topmenu_plugin";
+        param.module = D_000285E4;
+        param.callbacks.unk0 = (void *) func_00014348;
+        param.callbacks.unk8 = (void *) func_00014488;
+        param.rco = "flash0:/vsh/resource/topmenu_plugin.rco";
+        param.unk34 = 0x32;
+        param.unk4C = 0xF;
+        {
+            Str_00003E3CLocal key("action");
+            param.map[key.str] = VMapVal((VMapVal::Type) 0, 1);
+        }
+        paf::View::Load(param, func_00000E50);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00000C64);
+#endif
 
 void func_00000DE4(s32 arg) {
     if (D_0001A80C != 0) {
@@ -1416,9 +1478,59 @@ void func_00000E50(paf::View *view) {
     func_00001290();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000EA4);
+#if FW_VERSION == 100
+void func_00000EA4(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x1E8);
+    if (D_0001A864 & 1) {
+        return;
+    }
+    paf::Module mod(D_00028814, 0, 0);
+    VmViewCallbacks *iface = (VmViewCallbacks *) mod.GetInterface(1);
+    paf::View::InitParam param;
 
+    param.name = D_0002881C;
+    param.module = D_000285E4;
+    param.callbacks = *iface;
+    param.rco = D_0002882C;
+    param.unk38 = 0x100000;
+    param.unk34 = 0x63;
+    {
+        Str_00003E3CLocal key(D_00028854);
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, 1);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_0000122C);
+}
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_00000EA4);
+#endif
+
+#if FW_VERSION == 100
+void func_00001068(void) {
+    sce_paf_private_printf(D_00027854, D_00027848, 0x20D);
+    if (D_0001A864 & 1) {
+        return;
+    }
+    paf::Module mod(D_00028814, 0, 0);
+    VmViewCallbacks *iface = (VmViewCallbacks *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_0002881C;
+    param.module = D_000285E4;
+    param.callbacks = *iface;
+    param.rco = D_0002882C;
+    param.unk38 = 0x100000;
+    param.unk34 = 0x63;
+    {
+        Str_00003E3CLocal key(D_00028854);
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, 2);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_0000122C);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00001068);
+#endif
 
 void func_0000122C(paf::View *view) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x22D);

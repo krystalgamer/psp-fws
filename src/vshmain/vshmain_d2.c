@@ -609,6 +609,8 @@ u8 func_00021700(u8 on) {
 struct VStrSlot {
     Str_0000F020 str;
     VAlloc alloc;
+    VStrSlot() {}
+    ~VStrSlot() {}
 };
 extern VStrSlot D_0001AA14[3];
 extern const char D_0002B2C4[];
@@ -817,13 +819,6 @@ void func_0001349C(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000134A4);
-
-void func_0001354C(void) {
-    func_000134A4(1, 0xFFFF);
-}
-
-void func_0001356C(void) {
-    func_000134A4(0, 0xFFFF);
-}
+/* constructed and destroyed by this TU's static initialization */
+VStrSlot D_0001AA14[3];
 #endif
