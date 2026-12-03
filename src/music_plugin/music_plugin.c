@@ -2148,7 +2148,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
 
 #if FW_VERSION >= 282
 void func_00001390(void) {
-    func_0000166C();
+    ((void (*)(void)) func_0000166C)();
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_000013AC);

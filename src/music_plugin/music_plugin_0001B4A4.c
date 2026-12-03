@@ -219,7 +219,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001C408);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000166C(void *arg0) {
+    M2C_FIELD(arg0, u8 *, 0x14) = 0;
+    ((void (*)(void *)) func_0001E880)(arg0);
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0000166C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001BE08);
 #endif
