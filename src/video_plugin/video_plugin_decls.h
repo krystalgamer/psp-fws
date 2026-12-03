@@ -1301,10 +1301,16 @@ typedef float f32;
 
 typedef void (*func_ptr)(void);
 
+extern "C" s32 func_00010F58(s32, s32);
+
 extern "C" void func_000350D0(s32);
 class PSJSObject { public: int IsSubClass(const unsigned short *) const; };
 
 extern "C" s32 func_000096DC(void);
+
+extern "C" s32 func_00010F58(s32, s32);
+
+extern "C" s32 func_00010F58(s32, s32);
 
 extern "C" void func_000350D0(s32);
 
@@ -1397,9 +1403,15 @@ extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
+extern "C" void func_0002D828(s32);
+
+extern "C" void func_0002D828(s32);
+
 extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" int sce_paf_private_atoi(const char *);
+
+extern "C" void func_0002D828(s32);
 
 extern "C" s32 func_0002D8B0(s32);
 extern "C" s32 func_0002D914(s32);
@@ -1410,6 +1422,8 @@ extern "C" s32 func_0002D914(s32);
 extern "C" void func_000350D0(s32);
 
 extern "C" s32 func_000359F8(s32, s32, s32, s32);
+
+extern "C" s32 func_00010F58(s32, s32);
 
 extern "C" s32 func_000359F8(s32, s32, s32, s32);
 
@@ -2025,6 +2039,7 @@ extern void *D_00045A40;
 extern s32 D_00045A44;
 extern s32 D_00045A48;
 extern u8 D_00045A4C;
+extern s32 D_00045A50; extern s32 D_00045A54;
 extern s32 D_00045A58;
 extern s32 D_00045A5C;
 extern s32 D_00045A60;
@@ -2284,6 +2299,7 @@ void func_00000548(void);
 void func_00000550(void);
 void func_0000057C(void);
 void func_00000588(M2C_UNK **arg0);
+extern "C" void func_000006E0(s32 a, s32 *b);
 void func_00000730(void *);
 void func_00000848(void *arg0);
 void func_000008FC(void *arg0);
@@ -2400,7 +2416,7 @@ void func_00006BB0(void);
 M2C_UNK func_00007B24(s32, s32, s32);
 u8 func_00007BDC(void *arg0);
 void func_00007EDC(void);
-M2C_UNK func_00007EFC(...);
+extern "C" void func_00007EFC(void);
 s32 func_000084E0(s32 arg0, s32 arg1);
 extern "C" int func_000084F4(PSJSObject *arg0, const unsigned short *arg1);
 s32 *func_00008528(void);
@@ -2506,6 +2522,7 @@ void func_0000FF84(void *arg0);
 extern "C" void func_00010008(u8 *a);
 s32 func_00010034(void *arg0);
 void func_00010128(void);
+extern "C" void func_00010390(s32 a, s32 b);
 void func_00010550(void);
 void func_000105D0(void);
 s32 func_00010608(s32);
@@ -2598,6 +2615,7 @@ void func_00016800(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_0001680C(void);
 void func_00016848(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 void func_000168BC(s32 arg0);
+extern "C" void func_000168E0(void);
 s32 func_00016958(void);
 s32 func_0001698C(void);
 s32 func_000169C0(s32, s32);
@@ -3152,6 +3170,7 @@ s32 func_00026ED8(void);
 void func_00026F7C(s32 arg0);
 void func_00026F88(s32 arg0);
 void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00027168(u8 *a);
 s32 func_000271E8(void *arg0);
 s32 func_0002722C(s32, s32);
 s32 func_000272A4(void *arg0, s32 arg1);
@@ -3196,6 +3215,7 @@ void func_00028A20(s32 arg0);
 void func_00028B74(s32 arg0);
 void func_00028B90(s32 arg0);
 s32 func_00028BE0(s32, s32, s32);
+s32 func_00028CD4(u8 *a);
 s32 func_00028D1C(void *arg0);
 void func_00028D48(void *arg0);
 void func_0002903C(s32 a, s32 b);
@@ -3335,7 +3355,7 @@ s32 func_0002C144(s32, s32);
 void func_0002C200(s32);
 void func_0002C22C(void);
 void func_0002C308(void *arg0);
-s32 func_0002C310(s32);
+s32 func_0002C310(s32 *a);
 void func_0002C334(void *arg0);
 s32 func_0002C358(s32 *arg0);
 s32 func_0002C390(s32 *arg0);
@@ -3597,6 +3617,7 @@ s32 func_000378D4(void *arg0);
 s32 func_000378F0(void *arg0);
 s32 func_0003790C(s32, s32);
 s32 func_00037A34(void *arg0, s32 *arg1);
+s32 func_00037A4C(u8 *a);
 s32 func_00037A98(s32, s32);
 void func_000381FC(s32 **arg0);
 s32 func_00038384(s32);
