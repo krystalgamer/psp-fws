@@ -667,6 +667,7 @@ public:
     s32 unk8;
     VList();
     ~VList();
+    VListIter Insert(VListIter pos, void *const &value) __asm__("func_0000F19C");
     VListIter begin() const { return VListIter(head->next); }
     VListIter end() const { return VListIter(head); }
 };
@@ -679,6 +680,7 @@ struct VMapVal {
     Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_00003E3C str;
+    VMapVal(Type a) : unk0(a), str(Str_00003E3C::kNoAlloc) {}
     VMapVal(Type a, s32 b) : unk0(a), unk4(b), str(VAlloc()) {}
     VMapVal() : unk0((Type) 0), unk4(0), str(Str_00003E3C::kNoAlloc) {}
 };
@@ -2255,7 +2257,7 @@ void func_00002DFC(void);
 M2C_UNK func_00003090(...);
 void func_0000328C(void);
 void func_00003488(void);
-s32 func_000034D4(void);
+void func_000034D4(void);
 s32 func_000035B0(void);
 void func_0000362C(s32 arg0);
 s32 func_00003668(void);

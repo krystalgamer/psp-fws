@@ -668,7 +668,13 @@ void func_00003488(void) {
     D_0001A950 = new paf::Module("flash0:/vsh/module/opening_plugin.prx", "opening_plugin_main", 1);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_b", func_000034D4);
+// symbol: func_000034D4
+void func_000034D4(void) {
+    D_0001A954 = (s32) new paf::Module("flash0:/vsh/module/impose_plugin.prx", "impose_plugin_main", 1);
+    D_0001A958 = (s32) new paf::Module("flash0:/vsh/module/auth_plugin.prx", "auth_plugin_main", 1);
+    D_0001A980 = (s32) new paf::Module("flash0:/vsh/module/osk_plugin.prx", "osk_plugin_main", 1);
+    D_0001A978 = (s32) new paf::Module("flash0:/vsh/module/sysconf_plugin.prx", "sysconf_plugin_main", 1);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_b", func_000035B0);
 
