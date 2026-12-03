@@ -203,7 +203,16 @@ s32 func_00014020(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001403C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000140C0);
+extern "C" s32 func_000140C0(u32 arg0) {
+    s32 r = 0;
+    switch (arg0) {
+    case 2: case 4: case 5: case 8: case 9: case 10: case 11: case 12: case 13: case 16: case 19:
+        return 1;
+    case 0: case 1: case 3: case 6: case 7: case 14: case 15: case 17: case 18: case 20:
+        return 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000140FC);
 

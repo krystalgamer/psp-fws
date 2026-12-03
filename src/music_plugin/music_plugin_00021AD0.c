@@ -206,7 +206,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021AD0", func_00023E58);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021AD0", func_00023ED0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021AD0", func_00023F48);
+struct S27Stat {
+    s32 mode;
+    s32 attr;
+    long long size;
+    u8 rest[0x50];
+};
+extern "C" s32 sceIoChstat(const char *, S27Stat *, s32);
+extern "C" s32 func_00023F48(const char *arg0, s32 arg1, long long arg2) {
+    S27Stat st;
+    st.size = arg2;
+    return func_00023870(sceIoChstat(arg0, &st, 4));
+}
 
 void func_00023F80(void *arg0) {
     func_00023870(sceIoRemove(arg0));
