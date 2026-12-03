@@ -266,7 +266,28 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006654);
+// symbol: func_00006654
+void func_00006654(s32 mode, s32 arg) {
+    if (mode == 1) {
+        func_00006764(mode, arg);
+        return;
+    }
+    func_00013080(0);
+    D_0003089C->xmbar->KillTimerCB(0x6F);
+    D_0003089C->xmbar->SetInterval(0x74, D_00017910, func_00006530, 0);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_0000D5B0(D_0003089C);
+        s32 cur = D_0003089C->xmbar->curList;
+        s32 idx = D_0003089C->xmbar->GetFocusedItemIndex(-1);
+        float f = D_00017914;
+        D_0003089C->xmbar->CloseOff(cur, idx, f, 0.0f);
+    }
+    func_0000D844(D_0003089C);
+    if (VshOptionMenuIsOpen() != 0) {
+        vsh::OptionMenu::Close(D_0001A9C0, D_00029E20, 0);
+    }
+    D_0003089C->unk54 = 0;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029DC0);
 
