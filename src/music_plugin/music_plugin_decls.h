@@ -1109,7 +1109,11 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062E20 is data (vptr = label - 8 + 8) */
-class Class_00062E20 {
+class Class_00062E20
+#if FW_VERSION == 100
+    : public Class_0005CF48
+#endif
+{
 public:
     Class_00062E20();
     virtual ~Class_00062E20();
