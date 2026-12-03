@@ -4,6 +4,8 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+extern "C" s32 func_000363AC(void *arg0);
+
 #if FW_VERSION == 100
 extern "C" M2C_UNK func_0002DDA8(s32 arg0, void *arg1, void *arg2, void *arg3) {
     u32 sp0 = 0;
@@ -823,7 +825,14 @@ Class_0005E738::Class_0005E738() {
 Class_0005E738::~Class_0005E738() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00035EA8);
+extern "C" s32 func_00035EA8(void *arg0) {
+    s32 r;
+    if ((r = func_000363AC(arg0)) < 0) {
+        return r;
+    }
+    ((s32 *)arg0)[10] = func_00035CFC(arg0, 0x16);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00035EF0);
 
@@ -855,7 +864,14 @@ Class_0005E768::Class_0005E768() : unk28(0), unk2C(0x190) {
 Class_0005E768::~Class_0005E768() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00036174);
+extern "C" s32 func_00036174(void *arg0) {
+    s32 r;
+    if ((r = func_000363AC(arg0)) < 0) {
+        return r;
+    }
+    ((s32 *)arg0)[10] = func_00035CFC(arg0, 0x16);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000361BC);
 
