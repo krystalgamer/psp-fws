@@ -684,10 +684,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000251F8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000231A4);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024028);
 
@@ -728,21 +724,27 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000240EC);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030934);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A70);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A88);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A94);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024250);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024260);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A98);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00025380);
@@ -842,12 +844,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000039A0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0002332C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023330);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023344);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017B5C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017ECC);
@@ -5189,7 +5185,83 @@ void func_00020250(void *p) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000202C0);
+// symbol: func_000202C0
+void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 type = M2C_FIELD(e, u32 *, 8);
+
+    if ((type >> 8) & 0x80) {
+        return;
+    }
+    switch (type & 0xFF) {
+    case 26:
+        if (D_00031B40 != NULL) {
+            func_00017B5C(D_00031B40, 0);
+        }
+        break;
+    case 5:
+    case 6:
+        if (D_00031B40 != NULL) {
+            PhViewerClose(D_00031B40);
+        }
+        break;
+    case 29:
+        if (D_00031B40 != NULL) {
+            M2C_FIELD(D_00031B40, u8 *, 0x3C) = 1;
+        }
+        break;
+    case 30:
+        if (D_00031B40 != NULL) {
+            if (M2C_FIELD(D_00031B40, u8 *, 0x3C) != 0) {
+                func_00017AD4((struct Unk_func_00017AD4_0 *) D_00031B40, 0);
+            } else {
+                PhViewerStep(D_00031B40);
+            }
+        }
+        break;
+    case 31:
+        if (D_00031B40 != NULL) {
+            if (M2C_FIELD(D_00031B40, u8 *, 0x3C) != 0) {
+                func_00017AD4((struct Unk_func_00017AD4_0 *) D_00031B40, 1);
+            } else {
+                PhViewerStepNext(D_00031B40);
+            }
+        }
+        break;
+    case 7:
+    case 80:
+        if (D_00031B40 != NULL) {
+            func_00006EA8(D_00031B40);
+        }
+        break;
+    case 82:
+        if (D_00031B40 != NULL) {
+            PhViewerStepNext(D_00031B40);
+        }
+        break;
+    case 83:
+        if (D_00031B40 != NULL) {
+            PhViewerStep(D_00031B40);
+        }
+        break;
+    }
+}
+
+/* (the rodata after 202C0's jump table) */
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A70);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A94);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024250);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024260);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030A98);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0002332C);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023330);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023344);
 
 void func_0002042C(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 8) == 0x1D) {
