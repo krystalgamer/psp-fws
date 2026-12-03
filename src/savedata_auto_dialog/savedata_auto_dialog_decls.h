@@ -1346,6 +1346,7 @@ extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
 #endif
+extern const char *D_0002097C[];  /* SFO key names */
 extern const char *const D_000209AC[];  /* file names */
 extern s32 D_000209FC;
 extern s8 D_00020A00;
@@ -1441,6 +1442,7 @@ extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern char xp_D_0001FEF0[];  /* "%s/%s/%s" */
 extern const char xp_D_0002005C[];  /* "libsavedata_util.c" */
+extern const char *xp_D_00020530[];  /* SFO key names */
 extern const char *const xp_D_00020560[];  /* file names */
 extern s32 xp_D_000205B0;
 extern const u16 xp_D_00025174[];
@@ -1739,6 +1741,7 @@ void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00009020(s32 h, void *buf);
 s32 func_00009204(s32);
 s32 func_00009220(s32 arg0);
+s32 func_00009278(void *sfo, const char *key, void **val, s32 *len);
 s32 func_0000927C(s32);
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
@@ -2131,6 +2134,8 @@ M2C_UNK func_00015118(...);
 void func_00015280(void *arg0);
 M2C_UNK func_000152DC(...);
 M2C_UNK func_00015304(...);
+s32 func_00015394(void *sfo);
+s32 func_000154F0(const char *s, char *out, s32 size);
 s32 func_000155B0(void *arg0);
 M2C_UNK func_00015698(...);
 s32 func_000157F4(s8 *arg0);
@@ -2345,6 +2350,7 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
+s32 sce_paf_private_memcmp(const void *a, const void *b, u32 n);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);

@@ -301,7 +301,48 @@ void func_000145FC(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_0001A618);
 
+#if FW_VERSION == 100
+s32 func_00014710(void *sfo) {
+    char buf[0x20];
+    void *val;
+    s32 len;
+    s32 ret;
+
+    if (__builtin_expect(func_00018924(sfo, D_00020530[0], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00018924(sfo, D_00020530[1], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00018924(sfo, D_00020530[4], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(*(u16 *) val != 0x534D, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00018924(sfo, D_00020530[5], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00018924(sfo, D_00020530[7], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00018924(sfo, D_00020530[6], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(len == 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_0001486C((char *) sfo + 0xC, buf, 0x20) == 0, 0)) {
+        return 0x80083007;
+    }
+    if (sce_paf_private_memcmp(val, buf, len) != 0) {
+        return 0x80083004;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00014710);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_0001486C);
 

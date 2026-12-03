@@ -2253,6 +2253,7 @@ extern const char D_0001FDB8[];  /* "%s/%s/%s" */
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern const char D_0002005C[];  /* "libsavedata_util.c" */
 extern M2C_UNK D_000202C8;
+extern const char *D_00020530[];  /* SFO key names */
 extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
 extern s32 D_000205B0;
@@ -2934,6 +2935,7 @@ void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);
 void func_00011EDC(s32 arg0, void *arg1);
+s32 func_00011F2C(SfFile *f, const char *key, void **val, s32 *len);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
 M2C_UNK func_00011FAC(void *);
 s32 func_00011FF4(const char *path, u32 size);
@@ -3036,6 +3038,7 @@ s32 func_00014468(void *sfo);
 void func_000145FC(void *arg0);
 s32 func_00014710(void *sfo);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
+s32 func_0001486C(const char *s, char *out, s32 size);
 s32 func_0001492C(void *arg0);
 M2C_UNK func_00015320(void *arg0);
 void func_00015374(s32 arg0, s8 arg1);
@@ -3111,6 +3114,7 @@ s32 func_00018198(void *buf, SfFile **out);
 s32 func_00018498(void *sfo, const char *path);
 s32 func_000186CC(s32 h, void *buf);
 s32 func_000187B0(SfFile *f, void *entry, const void *data, u32 size);
+s32 func_00018924(void *sfo, const char *key, void **val, s32 *len);
 s32 func_000189DC(const char *path);
 s32 func_00018A08(const char *a, const char *b, s32 len);
 s32 func_00018A4C(s32, s32);

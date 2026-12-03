@@ -287,7 +287,44 @@ void func_00015280(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_0000AF6C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00015394);
+s32 func_00015394(void *sfo) {
+    char buf[0x20];
+    void *val;
+    s32 len;
+    s32 ret;
+
+    if (__builtin_expect(func_00009278(sfo, D_0002097C[0], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00009278(sfo, D_0002097C[1], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00009278(sfo, D_0002097C[4], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(*(u16 *) val != 0x534D, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00009278(sfo, D_0002097C[5], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00009278(sfo, D_0002097C[7], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_00009278(sfo, D_0002097C[6], &val, &len) != 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(len == 0, 0)) {
+        return 0x80083007;
+    }
+    if (__builtin_expect(func_000154F0((char *) sfo + 0xC, buf, 0x20) == 0, 0)) {
+        return 0x80083007;
+    }
+    if (sce_paf_private_memcmp(val, buf, len) != 0) {
+        return 0x80083004;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_000154F0);
 

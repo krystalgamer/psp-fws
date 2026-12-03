@@ -2050,6 +2050,7 @@ extern const char D_0002169C[];  /* "libsavedata_util.c" */
 extern func_ptr D_00021734[];
 extern M2C_UNK D_0002197C;
 extern char D_00021AE8[];  /* "topmenu_plugin" */
+extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
 extern s8 D_00021CA4;
 extern s32 D_00021CA8;
@@ -2127,6 +2128,7 @@ extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern char xp_D_0001FEF0[];  /* "%s/%s/%s" */
 extern const char xp_D_0002005C[];  /* "libsavedata_util.c" */
+extern const char *xp_D_00020530[];  /* SFO key names */
 extern const char *const xp_D_00020560[];  /* file names */
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
@@ -2850,6 +2852,7 @@ s32 func_00014D28(s32 arg0);
 s32 func_00014D58(s32 h, void *buf);
 s32 func_00014D5C(s32, s32, s32, s32);
 s32 func_00014E64(s32);
+s32 func_00014FB0(void *sfo, const char *key, void **val, s32 *len);
 s32 func_00015068(const char *path);
 s32 func_00015094(const char *a, const char *b, s32 len);
 void func_000150F8(const char *src, char *dst);
@@ -2869,7 +2872,9 @@ void func_000155FC(s32 *arg0, s32 arg1);
 s32 func_00015650(void);
 s32 func_000156D4(s32 arg0, s32 arg1);
 void func_000157E8(void *arg0);
+s32 func_000158FC(void *sfo);
 M2C_UNK func_000159A4(s32, s32, s32, s32);
+s32 func_00015A58(const char *s, char *out, s32 size);
 s32 func_00015B18(s32, s32, s32);
 s32 func_00015B9C(s32, s32, s32);
 void func_00015CB8(s32 arg0, s32 arg1);
@@ -3020,6 +3025,7 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
+s32 sce_paf_private_memcmp(const void *a, const void *b, u32 n);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);
