@@ -515,6 +515,18 @@ public:
 };
 #endif
 
+#if defined(__cplusplus) && FW_VERSION == 100
+/* paf::View::Argument as returned by GetArg (type, value, string form) */
+class SaArg {
+public:
+    s32 type;
+    s32 value;
+    Str_0000053C str;
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+SaArg SaViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
 #ifdef __cplusplus
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_00003AAC {
@@ -549,12 +561,27 @@ struct SuCb12 {
 };
 #endif
 
+/* the common dialog parameter block (only the fields used here) */
+typedef struct SuDlgParam {
+    u8 unk0[0x1C];
+    s32 result;     /* 0x1C */
+    u8 unk20[0x10];
+    s32 mode;       /* 0x30 */
+} SuDlgParam;
+
 typedef struct SuLog {
     void *unk0;
     void *unk4;
     void *unk8;
     s32 (*printf)(const char *fmt, ...);
 } SuLog;
+
+/* the system_plugin's interface 1 (page attach hooks) */
+typedef struct SuViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} SuViewHooks;
 
 struct Unk_func_000040A8_0 {
     u8 pad0[0x14];
@@ -989,6 +1016,7 @@ typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
+typedef struct SaArg SaArg;
 typedef struct Str_0000053C Str_0000053C;
 typedef struct Str_00003AAC Str_00003AAC;
 typedef struct SuObj SuObj;
@@ -1229,6 +1257,9 @@ struct Rc_00003B4C {
 struct Rc_0000E65C {
     void *vptr;
 };
+struct SaArg {
+    void *vptr;
+};
 struct Str_0000053C {
     void *vptr;
     u8 pad4[0x4];
@@ -1350,6 +1381,9 @@ extern M2C_UNK D_00020530;
 extern const char D_0002053C[];  /* "PARAM.SFO" */
 extern const char D_00020558[];  /* "pDirName != NULL" */
 extern const char D_0002056C[];  /* "libsavedata_util.c" */
+#if FW_VERSION == 100
+extern u8 D_00020898[];
+#endif
 extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
@@ -1361,6 +1395,9 @@ extern s8 D_00020A00;
 extern u8 D_00020A01;
 #if FW_VERSION == 100
 extern s32 D_00020A04;
+#endif
+#if FW_VERSION == 100
+extern SuLog D_00020A08;
 #endif
 extern s32 D_00020A1C;
 extern s32 D_00020A20;
@@ -1567,7 +1604,11 @@ void func_00000340(void);
 u8 func_0000034C(void);
 void func_00000358(void);
 void func_00000364(void);
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_0000037C(paf::View *view);
+#else
 void func_0000037C(void);
+#endif
 void func_00000398(void);
 void func_000003B0(void);
 M2C_UNK func_000004D8(M2C_UNK, M2C_UNK);
@@ -2015,7 +2056,14 @@ void func_00011294(void *arg0);
 s32 func_00011308(s32, s32);
 void func_0001142C(s32 **arg0);
 void func_00011454(s32 **arg0);
+#if FW_VERSION == 100
+int func_0001151C(s32 arg0);
+#else
 void func_0001151C(s32 arg0);
+#endif
+#if FW_VERSION == 100
+void func_0001156C(s32 a, s32 b);
+#endif
 s32 func_00011710(void);
 s32 func_000117A0(void);
 void func_00011814(void);

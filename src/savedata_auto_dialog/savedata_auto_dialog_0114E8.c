@@ -23,7 +23,8 @@ void func_00007FCC(s32 arg0) {
     }
 }
 
-void func_0001151C(s32 arg0) {
+/* int: the caller (func_0000037C) schedules as for an int callee; the body returns nothing */
+int func_0001151C(s32 arg0) {
     sce_paf_private_memset((M2C_UNK *) &D_00047D24, 0, 0x10);
     sce_paf_private_memcpy((M2C_UNK *) &D_00047D24, arg0, 0x10);
 }

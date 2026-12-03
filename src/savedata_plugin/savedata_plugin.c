@@ -300,7 +300,27 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000218F8);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021908);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000001D0(paf::View *view) {
+    D_00021C9C = view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    view->unkA8 = 0;
+    Class_00020768 *obj = new Class_00020768();
+    D_00022EE0 = (struct Unk_D_00022EE0 *) obj;
+    obj->vfunc08(view, 0);
+    view->SetEventHandler(D_00021AB8);
+    view->SetInterface(1, D_00021AA8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
