@@ -2363,6 +2363,7 @@
   "D_00060D70": "extern s32 D_00060D70;",
   "D_00060D88": "extern s32 D_00060D88;",
   "D_00060EB8": "extern M2C_UNK D_00060EB8;",
+  "D_000620E0": "extern s32 D_000620E0;",
   "D_00061028": "extern M2C_UNK D_00061028;",
   "D_00061090": "extern s32 D_00061090;",
   "D_000610F0": "extern M2C_UNK D_000610F0;",
