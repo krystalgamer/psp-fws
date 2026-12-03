@@ -2189,7 +2189,36 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BDE0);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C2A8);
 
+#if FW_VERSION == 100
+// symbol: func_0000C548
+void PhCloseAll(bool f) {
+    if (D_00031B3C != NULL) {
+        func_0000E904(D_00031B3C, f);
+        if (D_00031B3C != NULL) {
+            ((PhotoTask *) D_00031B3C)->Term();
+        }
+        D_00031B3C = NULL;
+    }
+    if (D_00031B38 != NULL) {
+        PhCloseF680(D_00031B38, f);
+        if (D_00031B38 != NULL) {
+            ((PhotoTask *) D_00031B38)->Term();
+        }
+        D_00031B38 = NULL;
+    }
+    func_00010BC8(0xB);
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        PhHostFade *i = (PhHostFade *) v->GetInterface(1);
+        if (i != NULL) {
+            i->FadeB(0, 200.0f);
+            i->FadeA(0, 200.0f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C548);
+#endif
 
 #if FW_VERSION == 100
 void func_0000C650(void) {

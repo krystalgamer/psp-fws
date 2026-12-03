@@ -1994,6 +1994,18 @@ s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000
 #endif
 
 #ifdef __cplusplus
+void PhCloseF680(void *p, s32 a) __asm__("func_0000F680");
+/* the host interface's fade callbacks (+0x2C/+0x34) */
+struct PhHostFade {
+    u8 unk0[0x2C];
+    void (*FadeA)(s32 a, float t);  /* +0x2C */
+    void *unk30;
+    void (*FadeB)(s32 a, float t);  /* +0x34 */
+};
+void PhCloseAll(bool f) __asm__("func_0000C548");
+#endif
+
+#ifdef __cplusplus
 /* a delete request: its list and whether to just refresh (real class unknown) */
 struct PhDelReq {
     paf::PhXmList *list;
