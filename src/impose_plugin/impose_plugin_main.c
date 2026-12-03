@@ -596,7 +596,16 @@ INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000D14);
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000CE0);
 #endif
 
+#if FW_VERSION == 100
+void func_00000E6C(paf::View *view) {
+    D_000014CC = view;
+    D_000014D0 = 0;
+    view->SetEventHandler(D_00001144);
+    view->SetInterface(1, D_00001108);
+}
+#else
 INCLUDE_ASM("nonmatchings/impose_plugin_main", func_00000E6C);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_00000ED0

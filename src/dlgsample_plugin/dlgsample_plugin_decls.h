@@ -57,7 +57,7 @@ void func_0000015C(void);
 void func_0000018C(void);
 void func_00000200(void);
 u8 func_00000230(void);
-void func_0000023C(s32 view);
+void func_0000023C(paf::View *view);
 void func_00000290(void);
 void func_00000298(void);
 void func_000002A0(s32 arg0);
