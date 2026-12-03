@@ -1238,9 +1238,69 @@ void func_0001B350(void) {
     D_00031C48 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
+#if FW_VERSION < 150
+// symbol: func_0001B35C
+extern const char D_00030504[];
+extern const char D_00030520[];
+void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
+void PhViewerStep(void *v) __asm__("func_0001B35C");
+void PhViewerStep(void *v) {
+    PhItem *cur = M2C_FIELD(v, PhItem **, 4);
 
+    if (cur->IsBusy() != 0) {
+        return;
+    }
+    PhItem *it = PhPrevItem(M2C_FIELD(v, PhItem **, 4));
+    if (it != NULL) {
+        PhViewerShow(v, it, 0);
+        func_000183B8((struct Unk_D_00031B40 *) v, D_00030504, 0, 1, 0);
+        ((paf::View *) D_00031B30)->PlaySound(D_00022654);
+        return;
+    }
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4));
+    if (scene != NULL) {
+        if (D_00031C48 != 0) {
+            ((vsh::MessageDialog *) D_00031C48)->HideDelete();
+        }
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00030520, -1));
+        D_00031C48 = sceVshCommonGui_FE305D6D(scene, &msg, 2, func_0001B350, 0);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
+#endif
+
+#if FW_VERSION < 150
+// symbol: func_0001B4E8
+extern const char D_00030538[];
+extern const char D_00030544[];
+void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
+void PhViewerStepNext(void *v) __asm__("func_0001B4E8");
+void PhViewerStepNext(void *v) {
+    PhItem *cur = M2C_FIELD(v, PhItem **, 4);
+
+    if (cur->IsBusy() != 0) {
+        return;
+    }
+    PhItem *it = PhNextItem(M2C_FIELD(v, PhItem **, 4));
+    if (it != NULL) {
+        PhViewerShow(v, it, 1);
+        func_000183B8((struct Unk_D_00031B40 *) v, D_00030538, 0, 1, 0);
+        ((paf::View *) D_00031B30)->PlaySound(D_00022654);
+        return;
+    }
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4));
+    if (scene != NULL) {
+        if (D_00031C48 != 0) {
+            ((vsh::MessageDialog *) D_00031C48)->HideDelete();
+        }
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00030544, -1));
+        D_00031C48 = sceVshCommonGui_FE305D6D(scene, &msg, 2, func_0001B350, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B4E8);
+#endif
 
 #if FW_VERSION == 103
 void func_000182F8(void *arg0) {

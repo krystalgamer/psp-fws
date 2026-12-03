@@ -2401,6 +2401,19 @@ static inline PhMapVal *PhMapGetI(PhIntMap *m, s32 key) {
 
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+}
+extern "C" s32 sceVshCommonGui_FE305D6D(paf::PhScene *scene, Str_000038CC *msg, s32 type, void (*cb)(void), s32 arg);
+#endif
+
+
+#ifdef __cplusplus
 vec4 PhImageExtentOf(void *o) __asm__("func_000086F0");
 /* an object with the name of its image widget at +0x20 (real class unknown) */
 struct PhNamedView {
@@ -2782,6 +2795,7 @@ void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("fu
 extern char D_00023FE0[];
 void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
 PhItem *PhPrevItem(PhItem *self) __asm__("func_000107EC");
+PhItem *PhNextItem(PhItem *self) __asm__("func_000108FC");
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
@@ -2857,6 +2871,7 @@ typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct Image Image;
+typedef struct MessageDialog MessageDialog;
 typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhAsyncLoader PhAsyncLoader;
@@ -3273,6 +3288,9 @@ struct DateTime {
     void *vptr;
 };
 struct FixedAlloc {
+    void *vptr;
+};
+struct MessageDialog {
     void *vptr;
 };
 struct PArr_00018B30 {

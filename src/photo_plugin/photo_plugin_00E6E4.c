@@ -323,7 +323,6 @@ fail:
 }
 
 // symbol: func_000108FC
-PhItem *PhNextItem(PhItem *self) __asm__("func_000108FC");
 PhItem *PhNextItem(PhItem *self) {
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];
     u32 i = 0;
