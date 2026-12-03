@@ -488,27 +488,6 @@ struct PhCb3Node {
 };
 #endif
 
-#ifdef __cplusplus
-/* a binary search tree keyed by an int (left +0x4, right +0x8, key +0xC; real class unknown) */
-struct PhIntMapNode {
-    PhIntMapNode *parent;
-    PhIntMapNode *left;
-    PhIntMapNode *right;
-    s32 key;
-};
-/* its key comparator (an empty functor with an empty dtor) */
-class PhIntLess {
-public:
-    ~PhIntLess() {}
-    bool operator()(s32 a, s32 b) const {
-        return a < b;
-    }
-};
-struct PhIntMap {
-    PhIntMapNode *root;
-};
-#endif
-
 /* the kernel's ScePspDateTime / SceIoStat / SceIoDirent */
 typedef struct PhDateTime {
     u16 year;
@@ -570,36 +549,6 @@ typedef struct PhListenerRec {
     s32 unk4;
     s32 node;
 } PhListenerRec;
-
-#ifdef __cplusplus
-/* the map's values (deleted with their out-of-line dtor func_0002CA60) */
-class PhMapVal {
-public:
-    PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big);
-    ~PhMapVal();
-    s32 type;   /* the EXIF tag type */
-    u8 *data;   /* a new[]'d copy of the value (NULL when empty or unknown) */
-};
-PhIntMapNode *func_0002CD24(PhIntMapNode *n);
-/* an iterator over the int map (successor = func_0002CD24) */
-class PhMapIt {
-public:
-    PhMapIt(PhIntMapNode *p) : n(p) {}
-    PhMapIt(const PhMapIt &o) : n(o.n) {}
-    bool operator!=(const PhMapIt &o) const {
-        return n != o.n;
-    }
-    PhMapIt operator++(int) {
-        PhMapIt t = *this;
-        n = func_0002CD24(n);
-        return t;
-    }
-    PhMapVal *&Value() const {
-        return *(PhMapVal **) ((u8 *) n + 0x10);
-    }
-    PhIntMapNode *n;
-};
-#endif
 
 /* an object with its name at +0x20 (real type unknown) */
 typedef struct PhNamedGroup {
@@ -836,15 +785,75 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
+class Class_000260E8 : public Class_00024FA8 {
+public:
+    virtual ~Class_000260E8();
+};
+#endif
+
+#ifdef __cplusplus
+/* a binary search tree keyed by an int (left +0x4, right +0x8, key +0xC; real class unknown) */
+struct PhIntMapNode {
+    PhIntMapNode *parent;
+    PhIntMapNode *left;
+    PhIntMapNode *right;
+    s32 key;
+};
+/* its key comparator (an empty functor with an empty dtor) */
+class PhIntLess {
+public:
+    ~PhIntLess() {}
+    bool operator()(s32 a, s32 b) const {
+        return a < b;
+    }
+};
+class VAlloc;
+/* the tree (ctor func_0002CC40, dtor func_0002CC5C: aliased where used) */
+struct PhIntMap {
+    PhIntMap(const VAlloc &a);
+    ~PhIntMap();
+    PhIntMapNode *root;
+};
+#endif
+
+#ifdef __cplusplus
+/* the map's values (deleted with their out-of-line dtor func_0002CA60) */
+class PhMapVal {
+public:
+    PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big);
+    ~PhMapVal();
+    s32 type;   /* the EXIF tag type */
+    u8 *data;   /* a new[]'d copy of the value (NULL when empty or unknown) */
+};
+PhIntMapNode *func_0002CD24(PhIntMapNode *n);
+/* an iterator over the int map (successor = func_0002CD24) */
+class PhMapIt {
+public:
+    PhMapIt(PhIntMapNode *p) : n(p) {}
+    PhMapIt(const PhMapIt &o) : n(o.n) {}
+    bool operator!=(const PhMapIt &o) const {
+        return n != o.n;
+    }
+    PhMapIt operator++(int) {
+        PhMapIt t = *this;
+        n = func_0002CD24(n);
+        return t;
+    }
+    PhMapVal *&Value() const {
+        return *(PhMapVal **) ((u8 *) n + 0x10);
+    }
+    PhIntMapNode *n;
+};
+#endif
+
+#ifdef __cplusplus
 /* owns three maps */
-void PhMapInit(PhIntMap *m, const VAlloc &a) __asm__("func_0002CC40");
 class PhMapVal;
-/* a map of EXIF tag values: the tree and its (empty) allocator; it deletes its values (this TU's dtor is func_000206AC) */
+/* a map of EXIF tag values: the tree and its (empty) allocator; its dtor deletes the values */
 class PhOwnedMap : public PhIntMap {
 public:
-    PhOwnedMap(const VAlloc &a = VAlloc()) {
-        PhMapInit(this, a);
-    }
+    PhOwnedMap(const VAlloc &a = VAlloc()) : PhIntMap(a) {}
     ~PhOwnedMap();
     s32 unk4;
     s32 unk8;
@@ -910,14 +919,6 @@ public:
 class Class_000250E8_2 : public Class_000250D0 {
 public:
     virtual ~Class_000250E8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
-class Class_000260E8 : public Class_00024FA8 {
-public:
-    virtual ~Class_000260E8();
 };
 #endif
 
@@ -1982,13 +1983,18 @@ void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
 #endif
 
 #ifdef __cplusplus
-/* the int map read from a file (heap; its dtor is func_000171A0) */
-class PhLoadedMap {
+/* the EXIF reader: the tag map, the byte order and the TIFF header's file offset (real class unknown) */
+class PhExif {
 public:
-    PhIntMap map;
-    ~PhLoadedMap();
+    PhExif(s32 pos, const u8 *data);
+    ~PhExif();
+    u32 ReadIfd(u32 off, const u8 *base);
+    PhOwnedMap map;     /* +0x0 */
+    u8 big;             /* +0xC: Motorola ("MM") byte order */
+    s32 tiffPos;        /* +0x10 */
 };
-PhLoadedMap *PhLoadMap(const char *path) __asm__("func_0002BF84");
+/* a JPEG file's EXIF data (NULL without an APP1 segment) */
+PhExif *PhExifLoad(const char *path) __asm__("func_0002BF84");
 /* an item whose orientation is read once from its file's map (real class unknown) */
 class PhOrientItem {
 public:
@@ -2342,19 +2348,6 @@ static inline s32 PhStrEq(const char *a, const char *b) {
 /* the image kind of a path by its extension (2 JPG, 1 PNG, 3 BMP, 0 other) */
 s32 func_000186EC(Str_0000389C path);
 #endif
-
-#ifdef __cplusplus
-/* the EXIF reader: the tag map, the byte order and the TIFF header's file offset (real class unknown) */
-class PhExif {
-public:
-    PhExif(s32 pos, const u8 *data);
-    u32 ReadIfd(u32 off, const u8 *base);
-    PhOwnedMap map;     /* +0x0 */
-    u8 big;             /* +0xC: Motorola ("MM") byte order */
-    s32 tiffPos;        /* +0x10 */
-};
-#endif
-
 
 #ifdef __cplusplus
 /* the image-owning view of Class_00024FE0 (virtuals at +0x20 and +0x2C) */
@@ -2865,7 +2858,6 @@ typedef struct PhItemTask1 PhItemTask1;
 typedef struct PhItemView0 PhItemView0;
 typedef struct PhItemView1 PhItemView1;
 typedef struct PhJobBuf PhJobBuf;
-typedef struct PhLoadedMap PhLoadedMap;
 typedef struct PhMapIt PhMapIt;
 typedef struct PhMapVal PhMapVal;
 typedef struct PhNamed PhNamed;
@@ -3338,9 +3330,6 @@ struct PhItemView1 {
     s32 unk10;
 };
 struct PhJobBuf {
-    void *vptr;
-};
-struct PhLoadedMap {
     void *vptr;
 };
 struct PhMapIt {
@@ -4162,10 +4151,8 @@ s32 func_00016E94(void);
 M2C_UNK func_00016ECC(...);
 void func_00016FF0(s32 arg0);
 M2C_UNK func_00017050(M2C_UNK, M2C_UNK);
-void func_00017114(void **map);
 void func_00017138(void);
 void func_00017158(void);
-void func_000171A0(void **map);
 void func_00017360(struct Unk_func_00017360_0 *arg0);
 #if FW_VERSION == 100
 void func_00017660(void *arg0);
@@ -4364,8 +4351,6 @@ M2C_UNK func_0001FFA8(s32);
 void func_00020250(void *p);
 void func_000202FC(void);
 void func_0002042C(s32 arg0, void *arg1);
-void func_00020620(void **map);
-void func_000206AC(void **map);
 u32 func_00020738(const u8 *p, s32 n, u8 big);
 void func_00020778(float t, M2C_UNK *name);
 void func_00020954(s32 arg0, s32 arg1, s32 arg2);

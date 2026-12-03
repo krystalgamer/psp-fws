@@ -6,7 +6,43 @@
 
 /* 1.00: the int-map/EXIF reader is an object of its own, built without -fgcse (17114/171A0 only match so) */
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002BF84);
+// symbol: func_0002BF84
+PhExif *PhExifLoad(const char *path) {
+    void *fp = sce_paf_private_fopen(path, "rb");
+    PhExif *exif;
+
+    if (fp == 0) {
+        return 0;
+    }
+    u8 soi[2];
+    sce_paf_private_fread(soi, 2, 1, fp);
+    if (((soi[0] << 8) | soi[1]) != 0xFFD8) {
+        sce_paf_private_fclose(fp);
+        return 0;
+    }
+    exif = 0;
+    u8 w[2];
+    for (;;) {
+        sce_paf_private_fread(w, 2, 1, fp);
+        s32 marker = (w[0] << 8) | w[1];
+        sce_paf_private_fread(w, 2, 1, fp);
+        s32 len = ((w[0] << 8) | w[1]) - 2;
+        if (marker == 0xFFE1) {
+            s32 pos = sce_paf_private_ftell(fp);
+            u8 *data = new u8[len];
+            sce_paf_private_fread(data, len, 1, fp);
+            exif = new PhExif(pos, data);
+            delete[] data;
+            break;
+        }
+        sce_paf_private_fseek(fp, len, 1);
+        if (marker == 0xFFDA) {
+            break;
+        }
+    }
+    sce_paf_private_fclose(fp);
+    return exif;
+}
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC2EiPKh);
@@ -33,15 +69,18 @@ INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC1EiPKh);
 #endif
 
 #if FW_VERSION == 100
-__asm__("_ZN8PhMapValD1Ev = func_0002CA60\n");
-void func_00017114(void **map) {
-    PhMapIt it((PhIntMapNode *) func_0002CCEC(map));
+__asm__("_ZN8PhMapValD1Ev = func_0002CA60\n_ZN8PhIntMapD2Ev = func_0002CC5C\n");
+inline PhOwnedMap::~PhOwnedMap() {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
 
-    for (; it != PhMapIt(NULL); it++) {
+    for (; it != PhMapIt(0); it++) {
         delete it.Value();
     }
-    func_0002CD94(map);
-    func_0002CC5C((s32) map);
+    func_0002CD94(this);
+}
+
+/* the D2/D1 pair */
+PhExif::~PhExif() {
 }
 #endif
 
@@ -58,16 +97,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018B48);
 #endif
 
 #if FW_VERSION == 100
-__asm__("_ZN8PhMapValD1Ev = func_0002CA60\n");
-void func_000171A0(void **map) {
-    PhMapIt it((PhIntMapNode *) func_0002CCEC(map));
-
-    for (; it != PhMapIt(NULL); it++) {
-        delete it.Value();
-    }
-    func_0002CD94(map);
-    func_0002CC5C((s32) map);
-}
 
 // symbol: func_0001722C
 PhMapVal *PhMapGet(PhIntMap *m, s32 key) {

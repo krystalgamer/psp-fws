@@ -20,8 +20,6 @@ Str_0000389C PhImgItemName(PhImgItem *it) {
     return Str_0000389C("NO IMAGE");
 }
 
-__asm__(".globl _ZN10PhOwnedMapD1Ev\n_ZN10PhOwnedMapD1Ev = func_000206AC\n");
-
 Class_000250D0::~Class_000250D0() {
     delete this->map0;
     if (this->map1 != NULL) {
@@ -61,26 +59,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0002010C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_00020378);
 
-__asm__(".globl _ZN8PhMapValD1Ev\n_ZN8PhMapValD1Ev = func_0002CA60\n");
-void func_00020620(void **map) {
-    PhMapIt it((PhIntMapNode *) func_0002CCEC(map));
+__asm__(".globl _ZN8PhMapValD1Ev\n_ZN8PhMapValD1Ev = func_0002CA60\n_ZN8PhIntMapD2Ev = func_0002CC5C\n");
+/* the D2/D1 pair */
+PhOwnedMap::~PhOwnedMap() {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
 
-    for (; it != PhMapIt(NULL); it++) {
+    for (; it != PhMapIt(0); it++) {
         delete it.Value();
     }
-    func_0002CD94(map);
-    func_0002CC5C((s32) map);
-}
-
-__asm__(".globl _ZN8PhMapValD1Ev\n_ZN8PhMapValD1Ev = func_0002CA60\n");
-void func_000206AC(void **map) {
-    PhMapIt it((PhIntMapNode *) func_0002CCEC(map));
-
-    for (; it != PhMapIt(NULL); it++) {
-        delete it.Value();
-    }
-    func_0002CD94(map);
-    func_0002CC5C((s32) map);
+    func_0002CD94(this);
 }
 
 u32 func_00020738(const u8 *p, s32 n, u8 big) {

@@ -471,11 +471,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
 
 #if FW_VERSION == 100
 // symbol: func_0001A534
-__asm__("_ZN11PhLoadedMapD1Ev = func_000171A0\n");
-
 u16 PhOrientItem::GetOrient() {
     if (orient == 0) {
-        PhLoadedMap *m = PhLoadMap(GetEntry()->GetName().buf);
+        PhExif *m = PhExifLoad(GetEntry()->GetName().buf);
 
         if (m != 0) {
             unk24 = 2;
