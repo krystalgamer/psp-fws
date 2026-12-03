@@ -517,7 +517,19 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001820C);
+// symbol: func_0001820C
+void PhSetImage(PhImageHolder *o, paf::Image *img) {
+    if (o->img != 0) {
+        paf::ImageExtent a;
+        a = o->img->GetSize();
+        paf::ImageExtent b;
+        b = img->GetSize();
+        if (a.w == b.w && a.h == b.h) {
+            func_000182F8_v100(o);
+        }
+    }
+    o->img = img;
+}
 #endif
 
 #if FW_VERSION < 201

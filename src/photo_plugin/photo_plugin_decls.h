@@ -89,10 +89,19 @@ public:
 };
 }
 namespace paf {
+struct ImageExtent {
+    ImageExtent() {}
+    ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}
+    s32 w;
+    s32 h;
+};
 class Image {
 public:
     int UnLoad();
     ~Image();
+    u8 unk0[0x2C];
+    ImageExtent size;           /* +0x2C */
+    ImageExtent GetSize() const { return size; }
 };
 }
 namespace vsh {
@@ -1711,6 +1720,24 @@ PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) __asm__("func_000177B4");
 #endif
 
 #ifdef __cplusplus
+/* an object holding its image at +0x50 (real class unknown) */
+struct PhImageHolder {
+    u8 unk0[0x50];
+    paf::Image *img;
+};
+void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
+#endif
+
+#ifdef __cplusplus
+struct PhSortKey {
+    s32 hi;
+    s32 lo;
+};
+PhSortKey PhGetSortKey(void *o) __asm__("func_0001EF68");
+s32 PhCompareKeys(void **a, void **b) __asm__("func_0001D3F8");
+#endif
+
+#ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
 s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
 void PhListCb16250(void) __asm__("func_00016250");
@@ -2286,9 +2313,6 @@ struct Class_00032180 {
     void *vptr;
 };
 struct FixedAlloc {
-    void *vptr;
-};
-struct Image {
     void *vptr;
 };
 struct PArr_00018B30 {
