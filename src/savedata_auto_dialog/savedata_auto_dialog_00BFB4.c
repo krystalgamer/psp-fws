@@ -539,7 +539,12 @@ s32 func_0000F860(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F868);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F9C0);
+void func_0000F9C0(Class_00020098Ex *o)
+{
+    for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
+        func_0000BE3C(*it);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020030);
 
@@ -567,7 +572,16 @@ s32 func_0000FD48(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FD50);
+void func_0000FD50(Class_00020098Ex *o)
+{
+    VList::iterator it = o->list.begin();
+    sce_paf_private_printf(D_00020030);
+    for (; it != o->list.end(); it++) {
+        SdJobView *j = (SdJobView *) *it;
+        sce_paf_private_printf(D_00020050, j->unk10, j->unk14, j->unk8);
+    }
+    sce_paf_private_printf(D_00020068);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FDE8);
 

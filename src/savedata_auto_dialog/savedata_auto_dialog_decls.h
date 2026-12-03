@@ -466,6 +466,18 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a job slot's data (Class_0001FEA0's derived objects) */
+struct SdJobView {
+    void *vptr;
+    s32 owner;
+    u32 unk8;
+    s32 jobId;
+    s32 unk10;
+    s32 unk14;
+};
+#endif
+
+#ifdef __cplusplus
 extern char PRX_ZERO;
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_0000053C {
@@ -1408,6 +1420,9 @@ extern M2C_UNK D_0001FFD8;
 extern const char D_0001FFE0[];  /* "" (1.00: in 015C1C rodata) */
 extern M2C_UNK D_0001FFFC;
 extern s32 D_00020010;
+extern const char D_00020030[];
+extern const char D_00020050[];
+extern const char D_00020068[];
 #if FW_VERSION == 100
 extern M2C_UNK D_00020098;
 #endif
@@ -2044,10 +2059,12 @@ s32 func_0000F0B0(s32, s32, s32, s32);
 void func_0000F678(void *arg0, s32 arg1, s32 arg2);
 void func_0000F76C(void *arg0, s32 arg1);
 s32 func_0000F860(void);
+void func_0000F9C0(Class_00020098Ex *o);
 void func_0000FA24(s32 arg0, s32 arg1);
 void func_0000FA7C(s32 arg0, s32 arg1);
 void *func_0000FC80(void *list, s32 index);
 s32 func_0000FD48(void *arg0);
+void func_0000FD50(Class_00020098Ex *o);
 void func_0000FEA0(s32 w, s32 arg1, s32 arg2, s32 arg);
 M2C_UNK func_0000FEAC(s32);
 void func_0000FF94(void **arg0);
