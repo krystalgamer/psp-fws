@@ -240,23 +240,111 @@ s32 func_00013EBC(void *o, char *buf, s32 size) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013F38);
+s32 func_00013F38(SuRdr *p, const char *dir) {
+    char path[0x100];
+    u8 de[0x160];
+    s32 fd;
+    s32 r;
+    s32 n;
+    s32 blocks;
+    s32 size;
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014040);
+    n = 0;
+    blocks = 0;
+    sce_paf_private_memset((s32) de, 0, 0x160);
+    fd = sceIoDopen(dir);
+    if (fd < 0) {
+        return fd;
+    }
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        func_000151EC(dir, (const char *) (de + 0x58), path);
+        if ((*(s32 *) de & 0x2000) == 0) {
+            continue;
+        }
+        n++;
+        size = *(s32 *) (de + 8);
+        if (size <= 0) {
+            continue;
+        }
+        do {
+            size -= p->chunk;
+            blocks++;
+        } while (size > 0);
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    p->unk134 = blocks * 2;
+    return n;
+}
+
+s32 func_00014040(void *self, const char *dir) {
+    SuRdr *p = (SuRdr *) self;
+    char path[0x100];
+    u8 de[0x160];
+    s32 fd;
+    s32 r;
+    s32 n;
+
+    n = 0;
+    sce_paf_private_memset((s32) de, 0, 0x160);
+    fd = sceIoDopen(dir);
+    if (fd < 0) {
+        return fd;
+    }
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        func_000151EC(dir, (const char *) (de + 0x58), path);
+        if ((*(s32 *) de & 0x2000) == 0) {
+            continue;
+        }
+        if (n < p->unk120) {
+            n++;
+            continue;
+        }
+        sce_paf_private_sprintf(p->file, D_000228DC, de + 0x58);
+        break;
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return 0;
+}
 
 s32 func_00014144(s32 a, s32 b) {
-    return func_000141D4(&D_000228C8, "_NEW_", a, b);
+    return func_000141D4(D_000228C8, "_NEW_", a, b);
 }
 
 s32 func_00014174(s32 a, s32 b) {
-    return func_000141D4(&D_000228C8, "_OLD_", a, b);
+    return func_000141D4(D_000228C8, "_OLD_", a, b);
 }
 
 s32 func_000141A4(s32 a, s32 b) {
-    return func_000141D4(&D_000228C8, "_OWRITE_", a, b);
+    return func_000141D4(D_000228C8, "_OWRITE_", a, b);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000141D4);
+s32 func_000141D4(const char *dir, const char *tag, s32 a, s32 b) {
+    char *out = (char *) a;
+    u32 t[2];
+    char path[0xE0];
+
+    do {
+        while (sceKernelGetSystemTime(t) != 0) {
+        }
+        sce_paf_private_sprintf(out, "%s%010d%010d", tag, t[1], t[0]);
+        sce_paf_private_sprintf(path, D_000228D4, dir, out);
+    } while (func_00015068(path) == 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

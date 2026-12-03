@@ -1281,6 +1281,7 @@ extern const char D_0001AE30[];  /* "pDirName != NULL" */
 extern M2C_UNK D_0001AE7C;
 extern const char D_0001AE90[];
 extern const char D_0001AF08[];  /* "%s/%s" */
+extern const char D_0001AF10[];  /* "%s" */
 extern M2C_UNK D_0001B0CC;
 extern const char D_0001B0E4[]; /* "\0PSF" */
 extern const char D_0001B0EC[]; /* default SFO magic */
@@ -1459,6 +1460,7 @@ extern const char xp_D_000253C8[];  /* "libsavedata.c" */
 extern const char xp_D_0002540C[];  /* "pDirName != NULL" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
+extern const char xp_D_0002546C[];  /* "%s" */
 extern M2C_UNK xp_D_00025498;
 extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
 
@@ -2058,8 +2060,10 @@ s32 func_0001391C(void *arg0, s32 *arg1, s32 *arg2);
 void *func_0001392C(void *dst, s32 c, u32 n);
 s32 func_00013954(void *o, char *buf, s32 size);
 s32 func_000139A4(const char *a, const char *b, u32 n);
+s32 func_000139D0(SuRdr *p, const char *dir);
 s32 func_00013A10(void);
 char *func_00013A74(char *dst, const char *src);
+s32 func_00013AD8(void *self, const char *dir);
 s32 func_00013AE8(const char *s);
 s32 func_00013B14(s32, s32, s32, s32, s32, s32);
 s32 func_00013B48(const char *a, const char *b);
@@ -2336,6 +2340,7 @@ s32 sceKernelDeleteThread(s32);
 s32 sceKernelDeleteVpl(s32 uid);
 s32 sceKernelExitThread(s32);
 s32 sceKernelFreeVpl(s32 uid, void *data);
+s32 sceKernelGetSystemTime(void *clock);
 s32 sceKernelPowerUnlock(s32);
 M2C_UNK sceKernelResumeDispatchThread(s32);
 s32 sceKernelSetEventFlag(s32, u32);

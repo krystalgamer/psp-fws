@@ -246,9 +246,85 @@ s32 func_00013954(void *o, char *buf, s32 size) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000139D0);
+s32 func_000139D0(SuRdr *p, const char *dir) {
+    char path[0x100];
+    u8 de[0x160];
+    s32 fd;
+    s32 r;
+    s32 n;
+    s32 blocks;
+    s32 size;
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013AD8);
+    n = 0;
+    blocks = 0;
+    sce_paf_private_memset((s32) de, 0, 0x160);
+    fd = sceIoDopen(dir);
+    if (fd < 0) {
+        return fd;
+    }
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        func_000094B4(dir, (const char *) (de + 0x58), path);
+        if ((*(s32 *) de & 0x2000) == 0) {
+            continue;
+        }
+        n++;
+        size = *(s32 *) (de + 8);
+        if (size <= 0) {
+            continue;
+        }
+        do {
+            size -= p->chunk;
+            blocks++;
+        } while (size > 0);
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    p->unk134 = blocks * 2;
+    return n;
+}
+
+s32 func_00013AD8(void *self, const char *dir) {
+    SuRdr *p = (SuRdr *) self;
+    char path[0x100];
+    u8 de[0x160];
+    s32 fd;
+    s32 r;
+    s32 n;
+
+    n = 0;
+    sce_paf_private_memset((s32) de, 0, 0x160);
+    fd = sceIoDopen(dir);
+    if (fd < 0) {
+        return fd;
+    }
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        func_000094B4(dir, (const char *) (de + 0x58), path);
+        if ((*(s32 *) de & 0x2000) == 0) {
+            continue;
+        }
+        if (n < p->unk120) {
+            n++;
+            continue;
+        }
+        sce_paf_private_sprintf(p->file, D_0001AF10, de + 0x58);
+        break;
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return 0;
+}
 
 s32 func_00013BDC(s32 a, s32 b) {
     return func_00013C6C(D_0001AE90, "_NEW_", a, b);
@@ -262,7 +338,19 @@ s32 func_00013C3C(s32 a, s32 b) {
     return func_00013C6C(D_0001AE90, "_OWRITE_", a, b);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013C6C);
+s32 func_00013C6C(const char *dir, const char *tag, s32 a, s32 b) {
+    char *out = (char *) a;
+    u32 t[2];
+    char path[0xE0];
+
+    do {
+        while (sceKernelGetSystemTime(t) != 0) {
+        }
+        sce_paf_private_sprintf(out, "%s%010d%010d", tag, t[1], t[0]);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, out);
+    } while (func_00009330(path) == 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
