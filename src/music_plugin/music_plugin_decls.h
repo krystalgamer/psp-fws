@@ -2599,6 +2599,31 @@ extern "C" s32 sceKernelResumeDispatchThread(s32);
 extern "C" s32 sceKernelSuspendDispatchThread(void);
 extern "C" s32 sceKernelResumeDispatchThread(s32);
 
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" s32 sceIoDopen(const char *);
+extern "C" char *func_00024F0C(char *);
+extern "C" char *func_00024F5C(char *, s32);
+extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_00025348(char *, s32, s32);
+
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" s32 sceIoDopen(const char *);
+extern "C" char *func_00024F0C(char *);
+extern "C" char *func_00024F5C(char *, s32);
+extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_00025348(char *, s32, s32);
+
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" s32 sceIoDopen(const char *);
+extern "C" char *func_00024F0C(char *);
+extern "C" char *func_00024F5C(char *, s32);
+extern "C" s32 func_0002519C(char *, s32, s32);
+extern "C" s32 func_00025348(char *, s32, s32);
+
+extern "C" s32 sceIoGetstat(const char *, void *);
+
+extern "C" s32 sceIoGetstat(const char *, void *);
+
 typedef struct { s32 pad[5]; s32 *id; } MusicKObj18;
 typedef struct { s32 pad[4]; s32 *id; } MusicKObj14;
 typedef struct { s32 pad[3]; s32 *id; } MusicKObj10;
@@ -5211,9 +5236,13 @@ void func_00024DEC(void);
 void func_00024DF4(void);
 const char *func_00024EF4(void);
 const char *func_00024F00(void);
+s32 func_00024FAC(void);
 s32 func_00025158(s32);
 void func_00025180(s32 arg0);
+s32 func_00025300(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000253BC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00025818(s32);
+s32 func_00025AF8(s32 arg0);
 s32 func_00025E0C(s32);
 s32 func_00025E80(void);
 s32 func_00025EAC(s32);
@@ -5259,6 +5288,7 @@ void func_00029198(void *arg0, void *arg1);
 s32 func_0002944C(void *arg0);
 s32 func_00029C38(s32 arg0, s32 arg1, s32 arg2);
 void func_00029C78(s32 arg0);
+s32 func_00029C9C(u8 arg0);
 s32 func_00029CC4(void);
 u8 func_00029CD0(void);
 u8 func_00029CDC(void);

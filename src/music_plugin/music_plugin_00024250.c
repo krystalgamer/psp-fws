@@ -165,7 +165,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024F0C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024F5C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024FAC);
+s32 func_00024FAC(void) {
+    char buf[128];
+    func_00024F0C(buf);
+    return sceIoDopen(buf);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024FD0);
 
@@ -179,11 +183,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002519C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002525C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00025300);
+s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
+    char buf[128];
+    func_00024F5C(buf, arg0);
+    return func_0002519C(buf, arg1, arg2);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00025348);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000253BC);
+s32 func_000253BC(s32 arg0, s32 arg1, s32 arg2) {
+    char buf[128];
+    func_00024F5C(buf, arg0);
+    return func_00025348(buf, arg1, arg2);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00025404);
 
@@ -199,7 +211,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002588C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000258F0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00025AF8);
+s32 func_00025AF8(s32 arg0) {
+    char path[128];
+    u8 st[0x60];
+    func_00024F5C(path, arg0);
+    return sceIoGetstat(path, st) == 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00025B28);
 
