@@ -120,7 +120,30 @@ s32 func_00011B28(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00027600);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011C94);
+// symbol: func_00011C94
+static inline Quad ZeroQuad() {
+    Quad q = {{0, 0, 0, 0}};
+    return q;
+}
+s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) __asm__("func_00011C94");
+s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) {
+    if (o == NULL) {
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(o->Entry()->GetName().buf, D_00024738, (paf::ImageFormat) 0, 0, 0);
+    if (img == NULL) {
+        return 0;
+    }
+    paf::ImageExtent e = img->GetOriginalExtent();
+    delete img;
+    s32 w = e.w / 2;
+    s32 h = e.h / 2;
+    while (w > 512 || h > 512) {
+        w /= 2;
+        h /= 2;
+    }
+    return PhAddItemCb((s32) o->Entry()->GetName().buf, w, h, ZeroQuad(), cb, x, f);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
 
