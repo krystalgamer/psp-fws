@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100]: unmerged */
+/* cst8[100]: first */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -5946,12 +5947,6 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FBA4);
 /* file-scope constants: output at the end of the unit's .rodata, before the float pool */
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C0);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C4);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C8);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121CC);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121F8);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121FC);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012200);
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012204);
+/* the double constants of func_00000500 (220.0, 1.0) and func_00000A98 (4.0, 1.2), in .rodata.cst8 */
+__asm__(".pushsection .rodata.cst8,\"aM\",@progbits,8\n.globl D_000121C0\n.globl D_000121C4\nD_000121C0: .word 0x00000000\nD_000121C4: .word 0x406B8000\n.globl D_000121C8\n.globl D_000121CC\nD_000121C8: .word 0x00000000\nD_000121CC: .word 0x3FF00000\n.globl D_000121F8\n.globl D_000121FC\nD_000121F8: .word 0x00000000\nD_000121FC: .word 0x40100000\n.globl D_00012200\n.globl D_00012204\nD_00012200: .word 0x33333333\nD_00012204: .word 0x3FF33333\n.popsection");
 #endif

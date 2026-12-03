@@ -43,6 +43,8 @@ namespace paf {
 class PhText : public PhWidget {
 public:
     int ShowCaret(bool);
+    int CharRight(unsigned int);
+    int CharLeft(unsigned int);
     int EnsureVisible();
     int EraseText(unsigned int, unsigned int);
     int GetCurrentPos() const;
@@ -157,11 +159,25 @@ typedef char chk_OskHostFuncs[(sizeof(OskHostFuncs) == 0x24) ? 1 : -1];
 
 /* the input-method object at OskEdit+0x420 (created and freed by paf) */
 struct OskIme {
-    u8 unk00[0x10];
+    void (*Reset)(OskIme *self);            /* +0x00 */
+    u8 unk04[0x10 - 0x04];
     void (*Put)(OskIme *self, u32 code);    /* +0x10 */
     void (*unk14)(OskIme *self);            /* +0x14 */
     void (*Flush)(OskIme *self);            /* +0x18 */
-    u8 unk1C[0x58 - 0x1C];
+    u8 unk1C[0x20 - 0x1C];
+    void (*fn20)(OskIme *self);             /* +0x20 */
+    void (*fn24)(OskIme *self);             /* +0x24 */
+    u8 unk28[0x30 - 0x28];
+    void (*fn30)(OskIme *self);             /* +0x30 */
+    void (*fn34)(OskIme *self);             /* +0x34 */
+    u8 unk38[0x3C - 0x38];
+    void (*fn3C)(OskIme *self);             /* +0x3C */
+    void (*fn40)(OskIme *self);             /* +0x40 */
+    void (*fn44)(OskIme *self);             /* +0x44 */
+    void (*fn48)(OskIme *self);             /* +0x48 */
+    void (*fn4C)(OskIme *self);             /* +0x4C */
+    void (*fn50)(OskIme *self);             /* +0x50 */
+    void (*fn54)(OskIme *self);             /* +0x54 */
     void (*Begin)(OskIme *self);            /* +0x58 */
     void (*GetRange)(OskIme *self, void *buf, s32 size, s32 *start, s32 *len); /* +0x5C */
     u8 unk60[0x68 - 0x60];
@@ -275,7 +291,7 @@ struct OskEdit {
     s32 unk438;                             /* +0x438 */
     s32 unk43C;                             /* +0x43C */
     s32 unk440;                             /* +0x440 */
-    s32 unk444;                             /* +0x444 */
+    void (*onSpecial)(void *arg, s32 a);    /* +0x444 */
     void (*onCommit)(void *arg, s32 a);    /* +0x448 */
     void (*onScroll418)(void *arg, s32 more); /* +0x44C */
     void (*onScroll410)(void *arg, s32 more); /* +0x450 */
@@ -1114,6 +1130,15 @@ s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
 s32 func_000086C8(void);
 VWStr *func_000088B0(VWStr *s, u32 pos, u32 n);
 void func_000089A4(OskSub *s);
+#ifdef __cplusplus
+void func_00008AE0(OskSub *s);
+#endif
+#ifdef __cplusplus
+s32 func_00008D44(OskEdit *o);
+#endif
+#ifdef __cplusplus
+s32 func_00008E68(OskEdit *o);
+#endif
 s32 func_00008F78(OskEdit *o);
 s32 func_000090A0(OskEdit *o);
 s32 func_00009284(OskEdit *o);
@@ -1124,6 +1149,7 @@ void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
 void func_00009724(s32 mode, s32 a, s32 b, s32 c);
 const char *func_000097DC(void);
+void func_00009A70(s32 key);
 void func_00009C00(s32 arg0, s32 arg1);
 void func_00009C14(void);
 s32 func_00009C7C(OskStrList *l);
@@ -1169,6 +1195,9 @@ M2C_UNK func_0000B888(...);
 s32 func_0000BDF4(s32);
 s32 func_0000C2D4(OskEdit *o);
 s32 func_0000C404(OskEdit *o);
+#ifdef __cplusplus
+s32 func_0000C560(OskEdit *o);
+#endif
 s32 func_0000C710(struct Unk_func_0000C710_0 *arg0);
 s32 func_0000C79C(s32);
 s32 func_0000C800(struct Unk_func_0000C800_0 *arg0);
