@@ -323,7 +323,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00026B20);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00026CC4);
 
+#if FW_VERSION == 100
+void func_00026E30(s32 *arg0) {
+    MusicEvfStatus st;
+    func_00020774(&st, D_000617F0);
+    *arg0 = st.pattern;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00026E30);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00026E68);
 
