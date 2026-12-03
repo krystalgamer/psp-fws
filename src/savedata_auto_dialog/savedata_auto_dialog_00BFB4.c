@@ -20,7 +20,24 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000BFB4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C088);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C130);
+s32 func_0000C130(void *o, s32 job) {
+    void *p;
+    s32 r;
+
+    if (o == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    p = M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x24);
+    r = func_0001212C(M2C_FIELD(o, s32 *, 0x1C), (s32) func_0000BF88, M2C_FIELD(o, s32 *, 0xC), M2C_FIELD(p, s32 *, 0x18) * M2C_FIELD(p, s32 *, 0xC), 1);
+    if (r < 0) {
+        return -1;
+    }
+    M2C_FIELD(o, s32 *, 0x18) = r;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C1B0);
 

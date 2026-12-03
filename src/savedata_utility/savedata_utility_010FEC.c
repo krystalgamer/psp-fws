@@ -230,7 +230,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011DE0);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 #endif
 
+#if FW_VERSION == 100
+void func_00011EDC(s32 arg0, void *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) M2C_FIELD(arg1, void **, 0x14) + 0x24))->back();
+    if (e->unkC != 0) {
+        func_000142C4(2, 0);
+        ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
+    }
+    e->unk8 = 0;
+    M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u8 *, 0x21) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
+#endif
 
 #if FW_VERSION < 271
 SuMem_00012A0C::SuMem_00012A0C(const VAlloc_00012A0C &) : unk0(NULL), unk4(0), unk8(0) {

@@ -1009,7 +1009,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC30);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DCAC);
 #endif
 
+#if FW_VERSION < 201
+void func_0000DD2C(s32 arg0, void *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) M2C_FIELD(arg1, void **, 0x14) + 0x24))->back();
+    if (e->unkC != 0) {
+        func_00010104(2, 0);
+        ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
+    }
+    e->unk8 = 0;
+    M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u8 *, 0x21) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
+#endif
 
 #if FW_VERSION == 100
 Arr_0000E83C::Arr_0000E83C(const VAlloc_0000E83C &) : data(NULL), count(0), capacity(0) {
