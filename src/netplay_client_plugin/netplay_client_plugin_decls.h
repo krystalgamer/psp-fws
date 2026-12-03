@@ -285,6 +285,7 @@ public:
     ~Arr_00006CF4();
     void Reserve(s32 n) __asm__("func_00006D04");
     void Clear() __asm__("func_00006D38");
+    void Grow(s32 n) __asm__("func_00006EC8");
 #else
     Arr_00006CF4();
 #endif
@@ -434,6 +435,13 @@ public:
     Str_00000480 str;
     s32 unk0C[2];
 };
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+/* vsh::SetButtonNavigationString_Back's by-value result shares the 0x20 frame slot of the 0x14 string wrapper */
+NcpWStrLocal NcpSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+#endif
 #endif
 
 struct Unk_func_00004BA8_0 {
@@ -733,6 +741,8 @@ struct VWStr {
 extern char D_00006278[];
 extern char D_0000643C[];
 extern char D_000064AC[];
+extern char D_00006560[];
+extern char D_0000657C[];
 extern char D_00006588[];
 extern char D_000065BC[];
 extern char D_000065DC[];
