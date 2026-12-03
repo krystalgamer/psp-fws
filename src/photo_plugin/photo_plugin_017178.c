@@ -1212,7 +1212,33 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000061FC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001AC60);
 #endif
 
+#if FW_VERSION < 150
+// symbol: func_0001B1CC
+extern const char D_00030474[];
+extern const char D_0003048C[];
+extern const char D_000304F0[];
+void PhViewerBusyText(void *v) __asm__("func_0001B1CC");
+void PhViewerBusyText(void *v) {
+    PhItem *cur = M2C_FIELD(v, PhItem **, 4);
+
+    if (cur->IsBusy() != 2) {
+        return;
+    }
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, ((paf::View *) D_00031B30)->FindWidget(D_00030474));
+    if (t != NULL) {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_000304F0, -1));
+        t->vfuncB0(&msg, 0);
+    }
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0003048C);
+    if (w != NULL) {
+        ((u8 *) w)[0x1FE] = 0;
+        ((u8 *) w)[0x1FF] = 0;
+        w->UpdateCameras();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_0001B2F8
@@ -2715,7 +2741,42 @@ void func_0000DB98(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000DBD0
+void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000202C0");
+void PhViewerKey2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0002042C");
+void PhListOpenItem(PhListOwner2 *o) __asm__("func_0000DBD0");
+void PhListOpenItem(PhListOwner2 *o) {
+    PhItem *it = func_0000EE48(o);
+
+    if (it == NULL || it->IsBusy() != 0) {
+        return;
+    }
+    if (func_0000D0F8((s32) o, (s32) it) != 0) {
+        return;
+    }
+    if (M2C_FIELD(o, u8 *, 0xC) != 0) {
+        func_0000D1D4((s32) o);
+    }
+    PhCloseAll(false);
+    func_00004460((struct Unk_func_00004460_0 *) it);
+    if (D_00031B40 != NULL) {
+        func_00003BA4((s32) D_00031B40, (s32) it);
+        func_00003F04((s32) D_00031B40, (s32) it, 1);
+    } else {
+        Class_000245B8 *v = new Class_000245B8();
+        D_00031B40 = (struct Unk_D_00031B40 *) v;
+        func_00003BA4((s32) v, (s32) it);
+    }
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, PhViewerKey1, 0);
+        w->SetCallBack(0x10002, PhViewerKey2, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBD0);
+#endif
 #endif
 
 #if FW_VERSION == 100
