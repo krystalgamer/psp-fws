@@ -76,7 +76,36 @@ void func_00004184(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_00005F34);
+// symbol: func_00005F34
+void UpdMakeTempDir(UpdApp *app, char *name) {
+    bool renamed = false;
+
+    sce_paf_private_strcpy(name, "_UPDATE");
+    UpdStrLocal base(D_00007C68);
+    char num[0x100];
+    app->unk50 = base.str + name;
+    for (;;) {
+        s32 fd = sceIoDopen(app->unk50.buf);
+        if (fd < 0) {
+            break;
+        }
+        sceIoDclose(fd);
+        struct {
+            u32 low;
+            u32 hi;
+        } clock;
+        if (sceKernelGetSystemTime(&clock) != 0) {
+            continue;
+        }
+        sce_paf_private_sprintf(num, "%010d%010d", clock.hi, clock.low);
+        renamed = true;
+        app->unk50 = base.str + name;
+        app->unk50.Append(num, sce_paf_private_strlen(num));
+    }
+    if (renamed) {
+        sce_paf_private_strcat(name, num);
+    }
+}
 
 VStrArray::VStrArray(const UpdAlloc &a) : data(0), count(0), capacity(0) {
 }
