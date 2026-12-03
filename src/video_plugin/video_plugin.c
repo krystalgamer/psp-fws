@@ -719,7 +719,10 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001C30);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001C70);
+void func_00001C70(s32 arg0, s32 arg1) {
+    s32 t = *(s32 *)(arg1 + 0x10);
+    func_0000FDA0(*(s32 *)(arg1 + 0xC), t);
+}
 #endif
 
 #if FW_VERSION < 260
@@ -2454,7 +2457,12 @@ s32 func_000084E0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00041338;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000084F4);
+extern "C" int func_000084F4(PSJSObject *arg0, const unsigned short *arg1) {
+    if (arg1 == (const unsigned short *) &D_00041338) {
+        return 1;
+    }
+    return arg0->IsSubClass(arg1);
+}
 
 s32 *func_00008528(void) {
     return &D_00041338;
@@ -2675,7 +2683,12 @@ s32 func_000084E0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00041338;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000084F4);
+extern "C" int func_000084F4(PSJSObject *arg0, const unsigned short *arg1) {
+    if (arg1 == (const unsigned short *) &D_00041338) {
+        return 1;
+    }
+    return arg0->IsSubClass(arg1);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
@@ -3038,7 +3051,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000A254);
 Class_00041668::~Class_00041668() {
 }
 
+#if FW_VERSION < 260
+extern "C" int func_0000A378(paf::PhWidget *arg0, const char *arg1) {
+    if (D_000453A8 == (s32) arg1) {
+        return 1;
+    }
+    return arg0->paf::PhWidget::IsInherit(arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000A378);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -3585,11 +3607,29 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000F6E8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000D30C);
+s32 func_0000D30C(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xC8 / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 260
+s32 func_0000D348(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xCC / 4])(p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000D348);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3607,7 +3647,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000EC80);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000D384);
+s32 func_0000D384(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xC0 / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -3620,7 +3667,14 @@ s32 func_0000ECF8(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000D3C0);
+s32 func_0000D3C0(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xBC / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -4360,11 +4414,33 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00011224);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 func_0000FBE0(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xD8 / 4])(p) == 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000FBE0);
+#endif
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000FC1C(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xDC / 4])(p) == 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000FC1C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000FC58);
 #endif
@@ -5364,9 +5440,19 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00014BD8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/video_plugin", func_00012C38);
+void func_00012C38(s32 arg0, u8 arg1) {
+    s32 p = *(s32 *)(arg0 + 0x20);
+    if (p) {
+        ((void (*)(void *, s32)) func_00033BCC)((void *) p, arg1);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00012C6C);
+void func_00012C6C(s32 arg0, u8 arg1) {
+    s32 p = *(s32 *)(arg0 + 0x20);
+    if (p) {
+        ((void (*)(void *, s32)) func_00033BF4)((void *) p, arg1);
+    }
+}
 #endif
 
 #if FW_VERSION < 271
@@ -6453,7 +6539,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00017A20);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_00017A58(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[0];
+    if (p) {
+        r = func_0000D30C((s32 *) p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00017A58);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -6803,7 +6900,12 @@ s32 func_00018BC0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00042D2C;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00018BD4);
+extern "C" int func_00018BD4(PSJSObject *arg0, const unsigned short *arg1) {
+    if (arg1 == (const unsigned short *) &D_00042D2C) {
+        return 1;
+    }
+    return arg0->IsSubClass(arg1);
+}
 #endif
 
 #if FW_VERSION < 260
@@ -8173,7 +8275,13 @@ void func_0001FBEC(s32 arg0) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_0001FC08(s32 arg0) {
+    func_000369B0(arg0 + 0x200, 0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001FC08);
+#endif
 #endif
 
 #if FW_VERSION == 260
@@ -8183,7 +8291,13 @@ void func_0001FC08(s32 arg0) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_0001FC28(s32 arg0) {
+    func_000369B0(arg0 + 0x200, 0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001FC28);
+#endif
 #endif
 
 #if FW_VERSION == 260

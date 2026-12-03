@@ -3345,7 +3345,12 @@ s32 func_0000DADC(void *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DAE8);
+extern "C" int func_0000DAE8(paf::PhWidget *arg0, const char *arg1) {
+    if (D_000495C8 == (s32) arg1) {
+        return 1;
+    }
+    return arg0->paf::PhWidget::IsInherit(arg1);
+}
 
 s32 func_0000DB14(void) {
     return D_000495C8;
