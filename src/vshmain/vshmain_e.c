@@ -302,7 +302,31 @@ void VStrArray::PopBack() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00023CB8);
+// symbol: func_00023CB8
+void VStrArray::Reserve(s32 n) {
+    if (data == 0) {
+        data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
+        capacity = n;
+        return;
+    }
+    Str_00003E3C *nd = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));
+    for (s32 i = 0; i < count; i++) {
+        Str_00003E3C *src = &data[i];
+        Str_00003E3C *p = &nd[i];
+        if (p != 0) {
+            new (p) Str_00003E3C(*src);
+        }
+    }
+    for (s32 i = 0; i < count; i++) {
+        data[i].~Str_00003E3C();
+    }
+    {
+        Str_00003E3C *old = data;
+        sce_paf_private_free2(old);
+    }
+    data = nd;
+    capacity = n;
+}
 
 PageManager::~PageManager() {
 }

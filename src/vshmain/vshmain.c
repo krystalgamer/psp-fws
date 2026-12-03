@@ -2177,9 +2177,59 @@ Str_00003E3C &Str_00003E3C::Assign(const char *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000042F8);
+// symbol: func_000042F8
+void Arr_00004098::Reserve(s32 n) {
+    if (data == 0) {
+        data = (VCallback *) sce_paf_private_malloc2(n * sizeof(VCallback));
+        capacity = n;
+        return;
+    }
+    VCallback *nd = (VCallback *) sce_paf_private_malloc2(n * sizeof(VCallback));
+    for (s32 i = 0; i < count; i++) {
+        VCallback *src = &data[i];
+        VCallback *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < count; i++) {
+        data[i].~VCallback();
+    }
+    {
+        VCallback *old = data;
+        sce_paf_private_free2(old);
+    }
+    data = nd;
+    capacity = n;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000043B8);
+// symbol: func_000043B8
+void Arr_000040EC::Reserve(s32 n) {
+    typedef void *T;
+
+    if (data == 0) {
+        data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < count; i++) {
+        T *src = &((T *) data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < count; i++) {
+        ((T *) data)[i].~T();
+    }
+    {
+        T *old = (T *) data;
+        sce_paf_private_free2(old);
+    }
+    data = (s32 *) nd;
+    capacity = n;
+}
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/vshmain", func_000049C4);
