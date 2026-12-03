@@ -265,9 +265,70 @@ Str_000038CC PhFormatDate(const PhDateTime *p) {
     return Str_000038CC(buf);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_000107EC);
+// symbol: func_000107EC
+PhItem *PhPrevItem(PhItem *self) {
+    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
+    u32 i = 0;
+    PhItem *c;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_000108FC);
+    if (l == NULL) {
+        goto fail;
+    }
+    for (;;) {
+        if (i >= l->Count()) {
+            goto fail;
+        }
+        if (l->GetItem(i) == self) {
+            break;
+        }
+        i++;
+    }
+    if (i != 0) {
+        s32 j = i;
+        do {
+            j--;
+            c = l->GetItem(j);
+        } while (j > 0 && c->IsBusy() == 0 && func_0001A984((s32) c) < 0);
+        if (c->IsBusy() == 0 && func_0001A984((s32) c) >= 2) {
+            return c;
+        }
+    }
+fail:
+    return NULL;
+}
+
+// symbol: func_000108FC
+PhItem *PhNextItem(PhItem *self) __asm__("func_000108FC");
+PhItem *PhNextItem(PhItem *self) {
+    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
+    u32 i = 0;
+    PhItem *c;
+
+    if (l == NULL) {
+        goto fail;
+    }
+    for (;;) {
+        if (i >= l->Count()) {
+            goto fail;
+        }
+        if (self == l->GetItem(i)) {
+            break;
+        }
+        i++;
+    }
+    if (i < l->Count() - 1) {
+        u32 j = i;
+        do {
+            j++;
+            c = l->GetItem(j);
+        } while (j < l->Count() - 1 && c->IsBusy() == 0 && func_0001A984((s32) c) < 0);
+        if (c->IsBusy() == 0 && func_0001A984((s32) c) >= 2) {
+            return c;
+        }
+    }
+fail:
+    return NULL;
+}
 
 // symbol: func_00010A38
 paf::PhWidget *PhSetCamera(const char *name, bool on) __asm__("func_00010A38");
