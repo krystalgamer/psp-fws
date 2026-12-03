@@ -45,7 +45,82 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018180);
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009128);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009630);
+
+Unk_D_0003089C::~Unk_D_0003089C() {
+    this->unk68 = 0;
+    this->unk6C = 0;
+    delete this->unk70;
+    func_0000DD94(this);
+    this->resume.valid = 1;
+    this->resume.column = this->unk30 >> 16;
+    this->resume.item = this->unk30 & 0xFFFF;
+    sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
+
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
+    s32 ret = -1;
+    switch (mode) {
+    case 0:
+        if (m->unk11E) {
+            return func_00016208(m, 10, 1);
+        }
+    case 1:
+        if (m->unk11D && (m->disc.unk4 & 0x20)) {
+            return func_00016208(m, 11, 2);
+        }
+    case 2:
+        if (m->unk11E) {
+            return func_00016208(m, 12, 2);
+        }
+    case 3:
+        if (m->unk11D) {
+            return func_00016208(m, 13, 2);
+        }
+    case 4:
+        if (m->unk11D && (m->disc.unk4 & 0x40)) {
+            return func_00016208(m, 14, 3);
+        }
+    case 5:
+        if (m->unk11E) {
+            return func_00016208(m, 15, 3);
+        }
+    case 6:
+        return func_00016208(m, 16, 4);
+    case 8:
+        if (m->unk11D && (m->disc.unk4 & 0x10)) {
+            return func_00016208(m, 18, 4);
+        }
+    case 9:
+        if (m->unk11E) {
+            return func_00016208(m, 19, 4);
+        }
+    case 10:
+        if (m->unk11D) {
+            return func_00016208(m, 20, 4);
+        }
+    case 7:
+    case 11:
+        return func_00016208(m, 17, 4);
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
 
@@ -112,37 +187,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009128);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009630);
-
-Unk_D_0003089C::~Unk_D_0003089C() {
-    this->unk68 = 0;
-    this->unk6C = 0;
-    delete this->unk70;
-    func_0000DD94(this);
-    this->resume.valid = 1;
-    this->resume.column = this->unk30 >> 16;
-    this->resume.item = this->unk30 & 0xFFFF;
-    sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
-}
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
 

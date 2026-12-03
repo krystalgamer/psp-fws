@@ -2399,7 +2399,7 @@ void func_00009D4C(void);
 void func_00009D54(s32 arg0);
 void func_00009D74(void);
 s32 func_0000A0A8(s32);
-s32 func_0000A620(void *m, s32 mode);
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode);
 void func_0000A658(s32 arg0, M2C_UNK arg1);
 #ifdef __cplusplus
 VmBarItem *func_0000A82C(Unk_D_0003089C *m);
