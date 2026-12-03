@@ -64,7 +64,43 @@ Class_00024EF0::Class_00024EF0(Str_0000389C path, s32 x) : Class_00024F30(path, 
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01A994", func_0001AEE8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01A994", func_0001D580);
+// symbol: func_0001D580
+extern "C" s32 sceIoRmdir(const char *path);
+s32 PhRemoveFolder(Class_00024FA8 *f) __asm__("func_0001D580");
+/* remove a folder: 0 removed, 1/2 busy, 3 not empty, 4 empty but not removed, <0 error */
+s32 PhRemoveFolder(Class_00024FA8 *f) {
+    s32 r;
+
+    if (sceIoRmdir(Str_0000389C(f->name2).buf) == 0) {
+        return 0;
+    }
+    r = func_0001CB00();
+    if (r > 0) {
+        return 2;
+    }
+    if (r < 0) {
+        return r;
+    }
+    r = func_0001CBF0();
+    if (r > 0) {
+        return 1;
+    }
+    if (r < 0) {
+        return r;
+    }
+    r = func_0001CB60();
+    if (r > 0) {
+        return 2;
+    }
+    if (r < 0) {
+        return r;
+    }
+    s32 n = func_0001B47C(Str_0000389C(f->name2).buf);
+    if (n != 0) {
+        return 3;
+    }
+    return 4;
+}
 
 s32 func_0001B47C(const char *path) {
     PhIoDirent d;
