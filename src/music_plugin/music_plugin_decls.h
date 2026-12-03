@@ -6490,6 +6490,7 @@ M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
+void sce_paf_private_srand(s32);
 void *sce_paf_private_malloc2(unsigned int size);
 s32 sce_paf_private_memcmp(s32, s32, s32);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);

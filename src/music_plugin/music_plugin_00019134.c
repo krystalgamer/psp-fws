@@ -326,7 +326,14 @@ void func_0001A798(void **arg0) {
     M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0x28)();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A7BC);
+extern "C" s32 func_0001A80C(s32 a, s32 b);
+
+extern "C" s32 func_0001A7BC(s32 arg0, u8 arg1, u32 arg2) {
+    if (arg1 != 0) {
+        sce_paf_private_srand(arg2);
+    }
+    return func_0001A80C(arg0, arg1);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A80C);
 

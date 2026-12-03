@@ -62,6 +62,8 @@ segments:
       - [0x167A8, c, music_plugin_00016728]
       - [0x16D8C, c, music_plugin_00016D0C]
       - [0x16DD8, c, music_plugin_00016D58]
+      - [0x17620, c, music_plugin_000175A0]
+      - [0x1766C, c, music_plugin_000175EC]
       - [0x187B8, c, music_plugin_00018738]
       - [0x187E8, c, music_plugin_00018768]
       - [0x191B4, c, music_plugin_00019134]
