@@ -332,7 +332,7 @@
   "VMapNode": "#ifdef __cplusplus\nstruct VMapNode {\n    VMapNode *parent;\n    VMapNode *left;\n    VMapNode *right;\n    VMapPair kv;\n};\n#endif",
   "VMapPair": "#ifdef __cplusplus\n/* key/value pair of VMap (destroyed inline: value, then key) */\nstruct VMapPair {\n    Str_00000480 key;\n    VMapVal val;\n    VMapPair(const VStr &k) {\n        key.VStr::operator=(k);\n    }\n};\n#endif",
   "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8) */\nstruct VMapVal {\n    s32 unk0;\n    s32 unk4;\n    Str_00000480 str;\n    VMapVal() : unk0(0), unk4(0) {}\n};\n#endif",
-  "hand_36E8": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass PhProgress : public PhWidget {\npublic:\n    static const char *WidgetType();\n    int SetValue(float v);\n};\nclass PhText : public PhWidget {\npublic:\n    static const char *WidgetType();\n};\n}\n}\nextern paf::PhProgress *D_00006CE0;\nextern paf::PhText *D_00006CE4;\nvoid NcpOnDownloadPage(paf::PhWidget *w) __asm__(\"func_000036E8\");\nvoid NcpDownloadTimer(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) __asm__(\"func_00000F40\");\n#endif",
+  "hand_36E8": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass PhProgress : public PhWidget {\npublic:\n    static const char *WidgetType();\n    int SetValue(float v);\n};\nclass PhText : public PhWidget {\npublic:\n    static const char *WidgetType();\n};\n}\n}\nextern paf::PhProgress *D_00006CE0;\nextern paf::PhText *D_00006CE4;\nint NcpChangeValue(paf::PhProgress *bar, float v, float t, int a) __asm__(\"_ZN3paf10PhProgress11ChangeValueEffi\");\nvoid NcpOnDownloadPage(paf::PhWidget *w) __asm__(\"func_000036E8\");\nvoid NcpDownloadTimer(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) __asm__(\"func_00000F40\");\n#endif",
   "hand_func_00002D68": "typedef float f32;",
   "hand_func_0000D310": "typedef void (*func_ptr)(void);",
   "vsh_FixedAlloc": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace vsh {\nclass FixedAlloc {\npublic:\n    static FixedAlloc *Instance();\n    int Lock(const char *name);\n    int Unlock(const char *name);\n};\n    int BusyIcon_Dec();\n}\n}\n#endif"
@@ -342,6 +342,8 @@
   "D_0000643C": "extern char D_0000643C[];",
   "D_00006454": "extern char D_00006454[];",
   "D_000064AC": "extern char D_000064AC[];",
+  "D_000064C0": "extern char D_000064C0[];",
+  "D_00006508": "extern char D_00006508[];",
   "D_00006560": "extern char D_00006560[];",
   "D_0000657C": "extern char D_0000657C[];",
   "D_00006588": "extern char D_00006588[];",

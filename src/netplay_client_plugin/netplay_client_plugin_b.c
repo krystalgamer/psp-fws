@@ -186,7 +186,56 @@ void func_00000C78(paf::PhScene *scene, s32 err, paf::PhWidget *w) {
 
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000C18);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000F40);
+// symbol: func_00000F40
+void NcpDownloadTimer(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    NcpVersion st;
+    u16 buf[5];
+    s32 r;
+
+    r = func_00004080(&st);
+    if (r != 0) {
+        sce_paf_private_printf(D_00006508, r);
+        w->KillTimerCB(4);
+        func_00000C78(paf::WidgetCast<paf::PhScene>(w), r, (paf::PhWidget *) arg);
+        return;
+    }
+    switch ((s32) st.unk0[0]) {
+    case 2:
+        sce_paf_private_printf(D_000064C0, st.unk0[2], st.unk0[3]);
+        D_00006CDC = st.unk0[3] * 100 / st.unk0[2];
+        NcpChangeValue(D_00006CE0, D_00006CDC, 0.0f, 0);
+        sce_paf_private_swprintf(buf, 5, D_0000E234, D_00006CDC);
+        {
+            NcpWStrLocal s(buf);
+            D_00006CE4->vfuncB0(&s.str, 0);
+        }
+        break;
+    case 3:
+        w->KillTimerCB(4);
+        sce_paf_private_printf(D_000064C0, st.unk0[2], st.unk0[3]);
+        D_00006CDC = 100;
+        NcpChangeValue(D_00006CE0, D_00006CDC, 0.0f, 0);
+        sce_paf_private_swprintf(buf, 5, D_0000E234, D_00006CDC);
+        {
+            NcpWStrLocal s(buf);
+            D_00006CE4->vfuncB0(&s.str, 0);
+        }
+        func_0000052C(D_0000E240, D_0000E250);
+        break;
+    case 4:
+        w->KillTimerCB(4);
+        func_00000C78(paf::WidgetCast<paf::PhScene>(w), st.unk0[1], (paf::PhWidget *) arg);
+        break;
+    case 5:
+        w->KillTimerCB(4);
+        if (st.unk0[1] == 0x80410C0A) {
+            func_00005874();
+        } else {
+            func_00000C78(paf::WidgetCast<paf::PhScene>(w), st.unk0[1], (paf::PhWidget *) arg);
+        }
+        break;
+    }
+}
 
 void func_000023B0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 ev = e->unk8;

@@ -635,6 +635,7 @@ public:
 }
 extern paf::PhProgress *D_00006CE0;
 extern paf::PhText *D_00006CE4;
+int NcpChangeValue(paf::PhProgress *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 void NcpOnDownloadPage(paf::PhWidget *w) __asm__("func_000036E8");
 void NcpDownloadTimer(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) __asm__("func_00000F40");
 #endif
@@ -772,6 +773,8 @@ extern char D_00006278[];
 extern char D_0000643C[];
 extern char D_00006454[];
 extern char D_000064AC[];
+extern char D_000064C0[];
+extern char D_00006508[];
 extern char D_00006560[];
 extern char D_0000657C[];
 extern char D_00006588[];
