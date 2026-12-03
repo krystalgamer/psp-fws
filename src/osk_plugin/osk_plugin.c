@@ -2480,7 +2480,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-void func_000013F4(void)
+void func_000013F4(s32 arg)
 {
     paf::PhWidget *w;
 

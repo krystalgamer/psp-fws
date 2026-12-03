@@ -890,7 +890,7 @@ void func_00001194(void);
 #endif
 void func_00001244(void);
 void func_000012F4(void);
-void func_000013F4(void);
+void func_000013F4(s32 arg);
 void func_000015B0(void);
 #if FW_VERSION == 100
 void func_000017EC(void);
@@ -981,6 +981,9 @@ s32 func_000053DC(s32);
 #endif
 void func_000053E8(void);
 s32 func_00005664(s32);
+#ifdef __cplusplus
+s32 func_00005684(OskEdit *o, s32 mode);
+#endif
 void func_000057A8(OskRepeat *r);
 #ifdef __cplusplus
 void func_00005864(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -1003,6 +1006,9 @@ void func_00006344(void);
 void func_00006384(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_000063F0(void *arg0);
+#endif
+#ifdef __cplusplus
+void func_000064E0(OskEdit *o);
 #endif
 s32 func_000064F0(void);
 s32 func_000065EC(OskEdit *o);
