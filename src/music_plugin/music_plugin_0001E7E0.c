@@ -491,7 +491,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F4A4);
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F5CC);
+s32 func_0001F5CC(u8 *arg0, u32 arg1) {
+    u32 i;
+    u32 r = 0;
+    for (i = 0; i < arg1; i++) {
+        r <<= 8;
+        r |= *arg0++;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100

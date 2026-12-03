@@ -3287,7 +3287,9 @@ void func_00017D0C(s32 arg0, s32 arg1) {
     func_00017C30(arg0, arg1, 1);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_00017D28);
+s32 func_00017D28(s32 arg0, s32 arg1, u8 arg2) {
+    return func_00017BC4(arg0, arg1, arg2 ? 4 : 2);
+}
 
 void func_00017D58(s32 arg0, s32 arg1, u8 arg2) {
     func_00017C30(arg0, arg1, arg2 ? 4 : 2);
