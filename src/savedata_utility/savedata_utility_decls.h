@@ -2310,6 +2310,8 @@ extern const char D_00025464[];  /* "%s/%s" */
 extern M2C_UNK D_00025498;
 extern const char D_000254A4[];  /* "PARAM.SFO" */
 extern const char D_000254C4[];  /* "pDirName != NULL" */
+extern const char D_000254E4[];  /* "%s/%s" */
+extern const char D_000254EC[];
 extern const char D_00025560[];  /* "%s/%s/%s" */
 extern const char D_0002556C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025580[];  /* "sceSdReadExternalFile" */
@@ -2840,7 +2842,7 @@ s32 func_0000E334(void *arg0);
 s32 func_0000E380(s32, s32, s32);
 void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000E454(void *arg0);
-s32 func_0000E490(void *arg0);
+s32 func_0000E490(void *o);
 void func_0000E520(void *arg0);
 s32 func_0000E60C(s32, s32);
 void func_0000E618(void *arg0);
@@ -3020,7 +3022,8 @@ void func_00013D90(M2C_UNK **arg0);
 s32 func_00013DB8(s32 arg0);
 s32 func_00013DD0(s32, s32);
 s32 func_00013F4C(s32, s32, s32);
-s32 func_00013F5C(const char *name);
+s32 func_00013F5C(const char *name, u16 mode);
+s32 func_00014188(void *sfo);
 void func_0001425C(void);
 void func_000142C4(u8 mask, bool on);
 void func_00014344(struct Unk_func_00014344_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
@@ -3029,7 +3032,9 @@ void func_000143EC(s32 *arg0, s32 arg1, s32 arg2);
 void func_00014410(s32 *arg0, s32 arg1);
 void func_00014420(struct Unk_func_00014420_0 *arg0);
 void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out);
+s32 func_00014468(void *sfo);
 void func_000145FC(void *arg0);
+s32 func_00014710(void *sfo);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001492C(void *arg0);
 M2C_UNK func_00015320(void *arg0);
@@ -3103,6 +3108,7 @@ s32 func_00017DD0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018198(void *buf, SfFile **out);
+s32 func_00018498(void *sfo, const char *path);
 s32 func_000186CC(s32 h, void *buf);
 s32 func_000187B0(SfFile *f, void *entry, const void *data, u32 size);
 s32 func_000189DC(const char *path);

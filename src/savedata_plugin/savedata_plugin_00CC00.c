@@ -372,7 +372,34 @@ void func_0000F480(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F4BC);
+s32 func_0000F4BC(void *o) {
+    const char *name = M2C_FIELD(o, const char **, 4);
+    s32 ret;
+    s32 r;
+
+    if (name[0] == '_') {
+        M2C_FIELD(o, s32 *, 0x10) = 2;
+        return 0x80102006;
+    }
+    ret = 0;
+    if (M2C_FIELD(o, s32 *, 0xA34) == 0) {
+        ret = func_00015148(name, 0);
+        if (ret < 0) {
+            M2C_FIELD(o, s32 *, 0x10) = 2;
+            return ret;
+        }
+        if (ret == 0) {
+            return 0x80102000;
+        }
+        M2C_FIELD(o, s32 *, 0xA34) = ret;
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    func_0000F54C(o);
+    M2C_FIELD(o, s32 *, 0x10) = 1;
+    return 0;
+}
 
 #if FW_VERSION == 100
 void func_0000F54C(void *arg0) {
