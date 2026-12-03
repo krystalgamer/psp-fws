@@ -2596,7 +2596,9 @@ public:
     virtual void v08();
     virtual void v0C();
     virtual int IsBusy(); /* +0x10 */
-    u8 unk4[0x10];
+    virtual int v14();    /* +0x14 */
+    u8 unk4[0xC];
+    void *data;                 /* +0x10 */
     PhOwned *owned;             /* +0x14 */
 };
 /* a list whose vtable slot 7 returns an item by index (real class unknown) */
@@ -3342,7 +3344,7 @@ struct PhIntLess {
 };
 struct PhItem {
     void *vptr;
-    u8 unk4[0x10];
+    u8 unk4[0xC];
 };
 struct PhItemList {
     void *vptr;

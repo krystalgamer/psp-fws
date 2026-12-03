@@ -2728,7 +2728,47 @@ void func_0000D990(void *arg0) {
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+// symbol: func_0000D9C8
+extern const char D_00023E28[];
+void PhListSelect(PhListOwner2 *o) __asm__("func_0000D9C8");
+void PhListSelect(PhListOwner2 *o) {
+    PhItem *it = func_0000EE48(o);
+
+    if (it == NULL) {
+        return;
+    }
+    PhItem *sel = NULL;
+    void *target;
+    if (it->IsBusy() == 0) {
+        sel = it;
+        target = it->data;
+        if (func_0000D0F8((s32) o, (s32) it) != 0) {
+            return;
+        }
+    } else {
+        target = it;
+        if (it->v14() == 0) {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023E28, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+    }
+    if (target != NULL) {
+        PhCloseAll(false);
+        if (M2C_FIELD(o, u8 *, 0xC) != 0) {
+            if (it->IsBusy() != 1) {
+                vsh::OptionMenu::Close((paf::View *) D_00031B30, (const char *) &D_0003075C, 0);
+            } else {
+                vsh::OptionMenu::Close((paf::View *) D_00031B30, (const char *) &D_00023A2C, 0);
+            }
+        }
+        func_00020EB8((s32) target, sel);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D9C8);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
