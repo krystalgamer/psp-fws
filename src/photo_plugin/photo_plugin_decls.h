@@ -997,6 +997,7 @@ public:
     }
     ~Str_000038CC();
     Str_000038CC &Assign(const u16 *s) __asm__("_ZN5VWStr6AssignEPKt");
+    Str_000038CC &Set(const Str_000038CC &o) __asm__("_ZN5VWStraSERKS_");
 };
 #endif
 
@@ -2421,6 +2422,15 @@ struct PhNamedView {
     const char *name;
 };
 #endif
+
+#ifdef __cplusplus
+/* the save-done state: the "saving" dialog and the image being saved (real type unknown) */
+struct PhSaveReq {
+    vsh::MessageDialog *dlg;
+    paf::Image *img;
+};
+#endif
+
 
 #ifdef __cplusplus
 /* a buffer view (pointer and size) returned by value */

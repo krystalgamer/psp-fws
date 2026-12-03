@@ -1801,7 +1801,25 @@ void func_00008AF8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00008B50);
+// symbol: func_00008B50
+extern const char D_00022A88[];
+void PhSaveDone(s32 err, PhSaveReq *r) __asm__("func_00008B50");
+void PhSaveDone(s32 err, PhSaveReq *r) {
+    vsh::BusyIcon_Dec();
+    if (r->dlg != 0) {
+        r->dlg->HideDelete();
+    }
+    delete r->img;
+    delete r;
+    if (err == 0) {
+        paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000305F4));
+        if (scene != NULL) {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00022A88, -1));
+            sceVshCommonGui_1A6F3382(scene, &msg, 2, (void (*)(s32)) func_00008AF8, 2, 0, 0);
+        }
+        vsh::ShowButtonNavigation_Back(true);
+    }
+}
 
 void func_00008CA8(s32 obj, s32 a1, s32 a2, const char *name) {
     s32 p;
