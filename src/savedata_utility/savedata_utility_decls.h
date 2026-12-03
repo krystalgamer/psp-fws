@@ -1074,6 +1074,14 @@ typedef struct SuDlgParam {
     s32 mode;       /* 0x30 */
 } SuDlgParam;
 
+typedef struct SuElem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SuElem20;
+
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
 typedef struct SuEntry34 {
     u8 unk0[0x34];
@@ -2877,7 +2885,7 @@ s32 func_000090CC(s32 arg0, s32 idx, s32 n);
 s32 func_0000912C(const char *a, const char *b);
 s32 func_00009188(const char *a, const char *b);
 u32 func_00009198(s32 arg0, void *arg1, u32 arg2);
-s32 func_000091D4(const char *a, const char *b);
+s32 func_000091D4(const char *a0, const char *b0);
 s32 func_00009288(s32 a, s32 b, s32 c, s32 d);
 s32 func_0000936C(void *arg0, s32 arg1);
 s32 func_000093A4(s32 a, void *b, s32 c);
@@ -3223,6 +3231,7 @@ M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
 void func_00015404(void *arr, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);
+s32 func_000154EC(const char *path, s32 buf, s32 size);
 s32 func_000155C8(void *arr, s32 n);
 s32 func_00015654(void *a, void *b);
 M2C_UNK func_000156E0(...);

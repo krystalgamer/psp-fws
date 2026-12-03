@@ -996,6 +996,14 @@ typedef struct SfBlockHeader {
     u8 unk8[0x18];
 } SfBlockHeader;
 
+typedef struct SuElem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SuElem20;
+
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
 typedef struct SuEntry34 {
     u8 unk0[0x34];
@@ -1917,7 +1925,7 @@ s32 func_00009548(const char *s, s32 n);
 s32 func_00009568(const char *a, const char *b);
 s32 func_0000957C(void);
 void func_00009584(s32 arg0, s32 arg1);
-s32 func_000095B4(const char *a, const char *b);
+s32 func_000095B4(const char *a0, const char *b0);
 s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
 s32 func_0000974C(void *arg0, s32 arg1);
@@ -1969,6 +1977,7 @@ void func_0000A6C0(void *arg0);
 void func_0000A6D0(s32 arg0);
 M2C_UNK func_0000A710(s32);
 s32 func_0000A734(s32);
+void func_0000A764(void *arr, const void *e);
 s32 func_0000A7D4(u8 *arg0, s32 arg1);
 void func_0000A7FC(s32 *arg0, s32 arg1, s32 arg2);
 void func_0000A808(void *arg0);
