@@ -2214,7 +2214,43 @@ void func_0000A52C(void *arg0, void **arg1) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_0000A584
+extern const char D_00023A44[];
+extern const char D_00023A54[];
+Str_000038CC PhDisplayName(PhNamedFile *f) __asm__("func_0000F110");
+Str_000038CC PhSizeString(u32 bytes) __asm__("func_00010AAC");
+void PhFolderInfo(void *o) __asm__("func_0000A584");
+void PhFolderInfo(void *o) {
+    void *w = ((paf::View *) D_00031B30)->FindWidget(D_00023A44);
+    paf::PhInfoList *info = PHOTO_WIDGET_CAST(paf::PhInfoList, w);
+
+    if (info != NULL) {
+        {
+            Str_000038CC s = PhDisplayName(M2C_FIELD(o, PhNamedFile **, 0xC));
+            info->vfuncB0(&s, 0xC9);
+        }
+        u32 total = 0;
+        u32 i = 0;
+        {
+            char buf[16];
+            sce_paf_private_sprintf(buf, D_00023A54, M2C_FIELD(o, PhNodeList **, 0xC)->Count());
+            Str_0000389C t(buf);
+            Str_000038CC s = func_000101C4((const char *const *) &t.buf);
+            info->vfuncB0(&s, 0x100C9);
+        }
+        for (; i < M2C_FIELD(o, PhNodeList **, 0xC)->Count(); i++) {
+            total += M2C_FIELD(o, PhNodeList **, 0xC)->At(i)->Count();
+        }
+        {
+            Str_000038CC s = PhSizeString(total);
+            info->vfuncB0(&s, 0x200C9);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A584);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
