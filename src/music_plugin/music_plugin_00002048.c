@@ -1,0 +1,645 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "music_plugin_decls.h"
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002048);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0000206C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8F0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020D0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020E0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002154);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021E8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B96C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B988);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9A4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA0C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA24);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA40);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA5C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA78);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAE4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAFC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB18);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB70);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB88);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBD4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBF4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC18);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC3C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC5C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC84);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCA0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCCC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCEC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD10);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD2C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD48);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD54);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD60);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD70);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD88);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BD9C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDB8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDCC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BDE8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE08);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE24);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE3C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE58);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE74);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE7C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE84);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE8C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BE94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BEB4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BED4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BEF4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF18);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF2C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF50);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF64);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF7C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BF94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BFB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BFF4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C008);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C028);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C040);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C060);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C084);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0A0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0B4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0C4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C10C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C124);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C174);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2D8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C310);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C44C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C474);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C498);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C4B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C4D4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C4F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C510);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C52C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C548);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C568);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C588);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C5A0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C5B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C5D0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C5EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C608);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C624);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C63C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C658);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C670);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C684);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021F8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C6A4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C6C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C6D0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C6E4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C6FC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C714);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C730);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C754);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C76C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C780);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C798);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7CC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7E4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C804);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C820);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C840);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C85C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C874);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C890);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8AC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C914);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C92C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C94C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C968);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C980);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C994);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9B0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9C4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9D8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005CA08);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002840);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003000);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003068);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000030DC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000314C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000321C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000032EC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000033C8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003434);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003600);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000370C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003784);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E74);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E94);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004200);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004408);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004478);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000044DC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000046B8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000046F8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004B6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004C00);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004D80);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004F9C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005824);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005894);
+
+void func_000058D8(s32 *arg0) {
+    func_00017104(D_00061E34, *arg0);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005900);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000063C4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006450);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006764);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000068D4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000717C);
+
+void func_00007254(void *arg0) {
+    void **temp_v0;
+
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0005BF2C), 0));
+    M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(temp_v0, 0, 0x18, 1);
+    M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(temp_v0, 3, 0x18, 1);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000072C0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007408);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000075C0);
+
+void func_000076D0(void *arg0) {
+    void **temp_v0;
+
+    temp_v0 = ((void **) ((paf::PhWidget *) (M2C_FIELD(arg0, s32 *, 0x1D0)))->paf::PhWidget::FindChild((char const*) (&D_0005BF2C), 0));
+    M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(temp_v0, 0, 0x18, 3);
+    M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(temp_v0, 3, 0x18, 3);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000773C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007BC8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007C28);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D04);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000088B8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008B9C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008D10);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009180);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000097B4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000097F8);
+
+void func_000099AC(void) {
+    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C2B8));
+    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C15C));
+    ((paf::View *) (D_00061DFC))->paf::View::PageClose((char const*) (&D_0005C2C8));
+    D_00061E3C = 0;
+    D_00061E48 = 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009A0C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009ABC);
+
+void func_000011A0(void) {
+    func_0001C410((void *) D_00061E1C);
+}
+
+void func_00009B40(s32 arg0) {
+    void **temp_v0;
+    void **temp_v0_2;
+
+    temp_v0 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2D8), 0));
+    M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
+    M2C_FIELD(temp_v0, s8 *, 0x1FF) = 1;
+    ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+    temp_v0_2 = ((void **) ((paf::PhWidget *) (arg0))->paf::PhWidget::FindChild((char const*) (&D_0005C2F0), 0));
+    M2C_FIELD(temp_v0_2, s8 *, 0x1FE) = 0;
+    M2C_FIELD(temp_v0_2, s8 *, 0x1FF) = 0;
+    ((paf::PhWidget *) (temp_v0_2))->paf::PhWidget::UpdateCameras();
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009BA8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009C78);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A24C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A2F4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A3A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A42C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A5E8);
+
+void func_0000A67C(s32 arg0, s32 arg1, s32 arg2) {
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000A9BC), (void*) (arg2));
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A6A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A9BC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AC70);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AFB4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B014);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B134);
+
+void func_0000B288(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) & ~0x490);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B29C);
+
+void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    _ZN3paf4View9PageCloseEPv(D_00061DFC, arg3);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B304);
+
+void func_0000B3C0(void) {
+    D_00061E3C = 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B3CC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B608);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B7E8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BB6C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BBE4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BDF4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000C63C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CC24);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D0C8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DAB4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000E1A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000ECC8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F150);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F394);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000101A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010C84);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000110CC);
+
+void func_00011130(s32 arg0) {
+    s32 temp_s0;
+
+    temp_s0 = func_0001C970(D_00061E1C) == 0;
+    func_0001C918(D_00061E1C, temp_s0);
+    func_00011228(temp_s0);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011178);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011210);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011218);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011220);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011228);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011290);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0001139C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113B0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113C4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113E8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011558);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011A74);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C18);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C2C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C40);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011CD4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011CF4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011D40);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011FE4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000011C4);
+
+void func_00001250(void) {
+    func_000011C4(1, 0xFFFF);
+}
+
+void func_00001270(void) {
+    func_000011C4(0, 0xFFFF);
+}
+
+MuBuf_00001290::~MuBuf_00001290() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+Str_000012C0::~Str_000012C0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
+    AddRef();
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00012EB8);
+#endif

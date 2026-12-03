@@ -56,6 +56,10 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, music_plugin_crtbegin]
       - [0x18C, c, music_plugin]
+      - [0x20C8, c, music_plugin_00002048]
+      - [0x12FB0, c, music_plugin_000012F0]
+      - [0x13358, c, music_plugin_000132D8]
+      - [0x167A8, c, music_plugin_00016728]
       - [0x191B4, c, music_plugin_00019134]
       - [0x1AE34, c, music_plugin_0001ADB4]
       - [0x1B524, c, music_plugin_0001B4A4]
@@ -108,6 +112,8 @@ segments:
       - { start: 0x5AD40, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x5AD44, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5AD78, .rodata, music_plugin]
+      - [0x5B914, .rodata, music_plugin_00002048]
+      - [0x5CD0C, .rodata, music_plugin_000132D8]
       - [0x5CEEC, .rodata, music_plugin_00019134]
       - [0x5CF88, .rodata, music_plugin_0001B4A4]
       - [0x5D1F4, .rodata, music_plugin_021094]
