@@ -5289,7 +5289,6 @@ void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
     pages->capacity = 0;
 }
 
-#if FW_VERSION == 100
 PmPageArray::~PmPageArray() {
     if (items != NULL) {
         s32 i = count - 1;
@@ -5303,9 +5302,6 @@ PmPageArray::~PmPageArray() {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/vshmain", func_0000E07C);
-#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F684);
@@ -14477,9 +14473,6 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00023CB8);
 PageManager::~PageManager() {
 }
 
-#if FW_VERSION != 100
-__asm__(".globl _ZN11PmPageArrayD1Ev\n_ZN11PmPageArrayD1Ev = func_0000E07C\n");
-#endif
 
 #if FW_VERSION < 201
 s32 func_00014A3C(void *arg0) {
