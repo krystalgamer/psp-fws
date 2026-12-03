@@ -3607,11 +3607,29 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000F6E8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000D30C);
+s32 func_0000D30C(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xC8 / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 260
+s32 func_0000D348(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xCC / 4])(p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000D348);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -3629,7 +3647,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000EC80);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000D384);
+s32 func_0000D384(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xC0 / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -3642,7 +3667,14 @@ s32 func_0000ECF8(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000D3C0);
+s32 func_0000D3C0(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xBC / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -4382,11 +4414,33 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00011224);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+s32 func_0000FBE0(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xD8 / 4])(p) == 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000FBE0);
+#endif
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000FC1C(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xDC / 4])(p) == 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000FC1C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000FC58);
 #endif
