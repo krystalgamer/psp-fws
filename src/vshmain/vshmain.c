@@ -8296,7 +8296,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000B2F0);
 INCLUDE_ASM("nonmatchings/vshmain", func_000143F0);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00014488
+void func_00014488(void) {
+    delete D_0003089C;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00014488);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 Str_0000F020::~Str_0000F020() {
@@ -9324,7 +9331,19 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000170E0);
 INCLUDE_ASM("nonmatchings/vshmain", func_00017220);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_000172DC
+void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
+    if (a < 0 || b < 0) {
+        return;
+    }
+    m->unk28 = (a << 16) | b;
+    InputDevice_PspPad_Lock();
+    m->xmbar->SetInterval(0x70, 66.0f, func_0000B22C, &m->unk28);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_000172DC);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00017370);
