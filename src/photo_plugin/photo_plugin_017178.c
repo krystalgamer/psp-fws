@@ -1057,7 +1057,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000181D4);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BE10);
 #else
+#if FW_VERSION == 100
+// symbol: func_000182F8
+void func_000182F8(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x18) = 2;
+    *(bool *) &D_000246FC = !*(bool *) &D_000246FC;
+    func_00005534(arg0);
+    func_00004B2C(arg0, D_00030234);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000182F8);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
