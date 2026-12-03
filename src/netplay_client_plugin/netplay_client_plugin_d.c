@@ -11,7 +11,22 @@ Class_0000E6C0_2::Class_0000E6C0_2(int n)
     arr.Reserve(n);
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_d", func_000069EC);
+// symbol: func_000069EC
+void Class_0000E6C0_2::Init(paf::View *view) {
+    unk4 = view;
+    unk8 = (paf::View *) paf::View::Find("system_plugin");
+    if (unk8 != 0) {
+        unk10 = (NcpListener *) unk8->GetInterface(1);
+    }
+    unkC = (paf::View *) paf::View::Find("topmenu_plugin");
+    if (unkC != 0) {
+        unk14 = (NcpSysIface *) unkC->GetInterface(1);
+    }
+    unk1C = 0;
+    unk18 = unk4->resource;
+    unk1C = 0;
+    arr.Clear();
+}
 
 void func_00006A80(Class_0000E6C0_2 *p) {
     p->unk4 = 0;
