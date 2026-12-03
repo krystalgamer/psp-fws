@@ -5289,7 +5289,23 @@ void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
     pages->capacity = 0;
 }
 
+#if FW_VERSION == 100
+PmPageArray::~PmPageArray() {
+    if (items != NULL) {
+        s32 i = count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(items);
+        } else {
+            for (i = count - 1; i >= 0; i--) {
+                ((Str_00003E3C *) items)[i].~Str_00003E3C();
+            }
+            sce_paf_private_free2(items);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E07C);
+#endif
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/vshmain", func_0000F684);
@@ -11649,7 +11665,17 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00014DF8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_00010328);
+// symbol: func_00010328
+/* the selected option-menu item of the event */
+static inline s32 VmEventItem(paf::PhEvent *ev) { return ev->unkC; }
+void func_00010328(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    sce_paf_private_printf(D_0002ACD4, ev->unkC);
+    s32 r = func_000166FC(D_0003089C, VmEventItem(ev));
+    if (r != -1) {
+        func_00006378(func_00016814(D_0003089C, VmEventItem(ev)), r);
+    }
+    vsh::OptionMenu::Hide();
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -14405,7 +14431,23 @@ void func_00023AF4(PmPageArray *pages, s32 n) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00023B28);
+// symbol: func_00023B28
+void func_00023B28(void *pages) {
+    PmPageArray *a = (PmPageArray *) pages;
+    if (a->items != NULL) {
+        if (a->count <= 0) {
+            sce_paf_private_free2(a->items);
+        } else {
+            for (s32 i = 0; i < a->count; i++) {
+                ((Str_00003E3C *) a->items)[i].~Str_00003E3C();
+            }
+            sce_paf_private_free2(a->items);
+        }
+        a->items = NULL;
+        a->count = 0;
+        a->capacity = 0;
+    }
+}
 
 void VStrArray::PushBack(const Str_00003E3C &s) {
     Str_00003E3C *p;
@@ -14435,7 +14477,9 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00023CB8);
 PageManager::~PageManager() {
 }
 
+#if FW_VERSION != 100
 __asm__(".globl _ZN11PmPageArrayD1Ev\n_ZN11PmPageArrayD1Ev = func_0000E07C\n");
+#endif
 
 #if FW_VERSION < 201
 s32 func_00014A3C(void *arg0) {
