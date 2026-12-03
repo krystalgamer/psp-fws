@@ -1301,8 +1301,17 @@ typedef float f32;
 
 typedef void (*func_ptr)(void);
 
+extern "C" void func_000350D0(s32);
+class PSJSObject { public: int IsSubClass(const unsigned short *) const; };
+
 extern "C" s32 func_000096DC(void);
 
+extern "C" void func_000350D0(s32);
+
+extern "C" void func_000350D0(s32);
+
+extern "C" void func_000350D0(s32);
+
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
 extern "C" s32 func_0001F088(s32, u8);
@@ -1388,6 +1397,8 @@ extern "C" int sce_paf_private_atoi(const char *);
 extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" int sce_paf_private_atoi(const char *);
+
+extern "C" void func_000350D0(s32);
 
 extern "C" s32 func_000359F8(s32, s32, s32, s32);
 
@@ -1490,6 +1501,7 @@ typedef struct MessageDialog MessageDialog;
 typedef struct PArr_000174B8 PArr_000174B8;
 typedef struct PSJSExec PSJSExec;
 typedef struct PSJSHeap PSJSHeap;
+typedef struct PSJSObject PSJSObject;
 typedef struct PhAppear PhAppear;
 typedef struct PhApplication PhApplication;
 typedef struct PhButton PhButton;
@@ -1836,6 +1848,9 @@ struct PSJSExec {
     void *vptr;
 };
 struct PSJSHeap {
+    void *vptr;
+};
+struct PSJSObject {
     void *vptr;
 };
 struct PhAppear {
@@ -2377,6 +2392,7 @@ u8 func_00007BDC(void *arg0);
 void func_00007EDC(void);
 M2C_UNK func_00007EFC(...);
 s32 func_000084E0(s32 arg0, s32 arg1);
+extern "C" int func_000084F4(PSJSObject *arg0, const unsigned short *arg1);
 s32 *func_00008528(void);
 s32 func_00008D34(void *arg0, s32 arg1);
 void func_000096A4(s32 arg0);
@@ -2505,6 +2521,8 @@ s32 func_00011CA8(void);
 s32 func_00012394(s32 arg0);
 void func_00012934(s32 arg0, void *arg1, void *arg2);
 s32 func_00012BF4(s32);
+void func_00012C38(s32 arg0, u8 arg1);
+void func_00012C6C(s32 arg0, u8 arg1);
 void func_00012CCC(void **arg0);
 void func_00012CF4(void **arg0);
 void func_00012F80(void **arg0);
@@ -2605,6 +2623,7 @@ s32 func_0001883C(s32, s32);
 void func_000188C8(void);
 void func_000188E8(void);
 s32 func_00018BC0(s32 arg0, s32 arg1);
+extern "C" int func_00018BD4(PSJSObject *arg0, const unsigned short *arg1);
 s32 *func_00018C08(void);
 s32 func_00018D90(s32);
 s32 func_000192D4(s32);
@@ -3511,6 +3530,7 @@ void func_00034D2C(s32 **arg0);
 void func_00034D58(s32 **arg0);
 void func_00034E4C(s32 arg0, s32 arg1);
 void func_00034E9C(void);
+void func_000350A0(u8 *arg0);
 s32 func_00035114(void);
 void func_0003513C(s32 **arg0);
 void func_00035168(s32 **arg0);

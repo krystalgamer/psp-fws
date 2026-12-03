@@ -7993,7 +7993,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034EE8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034F20);
 
+#if FW_VERSION < 260
+void func_000350A0(u8 *arg0) {
+    if (arg0[0x10] != 0) {
+        func_000350D0((s32) arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000350A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000350D0);
 
