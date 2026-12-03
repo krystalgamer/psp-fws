@@ -2448,6 +2448,7 @@ void func_0000C4DC(Unk_D_0003089C *m);
 void func_0000C600(s32 arg0);
 void func_0000C61C(s32 arg0);
 void func_0000C638(void);
+s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg);
 void func_0000C7D8(void *m, s32 mode, s32 arg);
 s32 func_0000C958(void);
 void func_0000C99C(void *a, Unk_D_0003089C *m);

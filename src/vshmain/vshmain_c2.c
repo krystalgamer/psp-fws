@@ -330,7 +330,36 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C128);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C4DC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C6F8);
+s32 func_0000C6F8(Unk_D_0003089C *m, s32 kind, s32 arg) {
+    s32 n = m->disc.unk18 < m->disc.unk14 ? m->disc.unk18 : m->disc.unk14;
+
+    if (kind == 6 && (u32) (arg - 2) < 2) {
+        s32 x;
+        sceVshCommonUtil_5A3449D5(&x);
+        if (x == 0) {
+            return 0;
+        }
+        if (x < n) {
+            m->unk40 = kind;
+            m->unk44 = arg;
+            func_0000726C(3);
+            return -0x7D5;
+        }
+    } else if (kind == 7 && (u32) arg < 2) {
+        s32 y;
+        sceVshCommonUtil_5A3449D5(&y);
+        if (y == 0) {
+            return 0;
+        }
+        if (y < n) {
+            m->unk40 = kind;
+            m->unk44 = arg;
+            func_0000726C(2);
+            return -0x7D5;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C7D8);
 
