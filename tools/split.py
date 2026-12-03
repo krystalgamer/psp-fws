@@ -149,6 +149,8 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     def cst8_first(m):
         src = Path(re.sub(r"^tmp/build/[^/]+/", "", m[2]))
         src = src.with_suffix("")
+        if src.suffix == ".c" and src.exists() and cc_of.cst4_first(src.read_text(), ver_m[1] if ver_m else None):
+            return f"{m[1]}{m[2]}(.rodata.cst4);\n{m[1]}{m[2]}(.rodata.cst8);\n{m[1]}{m[2]}(.rodata);\n"
         if src.suffix == ".c" and src.exists() and cc_of.cst8_first(src.read_text(), ver_m[1] if ver_m else None):
             return f"{m[1]}{m[2]}(.rodata);\n{m[1]}{m[2]}(.rodata.cst8);\n{m[1]}{m[2]}(.rodata.cst4);\n"
         return m[0]

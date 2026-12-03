@@ -55,6 +55,12 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, vshmain]
+      - [0x5D98, c, vshmain_c1]
+      - [0x91A8, c, vshmain_c2]
+      - [0xE8DC, c, vshmain_c3]
+      - [0x1008C, c, vshmain_d]
+      - [0x10678, c, vshmain_d2]
+      - [0x1360C, c, vshmain_e]
       - [0x15860, c, vshmain_crtend]
       - { start: 0x158B8, type: asm, name: fini, linker_section: .fini }
       - { start: 0x158D4, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -75,6 +81,12 @@ segments:
       - { start: 0x16C00, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x16C04, type: prxpad, order: .rodata }
       - [0x16C08, .rodata, vshmain]
+      - [0x17984, .rodata, vshmain_c1]
+      - [0x181A8, .rodata, vshmain_c2]
+      - [0x186D0, .rodata, vshmain_c3]
+      - [0x18780, .rodata, vshmain_d]
+      - [0x18880, .rodata, vshmain_d2]
+      - [0x18FE8, .rodata, vshmain_e]
       - { start: 0x19658, type: prxpad, order: .rodata }
   - name: vshmain_seg1
     type: code

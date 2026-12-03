@@ -1,0 +1,341 @@
+/* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cst[100]: unmerged */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "vshmain_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
+
+/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+#endif
+
+/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
+template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+#endif
+
+/* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
+
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000E85C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000ECAC);
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000EEE0);
+
+void func_0000EFE0(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    ((paf::MiconRCPtr<Mp_000094E4> *) arg0)->AddRef();
+}
+
+void func_0000F000(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    ((paf::MiconRCPtr<Mp_00009514> *) arg0)->AddRef();
+}
+
+Str_0000F020::~Str_0000F020() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+VList::VList() : count(0) {
+    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+
+    this->head = node;
+    node->prev = node;
+    this->head->next = this->head;
+}
+
+VList::~VList() {
+    VListNode *h = this->head;
+    VListNode *n = h->next;
+
+    while (n != h) {
+        VListNode *next = n->next;
+        sce_paf_private_free2(n);
+        h = this->head;
+        n = next;
+    }
+    sce_paf_private_free2(h);
+}
+
+// symbol: func_0001D86C
+
+template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            this->ptr->Release();
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D86C\nfunc_0001D86C = _ZN3paf10MiconRCPtrI11Mp_000094E4EaSEPS1_\n");
+
+// symbol: func_0001D8C8
+
+template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            this->ptr->Release();
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D8C8\nfunc_0001D8C8 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_\n");
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F19C);
+
+void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
+    void **temp_s0;
+    void *temp_v1;
+
+    temp_v1 = *arg2;
+    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
+    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
+    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
+    sce_paf_private_free2(temp_v1);
+    *arg0 = temp_s0;
+    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
+    return arg0;
+}
+
+Str_0000F020 &Str_0000F020::Append(const u16 *s, s32 n) {
+    u16 *p = (u16 *) sce_paf_private_malloc2((this->len + n + 1) << 1);
+    s32 newLen = this->len + n;
+
+    sce_paf_private_memcpy(p, (void *) this->buf, this->len << 1);
+    sce_paf_private_memcpy(p + this->len, (void *) s, n << 1);
+    p[this->len + n] = 0;
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    this->buf = p;
+    this->len = newLen;
+    return *this;
+}
+
+void func_0000F360(s32 *arg0, s32 arg1) {
+    *arg0 = arg1;
+    func_0001D9BC();
+}
+
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+__asm__(".globl func_0001D944\nfunc_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_\n");
+
+template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p) : ptr(p) {
+    AddRef();
+}
+
+template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
+
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->AddRef();
+    }
+}
+
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+
+__asm__(".globl func_0001D9BC\nfunc_0001D9BC = _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv\n");
+
+template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
+
+void func_0001D9DC(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABE0;
+    if (temp_v1 == 0) {
+
+    } else {
+        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABF0;
+}
+
+void func_0000F588(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABE0;
+    if (temp_v1 == 0) {
+
+    } else {
+        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABF0;
+    operator delete((void *) ((s32) arg0));
+}
+
+void func_0000F5E8(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABD0;
+    if (temp_v1 == 0) {
+
+    } else {
+        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABF0;
+}
+
+void func_0000F640(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 8);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABD0;
+    if (temp_v1 == 0) {
+
+    } else {
+        Heap_Free(M2C_FIELD(arg0, s32 *, 0xC), 0, temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0002ABF0;
+    operator delete((void *) ((s32) arg0));
+}
+
+Class_0002ABF0::~Class_0002ABF0() {
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABD0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABE0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
+
+__asm__(".globl _ZTV14Class_0002ABF0\n_ZTV14Class_0002ABF0 = D_0002ABF0 - 8\n");
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001DB84);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC20);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC2C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC54);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC64);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC68);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC6C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC70);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC74);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC78);
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F8EC);
+
+void func_0000FA0C(void) {
+    func_00006378(1, 4);
+    D_0001A9C0->PageClose(D_0002AC20);
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA40);
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FB94);
+
+void func_0000FD5C(paf::PhWidget *w) {
+    u16 text[8];
+
+    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+    {
+        Str_0000F020 s(text);
+        w->vfuncB0(&s, 0xC9);
+    }
+    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+    {
+        Str_0000F020 s(text);
+        w->vfuncB0(&s, 0x100C9);
+    }
+}
+
+void func_0000FE40(paf::PhWidget *w) {
+    float time = 200.0f;
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+
+    w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    w->SetTimeout(0x378, time, func_0000FEF8, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
+
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    D_0001A9C0->PageActivate(D_000186C8);
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FF64);
+
+void func_0000FFCC(void) {
+    func_0000FF64(1, 0xFFFF);
+}
+
+void func_0000FFEC(void) {
+    func_0000FF64(0, 0xFFFF);
+}
+#endif

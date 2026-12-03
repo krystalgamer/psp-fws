@@ -1,0 +1,614 @@
+/* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cst[100]: unmerged */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "vshmain_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
+
+/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+#endif
+
+/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
+template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+#endif
+
+/* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
+
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A548);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A558);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A564);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018180);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018398);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018498);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001855C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185D4);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009128);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009630);
+
+Unk_D_0003089C::~Unk_D_0003089C() {
+    this->unk68 = 0;
+    this->unk6C = 0;
+    delete this->unk70;
+    func_0000DD94(this);
+    this->resume.valid = 1;
+    this->resume.column = this->unk30 >> 16;
+    this->resume.item = this->unk30 & 0xFFFF;
+    sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015950);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015A70);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015B4C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015C24);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A548);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016208);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A82C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_000163A0);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016458);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016510);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_000165C8);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_000166FC);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016814);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001692C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016A0C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00016AC4);
+
+Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
+    Str_00003E3C path;
+
+    switch (m->xmbar->curList) {
+    case 2:
+        path = D_0002A590;
+        break;
+    case 3:
+        path = D_0002A600;
+        break;
+    case 4:
+        path = D_0002A5EC;
+        break;
+    default:
+        path = D_0002A5D4;
+        return path;
+    }
+    return path.Append(name, sce_paf_private_strlen(name));
+}
+
+void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
+    s32 temp_v1;
+    s32 var_s0;
+    s32 var_s2;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x90);
+    if ((temp_v1 & 0x100) == 0) {
+        if ((temp_v1 & 0x400) == 0) {
+            if (temp_v1 & 0x200) {
+                var_s0 = func_0000A620(arg0, 1);
+                var_s2 = 2;
+            } else {
+                var_s0 = func_0000A620(arg0, 0xB);
+                var_s2 = 0;
+            }
+        } else {
+            var_s0 = func_0000A620(arg0, 4);
+            var_s2 = 3;
+        }
+    } else {
+        var_s0 = func_0000A620(arg0, 8);
+        var_s2 = 4;
+    }
+    if (var_s0 < 0) {
+        var_s0 = func_0000A620(arg0, 0xB);
+        var_s2 = 0;
+    }
+    if (func_0000D738(arg0) != 0) {
+        func_000172DC(arg0, var_s2, var_s0);
+    }
+}
+
+void func_0000B22C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    paf::PhXmBar *bar = (paf::PhXmBar *) w;
+    s32 target = *(s32 *) arg;
+    s32 col = target >> 16;
+    s32 item = target & 0xFFFF;
+
+    if (bar->curList != col) {
+        if (bar->curList < col) {
+            bar->ScrollRight(100.0f, 0);
+        } else {
+            bar->ScrollLeft(100.0f, 0);
+        }
+    } else if (bar->GetFocusedItemIndex(-1) == item) {
+        bar->KillTimerCB(0x70);
+        InputDevice_PspPad_Unlock();
+    } else if (bar->GetFocusedItemIndex(-1) < item) {
+        bar->ScrollDown(100.0f, 0);
+    } else {
+        bar->ScrollUp(100.0f, 0);
+    }
+}
+
+// symbol: func_000172DC
+
+void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
+    if (a < 0 || b < 0) {
+        return;
+    }
+    m->unk28 = (a << 16) | b;
+    InputDevice_PspPad_Lock();
+    m->xmbar->SetInterval(0x70, 66.0f, func_0000B22C, &m->unk28);
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_000174C0);
+
+void func_0000B47C(Unk_D_0003089C *m) {
+    if (m->unk11D != 0) {
+        return;
+    }
+    m->unk11D = 1;
+    if (m->disc.unk4 & 0x20) {
+        func_000174C0(m, 2, 0, D_0001A1B8);
+    }
+    if (m->disc.unk4 & 0x40) {
+        func_000174C0(m, 3, 0, D_0001A350);
+    }
+    if (m->disc.unk4 & 0x10) {
+        func_000174C0(m, 4, 2, D_0001A570);
+    }
+    if (m->disc.unk28 == 0) {
+        func_000174C0(m, 4, (m->disc.unk4 & 0x10) ? 3 : 2, D_0001A680);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B860);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_000184DC);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BCA8);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C128);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C4DC);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C6F8);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C7D8);
+
+// symbol: func_0000C99C
+
+void func_0000C99C(void *a, Unk_D_0003089C *m) {
+    m->unk57 = false;
+    m->unkBC->unk4();
+    vsh::ShowButtonNavigation_Back(false);
+}
+
+s32 func_0000C9CC(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4));
+    if (temp_v0 != 0) {
+        var_v1 = func_0000E770(temp_v0, arg1);
+    }
+    return var_v1;
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CA04);
+
+void func_0000CABC(void *arg0) {
+    if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
+        func_0000CA04((Unk_D_0003089C *) arg0);
+    }
+    func_0000CAFC((s32) arg0);
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D354);
+
+void func_0001AC5C(Unk_D_0003089C *m) {
+    VmMainContent *content = m->unk70;
+
+    if (__builtin_expect(content != 0, 0)) {
+        sceVshCommonGui_57F57F40(content);
+        operator delete(content);
+        m->unk70 = 0;
+    }
+    m->unk11C = 0;
+    m->unk68 = 0;
+    m->unk6C = 0;
+    func_0000DD94(m);
+}
+
+void func_0000D560(Unk_D_0003089C *m) {
+    if (m->unk70 != 0 && m->unk11C != 0 && m->slots[0].unk0 == 0) {
+        sceVshCommonGui_1BCCB74A(m->unk70, 200.0f, 0.0f);
+    }
+}
+
+void func_0000D5B0(Unk_D_0003089C *m) {
+    if (m->unk70 != NULL && m->unk11C != 0) {
+        sceVshCommonGui_4016357A(m->unk70, 80.0f, 0.0f);
+    }
+}
+
+
+u8 func_0000D5F4(void *arg0) {
+    u8 var_v0;
+    void *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, void **, (0x70 + LAYOUT_150_P56 + LAYOUT_152_P4));
+    var_v0 = 0;
+    if (temp_v1 != NULL) {
+        var_v0 = M2C_FIELD(temp_v1, u8 *, (0x2C + LAYOUT_150_P4));
+    }
+    return var_v0;
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D60C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D6C0);
+
+s32 func_0000D738(struct Unk_D_0003089C *m) {
+    if (m->unk54 == 0 || m->unk55 == 0 || m->resume.valid != 0) {
+        return 0;
+    }
+    if (m->view->PageRoot(D_0002A66C) == 0) {
+        if (m->view->PageRoot(D_0002A678) == 0) {
+            if (m->unk57 == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+s32 func_0000D7C4(void *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (M2C_FIELD(arg0, u8 *, 0x54) != 0) {
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xBC), s32 (**)(), 0x1C)() != 0xC;
+    }
+    return var_v1;
+}
+
+s32 func_0000D804(void *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (M2C_FIELD(arg0, u8 *, 0x54) != 0) {
+        var_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0xBC), s32 (**)(), 0x1C)() != 0xC;
+    }
+    return var_v1;
+}
+
+void func_0000D844(Unk_D_0003089C *m) {
+    s32 col = m->xmbar->curList;
+
+    m->unk30 = (col << 16) | func_0000A82C(m)->unk0;
+}
+
+s32 func_0001B030(Unk_D_0003089C *m, s32 a) {
+    s32 ret;
+
+    if (a != 6) {
+        return -0x3F3;
+    }
+    ret = 2;
+    VmMusicIface *iface = (VmMusicIface *) ((paf::View *) paf::View::Find(D_0002A9B0))->GetInterface(1);
+    if (iface != 0) {
+        ret = iface->unk4();
+    }
+    return ret;
+}
+
+s32 func_0000D8EC(Unk_D_0003089C *m) {
+    s32 v = 0;
+
+    func_00010088(&m->dims, &v);
+    return v;
+}
+
+s32 func_0000D914(Unk_D_0003089C *m) {
+    s32 v = 0;
+
+    func_000100BC(&m->dims, &v);
+    return v;
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D93C);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB34);
+
+void func_0000DC08(void *arg0) {
+    M2C_FIELD(arg0, s8 *, 0x11E) = 0;
+    M2C_FIELD(arg0, s8 *, 0x74) = 0;
+    M2C_FIELD(arg0, s32 *, 0x78) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DC28);
+
+s32 func_0001BF38(Unk_D_0003089C *arg0) {
+    func_0001E5E4(&arg0->dims);
+    return 0;
+}
+
+void func_0000DCC0(Unk_D_0003089C *m) {
+    VmBarItem *item;
+    s32 id = 0;
+
+    item = func_0000A82C(m);
+    if (item != 0) {
+        id = item->unk0;
+    }
+    if (m->unkC0 == 0) {
+        VmMainC0 *c = (VmMainC0 *) operator new(sizeof(VmMainC0));
+        func_0001C6D8(c, m->view->unk1B4);
+        c->unk0 = id;
+        m->unkC0 = c;
+    } else if (m->unkC0->unk0 != id) {
+        m->unkC0->Reset();
+        m->unkC0->unk0 = id;
+    } else {
+        return;
+    }
+    if (m->unk50 == 6 && func_0001B030(m, 6) == 0) {
+        m->unk34 = 3;
+    } else if (m->cur.column == 3) {
+        m->unk34 = 1;
+    } else {
+        m->unk34 = 0;
+    }
+}
+
+void func_0000DD94(void *arg0) {
+    s32 temp_s0;
+
+    temp_s0 = M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4));
+    if (temp_s0 != 0) {
+        func_0001C8D4(temp_s0);
+        operator delete((void *) (temp_s0));
+        M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4)) = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DDE0);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFEC);
+
+s32 func_0000E1AC(s32 arg0) {
+    s32 temp_s0;
+
+    temp_s0 = func_0000E204(arg0, 4);
+    return (temp_s0 + func_0000E204(arg0, 5)) <= 0x7D000;
+}
+
+// symbol: func_0000E204
+
+template <class T> static inline s32 MiconVal(T *p) {
+    return p != 0 ? M2C_FIELD(p, s32 *, 0x10) : 0;
+}
+
+s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
+    switch (kind) {
+    case 4:
+        return MiconVal(m->unkC0->unk24.ptr);
+    case 5:
+        return MiconVal(m->unkC0->unk28.ptr);
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E24C);
+
+void func_0000E30C(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0) = -1;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    func_0000F360(arg0 + 0x18, 0);
+    func_0000F360(arg0 + 0x1C, 0);
+    func_0000F360(arg0 + 0x20, 0);
+    func_0000EFE0(arg0 + 0x24, 0);
+    func_0000F000(arg0 + 0x28, 0);
+    func_0001CA20((s32) arg0);
+    M2C_FIELD(arg0, s32 *, 4) = sce_paf_private_memalign(0x10, 0x7F800);
+    M2C_FIELD(arg0, s32 *, 8) = sce_paf_private_memalign(0x10, 0x38400);
+    M2C_FIELD(arg0, s32 *, 0xC) = sce_paf_private_memalign(0x10, 0xB400);
+}
+
+void func_0001C6D8(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0) = -1;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    func_0000F360(arg0 + 0x18, 0);
+    func_0000F360(arg0 + 0x1C, 0);
+    func_0000F360(arg0 + 0x20, 0);
+    func_0000EFE0(arg0 + 0x24, 0);
+    func_0000F000(arg0 + 0x28, 0);
+    func_0001CA20((s32) arg0);
+    M2C_FIELD(arg0, s32 *, 4) = sce_paf_private_memalign(0x10, 0x7F800);
+    M2C_FIELD(arg0, s32 *, 8) = sce_paf_private_memalign(0x10, 0x38400);
+    M2C_FIELD(arg0, s32 *, 0xC) = sce_paf_private_memalign(0x10, 0xB400);
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C788);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001C8D4);
+
+void VmMainC0::Reset() {
+    s32 i;
+
+    this->unk0 = -1;
+    this->unk18 = 0;
+    this->unk1C = 0;
+    this->unk20 = 0;
+    this->unk24 = 0;
+    this->unk28 = 0;
+    for (i = 0; i < 6; i++) {
+        this->flags[i] = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E770);
+
+/* padding after the float pool, then the offset-to-top/typeinfo words of the next object's data-only vtable (D_0002ABD0 - 8) */
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.word 0, 0, 0\n.popsection\n");
+#endif

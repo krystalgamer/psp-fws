@@ -101,6 +101,16 @@ def cst8_first(text, ver):
     return _pick(text, "cst8", r"first|last", vnum, "last") == "first"
 
 
+def cst4_first(text, ver):
+    """The unit's .rodata.cst4 (floats) was created before its .rodata (the first function with constants used only floats),
+    so SCE's linker put the float pool BEFORE the strings and jump tables; opt-in `/* cst4: first */`
+    or `/* cst4[VERS]: first */` (default: .rodata first)."""
+    vnum = int(re.match(r"\d+", str(ver))[0]) if ver is not None else None
+    if vnum is None:
+        return "/* cst4: first */" in text
+    return _pick(text, "cst4", r"first|last", vnum, "last") == "first"
+
+
 def is_cxx(text):
     """A `/* lang: c++ */` unit is C++, built by cc1plus."""
     return "/* lang: c++ */" in text
