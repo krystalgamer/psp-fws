@@ -35,6 +35,12 @@ def main():
     cfg = ROOT / "config" / ver / f"{mod}.yaml"
     from srcdir import src_dir as _sd
     src_dir = _sd(ver, mod)
+    # every address below (subsegment starts, function-start pins) is read from the current build: it must be
+    # the matching one, or the pins land at shifted addresses (bogus `NAME = addr+N` entries in func_starts)
+    built, base = ROOT / "tmp/build" / ver / f"{mod}.prx", ROOT / "tmp/baserom" / ver / f"{mod}.prx"
+    if base.exists() and (not built.exists() or built.read_bytes() != base.read_bytes()):
+        sys.exit(f"{ver}:{mod}: the current build does not match the baserom; rebuild a matching state first "
+                 f"(split_tu reads every address from tmp/build/{ver}/{mod}.elf)")
     elf = ELFFile(open(ROOT / "tmp/build" / ver / f"{mod}.elf", "rb"))
     addr = {s.name: s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols() if s.name}
     # NAME@STEM=SYM: the entry NAME of src/<mod>/<STEM>.c whose symbol is SYM (e.g. an operator= that several

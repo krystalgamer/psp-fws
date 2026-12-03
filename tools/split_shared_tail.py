@@ -3,7 +3,7 @@
 
     tools/split_shared_tail.py VER MODULE FUNC[@SRCSTEM] STEM [CFLAGS] [--no-check] [--versions=all|V1,V2,...] [--at=V:FUNC2,...]
 
---no-check: no builds before or after (current builds of every version must
+--no-check: no builds before or after (current builds of every version must match the baserom: split_tu refuses otherwise, its pins would be shifted;
 match; verify after a batch of cuts, which don't move anything).
 
 For objects linked last that were built separately (e.g. crtend's
