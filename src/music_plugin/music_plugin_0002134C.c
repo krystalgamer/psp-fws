@@ -226,7 +226,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002134C", func_00023778);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002134C", func_00023804);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002384C(void) {
+    s32 i = 8;
+    do {
+        i--;
+        __asm__ volatile("");
+    } while (i >= 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002134C", func_0002384C);
+#endif
+
+
 
 const char *func_00023864(void) {
     return "msstor0:";
