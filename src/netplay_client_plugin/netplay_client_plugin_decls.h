@@ -48,7 +48,7 @@ public:
     s32 len;
     VStr &operator=(const VStr &o);
     VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
+    VStr &Assign(const char *s);
 };
 #endif
 
