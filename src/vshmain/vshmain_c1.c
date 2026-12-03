@@ -95,10 +95,6 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C34);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C38);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C3C);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017938);
@@ -850,7 +846,16 @@ s32 func_00007F34(s32 kind) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008224);
+void func_00008224(void) {
+    D_0003089C->unk55 = 1;
+    func_0000840C(10);
+    paf::PhXmBar *x = D_0003089C->xmbar;
+    float a = 200.0f;
+    float b = 1.0f;
+    x->SetTopAlpha(b, a, 0.0f);
+    D_0003089C->xmbar->SetFocus(0, false);
+    D_0001A9C0->PageActivate(D_00017FF0);
+}
 
 void func_00013668(void) {
     func_00015950(D_0003089C);
