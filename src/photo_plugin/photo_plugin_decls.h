@@ -781,7 +781,7 @@ inline Str_0000389C operator+(const Str_0000389C &a, const Str_0000389C &b) {
 /* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
 class Class_00024EC8 {
 public:
-    Class_00024EC8(const Str_0000389C &n) : name(n) {}
+    Class_00024EC8(Str_0000389C n, const VAlloc &a = VAlloc()) : name(n) {}
     virtual ~Class_00024EC8();
     Str_0000389C name;          /* +0x04 */
 };

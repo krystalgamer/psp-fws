@@ -173,7 +173,7 @@ inline Class_00024EC8::~Class_00024EC8() {
 }
 
 /* func_0001F6D0 (C2) and func_0001F770 (C1) */
-Class_000250E8::Class_000250E8(s32 x) : Class_00024EC8(PhStrTmp14(D_000250A8).str), child(0) {
+Class_000250E8::Class_000250E8(s32 x) : Class_00024EC8(Str_0000389C(D_000250A8)), child(0) {
     unk10 = x;
 }
 
