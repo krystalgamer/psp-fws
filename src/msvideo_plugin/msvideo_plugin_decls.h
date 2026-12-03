@@ -3774,6 +3774,101 @@ public:
 
 typedef float f32;
 
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
+extern "C" s32 func_00013C0C(s32, u8);
+extern "C" s32 func_00013D38(s32, u8);
+extern "C" s32 func_000114E8(s32, u8);
+extern "C" s32 func_00011748_v100(s32, u8);
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -5274,7 +5369,7 @@ s32 func_00012288(s32, s32, s32);
 s32 func_0001234C(s32 arg0);
 s32 func_00012380(s32, s32);
 s32 func_00012524(s32 arg0);
-s32 func_0001252C(s32 arg0);
+s32 func_0001252C(s32 arg0, s32 arg1, s8 arg2);
 s32 func_00012534(s32 arg0);
 s32 func_0001253C(s32 arg0);
 s32 func_00012544(s32 arg0);
@@ -5301,8 +5396,10 @@ void func_00012B48(s32 arg0, s32 arg1);
 void func_00012C4C(s32 arg0);
 M2C_UNK func_00012C54(s32);
 void func_00012C68(s32 arg0);
+void func_00012C84(s32 a, u8 b);
 void func_00012CA4(s32 arg0, s32 arg1);
 void func_00012CC0(s32 arg0, s32 arg1);
+void func_00012CDC(s32 a, u8 b);
 void func_00012CFC(s32 arg0, s32 arg1, s32 arg2);
 void func_00012D18(s32 arg0, s32 arg1, s32 arg2);
 void func_00012D34(s32 arg0);
@@ -5317,11 +5414,18 @@ void func_00012E80(s32 arg0, s32 arg1);
 s32 func_00012F14(s32);
 void func_00012F84(s32 arg0);
 void func_00012FA0(s32 arg0);
+void func_00012FBC(s32 a, u8 b);
 void func_00012FDC(s32 arg0, s32 arg1);
 void func_00012FF8(s32 arg0, s32 arg1);
+void func_00013014(s32 a, u8 b);
 void func_00013034(s32 arg0, s32 arg1, s32 arg2);
 void func_00013050(s32 arg0);
+void func_0001306C(s32 a);
 s32 func_000130A0(s32);
+void func_000130F4(s32 a);
+void func_00013110(s32 a);
+void func_0001312C(s32 a);
+void func_00013148(s32 a);
 void func_00013164(s32 arg0, s32 arg1);
 void func_00013180(s32 arg0, s32 arg1);
 void func_0001319C(s32 arg0, s32 arg1);
@@ -5341,13 +5445,23 @@ void func_000132EC(s32 arg0);
 void func_00013308(s32 arg0, s32 arg1);
 void func_00013324(s32 arg0);
 void func_00013340(s32 arg0, s32 arg1);
+void func_0001335C(s32 a);
 void func_00013378(s32 arg0, s32 *arg1);
+void func_00013394(s32 a);
+void func_000133B0(s32 a);
 s32 func_000133C8(s32, s32);
 void func_000133CC(s32 arg0);
 void func_000133E8(s32 arg0, s32 arg1, s32 arg2);
 void func_00013404(s32 arg0);
+void func_00013420(s32 a);
 void func_0001343C(s32 arg0);
 void func_00013458(s32 arg0);
+void func_00013474(s32 a);
+void func_00013490(s32 a, s32 b, s8 c);
+void func_000134B0(s32 a);
+void func_000134CC(s32 a);
+void func_000134E8(s32 a);
+void func_00013504(s32 a);
 void func_00013520(s32 arg0);
 void func_0001353C(s32 arg0);
 void func_00013558(s32 arg0);
