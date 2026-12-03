@@ -1595,15 +1595,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B53C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B6A8);
+Str_0000389C PhBaseName(Class_00024FE0 *o) __asm__("func_0001C328");
+
+Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
+    : Class_00024FE0(PhBaseName(c), x), child(c) {
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D228);
 #endif
 
-#if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B7C0);
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN19Class_00023FE0_v100C1EP14Class_00024FE0i);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -757,6 +757,10 @@ public:
         len = 0;
         Assign(s);
     }
+    Str_0000389C(const VAlloc &a = VAlloc()) : alloc(a) {
+        buf = &PRX_ZERO;
+        len = 0;
+    }
     ~Str_0000389C();
     Str_0000389C(const Str_0000389C &o) {
         buf = &PRX_ZERO;
@@ -782,8 +786,12 @@ public:
 /* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
 class Class_00025008 {
 public:
+    Class_00025008(Str_0000389C n, s32 x) : name(n), unk10(x), unk14(0), unk18(0) {}
     virtual ~Class_00025008();
     Str_0000389C name;          /* +0x04 */
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
 };
 #endif
 
@@ -792,7 +800,6 @@ public:
 class Class_00024FA8 : public Class_00025008 {
 public:
     virtual ~Class_00024FA8();
-    u8 unk10[0xC];
     Str_0000389C name2;         /* +0x1C */
 };
 #endif
@@ -1559,21 +1566,40 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a rectangle-like block of halfwords (real type unknown) */
+struct PhQuadS16 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    s32 unkC;
+    PhQuadS16() : unk2(0), unk4(0), unk6(0), unk8(0), unkA(0), unkC(0) { unk0 = 0; }
+};
 /* vtable _ZTV14Class_00024FE0 is data (vptr = label - 8 + 8) */
 class Class_00024FE0 : public Class_00025008 {
 public:
+    Class_00024FE0(const Str_0000389C &n, s32 x) : Class_00025008(n, x), unk1C(0), unk20(0), unk24(0), unk28(0), unk3C(0), unk50(0) {}
     virtual ~Class_00024FE0();
-    u8 unk10[0x30];
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    s16 unk28;
+    PhQuadS16 unk2C;            /* +0x2C */
+    s32 unk3C;
     Arr_0001362C arr;           /* +0x40 */
+    s32 unk50;
 };
+typedef char chk_Class_00024FE0[(sizeof(Class_00024FE0) == 0x54) ? 1 : -1];
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV19Class_00023FE0_v100 is data (vptr = label - 8 + 8) */
 class Class_00023FE0_v100 : public Class_00024FE0 {
 public:
+    Class_00023FE0_v100(Class_00024FE0 *c, s32 x);
     virtual ~Class_00023FE0_v100();
-    u8 unk50[0x4];
     Class_00024FE0 *child;      /* +0x54 */
     Str_0000389C name;          /* +0x58 */
 };
@@ -1584,7 +1610,6 @@ public:
 class Class_00025040 : public Class_00024FE0 {
 public:
     virtual ~Class_00025040();
-    u8 unk50[0x4];
     Class_00024FE0 *child;      /* +0x54 */
 };
 #endif
@@ -2652,9 +2677,18 @@ struct Class_ {
 struct Class_00023FE0_v100 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x30];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0x3];
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    s16 unk28;
+    u8 pad2A[0x12];
+    s32 unk3C;
     u8 pad40[0x10];
-    u8 unk50[0x4];
+    s32 unk50;
 };
 struct Class_00023FE0_v100_b2 {
     void *vptr;
@@ -2698,22 +2732,28 @@ struct Class_00024EC8_2 {
 struct Class_00024EF0 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0xC];
-    u8 pad1C[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0xF];
     u8 unk28[0x14];
 };
 struct Class_00024F30 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0xC];
-    u8 pad1C[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0xF];
     u8 unk28[0x14];
 };
 struct Class_00024F70 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0xC];
-    u8 pad1C[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0xF];
     u8 unk28[0x14];
 };
 struct Class_00024F70_2 {
@@ -2722,7 +2762,9 @@ struct Class_00024F70_2 {
 struct Class_00024FA8 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
 };
 struct Class_00024FA8_2 {
     void *vptr;
@@ -2730,13 +2772,28 @@ struct Class_00024FA8_2 {
 struct Class_00024FE0 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x30];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0x3];
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    s16 unk28;
+    u8 pad2A[0x12];
+    s32 unk3C;
+    u8 pad40[0x10];
+    s32 unk50;
 };
 struct Class_00024FE0_2 {
     void *vptr;
 };
 struct Class_00025008 {
     void *vptr;
+    u8 pad4[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
 };
 struct Class_00025008_2 {
     void *vptr;
@@ -2759,15 +2816,26 @@ struct Class_00025020_3 {
 struct Class_00025040 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x30];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0x3];
+    s32 unk1C;
+    s32 unk20;
+    void *unk24;
+    s16 unk28;
+    u8 pad2A[0x12];
+    s32 unk3C;
     u8 pad40[0x10];
-    u8 unk50[0x4];
+    s32 unk50;
 };
 struct Class_00025068 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0xC];
-    u8 pad1C[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
+    u8 pad19[0xF];
     u8 unk28[0x14];
 };
 struct Class_000250D0 {
@@ -2788,7 +2856,9 @@ struct Class_000250E8_2 {
 struct Class_000260E8 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0xC];
+    s32 unk10;
+    s32 unk14;
+    u8 unk18;
 };
 struct Class_00026158 {
     void *vptr;

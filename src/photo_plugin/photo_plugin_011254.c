@@ -216,10 +216,10 @@ void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
 
-void func_0001361C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0001362C::Arr_0001362C(const Arr_0001362CAlloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
 Arr_0001362C::~Arr_0001362C() {
