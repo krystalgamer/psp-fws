@@ -1848,7 +1848,13 @@ void func_00021B3C(void *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern const char k_00043734[0x14] __asm__("D_00043734") = "0041";
+extern "C" s32 func_00021B64(s32 arg0, s32 *arg1) {
+    *arg1 = sce_paf_private_atoi(k_00043734);
+    return 0;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021B64);
 #endif
 
@@ -4877,7 +4883,16 @@ __asm__(".globl _ZTV14Class_00043B98\n_ZTV14Class_00043B98 = D_00043B98 - 8\n");
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern const char k_00043BC8[0xC] __asm__("D_00043BC8") = "IN_time: ";
+extern const char k_00043BD4[0xC] __asm__("D_00043BD4") = "OUT_Time:";
+extern "C" void func_00029288(s32 arg0, s32 arg1) {
+    func_000290E0((s32) k_00043BC8, arg1 + 0x24);
+    func_000290E0((s32) k_00043BD4, arg1 + 0x2C);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029288);
+#endif
 
 void func_000292CC(s32 arg0, s32 arg1) {
     func_000290E0((s32)"mark_time_stamp:", arg1 + 0xC);
