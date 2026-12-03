@@ -57,8 +57,6 @@ segments:
       - [0xA4, c, photo_plugin]
       - [0x34DC, c, photo_plugin_00345C]
       - [0x4178, c, photo_plugin_017178]
-      - [0xE218, c, photo_plugin_00E198]
-      - [0xE34C, c, photo_plugin_00E6E4]
       - [0xFCD4, c, photo_plugin_00FC54]
       - [0x112D4, c, photo_plugin_011254]
       - [0x16B34, c, photo_plugin_016AB4]
@@ -91,7 +89,7 @@ segments:
       - { start: 0x21944, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x21CF8, type: rodata, name: ctors, linker_section: .ctors }
       - { start: 0x21CFC, type: .rodata, name: photo_plugin, linker_section: .ctors }
-      - { start: 0x21D00, type: .rodata, name: photo_plugin_00E6E4, linker_section: .ctors }
+      - { start: 0x21D00, type: .rodata, name: photo_plugin_017178, linker_section: .ctors }
       - { start: 0x21D04, type: .rodata, name: photo_plugin_00FC54, linker_section: .ctors }
       - { start: 0x21D08, type: rodata, name: ctors_21D08, linker_section: .ctors }
       - { start: 0x21D0C, type: .rodata, name: photo_plugin_01BA0C, linker_section: .ctors }
@@ -100,7 +98,7 @@ segments:
       - { start: 0x21D18, type: rodata, name: ctors_21D18, linker_section: .ctors }
       - { start: 0x21D1C, type: rodata, name: dtors, linker_section: .dtors }
       - { start: 0x21D20, type: .rodata, name: photo_plugin, linker_section: .dtors }
-      - { start: 0x21D24, type: .rodata, name: photo_plugin_00E6E4, linker_section: .dtors }
+      - { start: 0x21D24, type: .rodata, name: photo_plugin_017178, linker_section: .dtors }
       - { start: 0x21D28, type: .rodata, name: photo_plugin_00FC54, linker_section: .dtors }
       - { start: 0x21D2C, type: rodata, name: dtors_21D2C, linker_section: .dtors }
       - { start: 0x21D30, type: .rodata, name: photo_plugin_01BA0C, linker_section: .dtors }
@@ -112,7 +110,6 @@ segments:
       - [0x21D48, .rodata, photo_plugin]
       - [0x2266C, .rodata, photo_plugin_00345C]
       - [0x22684, .rodata, photo_plugin_017178]
-      - [0x23588, .rodata, photo_plugin_00E6E4]
       - [0x235E8, .rodata, photo_plugin_00FC54]
       - [0x236E0, .rodata, photo_plugin_011254]
       - [0x23F20, .rodata, photo_plugin_016AB4]
@@ -135,7 +132,7 @@ segments:
       - [0x24390, data, photo_plugin_data]
       - { start: 0x246F0, type: bss, vram: 0x24670, name: bss_24670 }
       - { start: 0x246F0, type: .bss, vram: 0x2468C, name: photo_plugin }
-      - { start: 0x246F0, type: .bss, vram: 0x246A4, name: photo_plugin_00E6E4 }
+      - { start: 0x246F0, type: .bss, vram: 0x246A4, name: photo_plugin_017178 }
       - { start: 0x246F0, type: .bss, vram: 0x24710, name: photo_plugin_00FC54 }
       - { start: 0x246F0, type: bss, vram: 0x2473C, name: bss_2473C }
       - { start: 0x246F0, type: .bss, vram: 0x248D0, name: photo_plugin_01BA0C }
