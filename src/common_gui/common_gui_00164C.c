@@ -98,7 +98,29 @@ void vsh::ContentInfo::Hide(float t1, float t2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002128);
+/* 1.50 calls this ContentInfo::Half */
+void func_00002128(vsh::ContentInfo *info, float t1, float t2) {
+    if (info->unk2C == 0) {
+        return;
+    }
+    if ((u32)(info->unk28 - 2) >= 3) {
+        if (info->unk14 != 0) {
+            info->unk14->SetAnim(0x1000003, t1, t2, 0, vec4(2.0f, 0.0f, 0.0f, 1.0f));
+        } else if (info->unk8 != 0) {
+            info->unk8->SetAnim(0x1000003, t1, t2, 0, vec4(2.0f, 0.0f, 0.0f, 1.0f));
+        }
+        if (info->unkC != 0) {
+            info->unkC->SetAnim(0x1000002, t1, t2, 0, vec4(1.0f, 1.0f, 1.0f, 0.2f));
+        }
+    }
+    if (info->unk10 != 0) {
+        info->unk10->SetAnim(0x1000003, t1, t2, 0, vec4(0.2f, 0.2f, 0.2f, 0.2f));
+        info->unk10->SetLabelAlpha(0.0f, t1, t2);
+    }
+    if (info->unk18 != 0) {
+        info->unk18->SetAnim(0x1000003, t1, t2, 0, vec4(0.2f, 0.0f, 0.0f, 1.0f));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4HomeEff);
 
@@ -160,7 +182,27 @@ void vsh::ContentInfo::Delete(float t1, float t2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002BF0);
+void func_00002BF0(vsh::ContentInfo *info, float t1, float t2) {
+    info->unk28 = 4;
+    info->unk40 = vec4(144.0f, 80.0f, 0.0f, 1.0f);
+    info->unk30 = vec4(-158.0f, 45.0f, 0.0f, 1.0f);
+    if (info->unk4 != 0) {
+        info->unk4->SetAnim(0x1000001, t1, t2, 4, info->unk30);
+    }
+    if (info->unk14 != 0) {
+        float t = t1 != 0.0f ? t1 : 80.0f;
+        info->unk14->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (info->unk8 != 0) {
+        float t = t1 != 0.0f ? t1 : 80.0f;
+        info->unk8->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (info->unkC != 0) {
+        info->unkC->SetAnim(0x1000002, t1, t2, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    }
+    if (info->unk10 != 0) {
+        info->unk10->SetLabelAlpha(0.0f, t1, t2);
+    }
+}
 
 void func_00002DC0(vsh::ContentInfo *info, const vec4 &v, float t1, float t2) {
     paf::PhWidget *icon;
