@@ -5223,6 +5223,7 @@ void func_00009594(s32 **arg0);
 void func_00009A58(s32 **arg0);
 void func_00009A68(s32 **arg0);
 s32 func_00009A90(void);
+extern "C" s32 func_00009A98(void);
 s32 func_00009AA8(void);
 s32 func_00009AB0(void);
 s32 func_00009AB8(void);

@@ -1407,7 +1407,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020740);
 Class_00063FA0::~Class_00063FA0() {
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020888);
+extern "C" int func_00020888(paf::PhWidget *arg0, const char *arg1) {
+    if (D_00065D48 == (s32) arg1) {
+        return 1;
+    }
+    return arg0->paf::PhWidget::IsInherit(arg1);
+}
 #endif
 
 #if FW_VERSION < 201
