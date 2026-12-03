@@ -6858,7 +6858,7 @@ s32 func_0003B4AC(struct Unk_func_00039778_0 *arg0, s32 *arg1);
 s32 func_0003B4CC(s32);
 s32 func_0003B5BC(s32, s32);
 s32 func_0003B68C(s32, s32);
-s32 func_0003B6DC(s32);
+s32 func_0003B6DC(s32 arg0, s32 *arg1);
 s32 func_0003B708(struct Unk_func_00039854_0 *arg0, s32 arg1);
 s32 func_0003B760(s32);
 s32 func_0003B7D0(s32, s32, s32);

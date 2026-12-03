@@ -706,7 +706,14 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001DA4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001AFC_v100);
+s32 func_00001AFC_v100(s32 arg0) {
+    s32 r = 0;
+    s32 p = *(s32 *) (arg0 + 0x24);
+    if (p != 0) {
+        r = func_0000A21C((void *) p);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001B34);
 #endif

@@ -4,6 +4,8 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
+s32 func_0003B6DC_a(s32) __asm__("func_0003B6DC");
+
 #if FW_VERSION >= 201 && FW_VERSION < 280
 s32 func_00038F84(void **arg0) {
     s32 var_v1;
@@ -544,7 +546,7 @@ s32 func_0002C7AC(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B6DC(arg0);
+        var_v1 = func_0003B6DC_a(arg0);
     }
     return var_v1;
 }
@@ -726,7 +728,7 @@ s32 func_00039828(s32 arg0) {
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003B6DC(arg0);
+        var_v1 = func_0003B6DC_a(arg0);
     }
     return var_v1;
 }
