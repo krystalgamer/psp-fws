@@ -2236,7 +2236,7 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View12GetInterfaceEi);
 #endif
 
 #if FW_VERSION < 201
-int paf::View::SetInterface(int id, void *p) {
+void paf::View::SetInterface(int id, void *p) {
     *func_0000ADF0(interfaces, &id) = p;
 }
 #else

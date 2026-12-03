@@ -217,7 +217,7 @@ public:
     int GetWidget(void*) const;
     int PageInactivate(void*);
     void SetEventHandler(paf::EventFunctionEntry const*);
-    int SetInterface(int, void*);
+    void SetInterface(int, void*);
     int GetTopPage() const;
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
     s32 PageRoot(void*) const;
