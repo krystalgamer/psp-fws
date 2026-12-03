@@ -61,6 +61,7 @@ public:
     int SelectOut(float);
     int FocusOut(float);
     void SetOtherItemAlpha(float, float, float);
+    void SetInfoImageAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
 };
