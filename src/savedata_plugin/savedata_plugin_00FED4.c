@@ -64,7 +64,7 @@ void func_00012A24(s32 arg0, s32 arg1)
 }
 
 void func_00012A7C(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
+    if (__builtin_expect(arg1 != 0, 1)) {
         func_00012ECC(arg1, 0, 0, arg0);
     }
 }
