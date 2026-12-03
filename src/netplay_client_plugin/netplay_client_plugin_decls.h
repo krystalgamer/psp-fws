@@ -404,6 +404,8 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;
+    VMapNode(VMapNode *p, const VMapPair &pair) : parent(p), left(0), right(0), kv(pair), red(1) {}
 };
 #endif
 
@@ -434,6 +436,7 @@ public:
     VMapNode *First() __asm__("func_000034B8");
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00003280");
+    void Rebalance(VMapNode *n) __asm__("func_000034F0");
     VMapInsertResult Insert(const VMapPair &kv);
     VMapIter End() {
         return VMapIter(0);
