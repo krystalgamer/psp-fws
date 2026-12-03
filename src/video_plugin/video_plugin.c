@@ -719,7 +719,10 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001C30);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001C70);
+void func_00001C70(s32 arg0, s32 arg1) {
+    s32 t = *(s32 *)(arg1 + 0x10);
+    func_0000FDA0(*(s32 *)(arg1 + 0xC), t);
+}
 #endif
 
 #if FW_VERSION < 260
@@ -3038,7 +3041,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000A254);
 Class_00041668::~Class_00041668() {
 }
 
+#if FW_VERSION < 260
+extern "C" int func_0000A378(paf::PhWidget *arg0, const char *arg1) {
+    if (D_000453A8 == (s32) arg1) {
+        return 1;
+    }
+    return arg0->paf::PhWidget::IsInherit(arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000A378);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -8173,7 +8185,13 @@ void func_0001FBEC(s32 arg0) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_0001FC08(s32 arg0) {
+    func_000369B0(arg0 + 0x200, 0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001FC08);
+#endif
 #endif
 
 #if FW_VERSION == 260
@@ -8183,7 +8201,13 @@ void func_0001FC08(s32 arg0) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_0001FC28(s32 arg0) {
+    func_000369B0(arg0 + 0x200, 0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0001FC28);
+#endif
 #endif
 
 #if FW_VERSION == 260
