@@ -1176,6 +1176,65 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
+class VStr {
+public:
+    char *buf;
+    s32 len;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s, s32 n);
+};
+#endif
+#ifdef __cplusplus
+extern "C" int sce_paf_private_strcmp(const char *a, const char *b);
+extern "C" char PRX_ZERO;
+/* VMap's string (the VStr with the copy/assign the map's pair needs) */
+class VMapStr : public VStr {
+public:
+    s32 unk8;
+    VMapStr(const VMapStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
+    VMapStr &operator=(const VMapStr &o) {
+        VStr::operator=(o);
+        return *this;
+    }
+};
+/* the map's key comparison (a functor with an empty user dtor: each use takes a frame slot) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const VStr &a, const VStr &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+/* the map's value (real type unknown; holds a string at +8) */
+struct VMapVal {
+    enum Type { Int, Float, String };
+    Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
+    s32 unk4;
+    VMapStr str;
+};
+struct VMapPair {
+    VMapStr key;
+    VMapVal val;
+};
+struct VMapNode {
+    VMapNode *parent;
+    VMapNode *left;
+    VMapNode *right;
+    VMapPair kv;
+    s8 red;                 /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+#endif
+
+#ifdef __cplusplus
 struct VMapNode;
 struct VMapPair;
 #endif
@@ -1202,18 +1261,8 @@ public:
     VMapNode *root;
     s32 count;
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00005430");
+    void Rebalance(VMapNode *n) __asm__("func_000056A0");
     VMapInsertResult Insert(const VMapPair &kv);
-};
-#endif
-
-#ifdef __cplusplus
-/* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
-class VStr {
-public:
-    char *buf;
-    s32 len;
-    VStr &operator=(const VStr &o);
-    VStr &Assign(const char *s, s32 n);
 };
 #endif
 
@@ -1355,6 +1404,7 @@ typedef struct Rc_00005294 Rc_00005294;
 typedef struct Str_00001834 Str_00001834;
 typedef struct Str_00001A30 Str_00001A30;
 typedef struct VMap VMap;
+typedef struct VMapStr VMapStr;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 typedef struct VidQueOwner_14 VidQueOwner_14;
@@ -1723,6 +1773,11 @@ struct Str_00001A30 {
 };
 struct VMap {
     void *vptr;
+};
+struct VMapStr {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
 };
 struct VStr {
     void *vptr;
