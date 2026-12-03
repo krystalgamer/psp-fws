@@ -81,7 +81,30 @@ s32 module_stop(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_0000015C(paf::View *view) {
+    D_0000F140 = view;
+    paf::View *parent = (paf::View *) paf::View::Find(D_00011720);
+    if (parent != 0) {
+        OskParentIf *itf = (OskParentIf *) parent->GetInterface(1);
+        if (itf != 0) {
+            itf->SetView(D_0000F140);
+            itf->GetTextColor(&D_0000F294, &D_0000F298, &D_0000F29C, 0);
+        }
+    }
+    D_0000F140->SetEventHandler(D_0000E2E8);
+    view->SetInterface(1, D_0000D378);
+    D_0000F170 = 1;
+    view->unk90 = 0;
+    view->unk94 = 0;
+    if (parent != 0) {
+        view->sound98 = parent->GetSound(D_00011730);
+        view->sound9C = parent->GetSound(D_00011730);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000015C);
+#endif
 
 #if FW_VERSION == 352
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000118A0_v352);

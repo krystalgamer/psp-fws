@@ -727,6 +727,7 @@ class Class_00021340 {
 public:
     Class_00021340();
     virtual ~Class_00021340();
+    virtual void vfunc08(paf::View *view, int a); /* vtable +0x8 */
     void Release() __asm__("func_00011C78");
     Str_00011150 unk4;
     s32 unk10;
@@ -751,6 +752,8 @@ class Class_00020768 : public Class_00021340 {
 public:
     Class_00020768();
     virtual ~Class_00020768();
+    s32 unk54;
+    void *unk58;
 };
 #endif
 
@@ -831,6 +834,13 @@ typedef struct SuRdr {
     s32 unk134;
     s32 count;
 } SuRdr;
+
+/* the system_plugin's interface 1 (page attach hooks) */
+typedef struct SuViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} SuViewHooks;
 
 struct Unk_D_00022EE0 {
     u8 pad0[0x58];
@@ -1703,6 +1713,9 @@ struct Class_00020768 {
     u8 unk50;
     u8 unk51;
     u8 unk52;
+    u8 pad53[0x1];
+    s32 unk54;
+    void *unk58;
 };
 struct Class_00020A08 {
     void *vptr;
@@ -2056,9 +2069,18 @@ extern const char D_00021688[];  /* "pDirName != NULL" */
 extern const char D_0002169C[];  /* "libsavedata_util.c" */
 extern func_ptr D_00021734[];
 extern M2C_UNK D_0002197C;
+#if FW_VERSION == 100
+extern u8 D_00021AA8[];
+#endif
+#if FW_VERSION == 100
+extern const paf::EventFunctionEntry D_00021AB8[];
+#endif
 extern char D_00021AE8[];  /* "topmenu_plugin" */
 extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
+#if FW_VERSION == 100
+extern paf::View *D_00021C9C;
+#endif
 extern s8 D_00021CA4;
 extern s32 D_00021CA8;
 extern s32 D_00021CB0;
@@ -2258,6 +2280,9 @@ void func_0000015C_v250(void);
 void func_0000015C_v260(void);
 void func_00000164(void);
 u8 func_00000170(void);
+#ifdef __cplusplus
+void func_000001D0(paf::View *view);
+#endif
 void func_000002A0(void);
 void func_0000030C(void);
 void func_00000348(s32 arg0);

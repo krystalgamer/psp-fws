@@ -298,6 +298,7 @@ public:
     u8 unk52;
     Class_0001FD00();
     virtual ~Class_0001FD00();
+    virtual int vfunc08(paf::View *view, void *param); /* vtable +0x8: init from the dialog param */
     s32 Release() __asm__("func_00010A8C");
 };
 #endif
@@ -985,6 +986,18 @@ public:
 };
 #endif
 
+#if defined(__cplusplus) && FW_VERSION == 100
+/* paf::View::Argument as returned by GetArg (type, value, string form) */
+class SuArg {
+public:
+    s32 type;
+    s32 value;
+    SuMem_00000464 str;
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+SuArg SuViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
 #ifdef __cplusplus
 /* an array of 12-byte strings {data, count, capacity} (real class unknown) */
 struct SuArrM {
@@ -1002,6 +1015,14 @@ struct SuCb12 {
     void *b;
 };
 #endif
+
+/* the common dialog parameter block (only the fields used here) */
+typedef struct SuDlgParam {
+    u8 unk0[0x1C];
+    s32 result;     /* 0x1C */
+    u8 unk20[0x10];
+    s32 mode;       /* 0x30 */
+} SuDlgParam;
 
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
 typedef struct SuEntry34 {
@@ -1118,6 +1139,13 @@ public:
     Arr_00015310 unk4;
 };
 #endif
+
+/* the system_plugin's interface 1 (page attach hooks) */
+typedef struct SuViewHooks {
+    void *unk0[7];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+} SuViewHooks;
 
 #ifdef __cplusplus
 /* PhHandler::KillTimerCB seen as void: its unused int result changes the next pseudo's register (819C) */
@@ -1836,6 +1864,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhXmList PhXmList;
 typedef struct Rc_000156E0 Rc_000156E0;
 typedef struct Str_000015CC Str_000015CC;
+typedef struct SuArg SuArg;
 typedef struct SuMem_00000464 SuMem_00000464;
 typedef struct SuMem_00011F6C SuMem_00011F6C;
 typedef struct SuMem_00012980 SuMem_00012980;
@@ -2200,6 +2229,9 @@ struct Rc_000156E0 {
 struct Str_000015CC {
     void *vptr;
 };
+struct SuArg {
+    void *vptr;
+};
 struct SuMem_00012980 {
     void *vptr;
 };
@@ -2261,6 +2293,12 @@ extern const char D_0001FDB8[];  /* "%s/%s/%s" */
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern const char D_0002005C[];  /* "libsavedata_util.c" */
 extern M2C_UNK D_000202C8;
+#if FW_VERSION == 100
+extern u8 D_00020468[];
+#endif
+#if FW_VERSION == 100
+extern const paf::EventFunctionEntry D_00020478[];
+#endif
 extern const char *D_00020530[];  /* SFO key names */
 extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
@@ -2493,6 +2531,9 @@ void func_000001B4(void);
 #endif
 s32 func_000001C0(void);
 u8 func_000001D8(void);
+#ifdef __cplusplus
+void func_000001E4(paf::View *view);
+#endif
 void func_000003B8(s32 arg0);
 void func_000003D8(void);
 void func_00000404(void);

@@ -376,7 +376,35 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002FC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_0000037C(paf::View *view) {
+    D_000209FC = (s32) view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    D_00020A04 = (s32) SaViewGetArg((paf::View *) D_000209FC, "common_dialog_param");
+    SuDlgParam *param = (SuDlgParam *) D_00020A04;
+    if (param != 0 && param->mode < 0) {
+        param->result = 0x80110300;
+        D_00020A01 = 1;
+    }
+    view->SetInterface(1, D_00020898);
+    sce_paf_private_memset(&D_00020A08, 0, sizeof(D_00020A08));
+    D_00020A08.unk0 = (void *) func_0000BBF8;
+    D_00020A08.unk4 = (void *) func_0000BC14;
+    D_00020A08.unk8 = (void *) func_0000BC30;
+    D_00020A08.printf = (s32 (*)(const char *, ...)) sce_paf_private_printf;
+    func_0001151C((s32) &D_00020A08);
+    func_0001156C(5, 0x800);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000037C);
+#endif
 
 void func_000004DC(s32 arg0) {
     if (D_00020A01 == 0) {

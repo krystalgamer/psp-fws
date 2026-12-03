@@ -733,7 +733,11 @@ extern char D_0000F158[];
 extern s32 D_0000F164;
 extern SceUtilityOskParams *D_0000F168;
 extern s32 D_0000F16C;
+#ifdef __cplusplus
+extern bool D_0000F170;
+#else
 extern s8 D_0000F170;
+#endif
 extern paf::PhWidget *D_0000F174;
 extern s32 D_0000F178;
 extern s32 D_0000F17C;
@@ -915,6 +919,9 @@ s32 _ZN3paf4View12PageActivateEPKc(void);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
 s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_func_0000C800_0 *arg0);
 M2C_UNK func_00000000(...);
+#ifdef __cplusplus
+void func_0000015C(paf::View *view);
+#endif
 void func_0000025C(paf::View *view);
 void func_00000330(void);
 s32 func_00000338(void *arg0, s32 arg1);
