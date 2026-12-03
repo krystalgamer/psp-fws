@@ -210,7 +210,17 @@ s32 func_00002534(s32 a, s32 b, s32 c) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_000025AC);
+s32 func_000025AC(u8 **out) {
+    while (D_00003E2C == 0) {
+        if (D_00004600 < 0) {
+            *out = 0;
+            return D_00004600;
+        }
+        paf::Sleep(1000);
+    }
+    *out = D_00003E38;
+    return 0;
+}
 
 s32 func_00001CC4(s32 arg0) {
     s32 ret;
@@ -260,7 +270,7 @@ s32 func_00001D30(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 fail:
     if (args != 0) {
-        sce_paf_private_free((s32) args);
+        sce_paf_private_free(args);
     }
     return err;
 }

@@ -13,35 +13,6 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
-namespace vsh {
-    int ShowButtonNavigation_Enter(bool);
-    class MessageDialog {
-    public:
-        int HideDelete();
-    };
-    int ShowButtonNavigation_Back(bool);
-    void Infobar_Close();
-}
-}
-extern "C++" {
-namespace vsh {
-    int GetString_Cancel();
-}
-}
-extern "C++" {
-namespace paf {
-    void Sleep(int);
-}
-}
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
 namespace paf {
 class PhScene : public PhWidget {
 public:
@@ -79,7 +50,7 @@ typedef struct {
 typedef struct NsuSendJob {
     s32 size;
     s32 arg;
-    s32 (*read)(s32 arg);
+    s32 (*read)(s32 arg, s32 size, s32 *out);
 } NsuSendJob;
 
 typedef struct NsuSysIface {
@@ -104,6 +75,11 @@ public:
         buf = (u16 *) &PRX_ZERO;
         len = 0;
     }
+    Str_000017D0(const u16 *s) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        Assign(s);
+    }
     ~Str_000017D0();
     Str_000017D0 &Assign(const u16 *s) __asm__("func_00001528");
     Str_000017D0 &Assign(const u16 *s, s32 n) __asm__("func_000018EC");
@@ -117,6 +93,44 @@ public:
     ~Str_000017D0();
 };
 #endif
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+enum Locale {};
+#endif
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+    class MessageDialog {
+    public:
+        int HideDelete();
+    };
+    int ShowButtonNavigation_Back(bool);
+    void Infobar_Close();
+}
+}
+extern "C++" {
+namespace vsh {
+    int GetString_Cancel();
+}
+}
+extern "C++" {
+namespace paf {
+    void Sleep(int);
+}
+}
+extern "C++" {
+namespace vsh {
+#if FW_VERSION == 100
+    Str_000017D0 SetButtonNavigationString_Enter(wchar_t const*);
+    int GetString_Enter(Locale locale);
+    Str_000017D0 SetButtonNavigationString_Back(wchar_t const*);
+#else
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+#endif
+}
+}
 #endif
 
 #ifdef __cplusplus
@@ -432,8 +446,22 @@ struct VStr {
 
 extern s8 D_0000375C;
 extern s8 D_00003770;
+#if FW_VERSION == 100
+extern const char D_000037C0[];
+#else
 extern M2C_UNK D_000037C0;
+#endif
+#if FW_VERSION == 100
+extern const char D_000037D0[];
+#endif
+#if FW_VERSION == 100
+extern const char D_000037E4[];
+#else
 extern M2C_UNK D_000037E4;
+#endif
+#if FW_VERSION == 100
+extern const char D_000037F8[];
+#endif
 #if FW_VERSION == 100
 extern const char D_0000381C[];
 #endif
@@ -449,6 +477,8 @@ extern u8 D_00003BD8;
 #if FW_VERSION == 100
 extern u8 D_00003C8C;
 #endif
+extern u8 D_00003CA8[];
+extern u8 D_00003CB8[];
 #if FW_VERSION == 100
 extern paf::View *D_00003CE0;
 #endif
@@ -461,6 +491,9 @@ extern paf::View *D_00003D10;
 extern u8 D_00003D14;
 #if FW_VERSION == 100
 extern s32 D_00003D18;
+#endif
+#if FW_VERSION == 100
+extern u32 D_00003D1C;
 #endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -495,6 +528,12 @@ extern s8 D_00004174;
 #if FW_VERSION == 100
 extern const char D_000041CC[];
 #endif
+#if FW_VERSION == 100
+extern const float D_00004320;
+#endif
+#if FW_VERSION == 100
+extern const float D_0000433C;
+#endif
 extern M2C_UNK D_000043B8;
 extern s32 D_00004490;
 extern M2C_UNK D_00004570;
@@ -517,6 +556,11 @@ extern s32 func_00000FD8;
 
 s32 Job_Cancel(s32, s32);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, s32, M2C_UNK, M2C_UNK, M2C_UNK *);
+#if defined(__cplusplus) && FW_VERSION == 100
+/* SetButtonNavigationString_Enter/_Back seen as returning the 0x14-byte string local (frame layout; real type unknown) */
+NsuWStrLocal NsuSetEnterString(const wchar_t *s) __asm__("_ZN3vsh31SetButtonNavigationString_EnterEPKw");
+NsuWStrLocal NsuSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+#endif
 void _ZN14Class_00004490D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00004490D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00004490_2D0Ev(s32 **arg0);
@@ -546,7 +590,14 @@ void func_000005F4(s32);
 s32 func_000005F4(s32);
 #endif
 s32 func_00000634(s32);
+#if FW_VERSION == 100
+void func_00000678(const char *close, const char *open);
+#else
 void func_00000678(s32 arg0, s32 arg1);
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00000678_v100(s32 accept, paf::PhScene *scene);
+#endif
 M2C_UNK func_000006D4(M2C_UNK);
 #if FW_VERSION == 100
 void func_0000073C(s32, paf::PhWidget *);
@@ -555,6 +606,9 @@ void func_000007E8(void);
 void func_00000804(void);
 #if FW_VERSION == 100
 void func_00000820(paf::PhWidget *w);
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_0000089C(paf::PhWidget *w);
 #endif
 void func_000008EC(void);
 void func_00000908(void);
@@ -573,6 +627,9 @@ void func_00000B90(void);
 #ifdef __cplusplus
 void func_00000C28(paf::PhScene *, s32, s32);
 #endif
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_00000D3C(paf::PhWidget *w);
 #endif
 void func_00000D4C(void);
 void func_00000F3C(void);
@@ -682,7 +739,11 @@ void func_000025E4(void *arg0);
 s32 func_00002638(void);
 s32 func_000026F8(void);
 s32 func_00002A38(void);
+#if FW_VERSION == 100
+void func_00002C18(s32 arg0, const void *mac, const void *data);
+#else
 void func_00002C18(s32 arg0, s32 arg1, s32 arg2);
+#endif
 #if FW_VERSION == 100
 s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *arg2);
 #endif
@@ -691,7 +752,11 @@ s32 func_00002DB4(NsuSendJob *job);
 #else
 void func_00002DB4(s32 arg0);
 #endif
+#if FW_VERSION == 100
+void func_00002E64(s32 arg0, void *p);
+#else
 void func_00002E64(s32 arg0, s32 arg1);
+#endif
 M2C_UNK func_00002F64(...);
 #if FW_VERSION != 100
 void func_0000320C(Class_00004490_2 *p, paf::View *view);
@@ -730,17 +795,43 @@ s32 sceNetAdhocDownloadSend(s32, void *, s32 (*)(NsuSendJob *, s32, s32 *));
 s32 sceNetAdhocDownloadStartServer(s32 a, s32 b, s32 c, s32 d);
 s32 sceNetAdhocDownloadStopServer(void);
 s32 sceNetAdhocDownloadTermServer(void);
+s32 sceNetAdhocInit(void);
+s32 sceNetAdhocMatchingInit(s32);
 s32 sceNetAdhocMatchingTerm(void);
 s32 sceNetAdhocTerm(void);
+s32 sceNetAdhocctlAddHandler(void (*h)(s32, s32), void *arg);
+s32 sceNetAdhocctlConnect(const void *name);
 s32 sceNetAdhocctlDelHandler(s32);
 s32 sceNetAdhocctlDisconnect(void);
+s32 sceNetAdhocctlInit(s32, s32, void *);
 s32 sceNetAdhocctlTerm(void);
+s32 sceNetInit(s32, s32, s32, s32, s32);
 s32 sceNetTerm(void);
+#if defined(__cplusplus) && FW_VERSION == 100
+const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 n);
+#else
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
-#ifdef __cplusplus
+#endif
+s32 sceUtilityGetSystemParamString(s32 id, char *buf, s32 len);
+#if defined(__cplusplus) && FW_VERSION == 100
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_000017D0 *msg, s32 type, void (*cb)(void), s32 a4, s32 a5, s32 a6);
 #endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void sceVshCommonGui_9F196654(vsh::MessageDialog *dlg, u32 pct);
+#else
+void sceVshCommonGui_9F196654(s32 *arg0);
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const u16 *title, const u16 *text);
+#endif
+#if defined(__cplusplus) && FW_VERSION == 100
+s32 sceVshCommonUtil_7EEFA381(Str_000017D0 *msg, s32 err);
+#endif
+#if FW_VERSION == 100
+s32 sce_paf_private_free(void *p);
+#else
 M2C_UNK sce_paf_private_free(s32);
+#endif
 M2C_UNK sce_paf_private_free2(void *);
 void *sce_paf_private_malloc(unsigned int size);
 void *sce_paf_private_malloc2(unsigned int size);

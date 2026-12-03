@@ -7,7 +7,54 @@
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_o2b", D_000043B8);
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2b", func_00002110);
+s32 func_00002110(void) {
+    char nick[128];
+    s32 ret;
+
+    D_00003ECC = -1;
+    D_00003ED0 = 0;
+    D_00004600 = 0;
+    D_00003ED4 = 0;
+    ret = sceNetInit(0x20000, 0x20, 0x1000, 0x20, 0x1000);
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetAdhocInit();
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetAdhocctlInit(0x2000, 0x30, D_00003CA8);
+    if (ret < 0) {
+        goto fail;
+    }
+    func_000022D4();
+    ret = sceNetAdhocctlAddHandler(func_000022E8, 0);
+    if (ret < 0) {
+        goto fail;
+    }
+    D_00003ECC = ret;
+    ret = sceUtilityGetSystemParamString(1, nick, sizeof(nick));
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = sceNetAdhocctlConnect(D_00003CB8);
+    if (ret < 0) {
+        goto fail;
+    }
+    ret = func_00002370();
+    if (ret < 0) {
+        goto fail;
+    }
+    D_00003ED4 = 1;
+    ret = sceNetAdhocMatchingInit(0x1000);
+    if (ret >= 0) {
+        return 0;
+    }
+    sce_paf_private_printf("sceNetAdhocMatchingInit() failed. ret = 0x%x\n", ret);
+fail:
+    func_00002248();
+    return ret;
+}
 
 s32 func_00002248(void) {
     if (D_00003ED4 != 0) {
