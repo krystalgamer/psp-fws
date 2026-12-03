@@ -2363,7 +2363,7 @@ extern const char D_00023F58[];
 /* the substring helper with its Str_0000389C result */
 Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
 /* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */
-static inline s32 PhStrEq(const char *a, const char *b) {
+static inline bool PhStrEq(const char *a, const char *b) {
     s32 r = 0;
     if (*a == *b && PafStrcmp(a, b) == 0) {
         r = 1;
