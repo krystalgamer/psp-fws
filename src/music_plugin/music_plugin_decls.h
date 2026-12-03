@@ -6006,6 +6006,7 @@ s32 func_0001A430(void *arg0, s32 arg1);
 void func_0004C7EC(s32 *arg0, s32 arg1, s32 arg2);
 void func_0004C824(s32 *arg0, s32 arg1, s32 arg2);
 extern s32 D_00061B1C;
+extern s32 D_000617D0;
 extern s32 D_000617F0;
 extern M2C_UNK D_0005C7E4;
 extern s32 D_00061E20;

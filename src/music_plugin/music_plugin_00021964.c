@@ -34,7 +34,14 @@ s32 func_000219FC(void) {
     return -t & 0x961D;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021964", func_00021A28);
+s32 func_00021A28(void) {
+    MusicThreadStatus st[3];
+    s32 r = 0x961D;
+    if (func_00020300(st, D_000617D0) == 0) {
+        r = 0x961E;
+    }
+    return r;
+}
 
 s32 func_00021A64(void) {
     func_00021B50();
