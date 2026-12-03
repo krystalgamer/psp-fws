@@ -2495,6 +2495,28 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001ADC4 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Destroy() __asm__("func_0001ADC4");
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001AE14 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Destroy() __asm__("func_0001AE14");
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
 class Arr_0001AE54 {
 public:
     VArrElem *data;

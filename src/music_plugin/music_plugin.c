@@ -4369,7 +4369,20 @@ void func_0001ADB4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+void Arr_0001ADC4::Destroy() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001ADC4);
+#endif
 
 void func_0001AE04(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -4377,7 +4390,20 @@ void func_0001AE04(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+void Arr_0001AE14::Destroy() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001AE14);
+#endif
 
 void Arr_0001AE54::Clear() {
     VArrElem *p = this->data;
