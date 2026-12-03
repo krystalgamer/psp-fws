@@ -93,13 +93,113 @@ void func_000219D0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_000219E0);
+void func_000219E0(PArr_00018B30 *a, s32 n) {
+    typedef void *T;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_00021AA0);
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_00021B60);
+void func_00021AA0(PArr_00018B30 *a, s32 n) {
+    typedef void *T;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0208C4", func_00021C20);
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+
+void func_00021B60(PArr_00018B30 *a, s32 n) {
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+
+void func_00021C20(PArr_00018B30 *a, s32 n) {
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
 
 void func_00021CE0(M2C_UNK **arg0) {
     *arg0 = &D_00025020;
