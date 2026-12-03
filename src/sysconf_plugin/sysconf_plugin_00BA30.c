@@ -399,7 +399,29 @@ void func_0000CC88(paf::PhXmList *list)
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000CD10);
+void func_0000CD10(paf::PhXmList *w, void *arg, s32 index)
+{
+    Str_00000B48Local label;
+
+    func_0000D89C((s32) arg, index, &label.str);
+    switch (D_000131A8[index]) {
+    case 1: {
+        long v = 0;  /* long (own alias set): the store is scheduled after the key load */
+        s32 err = func_00000AE8(D_000131A0[index], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(w, index, (s32) v, &value);
+        func_0000DAB0(w, index, &label.str, &value, 1);
+        break;
+    }
+    case 0:
+    default:
+        func_0000DAB0(w, index, &label.str, &Str_00000B48(D_00011E4C), 0);
+        break;
+    }
+}
 
 void func_0000CE70(void) {
 
