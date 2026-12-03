@@ -40,6 +40,10 @@ class PhHandler {
 public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
+class PhPlane : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 }
 #endif
 
@@ -5999,6 +6003,20 @@ extern s32 D_000617F0;
 extern M2C_UNK D_0005C7E4;
 extern s32 D_00061E20;
 extern s32 D_00061E24;
+extern M2C_UNK D_000020B8;
+extern M2C_UNK D_000020D0;
+extern s32 D_00061E40;
+extern "C" void func_00004408(paf::PhWidget *arg0);
+extern "C" char *func_000033C8(char *arg0, char *arg1, s32 arg2);
+char *sce_paf_private_strcat(char *dst, const char *src);
+char *sce_paf_private_strcpy(char *dst, const char *src);
+extern "C" s32 func_00003000(void);
+extern "C" void func_0000B608(void);
+extern "C" void func_00004200(s32 arg0, s32 arg1);
+extern "C" s32 func_0001D94C(s32 arg0);
+extern u8 D_00061E31;
+struct V16_15C1C { s32 a, b, c, d; };
+V16_15C1C func_00015C1C(s32, s32, s32, s32, s32);
 extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1);
 extern "C" void func_0000BC90(void *arg0);
 extern "C" void func_00009ABC(paf::PhWidget *, paf::PhTimer *, int, void *);

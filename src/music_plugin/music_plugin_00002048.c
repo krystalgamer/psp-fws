@@ -324,7 +324,22 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002840);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003000);
+extern "C" s32 func_00003000(void) {
+    s32 var_s0 = 2;
+    u8 *temp_v1 = (u8 *) D_00061E1C;
+    if (temp_v1 != 0) {
+        if (temp_v1[0x14] != 0) {
+            s32 temp_v0 = func_00014020((void *) D_00061E20);
+            if (temp_v0 == 1) {
+                var_s0 = 0;
+            } else if (temp_v0 == var_s0) {
+                var_s0 = 1;
+            }
+        }
+        return var_s0;
+    }
+    return 2;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003068);
 
@@ -336,7 +351,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000321C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000032EC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000033C8);
+extern "C" char *func_000033C8(char *arg0, char *arg1, s32 arg2) {
+    char *suffix = 0;
+    if (arg2 == 1) {
+        suffix = (char *) &D_000020D0;
+    } else if (arg2 == 2) {
+        suffix = (char *) &D_000020B8;
+    }
+    sce_paf_private_strcpy(arg0, arg1);
+    sce_paf_private_strcat(arg0, suffix);
+    return arg0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003434);
 
@@ -352,7 +377,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E94);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004200);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004408);
+extern "C" void func_00004408(paf::PhWidget *arg0) {
+    arg0->SetVisible(1, 0.0f);
+    D_00061E40 = (s32) (arg0->vIsInherit(paf::PhPlane::WidgetType()) ? arg0 : 0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004478);
 
@@ -397,7 +425,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005900);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000063C4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006450);
+extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
+    *(V16_15C1C *) (arg0 + 4) = func_00015C1C(D_00061E34, arg0[0], 0, arg1, arg0[3]);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
 
@@ -497,7 +528,16 @@ void func_000099AC(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009A0C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009ABC);
+extern "C" void func_00009ABC(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
+    s32 temp_v0 = func_0001D94C(D_00061E1C);
+    if (temp_v0 != 0) {
+        func_00004200(D_00061E48, temp_v0);
+    }
+    if (D_00061E31 != 0) {
+        func_0000B608();
+        D_00061E31 = 0;
+    }
+}
 
 void func_000011A0(void) {
     func_0001C410((void *) D_00061E1C);
@@ -519,7 +559,10 @@ void func_00009B40(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009BA8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009C78);
+extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
+    *(V16_15C1C *) (arg0 + 2) = func_00015C1C(D_00061E34, arg0[0], 0, arg1, 0x40);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
 
