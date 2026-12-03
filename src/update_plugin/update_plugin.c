@@ -1056,7 +1056,56 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000748);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/update_plugin", func_000006B8);
+// symbol: func_000006B8
+void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    UpdMsInfo info;
+    s32 inserted;
+    UpdMsInfo *pinfo;
+    UpdApp *app;
+    s32 fd;
+    u32 need;
+
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    app = func_00005364();
+    if (UpdGetState(app) != 2) {
+        UpdErrorDialog(D_0000756C, 0, 1);
+        return;
+    }
+    inserted = 0;
+    fd = sceIoOpen(D_00007584, 1, 0);
+    if (fd < 0) {
+        UpdErrorDialog((const char *) &D_00005294, 0, 1);
+        return;
+    }
+    if (sceIoIoctl(fd, 0x2125008, 0, 0, &inserted, 4) != 0) {
+        UpdErrorDialog((const char *) &D_00005294, 0, 1);
+        sceIoClose(fd);
+        return;
+    }
+    sceIoClose(fd);
+    if (inserted == 0) {
+        UpdErrorDialog(D_000075A0, 0, 1);
+        return;
+    }
+    sce_paf_private_memset(&info, 0, sizeof(info));
+    pinfo = &info;
+    if (sceIoDevctl(&D_000075BC, 0x2425818, &pinfo, 4, 0, 0) < 0) {
+        UpdErrorDialog((const char *) &D_00005294, 0, 1);
+        return;
+    }
+    need = (u32) app->unk44 / (info.sectorSize * info.sectorCount) + 1;
+    sce_paf_private_printf(D_000075DC, need);
+    sce_paf_private_printf(D_000052F0, info.freeClusters);
+    if (info.freeClusters < need) {
+        UpdErrorDialog(D_000075F4, 0, 1);
+        return;
+    }
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+    func_00004B3C(app, D_0000760C);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -1156,7 +1205,38 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000E3C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000A78);
+// symbol: func_00000A78
+void UpdShowSize(paf::PhWidget *w) {
+    u16 buf[8];
+    u32 c0, c1, c2, c3;
+    UpdApp *app = func_00005364();
+    u32 size = app->unk44;
+    u32 mb;
+
+    if (UpdGetState(app) == 2) {
+        sceVshCommonUtil_B296D591(&c0, &c1, &c2, &c3);
+        u32 cluster = c1 * c0;
+        u32 n;
+        if (size % cluster != 0) {
+            n = size / cluster + 1;
+        } else {
+            n = size / cluster;
+        }
+        size = n * c0 * c1;
+    }
+    if (size & 0xFFFFF) {
+        mb = (size >> 20) + 1;
+    } else {
+        mb = size >> 20;
+    }
+    sce_paf_private_memset(buf, 0, 4);
+    sce_paf_private_swprintf(buf, 3, D_00007670, mb);
+    VWStr s = UpdFormatString((const wchar_t *) scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    ((paf::PhWidget *) w->FindChild(D_0000768C, 0))->vfuncB0(&s, 0);
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    w->SetCallBack(0x10001, func_00001DE0, 0);
+}
 #endif
 
 #if FW_VERSION < 150
