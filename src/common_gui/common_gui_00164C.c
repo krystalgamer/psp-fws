@@ -104,7 +104,38 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4HomeEff);
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4MenuEff);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo4InfoEff);
+// symbol: _ZN3vsh11ContentInfo4InfoEff
+void vsh::ContentInfo::Info(float t1, float t2) {
+    unk28 = 2;
+    unk40 = vec4(72.0f, 40.0f, 0.0f, 1.0f);
+    if (unk24 == 0x100) {
+        unk30 = vec4(-97.0f, 93.0f, 0.0f, 1.0f);
+    } else {
+        unk30 = vec4(-97.0f, 83.0f, 0.0f, 1.0f);
+    }
+    if (unk4 != 0) {
+        unk4->SetAnim(0x1000001, t1, t2, 4, unk30);
+    }
+    if (unk10 != 0) {
+        unk10->SetLabelAlpha(0.0f, t1, t2);
+        if (unk24 != 0x1000) {
+            unk10->IconSize(unk50, t1, t2);
+        }
+    }
+    if (unk18 != 0) {
+        unk18->SetAnim(0x1000004, t1, t2, 4, unk50);
+    }
+    if (unk14 != 0) {
+        float t = t1 != 0.0f ? t1 : 80.0f;
+        unk14->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (unk8 != 0) {
+        float t = t1 != 0.0f ? t1 : 80.0f;
+        unk8->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (unkC != 0) {
+        unkC->SetAnim(0x1000002, t1, t2, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo6DeleteEff);
 

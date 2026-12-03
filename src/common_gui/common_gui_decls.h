@@ -43,8 +43,10 @@ public:
 /* a cross-media-bar item */
 class PhXmItem : public PhWidget {
 public:
-    int SetLabelAlpha(float a, float t1, float t2);
+    void SetLabelAlpha(float a, float t1, float t2);
     int BlinkStart(float t);
+    int BlinkEnd(float t);
+    int IconSize(const vec4 &size, float t1, float t2);
 };
 class PhMicon : public PhWidget {
 public:
@@ -271,6 +273,8 @@ public:
     void Show(float a, float b);
     void InitPos();
     void Home(float t1, float t2);
+    void Menu(float t1, float t2);
+    void Info(float t1, float t2);
     void Hide(float t1, float t2);
     void DeleteMotion(float t1, float t2);
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
@@ -283,13 +287,14 @@ public:
     paf::PhXmItem *unk10;
     paf::PhModel *unk14;
     paf::PhMicon *unk18;
-    s32 unk1C;
-    s32 unk20;
+    void (*unk1C)(void *arg);
+    void *unk20;
     s32 unk24;
     s32 unk28;
     u8 unk2C;   /* shown */
     vec4 unk30; /* icon position */
     vec4 unk40;
+    vec4 unk50;
 };
 }
 }
