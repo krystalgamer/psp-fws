@@ -5328,6 +5328,8 @@ s32 func_00029ED4(s32 arg0);
 s32 func_00029EDC(void);
 s32 func_00029F74(s32);
 s32 func_00029FF4(s32);
+s32 func_0002A0D8(s32);
+s32 func_0002A1D0(s32);
 s32 func_0002A070(u32 arg0);
 s32 func_0002A160(u32 arg0);
 s32 func_0002A25C(u32 arg0);
