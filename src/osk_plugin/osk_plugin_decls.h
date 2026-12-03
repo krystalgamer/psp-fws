@@ -148,7 +148,8 @@ struct OskIme {
     u8 unk1C[0x58 - 0x1C];
     void (*Begin)(OskIme *self);            /* +0x58 */
     void (*GetRange)(OskIme *self, void *buf, s32 size, s32 *start, s32 *len); /* +0x5C */
-    u8 unk60[0x6C - 0x60];
+    u8 unk60[0x68 - 0x60];
+    s32 (*GetCandidates)(OskIme *self, s32 size, char *buf, s32 *count); /* +0x68 */
     s32 (*Convert)(OskIme *self, s32 size1, void *buf1, s32 *len1, s32 size2, void *buf2, s32 *done, s32 *arg, void *edit); /* +0x6C */
 };
 
@@ -225,8 +226,9 @@ struct OskSub {
     u8 enabled;                             /* +0x000 */
     s32 unk004;                             /* +0x004 */
     s32 mode;                               /* +0x008 */
-    OskSegment seg[0x500];                  /* +0x00C: the candidate segments */
-    s32 unk140C;                            /* +0x140C (OskEdit::unk420) */
+    OskSegment seg[0x400];                  /* +0x00C: the candidate segments in the text */
+    char cands[0x400];                      /* +0x100C: the candidates (SJIS, NUL-separated) */
+    OskIme *ime;                            /* +0x140C (OskEdit::ime) */
     paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
     void *cbArg;                            /* +0x1414 */
     void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
@@ -768,6 +770,8 @@ extern const u16 D_00012110[];
 extern M2C_UNK D_00012220;
 extern const char D_00012228[];
 extern const char D_00012230[];
+extern const u16 D_00012238[];
+extern const u16 D_0001223C[];
 extern const u16 D_00012390[];
 extern void *D_00015F80;
 extern s32 D_00015F9C;
@@ -1011,6 +1015,7 @@ s32 func_00007ADC(s32 arg0, void *arg1, s32 arg2);
 s32 func_00007B78(void);
 s32 func_00007B90(void *ctx, SceUID fd, void *buf, u32 size, u32 count);
 s32 func_00007C0C(void *ctx, SceUID fd, u32 offset, u32 origin);
+s32 func_00007C94(OskEdit *o, const void *src);
 s32 func_00007E9C(OskEdit *o, const void *src);
 void func_00007FB0(void);
 void func_00007FD4(void);
@@ -1216,6 +1221,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);
 int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_strcmp(...);
+s32 sce_paf_private_strlen(const char *s);
 u16 *sce_paf_private_wcscpy(u16 *dst, const u16 *src);
 s32 sce_paf_private_wcslen(s32);
 
