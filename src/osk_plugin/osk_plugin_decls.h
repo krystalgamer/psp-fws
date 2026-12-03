@@ -658,12 +658,8 @@ extern const char D_0000C070[];
 #if FW_VERSION == 100
 extern const char D_0000C07C[];
 #endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C08C;
-#endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C09C;
-#endif
+extern const char D_0000C08C[];
+extern const char D_0000C09C[];
 #if FW_VERSION == 100
 extern const char D_0000C0AC[];
 #endif
@@ -694,24 +690,12 @@ extern const char D_0000C118[];
 #if FW_VERSION == 100
 extern const char D_0000C128[];
 #endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C138;
-#endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C148;
-#endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C15C;
-#endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C170;
-#endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C188;
-#endif
-#if FW_VERSION == 100
-extern M2C_UNK D_0000C1A0;
-#endif
+extern const char D_0000C138[];
+extern const char D_0000C148[];
+extern const char D_0000C15C[];
+extern const char D_0000C170[];
+extern const char D_0000C188[];
+extern const char D_0000C1A0[];
 extern const char D_0000C2F0[];
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
@@ -792,12 +776,14 @@ extern vec4 D_0000F250;
 extern vec4 D_0000F260;
 extern vec4 D_0000F270;
 extern vec4 D_0000F280;
-extern u8 D_0000F290;
+extern s8 D_0000F290;
 extern s8 D_0000F291;
 extern float D_0000F294;
 extern float D_0000F298;
 extern float D_0000F29C;
 extern s8 D_0000F2A0;
+extern s8 D_0000F2A1;
+extern s32 D_0000F2A4;
 extern s8 D_0000F2A8;
 extern s8 D_0000F2A9;
 #if FW_VERSION == 100
@@ -830,6 +816,7 @@ extern func_ptr D_00011560[];
 extern const char D_00011720[];
 extern const char D_00011730[];
 extern const char D_0001175C[];
+extern const char D_0001176C[];
 extern const char D_00011778[];
 extern const char D_00011788[];
 extern const char D_00011814[];
@@ -973,7 +960,7 @@ void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000006D8(const u16 *text);
 void func_00000790(void);
 void func_00000914(void);
-s32 func_00000A98(s32);
+void func_00000A98(s32 n);
 void func_000010D8(void);
 void func_000010E4(void);
 void func_00001154(void);
@@ -1046,7 +1033,7 @@ void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
-void func_00004118(s32 arg0, s32 arg1);
+void func_00004118(s32 arg0, s32 page, s32 a, s32 b, s32 c);
 s32 func_000047B8(void);
 s32 func_00004880(s32, s32, s32);
 #if FW_VERSION == 100
