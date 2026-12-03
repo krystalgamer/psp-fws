@@ -546,7 +546,17 @@ out:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CE0C);
+s32 func_0000CE0C(void)
+{
+    s32 r = func_0000CD40();
+    if (r == 3) return 0;
+    if (r <= 0) {
+        if (r < 0) return r;
+    } else if (vshMSAudioFormatICV(r) != 0) {
+        return 0x80108322;
+    }
+    return 0;
+}
 
 s32 func_00008F64(void)
 {
