@@ -511,7 +511,15 @@ s32 func_00038D18(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00038D48(s32 arg0, s32 arg1) {
+    s32 r = (arg1 <= 0) ? 0x5003 : 0;
+    s32 q = (arg0 <= 0 || arg1 < arg0) ? 0x5007 : 0;
+    return r ? r : q;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00038D48);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00038D78);
 #endif
