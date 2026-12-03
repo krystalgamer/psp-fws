@@ -441,6 +441,7 @@ extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern const char D_0000614C[];
 extern const float D_000061A0;
 extern const float D_000061A4;
 extern const float D_000061A8;
@@ -450,6 +451,12 @@ extern const float D_000061B4;
 extern void *D_00006228[];
 extern void *D_00006294[];
 extern s32 D_00006300;
+#ifdef __cplusplus
+extern vec4 D_00006330[2][3];
+#endif
+#ifdef __cplusplus
+extern vec4 D_00006390[2][3];
+#endif
 #ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif
