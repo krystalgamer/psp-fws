@@ -472,7 +472,7 @@ struct UpdApp {
     s32 unk60;
     s32 unk64;
     s32 unk68;
-    u8 unk6C;
+    bool unk6C;
     u8 pad6D[0x13];
 #else
     u8 pad50[0x11];
