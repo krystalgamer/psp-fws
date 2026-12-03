@@ -347,7 +347,56 @@ s32 func_0000A2B8(void *ctx, SceUID fd)
     return pos < 0 ? 0 : pos;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007C94);
+s32 func_00007C94(OskEdit *o, const void *src)
+{
+    s32 pos;
+    s32 len;
+
+    if (o->view == 0) {
+        return 0;
+    }
+    if (o->text418 == 0) {
+        o->text418 = (paf::PhText *) o->view->FindWidget(D_00012230);
+    }
+    if (o->text410 == 0) {
+        o->text410 = (paf::PhText *) o->view->FindWidget(D_00012228);
+    }
+    if (o->text418 == 0 || o->text410 == 0) {
+        return 0;
+    }
+    if (o->unk454 == 0) {
+        o->unk458 = 1;
+        if (o->unk468 > 0) {
+            o->unk460 = o->unk464 + o->unk468;
+        }
+        o->unk468 = 0;
+        o->unk464 = o->unk460;
+        o->unk46C = o->unk460;
+        o->unk470 = 0;
+    }
+    if (o->unk468 > 0) {
+        pos = o->unk464;
+        len = o->unk468;
+    } else {
+        len = 0;
+        pos = o->unk464 = o->unk460;
+    }
+    u16 buf[0x10];
+    scePaf_D6CDB3BB(src, buf, 0x10);
+    VWStr text(buf);
+    if (o->unk454 == 1 && (u32) (o->unk470 + text.len - o->unk468) >= 0x1F) {
+        return 0;
+    }
+    s32 n = func_00008658(o, o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0, pos, len, &text);
+    o->unk470 += n - len;
+    o->unk468 = n;
+    o->unk460 = o->unk464 + n;
+    if (o->unk46C + o->unk470 < pos + len) {
+        o->unk470 = pos + len - o->unk46C;
+    }
+    func_00008408(o, o->unk458);
+    return 1;
+}
 
 s32 func_00007E9C(OskEdit *o, const void *src)
 {

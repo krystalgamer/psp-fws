@@ -1775,8 +1775,8 @@ s32 func_00005B64(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x34) + (arg1 * 0x34);
 }
 
-void func_00005BA4(void) {
-    func_0000664C(D_0001CAA4);
+s32 func_00005BA4(OskWidget *w, s32 key, void *arg) {
+    return func_0000664C(D_0001CAA4, key);
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005BC4);
@@ -2480,7 +2480,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-void func_000013F4(void)
+void func_000013F4(s32 arg)
 {
     paf::PhWidget *w;
 
@@ -2834,11 +2834,42 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002C20);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002830);
+void func_00002830(OskWidget *w, s32 idx)
+{
+    D_0000F200 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw);
+    D_0000F204 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].base);
+    D_0000F208 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs);
+    D_0000F190 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1A0 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].base))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1B0 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1C0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw))->GetUnk320();
+    D_0000F1D0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].base))->GetUnk320();
+    D_0000F1F0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs))->GetUnk320();
+    D_0000F200->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F190.x + 1.0f, D_0000F190.y - 1.0f, D_0000F190.z, 1.0f));
+    D_0000F204->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1A0.x + 1.0f, D_0000F1A0.y - 1.0f, D_0000F1A0.z, 1.0f));
+    D_0000F208->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1B0.x + 1.0f, D_0000F1B0.y - 1.0f, D_0000F1B0.z, 1.0f));
+    D_0000F200->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1C0 * 0.95f);
+    D_0000F204->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1D0 * 0.95f);
+    D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0 * 0.95f);
+    D_0000F200->SetTimeout(0xC, 50.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002EE8, 0);
+}
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00002D00(s32 arg, s32 idx)
+{
+    D_0000F200->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F190.x, D_0000F190.y, D_0000F190.z, 1.0f));
+    D_0000F200->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1C0);
+    D_0000F204->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1A0.x, D_0000F1A0.y, D_0000F1A0.z, 1.0f));
+    D_0000F204->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1D0);
+    D_0000F208->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1B0.x, D_0000F1B0.y, D_0000F1B0.z, 1.0f));
+    D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0);
+    D_0000F200->SetTimeout(0xD, 50.0f, func_00002F9C, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002D00);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2861,7 +2892,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002EE8);
 #endif
 
 #if FW_VERSION < 150
-void func_00002F9C(void) {
+void func_00002F9C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     D_0000F156 = 0;
 }
 #endif
@@ -3003,10 +3034,49 @@ void func_0000338C(void) {
 #endif
 
 #if FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
+#if FW_VERSION == 100
+void func_000034C0(void)
+{
+    paf::PhWidget *w;
 
-void func_000035CC(s32 arg0) {
-    func_0000664C(D_0000F144);
+    func_000012F4();
+    vsh::ShowButtonNavigation_Back(0);
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_000118F4);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011908);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011914);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011920);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    D_0000F140->PageClose((const char *) &D_00011F64);
+    paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+    if (v != 0) {
+        v->PlaySound((const char *) &D_000118CC);
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
+#endif
+
+s32 func_000035CC(OskWidget *w, s32 key, void *arg) {
+    return func_0000664C(D_0000F144, key);
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
@@ -3275,11 +3345,41 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005E70);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00004C70);
+void func_00004C70(s32 arg0, s32 show)
+{
+    if (show != 0) {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011854))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001185C))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011868))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011870))->ShowFade(300.0f, 1, 0);
+    } else {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011854))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001185C))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011868))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011870))->HideFade(300.0f, 1, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00004DE0(s32 arg0, s32 show)
+{
+    if (show != 0) {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001187C))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011888))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011894))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_000118A0))->ShowFade(300.0f, 1, 0);
+    } else {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001187C))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011888))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011894))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_000118A0))->HideFade(300.0f, 1, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004DE0);
+#endif
 #endif
 
 #if FW_VERSION == 100
