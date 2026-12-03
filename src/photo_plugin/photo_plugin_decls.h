@@ -589,7 +589,7 @@ typedef struct PhNamedGroup {
 /* a listener notified with the node (vtable slot 2) */
 class PhNotifier {
 public:
-    virtual void v00();
+    virtual void OnClosed(void *node); /* +0x0 */
     virtual void v04();
     virtual void Notify(void *node); /* +0x8 */
 };
@@ -741,7 +741,13 @@ public:
         Assign(s);
     }
     ~Str_0000389C();
+    Str_0000389C(const Str_0000389C &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Set(o);
+    }
     Str_0000389C &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
+    Str_0000389C &Set(const Str_0000389C &o) __asm__("_ZN4VStraSERKS_");
 };
 #endif
 
@@ -749,6 +755,7 @@ public:
 /* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
 class Class_00024EC8 {
 public:
+    Class_00024EC8(const Str_0000389C &n) : name(n) {}
     virtual ~Class_00024EC8();
     Str_0000389C name;          /* +0x04 */
 };
@@ -1614,6 +1621,11 @@ public:
         len = 0;
         Assign(s, n);
     }
+    VStrN(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
     ~VStrN(); /* = one of the Str_* D1s (not called here) */
 };
 /* VStr plus its (inline) copy ctors */
@@ -1691,11 +1703,53 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a buffer owner deleted by the job callbacks; its dtor is func_000127FC */
+class PhJobBuf {
+public:
+    s32 data;
+    ~PhJobBuf();                /* func_000127FC */
+};
+/* a queued job request (real class unknown) */
+struct PhJobReq {
+    PhJobBuf *buf;
+    void (*cb)(s32 arg, s32 a, s32 b);  /* +0x4 */
+    s32 unk8;
+    s32 unkC;
+};
+/* a tree node owning a PhJobBuf (parent/left/right; real class unknown) */
+struct PhBufNode {
+    PhBufNode *parent;
+    PhBufNode *left;
+    PhBufNode *right;
+    PhJobBuf val;               /* +0xC */
+};
+struct PhBufTree {
+    PhBufNode *root;
+    s32 count;
+};
+void PhBufTreeClear(PhBufTree *t) __asm__("func_00012C1C");
+void PhJobForget(s32 job) __asm__("func_00011848");
+void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) __asm__("func_00010C18");
+#endif
+
+#ifdef __cplusplus
 /* 1.00 list-item adders: forwarders with a by-value Quad; the callee's int result passes through */
 s32 PhAddItemEx(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f) __asm__("func_00011910");
 s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) __asm__("func_000118C0");
 s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
 void PhItemCb124CC(void) __asm__("func_000124CC");
+#endif
+
+#ifdef __cplusplus
+/* a PArr_00018B30 iterator (a plain element pointer in a class) */
+struct PhPArrIt {
+    s32 *p;
+    PhPArrIt(s32 *q) : p(q) {}
+    PhPArrIt(const PhPArrIt &o) : p(o.p) {}
+    s32 operator-(const PhPArrIt &o) const { return p - o.p; }
+    PhPArrIt operator+(s32 n) const { return PhPArrIt(p + n); }
+};
+PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_00012A88");
 #endif
 
 #ifdef __cplusplus
@@ -1729,12 +1783,13 @@ void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
 #endif
 
 #ifdef __cplusplus
-struct PhSortKey {
-    s32 hi;
-    s32 lo;
+/* a 0x14-byte string temporary (real class unknown; only the frame layout is known) */
+class PhStrTmp14 {
+public:
+    Str_0000389C str;
+    s32 unk0C[2];
+    PhStrTmp14(const char *s) : str(s) {}
 };
-PhSortKey PhGetSortKey(void *o) __asm__("func_0001EF68");
-s32 PhCompareKeys(void **a, void **b) __asm__("func_0001D3F8");
 #endif
 
 #ifdef __cplusplus
@@ -1837,6 +1892,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_0001F8C4Alloc alloc;
+    Arr_0001F8C4(const Arr_0001F8C4Alloc &a = Arr_0001F8C4Alloc());
     ~Arr_0001F8C4();
     u32 Size() const {
         return count;
@@ -1877,8 +1933,9 @@ public:
 /* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
 class Class_000250E8 : public Class_00024EC8 {
 public:
+    Class_000250E8(s32 x);
     virtual ~Class_000250E8();
-    u8 unk10[0x4];
+    s32 unk10;
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
 };
@@ -1962,6 +2019,23 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct PhSortKey {
+    s32 hi;
+    s32 lo;
+};
+PhSortKey PhGetSortKey(void *o) __asm__("func_0001EF68");
+s32 PhCompareKeys(void **a, void **b) __asm__("func_0001D3F8");
+/* an object with a sortable list at +0x3C (real class unknown) */
+struct PhSortOwner {
+    u8 unk0[0x28];
+    s32 unk28;
+    u8 unk2C[0x10];
+    Arr_0001E1E4 items;         /* +0x3C */
+};
+void PhSortItems(PhSortOwner *o) __asm__("func_0001D1F4");
+#endif
+
+#ifdef __cplusplus
 void PhArrDestroy(Arr_0000970C *a) __asm__("func_00009658");
 /* the object func_00013074 builds (0x24 bytes): two words and an array */
 struct PhArrOwner {
@@ -2040,6 +2114,7 @@ typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
 typedef struct PhItemList PhItemList;
+typedef struct PhJobBuf PhJobBuf;
 typedef struct PhMapIt PhMapIt;
 typedef struct PhMapVal PhMapVal;
 typedef struct PhNamed PhNamed;
@@ -2053,6 +2128,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
+typedef struct PhStrTmp14 PhStrTmp14;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
 typedef struct PhTwoLists PhTwoLists;
@@ -2238,7 +2314,7 @@ struct Class_000250D0 {
 struct Class_000250E8 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_000250E8_2 {
     void *vptr;
@@ -2340,6 +2416,9 @@ struct PhItem {
 struct PhItemList {
     void *vptr;
 };
+struct PhJobBuf {
+    void *vptr;
+};
 struct PhMapIt {
     void *vptr;
 };
@@ -2380,6 +2459,11 @@ struct PhStrObj {
     void *vptr;
     u8 pad4[0x8];
     u8 unkC[0x48];
+};
+struct PhStrTmp14 {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unk0C[2];
 };
 struct PhTree {
     void *vptr;
@@ -2483,6 +2567,7 @@ extern s32 D_00025008;
 extern M2C_UNK D_00025020;
 extern char D_00025030[];
 extern M2C_UNK D_00025068;
+extern const char D_000250A8[];
 extern M2C_UNK D_000250D0;
 extern M2C_UNK D_00025100;
 #ifdef __cplusplus
@@ -3546,6 +3631,8 @@ s32 sce_paf_private_fseek(void *fp, s32 off, s32 whence);
 s32 sce_paf_private_ftell(void *fp);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+void sce_paf_private_qsort(void *base, u32 n, u32 size, s32 (*cmp)(const void *, const void *));
+s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 f32 sce_paf_private_sqrtf(f32 x);
 char *sce_paf_private_strcat(char *d, const char *s);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);

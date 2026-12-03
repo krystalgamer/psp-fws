@@ -758,7 +758,28 @@ void func_0001AD18(void ***arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+// symbol: func_0001AD40
+void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) __asm__("func_0001AD40");
+
+void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
+    if (cancelled == 0) {
+        rec->done(status, rec->arg);
+        if (status == 0) {
+            PhNotifyNode *n = (PhNotifyNode *) rec->node;
+            PhNotifyNode *head = n->next;
+
+            func_0001A244(n);
+            if (head != 0 && head->notifier != 0) {
+                head->notifier->OnClosed(head);
+            }
+        }
+    }
+    operator delete(rec);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD40);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
@@ -866,7 +887,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B180);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B1E8);
+// symbol: func_0001B1E8
+VStrN PhPathTail(void *self, const Str_0000389C *path) __asm__("func_0001B1E8");
+
+VStrN PhPathTail(void *self, const Str_0000389C *path) {
+    s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
+
+    if (i < 0) {
+        return VStrN(*(const VStr *) path);
+    }
+    return func_0000394C((const VStr *) path, i + 1, -1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B280);
 #endif

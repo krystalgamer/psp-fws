@@ -5,7 +5,26 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012A88);
+// symbol: func_00012A88
+PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+    typedef void *T;
+    PhPArrIt b(a->data);
+    s32 l = last - b;
+    s32 f = first - b;
+    s32 n = l - f;
+
+    for (s32 i = l; i < a->count; i++) {
+        ((T *) a->data)[f + (i - l)] = ((T *) a->data)[i];
+    }
+    for (s32 i = a->count - n; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    a->count -= n;
+    if (a->count < a->capacity - 20) {
+        func_00012DDC(a, a->capacity - 10);
+    }
+    return PhPArrIt(a->data) + f;
+}
 
 void *func_00012B74(void **arg0) {
     void *temp_v0;
@@ -33,7 +52,35 @@ void *func_00012B74(void **arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012BAC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012C1C);
+__asm__("_ZN8PhJobBufD1Ev = func_000127FC\n");
+
+// symbol: func_00012C1C
+void PhBufTreeClear(PhBufTree *t) {
+    PhBufNode *n = (PhBufNode *) func_00012B74((void **) t);
+
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            PhBufNode *p = n->parent;
+
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->val.~PhJobBuf();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    t->root = 0;
+    t->count = 0;
+}
 
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     *arg0 = func_00012E9C(arg1, arg2);

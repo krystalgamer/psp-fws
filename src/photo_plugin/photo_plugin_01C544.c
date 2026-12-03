@@ -205,7 +205,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CDD4_v100);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CF2C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D1F4);
+// symbol: func_0001D1F4
+void PhSortItems(PhSortOwner *o) {
+    Arr_0001E1E4 *arr = &o->items;
+    u32 n = arr->count;
+
+    if (n != 0) {
+        void *tmp[n];
+        for (u32 i = 0; i < n; i++) {
+            tmp[i] = o->items.At(i);
+        }
+        sce_paf_private_qsort(tmp, n, 4, (s32 (*)(const void *, const void *)) PhCompareKeys);
+        arr->Clear();
+        for (u32 i = 0; i < n; i++) {
+            func_0001E4A4((PArr_00018B30 *) arr, (const s32 *) &tmp[i]);
+        }
+    }
+    o->unk28 = 4;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
 
