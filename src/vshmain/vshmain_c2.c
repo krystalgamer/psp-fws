@@ -352,20 +352,69 @@ void func_0000B47C(Unk_D_0003089C *m) {
     }
 }
 
+#if FW_VERSION == 100
+struct PhEv2 { void *vptr; u8 pad[0x1C]; };
+extern "C" void func_0000BEB0(void);
+void evinit(PhEv2 *) __asm__("_ZN3paf7PhEventC1Ev");
+namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float) __asm__("_ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff"); }; }
+s32 g0D60C(void) __asm__("func_0000D60C");
+void gFE40(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0000FE40");
+void gEA7C(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0001EA7C");
+extern "C" void func_0000B860(void);
+struct CInfo { void DeleteMotion(float, float) __asm__("_ZN3vsh11ContentInfo12DeleteMotionEff"); };
+void func_0000B560(Unk_D_0003089C *m) {
+    paf::PhWidget *w;
+    if (m->unk11D == 0) {
+        return;
+    }
+    if (func_0000D6C0(m) == 0) {
+        m->disc.unk0 = 1;
+        return;
+    }
+    m->disc.unk0 = 0;
+    PhEv2 ev;
+    evinit(&ev);
+    if (m->unk70) {
+        ((CInfo *) m->unk70)->DeleteMotion(200.0f, 0.0f);
+    }
+    if (m->unk70) {
+        sceVshCommonGui_4016357A(m->unk70, 0.0f, 180.0f);
+    }
+    w = (paf::PhWidget *) m->view->PageRoot(D_0002A66C);
+    if (w && *(s32 *) m->unk24 == 0) {
+        gFE40(w, &ev, 0);
+    } else {
+        w = (paf::PhWidget *) m->view->PageRoot(D_0002A678);
+        if (w && *(s32 *) m->unk24 == 0) {
+            gEA7C(w, &ev, 0);
+        }
+    }
+    if (m->disc.unk4 & 0x20) {
+        ((paf::PhXmBar2 *) m->xmbar)->IconSize(2, func_00016208(m, 0xB, 2), vec4(10.0f, 10.0f, 0, 0), 200.0f, 0.0f);
+        m->xmbar->CloseOff(2, func_00016208(m, 0xB, 2), 80.0f, 0.0f);
+    }
+    if (m->disc.unk4 & 0x40) {
+        ((paf::PhXmBar2 *) m->xmbar)->IconSize(3, func_00016208(m, 0xE, 3), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->CloseOff(3, func_00016208(m, 0xE, 3), 80.0f, 0.0f);
+    }
+    if (m->disc.unk4 & 0x10) {
+        ((paf::PhXmBar2 *) m->xmbar)->IconSize(4, func_00016208(m, 0x12, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+        m->xmbar->CloseOff(4, func_00016208(m, 0x12, 4), 80.0f, 0.0f);
+    }
+    ((paf::PhXmBar2 *) m->xmbar)->IconSize(4, func_00016208(m, 0x14, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+    int r = ((int (*)(s32)) ((struct { void *pad[11]; void (*f)(s32); } *) m->unkBC)->f)(1);
+    m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B860, m);
+    ev.vptr = &D_0002A540;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B560);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B860);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_000184DC);
 
 #if FW_VERSION == 100
-struct PhEv2 { void *vptr; u8 pad[0x1C]; };
-extern "C" void func_0000BEB0(void);
-void evinit(PhEv2 *) __asm__("_ZN3paf7PhEventC1Ev");
-namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float); }; }
-s32 g0D60C(void) __asm__("func_0000D60C");
-void gFE40(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0000FE40");
-void gEA7C(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0001EA7C");
 void func_0000BCA8(Unk_D_0003089C *m) {
     paf::PhWidget *w;
     if (m->unk11E == 0) {
