@@ -328,6 +328,9 @@ typedef struct UpdMsInfo {
 #ifdef __cplusplus
 #endif
 
+#ifdef __cplusplus
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -601,6 +604,9 @@ extern const u16 D_00005588[];
 extern char D_00005594[];
 extern char D_000055B4[];
 extern char D_000055D0[];
+extern char D_00005800[];
+extern char D_00005828[];
+extern char D_00005850[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
@@ -680,6 +686,10 @@ extern char D_000079C4[];
 extern char D_000079E4[];
 extern char D_00007A0C[];
 extern M2C_UNK D_00007A34;
+extern char D_00007AD8[];
+extern char D_00007ADC[];
+extern char D_00007AE8[];
+extern char D_00007AF4[];
 extern char D_00007B94[];
 extern char D_00007BA8[];
 extern char D_00007BBC[];
@@ -731,6 +741,7 @@ int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 s32 UpdGetState(UpdApp *app) __asm__("func_00004010");
+void UpdLoadNetconfDone(paf::View *view) __asm__("func_000018C0");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
 void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000006B8");
 void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) __asm__("func_0000142C");
@@ -937,6 +948,7 @@ s32 sceUpdateDownloadReadData(void *buf, s32 size, s32 *info);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *tex, const wchar_t *text, s32 a);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 s32 sceVshCommonUtil_B296D591(u32 *a, u32 *b, u32 *c, u32 *d);

@@ -2445,7 +2445,62 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00002A98);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00001E14(s32 a, s32 b) {
+    paf::View *nc;
+    paf::View *top;
+    UpdApp *app;
+    UpdPlane *plane;
+
+    if (paf::View::Find(D_0000555C) != 0) {
+        nc = (paf::View *) paf::View::Find(D_0000555C);
+        if (nc != 0) {
+            UpdSysIface *iface = (UpdSysIface *) nc->GetInterface(1);
+            if (iface != 0) {
+                iface->unkC(0);
+            }
+        }
+    } else {
+        paf::Module *m = new paf::Module(D_00005800, D_00007AF4, 1);
+        UpdPluginIface *iface = (UpdPluginIface *) m->GetInterface(1);
+        paf::View::InitParam param;
+        param.name.Assign(D_0000555C);
+        param.module.Assign(D_000053C8);
+        *(UpdPluginIface *) &param.unk18 = *iface;
+        param.rco.Assign(D_00005828);
+        param.unk34 = 0x62;
+        {
+            UpdStrLocal key(D_000076E0);
+            param.map[key.str] = VMapVal(0, 0);
+        }
+        {
+            UpdStrLocal key(D_00005850);
+            param.map[key.str] = VMapVal(0, (s32) UpdStart);
+        }
+        param.unk4C = 0xC;
+        paf::View::Load(param, UpdLoadNetconfDone);
+    }
+    app = func_00005364();
+    {
+        paf::View *view = app->unk0;
+        paf::SurfaceRCPtr<paf::Surface> tex = view->GetTexture(D_00007AD8);
+        sceVshCommonGui_D4353F96(&tex, scePaf_BB3CBD19(view, D_00007ADC, -1), 0);
+    }
+    top = (paf::View *) paf::View::Find(D_00007AE8);
+    if (top != 0) {
+        UpdSysIface *iface = (UpdSysIface *) top->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32)) iface->unk14[1])(0xB);
+        }
+    }
+    plane = (UpdPlane *) ((paf::PhWidget *) app->unk0->PageRoot(D_0000743C))->FindChild(D_0000741C, 0);
+    plane->unk1FE = 1;
+    plane->unk1FF = 1;
+    plane->UpdateCameras();
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001E14);
+#endif
 #endif
 
 #if FW_VERSION == 100
