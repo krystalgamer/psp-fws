@@ -689,13 +689,65 @@ fail:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000042AC);
+s32 func_000042AC(void *sfo, const char **title, s32 *level) {
+    void *h = 0;
+    s32 idx;
+    s32 ret;
+
+    ret = sceSystemFileLoadAll(sfo, &h);
+    if (ret != 0) {
+        goto fail;
+    }
+    ret = sceSystemFileGetIndex(h, "TITLE", &idx);
+    if (ret != 0 && ret != (s32) 0x80120005) {
+        goto fail;
+    }
+    if (ret == 0 && sceSystemFileGetValuePtr(h, idx, title) != 0) {
+        ret = 0x80108509;
+        goto fail;
+    }
+    ret = sceSystemFileGetIndex(h, "PARENTAL_LEVEL", &idx);
+    if (ret != 0 && ret != (s32) 0x80120005) {
+        goto fail;
+    }
+    if (ret == 0 && sceSystemFileGetValue(h, idx, level) != 0) {
+        ret = 0x8010850A;
+        goto fail;
+    }
+    sceSystemFileFree(h);
+    return 0;
+
+fail:
+    if (h != 0) {
+        sceSystemFileFree(h);
+    }
+    *title = 0;
+    *level = -1;
+    return ret;
+}
 
 void func_000043E0(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_c", func_000043E8);
+s32 func_000043E8(NcpRecvCtx *ctx) {
+    s32 ret;
+
+    D_00006EAC.unk0[0] = 1;
+    D_00006EAC.unk0[1] = 0;
+    D_00006EAC.unk0[2] = 0;
+    D_00006EAC.unk0[3] = 0;
+    ret = sceNetAdhocDownloadRecv((s32) ctx->work, ctx->workSize, ctx, func_000044E8);
+    if (ret < 0) {
+        D_00006EAC.unk0[0] = 5;
+        D_00006EAC.unk0[1] = ret;
+    } else {
+        D_00006EAC.unk0[0] = 3;
+        ret = 0;
+        D_00006EAC.unk0[1] = 0;
+    }
+    return ret;
+}
 
 void func_00004470(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
     if (arg1 != 0) {
