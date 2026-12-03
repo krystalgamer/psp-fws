@@ -104,6 +104,20 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): the region (0: JP, 1: EN?) */
+};
+}
+}
+#endif
+
 /* class layouts: fields moved by 4 bytes from FW 102 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 102
 #define LAYOUT_102_P4 (4)
@@ -289,6 +303,9 @@ public:
     const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
     u8 unk008[0x1D0 - 8];
     paf::PhWidget *unk1D0;  /* +0x1D0 */
+    u8 unk1D4[0x320 - 0x1D4];
+    vec4 unk320;            /* +0x320: the key widgets' base colour? */
+    const vec4 &GetUnk320() const { return unk320; }
 };
 #endif
 
@@ -516,6 +533,7 @@ typedef void (*func_ptr)(void);
 typedef struct Class_00010920 Class_00010920;
 typedef struct Class_00010920_2 Class_00010920_2;
 typedef struct Class_00012220 Class_00012220;
+typedef struct Framework Framework;
 typedef struct OskArg OskArg;
 typedef struct OskWidget OskWidget;
 typedef struct PhAppear PhAppear;
@@ -577,6 +595,7 @@ struct VWStrLocal {
 };
 #endif
 
+extern const char D_0000C008[];
 extern const char D_0000C010[];
 extern const char D_0000C020[];
 extern const char D_0000C02C[];
@@ -649,6 +668,7 @@ extern M2C_UNK D_0000C188;
 #if FW_VERSION == 100
 extern M2C_UNK D_0000C1A0;
 #endif
+extern const char D_0000C2F0[];
 extern M2C_UNK D_0000CAA8;
 extern M2C_UNK D_0000CAAC;
 extern const char D_0000CAB0[];
@@ -671,6 +691,7 @@ extern OskStrList D_0000EA74[0x15];
 extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
 extern OskKeyChars *D_0000F05C[6];
+extern s32 D_0000F0A0;
 extern u8 D_0000F0B0;
 extern vec4 D_0000F0C0[8];
 extern vec4 D_0000F0D0;
@@ -710,6 +731,18 @@ extern vec4 D_0000F1F0;
 extern paf::PhWidget *D_0000F200;
 extern paf::PhWidget *D_0000F204;
 extern paf::PhWidget *D_0000F208;
+extern paf::PhWidget *D_0000F20C;
+extern OskWidget *D_0000F210;
+extern OskWidget *D_0000F214;
+extern OskWidget *D_0000F218;
+extern OskWidget *D_0000F21C;
+extern OskWidget *D_0000F220;
+extern vec4 D_0000F230;
+extern vec4 D_0000F240;
+extern vec4 D_0000F250;
+extern vec4 D_0000F260;
+extern vec4 D_0000F270;
+extern vec4 D_0000F280;
 extern u8 D_0000F290;
 extern s8 D_0000F291;
 extern float D_0000F294;
@@ -748,6 +781,10 @@ extern func_ptr D_00011560[];
 extern const char D_00011720[];
 extern const char D_00011730[];
 extern const char D_0001175C[];
+extern const char D_00011778[];
+extern const char D_00011788[];
+extern const char D_00011814[];
+extern const char D_0001181C[];
 extern const char D_00011854[];
 extern const char D_0001185C[];
 extern const char D_00011868[];
@@ -756,6 +793,7 @@ extern const char D_0001187C[];
 extern const char D_00011888[];
 extern const char D_00011894[];
 extern const char D_000118A0[];
+extern const char D_000118AC[];
 extern const char D_000118B4[];
 #if FW_VERSION == 100
 extern M2C_UNK D_000118C0;
@@ -950,6 +988,7 @@ void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00004044(void);
 void func_000040E8(s32 arg0, s32 arg1);
+void func_00004118(s32 arg0, s32 arg1);
 s32 func_000047B8(void);
 s32 func_00004880(s32, s32, s32);
 #if FW_VERSION == 100
@@ -1039,6 +1078,9 @@ void func_000071C8(M2C_UNK **arg0);
 void func_0000772C(M2C_UNK **arg0);
 void func_0000773C(M2C_UNK **arg0);
 void func_000078E0(void);
+#ifdef __cplusplus
+void func_000078E4(OskEdit *o, paf::View *view, paf::PhWidget *w, s32 mode, void (*cb0)(s32, s32), void (*cb1)(s32, s32), void (*cb2)(s32, s32), void (*cb3)(s32, s32), void (*cb4)(s32, s32), void (*cb5)(s32, s32));
+#endif
 void func_00007904(void);
 void func_00007920(void);
 void func_00007944(void);
@@ -1258,6 +1300,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);
 int sce_paf_private_printf(const char *fmt, ...);
+void sce_paf_private_qsort(void *base, s32 n, s32 size, void (*cmp)());
 M2C_UNK sce_paf_private_strcmp(...);
 char *sce_paf_private_strcpy(char *dst, const char *src);
 s32 sce_paf_private_strlen(const char *s);
