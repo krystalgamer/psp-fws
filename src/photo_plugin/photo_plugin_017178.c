@@ -3136,6 +3136,42 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021474);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020C78);
 #endif
 
+#if FW_VERSION == 100
+/* this TU's globals; gcc's static initialization (func_00020D2C, called by _GLOBAL__I/_D
+   func_00020E58/func_00020E78 from .ctors/.dtors) constructs the string, the colours, the
+   offset and the cosine */
+extern const char D_00022B0C[];
+extern "C" float sce_paf_private_cosf(float);
+/* a float pair (zeroed by its ctor) */
+struct PhVec2f {
+    float x;
+    float y;
+    PhVec2f() : x(0), y(0) {}
+};
+s32 D_00031B30;
+void *D_00031B38;
+void *D_00031B3C;
+struct Unk_D_00031B40 *D_00031B40;
+s32 D_00031B44;
+PhotoTask *D_00031B48;
+s32 D_000246BC;
+Str_0000389C D_000246C0(D_00022B0C);
+s32 D_000246CC;
+vec4 D_00025500 = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+vec4 D_00025510 = vec4(0.5f, 0.5f, 0.5f, 1.0f);
+s32 D_000246F0;
+s32 D_000246F4;
+s32 D_00031C48;
+u8 D_000246FC;
+PhVec2f D_00024700;
+float D_00024708 = sce_paf_private_cosf(0.08726646751f);
+s8 D_0002470C;
+u8 D_0002470D;
+
+/* the zero words at this TU's rodata end; they follow the static initialization's floats, which gcc
+   emits last (.rodata.cst8 is linked after .rodata here) */
+__asm__(".section .rodata.cst8,\"a\"\n.space 12\n.previous");
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020D2C);
 
 void func_00020E58(void) {
@@ -3146,6 +3182,7 @@ void func_00020E58(void) {
 void func_00020E78(void) {
     func_00020D2C(0, 0xFFFF);
 }
+#endif
 #endif
 
 #if FW_VERSION == 103
