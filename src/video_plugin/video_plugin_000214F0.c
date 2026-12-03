@@ -2089,7 +2089,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024628);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022098);
+void func_00022098(void *a) { func_00025CC4((char *)a + (M2C_FIELD(a, s32 *, 0xC) << 6) + 0x24); }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -4620,9 +4620,17 @@ s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028FE0);
 
+#if FW_VERSION == 100
+void func_0002903C(s32 a, s32 b) { s32 c = a + 0x38; M2C_FIELD(a, s32 *, 0x40) = b; func_0002B9C0(c, b + 0x160, 1); }
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002903C);
+#endif
 
+#if FW_VERSION == 100
+void func_00029064(s32 a, s32 b) { s32 c = a + 0x38; M2C_FIELD(a, s32 *, 0x44) = b; func_0002B9C0(c, b + 0x200, 2); }
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029064);
+#endif
 #endif
 
 #if FW_VERSION == 103

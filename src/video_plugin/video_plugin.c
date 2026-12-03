@@ -4480,7 +4480,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00011BAC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000FF5C);
+void func_0000FF5C(void **a) { void **p = (void **)*a; M2C_FIELD(a, s32 *, 0x14) = 0; typedef void (*F)(void *); F f = (F)p[2]; f(a); }
 #endif
 
 #if FW_VERSION < 271
