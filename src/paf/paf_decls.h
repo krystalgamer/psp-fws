@@ -6692,6 +6692,7 @@ extern M2C_UNK D_00176514;
 extern M2C_UNK D_0017657C;
 extern M2C_UNK D_001765E3;
 extern M2C_UNK D_001765E4;
+extern u8 D_00176640;
 #if FW_VERSION == 100
 extern u8 D_0017664C;
 #endif
@@ -6725,6 +6726,8 @@ extern M2C_UNK D_00177550;
 #if FW_VERSION == 100
 extern u8 D_0017755A;
 #endif
+extern u8 D_0017755B;
+extern u16 D_0017755C;
 #if FW_VERSION == 100
 extern s16 D_00177564;
 #endif
@@ -6745,6 +6748,7 @@ extern s16 D_00177DA8;
 extern u8 D_00177DB2;
 extern M2C_UNK D_00177DB3;
 extern M2C_UNK D_00177DC8;
+extern u16 D_00177E96;
 extern u16 D_00177E9E;
 extern M2C_UNK D_00177EA0;
 #if FW_VERSION == 100
@@ -6762,6 +6766,7 @@ extern M2C_UNK D_0017802C;
 extern s8 D_0017802E;
 #endif
 extern M2C_UNK D_00178030;
+extern u8 D_0017809E;
 #if FW_VERSION == 100
 extern s16 D_00178104;
 #endif
@@ -8789,6 +8794,7 @@ void func_000D2028(void);
 void func_000D22CC(void);
 void func_000D22FC(void);
 s32 func_000D30EC(s32, s32, s32, s32, s32, s32);
+s32 func_000D324C(s16 arg0);
 void func_000D34C8(void);
 #if FW_VERSION == 100
 s32 func_000D3968(void);
@@ -9069,7 +9075,7 @@ void func_000EC8E0(s16 arg0);
 s16 func_000EC978(void);
 s32 func_000ECA10(u8 arg0);
 s32 func_000ECB64(void);
-s32 func_000ECE20(s32);
+u8 func_000ECE20(s16 arg0);
 s32 func_000ED1B0(void);
 void func_000ED27C(s32 arg0, s32 arg1, s32 arg2);
 void func_000ED4BC(s16 arg0);
