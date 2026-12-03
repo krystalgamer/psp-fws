@@ -216,7 +216,13 @@ void func_00007C88(paf::PhWidget *w)
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B98C);
+void func_0000B98C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.SoundView()->PlaySound(D_0001BB84);
+        func_00017A18(&D_0001F31C);
+    }
+}
 
 void func_00007EB4(void) {
 

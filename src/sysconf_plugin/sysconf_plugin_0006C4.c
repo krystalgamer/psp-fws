@@ -1246,7 +1246,13 @@ void func_000037A8(paf::PhWidget *w)
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00003834);
+void func_00003834(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.SoundView()->PlaySound(D_000110F4);
+        func_00017A18(&D_0001F31C);
+    }
+}
 
 void func_00003888(void) {
 
@@ -2228,7 +2234,13 @@ void func_00006CBC(paf::PhWidget *w)
     func_000162B8(paf::WidgetCast<paf::PhMenuList>(w), D_000130D0[D_0001F584]);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_0000A848);
+void func_0000A848(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.SoundView()->PlaySound(D_0001B938);
+        func_00017A18(&D_0001F31C);
+    }
+}
 
 void func_00006D7C(void) {
 
