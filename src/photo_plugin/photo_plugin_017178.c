@@ -1699,7 +1699,43 @@ void func_0001D0D8(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0001D144
+void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000202C0");
+void PhViewerKey2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0002042C");
+void PhSlideKey(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00015358");
+void PhViewerLayout(void *v) __asm__("func_0001D564");
+void PhViewerOpenPage(void *v) __asm__("func_0001D144");
+void PhViewerOpenPage(void *v) {
+    const char *page = D_00030568;
+
+    if (__builtin_expect(D_00031DE0 == 0, 0)) {
+        page = D_00030584;
+    }
+    ((paf::View *) D_00031B30)->PageOpen(page, 0, 0);
+    ((paf::View *) D_00031B30)->PageActivate(page);
+    M2C_FIELD(v, u8 *, 0x1E) = 1;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(page);
+    if (w != NULL) {
+        if (D_00031DE0 != 0) {
+            w->SetCallBack(0x10001, PhSlideKey, 0);
+        } else {
+            w->SetCallBack(0x10001, PhViewerKey1, 0);
+            w->SetCallBack(0x10002, PhViewerKey2, 0);
+        }
+        M2C_FIELD(w, u32 *, 0x14) |= 0x20;
+        w->SetCallBack(0x10006, func_0001F444, 0);
+        w->SetCallBack(0x10007, PhStopAndWaitCb, 0);
+    }
+    PhViewerLayout(v);
+    paf::View *view = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (view != NULL) {
+        view->PlaySound(D_00022A0C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D144);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_0001D298
