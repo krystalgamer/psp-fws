@@ -1912,6 +1912,7 @@
   "sceIoDclose": "s32 sceIoDclose(s32);",
   "sceIoIoctl": "s32 sceIoIoctl(s32, s32, void *, u32, void *, u32);",
   "sceIoOpen": "s32 sceIoOpen(void *, s32, s32);",
+  "sceIoLseek": "s64 sceIoLseek(s32 fd, s64 off, s32 whence);",
   "sceIoRead": "s32 sceIoRead(s32, void *, u32);",
   "sceIoRemove": "s32 sceIoRemove(void *);",
   "sceIoRename": "s32 sceIoRename(void *, void *);",

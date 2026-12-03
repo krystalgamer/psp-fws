@@ -6444,6 +6444,7 @@ s32 sceIoClose(s32);
 s32 sceIoDclose(s32);
 s32 sceIoIoctl(s32, s32, void *, u32, void *, u32);
 s32 sceIoOpen(void *, s32, s32);
+s64 sceIoLseek(s32 fd, s64 off, s32 whence);
 s32 sceIoRead(s32, void *, u32);
 s32 sceIoRemove(void *);
 s32 sceIoRename(void *, void *);
