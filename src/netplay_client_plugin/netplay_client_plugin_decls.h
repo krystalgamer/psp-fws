@@ -71,6 +71,19 @@ typedef struct NcpCallbacks {
     void (*unk18)(s32 event);
 } NcpCallbacks;
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 unk0[0x90];
+    s32 unk90;      /* +0x90 (1.00): the system language */
+};
+}
+}
+#endif
+
 /* SceKernelLMOption */
 typedef struct NcpLMOption {
     u32 size;
@@ -81,6 +94,12 @@ typedef struct NcpLMOption {
     u8 access;
     u8 cReserved[2];
 } NcpLMOption;
+
+/* a list item callback's item (only +0xC, the position, is used) */
+typedef struct NcpListItem {
+    s32 unk0[3];
+    s32 unkC;
+} NcpListItem;
 
 /* a receive job (func_00003F00): sceNetAdhocDownloadRecv work buffer, and the destination buffer */
 typedef struct NcpRecvCtx {
@@ -226,6 +245,8 @@ public:
 #ifdef __cplusplus
 /* the (empty) allocator the array ctor takes */
 class VAlloc {
+public:
+    ~VAlloc() {}
 };
 class Str_00000480;
 /* an array of Str_00000480 (template instance; real class unknown) */
@@ -236,6 +257,31 @@ public:
     s32 capacity;
 #if FW_VERSION == 100
     Arr_00006CF4(const VAlloc &a = VAlloc());
+    /* iterator (a class with a user copy ctor: kept in memory) */
+    class Iter {
+    public:
+        Str_00000480 *p;
+        Iter() {}
+        Iter(Str_00000480 *q) : p(q) {}
+        Iter(const Iter &o) : p(o.p) {}
+        bool operator!=(const Iter &o) const {
+            return p != o.p;
+        }
+        Iter operator++(int) {
+            Iter old(*this);
+            p++;
+            return old;
+        }
+        Str_00000480 *operator->() const {
+            return p;
+        }
+    };
+    Iter Begin() {
+        return Iter(data);
+    }
+    Iter End() {
+        return Iter(data + count);
+    }
     ~Arr_00006CF4();
     void Reserve(s32 n) __asm__("func_00006D04");
     void Clear() __asm__("func_00006D38");
@@ -279,6 +325,8 @@ public:
     s32 unk18;
     s32 unk1C;
     Arr_00006CF4 arr; /* 0x20 */
+    void Dump() __asm__("func_00005110");
+    s32 PopPage() __asm__("func_00006C30");
 };
 class Class_0000E6C0 : public Class_0000E6C0_2 {
 public:
@@ -344,6 +392,11 @@ struct StrArr_00003E08 {
     s32 count;
     s32 capacity;
 #if FW_VERSION == 100
+    VAlloc alloc;           /* empty: the globals are 0x10 apart */
+    StrArr_00003E08(const VAlloc &a = VAlloc());
+    ~StrArr_00003E08() {
+        Destroy();
+    }
     void Clear() __asm__("func_00002CC4");
     void Destroy() __asm__("func_00004C08");
 #endif
@@ -466,11 +519,27 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
+int sce_paf_private_strcmp(const char *a, const char *b);
+/* the map's key comparison (a functor with an empty user dtor: each use takes a frame slot) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const VStr &a, const VStr &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
     s32 unk0;
     s32 unk4;
     Str_00000480 str;
+    VMapVal() : unk0(0), unk4(0) {}
 };
 #endif
 
@@ -479,6 +548,9 @@ struct VMapVal {
 struct VMapPair {
     Str_00000480 key;
     VMapVal val;
+    VMapPair(const VStr &k) {
+        key.VStr::operator=(k);
+    }
 };
 #endif
 
@@ -496,6 +568,9 @@ struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const {
+        return node == o.node;
+    }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -516,6 +591,20 @@ public:
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00003280");
     VMapInsertResult Insert(const VMapPair &kv);
+    VMapIter End() {
+        return VMapIter(0);
+    }
+    VMapVal &operator[](const VStr &key) __asm__("func_00002A14");
+    VMapNode *FindNode(const VStr &key) __asm__("func_000031B0");
+};
+#endif
+#ifdef __cplusplus
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
+public:
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const VStr &k) : kv(k) {}
 };
 #endif
 
@@ -542,6 +631,7 @@ typedef struct Arr_00006CF4 Arr_00006CF4;
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct FixedAlloc FixedAlloc;
+typedef struct Framework Framework;
 typedef struct NcpArg NcpArg;
 typedef struct NcpStrLocal NcpStrLocal;
 typedef struct NcpWStrLocal NcpWStrLocal;
@@ -555,6 +645,7 @@ typedef struct Str_00000480 Str_00000480;
 typedef struct Str_00003E08 Str_00003E08;
 typedef struct VAlloc VAlloc;
 typedef struct VMap VMap;
+typedef struct VMapPairLocal VMapPairLocal;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
 struct Arr_00006CF4 {
@@ -625,6 +716,11 @@ struct VAlloc {
 struct VMap {
     void *vptr;
 };
+struct VMapPairLocal {
+    void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
+};
 struct VStr {
     void *vptr;
 };
@@ -645,6 +741,9 @@ extern s32 D_00006730;
 extern M2C_UNK D_00006748;
 extern const u16 D_0000679C[];
 extern const u16 D_000067B4[];
+extern const char D_000069C0[];
+extern const char D_000069C8[];
+extern const char D_000069F0[];
 extern const paf::EventFunctionEntry D_00006A88[];
 extern u8 D_00006C2C[];
 extern s32 D_00006C48;
@@ -751,6 +850,9 @@ extern M2C_UNK func_00001540;
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 void _ZN14Class_0000E6C0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000E6C0D1Ev(M2C_UNK **arg0);
 void _ZN16Class_0000E6C0_2D0Ev(s32 **arg0);
@@ -814,6 +916,9 @@ void func_00001824(s32 arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, void *arg1);
 void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00001950(paf::PhWidget *list, NcpListItem *item, s32 node);
+#endif
 void func_00001A28(paf::PhWidget *w);
 void func_00001B30(void);
 void func_00001B38(s32 arg0, void *arg1);

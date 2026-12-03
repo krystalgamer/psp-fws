@@ -91,6 +91,14 @@ struct Unk_vt_func_0000086C_temp_v0 {
 };
 
 #ifdef __cplusplus
+/* the (empty) allocator a string ctor takes (only its stack temporary is visible) */
+class UpdAlloc {
+public:
+    ~UpdAlloc() {}
+};
+#endif
+
+#ifdef __cplusplus
 /* the main plane widget (two flag bytes at 0x1FE in 1.00) */
 class UpdPlane : public paf::PhWidget {
 public:
@@ -124,6 +132,9 @@ extern char PRX_ZERO;
 class VStr {
 public:
     VStr() : buf(&PRX_ZERO), len(0) {}
+#if FW_VERSION == 100
+    VStr(const UpdAlloc &a) : buf(&PRX_ZERO), len(0) {}
+#endif
     VStr(const char *s) : buf(&PRX_ZERO), len(0) {
         Assign(s);
     }
@@ -135,6 +146,24 @@ public:
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
     void Assign(const char *s);
+#if FW_VERSION == 100
+    s32 Find(const char *s, u32 pos, u32 n) const __asm__("func_000061EC");
+#endif
+};
+#endif
+
+#ifdef __cplusplus
+int sce_paf_private_strcmp(const char *a, const char *b);
+/* the map's key comparison (a functor with an empty user dtor: each use takes a frame slot) */
+struct VMapLess {
+    ~VMapLess() {}
+    bool operator()(const VStr &a, const VStr &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
 };
 #endif
 
@@ -144,6 +173,7 @@ struct VMapVal {
     s32 unk0;
     s32 unk4;
     VStr str;
+    VMapVal() : unk0(0), unk4(0) {}
 };
 #endif
 
@@ -152,6 +182,9 @@ struct VMapVal {
 struct VMapPair {
     VStr key;
     VMapVal val;
+    VMapPair(const VStr &k) {
+        key = k;
+    }
 };
 #endif
 
@@ -161,6 +194,8 @@ struct VMapNode {
     VMapNode *left;
     VMapNode *right;
     VMapPair kv;
+    s8 red;                 /* +0x2C */
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v) {}
 };
 #endif
 
@@ -169,6 +204,9 @@ struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const {
+        return node == o.node;
+    }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -189,8 +227,22 @@ public:
     void Clear();
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000029F0");
     VMapInsertResult Insert(const VMapPair &kv);
+    void Rebalance(VMapNode *n) __asm__("func_00002C60");
     VMapNode *FindNode(const VStr &key) __asm__("func_00002920");
     VMapIter Find(const VStr &key) __asm__("func_000038C8");
+    VMapIter End() {
+        return VMapIter(0);
+    }
+    VMapVal &operator[](const VStr &key) __asm__("func_00002414");
+};
+#endif
+#ifdef __cplusplus
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
+public:
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const VStr &k) : kv(k) {}
 };
 #endif
 
@@ -201,6 +253,36 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+#if FW_VERSION == 100
+    /* iterator (a class with a user copy ctor: kept in memory) */
+    class Iter {
+    public:
+        VStr *p;
+        Iter(VStr *q) : p(q) {}
+        Iter(const Iter &o) : p(o.p) {}
+        bool operator!=(const Iter &o) const {
+            return p != o.p;
+        }
+        Iter operator++(int) {
+            Iter old(*this);
+            p++;
+            return old;
+        }
+        VStr *operator->() const {
+            return p;
+        }
+    };
+    Iter Begin() {
+        return Iter(data);
+    }
+    Iter End() {
+        return Iter(data + count);
+    }
+    VStrArray(const UpdAlloc &a = UpdAlloc());
+    ~VStrArray() {
+        Destroy();
+    }
+#endif
     void Reserve(s32 n) __asm__("func_00005130");
     void PushBack(const VStr &s);
     void Clear() __asm__("func_00004E40");
@@ -218,7 +300,13 @@ struct UpdApp {
     VStrArray unk4;   /* the page stack */
     s32 unk10;
     VStr unk14;
+#if FW_VERSION == 100
+    float unk20;
+    u8 pad24[0xC];
+    vec4 unk30;
+#else
     u8 pad20[0x20];
+#endif
 #if FW_VERSION < 103
     paf::PhWidget *unk40;   /* the status text widget */
 #else
@@ -226,11 +314,24 @@ struct UpdApp {
     u8 pad41[0x3];
 #endif
     s32 unk44;
+#if FW_VERSION == 100
+    s32 unk48;
+#else
     u8 pad48[0x4];
+#endif
     s32 unk4C;
+#if FW_VERSION == 100
+    VStr unk50;
+    u8 pad5C[0x5];
+    u8 unk61;
+    u8 pad62[0xA];
+    u8 unk6C;
+    u8 pad6D[0x13];
+#else
     u8 pad50[0x11];
     u8 unk61;
     u8 pad62[0x1E];
+#endif
 #if FW_VERSION >= 201
     s32 unk80;
     s8 unk84;
@@ -242,11 +343,6 @@ struct UpdApp {
 extern "C" {
 extern char PRX_ZERO;
 }
-/* the (empty) allocator a string ctor takes (only its stack temporary is visible) */
-class UpdAlloc {
-public:
-    ~UpdAlloc() {}
-};
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -273,6 +369,7 @@ namespace vsh {
     int GetString_Cancel();
     int GetString_Enter();
     int Infobar_Close(bool);
+    int Infobar_Close();
     int ShowButtonNavigation_Back(bool);
 }
 }
@@ -294,6 +391,8 @@ enum Locale {};
 extern "C++" {
 namespace vsh {
     const wchar_t *GetString_Enter(Locale locale);
+    const wchar_t *GetString_Back(Locale locale);
+    int ShowButtonNavigation_Enter(bool);
     VWStr SetButtonNavigationString_Back(wchar_t const*);
     VWStr SetButtonNavigationString_Enter(wchar_t const*);
 }
@@ -305,6 +404,15 @@ namespace vsh {
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
 }
 }
+#endif
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION < 260
+/* paf::FormatString(fmt, a1..a9) returns the formatted string */
+VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                      const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9)
+    __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 #endif
 #endif
 
@@ -335,6 +443,7 @@ typedef struct UpdPlane UpdPlane;
 typedef struct UpdStrLocal UpdStrLocal;
 typedef struct UpdWStrLocal UpdWStrLocal;
 typedef struct VMap VMap;
+typedef struct VMapPairLocal VMapPairLocal;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
@@ -376,6 +485,11 @@ struct UpdWStrLocal {
 struct VMap {
     void *vptr;
 };
+struct VMapPairLocal {
+    void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
+};
 struct VStr {
     void *vptr;
     u8 pad4[0x4];
@@ -391,10 +505,19 @@ struct VWStr {
 
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
+extern char D_0000541C[];
+extern char D_00005430[];
 extern const char D_0000555C[];
+extern char D_0000556C[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
+#ifdef __cplusplus
+extern bool D_00005AAC;
+#endif
+#ifdef __cplusplus
+extern bool D_00005AAD;
+#endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
 extern VWStr D_00005AB0;
@@ -403,6 +526,7 @@ extern VWStr D_00005AB0;
 #if FW_VERSION == 100
 extern u8 D_00005AC4;
 #endif
+extern u8 D_00005AC5;
 #if FW_VERSION == 100
 extern paf::Module *D_00005AC8;
 #endif
@@ -434,6 +558,9 @@ extern s32 D_000076CC;
 extern s32 D_000076DC;
 extern M2C_UNK D_00007788;
 extern M2C_UNK D_00007A34;
+extern char D_00007B94[];
+extern char D_00007BA8[];
+extern char D_00007BBC[];
 extern s32 D_00007DF8;
 extern s32 D_00007EBC;
 extern s32 D_00007EC0;
@@ -503,6 +630,9 @@ void func_000010B0(paf::PhWidget *w);
 void func_00001210(paf::PhWidget *w);
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000142C(s32, s32);
+#ifdef __cplusplus
+void func_000015D8(paf::PhWidget *w);
+#endif
 void func_00001714(void);
 void func_000017B4(s32 arg0);
 void func_000018C0(s32 arg0);
@@ -556,6 +686,7 @@ void func_000028D4(s32 arg0);
 void func_0000292C(s32 arg0);
 void func_00002960(s32 arg0);
 void func_000029A0(void);
+void func_00002B24(s32 arg0, s32 *result);
 void *func_00002C28(void **arg0);
 s32 func_00002D84(void);
 #ifdef __cplusplus
@@ -606,7 +737,13 @@ void func_00004C24(UpdApp *p, const char *s, vec4 v, float f);
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004CC4(UpdApp *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);
-M2C_UNK func_00004D40(...);
+#if FW_VERSION == 100
+#ifdef __cplusplus
+void func_00004D40(UpdApp *app);
+#endif
+#else
+M2C_UNK func_00004D40();
+#endif
 void func_00004E0C(VStrArray *arg0, s32 arg1);
 void func_00004E40(VStrArray *arr);
 s32 func_00004EC0(s32, s32);
@@ -626,7 +763,11 @@ s32 func_00005BA4(struct Unk_func_00005BA4_0 *arg0);
 void func_00005BD8(void);
 void func_00005BF4(void);
 s32 func_00005CA0(struct UpdApp *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_00005D10(UpdApp *app);
+#else
 M2C_UNK func_00005D10(s32);
+#endif
 s32 func_00005DD4(void);
 void func_00005E90(void);
 void func_00006118(void);
@@ -657,9 +798,11 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
-M2C_UNK sce_paf_private_printf(const char *);
+int sce_paf_private_printf(const char *fmt, ...);
+char *sce_paf_private_strchr(const char *s, int c);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 sce_paf_private_strlen(const char *s);
+int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 char *sce_paf_private_strncpy(char *d, const char *s, s32 n);
 char *sce_paf_private_strstr(const char *s, const char *t);
 s32 sce_paf_private_wcslen(s32);

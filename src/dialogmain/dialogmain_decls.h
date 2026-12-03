@@ -50,6 +50,12 @@ typedef struct DmCtrlData {
     u8 rsrv[6];
 } DmCtrlData;
 
+/* date/time display settings read through an absolute-0 (unresolved weak) symbol in 1.00 */
+typedef struct DmDateFmt {
+    s32 date;   /* +0 */
+    s32 time;   /* +4 */
+} DmDateFmt;
+
 #ifdef __cplusplus
 /* a scope guard: calls fn(arg) when destroyed */
 class DmGuard {
@@ -113,6 +119,13 @@ typedef struct DmDialogCommon {
 } DmDialogCommon;
 
 typedef s32 (*DmUmdCheckFunc)(u32 *flags, s32 *arg);
+
+/* PhWidget camera flags (+0x1FE/+0x1FF, 1.00; class layout unknown) */
+typedef struct DmWidgetCam {
+    u8 pad0[0x1FE];
+    u8 unk1FE;
+    u8 unk1FF;
+} DmWidgetCam;
 
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00005B74) */
@@ -322,6 +335,7 @@ namespace paf {
 class DateTime {
 public:
     static DateTime Now();
+    int Format(wchar_t *buf, unsigned int n, const wchar_t *fmt);
 
     u16 year;
     u16 month;
@@ -444,8 +458,29 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 }
 #endif
 
+#ifdef __cplusplus
+/* paf::View::GetArg's by-value result (1.00 frame: 0x20 bytes, the string at +8) */
+class DmArg {
+public:
+    s32 type;
+    s32 value;
+    Str_000010D4 str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+DmArg DmViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+void SetFormatStringCallback(const wchar_t *(*cb)(wchar_t));
+}
+}
+#endif
+
 #ifndef __cplusplus
 typedef struct DateTime DateTime;
+typedef struct DmArg DmArg;
 typedef struct DmGuard DmGuard;
 typedef struct Framework Framework;
 typedef struct PhAppear PhAppear;
@@ -464,6 +499,11 @@ typedef struct VMap VMap;
 typedef struct VMapPairLocal VMapPairLocal;
 struct DateTime {
     void *vptr;
+};
+struct DmArg {
+    void *vptr;
+    u8 pad4[0x10];
+    u8 unk14[0xC];
 };
 struct DmGuard {
     void *vptr;
@@ -527,6 +567,8 @@ extern const char D_00007290[];
 extern const DmColorTable D_0000740C;
 extern s32 D_000076E8;
 extern char D_000077F4[];
+extern char D_000078C4[];
+extern char D_000078E8[];
 extern M2C_UNK D_00007D28;
 extern void *D_00007EC4;
 #ifdef __cplusplus
@@ -535,6 +577,7 @@ extern const paf::EventFunctionEntry D_00007F8C[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_00007FA4[];
 #endif
+extern u8 D_00007FBC[];
 extern s32 D_00007FEC;
 extern s32 D_00008034;
 #ifdef __cplusplus
@@ -554,8 +597,10 @@ extern M2C_UNK D_00008870;
 extern s32 D_000088A8;
 extern char D_000088C4[];
 extern const wchar_t D_000088EC[];
+extern const wchar_t D_000088F0[];
 extern s32 D_00008900;
 extern DmDialogCommon *D_00008904;
+extern const wchar_t D_00008908[];
 extern u8 D_00008908_v100;
 extern u8 D_00008909;
 extern void (*D_0000890C)(void);
@@ -569,6 +614,7 @@ extern paf::Module *D_00008920;
 #ifdef __cplusplus
 extern paf::Module *D_00008924;
 #endif
+extern const wchar_t D_00008928[];
 #ifdef __cplusplus
 extern paf::Module *D_00008928_v100;
 #endif
@@ -581,6 +627,7 @@ extern paf::Module *D_00008930;
 #ifdef __cplusplus
 extern paf::Module *D_00008934;
 #endif
+extern const wchar_t D_00008940[];
 #ifdef __cplusplus
 extern paf::View *D_00008940_v100;
 #endif
@@ -601,6 +648,9 @@ extern Str_000059C0 D_00008974[3];
 #endif
 extern const char D_00008980[];
 extern const char D_00008998[];
+#ifdef __cplusplus
+extern const paf::EventFunctionEntry D_00008998_v100[];
+#endif
 extern s32 D_000089A4;
 extern s32 D_000089A8;
 extern s32 D_000089AC;
@@ -670,6 +720,7 @@ extern char D_00008DBC[];
 extern s32 D_00008DC8;
 extern char D_00008DD4[];
 extern char D_00008DE0[];
+extern char D_00008DE8[];
 extern char D_00008E1C[];
 extern char D_00008E30[];
 extern char D_00008E3C[];
@@ -688,6 +739,16 @@ extern char D_00008FF4[];
 extern char D_00009004[];
 extern char D_00009014[];
 extern char D_00009028[];
+extern char D_00009040[];
+extern char D_00009060[];
+extern char D_00009070[];
+extern char D_00009080[];
+extern char D_000090A8[];
+extern char D_000090D8[];
+extern char D_000090E4[];
+extern char D_000090F4[];
+extern char D_00009108[];
+extern char D_00009134[];
 extern u8 D_000094FC;
 extern char D_000095A0[];
 extern char D_00009674[];
@@ -786,6 +847,7 @@ extern s32 D_0000A3D4;
 extern s32 D_0000A3D8;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_0000292C;
+extern DmDateFmt g_DmDateFmt __asm__("PRX_ZERO");
 
 s32 File_AllocLoad(const char *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 InputDevice_PspPad_GetKeyAssign(void);
@@ -861,7 +923,12 @@ void *func_00001A3C(void **arg0);
 #ifdef __cplusplus
 void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #endif
-void func_00001EDC(void);
+#ifdef __cplusplus
+void func_00001CBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00001EDC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
 s32 func_00001F68(void);
 void func_00001FA8(void);
 DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg);
@@ -908,6 +975,9 @@ void func_00003998(u8 a, float f);
 void func_00003A6C(void);
 void func_00003AFC(s32 motion, float t);
 void func_00003B68(u8 show, float t);
+#ifdef __cplusplus
+void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2);
+#endif
 u8 func_00003FC8(void);
 s32 *func_00003FD4(s32 *arg0);
 #ifdef __cplusplus
@@ -929,12 +999,18 @@ void func_00004650(void);
 void func_00004658(paf::View *view);
 #endif
 #ifdef __cplusplus
+void func_00004680(paf::View *view);
+#endif
+#ifdef __cplusplus
 Str_000059C0 func_0000475C(const u16 *s);
 #endif
 #ifdef __cplusplus
 Str_000059C0 func_0000498C(const u16 *s);
 #endif
 void func_000049BC(void);
+#ifdef __cplusplus
+void func_000049C4(paf::View *view);
+#endif
 const wchar_t *func_00004BFC(u16 key);
 void func_00004C64(void);
 s32 func_00004C6C(s32, s32);
@@ -1012,6 +1088,7 @@ s32 func_00006744(s32, s32, s32, s32, s32);
 s32 func_000068A4(void);
 s32 func_00006900(void);
 void func_00006A44(s32 arg0);
+s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void));
 s32 func_00006AA4(s32);
 s32 func_00006B38(void);
 s32 func_00006B78(void);
@@ -1048,6 +1125,7 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 ou
 s32 sceIoGetstat(const char *path, DmIoStat *stat);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceKernelCheckCallback(void);
+s32 sceKernelCreateCallback(const char *name, void *func, void *arg);
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(u32, void *), s32 prio, s32 stack, u32 attr, DmThreadOpt *opt);
 s32 sceKernelDeleteCallback(s32 id);
 s32 sceKernelDeleteThread(s32 id);
@@ -1074,6 +1152,7 @@ s32 sceSystemFileGetValue(void *h, s32 idx, s32 *out);
 s32 sceSystemFileLoadIndex(s32 fd, void **h);
 s32 sceUmdActivate(s32, void *);
 M2C_UNK sceUmdDeactivate(M2C_UNK, M2C_UNK *);
+s32 sceUmdRegisterUMDCallBack(s32 cbid);
 s32 sceUmdUnRegisterUMDCallBack(s32 id);
 DmDialogCommon *sceUtilityDialogGetParam(void);
 s32 sceUtilityDialogGetSpeed(void);

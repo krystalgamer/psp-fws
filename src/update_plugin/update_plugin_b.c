@@ -46,7 +46,16 @@ void func_000023F8(VMap *m) {
     func_00002730(m);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00002414);
+// symbol: func_00002414
+
+VMapVal &VMap::operator[](const VStr &key) {
+    VMapIter it = Find(key);
+    if (it == End()) {
+        VMapPairLocal p(key);
+        return Insert(p.kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
 
 void VStr::Assign(const char *s) {
     s32 n;
@@ -163,7 +172,23 @@ void VMap::Clear() {
     this->count = 0;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00002920);
+// symbol: func_00002920
+
+VMapNode *VMap::FindNode(const VStr &key) {
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_000029F0);
 
@@ -247,7 +272,9 @@ void func_000046B4(UpdApp *p, paf::PhWidget *w) {
     w->ShowFade(300.0f, true, 0);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004714);
+void func_00004714(UpdApp *app, paf::PhWidget *w) {
+    w->HideFade(200.0f, 1, 0);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004740);
 
@@ -295,7 +322,21 @@ void func_00004CC4(UpdApp *p, vec4 v, float f) {
     func_00004740(p, func_00004C94, v, p, f);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004D40);
+void func_00004D40(UpdApp *app) {
+    VStrArray::Iter it = app->unk4.Begin();
+    for (;;) {
+        VStrArray::Iter end = app->unk4.End();
+        if (!(it != end)) {
+            break;
+        }
+        if (sce_paf_private_strcmp(D_00007BA8, it->buf) != 0) {
+            sce_paf_private_printf(D_00007B94, it->buf);
+            app->unk0->PageClose(it->buf);
+        }
+        it++;
+    }
+    app->unk0->PageClose(D_00007BBC);
+}
 
 void func_00004E0C(VStrArray *arg0, s32 arg1) {
     if (arg0->capacity >= arg1) {
@@ -370,129 +411,12 @@ UpdApp *func_00005364(void) {
 }
 
 void func_00003C04(UpdApp *app) {
-    s32 temp_s0;
-
-    temp_s0 = D_00005AD0;
-    if (temp_s0 == 0) {
-        D_00005AD0 = 0;
-    } else {
-        ((VStr *) (temp_s0 + 0x50))->~VStr();
-        ((VStr *) (temp_s0 + 0x14))->~VStr();
-        func_00006170((VStrArray *) (temp_s0 + 4));
-        operator delete((void *) (temp_s0));
-        D_00005AD0 = 0;
-    }
+    delete D_00005AD0;
+    D_00005AD0 = 0;
 }
 
 s32 func_00003C64(void) {
     return 1;
 }
 
-INCLUDE_RODATA("nonmatchings/update_plugin_b", D_00007C68);
-
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_000058D8);
-
-void func_00003F14(void *arg0) {
-    sceIoClose(M2C_FIELD(arg0, s32 *, 0x4C));
-}
-
-s32 func_00003F30(void *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = -1;
-    temp_v0 = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (temp_v0 >= 0) {
-        var_v1 = sceIoWrite(temp_v0);
-    }
-    return var_v1;
-}
-
-INCLUDE_RODATA("nonmatchings/update_plugin_b", D_00007C84);
-
-INCLUDE_RODATA("nonmatchings/update_plugin_b", D_00005904);
-
-INCLUDE_RODATA("nonmatchings/update_plugin_b", D_00007C88);
-
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00005D10);
-
-s32 func_00004010(void) {
-    s32 var_v1;
-    void *temp_v0;
-
-    temp_v0 = ((void *) ((paf::View *) (((s32) paf::View::Find((char const*) ("system_plugin")))))->paf::View::GetInterface(1));
-    var_v1 = 0;
-    if (temp_v0 != NULL) {
-        var_v1 = M2C_FIELD(temp_v0, s32 (**)(), 0x5C)();
-    }
-    return var_v1;
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00005E1C);
-
-void func_00004184(void) {
-    paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
-
-    if (view != 0) {
-        view->PageActivate(view->unk1C8);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00005F34);
-
-void func_000043A0(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-// symbol: func_00006170
-
-void VStrArray::Destroy() {
-    if (data != NULL) {
-        s32 i = count - 1;
-
-        if (i < 0) {
-            sce_paf_private_free2(data);
-        } else {
-            for (i = count - 1; i >= 0; i--) {
-                data[i].~VStr();
-            }
-            sce_paf_private_free2(data);
-        }
-    }
-}
-
-VStr &VStr::Append(const char *s, s32 n) {
-    char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
-    s32 newLen = this->len + n;
-
-    sce_paf_private_memcpy(p, (void *) this->buf, this->len);
-    sce_paf_private_memcpy(p + this->len, (void *) s, n);
-    p[this->len + n] = 0;
-    if (this->buf != &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    this->buf = p;
-    this->len = newLen;
-    return *this;
-}
-
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_000061EC);
-
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_000045D4);
-
-const char *func_00004870(const char *src, char *line) {
-    s32 len = sce_paf_private_strlen(src);
-    char *nl = sce_paf_private_strstr(src, "\n");
-    s32 n;
-
-    if (nl == 0) {
-        return 0;
-    }
-    n = len - sce_paf_private_strlen(nl);
-    sce_paf_private_strncpy(line, src, n);
-    line[n + 1] = 0;
-    return nl + 1;
-}
 #endif

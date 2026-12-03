@@ -227,7 +227,39 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001EC4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00001CBC);
+void func_00001CBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    const wchar_t *fmt = D_000088EC;
+
+    switch (g_DmDateFmt.time) {
+    case 0:
+    case 1:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_00008928;
+            break;
+        case 1:
+            fmt = D_00008940;
+            break;
+        }
+        break;
+    case 2:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_000088F0;
+            break;
+        case 1:
+            fmt = D_00008908;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, fmt);
+    Str_000059C0 text;
+    text = buf;
+    w->vfuncB0(&text, 0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -589,7 +621,7 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_000026F0);
 #endif
 
 #if FW_VERSION == 100
-void func_00001EDC(void) {
+void func_00001EDC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     s32 percent;
     s32 charging;
     paf::PhWidget *battery;
@@ -927,7 +959,38 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D30);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_0000A288->PageOpen(D_000088C4, 0, 0);
+    icon = (paf::PhWidget *) D_0000A288->FindWidget((const char *) &D_000076E8);
+    text1 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    text2 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    icon->SetTexture(tex, 0);
+    {
+        Str_000059C0 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_000059C0 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_00008960_v100 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        float r, g, b;
+        func_00002B90(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_0000A288->PlayAnimSequence(bg, D_00008DE8);
+        func_00003B68(0, 100.0f);
+    }
+    D_00008960_v100 = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00003D00);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
