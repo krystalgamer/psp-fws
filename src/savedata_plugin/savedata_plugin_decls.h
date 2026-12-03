@@ -2065,7 +2065,8 @@ extern M2C_UNK D_00022718;
 extern M2C_UNK D_00022738;
 extern M2C_UNK D_000227E0;
 extern const char D_000227EC[];  /* "ms0:/PSP/SAVEDATA" */
-extern M2C_UNK D_000228C8;
+extern const char D_000228C8[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char D_000228D4[];  /* "%s/%s" */
 extern M2C_UNK D_00022908;
 extern char D_00022914[];  /* "PARAM.SFO" */
 extern M2C_UNK D_00022B18;
@@ -2107,6 +2108,8 @@ extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
 extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
 
 #if FW_VERSION == 100
@@ -2801,6 +2804,7 @@ s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32 arg0);
 s32 func_00014358(const char *name, void *out);
 s32 func_0001445C(s32, s32, s32);
+s32 func_00014574(const char *a, const char *b);
 s32 func_000145E0(s32 arg0, u32 arg1);
 s32 func_0001466C(void);
 #if FW_VERSION == 100
@@ -2954,6 +2958,7 @@ s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);
+s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);

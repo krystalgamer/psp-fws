@@ -1233,6 +1233,7 @@ extern M2C_UNK D_0001AD94;
 extern const char D_0001ADA0[];  /* "ms0:/PSP/SAVEDATA" */
 extern M2C_UNK D_0001AE7C;
 extern const char D_0001AE90[];
+extern const char D_0001AF08[];  /* "%s/%s" */
 extern M2C_UNK D_0001B0CC;
 extern const char D_0001B0E4[]; /* "\0PSF" */
 extern const char D_0001B0EC[]; /* default SFO magic */
@@ -1399,6 +1400,8 @@ extern s32 xp_D_000205B0;
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
 extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
@@ -2010,6 +2013,7 @@ void func_00013F48(void *base, u32 n, s32 size, s32 (*compar)(const void *, cons
 M2C_UNK *func_00013F4C(M2C_UNK **arg0, s32 arg1);
 s32 *func_00013F88(s32 **arg0, s32 arg1);
 void func_00014000(s32 arg0);
+s32 func_0001400C(const char *a, const char *b);
 #if FW_VERSION == 100
 s32 func_0001409C(s32);
 #endif
@@ -2237,6 +2241,7 @@ s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);
+s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCancelEventFlag(s32, u32, void *);

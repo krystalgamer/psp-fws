@@ -9,7 +9,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_000130FC);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_000131C8);
 
+#if FW_VERSION == 100
+s32 func_00013388(const char *a, const char *b) {
+    char from[0xE0];
+    char to[0xE0];
+    s32 r;
+
+    sce_paf_private_sprintf(from, D_00025464, D_00025458, a);
+    sce_paf_private_sprintf(to, D_00025464, D_00025458, b);
+    r = sceIoRename(from, to);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00013388);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0130FC", func_00018E3C);
 

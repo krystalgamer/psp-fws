@@ -283,7 +283,7 @@ public:
     u8 unk52;
     Class_0001FD00();
     virtual ~Class_0001FD00();
-    void Release() __asm__("func_00010A8C");
+    s32 Release() __asm__("func_00010A8C");
 };
 #endif
 
@@ -2254,7 +2254,8 @@ extern M2C_UNK D_00025348;
 #endif
 extern M2C_UNK D_00025370;
 extern const char D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
-extern const char D_00025458[];
+extern const char D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char D_00025464[];  /* "%s/%s" */
 extern M2C_UNK D_00025498;
 extern const char D_000254A4[];  /* "PARAM.SFO" */
 extern M2C_UNK D_000256A8;
@@ -2865,6 +2866,7 @@ void func_00011978(M2C_UNK **arg0);
 s32 func_000119A0_v250(s32, s32, s32, s32, s32);
 s32 func_00011B44(s32, s32, s32, s32, s32);
 M2C_UNK func_00011BDC(s32);
+void func_00011CB0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);
@@ -2872,6 +2874,7 @@ void func_00011EDC(s32 arg0, void *arg1);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
 M2C_UNK func_00011FAC(void *);
 s32 func_00011FF4(const char *path, u32 size);
+void func_00012000(void *arr, const void *e);
 void func_000120A4(struct Unk_func_000120A4_0 *arg0);
 s32 func_000120E8(s32, s32);
 void func_000121E0(void);
@@ -2916,6 +2919,7 @@ void func_000132F0(void);
 void func_0001330C(void);
 void func_00013328(void);
 void func_00013344(void);
+s32 func_00013388(const char *a, const char *b);
 void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_00013458(void *arg0, s32 arg1, s32 arg2);
@@ -2948,6 +2952,7 @@ void func_00013D90(M2C_UNK **arg0);
 s32 func_00013DB8(s32 arg0);
 s32 func_00013DD0(s32, s32);
 s32 func_00013F4C(s32, s32, s32);
+s32 func_00013F5C(const char *name);
 void func_0001425C(void);
 void func_000142C4(u8 mask, bool on);
 void func_00014344(struct Unk_func_00014344_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
@@ -3157,6 +3162,7 @@ s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);
+s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);

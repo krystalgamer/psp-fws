@@ -19,7 +19,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00013D80);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00013E4C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_0001400C);
+s32 func_0001400C(const char *a, const char *b) {
+    char from[0xE0];
+    char to[0xE0];
+    s32 r;
+
+    sce_paf_private_sprintf(from, D_0001AF08, D_0001AE90, a);
+    sce_paf_private_sprintf(to, D_0001AF08, D_0001AE90, b);
+    r = sceIoRename(from, to);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_0001409C);
 

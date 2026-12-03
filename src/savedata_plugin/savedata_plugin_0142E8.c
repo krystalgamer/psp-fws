@@ -9,7 +9,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000142E8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000143B4);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_00014574);
+s32 func_00014574(const char *a, const char *b) {
+    char from[0xE0];
+    char to[0xE0];
+    s32 r;
+
+    sce_paf_private_sprintf(from, D_000228D4, D_000228C8, a);
+    sce_paf_private_sprintf(to, D_000228D4, D_000228C8, b);
+    r = sceIoRename(from, to);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0142E8", func_000154C8);
 

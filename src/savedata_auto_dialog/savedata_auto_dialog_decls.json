@@ -584,6 +584,7 @@
   "func_00013F4C": "M2C_UNK *func_00013F4C(M2C_UNK **arg0, s32 arg1);",
   "func_00013F88": "s32 *func_00013F88(s32 **arg0, s32 arg1);",
   "func_00014000": "void func_00014000(s32 arg0);",
+  "func_0001400C": "s32 func_0001400C(const char *a, const char *b);",
   "func_0001409C": "#if FW_VERSION == 100\ns32 func_0001409C(s32);\n#endif",
   "func_00014104": "s32 func_00014104(void);",
   "func_00014148": "s32 func_00014148(void);",
@@ -803,6 +804,7 @@
   "sceIoLseek": "s64 sceIoLseek(s32 fd, s64 offset, s32 whence);",
   "sceIoOpen": "s32 sceIoOpen(void *, s32, s32);",
   "sceIoRemove": "s32 sceIoRemove(const char *path);",
+  "sceIoRename": "s32 sceIoRename(const char *from, const char *to);",
   "sceIoUnassign": "M2C_UNK sceIoUnassign(M2C_UNK *);",
   "sceIoWrite": "s32 sceIoWrite(s32 fd, const void *data, u32 size);",
   "sceKernelCancelEventFlag": "s32 sceKernelCancelEventFlag(s32, u32, void *);",
@@ -945,6 +947,7 @@
   "D_0001ADA0": "extern const char D_0001ADA0[];  /* \"ms0:/PSP/SAVEDATA\" */",
   "D_0001AE7C": "extern M2C_UNK D_0001AE7C;",
   "D_0001AE90": "extern const char D_0001AE90[];",
+  "D_0001AF08": "extern const char D_0001AF08[];  /* \"%s/%s\" */",
   "D_0001B0CC": "extern M2C_UNK D_0001B0CC;",
   "D_0001B0E4": "extern const char D_0001B0E4[]; /* \"\\0PSF\" */",
   "D_0001B0EC": "extern const char D_0001B0EC[]; /* default SFO magic */",
@@ -1105,6 +1108,8 @@
   "xp_D_00025174": "extern const u16 xp_D_00025174[];",
   "xp_D_00025370": "extern M2C_UNK xp_D_00025370;",
   "xp_D_0002537C": "extern const char xp_D_0002537C[];  /* \"ms0:/PSP/SAVEDATA\" */",
+  "xp_D_00025458": "extern const char xp_D_00025458[];  /* \"ms0:/PSP/SAVEDATA\" */",
+  "xp_D_00025464": "extern const char xp_D_00025464[];  /* \"%s/%s\" */",
   "xp_D_00025498": "extern M2C_UNK xp_D_00025498;"
  }
 }
