@@ -764,7 +764,16 @@ extern "C" s32 func_00035BD0(s32 arg0, s32 off, s32 whence) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00035C14);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00035C84);
+extern "C" s32 func_00035C84(s32 arg0) {
+    s32 p = M2C_FIELD(arg0, s32 *, 0xC);
+    if (__builtin_expect(p != 0, 0)) {
+        sce_paf_private_free((void *)p);
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(arg0, s32 *, 0x10) = 0;
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    }
+    return 0;
+}
 
 u8 func_00035CCC(s32 *arg0, s32 arg1) {
     u8 r = 0;
