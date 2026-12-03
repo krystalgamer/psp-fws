@@ -434,6 +434,10 @@ public:
 #endif
 
 #ifdef __cplusplus
+void UpdShowError(void) __asm__("func_00002D84");
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -520,6 +524,9 @@ extern char D_00005500[];
 extern char D_0000551C[];
 extern const char D_0000555C[];
 extern char D_0000556C[];
+extern char D_00005594[];
+extern char D_000055B4[];
+extern char D_000055D0[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
@@ -560,6 +567,7 @@ extern s32 D_0000751C;
 extern M2C_UNK D_00007520;
 extern s32 D_00007538;
 extern M2C_UNK D_000075BC;
+extern char D_0000760C[];
 extern const char D_00007624[];
 extern const u16 D_00007648[];
 extern s32 D_000076BC;
@@ -570,6 +578,15 @@ extern s32 D_000076DC;
 extern char D_00007744[];
 extern M2C_UNK D_00007788;
 extern char D_00007804[];
+extern char D_00007824[];
+extern char D_00007930[];
+extern char D_00007954[];
+extern char D_00007968[];
+extern char D_00007980[];
+extern char D_000079A0[];
+extern char D_000079C4[];
+extern char D_000079E4[];
+extern char D_00007A0C[];
 extern M2C_UNK D_00007A34;
 extern char D_00007B94[];
 extern char D_00007BA8[];
