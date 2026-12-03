@@ -89,7 +89,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018B48);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000171A0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001722C);
+// symbol: func_0001722C
+PhMapVal *PhMapGet(PhIntMap *m, s32 key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017268);
 #endif
@@ -301,7 +309,13 @@ s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000179C8);
+// symbol: func_000179C8
+PhMapInsertResult PhMapInsert(PhIntMap *m, const void *kv) {
+    bool inserted;
+    PhMapIt it = PhMapInsertNode(m, kv, &inserted);
+
+    return PhMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION < 260
