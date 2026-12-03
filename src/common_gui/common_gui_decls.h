@@ -480,6 +480,12 @@ extern vec4 D_00006330[2][3];
 extern vec4 D_00006390[2][3];
 #endif
 #ifdef __cplusplus
+extern vec4 D_000063F0[2][4];
+#endif
+#ifdef __cplusplus
+extern vec4 D_00006470[2][4];
+#endif
+#ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif
 extern s32 D_00006538;
@@ -556,7 +562,7 @@ void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg);
 #endif
-M2C_UNK func_00002C7C(M2C_UNK, M2C_UNK);
+void func_00002C7C(s32 initialize, s32 priority);
 void func_00002CE8(void);
 void func_00002D08(void);
 void func_00002D28(M2C_UNK **arg0);
