@@ -643,9 +643,23 @@ void func_00000A24(s32 arg0) {
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000BE0);
 #endif
 
+#if FW_VERSION < 103
+void func_00000A30(paf::View *view) {
+    D_000017DC = view;
+    view->SetEventHandler(D_00001658_v100);
+    view->SetInterface(1, D_00001724);
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A30);
+#endif
 
+#if FW_VERSION < 350
+void func_00000A90(paf::PhWidget *w, paf::PhTimer *timer, int id, void *arg) {
+    w->LookAt(D_000017F0, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/opening_plugin_main", func_00000A90);
+#endif
 
 #if FW_VERSION == 100
 void func_00000AE0(void) {

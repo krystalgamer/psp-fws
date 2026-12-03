@@ -7,7 +7,12 @@ u8 func_00000230(void) {
     return D_00000540;
 }
 
-INCLUDE_ASM("nonmatchings/dlgsample_plugin_000230", func_0000023C);
+void func_0000023C(paf::View *view) {
+    D_00000540 = 1;
+    D_0000053C = (s32) view;
+    view->SetEventHandler((const paf::EventFunctionEntry *) D_000004E8);
+    view->SetInterface(1, D_00000500);
+}
 
 void func_00000290(void) {
 }
