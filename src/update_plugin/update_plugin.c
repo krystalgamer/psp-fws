@@ -954,7 +954,40 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000005AC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_000003D4
+void UpdCancel(s32 arg) {
+    UpdApp *app = func_00005364();
+    paf::PhWidget *w;
+
+    if (arg != 0) {
+        const char *page = 0;
+        if (app->unk4.count != 0) {
+            VStr *top = app->unk4.data + app->unk4.count;
+            page = top[-1].buf;
+        }
+        w = (paf::PhWidget *) app->unk0->PageRoot(page);
+        w->SetFocus(0, false);
+        D_00005AB0 = UpdSetBackString((const wchar_t *) D_00005AB0.buf);
+        vsh::ShowButtonNavigation_Enter(D_00005AAC);
+        vsh::ShowButtonNavigation_Back(D_00005AAD);
+    } else {
+        D_00005AC4 = 1;
+        UpdAbortDl();
+        const char *page = 0;
+        if (app->unk4.count != 0) {
+            VStr *top = app->unk4.data + app->unk4.count;
+            page = top[-1].buf;
+        }
+        w = (paf::PhWidget *) app->unk0->PageRoot(page);
+        func_00004714(app, w);
+        w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008A4, 0);
+    }
+    app->unk6C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000003D4);
+#endif
 #endif
 
 #if FW_VERSION >= 282

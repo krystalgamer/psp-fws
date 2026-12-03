@@ -433,6 +433,9 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -610,6 +613,9 @@ extern s32 func_0000269C;
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
+void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
+void UpdCancel(s32 arg) __asm__("func_000003D4");
+VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
