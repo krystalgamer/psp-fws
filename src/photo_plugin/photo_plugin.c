@@ -825,7 +825,25 @@ void func_000011A0(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001038_v100);
+// symbol: func_00001038_v100
+void PhZoomKey(paf::PhWidget *w, s32 *ev) __asm__("func_00001038_v100");
+
+void PhZoomKey(paf::PhWidget *w, s32 *ev) {
+    u32 k = ev[2];
+
+    if ((k >> 8) & 0x80) {
+        return;
+    }
+    if ((k & 0xFF) != 0x1B) {
+        paf::View *v = (paf::View *) paf::View::Find(D_0002E540);
+        if (v != NULL) {
+            v->PlaySound(D_0002E570);
+        }
+    }
+    if (D_00031B40 != NULL) {
+        ((PhViewer *) D_00031B40)->CloseZoom();
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

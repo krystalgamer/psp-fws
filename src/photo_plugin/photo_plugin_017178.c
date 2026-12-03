@@ -2942,7 +2942,25 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000107EC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000108FC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010A38);
+// symbol: func_00010A38
+paf::PhWidget *PhSetCamera(const char *name, bool on) __asm__("func_00010A38");
+
+paf::PhWidget *PhSetCamera(const char *name, bool on) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
+
+    if (w != NULL) {
+        if (on) {
+            ((u8 *) w)[0x1FE] = 1;
+            ((u8 *) w)[0x1FF] = 1;
+            w->UpdateCameras();
+        } else {
+            ((u8 *) w)[0x1FE] = 0;
+            ((u8 *) w)[0x1FF] = 0;
+            w->UpdateCameras();
+        }
+    }
+    return w;
+}
 
 #if FW_VERSION == 100
 VWStrC func_00010AAC(u32 bytes) {
