@@ -44,7 +44,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002B78);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_000020D0(s32 mode) {
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
+        if (i != 0) {
+            i->unk20(3, 1, 99.9f);
+        }
+    }
+    switch (mode) {
+    case 1:
+        if (D_000496A4 != 0) {
+            func_0000C9E8(D_000496A4, 2);
+        }
+        break;
+    case 0:
+    default:
+        func_0000148C();
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000020D0);
+#endif
 #endif
 
 #if FW_VERSION < 280

@@ -1612,7 +1612,9 @@ struct D_00065E24_s {
 /* interface 1 of the D_000615CC plugin */
 typedef struct MvOsdIface {
     void (*unk0)(s32 mode);
-    void *unk4[7];
+    void *unk4[5];
+    void (*unk18)(s32 event);
+    void *unk1C;
     void (*unk20)(s32 a, s32 b, float t);
 } MvOsdIface;
 
@@ -1696,7 +1698,9 @@ struct Unk_D_00065E04 {
 };
 
 struct Unk_D_000663E8 {
-    u8 pad0[0x20];
+    u8 pad0[0x4];
+    s32 unk4;       /* the player view */
+    u8 pad8[0x18];
     s32 unk20;
     u8 pad24[0x1F];
     u8 unk43;
@@ -4659,6 +4663,15 @@ extern M2C_UNK D_000621C8;
 #if FW_VERSION == 100
 extern const char D_00062330[];
 #endif
+#if FW_VERSION == 100
+extern char D_00062510[];
+#endif
+#if FW_VERSION == 100
+extern char D_00062528[];
+#endif
+#if FW_VERSION == 100
+extern char D_00062550[];
+#endif
 extern M2C_UNK D_00062608;
 extern s32 D_000628C0;
 extern s32 D_00062998;
@@ -4952,6 +4965,9 @@ s32 func_000004F8(void);
 M2C_UNK func_000009D0(s32, M2C_UNK, M2C_UNK);
 s32 func_00000AD0(void);
 void func_00000BF0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+void func_00000C38(s32 text, s32 flags, void (*cb)(void));
+#endif
 s32 func_00000CF4(void);
 s32 func_00000E24(void);
 void func_00000E5C(void);
@@ -4987,7 +5003,13 @@ void func_00001B80(u8 show, s32 mode);
 void func_00001C08(void **arg0);
 void func_00001C30(void **arg0);
 s32 func_00001E3C(s32, s32, s32);
+#if FW_VERSION == 100
+void func_00001ED0(u8 show);
+#endif
 void func_00001F84(void);
+#if FW_VERSION == 100
+s32 func_000020D0(s32 mode);
+#endif
 #if FW_VERSION == 100
 void func_000021FC(void);
 #endif
@@ -5141,7 +5163,11 @@ M2C_UNK func_0000D698(s32);
 void func_0000D69C(void *arg0);
 s32 func_0000D6DC(s32, s32);
 void func_0000D72C(void);
+#if FW_VERSION == 100
+void func_0000D938(Unk_D_000663E8 *o, s32 mode);
+#else
 M2C_UNK func_0000D938(Unk_D_000663E8 *, M2C_UNK);
+#endif
 void func_0000D944(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000D9A0(void *arg0);
 s32 func_0000D9D8(s32, s32);
