@@ -1855,6 +1855,28 @@ Str_0000389C PhImgItemName(PhImgItem *it) __asm__("func_0001FA64_v100");
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class DateTime {
+public:
+    DateTime(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s, u32 us)
+        : year(y), month(mo), day(d), hour(h), minute(mi), second(s), microsecond(us) {}
+    int Format(wchar_t *buf, unsigned int n, const wchar_t *fmt);
+
+    u16 year;
+    u16 month;
+    u16 day;
+    u16 hour;
+    u16 minute;
+    u16 second;
+    u32 microsecond;
+};
+}
+}
+Str_000038CC PhFormatDate(const PhDateTime *p) __asm__("func_000205C0");
+#endif
+
+#ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
 s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
 void PhListCb16250(void) __asm__("func_00016250");
@@ -2200,6 +2222,7 @@ typedef struct Class_000316C0 Class_000316C0;
 typedef struct Class_000316C0_2 Class_000316C0_2;
 typedef struct Class_000316C0_3 Class_000316C0_3;
 typedef struct Class_00032180 Class_00032180;
+typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
@@ -2489,6 +2512,9 @@ struct Class_000316C0_3 {
 struct Class_00032180 {
     void *vptr;
 };
+struct DateTime {
+    void *vptr;
+};
 struct FixedAlloc {
     void *vptr;
 };
@@ -2743,6 +2769,7 @@ extern s32 D_00030680;
 extern M2C_UNK D_0003075C;
 extern char D_00030818[];
 extern char D_000308D0[];
+extern const wchar_t D_00030A98[];
 extern char D_00030C68[];
 extern char D_00030C74[];
 extern char D_00030C94[];
