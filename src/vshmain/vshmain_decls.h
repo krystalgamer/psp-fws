@@ -1600,6 +1600,18 @@ extern const f32 D_0001790C;
 extern const f32 D_00017918; /* 80.0f */
 extern const f32 D_0001791C; /* 1000.0f */
 extern const char D_000179DC[];
+extern const char D_00017A24[];
+extern const char D_00017A4C[];
+extern const char D_00017A64[];
+extern const char D_00017A78[];
+extern const char D_00017AD8[];
+extern const char D_00017B38[];
+extern const char D_00017B94[];
+extern const char D_00017BF0[];
+extern const char D_00017C70[];
+extern const char D_00017CD0[];
+extern const char D_00017D3C[];
+extern const char D_00017DA0[];
 extern const char D_00017FF0[];
 extern const char D_000184BC[]; /* "TITLE" */
 extern const char D_000186C8[];
@@ -1853,15 +1865,27 @@ extern M2C_UNK D_00029CAC;
 extern M2C_UNK D_00029CC4;
 extern M2C_UNK D_00029D9C;
 extern const char D_00029E30[];
+extern const char D_00029E40[];
 extern const char D_00029EA8[];
+extern const char D_00029EB8[];
 extern const char D_00029EE0[];
+extern const char D_00029EF0[];
 extern const char D_00029F18[];
+extern const char D_00029F28[];
 extern const char D_00029F50[];
+extern const char D_00029F60[];
 extern const char D_00029F88[];
+extern const char D_00029F98[];
+extern const char D_00029FC0[];
+extern const char D_00029FCC[];
 extern const char D_00029FE4[];
+extern const char D_00029FF4[];
 extern const char D_0002A01C[];
+extern const char D_0002A02C[];
 extern const char D_0002A058[];
+extern const char D_0002A070[];
 extern const char D_0002A098[];
+extern const char D_0002A0A4[];
 extern const char D_0002A178[];
 extern M2C_UNK D_0002A540;
 extern const char D_0002A590[]; /* "disc0:/UMD_AUDIO/" */

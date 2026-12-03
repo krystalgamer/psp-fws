@@ -79,12 +79,14 @@ segments:
       - { start: 0x1652C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x16960, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x16BCC, type: rodata, name: ctors, linker_section: .ctors }
-      - { start: 0x16BD0, type: rodata, name: ctors_ab, linker_section: .ctors }
+      - { start: 0x16BD0, type: rodata, name: ctors_a, linker_section: .ctors }
+      - { start: 0x16BD4, type: .rodata, name: vshmain_b, linker_section: .ctors }
       - { start: 0x16BD8, type: .rodata, name: vshmain_c3, linker_section: .ctors }
       - { start: 0x16BDC, type: .rodata, name: vshmain_d2, linker_section: .ctors }
       - { start: 0x16BE0, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x16BE4, type: rodata, name: dtors, linker_section: .dtors }
-      - { start: 0x16BE8, type: rodata, name: dtors_ab, linker_section: .dtors }
+      - { start: 0x16BE8, type: rodata, name: dtors_a, linker_section: .dtors }
+      - { start: 0x16BEC, type: .rodata, name: vshmain_b, linker_section: .dtors }
       - { start: 0x16BF0, type: .rodata, name: vshmain_c3, linker_section: .dtors }
       - { start: 0x16BF4, type: .rodata, name: vshmain_d2, linker_section: .dtors }
       - { start: 0x16BF8, type: rodata, name: dtors_end, linker_section: .dtors }
@@ -110,6 +112,8 @@ segments:
     subsegments:
       - [0x19660, data, vshmain_data]
       - { start: 0x1A864, type: bss, vram: 0x1A7F0, name: bss_1A7F0 }
+      - { start: 0x1A864, type: .bss, vram: 0x1A990, name: vshmain_b }
+      - { start: 0x1A864, type: bss, vram: 0x1A99C, name: bss_1A99C }
       - { start: 0x1A864, type: .bss, vram: 0x1A9D4, name: vshmain_c3 }
       - { start: 0x1A864, type: bss, vram: 0x1A9DC, name: bss_1A9DC }
       - { start: 0x1A864, type: .bss, vram: 0x1AA14, name: vshmain_d2 }
