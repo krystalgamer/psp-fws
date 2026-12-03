@@ -416,7 +416,16 @@ s32 func_0001CBF0(void) {
     return val;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0188E0", func_0001A6B8);
+static inline s32 PhCmpNames(const char *x, const char *y) {
+    return PafStrcmp(x, y);
+}
+
+s32 func_0001A6B8(PhNamed **a, PhNamed **b) {
+    PhNamed *pa = *a;
+    PhNamed *pb = *b;
+
+    return PhCmpNames(pa->GetName().buf, pb->GetName().buf);
+}
 
 s32 func_0001A738_v100(void **a, void **b) {
     void *pa = *a;
