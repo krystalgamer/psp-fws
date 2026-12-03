@@ -5838,7 +5838,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002E514);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C5DC);
+extern const char k_00044120[0x20] __asm__("D_00044120") = "Thread ID = %x : \n";
+extern "C" void func_0002C5DC(s32 arg0) {
+    func_0002B754(k_00044120, *(s32 *)(arg0 + 4));
+}
 #endif
 
 #if FW_VERSION == 103
