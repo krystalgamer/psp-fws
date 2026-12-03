@@ -115,6 +115,8 @@ public:
     s32 unk90;      /* 0x90 (1.00): the region (0: JP, 1: EN?) */
 };
 }
+/* paf's vec4 scale (the old g++ mangles it as _Zml) */
+vec4 operator*(const vec4 &v, float f) __asm__("_ZmlRK4vec4f");
 }
 #endif
 

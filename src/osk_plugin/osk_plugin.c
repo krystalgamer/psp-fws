@@ -2834,7 +2834,25 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002C20);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002830);
+void func_00002830(OskWidget *w, s32 idx)
+{
+    D_0000F200 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw);
+    D_0000F204 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].base);
+    D_0000F208 = (paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs);
+    D_0000F190 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1A0 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].base))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1B0 = ((paf::PhWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs))->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1C0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].sw))->GetUnk320();
+    D_0000F1D0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].base))->GetUnk320();
+    D_0000F1F0 = ((OskWidget *) D_0000F140->FindWidget(D_0000D528[idx].fcs))->GetUnk320();
+    D_0000F200->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F190.x + 1.0f, D_0000F190.y - 1.0f, D_0000F190.z, 1.0f));
+    D_0000F204->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1A0.x + 1.0f, D_0000F1A0.y - 1.0f, D_0000F1A0.z, 1.0f));
+    D_0000F208->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1B0.x + 1.0f, D_0000F1B0.y - 1.0f, D_0000F1B0.z, 1.0f));
+    D_0000F200->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1C0 * 0.95f);
+    D_0000F204->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1D0 * 0.95f);
+    D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0 * 0.95f);
+    D_0000F200->SetTimeout(0xC, 50.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002EE8, 0);
+}
 #endif
 
 #if FW_VERSION < 150
