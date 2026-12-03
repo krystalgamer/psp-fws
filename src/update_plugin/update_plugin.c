@@ -1185,7 +1185,61 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001164);
 #endif
 
 #if FW_VERSION < 103
+#if FW_VERSION == 100
+// symbol: func_00001040
+void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) {
+    UpdApp *app;
+    s32 type = 0;
+
+    vsh::BusyIcon_Dec();
+    vsh::ShowButtonNavigation_Back(false);
+    app = func_00005364();
+    switch (err) {
+    case 0:
+        func_00004B3C(app, (const char *) &D_00007788);
+        break;
+    case (s32) 0x805F0001:
+        type = 1;
+        break;
+    case (s32) 0x805F0002:
+        type = 2;
+        break;
+    case (s32) 0x805F0003:
+        type = 9;
+        break;
+    case (s32) 0x805F0004:
+        type = 0xB;
+        break;
+    case (s32) 0x805F0005:
+        type = 4;
+        break;
+    case (s32) 0x805F0006:
+        type = 5;
+        break;
+    case (s32) 0x805F0007:
+        type = 6;
+        break;
+    case (s32) 0x805F0008:
+        type = 7;
+        break;
+    case (s32) 0x805F0009:
+        type = 8;
+        break;
+    case (s32) 0x805F000E:
+        type = 0xD;
+        break;
+    case (s32) 0x805F000F:
+        type = 0xC;
+        break;
+    }
+    app->unk5C = type;
+    app->unk64 = app->unk68;
+    app->unk60 = 0;
+    func_00002D84();
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001040);
+#endif
 #endif
 
 #if FW_VERSION >= 350

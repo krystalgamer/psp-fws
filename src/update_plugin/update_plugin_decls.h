@@ -322,9 +322,9 @@ struct UpdApp {
     s32 unk4C;
 #if FW_VERSION == 100
     VStr unk50;
-    u8 pad5C[0x5];
-    u8 unk61;
-    u8 pad62[0x6];
+    s32 unk5C;      /* error type */
+    s32 unk60;
+    s32 unk64;
     s32 unk68;
     u8 unk6C;
     u8 pad6D[0x13];
@@ -431,6 +431,9 @@ public:
     VWStr str;
     s32 unk08[3];
 };
+#endif
+
+#ifdef __cplusplus
 #endif
 
 #ifdef __cplusplus
@@ -615,6 +618,7 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 void UpdCancel(s32 arg) __asm__("func_000003D4");
+void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
