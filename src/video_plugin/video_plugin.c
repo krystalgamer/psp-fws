@@ -6755,7 +6755,18 @@ s32 func_00017C0C(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 260
+s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2) {
+    s32 r = 0;
+    s32 p = *arg0;
+    if (p != 0) {
+        r = func_0000CB8C(p, arg1, arg2);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00017C44);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260

@@ -920,5 +920,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000340B8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003413C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00034184);
+s32 func_00034184(s32 arg0) {
+    if (arg0 == 0) {
+        return 0x5001;
+    }
+    return func_0004008C(arg0);
+}
 #endif

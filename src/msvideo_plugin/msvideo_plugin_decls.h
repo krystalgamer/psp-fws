@@ -3947,6 +3947,8 @@ extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
+extern "C" s32 func_0004008C(s32);
+
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" void func_00050864(void);
@@ -3966,12 +3968,18 @@ extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
+extern "C" s32 func_0004008C(s32);
+
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
+
+extern "C" s32 func_0004008C(s32);
+
+extern "C" s32 func_0004008C(s32);
 
 typedef void (*func_ptr)(void);
 
@@ -6683,6 +6691,7 @@ void func_00033C94(struct Unk_func_00033C94_0 *arg0, s32 arg1);
 s32 func_00033CE8(void *arg0, s32 arg1);
 s32 func_00033D24(struct Unk_func_00033D24_0 *arg0, s32 *arg1);
 s32 func_00033FFC(s32 arg0, void *arg1);
+s32 func_00034184(s32 arg0);
 void func_000341C0(struct Unk_func_000341C0_0 *arg0);
 void func_000341DC(s32 arg0);
 void func_000341F8(s32 arg0);
@@ -6943,6 +6952,7 @@ s32 func_00042410(struct Unk_func_00042410_0 *arg0, u32 arg1, u32 arg2, s32 arg3
 M2C_UNK func_00042FEC(...);
 s32 func_00043180(void *arg0, s32 *arg1);
 s32 func_00043614(u8 arg0, s32 arg1);
+void func_0004362C(u8 *arg0, s32 arg1, s32 arg2);
 void func_00043734(s32 arg0);
 s32 func_00043750(s32 arg0);
 void func_00043808(s32 arg0);
@@ -6989,6 +6999,8 @@ s32 func_0004CFA0(s32);
 s32 func_0004D028(s32, s32, s32);
 s32 func_0004D0F4(s32, s32, s32);
 s32 func_0004D224(s32 arg0, s32 *arg1, s32 *arg2);
+s32 func_0004D24C(s32 arg0, s32 *arg1, s32 *arg2);
+s32 func_0004D278(s32 arg0, s32 *arg1, s32 *arg2);
 s32 func_0004D60C(s32 arg0);
 s32 func_0004EEB4(s32, s32);
 void func_0004EFEC(s32 arg0, s32 arg1);
