@@ -2258,6 +2258,28 @@ s32 PafStrcmp(const char *a, const char *b) __asm__("sce_paf_private_strcmp");
 #endif
 
 #ifdef __cplusplus
+/* the image extensions ("JPG", "jpg", "PNG", "png", "BMP", "bmp") */
+extern const char D_00023F44[];
+extern const char D_00023F48[];
+extern const char D_00023F4C[];
+extern const char D_00023F50[];
+extern const char D_00023F54_v100[];
+extern const char D_00023F58[];
+/* the substring helper with its Str_0000389C result */
+Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
+/* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */
+static inline s32 PhStrEq(const char *a, const char *b) {
+    s32 r = 0;
+    if (*a == *b && PafStrcmp(a, b) == 0) {
+        r = 1;
+    }
+    return r;
+}
+/* the image kind of a path by its extension (2 JPG, 1 PNG, 3 BMP, 0 other) */
+s32 func_000186EC(const Str_0000389C *path);
+#endif
+
+#ifdef __cplusplus
 /* its allocator (a type of its own) */
 class Arr_0000970CAlloc {
 public:
@@ -3976,6 +3998,7 @@ void func_000182F8_v100(void *arg0);
 void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, s32 a, s32 b);
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
+s32 func_000186EC(const Str_0000389C *path);
 void func_00018AE0(void *arg0);
 void func_00018B64(s32 obj);
 void func_00018C2C(void *arg0);

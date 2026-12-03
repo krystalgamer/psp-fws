@@ -18,7 +18,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_0184F8", func_0001A814);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_0184F8", func_000185B0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_0184F8", func_000186EC);
+s32 func_000186EC(const Str_0000389C *path) {
+    Str_0000389C ext = PhSub(path, func_00011334(path, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40)) + 1, -1);
+
+    if (PhStrEq(ext.buf, D_00023F44) || PhStrEq(ext.buf, D_00023F48)) {
+        return 2;
+    }
+    if (PhStrEq(ext.buf, D_00023F4C) || PhStrEq(ext.buf, D_00023F50)) {
+        return 1;
+    }
+    if (PhStrEq(ext.buf, D_00023F54_v100) || PhStrEq(ext.buf, D_00023F58)) {
+        return 3;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_0184F8", D_00023F40);
 

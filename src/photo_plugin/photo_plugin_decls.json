@@ -494,6 +494,7 @@
   "func_000183B8": "void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, s32 a, s32 b);",
   "func_00018610": "s32 func_00018610(s32);",
   "func_000186D0": "M2C_UNK func_000186D0(void *, M2C_UNK);",
+  "func_000186EC": "s32 func_000186EC(const Str_0000389C *path);",
   "func_00018AE0": "void func_00018AE0(void *arg0);",
   "func_00018B64": "void func_00018B64(s32 obj);",
   "func_00018C2C": "void func_00018C2C(void *arg0);",
@@ -1086,7 +1087,8 @@
   "hand_func_00000724": "typedef float f32;",
   "hand_func_0002D1F0": "typedef void (*func_ptr)(void);",
   "hand_localtypes": "#ifdef __cplusplus\n/* a sortable photo entry: its name and its folder (real class unknown) */\nclass PhSortItem {\npublic:\n    virtual void v00();\n    virtual void v04();\n    virtual Str_0000389C GetName(); /* +0x08 */\n    virtual void v0C();\n    virtual void v10();\n    virtual void v14();\n    virtual void v18();\n    virtual void v1C();\n    virtual void v20();\n    virtual PhNamed *Parent();      /* +0x24 */\n};\n/* PhSize with a ctor (returned by value through it) */\nstruct PhSizeC : PhSize {\n    PhSizeC(s32 a, s32 b) { w = a; h = b; }\n};\n/* a float pair (zeroed by its ctor) */\nstruct PhVec2f {\n    float x;\n    float y;\n    PhVec2f() : x(0), y(0) {}\n};\n#endif",
-  "hand_strcmp": "#ifdef __cplusplus\n/* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */\ns32 PafStrcmp(const char *a, const char *b) __asm__(\"sce_paf_private_strcmp\");\n#endif"
+  "hand_strcmp": "#ifdef __cplusplus\n/* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */\ns32 PafStrcmp(const char *a, const char *b) __asm__(\"sce_paf_private_strcmp\");\n#endif",
+  "hand_strcmp_ext": "#ifdef __cplusplus\n/* the image extensions (\"JPG\", \"jpg\", \"PNG\", \"png\", \"BMP\", \"bmp\") */\nextern const char D_00023F44[];\nextern const char D_00023F48[];\nextern const char D_00023F4C[];\nextern const char D_00023F50[];\nextern const char D_00023F54_v100[];\nextern const char D_00023F58[];\n/* the substring helper with its Str_0000389C result */\nStr_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n) __asm__(\"func_0000394C\");\n/* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */\nstatic inline s32 PhStrEq(const char *a, const char *b) {\n    s32 r = 0;\n    if (*a == *b && PafStrcmp(a, b) == 0) {\n        r = 1;\n    }\n    return r;\n}\n/* the image kind of a path by its extension (2 JPG, 1 PNG, 3 BMP, 0 other) */\ns32 func_000186EC(const Str_0000389C *path);\n#endif"
  },
  "vars": {
   "D_00021DA4": "extern char D_00021DA4[];",

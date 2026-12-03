@@ -34,7 +34,20 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
     Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01A994", func_0001CF54);
+// symbol: func_0001CF54
+s32 PhCloseChildrenJob(PhNodeList **job) {
+    u32 i = 0;
+
+    while (i < (*job)->Count()) {
+        s32 r = (*job)->At(i)->Status();
+
+        if (r != 0) {
+            return r;
+        }
+        func_0001A244((PhNotifyNode *) (*job)->At(i));
+    }
+    return (*job)->Status();
+}
 
 void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     if (cancelled == 0) {
