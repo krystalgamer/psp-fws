@@ -99,8 +99,11 @@ struct ImageExtent {
     s32 w;
     s32 h;
 };
+enum ImageFormat {};
 class Image {
 public:
+    static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
+    ImageExtent GetOriginalExtent() const;
     int UnLoad();
     ~Image();
     u8 unk0[0x2C];
@@ -1837,12 +1840,14 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
-    virtual void v20();
+    virtual s32 Orientation();      /* +0x20 */
     virtual PhNamed *GetEntry();    /* +0x24 */
-    u8 unk4[0x20];
+    u8 unk4[0x18];
+    paf::ImageExtent size;          /* +0x1C */
     s32 unk24;
     u16 orient;                     /* +0x28 */
     u16 GetOrient() __asm__("func_0001A534");
+    paf::ImageExtent GetSize() __asm__("func_0001A430");
 };
 /* the loader state reached through +0x54 -> +0x14: the map once loaded (real class unknown) */
 struct PhLoadState {
@@ -1899,6 +1904,14 @@ struct PhImgItem {
     s32 nobjs;                  /* +0x1C */
 };
 Str_0000389C PhImgItemName(PhImgItem *it) __asm__("func_0001FA64_v100");
+#endif
+
+#ifdef __cplusplus
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
+extern char D_000308A4[];
+extern char D_000308B8[];
+void PhViewerSuspend(void *v, float t) __asm__("func_000072C0");
+void PhOpenInfo(void) __asm__("func_0001FFA8");
 #endif
 
 #ifdef __cplusplus
@@ -2844,12 +2857,14 @@ struct PhNumSpin {
 };
 struct PhOrientItem {
     void *vptr;
-    u8 unk4[0x20];
+    u8 unk4[0x18];
+    u8 pad1C[0x8];
     s32 unk24;
 };
 struct PhOrientItem2 {
     void *vptr;
-    u8 unk4[0x20];
+    u8 unk4[0x18];
+    u8 pad1C[0x8];
     s32 unk24;
     u8 pad28[0x2];
     u8 unk2A[0x2A];

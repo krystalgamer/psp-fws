@@ -501,7 +501,41 @@ s32 func_0001A420(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x24 + LAYOUT_150_M4)) == 2;
 }
 
+#if FW_VERSION == 100
+// symbol: func_0001A430
+paf::ImageExtent PhOrientItem::GetSize() {
+    if (size.w == 0 && size.h == 0) {
+        paf::Image *img = paf::Image::Open(GetEntry()->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
+
+        if (img != NULL) {
+            paf::ImageExtent e = img->GetOriginalExtent();
+
+            delete img;
+            s32 r = Orientation();
+            switch (r) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            default:
+                size = e;
+                break;
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                size.w = e.h;
+                size.h = e.w;
+                break;
+            }
+        }
+    }
+    paf::ImageExtent r = size;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_0001A534

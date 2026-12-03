@@ -2697,7 +2697,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F8C8);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F9E0);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0001FFA8
+void PhOpenInfo(void) {
+    if (D_00031B40 != NULL) {
+        PhViewerSuspend(D_00031B40, 0.0f);
+    }
+    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+        func_00012108(D_00031DE0, 0);
+    }
+    sceVshCommonGui_D4353F96(((paf::View *) D_00031B30)->GetTexture(D_000308A4),
+                             scePaf_BB3CBD19(D_00031B30, D_000308B8, -1), 0);
+    ((paf::View *) D_00031B30)->PageOpen(D_000308D0, 0, 0);
+    ((paf::View *) D_00031B30)->PageActivate(D_000308D0);
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FFA8);
+#endif
 
 #if FW_VERSION == 100
 void func_00020250(void *p) {
