@@ -89,10 +89,19 @@ public:
 };
 }
 namespace paf {
+struct ImageExtent {
+    ImageExtent() {}
+    ImageExtent(s32 w_, s32 h_) : w(w_), h(h_) {}
+    s32 w;
+    s32 h;
+};
 class Image {
 public:
     int UnLoad();
     ~Image();
+    u8 unk0[0x2C];
+    ImageExtent size;           /* +0x2C */
+    ImageExtent GetSize() const { return size; }
 };
 }
 namespace vsh {
@@ -152,8 +161,21 @@ public:
 };
 class Class_000245B8 {
 public:
+    Class_000245B8();
     virtual ~Class_000245B8();
     PhBusyObj *obj;             /* +0x04 */
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    const char *plane;          /* +0x20 */
+    s32 unk24;
+    char name[0x14];            /* +0x28 */
+    u8 unk3C;
 };
 #endif
 
@@ -1676,6 +1698,61 @@ s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C
 void PhItemCb124CC(void) __asm__("func_000124CC");
 #endif
 
+#ifdef __cplusplus
+PhMapIt PhMapFind(PhIntMap *m, const s32 &key) __asm__("func_0002CE1C");
+PhMapVal *PhMapGet(PhIntMap *m, s32 key) __asm__("func_0001722C");
+#endif
+
+#ifdef __cplusplus
+struct PhMapInsertResult {
+    PhMapIt it;
+    bool inserted;
+    PhMapInsertResult(const PhMapIt &i, const bool &b) : it(i), inserted(b) {}
+    PhMapInsertResult(const PhMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
+};
+PhIntMapNode *PhMapInsertNode(PhIntMap *m, const void *kv, bool *inserted) __asm__("func_0002CF10");
+PhMapInsertResult PhMapInsert(PhIntMap *m, const void *kv) __asm__("func_000179C8");
+struct PhIntMapPair {
+    s32 key;
+    PhMapVal *val;
+};
+PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) __asm__("func_000177B4");
+#endif
+
+#ifdef __cplusplus
+/* an object holding its image at +0x50 (real class unknown) */
+struct PhImageHolder {
+    u8 unk0[0x50];
+    paf::Image *img;
+};
+void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
+#endif
+
+#ifdef __cplusplus
+struct PhSortKey {
+    s32 hi;
+    s32 lo;
+};
+PhSortKey PhGetSortKey(void *o) __asm__("func_0001EF68");
+s32 PhCompareKeys(void **a, void **b) __asm__("func_0001D3F8");
+#endif
+
+#ifdef __cplusplus
+s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
+s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
+void PhListCb16250(void) __asm__("func_00016250");
+struct PhPlaneList {
+    s32 unk0;
+    s32 unk4;
+    s32 plane;
+    s32 unkC;
+    s32 unk10;
+    s32 list;
+};
+void PhPlaneListInit(PhPlaneList *o) __asm__("func_00025984");
+void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -2062,6 +2139,19 @@ struct Class_00024550_2 {
 };
 struct Class_000245B8 {
     void *vptr;
+    u8 pad4[0x4];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 pad1F[0x5];
+    s32 unk24;
+    u8 pad28[0x14];
+    u8 unk3C;
 };
 struct Class_000245B8_2 {
     void *vptr;
@@ -2225,9 +2315,6 @@ struct Class_00032180 {
 struct FixedAlloc {
     void *vptr;
 };
-struct Image {
-    void *vptr;
-};
 struct PArr_00018B30 {
     void *vptr;
 };
@@ -2357,6 +2444,7 @@ extern char D_00021DA4[];
 extern char D_00021DBC[];
 extern char D_00021DD0[];
 extern char D_00021DE8[];
+extern char D_000225F0[];
 extern char D_00022654[];
 extern char D_00022664[];
 extern char D_00022A0C[];

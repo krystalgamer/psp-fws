@@ -1778,7 +1778,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCA4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
 
+#if FW_VERSION == 100
+/* SurfaceRCPtr<Surface>(T *) is the out-of-line instance func_00020E98 */
+__asm__(".globl _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_\n_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98\n");
+#endif
+
+#if FW_VERSION == 100
+// symbol: func_0001FF2C
+void PhSetNoTexture(paf::PhWidget *w) {
+    w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FF2C);
+#endif
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100

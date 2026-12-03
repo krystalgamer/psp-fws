@@ -89,7 +89,15 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018B48);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000171A0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001722C);
+// symbol: func_0001722C
+PhMapVal *PhMapGet(PhIntMap *m, s32 key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00017268);
 #endif
@@ -230,7 +238,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019210);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000177B4);
+// symbol: func_000177B4
+PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    PhIntMapPair kv;
+    kv.key = key;
+    return PhMapInsert(m, &kv).it.Value();
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -301,7 +319,13 @@ s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000179C8);
+// symbol: func_000179C8
+PhMapInsertResult PhMapInsert(PhIntMap *m, const void *kv) {
+    bool inserted;
+    PhMapIt it = PhMapInsertNode(m, kv, &inserted);
+
+    return PhMapInsertResult(it, inserted);
+}
 #endif
 
 #if FW_VERSION < 260
@@ -493,7 +517,19 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001820C);
+// symbol: func_0001820C
+void PhSetImage(PhImageHolder *o, paf::Image *img) {
+    if (o->img != 0) {
+        paf::ImageExtent a;
+        a = o->img->GetSize();
+        paf::ImageExtent b;
+        b = img->GetSize();
+        if (a.w == b.w && a.h == b.h) {
+            func_000182F8_v100(o);
+        }
+    }
+    o->img = img;
+}
 #endif
 
 #if FW_VERSION < 201

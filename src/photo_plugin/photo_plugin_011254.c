@@ -697,7 +697,11 @@ void func_00025968(void) {
     func_00025984();
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00025984);
+// symbol: func_00025984
+void PhPlaneListInit(PhPlaneList *o) {
+    o->plane = PhGetPlane(o->unk4, 0);
+    o->list = PhNewList(o->plane, 0x34, 0x34, 0, (void *) PhListCb16250, o, 1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00016250);
 

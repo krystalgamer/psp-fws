@@ -124,9 +124,24 @@ VStr &VStr::Assign(const char *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003994);
+Class_000245B8::Class_000245B8() {
+    unk18 = 2;
+    unk1C = 1;
+    plane = D_000225F0;
+    obj = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk1D = 0;
+    unk1E = 0;
+    unk24 = 0;
+    unk3C = 0;
+    PhotoStrcpy(name, (const char *) &D_0002FCC8);
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
+/* the ctor clones keep their C names (other versions call func_00009FD8) */
+__asm__(".globl func_00003994\nfunc_00003994 = _ZN14Class_000245B8C2Ev\n.globl func_00009FD8\nfunc_00009FD8 = _ZN14Class_000245B8C1Ev\n");
 
 Class_000245B8::~Class_000245B8() {
     if (this->obj != NULL && this->obj->IsBusy() == 0) {

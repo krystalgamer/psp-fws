@@ -209,7 +209,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D1F4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D3F8);
+// symbol: func_0001D3F8
+s32 PhCompareKeys(void **a, void **b) {
+    void *bo = *b;
+    PhSortKey x = PhGetSortKey(*a);
+    PhSortKey y = PhGetSortKey(bo);
+
+    if (x.hi < y.hi) {
+        return -1;
+    }
+    if (y.hi < x.hi) {
+        return 1;
+    }
+    if (x.lo < y.lo) {
+        return -1;
+    }
+    return y.lo < x.lo;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
 
