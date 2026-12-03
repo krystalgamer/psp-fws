@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -2166,7 +2167,15 @@ __asm__(".globl _ZTV14Class_0001F988\n_ZTV14Class_0001F988 = D_0001F988 - 8\n");
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00004C6C(s32 arg0, s32 arg1)
+{
+    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004CF8, (void *) arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004C6C);
+#endif
 
 void func_00004CC4(void *d, void *a) {
     if (a != 0) {

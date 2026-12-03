@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -457,7 +458,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020050);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020068);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FA24);
+void func_0000FA24(s32 arg0, s32 arg1)
+{
+    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FEA0, (void *) arg0);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FA7C);
 
