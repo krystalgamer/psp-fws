@@ -1872,6 +1872,12 @@ public:
 
 #ifdef __cplusplus
 class PhAsyncLoader;
+/* a waiter for the second load stage (cb, arg, next) */
+struct PhStageWaiter {
+    void (*cb)(s32 arg);
+    s32 arg;
+    PhStageWaiter *next;
+};
 /* a waiter of PhAsyncLoader (cb, arg, next) */
 struct PhLoaderWaiter {
     void (*cb)(PhAsyncLoader *l, s32 result, s32 arg);
@@ -1891,8 +1897,9 @@ public:
     s32 state;                      /* +0x28: 1 loading, 2+ done */
     s32 unk2C;
     PhLoaderWaiter *waiters;        /* +0x30 */
-    s32 unk34;
+    PhStageWaiter *stageWaiters;   /* +0x34 */
     s32 job;                        /* +0x38 */
+    void LoadStage(void (*cb)(s32 arg), s32 arg) __asm__("func_0000529C");
     void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) __asm__("func_0001B280");
 };
 #endif
@@ -2443,6 +2450,7 @@ void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("fu
 void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000F3EC");
 extern char D_00023FE0[];
 void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
+PhItem *PhPrevItem(PhItem *self) __asm__("func_000107EC");
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 

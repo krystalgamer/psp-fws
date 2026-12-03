@@ -1119,7 +1119,42 @@ void func_0001B52C(s32 arg0) {
     func_0000529C(arg0, 0, 0);
 }
 
+#if FW_VERSION == 100
+// symbol: func_0000529C
+void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
+    if (state < 4) {
+        if (cb != 0) {
+            PhStageWaiter *w = new PhStageWaiter;
+
+            w->next = 0;
+            w->cb = cb;
+            w->arg = arg;
+            if (stageWaiters != 0) {
+                PhStageWaiter *p = stageWaiters;
+
+                while (p->next != 0) {
+                    p = p->next;
+                }
+                p->next = w;
+            } else {
+                stageWaiters = w;
+            }
+        }
+        if (state != 3) {
+            if (state < 2) {
+                When((void (*)(PhAsyncLoader *, s32, s32)) func_0001B52C, 0);
+            } else {
+                job = (s32) Job_Start(0, (void (*)(void ***)) func_0001951C, this, -1, -1, (M2C_UNK *) func_00019544);
+                state = 3;
+            }
+        }
+    } else if (cb != 0) {
+        cb(arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0000529C);
+#endif
 #endif
 
 #if FW_VERSION == 103
