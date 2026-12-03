@@ -1429,7 +1429,37 @@ void func_0000214C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void UpdStart(s32 mode) __asm__("func_000016A4");
+
+// symbol: func_000016A4
+void UpdStart(s32 mode) {
+    UpdApp *app;
+    const char *page;
+    paf::PhWidget *w;
+
+    D_00005AC8 = new paf::Module(D_00005500, 0, 0);
+    app = func_00005364();
+    if (__builtin_expect(mode != 0, 0)) {
+        func_00002128();
+        func_00005D10(app);
+        return;
+    }
+    sceHttpInit(0x10000);
+    s32 r = sceUpdateDownloadInit();
+    if (r == (s32) 0x805F0001) {
+        func_000019CC((M2C_UNK *) D_00007804, 0, 0);
+        return;
+    }
+    page = D_0000551C;
+    func_0000454C(app, page);
+    w = (paf::PhWidget *) app->unk0->PageRoot(page);
+    func_000046B4(app, w);
+    w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000260, (void *) page);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_000016A4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
