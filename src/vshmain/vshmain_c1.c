@@ -213,7 +213,45 @@ void func_00006300(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006378);
+void func_00006378(s32 kind, s32 arg) {
+    switch (kind) {
+    case 2:
+        *(s32 *) ((u8 *) D_0001A9C0 + 0xA0) = 0;
+        break;
+    case 5:
+        if (arg == 1) {
+            D_0003089C->unk5C->PlaySound(D_00029DC0);
+        }
+        break;
+    case 7:
+        if (arg == 0) {
+            *(s32 *) ((u8 *) D_0003089C->unk5C + 0xA0) = 0;
+        }
+    case 13:
+        if (arg == 0) {
+            D_0003089C->unk5C->PlaySound(D_00029DC0);
+        }
+        break;
+    }
+    if ((kind == 7 && (u32) arg < 2) || (kind == 6 && (u32) (arg - 2) < 2)) {
+        if (func_0000C6F8(D_0003089C, kind, arg) != 0) {
+            return;
+        }
+    }
+    InputDevice_PspPad_Lock();
+    if (D_0003089C->unkB8 != 0) {
+        D_0003089C->unkB8->unk50();
+    }
+    D_0003089C->unk120 = kind;
+    D_0003089C->unk124 = arg;
+    paf::View *v = (paf::View *) func_000120FC(kind);
+    if (v != 0) {
+        D_0003089C->disc.unk18 = 0xB;
+        paf::View::Unload(v, (void (*)(const char *)) func_0000FDFC);
+    } else {
+        func_00006654(kind, arg);
+    }
+}
 
 void func_0000FDFC(void) {
     M2C_FIELD(D_0003089C, s32 *, 0x4C) = 1;

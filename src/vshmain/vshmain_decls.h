@@ -927,7 +927,8 @@ typedef struct VmMainC0Item {
 
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
-    void *unk0[21];
+    void *unk0[20];
+    void (*unk50)(void);
     void (*unk54)(void);
 } VmMainIfaceB8;
 
