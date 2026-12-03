@@ -3235,7 +3235,41 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010424);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000104AC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010548);
+// symbol: func_00010548
+static inline s32 PhIsEmptyDate(const Str_0000389C *s) {
+    return PhStrEq(s->buf, (const char *) &D_0002FCC8);
+}
+static inline bool PhIsEmptyDate2(const Str_0000389C *s) {
+    return PhStrEq(s->buf, (const char *) &D_0002FCC8);
+}
+Str_000038CC PhExifDate(const Str_0000389C *s) __asm__("func_00010548");
+Str_000038CC PhExifDate(const Str_0000389C *s) {
+    if (PhIsEmptyDate2(s)) {
+        Str_0000389C t(*s);
+        return func_000101C4((const char *const *) &t.buf);
+    }
+    Str_0000389C y = PhSub(s, 0, 4);
+    Str_0000389C mo = PhSub(s, 5, 2);
+    Str_0000389C d = PhSub(s, 8, 2);
+    Str_0000389C h = PhSub(s, 11, 2);
+    Str_0000389C mi = PhSub(s, 14, 2);
+    Str_0000389C se = PhSub(s, 17, 2);
+    PhDateTime t;
+    t.year = 0;
+    t.month = 0;
+    t.day = 0;
+    t.hour = 0;
+    t.minute = 0;
+    t.second = 0;
+    t.microsecond = 0;
+    t.year = sce_paf_private_atoi(y.buf);
+    t.month = sce_paf_private_atoi(mo.buf);
+    t.day = sce_paf_private_atoi(d.buf);
+    t.hour = sce_paf_private_atoi(h.buf);
+    t.minute = sce_paf_private_atoi(mi.buf);
+    t.second = sce_paf_private_atoi(se.buf);
+    return PhFormatDate(&t);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
@@ -5418,7 +5452,41 @@ void func_00010424(s32 code, void (*cb)(void)) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000104AC);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010548);
+// symbol: func_00010548
+static inline s32 PhIsEmptyDate(const Str_0000389C *s) {
+    return PhStrEq(s->buf, (const char *) &D_0002FCC8);
+}
+static inline bool PhIsEmptyDate2(const Str_0000389C *s) {
+    return PhStrEq(s->buf, (const char *) &D_0002FCC8);
+}
+Str_000038CC PhExifDate(const Str_0000389C *s) __asm__("func_00010548");
+Str_000038CC PhExifDate(const Str_0000389C *s) {
+    if (PhIsEmptyDate2(s)) {
+        Str_0000389C t(*s);
+        return func_000101C4((const char *const *) &t.buf);
+    }
+    Str_0000389C y = PhSub(s, 0, 4);
+    Str_0000389C mo = PhSub(s, 5, 2);
+    Str_0000389C d = PhSub(s, 8, 2);
+    Str_0000389C h = PhSub(s, 11, 2);
+    Str_0000389C mi = PhSub(s, 14, 2);
+    Str_0000389C se = PhSub(s, 17, 2);
+    PhDateTime t;
+    t.year = 0;
+    t.month = 0;
+    t.day = 0;
+    t.hour = 0;
+    t.minute = 0;
+    t.second = 0;
+    t.microsecond = 0;
+    t.year = sce_paf_private_atoi(y.buf);
+    t.month = sce_paf_private_atoi(mo.buf);
+    t.day = sce_paf_private_atoi(d.buf);
+    t.hour = sce_paf_private_atoi(h.buf);
+    t.minute = sce_paf_private_atoi(mi.buf);
+    t.second = sce_paf_private_atoi(se.buf);
+    return PhFormatDate(&t);
+}
 
 // symbol: func_000205C0
 
