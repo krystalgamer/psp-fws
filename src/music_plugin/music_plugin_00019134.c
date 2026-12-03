@@ -148,7 +148,9 @@ extern "C" s32 func_00019A8C(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019AD0_h);
+s32 func_00019AD0_h(void) {
+    return 0x80004001;
+}
 
 void func_00019ADC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;

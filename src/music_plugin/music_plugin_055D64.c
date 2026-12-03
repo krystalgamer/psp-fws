@@ -391,9 +391,21 @@ void func_00057D44(s32 *arg0) {
     arg0[2] = (s32) (D_00061198 + 0x4C);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00057D84);
+extern "C" void func_0004FFF8(void *);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00057DC4);
+extern "C" void func_00057D84(s32 *arg0) {
+    func_0004FFF8(arg0);
+    arg0[0] = (s32) D_00061198;
+    arg0[1] = (s32) (D_00061198 + 0x34);
+    arg0[2] = (s32) (D_00061198 + 0x4C);
+}
+
+extern "C" void func_00057DC4(s32 *arg0) {
+    func_0004FFF8(arg0);
+    arg0[0] = (s32) D_00061198;
+    arg0[1] = (s32) (D_00061198 + 0x34);
+    arg0[2] = (s32) (D_00061198 + 0x4C);
+}
 
 Class_00061198::~Class_00061198() {
 }

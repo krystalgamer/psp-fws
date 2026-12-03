@@ -46,7 +46,19 @@ void func_000475D8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000475F4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000476D8);
+s32 func_000476D8(s32 arg0, s32 arg1) {
+    switch (arg1) {
+    case 0:
+        return 0;
+    case 0x96B2:
+        return 0x51;
+    case 0x800496C4:
+        return 0x71;
+    case 0x80041005:
+        return 0x11;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004771C);
 
