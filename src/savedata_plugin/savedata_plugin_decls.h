@@ -785,6 +785,31 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+struct SuArrM {
+    Str_00011150 *data;
+    s32 count;
+    s32 capacity;
+};
+struct SuStrEntry {
+    s32 unk0;
+    Str_00011150 str;
+};
+struct SuArrS {
+    SuStrEntry *data;
+    s32 count;
+    s32 capacity;
+};
+#endif
+
+#ifdef __cplusplus
+struct SuCb12 {
+    void (*fn)(void *, void *);
+    void *a;
+    void *b;
+};
+#endif
+
 struct Unk_D_00022EE0 {
     u8 pad0[0x58];
     void *unk58;
@@ -2581,6 +2606,7 @@ void func_0000EA4C(struct Unk_func_0000EA4C_0 *arg0);
 s32 func_0000EB30(s32 arg0);
 void func_0000ECAC(void *dst, void *src);
 void ***func_0000ED50(void ***arg0, struct Unk_func_0000ED50_1 *arg1, void **arg2);
+void func_0000EDB8(void *arg0, const SuCb12 *e);
 s32 func_0000EE4C(s32, s32);
 void func_0000F02C(s32 *arg0, s32 arg1);
 void func_0000F130(void);
@@ -2649,7 +2675,7 @@ s32 func_00011024(void);
 void func_00011110(void *arg0);
 s32 func_00011150(s32);
 void func_00011160(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK func_00011190(void *);
+M2C_UNK func_00011190(void *arg0);
 void func_000111A4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_000111EC(s32 arg0);
 M2C_UNK func_000111F8(void *);
@@ -2727,9 +2753,9 @@ void func_0001358C(void);
 void func_000135A8(void);
 void func_000135C4(struct Unk_func_000135C4_0 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
 u8 func_000135FC(struct Unk_func_000135FC_0 *arg0);
-s32 func_00013604(s32);
+s32 func_00013604(s32 arg0);
 s32 func_00013630(s32 a, s32 b, s32 c, s32 d);
-M2C_UNK func_00013680(void *);
+s32 func_00013680(s32 arg0);
 s32 func_00013708(struct Unk_func_00013708_0 *arg0);
 s32 func_00013710(struct Unk_func_00013710_0 *arg0);
 s32 func_00013718(struct Unk_func_00013718_0 *arg0);

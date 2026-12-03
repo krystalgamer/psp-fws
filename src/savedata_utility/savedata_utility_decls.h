@@ -970,6 +970,24 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* an array of 12-byte strings {data, count, capacity} (real class unknown) */
+struct SuArrM {
+    SuMem_00000464 *data;
+    s32 count;
+    s32 capacity;
+};
+#endif
+
+#ifdef __cplusplus
+/* a 12-byte callback record {fn, a, b} (pointer fields: their stores do not alias the int count) */
+struct SuCb12 {
+    void (*fn)(void *, void *);
+    void *a;
+    void *b;
+};
+#endif
+
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
 typedef struct SuEntry34 {
     u8 unk0[0x34];
@@ -2800,9 +2818,9 @@ void func_00010000(void);
 void func_0001001C(void);
 void func_00010038(void *arg0, paf::View *view, const char *page, const char *name);
 u8 func_00010070(void *arg0);
-s32 func_00010078(s32);
+s32 func_00010078(s32 arg0);
 s32 func_00010090(s32);
-s32 func_000100F4(s32);
+s32 func_000100F4(s32 arg0);
 s32 func_0001017C(void *arg0);
 s32 func_00010184(void *arg0);
 s32 func_0001018C(void *arg0);
@@ -2883,6 +2901,7 @@ void func_00012E6C(void *dst, void *src);
 void func_00012ED4(void *arg0);
 void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2);
 s32 func_00012F58(s32 a, s32 b);
+void func_00012F78(void *arg0, const SuCb12 *e);
 s32 func_00012F88(s32 a, s32 b);
 s32 func_00012FB8(s32 a, s32 b);
 s32 func_00012FE8(const char *dir, const char *tag, s32 a, s32 b);
@@ -2937,7 +2956,7 @@ void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out);
 void func_000145FC(void *arg0);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001492C(void *arg0);
-M2C_UNK func_00015320(void *);
+M2C_UNK func_00015320(void *arg0);
 void func_00015374(s32 arg0, s8 arg1);
 M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);

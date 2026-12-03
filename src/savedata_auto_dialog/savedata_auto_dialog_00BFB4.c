@@ -280,7 +280,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E180);
 Arr_0000E254::Arr_0000E254(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E264);
+M2C_UNK func_0000E264(void *arg0) {
+    SuArrS *a = (SuArrS *) arg0;
+    if (a->data != 0) {
+        for (s32 i = a->count - 1; i >= 0; i--) {
+            a->data[i].str.~Str_0000053C();
+        }
+        {
+            SuStrEntry *old = a->data;
+            sce_paf_private_free2(old);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E2CC);
 

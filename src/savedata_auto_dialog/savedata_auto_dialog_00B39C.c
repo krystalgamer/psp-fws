@@ -150,7 +150,17 @@ void func_0000B7A8(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B7EC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B888);
+void func_0000B888(void *arg0, const SuCb12 *e) {
+    Vec12 *v = (Vec12 *) arg0;
+    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
+        func_0000BB14((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+    }
+    SuCb12 *p = (SuCb12 *) &v->data[v->count];
+    if (__builtin_expect(p != 0, 1)) {
+        *p = *e;
+    }
+    v->count++;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B914);
 

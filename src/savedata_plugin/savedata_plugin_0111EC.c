@@ -22,9 +22,37 @@ u8 func_0001125C(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x34);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00013604);
+s32 func_00013604(s32 arg0) {
+    SuArrM *a = (SuArrM *) arg0;
+    if (a->data != 0) {
+        s32 i = a->count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(a->data);
+        } else {
+            for (i = a->count - 1; i >= 0; i--) {
+                a->data[i].~Str_00011150();
+            }
+            sce_paf_private_free2(a->data);
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00013680);
+s32 func_00013680(s32 arg0) {
+    SuArrM *a = (SuArrM *) arg0;
+    if (a->data != 0) {
+        if (a->count <= 0) {
+            sce_paf_private_free2(a->data);
+        } else {
+            for (s32 i = 0; i < a->count; i++) {
+                a->data[i].~Str_00011150();
+            }
+            sce_paf_private_free2(a->data);
+        }
+        a->data = 0;
+        a->count = 0;
+        a->capacity = 0;
+    }
+}
 
 s32 func_00011368(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);

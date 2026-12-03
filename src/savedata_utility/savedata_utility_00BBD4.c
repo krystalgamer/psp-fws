@@ -252,9 +252,42 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000DDA0);
 Arr_00015310::Arr_00015310(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
+#if FW_VERSION == 100
+M2C_UNK func_00015320(void *arg0) {
+    Arr_00015310 *a = (Arr_00015310 *) arg0;
+    if (a->data != 0) {
+        for (s32 i = a->count - 1; i >= 0; i--) {
+            a->data[i].str.~SuMem_00000464();
+        }
+        {
+            SuStrEntry *old = a->data;
+            sce_paf_private_free2(old);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015320);
+#endif
 
+#if FW_VERSION == 100
+void Arr_00015310::Clear() {
+    SuStrEntry *p = data;
+    if (p != 0) {
+        for (s32 i = 0; i < count; i++) {
+            data[i].str.~SuMem_00000464();
+        }
+        {
+            SuStrEntry *old = data;
+            sce_paf_private_free2(old);
+        }
+        data = 0;
+        count = 0;
+        capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015388);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015404);
 

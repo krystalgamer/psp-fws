@@ -3610,7 +3610,16 @@ void func_0000A808(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A84C);
+void func_0000A84C(void *arr, const s32 *v) {
+    if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
+        func_0000A9C0(arr, M2C_FIELD(arr, s32 *, 8) + 10);
+    }
+    s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
+    if (__builtin_expect(slot != 0, 1)) {
+        *slot = *v;
+    }
+    M2C_FIELD(arr, s32 *, 4) = M2C_FIELD(arr, s32 *, 4) + 1;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A8C8);
 

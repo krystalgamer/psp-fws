@@ -283,7 +283,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000EDCC);
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00011190);
+M2C_UNK func_00011190(void *arg0) {
+    SuArrS *a = (SuArrS *) arg0;
+    if (a->data != 0) {
+        for (s32 i = a->count - 1; i >= 0; i--) {
+            a->data[i].str.~Str_00011150();
+        }
+        {
+            SuStrEntry *old = a->data;
+            sce_paf_private_free2(old);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_000111F8);
 

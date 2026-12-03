@@ -146,7 +146,17 @@ void func_0000C3F4(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000ECAC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000EDB8);
+void func_0000EDB8(void *arg0, const SuCb12 *e) {
+    Vec12 *v = (Vec12 *) arg0;
+    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
+        func_0000C760((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+    }
+    SuCb12 *p = (SuCb12 *) &v->data[v->count];
+    if (__builtin_expect(p != 0, 1)) {
+        *p = *e;
+    }
+    v->count++;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000EE4C);
 

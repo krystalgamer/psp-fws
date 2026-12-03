@@ -50,7 +50,25 @@ void SuMem_00012A5C::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012A9C);
 #endif
 
+#if FW_VERSION == 100
+void SuMem_00012980::Clear() {
+    if (data != 0) {
+        if (count <= 0) {
+            sce_paf_private_free2(data);
+        } else {
+            for (s32 i = 0; i < count; i++) {
+                func_00012BB4((void **) ((Elem12 *) data + i));
+            }
+            sce_paf_private_free2(data);
+        }
+        data = 0;
+        count = 0;
+        capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012AF0);
+#endif
 
 void func_00012B78(SuList *l) {
     SuListNode *n;
@@ -152,7 +170,21 @@ void func_0000B3C8(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
 
+#if FW_VERSION == 100
+void func_00012F78(void *arg0, const SuCb12 *e) {
+    Vec12 *v = (Vec12 *) arg0;
+    if (M2C_FIELD(v, s32 *, 8) < v->count + 1) {
+        func_0000B734((s32) v, M2C_FIELD(v, s32 *, 8) + 10);
+    }
+    SuCb12 *p = (SuCb12 *) &v->data[v->count];
+    if (__builtin_expect(p != 0, 1)) {
+        *p = *e;
+    }
+    v->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012F78);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001300C);
 
