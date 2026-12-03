@@ -85,8 +85,13 @@ namespace paf {
 class PhPlane : public PhWidget {
 public:
     PhPlane(PhWidget *parent, PhAppear *appear);
+    static const char *WidgetType();
 
     u8 unk4[0x330 - 4];
+};
+class PhMenuList : public PhWidget {
+public:
+    static const char *WidgetType();
 };
 class PhModel : public PhWidget {
 public:
@@ -392,6 +397,7 @@ typedef struct MiconPointee MiconPointee;
 typedef struct MovieResource MovieResource;
 typedef struct MusicResource MusicResource;
 typedef struct PhList PhList;
+typedef struct PhMenuList PhMenuList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
 typedef struct PhPlane PhPlane;
@@ -417,6 +423,9 @@ struct MovieResource {
     void *vptr;
 };
 struct PhList {
+    void *vptr;
+};
+struct PhMenuList {
     void *vptr;
 };
 struct PhMicon {
@@ -451,7 +460,14 @@ extern const wchar_t D_00003284[];
 extern char D_00003314[];
 extern char D_00003324[];
 extern char D_00003438[];
+extern const char D_00003454[];
 extern const float D_00003768[];
+extern const float D_00003798;
+extern const float D_0000379C;
+extern const float D_000037A0;
+extern const float D_000037A4;
+extern const float D_000037A8;
+extern const float D_000037AC;
 extern M2C_UNK D_000037F0;
 extern M2C_UNK D_00003920;
 #ifdef __cplusplus
@@ -463,6 +479,9 @@ extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern const char D_00006080[];
+extern const char D_0000608C[];
+extern const char D_000060C8[];
 extern const char D_0000614C[];
 extern const float D_000061A0;
 extern const float D_000061A4;
@@ -560,7 +579,7 @@ void func_00001C78(paf::PhMicon *micon, s32 a, vsh::ContentInfo *info);
 #endif
 void func_0000295C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 #if FW_VERSION == 100 && defined(__cplusplus)
-void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg);
+void func_00002988(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00002C7C(s32 initialize, s32 priority);
 void func_00002CE8(void);
@@ -662,6 +681,7 @@ void *sce_paf_private_malloc2(u32 size);
 void *sce_paf_private_memcpy(void *dst, const void *src, u32 n);
 int sce_paf_private_printf(const char *fmt, ...);
 int sce_paf_private_strcmp(const char *a, const char *b);
+char *sce_paf_private_strcpy(char *dst, const char *src);
 s32 sce_paf_private_wcslen(const u16 *s);
 
 #ifdef __cplusplus

@@ -78,7 +78,28 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", func_00006994);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
+// symbol: _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_
+void vsh::OptionMenu::Close(paf::View *view, const char *page, const char *next) {
+    if (D_00003934 == 0 || sce_paf_private_strcmp(D_0000393C, page) != 0) {
+        sce_paf_private_printf("OptionMenu::Close\tinvalid page name '%s'\n", page);
+        return;
+    }
+    Hide();
+    if (next != 0) {
+        view->PageActivate(next);
+    }
+    if (D_000064F4 != 0) {
+        float duration = D_000061A8;
+        D_000064F4->SetAnim(0x1000001, duration, duration, 4, vec4(D_000061A0, 0.0f, 0.0f, D_000061A4));
+        D_00003934->SetTimeout(10, D_000061AC, func_0000295C, view);
+    } else {
+        D_00003934->SetTimeout(10, 0.0f, func_0000295C, view);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_);
+#endif
 
 // symbol: _ZN3vsh10OptionMenu8SetAlphaEf
 
@@ -370,7 +391,7 @@ struct CgSysIface34 {
     void (*unk34)(s32 dir, float time);
 };
 
-void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg) {
+void func_00002988(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     paf::View *view = (paf::View *) arg;
 
     if (view != 0) {
