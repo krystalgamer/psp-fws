@@ -557,9 +557,23 @@ void func_00058CC8(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00054B6C);
+void func_00054B6C(s32 *arg0) {
+    func_00057D04(arg0);
+    arg0[0] = (s32) &D_00060EF0;
+    arg0[1] = (s32) &D_00060EF0 + 0x34;
+    arg0[2] = (s32) &D_00060EF0 + 0x4C;
+    arg0[0x11] = 0;
+    *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00054BB4);
+void func_00054BB4(s32 *arg0) {
+    func_00057D04(arg0);
+    arg0[0] = (s32) &D_00060EF0;
+    arg0[1] = (s32) &D_00060EF0 + 0x34;
+    arg0[2] = (s32) &D_00060EF0 + 0x4C;
+    arg0[0x11] = 0;
+    *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00054BFC);
 
