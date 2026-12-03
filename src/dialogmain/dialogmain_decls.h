@@ -275,7 +275,7 @@ struct VMapNode {
     VMapNode *right;
     VMapPair kv;
     s8 red;                 /* +0x2C */
-    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v) {}
+    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v), red(1) {}
 };
 #endif
 

@@ -101,7 +101,9 @@ public:
     virtual int SetStyle(int id, int style, int value);    /* +0x7C (name guessed) */
     virtual int vfunc80(int id, int style, float value);   /* +0x80 (1.00; common_gui: list style 0x1B) */
     virtual int vfunc84(int id, int type, vec4 const &v); /* +0x84 (1.00; ncp: list column 0x10 position) */
-    PAF_VSLOT(22); PAF_VSLOT(23); PAF_VSLOT(24);
+    PAF_VSLOT(22);
+    virtual int vfunc8C(int id, int &v);                   /* +0x8C: GetStyle(int, int&) (paf vtable D_0019B058) */
+    PAF_VSLOT(24);
     virtual int vfunc94(int id, float &v);                 /* +0x94 (1.00; osk: style 0x12 = text width?) */
     PAF_VSLOT(26); PAF_VSLOT(27); PAF_VSLOT(28); PAF_VSLOT(29);
 #if FW_VERSION >= 250
@@ -123,6 +125,8 @@ public:
     int KillTimerCB(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
     int SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg)
         __asm__("_ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_");
+    int SetDeleteCB(void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg)
+        __asm__("_ZN3paf9PhHandler11SetDeleteCBEPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_");
     /* immediate setters (inline in the original headers): the animated setter, then cancel that
        property's running animation */
     void SetPos(vec4 const &v) {

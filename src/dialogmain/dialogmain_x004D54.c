@@ -478,7 +478,52 @@ void func_00005B4C(s32 arg0) {
     func_00005874(arg0, 0x200, 0x110, 0x04000000);
 }
 
+#if FW_VERSION == 100
+s32 func_00006A6C(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
+    s32 ret;
+
+    D_00008A14_v100 = a;
+    D_00008A18 = b;
+    D_00008A1C = c;
+    D_00008A20 = 0;
+    D_00008A00 = 0;
+    D_00008A04 = 0;
+    D_00008A08 = 0;
+    D_00008A0C = 0;
+    D_000089FC_v100 = flags;
+    if (flags & 1) {
+        ret = sceKernelCreateCallback("SceVshMediaDetectMS", (void *)func_00005F74, 0);
+        D_000089F4 = ret;
+        if (ret < 0) {
+            return ret;
+        }
+        s32 cbid = ret;
+        ret = sceIoDevctl(D_000095A0, 0x2415821, &cbid, 4, 0, 0);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    if (D_000089FC_v100 & 2) {
+        s32 cbid = sceKernelCreateCallback("SceVshMediaDetectUMD", (void *)func_00005FF8, 0);
+        D_000089F8 = cbid;
+        if (cbid < 0) {
+            return cbid;
+        }
+        ret = sceUmdRegisterUMDCallBack(cbid);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = sceUmdActivate(1, &D_00007D28);
+        if (ret < 0) {
+            return ret;
+        }
+        D_00008A10 = 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00006A6C);
+#endif
 #endif
 
 #if FW_VERSION < 150
