@@ -418,6 +418,29 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+struct ImageBuffer {
+    void *pixels;
+    s32 unk4;
+};
+struct ImageSize {
+    s32 width;
+    s32 height;
+};
+class Image {
+public:
+    u8 unk0[0x2C];
+    ImageSize size; /* 0x2C */
+    ImageBuffer ToBuffer(bool);
+    ImageSize GetSize() const { return size; }
+};
+}
+}
+void func_000069E0(s32 arg0, paf::Image *img);
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
 class PhSRender {
 public:
     int SetStyle(int id, int value);
@@ -488,6 +511,7 @@ typedef struct DateTime DateTime;
 typedef struct DmArg DmArg;
 typedef struct DmGuard DmGuard;
 typedef struct Framework Framework;
+typedef struct Image Image;
 typedef struct PhAppear PhAppear;
 typedef struct PhAppearXmItem PhAppearXmItem;
 typedef struct PhModel PhModel;
