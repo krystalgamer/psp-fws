@@ -930,6 +930,8 @@ typedef struct VmMainIfaceB8 {
     void *unk0[20];
     void (*unk50)(void);
     void (*unk54)(void);
+    s32 (*unk58)(void);
+    s32 (*unk5C)(void);
 } VmMainIfaceB8;
 
 /* interface 1 of the main object's view */
@@ -1105,6 +1107,7 @@ public:
     void SetTopAlpha(float, float, float);
     void ShowLabel(int, float, float);
     void InsertItem(int, int);
+    static const char *WidgetType();
     void AnimIconStop(int, int);
     void CloseOff(int, int, float, float);
     void ScrollRight(float, paf::PhEvent *);
@@ -1242,6 +1245,7 @@ class Mp_00009514 : public paf::MiconPointee {
 namespace paf {
 class PhEvent {
 public:
+    PhEvent();
     virtual ~PhEvent();
     union {
         u32 type;
