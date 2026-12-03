@@ -4301,7 +4301,14 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0000A258);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION < 150
+s32 func_0001AD94(s32 *arg0, s32 arg1) {
+    s32 *base = (s32 *) arg0[31];
+    return base ? base[arg1] : arg1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001AD94);
+#endif
 #endif
 
 #if FW_VERSION == 201
@@ -5453,9 +5460,22 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0000F390);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001DF68);
+s32 func_0001DF68(s32 arg0) {
+    s32 sp[4];
+    sp[0] = sceKernelSuspendDispatchThread();
+    D_00061FEC = arg0;
+    sceKernelResumeDispatchThread(sp[0]);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001DFA4);
+s32 func_0001DFA4(s32 arg0) {
+    s32 sp[4];
+    sp[0] = sceKernelSuspendDispatchThread();
+    D_00061FF0 = arg0;
+    D_00061FD9 = 1;
+    sceKernelResumeDispatchThread(sp[0]);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 260

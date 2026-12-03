@@ -2590,6 +2590,15 @@ extern "C" void func_000507B0(void *);
 extern "C" void func_0004FF48(void *);
 extern "C" s32 func_00029EE4(s32);
 
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+
 typedef struct { s32 pad[5]; s32 *id; } MusicKObj18;
 typedef struct { s32 pad[4]; s32 *id; } MusicKObj14;
 typedef struct { s32 pad[3]; s32 *id; } MusicKObj10;
@@ -4058,6 +4067,9 @@ extern s32 D_00061FC8;
 extern s32 D_00061FCC;
 extern s32 D_00061FD0;
 extern s32 D_00061FD4;
+extern u8 D_00061FD9;
+extern s32 D_00061FEC;
+extern s32 D_00061FF0;
 extern s32 D_00062058;
 extern s32 D_00062088;
 extern s32 D_0006208C;
@@ -4938,7 +4950,7 @@ s32 func_0001AA6C(s32 arg0);
 s32 func_0001AA9C(s32);
 void *func_0001AB94(void **arg0);
 s32 func_0001AC18(s32);
-s32 func_0001AD94(s32, s32);
+s32 func_0001AD94(s32 *arg0, s32 arg1);
 void func_0001ADB4(void *arg0);
 s32 func_0001ADC4(s32);
 void func_0001AE04(void *arg0);
@@ -4991,6 +5003,8 @@ s32 func_0001D230(s32, s32);
 void func_0001D3D0(s32 **arg0);
 s32 func_0001D6A8(void *arg0, s32 arg1);
 s32 func_0001DC88(void *arg0);
+s32 func_0001DF68(s32 arg0);
+s32 func_0001DFA4(s32 arg0);
 s32 func_0001DFEC(s32 arg0);
 s32 func_0001E000(s32);
 s32 func_0001E064(s32);
@@ -5726,6 +5740,7 @@ void func_0004266C(s32 arg0, s32 arg1);
 #endif
 void func_000426D8(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00042E44(s32, s32);
+s32 func_00042F80(void);
 s32 func_00042F9C(void);
 s32 func_00042FC4(s32 arg0, s32 *arg1);
 s32 func_00042FD0(s32, s32);
@@ -5767,6 +5782,7 @@ void func_00044FF0(s32 arg0, s32 arg1);
 void func_0004505C(s32 arg0, s32 arg1);
 #endif
 void func_000450C8(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000459E8(void);
 s32 func_00045A04(void);
 s32 func_00045AD0(s32, s32);
 void func_00045B84(void);

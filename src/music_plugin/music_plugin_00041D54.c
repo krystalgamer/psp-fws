@@ -246,7 +246,9 @@ s32 func_000466B4(void) {
 #endif
 
 #if FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00042F80);
+s32 func_00042F80(void) {
+    return (D_000630D0 == 0) ? 0x961D : 0x961F;
+}
 
 s32 func_00042F9C(void) {
     return (-(D_000630D0 != 0) & 0xFFFF69E3) + 0x961D;
