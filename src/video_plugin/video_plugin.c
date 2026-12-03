@@ -6331,7 +6331,16 @@ void func_00016384(void *arg0, s32 arg1, void *arg2) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000163D4);
 
+#if FW_VERSION < 260
+void func_00016418(s32 arg0, s32 arg1, s32 arg2) {
+    s32 p = D_00045B40;
+    if (p != 0) {
+        func_00016384_a(p, arg0, arg1, arg2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016418);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016460);
 #endif
@@ -6405,9 +6414,27 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000166D4);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 260
+void func_00016728(s32 arg0, s32 arg1, s32 arg2) {
+    s32 p = D_00045B40;
+    if (p != 0) {
+        func_00015934_a(p, arg0, arg1, arg2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016728);
+#endif
 
+#if FW_VERSION < 260
+void func_00016770(s32 arg0, s32 arg1, s32 arg2) {
+    s32 p = D_00045B40;
+    if (p != 0) {
+        func_00015B74_a(p, arg0, arg1, arg2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00016770);
+#endif
 #endif
 
 #if FW_VERSION < 260
