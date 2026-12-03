@@ -2647,6 +2647,14 @@
   "func_0000E1A8": "extern \"C\" void func_0000E1A8(void *arg0, s32 arg1);",
   "func_00004B6C": "extern \"C\" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);",
   "func_00007B24": "extern \"C\" void func_00007B24(s32 arg0);",
+  "func_00003E74": "extern \"C\" s32 func_00003E74(s32 arg0);",
+  "func_00011CF4": "extern \"C\" s32 func_00011CF4(s32 arg0);",
+  "func_000113E8": "extern \"C\" void func_000113E8(s32 arg0);",
+  "func_00011290": "extern \"C\" void func_00011290(s32 arg0);",
+  "func_0000A42C": "extern \"C\" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);",
+  "D_00061360": "extern M2C_UNK D_00061360;",
+  "func_0000A2F4": "extern \"C\" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2);",
+  "func_00009A0C": "extern \"C\" void func_00009A0C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);",
   "func_0000A9BC": "extern \"C\" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);"
  }
 }

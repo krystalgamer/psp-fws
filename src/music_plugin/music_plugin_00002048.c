@@ -582,7 +582,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A24C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A2F4);
+extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
+    arg0->SetCallBack(0x10001, func_0000A42C, arg2);
+    arg0->SetCallBack(0x10002, func_0000A5E8, arg2);
+    arg0->SetVisible(1, 0.0f);
+    ((paf::PhWidget *) arg0->FindChild((char const *) &D_00061360, 0))->SetFocus(0, false);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A3A8);
 
@@ -758,7 +763,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C40);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011CD4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011CF4);
+extern "C" s32 func_00011CF4(s32 arg0) {
+    func_000113E8(arg0);
+    if (arg0 != 0) {
+        func_0001C7C4(D_00061E1C, 0);
+        func_00011290(0);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011D40);
 
