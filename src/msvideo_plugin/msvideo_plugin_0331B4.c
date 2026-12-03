@@ -73,7 +73,16 @@ s32 func_00028D04(void) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void func_000247F4(s32, s32);
+extern "C" s32 func_00033944(s32 arg0) {
+    s32 x = *(s32 *) (arg0 + 0x36C);
+    func_000247F4(arg0 + 0x3A8, (s32) &x);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033944);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

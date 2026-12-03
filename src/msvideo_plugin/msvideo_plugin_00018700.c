@@ -2309,7 +2309,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024940);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002499C);
 
+#if FW_VERSION == 100
+extern "C" void func_00025FF0(void);
+extern "C" void func_00024A58(s32 *arg0) {
+    ((void (*)(s32 *))(*(s32 **) arg0)[0])(arg0);
+    func_00025FF0();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024A58);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -3043,7 +3051,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025FF0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000260B8);
 
+#if FW_VERSION == 100
+extern s32 D_0006471C[];
+extern "C" s32 sceKernelSuspendThread(s32);
+extern "C" s32 func_00026140(s32 arg0) {
+    s32 x;
+    s32 obj = func_00025D5C(arg0, (s32) &x);
+    s32 r;
+    if (obj != 0) {
+        s32 t = sceKernelSuspendThread(*(s32 *) (obj + 0x34));
+        r = -5;
+        if (t == 0) {
+            r = 0;
+        }
+    } else {
+        func_000267E4((s32) "OSW_ER osw_task_suspend(long unsigned int)", (s32) &D_000646AC, 0xD5, (s32) D_0006471C);
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00026140);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000261A4);
 #endif
@@ -3210,7 +3239,20 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00064930);
 
 __asm__(".globl _ZTV14Class_00064930\n_ZTV14Class_00064930 = D_00064930 - 8\n");
 
+#if FW_VERSION == 100
+extern "C" void func_000262EC(s32 *);
+extern "C" void func_0005C07C(const char *, s32 *, s32, s32, s32, s32, s32);
+extern "C" s32 func_000267E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 x;
+    func_0004216C();
+    func_000262EC(&x);
+    func_0005C07C("ASSERT FAIL:%s file:%s func:%s line:%d msg:%s\n", func_000263B0(x), arg1, arg0, arg2, arg3, 0);
+    for (;;) {
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000267E4);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
