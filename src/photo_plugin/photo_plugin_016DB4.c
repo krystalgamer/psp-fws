@@ -286,7 +286,33 @@ void *func_0002CCEC(void **arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002CD24);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002CD94);
+// symbol: func_0002CD94
+void func_0002CD94(void *m) {
+    void **t = (void **) m;
+    PhIntMapNode *n = (PhIntMapNode *) func_0002CCEC(t);
+
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            PhIntMapNode *p = n->parent;
+
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    t[0] = 0;
+    t[1] = 0;
+}
 #endif
 
 s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
