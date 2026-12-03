@@ -39,7 +39,29 @@ INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000E85C);
 
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000ECAC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000EEE0);
+extern "C" void *func_0000EEE0(const char **path, s32 *outSize, s32 maxSize) {
+    SceIoStat st;
+    void *buf;
+    s32 fd;
+    s32 r;
+    *outSize = 0;
+    r = sceIoGetstat(*path, &st);
+    if (r != 0) return 0;
+    if (maxSize >= 0 && (s64) maxSize < (s64) st.st_size) return 0;
+    buf = (void *) sce_paf_private_malloc((s32) st.st_size);
+    if (buf == 0) return 0;
+    fd = sceIoOpen(*path, 1, 0x1FF);
+    if (fd >= 0) {
+        r = sceIoRead(fd, buf, (u32) st.st_size);
+        if (__builtin_expect(r == (s32) st.st_size, 1)) {
+            sceIoClose(fd);
+            *outSize = (s32) st.st_size;
+            return buf;
+        }
+    }
+    sce_paf_private_free(buf);
+    return 0;
+}
 
 void func_0000EFE0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;

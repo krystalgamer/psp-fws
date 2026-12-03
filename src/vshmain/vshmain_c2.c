@@ -826,7 +826,28 @@ s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E24C);
+extern "C" void *func_0000E24C(const char **path, s32 *outSize) {
+    SceIoStat st;
+    void *buf;
+    s32 fd;
+    s32 r;
+    *outSize = 0;
+    r = sceIoGetstat(*path, &st);
+    if (r != 0) return 0;
+    buf = (void *) sce_paf_private_malloc((s32) st.st_size);
+    if (buf == 0) return 0;
+    fd = sceIoOpen(*path, 1, 0x1FF);
+    if (fd >= 0) {
+        r = sceIoRead(fd, buf, (u32) st.st_size);
+        if (__builtin_expect(r == (s32) st.st_size, 1)) {
+            sceIoClose(fd);
+            *outSize = (s32) st.st_size;
+            return buf;
+        }
+    }
+    sce_paf_private_free(buf);
+    return 0;
+}
 
 void func_0000E30C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = -1;
