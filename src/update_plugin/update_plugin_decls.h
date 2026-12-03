@@ -138,6 +138,11 @@ public:
     VStr(const char *s) : buf(&PRX_ZERO), len(0) {
         Assign(s);
     }
+#if FW_VERSION == 100
+    VStr(const VStr &o) : buf(&PRX_ZERO), len(0) {
+        *this = o;
+    }
+#endif
     ~VStr();
     char *buf;
     s32 len;
@@ -436,6 +441,12 @@ public:
 #endif
 
 #ifdef __cplusplus
+s32 UpdDownloadJob(void *arg) __asm__("func_00001210");
+s32 UpdCheckFile(UpdApp *app) __asm__("func_000058D8");
+s32 UpdWriteData(UpdApp *app, void *buf, s32 n) __asm__("func_00003F30");
+#endif
+
+#ifdef __cplusplus
 void UpdShowError(void) __asm__("func_00002D84");
 #endif
 
@@ -585,6 +596,8 @@ extern s32 D_000076CC;
 extern s32 D_000076DC;
 extern char D_00007744[];
 extern M2C_UNK D_00007788;
+extern char D_000077A4[];
+extern char D_000077E8[];
 extern char D_00007804[];
 extern char D_00007824[];
 extern char D_00007930[];
@@ -827,6 +840,7 @@ s32 sceHttpEnd(void);
 s32 sceHttpInit(u32 poolSize);
 M2C_UNK sceIoClose(s32);
 s32 sceIoDevctl(void *, s32, void *, u32, void *, u32);
+s32 sceIoRename(const char *from, const char *to);
 s32 sceIoWrite(s32);
 M2C_UNK sceKernelDelayThread(M2C_UNK);
 s32 sceKernelPowerLock(s32);
@@ -840,6 +854,7 @@ M2C_UNK sceUpdateDownloadAbort(...);
 s32 sceUpdateDownloadConnectServer(s32 *info, s32 *err);
 s32 sceUpdateDownloadEnd(void);
 s32 sceUpdateDownloadInit(void);
+s32 sceUpdateDownloadReadData(void *buf, s32 size, s32 *info);
 s32 sceUpdateDownloadSetServerRegion(s32 region, s32 sub);
 s32 sceUpdateDownloadSetVersion(s32 version);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
