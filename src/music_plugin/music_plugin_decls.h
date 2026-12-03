@@ -4830,7 +4830,7 @@ M2C_UNK func_0000166C(...);
 void func_00001B64(void);
 M2C_UNK func_00001BBC(...);
 s32 func_00002BA8(s32);
-void func_000046B8(...);
+void func_000046B8(void);
 s32 func_00004AFC(s32, s32, s32, s32);
 void func_000058D8(s32 *arg0);
 s32 func_000061C4(s32, s32, s32);

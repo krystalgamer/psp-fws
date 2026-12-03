@@ -4,6 +4,11 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+extern "C" void Job_Cancel2(s32, s32);
+extern s32 D_00061DE4;
+extern s32 D_00061DE8;
+extern s32 D_00061DF8;
+
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
@@ -353,7 +358,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004478);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000044DC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000046B8);
+extern "C" void func_000046B8(void) {
+    if (D_00061DE8 != 0) {
+        Job_Cancel2(0, D_00061DE8);
+        D_00061DE8 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000046F8);
 
@@ -427,7 +437,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007BC8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007C28);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D04);
+extern "C" void func_00007D04(void) {
+    if (D_00061DE4 != 0) {
+        Job_Cancel2(0, D_00061DE4);
+        D_00061DE4 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
 
@@ -441,7 +456,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008B9C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008D10);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009180);
+extern "C" void func_00009180(void) {
+    if (D_00061DF8 != 0) {
+        Job_Cancel2(0, D_00061DF8);
+        D_00061DF8 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
 
