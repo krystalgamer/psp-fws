@@ -787,7 +787,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C648);
 
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011C1C);
 
 
 void func_00009FB8(paf::PhXmList *list, void *arg, s32 item)
@@ -1037,7 +1036,43 @@ void func_000128F8(paf::PhWidget *w)
     func_000162B8(paf::WidgetCast<paf::PhMenuList>(w), D_00013118[D_0001F5D4]);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B5C0);
+void func_0000B5C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0 && D_00015234 == 0) {
+        D_0001F31C.unk8->PlaySound(D_0001BE84);
+        switch (D_0001F5D4) {
+        case 3:
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(false);
+            func_0000E054(true);
+            D_0001F5C0->ShowFade(200.0f, true, 0);
+            D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+            D_0001F31C.Pop();
+            break;
+        default:
+            func_00017A18(&D_0001F31C);
+            break;
+        case 2:
+        case 5:
+            InputDevice_PspPad_SetModifierKey(D_00015238[0], 0);
+            InputDevice_PspPad_SetModifierKey(D_00015238[1], 1);
+            InputDevice_PspPad_SetModifierKey(D_00015238[2], 2);
+            vsh::ShowButtonNavigation_Back(false);
+            func_0000E054(true);
+            D_0001F5C0->ShowFade(200.0f, true, 0);
+            D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+            D_0001F31C.Pop();
+            break;
+        case 4:
+            break;
+        case 6:
+            w->KillTimerCB(2);
+            func_0000E0B4(100.0f);
+            D_0001F31C.Pop();
+            break;
+        }
+    }
+}
 
 void func_0000B74C(void) {
 
