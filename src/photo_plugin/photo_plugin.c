@@ -667,7 +667,28 @@ void func_00000EBC(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000D80), (void*) (0));
 }
 
+#if FW_VERSION == 100
+/* the wide string's dtor (VWStrC is Str_000038CC without the allocator argument) */
+__asm__("_ZN6VWStrCD1Ev = _ZN12Str_000038CCD1Ev\n");
+
+// symbol: func_00000EE8
+void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
+    u8 work[0x10];
+    s32 res = ((PhViewRes *) D_00031B30)->res;
+    s32 item = ip->item;
+    s32 child;
+    const u16 *str;
+    s32 len;
+
+    PAF_Resource_DOMGetNodeChildByPos(res, node, item, &child);
+    s32 data = PAF_Resource_DOMGetNodeData(child);
+    s32 lang = paf::Framework::Instance()->unk90;
+    PAF_Resource_ResolveRefWString(res, data, lang, work, &str, &len);
+    list->vfuncB0(&PhWStrLocal(str).str, (item << 16) | 0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000EE8);
+#endif
 
 void func_00000FC0(void) {
 }

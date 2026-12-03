@@ -1934,6 +1934,40 @@ void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
 s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000372C");
 #endif
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+
+    u8 unk0[0x90];
+    s32 unk90;      /* 0x90 (1.00): the language/region */
+};
+}
+}
+/* a named Str_000038CC local takes 0x14 bytes (see idioms.md "VWStrLocal") */
+class PhWStrLocal {
+public:
+    PhWStrLocal(const u16 *s) : str(s) {}
+    VWStrC str;
+    s32 unk08[3];
+};
+/* the view as far as its resource handle (+0x50) */
+struct PhViewRes {
+    u8 unk0[0x50];
+    s32 res;
+};
+struct PhItemPos {
+    u8 unk0[0xC];
+    s32 item;
+};
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
+void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) __asm__("func_00000EE8");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -2300,6 +2334,7 @@ typedef struct Class_000316C0_3 Class_000316C0_3;
 typedef struct Class_00032180 Class_00032180;
 typedef struct DateTime DateTime;
 typedef struct FixedAlloc FixedAlloc;
+typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
@@ -2336,6 +2371,7 @@ typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
 typedef struct PhTwoLists PhTwoLists;
 typedef struct PhVObj PhVObj;
+typedef struct PhWStrLocal PhWStrLocal;
 typedef struct PhXmList PhXmList;
 typedef struct PhotoArg PhotoArg;
 typedef struct PhotoListener PhotoListener;
@@ -2725,6 +2761,11 @@ struct PhTwoLists {
 };
 struct PhVObj {
     void *vptr;
+};
+struct PhWStrLocal {
+    void *vptr;
+    u8 pad4[0x4];
+    s32 unk08[3];
 };
 struct PhXmList {
     void *vptr;
