@@ -699,7 +699,34 @@ void func_00000B28(s32 arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
 #endif
 
+#if FW_VERSION < 150
+// symbol: func_00000B78
+extern const char D_0002E57C[];
+void PhCenterTitle(paf::PhWidget *w) __asm__("func_00000B78");
+void PhCenterTitle(paf::PhWidget *w) {
+    float tw = 226.0f;
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
+
+    if (t != NULL) {
+        tw = t->GetTextWidth();
+        if (tw > 226.0f) {
+            tw = 226.0f;
+        }
+    }
+    paf::PhWidget *icon = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E57C);
+    if (icon != NULL) {
+        float iw = ((u8 *) icon)[0x1FE] != 0 ? 42.0f : 0.0f;
+        float x = ((iw + 12.0f) - tw) * 0.5f;
+        vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        w->SetPos(vec4(x, p.y, 0.0f, 1.0f));
+        if (((u8 *) icon)[0x1FE] != 0) {
+            icon->SetPos(vec4(x - (iw * 0.5f + 12.0f), 0.0f, 0.0f, 1.0f));
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B78);
+#endif
 
 void func_00000D2C(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000B78), (void*) (0));
@@ -713,7 +740,34 @@ void func_00000D58(void **arg0) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D58);
 #endif
 
+#if FW_VERSION < 150
+// symbol: func_00000D80
+extern const char D_0002E594[];
+extern const char D_0002E5A8[];
+void PhFitLabel(paf::PhWidget *w) __asm__("func_00000D80");
+void PhFitLabel(paf::PhWidget *w) {
+    float tw = 0.0f;
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
+
+    if (t != NULL) {
+        tw = t->GetTextWidth();
+    }
+    paf::PhWidget *a = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E594);
+    paf::PhWidget *b = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_0002E5A8);
+    if ((a != NULL) & (b != NULL)) {
+        const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
+        u8 f = ((u8 *) b)[0x1FE];
+        vec4 s = *sz;
+        float x = 0.0f;
+        if (f != 0) {
+            x = 19.0f;
+        }
+        a->SetSize(vec4(x + tw + 6.0f, s.y, s.z, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D80);
+#endif
 
 void func_00000EBC(s32 arg0) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00000D80), (void*) (0));
