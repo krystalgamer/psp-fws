@@ -2776,7 +2776,19 @@ void func_00023890(s32 arg0, s32 arg1, s32 arg2) {
     func_0002549C(arg1, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000238B0(s32 arg0, s32 arg1) {
+    if (arg1 < *(s32 *) (*(s32 *) (arg0 + 8) + 0x11C)) {
+        if (arg1 >= 0) {
+            return 0;
+        }
+    }
+    *(s32 *) (arg0 + 4) = 6;
+    return 6;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000238B0);
+#endif
 
 s32 func_000238E4(s32 arg0) {
     func_0002C600(arg0 + 0x10);
