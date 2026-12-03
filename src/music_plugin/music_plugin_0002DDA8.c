@@ -745,7 +745,16 @@ Class_0005E718::~Class_0005E718() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00035A8C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00035B00);
+extern "C" s32 func_00035B00(s32 arg0) {
+    s32 ret = 0x8000FFFF;
+    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
+        sceIoClose(M2C_FIELD(arg0, s32 *, 8));
+        M2C_FIELD(arg0, u8 *, 4) = 0;
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+        ret = 0;
+    }
+    return ret;
+}
 
 s32 func_00035B4C(void *arg0, s32 arg1) {
     s32 temp_v0;
