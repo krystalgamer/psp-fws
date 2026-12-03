@@ -329,13 +329,6 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
     D_0001A9C0->PageActivate(D_000186C8);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FF64);
-
-void func_0000FFCC(void) {
-    func_0000FF64(1, 0xFFFF);
-}
-
-void func_0000FFEC(void) {
-    func_0000FF64(0, 0xFFFF);
-}
+/* constructed and destroyed by this TU's static initialization (the back-button label) */
+Str_0000F020 D_0001A9D4;
 #endif

@@ -679,7 +679,7 @@ struct VMapVal {
     Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_00003E3C str;
-    VMapVal(Type a, s32 b) : unk0(a), unk4(b), str(Str_00003E3C::kNoAlloc) {}
+    VMapVal(Type a, s32 b) : unk0(a), unk4(b), str(VAlloc()) {}
     VMapVal() : unk0((Type) 0), unk4(0), str(Str_00003E3C::kNoAlloc) {}
 };
 #endif
@@ -1831,6 +1831,10 @@ extern s32 D_000283F4;
 extern const char D_000285E4[]; /* the module name string "vshmain"? used as View::InitParam::module */
 extern const char D_000285F0[];
 extern const char D_00028640[];
+extern const char D_00028814[];
+extern const char D_0002881C[];
+extern const char D_0002882C[];
+extern const char D_00028854[];
 extern M2C_UNK D_00028D50;
 extern const char D_00028DA8[];
 extern const char D_00028DD8[];
@@ -2148,7 +2152,7 @@ M2C_UNK _ZN3vsh9PowerLockD1Ev(void *);
 s32 _ZNK3paf4View10FindWidgetEPKc(s32, M2C_UNK *);
 s32 _ZNK3paf4View8PageRootEPKc(s32, M2C_UNK *);
 M2C_UNK func_00000000(...);
-void func_0000010C(s32 a);
+void func_0000010C(s32 arg);
 s32 func_000002B4(void);
 void func_000002DC(void);
 void func_00000310(void);
@@ -2306,7 +2310,7 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
 void func_0000722C(void);
-void func_0000726C(s32 mode);
+void func_0000726C(s32 arg);
 void func_000073B8(void);
 void func_0000746C(s32 a);
 void func_000074EC(const char *who);
@@ -2598,6 +2602,7 @@ s32 func_00012EEC(s32, s32);
 void func_00013080(u32 id);
 void func_00013170(s32 id);
 void func_000131F4(void);
+void func_000131FC(void);
 void func_0001349C(void);
 s32 func_000134A4(s32, s32);
 void func_0001354C(void);

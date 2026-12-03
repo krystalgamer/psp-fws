@@ -381,7 +381,27 @@ void func_0000722C(void) {
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A178);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+void func_0000726C(s32 arg) {
+    InputDevice_PspPad_Lock();
+    D_0003089C->unk57 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find(D_0002A178);
+    if (view != 0) {
+        view->PageActivate((void *) *(s32 *) ((u8 *) view + 0x1C8));
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmViewCallbacks *iface = (VmViewCallbacks *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_0002A178;
+    param.module = D_000179DC;
+    param.callbacks = *iface;
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x31;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_000073B8);
+}
 
 void func_000073B8(void) {
     paf::View *view = (paf::View *) paf::View::Find(D_0002A178);
