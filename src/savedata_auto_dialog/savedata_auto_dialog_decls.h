@@ -1876,6 +1876,7 @@ s32 func_00007F74(void);
 s32 func_00007FA0(void);
 void func_00007FCC(s32 arg0);
 s32 func_00008040(struct Unk_func_00008040_0 *arg0);
+void func_0000809C(s32 a0, void *arg1);
 M2C_UNK func_000080B4(...);
 s32 func_0000817C(s32);
 void func_00008274(void *arg0);
