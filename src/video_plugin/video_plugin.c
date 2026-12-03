@@ -5591,7 +5591,10 @@ s32 func_00013874(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0001387C);
+extern "C" s32 func_0001387C(void) {
+    char buf[0x20];
+    return 0;
+}
 
 s32 func_0001388C(void) {
     return 0;

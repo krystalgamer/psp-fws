@@ -1478,7 +1478,10 @@ s32 func_00009A90(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009A98);
+extern "C" s32 func_00009A98(void) {
+    char buf[0x20];
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 280
