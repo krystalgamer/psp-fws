@@ -828,8 +828,9 @@ public:
 };
 class Class_000250D0 : public Class_00024EC8 {
 public:
+    Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
     virtual ~Class_000250D0();
-    u8 unk10[0x4];
+    s32 unk10;
     PhOwnedMap *map0;           /* +0x14 */
     PhOwnedMap *map1;           /* +0x18 */
     PhOwnedMap *map2;           /* +0x1C */
@@ -2841,17 +2842,17 @@ struct Class_00025008_2 {
 struct Class_00025020 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_00025020_2 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_00025020_3 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_00025040 {
     void *vptr;
@@ -2885,7 +2886,7 @@ struct Class_00025068 {
 struct Class_000250D0 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_000250E8 {
     void *vptr;
@@ -2895,7 +2896,7 @@ struct Class_000250E8 {
 struct Class_000250E8_2 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_000260E8 {
     void *vptr;
