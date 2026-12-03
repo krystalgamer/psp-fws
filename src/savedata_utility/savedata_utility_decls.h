@@ -2184,6 +2184,7 @@ extern s32 D_00025148;
 extern s32 D_00025160;
 extern M2C_UNK D_00025288;
 extern M2C_UNK D_000252A0;
+extern const char D_000252A8[];  /* "" (1.00: in 015C1C rodata) */
 extern M2C_UNK D_000252B8;
 extern M2C_UNK D_00025300;
 #if FW_VERSION == 100
@@ -2598,6 +2599,7 @@ void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
 void func_00009F14(void *arg0, paf::PhWidget *w, s32 a2, s32 a3);
+void func_00009FF4(void *arg0, s32 arg1);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
 void func_0000A190(void *arg0, s32 arg1, s32 arg2);
@@ -2663,6 +2665,7 @@ void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
 s32 func_0000BEC0(void *a, s32 b, s32 c, void *d);
 void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2);
+void func_0000BF98(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 s32 func_0000C0F8(void *, M2C_UNK, s32);
 void func_0000C258(void *arg0, s32 arg1);
 void func_0000C294(M2C_UNK **arg0);
@@ -2837,6 +2840,7 @@ s32 func_000136D8(s32 job);
 s32 func_00013898(s32 arg0);
 #endif
 s32 func_000138D0(s32);
+void func_00013960(void *arg0, s32 arg1);
 s32 func_00013A48(s32 arg0);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);
@@ -2872,7 +2876,7 @@ void func_0001549C(s32 *arg0, s32 arg1);
 M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
-M2C_UNK func_00015834(s32);
+void func_00015834(s32 arg0);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
 void func_00015A90(void *arg0, s32 arg1);
 #if FW_VERSION == 100

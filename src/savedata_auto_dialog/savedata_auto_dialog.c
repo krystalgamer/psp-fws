@@ -3388,7 +3388,13 @@ __asm__(".globl _ZTV14Class_0001FE18\n_ZTV14Class_0001FE18 = D_0001FE18 - 8\n");
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A358);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A3D4);
+void func_0000A3D4(void *arg0, s32 arg1)
+{
+    Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
+    ((paf::PhWidget *) arg1)->KillTimerCB(v->back().unk4);
+    func_0000A808(v);
+    M2C_FIELD(arg0, u8 *, 0x20) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A434);
 #endif

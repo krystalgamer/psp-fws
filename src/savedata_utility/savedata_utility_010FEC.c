@@ -157,7 +157,17 @@ __asm__(".globl _ZTV14Class_00025160\n_ZTV14Class_00025160 = D_00025160 - 8\n");
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00009FF4(void *arg0, s32 arg1)
+{
+    Vec20 *v = (Vec20 *) ((u8 *) arg0 + 0x24);
+    ((paf::PhWidget *) arg1)->KillTimerCB(v->back().unk4);
+    func_0000A428(v);
+    M2C_FIELD(arg0, u8 *, 0x20) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00009FF4);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011C58);
 #endif

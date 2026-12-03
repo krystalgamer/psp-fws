@@ -21,7 +21,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CDFC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F7A0);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CFC4);
+void func_0000CFC4(s32 arg0, s32 arg1, s32 arg2, void *arg3)
+{
+    if (arg3 == 0) {
+        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        return;
+    }
+    if (func_0000BC04(M2C_FIELD(M2C_FIELD(arg3, void **, 4), void **, 0x18)) != 0) {
+        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        return;
+    }
+    func_0000F7A0(arg3, 0x65);
+    ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+}
 
 #if FW_VERSION == 100
 Class_000226B8::Class_000226B8() {

@@ -25,7 +25,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C1B0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C2A0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C378);
+void func_0000C378(s32 arg0, s32 arg1, s32 arg2, void *arg3)
+{
+    if (arg3 == 0) {
+        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        return;
+    }
+    if (func_0000AFB8(M2C_FIELD(M2C_FIELD(arg3, void **, 4), void **, 0x18)) != 0) {
+        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        return;
+    }
+    func_0000C2A0(arg3, 0x65);
+    ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+}
 
 Class_0001FFD8::Class_0001FFD8() {
     unk4.Clear();
@@ -286,7 +298,19 @@ void func_0000E7A4(void *arg0) {
     func_0000E7E0(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E7E0);
+void func_0000E7E0(s32 arg0)
+{
+    func_0000E9F8((void *) arg0);
+    ((VStr *) (arg0 + 4))->Assign(D_0001FFE0);
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s16 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x114) = 0;
+    M2C_FIELD(arg0, s16 *, 0x118) = 0;
+    M2C_FIELD(arg0, s32 *, 0x918) = 0;
+    M2C_FIELD(arg0, s16 *, 0x91C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA1C) = 0;
+    M2C_FIELD(arg0, u8 *, 0xA30) = 0;
+}
 
 void func_0000E834(void *arg0) {
     s32 temp_v0;
