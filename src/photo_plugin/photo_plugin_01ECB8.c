@@ -54,9 +54,9 @@ Class_000250E8 *PhEntryFindOrAdd(PhEntryOwner *o, s32 a) {
     return ne;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", func_0001EE54);
+INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", _ZN8PhDcfDirC2E12Str_0000389C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", func_0001F248);
+INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", _ZN8PhDcfDirC1E12Str_0000389C);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01ECB8", D_000250A0);
 
