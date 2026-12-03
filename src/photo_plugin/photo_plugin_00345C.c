@@ -160,7 +160,49 @@ void func_00003BA4(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003C40);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003F04);
+// symbol: func_00003F04
+void PhViewerRelayout(void *v, s32 kind, s32 dir) __asm__("func_00007FE0");
+s32 PhViewerInit() __asm__("func_0001B7B4");
+void PhViewerBusyText(void *v) __asm__("func_0001B1CC");
+void PhViewerKind1(void *v) __asm__("func_0001A988");
+void PhViewerKind2(void *v) __asm__("func_00005534");
+void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
+void PhViewerShow(void *v, PhItem *it, s32 dir) {
+    PhItem *cur;
+    PhItem *old;
+    s32 kind;
+    u8 d = dir;
+
+    if (it == NULL) {
+        return;
+    }
+    if (M2C_FIELD(v, u8 *, 0x1C) == 0) {
+        PhViewerInit();
+    }
+    cur = M2C_FIELD(v, PhItem **, 4);
+    if (it == cur) {
+        return;
+    }
+    if (__builtin_expect(cur != NULL, 0)) {
+        if (cur->IsBusy() == 0) {
+            old = M2C_FIELD(v, PhItem **, 4);
+            func_000182F8_v100(old);
+            func_00004460((struct Unk_func_00004460_0 *) old);
+        }
+    }
+    M2C_FIELD(v, PhItem **, 4) = it;
+    func_0001C81C((struct Unk_func_0001BDB4_0 *) v);
+    kind = it->IsBusy();
+    PhViewerRelayout(v, kind, d);
+    func_00007BF0(v);
+    if (kind == 0) {
+        PhViewerKind2(v);
+    } else if (kind == 1) {
+        PhViewerKind1(v);
+    } else if (kind == 2) {
+        PhViewerBusyText(v);
+    }
+}
 
 // symbol: func_00004028
 void PhViewerBack(void **v) {

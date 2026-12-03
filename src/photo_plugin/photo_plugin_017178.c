@@ -3325,7 +3325,23 @@ void *func_00012DE4(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010424);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000104AC);
+// symbol: func_000104AC
+paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) __asm__("func_000104AC");
+
+paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) {
+    if (w == 0 || h == 0) {
+        return paf::ImageExtent(0, 0);
+    }
+    s32 a = w * H;
+    s32 b = h * W;
+    bool lt = b < a;
+    if (fill ? lt : !lt) {
+        W = a / h;
+    } else {
+        H = b / w;
+    }
+    return paf::ImageExtent(W, H);
+}
 
 // symbol: func_00010548
 static inline s32 PhIsEmptyDate(const Str_0000389C *s) {
@@ -5159,7 +5175,20 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000315F4);
 
 /* 1.00: the tail of the object (EED4.. and the static initialization) */
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EED4);
+void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list) {
+    s32 i;
+    s32 s;
+
+    list->KillTimerCB(2);
+    s = ((s32 *) list)[0x330 / 4];
+    if (s < n) {
+        i = s;
+        do {
+            list->InsertItem(i);
+            i++;
+        } while (i < n);
+    }
+}
 
 void func_0000E208(void) {
     paf::PhXmList::UpdateItems();
@@ -5542,7 +5571,23 @@ void func_00010424(s32 code, void (*cb)(void)) {
     vsh::ShowButtonNavigation_Back(true);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000104AC);
+// symbol: func_000104AC
+paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) __asm__("func_000104AC");
+
+paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) {
+    if (w == 0 || h == 0) {
+        return paf::ImageExtent(0, 0);
+    }
+    s32 a = w * H;
+    s32 b = h * W;
+    bool lt = b < a;
+    if (fill ? lt : !lt) {
+        W = a / h;
+    } else {
+        H = b / w;
+    }
+    return paf::ImageExtent(W, H);
+}
 
 // symbol: func_00010548
 static inline s32 PhIsEmptyDate(const Str_0000389C *s) {
