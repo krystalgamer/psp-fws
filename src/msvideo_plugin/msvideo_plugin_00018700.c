@@ -10,6 +10,10 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
+s32 * func_0002674C_a(...) __asm__("func_0002674C");
+
+s32 * func_00025CC4_a(...) __asm__("func_00025CC4");
+
 template <> paf::SurfaceRCPtr<Rc_000202B8> &paf::SurfaceRCPtr<Rc_000202B8>::operator=(Rc_000202B8 *p);
 
 /* the module's instance of the paf smart pointer for Rc_000202B8 (explicit specializations, defined below) */
@@ -2900,7 +2904,7 @@ s32 func_00025B20(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_00025CC4();
+    temp_v0 = func_00025CC4_a();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -2918,7 +2922,17 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00064630);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025BF4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025CC4);
+s32 func_00025CC4(s32 arg0, s32 arg1) {
+    s32 p;
+    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
+        p = *(s32 *) (arg0 + 8);
+        while (arg1-- > 0) {
+            p = *(s32 *) (p + 4);
+        }
+        return p;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3104,7 +3118,7 @@ s32 func_000265A8(void) {
     s32 *temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_0002674C();
+    temp_v0 = func_0002674C_a();
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -3122,7 +3136,17 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000648E4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002667C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002674C);
+s32 func_0002674C(s32 arg0, s32 arg1) {
+    s32 p;
+    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
+        p = *(s32 *) (arg0 + 8);
+        while (arg1-- > 0) {
+            p = *(s32 *) (p + 4);
+        }
+        return p;
+    }
+    return 0;
+}
 
 Class_00064930::Class_00064930() : unk4(0), unk8(0) {
 }

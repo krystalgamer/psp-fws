@@ -475,7 +475,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000047E4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003E44);
+s32 func_00003E44(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0x100 / 4])(o, &x);
+    }
+    return x;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 300
@@ -571,7 +578,18 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_001F84", D_000A0C3C);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+s32 func_00004D58(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0xF4 / 4])(o, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004D58);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -587,15 +605,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004A90);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003FC4);
+s32 func_00003FC4(s32 arg0, s32 arg1) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32, s32 *)) ((s32 *) *(s32 *) o)[0x124 / 4])(o, arg1, &x);
+    }
+    return x;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004008);
+s32 func_00004008(s32 arg0, s32 arg1) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32, s32 *)) ((s32 *) *(s32 *) o)[0x128 / 4])(o, arg1, &x);
+    }
+    return x;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000404C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000040AC);
+s32 func_000040AC(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0xFC / 4])(o, &x);
+    }
+    return x;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000040F0);
+s32 func_000040F0(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0x11C / 4])(o, &x);
+    }
+    return x;
+}
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 300

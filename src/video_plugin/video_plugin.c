@@ -4154,7 +4154,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00010DC0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000E8E8(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0x100 / 4])(o, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000E8E8);
+#endif
 #endif
 
 #if FW_VERSION < 271
@@ -4192,11 +4203,33 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000EB70);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000EC0C(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0xF4 / 4])(o, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000EC0C);
+#endif
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000EC50(s32 arg0, s32 arg1) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32, s32 *)) ((s32 *) *(s32 *) o)[0x124 / 4])(o, arg1, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000EC50);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041ACC);
 
@@ -4282,7 +4315,18 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00041DD8);
 #if FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041DE0);
 
+#if FW_VERSION == 100
+s32 func_0000EC94(s32 arg0, s32 arg1) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32, s32 *)) ((s32 *) *(s32 *) o)[0x128 / 4])(o, arg1, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000EC94);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4314,11 +4358,33 @@ s32 func_0001073C(void *arg0) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000ED38(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0xFC / 4])(o, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000ED38);
+#endif
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0000ED7C(s32 arg0) {
+    s32 o = *(s32 *) (arg0 + 0x8);
+    s32 x = 0;
+    if (o != 0) {
+        ((s32 (*)(s32, s32 *)) ((s32 *) *(s32 *) o)[0x11C / 4])(o, &x);
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000ED7C);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
