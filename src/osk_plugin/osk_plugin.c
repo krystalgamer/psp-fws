@@ -2352,7 +2352,54 @@ void func_00000914(void)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000914);
 #endif
 
+#if FW_VERSION == 100
+/* the double constants of func_00000500 (220.0, 1.0), in .rodata.cst8 (func_00000A98's follow it) */
+__asm__(".pushsection .rodata.cst8,\"aM\",@progbits,8\n.globl D_000121C0\n.globl D_000121C4\nD_000121C0: .word 0x00000000\nD_000121C4: .word 0x406B8000\n.globl D_000121C8\n.globl D_000121CC\nD_000121C8: .word 0x00000000\nD_000121CC: .word 0x3FF00000\n.popsection");
+#endif
+
+#if FW_VERSION == 100
+void func_00000A98(s32 n)
+{
+    D_0000F2A0 = 1;
+    if (n == 1) {
+        n = 2;
+    } else if (n >= 7) {
+        n = 6;
+    }
+    if (n == 0) {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001176C))->SetAnim(0x1000002, 150.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+        const float t = 300.0f;
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011778))->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011788))->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0000C008))->SetAnim(0x1000002, t, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    } else {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001176C))->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        {
+            paf::PhWidget *w = (paf::PhWidget *) D_0000F140->FindWidget(D_00011778);
+            w->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(D_0000F110));
+        }
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011788))->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(0.47f, 0.47f, 0.47f, 1.0f));
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0000C008))->SetAnim(0x1000002, 300.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+    D_0000F2A1 = n;
+    if (n > 0) {
+        float ka = 13.52f;
+        float kb = 2.6666667f;
+        D_0000F2A4 = (s32) ((float) (s8) n * (ka + kb) + 0.0f - kb + 0.0f + 0.5f) + 22;
+    } else {
+        D_0000F2A4 = 0;
+    }
+    D_0000F21C->SetAnim(0x1000004, 300.0f, 0.0f, 4, vec4(D_0000F270.x, D_0000F270.y + D_0000F2A4 + 4.0, D_0000F270.z, 1.0f));
+    D_0000F220->SetAnim(0x1000004, 300.0f, 0.0f, 4, vec4(D_0000F280.x, D_0000F280.y + D_0000F2A4, D_0000F280.z, 1.0f));
+    D_0000F20C->SetAnim(0x1000001, 300.0f, 0.0f, 4, vec4(D_0000F230.x, D_0000F230.y - D_0000F2A4 + 20.0f, D_0000F230.z, 1.0f));
+    D_0000F210->SetAnim(0x1000004, 300.0f, 0.0f, 4, vec4(D_0000F240.x, D_0000F240.y + D_0000F2A4, D_0000F240.z, 1.0f));
+    D_0000F214->SetAnim(0x1000004, 300.0f, 0.0f, 4, vec4(D_0000F250.x, D_0000F250.y + D_0000F2A4 - 4.0f, D_0000F250.z, 1.0f));
+    D_0000F218->SetAnim(0x1000004, 300.0f, 0.0f, 4, vec4(D_0000F260.x, (D_0000F260.y + D_0000F2A4) * 1.2, D_0000F260.z, 1.0f));
+    D_0000F20C->SetTimeout(0xB, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000010D8, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000A98);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2799,10 +2846,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011920);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011F64);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C3F8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C538);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
 
 #endif
 #else
@@ -3341,7 +3384,99 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004B30);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003BAC);
+void func_00003BAC(OskWidget *w)
+{
+    s8 kind = func_00004FB4(w->name);
+    s32 found = 0;
+    s32 i = 0;
+
+    do {
+        if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+            paf::PhWidget *k;
+            switch (D_0000D528[i].index) {
+            case 0:
+            case 1:
+            case 10:
+            case 11:
+            case 66:
+            case 67:
+            case 68:
+            case 69:
+            case 70:
+            case 71:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F0D0;
+                    k->SetColor(c);
+                }
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F130;
+                    k->SetColor(c);
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F0E0;
+                    k->SetColor(c);
+                }
+                break;
+            case 78:
+                if (D_0000F291 == 1) {
+                    {
+                        OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                        k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                    }
+                    {
+                        vec4 c = D_0000F0D0;
+                        k->SetColor(c);
+                    }
+                    break;
+                }
+            case 79:
+            default:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F0F0;
+                    k->SetColor(c);
+                }
+                break;
+            }
+            found = 1;
+        }
+        if (found == 1) {
+            break;
+        }
+        i++;
+    } while (i < 0x50);
+    w->SetAnim(0x1000002, 40.0f, 0.0f, 3, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
+
+#endif
 
 void func_00003E90(paf::PhWidget *w)
 {
@@ -6179,6 +6314,4 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FBA4);
 /* file-scope constants: output at the end of the unit's .rodata, before the float pool */
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
-/* the double constants of func_00000500 (220.0, 1.0) and func_00000A98 (4.0, 1.2), in .rodata.cst8 */
-__asm__(".pushsection .rodata.cst8,\"aM\",@progbits,8\n.globl D_000121C0\n.globl D_000121C4\nD_000121C0: .word 0x00000000\nD_000121C4: .word 0x406B8000\n.globl D_000121C8\n.globl D_000121CC\nD_000121C8: .word 0x00000000\nD_000121CC: .word 0x3FF00000\n.globl D_000121F8\n.globl D_000121FC\nD_000121F8: .word 0x00000000\nD_000121FC: .word 0x40100000\n.globl D_00012200\n.globl D_00012204\nD_00012200: .word 0x33333333\nD_00012204: .word 0x3FF33333\n.popsection");
 #endif
