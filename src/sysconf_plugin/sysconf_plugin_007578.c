@@ -216,7 +216,13 @@ void func_00007C88(paf::PhWidget *w)
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B98C);
+void func_0000B98C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        D_0001F31C.SoundView()->PlaySound(D_0001BB84);
+        func_00017A18(&D_0001F31C);
+    }
+}
 
 void func_00007EB4(void) {
 
@@ -540,7 +546,17 @@ out:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000CE0C);
+s32 func_0000CE0C(void)
+{
+    s32 r = func_0000CD40();
+    if (r == 3) return 0;
+    if (r <= 0) {
+        if (r < 0) return r;
+    } else if (vshMSAudioFormatICV(r) != 0) {
+        return 0x80108322;
+    }
+    return 0;
+}
 
 s32 func_00008F64(void)
 {
@@ -771,7 +787,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C648);
 
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011C1C);
 
 
 void func_00009FB8(paf::PhXmList *list, void *arg, s32 item)
@@ -881,7 +896,21 @@ void func_0000F1B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     w->SetTimeout(2, 400.0f, func_0000A3F8, 0);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A548);
+s32 func_0000A548(void)
+{
+    char name[0x40];
+    paf::View *view = D_0001F320;
+    for (s32 i = 0; i < 3; i++) {
+        func_0000A360(name, sizeof(name), i);
+        paf::SurfaceRCPtr<paf::Surface> tex = view->GetTexture(name);
+        bool ok = tex.ptr != 0;
+        if (!ok) {
+            return 0x80108304;
+        }
+        D_00015228[i] = tex;
+    }
+    return 0;
+}
 
 void func_0000A658(s32 err, paf::PhXmList *w, s32 a2, s32 code)
 {
@@ -904,7 +933,22 @@ void func_0000A748(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A750);
+void func_0000A750(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((e->unk8 & 0xFF) == 3 && ((e->unk8 >> 8) & 7) == 7) {
+        D_00015244++;
+    }
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) >= 5) if ((e->unk8 & 0xFF) >= 7) if ((e->unk8 & 0xFF) == 7) {
+            if (D_00015248) {
+                Str_00000B48Local s;
+                s.str = SysconfFormatString(D_0001C228, D_00015354[0].text, D_00015354[1].text, D_00015354[2].text, D_00015354[3].text, 0, 0, 0, 0, 0);
+                D_0001524C->vfuncB0(&s.str, 0);
+                D_0001524C->ShowFade(200.0f, true, 0);
+            }
+        }
+    }
+}
 
 void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -992,7 +1036,43 @@ void func_000128F8(paf::PhWidget *w)
     func_000162B8(paf::WidgetCast<paf::PhMenuList>(w), D_00013118[D_0001F5D4]);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B5C0);
+void func_0000B5C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0 && D_00015234 == 0) {
+        D_0001F31C.unk8->PlaySound(D_0001BE84);
+        switch (D_0001F5D4) {
+        case 3:
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(false);
+            func_0000E054(true);
+            D_0001F5C0->ShowFade(200.0f, true, 0);
+            D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+            D_0001F31C.Pop();
+            break;
+        default:
+            func_00017A18(&D_0001F31C);
+            break;
+        case 2:
+        case 5:
+            InputDevice_PspPad_SetModifierKey(D_00015238[0], 0);
+            InputDevice_PspPad_SetModifierKey(D_00015238[1], 1);
+            InputDevice_PspPad_SetModifierKey(D_00015238[2], 2);
+            vsh::ShowButtonNavigation_Back(false);
+            func_0000E054(true);
+            D_0001F5C0->ShowFade(200.0f, true, 0);
+            D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+            D_0001F31C.Pop();
+            break;
+        case 4:
+            break;
+        case 6:
+            w->KillTimerCB(2);
+            func_0000E0B4(100.0f);
+            D_0001F31C.Pop();
+            break;
+        }
+    }
+}
 
 void func_0000B74C(void) {
 

@@ -425,6 +425,7 @@ public:
     SysconfPageMgr(int a);
     virtual ~SysconfPageMgr();
     virtual void Init(paf::View *view);
+    paf::View *SoundView() { return unk8; }  /* inline: its use reorders the hoisted address (3834) */
     s32 unk30;              /* +0x30 page mode (-1: none) */
 #if FW_VERSION < 260
     Str_0000077C menuPage;  /* +0x34 the page of the open option menu */

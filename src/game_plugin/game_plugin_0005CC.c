@@ -573,14 +573,14 @@ template <> paf::MiconRCPtr<Mp_00000AA8>::MiconRCPtr(Mp_00000AA8 *p) : ptr(p) {
 
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00000D9C);
 
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
