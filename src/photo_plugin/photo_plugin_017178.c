@@ -5159,7 +5159,20 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000315F4);
 
 /* 1.00: the tail of the object (EED4.. and the static initialization) */
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EED4);
+void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list) {
+    s32 i;
+    s32 s;
+
+    list->KillTimerCB(2);
+    s = ((s32 *) list)[0x330 / 4];
+    if (s < n) {
+        i = s;
+        do {
+            list->InsertItem(i);
+            i++;
+        } while (i < n);
+    }
+}
 
 void func_0000E208(void) {
     paf::PhXmList::UpdateItems();
