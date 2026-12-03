@@ -65,6 +65,8 @@ segments:
       - [0x11510, c, savedata_auto_dialog_011490]
       - [0x11568, c, savedata_auto_dialog_0114E8]
       - [0x1306C, c, savedata_auto_dialog_012FEC]
+      - [0x14794, c, savedata_auto_dialog_014714]
+      - [0x14E8C, c, savedata_auto_dialog_014E0C]
       - [0x166B4, c, savedata_auto_dialog_016634]
       - [0x1E604, c, savedata_auto_dialog_01E584]
       - [0x1E65C, c, savedata_auto_dialog_divdi3]
@@ -94,6 +96,8 @@ segments:
       - [0x20118, .rodata, savedata_auto_dialog_0103E0]
       - [0x20248, .rodata, savedata_auto_dialog_0114E8]
       - [0x20428, .rodata, savedata_auto_dialog_012FEC]
+      - [0x20628, .rodata, savedata_auto_dialog_014714]
+      - [0x206A8, .rodata, savedata_auto_dialog_014E0C]
       - [0x206C4, .rodata, savedata_auto_dialog_016634]
       - [0x20808, .rodata, savedata_auto_dialog_divdi3]
   - name: savedata_auto_dialog_seg1

@@ -2327,6 +2327,7 @@ extern const char D_0002556C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025580[];  /* "sceSdReadExternalFile" */
 extern const char D_00025598[];  /* "pExt != NULL" */
 extern const char D_000255A8[];  /* "pDirName != NULL" */
+extern const char D_000255C8[];
 extern M2C_UNK D_000256A8;
 extern const char D_000256C0[]; /* "\0PSF" */
 extern const char D_000256C8[]; /* default SFO magic */
@@ -2507,6 +2508,7 @@ void func_00000B14(void *arg0);
 void func_00000B34(struct Unk_func_00000B34_0 *arg0);
 M2C_UNK func_00000B9C(void *, s32);
 s32 func_00000BCC(M2C_UNK, s32);
+void func_00000BEC(s32 arg0);
 s32 func_00000C70(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);
 void func_00000C78(s32 a, SuEvent8 *ev);
 s32 func_00000C8C(void *arg0, s32 arg1);
@@ -2532,6 +2534,7 @@ void func_00001668(void *arg0, s32 arg1);
 void func_00001674(void);
 s32 func_00001680(s32);
 void func_000016F0(s32 arg0);
+void func_00001700(void);
 void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1);
 void func_000017BC(struct Unk_func_000017BC_0 *arg0, M2C_UNK arg1);
 M2C_UNK func_0000181C(void *, M2C_UNK);
@@ -2703,12 +2706,13 @@ s32 func_000082A4(s32 arg0);
 s32 func_000082C4(void *arg0, s32 arg1);
 s32 func_000084B0(s32, s32);
 s32 func_00008754(void *arg0, s32 arg1);
+void func_00008974(s32 a, s32 b, s32 c);
 #if FW_VERSION == 100
 s32 func_00008A68(void *arg0, u32 arg1);
 #endif
 s32 func_00008B84(void *arg0);
 void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_00008E24(s32);
+void func_00008E24(s32);
 s32 func_00008E40(s32 arg0);
 #if FW_VERSION == 100
 s32 func_00008E9C(s32 a0, s32 arg1);
@@ -2956,6 +2960,7 @@ void func_000121E8(void);
 s32 func_000121F0(s32, s32);
 s32 func_0001233C(void);
 void func_00012344(s32 arg0, s32 arg1);
+s32 func_00012368(const char *name, s32 chunk);
 void func_00012434(void *arg0, s32 arg1, s32 arg2);
 M2C_UNK func_0001244C(s32, M2C_UNK);
 void func_0001249C(s32 arg0);
@@ -3172,7 +3177,7 @@ s32 func_0001A3E4(s32 fd, s32 a);
 s32 func_0001A43C(SfFile *f, u32 *out);
 void func_0001A59C(void *arg0);
 void func_0001A5C0(struct Unk_func_0001A5C0_0 *arg0);
-s32 func_0001A618(u8 *out, const void *data, u32 size, u32 asize, s32 mode);
+s32 func_0001A618(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 s32 func_0001A6EC(const void *a, const void *b);
 void func_0001A7BC(SfFile *f);
 s32 func_0001A848(struct Unk_func_0001A848_0 *arg0);
@@ -3270,6 +3275,9 @@ s32 sceKernelFreeVpl(s32 uid, void *data);
 s32 sceKernelGetSystemTime(void *clock);
 s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
+s32 sceSdGetLastIndex(void *ctx, u8 *hash, u8 *key);
+s32 sceSdRemoveValue(void *ctx, const void *data, u32 len);
+s32 sceSdSetIndex(void *ctx, s32 mode);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);

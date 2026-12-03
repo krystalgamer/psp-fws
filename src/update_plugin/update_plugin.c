@@ -1041,7 +1041,44 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000003D4);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000928);
 #endif
 
+#if FW_VERSION == 100
+void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    UpdApp *app;
+    paf::View *view;
+    const char *page;
+    paf::PhWidget *root;
+
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    app = func_00005364();
+    D_00005AB0 = UpdSetBackStringL(vsh::GetString_Back((Locale) -1)).str;
+    sce_paf_private_printf(D_0000742C, D_00005AB0.buf);
+    D_00005AAC = UpdShowEnter(true);
+    D_00005AAD = UpdShowBack(true);
+    view = app->unk0;
+    page = 0;
+    if (app->unk4.count != 0) {
+        VStr *top = app->unk4.data + app->unk4.count;
+        page = top[-1].buf;
+    }
+    root = (paf::PhWidget *) view->PageRoot(page);
+    if (sce_paf_private_strcmp(page, (const char *) &D_00005224) == 0) {
+        func_00004714(app, root);
+        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(D_0000743C));
+        root->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008C4, 0);
+    } else {
+        {
+            paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
+            UpdWStrLocal s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
+            sceVshCommonGui_1A6F3382(plane, &s.str, 0, (void (*)(s32, s32 *)) UpdCancel, 0, 1, 0);
+        }
+        app->unk6C = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000AB4);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000071C);

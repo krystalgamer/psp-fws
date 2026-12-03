@@ -167,7 +167,22 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
 
 __asm__(".globl _ZTV14Class_00020138\n_ZTV14Class_00020138 = D_00020138 - 8\n");
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010CCC);
+void func_00010CCC(void *arg0, s32 arg1) {
+    s32 *o = (s32 *) arg0;
+
+    o[1] = arg1;
+    o[2] = paf::View::Find("system_plugin");
+    if (o[2] != 0) {
+        o[4] = (s32) ((paf::View *) o[2])->GetInterface(1);
+    }
+    o[3] = paf::View::Find("topmenu_plugin");
+    if (o[3] != 0) {
+        o[5] = (s32) ((paf::View *) o[3])->GetInterface(1);
+    }
+    o[6] = (s32) *(void **) (o[1] + 0x50);
+    o[7] = 0;
+    func_000104D4((s32) (o + 8));
+}
 
 void func_00010D60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;

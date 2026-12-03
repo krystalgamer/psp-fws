@@ -2334,7 +2334,17 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005CE8);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005D68);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005DE8);
+void func_00005DE8(s32 arg0) {
+    s32 o;
+    s32 a;
+
+    func_0000A2F4(*(void **) (D_00020A20 + 0x14), (paf::PhWidget *) arg0, (s32) func_00001B9C, D_00020A20);
+    ((void (*)(s32, s32, s32)) func_00010930)(D_00020A20, arg0, D_00020A20);
+    func_00009204(*(s32 *) (D_00020A20 + 0x28));
+    o = *(s32 *) (D_00020A20 + 0x1C);
+    a = *(s32 *) (D_00020A20 + 0x24);
+    func_00008D54(a, arg0, (*(s32 (**)(s32)) (*(s32 *) o + 0x30))(o));
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

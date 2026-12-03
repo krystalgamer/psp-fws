@@ -5,22 +5,36 @@
 #include "netplay_server_utility_decls.h"
 
 #if FW_VERSION == 100
-NsuWStr *func_00001850(NsuWStr *dst, const NsuWStr *src) {
-    if (dst->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(dst->buf);
+Str_000017D0 &Str_000017D0::operator=(const Str_000017D0 &o) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
     }
-    if (src->len == 0) {
-        dst->buf = (u16 *) &PRX_ZERO;
-        dst->len = 0;
-        return dst;
+    if (o.len == 0) {
+        buf = (u16 *) &PRX_ZERO;
+        len = 0;
+        return *this;
     }
-    dst->buf = (u16 *) sce_paf_private_malloc2((src->len + 1) << 1);
-    dst->len = src->len;
-    sce_paf_private_memcpy(dst->buf, src->buf, dst->len * 2 + 2);
-    return dst;
+    buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+    len = o.len;
+    sce_paf_private_memcpy(buf, o.buf, len * 2 + 2);
+    return *this;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_000018EC);
+Str_000017D0 &Str_000017D0::Assign(const u16 *s, s32 n) {
+    if (buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    if (s != 0 && *s != 0) {
+        buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        len = n;
+        sce_paf_private_memcpy(buf, (void *) s, n << 1);
+        buf[n] = 0;
+        return *this;
+    }
+    buf = (u16 *) &PRX_ZERO;
+    len = 0;
+    return *this;
+}
 
 void func_000016C8(void) {
     D_00003D28 = 0;
@@ -30,9 +44,34 @@ void func_000016D4(void) {
     func_000016C8();
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_000019A0);
+u32 func_000019A0(const char *src, s32 unused, u16 *dst, u32 max) {
+    u32 n = 0;
+    u32 c;
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001770);
+    if (src == 0) {
+        return 0;
+    }
+    while ((c = sceCccDecodeUTF8(&src)) != 0 && n < max - 1) {
+        sceCccEncodeUTF16(&dst, c);
+        n++;
+    }
+    *dst = 0;
+    return n + 1;
+}
+
+s32 func_00001770(paf::PhWidget *plane, s32 n, void (*cb)(void), s32 a3) {
+    if (D_00003D28 != 0) {
+        return D_00003D28;
+    }
+    NsuWStrLocal msg(D_00003A24);
+    sce_paf_private_swprintf(D_00003D2C, 0x80, D_00003A3C, n);
+    msg.str.Assign(D_00003D2C);
+    if (cb == 0) {
+        cb = func_000016D4;
+    }
+    D_00003D28 = sceVshCommonGui_1A6F3382(plane, &msg.str, 2, cb, 0, 0, a3);
+    return D_00003D28;
+}
 
 void func_0000186C(u8 arg0, float arg1) {
     NsuCallbacks *cb = D_00003CEC;
@@ -64,12 +103,12 @@ void func_0000192C(void) {
 Class_00004490::Class_00004490(int n) : Class_00004490_2(n) {
 }
 
-void func_000019A8(Class_00004490_2 *p, paf::View *view) {
-    func_0000320C(p, view);
+void Class_00004490::Init(paf::View *view) {
+    Class_00004490_2::Init(view);
 }
 
-void func_000019C4(Class_00004490_2 *p) {
-    func_000032A0(p);
+void Class_00004490::Term() {
+    Class_00004490_2::Term();
 }
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_o2a", D_00003A24);
@@ -80,7 +119,7 @@ s32 func_00001E6C(Class_00004490_2 *arg0) {
     paf::View *sys;
     NsuSysIface *iface;
 
-    arg0->vfunc10();
+    arg0->CloseAll();
     sys = (paf::View *) paf::View::Find("topmenu_plugin");
     if (sys != 0) {
         iface = (NsuSysIface *) sys->GetInterface(1);
@@ -171,7 +210,17 @@ s32 func_00002534(s32 a, s32 b, s32 c) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_000025AC);
+s32 func_000025AC(u8 **out) {
+    while (D_00003E2C == 0) {
+        if (D_00004600 < 0) {
+            *out = 0;
+            return D_00004600;
+        }
+        paf::Sleep(1000);
+    }
+    *out = D_00003E38;
+    return 0;
+}
 
 s32 func_00001CC4(s32 arg0) {
     s32 ret;
@@ -221,7 +270,7 @@ s32 func_00001D30(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 fail:
     if (args != 0) {
-        sce_paf_private_free((s32) args);
+        sce_paf_private_free(args);
     }
     return err;
 }

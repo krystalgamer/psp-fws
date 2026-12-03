@@ -335,6 +335,10 @@ typedef float f32;
 
 typedef void (*func_ptr)(void);
 
+#if defined(__cplusplus) && FW_VERSION == 100
+extern "C++" vec4 operator*(const vec4 &v, float f);
+#endif
+
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
@@ -601,6 +605,7 @@ struct VWStr {
 #endif
 
 extern M2C_UNK D_00005224;
+extern char D_00005248[];
 extern M2C_UNK D_00005294;
 extern char D_000052F0[];
 extern char D_00005398[];
@@ -657,6 +662,7 @@ extern func_ptr D_00007280[];
 extern const char D_000073BC[];
 extern const char D_000073F8[]; /* "system_plugin" */
 extern const char D_0000741C[]; /* "update_main_plane" */
+extern char D_0000742C[];
 extern const char D_0000743C[];
 extern s32 D_0000751C;
 extern M2C_UNK D_00007520;
@@ -758,11 +764,18 @@ int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 s32 UpdGetState(UpdApp *app) __asm__("func_00004010");
+#if defined(__cplusplus) && FW_VERSION == 100
+int UpdIsTimerCB(paf::PhWidget *w, int id) __asm__("_ZN3paf9PhHandler9IsTimerCBEi");
+#endif
 void UpdLoadNetconfDone(paf::View *view) __asm__("func_000018C0");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
 void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000006B8");
 void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) __asm__("func_0000142C");
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+#if defined(__cplusplus) && FW_VERSION == 100
+/* SetButtonNavigationString_Back seen as returning the 0x14-byte string local (frame layout) */
+UpdWStrLocal UpdSetBackStringL(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
+#endif
 bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
 bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
 void UpdShowSize(paf::PhWidget *w) __asm__("func_00000A78");
@@ -784,7 +797,11 @@ void func_00000320(paf::PhWidget *w);
 void func_0000086C(s32 arg0);
 void func_000008A4(void);
 void func_000008C4(void);
+#if FW_VERSION == 100
+void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#else
 s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00000EE8(paf::PhWidget *w);
 void func_00000F5C(void);
 void func_00000FF4(void);
@@ -890,7 +907,11 @@ void func_000046B4(UpdApp *p, paf::PhWidget *w);
 void func_00004714(UpdApp *app, paf::PhWidget *w);
 void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
 const char *func_00004870(const char *src, char *line);
+#if defined(__cplusplus) && FW_VERSION == 100
+void func_0000493C(UpdApp *app);
+#else
 s32 func_0000493C(s32);
+#endif
 M2C_UNK func_0000495C(...);
 s32 func_00004A80(s32 arg0, paf::PhWidget *w);
 void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app);
