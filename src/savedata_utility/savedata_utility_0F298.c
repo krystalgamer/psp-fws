@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags[100]: -Os -ffunction-sections -fno-merge-constants */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[150,152,250,260,102,103]: -Os -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -32,7 +32,16 @@ s32 func_0000F480(void) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016830);
 
+#if FW_VERSION == 100
+void func_0000F5E0(Class_00025348 *o)
+{
+    for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
+        func_0000BA5C(*it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F5E0);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -55,7 +64,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000169EC);
 #endif
 
 void func_00016A44(s32 arg0, s32 arg1) {
-    if (arg1 != 0) {
+    if (__builtin_expect(arg1 != 0, 1)) {
         func_00016E94(arg1, 0, 0, arg0);
     }
 }
@@ -74,7 +83,20 @@ s32 func_0000F968(void *arg0) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_0000F970(Class_00025348 *o)
+{
+    VList::iterator it = o->list.begin();
+    sce_paf_private_printf(D_0001FBF8);
+    for (; it != o->list.end(); it++) {
+        Class_00025160 *j = (Class_00025160 *) *it;
+        sce_paf_private_printf(D_0001FC18, j->unk10, j->unk14, j->state);
+    }
+    sce_paf_private_printf(D_0001FC30);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F970);
+#endif
 #endif
 
 #if FW_VERSION < 250
