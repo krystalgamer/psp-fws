@@ -295,7 +295,30 @@ void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
     m->xmbar->SetInterval(0x70, 66.0f, func_0000B22C, &m->unk28);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000174C0);
+void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, void *item) {
+    paf::PhXmBar *bar = m->xmbar;
+    if (bar == 0) {
+        return;
+    }
+    if (bar->numColumns < col) {
+        return;
+    }
+    s32 n = col >= 0 && col < bar->numColumns ? (*(paf::PhXmBar **) ((u8 *) bar->columns + (col << 2)))->unk330 : -1;
+    if (n < idx) {
+        return;
+    }
+    if (idx < 0) {
+        return;
+    }
+    VListIter it = m->lists[col].begin();
+    s32 i = 0;
+    while (it != m->lists[col].end() && i < idx) {
+        i++;
+        it++;
+    }
+    m->lists[col].Insert(it, item);
+    m->xmbar->InsertItem(col, i);
+}
 
 void func_0000B47C(Unk_D_0003089C *m) {
     if (m->unk11D != 0) {

@@ -1104,6 +1104,7 @@ public:
     void Redraw(int, int);
     void SetTopAlpha(float, float, float);
     void ShowLabel(int, float, float);
+    void InsertItem(int, int);
     void AnimIconStop(int, int);
     void CloseOff(int, int, float, float);
     void ScrollRight(float, paf::PhEvent *);
@@ -2732,9 +2733,7 @@ s32 func_00016B4C(void);
 s32 func_00016E18(void);
 void func_00016E84(void);
 void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b);
-#ifdef __cplusplus
-void func_000174C0(Unk_D_0003089C *m, s32 col, s32 pos, VmBarItem *items);
-#endif
+void func_000174C0(Unk_D_0003089C *m, s32 col, s32 pos, void *items);
 s32 func_0001766C(void);
 s32 func_000176C8(void);
 void func_0001795C(s32 arg0);
