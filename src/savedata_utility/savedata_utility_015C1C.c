@@ -171,7 +171,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00015F24);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00015FD0);
 #endif
 
+#if FW_VERSION < 250
+s32 func_00016138(void *self, SuTable10 *t)
+{
+    VStr *name;
+    void *w;
+
+    func_00015834(M2C_FIELD(self, s32 *, 0x1C));
+    name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
+    name->Assign((const char *) func_000098BC(t, M2C_FIELD(self, s32 *, 0x10)));
+    func_0000B978(self, 2);
+    w = (void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000EBF4, self, -1, -1, (M2C_UNK *) func_0000ECD0);
+    func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
+    func_00012714((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016138);
+#endif
 
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EBF4);

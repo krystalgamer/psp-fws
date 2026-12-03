@@ -1796,6 +1796,7 @@ public:
 struct SuNamedStr {
     s32 id;
     SuMem_00000464 name;
+    SuNamedStr(s32 i) : id(i) {}
     SuNamedStr(const SuNamedStr &o) : id(o.id) {
         *(VStr *) &name = *(const VStr *) &o.name;
     }
@@ -2950,7 +2951,7 @@ s32 func_0000B580(Class_0001FC80 *o, s32 job);
 s32 func_0000B580_v250(s32, s32);
 s32 func_0000B634(s32, s32);
 void func_0000B644(void);
-s32 func_0000B734(s32, s32);
+void func_0000B734(Vec12 *a, s32 n);
 void func_0000B818(void);
 void func_0000B834(void);
 void func_0000B850(void);
@@ -2971,6 +2972,7 @@ void func_0000BA5C(void *arg0);
 void func_0000BAD8(void *arg0);
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c);
 void func_0000BBD4(void *obj, s32 owner, s32 b, s32 c);
+s32 func_0000BCA8(void *self, s32 b, s32 x);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BD50(void *o, s32 job);
@@ -3193,12 +3195,13 @@ s32 func_000138D0(s32 arg0);
 void func_00013960(void *arg0, s32 arg1);
 s32 func_00013970(const char *pDirName, const char *pFileName);
 s32 func_00013A48(s32 arg0);
+s32 func_00013A90(u32 *a, u32 *b, u32 *c, u32 *d);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);
 s32 func_00013B70(s32, s32, s32, s32);
 void func_00013BA4(M2C_UNK **arg0);
 void func_00013BE0(M2C_UNK **arg0);
-s32 func_00013C30(s32, s32, s32);
+s32 func_00013C30(void *self, s32 id, const char *name);
 s32 func_00013CDC(SuKeyTable *t, s32 key);
 s32 func_00013D18(s32 arg0, s32 arg1);
 void func_00013D44(struct Unk_func_00013D44_0 *arg0, s32 arg1);
@@ -3257,6 +3260,7 @@ void func_00015F90(void *arg0, s32 arg1);
 M2C_UNK func_00015FD0(...);
 void func_00016058(void *arg0);
 s32 func_000160CC(s32, s32);
+s32 func_00016138(void *self, SuTable10 *t);
 void func_000161F0(M2C_UNK **arg0);
 void func_00016218(M2C_UNK **arg0);
 s32 func_00016254(s32 x);
