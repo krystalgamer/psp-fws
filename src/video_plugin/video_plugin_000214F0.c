@@ -5590,9 +5590,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002E2C8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C358);
+s32 func_0002C358(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[1];
+    if (p) {
+        func_0002D8B0(p);
+        r = 1;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C390);
+s32 func_0002C390(s32 *arg0) {
+    s32 r = 0;
+    s32 p = arg0[1];
+    if (p) {
+        func_0002D914(p);
+        r = 1;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
