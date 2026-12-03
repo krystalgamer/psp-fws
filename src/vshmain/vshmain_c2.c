@@ -305,7 +305,7 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = M2C_FIELD(arg0, s32 *, (0xC0 + LAYOUT_150_P632 + LAYOUT_152_P4));
     if (temp_v0 != 0) {
-        var_v1 = func_0000E770(temp_v0, arg1);
+        var_v1 = ((VmMainC0 *) temp_v0)->GetFlag(arg1);
     }
     return var_v1;
 }
@@ -414,8 +414,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185D4);
 
 s32 func_0000D738(struct Unk_D_0003089C *m) {
     if (m->unk54 == 0 || m->unk55 == 0 || m->resume.valid != 0) {
@@ -620,7 +618,29 @@ void VmMainC0::Reset() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E770);
+s32 VmMainC0::GetFlag(s32 i) {
+    s32 r;
+
+    switch (i) {
+    case 0:
+        return this->flags[0];
+    case 1:
+        return this->flags[1];
+    case 2:
+        return this->flags[2];
+    case 4:
+        return this->flags[4];
+    case 5:
+        return this->flags[5];
+    case 6:
+        r = 0;
+        if (GetFlag(0) && GetFlag(1) && GetFlag(2) && GetFlag(4) && GetFlag(5)) {
+            r = 1;
+        }
+        return r;
+    }
+    return 0;
+}
 
 /* padding after the float pool, then the offset-to-top/typeinfo words of the next object's data-only vtable (D_0002ABD0 - 8) */
 __asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.word 0, 0, 0\n.popsection\n");

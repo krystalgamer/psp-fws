@@ -1255,6 +1255,7 @@ struct VmMainC0 {
     paf::MiconRCPtr<Mp_000094E4> unk24;
     paf::MiconRCPtr<Mp_00009514> unk28;
     void Reset() __asm__("func_0001CA20");
+    s32 GetFlag(s32 i) __asm__("func_0000E770");
 };
 typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 #endif
