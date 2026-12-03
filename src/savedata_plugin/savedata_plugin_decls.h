@@ -2027,7 +2027,7 @@ extern M2C_UNK D_000212C0;
 extern M2C_UNK D_000212D8;
 extern M2C_UNK D_00021364;
 extern M2C_UNK D_000213E4;
-extern M2C_UNK D_000213EC;
+extern const char D_000213EC[];
 extern const char D_000213F8[];  /* "%s/%s/%s" */
 extern char D_00021530[];  /* "%s/%s/%s" */
 extern func_ptr D_00021734[];
@@ -2102,8 +2102,11 @@ extern M2C_UNK func_0000E34C;
 extern M2C_UNK func_0000E950;
 extern M2C_UNK func_00013A3C;
 extern M2C_UNK xp_D_0001FD24;
+extern const char xp_D_0001FDAC[];
+extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
+extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern M2C_UNK xp_D_00025498;
 
 #if FW_VERSION == 100
@@ -2796,6 +2799,7 @@ s32 func_000141A4(s32 a, s32 b);
 s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
 s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32 arg0);
+s32 func_00014358(const char *name, void *out);
 s32 func_0001445C(s32, s32, s32);
 s32 func_000145E0(s32 arg0, u32 arg1);
 s32 func_0001466C(void);
@@ -2809,6 +2813,7 @@ s32 func_00014D58(s32 h, void *buf);
 s32 func_00014D5C(s32, s32, s32, s32);
 s32 func_00014E64(s32);
 s32 func_00015068(const char *path);
+s32 func_00015094(const char *a, const char *b, s32 len);
 s32 func_00015180(const char *path);
 s32 func_000151EC(const char *a, const char *b, const char *c);
 s32 func_00015280(const char *s, s32 n);

@@ -66,7 +66,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011F30);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014038);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014358);
+s32 func_00014358(const char *name, void *out) {
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_000213F8, D_000227EC, name, D_000213EC);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000213EC);
 
@@ -132,7 +144,14 @@ s32 func_000131E0(const char *path, u32 size) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00013234);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00015094);
+s32 func_00015094(const char *a, const char *b, s32 len) {
+    char buf[0xE0];
+    if (len < 0xE0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(buf, "%s/", a);
+    return func_000151EC(buf, D_000213EC, b);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000150F8);
 

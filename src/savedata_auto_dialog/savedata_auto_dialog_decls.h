@@ -1294,7 +1294,7 @@ extern M2C_UNK D_000200B8;
 extern M2C_UNK D_000200D0;
 extern s32 D_000201C8;
 extern M2C_UNK D_00020234;
-extern M2C_UNK D_000202BC;
+extern const char D_000202BC[];
 extern const char D_000202C8[];  /* "%s/%s/%s" */
 extern char D_00020400[];  /* "%s/%s/%s" */
 extern M2C_UNK D_00020530;
@@ -1393,9 +1393,12 @@ extern M2C_UNK func_000109B4;
 extern M2C_UNK func_000492DC;
 extern M2C_UNK func_00049314;
 extern M2C_UNK xp_D_0001FD24;
+extern const char xp_D_0001FDAC[];
+extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern s32 xp_D_000205B0;
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
+extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern M2C_UNK xp_D_00025498;
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
@@ -1686,6 +1689,7 @@ s32 func_0000927C(s32);
 s32 func_000092F0(void *arg0);
 s32 func_000092F8(void *arg0, s32 arg1);
 s32 func_00009330(const char *path);
+s32 func_0000935C(const char *a, const char *b, s32 len);
 s32 func_000093CC(s32 arg0);
 s32 func_000093F0(s32, s32, s32);
 s32 func_00009448(const char *path);
@@ -1943,6 +1947,7 @@ s32 func_00011710(void);
 s32 func_000117A0(void);
 void func_00011814(void);
 s32 func_00011AB8(s32, s32, s32, s32, s32);
+s32 func_00011E08(const char *name, void *out);
 s32 func_0001212C(s32 a, s32 cb, s32 c, s32 d, s32 e);
 u32 func_000125E8(u16 mode);
 void func_000126B0(s32 *arg0);
