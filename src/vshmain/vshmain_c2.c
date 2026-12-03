@@ -62,7 +62,7 @@ extern BI D_00019BE0[];
 extern BI D_0001A4E8[];
 extern char D_00019758[], D_00019778[], D_00019768[], D_00018158[], D_0002A578[];
 namespace paf { class PhXmBar3 : public PhXmBar { public: void SetFocusIndex(int, int) __asm__("_ZN3paf7PhXmBar13SetFocusIndexEii"); void HideFade(float, float) __asm__("_ZN3paf7PhXmBar8HideFadeEff"); }; }
-void func_00009D58(Unk_D_0003089C *m) {
+extern "C" void func_00009D58(Unk_D_0003089C *m) {
     s32 i;
     s32 j;
     m->xmbar->vfunc6C(0xFF0043, 1);
