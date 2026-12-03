@@ -4026,6 +4026,7 @@ extern s32 D_00060D58;
 extern s32 D_00060D70;
 extern s32 D_00060D88;
 extern M2C_UNK D_00060EB8;
+extern s32 D_000620E0;
 extern M2C_UNK D_00061028;
 extern s32 D_00061090;
 extern M2C_UNK D_000610F0;
