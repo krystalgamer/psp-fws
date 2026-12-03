@@ -1466,14 +1466,14 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n) {
 #endif
 
 #if FW_VERSION >= 103
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 

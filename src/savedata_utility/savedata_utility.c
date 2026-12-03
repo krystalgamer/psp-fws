@@ -496,14 +496,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000008EC);
 #endif
 
 #if FW_VERSION < 250
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 
 VStr &VStr::Assign(const char *s, s32 n) {

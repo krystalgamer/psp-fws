@@ -1581,7 +1581,7 @@ public:
     VStr &operator=(const VStr &o);
     VStr &Append(const char *s, s32 n);
     VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
+    VStr &Assign(const char *s);
 };
 extern char PRX_ZERO;
 /* VStr plus its (inline) construct-from-buffer ctor; only the substring helper uses it */

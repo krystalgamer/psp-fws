@@ -5066,14 +5066,14 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004DF8);
 #endif
 
 #if FW_VERSION < 300
-void VStr::Assign(const char *s) {
+VStr &VStr::Assign(const char *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_strlen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 
 VStr &VStr::operator=(const VStr &o) {

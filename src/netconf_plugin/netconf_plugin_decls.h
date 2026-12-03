@@ -211,7 +211,7 @@ public:
     Str_000032BC(const Str_000032BC &o) : buf(&PRX_ZERO), len(0) { *this = o; }
     ~Str_000032BC();
     Str_000032BC &operator=(const Str_000032BC &o) __asm__("_ZN4VStraSERKS_");
-    void Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
+    Str_000032BC &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
     char *buf;
     s32 len;
     s32 unk8;
@@ -638,7 +638,7 @@ public:
     s32 unk8;
     VStr &operator=(const VStr &o);
     VStr &Assign(const char *s, s32 n);
-    void Assign(const char *s);
+    VStr &Assign(const char *s);
 };
 #endif
 
