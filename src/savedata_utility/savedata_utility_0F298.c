@@ -44,7 +44,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC30);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_000169EC(s32 arg0, s32 arg1)
+{
+    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00016E94, (void *) arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_000169EC);
+#endif
 
 void func_00016A44(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
@@ -77,17 +85,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016D5C);
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000FA70);
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 void func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg) {
     ((paf::PhWidget *) w)->SetInterval(0x70, 16.0f, func_00016D5C, (void *) arg);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_0F298", D_0001FC58);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016E94);
 #endif
 
+#if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016EC0);
 #endif
 
@@ -109,6 +119,7 @@ VList::VList(const VAlloc &) : count(0) {
     node->prev = node;
     this->head->next = this->head;
 }
+#endif
 
 #if FW_VERSION == 100
 VList::~VList() {
@@ -125,7 +136,9 @@ VList::~VList() {
     }
     sce_paf_private_free2(h);
 }
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0000FBB4(void **arg0) {
     void *temp_s0;
     void *var_a0;
@@ -143,5 +156,4 @@ void func_0000FBB4(void **arg0) {
     }
     sce_paf_private_free2(var_a0);
 }
-#endif
 #endif

@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -836,7 +837,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F60);
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F74);
 #endif
 
+#if FW_VERSION == 100
+void func_0000BE34(s32 arg0, s32 arg1)
+{
+    ((paf::PhWidget *) arg1)->KillTimerCB(0x6F);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEC0, (void *) arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BE34);
+#endif
 
 void func_0000BE8C(void *d, void *a) {
     if (a != 0) {
