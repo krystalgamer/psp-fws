@@ -2452,7 +2452,7 @@ void func_0000BA58(void);
 struct Unk_ret_func_0000BA80 *func_0000BA80(M2C_UNK);
 s32 func_0000BB08(void *arg0);
 void func_0000BCA8(Unk_D_0003089C *m);
-M2C_UNK func_0000C128(Unk_D_0003089C *, s32, s32, M2C_UNK);
+void func_0000C128(Unk_D_0003089C *, s32, s32, void *);
 void func_0000C184(struct Unk_func_0000C184_0 *arg0);
 void func_0000C4DC(Unk_D_0003089C *m);
 void func_0000C600(s32 arg0);
