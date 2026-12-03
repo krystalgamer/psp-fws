@@ -3072,7 +3072,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00044208);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00058B1C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DC5C);
+s32 func_0002DC5C(volatile s32 *arg0) {
+    s32 r = -1;
+    if (arg0[1] > 0) {
+        r = sceKernelWaitSema(arg0[1], 1, 0);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DC98);
 
@@ -3370,7 +3376,15 @@ s32 func_0002DA7C(void *arg0, u32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DAB0);
+s32 func_0002DAB0(s32 *arg0) {
+    s32 r = -1;
+    u32 sp;
+    if (arg0[1] > 0) {
+        sp = 0;
+        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DAEC);
 
@@ -3392,7 +3406,13 @@ s32 func_0002DC50(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) > 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DC5C);
+s32 func_0002DC5C(volatile s32 *arg0) {
+    s32 r = -1;
+    if (arg0[1] > 0) {
+        r = sceKernelWaitSema(arg0[1], 1, 0);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002DC98);
 

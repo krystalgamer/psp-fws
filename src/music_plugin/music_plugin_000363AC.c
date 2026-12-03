@@ -1888,5 +1888,7 @@ void func_00041CCC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041CE8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00041D4C);
+u8 func_00041D4C(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, 26);
+}
 #endif
