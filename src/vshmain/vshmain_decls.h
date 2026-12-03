@@ -197,6 +197,9 @@ public:
     s32 len;
     s32 unk8;
     Str_00003E3C(const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {}
+    /* a default ctor without the VAlloc temporary (dialogmain's plain Str()): VMapVal / VMapPair members */
+    enum NoAlloc { kNoAlloc };
+    Str_00003E3C(NoAlloc) : buf(&PRX_ZERO), len(0) {}
     Str_00003E3C(const char *s) : buf(&PRX_ZERO), len(0) {
         *this = s;
     }
@@ -676,6 +679,7 @@ struct VMapVal {
     Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_00003E3C str;
+    VMapVal() : unk0((Type) 0), unk4(0), str(Str_00003E3C::kNoAlloc) {}
 };
 #endif
 
@@ -684,6 +688,9 @@ struct VMapVal {
 struct VMapPair {
     Str_00003E3C key;
     VMapVal val;
+    VMapPair(const Str_00003E3C &k) : key(Str_00003E3C::kNoAlloc) {
+        key = k;
+    }
 };
 #endif
 
@@ -703,6 +710,9 @@ struct VMapIter {
     VMapNode *node;
     VMapIter(VMapNode *n) : node(n) {}
     VMapIter(const VMapIter &o) : node(o.node) {}
+    bool operator==(const VMapIter &o) const {
+        return node == o.node;
+    }
 };
 /* pair<iterator, inserted> */
 struct VMapInsertResult {
@@ -722,9 +732,24 @@ public:
     VMapNode *First() __asm__("func_0000482C");
     VMapNode *FindNode(const Str_00003E3C &key) __asm__("func_00004524");
     void Clear();
+    VMapIter Find(const Str_00003E3C &key) __asm__("func_000041D0");
+    VMapIter End() {
+        return VMapIter(0);
+    }
+    VMapVal &operator[](const Str_00003E3C &key) __asm__("func_00003E88");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_000045F4");
     void Rebalance(VMapNode *n) __asm__("func_00004864");
     VMapInsertResult Insert(const VMapPair &kv);
+};
+#endif
+
+#ifdef __cplusplus
+/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */
+class VMapPairLocal {
+public:
+    VMapPair kv;
+    s32 unk20;
+    VMapPairLocal(const Str_00003E3C &k) : kv(k) {}
 };
 #endif
 
@@ -1432,6 +1457,7 @@ typedef struct VAlloc VAlloc;
 typedef struct VList VList;
 typedef struct VListIter VListIter;
 typedef struct VMap VMap;
+typedef struct VMapPairLocal VMapPairLocal;
 typedef struct VStrArray VStrArray;
 typedef struct VStrLessCmp VStrLessCmp;
 struct Arr_00004098 {
@@ -1536,6 +1562,11 @@ struct VListIter {
 };
 struct VMap {
     void *vptr;
+};
+struct VMapPairLocal {
+    void *vptr;
+    u8 pad4[0x1C];
+    s32 unk20;
 };
 struct VStrArray {
     void *vptr;

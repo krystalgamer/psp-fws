@@ -2039,7 +2039,19 @@ void func_00003E6C(VMap *m) {
 }
 #endif
 
+#if FW_VERSION < 250
+// symbol: func_00003E88
+VMapVal &VMap::operator[](const Str_00003E3C &key) {
+    VMapIter it = Find(key);
+    if (it == End()) {
+        VMapPairLocal p(key);
+        return Insert(p.kv).it.node->kv.val;
+    }
+    return it.node->kv.val;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00003E88);
+#endif
 
 // symbol: func_00003F40
 
