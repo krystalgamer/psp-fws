@@ -210,7 +210,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00023500);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern u8 D_000620D0[][2];
+s32 func_00022028(u8 arg0) {
+    return (D_000620D0[arg0][0] == 0xFF) << 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00022028);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -218,7 +225,13 @@ s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
 }
 
+#if FW_VERSION == 100
+MusicPair_000620A8 func_0002206C(u8 arg0) {
+    return D_000620A8[arg0];
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002206C);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00022094);
 

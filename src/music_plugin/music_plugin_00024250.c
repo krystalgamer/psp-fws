@@ -378,7 +378,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00027650);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000276F4);
 
+#if FW_VERSION == 100
+void func_000277EC(s32 arg0, s32 arg1, s32 arg2) {
+    u16 x = D_0005D968[(u8)arg2].a;
+    u16 y = D_0005D968[(u8)arg2].b;
+    *(u16 *)arg0 = x;
+    *(u16 *)arg1 = y;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000277EC);
+#endif
 
 u8 func_00027814(u8 arg0) {
     return D_0005D9A0[arg0];

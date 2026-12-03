@@ -5275,7 +5275,7 @@ void func_0002714C(s32 arg0, s32 arg1);
 s32 func_0002716C(s32, s32, s32);
 #endif
 #if FW_VERSION == 100
-s32 func_000277EC(s32, s32, s32);
+void func_000277EC(s32, s32, s32);
 #endif
 u8 func_00027814(u8 arg0);
 s32 func_0002782C(s32 arg0, s32 arg1);
