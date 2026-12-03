@@ -112,10 +112,13 @@ public:
     int SetExtent(const ImageExtent &e, OpResizeType t);
     Image *Rotation90(int n);
     int Load(bool b);
+    static int GetErrorType();
     int UnLoad();
     ~Image();
     u8 unk0[0x2C];
     ImageExtent size;           /* +0x2C */
+    u8 unk34[0x2C];
+    s32 format;                 /* +0x60 */
     ImageExtent GetSize() const { return size; }
 };
 }
@@ -2321,7 +2324,7 @@ static inline s32 PhStrEq(const char *a, const char *b) {
     return r;
 }
 /* the image kind of a path by its extension (2 JPG, 1 PNG, 3 BMP, 0 other) */
-s32 func_000186EC(const Str_0000389C *path);
+s32 func_000186EC(Str_0000389C path);
 #endif
 
 #ifdef __cplusplus
@@ -4123,7 +4126,6 @@ void func_000182F8_v100(void *arg0);
 void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, s32 a, s32 b);
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
-s32 func_000186EC(const Str_0000389C *path);
 void func_00018AE0(void *arg0);
 void func_00018B64(s32 obj);
 void func_00018C2C(void *arg0);

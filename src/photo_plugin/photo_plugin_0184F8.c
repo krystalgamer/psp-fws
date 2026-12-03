@@ -67,8 +67,8 @@ s32 PhLoadImage(PhImgEntry *o, s32 w, s32 h) {
     return 1;
 }
 
-s32 func_000186EC(const Str_0000389C *path) {
-    Str_0000389C ext = PhSub(path, func_00011334(path, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40)) + 1, -1);
+s32 func_000186EC(Str_0000389C path) {
+    Str_0000389C ext = PhSub(&path, func_00011334(&path, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40)) + 1, -1);
 
     if (PhStrEq(ext.buf, D_00023F44) || PhStrEq(ext.buf, D_00023F48)) {
         return 2;
