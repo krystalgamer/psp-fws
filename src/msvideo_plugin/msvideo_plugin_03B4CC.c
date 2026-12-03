@@ -81,7 +81,15 @@ s32 func_0003BA50(struct Unk_func_0003996C_0 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BA98);
+s32 func_0003BA98(s32 a, s32 b) {
+    s32 r = 9;
+    char *s = *(char **)(a + 0xC);
+    if (s) {
+        sce_paf_private_strcpy((char *)b, s);
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BAD0);
 #endif

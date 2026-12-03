@@ -179,13 +179,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041C3C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041CF8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041DBC);
+void func_00041DBC(s32 *a) {
+    a[0] = (s32)&D_000493E0;
+    func_0001DBA4(a + 1);
+    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041DFC);
+void func_00041DFC(s32 *a) {
+    a[0] = (s32)&D_000493E0;
+    func_0001DBA4(a + 1);
+    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041E3C);
+void func_00041E3C(s32 *a) {
+    a[0] = (s32)&D_000493E0;
+    ((s32 (*)(s32 *))func_0001DBF4)(a + 1);
+    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041E7C);
+void func_00041E7C(s32 *a) {
+    a[0] = (s32)&D_000493E0;
+    ((s32 (*)(s32 *))func_0001DBF4)(a + 1);
+    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+}
 
 Class_000493E0::~Class_000493E0() {
     func_000252D4(M2C_FIELD(this, s32 *, 4));
@@ -6482,7 +6498,23 @@ s32 func_0005E228(struct Unk_func_0005E228_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044204);
+s32 func_00044204(s32 a, s32 b, s32 *out) {
+    u32 n = *(s32 *)(b + 0xC);
+    u32 i = 0;
+    s32 p;
+    if (n != 0) {
+        p = *(s32 *)(b + 0x14);
+        do {
+            if (*(u16 *)(p + 0x10) == a) {
+                *out = p;
+                return 0;
+            }
+            i++;
+            p += 0x14;
+        } while (i < n);
+    }
+    return 0x5001;
+}
 #endif
 
 #if FW_VERSION == 201
