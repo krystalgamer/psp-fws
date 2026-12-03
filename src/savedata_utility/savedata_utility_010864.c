@@ -38,7 +38,6 @@ __asm__(".globl _ZTV14Class_0001FD00\n_ZTV14Class_0001FD00 = D_0001FD00 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010A8C);
 
-#if FW_VERSION == 100
 s32 func_00010B1C(void) {
     s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
     if (fd < 0) {
@@ -48,9 +47,6 @@ s32 func_00010B1C(void) {
     sceIoAssign((const char *) &D_00025370, "msstor0p1:/", (const char *) &D_0001FD24, 0, 0, 0);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010B1C);
-#endif
 
 void func_00010B90(void) {
     sceIoUnassign(&D_00025370);
@@ -70,7 +66,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010D44);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000179AC);
 
-#if FW_VERSION == 100
 s32 func_00017CCC(const char *name, void *out) {
     u8 st[0x60];
     char path[0x100];
@@ -84,9 +79,6 @@ s32 func_00017CCC(const char *name, void *out) {
     sce_paf_private_memcpy(out, st + 0x30, 0x10);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017CCC);
-#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDAC);
 
@@ -152,7 +144,6 @@ s32 func_00011FF4(const char *path, u32 size) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012048);
 
-#if FW_VERSION == 100
 s32 func_00018A08(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
@@ -161,13 +152,9 @@ s32 func_00018A08(const char *a, const char *b, s32 len) {
     sce_paf_private_sprintf(buf, "%s/", a);
     return func_00018B60(buf, D_0001FDAC, b);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A08);
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A6C);
 
-#if FW_VERSION == 100
 s32 func_00018AF4(const char *path) {
     s32 len = sce_paf_private_strlen(path);
     s32 n = 0;
@@ -183,9 +170,6 @@ s32 func_00018AF4(const char *path) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018AF4);
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018B60);
 
@@ -247,46 +231,4 @@ s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return var_v0;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012CD0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012D4C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012E54);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FEF0);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FEFC);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FF18);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FF24);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FF48);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FF58);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FF68);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FF88);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FFA0);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FFA8);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FFC8);
-
-s32 func_00012F58(s32 a, s32 b) {
-    return func_00012FE8(D_00025458, "_NEW_", a, b);
-}
-
-s32 func_00012F88(s32 a, s32 b) {
-    return func_00012FE8(D_00025458, "_OLD_", a, b);
-}
-
-s32 func_00012FB8(s32 a, s32 b) {
-    return func_00012FE8(D_00025458, "_OWRITE_", a, b);
-}
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012FE8);
 #endif

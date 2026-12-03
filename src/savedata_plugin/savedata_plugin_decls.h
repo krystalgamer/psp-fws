@@ -2608,6 +2608,7 @@ void func_0000ECAC(void *dst, void *src);
 void ***func_0000ED50(void ***arg0, struct Unk_func_0000ED50_1 *arg1, void **arg2);
 void func_0000EDB8(void *arg0, const SuCb12 *e);
 s32 func_0000EE4C(s32, s32);
+void func_0000EF5C(void *dst, const void *src);
 void func_0000F02C(s32 *arg0, s32 arg1);
 void func_0000F130(void);
 void func_0000F14C(void);

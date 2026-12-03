@@ -2892,9 +2892,11 @@ void func_00012B78(SuList *l);
 void func_00012BB4(void **arg0);
 void func_00012C0C(struct Unk_func_00012C0C_0 *arg0);
 s32 func_00012C64(SuPair120 *p);
+void func_00012C68(void *arg0, const void *e);
 #if FW_VERSION == 100
 s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2);
 #endif
+s32 func_00012CD0(void *o, char *buf, s32 size);
 s32 func_00012CF0(s32 arg0);
 s32 func_00012E04(s32, s32, s32, s32);
 void func_00012E6C(void *dst, void *src);
@@ -2905,9 +2907,10 @@ void func_00012F78(void *arg0, const SuCb12 *e);
 s32 func_00012F88(s32 a, s32 b);
 s32 func_00012FB8(s32 a, s32 b);
 s32 func_00012FE8(const char *dir, const char *tag, s32 a, s32 b);
-s32 func_0001300C(s32, s32);
+s32 func_0001300C(void *arr, s32 n);
 s32 func_00013098(const char *dir, const char *file);
 s32 func_000130FC(s32 arg0);
+void func_0001311C(void *dst, const void *src);
 s32 func_000131B8(s32 arg0, u32 arg1);
 void func_000132F0(void);
 void func_0001330C(void);
