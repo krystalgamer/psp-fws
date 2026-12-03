@@ -1609,6 +1609,12 @@ struct D_00065E24_s {
 #define LAYOUT_250_P12 0
 #endif
 
+/* interface 1 of the D_000615CC plugin */
+typedef struct MvOsdIface {
+    void *unk0[8];
+    void (*unk20)(s32 a, s32 b, float t);
+} MvOsdIface;
+
 /* the system_plugin's interface 1 as seen by the player (OSD/infobar control) */
 typedef struct MvSysIface {
     void *unk0[6];
@@ -4979,6 +4985,9 @@ void func_00001C08(void **arg0);
 void func_00001C30(void **arg0);
 s32 func_00001E3C(s32, s32, s32);
 void func_00001F84(void);
+#if FW_VERSION == 100
+void func_000021FC(void);
+#endif
 #if defined(__cplusplus) && FW_VERSION == 100
 void func_00002254(paf::View *view);
 #endif

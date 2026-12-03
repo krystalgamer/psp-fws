@@ -1289,7 +1289,22 @@ void func_000025A0(s32 arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000260C(void) {
+    if (D_00045A4C != 0) {
+        paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+        if (sys != 0) {
+            ViSysIface *i = (ViSysIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk54();
+                D_00045A4C = 0;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000260C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1337,7 +1352,19 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00002EC0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002690);
+s32 func_00002690(void) {
+    func_0000A3EC();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (sys != 0) {
+        ViSysIface *i = (ViSysIface *) sys->GetInterface(1);
+        if (i != 0) {
+            i->unk18(12);
+        }
+    }
+    func_00011774(scePaf_BB3CBD19(D_00045A30, (s32) &D_00040AA8, -1), 1, (s32) func_00002674);
+    func_0000260C();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 271

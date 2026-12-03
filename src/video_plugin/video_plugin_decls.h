@@ -1228,6 +1228,14 @@ public:
 };
 #endif
 
+/* the system_plugin's interface 1 as seen by the player */
+typedef struct ViSysIface {
+    void *unk0[6];
+    void (*unk18)(s32 event);
+    void *unk1C[14];
+    void (*unk54)(void);
+} ViSysIface;
+
 /* the system_plugin's interface 1 (page attach hooks) */
 typedef struct ViViewHooks {
     void *unk0[7];
@@ -2154,8 +2162,15 @@ s32 func_00002188(s32);
 s32 func_000021F4(s32 arg0);
 s32 func_00002474(void);
 void func_000025A0(s32 arg0);
+#if FW_VERSION == 100
+void func_0000260C(void);
+#else
 s32 func_0000260C(void);
+#endif
 void func_00002674(void);
+#if FW_VERSION == 100
+s32 func_00002690(void);
+#endif
 void func_00002A18(void);
 void func_00002AF8(s32 arg0);
 void func_00003F9C(void);
