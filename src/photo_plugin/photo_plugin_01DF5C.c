@@ -135,15 +135,17 @@ Str_0000389C PhJoinPath(const char *dir, const char *name) {
     return Str_0000389C(dir) + D_00025728 + Str_0000389C(name);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001E4C8);
+PhRootDir::PhRootDir(Str_0000389C p) : PhDirBase(p) {
+    Str_0000389C dir = p + D_00025728 + D_00024904;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001E620);
+    dcim = new PhDcimDir(dir);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001E778);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001E878);
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN9PhDcimDirC2E12Str_0000389C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001EA98);
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN9PhDcimDirC1E12Str_0000389C);
 
 // symbol: func_000206C4
 /* (ctype-style range macros: the range test is folded to an unsigned-char compare) */

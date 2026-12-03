@@ -1550,22 +1550,34 @@ public:
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001FA64Alloc {
+public:
+    ~Arr_0001FA64Alloc() {}
+};
 class Arr_0001FA64 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+    Arr_0001FA64Alloc alloc;
+    Arr_0001FA64(const Arr_0001FA64Alloc &a = Arr_0001FA64Alloc());
     ~Arr_0001FA64();
 };
 #endif
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
+class Arr_0001FAA4Alloc {
+public:
+    ~Arr_0001FAA4Alloc() {}
+};
 class Arr_0001FAA4 {
 public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+    Arr_0001FAA4Alloc alloc;
+    Arr_0001FAA4(const Arr_0001FAA4Alloc &a = Arr_0001FAA4Alloc());
     ~Arr_0001FAA4();
 };
 #endif
@@ -1629,6 +1641,31 @@ public:
     virtual ~Class_00025040();
     Class_00024FE0 *child;      /* +0x54 */
 };
+#endif
+
+#ifdef __cplusplus
+/* the directory tree of the memory stick photos: a node keeps its path (the ctors take it by value) */
+class PhDirBase {
+public:
+    Str_0000389C path;
+    PhDirBase(Str_0000389C p, const VAlloc &a = VAlloc()) : path(p) {}
+};
+/* the DCIM directory: its DCF folders and files */
+class PhDcimDir : public PhDirBase {
+public:
+    PhDcimDir(Str_0000389C p);
+    Arr_0001FA64 folders;       /* +0x0C */
+    Arr_0001FAA4 files;         /* +0x1C */
+};
+typedef char chk_PhDcimDir[(sizeof(PhDcimDir) == 0x2C) ? 1 : -1];
+/* the root: the DCIM directory below it */
+class PhRootDir : public PhDirBase {
+public:
+    PhRootDir(Str_0000389C p);
+    PhDcimDir *dcim;            /* +0x0C */
+};
+typedef char chk_PhRootDir[(sizeof(PhRootDir) == 0x10) ? 1 : -1];
+extern Str_0000389C D_00024904;
 #endif
 
 #ifdef __cplusplus
@@ -2550,7 +2587,9 @@ typedef struct Arr_0001F8C4 Arr_0001F8C4;
 typedef struct Arr_0001F8C4Alloc Arr_0001F8C4Alloc;
 typedef struct Arr_0001F994 Arr_0001F994;
 typedef struct Arr_0001FA64 Arr_0001FA64;
+typedef struct Arr_0001FA64Alloc Arr_0001FA64Alloc;
 typedef struct Arr_0001FAA4 Arr_0001FAA4;
+typedef struct Arr_0001FAA4Alloc Arr_0001FAA4Alloc;
 typedef struct Arr_0001FAE4 Arr_0001FAE4;
 typedef struct Class_ Class_;
 typedef struct Class_00023FE0_v100 Class_00023FE0_v100;
@@ -2603,6 +2642,8 @@ typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
 typedef struct PhAsyncLoader PhAsyncLoader;
 typedef struct PhBusyObj PhBusyObj;
+typedef struct PhDcimDir PhDcimDir;
+typedef struct PhDirBase PhDirBase;
 typedef struct PhHandler PhHandler;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
@@ -2628,6 +2669,7 @@ typedef struct PhOrientItem PhOrientItem;
 typedef struct PhOrientItem2 PhOrientItem2;
 typedef struct PhOwned PhOwned;
 typedef struct PhOwnedMap PhOwnedMap;
+typedef struct PhRootDir PhRootDir;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
@@ -2688,7 +2730,13 @@ struct Arr_0001F994 {
 struct Arr_0001FA64 {
     void *vptr;
 };
+struct Arr_0001FA64Alloc {
+    void *vptr;
+};
 struct Arr_0001FAA4 {
+    void *vptr;
+};
+struct Arr_0001FAA4Alloc {
     void *vptr;
 };
 struct Arr_0001FAE4 {
@@ -2991,6 +3039,12 @@ struct PhAsyncLoader {
 struct PhBusyObj {
     void *vptr;
 };
+struct PhDcimDir {
+    void *vptr;
+};
+struct PhDirBase {
+    void *vptr;
+};
 struct PhHandler {
     void *vptr;
 };
@@ -3092,6 +3146,9 @@ struct PhOwned {
     void *vptr;
 };
 struct PhOwnedMap {
+    void *vptr;
+};
+struct PhRootDir {
     void *vptr;
 };
 struct PhSRender {
