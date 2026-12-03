@@ -741,7 +741,13 @@ public:
         Assign(s);
     }
     ~Str_0000389C();
+    Str_0000389C(const Str_0000389C &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        Set(o);
+    }
     Str_0000389C &Assign(const char *s) __asm__("_ZN4VStr6AssignEPKc");
+    Str_0000389C &Set(const Str_0000389C &o) __asm__("_ZN4VStraSERKS_");
 };
 #endif
 
@@ -749,6 +755,7 @@ public:
 /* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
 class Class_00024EC8 {
 public:
+    Class_00024EC8(const Str_0000389C &n) : name(n) {}
     virtual ~Class_00024EC8();
     Str_0000389C name;          /* +0x04 */
 };
@@ -1776,6 +1783,16 @@ void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
 #endif
 
 #ifdef __cplusplus
+/* a 0x14-byte string temporary (real class unknown; only the frame layout is known) */
+class PhStrTmp14 {
+public:
+    Str_0000389C str;
+    s32 unk0C[2];
+    PhStrTmp14(const char *s) : str(s) {}
+};
+#endif
+
+#ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
 s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
 void PhListCb16250(void) __asm__("func_00016250");
@@ -1875,6 +1892,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_0001F8C4Alloc alloc;
+    Arr_0001F8C4(const Arr_0001F8C4Alloc &a = Arr_0001F8C4Alloc());
     ~Arr_0001F8C4();
     u32 Size() const {
         return count;
@@ -1915,8 +1933,9 @@ public:
 /* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
 class Class_000250E8 : public Class_00024EC8 {
 public:
+    Class_000250E8(s32 x);
     virtual ~Class_000250E8();
-    u8 unk10[0x4];
+    s32 unk10;
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
 };
@@ -2109,6 +2128,7 @@ typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
+typedef struct PhStrTmp14 PhStrTmp14;
 typedef struct PhTree PhTree;
 typedef struct PhTreeAlloc PhTreeAlloc;
 typedef struct PhTwoLists PhTwoLists;
@@ -2294,7 +2314,7 @@ struct Class_000250D0 {
 struct Class_000250E8 {
     void *vptr;
     u8 pad4[0xC];
-    u8 unk10[0x4];
+    s32 unk10;
 };
 struct Class_000250E8_2 {
     void *vptr;
@@ -2440,6 +2460,11 @@ struct PhStrObj {
     u8 pad4[0x8];
     u8 unkC[0x48];
 };
+struct PhStrTmp14 {
+    void *vptr;
+    u8 pad4[0x8];
+    s32 unk0C[2];
+};
 struct PhTree {
     void *vptr;
 };
@@ -2542,6 +2567,7 @@ extern s32 D_00025008;
 extern M2C_UNK D_00025020;
 extern char D_00025030[];
 extern M2C_UNK D_00025068;
+extern const char D_000250A8[];
 extern M2C_UNK D_000250D0;
 extern M2C_UNK D_00025100;
 #ifdef __cplusplus
