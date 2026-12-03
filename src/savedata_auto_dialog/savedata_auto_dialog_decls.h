@@ -549,6 +549,13 @@ struct SuCb12 {
 };
 #endif
 
+typedef struct SuLog {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    s32 (*printf)(const char *fmt, ...);
+} SuLog;
+
 struct Unk_func_000040A8_0 {
     u8 pad0[0x14];
     s32 unk14;
@@ -2037,6 +2044,7 @@ s32 func_0001345C(s32 arg0);
 s32 func_000134CC(void *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);
+s32 func_000135D4(SuRdr *p);
 s32 func_00013644(s32, s32);
 s32 func_000136B8(s32 size);
 void func_0001370C(s32 vpl);
