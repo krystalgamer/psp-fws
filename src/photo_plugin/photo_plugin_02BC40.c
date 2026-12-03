@@ -1007,7 +1007,38 @@ VStrN PhPathTail(void *self, const Str_0000389C *path) {
     return func_0000394C((const VStr *) path, i + 1, -1);
 }
 
+#if FW_VERSION == 100
+// symbol: func_0001B280
+void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
+    if (state < 2) {
+        if (cb != 0) {
+            PhLoaderWaiter *w = new PhLoaderWaiter;
+
+            w->next = 0;
+            w->cb = cb;
+            w->arg = arg;
+            if (waiters != 0) {
+                PhLoaderWaiter *p = waiters;
+
+                while (p->next != 0) {
+                    p = p->next;
+                }
+                p->next = w;
+            } else {
+                waiters = w;
+            }
+        }
+        if (state != 1) {
+            job = (s32) Job_Start(0, (void (*)(void ***)) func_000194C4, this, -1, -1, (M2C_UNK *) func_0001B880);
+            state = 1;
+        }
+    } else if (cb != 0) {
+        cb(this, Result(), arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B280);
+#endif
 #endif
 
 #if FW_VERSION < 150

@@ -1869,6 +1869,33 @@ public:
 #endif
 
 #ifdef __cplusplus
+class PhAsyncLoader;
+/* a waiter of PhAsyncLoader (cb, arg, next) */
+struct PhLoaderWaiter {
+    void (*cb)(PhAsyncLoader *l, s32 result, s32 arg);
+    s32 arg;
+    PhLoaderWaiter *next;
+};
+/* an object loaded by a job, with waiters (real class unknown) */
+class PhAsyncLoader {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual s32 Result();           /* +0x14 */
+    u8 unk4[0x24];
+    s32 state;                      /* +0x28: 1 loading, 2+ done */
+    s32 unk2C;
+    PhLoaderWaiter *waiters;        /* +0x30 */
+    s32 unk34;
+    s32 job;                        /* +0x38 */
+    void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) __asm__("func_0001B280");
+};
+#endif
+
+#ifdef __cplusplus
 extern char D_00030568[];
 extern char D_00030584[];
 /* the photo viewer state (its zoom page flag at +0x1E; real class unknown) */
@@ -2400,6 +2427,7 @@ void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_
 void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
 void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000F3EC");
 extern char D_00023FE0[];
+void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
@@ -2466,6 +2494,7 @@ typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
+typedef struct PhAsyncLoader PhAsyncLoader;
 typedef struct PhBusyObj PhBusyObj;
 typedef struct PhHandler PhHandler;
 typedef struct PhInfoList PhInfoList;
@@ -2767,6 +2796,9 @@ struct PArr_00018B30 {
     void *vptr;
 };
 struct PhAppear {
+    void *vptr;
+};
+struct PhAsyncLoader {
     void *vptr;
 };
 struct PhBusyObj {

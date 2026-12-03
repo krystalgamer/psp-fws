@@ -2287,7 +2287,32 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C7A0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000C974
+void PhListReset(PhListOwner2 *o) {
+    func_00005100((struct Unk_func_00003DCC_0 *) o->items);
+    o->list->KillTimerCB(2);
+    func_0000D1D4((s32) o);
+    for (u32 i = 0; i < o->items->Count(); i++) {
+        PhItem *it = o->items->GetItem(i);
+        PhotoTask *t = (PhotoTask *) it->owned;
+
+        if (t != NULL) {
+            t->Term();
+            operator delete(t);
+            func_0001A2C0(it, 0);
+        }
+        if (it->IsBusy() == 0) {
+            func_00004460((struct Unk_func_00004460_0 *) it);
+            func_000182F8_v100(it);
+        }
+    }
+    paf::PhXmList *l = o->list;
+    ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C974);
+#endif
 
 #if FW_VERSION < 150
 void func_0000CAA8(PhWidgetHolder *h, u8 show) {
