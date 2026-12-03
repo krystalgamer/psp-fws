@@ -1910,6 +1910,13 @@ Str_000038CC PhFormatDate(const PhDateTime *p) __asm__("func_000205C0");
 #endif
 
 #ifdef __cplusplus
+extern char D_00030CD8[];
+void func_00023A5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void PhSlideOut1(void) __asm__("func_00023E24");
+void PhSlideOut0(void) __asm__("func_00023F14");
+#endif
+
+#ifdef __cplusplus
 extern vec4 D_00025620[];
 extern const char D_00030F88[];
 void PhFadeTo(s32 idx, float t) __asm__("func_000248FC");

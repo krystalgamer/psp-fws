@@ -611,9 +611,29 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023834);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023A5C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023E24);
+// symbol: func_00023E24
+void PhSlideOut1(void) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023F14);
+    if (w == NULL) {
+        return;
+    }
+    vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    w->SetAnim(0x1000001, 150.0f, 0.0f, 0, vec4(200.0f, p.y, p.z, 1.0f));
+    w->SetTimeout(0x80010, 150.0f, func_00023A5C, (void *) 1);
+}
+
+// symbol: func_00023F14
+void PhSlideOut0(void) {
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
+
+    if (w == NULL) {
+        return;
+    }
+    vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    w->SetAnim(0x1000001, 150.0f, 0.0f, 0, vec4(200.0f, p.y, p.z, 1.0f));
+    w->SetTimeout(0x80010, 150.0f, func_00023A5C, (void *) 0);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00024004);
 
