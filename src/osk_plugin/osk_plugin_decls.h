@@ -174,7 +174,8 @@ typedef struct OskKeyDef {
 typedef char chk_OskKeyDef[(sizeof(OskKeyDef) == 0x2C) ? 1 : -1];
 /* focus-widget name -> kind, sorted for bsearch (D_0000D384, 0x15 entries) */
 typedef struct OskKeyKind {
-    char name[0x10];        /* +0x00 */
+    char name[0xC];         /* +0x00 */
+    s32 key;                /* +0x0C: the key code handed to the edit field */
     s8 kind;                /* +0x10 */
     u8 unk11[3];
 } OskKeyKind;
@@ -285,7 +286,8 @@ struct OskEdit {
 /* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
 class OskWidget : public paf::PhWidget {
 public:
-    u8 unk004[0x1D0 - 4];
+    const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
+    u8 unk008[0x1D0 - 8];
     paf::PhWidget *unk1D0;  /* +0x1D0 */
 };
 #endif
@@ -919,6 +921,9 @@ void func_0000266C(paf::PhWidget *w);
 void func_000026DC(paf::PhWidget *w);
 void func_0000273C(paf::PhWidget *w);
 void func_000027A4(paf::PhWidget *w);
+#ifdef __cplusplus
+void func_00002830(OskWidget *w, s32 idx);
+#endif
 void func_00002D00(s32 arg, s32 idx);
 void func_00002EE8(s32 arg);
 #ifdef __cplusplus
@@ -933,7 +938,9 @@ void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg);
 void func_0000338C(void);
 #endif
 void func_000034C0(void);
-void func_000035CC(s32 arg0);
+#ifdef __cplusplus
+s32 func_000035CC(OskWidget *w, s32 key, void *arg);
+#endif
 void func_000035EC(void *w);
 void func_0000382C(void);
 void func_00003AFC(paf::PhWidget *w);
@@ -997,7 +1004,9 @@ void func_000063F0(void *arg0);
 #endif
 s32 func_000064F0(void);
 s32 func_000065EC(OskEdit *o);
-s32 func_0000664C(OskEdit *o);
+#ifdef __cplusplus
+s32 func_0000664C(OskEdit *o, s32 key);
+#endif
 s32 func_000066FC(s32, s32);
 void func_00006860(void);
 void func_00006880(void);
@@ -1242,6 +1251,7 @@ void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, s32, s32);
 int sce_paf_private_printf(const char *fmt, ...);
 M2C_UNK sce_paf_private_strcmp(...);
+char *sce_paf_private_strcpy(char *dst, const char *src);
 s32 sce_paf_private_strlen(const char *s);
 u16 *sce_paf_private_wcscpy(u16 *dst, const u16 *src);
 s32 sce_paf_private_wcslen(s32);

@@ -3057,8 +3057,8 @@ void func_000034C0(void)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
 #endif
 
-void func_000035CC(s32 arg0) {
-    func_0000664C(D_0000F144);
+s32 func_000035CC(OskWidget *w, s32 key, void *arg) {
+    return func_0000664C(D_0000F144, key);
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
