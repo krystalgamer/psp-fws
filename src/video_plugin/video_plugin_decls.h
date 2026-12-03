@@ -1309,6 +1309,8 @@ class PSJSObject { public: int IsSubClass(const unsigned short *) const; };
 
 extern "C" s32 func_000096DC(void);
 
+extern "C" { void InputDevice_PspPad_Unlock(void); void InputDevice_PspHprm_Unlock(void); }
+
 extern "C" void func_0000A584(s32, s32);
 extern "C" void func_0000C050(s32, s32);
 extern "C" void func_000119A0(s32, s32);
@@ -1504,6 +1506,10 @@ extern "C" void func_00028FA4(s32, s32);
 extern "C" void func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
+
+extern void alias25150(void *) __asm__("func_00025150");
+
+extern void alias25150(void *) __asm__("func_00025150");
 
 extern "C" void func_0002D828(s32);
 
@@ -3805,6 +3811,7 @@ s32 func_000365B8(void *arg0);
 s32 func_000365C8(volatile s32 *arg0);
 s32 func_000365E0(s32, s32);
 void func_00036790(s32, s32);
+void func_0003696C(s32 arg0, s32 arg1);
 void func_00036994(s32 arg0, s32 arg1);
 s32 func_000369B0(s32, s32);
 s32 func_00036A38(s32);

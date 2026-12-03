@@ -4106,7 +4106,15 @@ s32 MsvQueOwner_18700::Post_00021F38() {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00021F70);
 
+#if FW_VERSION == 100
+void func_0002214C(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x38;
+    *(s32 *)(arg0 + 0x40) = arg1;
+    func_0001D340(a, arg1 + 0x128, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002214C);
+#endif
 
 void func_00022174(s32 arg0) {
     func_00022190(arg0);
@@ -4327,9 +4335,25 @@ s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00022B60);
 
+#if FW_VERSION == 100
+void func_00022BBC(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x38;
+    *(s32 *)(arg0 + 0x40) = arg1;
+    func_0001D340(a, arg1 + 0x160, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00022BBC);
+#endif
 
+#if FW_VERSION == 100
+void func_00022BE4(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x38;
+    *(s32 *)(arg0 + 0x44) = arg1;
+    func_0001D340(a, arg1 + 0x200, 2);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00022BE4);
+#endif
 
 void func_00022C0C(s32 arg0) {
     ((Class_00048C70 *) (arg0 - PAF_BASE_SIZE))->Class_00048C70::~Class_00048C70();
