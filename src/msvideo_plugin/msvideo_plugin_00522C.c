@@ -2578,7 +2578,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D938);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_0000DA00(void) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00062330);
+    if (sys != 0) {
+        MvSysIface *i = (MvSysIface *) sys->GetInterface(1);
+        if (i != 0) {
+            i->unk18(10);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DA00);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
