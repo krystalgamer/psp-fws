@@ -475,6 +475,9 @@ typedef struct UpdMsInfo {
 #ifdef __cplusplus
 #endif
 
+#ifdef __cplusplus
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -612,6 +615,9 @@ extern char D_000075F4[];
 extern char D_0000760C[];
 extern const char D_00007624[];
 extern const u16 D_00007648[];
+extern const u16 D_00007670[];
+extern char D_00007678[];
+extern char D_0000768C[];
 extern s32 D_000076BC;
 extern u8 D_000076C8;
 extern u8 D_000076C9;
@@ -683,6 +689,7 @@ void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 void UpdCancel(s32 arg) __asm__("func_000003D4");
 int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
+VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
 s32 UpdGetState(UpdApp *app) __asm__("func_00004010");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
 void UpdOnStart(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000006B8");
@@ -690,6 +697,7 @@ void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) __asm__("func_0000142C
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
 bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
+void UpdShowSize(paf::PhWidget *w) __asm__("func_00000A78");
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);
@@ -891,6 +899,7 @@ s32 sceUpdateDownloadSetVersion(s32 version);
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, VWStr *msg, s32 type, void (*cb)(s32, s32 *), s32 a4, s32 a5, s32 *a6);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
+s32 sceVshCommonUtil_B296D591(u32 *a, u32 *b, u32 *c, u32 *d);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);

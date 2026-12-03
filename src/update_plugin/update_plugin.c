@@ -1205,7 +1205,38 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000E3C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/update_plugin", func_00000A78);
+// symbol: func_00000A78
+void UpdShowSize(paf::PhWidget *w) {
+    u16 buf[8];
+    u32 c0, c1, c2, c3;
+    UpdApp *app = func_00005364();
+    u32 size = app->unk44;
+    u32 mb;
+
+    if (UpdGetState(app) == 2) {
+        sceVshCommonUtil_B296D591(&c0, &c1, &c2, &c3);
+        u32 cluster = c1 * c0;
+        u32 n;
+        if (size % cluster != 0) {
+            n = size / cluster + 1;
+        } else {
+            n = size / cluster;
+        }
+        size = n * c0 * c1;
+    }
+    if (size & 0xFFFFF) {
+        mb = (size >> 20) + 1;
+    } else {
+        mb = size >> 20;
+    }
+    sce_paf_private_memset(buf, 0, 4);
+    sce_paf_private_swprintf(buf, 3, D_00007670, mb);
+    VWStr s = UpdFormatString((const wchar_t *) scePaf_BB3CBD19(app->unk0, D_00007678, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    ((paf::PhWidget *) w->FindChild(D_0000768C, 0))->vfuncB0(&s, 0);
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+    w->SetCallBack(0x10001, func_00001DE0, 0);
+}
 #endif
 
 #if FW_VERSION < 150
