@@ -409,7 +409,20 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000032EC);
+extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
+    const float t = 200.0f;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    if (w) {
+        s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
+        s32 i;
+        if (n < arg1) {
+            arg1 = n;
+        }
+        for (i = 1; i <= arg1; i++) {
+            ((paf::PhWidget *) w->GetChild(i))->SetAnim(0x1000003, t, 0.0f, 0, vec4(arg2, 0.0f, 0.0f, 1.0f));
+        }
+    }
+}
 
 extern "C" char *func_000033C8(char *arg0, char *arg1, s32 arg2) {
     char *suffix = 0;
