@@ -241,7 +241,17 @@ void func_000003D8(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00000404(void) {
+    s32 p = D_000205B0;
+    if (p != 0) {
+        (*(void (**)(s32)) (*(s32 *) p + 4))(p);
+    }
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000404);
+#endif
 
 #if FW_VERSION < 350
 void func_00000440(s32 arg0) {

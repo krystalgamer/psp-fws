@@ -24,6 +24,21 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int id, int value);
+};
+class PhAppear {
+public:
+    static PhSRender *ShadowRender();
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* owned polymorphic objects of the job classes (only their vtable slots are used here) */
 class SuObj {
 public:
@@ -947,7 +962,9 @@ typedef struct Class_000201C8_v102 Class_000201C8_v102;
 typedef struct DateTime DateTime;
 typedef struct MessageDialog MessageDialog;
 typedef struct PafMutex PafMutex;
+typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhSRender PhSRender;
 typedef struct Rc_00003B4C Rc_00003B4C;
 typedef struct Rc_0000E65C Rc_0000E65C;
 typedef struct Str_0000053C Str_0000053C;
@@ -1175,7 +1192,13 @@ struct MessageDialog {
 struct PafMutex {
     void *vptr;
 };
+struct PhAppear {
+    void *vptr;
+};
 struct PhHandler {
+    void *vptr;
+};
+struct PhSRender {
     void *vptr;
 };
 struct Rc_00003B4C {
@@ -1567,6 +1590,7 @@ void func_000024C4(void);
 u8 func_000024E8(void);
 s32 func_000024F4(void);
 void func_000026EC(s32 arg0);
+void func_00002718(void);
 #if FW_VERSION == 100
 void func_0000276C(s32 arg0);
 #endif
@@ -1677,7 +1701,7 @@ s32 func_00008434(s32);
 s32 func_0000869C(const char *pFilePath, s32 *size);
 void func_000086DC(s32 arg0);
 void func_000086F8(s32 a0, void *arg1);
-s32 func_00008724(s32, s32, s32);
+s32 func_00008724(s32 arg0, s32 arg1, s32 arg2);
 void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000087CC(void *arg0);
 s32 func_000088A8(s32 arg0, u32 arg1);
@@ -1990,6 +2014,7 @@ void func_00012FC8(s32 arg0, s32 arg1);
 char *func_00012FD8(char *buf, s32 type);
 const char *func_00013290(const char *s, s32 *out);
 const char *func_00013360(const char *s, s32 *out);
+s32 func_0001345C(s32 arg0);
 s32 func_000134CC(void *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);

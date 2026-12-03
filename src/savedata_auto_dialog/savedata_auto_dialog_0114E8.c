@@ -102,7 +102,29 @@ s32 func_0000869C(const char *pFilePath, s32 *size) {
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADEC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008724);
+s32 func_00008724(s32 arg0, s32 arg1, s32 arg2) {
+    const char *pDirName = (const char *) arg0;
+    const char *pFileName = (const char *) arg1;
+    s32 *size = (s32 *) arg2;
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_0001ADEC, 0x2DF, "sceSdGetFileSize2", "pFileName != NULL");
+    }
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0001ADEC, 0x2E0, "sceSdGetFileSize2", D_0001AE30);
+    }
+    sce_paf_private_sprintf(path, D_000202C8, D_0001ADA0, pDirName, pFileName);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        *size = 0;
+        return r;
+    }
+    *size = *(s32 *) (st + 8);
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001AE30);
 
@@ -244,7 +266,52 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000130C8);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00013224);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0001345C);
+s32 func_0001345C(s32 arg0) {
+    SuPair120 *p = (SuPair120 *) arg0;
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+    const char *name;
+    s32 renamed;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x8008400D;
+    }
+    if (func_000138E8(p) != 0) {
+        name = (const char *) p + 0xC;
+        renamed = 0;
+        r = func_00014554((s32) name);
+        if (r == 1) {
+            func_00013C0C((s32) tmp, 0x20);
+            sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
+            sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
+            r = sceIoRename(src, dst);
+            renamed = 1;
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, (const char *) p + 0xEC);
+        sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, name);
+        r = sceIoRename(src, dst);
+        if (r != 0) {
+            goto out;
+        }
+        if (renamed) {
+            r = func_00013D80((s32) tmp);
+            if (r != 0) {
+                goto out;
+            }
+        }
+    }
+    r = 0;
+out:
+    if (p != NULL) {
+        func_00007FCC((s32) p);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000135D4);
 

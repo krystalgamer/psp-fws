@@ -121,7 +121,33 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017D48);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_000253C8);
 
+#if FW_VERSION == 100
+s32 func_00017DD0(s32 arg0, s32 arg1, s32 arg2) {
+    const char *pDirName = (const char *) arg0;
+    const char *pFileName = (const char *) arg1;
+    s32 *size = (s32 *) arg2;
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_000253C8, 0x2DF, "sceSdGetFileSize2", "pFileName != NULL");
+    }
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_000253C8, 0x2E0, "sceSdGetFileSize2", D_0002540C);
+    }
+    sce_paf_private_sprintf(path, D_0001FDB8, D_0002537C, pDirName, pFileName);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        *size = 0;
+        return r;
+    }
+    *size = *(s32 *) (st + 8);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017DD0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0002540C);
 
@@ -271,7 +297,56 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012444);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000125A0);
 
+#if FW_VERSION == 100
+s32 func_000127D8(s32 arg0) {
+    SuPair120 *p = (SuPair120 *) arg0;
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+    const char *name;
+    s32 renamed;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x8008400D;
+    }
+    if (func_00012C64(p) != 0) {
+        name = (const char *) p + 0xC;
+        renamed = 0;
+        r = func_000138D0((s32) name);
+        if (r == 1) {
+            func_00012F88((s32) tmp, 0x20);
+            sce_paf_private_sprintf(src, D_00025464, D_00025458, name);
+            sce_paf_private_sprintf(dst, D_00025464, D_00025458, tmp);
+            r = sceIoRename(src, dst);
+            renamed = 1;
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sce_paf_private_sprintf(src, D_00025464, D_00025458, (const char *) p + 0xEC);
+        sce_paf_private_sprintf(dst, D_00025464, D_00025458, name);
+        r = sceIoRename(src, dst);
+        if (r != 0) {
+            goto out;
+        }
+        if (renamed) {
+            r = func_000130FC((s32) tmp);
+            if (r != 0) {
+                goto out;
+            }
+        }
+    }
+    r = 0;
+out:
+    if (p != NULL) {
+        func_00017678((s32) p);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000127D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012950);
 

@@ -1847,7 +1847,13 @@ void func_000026EC(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002718);
+void func_00002718(void) {
+    s32 p = D_00020A20;
+    if (p != 0) {
+        (*(void (**)(s32)) (*(s32 *) p + 4))(p);
+    }
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
