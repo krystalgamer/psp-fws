@@ -5,7 +5,26 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012A88);
+// symbol: func_00012A88
+PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+    typedef void *T;
+    PhPArrIt b(a->data);
+    s32 l = last - b;
+    s32 f = first - b;
+    s32 n = l - f;
+
+    for (s32 i = l; i < a->count; i++) {
+        ((T *) a->data)[f + (i - l)] = ((T *) a->data)[i];
+    }
+    for (s32 i = a->count - n; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    a->count -= n;
+    if (a->count < a->capacity - 20) {
+        func_00012DDC(a, a->capacity - 10);
+    }
+    return PhPArrIt(a->data) + f;
+}
 
 void *func_00012B74(void **arg0) {
     void *temp_v0;

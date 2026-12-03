@@ -758,7 +758,28 @@ void func_0001AD18(void ***arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+// symbol: func_0001AD40
+void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) __asm__("func_0001AD40");
+
+void PhCloseJobDone(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
+    if (cancelled == 0) {
+        rec->done(status, rec->arg);
+        if (status == 0) {
+            PhNotifyNode *n = (PhNotifyNode *) rec->node;
+            PhNotifyNode *head = n->next;
+
+            func_0001A244(n);
+            if (head != 0 && head->notifier != 0) {
+                head->notifier->OnClosed(head);
+            }
+        }
+    }
+    operator delete(rec);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD40);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {

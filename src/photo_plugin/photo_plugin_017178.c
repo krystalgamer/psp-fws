@@ -2612,7 +2612,17 @@ VWStrC func_00010AAC(u32 bytes) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AAC);
 #endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AFC);
+// symbol: func_00010AFC
+extern const char D_00023A54[];
+Str_000038CC PhIntToStr(s32 v) __asm__("func_00010AFC");
+
+Str_000038CC PhIntToStr(s32 v) {
+    char buf[0x10];
+
+    sce_paf_private_sprintf(buf, D_00023A54, v);
+    Str_0000389C s(buf);
+    return func_000101C4(&s.buf);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

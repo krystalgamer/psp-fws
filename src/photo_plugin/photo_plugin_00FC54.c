@@ -117,7 +117,17 @@ s32 func_00012230(void *arg0, s32 arg1) {
     return temp_v0 == 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00010C18);
+__asm__(".globl _ZN8PhJobBufD1Ev\n_ZN8PhJobBufD1Ev = func_000127FC\n");
+
+// symbol: func_00010C18
+void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) {
+    PhJobForget(job);
+    if (r == 0 && q->cb != 0) {
+        q->cb(arg, q->unk8, q->unkC);
+    }
+    delete q->buf;
+    delete q;
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024520);
 
