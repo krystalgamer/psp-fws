@@ -5994,7 +5994,9 @@ __asm__(".globl _ZTV14Class_00044158\n_ZTV14Class_00044158 = D_00044158 - 8\n");
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C76C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C7D4);
+void func_0002C7D4(s32 arg0) {
+    sce_paf_private_printf("%s\n", arg0);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002C7F8);
 

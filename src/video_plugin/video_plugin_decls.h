@@ -3571,6 +3571,7 @@ s32 func_0002C700(s32 arg0);
 void func_0002C728(void *arg0);
 void func_0002C764(s32 arg0);
 M2C_UNK func_0002C76C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *);
+void func_0002C7D4(s32 arg0);
 void func_0002C940(s32 arg0);
 s32 func_0002C948(s32 *arg0);
 s32 func_0002C998(s32 *arg0, void *arg1);
