@@ -1609,6 +1609,7 @@ public:
 /* vtable _ZTV14Class_00025040 is data (vptr = label - 8 + 8); owns a child object at +0x54 */
 class Class_00025040 : public Class_00024FE0 {
 public:
+    Class_00025040(Class_00024FE0 *c, s32 x);
     virtual ~Class_00025040();
     Class_00024FE0 *child;      /* +0x54 */
 };
