@@ -2176,7 +2176,40 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_00024548);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002456C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+extern M2C_UNK D_0001F4A0;
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F4A0);
+struct XmL2738 : paf::PhWidget {
+    void SetItemType(int, int) __asm__("_ZN3paf8PhXmList11SetItemTypeEii");
+    void SetItemNum(int) __asm__("_ZN3paf8PhXmList10SetItemNumEi");
+    void FocusIn(float) __asm__("_ZN3paf8PhXmList7FocusInEf");
+    void BlinkStart(float) __asm__("_ZN3paf8PhXmList10BlinkStartEf");
+};
+struct Sd2738 { u8 pad[0x1C]; paf::View *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; XmL2738 *unk38; u8 pad3C[0x1C]; s32 unk58; };
+s32 func_00002738(s32 a) {
+    Sd2738 *o = (Sd2738 *) a;
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    XmL2738 *l = o->unk38;
+    s32 n = func_00008F10(o->unk28);
+    l->SetItemNum(n);
+    XmL2738 *w2 = o->unk38;
+    w2->ShowFade(*(float *) &D_0001F4A0, 1, 0);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) o->unk1C)[9])(o->unk1C);
+    s32 pg = v->PageRoot((char const *) &D_00024494);
+    if (pg) {
+        void *w = o->unk20;
+        ((void (*)(void *, s32)) (*(void ***) w)[4])(w, pg);
+        func_00008210(o->unk20);
+        func_000142C4(3, 1);
+        o->unk58 = 4;
+    }
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002738);
 #endif
 

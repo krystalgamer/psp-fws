@@ -481,6 +481,7 @@ D_0001FC58 = 0x0001FC58; // vtable header of Class_00025348
 D_0001F190 = 0x0001F190; // force_not_migration:True
 D_0001F5B8 = 0x0001F5B8; // force_not_migration:True
 D_0001F4DC = 0x0001F4DC; // force_not_migration:True
+D_0001F4A0 = 0x0001F4A0; // force_not_migration:True
 D_0001F4F4 = 0x0001F4F4; // force_not_migration:True
 D_0001F514 = 0x0001F514; // force_not_migration:True
 D_0001F654 = 0x0001F654; // force_not_migration:True
