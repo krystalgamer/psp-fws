@@ -57,7 +57,11 @@ Str_0000F020::~Str_0000F020() {
     }
 }
 
+#if FW_VERSION == 100
+VList::VList(const VAlloc &) : count(0) {
+#else
 VList::VList() : count(0) {
+#endif
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
@@ -299,7 +303,26 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC74);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC78);
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F8EC);
+// symbol: func_0000F8EC
+namespace paf { class PhXmBar4 : public PhXmBar { public: void IconMove(const vec4 &, float, float, bool) __asm__("_ZN3paf7PhXmBar8IconMoveERK4vec4ffb"); }; }
+extern "C" void func_0000F8EC(paf::PhWidget *w) {
+    float time;
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        time = 200.0f;
+        ((paf::PhXmBar4 *) D_0003089C->xmbar)->IconMove(v, time, 0.0f, false);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, time, 0.0f);
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    }
+    w->SetTimeout(0x378, time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FA0C, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
 
 void func_0000FA0C(void) {
     func_00006378(1, 4);
