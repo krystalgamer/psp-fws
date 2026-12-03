@@ -241,7 +241,17 @@ void func_0004C77C(s32 *arg0) {
     arg0[13] = -1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C7B4);
+void func_0004C7B4(s32 *arg0) {
+    arg0[0] = (s32) &D_00060938;
+    arg0[1] = 0xFF;
+    arg0[7] = -1;
+    arg0[8] = 0xFF;
+    arg0[9] = 0;
+    arg0[10] = 0;
+    arg0[11] = 0;
+    arg0[12] = -1;
+    arg0[13] = -1;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004C7EC);
 

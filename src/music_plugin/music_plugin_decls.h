@@ -2586,6 +2586,10 @@ typedef struct { u16 a; s16 b; } MusicU16Pair;
 typedef struct { s32 unk0; s32 unk4; } MusicPair_000620A8;
 typedef struct { MusicListNode *head; s32 size; } MusicList;
 
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
+
 typedef struct { s32 pad[5]; s32 *id; } MusicKObj18;
 typedef struct { s32 pad[4]; s32 *id; } MusicKObj14;
 typedef struct { s32 pad[3]; s32 *id; } MusicKObj10;
@@ -2594,9 +2598,33 @@ extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
 extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
+
 extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
 
 extern "C" s32 sceKernelCancelEventFlag(s32, s32, u32 *);
+
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
+
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
+
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
+
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
+
+extern "C" void func_000507B0(void *);
+extern "C" void func_0004FF48(void *);
+extern "C" s32 func_00029EE4(s32);
 
 #ifndef __cplusplus
 typedef struct Arr_00013558 Arr_00013558;
@@ -3927,6 +3955,7 @@ extern char D_00060938[];
 extern s32 D_00060948;
 extern s32 D_00060B30;
 extern s32 D_00060C38;
+extern char D_00060C48[];
 extern s32 D_00060D20;
 extern s32 D_00060D58;
 extern s32 D_00060D70;
@@ -3941,6 +3970,7 @@ extern s32 D_00061148;
 extern s32 D_00061158;
 extern s32 D_00061168;
 extern s32 D_00061188;
+extern char D_00061198[];
 extern s32 D_00061208;
 extern s32 D_00061220;
 extern M2C_UNK D_00061248;
@@ -4835,6 +4865,7 @@ s32 func_00017BC4(s32, s32, s32);
 s32 func_00017C30(s32, s32, s32);
 void func_00017CF0(s32 arg0, s32 arg1);
 void func_00017D0C(s32 arg0, s32 arg1);
+void func_00017D58(s32 arg0, s32 arg1, u8 arg2);
 void func_00017D88(s32 arg0, s32 arg1);
 void func_00017DA4(s32 arg0, s32 arg1);
 void func_00017DC0(s32 arg0, s32 arg1);
@@ -4842,6 +4873,7 @@ void func_00017DDC(s32 arg0, s32 arg1);
 s32 func_00017DF8(s32, s32, s32);
 void func_00017F3C(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 s32 func_00017F9C(s32, s32, s32, s32);
+s32 func_000181A8(u16 *arg0, s32 arg1, u8 *arg2);
 void func_000181E0(MusicList *arg0);
 void func_0001821C(void **arg0);
 void func_00018274(s32 arg0);
@@ -4870,6 +4902,7 @@ s32 func_00019650(void *arg0);
 void func_00019710(M2C_UNK **arg0);
 void func_0001974C(M2C_UNK **arg0);
 void func_00019788(s32 **arg0);
+s32 func_000197C8(s32 *arg0, s32 arg1);
 s32 func_00019800(void *arg0);
 void *func_00019878(void **arg0);
 s32 func_0001992C(void);
@@ -4891,6 +4924,7 @@ s32 func_0001A234(void *arg0);
 M2C_UNK func_0001A23C(...);
 s32 func_0001A2EC(s32);
 s32 func_0001A3CC(s32 arg0);
+s32 func_0001A3F0(s32 *arg0, s32 arg1);
 s32 func_0001A428(void *arg0);
 s32 func_0001A468(void *arg0);
 s32 func_0001A4CC(void *arg0);
@@ -5445,6 +5479,7 @@ s32 func_00035B00(s32);
 s32 func_00035B4C(void *arg0, s32 arg1);
 s32 func_00035C14(s32, s32);
 s32 func_00035C84(s32);
+u8 func_00035CCC(s32 *arg0, s32 arg1);
 s32 func_00035CFC(void *arg0, s32 arg1);
 s32 func_00035D38(void *arg0, s32 arg1);
 void func_00035DB8(void *arg0);
@@ -5911,6 +5946,7 @@ s32 func_0004C384(s32 arg0);
 s32 func_0004C3D4(void);
 s32 func_0004C774(void *arg0);
 void func_0004C77C(s32 *arg0);
+void func_0004C7B4(s32 *arg0);
 void *func_0004C948(void *arg0);
 s32 func_0004C950(s32 arg0);
 s32 func_0004CBAC(void *arg0);
@@ -5994,6 +6030,8 @@ void func_00050D44(s32 **arg0);
 void func_00050D54(s32 **arg0);
 void func_00050D64(s32 **arg0);
 s32 func_00051400(s32, s32);
+void func_00051510(s32 *arg0);
+void func_00051548(s32 *arg0);
 s32 func_00051620(s32);
 s32 func_00051650(s32);
 void func_00051690(s32 arg0);
@@ -6146,6 +6184,8 @@ void func_00057BA8(void *arg0, s32 arg1);
 void func_00057BBC(s32 **arg0);
 void func_00057BCC(s32 **arg0);
 void func_00057BDC(s32 **arg0);
+void func_00057D04(s32 *arg0);
+void func_00057D44(s32 *arg0);
 s32 func_00057E3C(s32);
 s32 func_00057E74(s32);
 void func_00057EBC(s32 arg0);
