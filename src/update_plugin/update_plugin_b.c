@@ -243,7 +243,31 @@ s32 func_000043D4(UpdApp *app, const char *page) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004490);
+s32 func_00004490(UpdApp *app) {
+    VStrArray *stack;
+    VStr *top;
+    const char *name;
+
+    if (app->unk0 == 0) {
+        return -1;
+    }
+    stack = &app->unk4;
+    if (stack->count == 0) {
+        return 0;
+    }
+    top = app->unk4.data + stack->count;
+    app->unk0->PageClose(top[-1].buf);
+    func_00004F5C(stack);
+    if (stack->count == 0) {
+        return 0;
+    }
+    top = app->unk4.data + stack->count;
+    name = top[-1].buf;
+    if (app->unk0->PageRoot(name) != 0) {
+        app->unk0->PageActivate(name);
+    }
+    return 0;
+}
 
 s32 func_0000454C(UpdApp *app, const char *page) {
     VStrArray *stack;
