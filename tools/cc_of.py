@@ -92,6 +92,15 @@ def cst_unmerged(text, ver):
     return _pick(text, "cst", r"unmerged|merged", vnum, "merged") == "unmerged"
 
 
+def cst8_first(text, ver):
+    """SCE's linker placed the unit's .rodata.cst8 (doubles) BEFORE its .rodata.cst4 (floats); opt-in
+    `/* cst8: first */` or `/* cst8[VERS]: first */` (default: GNU ld order, cst4 then cst8)."""
+    vnum = int(re.match(r"\d+", str(ver))[0]) if ver is not None else None
+    if vnum is None:
+        return "/* cst8: first */" in text
+    return _pick(text, "cst8", r"first|last", vnum, "last") == "first"
+
+
 def is_cxx(text):
     """A `/* lang: c++ */` unit is C++, built by cc1plus."""
     return "/* lang: c++ */" in text

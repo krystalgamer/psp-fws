@@ -140,6 +140,20 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     # script places them right after the same object's .rodata.
     text = re.sub(r"^(\s*)(\S+\.c\.o)\(\.rodata\);\n",
                   r"\1\2(.rodata);\n\1\2(.rodata.cst4);\n\1\2(.rodata.cst8);\n", text, flags=re.M)
+    # a unit marked `/* cst8: first */` (or `/* cst8[VERS]: first */`): SCE's linker put its doubles before its
+    # floats (osk_plugin 1.00: two soft-float double pairs, then the float pool)
+    sys.path.insert(0, str(Path(__file__).parent))
+    import cc_of
+    ver_m = re.search(r"config/(\d+)\w*/[^/]+\.yaml$", str(config_path))
+
+    def cst8_first(m):
+        src = Path(re.sub(r"^tmp/build/[^/]+/", "", m[2]))
+        src = src.with_suffix("")
+        if src.suffix == ".c" and src.exists() and cc_of.cst8_first(src.read_text(), ver_m[1] if ver_m else None):
+            return f"{m[1]}{m[2]}(.rodata);\n{m[1]}{m[2]}(.rodata.cst8);\n{m[1]}{m[2]}(.rodata.cst4);\n"
+        return m[0]
+    text = re.sub(r"^(\s*)(\S+\.c\.o)\(\.rodata\);\n\s*\S+\.c\.o\(\.rodata\.cst4\);\n\s*\S+\.c\.o\(\.rodata\.cst8\);\n",
+                  cst8_first, text, flags=re.M)
     # C++ template instances and vtables are COMDAT (.gnu.linkonce.*) sections, which gcc 3.3 emits after
     # the object's own section; take them with it (the default /DISCARD/ would silently drop them).
     text = re.sub(r"^(\s*\S+\.c\.o)\(\.text\);", r"\1(.text .text.* .gnu.linkonce.t.*);", text, flags=re.M)
