@@ -2355,7 +2355,25 @@ void func_0000DB98(void *arg0) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBD0);
 
+#if FW_VERSION == 100
+// symbol: func_0000DDC0
+void PhStartItemTask(PhListOwner2 *o) {
+    PhItem *it = func_0000EE48(o);
+
+    if (it == 0) {
+        return;
+    }
+    if (it->IsBusy() == 0) {
+        D_00031B48 = (PhotoTask *) new PhItemTask0(o->list);
+        ((PhItemTask *) D_00031B48)->Start(it);
+    } else if (it->IsBusy() == 1) {
+        D_00031B48 = (PhotoTask *) new PhItemTask1(o->list);
+        ((PhItemTask *) D_00031B48)->Start(it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DDC0);
+#endif
 
 #if FW_VERSION == 100
 void func_0000DE8C(s32 close) {

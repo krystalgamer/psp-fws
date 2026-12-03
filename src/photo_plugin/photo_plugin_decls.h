@@ -1930,6 +1930,10 @@ void PhPlaneListInit(PhPlaneList *o) __asm__("func_00025984");
 void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
 #endif
 
+#ifdef __cplusplus
+s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000372C");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -2213,6 +2217,30 @@ void PhArrOwnerDtor(PhArrOwner *o) __asm__("func_00013350");
 void PhArrOwnerDtor2(PhArrOwner *o) __asm__("func_000225C8");
 #endif
 
+#ifdef __cplusplus
+/* the two tasks started on an item (vtables D_00024598 / D_00024588; real classes unknown) */
+class PhItemTask {
+public:
+    virtual void Start(PhItem *it);
+    virtual void Term();        /* +0x4 */
+    s32 unk4;
+    paf::PhXmList *list;        /* +0x8 */
+    s32 unkC;
+    PhItemTask(paf::PhXmList *l) : unk4(0), list(l) {}
+};
+class PhItemTask0 : public PhItemTask {
+public:
+    PhItemTask0(paf::PhXmList *l) : PhItemTask(l) {}
+    virtual void Start(PhItem *it);
+};
+class PhItemTask1 : public PhItemTask {
+public:
+    PhItemTask1(paf::PhXmList *l) : PhItemTask(l) {}
+    virtual void Start(PhItem *it);
+};
+void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
+#endif
+
 #ifndef __cplusplus
 typedef struct Arr_0000970C Arr_0000970C;
 typedef struct Arr_0000970CAlloc Arr_0000970CAlloc;
@@ -2281,6 +2309,9 @@ typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
 typedef struct PhItemList PhItemList;
+typedef struct PhItemTask PhItemTask;
+typedef struct PhItemTask0 PhItemTask0;
+typedef struct PhItemTask1 PhItemTask1;
 typedef struct PhJobBuf PhJobBuf;
 typedef struct PhLoadedMap PhLoadedMap;
 typedef struct PhMapIt PhMapIt;
@@ -2590,6 +2621,24 @@ struct PhItem {
 };
 struct PhItemList {
     void *vptr;
+};
+struct PhItemTask {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+};
+struct PhItemTask0 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+};
+struct PhItemTask1 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
 };
 struct PhJobBuf {
     void *vptr;
@@ -3836,11 +3885,13 @@ void sce_paf_private_qsort(void *base, u32 n, u32 size, s32 (*cmp)(const void *,
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 f32 sce_paf_private_sqrtf(f32 x);
 char *sce_paf_private_strcat(char *d, const char *s);
+char *sce_paf_private_strchr(const char *s, int c);
 s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
 M2C_UNK sce_paf_private_strcpy(s32);
 /* the same with both arguments (the one-argument callers forward their second argument) */
 char *PhotoStrcpy(char *d, const char *s) __asm__("sce_paf_private_strcpy");
 s32 sce_paf_private_strlen(s32);
+int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 M2C_UNK sce_paf_private_wcscmp(s32, s32);
 s32 sce_paf_private_wcslen(s32);
 struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67(...);
