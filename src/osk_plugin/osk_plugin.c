@@ -3275,11 +3275,41 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005E70);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00004C70);
+void func_00004C70(s32 arg0, s32 show)
+{
+    if (show != 0) {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011854))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001185C))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011868))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011870))->ShowFade(300.0f, 1, 0);
+    } else {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011854))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001185C))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011868))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011870))->HideFade(300.0f, 1, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_00004DE0(s32 arg0, s32 show)
+{
+    if (show != 0) {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001187C))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011888))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011894))->ShowFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_000118A0))->ShowFade(300.0f, 1, 0);
+    } else {
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_0001187C))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011888))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_00011894))->HideFade(300.0f, 1, 0);
+        ((paf::PhWidget *) D_0000F140->FindWidget(D_000118A0))->HideFade(300.0f, 1, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004DE0);
+#endif
 #endif
 
 #if FW_VERSION == 100
