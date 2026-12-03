@@ -1716,7 +1716,33 @@ s32 func_00004D08(void)
     return scePaf_BB3CBD19(D_0001F320, key, -1);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00004D68);
+const u16 *func_00004D68(void)
+{
+    char name[0x31];
+    volatile s32 work;  /* volatile: its frame slot is assigned at the declaration (before city) */
+    s32 city;
+    s32 page;
+    s32 n1;
+    s32 n2;
+    s32 entry;
+    const u16 *str;
+    s32 len;
+
+    sce_paf_private_memset(name, 0, sizeof(name));
+    if (sceVshCommonUtil_BA7237F4(name) != 0) {
+        return 0;
+    }
+    func_00016C3C(name, &city);
+    paf::View *view = D_0001F320;
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = view->resource;
+    PAF_Resource_GetPageNodeByID(res, (s32) D_0001B1D0, &page);
+    PAF_Resource_DOMGetNodeChildByPos(res, page, 0, &n1);
+    PAF_Resource_DOMGetNodeChildByPos(res, n1, 0, &n2);
+    PAF_Resource_DOMGetNodeChildByPos(res, n2, city, &entry);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(entry), lang, (void *) &work, &str, &len);
+    return str;
+}
 
 void func_00004E4C(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::GetChild(1);
