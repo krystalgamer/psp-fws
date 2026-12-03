@@ -24,6 +24,11 @@ public:
     static int ShadowRender();
 };
 }
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+}
+}
 struct Slot6Obj {
     char pad[0x18];
     int (*f18)(Slot6Obj *);
@@ -358,9 +363,21 @@ extern "C" s32 func_00003000(void) {
     return 2;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003068);
+extern "C" void func_00003068(s32 arg0) {
+    const float t = 200.0f;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    if (w) {
+        w->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000030DC);
+extern "C" void func_000030DC(s32 arg0) {
+    const float t = 200.0f;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    if (w) {
+        w->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000314C);
 
@@ -498,7 +515,12 @@ void func_000076D0(void *arg0) {
     M2C_FIELD(*(void **)(temp_v0), M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, M2C_UNK), 0x7C)(temp_v0, 3, 0x18, 3);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000773C);
+extern "C" void func_0000773C(paf::PhWidget *arg0) {
+    const float t = 200.0f;
+    arg0->KillTimerCB(4);
+    arg0->SetAnim(0x1000003, t, t, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    vsh::ShowButtonNavigation_Back(true);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
 
@@ -611,7 +633,13 @@ extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
     ((paf::PhWidget *) arg0->FindChild((char const *) &D_00061360, 0))->SetFocus(0, false);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A3A8);
+extern "C" void func_0000A3A8(paf::PhWidget *arg0, void *arg1) {
+    const float t = 200.0f;
+    if (!((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+        arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C2B8);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A42C);
 
@@ -661,7 +689,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AC70);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AFB4);
+extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
+    arg0->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
+    arg0->KillTimerCB(0x1000002);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B014);
 
