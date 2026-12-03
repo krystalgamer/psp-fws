@@ -161,7 +161,10 @@ s32 func_00030AF8(struct Unk_func_00030AF8_0 *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030B34);
+extern "C" void func_0003111C_a(s32) __asm__("func_0003111C");
+void func_00030B34(s32 arg0) {
+    func_0003111C_a(*(s32 *) (arg0 + 4));
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030B50);
 
@@ -281,7 +284,13 @@ void func_00030F48(u32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030F74);
+s32 func_00030F74(s32 *arg0, s32 *arg1) {
+    s32 d = arg0[0] - arg1[0];
+    if (d != 0) {
+        return d;
+    }
+    return arg0[1] - arg1[1];
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030F9C);
 

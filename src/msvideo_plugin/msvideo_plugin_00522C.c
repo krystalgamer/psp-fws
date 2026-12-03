@@ -1467,7 +1467,20 @@ s32 func_00008CB4(struct Unk_func_00008CB4_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00008CB4(struct Unk_func_00008CB4_0 *arg0) {
+    s32 p = *(s32 *) ((s32) arg0 + 0x24);
+    if (p != 0) {
+        *(s32 *) ((s32) arg0 + 0x2C) = *(s32 *) (p + 0x44C);
+    }
+    *(s32 *) ((s32) arg0 + 0x24) = 0;
+    *(s32 *) ((s32) arg0 + 0x28) = 0;
+    *(s32 *) ((s32) arg0 + 0x34) = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CB4);
+#endif
 #endif
 
 #if FW_VERSION < 280
@@ -3357,7 +3370,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D3AC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D428);
+void func_0000D428(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    ((paf::SurfaceRCPtr<Rc_00002888> *) arg0)->AddRef();
+}
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
@@ -3645,7 +3661,12 @@ s32 func_00011704(struct Unk_func_00011704_0 *arg0, s32 arg1) {
 Class_00062A70::~Class_00062A70() {
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011748);
+extern "C" int func_00011748(paf::PhWidget *arg0, const char *arg1) {
+    if (D_00065C9C == (s32) arg1) {
+        return 1;
+    }
+    return arg0->paf::PhWidget::IsInherit(arg1);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3673,7 +3694,12 @@ Class_00062998::~Class_00062998() {
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011800);
+extern "C" int func_00011800(paf::PhButton *arg0, const char *arg1) {
+    if (D_00065CA0 == (s32) arg1) {
+        return 1;
+    }
+    return arg0->paf::PhButton::IsInherit(arg1);
+}
 #endif
 
 #if FW_VERSION < 201

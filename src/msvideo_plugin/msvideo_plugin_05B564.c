@@ -215,7 +215,11 @@ s32 func_00041FA8(void *arg0, s32 arg1) {
     return func_00025324(M2C_FIELD(arg0, s32 *, 4), ~arg1) == 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041FCC);
+s32 func_00041FCC(s32 arg0) {
+    s32 x;
+    func_00025458(*(s32 *) (arg0 + 4), &x);
+    return x;
+}
 #endif
 
 #if FW_VERSION < 280

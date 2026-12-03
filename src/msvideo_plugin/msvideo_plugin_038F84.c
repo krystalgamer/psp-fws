@@ -497,12 +497,14 @@ s32 func_0002C6D0(s32 arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
+s32 func_0002E5BC_a(s32) __asm__("func_0002E5BC");
+
 s32 func_0002C6FC(s32 arg0) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0002E5BC(arg0);
+        var_v1 = func_0002E5BC_a(arg0);
     }
     return var_v1;
 }
