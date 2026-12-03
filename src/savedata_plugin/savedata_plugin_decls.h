@@ -810,6 +810,13 @@ struct SuCb12 {
 };
 #endif
 
+typedef struct SuLog {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    s32 (*printf)(const char *fmt, ...);
+} SuLog;
+
 typedef struct SuRdr {
     u8 unk0[0xC];
     char dir[0xE0];
@@ -2088,6 +2095,7 @@ extern const char D_00022838[];  /* "libsavedata.c" */
 extern const char D_0002287C[];  /* "pDirName != NULL" */
 extern const char D_000228C8[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_000228D4[];  /* "%s/%s" */
+extern const char D_000228DC[];  /* "%s" */
 extern M2C_UNK D_00022908;
 extern char D_00022914[];  /* "PARAM.SFO" */
 extern M2C_UNK D_00022B18;
@@ -2137,6 +2145,7 @@ extern const char xp_D_000253C8[];  /* "libsavedata.c" */
 extern const char xp_D_0002540C[];  /* "pDirName != NULL" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
+extern const char xp_D_0002546C[];  /* "%s" */
 extern M2C_UNK xp_D_00025498;
 extern const char xp_D_000254A4[];  /* "PARAM.SFO" */
 extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
@@ -2811,7 +2820,7 @@ void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1);
 s32 func_0001393C(s32 arg0, u32 arg1);
 void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2);
 s32 func_000139C4(s32 arg0);
-s32 func_00013B3C(s32 arg0);
+s32 func_00013B3C(SuRdr *p);
 s32 func_00013C24(struct Unk_func_00013C24_0 *arg0, struct Unk_func_00013C24_1 *arg1);
 s32 func_00013C5C(void *arg0);
 void func_00013C88(void);
@@ -2827,11 +2836,13 @@ s32 func_00013DEC(void);
 s32 func_00013E50(SuPair120 *p);
 s32 func_00013E84(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00013EBC(void *o, char *buf, s32 size);
+s32 func_00013F38(SuRdr *p, const char *dir);
 s32 func_00014038(s32, s32, s32, s32, s32);
+s32 func_00014040(void *self, const char *dir);
 s32 func_00014144(s32 a, s32 b);
 s32 func_00014174(s32 a, s32 b);
 s32 func_000141A4(s32 a, s32 b);
-s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
+s32 func_000141D4(const char *dir, const char *tag, s32 a, s32 b);
 s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32 arg0);
 s32 func_00014358(const char *name, void *out);
@@ -3010,6 +3021,7 @@ s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
 s32 sceKernelDeleteVpl(s32 uid);
 s32 sceKernelFreeVpl(s32 uid, void *data);
+s32 sceKernelGetSystemTime(void *clock);
 s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);

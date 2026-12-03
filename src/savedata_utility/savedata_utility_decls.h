@@ -2316,6 +2316,7 @@ extern const char D_000253C8[];  /* "libsavedata.c" */
 extern const char D_0002540C[];  /* "pDirName != NULL" */
 extern const char D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025464[];  /* "%s/%s" */
+extern const char D_0002546C[];  /* "%s" */
 extern M2C_UNK D_00025498;
 extern const char D_000254A4[];  /* "PARAM.SFO" */
 extern const char D_000254C4[];  /* "pDirName != NULL" */
@@ -2977,8 +2978,9 @@ s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2);
 #endif
 s32 func_00012CD0(void *o, char *buf, s32 size);
 s32 func_00012CF0(s32 arg0);
+s32 func_00012D4C(SuRdr *p, const char *dir);
 s32 func_00012E04(s32, s32, s32, s32);
-void func_00012E54(void *self, char *dir);
+s32 func_00012E54(void *self, const char *dir);
 void func_00012E6C(void *dst, void *src);
 void func_00012ED4(void *arg0);
 void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2);
@@ -3259,11 +3261,13 @@ s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
+s32 sceIoRmdir(const char *path);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);
 s32 sceKernelCreateVpl(const char *name, s32 part, s32 attr, u32 size, void *opt);
 s32 sceKernelDeleteVpl(s32 uid);
 s32 sceKernelFreeVpl(s32 uid, void *data);
+s32 sceKernelGetSystemTime(void *clock);
 s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
 s32 scePaf_BB3CBD19(s32, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
@@ -3283,6 +3287,7 @@ s32 sce_paf_private_printf(const void *fmt, ...);
 M2C_UNK sce_paf_private_qsort(...);
 s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 s32 sce_paf_private_strlen(s32);
+s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 s32 sce_paf_private_wcslen(s32);
 
 #ifdef __cplusplus
