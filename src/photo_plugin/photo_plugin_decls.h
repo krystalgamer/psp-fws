@@ -2043,6 +2043,14 @@ s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000
 #endif
 
 #ifdef __cplusplus
+s32 PhListFocus3(s32 list, s32 a, s32 b) __asm__("func_0000C2A8");
+void PhViewerPrepare(void *v) __asm__("func_00003C40");
+void PhViewerBack(void **v) __asm__("func_00004028");
+void PhViewerClose(void *v) __asm__("func_00007EA8");
+void PhViewerUnzoom(void *v) __asm__("func_0001B74C");
+#endif
+
+#ifdef __cplusplus
 void PhCloseF680(void *p, s32 a) __asm__("func_0000F680");
 /* the host interface's fade callbacks (+0x2C/+0x34) */
 struct PhHostFade {

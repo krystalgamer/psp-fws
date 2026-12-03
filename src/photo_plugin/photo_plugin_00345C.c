@@ -162,7 +162,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003C40);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003F04);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00004028);
+// symbol: func_00004028
+void PhViewerBack(void **v) {
+    void *l = v[1];
+
+    PhViewerPrepare(v);
+    PhListFocus3((s32) l, 0, 1);
+}
 
 void func_00017AD4(struct Unk_func_00017AD4_0 *arg0, s32 arg1) {
     s32 *mode = (s32 *) ((u8 *) arg0 + 0x14);

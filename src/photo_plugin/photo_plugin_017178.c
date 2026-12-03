@@ -1421,7 +1421,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007E50);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007EA8);
+// symbol: func_00007EA8
+void PhViewerClose(void *v) {
+    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+        func_00012108(D_00031DE0, 0);
+    }
+    PhViewerSuspend(v, 0.3f);
+    if (M2C_FIELD(v, u8 *, 0x1D) != 0) {
+        PhViewerUnzoom(v);
+    }
+    if (M2C_FIELD(v, u8 *, 0x1E) != 0) {
+        ((PhViewer *) v)->CloseZoom();
+    }
+    PhListFocus3(M2C_FIELD(v, s32 *, 4), 0, 1);
+    paf::View *p = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (p != NULL) {
+        p->PlaySound(D_00022A0C);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2623,7 +2640,20 @@ void PhDeleteDone(s32 r, PhDelReq *q) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ED4C);
 #endif
 
+#if FW_VERSION < 150
+// symbol: func_0000EE48
+PhItem *func_0000EE48(PhListOwner2 *o) {
+    paf::PhXmList *l = o->list;
+    s32 i = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+
+    if (i >= 0 && i < (s32) o->items->Count()) {
+        return o->items->GetItem(i);
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EE48);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EED4);
 #endif
