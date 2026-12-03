@@ -2287,7 +2287,32 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C7A0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000C974
+void PhListReset(PhListOwner2 *o) {
+    func_00005100((struct Unk_func_00003DCC_0 *) o->items);
+    o->list->KillTimerCB(2);
+    func_0000D1D4((s32) o);
+    for (u32 i = 0; i < o->items->Count(); i++) {
+        PhItem *it = o->items->GetItem(i);
+        PhotoTask *t = (PhotoTask *) it->owned;
+
+        if (t != NULL) {
+            t->Term();
+            operator delete(t);
+            func_0001A2C0(it, 0);
+        }
+        if (it->IsBusy() == 0) {
+            func_00004460((struct Unk_func_00004460_0 *) it);
+            func_000182F8_v100(it);
+        }
+    }
+    paf::PhXmList *l = o->list;
+    ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C974);
+#endif
 
 #if FW_VERSION < 150
 void func_0000CAA8(PhWidgetHolder *h, u8 show) {
@@ -2335,7 +2360,26 @@ void func_0000CBD8(PhWidgetHolder *h) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CBD8);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0000CC30
+void PhListHide(PhListPage *pg, bool anim, vec4 pos) {
+    pg->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    pg->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+    if (anim) {
+        paf::PhXmList *l = pg->list;
+        pg->list->IconMove(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, pos, 200.0f, 0.0f, true);
+    }
+    if (pg->holder != NULL) {
+        func_0000CAA8(pg->holder, 0);
+    }
+    func_00010BC8(0xB);
+    if (pg->menu != 0) {
+        vsh::OptionMenu::Hide();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CC30);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CD38);
 #endif
@@ -2697,7 +2741,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F8C8);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F9E0);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0001FFA8
+void PhOpenInfo(void) {
+    if (D_00031B40 != NULL) {
+        PhViewerSuspend(D_00031B40, 0.0f);
+    }
+    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+        func_00012108(D_00031DE0, 0);
+    }
+    sceVshCommonGui_D4353F96(((paf::View *) D_00031B30)->GetTexture(D_000308A4),
+                             scePaf_BB3CBD19(D_00031B30, D_000308B8, -1), 0);
+    ((paf::View *) D_00031B30)->PageOpen(D_000308D0, 0, 0);
+    ((paf::View *) D_00031B30)->PageActivate(D_000308D0);
+    vsh::ShowButtonNavigation_Back(true);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FFA8);
+#endif
 
 #if FW_VERSION == 100
 void func_00020250(void *p) {

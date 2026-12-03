@@ -55,7 +55,9 @@ public:
     int Redraw(int);
     int FocusGlobal(float);
     int FocusLocal(float);
-    int SetOtherItemAlpha(float, float, float);
+    void SetOtherItemAlpha(float, float, float);
+    void SetLabelAlpha(float alpha, float time, float delay);
+    void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -99,8 +101,11 @@ struct ImageExtent {
     s32 w;
     s32 h;
 };
+enum ImageFormat {};
 class Image {
 public:
+    static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
+    ImageExtent GetOriginalExtent() const;
     int UnLoad();
     ~Image();
     u8 unk0[0x2C];
@@ -1837,12 +1842,14 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
-    virtual void v20();
+    virtual s32 Orientation();      /* +0x20 */
     virtual PhNamed *GetEntry();    /* +0x24 */
-    u8 unk4[0x20];
+    u8 unk4[0x18];
+    paf::ImageExtent size;          /* +0x1C */
     s32 unk24;
     u16 orient;                     /* +0x28 */
     u16 GetOrient() __asm__("func_0001A534");
+    paf::ImageExtent GetSize() __asm__("func_0001A430");
 };
 /* the loader state reached through +0x54 -> +0x14: the map once loaded (real class unknown) */
 struct PhLoadState {
@@ -1860,6 +1867,40 @@ public:
     u8 unk2A[0x2A];
     PhLoadInfo *info;           /* +0x54 */
     u16 GetOrient2() __asm__("func_0001D924");
+};
+#endif
+
+#ifdef __cplusplus
+class PhAsyncLoader;
+/* a waiter for the second load stage (cb, arg, next) */
+struct PhStageWaiter {
+    void (*cb)(s32 arg);
+    s32 arg;
+    PhStageWaiter *next;
+};
+/* a waiter of PhAsyncLoader (cb, arg, next) */
+struct PhLoaderWaiter {
+    void (*cb)(PhAsyncLoader *l, s32 result, s32 arg);
+    s32 arg;
+    PhLoaderWaiter *next;
+};
+/* an object loaded by a job, with waiters (real class unknown) */
+class PhAsyncLoader {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual s32 Result();           /* +0x14 */
+    u8 unk4[0x24];
+    s32 state;                      /* +0x28: 1 loading, 2+ done */
+    s32 unk2C;
+    PhLoaderWaiter *waiters;        /* +0x30 */
+    PhStageWaiter *stageWaiters;   /* +0x34 */
+    s32 job;                        /* +0x38 */
+    void LoadStage(void (*cb)(s32 arg), s32 arg) __asm__("func_0000529C");
+    void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) __asm__("func_0001B280");
 };
 #endif
 
@@ -1899,6 +1940,14 @@ struct PhImgItem {
     s32 nobjs;                  /* +0x1C */
 };
 Str_0000389C PhImgItemName(PhImgItem *it) __asm__("func_0001FA64_v100");
+#endif
+
+#ifdef __cplusplus
+s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
+extern char D_000308A4[];
+extern char D_000308B8[];
+void PhViewerSuspend(void *v, float t) __asm__("func_000072C0");
+void PhOpenInfo(void) __asm__("func_0001FFA8");
 #endif
 
 #ifdef __cplusplus
@@ -2003,6 +2052,19 @@ struct PhHostFade {
     void (*FadeB)(s32 a, float t);  /* +0x34 */
 };
 void PhCloseAll(bool f) __asm__("func_0000C548");
+#endif
+
+#ifdef __cplusplus
+/* a list page: its list, an option-menu flag and a holder (real class unknown) */
+struct PhListPage {
+    s32 unk0;
+    paf::PhXmList *list;        /* +0x4 */
+    s32 unk8;
+    u8 menu;                    /* +0xC */
+    PhWidgetHolder *holder;     /* +0x10 */
+};
+void PhListHide(PhListPage *pg, bool anim, vec4 pos) __asm__("func_0000CC30");
+void PhListShow(PhListPage *pg, bool anim) __asm__("func_0000CD38");
 #endif
 
 #ifdef __cplusplus
@@ -2387,6 +2449,8 @@ void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_
 void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
 void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000F3EC");
 extern char D_00023FE0[];
+void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
+PhItem *PhPrevItem(PhItem *self) __asm__("func_000107EC");
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
@@ -2453,6 +2517,7 @@ typedef struct Framework Framework;
 typedef struct Image Image;
 typedef struct PArr_00018B30 PArr_00018B30;
 typedef struct PhAppear PhAppear;
+typedef struct PhAsyncLoader PhAsyncLoader;
 typedef struct PhBusyObj PhBusyObj;
 typedef struct PhHandler PhHandler;
 typedef struct PhInfoList PhInfoList;
@@ -2756,6 +2821,9 @@ struct PArr_00018B30 {
 struct PhAppear {
     void *vptr;
 };
+struct PhAsyncLoader {
+    void *vptr;
+};
 struct PhBusyObj {
     void *vptr;
 };
@@ -2844,12 +2912,14 @@ struct PhNumSpin {
 };
 struct PhOrientItem {
     void *vptr;
-    u8 unk4[0x20];
+    u8 unk4[0x18];
+    u8 pad1C[0x8];
     s32 unk24;
 };
 struct PhOrientItem2 {
     void *vptr;
-    u8 unk4[0x20];
+    u8 unk4[0x18];
+    u8 pad1C[0x8];
     s32 unk24;
     u8 pad28[0x2];
     u8 unk2A[0x2A];

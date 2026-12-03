@@ -501,7 +501,41 @@ s32 func_0001A420(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x24 + LAYOUT_150_M4)) == 2;
 }
 
+#if FW_VERSION == 100
+// symbol: func_0001A430
+paf::ImageExtent PhOrientItem::GetSize() {
+    if (size.w == 0 && size.h == 0) {
+        paf::Image *img = paf::Image::Open(GetEntry()->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
+
+        if (img != NULL) {
+            paf::ImageExtent e = img->GetOriginalExtent();
+
+            delete img;
+            s32 r = Orientation();
+            switch (r) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            default:
+                size = e;
+                break;
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                size.w = e.h;
+                size.h = e.w;
+                break;
+            }
+        }
+    }
+    paf::ImageExtent r = size;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
+#endif
 
 #if FW_VERSION == 100
 // symbol: func_0001A534
@@ -973,7 +1007,38 @@ VStrN PhPathTail(void *self, const Str_0000389C *path) {
     return func_0000394C((const VStr *) path, i + 1, -1);
 }
 
+#if FW_VERSION == 100
+// symbol: func_0001B280
+void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
+    if (state < 2) {
+        if (cb != 0) {
+            PhLoaderWaiter *w = new PhLoaderWaiter;
+
+            w->next = 0;
+            w->cb = cb;
+            w->arg = arg;
+            if (waiters != 0) {
+                PhLoaderWaiter *p = waiters;
+
+                while (p->next != 0) {
+                    p = p->next;
+                }
+                p->next = w;
+            } else {
+                waiters = w;
+            }
+        }
+        if (state != 1) {
+            job = (s32) Job_Start(0, (void (*)(void ***)) func_000194C4, this, -1, -1, (M2C_UNK *) func_0001B880);
+            state = 1;
+        }
+    } else if (cb != 0) {
+        cb(this, Result(), arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B280);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -1054,7 +1119,42 @@ void func_0001B52C(s32 arg0) {
     func_0000529C(arg0, 0, 0);
 }
 
+#if FW_VERSION == 100
+// symbol: func_0000529C
+void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
+    if (state < 4) {
+        if (cb != 0) {
+            PhStageWaiter *w = new PhStageWaiter;
+
+            w->next = 0;
+            w->cb = cb;
+            w->arg = arg;
+            if (stageWaiters != 0) {
+                PhStageWaiter *p = stageWaiters;
+
+                while (p->next != 0) {
+                    p = p->next;
+                }
+                p->next = w;
+            } else {
+                stageWaiters = w;
+            }
+        }
+        if (state != 3) {
+            if (state < 2) {
+                When((void (*)(PhAsyncLoader *, s32, s32)) func_0001B52C, 0);
+            } else {
+                job = (s32) Job_Start(0, (void (*)(void ***)) func_0001951C, this, -1, -1, (M2C_UNK *) func_00019544);
+                state = 3;
+            }
+        }
+    } else if (cb != 0) {
+        cb(arg);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0000529C);
+#endif
 #endif
 
 #if FW_VERSION == 103
