@@ -1614,6 +1614,11 @@ public:
         len = 0;
         Assign(s, n);
     }
+    VStrN(const VStr &o) {
+        buf = &PRX_ZERO;
+        len = 0;
+        VStr::operator=(o);
+    }
     ~VStrN(); /* = one of the Str_* D1s (not called here) */
 };
 /* VStr plus its (inline) copy ctors */
@@ -1704,6 +1709,18 @@ struct PhJobReq {
     s32 unk8;
     s32 unkC;
 };
+/* a tree node owning a PhJobBuf (parent/left/right; real class unknown) */
+struct PhBufNode {
+    PhBufNode *parent;
+    PhBufNode *left;
+    PhBufNode *right;
+    PhJobBuf val;               /* +0xC */
+};
+struct PhBufTree {
+    PhBufNode *root;
+    s32 count;
+};
+void PhBufTreeClear(PhBufTree *t) __asm__("func_00012C1C");
 void PhJobForget(s32 job) __asm__("func_00011848");
 void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) __asm__("func_00010C18");
 #endif

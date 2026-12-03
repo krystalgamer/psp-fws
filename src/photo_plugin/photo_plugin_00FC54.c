@@ -117,7 +117,7 @@ s32 func_00012230(void *arg0, s32 arg1) {
     return temp_v0 == 0;
 }
 
-__asm__(".globl _ZN8PhJobBufD1Ev\n_ZN8PhJobBufD1Ev = func_000127FC\n");
+__asm__("_ZN8PhJobBufD1Ev = func_000127FC\n");
 
 // symbol: func_00010C18
 void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) {

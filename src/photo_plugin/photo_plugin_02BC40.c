@@ -887,7 +887,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B180);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B1E8);
+// symbol: func_0001B1E8
+VStrN PhPathTail(void *self, const Str_0000389C *path) __asm__("func_0001B1E8");
+
+VStrN PhPathTail(void *self, const Str_0000389C *path) {
+    s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
+
+    if (i < 0) {
+        return VStrN(*(const VStr *) path);
+    }
+    return func_0000394C((const VStr *) path, i + 1, -1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B280);
 #endif
