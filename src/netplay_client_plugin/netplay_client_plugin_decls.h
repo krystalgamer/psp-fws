@@ -12,35 +12,6 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class PhScene : public PhWidget {
-public:
-    static const char *WidgetType();
-};
-class PhList : public PhWidget {
-public:
-    int PushBackItem(int n);
-};
-class PhMenuList : public PhList {
-public:
-    static const char *WidgetType();
-
-    u8 unk4[0x6D0 - 4];
-    s32 unk6D0; /* 0x6D0 (1.00) */
-};
-/* checked downcast of a widget (NULL if it is not a T) */
-template <class T> inline T *WidgetCast(PhWidget *w) {
-    if (w != 0 && w->vIsInherit(T::WidgetType())) {
-        return (T *) w;
-    }
-    return 0;
-}
-}
-}
-#endif
-
-#ifdef __cplusplus
 /* a string-like buffer (char; empty = the PRX_ZERO sentinel), real name unknown */
 class VStr {
 public:
@@ -70,19 +41,6 @@ typedef struct NcpCallbacks {
     void *unk0[6];
     void (*unk18)(s32 event);
 } NcpCallbacks;
-
-#ifdef __cplusplus
-extern "C++" {
-namespace paf {
-class Framework {
-public:
-    static Framework *Instance();
-    u8 unk0[0x90];
-    s32 unk90;      /* +0x90 (1.00): the system language */
-};
-}
-}
-#endif
 
 /* SceKernelLMOption */
 typedef struct NcpLMOption {
@@ -135,61 +93,6 @@ typedef struct NcpVersion {
 } NcpVersion;
 
 #ifdef __cplusplus
-/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
-namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    u32 type;
-    union {
-        u32 unk8;
-        u8 code;   /* low byte of unk8 */
-    };
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int ShowButtonNavigation_Back(bool);
-    int ShowButtonNavigation_Enter(bool);
-    void Infobar_Close();
-}
-}
-extern "C++" {
-namespace vsh {
-    int BusyIcon_Inc();
-    int GetString_Back();
-}
-}
-enum Locale {};
-extern "C++" {
-namespace vsh {
-    int GetString_Back(Locale);
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-#if FW_VERSION != 100
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-}
-}
-#endif
-#endif
-
-#ifdef __cplusplus
 /* PageManager's callback table (real name unknown) */
 struct PmCallbacks {
     void (*onReturnTop)(int a);
@@ -216,10 +119,19 @@ public:
 
 #ifdef __cplusplus
 /* the string VStr with its destructor (only its D1 is in the binary) */
+/* the (empty) allocator argument of a string constructor; its temporary takes a frame slot */
+class NcpStrAlloc {
+public:
+    ~NcpStrAlloc() {}
+};
 class Str_00000480 : public VStr {
 public:
     s32 unk8;
     Str_00000480() {
+        buf = &PRX_ZERO;
+        len = 0;
+    }
+    Str_00000480(const NcpStrAlloc &a) {
         buf = &PRX_ZERO;
         len = 0;
     }
@@ -239,6 +151,10 @@ public:
         Assign(s);
     }
     ~Str_00000480();
+    Str_00000480 &operator=(const Str_00000480 &o) {
+        VStr::operator=(o);
+        return *this;
+    }
 };
 #endif
 
@@ -293,78 +209,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
-/* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
-class Class_0000E6C0_2 {
-public:
-    Class_0000E6C0_2(int n);
-    /* inline (inlined into ~Class_0000E6C0); out of line in netplay_client_plugin_pmbase.c */
-#ifdef NCP_CLASS_0000E6C0_2_DTOR
-    virtual ~Class_0000E6C0_2();
-#else
-    virtual ~Class_0000E6C0_2() {}
-#endif
-    /* vtable slots 8..14 (the vtable itself is data; slot 14 is PageManager::ReturnTopmenu(int) in later versions) */
-    virtual void vfunc8();
-    virtual void vfuncC();
-    virtual void vfunc10();
-    virtual int ReturnTopmenu(int a);
-
-    paf::View *unk4;
-    paf::View *unk8; /* system_plugin */
-    paf::View *unkC; /* topmenu_plugin */
-    struct NcpListener {
-        void *unk0[7];
-        void (*unk1C)(paf::View *view);
-        void (*unk20)(paf::View *view);
-        void *unk24[2];
-        void (*unk2C)(u8 a, float f);
-        void *unk30;
-        void (*unk34)(u8 a);
-    } *unk10;          /* system_plugin interface 1 */
-    NcpSysIface *unk14; /* topmenu_plugin interface 1 */
-    s32 unk18;
-    s32 unk1C;
-    Arr_00006CF4 arr; /* 0x20 */
-    void Dump() __asm__("func_00005110");
-    s32 PopPage() __asm__("func_00006C30");
-    s32 PushPage(const char *page) __asm__("func_00006B24");
-    s32 ReplacePage(const char *page) __asm__("func_00004FCC");
-    void Init(paf::View *view) __asm__("func_000069EC");
-};
-class Class_0000E6C0 : public Class_0000E6C0_2 {
-public:
-    Class_0000E6C0(int n);
-    virtual ~Class_0000E6C0();
-};
-#else
-/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
-class Class_0000E6C0_2 {
-public:
-    virtual ~Class_0000E6C0_2();
-};
-/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
-class Class_0000E6C0 {
-public:
-    virtual ~Class_0000E6C0();
-};
-#endif
-#endif
-
-#ifdef __cplusplus
-/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
-class NcpArg {
-public:
-    s32 type;
-    s32 value;
-    Str_00000480 str;
-    u8 unk14[0xC];
-    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
-};
-NcpArg NcpViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
-#endif
-
-#ifdef __cplusplus
 /* the wide string VWStr with its destructor (only its D1 is in the binary) */
 class Str_00003E08 : public VWStr {
 public:
@@ -405,18 +249,6 @@ struct StrArr_00003E08 {
     void Destroy() __asm__("func_00004C08");
 #endif
 };
-#endif
-
-#ifdef __cplusplus
-#if FW_VERSION == 100
-extern "C++" {
-namespace vsh {
-    Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
-    Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
-    int GetString_Enter(Locale locale);
-}
-}
-#endif
 #endif
 
 #ifdef __cplusplus
@@ -547,10 +379,11 @@ struct VMapLess {
 #ifdef __cplusplus
 /* the map's value (real type unknown; holds a string at +8) */
 struct VMapVal {
-    s32 unk0;
+    void *unk0;      /* not an int (type-based aliasing orders a temporary's stores) */
     s32 unk4;
     Str_00000480 str;
     VMapVal() : unk0(0), unk4(0) {}
+    VMapVal(void *a, s32 b) : unk0(a), unk4(b), str(NcpStrAlloc()) {}
 };
 #endif
 
@@ -620,6 +453,218 @@ public:
 #endif
 
 #ifdef __cplusplus
+void NcpMapDestroy(VMap *m) __asm__("func_000029F8");
+/* 1.00 layout (as dialogmain's) */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        NcpMapDestroy(&this->map);
+    }
+    Str_00000480 name;
+    Str_00000480 module;
+    void (*unk18)(void);
+    s32 unk1C;
+    void (*unk20)(void);
+    Str_00000480 rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+/* the 3 words a plugin module's interface 1 starts with */
+struct NcpPluginIface {
+    void (*unk0)(void);
+    s32 unk4;
+    void (*unk8)(void);
+};
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhScene : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+class PhList : public PhWidget {
+public:
+    int PushBackItem(int n);
+};
+class PhMenuList : public PhList {
+public:
+    static const char *WidgetType();
+
+    u8 unk4[0x6D0 - 4];
+    s32 unk6D0; /* 0x6D0 (1.00) */
+};
+/* checked downcast of a widget (NULL if it is not a T) */
+template <class T> inline T *WidgetCast(PhWidget *w) {
+    if (w != 0 && w->vIsInherit(T::WidgetType())) {
+        return (T *) w;
+    }
+    return 0;
+}
+}
+}
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+/* vtables are data: _ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8, _ZTV14Class_0000E6C0 = D_0000E490 - 8 */
+class Class_0000E6C0_2 {
+public:
+    Class_0000E6C0_2(int n);
+    /* inline (inlined into ~Class_0000E6C0); out of line in netplay_client_plugin_pmbase.c */
+#ifdef NCP_CLASS_0000E6C0_2_DTOR
+    virtual ~Class_0000E6C0_2();
+#else
+    virtual ~Class_0000E6C0_2() {}
+#endif
+    /* vtable slots 8..14 (the vtable itself is data; slot 14 is PageManager::ReturnTopmenu(int) in later versions) */
+    virtual void vfunc8();
+    virtual void vfuncC();
+    virtual void vfunc10();
+    virtual int ReturnTopmenu(int a);
+
+    paf::View *unk4;
+    paf::View *unk8; /* system_plugin */
+    paf::View *unkC; /* topmenu_plugin */
+    struct NcpListener {
+        void *unk0[7];
+        void (*unk1C)(paf::View *view);
+        void (*unk20)(paf::View *view);
+        void *unk24[2];
+        void (*unk2C)(u8 a, float f);
+        void *unk30;
+        void (*unk34)(u8 a);
+    } *unk10;          /* system_plugin interface 1 */
+    NcpSysIface *unk14; /* topmenu_plugin interface 1 */
+    s32 unk18;
+    s32 unk1C;
+    Arr_00006CF4 arr; /* 0x20 */
+    void Dump() __asm__("func_00005110");
+    s32 PopPage() __asm__("func_00006C30");
+    s32 PushPage(const char *page) __asm__("func_00006B24");
+    s32 ReplacePage(const char *page) __asm__("func_00004FCC");
+    void Init(paf::View *view) __asm__("func_000069EC");
+};
+class Class_0000E6C0 : public Class_0000E6C0_2 {
+public:
+    Class_0000E6C0(int n);
+    virtual ~Class_0000E6C0();
+};
+#else
+/* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0_2 {
+public:
+    virtual ~Class_0000E6C0_2();
+};
+/* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
+class Class_0000E6C0 {
+public:
+    virtual ~Class_0000E6C0();
+};
+#endif
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 unk0[0x90];
+    s32 unk90;      /* +0x90 (1.00): the system language */
+};
+}
+}
+#endif
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    u32 type;
+    union {
+        u32 unk8;
+        u8 code;   /* low byte of unk8 */
+    };
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    void Infobar_Close();
+}
+}
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Inc();
+    int GetString_Back();
+}
+}
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    int GetString_Back(Locale);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+#if FW_VERSION != 100
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+}
+}
+#endif
+#endif
+
+#ifdef __cplusplus
+/* paf::View::Argument as returned by GetArg (type, value, string form); paf.h's Argument lacks the string member */
+class NcpArg {
+public:
+    s32 type;
+    s32 value;
+    Str_00000480 str;
+    u8 unk14[0xC];
+    operator int() const __asm__("_ZNK3paf4View8ArgumentcviEv");
+};
+NcpArg NcpViewGetArg(const paf::View *view, const char *name) __asm__("_ZNK3paf4View6GetArgEPKc");
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION == 100
+extern "C++" {
+namespace vsh {
+    Str_00003E08 SetButtonNavigationString_Back(const wchar_t *s);
+    Str_00003E08 SetButtonNavigationString_Enter(const wchar_t *s);
+    int GetString_Enter(Locale locale);
+}
+}
+#endif
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace paf {
 class PhProgress : public PhWidget {
@@ -665,6 +710,7 @@ typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct FixedAlloc FixedAlloc;
 typedef struct Framework Framework;
 typedef struct NcpArg NcpArg;
+typedef struct NcpStrAlloc NcpStrAlloc;
 typedef struct NcpStrLocal NcpStrLocal;
 typedef struct NcpWStrLocal NcpWStrLocal;
 typedef struct PageManager PageManager;
@@ -692,6 +738,9 @@ struct NcpArg {
     void *vptr;
     u8 pad4[0x10];
     u8 unk14[0xC];
+};
+struct NcpStrAlloc {
+    void *vptr;
 };
 struct NcpStrLocal {
     void *vptr;
@@ -810,6 +859,7 @@ extern s32 D_00006D4C[];
 extern s32 D_00006D8C;
 extern paf::PhMenuList *D_00006D90;
 extern s32 D_00006D94;
+extern s32 D_00006D98;
 extern s32 D_00006D9C;
 extern u16 D_00006DA0[];
 extern NcpServerEntry *D_00006EA0;

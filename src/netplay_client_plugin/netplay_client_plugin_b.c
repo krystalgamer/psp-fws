@@ -53,7 +53,42 @@ s32 func_00005874(void) {
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin_b", D_0000E028);
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000680);
+void func_00000680(void) {
+    paf::Module m("flash0:/vsh/module/game_plugin.prx", 0, 0);
+    NcpPluginIface *iface = (NcpPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign("game_plugin");
+    param.module.Assign(D_0000E028);
+    *(NcpPluginIface *) &param.unk18 = *iface;
+    param.rco.Assign("flash0:/vsh/resource/game_plugin.rco");
+    {
+        NcpStrLocal key("action");
+        param.map[key.str] = VMapVal(0, 5);
+    }
+    {
+        NcpStrLocal key("pbp_size");
+        param.map[key.str] = VMapVal(0, D_00006D98);
+    }
+    {
+        NcpStrLocal key("pbp_buffer");
+        param.map[key.str] = VMapVal(0, D_00006D94);
+    }
+    {
+        NcpStrLocal key("sfo_size");
+        param.map[key.str] = VMapVal(0, 0);
+    }
+    {
+        NcpStrLocal key("sfo_buffer");
+        param.map[key.str] = VMapVal(0, 0);
+    }
+    {
+        NcpStrLocal key("callback");
+        param.map[key.str] = VMapVal(0, (s32) func_000009D4);
+    }
+    param.unk34 = 0x31;
+    param.unk4C = 0xC;
+    paf::View::Load(param, 0);
+}
 
 void func_000009D4(void) {
 
