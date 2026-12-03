@@ -1628,6 +1628,7 @@ s32 func_000093CC(s32 arg0);
 s32 func_000093F0(s32, s32, s32);
 s32 func_00009448(const char *path);
 s32 func_000094AC(s32 arg0, s32 idx, s32 n);
+s32 func_000094B4(const char *a, const char *b, const char *c);
 s32 func_0000950C(const char *a, const char *b);
 s32 func_00009548(const char *s, s32 n);
 s32 func_00009568(const char *a, const char *b);

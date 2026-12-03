@@ -1204,7 +1204,16 @@ void func_0000D1C8(s32 *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000849C);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D1E8);
