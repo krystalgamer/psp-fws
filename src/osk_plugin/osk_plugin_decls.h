@@ -45,7 +45,7 @@ public:
     int ShowCaret(bool);
     int CharRight(unsigned int);
     int CharLeft(unsigned int);
-    int EnsureVisible();
+    void EnsureVisible();
     int EraseText(unsigned int, unsigned int);
     int GetCurrentPos() const;
     int GetTextLength() const;
