@@ -457,7 +457,25 @@ s32 func_0000EB0C(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EB74);
+s32 func_0000EB74(const char *src, s32 flag, u16 *dst, u32 max)
+{
+    s32 ret = 0;
+    u32 i;
+    u32 c;
+
+    if (src != 0) {
+        if (flag != 0) {
+            i = 0;
+            while ((c = sceCccDecodeUTF8(&src)) != 0 && i < max - 1) {
+                sceCccEncodeUTF16(&dst, c);
+                i++;
+            }
+            *dst = 0;
+            ret = i + 1;
+        }
+    }
+    return ret;
+}
 
 void func_00007824(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;

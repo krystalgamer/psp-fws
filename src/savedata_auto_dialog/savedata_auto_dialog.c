@@ -2718,7 +2718,25 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000067C8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000068B4);
+s32 func_000068B4(void *self, s32 a, s32 b)
+{
+    switch (func_00001870(self)) {
+    case 2:
+        return func_00006A1C(self, a, b);
+    case 3:
+        return func_00006CC4(self, a, b);
+    case 4:
+        return ((s32 (*)(void *, s32, s32)) func_00006F0C)(self, a, b);
+    case 5:
+        return func_000070E4(self, a, b);
+    case 6:
+        return ((s32 (*)(void *, s32, s32)) func_00004D50)(self, a, b);
+    case 7:
+        return func_00007308(self, a, b);
+    default:
+        return 0x80103008;
+    }
+}
 #endif
 
 #if FW_VERSION == 100

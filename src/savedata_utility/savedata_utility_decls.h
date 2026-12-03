@@ -1784,6 +1784,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a 16-byte array element: an id and a string (copy-constructed in place) */
+struct SuNamedStr {
+    s32 id;
+    SuMem_00000464 name;
+    SuNamedStr(const SuNamedStr &o) : id(o.id) {
+        *(VStr *) &name = *(const VStr *) &o.name;
+    }
+};
+#endif
+
+#ifdef __cplusplus
 /* a growable array of VStr (vector-like), real name unknown */
 class VStrArray {
 public:
@@ -2480,7 +2491,6 @@ extern M2C_UNK func_0000E458;
 extern M2C_UNK func_000124B8;
 extern M2C_UNK func_0001250C;
 extern s32 func_00012AC8;
-extern M2C_UNK func_000173B0;
 
 M2C_UNK D_0001F278(...);
 M2C_UNK D_0001F288(...);
@@ -2615,7 +2625,7 @@ void func_000004D8(void *arg0);
 s32 func_00000850(void *arg0);
 s32 func_000008A4(void *arg0);
 s32 func_000008C0(void *arg0);
-s32 func_000008EC(s32 a, s32 b);
+s32 func_000008EC(s32 a, void *b);
 s32 func_00000A78(struct Unk_func_00000A78_0 *arg0);
 s32 func_00000B08(struct Unk_func_00000B08_0 *arg0);
 void func_00000B14(void *arg0);
@@ -2667,8 +2677,9 @@ void func_00001DF0(struct Unk_func_00001DF0_0 *arg0, s32 arg1, s8 arg2, s8 arg3)
 void func_00001E0C(struct Unk_func_00001E0C_0 *arg0, s32 arg1, s8 arg2, s8 arg3);
 void func_00001EA0(void *arg0, s32 arg1, s8 arg2, s8 arg3);
 void func_00001EBC(void *arg0, s32 arg1, s8 arg2, s8 arg3);
-s32 func_00001FF4(void *);
+s32 func_00001FF4(void *self);
 void func_00002084(struct Unk_func_00002084_0 *arg0, s32 arg1);
+s32 func_000020E0(void *self, s32 a, s32 b);
 void func_000020F4(struct Unk_func_000020F4_0 *arg0, s32 arg1);
 void func_00002114(void *arg0, s32 arg1);
 void func_00002134(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
@@ -2677,17 +2688,21 @@ void func_00002198(void *arg0, s32 arg1);
 s32 func_000021DC(void *arg0);
 void func_000021EC(M2C_UNK **arg0, s32 arg1);
 void func_00002224(M2C_UNK **arg0, s32 arg1);
+s32 func_00002248(void *self, s32 a, s32 b);
 void func_000023E4(s32 arg0, void *arg1);
 s32 func_00002454(void *self);
+s32 func_000024F0(void *self, s32 a, s32 b);
 s32 func_000026C0(void *self);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 s32 func_00002738(s32);
 void func_00002854(M2C_UNK **arg0, s32 arg1);
 s32 func_00002860(void *self);
+s32 func_00002910(void *self, s32 a, s32 b);
 void func_00002A50(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00002AD8(s32 arg0);
 void func_00002AF4(s32 arg0);
 s32 func_00002B10(void *arg0, s32 arg1);
+s32 func_00002B34(void *self, s32 a, s32 b);
 s32 func_00002C84(void *arg0, s32 arg1);
 void func_00002CD0(void *arg0, s32 arg1);
 void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2);
@@ -3079,6 +3094,7 @@ s32 func_00011324(s32);
 s32 func_0001137C(const char *pDirName, s32 type, s32 *size);
 M2C_UNK func_000113AC(s32);
 M2C_UNK func_000113C4(s32);
+s32 func_00011438(s32 n, u32 blk);
 s32 func_000114A8(s32 a, s32 cb, s32 c, s32 d, s32 e);
 s32 func_00011584(s32, s32, s32, s32, s32);
 s32 func_000117A8(s32);
@@ -3205,6 +3221,7 @@ M2C_UNK func_00015320(void *arg0);
 void func_00015374(s32 arg0, s8 arg1);
 M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
+void func_00015404(void *arr, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);
 s32 func_000155C8(void *arr, s32 n);
 s32 func_00015654(void *a, void *b);
@@ -3256,6 +3273,7 @@ void func_00017068(void *self);
 void ***func_000170C4(void ***arg0, struct Unk_func_000170C4_1 *arg1, void **arg2);
 void func_000172AC(M2C_UNK **arg0);
 void func_0001732C(void *arg0, M2C_UNK arg1);
+void func_000173B0(paf::PhWidget *w, paf::PhEvent *e, void *o);
 s32 func_00017598(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);
 s32 func_000175D0(void *arg0);
 s32 func_000175E0(s32, s32);
@@ -3282,7 +3300,7 @@ s32 func_00018924(void *sfo, const char *key, void **val, s32 *len);
 s32 func_000189DC(const char *path);
 s32 func_00018A08(const char *a, const char *b, s32 len);
 s32 func_00018A4C(s32, s32);
-void func_00018A6C(const char *src, char *dst);
+void func_00018A6C(const char *dir, char *out);
 s32 func_00018AF4(const char *path);
 s32 func_00018B60(const char *a, const char *b, char *out);
 s32 func_00018BC0(void *arg0);
