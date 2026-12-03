@@ -2254,6 +2254,7 @@ extern M2C_UNK D_00025348;
 #endif
 extern M2C_UNK D_00025370;
 extern const char D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char D_000253C8[];  /* "libsavedata.c" */
 extern const char D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025464[];  /* "%s/%s" */
 extern M2C_UNK D_00025498;
@@ -2663,12 +2664,14 @@ void func_000094D0(M2C_UNK **arg0);
 s32 func_00009688(s32 a, void *b, s32 c);
 s32 func_000097B0(void *arg0, u32 arg1);
 SuEntry34 *func_000098BC(SuTable10 *t, s32 i);
+s32 func_000098EC(void *o, s32 i);
 s32 func_00009910(void);
 s32 func_0000998C(s32 arg0);
 s32 func_000099AC(s32 a, s32 b);
 s32 func_000099E8(s32 arg0);
 s32 func_00009A08(s32 a, s32 b);
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00009B10(s32 a, s32 b, const char *name);
 void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(void *arg0, s32 arg1);
@@ -3030,6 +3033,7 @@ s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
 s32 func_000179AC(s32, s32, s32, s32, s32);
 s32 func_00017CCC(const char *name, void *out);
+s32 func_00017D48(const char *pFilePath, s32 *size);
 s32 func_00017DD0(s32, s32, s32);
 s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
@@ -3176,6 +3180,7 @@ s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
+void sce_paf_private___assert(const char *file, s32 line, const char *func, const char *expr);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);

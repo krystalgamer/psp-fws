@@ -84,7 +84,21 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000213EC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000213F8);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000143D4);
+s32 func_000143D4(const char *pFilePath, s32 *size) {
+    u8 st[0x60];
+    s32 r;
+
+    if (pFilePath == NULL) {
+        sce_paf_private___assert(D_00022838, 0x2CB, "sceSdGetFileSize", "pFilePath != NULL");
+    }
+    r = sceIoGetstat(pFilePath, st);
+    if (r != 0) {
+        *size = 0;
+        return r;
+    }
+    *size = *(s32 *) (st + 8);
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022838);
 

@@ -2065,6 +2065,7 @@ extern M2C_UNK D_00022718;
 extern M2C_UNK D_00022738;
 extern M2C_UNK D_000227E0;
 extern const char D_000227EC[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char D_00022838[];  /* "libsavedata.c" */
 extern const char D_000228C8[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_000228D4[];  /* "%s/%s" */
 extern M2C_UNK D_00022908;
@@ -2108,6 +2109,7 @@ extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
 extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char xp_D_000253C8[];  /* "libsavedata.c" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
@@ -2458,6 +2460,7 @@ s32 func_0000A708(void *arg0, s32 arg1);
 void func_0000A798(void *arg0);
 s32 func_0000A7C8(void *arg0);
 SuEntry34 *func_0000A958(SuTable10 *t, s32 i);
+s32 func_0000A988(void *o, s32 i);
 s32 func_0000AA28(s32 arg0);
 void func_0000AA2C(M2C_UNK **arg0);
 s32 func_0000AA48(s32 a, s32 b);
@@ -2467,6 +2470,7 @@ void func_0000AB0C(M2C_UNK **arg0);
 void func_0000AB44(M2C_UNK **arg0);
 void func_0000AB78(M2C_UNK **arg0);
 void func_0000AB7C(M2C_UNK **arg0);
+s32 func_0000ABAC(s32 a, s32 b, const char *name);
 void func_0000ABBC(struct Unk_func_0000ABBC_0 *arg0);
 s32 func_0000ABCC(s32 arg0);
 s32 func_0000AC3C(struct Unk_func_0000AC3C_0 *arg0, s32 arg1);
@@ -2803,6 +2807,7 @@ s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
 s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32 arg0);
 s32 func_00014358(const char *name, void *out);
+s32 func_000143D4(const char *pFilePath, s32 *size);
 s32 func_0001445C(s32, s32, s32);
 s32 func_00014574(const char *a, const char *b);
 s32 func_000145E0(s32 arg0, u32 arg1);
@@ -2974,6 +2979,7 @@ s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sceVshCommonGui_FA1DE461(s32, M2C_UNK *, void *);
+void sce_paf_private___assert(const char *file, s32 line, const char *func, const char *expr);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);

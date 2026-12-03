@@ -1231,6 +1231,7 @@ extern s32 D_0001083C;
 extern s32 D_00010848;
 extern M2C_UNK D_0001AD94;
 extern const char D_0001ADA0[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char D_0001ADEC[];  /* "libsavedata.c" */
 extern M2C_UNK D_0001AE7C;
 extern const char D_0001AE90[];
 extern const char D_0001AF08[];  /* "%s/%s" */
@@ -1400,6 +1401,7 @@ extern s32 xp_D_000205B0;
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
 extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
+extern const char xp_D_000253C8[];  /* "libsavedata.c" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
@@ -1663,6 +1665,7 @@ M2C_UNK func_000080B4(...);
 s32 func_0000817C(s32);
 void func_00008274(void *arg0);
 s32 func_00008434(s32);
+s32 func_0000869C(const char *pFilePath, s32 *size);
 void func_000086DC(s32 arg0);
 void func_000086F8(s32 a0, void *arg1);
 s32 func_00008724(s32, s32, s32);
@@ -1719,6 +1722,7 @@ s32 func_00009B78(void);
 s32 func_00009C88(s32);
 SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
 s32 func_00009C9C_h(void *arg0, u32 arg1);
+s32 func_00009CCC(void *o, s32 i);
 void func_00009D4C(s32 arg0);
 s32 func_00009D6C(s32 arg0);
 s32 func_00009D8C(s32 a, s32 b);
@@ -1727,6 +1731,7 @@ s32 func_00009DE0(s32, s32, s32);
 s32 func_00009DE8(s32 a, s32 b);
 void func_00009E38(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00009EF0(s32 a, s32 b, const char *name);
 s32 func_00009F18(s32, s32, s32, s32);
 void func_00009F64(s32 arg0, s32 arg1);
 void func_00009F80(s32 arg0, s32 arg1);
@@ -2273,6 +2278,7 @@ s32 sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
+void sce_paf_private___assert(const char *file, s32 line, const char *func, const char *expr);
 M2C_UNK sce_paf_private_free(...);
 M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
