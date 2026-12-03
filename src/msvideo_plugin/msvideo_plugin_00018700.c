@@ -516,9 +516,31 @@ void func_0001B4A4(void) {
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B4C4);
 
+#if FW_VERSION == 100
+void func_000164D0(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063B98, 0, 0);
+    a[0] = (s32)&D_00063BC8;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+    *(u8 *)((u8 *)a + 0x24) = 0;
+    *(s32 *)((u8 *)a + 0x28) = 0;
+    *(s32 *)((u8 *)a + 0x2c) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000164D0);
+#endif
 
+#if FW_VERSION == 100
+void func_0001B578(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063B98, 0, 0);
+    a[0] = (s32)&D_00063BC8;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+    *(u8 *)((u8 *)a + 0x24) = 0;
+    *(s32 *)((u8 *)a + 0x28) = 0;
+    *(s32 *)((u8 *)a + 0x2c) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B578);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063B68);
 
@@ -558,9 +580,33 @@ Class_00063BC8::~Class_00063BC8() {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BAD4);
 
+#if FW_VERSION == 100
+void func_00016AE0(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063BF8, 1, 3);
+    a[0] = (s32)&D_00063C38;
+    *(s32 *)((u8 *)a + 0x2c) = -1;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+    *(s32 *)((u8 *)a + 0x24) = 0;
+    *(s32 *)((u8 *)a + 0x28) = 0;
+    *(u8 *)((u8 *)a + 0x30) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00016AE0);
+#endif
 
+#if FW_VERSION == 100
+void func_0001BB90(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00063BF8, 1, 3);
+    a[0] = (s32)&D_00063C38;
+    *(s32 *)((u8 *)a + 0x2c) = -1;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+    *(s32 *)((u8 *)a + 0x24) = 0;
+    *(s32 *)((u8 *)a + 0x28) = 0;
+    *(u8 *)((u8 *)a + 0x30) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001BB90);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00063BC8);
 #endif

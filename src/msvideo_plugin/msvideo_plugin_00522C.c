@@ -264,11 +264,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005974);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000497C(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061918, 0, 3);
+    a[0] = (s32)&D_00061AA8;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+    *(s32 *)((u8 *)a + 0x24) = 0;
+    *(s32 *)((u8 *)a + 0x28) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000497C);
+#endif
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_00005A24(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_00061918, 0, 3);
+    a[0] = (s32)&D_00061AA8;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+    *(s32 *)((u8 *)a + 0x24) = 0;
+    *(s32 *)((u8 *)a + 0x28) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005A24);
+#endif
 #endif
 
 #if FW_VERSION == 271
