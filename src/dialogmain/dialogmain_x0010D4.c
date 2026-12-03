@@ -1407,7 +1407,10 @@ void func_00004F38(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004F48);
+void func_00004F48(paf::View *view) {
+    D_00008944 = view;
+    view->SetEventHandler(D_00007F8C);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1430,7 +1433,10 @@ void func_00004650(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004658);
+void func_00004658(paf::View *view) {
+    D_0000A288 = view;
+    view->SetEventHandler(D_00007FA4);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
