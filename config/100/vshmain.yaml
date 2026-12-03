@@ -55,6 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, vshmain]
+      - [0x1B94, c, vshmain_b]
       - [0x5D98, c, vshmain_c1]
       - [0x91A8, c, vshmain_c2]
       - [0xE8DC, c, vshmain_c3]
@@ -83,6 +84,7 @@ segments:
       - { start: 0x16C00, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x16C04, type: prxpad, order: .rodata }
       - [0x16C08, .rodata, vshmain]
+      - [0x16FDC, .rodata, vshmain_b]
       - [0x17984, .rodata, vshmain_c1]
       - [0x181A8, .rodata, vshmain_c2]
       - [0x186D0, .rodata, vshmain_c3]

@@ -679,6 +679,7 @@ struct VMapVal {
     Type unk0;      /* not an int: type-based aliasing orders the copy's loads */
     s32 unk4;
     Str_00003E3C str;
+    VMapVal(Type a, s32 b) : unk0(a), unk4(b), str(Str_00003E3C::kNoAlloc) {}
     VMapVal() : unk0((Type) 0), unk4(0), str(Str_00003E3C::kNoAlloc) {}
 };
 #endif
@@ -1827,6 +1828,9 @@ extern func_ptr D_00027820[];
 extern const char D_00027848[];
 extern const char D_00027854[];
 extern s32 D_000283F4;
+extern const char D_000285E4[]; /* the module name string "vshmain"? used as View::InitParam::module */
+extern const char D_000285F0[];
+extern const char D_00028640[];
 extern M2C_UNK D_00028D50;
 extern const char D_00028DA8[];
 extern const char D_00028DD8[];
@@ -2154,6 +2158,9 @@ void func_00000464(void);
 void func_00000550(void);
 void func_000005BC(Arr_00004098 *calls);
 void func_00000640(s32 arg0, s32 arg1);
+#ifdef __cplusplus
+void func_00000700(paf::View *view);
+#endif
 s32 func_000007B4(s32 a, s32 job);
 void func_0000097C(void);
 s32 func_00000984(void);
@@ -2176,6 +2183,7 @@ void func_000011FC(s32 arg0);
 void func_0000122C(paf::View *view);
 s32 func_00001238(void);
 void func_00001290(void);
+void func_000013C8(void);
 void func_000014E0(paf::View *view);
 void func_00001544(s32 arg);
 void func_00001798(void);
