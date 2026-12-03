@@ -21,7 +21,30 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0001AF08);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0001AF10);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00012FEC);
+s32 func_00012FEC(const char *name, s32 chunk) {
+    char path[0xE0];
+    SuRdr *p;
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, name);
+    r = func_00009330(path);
+    if (r != 1) {
+        return 0x80082009;
+    }
+    p = (SuRdr *) ((void *(*)(s32)) func_00007F74)(0x13C);
+    if (p == NULL) {
+        return 0x80084003;
+    }
+    sce_paf_private_memset((s32) p, 0, 0x13C);
+    sce_paf_private_sprintf(p->dir, D_0001AF10, name);
+    p->chunk = chunk;
+    r = func_000139D0(p, path);
+    if (r < 0) {
+        return 0x80082009;
+    }
+    p->unk11C = r;
+    return (s32) p;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000130C8);
 
@@ -468,7 +491,38 @@ s32 func_00014224(void) {
     return v == 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000142A8);
+s32 func_000142A8(s32 arg0, s32 arg1) {
+    u8 de[0x160];
+    s32 fd;
+    s32 r;
+    s32 n;
+
+    sce_paf_private_memset((s32) de, 0, 0x160);
+    r = func_00009330(D_0001AE90);
+    if (r != 1) {
+        return r;
+    }
+    fd = sceIoDopen(D_0001AE90);
+    if (fd < 0) {
+        return fd;
+    }
+    n = 0;
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((*(s32 *) de & 0xF000) != 0x1000) {
+            continue;
+        }
+        n += func_0001409C((s32) (de + 0x58)) > 0;
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return n;
+}
 
 #if FW_VERSION == 100
 s32 func_00014398(u8 *out, s32 max, s32 skip) {
@@ -649,7 +703,26 @@ void func_00015280(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_0000AF6C);
+s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode) {
+    u8 ctx[0x30];
+    s32 ret;
+
+    ret = 0x80082002;
+    if (__builtin_expect(sceSdSetIndex(ctx, mode) < 0, 0)) {
+        return ret;
+    }
+    sce_paf_private_memset((s32) ((u8 *) data + size), 0, asize - size);
+    if (__builtin_expect(sceSdRemoveValue(ctx, data, asize) < 0, 0)) {
+        return ret;
+    }
+    ret = sceSdGetLastIndex(ctx, out, 0);
+    if (ret < 0) {
+        ret = 0x80082002;
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 
 s32 func_00015394(void *sfo) {
     char buf[0x20];
