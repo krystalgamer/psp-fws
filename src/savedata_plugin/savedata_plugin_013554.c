@@ -874,7 +874,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B0C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00018C8C);
+void func_00018C8C(void *arg0, s32 arg1) {
+    s32 *o = (s32 *) arg0;
+
+    o[1] = arg1;
+    o[2] = paf::View::Find("system_plugin");
+    if (o[2] != 0) {
+        o[4] = (s32) ((paf::View *) o[2])->GetInterface(1);
+    }
+    o[3] = paf::View::Find("topmenu_plugin");
+    if (o[3] != 0) {
+        o[5] = (s32) ((paf::View *) o[3])->GetInterface(1);
+    }
+    o[6] = (s32) *(void **) (o[1] + 0x50);
+    o[7] = 0;
+    func_00013680((s32) (o + 8));
+}
 
 void func_00018D20(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;

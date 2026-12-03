@@ -1183,6 +1183,7 @@
   "D_00025580": "extern const char D_00025580[];  /* \"sceSdReadExternalFile\" */",
   "D_00025598": "extern const char D_00025598[];  /* \"pExt != NULL\" */",
   "D_000255A8": "extern const char D_000255A8[];  /* \"pDirName != NULL\" */",
+  "D_000255C8": "extern const char D_000255C8[];",
   "D_000256A8": "extern M2C_UNK D_000256A8;",
   "D_000256C0": "extern const char D_000256C0[]; /* \"\\0PSF\" */",
   "D_000256C8": "extern const char D_000256C8[]; /* default SFO magic */",

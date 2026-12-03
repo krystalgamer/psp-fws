@@ -2327,6 +2327,7 @@ extern const char D_0002556C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025580[];  /* "sceSdReadExternalFile" */
 extern const char D_00025598[];  /* "pExt != NULL" */
 extern const char D_000255A8[];  /* "pDirName != NULL" */
+extern const char D_000255C8[];
 extern M2C_UNK D_000256A8;
 extern const char D_000256C0[]; /* "\0PSF" */
 extern const char D_000256C8[]; /* default SFO magic */
