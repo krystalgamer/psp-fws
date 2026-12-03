@@ -80,7 +80,59 @@ void func_0000015C(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_00000180
+void PhOnExitEvent(s32 widget, void *event) __asm__("func_00000180");
+void PhOnExitEvent(s32 widget, void *event) {
+    PhotoMode *t;
+
+    if (M2C_FIELD(event, u16 *, 4) != 0x401) {
+        return;
+    }
+    if (M2C_FIELD(event, s32 *, 0xC) != 0) {
+        return;
+    }
+    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+        func_00020F80(0);
+    } else if (D_00031B40 != NULL) {
+        PhViewerBack((void **) D_00031B40);
+        if (D_00031B40 != NULL) {
+            ((PhotoTask *) D_00031B40)->Term();
+        }
+        D_00031B40 = NULL;
+    }
+    if (__builtin_expect(D_00031B44 != 0, 0)) {
+        func_00020250((void *) D_00031B44);
+        operator delete((void *) D_00031B44);
+        D_00031B44 = 0;
+    }
+    if (__builtin_expect(D_00031B3C != NULL, 0)) {
+        func_0000E904(D_00031B3C, 1);
+        if (D_00031B3C != NULL) {
+            ((PhotoTask *) D_00031B3C)->Term();
+        }
+        D_00031B3C = NULL;
+    }
+    if (__builtin_expect(D_00031B38 != NULL, 0)) {
+        PhCloseF680(D_00031B38, 1);
+        if (D_00031B38 != NULL) {
+            ((PhotoTask *) D_00031B38)->Term();
+        }
+        D_00031B38 = NULL;
+    }
+    if (__builtin_expect(D_000248E8 != NULL, 1)) {
+        D_000248E8->Term();
+        D_000248E8 = NULL;
+    }
+    func_00011714();
+    t = (PhotoMode *) func_00012DE4();
+    if (t != NULL) {
+        t->cb(2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000180);
+#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002E540);
@@ -1073,7 +1125,22 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CF4);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001BB0);
+// symbol: func_00001BB0
+extern const char D_00021D40[];
+static inline Str_0000389C operator+(const Str_0000389C &a, const char *b) {
+    Str_0000389C r(a);
+    return r.Append(b, sce_paf_private_strlen((s32) b));
+}
+void PhSetAlpha(const char *name, float alpha) __asm__("func_00001BB0");
+void PhSetAlpha(const char *name, float alpha) {
+    Str_0000389C s(name);
+    Str_0000389C n = s + D_00021D40;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(n.buf);
+
+    if (w != NULL) {
+        w->SetColor(vec4(1.0f, 1.0f, 1.0f, alpha));
+    }
+}
 #endif
 
 #if FW_VERSION < 201
