@@ -433,7 +433,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000077B4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007BC8);
+s32 func_00007BC8(s32 *arg0) {
+    s32 temp_v0;
+    s32 var_s0;
+
+    var_s0 = -1;
+    temp_v0 = func_00015A00(D_00061E34, *arg0, 1, 9, 0);
+    if (__builtin_expect(temp_v0 != 0, 1)) {
+        var_s0 = M2C_FIELD(temp_v0, s32 *, 0x10);
+        M2C_FIELD(M2C_FIELD(temp_v0, void **, 0), M2C_UNK (**)(s32), 4)(temp_v0);
+    }
+    return var_s0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007C28);
 
