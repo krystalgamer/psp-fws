@@ -519,6 +519,10 @@ s32 UpdWriteData(UpdApp *app, void *buf, s32 n) __asm__("func_00003F30");
 #endif
 
 #ifdef __cplusplus
+s32 UpdMkdirs(UpdApp *app, const char *path) __asm__("func_00005E1C");
+#endif
+
+#ifdef __cplusplus
 s32 UpdStrlen(const char *s) __asm__("sce_paf_private_strlen");
 inline VStr operator+(const VStr &a, const char *b) {
     VStr r(a);
@@ -616,6 +620,7 @@ extern char D_000055D0[];
 extern char D_00005800[];
 extern char D_00005828[];
 extern char D_00005850[];
+extern char D_00005904[];
 extern M2C_UNK D_000059F8;
 extern const paf::EventFunctionEntry D_00005A04[];
 extern u8 D_00005A88[];
@@ -703,6 +708,8 @@ extern char D_00007B94[];
 extern char D_00007BA8[];
 extern char D_00007BBC[];
 extern char D_00007C68[];
+extern char D_00007C84[];
+extern char D_00007C88[];
 extern s32 D_00007DF8;
 extern s32 D_00007EBC;
 extern s32 D_00007EC0;

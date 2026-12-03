@@ -7,7 +7,30 @@
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C68);
 
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_000058D8);
+// symbol: func_000058D8
+s32 UpdCheckFile(UpdApp *app) {
+    char name[0x100];
+
+    sce_paf_private_memset(name, 0, sizeof(name));
+    UpdMakeTempDir(app, name);
+    UpdStrLocal root(D_00007C68);
+    VStr sub(name);
+    VStr dir(app->unk50);
+    VStr path = VStr(app->unk50) + D_00007C84 + "EBOOT.PBP";
+    sce_paf_private_printf(D_00005904, path.buf);
+    s32 fd = sceIoDopen(D_00007C88);
+    sceIoDclose(fd);
+    if (fd < 0) {
+        UpdMkdirs(app, (dir + D_00007C84).buf);
+    } else {
+        sceIoRename(D_00007C88, name);
+    }
+    app->unk4C = sceIoOpen(path.buf, 0x202, 0xF0FFF);
+    if (app->unk4C < 0) {
+        return 0xE;
+    }
+    return 0;
+}
 
 void func_00003F14(void *arg0) {
     sceIoClose(M2C_FIELD(arg0, s32 *, 0x4C));
