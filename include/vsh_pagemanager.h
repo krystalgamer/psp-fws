@@ -84,7 +84,7 @@ public:
     virtual int ReturnTopmenu(int a);           /* slot 5 */
     virtual int Push(const char *page);         /* slot 6 */
     virtual int Pop();                          /* slot 7 */
-    virtual int vfunc20();                      /* slot 8 (vsh_1A62E6EA) */
+    virtual int ReplacePage(const char *page);  /* slot 8 (vsh_1A62E6EA): close the top page, push and open this one */
     virtual paf::View *GetView();               /* slot 9: view */
     virtual paf::View *GetUnk8();               /* slot 10 */
     virtual s32 GetUnkC();                      /* slot 11 */
@@ -96,7 +96,7 @@ public:
     virtual void vfunc44();                     /* slot 17 */
     virtual void PageClose(const char *page);   /* slot 18: view->PageClose(page) */
     virtual void PageRoot(const char *page);    /* slot 19: view->PageRoot(page) */
-    virtual int vfunc50();                      /* slot 20 (vsh_D0A3A365) */
+    virtual void Dump();                        /* slot 20 (vsh_D0A3A365): prints the page stack */
     virtual void vfunc54();                     /* slot 21 (0 in the vtables: pure) */
 
     paf::View *view;                            /* +0x04 */
