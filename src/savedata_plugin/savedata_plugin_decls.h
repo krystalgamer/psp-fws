@@ -183,6 +183,16 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:
@@ -2595,7 +2605,7 @@ void func_0000FBD0(M2C_UNK **arg0);
 s32 func_0000FBF8(s32 arg0);
 s32 func_0000FD8C(s32, s32, s32);
 void func_0001009C(void);
-void func_00010104(s32 a, s32 b);
+void func_00010104(u8 mask, bool on);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);

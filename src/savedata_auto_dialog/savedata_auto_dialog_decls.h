@@ -127,6 +127,16 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0001FDF8 is data (vptr = label - 8 + 8) */
 class Class_0001FDF8 {
 public:
@@ -1677,6 +1687,7 @@ void func_0000A3D4(void *arg0, s32 arg1);
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000A570(void *arg0, s32 arg1, s32 arg2);
 void func_0000A59C(void *arg0, s32 arg1);
+void func_0000A5F0(s32 arg0, void *arg1);
 void func_0000A670(void *arg0);
 s32 func_0000A680(s32);
 void func_0000A6C0(void *arg0);
@@ -1785,7 +1796,7 @@ s32 func_0000C6AC(s32 arg0);
 s32 func_0000C6BC(s32, s32);
 s32 func_0000C82C(s32, s32, s32);
 void func_0000CA7C(void);
-s32 func_0000CAE4(s32, s32);
+void func_0000CAE4(u8 mask, bool on);
 void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_0000CC04(s32 arg0);
 void func_0000CC40(void *arg0);

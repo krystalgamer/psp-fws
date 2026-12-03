@@ -221,6 +221,16 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* base class of Class_00024F10: ctor/dtor are single out-of-line copies (C2/D2 only:
    header inlines too big to inline, or another TU's linkonce); fields not typed yet */
 class Class_000119A0 {
@@ -1001,6 +1011,37 @@ typedef struct SuPair120 {
 } SuPair120;
 
 #ifdef __cplusplus
+/* a 16-byte array element: a word and a string (real type unknown) */
+struct SuStrEntry {
+    s32 unk0;
+    SuMem_00000464 str;
+};
+#endif
+
+#ifdef __cplusplus
+/* an array of VArrElem (template instance; real class unknown) */
+class Arr_00015310 {
+public:
+    SuStrEntry *data;
+    s32 count;
+    s32 capacity;
+    Arr_00015310(const VAlloc &a = VAlloc());
+    void Clear() __asm__("func_00015388");
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
+class Class_000252A0 {
+public:
+    Class_000252A0();
+    virtual ~Class_000252A0();
+
+    Arr_00015310 unk4;
+};
+#endif
+
+#ifdef __cplusplus
 /* PhHandler::KillTimerCB seen as void: its unused int result changes the next pseudo's register (819C) */
 struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
 #endif
@@ -1570,29 +1611,6 @@ public:
     s32 count;
     s32 capacity;
     void Clear();
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00015310 {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    Arr_00015310(const VAlloc &a = VAlloc());
-    void Clear() __asm__("func_00015388");
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000252A0 is data (vptr = label - 8 + 8) */
-class Class_000252A0 {
-public:
-    Class_000252A0();
-    virtual ~Class_000252A0();
-
-    Arr_00015310 unk4;
 };
 #endif
 
@@ -2885,7 +2903,7 @@ s32 func_00013DB8(s32 arg0);
 s32 func_00013DD0(s32, s32);
 s32 func_00013F4C(s32, s32, s32);
 void func_0001425C(void);
-void func_000142C4(s32 a, s32 b);
+void func_000142C4(u8 mask, bool on);
 void func_00014344(struct Unk_func_00014344_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_000143E4(struct Unk_func_00014344_0 *arg0);
 void func_000143EC(s32 *arg0, s32 arg1, s32 arg2);
@@ -3083,6 +3101,7 @@ s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, 
 s32 sceIoClose(s32);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s32 sceIoGetstat(const char *path, void *stat);
+s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRemove(const char *path);

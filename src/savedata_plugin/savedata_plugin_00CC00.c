@@ -106,7 +106,17 @@ void func_0000D6C8(void) {
     ((Str_000020C4 *) (&sp0))->~Str_000020C4();
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00010104);
+void func_00010104(u8 mask, bool on) {
+    if (mask & 1) {
+        vsh::ShowButtonNavigation_Enter(on);
+    }
+    if (mask & 2) {
+        vsh::ShowButtonNavigation_Back(on);
+    }
+    if (mask & 4) {
+        vsh::ShowButtonNavigation_Option(on);
+    }
+}
 
 void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000D850(arg0);

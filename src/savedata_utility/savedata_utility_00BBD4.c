@@ -115,7 +115,21 @@ void func_0000C69C(void) {
     ((Str_000015CC *) (&sp0))->~Str_000015CC();
 }
 
+#if FW_VERSION == 100
+void func_000142C4(u8 mask, bool on) {
+    if (mask & 1) {
+        vsh::ShowButtonNavigation_Enter(on);
+    }
+    if (mask & 2) {
+        vsh::ShowButtonNavigation_Back(on);
+    }
+    if (mask & 4) {
+        vsh::ShowButtonNavigation_Option(on);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_000142C4);
+#endif
 
 void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     func_0000C824(arg0);

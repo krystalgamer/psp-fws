@@ -3472,7 +3472,15 @@ void func_0000A59C(void *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A59C);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A5F0);
+void func_0000A5F0(s32 arg0, void *arg1) {
+    Elem20 *e = &((Vec20 *) ((u8 *) M2C_FIELD(arg1, void **, 0x14) + 0x24))->back();
+    if (e->unkC != 0) {
+        func_0000CAE4(2, 0);
+        ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
+    }
+    e->unk8 = 0;
+    M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u8 *, 0x21) = 0;
+}
 #endif
 
 #if FW_VERSION == 100
