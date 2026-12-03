@@ -850,14 +850,7 @@ s32 func_00007F34(s32 kind) {
     return 0;
 }
 
-void func_00008224(void) {
-    D_0003089C->unk55 = 1;
-    func_0000840C(10);
-    paf::PhXmBar *x = D_0003089C->xmbar;
-    x->SetTopAlpha(1.0f, 200.0f, 0.0f);
-    D_0003089C->xmbar->SetFocus(0, false);
-    D_0001A9C0->PageActivate("page_topmenu");
-}
+INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008224);
 
 void func_00013668(void) {
     func_00015950(D_0003089C);
