@@ -1579,6 +1579,7 @@ public:
     s32 len;
     s32 unk8;
     VStr &operator=(const VStr &o);
+    VStr &Assign(const char *s) __asm__("func_0001130C");
 };
 #endif
 
@@ -2604,8 +2605,8 @@ s32 func_00009F38(s32 a0, s32 arg1);
 s32 func_00009FAC(void *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
 void func_00009FF4(void *t, s32 idx);
-s32 func_0000A088(s32 arg0);
-s32 func_0000A0AC(s32 a, s32 b, s32 c);
+s32 func_0000A088(s32 a, s32 b);
+s32 func_0000A0AC(s32 self, s32 x, s32 n0);
 s32 func_0000A168(s32 arg0, s32 idx, s32 n);
 #if FW_VERSION == 100
 s32 func_0000A408(void *arg0, s32 arg1);
@@ -2621,6 +2622,7 @@ void func_0000AA2C(M2C_UNK **arg0);
 s32 func_0000AA48(s32 a, s32 b);
 s32 func_0000AA84(s32 arg0);
 s32 func_0000AAA4(s32 a, s32 b);
+s32 func_0000AAE0(void *self, s32 x, VStr *out);
 void func_0000AB0C(M2C_UNK **arg0);
 void func_0000AB44(M2C_UNK **arg0);
 void func_0000AB78(M2C_UNK **arg0);
@@ -2989,7 +2991,7 @@ s32 func_00014B5C(const char *pDirName, const char *pFileName);
 s32 func_00014C34(s32 arg0);
 s32 func_00014D28(s32 arg0);
 s32 func_00014D58(s32 h, void *buf);
-s32 func_00014D5C(s32, s32, s32, s32);
+s32 func_00014D5C(s32 a, s32 b, s32 c, s32 d);
 s32 func_00014E64(s32);
 s32 func_00014FB0(void *sfo, const char *key, void **val, s32 *len);
 s32 func_00015068(const char *path);

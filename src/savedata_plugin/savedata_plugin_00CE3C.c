@@ -597,14 +597,43 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009FF4);
 #endif
 
 #if FW_VERSION < 150
-s32 func_0000A088(s32 arg0) {
+s32 func_0000A088(s32 arg0, s32 arg1) {
     func_0000A168(arg0, 0, -1);
     return 0;
 }
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000A0AC(s32 self, s32 x, s32 n0)
+{
+    s32 n;
+    s32 ret;
+    SuEntry34 *buf;
+
+    if (M2C_FIELD(self, SuEntry34 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, SuEntry34 **, 0xC);
+        M2C_FIELD(self, SuEntry34 **, 0xC) = 0;
+    }
+    n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
+    buf = new SuEntry34[n];
+    M2C_FIELD(self, SuEntry34 **, 0xC) = buf;
+    ret = -100;
+    if (buf != 0) {
+        ret = func_00014900((u8 *) buf, n, x);
+        if (ret >= 0) {
+            M2C_FIELD(self, s32 *, 8) = n;
+            M2C_FIELD(self, SuEntry34 **, 0x10) = M2C_FIELD(self, SuEntry34 **, 0xC);
+            func_0000A088((s32) self, n);
+            M2C_FIELD(self, u8 *, 5) = 1;
+            ret = M2C_FIELD(self, s32 *, 8);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A0AC);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000A168(s32 arg0, s32 idx, s32 n) {
@@ -830,7 +859,21 @@ s32 func_0000AAA4(s32 a, s32 b) {
     return func_00014C34((s32) path) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000AAE0);
+s32 func_0000AAE0(void *self, s32 x, VStr *out)
+{
+    char buf[0x20];
+    s32 r;
+
+    out->Assign((const char *) &D_00020FF4);
+    r = func_00014D5C((s32) self, x, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    Str_00011150 tmp;
+    ((VStr *) &tmp)->Assign(buf);
+    *out = *(VStr *) &tmp;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282

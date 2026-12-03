@@ -742,7 +742,28 @@ void func_0000B560(struct Unk_func_0000B560_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000B580(Class_0001FC80 *o, s32 job)
+{
+    if (func_000008C0((void *) o->owner) == 5) {
+        if (M2C_FIELD(o->owner, Class_000250E0 **, 0x28)->Get(o->unk10) == 0) {
+            o->LoadTexture();
+            func_0000B978(o, 4);
+            if (o->unk1C == 0) {
+                return -1;
+            }
+            func_0000E818(o->unk1C, 3);
+            return 0;
+        }
+    }
+    if (Job_isCanceled(job) == 0) {
+        return func_0000EBF4(o, job);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B580);
+#endif
 
 #if FW_VERSION < 282
 void func_00006DFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -840,7 +861,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN16Class_00024FA8_2D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN16Class_00024FA8_2D0Ev);
 #endif
 
+#if FW_VERSION == 100
+void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c)
+{
+    func_0000F298(o, owner, c);
+    o->unk50 = (UnkPolyObj *) new Class_00024FE8(owner);
+    if (func_000008C0(owner) == 5) {
+        o->unk58 = (UnkPolyObj *) new Class_0001FC80(owner, 0);
+        func_0000EB30(o->unk58, new Class_0001F908());
+        o->unk5C = (UnkPolyObj *) new Class_0001FC80(owner, 0);
+        func_0000EB30(o->unk5C, new Class_0001F908());
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BBB0);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007FC8);
@@ -2078,14 +2113,43 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008F58);
 #endif
 
 #if FW_VERSION < 150
-s32 func_00008FEC(s32 arg0) {
+s32 func_00008FEC(s32 arg0, s32 arg1) {
     func_000090CC(arg0, 0, -1);
     return 0;
 }
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00009010(void *self, s32 x, s32 n0)
+{
+    s32 n;
+    s32 ret;
+    SuEntry34 *buf;
+
+    if (M2C_FIELD(self, SuEntry34 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, SuEntry34 **, 0xC);
+        M2C_FIELD(self, SuEntry34 **, 0xC) = 0;
+    }
+    n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
+    buf = new SuEntry34[n];
+    M2C_FIELD(self, SuEntry34 **, 0xC) = buf;
+    ret = -100;
+    if (buf != 0) {
+        ret = func_00013714((u8 *) buf, n, x);
+        if (ret >= 0) {
+            M2C_FIELD(self, s32 *, 8) = n;
+            M2C_FIELD(self, SuEntry34 **, 0x10) = M2C_FIELD(self, SuEntry34 **, 0xC);
+            func_00008FEC((s32) self, n);
+            M2C_FIELD(self, u8 *, 5) = 1;
+            ret = M2C_FIELD(self, s32 *, 8);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009010);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000090CC(s32 arg0, s32 idx, s32 n) {
@@ -2266,7 +2330,21 @@ s32 func_00009A08(s32 a, s32 b) {
     return func_00013A48((s32) path) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009A44);
+s32 func_00009A44(void *self, s32 x, VStr *out)
+{
+    char buf[0x20];
+    s32 r;
+
+    out->Assign((const char *) &D_00024FF8);
+    r = func_00013B70((s32) self, x, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    SuMem_00000464 tmp;
+    ((VStr *) &tmp)->Assign(buf);
+    *out = *(VStr *) &tmp;
+    return 0;
+}
 
 s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return __builtin_allegrex_min(func_00013B70(arg0, arg1, arg2, arg3), 0);

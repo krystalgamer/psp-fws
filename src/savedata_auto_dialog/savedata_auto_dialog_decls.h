@@ -299,6 +299,7 @@ class Class_0001FDE0 : public Class_0001FE90 {
 public:
     Class_0001FDE0(s32 arg1);
     virtual ~Class_0001FDE0();
+    u8 pad4[0x1C];  /* the object is 0x20 bytes (operator new size) */
 };
 #endif
 
@@ -545,6 +546,7 @@ public:
     Class_0001F5F8_2();
     virtual ~Class_0001F5F8_2();
     virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
+    u8 pad10[0xA28];            /* the object is 0xA38 bytes (operator new size) */
 };
 #endif
 
@@ -1786,7 +1788,7 @@ void func_00004300(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void func_00004330(M2C_UNK **arg0, s32 arg1, s32 arg2);
 s32 func_00004470(void *self, SuTable10 *t);
 s32 func_00004504(void);
-void func_00004518(void);
+s32 func_00004518(Class_000200B8_2 *o, s32 job);
 void func_0000456C(M2C_UNK arg0);
 s32 func_00004578(void);
 s32 func_00004584(struct Unk_func_00004584_0 *arg0);
@@ -1795,7 +1797,7 @@ void func_000046E0(s32 arg0);
 s32 func_00004824(void *);
 s32 func_00004900(void *arg0);
 s32 func_0000494C(s32, s32, s32);
-void func_00004A04(void *self, s32 owner, s32 arg2);
+void func_00004A04(Class_0001F9F8 *o, s32 owner, s32 c);
 void func_00004AF4(s32 arg0, s32 arg1);
 s32 func_00004BDC(struct Unk_func_00004BDC_0 *arg0);
 u32 func_00004C34(void *arg0, u32 arg1);
@@ -1835,6 +1837,7 @@ M2C_UNK func_0000623C(s32, s32);
 u32 func_0000641C(struct Unk_func_0000641C_0 *arg0, u32 arg1);
 void func_00006674(void *arg0, void *arg1);
 M2C_UNK *func_000066AC(void);
+void func_00006714(s32 a);
 s32 func_000067C8(void *);
 s32 func_000069B0(void *arg0);
 M2C_UNK func_00006AF0(...);
@@ -1862,6 +1865,7 @@ s32 func_00008040(struct Unk_func_00008040_0 *arg0);
 M2C_UNK func_000080B4(...);
 s32 func_0000817C(s32);
 void func_00008274(void *arg0);
+s32 func_000082F8(void *g, s32 a);
 s32 func_00008434(s32);
 s32 func_0000869C(const char *pFilePath, s32 *size);
 void func_000086DC(s32 arg0);
@@ -1899,8 +1903,8 @@ s32 func_00009330(const char *path);
 void func_00009338(void *t, s32 idx);
 s32 func_0000935C(const char *a, const char *b, s32 len);
 void func_000093C0(const char *src, char *dst);
-s32 func_000093CC(s32 arg0);
-s32 func_000093F0(s32, s32, s32);
+s32 func_000093CC(s32 a, s32 b);
+s32 func_000093F0(s32 self, s32 x, s32 n0);
 s32 func_00009448(const char *path);
 s32 func_000094AC(s32 arg0, s32 idx, s32 n);
 s32 func_000094B4(const char *a, const char *b, char *out);
@@ -1933,6 +1937,7 @@ s32 func_00009D8C(s32 a, s32 b);
 s32 func_00009DC8(s32 arg0);
 s32 func_00009DE0(s32, s32, s32);
 s32 func_00009DE8(s32 a, s32 b);
+s32 func_00009E24(void *self, s32 x, VStr *out);
 void func_00009E38(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00009EF0(s32 a, s32 b, const char *name);
@@ -2100,6 +2105,7 @@ void func_0000EC20(void *arg0, s32 arg1, s32 arg2);
 void func_0000EC78(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000EE7C(s32);
 void func_0000EF10(void *arg0, s32 arg1);
+s32 func_0000EFD4(void *o, s32 job);
 s32 func_0000F0B0(s32, s32, s32, s32);
 void func_0000F678(void *arg0, s32 arg1, s32 arg2);
 void func_0000F76C(void *arg0, s32 arg1);
@@ -2277,7 +2283,7 @@ s32 func_00014630(s32, s32);
 s32 func_000146A8(s32);
 s32 func_000146CC(s32 arg0);
 s32 func_000147C0(s32 arg0);
-s32 func_000147F4(s32, s32, s32, s32);
+s32 func_000147F4(s32 a, s32 b, s32 c, s32 d);
 M2C_UNK func_000149A0(...);
 s32 func_00014A00(void);
 s32 func_00014AA4(s32, s32, s32, s32, s32, s32);

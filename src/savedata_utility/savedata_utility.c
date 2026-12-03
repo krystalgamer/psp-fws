@@ -1684,7 +1684,32 @@ void VWStr::Assign(const u16 *s) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00001518);
+void func_00001518(s32 a)
+{
+    void *g = (void *) D_000205B0;
+    s32 idx;
+    void *j;
+    Class_00025348 *l;
+
+    if (M2C_FIELD(g, s32 *, 0x58) >= 3) {
+        goto go;
+    }
+    return;
+go:
+    if (func_000008C0(g) == 4) {
+        l = M2C_FIELD(g, Class_00025348 **, 0x20);
+        idx = -1;
+        if (M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x330) != 0) {
+            idx = M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x33C);
+        }
+        j = func_00016C7C(l, idx);
+        if (j != 0 && M2C_FIELD(M2C_FIELD(j, void **, 0x1C), s32 *, 0x10) == 2) {
+            return;
+        }
+    }
+    func_0000A25C(a);
+    func_00003B24(g, func_000008C0(g));
+}
 #endif
 
 #if FW_VERSION < 282
