@@ -199,7 +199,17 @@ void func_00005778(struct Unk_func_00005778_0 *arg0) {
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+void func_00005794(s32 a) {
+    if (*(u8 *)(a + 0x480)) {
+        InputDevice_PspPad_Unlock();
+        InputDevice_PspHprm_Unlock();
+        *(u8 *)(a + 0x480) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005794);
+#endif
 #endif
 
 #if FW_VERSION == 100

@@ -1642,11 +1642,26 @@ void func_000209EC(s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020A08);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020A4C);
+s32 func_00020A4C(s32 a, s32 f, s32 b, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32, s32))(*(s32 **)a)[0x10 / 4])(a, b, c);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020A8C);
+s32 func_00020A8C(s32 a, s32 f, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32))(*(s32 **)a)[0x14 / 4])(a, c);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020AC8);
+s32 func_00020AC8(s32 a, s32 f, s32 b, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32, s32))(*(s32 **)a)[0x18 / 4])(a, b, c);
+}
 
 void func_00020B08(void **arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0xC)(arg0, arg1, arg2 & 0xFF);
@@ -1748,13 +1763,33 @@ void func_00020C7C(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020C98);
+s32 func_00020C98(s32 a, s32 f, s32 b, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32, s32))(*(s32 **)a)[0x4c / 4])(a, b, c);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020CD8);
+s32 func_00020CD8(s32 a, s32 f, s32 b, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32, s32))(*(s32 **)a)[0x50 / 4])(a, b, c);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020D18);
+s32 func_00020D18(s32 a, s32 f, s32 b, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32, s32))(*(s32 **)a)[0x54 / 4])(a, b, c);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020D58);
+s32 func_00020D58(s32 a, s32 f, s32 b, s32 c) {
+    if (f) {
+        return -1;
+    }
+    return ((s32 (*)(s32, s32, s32))(*(s32 **)a)[0x58 / 4])(a, b, c);
+}
 #endif
 
 #if FW_VERSION < 201
