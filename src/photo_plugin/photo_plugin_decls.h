@@ -104,10 +104,14 @@ struct ImageExtent {
     s32 h;
 };
 enum ImageFormat {};
+enum OpResizeType {};
 class Image {
 public:
     static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
     ImageExtent GetOriginalExtent() const;
+    int SetExtent(const ImageExtent &e, OpResizeType t);
+    Image *Rotation90(int n);
+    int Load(bool b);
     int UnLoad();
     ~Image();
     u8 unk0[0x2C];
@@ -2284,6 +2288,25 @@ s32 func_000186EC(const Str_0000389C *path);
 #endif
 
 #ifdef __cplusplus
+/* the image-owning view of Class_00024FE0 (virtuals at +0x20 and +0x2C) */
+class PhImgEntry {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual int GetOrient();          /* +0x20 */
+    virtual void v24();
+    virtual void v28();
+    virtual paf::Image *OpenImage();  /* +0x2C */
+};
+#endif
+
+#ifdef __cplusplus
 /* its allocator (a type of its own) */
 class Arr_0000970CAlloc {
 public:
@@ -2709,6 +2732,7 @@ typedef struct PhBusyObj PhBusyObj;
 typedef struct PhDcimDir PhDcimDir;
 typedef struct PhDirBase PhDirBase;
 typedef struct PhHandler PhHandler;
+typedef struct PhImgEntry PhImgEntry;
 typedef struct PhInfoList PhInfoList;
 typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
@@ -3111,6 +3135,9 @@ struct PhDirBase {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhImgEntry {
     void *vptr;
 };
 struct PhInfoList {
