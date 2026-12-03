@@ -741,7 +741,7 @@ void func_00004AB8(s32 a0, s32 a1, s32 a2, UpdApp *app);
 void func_00004B3C(UpdApp *app, const char *page);
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004BFC(s32 arg0);
-void func_00004C24(UpdApp *p, const char *s, vec4 v, float f);
+void func_00004C24(UpdApp *app, const char *page, vec4 v, float f);
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void func_00004CC4(UpdApp *p, vec4 v, float f);
 void func_00004D0C(s32 arg0);

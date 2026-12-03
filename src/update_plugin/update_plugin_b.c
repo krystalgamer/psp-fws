@@ -351,7 +351,10 @@ void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_0000493C((s32) arg3);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004C24);
+void func_00004C24(UpdApp *app, const char *page, vec4 v, float f) {
+    app->unk14.Assign(page);
+    func_00004740(app, func_00004BF0, v, app, f);
+}
 
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_00004490((UpdApp *) arg3);

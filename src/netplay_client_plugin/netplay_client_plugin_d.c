@@ -92,7 +92,42 @@ s32 Class_0000E6C0_2::PopPage() {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_d", func_00004FCC);
+// symbol: func_00004FCC
+s32 Class_0000E6C0_2::ReplacePage(const char *page) {
+    Arr_00006CF4 *a = &arr;
+    s32 root;
+
+    if (__builtin_expect(a->count != 0, 0)) {
+        Str_00000480 *top = arr.data + a->count;
+        unk4->PageClose(top[-1].buf);
+        func_00006E54(a);
+    }
+
+    if (a->count == 0) {
+        NcpStrLocal s;
+        s.str.Assign(page);
+        func_00006DC0(a, s.str);
+    } else {
+        Str_00000480 *top = arr.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
+            NcpStrLocal s;
+            s.str.Assign(page);
+            func_00006DC0(a, s.str);
+        }
+    }
+    unk4->PageOpen(page, 0, 0);
+    root = unk4->PageRoot(page);
+    if (__builtin_expect(root != 0, 1)) {
+        unk1C = root;
+        unk4->PageActivate(page);
+    } else {
+        Str_00000480 *top = arr.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
+            func_00006E54(a);
+        }
+    }
+    return 0;
+}
 
 // symbol: func_00005110
 void Class_0000E6C0_2::Dump() {
