@@ -34,6 +34,7 @@ public:
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
+    int BusyIcon_Inc();
     int Infobar_Close();
 }
 }
@@ -1774,6 +1775,35 @@ PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) __asm__("func_000177B4");
 #endif
 
 #ifdef __cplusplus
+/* an image owner (its current image at +0x50; real class unknown) */
+struct PhImgOwner {
+    u8 unk0[0x50];
+    paf::Image *image;          /* +0x50 */
+};
+/* a load request handed to the job */
+struct PhImgReq {
+    s32 w;
+    s32 h;
+    PhImgOwner *owner;
+};
+paf::Image *PhImgRequest(PhImgOwner *o, s32 w, s32 h, bool async) __asm__("func_000180E8");
+/* a waiter called once the object's load result is known */
+struct PhWaiter {
+    void (*cb)(s32 result, s32 arg);
+    s32 arg;
+    PhWaiter *next;
+};
+/* an object loaded by a job (result at +0x24, waiters at +0x3C; real class unknown) */
+struct PhLoadable {
+    u8 unk0[0x24];
+    s32 result;                 /* +0x24 */
+    u8 unk28[0x14];
+    PhWaiter *waiters;          /* +0x3C */
+};
+void PhWhenLoaded(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) __asm__("func_0001A8A8");
+#endif
+
+#ifdef __cplusplus
 /* an object holding its image at +0x50 (real class unknown) */
 struct PhImageHolder {
     u8 unk0[0x50];
@@ -1874,6 +1904,14 @@ public:
 }
 }
 Str_000038CC PhFormatDate(const PhDateTime *p) __asm__("func_000205C0");
+#endif
+
+#ifdef __cplusplus
+extern vec4 D_00025620[];
+extern const char D_00030F88[];
+void PhFadeTo(s32 idx, float t) __asm__("func_000248FC");
+extern char D_000226AC[];
+void PhStopAndWait(paf::PhWidget *w) __asm__("func_0001FBB0");
 #endif
 
 #ifdef __cplusplus
@@ -2151,6 +2189,16 @@ public:
     PhNodeList *At(u32 i) __asm__("func_00007000");
 };
 s32 PhCloseChildrenJob(PhNodeList **job) __asm__("func_0001CF54");
+/* the browser state that opens the first usable child (real class unknown) */
+struct PhBrowse {
+    s32 unk0;
+    PhNodeList *list;           /* +0x4 */
+    PhNodeList *cur;            /* +0x8 */
+    s32 unkC;
+    s32 view;                   /* +0x10 */
+};
+void PhBrowseOpenFirst(PhBrowse *b) __asm__("func_0000BD04");
+void func_0000BAA4(void);
 #endif
 
 #ifdef __cplusplus
@@ -2684,6 +2732,7 @@ extern char D_00022654[];
 extern char D_00022664[];
 extern char D_00022A0C[];
 extern char D_00022E94[];
+extern char D_00022EA0[];
 extern s32 D_00022EC0;
 extern char D_000239E0[];
 extern char D_000239F4[];
