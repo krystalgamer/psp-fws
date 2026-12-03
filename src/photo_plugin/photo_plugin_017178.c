@@ -2510,7 +2510,35 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E66C);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E974);
 
+#if FW_VERSION == 100
+// symbol: func_0000ED4C
+void PhDeleteDone(s32 r, PhDelReq *q) {
+    if (r != -1) {
+        return;
+    }
+    ((paf::View *) D_00031B30)->PageClose(D_00022E94);
+    ((paf::View *) D_00031B30)->PageActivate((void *) ((paf::View *) D_00031B30)->GetTopPage());
+    vsh::ShowButtonNavigation_Back(false);
+    if (q->refresh == 0) {
+        paf::PhXmList *l = q->list;
+        q->list->DeleteItem(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, 0.0f);
+    } else {
+        q->list->UpdateItemsOf();
+    }
+    delete q;
+    s32 p = func_00012D5C();
+    if (__builtin_expect(p != 0, 1)) {
+        func_0000CD38(p, 0);
+        func_0000D1D4(p);
+    }
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        v->PlaySound(D_0002266C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000ED4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EE48);
 
@@ -2703,7 +2731,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000100B8);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00012D5C);
+// symbol: func_00012D5C
+s32 func_00012D5C(void) {
+    if (D_00031B3C != 0) {
+        return (s32) D_00031B3C;
+    }
+    if (__builtin_expect(D_00031B38 != 0, 1)) {
+        return (s32) D_00031B38;
+    }
+    return 0;
+}
 
 static inline s32 PhSjisLen(const char *p) {
     return sceCccStrlenSJIS(p);

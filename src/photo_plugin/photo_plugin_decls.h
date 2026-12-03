@@ -42,6 +42,9 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     static int UpdateItems();
+    /* (the same, called on a list) */
+    int UpdateItemsOf() __asm__("_ZN3paf8PhXmList11UpdateItemsEv");
+    void DeleteItem(int item, float time);
     static const char *WidgetType();
     int SetItemType(int, int);
     int ScrollUp(float, PhEvent *);
@@ -1991,6 +1994,16 @@ s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000
 #endif
 
 #ifdef __cplusplus
+/* a delete request: its list and whether to just refresh (real class unknown) */
+struct PhDelReq {
+    paf::PhXmList *list;
+    s32 refresh;
+};
+extern char D_0002266C[];
+void PhDeleteDone(s32 r, PhDelReq *q) __asm__("func_0000ED4C");
+#endif
+
+#ifdef __cplusplus
 extern "C++" {
 namespace paf {
 class Framework {
@@ -2260,6 +2273,7 @@ struct PhEntryUser {
 };
 s32 PhCountName(PhEntryUser *u, const Str_0000389C *name) __asm__("func_0001A5EC");
 s32 PhEntryTotal(PhEntryUser *u) __asm__("func_0001D9C8");
+bool PhEntryAny(PhEntryUser *u) __asm__("func_0001DC34");
 #endif
 
 #ifdef __cplusplus

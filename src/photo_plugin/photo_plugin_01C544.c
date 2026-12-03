@@ -388,7 +388,22 @@ s32 func_0001DBF8(void *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
+// symbol: func_0001DC34
+bool PhEntryAny(PhEntryUser *u) {
+    if (u->entry != 0) {
+        if (func_0001DBF8(((PhNamed *) u->entry->child)->GetName().buf) != 0) {
+            return true;
+        }
+        Arr_0001F8C4 list(u->entry->items);
+
+        for (u32 i = 0; i < list.Size(); i++) {
+            if (func_0001DBF8(((PhNamed *) list.At(i))->GetName().buf) != 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025030);
 
