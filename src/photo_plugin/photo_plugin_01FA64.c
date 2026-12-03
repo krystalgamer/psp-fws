@@ -36,7 +36,26 @@ Class_000250D0::~Class_000250D0() {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0001FD28);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0001FFE4);
+// symbol: func_0001FFE4
+u32 PhReadIfd(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
+    const u8 *p = base + off;
+    s32 n = func_00020738(p, 2, big);
+    s32 i;
+
+    p += 2;
+    for (i = 0; i < n; i++) {
+        u32 tag = func_00020738(p, 2, big);
+        p += 2;
+        s32 type = func_00020738(p, 2, big);
+        p += 2;
+        s32 count = func_00020738(p, 4, big);
+        p += 4;
+        PhMapVal *v = new PhMapVal(type, count, p, base, big);
+        PhMapIndex(m, tag) = v;
+        p += 4;
+    }
+    return func_00020738(p, 2, big);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0002010C);
 

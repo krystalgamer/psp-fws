@@ -346,15 +346,6 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 }
 
 // symbol: func_0001D924
-static inline PhMapVal *PhMapGetI(PhIntMap *m, s32 key) {
-    PhMapIt it = PhMapFind(m, key);
-
-    if (it != PhMapIt(NULL)) {
-        return it.Value();
-    }
-    return 0;
-}
-
 u16 PhOrientItem2::GetOrient2() {
     PhLoadState *s = info->state;
 

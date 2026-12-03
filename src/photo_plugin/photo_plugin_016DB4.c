@@ -9,7 +9,7 @@
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002BF84);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00016F3C);
+INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC2EiPKh);
 #endif
 
 #if FW_VERSION == 103
@@ -24,8 +24,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018F34);
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018F88);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00017028);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC1EiPKh);
 #endif
 
 #if FW_VERSION == 100
@@ -75,18 +79,91 @@ PhMapVal *PhMapGet(PhIntMap *m, s32 key) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00017268);
+u32 PhExif::ReadIfd(u32 off, const u8 *base) {
+    const u8 *p = base + off;
+    s32 n = func_0002CB04(p, 2, big);
+    s32 i;
+
+    p += 2;
+    for (i = 0; i < n; i++) {
+        u32 tag = func_0002CB04(p, 2, big);
+        p += 2;
+        s32 type = func_0002CB04(p, 2, big);
+        p += 2;
+        s32 count = func_0002CB04(p, 4, big);
+        p += 4;
+        PhMapVal *v = new PhMapVal(type, count, p, base, big);
+        PhMapIndex(&map, tag) = v;
+        p += 4;
+    }
+    return func_0002CB04(p, 2, big);
+}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00017388);
+#endif
+
+#if FW_VERSION == 100
+/* the C2/C1 pair */
+PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big) {
+    s32 size;
+
+    this->type = type;
+    switch (type) {
+    case 1:
+    case 2:
+    case 7:
+        size = count;
+        break;
+    case 3:
+        size = count * 2;
+        break;
+    case 4:
+    case 9:
+        size = count * 4;
+        break;
+    case 5:
+    case 10:
+        size = count * 8;
+        break;
+    default:
+        data = 0;
+        return;
+    }
+    if (size <= 0) {
+        data = 0;
+        return;
+    }
+    u8 *buf;
+    switch (size) {
+    case 1:
+        buf = new u8[1];
+        *buf = func_0002CB04(p, 1, big);
+        break;
+    case 2:
+        buf = new u8[2];
+        *(u16 *) buf = func_0002CB04(p, 2, big);
+        break;
+    case 3:
+    case 4:
+        buf = new u8[4];
+        *(u32 *) buf = func_0002CB04(p, size, big);
+        break;
+    default:
+        buf = new u8[size];
+        sce_paf_private_memcpy(buf, base + func_0002CB04(p, 4, big), size);
+        break;
+    }
+    data = buf;
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018D60);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_000174F4);
 #endif
 

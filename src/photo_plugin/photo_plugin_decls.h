@@ -575,7 +575,10 @@ typedef struct PhListenerRec {
 /* the map's values (deleted with their out-of-line dtor func_0002CA60) */
 class PhMapVal {
 public:
+    PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big);
     ~PhMapVal();
+    s32 type;   /* the EXIF tag type */
+    u8 *data;   /* a new[]'d copy of the value (NULL when empty or unknown) */
 };
 PhIntMapNode *func_0002CD24(PhIntMapNode *n);
 /* an iterator over the int map (successor = func_0002CD24) */
@@ -795,6 +798,7 @@ class Class_00024EC8 {
 public:
     Class_00024EC8(Str_0000389C n, const VAlloc &a = VAlloc()) : name(n) {}
     virtual ~Class_00024EC8();
+    virtual Str_0000389C GetName(); /* +0x08: a copy of the name (func_0001E5D8) */
     Str_0000389C name;          /* +0x04 */
 };
 #endif
@@ -833,15 +837,24 @@ public:
 
 #ifdef __cplusplus
 /* owns three maps */
-/* a map owned by it (the map dtor is func_000206AC) */
-class PhOwnedMap {
+void PhMapInit(PhIntMap *m, const VAlloc &a) __asm__("func_0002CC40");
+class PhMapVal;
+/* a map of EXIF tag values: the tree and its (empty) allocator; it deletes its values (this TU's dtor is func_000206AC) */
+class PhOwnedMap : public PhIntMap {
 public:
+    PhOwnedMap(const VAlloc &a = VAlloc()) {
+        PhMapInit(this, a);
+    }
     ~PhOwnedMap();
+    s32 unk4;
+    s32 unk8;
 };
+u32 PhReadIfd(PhOwnedMap *m, u32 off, const u8 *base, u8 big) __asm__("func_0001FFE4");
 class Class_000250D0 : public Class_00024EC8 {
 public:
     Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
     virtual ~Class_000250D0();
+    void LoadExif() __asm__("func_0001FD28");
     s32 unk10;
     PhOwnedMap *map0;           /* +0x14 */
     PhOwnedMap *map1;           /* +0x18 */
@@ -2331,6 +2344,19 @@ s32 func_000186EC(Str_0000389C path);
 #endif
 
 #ifdef __cplusplus
+/* the EXIF reader: the tag map, the byte order and the TIFF header's file offset (real class unknown) */
+class PhExif {
+public:
+    PhExif(s32 pos, const u8 *data);
+    u32 ReadIfd(u32 off, const u8 *base);
+    PhOwnedMap map;     /* +0x0 */
+    u8 big;             /* +0xC: Motorola ("MM") byte order */
+    s32 tiffPos;        /* +0x10 */
+};
+#endif
+
+
+#ifdef __cplusplus
 /* the image-owning view of Class_00024FE0 (virtuals at +0x20 and +0x2C) */
 class PhImgEntry {
 public:
@@ -2348,6 +2374,19 @@ public:
     virtual paf::Image *OpenImage();  /* +0x2C */
 };
 #endif
+
+#ifdef __cplusplus
+/* the int map lookup: the value or NULL */
+static inline PhMapVal *PhMapGetI(PhIntMap *m, s32 key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(0)) {
+        return it.Value();
+    }
+    return 0;
+}
+#endif
+
 
 #ifdef __cplusplus
 vec4 PhImageExtentOf(void *o) __asm__("func_000086F0");
@@ -2813,6 +2852,7 @@ typedef struct PhBusyObj PhBusyObj;
 typedef struct PhDcfDir PhDcfDir;
 typedef struct PhDcimDir PhDcimDir;
 typedef struct PhDirBase PhDirBase;
+typedef struct PhExif PhExif;
 typedef struct PhHandler PhHandler;
 typedef struct PhImgEntry PhImgEntry;
 typedef struct PhInfoList PhInfoList;
@@ -3244,6 +3284,9 @@ struct PhDcimDir {
 struct PhDirBase {
     void *vptr;
 };
+struct PhExif {
+    void *vptr;
+};
 struct PhHandler {
     void *vptr;
 };
@@ -3349,6 +3392,8 @@ struct PhOwned {
 };
 struct PhOwnedMap {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct PhRootDir {
     void *vptr;
@@ -4551,6 +4596,7 @@ s32 sceVshCommonGui_D27E08EE(s32 view, const char *page, s32 code, s32 type, voi
 s32 sce_paf_private_atoi(const char *s);
 s32 sce_paf_private_fclose(void *fp);
 void *sce_paf_private_fopen(const char *path, const char *mode);
+s32 sce_paf_private_fread(void *buf, s32 size, s32 n, void *fp);
 M2C_UNK sce_paf_private_free2(void *);
 s32 sce_paf_private_fseek(void *fp, s32 off, s32 whence);
 s32 sce_paf_private_ftell(void *fp);
