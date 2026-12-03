@@ -735,7 +735,30 @@ extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B014);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B134);
+extern u8 D_00061E30;
+extern "C" s32 func_00015BAC(s32, s32, s32);
+extern "C" void func_0000BB6C(void);
+
+extern "C" void func_0000B134(paf::PhWidget *arg0, void *arg1, s32 arg2) {
+    const float t = 200.0f;
+    if (!((M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80)) {
+        arg0->SetTimeout(4, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B2E0, (void *) arg2);
+        arg0->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        ((paf::View *) D_00061DFC)->PageActivate((char const *) &D_0005C15C);
+        func_00003068((s32) &D_0005C2B8);
+        func_00003068((s32) &D_0005C15C);
+        if (func_00015BAC(D_00061E34, D_00061E20, 1) > 0) {
+            func_0000BB6C();
+        }
+        if (D_00061E2D) {
+            func_0000F150(func_00016774(D_00061E34, D_00061E20, D_00061E24));
+        } else {
+            vsh::Infobar_Close();
+        }
+        D_00061E30 = 0;
+        vsh::ShowButtonNavigation_Back(false);
+    }
+}
 
 void func_0000B288(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) & ~0x490);
