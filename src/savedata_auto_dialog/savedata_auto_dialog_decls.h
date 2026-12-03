@@ -71,21 +71,37 @@ public:
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
 class VList {
 public:
+    class iterator;
     VListNode *head;
     s32 count;
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_0000FFEC");
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_00005B90");
 
     class iterator {
     public:
         iterator(VListNode *n) : node(n) {}
         iterator(const iterator &o) : node(o.node) {}
         bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator &operator++() {
+            node = node->next;
+            return *this;
+        }
+        void advance(s32 n) {
+            while (n > 0) {
+                ++*this;
+                n--;
+            }
+        }
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
             return t;
+        }
+        iterator operator--() {
+            node = node->prev;
+            return *this;
         }
         void *operator*() const { return node->value; }
 
@@ -314,6 +330,7 @@ public:
     Class_00020098();
     Class_00020098(s32 owner, s32 arg2);
     virtual ~Class_00020098();
+    virtual s32 vfunc08();
     s32 unk4;
     s32 unk8;
     VList list;             /* 0x0C */
@@ -2062,7 +2079,7 @@ s32 func_0000F860(void);
 void func_0000F9C0(Class_00020098Ex *o);
 void func_0000FA24(s32 arg0, s32 arg1);
 void func_0000FA7C(s32 arg0, s32 arg1);
-void *func_0000FC80(void *list, s32 index);
+void *func_0000FC80(Class_00020098Ex *o, s32 idx);
 s32 func_0000FD48(void *arg0);
 void func_0000FD50(Class_00020098Ex *o);
 void func_0000FEA0(s32 w, s32 arg1, s32 arg2, s32 arg);

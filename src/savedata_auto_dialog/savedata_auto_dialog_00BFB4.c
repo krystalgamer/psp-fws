@@ -568,7 +568,20 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FAB0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FBC8);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FC80);
+void *func_0000FC80(Class_00020098Ex *o, s32 idx)
+{
+    void *r = 0;
+
+    if (o->list.count != 0) {
+        VList::iterator it = o->list.begin();
+        s32 n = idx - ((SdJobView *) *it)->unk10;
+        if (!(o->list.count < n)) {
+            it.advance(n);
+            r = *it;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000FCE4);
 

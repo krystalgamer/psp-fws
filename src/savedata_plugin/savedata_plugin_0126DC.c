@@ -11,7 +11,27 @@ void func_000103B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_0001276C);
+s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
+{
+    Class_00022578 *p = new Class_000212C0(o->owner, c);
+
+    if (p == 0) {
+        return 0;
+    }
+    func_0000F280(p);
+    func_0000F298(p, pos, 1);
+    func_0000FB5C(p, b);
+    s32 idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+    }
+    if (pos < idx) {
+        func_000130FC(&o->list, (void *const *) &p);
+    } else {
+        func_0001317C(&o->list, (void *const *) &p);
+    }
+    return 1;
+}
 
 s32 func_000104AC(void) {
     return 1;
@@ -48,7 +68,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012AB0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010814);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012CB4);
+void *func_00012CB4(Class_000227B8Ex *o, s32 idx)
+{
+    void *r = 0;
+
+    if (o->list.count != 0) {
+        VList::iterator it = o->list.begin();
+        s32 n = idx - ((Class_00022578 *) *it)->unk10;
+        if (!(o->list.count < n)) {
+            it.advance(n);
+            r = *it;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012D18);
 

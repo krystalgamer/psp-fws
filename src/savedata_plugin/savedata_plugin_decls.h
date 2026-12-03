@@ -67,21 +67,37 @@ public:
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
 class VList {
 public:
+    class iterator;
     VListNode *head;
     s32 count;
     VList(const VAlloc &a = VAlloc());
     ~VList();
     void Clear() __asm__("func_00010C38");
+    void splice(iterator pos, VList &x, iterator first, iterator last, s32 n) __asm__("func_000131FC");
 
     class iterator {
     public:
         iterator(VListNode *n) : node(n) {}
         iterator(const iterator &o) : node(o.node) {}
         bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator &operator++() {
+            node = node->next;
+            return *this;
+        }
+        void advance(s32 n) {
+            while (n > 0) {
+                ++*this;
+                n--;
+            }
+        }
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
             return t;
+        }
+        iterator operator--() {
+            node = node->prev;
+            return *this;
         }
         void *operator*() const { return node->value; }
 
@@ -477,6 +493,7 @@ public:
     Class_000227B8();
     Class_000227B8(s32 owner, s32 arg2);
     virtual ~Class_000227B8();
+    virtual s32 vfunc08();
     s32 unk4;
     s32 unk8;
     VList list;             /* 0x0C */
@@ -1612,6 +1629,9 @@ public:
 #endif
 
 typedef float f32;
+
+extern "C" {
+}
 
 typedef void (*func_ptr)(void);
 
@@ -2845,6 +2865,7 @@ s32 func_00012568(const char *pDirName, s32 type, s32 *size);
 s32 func_00012694(s32 a, s32 cb, s32 c, s32 d, s32 e);
 M2C_UNK func_000126B0(...);
 void func_00012764(struct Unk_func_00012764_0 *arg0, s32 arg1);
+s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c);
 s32 func_00012860(void);
 s32 func_000128E4(void *arg0, void *arg1);
 void func_00012A24(s32 arg0, s32 arg1);
@@ -2857,11 +2878,14 @@ s32 func_00012B80(void);
 s32 func_00012C54(void *arg0);
 s32 func_00012C80(s32 arg0, u32 arg1);
 void func_00012C88(void *arg0, s8 arg1);
+void *func_00012CB4(Class_000227B8Ex *o, s32 idx);
 s32 func_00012D8C(struct Unk_func_00012D8C_0 *arg0);
 void func_00012D94(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);
 void func_00013048(void **arg0);
 void func_000130A0(struct Unk_func_000130A0_0 *arg0);
+void func_000130FC(VList *l, void *const *v);
+void func_0001317C(VList *l, void *const *v);
 s32 func_000131E0(const char *path, u32 size);
 void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg2);
 void func_00013324(void *arg0);
