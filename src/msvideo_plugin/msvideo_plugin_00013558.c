@@ -1138,7 +1138,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00018640);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+void func_00018668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    ((void (*)(s32, s32, s32))(*(s32 **)arg0)[0x40 / 4])(arg0, 1, arg4);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00018668);
+#endif
 #endif
 
 #if FW_VERSION == 103
