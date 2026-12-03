@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[100,103]: -O2 */
+/* cflags[100]: -O2 -fno-merge-constants */
+/* cflags[103]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -43,15 +44,68 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002B78);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_000020D0(s32 mode) {
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
+        if (i != 0) {
+            i->unk20(3, 1, 99.9f);
+        }
+    }
+    switch (mode) {
+    case 1:
+        if (D_000496A4 != 0) {
+            func_0000C9E8(D_000496A4, 2);
+        }
+        break;
+    case 0:
+    default:
+        func_0000148C();
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000020D0);
+#endif
 #endif
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002188);
 
+#if FW_VERSION == 100
+void func_000021FC(void) {
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
+        if (i != 0) {
+            i->unk20(3, 1, 99.9f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000021FC);
+#endif
 
+#if FW_VERSION == 100
+void func_00002254(paf::View *view) {
+    D_00065DDC = (s32) view;
+    paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
+    if (sys != 0) {
+        MvViewHooks *hooks = (MvViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    view->unkBC = 0;
+    view->SetEventHandler(D_000493F8);
+    view->SetInterface(1, D_0004959C);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002254);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 

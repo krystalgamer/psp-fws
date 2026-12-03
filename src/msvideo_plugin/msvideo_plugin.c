@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 /* compiler[280-352]: 1.9.2 */
 
 #if FW_VERSION >= 350
@@ -2505,9 +2506,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C30);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00001A44(s32 mode) {
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
+        if (i != 0) {
+            i->unk0(mode);
+            i->unk20(3, 1, mode == 3 ? 0.5f : 99.9f);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001A44);
+#endif
 
+#if FW_VERSION == 100
+void func_00001AD0(u8 show, s32 mode) {
+    if (show == 0) {
+        if (mode == 0) {
+            return;
+        }
+    }
+    {
+        paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
+        if (sys != 0) {
+            MvSysIface *i = (MvSysIface *) sys->GetInterface(1);
+            if (i != 0) {
+                if (show != 0) {
+                    i->unk34(1, 100.0f);
+                }
+                if (mode == 1) {
+                    i->unk2C(1, 0.0f);
+                } else if (mode == 2) {
+                    i->unk28(1, 0.0f);
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001AD0);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2519,7 +2559,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001DB8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001B80);
+void func_00001B80(u8 show, s32 mode) {
+    func_00001AD0(show, mode);
+    paf::View *sys = (paf::View *) paf::View::Find(D_000615CC);
+    if (sys != 0) {
+        MvSysIface *i = (MvSysIface *) sys->GetInterface(1);
+        if (i != 0) {
+            i->unk18(10);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -2531,5 +2580,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001E3C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_00001ED0(u8 show) {
+    if (show != 0) {
+        paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
+        if (sys != 0) {
+            MvSysIface *i = (MvSysIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk34(0, 100.0f);
+                i->unk2C(0, 0.0f);
+            }
+        }
+    }
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *o = (MvOsdIface *) v->GetInterface(1);
+        if (o != 0) {
+            o->unk18(11);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001ED0);
+#endif
 #endif

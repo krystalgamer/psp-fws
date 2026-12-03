@@ -43,17 +43,20 @@ public:
 /* a cross-media-bar item */
 class PhXmItem : public PhWidget {
 public:
-    int SetLabelAlpha(float a, float t1, float t2);
+    void SetLabelAlpha(float a, float t1, float t2);
     int BlinkStart(float t);
+    int BlinkEnd(float t);
+    int IconSize(const vec4 &size, float t1, float t2);
 };
 class PhMicon : public PhWidget {
 public:
     int GetMovie(MiconRCPtr<MovieResource> &movie) const;
     int GetMusic(MiconRCPtr<MusicResource> &music) const;
-    bool IsPlaying(int a) const;
+    int IsPlaying(int a) const;
     int Play();
     int Stop();
-    int SetMovie(MiconRCPtr<MovieResource> const &movie, bool b);
+    int SetMovie(MiconRCPtr<MovieResource> const &movie);
+    int SetChannels(int n);
     int SetMusic(MiconRCPtr<MusicResource> const &music);
 };
 #if FW_VERSION == 100
@@ -271,10 +274,14 @@ public:
     void Show(float a, float b);
     void InitPos();
     void Home(float t1, float t2);
+    void Menu(float t1, float t2);
+    void Info(float t1, float t2);
+    void Delete(float t1, float t2);
     void Hide(float t1, float t2);
     void DeleteMotion(float t1, float t2);
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
+    int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
 
     s32 unk0;
     paf::PhWidget *unk4;
@@ -283,13 +290,14 @@ public:
     paf::PhXmItem *unk10;
     paf::PhModel *unk14;
     paf::PhMicon *unk18;
-    s32 unk1C;
-    s32 unk20;
+    void (*unk1C)(void *arg);
+    void *unk20;
     s32 unk24;
     s32 unk28;
     u8 unk2C;   /* shown */
     vec4 unk30; /* icon position */
     vec4 unk40;
+    vec4 unk50;
 };
 }
 }
@@ -433,6 +441,7 @@ extern s32 D_00003B04;
 extern s32 D_00004344;
 extern s32 D_00004390;
 extern s32 D_00004394;
+extern const char D_0000614C[];
 extern const float D_000061A0;
 extern const float D_000061A4;
 extern const float D_000061A8;
@@ -442,6 +451,12 @@ extern const float D_000061B4;
 extern void *D_00006228[];
 extern void *D_00006294[];
 extern s32 D_00006300;
+#ifdef __cplusplus
+extern vec4 D_00006330[2][3];
+#endif
+#ifdef __cplusplus
+extern vec4 D_00006390[2][3];
+#endif
 #ifdef __cplusplus
 extern paf::PhWidget *D_000064F4;
 #endif

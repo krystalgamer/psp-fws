@@ -1,7 +1,8 @@
 /* lang: c++ */
 /* cflags[152]: -O2 -ffunction-sections */
 /* cflags[150]: -O2 -ffunction-sections */
-/* cflags[100,103]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103]: -O2 -ffunction-sections */
 /* cflags[201,250]: -O2 -ffunction-sections */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -1261,7 +1262,29 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E70);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/video_plugin", func_000023F0);
 
+#if FW_VERSION == 100
+void func_000024EC(u8 show) {
+    if (show != 0) {
+        paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+        if (sys != 0) {
+            ViSysIface *i = (ViSysIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk34(0, 100.0f);
+                i->unk2C(0, 0.0f);
+            }
+        }
+    }
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        ViSysIface *o = (ViSysIface *) v->GetInterface(1);
+        if (o != 0) {
+            o->unk18(11);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000024EC);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -1289,7 +1312,22 @@ void func_000025A0(s32 arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_0000260C(void) {
+    if (D_00045A4C != 0) {
+        paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+        if (sys != 0) {
+            ViSysIface *i = (ViSysIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk54();
+                D_00045A4C = 0;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000260C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1337,7 +1375,19 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00002EC0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002690);
+s32 func_00002690(void) {
+    func_0000A3EC();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (sys != 0) {
+        ViSysIface *i = (ViSysIface *) sys->GetInterface(1);
+        if (i != 0) {
+            i->unk18(12);
+        }
+    }
+    func_00011774(scePaf_BB3CBD19(D_00045A30, (s32) &D_00040AA8, -1), 1, (s32) func_00002674);
+    func_0000260C();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 271
@@ -1514,7 +1564,32 @@ void func_00004D78(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+void func_00003FA4(paf::View *view) {
+    D_00045A24 = -1;
+    D_00045A1C = 0;
+    D_00045A22 = 0;
+    D_00045A21 = 0;
+    D_00045A38 = 0;
+    D_00045A34 = 0;
+    D_00045A30 = (s32) view;
+    D_00045A3C = 0;
+    D_00045A40 = 0;
+    vsh_78A67F41();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+    if (sys != 0) {
+        ViViewHooks *hooks = (ViViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C((paf::View *) D_00045A30);
+            hooks->unk20((paf::View *) D_00045A30);
+        }
+    }
+    ((paf::View *) D_00045A30)->SetEventHandler(D_00040E20);
+    ((paf::View *) D_00045A30)->SetInterface(1, D_00045304);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000407C);
 #endif
