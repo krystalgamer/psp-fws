@@ -697,7 +697,39 @@ s32 func_0000D5E4(const char *a, const char *b) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D5E4);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D630);
+s32 func_0000D630(const char *a0, const char *b0)
+{
+    const u16 *p = (const u16 *) a0;
+    const u16 *q = (const u16 *) b0;
+    u32 a;
+    u32 b;
+
+    a = (p[0] << 16) | p[1];
+    b = (q[0] << 16) | q[1];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    a = (p[2] << 16) | p[3];
+    b = (q[2] << 16) | q[3];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    a = (p[4] << 16) | p[5];
+    b = (q[4] << 16) | q[5];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    return 0;
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B0CC);
@@ -1204,7 +1236,22 @@ void Arr_0000E83C::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B420);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DE50);
+void func_0000DE50(void *arr, const void *e)
+{
+    SuElem20 *slot;
+    s32 n = M2C_FIELD(arr, s32 *, 4);
+
+    if (M2C_FIELD(arr, s32 *, 8) < n + 1) {
+        func_0000DF38((s32) arr, M2C_FIELD(arr, s32 *, 8) + 10);
+        n = M2C_FIELD(arr, s32 *, 4);
+    }
+    slot = M2C_FIELD(arr, SuElem20 **, 0) + n;
+    if (slot != 0) {
+        *slot = *(const SuElem20 *) e;
+        n = M2C_FIELD(arr, s32 *, 4);
+    }
+    M2C_FIELD(arr, s32 *, 4) = n + 1;
+}
 
 #if FW_VERSION < 282
 void func_0000B518(void *arg0) {

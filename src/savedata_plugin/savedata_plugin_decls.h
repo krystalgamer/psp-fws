@@ -1646,6 +1646,14 @@ extern "C" {
 
 typedef void (*func_ptr)(void);
 
+typedef struct SuElem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} SuElem20;
+
 /* a 0x34-byte entry of the SuTable10 list (real type unknown) */
 typedef struct SuEntry34 {
     u8 unk0[0x34];
@@ -2731,7 +2739,7 @@ s32 func_0000D47C(void *arg0, u32 arg1);
 void ***func_0000D4E8(void ***arg0, void *arg1, void **arg2);
 s32 func_0000D588(const char *a, const char *b);
 s32 func_0000D5E4(const char *a, const char *b);
-s32 func_0000D630(const char *a, const char *b);
+s32 func_0000D630(const char *a0, const char *b0);
 void func_0000D6C8(void);
 s32 func_0000D718(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000D7B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
@@ -2753,6 +2761,7 @@ void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000DD2C(s32 arg0, void *arg1);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(s32 arg0);
+void func_0000DE50(void *arr, const void *e);
 void func_0000DEF4(struct Unk_func_0000DEF4_0 *arg0);
 s32 func_0000DF38(s32, s32);
 s32 func_0000E180(s32, s32, s32);

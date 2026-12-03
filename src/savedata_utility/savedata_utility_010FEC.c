@@ -305,7 +305,22 @@ void SuMem_00011F6C::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012000);
+void func_00012000(void *arr, const void *e)
+{
+    SuElem20 *slot;
+    s32 n = M2C_FIELD(arr, s32 *, 4);
+
+    if (M2C_FIELD(arr, s32 *, 8) < n + 1) {
+        func_000120E8((s32) arr, M2C_FIELD(arr, s32 *, 8) + 10);
+        n = M2C_FIELD(arr, s32 *, 4);
+    }
+    slot = M2C_FIELD(arr, SuElem20 **, 0) + n;
+    if (slot != 0) {
+        *slot = *(const SuElem20 *) e;
+        n = M2C_FIELD(arr, s32 *, 4);
+    }
+    M2C_FIELD(arr, s32 *, 4) = n + 1;
+}
 
 #if FW_VERSION < 282
 void func_0000A428(void *arg0) {

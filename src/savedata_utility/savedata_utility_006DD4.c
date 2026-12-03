@@ -2202,7 +2202,39 @@ s32 func_00009188(const char *a, const char *b) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009188);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000091D4);
+s32 func_000091D4(const char *a0, const char *b0)
+{
+    const u16 *p = (const u16 *) a0;
+    const u16 *q = (const u16 *) b0;
+    u32 a;
+    u32 b;
+
+    a = (p[0] << 16) | p[1];
+    b = (q[0] << 16) | q[1];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    a = (p[2] << 16) | p[3];
+    b = (q[2] << 16) | q[3];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    a = (p[4] << 16) | p[5];
+    b = (q[4] << 16) | q[5];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
