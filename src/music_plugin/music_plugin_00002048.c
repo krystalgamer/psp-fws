@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -423,7 +424,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005824);
+extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1) {
+    s32 temp_s0 = M2C_FIELD(arg1, s32 *, 0xC);
+    func_000046B8();
+    func_0000BBE4();
+    arg0->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, temp_s0));
+}
 
 extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
     if (((M2C_FIELD(arg3, s32 *, 4) ^ 1) == 0) && M2C_FIELD(arg3, s32 *, 0x58) == 5) {
