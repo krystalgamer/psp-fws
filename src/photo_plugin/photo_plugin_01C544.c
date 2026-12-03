@@ -295,7 +295,32 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D924);
+// symbol: func_0001D924
+static inline PhMapVal *PhMapGetI(PhIntMap *m, s32 key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    return 0;
+}
+
+u16 PhOrientItem2::GetOrient2() {
+    PhLoadState *s = info->state;
+
+    if (s != 0) {
+        if (__builtin_expect(s->map == 0, 0)) {
+            func_0001FD28(s);
+        }
+        if (__builtin_expect(s->map != 0, 1)) {
+            PhMapVal *v = PhMapGetI(s->map, 0x112);
+            if (v != 0) {
+                return func_0002CA9C((Unk_func_0002CA9C_0 *) v);
+            }
+        }
+    }
+    return GetOrient();
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D9C8);
 

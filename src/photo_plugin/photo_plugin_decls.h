@@ -1783,6 +1783,51 @@ void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
 #endif
 
 #ifdef __cplusplus
+/* the int map read from a file (heap; its dtor is func_000171A0) */
+class PhLoadedMap {
+public:
+    PhIntMap map;
+    ~PhLoadedMap();
+};
+PhLoadedMap *PhLoadMap(const char *path) __asm__("func_0002BF84");
+/* an item whose orientation is read once from its file's map (real class unknown) */
+class PhOrientItem {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual PhNamed *GetEntry();    /* +0x24 */
+    u8 unk4[0x20];
+    s32 unk24;
+    u16 orient;                     /* +0x28 */
+    u16 GetOrient() __asm__("func_0001A534");
+};
+/* the loader state reached through +0x54 -> +0x14: the map once loaded (real class unknown) */
+struct PhLoadState {
+    u8 unk0[0x14];
+    PhIntMap *map;              /* +0x14 */
+    s32 unk18;
+};
+void func_0001FD28(PhLoadState *s);
+struct PhLoadInfo {
+    u8 unk0[0x14];
+    PhLoadState *state;         /* +0x14 */
+};
+class PhOrientItem2 : public PhOrientItem {
+public:
+    u8 unk2A[0x2A];
+    PhLoadInfo *info;           /* +0x54 */
+    u16 GetOrient2() __asm__("func_0001D924");
+};
+#endif
+
+#ifdef __cplusplus
 /* a 0x14-byte string temporary (real class unknown; only the frame layout is known) */
 class PhStrTmp14 {
 public:
@@ -1790,6 +1835,23 @@ public:
     s32 unk0C[2];
     PhStrTmp14(const char *s) : str(s) {}
 };
+#endif
+
+#ifdef __cplusplus
+/* a named entry with a flag at +0x20 (real class unknown) */
+class PhNamedEntry : public PhNamed {
+public:
+    u8 unk4[0x1C];
+    s32 unk20;
+};
+/* an image item: its entry, else its first named object (real class unknown) */
+struct PhImgItem {
+    u8 unk0[0x14];
+    PhNamedEntry *entry;        /* +0x14 */
+    PhNamed **objs;             /* +0x18 */
+    s32 nobjs;                  /* +0x1C */
+};
+Str_0000389C PhImgItemName(PhImgItem *it) __asm__("func_0001FA64_v100");
 #endif
 
 #ifdef __cplusplus
@@ -2036,6 +2098,40 @@ void PhSortItems(PhSortOwner *o) __asm__("func_0001D1F4");
 #endif
 
 #ifdef __cplusplus
+/* an owner of Class_000250E8 entries at +0x10 (real class unknown) */
+struct PhEntryOwner {
+    u8 unk0[0x10];
+    PArr_00018B30 entries;      /* +0x10 */
+};
+s32 func_000206C4(s32 a);
+Class_000250E8 *PhEntryFindOrAdd(PhEntryOwner *o, s32 a) __asm__("func_0001EDA4");
+#endif
+
+#ifdef __cplusplus
+/* a node with a child list at +0x3C (vtable slot 6 = child count, slot 12 = a status; real class unknown) */
+class PhNodeList {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual u32 Count();        /* +0x18 */
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual s32 Status();       /* +0x30 */
+    u8 unk4[0x38];
+    Arr_0001E1E4 items;         /* +0x3C */
+    PhNodeList *At(u32 i) __asm__("func_00007000");
+};
+s32 PhCloseChildrenJob(PhNodeList **job) __asm__("func_0001CF54");
+#endif
+
+#ifdef __cplusplus
 void PhArrDestroy(Arr_0000970C *a) __asm__("func_00009658");
 /* the object func_00013074 builds (0x24 bytes): two words and an array */
 struct PhArrOwner {
@@ -2115,13 +2211,18 @@ typedef struct PhIntLess PhIntLess;
 typedef struct PhItem PhItem;
 typedef struct PhItemList PhItemList;
 typedef struct PhJobBuf PhJobBuf;
+typedef struct PhLoadedMap PhLoadedMap;
 typedef struct PhMapIt PhMapIt;
 typedef struct PhMapVal PhMapVal;
 typedef struct PhNamed PhNamed;
+typedef struct PhNamedEntry PhNamedEntry;
 typedef struct PhNamedHolder PhNamedHolder;
+typedef struct PhNodeList PhNodeList;
 typedef struct PhNodeOwner PhNodeOwner;
 typedef struct PhNotifier PhNotifier;
 typedef struct PhNumSpin PhNumSpin;
+typedef struct PhOrientItem PhOrientItem;
+typedef struct PhOrientItem2 PhOrientItem2;
 typedef struct PhOwned PhOwned;
 typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhSRender PhSRender;
@@ -2419,6 +2520,9 @@ struct PhItemList {
 struct PhJobBuf {
     void *vptr;
 };
+struct PhLoadedMap {
+    void *vptr;
+};
 struct PhMapIt {
     void *vptr;
 };
@@ -2428,8 +2532,17 @@ struct PhMapVal {
 struct PhNamed {
     void *vptr;
 };
+struct PhNamedEntry {
+    void *vptr;
+    u8 unk4[0x1C];
+    s32 unk20;
+};
 struct PhNamedHolder {
     void *vptr;
+};
+struct PhNodeList {
+    void *vptr;
+    u8 unk4[0x38];
 };
 struct PhNodeOwner {
     void *vptr;
@@ -2439,6 +2552,18 @@ struct PhNotifier {
 };
 struct PhNumSpin {
     void *vptr;
+};
+struct PhOrientItem {
+    void *vptr;
+    u8 unk4[0x20];
+    s32 unk24;
+};
+struct PhOrientItem2 {
+    void *vptr;
+    u8 unk4[0x20];
+    s32 unk24;
+    u8 pad28[0x2];
+    u8 unk2A[0x2A];
 };
 struct PhOwned {
     void *vptr;

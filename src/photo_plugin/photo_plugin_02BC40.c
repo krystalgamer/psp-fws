@@ -500,7 +500,28 @@ s32 func_0001A420(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
 
+#if FW_VERSION == 100
+// symbol: func_0001A534
+__asm__("_ZN11PhLoadedMapD1Ev = func_000171A0\n");
+
+u16 PhOrientItem::GetOrient() {
+    if (orient == 0) {
+        PhLoadedMap *m = PhLoadMap(GetEntry()->GetName().buf);
+
+        if (m != 0) {
+            unk24 = 2;
+            PhMapVal *v = PhMapGet(&m->map, 0x112);
+            if (v != 0) {
+                orient = func_0002CA9C((Unk_func_0002CA9C_0 *) v);
+            }
+            delete m;
+        }
+    }
+    return orient;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A534);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1301,7 +1322,17 @@ s32 func_0001CDD4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x40 + LAYOUT_150_M12));
 }
 
+#if FW_VERSION < 150
+// symbol: func_00007000
+PhNodeList *PhNodeList::At(u32 i) {
+    if (i < Count()) {
+        return (PhNodeList *) items.At(i);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00007000);
+#endif
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CE30);
 

@@ -196,7 +196,16 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A4);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FA64_v100);
+// symbol: func_0001FA64_v100
+Str_0000389C PhImgItemName(PhImgItem *it) {
+    if (it->entry != 0 && it->entry->unk20 == 0) {
+        return it->entry->GetName();
+    }
+    if (it->nobjs != 0) {
+        return it->objs[0]->GetName();
+    }
+    return Str_0000389C("NO IMAGE");
+}
 
 __asm__(".globl _ZN10PhOwnedMapD1Ev\n_ZN10PhOwnedMapD1Ev = func_000206AC\n");
 
