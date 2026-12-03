@@ -1102,6 +1102,7 @@ public:
     int GetFocusedItemIndex(int);
     void Redraw(int, int);
     void SetTopAlpha(float, float, float);
+    void ShowLabel(int, float, float);
     void AnimIconStop(int, int);
     void CloseOff(int, int, float, float);
     void ScrollRight(float, paf::PhEvent *);
@@ -1296,7 +1297,9 @@ void sceVshCommonGui_57F57F40(VmMainContent *c);
 struct VmMainContent {
     u8 unk0[0x18];
     paf::PhMicon *micon;
-    u8 unk1C[0x60 - 0x1C];
+    u8 unk1C[0x28 - 0x1C];
+    s32 unk28;
+    u8 unk2C[0x60 - 0x2C];
     ~VmMainContent() {
         sceVshCommonGui_57F57F40(this);
     }
@@ -1868,6 +1871,7 @@ extern const f32 D_00029CA8;
 extern M2C_UNK D_00029CAC;
 extern M2C_UNK D_00029CC4;
 extern M2C_UNK D_00029D9C;
+extern const char D_00029DC0[];
 extern const char D_00029E20[];
 extern const char D_00029E30[];
 extern const char D_00029E40[];
@@ -2283,6 +2287,7 @@ void func_00003DFC(void);
 void func_00003E1C(void);
 s32 func_00003E3C(s32);
 void func_00003E6C(VMap *m);
+s32 func_00003E7C(void);
 void func_000040A8(s32 arg0);
 void func_000041B4(VMap *m);
 s32 *func_000041D0(s32 *arg0, s32 arg1, s32 arg2);
@@ -2362,6 +2367,7 @@ void func_00007CDC(s32 id);
 void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
+s32 func_00007F34(s32 kind);
 void func_00008224(void);
 void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
@@ -3016,6 +3022,7 @@ void sceVshCommonGui_57F57F40(VmMainContent *c);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
 s32 sceVshCommonGui_68778E5A(void);
+s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
 s32 sceVshCommonUtil_0F553311(VmSfo *sfo);
 s32 sceVshCommonUtil_107EDCD9(void);
 void sceVshCommonUtil_2B8B7775(s32 id, void *data, s32 size);

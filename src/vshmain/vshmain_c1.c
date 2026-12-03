@@ -95,22 +95,6 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001790C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017910);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017914);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017918);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001791C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029BF8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029BFC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C00);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C34);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C38);
@@ -748,7 +732,85 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017FF0);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007F34);
+/* the float pool slots read by asm functions above, placed in .rodata.cst4 before this function's constants */
+__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n"
+        "D_0001790C: .word 0x3e23d70a\nD_00017910: .word 0x3e23d70a\nD_00017914: .word 0x43480000\n"
+        "D_00017918: .word 0x42a00000\nD_0001791C: .word 0x447a0000\n.popsection\n");
+
+s32 func_00007F34(s32 kind) {
+    switch (kind) {
+    case 2:
+        D_0003089C->unk50 = 1;
+        func_00007CDC(3);
+        D_0001A9C0->PageActivate(D_00017FF0);
+        break;
+    case 3:
+        D_0003089C->unk50 = D_0003089C->unk4C;
+        func_00007CDC(3);
+        func_0000840C(0);
+        func_0000840C(10);
+        D_0001A9C0->PageActivate(D_00017FF0);
+        break;
+    case 4:
+        if (func_00015A70((s32) D_0003089C)) {
+            s32 flag = 0;
+            float a = 200.0f;
+            D_0003089C->xmbar->SetTopAlpha(1.0f, a, 0.0f);
+            D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, 200.0f, 400.0f);
+            if (func_000163A0(D_0003089C) == 7) {
+                if (*(s32 *) (paf::Framework::Instance() + 0x90) == 1) {
+                    flag = 1;
+                }
+            }
+            if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk28 == 1) {
+                vsh::OptionMenu::Show();
+            } else {
+                sceVshCommonGui_7B52F0E6(D_0001A9C0, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0);
+            }
+            if (D_0003089C->unk70 != 0) {
+                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 200.0f, 0.0f);
+            }
+            D_0001A9C0->PageActivate(D_00029E20);
+        }
+        break;
+    case 5: {
+        sce_paf_private_printf("now detecting...\n");
+        s32 n = func_00003E7C();
+        sce_paf_private_printf("media is  %d!!\n", n);
+        if (n < 4) {
+            if (n > 0) {
+                func_00008D2C(n, 0);
+            } else if (n == 0) {
+                func_0000840C(0xB);
+                func_00006378(0xD, 0);
+            }
+        } else if (n == 4) {
+            D_0003089C->unk40 = 0;
+            func_0000726C(1);
+        }
+        break;
+    }
+    case 7:
+    case 9:
+    case 11:
+        *(s32 *) D_0003089C->unk24 = 0;
+        D_0001A9C0->PageOpen("page_info", 0, 0);
+        D_0001A9C0->PageActivate("page_info");
+        D_0003089C->unk5C->PlaySound(D_00029DC0);
+        break;
+    case 6:
+    case 8:
+    case 10:
+    case 12:
+        *(s32 *) D_0003089C->unk24 = 1;
+        ((paf::PhHandler *) D_0003089C->xmbar)->KillTimerCB(0x6F);
+        D_0001A9C0->PageOpen("page_info", 0, 0);
+        D_0001A9C0->PageActivate("page_info");
+        D_0003089C->unk5C->PlaySound(D_00029DC0);
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008224);
 
