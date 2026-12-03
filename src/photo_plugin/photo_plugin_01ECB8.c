@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections -fno-gcse */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -35,7 +35,24 @@ s32 PhParseDcfName(const char *name) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", func_0001EDA4);
+// symbol: func_0001EDA4
+Class_000250E8 *PhEntryFindOrAdd(PhEntryOwner *o, s32 a) {
+    s32 num = func_000206C4(a);
+
+    if (num == -1) {
+        return NULL;
+    }
+    PArr_00018B30 *list = &o->entries;
+    for (s32 i = 0; i < list->count; i++) {
+        Class_000250E8 *e = (Class_000250E8 *) list->data[i];
+        if (num == e->unk10) {
+            return e;
+        }
+    }
+    Class_000250E8 *ne = new Class_000250E8(num);
+    func_0002194C(list, (const s32 *) &ne);
+    return ne;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01ECB8", func_0001EE54);
 

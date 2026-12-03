@@ -25,14 +25,9 @@ __asm__(".globl _ZN12Arr_0001F8C4C1ERK17Arr_0001F8C4Alloc\n_ZN12Arr_0001F8C4C1ER
 inline Class_00024EC8::~Class_00024EC8() {
 }
 
-/* func_0001F6D0 (C2) and func_0001F770 (C1) */
-
 Class_000250E8::Class_000250E8(s32 x) : Class_00024EC8(Str_0000389C(D_000250A8)), child(0) {
     unk10 = x;
 }
-
-__asm__(".globl func_0001F6D0\nfunc_0001F6D0 = _ZN14Class_000250E8C2Ei\n"
-        ".globl func_0001F770\nfunc_0001F770 = _ZN14Class_000250E8C1Ei\n");
 
 Class_000250E8::~Class_000250E8() {
     u32 i;
