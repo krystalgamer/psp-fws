@@ -103,7 +103,7 @@ public:
     virtual int vfunc84(int id, int type, vec4 const &v); /* +0x84 (1.00; ncp: list column 0x10 position) */
     PAF_VSLOT(22);
     virtual int vfunc8C(int id, int &v);                   /* +0x8C: GetStyle(int, int&) (paf vtable D_0019B058) */
-    PAF_VSLOT(24);
+    virtual int vfunc90(int id, float &v);                 /* +0x90: GetStyle(int, float&) (paf vtable D_0019B058) */
     virtual int vfunc94(int id, float &v);                 /* +0x94 (1.00; osk: style 0x12 = text width?) */
     PAF_VSLOT(26); PAF_VSLOT(27); PAF_VSLOT(28); PAF_VSLOT(29);
 #if FW_VERSION >= 250
