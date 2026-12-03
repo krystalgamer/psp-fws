@@ -1133,6 +1133,7 @@ namespace paf {
 class DateTime {
 public:
     static DateTime Now();
+    int Format(wchar_t *buf, unsigned int n, const wchar_t *fmt);
     u16 year;
     u16 month;
     u16 day;
@@ -1383,6 +1384,10 @@ class PhSRender {
 public:
     int SetStyle(int, int);
 };
+class PhScene : public PhWidget {
+public:
+    PhWidget *GetCamera(int i) const;
+};
 class PhAppear {
 public:
     static PhSRender *ShadowRender();
@@ -1448,6 +1453,7 @@ typedef struct PhList PhList;
 typedef struct PhMicon PhMicon;
 typedef struct PhModel PhModel;
 typedef struct PhSRender PhSRender;
+typedef struct PhScene PhScene;
 typedef struct PhXmBar PhXmBar;
 typedef struct Rc_0000F510 Rc_0000F510;
 typedef struct Str_00003E3C Str_00003E3C;
@@ -1526,6 +1532,9 @@ struct PhModel {
     void *vptr;
 };
 struct PhSRender {
+    void *vptr;
+};
+struct PhScene {
     void *vptr;
 };
 struct PhXmBar {
@@ -2523,6 +2532,12 @@ void func_000103D0(void);
 #ifdef __cplusplus
 void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
+#ifdef __cplusplus
+void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
+#ifdef __cplusplus
+void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+#endif
 void func_000109A8(s32 a, s32 b);
 s32 func_00010CE8(s32 a, s32 job);
 void func_00010D9C(s32 *arg0, s32 arg1);
@@ -2741,6 +2756,9 @@ void func_00020B98(u8 a, f32 f);
 void func_00020C5C(u8 a, f32 f);
 void func_00020DC0(s32 motion, f32 t);
 void func_00020E2C(u8 show, f32 t);
+#ifdef __cplusplus
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2);
+#endif
 u8 func_00021290(void);
 s32 *func_0002129C(s32 *arg0);
 Str_0000F020 func_000212FC(void);
@@ -2752,6 +2770,7 @@ const u16 *func_00021E30(u16 key);
 #ifdef __cplusplus
 void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target);
 #endif
+void func_00021F24(u32 n);
 void func_000220D0(paf::View *view);
 void func_00022140(void);
 void func_00022164(void);
@@ -2897,6 +2916,8 @@ const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 locale);
 #endif
 M2C_UNK scePaf_D1447DB7(s32);
 s32 scePaf_FD205FAA(s32);
+s32 scePowerGetBatteryLifePercent(void);
+s32 scePowerIsBatteryCharging(void);
 s32 scePowerRegisterCallback(s32 slot, s32 cbid);
 s32 scePowerUnregisterCallback(s32);
 s32 scePowerUnregitserCallback(M2C_UNK);

@@ -145,7 +145,50 @@ void func_0001ECA8(void) {
     ((paf::View *) (D_000308BC))->paf::View::PageClose((char const*) (&D_0002AD58));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d", func_000104F4);
+extern const u16 D_0002AD80[];
+extern const u16 D_0002AD84[];
+extern const u16 D_0002AD9C[];
+extern const u16 D_0002ADBC[];
+extern const u16 D_0002ADD4[];
+struct VshDateFmt {
+    s32 date;
+    s32 time;
+};
+extern VshDateFmt g_VshDateFmt __asm__("PRX_ZERO");
+
+void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    const u16 *fmt = D_0002AD80;
+
+    switch (g_VshDateFmt.time) {
+    case 0:
+    case 1:
+        switch (g_VshDateFmt.date) {
+        case 0:
+            fmt = D_0002ADBC;
+            break;
+        case 1:
+            fmt = D_0002ADD4;
+            break;
+        }
+        break;
+    case 2:
+        switch (g_VshDateFmt.date) {
+        case 0:
+            fmt = D_0002AD84;
+            break;
+        case 1:
+            fmt = D_0002AD9C;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, (const wchar_t *) fmt);
+    Str_0000F020 text;
+    text = buf;
+    w->vfuncB0(&text, 0);
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_d", D_0002AD3C);
 

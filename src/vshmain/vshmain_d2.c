@@ -183,9 +183,77 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B558);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B584);
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001EE94);
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010714);
+extern s32 D_0001AA08;
+#ifdef __cplusplus
+extern paf::View *D_000308BC;
+#endif
+
+void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_0001AA08;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+    paf::PhWidget *other;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    other = (paf::PhWidget *) D_000308BC->FindWidget(D_0002ADF4);
+    if (other != 0) {
+        other->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_0001AA08 >= 60) {
+        D_0001AA08 = 0;
+    }
+}
+
+typedef struct DmBattLevels {
+    s32 v[4];
+} DmBattLevels;
+extern const char D_00018840[];
+extern const char D_00018848[];
+extern u8 D_0001AA0C;
+extern const DmBattLevels D_0002AE04;
+extern const char D_0002AE14[];
+extern const char D_0002AE2C[];
+#ifdef __cplusplus
+extern paf::View *D_000308BC;
+#endif
+s32 scePowerGetBatteryLifePercent(void);
+s32 scePowerIsBatteryCharging(void);
+
+void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 percent;
+    s32 charging;
+    paf::PhWidget *battery;
+    paf::PhWidget *shadow;
+    s32 i;
+
+    percent = scePowerGetBatteryLifePercent();
+    if (percent < 0) {
+        return;
+    }
+    charging = scePowerIsBatteryCharging();
+    if (charging < 0) {
+        return;
+    }
+    battery = (paf::PhWidget *) D_000308BC->FindWidget(D_00018840);
+    shadow = (paf::PhWidget *) D_000308BC->FindWidget(D_00018848);
+    DmBattLevels levels = D_0002AE04;
+    for (i = 0; i < 4; i++) {
+        if (percent >= levels.v[i]) {
+            f32 y = i * 0.25f;
+            battery->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            shadow->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            break;
+        }
+    }
+    if (charging != D_0001AA0C) {
+        if ((D_0001AA0C = (charging != 0)) != 0) {
+            D_000308BC->PlayAnimSequence(battery, D_0002AE14);
+        } else {
+            D_000308BC->PlayAnimSequence(battery, D_0002AE2C);
+        }
+    }
+}
 
 // symbol: func_0001F5B0
 
@@ -203,7 +271,34 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010CE8);
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010EDC);
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000111F4);
+struct VshJob {
+    u8 unk0;
+    u8 unk1;
+    s32 a;
+    s32 b;
+    s32 c;
+};
+
+/* its callers pass no arguments (the caller leaves a0/a1 as they were) */
+void func_000111F4_body(s32 b, s32 c) __asm__("func_000111F4");
+void func_000111F4_body(s32 b, s32 c) {
+    VshJob *job;
+
+    D_0001A9F0 = 1;
+    func_0001F5B0();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_000114BC(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_000308B8->PageClose(D_0002AE90);
+    job = new VshJob;
+    job->unk0 = 1;
+    job->b = b;
+    job->c = c;
+    job->unk1 = 0;
+    job->a = 0;
+    Job_Start(0, (VmJobFunc) func_00010CE8, (s32) job, -1, -1, (VmJobDoneFunc) func_00010EDC);
+}
 
 void func_000112D8(s32 a, s32 b, s32 c) {
     VmThemeJob *job;
@@ -356,7 +451,39 @@ void func_00020E2C(u8 show, f32 t) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020FC4);
+extern const char D_0002B250[];
+extern const char D_0002B268[];
+extern const char D_0002B274[];
+extern const char D_0002B27C[];
+
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_000308BC->PageOpen(D_0002AD58, 0, 0);
+    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
+    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
+    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
+    icon->SetTexture(tex, 0);
+    {
+        Str_0000F020 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_0000F020 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_0001AA00 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
+        float r, g, b;
+        func_000113C8(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
+        func_00020E2C(0, 100.0f);
+    }
+    D_0001AA00 = 1;
+}
 
 void func_00012010(void) {
     if (D_000308BC->PageRoot(D_0002AD58) != 0) {
@@ -399,7 +526,20 @@ Str_0000F020 func_00021364(void) {
     return s;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000121C4);
+void func_000121C4(void) {
+    if (++D_0001AA04 == 1) {
+        paf::PhWidget *w;
+        float t;
+
+        D_0001AA08 = 0;
+        w = (paf::PhWidget *) D_000308BC->FindWidget(D_00018CF4);
+        t = 100.0f;
+        w->ShowFade(t, 1, 0);
+        w->SetInterval(100, 66.6666f, func_0001EE94, 0);
+        func_0001EE94(w, 0, 0, 0);
+        ((paf::PhWidget *) D_000308BC->FindWidget(D_0002ADF4))->ShowFade(t, 1, 0);
+    }
+}
 
 void func_000122A4(void) {
     paf::PhWidget *icon;
@@ -487,13 +627,56 @@ void func_00012B90(s32 kind) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021E30);
+const u16 *func_00021E30(u16 key) {
+    switch (key) {
+    case 0x65:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return (const u16 *) scePaf_BB3CBD19(D_000308B4, D_0002B424, -1);
+        } else {
+            return (const u16 *) scePaf_BB3CBD19(D_000308B4, D_0002B438, -1);
+        }
+    case 0x62:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return (const u16 *) scePaf_BB3CBD19(D_000308B4, D_0002B438, -1);
+        } else {
+            return (const u16 *) scePaf_BB3CBD19(D_000308B4, D_0002B424, -1);
+        }
+    }
+    return D_0002AD80;
+}
 
 void func_00021ED8(paf::PhWidget *w, s32 b, s32 c, paf::PhWidget *target) {
     w->LookAt(target, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021F24);
+extern const char D_0002B448[];
+extern const char D_0002B458[];
+extern const char D_0002B46C[];
+
+void func_00021F24(u32 n) {
+    paf::PhScene *scene = (paf::PhScene *) D_000308B8->PageRoot(D_0002AE48);
+    paf::PhWidget *camera;
+    paf::PhWidget *target;
+    char anim[0x40];
+
+    if (scene == 0) {
+        return;
+    }
+    camera = scene->GetCamera(0);
+    target = (paf::PhWidget *) D_000308B8->FindWidget(D_0002B448);
+    if (n == 0) {
+        camera->KillTimerCB(100);
+        return;
+    }
+    if (n >= 100) {
+        return;
+    }
+    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B458, n);
+    D_000308B8->PlayAnimSequence(camera, anim);
+    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B46C, n);
+    D_000308B8->PlayAnimSequence(target, anim);
+    camera->SetInterval(100, 33.3333f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00021ED8, target);
+}
 
 void func_000220D0(paf::View *view) {
     D_000308B8 = view;
