@@ -367,7 +367,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003434);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003600);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000370C);
+extern "C" void func_0000370C(paf::PhXmList *arg0) {
+    s32 var_s0;
+    s32 temp_s2;
+    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x338);
+    s32 temp_v1;
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x33C);
+    temp_s2 = temp_v1 + (M2C_FIELD(arg0, s32 *, 0x334) - temp_a0) - 1;
+    var_s0 = temp_v1 - temp_a0;
+    if (var_s0 <= temp_s2) {
+        do {
+            arg0->AnimIconStop(var_s0);
+            var_s0 += 1;
+        } while (var_s0 <= temp_s2);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003784);
 
@@ -574,7 +588,27 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A3A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A42C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A5E8);
+extern "C" void func_0000A5E8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    if (D_00061E2C != 0) {
+        u8 temp_a1 = M2C_FIELD(arg1, u8 *, 8);
+        if (temp_a1 == 0x52) {
+            func_0001C594((void *) D_00061E1C);
+            D_00061E2C = 0;
+        } else if (temp_a1 == 0x53) {
+            func_0001C5CC((void *) D_00061E1C);
+            D_00061E2C = 0;
+        } else {
+            D_00061E2C = 0;
+        }
+    } else {
+        u8 temp_a1_2 = M2C_FIELD(arg1, u8 *, 8);
+        if (temp_a1_2 == 0x52) {
+            func_0001C604((void *) D_00061E1C);
+        } else if (temp_a1_2 == 0x53) {
+            func_0001C604((void *) D_00061E1C);
+        }
+    }
+}
 
 void func_0000A67C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg0))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_0000A9BC), (void*) (arg2));
@@ -582,7 +616,19 @@ void func_0000A67C(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A6A8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A9BC);
+extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    char *temp_s0;
+    if (M2C_FIELD(arg1, u8 *, 8) == 0x1A) {
+        if (D_00061E2C != 0) {
+            D_00061E2C = 0;
+            return;
+        }
+        temp_s0 = M2C_FIELD(arg0, char **, 4);
+        if ((sce_paf_private_strcmp(temp_s0, (const char *) &D_0005C474) == 0) || (sce_paf_private_strcmp(temp_s0, (const char *) &D_0005AE24) == 0)) {
+            func_0001C604((void *) D_00061E1C);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
 

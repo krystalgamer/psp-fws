@@ -44,6 +44,10 @@ class PhPlane : public PhWidget {
 public:
     static const char *WidgetType();
 };
+class PhXmList : public PhWidget {
+public:
+    void AnimIconStop(int);
+};
 }
 #endif
 
@@ -4313,7 +4317,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 extern M2C_UNK func_00000FC8;
 extern M2C_UNK func_00000FF8;
 extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *, int, void *);
-extern M2C_UNK func_0000A9BC;
+extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 
 s32 Job_isCanceled(...);
 void _ZN14Class_0005CE78D0Ev(s32 **arg0);
@@ -6006,6 +6010,21 @@ extern s32 D_00061E24;
 extern M2C_UNK D_000020B8;
 extern M2C_UNK D_000020D0;
 extern s32 D_00061E40;
+extern M2C_UNK D_0005C474;
+extern M2C_UNK D_0005AE24;
+extern s32 D_00061E18;
+extern "C" void func_00007B24(s32 arg0);
+extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
+extern "C" void func_0000E1A8(void *arg0, s32 arg1);
+extern "C" void func_0000DCFC(void *arg0, s32 arg1);
+extern "C" void func_0000DAB4(void *arg0, s32 arg1);
+extern u8 D_000613D5;
+extern u8 D_000613D4;
+extern "C" void func_0000B7E8(s32 arg0);
+extern "C" void func_0000A5E8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
+extern u8 D_00061E2C;
+int sce_paf_private_strcmp(const char *a, const char *b);
+extern "C" void func_0000370C(paf::PhXmList *arg0);
 extern "C" void func_00004408(paf::PhWidget *arg0);
 extern "C" char *func_000033C8(char *arg0, char *arg1, s32 arg2);
 char *sce_paf_private_strcat(char *dst, const char *src);
