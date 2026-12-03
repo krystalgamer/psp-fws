@@ -1566,7 +1566,46 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001A40);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000142C
+void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) {
+    u16 buf[4];
+    UpdApp *app;
+    float total;
+    float done;
+    u32 pct;
+
+    sce_paf_private_memset(buf, 0, sizeof(buf));
+    app = func_00005364();
+    total = (u32) app->unk44;
+    done = (u32) app->unk48;
+    if (total == 0.0f) {
+        return;
+    }
+    pct = (u32) (done / total * 100.0f);
+    if (pct < 100) {
+        UpdChangeValue(bar, (s32) pct, 0.0f, 0);
+        sce_paf_private_swprintf(buf, 4, D_000077F4, pct, D_00007800);
+        UpdWStrLocal s(buf);
+        text->vfuncB0(&s.str, 0);
+    } else {
+        {
+            UpdWStrLocal s(D_000054F4);
+            text->vfuncB0(&s.str, 0);
+        }
+        UpdChangeValue(bar, (s32) pct, 0.0f, 0);
+        if (app->unk6C != 0) {
+            return;
+        }
+        bar->KillTimerCB(2);
+        vsh::ShowButtonNavigation_Back(false);
+        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(D_0000760C));
+        func_000028A8((s32) func_000017B4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_0000142C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

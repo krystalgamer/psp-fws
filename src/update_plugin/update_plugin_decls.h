@@ -459,6 +459,9 @@ void UpdShowError(void) __asm__("func_00002D84");
 #ifdef __cplusplus
 #endif
 
+#ifdef __cplusplus
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -536,6 +539,7 @@ extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
 extern char D_0000541C[];
 extern char D_00005430[];
+extern const u16 D_000054F4[];
 extern char D_00005500[];
 extern char D_0000551C[];
 extern const char D_0000555C[];
@@ -598,6 +602,8 @@ extern char D_00007744[];
 extern M2C_UNK D_00007788;
 extern char D_000077A4[];
 extern char D_000077E8[];
+extern const u16 D_000077F4[];
+extern const u16 D_00007800[];
 extern char D_00007804[];
 extern char D_00007824[];
 extern char D_00007930[];
@@ -656,8 +662,10 @@ M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
 void UpdCancel(s32 arg) __asm__("func_000003D4");
+int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 void UpdOnDlError(s32 a0, s32 a1, s32 a2, s32 err) __asm__("func_00001040");
+void UpdProgress(paf::PhWidget *bar, paf::PhWidget *text) __asm__("func_0000142C");
 VWStr UpdSetBackString(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavigationString_BackEPKw");
 bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
 bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
@@ -865,6 +873,7 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
+void *sce_paf_private_memset(void *d, s32 c, s32 n);
 int sce_paf_private_printf(const char *fmt, ...);
 char *sce_paf_private_strchr(const char *s, int c);
 int sce_paf_private_strcmp(const char *a, const char *b);
