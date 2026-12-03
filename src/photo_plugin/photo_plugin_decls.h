@@ -796,11 +796,21 @@ public:
 #endif
 
 #ifdef __cplusplus
+class Class_00024FA8;
+/* the last path element of a name (func_0001B1E8; a member function taking the path by value) */
+Str_0000389C PhPathTailOf(Class_00024FA8 *self, Str_0000389C path) __asm__("func_0001B1E8");
 /* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
 class Class_00024FA8 : public Class_00025008 {
 public:
+    Class_00024FA8(Str_0000389C path, s32 x)
+        : Class_00025008(PhPathTailOf(this, path), x), name2(path), unk28(0), unk2C(-1), unk30(0), unk34(0), unk38(0) {}
     virtual ~Class_00024FA8();
     Str_0000389C name2;         /* +0x1C */
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 #endif
 
@@ -2213,7 +2223,6 @@ public:
 class Class_00024F70 : public Class_00024FA8 {
 public:
     virtual ~Class_00024F70();
-    u8 unk28[0x14];
     Arr_0000970C items;         /* +0x3C (of PhOwned *) */
     Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
 };
@@ -2231,6 +2240,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_0001E1E4Alloc alloc;
+    Arr_0001E1E4(const Arr_0001E1E4Alloc &a = Arr_0001E1E4Alloc());
     ~Arr_0001E1E4();
     /* (the same instance as Arr_0001E364) */
     void Clear() __asm__("_ZN12Arr_0001E3645ClearEv");
@@ -2271,8 +2281,8 @@ public:
 /* owns the objects of its array */
 class Class_00024F30 : public Class_00024FA8 {
 public:
+    Class_00024F30(Str_0000389C path, s32 x) : Class_00024FA8(path, x) {}
     virtual ~Class_00024F30();
-    u8 unk28[0x14];
     Arr_0001E1E4 items;         /* +0x3C */
 };
 #endif
@@ -2281,6 +2291,7 @@ public:
 /* vtable _ZTV14Class_00024EF0 is data (vptr = label - 8 + 8) */
 class Class_00024EF0 : public Class_00024F30 {
 public:
+    Class_00024EF0(Str_0000389C path, s32 x);
     virtual ~Class_00024EF0();
 };
 #endif
@@ -2289,6 +2300,7 @@ public:
 /* vtable _ZTV14Class_00025068 is data (vptr = label - 8 + 8) */
 class Class_00025068 : public Class_00024F30 {
 public:
+    Class_00025068(Str_0000389C path, s32 x);
     virtual ~Class_00025068();
 };
 #endif
@@ -2737,7 +2749,11 @@ struct Class_00024EF0 {
     s32 unk14;
     u8 unk18;
     u8 pad19[0xF];
-    u8 unk28[0x14];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00024F30 {
     void *vptr;
@@ -2746,7 +2762,11 @@ struct Class_00024F30 {
     s32 unk14;
     u8 unk18;
     u8 pad19[0xF];
-    u8 unk28[0x14];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00024F70 {
     void *vptr;
@@ -2755,7 +2775,11 @@ struct Class_00024F70 {
     s32 unk14;
     u8 unk18;
     u8 pad19[0xF];
-    u8 unk28[0x14];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00024F70_2 {
     void *vptr;
@@ -2766,6 +2790,12 @@ struct Class_00024FA8 {
     s32 unk10;
     s32 unk14;
     u8 unk18;
+    u8 pad19[0xF];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00024FA8_2 {
     void *vptr;
@@ -2837,7 +2867,11 @@ struct Class_00025068 {
     s32 unk14;
     u8 unk18;
     u8 pad19[0xF];
-    u8 unk28[0x14];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_000250D0 {
     void *vptr;
@@ -2860,6 +2894,12 @@ struct Class_000260E8 {
     s32 unk10;
     s32 unk14;
     u8 unk18;
+    u8 pad19[0xF];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00026158 {
     void *vptr;

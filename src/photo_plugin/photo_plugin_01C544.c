@@ -5,10 +5,10 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_0001E1D4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0001E1E4::Arr_0001E1E4(const Arr_0001E1E4Alloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
 Arr_0001E1E4::~Arr_0001E1E4() {
@@ -237,9 +237,8 @@ s32 func_0001E80C(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CC7C_v100);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CDD4_v100);
+Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CF2C);
 

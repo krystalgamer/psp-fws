@@ -1531,7 +1531,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D000);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AC38);
+Class_00024EF0::Class_00024EF0(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1542,7 +1543,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C7F4);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D084);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD90);
 #endif
 
