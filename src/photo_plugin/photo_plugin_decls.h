@@ -50,6 +50,7 @@ public:
     int ScrollUp(float, PhEvent *);
     int ScrollDown(float, PhEvent *);
     void InsertItem(int);
+    void AnimIconStop(int item);
     int SelectIn(float, float, float);
     int SetItemNum(int);
     int Redraw(int);

@@ -138,7 +138,32 @@ void func_0000F7C0(PhWidgetHolder *h, float x) {
     h->widget->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(x, p.y, p.z, 1.0f));
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_0000F8C8);
+// symbol: func_0000F8C8
+/* the sub-list opened over a busy item (vtable D_00024538) */
+class PhSubList : public Class_00024550_2 {
+public:
+    PhSubList(s32 owner) : Class_00024550_2(owner) {}
+    virtual ~PhSubList();
+};
+__asm__(".globl _ZTV9PhSubList\n_ZTV9PhSubList = D_00024538 - 8\n");
+void PhListDefault(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000CE48");
+void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000F8C8");
+void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) {
+    PhItem *it = func_0000EE48(o);
+
+    if (it != NULL && it->IsBusy() == 1) {
+        PhSubList *s = new PhSubList((s32) o);
+        D_00031B3C = s;
+        PhListOpen((PhListOwner2 *) s, (PhAsyncLoader *) it, true);
+    } else {
+        PhListDefault(o, a, b, c);
+    }
+    u8 *g = (u8 *) D_00031B40;
+    if (g != NULL && g[0x1C] == 0 && ((PhItem **) (*(u8 **) (g + 4)))[0x10 / 4] == it) {
+        paf::PhXmList *l = o->list;
+        o->list->AnimIconStop(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1);
+    }
+}
 
 // symbol: func_0001FFA8
 
