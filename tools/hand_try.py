@@ -716,7 +716,7 @@ def main():
         before = "".join(e.text if e.text.endswith("\n") else e.text + "\n" for e in ents[:k] if v in e.vers)
         if dang_own and before.endswith(dang_own):
             before = before[:-len(dang_own)]
-        text = (f"#define FW_VERSION {fwv}\n#define FW_VARIANT {fwvar}\n#define INCLUDE_ASM(F, N)\n"
+        text = (f"#define FW_VERSION {fwv}\n#define FW_VARIANT {fwvar}\n#define PERMUTER 1\n#define INCLUDE_ASM(F, N)\n"
                 f"#define INCLUDE_RODATA(F, N)\n" + ("/* lang: c++ */\n" if "/* lang: c++ */" in src else "")
                 + before + "\n" + extra + "\n" + body)
         print(f"--infile: {Path(mod.file_of(name)).name} up to {name} as the context")
