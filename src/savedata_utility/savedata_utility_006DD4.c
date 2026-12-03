@@ -514,7 +514,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006BC0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000611C);
+s32 func_0000611C(void *self, void *p)
+{
+    s32 r = func_000066BC(M2C_FIELD(self, s32 *, 4));
+
+    if (r != 0) {
+        goto err;
+    }
+    func_00006064(self, (u8 *) p + 0x80);
+    return M2C_FIELD(p, s32 *, 0x78);
+err:
+    if (r == 0x80083015) {
+        return 0x80103008;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -705,7 +719,20 @@ void func_0000BAD8(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006C9C);
+s32 func_00006C9C(void *self, SuTable10 *t)
+{
+    VStr *name;
+    void *w;
+
+    func_00015834(M2C_FIELD(self, s32 *, 0x1C));
+    name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
+    name->Assign((const char *) func_000098BC(t, M2C_FIELD(self, s32 *, 0x10)));
+    func_0000B978(self, 2);
+    w = (void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000B580, self, -1, -1, (M2C_UNK *) func_00006DFC);
+    func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -2024,7 +2051,30 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011AFC);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION < 150
+void func_00008F58(void *t, s32 idx)
+{
+    u8 *e;
+
+    if (idx < 0) {
+        goto clr;
+    }
+    if (idx > M2C_FIELD(t, s32 *, 8)) {
+        goto clr;
+    }
+    if (M2C_FIELD(t, u8 **, 0xC) == 0) {
+        goto clr;
+    }
+    e = M2C_FIELD(t, u8 **, 0xC) + idx * 0x34;
+    if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
+        return;
+    }
+clr:
+    sce_paf_private_memset(M2C_FIELD(t, u8 **, 0xC) + idx * 0x34 + 0x20, 0, 0x10);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008F58);
+#endif
 #endif
 
 #if FW_VERSION < 150

@@ -2603,6 +2603,7 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2);
 s32 func_00009F38(s32 a0, s32 arg1);
 s32 func_00009FAC(void *arg0);
 s32 func_00009FB4(void *arg0, s32 arg1);
+void func_00009FF4(void *t, s32 idx);
 s32 func_0000A088(s32 arg0);
 s32 func_0000A0AC(s32 a, s32 b, s32 c);
 s32 func_0000A168(s32 arg0, s32 idx, s32 n);

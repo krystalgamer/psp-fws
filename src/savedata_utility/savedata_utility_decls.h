@@ -721,6 +721,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* view of the job-list class used to call its vtable +0x10 entry */
+class Class_00025348V : public Class_00025348 {
+public:
+    virtual void vfunc0C();
+    virtual void vfunc10(paf::PhWidget *w);
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV16Class_00025348_2 is data (vptr = label - 8 + 8) */
 class Class_00025348_2 {
 public:
@@ -1870,6 +1879,7 @@ typedef struct Class_000252A0 Class_000252A0;
 typedef struct Class_000252B8 Class_000252B8;
 typedef struct Class_00025320 Class_00025320;
 typedef struct Class_00025348 Class_00025348;
+typedef struct Class_00025348V Class_00025348V;
 typedef struct Class_00025348_2 Class_00025348_2;
 typedef struct Class_00025348_3 Class_00025348_3;
 typedef struct Class_00025388 Class_00025388;
@@ -2180,6 +2190,17 @@ struct Class_00025320 {
     void *vptr;
 };
 struct Class_00025348 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x8];
+    s32 unk14;
+    u8 pad18[0x24];
+    s32 unk3C;
+    u8 *unk40;
+    s32 unk44;
+};
+struct Class_00025348V {
     void *vptr;
     s32 unk4;
     s32 unk8;
@@ -2580,6 +2601,7 @@ void func_000004D8(void *arg0);
 s32 func_00000850(void *arg0);
 s32 func_000008A4(void *arg0);
 s32 func_000008C0(void *arg0);
+s32 func_000008EC(s32 a, s32 b);
 s32 func_00000A78(struct Unk_func_00000A78_0 *arg0);
 s32 func_00000B08(struct Unk_func_00000B08_0 *arg0);
 void func_00000B14(void *arg0);
@@ -2617,6 +2639,7 @@ void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1);
 void func_000017BC(struct Unk_func_000017BC_0 *arg0, M2C_UNK arg1);
 M2C_UNK func_0000181C(void *, M2C_UNK);
 s32 func_00001A70(s32);
+s32 func_00001A98(s32 a);
 void func_00001B00(void *arg0);
 s32 func_00001B48(s32);
 s32 func_00001C40(s32);
@@ -2638,10 +2661,13 @@ s32 func_000021DC(void *arg0);
 void func_000021EC(M2C_UNK **arg0, s32 arg1);
 void func_00002224(M2C_UNK **arg0, s32 arg1);
 void func_000023E4(s32 arg0, void *arg1);
-s32 func_000026C0(s32);
+s32 func_00002454(void *self);
+s32 func_000026C0(void *self);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 s32 func_00002738(s32);
 void func_00002854(M2C_UNK **arg0, s32 arg1);
+s32 func_00002860(void *self);
+void func_00002A50(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00002AD8(s32 arg0);
 void func_00002AF4(s32 arg0);
 s32 func_00002B10(void *arg0, s32 arg1);
@@ -2681,6 +2707,9 @@ void func_00004220(s32 arg0, s32 arg1);
 void func_00004228(M2C_UNK **arg0, s32 arg1);
 void func_00004290(M2C_UNK **arg0);
 void func_000042B8(M2C_UNK **arg0);
+void func_00004318(void *self, void *job);
+void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_00004528(void *w, void *o);
 void func_00004974(s32 a, s32 b, s32 c);
 void func_00004A10(s32 arg0, s32 arg1);
 s32 func_00005168(s32, s32, s32);
@@ -2696,13 +2725,16 @@ s32 func_00005D44(void *arg0);
 s32 func_00005DAC(s32, s32);
 void func_00005E30(void *arg0);
 void func_00005E74(void *arg0, s32 arg1);
+s32 func_00005E90(s32 a, s32 fd, s32 c, s32 d, s32 e);
 void func_00005E9C(void *arg0);
 void func_00005F08(void *arg0);
 s32 func_00005F30(s32, s32, s32);
 void func_00006064(void *arg0, void *arg1);
 void func_0000608C(void *o, void *x, u16 *src);
+s32 func_0000611C(void *self, void *p);
 void func_000063C0(void *arg0, s32 arg1);
 u32 func_000063D4(s32 arg0, void *arg1, u32 arg2);
+s32 func_0000641C(s32 a, void *b, s32 type, u32 d, s32 *out);
 void func_0000644C(s32 arg0, s32 arg1);
 void func_00006484(M2C_UNK **arg0);
 s32 func_000066BC(s32 arg0);
@@ -2728,6 +2760,7 @@ void func_00006C3C(struct Unk_func_00006C3C_0 *arg0);
 void func_00006C58(M2C_UNK **arg0);
 void func_00006C68(M2C_UNK **arg0);
 void func_00006C90(struct Unk_func_00006C90_0 *arg0);
+s32 func_00006C9C(void *self, SuTable10 *t);
 void func_00006CD4(M2C_UNK **arg0);
 void func_00006CE4(struct Unk_func_00006CE4_0 *arg0);
 void func_00006D08(M2C_UNK **arg0);
@@ -2776,9 +2809,10 @@ s32 func_00007A68(s32);
 void func_00007C50(M2C_UNK **arg0);
 void func_00007C78(M2C_UNK **arg0);
 void func_00007CA0(M2C_UNK **arg0);
+void func_00007ED4(void *o);
 void func_00008134(s32 **arg0);
 s32 func_0000819C(s32 a0, s32 a1);
-void func_00008210(void *arg0);
+void func_00008210(void *o);
 s32 func_0000827C(s32, s32, s32, s32);
 s32 func_000082A4(s32 arg0);
 s32 func_000082C4(void *arg0, s32 arg1);
@@ -2788,6 +2822,7 @@ void func_00008974(s32 a, s32 b, s32 c);
 #if FW_VERSION == 100
 s32 func_00008A68(void *arg0, u32 arg1);
 #endif
+s32 func_00008AA0(void *x);
 s32 func_00008B84(void *arg0);
 void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00008E24(s32);
@@ -2799,6 +2834,7 @@ s32 func_00008E9C(s32, s32, s32);
 #endif
 s32 func_00008F10(void *arg0);
 s32 func_00008F18(void *arg0, s32 arg1);
+void func_00008F58(void *t, s32 idx);
 s32 func_00008FEC(s32 arg0);
 s32 func_00009010(s32, s32, s32);
 s32 func_000090CC(s32 arg0, s32 idx, s32 n);
@@ -2806,8 +2842,9 @@ s32 func_0000912C(const char *a, const char *b);
 s32 func_00009188(const char *a, const char *b);
 u32 func_00009198(s32 arg0, void *arg1, u32 arg2);
 s32 func_000091D4(const char *a, const char *b);
-s32 func_00009288(s32, s32, s32, M2C_UNK);
+s32 func_00009288(s32 a, s32 b, s32 c, s32 d);
 s32 func_0000936C(void *arg0, s32 arg1);
+s32 func_000093A4(s32 a, void *b, s32 c);
 void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1);
 void func_00009480(M2C_UNK **arg0);
 void func_000094A8(M2C_UNK **arg0);
@@ -2847,6 +2884,7 @@ void func_0000A938(void);
 s32 func_0000A940(s32, s32, s32);
 void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
+void func_0000AB4C(s32 a, void *p, s32 b, s32 flag);
 s32 func_0000ABD8(void *arg0);
 void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000ADC4(s32, s32, s32, s32);
@@ -2863,6 +2901,7 @@ void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 
 void ***func_0000B360(void ***arg0, void *arg1, void **arg2);
 void func_0000B3C8(void *arg0);
 void func_0000B560(struct Unk_func_0000B560_0 *arg0);
+void func_0000B580(void);
 s32 func_0000B580_v250(s32, s32);
 s32 func_0000B634(s32, s32);
 void func_0000B644(void);
@@ -3143,7 +3182,7 @@ M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
 void func_0001549C(s32 *arg0, s32 arg1);
 s32 func_000155C8(void *arr, s32 n);
-s32 func_00015654(void);
+s32 func_00015654(void *a, void *b);
 M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
