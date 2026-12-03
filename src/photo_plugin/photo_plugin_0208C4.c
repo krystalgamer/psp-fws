@@ -21,17 +21,20 @@ void func_000217D0(PArr_00018B30 *a, const s32 *v) {
     a->count = n + 1;
 }
 
-void func_00021844(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0001FA64::Arr_0001FA64(const Arr_0001FA64Alloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
 
-void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Arr_0001FAA4::Arr_0001FAA4(const Arr_0001FAA4Alloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
 }
+
+/* (func_0002108C still calls the C1 by its old name) */
+__asm__(".globl func_00021854\nfunc_00021854 = _ZN12Arr_0001FAA4C1ERK17Arr_0001FAA4Alloc\n");
 
 /* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
 void func_00021864(PArr_00018B30 *a, const s32 *v) {
