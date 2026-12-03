@@ -2229,6 +2229,10 @@ s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, cons
 void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) __asm__("func_00000EE8");
 #endif
 
+/* ctype-style range macros (a range test is folded to an unsigned-char compare: write PH_ISDIGIT((u8) c)) */
+#define PH_ISUPPER(c) ((c) >= 'A' && (c) <= 'Z')
+#define PH_ISDIGIT(c) ((c) >= '0' && (c) <= '9')
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
