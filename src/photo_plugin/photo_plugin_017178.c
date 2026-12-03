@@ -2592,7 +2592,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000104AC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010548);
 #endif
 
+#if FW_VERSION < 250
+// symbol: func_000205C0
+Str_000038CC PhFormatDate(const PhDateTime *p) {
+    PhDateTime t = *p;
+    paf::DateTime d(t.year, t.month, t.day, t.hour, t.minute, t.second, 0);
+    u16 buf[32];
+
+    d.Format((wchar_t *) buf, 25, D_00030A98);
+    return Str_000038CC(buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000205C0);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000107EC);
