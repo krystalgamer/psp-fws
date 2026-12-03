@@ -1302,7 +1302,27 @@ void func_00004358(s32 kind) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+const wchar_t *func_00004BFC(u16 key) {
+    switch (key) {
+    case 0x65:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FE0, -1);
+        } else {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FF4, -1);
+        }
+    case 0x62:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FF4, -1);
+        } else {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FE0, -1);
+        }
+    }
+    return D_000088EC;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004BFC);
+#endif
 
 void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     w->LookAt((paf::PhWidget *) arg, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
