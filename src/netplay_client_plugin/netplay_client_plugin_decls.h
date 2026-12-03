@@ -328,6 +328,7 @@ public:
     Arr_00006CF4 arr; /* 0x20 */
     void Dump() __asm__("func_00005110");
     s32 PopPage() __asm__("func_00006C30");
+    s32 PushPage(const char *page) __asm__("func_00006B24");
     void Init(paf::View *view) __asm__("func_000069EC");
 };
 class Class_0000E6C0 : public Class_0000E6C0_2 {
@@ -740,6 +741,7 @@ struct VWStr {
 
 extern char D_00006278[];
 extern char D_0000643C[];
+extern char D_00006454[];
 extern char D_000064AC[];
 extern char D_00006560[];
 extern char D_0000657C[];
@@ -770,6 +772,7 @@ extern StrArr_00003E08 D_00006CFC;
 extern NcpSession *D_00006D0C[];
 extern s32 D_00006D40;
 extern s32 D_00006D48;
+extern s32 D_00006D4C[];
 extern s32 D_00006D8C;
 extern paf::PhMenuList *D_00006D90;
 extern s32 D_00006D94;
@@ -822,6 +825,8 @@ extern char D_0000E28C[];
 extern char D_0000E2AC[];
 extern char D_0000E2C0[];
 extern char D_0000E300[];
+extern char D_0000E314[];
+extern char D_0000E338[];
 extern char D_0000E378[];
 extern s32 D_0000E6C0;
 extern M2C_UNK D_0000E864;
