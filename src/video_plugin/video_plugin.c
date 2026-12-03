@@ -566,7 +566,11 @@ s32 func_00001008(void *arg0) {
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern "C" s32 func_00001008(void *arg0) { void *p = *(void **)((s32)arg0+0x24); void *r; if (p) { r = p; } else { r = 0; } return (s32)r; }
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001008);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001024);
 #endif
