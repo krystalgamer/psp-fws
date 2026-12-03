@@ -2838,7 +2838,20 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002830);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00002D00(s32 arg, s32 idx)
+{
+    D_0000F200->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F190.x, D_0000F190.y, D_0000F190.z, 1.0f));
+    D_0000F200->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1C0);
+    D_0000F204->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1A0.x, D_0000F1A0.y, D_0000F1A0.z, 1.0f));
+    D_0000F204->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1D0);
+    D_0000F208->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1B0.x, D_0000F1B0.y, D_0000F1B0.z, 1.0f));
+    D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0);
+    D_0000F200->SetTimeout(0xD, 50.0f, func_00002F9C, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002D00);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2861,7 +2874,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002EE8);
 #endif
 
 #if FW_VERSION < 150
-void func_00002F9C(void) {
+void func_00002F9C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     D_0000F156 = 0;
 }
 #endif
@@ -3003,7 +3016,46 @@ void func_0000338C(void) {
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void func_000034C0(void)
+{
+    paf::PhWidget *w;
+
+    func_000012F4();
+    vsh::ShowButtonNavigation_Back(0);
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_000118F4);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011908);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011914);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011920);
+    if (w != 0) {
+        M2C_FIELD(w, s8 *, 0x1FE) = 1;
+        M2C_FIELD(w, s8 *, 0x1FF) = 1;
+        w->UpdateCameras();
+    }
+    D_0000F140->PageClose((const char *) &D_00011F64);
+    paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+    if (v != 0) {
+        v->PlaySound((const char *) &D_000118CC);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
+#endif
 
 void func_000035CC(s32 arg0) {
     func_0000664C(D_0000F144);

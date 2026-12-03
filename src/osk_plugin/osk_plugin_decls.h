@@ -699,6 +699,15 @@ extern s32 D_0000F17C;
 extern s32 D_0000F180;
 extern s32 D_0000F184;
 extern s32 D_0000F188;
+extern vec4 D_0000F190;
+extern vec4 D_0000F1A0;
+extern vec4 D_0000F1B0;
+extern vec4 D_0000F1C0;
+extern vec4 D_0000F1D0;
+extern vec4 D_0000F1F0;
+extern paf::PhWidget *D_0000F200;
+extern paf::PhWidget *D_0000F204;
+extern paf::PhWidget *D_0000F208;
 extern u8 D_0000F290;
 extern s8 D_0000F291;
 extern float D_0000F294;
@@ -912,7 +921,9 @@ void func_0000273C(paf::PhWidget *w);
 void func_000027A4(paf::PhWidget *w);
 void func_00002D00(s32 arg, s32 idx);
 void func_00002EE8(s32 arg);
-void func_00002F9C(void);
+#ifdef __cplusplus
+void func_00002F9C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 s32 func_00002FA8(s32 id);
 void func_0000326C(s32 arg0);
 #ifdef __cplusplus
@@ -921,6 +932,7 @@ void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION == 100
 void func_0000338C(void);
 #endif
+void func_000034C0(void);
 void func_000035CC(s32 arg0);
 void func_000035EC(void *w);
 void func_0000382C(void);
