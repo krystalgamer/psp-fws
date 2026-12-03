@@ -1403,13 +1403,31 @@ extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
+extern "C" void func_00028F68(s32, s32);
+extern "C" void func_00028FA4(s32, s32);
+extern "C" void func_0002B610(s32, s32 *);
+extern "C" void func_0002D6D8(s32);
+extern "C" s32 func_00021C6C(s32, s32, u8 *);
+
 extern "C" void func_0002D828(s32);
+
+extern "C" void func_00028F68(s32, s32);
+extern "C" void func_00028FA4(s32, s32);
+extern "C" void func_0002B610(s32, s32 *);
+extern "C" void func_0002D6D8(s32);
+extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" void func_0002D828(s32);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" int sce_paf_private_atoi(const char *);
+
+extern "C" void func_00028F68(s32, s32);
+extern "C" void func_00028FA4(s32, s32);
+extern "C" void func_0002B610(s32, s32 *);
+extern "C" void func_0002D6D8(s32);
+extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
 extern "C" void func_0002D828(s32);
 
@@ -2908,6 +2926,7 @@ s32 func_00021BCC(void *arg0, s32 arg1);
 s32 func_00021BE8(void *arg0);
 s32 func_00021BFC(s32, s32, s32);
 void func_00021D00(void *arg0);
+s32 func_00021D38(s32 a, s32 b, s32 *c);
 void func_00021DD8(void *arg0);
 void func_00021E8C(void *arg0);
 void func_00021EB4(void *arg0);
@@ -3214,7 +3233,7 @@ void func_00028A14(s32 arg0);
 void func_00028A20(s32 arg0);
 void func_00028B74(s32 arg0);
 void func_00028B90(s32 arg0);
-s32 func_00028BE0(s32, s32, s32);
+s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d);
 s32 func_00028CD4(u8 *a);
 s32 func_00028D1C(void *arg0);
 void func_00028D48(void *arg0);
@@ -3222,7 +3241,7 @@ void func_0002903C(s32 a, s32 b);
 void func_00029064(s32 a, s32 b);
 void func_0002908C(s32 arg0);
 void func_000290A8(s32 arg0);
-void func_000290C4(s32 arg0, s32 arg1, s32 arg2);
+void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000290E0(s32, s32);
 void func_000290E8(s32 arg0);
 s32 func_000290F0(void *arg0, s32 arg1);
@@ -3335,7 +3354,7 @@ void func_0002B874(void *arg0);
 void func_0002B89C(M2C_UNK **arg0);
 void func_0002B8F0(s32 arg0);
 void func_0002B964(void);
-s32 func_0002B96C(s32);
+s32 func_0002B96C(s32 arg0);
 void func_0002B9B8(void);
 s32 func_0002B9C0(s32 arg0, s32 arg1, s32 arg2);
 void func_0002B9C0_v150(s32 arg0);
