@@ -165,7 +165,25 @@ VStr &VStr::Append(const char *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_c", func_000061EC);
+// symbol: func_000061EC
+s32 VStr::Find(const char *s, u32 pos, u32 n) const {
+    if (n == 0 && pos <= (u32) len) {
+        return pos;
+    }
+    u32 rem = len - pos;
+    if ((pos < (u32) len) & (rem >= n)) {
+        const char *p = buf + pos;
+        const char *q;
+        while (rem != 0 && (q = sce_paf_private_strchr(p, s[0])) != 0) {
+            if (sce_paf_private_strncmp(q, s, n) == 0) {
+                return q - buf;
+            }
+            rem = rem + (p - q) - 1;
+            p = q + 1;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_c", func_000045D4);
 
