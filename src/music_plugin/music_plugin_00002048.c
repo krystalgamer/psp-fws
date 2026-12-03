@@ -379,9 +379,35 @@ extern "C" void func_000030DC(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000314C);
+extern "C" void func_0000314C(s32 arg0, s32 arg1) {
+    const float t = 200.0f;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    if (w) {
+        s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
+        s32 i;
+        if (n < arg1) {
+            arg1 = n;
+        }
+        for (i = 1; i <= arg1; i++) {
+            ((paf::PhWidget *) w->GetChild(i))->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000321C);
+extern "C" void func_0000321C(s32 arg0, s32 arg1) {
+    const float t = 200.0f;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00061DFC)->PageRoot((char const *) arg0);
+    if (w) {
+        s32 n = M2C_FIELD(w, s32 *, 0x1DC) - 1;
+        s32 i;
+        if (n < arg1) {
+            arg1 = n;
+        }
+        for (i = 1; i <= arg1; i++) {
+            ((paf::PhWidget *) w->GetChild(i))->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000032EC);
 
