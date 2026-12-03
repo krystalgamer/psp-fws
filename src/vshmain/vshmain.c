@@ -85,6 +85,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000000AC);
 #endif
 
 #if FW_VERSION >= 102
+#if FW_VERSION == 100
 void func_0000010C(s32 arg) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x55);
     paf::Module mod("flash0:/vsh/module/opening_plugin.prx", 0, 0);
@@ -103,6 +104,9 @@ void func_0000010C(s32 arg) {
     }
     paf::View::Load(param, func_00000700);
 }
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_0000010C);
+#endif
 #endif
 
 #if FW_VERSION >= 350
@@ -1408,6 +1412,7 @@ void func_00000A00(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x177);
 }
 
+#if FW_VERSION == 100
 void func_00000A2C(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x17C);
     paf::View::InitParam param;
@@ -1424,9 +1429,13 @@ void func_00000A2C(void) {
     param.unk4C = 0xC;
     paf::View::Load(param, func_00000B84);
 }
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_00000A2C);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000B84);
 
+#if FW_VERSION == 100
 void func_00000C64(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x1B0);
     if (!(*(u8 *) &D_0001A864 & 1)) {
@@ -1446,6 +1455,9 @@ void func_00000C64(void) {
         paf::View::Load(param, func_00000E50);
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_00000C64);
+#endif
 
 void func_00000DE4(s32 arg) {
     if (D_0001A80C != 0) {
@@ -1466,6 +1478,7 @@ void func_00000E50(paf::View *view) {
     func_00001290();
 }
 
+#if FW_VERSION == 100
 void func_00000EA4(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x1E8);
     if (D_0001A864 & 1) {
@@ -1488,7 +1501,11 @@ void func_00000EA4(void) {
     param.unk4C = 0xC;
     paf::View::Load(param, func_0000122C);
 }
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_00000EA4);
+#endif
 
+#if FW_VERSION == 100
 void func_00001068(void) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x20D);
     if (D_0001A864 & 1) {
@@ -1511,6 +1528,9 @@ void func_00001068(void) {
     param.unk4C = 0xC;
     paf::View::Load(param, func_0000122C);
 }
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_00001068);
+#endif
 
 void func_0000122C(paf::View *view) {
     sce_paf_private_printf(D_00027854, D_00027848, 0x22D);
