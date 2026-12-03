@@ -509,7 +509,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00050D54);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+struct Obj50D8C {
+    char pad[8];
+    long long p8;
+    long long p10;
+};
+
+extern "C" void func_00050D8C(Obj50D8C *arg0) {
+    long long z = 0;
+    arg0->p8 = z;
+    arg0->p10 = z;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00050D8C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_000609C0);
 #endif

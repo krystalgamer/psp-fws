@@ -72,7 +72,22 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000015C0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013794);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013858);
+struct ListNodeC {
+    char pad[0xC];
+    ListNodeC *next;
+};
+
+extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
+    ListNodeC *p = arg0;
+    for (;;) {
+        ListNodeC *n = p->next;
+        if (!n) {
+            break;
+        }
+        p = n;
+    }
+    return p;
+}
 
 void func_00013878(MusicList *arg0) {
     MusicListNode *node;
