@@ -440,7 +440,23 @@ VStrN func_0001F6A8(PhNamed *o) {
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DDE8);
+// symbol: func_0001DDE8
+/* -1: no loader, already loaded or failed; 1: the load ran now */
+s32 PhLoadPoll(PhOrientItem2 *o) __asm__("func_0001DDE8");
+s32 PhLoadPoll(PhOrientItem2 *o) {
+    PhLoadState *l = o->info->state;
+
+    if (l == NULL) {
+        return -1;
+    }
+    if (__builtin_expect(l->map == NULL && l->unk18 == 0, 0)) {
+        func_0001FD28(l);
+        if (l->map != NULL || l->unk18 != 0) {
+            return 1;
+        }
+    }
+    return -1;
+}
 
 void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 != 1) {
