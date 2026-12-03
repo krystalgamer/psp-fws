@@ -251,8 +251,17 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005F628 is data (vptr = label - 8 + 8) */
+class Class_0005F628 {
+public:
+    Class_0005F628();
+    virtual ~Class_0005F628();
+};
+#endif
+
+#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
-class Class_0005E548 {
+class Class_0005E548 : public Class_0005F628 {
 public:
     Class_0005E548();
     Class_0005E548(s32 arg1, s32 arg2, s32 arg3);
@@ -395,15 +404,6 @@ public:
 class Class_0005F600 : public Class_0005E670 {
 public:
     virtual ~Class_0005F600();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_0005F628 is data (vptr = label - 8 + 8) */
-class Class_0005F628 {
-public:
-    Class_0005F628();
-    virtual ~Class_0005F628();
 };
 #endif
 
