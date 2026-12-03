@@ -71,7 +71,32 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
     return VMapInsertResult(it, inserted);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012DDC);
+void func_00012DDC(PArr_00018B30 *a, s32 n) {
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
 
 s32 func_00012E9C(s32 arg0, s32 arg1) {
     PhIntMapNode *n = *(PhIntMapNode **) arg0;
@@ -460,9 +485,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012DD4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013074);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_000225C8);
+// symbol: func_000225C8
+void PhArrOwnerDtor2(PhArrOwner *o) {
+    o->unk0 = 0;
+    o->unk4 = 0;
+    o->arr.Clear();
+    PhArrDestroy(&o->arr);
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013350);
+// symbol: func_00013350
+void PhArrOwnerDtor(PhArrOwner *o) {
+    o->unk0 = 0;
+    o->unk4 = 0;
+    o->arr.Clear();
+    PhArrDestroy(&o->arr);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00022604);
 

@@ -85,11 +85,17 @@ s32 func_00027044(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011848);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000118C0);
+// symbol: func_000118C0
+s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
+    return PhAddItemEx(a, b, c, q, 0, cb, x, f);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_0001036C);
+// symbol: func_0001036C
+s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
+    return PhAddItemCb(a, b, c, q, (void *) PhItemCb124CC, x, f);
+}
 
 s32 func_00011B28(void) {
     return 0;

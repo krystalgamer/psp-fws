@@ -1668,6 +1668,14 @@ public:
 };
 #endif
 
+#ifdef __cplusplus
+/* 1.00 list-item adders: forwarders with a by-value Quad; the callee's int result passes through */
+s32 PhAddItemEx(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f) __asm__("func_00011910");
+s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) __asm__("func_000118C0");
+s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
+void PhItemCb124CC(void) __asm__("func_000124CC");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
@@ -1874,6 +1882,18 @@ public:
     Arr_0000970C first;         /* +0x3C */
     Arr_0000970C second;        /* +0x4C */
 };
+#endif
+
+#ifdef __cplusplus
+void PhArrDestroy(Arr_0000970C *a) __asm__("func_00009658");
+/* the object func_00013074 builds (0x24 bytes): two words and an array */
+struct PhArrOwner {
+    s32 unk0;
+    s32 unk4;
+    Arr_0000970C arr;
+};
+void PhArrOwnerDtor(PhArrOwner *o) __asm__("func_00013350");
+void PhArrOwnerDtor2(PhArrOwner *o) __asm__("func_000225C8");
 #endif
 
 #ifndef __cplusplus
