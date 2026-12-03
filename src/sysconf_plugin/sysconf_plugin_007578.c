@@ -897,7 +897,21 @@ void func_0000F1B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     w->SetTimeout(2, 400.0f, func_0000A3F8, 0);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A548);
+s32 func_0000A548(void)
+{
+    char name[0x40];
+    paf::View *view = D_0001F320;
+    for (s32 i = 0; i < 3; i++) {
+        func_0000A360(name, sizeof(name), i);
+        paf::SurfaceRCPtr<paf::Surface> tex = view->GetTexture(name);
+        bool ok = tex.ptr != 0;
+        if (!ok) {
+            return 0x80108304;
+        }
+        D_00015228[i] = tex;
+    }
+    return 0;
+}
 
 void func_0000A658(s32 err, paf::PhXmList *w, s32 a2, s32 code)
 {
