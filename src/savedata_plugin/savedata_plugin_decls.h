@@ -810,6 +810,21 @@ struct SuCb12 {
 };
 #endif
 
+typedef struct SuRdr {
+    u8 unk0[0xC];
+    char dir[0xE0];
+    char name2[0x20];
+    char file[0x10];
+    s32 unk11C;
+    s32 unk120;
+    s32 size;
+    s32 pos;
+    s32 len;
+    s32 chunk;
+    s32 unk134;
+    s32 count;
+} SuRdr;
+
 struct Unk_D_00022EE0 {
     u8 pad0[0x58];
     void *unk58;
@@ -2035,6 +2050,7 @@ extern const char D_0002169C[];  /* "libsavedata_util.c" */
 extern func_ptr D_00021734[];
 extern M2C_UNK D_0002197C;
 extern char D_00021AE8[];  /* "topmenu_plugin" */
+extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
 extern s8 D_00021CA4;
 extern s32 D_00021CA8;
@@ -2112,6 +2128,7 @@ extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
 extern char xp_D_0001FEF0[];  /* "%s/%s/%s" */
 extern const char xp_D_0002005C[];  /* "libsavedata_util.c" */
+extern const char *xp_D_00020530[];  /* SFO key names */
 extern const char *const xp_D_00020560[];  /* file names */
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
@@ -2121,6 +2138,7 @@ extern const char xp_D_0002540C[];  /* "pDirName != NULL" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
+extern const char xp_D_000254A4[];  /* "PARAM.SFO" */
 extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
 
 #if FW_VERSION == 100
@@ -2651,6 +2669,7 @@ M2C_UNK func_0000F44C(s32, M2C_UNK);
 void func_0000F480(void *arg0);
 void func_0000F484(s32 **arg0);
 void func_0000F4AC(s32 **arg0);
+s32 func_0000F4BC(void *o);
 void func_0000F4D4(s32 **arg0);
 void func_0000F50C(struct Unk_func_0000F50C_0 *arg0);
 s32 func_0000F518(s32 job);
@@ -2787,7 +2806,7 @@ s32 func_00013738(struct Unk_func_00013738_0 *arg0);
 void func_00013740(void *arg0, s32 arg1);
 void func_00013764(struct Unk_func_00013764_0 *arg0, s32 arg1);
 void func_00013780(struct Unk_func_00013780_0 *arg0, s32 arg1);
-s32 func_0001378C(s32 a, s32 b, s32 c, s32 d);
+s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1);
 s32 func_0001393C(s32 arg0, u32 arg1);
 void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2);
@@ -2816,11 +2835,13 @@ s32 func_000141D4(void *arg0, const char *tag, s32 a, s32 b);
 s32 func_00014284(const char *dir, const char *file);
 s32 func_000142E8(s32 arg0);
 s32 func_00014358(const char *name, void *out);
+s32 func_000143B4(const char *path, s32 depth);
 s32 func_000143D4(const char *pFilePath, s32 *size);
 s32 func_0001445C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00014574(const char *a, const char *b);
 s32 func_000145E0(s32 arg0, u32 arg1);
 s32 func_0001466C(void);
+s32 func_00014900(u8 *out, s32 max, s32 skip);
 #if FW_VERSION == 100
 s32 func_00014A84(s32 arg0);
 #endif
@@ -2831,9 +2852,11 @@ s32 func_00014D28(s32 arg0);
 s32 func_00014D58(s32 h, void *buf);
 s32 func_00014D5C(s32, s32, s32, s32);
 s32 func_00014E64(s32);
+s32 func_00014FB0(void *sfo, const char *key, void **val, s32 *len);
 s32 func_00015068(const char *path);
 s32 func_00015094(const char *a, const char *b, s32 len);
 void func_000150F8(const char *src, char *dst);
+s32 func_00015148(const char *name, u16 mode);
 s32 func_00015180(const char *path);
 s32 func_000151EC(const char *a, const char *b, char *out);
 s32 func_00015280(const char *s, s32 n);
@@ -2849,7 +2872,9 @@ void func_000155FC(s32 *arg0, s32 arg1);
 s32 func_00015650(void);
 s32 func_000156D4(s32 arg0, s32 arg1);
 void func_000157E8(void *arg0);
+s32 func_000158FC(void *sfo);
 M2C_UNK func_000159A4(s32, s32, s32, s32);
+s32 func_00015A58(const char *s, char *out, s32 size);
 s32 func_00015B18(s32, s32, s32);
 s32 func_00015B9C(s32, s32, s32);
 void func_00015CB8(s32 arg0, s32 arg1);
@@ -2968,11 +2993,16 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceIoAssign(const char *dev1, const char *dev2, const char *dev3, s32 mode, void *arg, s32 len);
 s32 sceIoClose(s32);
+s32 sceIoDclose(s32 fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+s32 sceIoDopen(const char *dir);
+s32 sceIoDread(s32 fd, void *dirent);
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+s32 sceIoMkdir(const char *dir, s32 mode);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);
@@ -2995,6 +3025,7 @@ M2C_UNK sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 M2C_UNK sce_paf_private_memalign(...);
+s32 sce_paf_private_memcmp(const void *a, const void *b, u32 n);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_printf(const void *fmt, ...);
