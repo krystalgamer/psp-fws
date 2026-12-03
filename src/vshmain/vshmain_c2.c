@@ -113,44 +113,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018484);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018498);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001855C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185D4);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009128);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009630);
@@ -402,7 +364,58 @@ u8 func_0000D5F4(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D60C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D6C0);
+s32 func_0000D6C0(struct Unk_D_0003089C *m) {
+    if (m->unk54 == 1) {
+        return 1;
+    }
+    switch (m->unk30 >> 16) {
+    case 0:
+    case 1:
+        return 1;
+    case 2:
+    case 3:
+        return (m->unk30 & 0xFFFF) != 0xE;
+    case 4:
+        return (u32) ((m->unk30 & 0xFFFF) - 0x10) < 2 || (m->unk30 & 0xFFFF) == 0x13;
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001855C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000185D4);
 
 s32 func_0000D738(struct Unk_D_0003089C *m) {
     if (m->unk54 == 0 || m->unk55 == 0 || m->resume.valid != 0) {
