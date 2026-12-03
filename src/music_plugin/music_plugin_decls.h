@@ -24,6 +24,7 @@ public:
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
+    void Infobar_Close();
 }
 }
 namespace vsh {
@@ -4307,7 +4308,7 @@ extern s32 D_00096040;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00000FC8;
 extern M2C_UNK func_00000FF8;
-extern M2C_UNK func_00005894;
+extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern M2C_UNK func_0000A9BC;
 
 s32 Job_isCanceled(...);
@@ -4855,7 +4856,7 @@ s32 func_0000EDA8(s32, s32, s32);
 s32 func_0000EDC4(s32);
 s32 func_0000EE64(s32);
 void func_00011130(s32 arg0);
-s32 func_00011228(s32);
+extern "C" void func_00011228(s32 arg0);
 s32 func_00011688(s32, s32);
 s32 func_000117CC(s32, s32, s32);
 s32 func_00011DD4(s32, s32);
@@ -5995,6 +5996,17 @@ void func_0004C7EC(s32 *arg0, s32 arg1, s32 arg2);
 void func_0004C824(s32 *arg0, s32 arg1, s32 arg2);
 extern s32 D_00061B1C;
 extern s32 D_000617F0;
+extern M2C_UNK D_0005C7E4;
+extern s32 D_00061E20;
+extern s32 D_00061E24;
+extern "C" void func_00005824(paf::PhWidget *arg0, void *arg1);
+extern "C" void func_0000BC90(void *arg0);
+extern "C" void func_00009ABC(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_000097B4(paf::PhWidget *arg0);
+extern "C" void func_0000B29C(paf::PhWidget *arg0);
+extern "C" void func_000110CC(void);
+extern "C" void func_0000F150(s32 arg0);
+extern u8 D_00061E2D;
 void func_00026E30(s32 *arg0);
 void func_00051580(s32 *arg0);
 void func_00050708(void *arg0);

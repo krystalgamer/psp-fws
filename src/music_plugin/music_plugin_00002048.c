@@ -383,7 +383,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000542C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005824);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005894);
+extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
+    if (((M2C_FIELD(arg3, s32 *, 4) ^ 1) == 0) && M2C_FIELD(arg3, s32 *, 0x58) == 5) {
+        func_0000BC90(arg3);
+    }
+}
 
 void func_000058D8(s32 *arg0) {
     func_00017104(D_00061E34, *arg0);
@@ -476,7 +480,10 @@ extern "C" void func_00009180(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000091C0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000097B4);
+extern "C" void func_000097B4(paf::PhWidget *arg0) {
+    arg0->KillTimerCB(4);
+    arg0->SetInterval(0x3000000, 0.0f, func_00009ABC, 0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000097F8);
 
@@ -548,7 +555,9 @@ void func_0000B288(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) & ~0x490);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B29C);
+extern "C" void func_0000B29C(paf::PhWidget *arg0) {
+    arg0->SetVisible(1, 0.0f);
+}
 
 void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     _ZN3paf4View9PageCloseEPv(D_00061DFC, arg3);
@@ -598,7 +607,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010C84);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000110CC);
+extern "C" void func_000110CC(void) {
+    if (D_00061E2D != 0) {
+        vsh::Infobar_Close();
+        D_00061E2D = 0;
+    } else {
+        func_0000F150(func_00016774(D_00061E34, D_00061E20, D_00061E24));
+        D_00061E2D = 1;
+    }
+}
 
 void func_00011130(s32 arg0) {
     s32 temp_s0;
@@ -616,7 +633,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011218);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011220);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011228);
+extern "C" void func_00011228(s32 arg0) {
+    void **temp_v0;
+    temp_v0 = ((void **) ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C7E4), 0));
+    if ((u8) arg0 != 0) {
+        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+    } else {
+        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 1;
+        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) (temp_v0))->paf::PhWidget::UpdateCameras();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011290);
 

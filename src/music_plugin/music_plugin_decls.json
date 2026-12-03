@@ -496,7 +496,7 @@
   "func_0000EDC4": "s32 func_0000EDC4(s32);",
   "func_0000EE64": "s32 func_0000EE64(s32);",
   "func_00011130": "void func_00011130(s32 arg0);",
-  "func_00011228": "s32 func_00011228(s32);",
+  "func_00011228": "extern \"C\" void func_00011228(s32 arg0);",
   "func_00011688": "s32 func_00011688(s32, s32);",
   "func_000117CC": "s32 func_000117CC(s32, s32, s32);",
   "func_00011DD4": "s32 func_00011DD4(s32, s32);",
@@ -2607,7 +2607,18 @@
   "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
   "func_00000FC8": "extern M2C_UNK func_00000FC8;",
   "func_00000FF8": "extern M2C_UNK func_00000FF8;",
-  "func_00005894": "extern M2C_UNK func_00005894;",
+  "func_00005894": "extern \"C\" void func_00005894(paf::PhWidget *, paf::PhTimer *, int, void *);",
+  "D_0005C7E4": "extern M2C_UNK D_0005C7E4;",
+  "D_00061E2D": "extern u8 D_00061E2D;",
+  "D_00061E20": "extern s32 D_00061E20;",
+  "D_00061E24": "extern s32 D_00061E24;",
+  "func_0000F150": "extern \"C\" void func_0000F150(s32 arg0);",
+  "func_000110CC": "extern \"C\" void func_000110CC(void);",
+  "func_0000B29C": "extern \"C\" void func_0000B29C(paf::PhWidget *arg0);",
+  "func_000097B4": "extern \"C\" void func_000097B4(paf::PhWidget *arg0);",
+  "func_00009ABC": "extern \"C\" void func_00009ABC(paf::PhWidget *, paf::PhTimer *, int, void *);",
+  "func_0000BC90": "extern \"C\" void func_0000BC90(void *arg0);",
+  "func_00005824": "extern \"C\" void func_00005824(paf::PhWidget *arg0, void *arg1);",
   "func_0000A9BC": "extern M2C_UNK func_0000A9BC;"
  }
 }
