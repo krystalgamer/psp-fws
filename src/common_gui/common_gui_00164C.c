@@ -50,7 +50,27 @@ void vsh::ContentInfo::InitPos() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", func_000018B0);
+void func_000018B0(vsh::ContentInfo *info) {
+    if (info->unk14 != 0) {
+        info->unk14->SetCurrentMotion(2, 0.0f);
+        info->unk14->SetFrameRepeat(0);
+        info->unk14->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
+        info->unk14->SetModel(0, 0);
+    } else if (info->unk8 != 0) {
+        info->unk8->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
+    }
+    if (info->unkC != 0) {
+        info->unkC->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
+    }
+    if (info->unk10 != 0) {
+        info->unk10->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
+        info->unk10->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 7);
+        info->unk10->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 14);
+    }
+    if (info->unk18 != 0) {
+        info->unk18->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0));
+    }
+}
 
 // symbol: _ZN3vsh11ContentInfo4ShowEff
 
