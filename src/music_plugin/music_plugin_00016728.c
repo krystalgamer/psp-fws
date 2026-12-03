@@ -330,25 +330,4 @@ void func_00018710(s32 arg0) {
 s32 func_0001871C(void) {
     return func_00018CB4();
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018738);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018768);
-
-s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
-    *arg0 = ((s32 (*)(s32, s32)) func_00018A84)(arg1, arg2);
-    return arg0;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018810);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018A84);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018AD4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018CB4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018DDC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00016728", func_00018F50);
 #endif
