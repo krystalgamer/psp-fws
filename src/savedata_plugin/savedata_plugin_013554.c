@@ -5,7 +5,30 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013554);
+s32 func_00013554(const char *name, s32 chunk) {
+    char path[0xE0];
+    SuRdr *p;
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_000228D4, D_000228C8, name);
+    r = func_00015068(path);
+    if (r != 1) {
+        return 0x80082009;
+    }
+    p = (SuRdr *) ((void *(*)(s32)) func_00013CAC)(0x13C);
+    if (p == NULL) {
+        return 0x80084003;
+    }
+    sce_paf_private_memset((s32) p, 0, 0x13C);
+    sce_paf_private_sprintf(p->dir, D_000228DC, name);
+    p->chunk = chunk;
+    r = func_00013F38(p, path);
+    if (r < 0) {
+        return 0x80082009;
+    }
+    p->unk11C = r;
+    return (s32) p;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013630);
 
@@ -466,7 +489,38 @@ s32 func_00015650(void) {
     return v == 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000156D4);
+s32 func_000156D4(s32 arg0, s32 arg1) {
+    u8 de[0x160];
+    s32 fd;
+    s32 r;
+    s32 n;
+
+    sce_paf_private_memset((s32) de, 0, 0x160);
+    r = func_00015068(D_000228C8);
+    if (r != 1) {
+        return r;
+    }
+    fd = sceIoDopen(D_000228C8);
+    if (fd < 0) {
+        return fd;
+    }
+    n = 0;
+    while ((r = sceIoDread(fd, de)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((*(s32 *) de & 0xF000) != 0x1000) {
+            continue;
+        }
+        n += func_000154C8((s32) (de + 0x58)) > 0;
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return n;
+}
 
 s32 func_00014900(u8 *out, s32 max, s32 skip) {
     u8 de[0x160];
@@ -643,7 +697,26 @@ void func_000157E8(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00016CA4);
+s32 func_00016CA4(u8 *out, const void *data, u32 size, u32 asize, u8 mode) {
+    u8 ctx[0x30];
+    s32 ret;
+
+    ret = 0x80082002;
+    if (__builtin_expect(sceSdSetIndex(ctx, mode) < 0, 0)) {
+        return ret;
+    }
+    sce_paf_private_memset((s32) ((u8 *) data + size), 0, asize - size);
+    if (__builtin_expect(sceSdRemoveValue(ctx, data, asize) < 0, 0)) {
+        return ret;
+    }
+    ret = sceSdGetLastIndex(ctx, out, 0);
+    if (ret < 0) {
+        ret = 0x80082002;
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 
 s32 func_000158FC(void *sfo) {
     char buf[0x20];
@@ -801,7 +874,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B00);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B0C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00018C8C);
+void func_00018C8C(void *arg0, s32 arg1) {
+    s32 *o = (s32 *) arg0;
+
+    o[1] = arg1;
+    o[2] = paf::View::Find("system_plugin");
+    if (o[2] != 0) {
+        o[4] = (s32) ((paf::View *) o[2])->GetInterface(1);
+    }
+    o[3] = paf::View::Find("topmenu_plugin");
+    if (o[3] != 0) {
+        o[5] = (s32) ((paf::View *) o[3])->GetInterface(1);
+    }
+    o[6] = (s32) *(void **) (o[1] + 0x50);
+    o[7] = 0;
+    func_00013680((s32) (o + 8));
+}
 
 void func_00018D20(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
