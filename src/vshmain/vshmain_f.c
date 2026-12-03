@@ -1,0 +1,259 @@
+/* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "vshmain_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
+
+/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
+template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+#endif
+
+/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
+template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+
+#if FW_VERSION == 100
+template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+#endif
+
+/* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
+
+#if FW_VERSION == 100
+/* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/vshmain_f", func_00023EF0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_f", D_000193BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002B9AC);
+
+s32 func_00024048(void) {
+    s32 ret;
+
+    if (D_0001AA9C & 1) {
+        s32 cb = D_0001AA94;
+        ret = sceIoDevctl(D_0002B9AC, 0x2415822, &cb, 4, 0, 0);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(D_0001AA94);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    if (D_0001AA9C & 2) {
+        ret = sceUmdUnRegisterUMDCallBack(D_0001AA98);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
+        }
+        ret = sceKernelDeleteCallback(D_0001AA98);
+        if (ret < 0) {
+            sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
+        }
+    }
+    return 0;
+}
+
+s32 func_00014D54(void) {
+    return D_0001AAA4;
+}
+
+s32 func_00014D60(void) {
+    return D_0001AAA0;
+}
+
+s32 func_00014D6C(void) {
+    return D_0001AAA8;
+}
+
+s32 func_00014D78(void) {
+    return D_0001AAAC;
+}
+
+s32 func_00014D84(s32 arg0) {
+    if (arg0 != D_0001AAA0) {
+        sce_paf_private_printf("ms status changed - %d\n", arg0);
+        PhiPostSystemEvent(0x401, arg0, D_0001AAA0);
+        D_0001AAA0 = arg0;
+        D_0001AAA8 += 1;
+    }
+    return 0;
+}
+
+s32 func_00014DF4(s32 arg0) {
+    if (arg0 != D_0001AAA4) {
+        sce_paf_private_printf("umd status changed - %d\n", arg0);
+        PhiPostSystemEvent(0x400, arg0, D_0001AAA4);
+        D_0001AAA4 = arg0;
+        D_0001AAAC += 1;
+    }
+    return 0;
+}
+
+void func_0002427C(void) {
+    func_00014DF4(1);
+    sceUmdActivate(1, &D_000193BC);
+}
+
+void func_00014E90(void) {
+    func_00014DF4(0);
+    sceUmdDeactivate(2, &D_000193BC);
+}
+
+s32 func_00014EBC(void) {
+    s32 v = func_00015078();
+    s32 mode = 2;
+
+    if (v >= 0) {
+        mode = v;
+    }
+    func_00014DF4(mode);
+    return 0;
+}
+
+s32 func_00014EF0(s32 a, s32 kind) {
+    switch (kind) {
+    case 1:
+        if (D_0001AAB8 != 0) {
+            D_0001AAB8();
+        }
+        func_00014D84(2);
+        break;
+    case 2:
+        if (D_0001AABC != 0) {
+            D_0001AABC();
+        }
+        func_00014D84(0);
+        break;
+    }
+    return 0;
+}
+
+s32 func_00014F74(s32 count, s32 status, void *arg) {
+    sce_paf_private_printf("umd callback : 0x%x\n", status);
+    if (status & 0x20) {
+        sce_paf_private_printf("umd : readable\n");
+        func_00014EBC();
+    } else if (D_0001AAA4 == 0 && (status & 2)) {
+        sce_paf_private_printf("umd : media in\n");
+        func_0002427C();
+    } else if (D_0001AAA4 != 0 && (status & 1)) {
+        sce_paf_private_printf("umd : media out\n");
+        func_00014E90();
+    }
+    if (D_0001AAB0 != 0) {
+        D_0001AAB0 = 0;
+        if (D_0001AAB4 != 0) {
+            D_0001AAB4(D_0001AAA4);
+        }
+    }
+    return 0;
+}
+
+void func_0001505C(s32 arg0) {
+    sceIoClose(arg0);
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_f", func_00015078);
+
+void func_00015254(VmUmdInfoFunc arg0) {
+    D_0001AAC0 = arg0;
+}
+
+void func_00015260(s32 arg0) {
+    sceSystemFileFree(arg0);
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA80);
+
+INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA9C);
+
+INCLUDE_ASM("nonmatchings/vshmain_f", func_00024910);
+
+INCLUDE_ASM("nonmatchings/vshmain_f", vsh_3E00F3B4);
+
+s32 vsh_4A619A1D(void) {
+    if (D_0001AAC4 == 0) {
+
+    } else {
+        vshMSAudioEnd();
+    }
+    return 0;
+}
+
+u8 vsh_2695A5B8(u8 arg0) {
+    u8 temp_v0;
+
+    temp_v0 = D_0001AAC4;
+    D_0001AAC4 = arg0;
+    return temp_v0;
+}
+
+void func_00015598(void *arg0, s32 arg1) {
+    s32 temp_v0;
+
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    D_0001AAC8 = arg0;
+    temp_v0 = sce_paf_private_malloc2(arg1);
+    M2C_FIELD(arg0, s32 *, 0) = temp_v0;
+    if (temp_v0 != 0) {
+        M2C_FIELD(arg0, s32 *, 4) = arg1;
+    }
+}
+
+void func_000251F4(struct Unk_func_000251F4_0 *arg0, s32 arg1) {
+    s32 temp_v0;
+
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+    D_0001AAC8 = arg0;
+    temp_v0 = sce_paf_private_malloc2(arg1);
+    arg0->unk0 = temp_v0;
+    if (temp_v0 != 0) {
+        arg0->unk4 = arg1;
+    }
+}
+
+void func_00015640(void **arg0) {
+    sce_paf_private_free2(*arg0);
+}
+
+void func_00025264(void **arg0) {
+    sce_paf_private_free2(*arg0);
+}
+
+void *vsh::FixedAlloc::Lock(const char *who) {
+    if (this->owner != NULL) {
+        sce_paf_private_printf("FixedAlloc::Lock : %s already using.\n", (s32) this->owner);
+        return NULL;
+    }
+    this->owner = who;
+    return this->buffer;
+}
+
+void _ZN3vsh10FixedAlloc6UnlockEPKc(struct Unk_vsh_6286E89D_0 *arg0) {
+    arg0->unk8 = 0;
+}
+
+void * vsh::FixedAlloc::Instance() {
+    return D_0001AAC8;
+}
+
+INCLUDE_ASM("nonmatchings/vshmain_f", vvvGetVersion);
+#endif
