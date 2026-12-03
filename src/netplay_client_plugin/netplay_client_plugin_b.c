@@ -233,7 +233,25 @@ void func_00001318(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001374);
+void NcpOnCancel(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00001374");
+
+// symbol: func_00001374
+void NcpOnCancel(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        if ((u32) ((ev & 0xFF) - 5) < 2U) {
+            NcpSetBackString(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(true);
+            vsh::ShowButtonNavigation_Back(true);
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_00006560, -1));
+            paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+            paf::PhWidget *x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000657C);
+            x->HideFade(200.0f, true, 0);
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 0, (void (*)(void)) func_00000A2C, 4, 1, (s32) x);
+        }
+    }
+}
 
 s32 func_000014B4(void) {
     s32 ret = 0;
@@ -502,7 +520,23 @@ void func_000025AC(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000025B4);
+void NcpOnCancel2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000025B4");
+
+// symbol: func_000025B4
+void NcpOnCancel2(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    u32 ev = e->unk8;
+
+    if (!((ev >> 8) & 0x80)) {
+        NcpSetBackString(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_00006560, -1));
+        paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+        paf::PhWidget *x = (paf::PhWidget *) D_0000E900->FindWidget(D_0000657C);
+        x->HideFade(200.0f, true, 0);
+        sceVshCommonGui_1A6F3382(scene, &msg.str, 0, (void (*)(void)) func_00000A2C, 4, 1, (s32) x);
+    }
+}
 
 // symbol: func_000026E4
 
@@ -516,7 +550,14 @@ void func_000026E4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00002748);
+void func_00002748(paf::PhWidget *w) {
+    NcpSetBackString(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(true);
+    paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+    NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E1E0, -1));
+    sceVshCommonGui_1A6F3382(scene, &msg.str, 2, func_000009DC, 7, 0, 0);
+}
 
 void func_0000282C(void) {
 

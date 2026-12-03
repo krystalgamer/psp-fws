@@ -216,7 +216,7 @@ public:
     int GetString(char const*) const;
     int GetWidget(void*) const;
     int PageInactivate(void*);
-    int SetEventHandler(paf::EventFunctionEntry const*);
+    void SetEventHandler(paf::EventFunctionEntry const*);
     int SetInterface(int, void*);
     int GetTopPage() const;
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
