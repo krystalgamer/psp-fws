@@ -2203,8 +2203,14 @@ extern M2C_UNK D_0001FC98;
 extern M2C_UNK D_0001FD24;
 extern const char D_0001FDAC[];
 extern const char D_0001FDB8[];  /* "%s/%s/%s" */
+extern const char D_0001FE38[];  /* "sceSdGetExtFileSize" */
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
+extern const char D_00020038[];  /* "sceSdIsExistDir" */
+extern const char D_0002005C[];  /* "libsavedata_util.c" */
+extern const char D_00020070[];  /* "sceSdIsExistFile" */
+extern const char D_00020084[];  /* "pFileName != NULL" */
 extern M2C_UNK D_000202C8;
+extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
 extern s32 D_000205B0;
 extern s8 D_000205B4;
@@ -2255,10 +2261,12 @@ extern M2C_UNK D_00025348;
 extern M2C_UNK D_00025370;
 extern const char D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_000253C8[];  /* "libsavedata.c" */
+extern const char D_0002540C[];  /* "pDirName != NULL" */
 extern const char D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025464[];  /* "%s/%s" */
 extern M2C_UNK D_00025498;
 extern const char D_000254A4[];  /* "PARAM.SFO" */
+extern const char D_000254C4[];  /* "pDirName != NULL" */
 extern M2C_UNK D_000256A8;
 extern const char D_000256C0[]; /* "\0PSF" */
 extern const char D_000256C8[]; /* default SFO magic */
@@ -2858,6 +2866,7 @@ void func_00011150(s32 arg0);
 void func_000112D4(M2C_UNK **arg0);
 void func_000112FC(M2C_UNK **arg0);
 s32 func_00011324(s32);
+s32 func_0001137C(const char *pDirName, s32 type, s32 *size);
 M2C_UNK func_000113AC(s32);
 M2C_UNK func_000113C4(s32);
 s32 func_000114A8(s32 a, s32 cb, s32 c, s32 d, s32 e);
@@ -2936,8 +2945,9 @@ s32 func_000136D8(s32 job);
 #if FW_VERSION == 100
 s32 func_00013898(s32 arg0);
 #endif
-s32 func_000138D0(s32);
+s32 func_000138D0(s32 arg0);
 void func_00013960(void *arg0, s32 arg1);
+s32 func_00013970(const char *pDirName, const char *pFileName);
 s32 func_00013A48(s32 arg0);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);

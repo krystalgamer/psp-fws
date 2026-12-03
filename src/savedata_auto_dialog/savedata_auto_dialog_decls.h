@@ -1232,6 +1232,7 @@ extern s32 D_00010848;
 extern M2C_UNK D_0001AD94;
 extern const char D_0001ADA0[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_0001ADEC[];  /* "libsavedata.c" */
+extern const char D_0001AE30[];  /* "pDirName != NULL" */
 extern M2C_UNK D_0001AE7C;
 extern const char D_0001AE90[];
 extern const char D_0001AF08[];  /* "%s/%s" */
@@ -1301,10 +1302,13 @@ extern const char D_000202C8[];  /* "%s/%s/%s" */
 extern char D_00020400[];  /* "%s/%s/%s" */
 extern M2C_UNK D_00020530;
 extern const char D_0002053C[];  /* "PARAM.SFO" */
+extern const char D_00020558[];  /* "pDirName != NULL" */
+extern const char D_0002056C[];  /* "libsavedata_util.c" */
 extern M2C_UNK D_000208A8;
 #if FW_VERSION == 100
 extern M2C_UNK D_00020930;
 #endif
+extern const char *const D_000209AC[];  /* file names */
 extern s32 D_000209FC;
 extern s8 D_00020A00;
 extern u8 D_00020A01;
@@ -1397,14 +1401,19 @@ extern M2C_UNK func_00049314;
 extern M2C_UNK xp_D_0001FD24;
 extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
+extern char xp_D_0001FEF0[];  /* "%s/%s/%s" */
+extern const char xp_D_0002005C[];  /* "libsavedata_util.c" */
+extern const char *const xp_D_00020560[];  /* file names */
 extern s32 xp_D_000205B0;
 extern const u16 xp_D_00025174[];
 extern M2C_UNK xp_D_00025370;
 extern const char xp_D_0002537C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_000253C8[];  /* "libsavedata.c" */
+extern const char xp_D_0002540C[];  /* "pDirName != NULL" */
 extern const char xp_D_00025458[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char xp_D_00025464[];  /* "%s/%s" */
 extern M2C_UNK xp_D_00025498;
+extern const char xp_D_000254C4[];  /* "pDirName != NULL" */
 
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 #if FW_VERSION == 100
@@ -1957,6 +1966,7 @@ s32 func_000117A0(void);
 void func_00011814(void);
 s32 func_00011AB8(s32, s32, s32, s32, s32);
 s32 func_00011E08(const char *name, void *out);
+s32 func_00012000(const char *pDirName, s32 type, s32 *size);
 s32 func_0001212C(s32 a, s32 cb, s32 c, s32 d, s32 e);
 u32 func_000125E8(u16 mode);
 void func_000126B0(s32 *arg0);
@@ -2044,14 +2054,16 @@ s32 func_000144B8(s32 arg0);
 #if FW_VERSION == 100
 s32 func_0001451C(s32 arg0);
 #endif
-s32 func_00014554(s32);
+s32 func_00014554(s32 arg0);
 s32 func_0001456C(s32, s32, s32);
+s32 func_000145F4(const char *pDirName, const char *pFileName);
 s32 func_00014630(s32, s32);
 s32 func_000146A8(s32);
 s32 func_000146CC(s32 arg0);
 s32 func_000147C0(s32 arg0);
 s32 func_000147F4(s32, s32, s32, s32);
 M2C_UNK func_000149A0(...);
+s32 func_00014A00(void);
 s32 func_00014AA4(s32, s32, s32, s32, s32, s32);
 s32 func_00014BA4(void);
 void func_00014E7C(struct Unk_func_00014E7C_0 *arg0);

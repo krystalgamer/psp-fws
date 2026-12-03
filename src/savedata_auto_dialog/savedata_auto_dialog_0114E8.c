@@ -106,7 +106,22 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008724);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001AE30);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012000);
+s32 func_00012000(const char *pDirName, s32 type, s32 *size) {
+    char path[0x100];
+    s32 sz;
+    s32 r;
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0001ADEC, 0x2FC, "sceSdGetExtFileSize", D_0001AE30);
+    }
+    sce_paf_private_sprintf(path, D_000202C8, D_0001ADA0, pDirName, D_000209AC[type]);
+    r = func_0000869C(path, &sz);
+    if (r < 0) {
+        return r;
+    }
+    *size = sz;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000120BC);
 

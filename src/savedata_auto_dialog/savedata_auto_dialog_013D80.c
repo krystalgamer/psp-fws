@@ -99,13 +99,40 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_013D80", D_00020530);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_013D80", D_0002053C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_00014554);
+s32 func_00014554(s32 arg0) {
+    const char *pDirName = (const char *) arg0;
+    char path[0xE0];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002056C, 0x536, "sceSdIsExistDir", D_00020558);
+    }
+    sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, pDirName);
+    if (func_00009330(path) != 1 || func_0001409C((s32) pDirName) == 0) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_013D80", D_00020558);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_013D80", D_0002056C);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_013D80", func_000145F4);
+s32 func_000145F4(const char *pDirName, const char *pFileName) {
+    char path[0x100];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002056C, 0x54F, "sceSdIsExistFile", D_00020558);
+    }
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_0002056C, 0x550, "sceSdIsExistFile", "pFileName != NULL");
+    }
+    sce_paf_private_sprintf(path, D_00020400, D_0001AE90, pDirName, pFileName);
+    if (func_00009330(path) != 1) {
+        if (((s32 (*)(const char *)) func_00014A00)(pFileName) < 0) return -1;
+        return 0;
+    }
+    return 1;
+}
 
 s32 func_000146CC(s32 arg0) {
     char path[0xE0];

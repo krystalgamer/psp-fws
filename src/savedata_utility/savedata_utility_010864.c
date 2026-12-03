@@ -125,7 +125,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017DD0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0002540C);
 
+#if FW_VERSION == 100
+s32 func_0001137C(const char *pDirName, s32 type, s32 *size) {
+    char path[0x100];
+    s32 sz;
+    s32 r;
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_000253C8, 0x2FC, "sceSdGetExtFileSize", D_0002540C);
+    }
+    sce_paf_private_sprintf(path, D_0001FDB8, D_0002537C, pDirName, D_00020560[type]);
+    r = func_00017D48(path, &sz);
+    if (r < 0) {
+        return r;
+    }
+    *size = sz;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_0001137C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00011438);
 
