@@ -681,7 +681,8 @@ public:
 #ifdef __cplusplus
 typedef struct PhotoMode {
     void (*cb)(s32 state);
-    void *unk4[8];
+    void *unk4[7];
+    void (*Fade)(s32 a, s32 b, float t); /* +0x20 */
     vec4 (*GetPos)(s32 which); /* +0x24 */
 } PhotoMode;
 #else
@@ -1931,6 +1932,12 @@ void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
 #endif
 
 #ifdef __cplusplus
+extern PhotoTask *D_000248E8;
+void func_00011714(void);
+s32 sceVshCommonUtil_2B8B7775(s32 a, void *buf, s32 n);
+#endif
+
+#ifdef __cplusplus
 s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000372C");
 #endif
 
@@ -2272,6 +2279,25 @@ public:
     PhItemTask1(paf::PhXmList *l) : PhItemTask(l) {}
     virtual void Start(PhItem *it);
 };
+/* the item views attached to an item (vtables D_00024578 / D_00024568; real classes unknown) */
+class PhItemView0 {
+public:
+    virtual void Show(PhItem *it);
+    s32 unk4;
+    paf::PhXmList *list;        /* +0x8 */
+    s32 unkC;
+    PhItemView0(paf::PhXmList *l) : unk4(0), list(l), unkC(0) {}
+};
+class PhItemView1 {
+public:
+    virtual void Show(PhItem *it);
+    s32 unk4;
+    s32 unk8;
+    paf::PhXmList *list;        /* +0xC */
+    s32 unk10;
+    PhItemView1(paf::PhXmList *l) : unk4(0), unk8(0), list(l), unk10(0) {}
+};
+void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_0000D2F4");
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
@@ -2347,6 +2373,8 @@ typedef struct PhItemList PhItemList;
 typedef struct PhItemTask PhItemTask;
 typedef struct PhItemTask0 PhItemTask0;
 typedef struct PhItemTask1 PhItemTask1;
+typedef struct PhItemView0 PhItemView0;
+typedef struct PhItemView1 PhItemView1;
 typedef struct PhJobBuf PhJobBuf;
 typedef struct PhLoadedMap PhLoadedMap;
 typedef struct PhMapIt PhMapIt;
@@ -2675,6 +2703,19 @@ struct PhItemTask1 {
     s32 unk4;
     u8 pad8[0x4];
     s32 unkC;
+};
+struct PhItemView0 {
+    void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+};
+struct PhItemView1 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    u8 padC[0x4];
+    s32 unk10;
 };
 struct PhJobBuf {
     void *vptr;

@@ -2294,7 +2294,28 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D1D4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000D2F4
+void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) {
+    PhItem *it = o->items->GetItem(ip->item);
+
+    if (__builtin_expect(it->owned == 0, 0)) {
+        void *v;
+
+        if (it->IsBusy() == 0) {
+            v = new PhItemView0(o->list);
+        } else {
+            v = new PhItemView1(o->list);
+        }
+        func_0001A2C0(it, (s32) v);
+    }
+    if (__builtin_expect(it->owned != 0, 1)) {
+        ((PhNotifier *) it->owned)->OnClosed(it);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D2F4);
+#endif
 
 #if FW_VERSION == 100
 void func_0000CF88(void *self, s32 x, void *ev, s32 y) {
