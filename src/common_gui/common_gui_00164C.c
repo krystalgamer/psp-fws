@@ -137,7 +137,28 @@ void vsh::ContentInfo::Info(float t1, float t2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo6DeleteEff);
+// symbol: _ZN3vsh11ContentInfo6DeleteEff
+void vsh::ContentInfo::Delete(float t1, float t2) {
+    unk28 = 3;
+    unk40 = vec4(144.0f, 80.0f, 0.0f, 1.0f);
+    unk30 = vec4(-168.0f, 0.0f, 0.0f, 1.0f);
+    if (unk4 != 0) {
+        unk4->SetAnim(0x1000001, t1, t2, 4, unk30);
+    }
+    if (unk14 != 0) {
+        float t = t1 != 0.0f ? t1 : 80.0f;
+        unk14->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else if (unk8 != 0) {
+        float t = t1 != 0.0f ? t1 : 80.0f;
+        unk8->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    if (unkC != 0) {
+        unkC->SetAnim(0x1000002, t1, t2, 0, vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    }
+    if (unk10 != 0) {
+        unk10->SetLabelAlpha(0.0f, t1, t2);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", func_00002BF0);
 
@@ -202,7 +223,95 @@ INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMovieERKN3
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMusicERKN3paf10MiconRCPtrINS1_13MusicResourceEEE);
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi);
+/* paf::Surface's pixel buffers (+0x58, +0x60) are not declared in paf.h yet */
+static inline bool HasPixels(const paf::Surface *s) {
+    const s32 *w = (const s32 *)s;
+    return w[0x58 / 4] != 0 || w[0x60 / 4] != 0;
+}
+
+// symbol: _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi
+int vsh::ContentInfo::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type) {
+    bool has;
+    int ret;
+
+    if (tex.ptr != 0 && HasPixels(tex.ptr)) {
+        has = true;
+    } else {
+        has = false;
+    }
+    ret = 0;
+    switch (type) {
+    case 0:
+        if (unk14 != 0) {
+            unk14->SetTexture(tex, 0);
+            unk14->vfunc68(13, has);
+        } else if (unk8 != 0) {
+            unk8->SetTexture(tex, 0);
+            unk8->vfunc68(13, has);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 1:
+        if (unkC != 0) {
+            unkC->SetTexture(tex, 0);
+            unkC->vfunc68(13, has);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 2:
+        if (unk10 != 0) {
+            unk10->SetStyle(0, 0x19, unk24 != 0x1000 ? 3 : 0);
+            unk10->SetTexture(tex, 0);
+            unk10->vfunc68(13, has);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 3:
+        if (unk10 != 0) {
+            unk10->SetStyle(7, 0x19, unk24 != 0x1000 ? 3 : 0);
+            unk10->SetTexture(tex, 7);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 4:
+        if (unk18 != 0) {
+            unk18->SetTexture(tex, 0);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 5:
+        if (unk10 != 0) {
+            unk10->SetStyle(14, 0x19, unk24 != 0x1000 ? 3 : 0);
+            unk10->SetTexture(tex, 14);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 6:
+        if (unk10 != 0) {
+            unk10->SetTexture(tex, 10);
+        } else {
+            ret = -1000;
+        }
+        break;
+    case 7:
+        if (unk10 != 0) {
+            unk10->SetTexture(tex, 11);
+        } else {
+            ret = -1000;
+        }
+        break;
+    default:
+        ret = -1000;
+        break;
+    }
+    return ret;
+}
 
 s32 sceVshCommonGui_B97EAE7A(CgTextBox *box, const void *text, s32 kind) {
     s32 ret = 0;

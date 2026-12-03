@@ -52,10 +52,11 @@ class PhMicon : public PhWidget {
 public:
     int GetMovie(MiconRCPtr<MovieResource> &movie) const;
     int GetMusic(MiconRCPtr<MusicResource> &music) const;
-    bool IsPlaying(int a) const;
+    int IsPlaying(int a) const;
     int Play();
     int Stop();
-    int SetMovie(MiconRCPtr<MovieResource> const &movie, bool b);
+    int SetMovie(MiconRCPtr<MovieResource> const &movie);
+    int SetChannels(int n);
     int SetMusic(MiconRCPtr<MusicResource> const &music);
 };
 #if FW_VERSION == 100
@@ -275,10 +276,12 @@ public:
     void Home(float t1, float t2);
     void Menu(float t1, float t2);
     void Info(float t1, float t2);
+    void Delete(float t1, float t2);
     void Hide(float t1, float t2);
     void DeleteMotion(float t1, float t2);
     int SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
     int SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b);
+    int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
 
     s32 unk0;
     paf::PhWidget *unk4;
