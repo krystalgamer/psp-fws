@@ -5,6 +5,11 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_0000E2CC);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_00E6E4", func_0000E904);
+
+// symbol: func_0000F3EC
 void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
     if (o->items->Count() == 0) {
         ((paf::PhWidget *) o->list)->vfunc6C(0x30, 4);

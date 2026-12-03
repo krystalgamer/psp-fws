@@ -56,6 +56,7 @@ public:
     int FocusGlobal(float);
     int FocusLocal(float);
     int FocusIn(float);
+    int SelectOut(float);
     int FocusOut(float);
     void SetOtherItemAlpha(float, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
@@ -705,7 +706,9 @@ public:
 #ifdef __cplusplus
 typedef struct PhotoMode {
     void (*cb)(s32 state);
-    void *unk4[7];
+    void *unk4[5];
+    void (*Done)(s32 a); /* +0x18 */
+    void *unk1C;
     void (*Fade)(s32 a, s32 b, float t); /* +0x20 */
     vec4 (*GetPos)(s32 which); /* +0x24 */
 } PhotoMode;
@@ -2720,6 +2723,10 @@ extern char D_00023FE0[];
 void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
 PhItem *PhPrevItem(PhItem *self) __asm__("func_000107EC");
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
+#endif
+
+#ifdef __cplusplus
+void PhListAttach(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) __asm__("func_0000C508");
 #endif
 
 #ifndef __cplusplus
