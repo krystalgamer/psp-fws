@@ -99,6 +99,8 @@ segments:
       - [0x2DDEC, c, music_plugin_0002DD6C]
       - [0x2DE28, c, music_plugin_0002DDA8]
       - [0x3642C, c, music_plugin_000363AC]
+      - [0x38AE4, c, music_plugin_00038A64]
+      - [0x38B34, c, music_plugin_00038AB4]
       - [0x399BC, c, music_plugin_0003993C]
       - [0x39A00, c, music_plugin_00039980]
       - [0x3EB74, c, music_plugin_0003EAF4]
