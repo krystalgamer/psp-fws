@@ -195,9 +195,11 @@ s32 func_00012680(void) {
     return Job_isCanceled() != 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000126A0);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012730);
+/* the C2/C1 pair */
+PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), unk18(o.unk18), unk1C(o.unk1C) {
+    name = new char[sce_paf_private_strlen((s32) o.name) + 1];
+    PhotoStrcpy(name, o.name);
+}
 
 void func_00010FA4(s32 *arg0) {
     s32 temp_v0;

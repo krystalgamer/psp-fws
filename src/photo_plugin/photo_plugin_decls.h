@@ -488,6 +488,28 @@ struct PhCb3Node {
 };
 #endif
 
+#ifdef __cplusplus
+/* the entry's info words (an inline memberwise copy ctor; real type unknown) */
+class PhFileInfo {
+public:
+    PhFileInfo(const PhFileInfo &o) : w0(o.w0), w1(o.w1), w2(o.w2), w3(o.w3) {}
+    s32 w0;
+    s32 w1;
+    s32 w2;
+    s32 w3;
+};
+/* an entry with a heap copy of its name (real type unknown) */
+class PhFileEntry {
+public:
+    PhFileEntry(const PhFileEntry &o);
+    char *name;
+    PhFileInfo info;            /* +0x04 */
+    s32 unk14;
+    s32 unk18;
+    bool unk1C;
+};
+#endif
+
 /* the kernel's ScePspDateTime / SceIoStat / SceIoDirent */
 typedef struct PhDateTime {
     u16 year;
@@ -684,15 +706,6 @@ public:
 typedef struct Quad {
     s32 w[4];
 } Quad;
-
-/* an entry with a heap copy of its name (real type unknown) */
-typedef struct PhFileEntry {
-    char *name;
-    Quad info;                  /* +0x04 */
-    s32 unk14;
-    s32 unk18;
-    u8 unk1C;
-} PhFileEntry;
 
 #ifdef __cplusplus
 /* a reference-counted object held by paf::SurfaceRCPtr (real class unknown; AddRef func_00003814) */
@@ -2846,6 +2859,8 @@ typedef struct PhDcfDir PhDcfDir;
 typedef struct PhDcimDir PhDcimDir;
 typedef struct PhDirBase PhDirBase;
 typedef struct PhExif PhExif;
+typedef struct PhFileEntry PhFileEntry;
+typedef struct PhFileInfo PhFileInfo;
 typedef struct PhHandler PhHandler;
 typedef struct PhImgEntry PhImgEntry;
 typedef struct PhInfoList PhInfoList;
@@ -3277,6 +3292,15 @@ struct PhDirBase {
     void *vptr;
 };
 struct PhExif {
+    void *vptr;
+};
+struct PhFileEntry {
+    void *vptr;
+    u8 pad4[0x10];
+    s32 unk14;
+    s32 unk18;
+};
+struct PhFileInfo {
     void *vptr;
 };
 struct PhHandler {
@@ -4077,7 +4101,6 @@ s32 func_00012230(void *arg0, s32 arg1);
 void func_0001262C(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_00012674(M2C_UNK);
 s32 func_00012680(void);
-void func_000126A0(PhFileEntry *dst, const PhFileEntry *src);
 void func_000127C0(s32 *arg0);
 void func_000127FC(s32 *arg0);
 s32 func_00012838(const void *a, const void *b);
