@@ -246,13 +246,14 @@ struct VMapLess {
 #endif
 
 #ifdef __cplusplus
-/* the map's value (real type unknown; holds a string at +8) */
+/* the map's value (real type unknown; holds a string at +8). unk0 is not an int: type-based aliasing
+   orders the stores of a temporary (update 0C3C, dialogmain 050C) */
 struct VMapVal {
-    s32 unk0;
+    void *unk0;
     s32 unk4;
     Str_000010D4 str;
     VMapVal() : unk0(0), unk4(0) {}
-    VMapVal(s32 a, s32 b) : unk0(a), unk4(b), str(Str_000010D4_Alloc()) {}
+    VMapVal(void *a, s32 b) : unk0(a), unk4(b), str(Str_000010D4_Alloc()) {}
 };
 #endif
 

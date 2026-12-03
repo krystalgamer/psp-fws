@@ -303,7 +303,28 @@ INCLUDE_RODATA("nonmatchings/dialogmain", D_00006574);
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00006588);
 #endif
 
+#if FW_VERSION < 103
+void func_0000050C(void) {
+    s32 one = 1;
+
+    func_00006A6C(D_00008900 == 1, 0, 0, 0);
+    paf::View::InitParam param;
+    param.name = "system_plugin";
+    param.module = D_00008604;
+    param.unk18 = (void (*)(void)) func_000049C4;
+    param.unk20 = func_00004C64;
+    param.rco = D_00008610;
+    param.unk38 = 0x20000;
+    {
+        StrLocal key(D_00008638);
+        param.map[key.str] = VMapVal(0, one);
+    }
+    param.unk4C = 4;
+    paf::View::Load(param, func_000006D4);
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain", func_0000050C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/dialogmain", D_00008604);
 

@@ -1240,7 +1240,37 @@ void UpdShowSize(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+// symbol: func_00000C3C
+void UpdOnNetconf(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    paf::Module m(D_00005398, 0, 0);
+    UpdPluginIface *iface = (UpdPluginIface *) m.GetInterface(1);
+    paf::View::InitParam param;
+    param.name.Assign(D_000076AC);
+    param.module.Assign(D_000053C8);
+    *(UpdPluginIface *) &param.unk18 = *iface;
+    param.rco.Assign(D_000076B8);
+    {
+        UpdStrLocal key(D_000076E0);
+        param.map[key.str] = VMapVal(0, 3);
+    }
+    {
+        UpdStrLocal key(D_00007704);
+        param.map[key.str] = VMapVal(0, 3);
+    }
+    {
+        UpdStrLocal key(D_0000771C);
+        param.map[key.str] = VMapVal(0, 0);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000C3C);
+#endif
 #endif
 
 #if FW_VERSION >= 282

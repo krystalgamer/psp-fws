@@ -331,7 +331,7 @@
   "VMapNode": "#ifdef __cplusplus\nstruct VMapNode {\n    VMapNode *parent;\n    VMapNode *left;\n    VMapNode *right;\n    VMapPair kv;\n    s8 red;                 /* +0x2C */\n    VMapNode(VMapNode *p, const VMapPair &v) : parent(p), left(0), right(0), kv(v) {}\n};\n#endif",
   "VMapPair": "#ifdef __cplusplus\n/* key/value pair of VMap (destroyed inline: value, then key) */\nstruct VMapPair {\n    Str_000010D4 key;\n    VMapVal val;\n    VMapPair(const Str_000010D4 &k) {\n        key = k;\n    }\n};\n#endif",
   "VMapPairLocal": "#ifdef __cplusplus\n/* a named VMapPair local takes a bigger frame slot (see the VWStrLocal idiom) */\nclass VMapPairLocal {\npublic:\n    VMapPair kv;\n    s32 unk20;\n    VMapPairLocal(const Str_000010D4 &k) : kv(k) {}\n};\n#endif",
-  "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8) */\nstruct VMapVal {\n    s32 unk0;\n    s32 unk4;\n    Str_000010D4 str;\n    VMapVal() : unk0(0), unk4(0) {}\n    VMapVal(s32 a, s32 b) : unk0(a), unk4(b), str(Str_000010D4_Alloc()) {}\n};\n#endif",
+  "VMapVal": "#ifdef __cplusplus\n/* the map's value (real type unknown; holds a string at +8). unk0 is not an int: type-based aliasing\n   orders the stores of a temporary (update 0C3C, dialogmain 050C) */\nstruct VMapVal {\n    void *unk0;\n    s32 unk4;\n    Str_000010D4 str;\n    VMapVal() : unk0(0), unk4(0) {}\n    VMapVal(void *a, s32 b) : unk0(a), unk4(b), str(Str_000010D4_Alloc()) {}\n};\n#endif",
   "hand_func_00001EDC": "typedef struct DmBattLevels {\n    s32 v[4];\n} DmBattLevels;",
   "hand_func_000078E8": "typedef void (*func_ptr)(void);",
   "hand_module_start": "typedef float f32;"

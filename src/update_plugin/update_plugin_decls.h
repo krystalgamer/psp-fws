@@ -10,29 +10,6 @@
 extern "C" {
 #endif
 
-#ifdef __cplusplus
-/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
-namespace paf {
-class PhEvent {
-public:
-    virtual ~PhEvent();
-    union {
-        u32 type;
-        u16 typeLo; /* low half of type */
-    };
-    union {
-        u32 unk8;
-        u8 code;   /* low byte of unk8 */
-    };
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-};
-}
-#endif
-
 struct Unk_func_00002360_temp_v0 {
     u8 pad0[0x4];
     M2C_UNK (*unk4)(M2C_UNK *, M2C_UNK);
@@ -99,32 +76,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* the main plane widget (two flag bytes at 0x1FE in 1.00) */
-class UpdPlane : public paf::PhWidget {
-public:
-    u8 pad4[0x1FE - 4];
-    u8 unk1FE;
-    u8 unk1FF;
-};
-#endif
-
-/* interface 1 of a plugin view (function table) */
-typedef struct UpdSysIface {
-    void *unk0[3];
-    void (*unkC)(s32 arg);
-    void (*unk10)(s32 arg);
-    void *unk14[2];
-    void (*unk1C)(paf::View *view);
-    void (*unk20)(paf::View *view);
-    void *unk24[(0x84 - 0x24) / 4];
-    void (*unk84)(void);
-    s32 (*unk88)(void);
-    void *unk8C[2];
-    s32 (*unk94)(void);
-    void (*unk98)(void);
-} UpdSysIface;
-
-#ifdef __cplusplus
 extern "C" {
 extern char PRX_ZERO;
 }
@@ -173,14 +124,15 @@ struct VMapLess {
 #endif
 
 #ifdef __cplusplus
-/* the map's value (real type unknown; holds a string at +8) */
+/* the map's value (real type unknown; holds a string at +8). unk0 is not an int: type-based aliasing
+   orders the stores of a temporary (update 0C3C, dialogmain 050C) */
 struct VMapVal {
-    s32 unk0;
+    void *unk0;
     s32 unk4;
     VStr str;
     VMapVal() : unk0(0), unk4(0) {}
 #if FW_VERSION == 100
-    VMapVal(s32 a, s32 b) : unk0(a), unk4(b), str(UpdAlloc()) {}
+    VMapVal(void *a, s32 b) : unk0(a), unk4(b), str(UpdAlloc()) {}
 #endif
 };
 #endif
@@ -299,6 +251,189 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C" {
+extern char PRX_ZERO;
+}
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const UpdAlloc &a) : buf((u16 *) &PRX_ZERO), len(0) {}
+    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
+        Assign(s);
+    }
+    ~VWStr();
+    u16 *buf;
+    s32 len;
+    VWStr &operator=(const VWStr &o);
+    VWStr &Append(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s, s32 n);
+    VWStr &Assign(const u16 *s);
+};
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION < 260
+/* paf::FormatString(fmt, a1..a9) returns the formatted string */
+VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                      const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9)
+    __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
+#endif
+#endif
+
+#ifdef __cplusplus
+/* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
+class UpdStrLocal {
+public:
+    UpdStrLocal() {}
+    UpdStrLocal(const char *s) : str(s) {}
+    VStr str;
+    s32 unk0C[2];
+};
+class UpdWStrLocal {
+public:
+    UpdWStrLocal() {}
+    UpdWStrLocal(const u16 *s) : str(s) {}
+    VWStr str;
+    s32 unk08[3];
+};
+#endif
+
+#ifdef __cplusplus
+void UpdShowError(void) __asm__("func_00002D84");
+#endif
+
+#ifdef __cplusplus
+#endif
+
+typedef struct UpdMsInfo {
+    u32 maxClusters;
+    u32 freeClusters;
+    u32 maxSectors;
+    u32 sectorSize;
+    u32 sectorCount;
+} UpdMsInfo;
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+#ifdef __cplusplus
+#endif
+
+typedef float f32;
+
+typedef void (*func_ptr)(void);
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int BusyIcon_Dec();
+    int BusyIcon_Inc();
+    int GetString_Cancel();
+    int GetString_Enter();
+    int Infobar_Close(bool);
+    int Infobar_Close();
+    int ShowButtonNavigation_Back(bool);
+}
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace vsh {
+class MessageDialog {
+public:
+    int HideDelete();
+};
+}
+#if FW_VERSION < 260
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    const wchar_t *GetString_Enter(Locale locale);
+    const wchar_t *GetString_Back(Locale locale);
+    int ShowButtonNavigation_Enter(bool);
+    VWStr SetButtonNavigationString_Back(wchar_t const*);
+    VWStr SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
+#else
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
+}
+}
+#endif
+#endif
+
+#ifdef __cplusplus
+/* layout as in paf (src/paf); the event code byte at 8 is what this module tests */
+namespace paf {
+class PhEvent {
+public:
+    virtual ~PhEvent();
+    union {
+        u32 type;
+        u16 typeLo; /* low half of type */
+    };
+    union {
+        u32 unk8;
+        u8 code;   /* low byte of unk8 */
+    };
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+#endif
+
+#ifdef __cplusplus
+void UpdMapDestroy(VMap *m) __asm__("func_000023F8");
+/* 1.00 layout (as dialogmain's) */
+class paf::View::InitParam {
+public:
+    InitParam();
+    ~InitParam() {
+        UpdMapDestroy(&this->map);
+    }
+    VStr name;
+    VStr module;
+    void (*unk18)(void);
+    s32 unk1C;
+    void (*unk20)(void);
+    VStr rco;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 unk3C;
+    VMap map;
+    s32 unk48;
+    s32 unk4C;
+};
+/* the 3 words a plugin module's interface 1 starts with */
+struct UpdPluginIface {
+    void (*unk0)(void);
+    s32 unk4;
+    void (*unk8)(void);
+};
+void UpdOnNetconf(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00000C3C");
+#endif
+
+#ifdef __cplusplus
 /* the plugin's application object (singleton func_00005364) */
 struct UpdApp {
 #ifdef __cplusplus
@@ -349,138 +484,36 @@ struct UpdApp {
 #endif
 
 #ifdef __cplusplus
-extern "C" {
-extern char PRX_ZERO;
-}
-/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
-class VWStr {
+/* the main plane widget (two flag bytes at 0x1FE in 1.00) */
+class UpdPlane : public paf::PhWidget {
 public:
-    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
-    VWStr(const UpdAlloc &a) : buf((u16 *) &PRX_ZERO), len(0) {}
-    VWStr(const u16 *s) : buf((u16 *) &PRX_ZERO), len(0) {
-        Assign(s);
-    }
-    ~VWStr();
-    u16 *buf;
-    s32 len;
-    VWStr &operator=(const VWStr &o);
-    VWStr &Append(const u16 *s, s32 n);
-    VWStr &Assign(const u16 *s, s32 n);
-    VWStr &Assign(const u16 *s);
+    u8 pad4[0x1FE - 4];
+    u8 unk1FE;
+    u8 unk1FF;
 };
 #endif
 
-#ifdef __cplusplus
-extern "C++" {
-namespace vsh {
-    int BusyIcon_Dec();
-    int BusyIcon_Inc();
-    int GetString_Cancel();
-    int GetString_Enter();
-    int Infobar_Close(bool);
-    int Infobar_Close();
-    int ShowButtonNavigation_Back(bool);
-}
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace vsh {
-class MessageDialog {
-public:
-    int HideDelete();
-};
-}
-#if FW_VERSION < 260
-enum Locale {};
-extern "C++" {
-namespace vsh {
-    const wchar_t *GetString_Enter(Locale locale);
-    const wchar_t *GetString_Back(Locale locale);
-    int ShowButtonNavigation_Enter(bool);
-    VWStr SetButtonNavigationString_Back(wchar_t const*);
-    VWStr SetButtonNavigationString_Enter(wchar_t const*);
-}
-}
-#else
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
-}
-}
-#endif
-#endif
-
-#ifdef __cplusplus
-#if FW_VERSION < 260
-/* paf::FormatString(fmt, a1..a9) returns the formatted string */
-VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
-                      const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9)
-    __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
-#endif
-#endif
-
-#ifdef __cplusplus
-/* a named string local: 0x14 bytes on the stack (real class unknown; tmp/notes/idioms.md VWStrLocal) */
-class UpdStrLocal {
-public:
-    UpdStrLocal() {}
-    UpdStrLocal(const char *s) : str(s) {}
-    VStr str;
-    s32 unk0C[2];
-};
-class UpdWStrLocal {
-public:
-    UpdWStrLocal() {}
-    UpdWStrLocal(const u16 *s) : str(s) {}
-    VWStr str;
-    s32 unk08[3];
-};
-#endif
+/* interface 1 of a plugin view (function table) */
+typedef struct UpdSysIface {
+    void *unk0[3];
+    void (*unkC)(s32 arg);
+    void (*unk10)(s32 arg);
+    void *unk14[2];
+    void (*unk1C)(paf::View *view);
+    void (*unk20)(paf::View *view);
+    void *unk24[(0x84 - 0x24) / 4];
+    void (*unk84)(void);
+    s32 (*unk88)(void);
+    void *unk8C[2];
+    s32 (*unk94)(void);
+    void (*unk98)(void);
+} UpdSysIface;
 
 #ifdef __cplusplus
 s32 UpdDownloadJob(void *arg) __asm__("func_00001210");
 s32 UpdCheckFile(UpdApp *app) __asm__("func_000058D8");
 s32 UpdWriteData(UpdApp *app, void *buf, s32 n) __asm__("func_00003F30");
 #endif
-
-#ifdef __cplusplus
-void UpdShowError(void) __asm__("func_00002D84");
-#endif
-
-#ifdef __cplusplus
-#endif
-
-typedef struct UpdMsInfo {
-    u32 maxClusters;
-    u32 freeClusters;
-    u32 maxSectors;
-    u32 sectorSize;
-    u32 sectorCount;
-} UpdMsInfo;
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-#ifdef __cplusplus
-#endif
-
-typedef float f32;
-
-typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
 typedef struct MessageDialog MessageDialog;
@@ -554,6 +587,8 @@ struct VWStr {
 extern M2C_UNK D_00005224;
 extern M2C_UNK D_00005294;
 extern char D_000052F0[];
+extern char D_00005398[];
+extern char D_000053C8[];
 extern char D_0000541C[];
 extern char D_00005430[];
 extern const u16 D_000054F4[];
@@ -618,11 +653,16 @@ extern const u16 D_00007648[];
 extern const u16 D_00007670[];
 extern char D_00007678[];
 extern char D_0000768C[];
+extern char D_000076AC[];
+extern char D_000076B8[];
 extern s32 D_000076BC;
 extern u8 D_000076C8;
 extern u8 D_000076C9;
 extern s32 D_000076CC;
 extern s32 D_000076DC;
+extern char D_000076E0[];
+extern char D_00007704[];
+extern char D_0000771C[];
 extern char D_00007744[];
 extern M2C_UNK D_00007788;
 extern char D_000077A4[];
