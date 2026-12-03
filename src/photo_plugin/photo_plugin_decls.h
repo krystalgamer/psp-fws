@@ -1710,6 +1710,22 @@ struct PhIntMapPair {
 PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) __asm__("func_000177B4");
 #endif
 
+#ifdef __cplusplus
+s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
+s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
+void PhListCb16250(void) __asm__("func_00016250");
+struct PhPlaneList {
+    s32 unk0;
+    s32 unk4;
+    s32 plane;
+    s32 unkC;
+    s32 unk10;
+    s32 list;
+};
+void PhPlaneListInit(PhPlaneList *o) __asm__("func_00025984");
+void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
+#endif
+
 typedef float f32;
 
 typedef void (*func_ptr)(void);
