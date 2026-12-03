@@ -1000,6 +1000,11 @@ typedef struct SuPair120 {
     s32 unk128;
 } SuPair120;
 
+#ifdef __cplusplus
+/* PhHandler::KillTimerCB seen as void: its unused int result changes the next pseudo's register (819C) */
+struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
+#endif
+
 struct Unk_Unk_func_00000B08_0_50 {
     u8 pad0[0x30];
     s32 unk30;
@@ -2130,6 +2135,7 @@ extern const char D_0001F5DC[];
 extern const float D_0001F654;
 extern M2C_UNK D_0001F6D0;
 extern M2C_UNK D_0001F908;
+extern const float D_0001F920;  /* 400.0f */
 extern s32 D_0001F958;
 extern M2C_UNK D_0001F9F8;
 extern const char D_0001FAAC[];
@@ -2141,7 +2147,7 @@ extern const char D_0001FB0C[];
 extern M2C_UNK D_0001FBC4;
 extern M2C_UNK D_0001FC80;
 extern M2C_UNK D_0001FC98;
-extern M2C_UNK D_0001FDAC;
+extern const char D_0001FDAC[];
 extern char D_0001FEF0[];  /* "%s/%s/%s" */
 extern M2C_UNK D_000202C8;
 extern s32 D_000205AC;
@@ -2465,6 +2471,7 @@ void func_00004220(s32 arg0, s32 arg1);
 void func_00004228(M2C_UNK **arg0, s32 arg1);
 void func_00004290(M2C_UNK **arg0);
 void func_000042B8(M2C_UNK **arg0);
+void func_00004974(s32 a, s32 b, s32 c);
 void func_00004A10(s32 arg0, s32 arg1);
 s32 func_00005168(s32, s32, s32);
 void func_00005510(struct Unk_func_00005510_0 *arg0, s32 arg1);
@@ -2487,6 +2494,7 @@ void func_000063C0(void *arg0, s32 arg1);
 u32 func_000063D4(s32 arg0, void *arg1, u32 arg2);
 void func_0000644C(s32 arg0, s32 arg1);
 void func_00006484(M2C_UNK **arg0);
+s32 func_000066BC(s32 arg0);
 s32 func_0000671C(struct Unk_vt_func_0000671C_arg0 **arg0, s32 arg1);
 s32 func_000068E4(s32, s32);
 s32 func_00006934(s32);
@@ -2557,7 +2565,7 @@ void func_00007C50(M2C_UNK **arg0);
 void func_00007C78(M2C_UNK **arg0);
 void func_00007CA0(M2C_UNK **arg0);
 void func_00008134(s32 **arg0);
-s32 func_0000819C(s32, s32);
+s32 func_0000819C(s32 a0, s32 a1);
 void func_00008210(void *arg0);
 s32 func_0000827C(s32, s32, s32, s32);
 s32 func_000082A4(s32 arg0);
@@ -2572,7 +2580,7 @@ void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00008E24(s32);
 s32 func_00008E40(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00008E9C(s32 arg0, s32 arg1);
+s32 func_00008E9C(s32 a0, s32 arg1);
 #else
 s32 func_00008E9C(s32, s32, s32);
 #endif
@@ -2624,6 +2632,7 @@ s32 func_0000A940(s32, s32, s32);
 void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
 s32 func_0000ABD8(void *arg0);
+void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000ADC4(s32, s32, s32, s32);
 void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1);
 s32 func_0000AEF0(s32, s32);
@@ -2806,6 +2815,7 @@ void func_0001249C(s32 arg0);
 s32 func_000124D0(void *arg0);
 s32 func_000124E0(s32, s32);
 void func_00012504(void *arg0, s8 arg1);
+void func_000126C0(void *arg0, s32 arg1);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 void func_00012B78(SuList *l);
@@ -2817,6 +2827,7 @@ s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2);
 #endif
 s32 func_00012CF0(s32 arg0);
 s32 func_00012E04(s32, s32, s32, s32);
+void func_00012E6C(void *dst, void *src);
 void func_00012ED4(void *arg0);
 void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2);
 s32 func_00012F58(s32 a, s32 b);
@@ -2943,8 +2954,10 @@ s32 func_00018198(void *buf, SfFile **out);
 s32 func_000186CC(s32 h, void *buf);
 s32 func_000187B0(SfFile *f, void *entry, const void *data, u32 size);
 s32 func_000189DC(const char *path);
+s32 func_00018A08(const char *a, const char *b, s32 len);
 s32 func_00018A4C(s32, s32);
 s32 func_00018AF4(const char *path);
+s32 func_00018B60(const char *a, const char *b, const char *c);
 s32 func_00018BC0(void *arg0);
 M2C_UNK *func_00018BC8(void);
 s32 func_00018BF4(const char *s, s32 n);
@@ -2958,6 +2971,7 @@ s32 func_00018E3C(s32);
 #endif
 void func_00018F24(SfFile *f, u32 *keySize);
 s32 func_00018F68(void);
+s32 func_00019048(s32 arg0, s32 arg1);
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
 s32 func_00019514(void *fd, void *data, u32 size);

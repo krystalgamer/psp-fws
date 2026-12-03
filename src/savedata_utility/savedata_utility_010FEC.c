@@ -470,10 +470,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000124B8);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001250C);
 #endif
 
+#if FW_VERSION == 100
+void func_000126C0(void *arg0, s32 arg1) {
+    Elem20 t;
+    func_00012434(&t, arg1, 1);
+    func_00012E6C(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000126C0);
+#endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Elem20 t;
+    func_00012434(&t, arg1, 1);
+    t.unk8 = arg2;
+    M2C_FIELD(&t, s32 *, 0xC) = arg3;
+    func_00012E6C(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AC34);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012714);

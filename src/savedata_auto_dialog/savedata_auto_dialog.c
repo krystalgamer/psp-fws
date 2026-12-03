@@ -3660,9 +3660,19 @@ s32 func_0000AFB8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x38) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AFC4);
+void func_0000AFC4(void *arg0, s32 arg1) {
+    Elem20 t;
+    func_0000ACE0(&t, arg1, 1);
+    func_0000B7EC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B014);
+void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Elem20 t;
+    func_0000ACE0(&t, arg1, 1);
+    t.unk8 = arg2;
+    M2C_FIELD(&t, s32 *, 0xC) = arg3;
+    func_0000B7EC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B084);
 

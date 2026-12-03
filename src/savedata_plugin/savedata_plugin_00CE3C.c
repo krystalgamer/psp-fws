@@ -512,7 +512,27 @@ s32 func_0000D214(s32 arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00009F38(s32 a0, s32 arg1) {
+    void *arg0 = (void *) a0;
+    s32 r = func_000156D4(a0, arg1);
+    M2C_FIELD(arg0, u8 *, 4) = 1;
+    M2C_FIELD(arg0, s32 *, 8) = r;
+    if (r > 0) {
+        return 0;
+    }
+    if (r == 0) {
+        return 0x80102101;
+    }
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    if (r == 0x80081001) {
+        return 0x80101001;
+    }
+    return 0x80102101;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009F38);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1273,10 +1293,28 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E2F8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E34C);
 #endif
 
+#if FW_VERSION < 201
+void func_0000E500(void *arg0, s32 arg1) {
+    Elem20 t;
+    func_0000E274(&t, arg1, 1);
+    func_0000ECAC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E500);
+#endif
 
 #if FW_VERSION < 250
+#if FW_VERSION < 201
+void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Elem20 t;
+    func_0000E274(&t, arg1, 1);
+    t.unk8 = arg2;
+    M2C_FIELD(&t, s32 *, 0xC) = arg3;
+    func_0000ECAC(&((Vec12 *) ((u8 *) arg0 + 8))->back(), &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BC60);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E554);

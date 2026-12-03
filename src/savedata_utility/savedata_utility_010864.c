@@ -124,7 +124,18 @@ s32 func_00011FF4(const char *path, u32 size) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00012048);
 
+#if FW_VERSION == 100
+s32 func_00018A08(const char *a, const char *b, s32 len) {
+    char buf[0xE0];
+    if (len < 0xE0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(buf, "%s/", a);
+    return func_00018B60(buf, D_0001FDAC, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A08);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A6C);
 
