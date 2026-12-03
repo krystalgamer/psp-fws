@@ -2736,6 +2736,7 @@ s32 func_00014D58(s32 h, void *buf);
 s32 func_00014D5C(s32, s32, s32, s32);
 s32 func_00014E64(s32);
 s32 func_00015068(const char *path);
+s32 func_00015180(const char *path);
 s32 func_00015280(const char *s, s32 n);
 s32 func_000152B4(void);
 void func_000152BC(s32 arg0, s32 arg1);

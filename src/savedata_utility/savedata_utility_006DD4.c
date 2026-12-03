@@ -555,7 +555,23 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000066BC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00006A98(void *arg0, u16 *dst, u16 *src, u32 size) {
+    s32 n = size >> 1;
+    s32 i = 0;
+
+    while (src[i] != 0 | i < n) {
+        dst[i] = src[i];
+        i++;
+    }
+    if (i == n) {
+        return 0;
+    }
+    return i;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006A98);
+#endif
 #endif
 
 #if FW_VERSION < 150

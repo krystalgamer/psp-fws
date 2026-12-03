@@ -128,7 +128,21 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0000935C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000093C0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00009448);
+s32 func_00009448(const char *path) {
+    s32 len = sce_paf_private_strlen(path);
+    s32 n = 0;
+    s32 i;
+
+    for (i = 0; i < len; i++) {
+        if (path[i] == '/') {
+            n++;
+        }
+    }
+    if (n >= 2) {
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000094B4);
 

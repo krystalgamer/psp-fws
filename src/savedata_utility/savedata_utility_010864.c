@@ -128,7 +128,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A08);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A6C);
 
+#if FW_VERSION == 100
+s32 func_00018AF4(const char *path) {
+    s32 len = sce_paf_private_strlen(path);
+    s32 n = 0;
+    s32 i;
+
+    for (i = 0; i < len; i++) {
+        if (path[i] == '/') {
+            n++;
+        }
+    }
+    if (n >= 2) {
+        return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018AF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018B60);
 

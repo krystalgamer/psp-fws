@@ -128,7 +128,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00015094);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000150F8);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00015180);
+s32 func_00015180(const char *path) {
+    s32 len = sce_paf_private_strlen(path);
+    s32 n = 0;
+    s32 i;
+
+    for (i = 0; i < len; i++) {
+        if (path[i] == '/') {
+            n++;
+        }
+    }
+    if (n >= 2) {
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000151EC);
 
