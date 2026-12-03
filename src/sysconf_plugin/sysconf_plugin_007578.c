@@ -934,7 +934,22 @@ void func_0000A748(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A750);
+void func_0000A750(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((e->unk8 & 0xFF) == 3 && ((e->unk8 >> 8) & 7) == 7) {
+        D_00015244++;
+    }
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) >= 5) if ((e->unk8 & 0xFF) >= 7) if ((e->unk8 & 0xFF) == 7) {
+            if (D_00015248) {
+                Str_00000B48Local s;
+                s.str = SysconfFormatString(D_0001C228, D_00015354[0].text, D_00015354[1].text, D_00015354[2].text, D_00015354[3].text, 0, 0, 0, 0, 0);
+                D_0001524C->vfuncB0(&s.str, 0);
+                D_0001524C->ShowFade(200.0f, true, 0);
+            }
+        }
+    }
+}
 
 void func_0000F450(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
