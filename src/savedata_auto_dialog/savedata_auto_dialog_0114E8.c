@@ -171,7 +171,18 @@ s32 func_00009448(const char *path) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000094B4);
+s32 func_000094B4(const char *a, const char *b, char *out) {
+    char buf[0x100];
+    s32 nb = sce_paf_private_strlen(b);
+    s32 n;
+
+    func_000093C0(a, buf);
+    n = sce_paf_private_strlen(buf);
+    sce_paf_private_memcpy(out, buf, n);
+    sce_paf_private_memcpy(out + n, b, nb);
+    out[n + nb] = 0;
+    return n + nb;
+}
 
 s32 func_00009548(const char *s, s32 n) {
     s32 i;

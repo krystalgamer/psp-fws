@@ -165,7 +165,7 @@ s32 func_00018A08(const char *a, const char *b, s32 len) {
         return 0;
     }
     sce_paf_private_sprintf(buf, "%s/", a);
-    return func_00018B60(buf, D_0001FDAC, b);
+    return func_00018B60(buf, D_0001FDAC, (char *) b);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018A6C);
@@ -186,7 +186,22 @@ s32 func_00018AF4(const char *path) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00018B60(const char *a, const char *b, char *out) {
+    char buf[0x100];
+    s32 nb = sce_paf_private_strlen(b);
+    s32 n;
+
+    func_00018A6C(a, buf);
+    n = sce_paf_private_strlen(buf);
+    sce_paf_private_memcpy(out, buf, n);
+    sce_paf_private_memcpy(out + n, b, nb);
+    out[n + nb] = 0;
+    return n + nb;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018B60);
+#endif
 
 s32 func_00018BF4(const char *s, s32 n) {
     s32 i;

@@ -171,7 +171,18 @@ s32 func_00015180(const char *path) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000151EC);
+s32 func_000151EC(const char *a, const char *b, char *out) {
+    char buf[0x100];
+    s32 nb = sce_paf_private_strlen(b);
+    s32 n;
+
+    func_000150F8(a, buf);
+    n = sce_paf_private_strlen(buf);
+    sce_paf_private_memcpy(out, buf, n);
+    sce_paf_private_memcpy(out + n, b, nb);
+    out[n + nb] = 0;
+    return n + nb;
+}
 
 s32 func_00015280(const char *s, s32 n) {
     s32 i;
