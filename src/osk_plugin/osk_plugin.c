@@ -1775,8 +1775,8 @@ s32 func_00005B64(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 0x34) + (arg1 * 0x34);
 }
 
-void func_00005BA4(void) {
-    func_0000664C(D_0001CAA4);
+s32 func_00005BA4(OskWidget *w, s32 key, void *arg) {
+    return func_0000664C(D_0001CAA4, key);
 }
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005BC4);

@@ -992,7 +992,9 @@ void func_000058A0(void);
 void func_000059A4(s32 arg0, s32 arg1);
 s32 func_00005B64(void *arg0, s32 arg1);
 M2C_UNK func_00005B8C(s32, M2C_UNK);
-void func_00005BA4(void);
+#ifdef __cplusplus
+s32 func_00005BA4(OskWidget *w, s32 key, void *arg);
+#endif
 void func_00005E8C(void);
 s32 func_0000601C(struct Unk_func_0000601C_0 *arg0, s32 arg1);
 M2C_UNK func_00006134(...);
