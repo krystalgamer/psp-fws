@@ -9589,7 +9589,12 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000C6F8);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000C7D8);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000C99C);
+// symbol: func_0000C99C
+void func_0000C99C(void *a, Unk_D_0003089C *m) {
+    m->unk57 = false;
+    m->unkBC->unk4();
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -9931,7 +9936,14 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00010C90);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/vshmain", func_0000D5B0);
+void func_0000D5B0(Unk_D_0003089C *m) {
+    if (m->unk70 != NULL && m->unk11C != 0) {
+        sceVshCommonGui_4016357A(m->unk70, 80.0f, 0.0f);
+    }
+}
+
+/* padding, then the offset-to-top/typeinfo words of the data-only vtable D_0002ABD0 */
+INCLUDE_RODATA("nonmatchings/vshmain", D_00018644);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -10477,7 +10489,23 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00012304);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+// symbol: func_0000E204
+template <class T> static inline s32 MiconVal(T *p) {
+    return p != 0 ? M2C_FIELD(p, s32 *, 0x10) : 0;
+}
+s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
+    switch (kind) {
+    case 4:
+        return MiconVal(m->unkC0->unk24.ptr);
+    case 5:
+        return MiconVal(m->unkC0->unk28.ptr);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_0000E204);
+#endif
 #endif
 
 #if FW_VERSION == 100

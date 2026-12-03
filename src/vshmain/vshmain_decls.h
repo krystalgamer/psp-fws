@@ -1300,7 +1300,7 @@ struct Unk_D_0003089C {
     u8 unk54;
     u8 unk55;
     u8 unk56;
-    u8 unk57;
+    bool unk57;
     s32 unk58;
     paf::View *unk5C;
     paf::PhXmBar *xmbar;    /* 0x60 */
