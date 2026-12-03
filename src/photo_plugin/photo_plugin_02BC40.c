@@ -48,6 +48,8 @@ __asm__(".globl _ZTV14Class_000316C0\n_ZTV14Class_000316C0 = D_000316C0 - 8\n");
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BDC0);
 #endif
 
+/* 1.00: in photo_plugin_016DB4.c */
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BF84);
 
 #if FW_VERSION == 100
@@ -391,6 +393,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CF10);
 
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002D07C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
