@@ -2404,7 +2404,22 @@ VStr &VStr::operator=(const VStr &o) {
 Class_00025100::~Class_00025100() {
 }
 
+#if FW_VERSION == 100
+Class_000119A0::Class_000119A0(s32 arg1, s32 arg2) {
+    unk24.Init(VAlloc_00011F6C());
+    unk38 = arg1;
+    unk34 = arg2;
+    unk18 = 0;
+    unk1C = 0;
+    ((Arr_00005B6C *) &unk4)->Clear();
+    unk14 = 0;
+    unk20 = 0;
+    unk21 = 0;
+    unk24.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_000119A0C2Eii);
+#endif
 #endif
 
 #if FW_VERSION == 271
@@ -2412,7 +2427,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00011A0C);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009D5C);
+#endif
 
 Class_000119A0::~Class_000119A0() {
     unk24.Clear();

@@ -60,6 +60,10 @@ class VAlloc_00012A5C {
 public:
     ~VAlloc_00012A5C() {}
 };
+class VAlloc_00011F6C {
+public:
+    ~VAlloc_00011F6C() {}
+};
 /* member objects (non-virtual dtors, called as D1 on this+offset); methods keep their func_ names */
 class SuMem_00012980 {
 public:
@@ -92,6 +96,7 @@ public:
 };
 class SuMem_00011F6C {
 public:
+    void Init(const VAlloc_00011F6C &a) __asm__("func_0000A2E0");
     ~SuMem_00011F6C();
     void *unk0;
     s32 unk4;
@@ -289,8 +294,16 @@ public:
     virtual ~Class_000119A0();
 #if FW_VERSION < 271
     SuMem_00012A0C unk4;
-    u8 pad14[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[2];
     SuMem_00011F6C unk24;
+    u8 pad30[4];
+    s32 unk34;
+    s32 unk38;
 #endif
 };
 #endif
