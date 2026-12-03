@@ -6433,7 +6433,7 @@ s32 func_00025DEC(s32 arg0, void **arg1);
 #endif
 M2C_UNK func_00025FC4(s32, s32);
 M2C_UNK func_000260A0(M2C_UNK, M2C_UNK);
-void func_00026140(s32);
+s32 func_00026140(s32);
 void func_000261A4(s32);
 void func_00026348(s32 arg0);
 void func_00026364(s32 arg0);
