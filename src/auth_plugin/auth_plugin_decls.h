@@ -60,11 +60,21 @@ extern "C" {
 s32 sce_paf_private_strcmp(const char *a, const char *b);
 }
 /* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */
+extern "C" char PRX_ZERO;
+/* the (empty) allocator of the string class (as in osk/netconf's VWStr) */
+class AuthAlloc {
+public:
+    ~AuthAlloc() {}
+};
 class VStr {
 public:
+    VStr(const char *s, const AuthAlloc &a = AuthAlloc()) : buf(&PRX_ZERO), len(0) {
+        *this = s;
+    }
     ~VStr();
     char *buf;
     s32 len;
+    AuthAlloc alloc;
     VStr &operator=(const char *s);
     VStr &Assign(const char *s, s32 n);
     VStr &Erase(u32 pos, u32 n) __asm__("func_00001564");
@@ -145,6 +155,7 @@ template <class T> inline T *WidgetCast(PhWidget *w) {
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
+typedef struct AuthAlloc AuthAlloc;
 typedef struct AuthVec3 AuthVec3;
 typedef struct MessageDialog MessageDialog;
 typedef struct PhHandler PhHandler;
@@ -153,6 +164,9 @@ typedef struct PhNumSpin PhNumSpin;
 typedef struct PhScene PhScene;
 typedef struct VStr VStr;
 typedef struct VWStr VWStr;
+struct AuthAlloc {
+    void *vptr;
+};
 struct AuthVec3 {
     void *vptr;
 };

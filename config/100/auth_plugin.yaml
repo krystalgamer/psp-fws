@@ -73,7 +73,11 @@ segments:
       - { start: 0x1B98, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x1C30, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x1C98, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x1C9C, type: .rodata, name: auth_plugin_main, linker_section: .ctors }
+      - { start: 0x1CA0, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x1CA4, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x1CA8, type: .rodata, name: auth_plugin_main, linker_section: .dtors }
+      - { start: 0x1CAC, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x1CB0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x1CB4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x1CB8, .rodata, auth_plugin_main]
@@ -85,6 +89,8 @@ segments:
     bss_size: 0x74
     subsegments:
       - [0x1E90, data, auth_plugin_data]
-      - { start: 0x1EEC, type: bss, vram: 0x1E70 }
+      - { start: 0x1EEC, type: bss, vram: 0x1E70, name: bss_1E70 }
+      - { start: 0x1EEC, type: .bss, vram: 0x1E98, name: auth_plugin_main }
+      - { start: 0x1EEC, type: bss, vram: 0x1EB0, name: bss_1EB0 }
   - [0x1EEC, bin, elf_trailer]
   - [0x36E8]

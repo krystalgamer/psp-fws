@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -fno-merge-constants -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cst[100]: unmerged */
 /* cflags: -Os -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -238,7 +239,9 @@ INCLUDE_ASM("nonmatchings/auth_plugin_main", func_000009BC);
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001C88);
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001C94);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -248,19 +251,29 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00003028);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001C9C);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CAC);
+#endif
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CC0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CD8);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001CF4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -272,17 +285,25 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_000030C8);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D18);
+#endif
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D1C);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D38);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D54);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -290,25 +311,37 @@ INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D74);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D70);
+#endif
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D84);
+#endif
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D94);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DA8);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DBC);
+#endif
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DD0);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -483,7 +516,112 @@ void func_00002444(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00000924(paf::PhScene *scene) {
+    char pw[5];
+    paf::PhWidget *plane;
+    s32 i;
+
+    D_00001E94 = paf::WidgetCast<paf::PhScene>(scene);
+    sce_paf_private_memset(pw, 0, sizeof(pw));
+    if (vshRegSysconfGetAuthPassword(pw) != 0) {
+        sce_paf_private_snprintf(pw, sizeof(pw), "0000");
+    }
+    D_00001E98 = pw;
+    D_00001EA4.Erase(0, -1);
+    VWStr title;
+    vec4 unused;
+    D_00001E90->PlaySound("snd_system_ok");
+    scene->SetFocus(0, false);
+    switch (D_00001E18) {
+    case 0:
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        title = scePaf_BB3CBD19(D_00001E8C, "msgauth_pswd_enter", -1);
+        D_00001EBC = sceVshCommonGui_A06734FF(scene->unk1D0, &title, 5, func_000009BC, 1, 0, func_0000045C,
+                                              scene->unk1D0, 30.0f);
+        break;
+    case 1:
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        title = scePaf_BB3CBD19(D_00001E8C, "msgauth_error_pc_pswd_game", -1);
+        D_00001EBC = sceVshCommonGui_A06734FF(scene->unk1D0, &title, 5, func_000009BC, 1, 0, func_0000045C,
+                                              scene->unk1D0, 30.0f);
+        break;
+    case 2:
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        title = scePaf_BB3CBD19(D_00001E8C, "msgauth_error_pc_pswd_video", -1);
+        D_00001EBC = sceVshCommonGui_A06734FF(scene->unk1D0, &title, 5, func_000009BC, 1, 0, func_0000045C,
+                                              scene->unk1D0, 30.0f);
+        break;
+    case 3:
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(true);
+        title = scePaf_BB3CBD19(D_00001E8C, "msgauth_error_pc_pswd_music", -1);
+        D_00001EBC = sceVshCommonGui_A06734FF(scene->unk1D0, &title, 5, func_000009BC, 1, 0, func_0000045C,
+                                              scene->unk1D0, 30.0f);
+        break;
+    case 4:
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(true);
+        vsh::ShowButtonNavigation_Back(false);
+        title = scePaf_BB3CBD19(D_00001E8C, "msgauth_pswd_enter", -1);
+        D_00001EBC = sceVshCommonGui_A06734FF(scene->unk1D0, &title, 6, func_000009BC, 1, 0, func_0000045C,
+                                              scene->unk1D0, 30.0f);
+        break;
+    }
+    plane = D_00001EBC->GetBasePlane();
+    for (i = 0; i < 4; i++) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+
+        D_00001ED0[i] = new paf::PhNumSpin(plane, 0);
+        D_00001ED0[i]->Create(0, 9, true, 0, 0, 0);
+        D_00001ED0[i]->SetCallBack(0x20001, func_000005B0, 0);
+        D_00001ED0[i]->SetCallBack(0x20002, func_000005B8, 0);
+        D_00001ED0[i]->SetCallBack(0x20005, func_000005C0, 0);
+        D_00001ED0[i]->SetCallBack(0x20006, func_00000758, 0);
+        D_00001ED0[i]->SetCallBack(0x180009, func_00001034, 0);
+        D_00001ED0[i]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        tex = D_00001E8C->GetTexture("tex_default_text_focus");
+        D_00001ED0[i]->SetTexture(tex, 8);
+        tex = D_00001E8C->GetTexture("tex_default_spin_arrow_up");
+        D_00001ED0[i]->SetTexture(tex, 2);
+        tex = D_00001E8C->GetTexture("tex_default_spin_arrow_up_shadow");
+        D_00001ED0[i]->SetTexture(tex, 3);
+        D_00001EC0[i] = new paf::PhLabelText(plane, 0);
+        D_00001EC0[i]->vfunc6C(0xF, 0x70);
+        D_00001EC0[i]->vfuncB0(&VWStr((const u16 *) "*"), 0);
+        D_00001EC0[i]->vfunc70(0x1B, 8.19f);
+        D_00001EC0[i]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+    plane->SetVisible(1, 0.0f);
+    D_00001ED0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    D_00001ED0[D_00001EB8]->SetFocus(0, false);
+    D_00001EC0[D_00001EB8]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+}
+
+/* the strings of the page event table (after this function's strings and jump table) */
+INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D84);
+
+INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001D94);
+
+INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DA8);
+
+INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DBC);
+
+INCLUDE_RODATA("nonmatchings/auth_plugin_main", D_00001DD0);
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_00000924);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -633,6 +771,12 @@ void func_00002058(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+/* constructed and destroyed by this TU's static initialization (__static_initialization_and_destruction_0 at
+   0x1380 with _GLOBAL__I/_D after it; the unit owns their .bss and .ctors/.dtors entries) */
+VStr D_00001E98(D_00002AEC);
+VStr D_00001EA4(D_00002AEC);
+#else
 INCLUDE_ASM("nonmatchings/auth_plugin_main", func_0000207C);
 
 #if FW_VERSION < 282
@@ -643,6 +787,7 @@ void func_00001454(void) {
 void func_00001474(void) {
     func_0000207C(0, 0xFFFF);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
