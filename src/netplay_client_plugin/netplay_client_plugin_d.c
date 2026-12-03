@@ -219,5 +219,29 @@ void func_00006E54(Arr_00006CF4 *a) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_d", func_00006EC8);
+// symbol: func_00006EC8
+void Arr_00006CF4::Grow(s32 n) {
+    if (data == 0) {
+        data = (Str_00000480 *) sce_paf_private_malloc2(n * sizeof(Str_00000480));
+        capacity = n;
+        return;
+    }
+    Str_00000480 *nd = (Str_00000480 *) sce_paf_private_malloc2(n * sizeof(Str_00000480));
+    for (s32 i = 0; i < count; i++) {
+        Str_00000480 *src = &data[i];
+        Str_00000480 *p = &nd[i];
+        if (p != 0) {
+            new (p) Str_00000480(*src);
+        }
+    }
+    for (s32 i = 0; i < count; i++) {
+        data[i].~Str_00000480();
+    }
+    {
+        Str_00000480 *old = data;
+        sce_paf_private_free2(old);
+    }
+    data = nd;
+    capacity = n;
+}
 #endif
