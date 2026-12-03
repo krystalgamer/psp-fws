@@ -756,7 +756,28 @@ s32 func_000090A0(OskEdit *o)
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C404);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00009284);
+s32 func_00009284(OskEdit *o)
+{
+    u8 buf[0x100];
+    u8 utf8[0x200];
+    s32 len;
+
+    o->ime->Begin(o->ime);
+    if (o->ime->Convert(o->ime, 0x100, buf, &len, 0, 0, &o->unk484, &o->unk004, o) == 0) {
+        func_000094D8(o->sub, o->unk000 > 0);
+        func_0000AD20(0, utf8, 0x200, buf);
+        VWStr text(D_00012390);
+        u16 wbuf[0x40];
+        scePaf_D6CDB3BB(utf8, wbuf, 0x40);
+        text.Assign(wbuf);
+        s32 n = func_0000B0EC(o, 0, o->unk46C, &text);
+        o->unk468 = 0;
+        o->unk460 = o->unk46C = o->unk46C + n;
+        o->unk464 += n;
+        func_00008408(o, o->unk454);
+    }
+    return o->unk484 == 0;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000C560);
 

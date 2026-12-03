@@ -145,6 +145,11 @@ struct OskIme {
     void (*Put)(OskIme *self, u32 code);    /* +0x10 */
     void (*unk14)(OskIme *self);            /* +0x14 */
     void (*Flush)(OskIme *self);            /* +0x18 */
+    u8 unk1C[0x58 - 0x1C];
+    void (*Begin)(OskIme *self);            /* +0x58 */
+    void (*GetRange)(OskIme *self, void *buf, s32 size, s32 *start, s32 *len); /* +0x5C */
+    u8 unk60[0x6C - 0x60];
+    s32 (*Convert)(OskIme *self, s32 size1, void *buf1, s32 *len1, s32 size2, void *buf2, s32 *done, s32 *arg, void *edit); /* +0x6C */
 };
 
 /* a key's character list (6 tables of 21 at D_0000F05C, filled at run time) */
@@ -234,7 +239,8 @@ struct OskSub;
 /* the edit-field state (D_0000F144; func_0000732C initialises it) */
 struct OskEdit {
     ~OskEdit();
-    u8 unk000[8];
+    s32 unk000;                             /* +0x000 */
+    s32 unk004;                             /* +0x004 */
     OskSub *sub;                            /* +0x008 */
     u8 unk00C[0x404];
     paf::PhText *text410;                   /* +0x410 */
@@ -762,6 +768,7 @@ extern const u16 D_00012110[];
 extern M2C_UNK D_00012220;
 extern const char D_00012228[];
 extern const char D_00012230[];
+extern const u16 D_00012390[];
 extern void *D_00015F80;
 extern s32 D_00015F9C;
 extern s8 D_00015FA8;
@@ -1022,6 +1029,10 @@ VWStr *func_000088B0(VWStr *s, u32 pos, u32 n);
 void func_000089A4(OskSub *s);
 s32 func_00008F78(OskEdit *o);
 s32 func_000090A0(OskEdit *o);
+s32 func_00009284(OskEdit *o);
+#ifdef __cplusplus
+void func_000094D8(OskSub *s, u8 on);
+#endif
 void func_00009548(void *ctx, const OskHostFuncs *funcs);
 void func_0000967C(void);
 void func_00009724(s32 mode, s32 a, s32 b, s32 c);
