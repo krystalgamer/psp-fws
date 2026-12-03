@@ -230,6 +230,7 @@ void *func_00001FFC(s32 arg0, u32 arg1);
 void func_000024A0(void *arg0);
 void func_000024F8(void *arg0);
 void func_00002790(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00003B3C(void *arg0);
 s32 func_00004514(void *arg0, void *arg1, s32 arg2, u32 arg3);
 void func_00004C88(void *arg0, s32 *arg1);
 void func_00005278(u16 *arg0, s32 arg1, s32 arg2);

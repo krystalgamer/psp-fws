@@ -147,7 +147,49 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000BAB0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 152
+s32 func_0000AFE0(void *arg0) {
+    u32 i;
+    void *sf;
+    void *ent;
+    register u32 ret;
+    register s64 pos;
+    sf = arg0;
+    if (arg0 == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if ((LE32(sf, 0x0)) & 0x40) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (((LE32(sf, 0x0)) & 1) == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        for (i = 0; i < (u32) (LE32(LE32(sf, 0x4), 0x10)); i += 1) {
+            ent = (void *) ((LE32(sf, 0x34)) + (i * 0x10));
+            if (LE32(ent, 0xC) % 2) {
+                pos = sceIoLseek(LE32(sf, 0xC), (i * 0x10) + 0x18, 0);
+                if (pos == -1) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+                if ((u32) sceIoWrite(LE32(sf, 0xC), (void *) ((LE32(ent, 0x0)) + 4), 4) < 4U) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+                LE32(ent, 0xC) ^= 1;
+            }
+        }
+        ret = 0;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00968C_o0", func_0000AFE0);
+#endif
 #endif
 
 #if FW_VERSION >= 282
