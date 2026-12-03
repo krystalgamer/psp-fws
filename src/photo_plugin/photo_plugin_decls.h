@@ -2226,6 +2226,33 @@ typedef float f32;
 typedef void (*func_ptr)(void);
 
 #ifdef __cplusplus
+/* a sortable photo entry: its name and its folder (real class unknown) */
+class PhSortItem {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual Str_0000389C GetName(); /* +0x08 */
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual PhNamed *Parent();      /* +0x24 */
+};
+/* PhSize with a ctor (returned by value through it) */
+struct PhSizeC : PhSize {
+    PhSizeC(s32 a, s32 b) { w = a; h = b; }
+};
+/* a float pair (zeroed by its ctor) */
+struct PhVec2f {
+    float x;
+    float y;
+    PhVec2f() : x(0), y(0) {}
+};
+#endif
+
+#ifdef __cplusplus
 /* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */
 s32 PafStrcmp(const char *a, const char *b) __asm__("sce_paf_private_strcmp");
 #endif
@@ -2683,6 +2710,7 @@ typedef struct PhOwnedMap PhOwnedMap;
 typedef struct PhRootDir PhRootDir;
 typedef struct PhSRender PhSRender;
 typedef struct PhScene PhScene;
+typedef struct PhSortItem PhSortItem;
 typedef struct PhSpin PhSpin;
 typedef struct PhStrObj PhStrObj;
 typedef struct PhStrTmp14 PhStrTmp14;
@@ -3166,6 +3194,9 @@ struct PhSRender {
     void *vptr;
 };
 struct PhScene {
+    void *vptr;
+};
+struct PhSortItem {
     void *vptr;
 };
 struct PhSpin {

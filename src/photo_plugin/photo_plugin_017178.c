@@ -1188,9 +1188,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 
 #if FW_VERSION == 100
 // symbol: func_0001B2F8
-struct PhSizeC : PhSize {
-    PhSizeC(s32 a, s32 b) { w = a; h = b; }
-};
 PhSizeC func_0001B2F8x(void *obj) __asm__("func_0001B2F8");
 /* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
 PhSizeC func_0001B2F8x(void *obj) {
@@ -3189,12 +3186,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020C78);
    offset and the cosine */
 extern const char D_00022B0C[];
 extern "C" float sce_paf_private_cosf(float);
-/* a float pair (zeroed by its ctor) */
-struct PhVec2f {
-    float x;
-    float y;
-    PhVec2f() : x(0), y(0) {}
-};
 s32 D_00031B30;
 void *D_00031B38;
 void *D_00031B3C;

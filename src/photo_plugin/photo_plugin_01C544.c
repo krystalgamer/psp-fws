@@ -262,19 +262,6 @@ void PhSortItems(PhSortOwner *o) {
 }
 
 // symbol: func_0001EF68
-class PhSortItem {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual Str_0000389C GetName(); /* +0x08 */
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual PhNamed *Parent();      /* +0x24 */
-};
 Str_0000389C PhMid(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
 
 /* (folder number, file number) parsed from the names */
