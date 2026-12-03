@@ -11,9 +11,50 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019134);
+struct RbNode27 {
+    RbNode27 *parent;
+    RbNode27 *right;
+    RbNode27 *left;
+};
+extern "C" void func_00019134(RbNode27 **root, RbNode27 *x) {
+    RbNode27 *y = x->left;
+    RbNode27 *p = x->parent;
+    RbNode27 *yr = y->right;
+    x->parent = y;
+    y->right = x;
+    x->left = yr;
+    if (yr) {
+        yr->parent = x;
+    }
+    if (p == 0) {
+        *root = y;
+    } else if (p->right == x) {
+        p->right = y;
+    } else {
+        p->left = y;
+    }
+    y->parent = p;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019174);
+extern "C" void func_00019174(RbNode27 **root, RbNode27 *x) {
+    RbNode27 *y = x->right;
+    RbNode27 *p = x->parent;
+    RbNode27 *yl = y->left;
+    x->parent = y;
+    x->right = yl;
+    y->left = x;
+    if (yl) {
+        yl->parent = x;
+    }
+    if (p == 0) {
+        *root = y;
+    } else if (p->right == x) {
+        p->right = y;
+    } else {
+        p->left = y;
+    }
+    y->parent = p;
+}
 
 Class_0005CE78::~Class_0005CE78() {
 }
@@ -42,7 +83,14 @@ void func_00019230(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001924C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019308);
+extern "C" s32 func_00019308(s32 arg0) {
+    s32 r = 0;
+    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
+        r = ((s32 (*)(s32))func_000219E0)(M2C_FIELD(arg0, s32 *, 0));
+        M2C_FIELD(arg0, u8 *, 4) = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001934C);
 
@@ -90,7 +138,15 @@ s32 func_00019A84(s32 arg0, s32 arg1) {
     return arg1 != 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019A8C);
+extern "C" void func_00019C18(PushArr *arr, const s32 *v);
+extern "C" s32 func_00019A8C(s32 arg0, s32 arg1) {
+    s32 r = 0x80070057;
+    if (arg1 != 0) {
+        func_00019C18((PushArr *)(arg0 + 0x808), &arg1);
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019AD0_h);
 

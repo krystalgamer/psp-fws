@@ -230,7 +230,14 @@ s32 func_0002DC5C(volatile s32 *arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002CBBC", func_0002DC98);
+s32 func_0002DC98(s32 arg0) {
+    volatile s32 *p = (volatile s32 *)arg0;
+    s32 r = -1;
+    if (p[1] > 0) {
+        r = sceKernelSignalSema(p[1], 1);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002CBBC", func_0002DCD4);
 #endif
