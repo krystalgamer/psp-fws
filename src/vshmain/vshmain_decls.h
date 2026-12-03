@@ -667,6 +667,7 @@ public:
     s32 unk8;
     VList();
     ~VList();
+    VListIter Insert(VListIter pos, void *const &value) __asm__("func_0000F19C");
     VListIter begin() const { return VListIter(head->next); }
     VListIter end() const { return VListIter(head); }
 };

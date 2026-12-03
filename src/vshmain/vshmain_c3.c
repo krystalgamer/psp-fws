@@ -108,7 +108,21 @@ template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator
 
 __asm__(".globl func_0001D8C8\nfunc_0001D8C8 = _ZN3paf10MiconRCPtrI11Mp_00009514EaSEPS1_\n");
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F19C);
+// symbol: func_0000F19C
+VListIter VList::Insert(VListIter pos, void *const &value) {
+    VListNode *at = pos.node;
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **vp = &n->value;
+    if (vp != 0) {
+        *vp = value;
+    }
+    n->next = at;
+    n->prev = at->prev;
+    this->count++;
+    at->prev->next = n;
+    at->prev = n;
+    return VListIter(n);
+}
 
 void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
     void **temp_s0;
