@@ -337,7 +337,21 @@ void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001950);
+void func_00001950(paf::PhWidget *list, NcpListItem *item, s32 node) {
+    u8 work[0x10];
+    s32 res = D_0000E900->resource;
+    s32 pos = item->unkC;
+    s32 child;
+    const u16 *str;
+    s32 len;
+
+    PAF_Resource_DOMGetNodeChildByPos(res, node, pos, &child);
+    s32 data = PAF_Resource_DOMGetNodeData(child);
+    s32 lang = paf::Framework::Instance()->unk90;
+    PAF_Resource_ResolveRefWString(res, data, lang, work, &str, &len);
+    NcpWStrLocal text(str);
+    list->vfuncB0(&text.str, (pos << 16) | 0xC8);
+}
 
 // symbol: func_00001A28
 

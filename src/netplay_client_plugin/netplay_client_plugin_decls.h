@@ -71,6 +71,19 @@ typedef struct NcpCallbacks {
     void (*unk18)(s32 event);
 } NcpCallbacks;
 
+#ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 unk0[0x90];
+    s32 unk90;      /* +0x90 (1.00): the system language */
+};
+}
+}
+#endif
+
 /* SceKernelLMOption */
 typedef struct NcpLMOption {
     u32 size;
@@ -81,6 +94,12 @@ typedef struct NcpLMOption {
     u8 access;
     u8 cReserved[2];
 } NcpLMOption;
+
+/* a list item callback's item (only +0xC, the position, is used) */
+typedef struct NcpListItem {
+    s32 unk0[3];
+    s32 unkC;
+} NcpListItem;
 
 /* a receive job (func_00003F00): sceNetAdhocDownloadRecv work buffer, and the destination buffer */
 typedef struct NcpRecvCtx {
@@ -612,6 +631,7 @@ typedef struct Arr_00006CF4 Arr_00006CF4;
 typedef struct Class_0000E6C0 Class_0000E6C0;
 typedef struct Class_0000E6C0_2 Class_0000E6C0_2;
 typedef struct FixedAlloc FixedAlloc;
+typedef struct Framework Framework;
 typedef struct NcpArg NcpArg;
 typedef struct NcpStrLocal NcpStrLocal;
 typedef struct NcpWStrLocal NcpWStrLocal;
@@ -830,6 +850,9 @@ extern M2C_UNK func_00001540;
 
 s32 Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(s32, void *job, void *arg, s32, s32, void *done);
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
 void _ZN14Class_0000E6C0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0000E6C0D1Ev(M2C_UNK **arg0);
 void _ZN16Class_0000E6C0_2D0Ev(s32 **arg0);
@@ -893,6 +916,9 @@ void func_00001824(s32 arg0);
 void func_00001884(void);
 void func_0000188C(s32 arg0, void *arg1);
 void func_000018C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#ifdef __cplusplus
+void func_00001950(paf::PhWidget *list, NcpListItem *item, s32 node);
+#endif
 void func_00001A28(paf::PhWidget *w);
 void func_00001B30(void);
 void func_00001B38(s32 arg0, void *arg1);
