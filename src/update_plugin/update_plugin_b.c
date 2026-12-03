@@ -329,7 +329,24 @@ void func_00004714(UpdApp *app, paf::PhWidget *w) {
     w->HideFade(200.0f, 1, 0);
 }
 
-INCLUDE_ASM("nonmatchings/update_plugin_b", func_00004740);
+void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, void *arg, float t) {
+    if (app->unk4.count == 0) {
+        return;
+    }
+    VStr *top = app->unk4.data + app->unk4.count;
+    paf::PhWidget *w = (paf::PhWidget *) func_00004A80((s32) app, (paf::PhWidget *) app->unk0->PageRoot(top[-1].buf));
+    if ((u8) UpdIsTimerCB(w, 1)) {
+        return;
+    }
+    app->unk20 = t;
+    app->unk30 = pos;
+    w->SetVisible(1, 1.0f);
+    w->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    w->SetAnim(0x1000001, t, 0.0f, 4, pos);
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+    w->SetAnim(0x1000003, t, v.x, 0, v);
+    w->SetTimeout(1, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, arg);
+}
 
 INCLUDE_ASM("nonmatchings/update_plugin_b", func_0000493C);
 
@@ -372,7 +389,7 @@ void func_00004B3C(UpdApp *app, const char *page) {
 
 void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_000043D4((UpdApp *) arg3, ((UpdApp *) arg3)->unk14.buf);
-    func_0000493C((s32) arg3);
+    func_0000493C((UpdApp *) arg3);
 }
 
 void func_00004C24(UpdApp *app, const char *page, vec4 v, float f) {
@@ -382,7 +399,7 @@ void func_00004C24(UpdApp *app, const char *page, vec4 v, float f) {
 
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_00004490((UpdApp *) arg3);
-    func_0000493C((s32) arg3);
+    func_0000493C((UpdApp *) arg3);
 }
 
 void func_00004CC4(UpdApp *p, vec4 v, float f) {
