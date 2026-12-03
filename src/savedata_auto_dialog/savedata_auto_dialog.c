@@ -3296,7 +3296,21 @@ SuEntry34 *func_00009C9C(SuTable10 *t, s32 i) {
     return &t->items[i];
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009CCC);
+s32 func_00009CCC(void *o, s32 i) {
+    char buf[0x20];
+    s32 x = M2C_FIELD(o, s32 *, 8);
+    s32 n;
+
+    if (M2C_FIELD(o, char **, 0x10) == 0) {
+        return -1;
+    }
+    n = sce_paf_private_strlen(M2C_FIELD(o, char **, 0x10) + i * 0x34);
+    sce_paf_private_memcpy(buf, M2C_FIELD(o, char **, 0x10) + i * 0x34, n);
+    buf[n] = 0;
+    func_00009EF0(M2C_FIELD(o, s32 *, 0xC), x, buf);
+    M2C_FIELD(o, s32 *, 8) = M2C_FIELD(o, s32 *, 8) - 1;
+    return 0;
+}
 
 s32 func_00009D6C(s32 arg0) {
     return func_00014554(arg0) != 0;

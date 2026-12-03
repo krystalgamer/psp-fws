@@ -99,7 +99,25 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDAC);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDB8);
 
+#if FW_VERSION == 100
+s32 func_00017D48(const char *pFilePath, s32 *size) {
+    u8 st[0x60];
+    s32 r;
+
+    if (pFilePath == NULL) {
+        sce_paf_private___assert(D_000253C8, 0x2CB, "sceSdGetFileSize", "pFilePath != NULL");
+    }
+    r = sceIoGetstat(pFilePath, st);
+    if (r != 0) {
+        *size = 0;
+        return r;
+    }
+    *size = *(s32 *) (st + 8);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017D48);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_000253C8);
 

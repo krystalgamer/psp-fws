@@ -753,7 +753,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B928);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 150
+s32 func_0000A988(void *o, s32 i) {
+    char buf[0x20];
+    s32 x = M2C_FIELD(o, s32 *, 8);
+    s32 n;
+
+    if (M2C_FIELD(o, char **, 0x10) == 0) {
+        return -1;
+    }
+    n = sce_paf_private_strlen(M2C_FIELD(o, char **, 0x10) + i * 0x34);
+    sce_paf_private_memcpy(buf, M2C_FIELD(o, char **, 0x10) + i * 0x34, n);
+    buf[n] = 0;
+    func_0000ABAC(M2C_FIELD(o, s32 *, 0xC), x, buf);
+    M2C_FIELD(o, s32 *, 8) = M2C_FIELD(o, s32 *, 8) - 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A988);
+#endif
 #endif
 
 #if FW_VERSION == 260
