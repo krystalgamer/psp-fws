@@ -1768,8 +1768,8 @@ s32 func_00021A54(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021A90);
 
-void func_00021AEC(void *arg0) {
-    func_000292F0(M2C_FIELD(arg0, s32 *, 8));
+void func_00021AEC(void *arg0, s32 *arg1) {
+    func_000292F0(M2C_FIELD(arg0, s32 *, 8), arg1);
 }
 #endif
 
@@ -1814,12 +1814,19 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00043704);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00043728);
 
+#if FW_VERSION < 201
+s32 func_00021B08(s32 arg0, s32 *arg1) {
+    *arg1 = sce_paf_private_atoi("0041");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021B08);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00021B3C(void *arg0) {
-    func_00025B40(arg0 + (M2C_FIELD(arg0, s32 *, 0xC) * 0x5C) + 0x24);
+void func_00021B3C(void *arg0, s32 *arg1) {
+    func_00025B40(arg0 + (M2C_FIELD(arg0, s32 *, 0xC) * 0x5C) + 0x24, arg1);
 }
 #endif
 
@@ -1828,8 +1835,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021B3C);
 #endif
 
 #if FW_VERSION == 100
-void func_00021B3C(void *arg0) {
-    func_00025B40(arg0 + (M2C_FIELD(arg0, s32 *, 0xC) << 6) + 0x24);
+void func_00021B3C(void *arg0, s32 *arg1) {
+    func_00025B40(arg0 + (M2C_FIELD(arg0, s32 *, 0xC) << 6) + 0x24, arg1);
 }
 #endif
 
@@ -3327,8 +3334,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000259F4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025A74);
 
-void func_00025B40(void *arg0) {
-    func_00029E44(M2C_FIELD(arg0, s32 *, 8));
+void func_00025B40(void *arg0, s32 *arg1) {
+    func_00029E44(M2C_FIELD(arg0, s32 *, 8), arg1);
 }
 #endif
 
@@ -4828,7 +4835,10 @@ s32 func_0002B548(void *arg0) {
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000292F0);
+s32 func_000292F0(s32 arg0, s32 *arg1) {
+    *arg1 = sce_paf_private_atoi((char *)(arg0 + 0x130));
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029320);
 #endif
@@ -5009,7 +5019,10 @@ void func_00029D74(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029DDC);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029E44);
+s32 func_00029E44(s32 arg0, s32 *arg1) {
+    *arg1 = sce_paf_private_atoi((char *)(arg0 + 0x4C));
+    return 0;
+}
 
 void func_00029E74(s32 arg0, s32 arg1) {
     void *sp0;

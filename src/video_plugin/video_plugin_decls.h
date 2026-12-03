@@ -1383,6 +1383,12 @@ extern "C" s32 func_0001DFE0(s32, u8);
 extern "C" s32 func_0001F088(s32, u8);
 extern "C" s32 func_0001F2E8(s32, u8);
 
+extern "C" int sce_paf_private_atoi(const char *);
+
+extern "C" int sce_paf_private_atoi(const char *);
+
+extern "C" int sce_paf_private_atoi(const char *);
+
 extern "C" s32 func_000359F8(s32, s32, s32, s32);
 
 extern "C" s32 func_000359F8(s32, s32, s32, s32);
@@ -2838,8 +2844,9 @@ void func_00021678(s32 arg0);
 s32 func_0002185C(s32, s32);
 s32 func_000219D8(s32, s32);
 s32 func_00021A54(void *arg0, s32 arg1);
-void func_00021AEC(void *arg0);
-void func_00021B3C(void *arg0);
+void func_00021AEC(void *arg0, s32 *arg1);
+s32 func_00021B08(s32 arg0, s32 *arg1);
+void func_00021B3C(void *arg0, s32 *arg1);
 s32 func_00021B98(s32 arg0, s32 arg1);
 s32 func_00021BC0(void *arg0, s32 arg1);
 s32 func_00021BCC(void *arg0, s32 arg1);
@@ -3034,7 +3041,7 @@ s32 func_000256C0(void *arg0);
 s32 func_00025764(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_00025788(s32, s32, s32);
 s32 func_000257E4(s32);
-void func_00025B40(void *arg0);
+void func_00025B40(void *arg0, s32 *arg1);
 s32 func_00025B5C(s32 arg0);
 s32 func_00025B68(s32 arg0);
 s32 func_00025C0C(void *a);
@@ -3167,7 +3174,7 @@ void func_00029258(s32 arg0, s32 arg1);
 void func_00029278(void);
 void func_00029280(void);
 void func_000292CC(s32 arg0, s32 arg1);
-s32 func_000292F0(s32);
+s32 func_000292F0(s32 arg0, s32 *arg1);
 void func_000293EC(s32 arg0);
 void func_00029408(s32 arg0);
 s32 func_00029434(s32);
@@ -3188,7 +3195,7 @@ void func_00029C38(s32 arg0);
 void func_00029D74(s32 arg0);
 s32 func_00029DB0(s32, s32, s32, s32);
 s32 func_00029DDC(s32);
-s32 func_00029E44(s32);
+s32 func_00029E44(s32 arg0, s32 *arg1);
 void func_00029E74(s32 arg0, s32 arg1);
 void func_00029E94(void);
 void func_00029E9C(void);
