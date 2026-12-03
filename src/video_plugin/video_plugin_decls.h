@@ -573,7 +573,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00043F98 is data (vptr = label - 8 + 8) */
-class Class_00043F98 : public Class_00044158 {
+class Class_00043F98 {
 public:
     virtual ~Class_00043F98();
 };
