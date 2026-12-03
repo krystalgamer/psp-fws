@@ -4857,7 +4857,7 @@ void func_0000A67C(s32 arg0, s32 arg1, s32 arg2);
 void func_0000B288(void *arg0);
 void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000B3C0(void);
-void func_0000BBE4(...);
+void func_0000BBE4(void);
 s32 func_0000EBB8(s32);
 s32 func_0000EC38(s32, s32);
 s32 func_0000EDA8(s32, s32, s32);

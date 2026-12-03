@@ -14,6 +14,22 @@ extern s32 D_00061DF8;
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+};
+class PhAppear {
+public:
+    static int ShadowRender();
+};
+}
+struct Slot6Obj {
+    char pad[0x18];
+    int (*f18)(Slot6Obj *);
+};
+extern Slot6Obj *D_00061E04;
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002048);
 
@@ -675,9 +691,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B608);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B7E8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BB6C);
+extern "C" void func_0000BB6C(void) {
+    const float t = 200.0f;
+    ((paf::PhWidget *) D_00061E40)->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BBE4);
+extern "C" void func_0000BBE4(void) {
+    const float t = 200.0f;
+    ((paf::PhWidget *) D_00061E40)->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    if (!D_00061E04->f18(D_00061E04)) {
+        ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 9);
+    } else {
+        ((paf::PhSRender *) paf::PhAppear::ShadowRender())->SetStyle(6, 3);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
 
