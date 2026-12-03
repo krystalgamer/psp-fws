@@ -282,7 +282,75 @@ void func_00009C14(void) {
 
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000E0B8);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
+#define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
+s32 func_00009C7C(OskStrList *l)
+{
+    s32 i = 0;
+    s32 n = 0;
+    const u8 *p;
+
+    if (l->src == 0) {
+        l->count = 0;
+        l->count2 = 0;
+        return 0;
+    }
+    while (1) {
+        p = (const u8 *) l->src + i;
+        if (*p != 0) {
+            i += SJIS_LEAD(*p);
+            n++;
+        } else if (p[1] == 0) {
+            break;
+        }
+        i++;
+    }
+    l->count = n;
+    l->items = (const char **) D_0000F364.Alloc(D_0001D780, n * 4);
+    i = 0;
+    n = 0;
+    while (1) {
+        if (((const u8 *) l->src)[i] != 0) {
+            l->items[n++] = &l->src[i];
+            i += SJIS_LEAD(((const u8 *) l->src)[i]);
+        } else if (((const u8 *) l->src)[i + 1] == 0) {
+            break;
+        }
+        i++;
+    }
+    i = 0;
+    n = 0;
+    while (1) {
+        p = (const u8 *) l->src2 + i;
+        if (*p != 0) {
+            i += SJIS_LEAD(*p);
+        } else if (p[1] == 0) {
+            n++;
+            if (p[2] == 0) {
+                break;
+            }
+        }
+        i++;
+    }
+    l->count2 = n;
+    l->items2 = (const char **) D_0000F364.Alloc(D_0001D780, n * 4);
+    l->items2[0] = l->src2;
+    i = 0;
+    n = 0;
+    while (1) {
+        p = (const u8 *) l->src2 + i;
+        if (*p != 0) {
+            i += SJIS_LEAD(*p);
+        } else if (p[1] == 0) {
+            n++;
+            if (p[2] == 0) {
+                break;
+            }
+            l->items2[n] = (const char *) p + 2;
+        }
+        i++;
+    }
+    return 0;
+}
 
 s32 func_0000E6A0(OskStrList *lists, s32 n) {
     s32 i;

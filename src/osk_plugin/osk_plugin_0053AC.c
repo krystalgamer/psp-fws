@@ -156,9 +156,9 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAC4);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012390);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000732C);
+INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditC2EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000078E4);
+INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", _ZN7OskEditC1EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_);
 
 void func_00006318(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
