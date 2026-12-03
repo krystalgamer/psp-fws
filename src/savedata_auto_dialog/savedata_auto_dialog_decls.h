@@ -797,7 +797,7 @@ public:
     Arr_0000B39C(const VAlloc_0000B39C &a = VAlloc_0000B39C());
     ~Arr_0000B39C();
     void Clear();
-    VArrElem *data;
+    Str_0000053C *data;
     s32 count;
     s32 capacity;
     VAlloc_0000B39C alloc;
@@ -2124,6 +2124,7 @@ s32 func_0000EFD4(void *o, s32 job);
 s32 func_0000F0B0(s32, s32, s32, s32);
 void func_0000F678(void *arg0, s32 arg1, s32 arg2);
 void func_0000F76C(void *arg0, s32 arg1);
+s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c);
 s32 func_0000F860(void);
 void func_0000F9C0(Class_00020098Ex *o);
 void func_0000FA24(s32 arg0, s32 arg1);
