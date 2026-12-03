@@ -128,7 +128,7 @@ class Class_0005DFF8 {
 public:
     Class_0005DFF8();
     virtual ~Class_0005DFF8();
-    void Close() __asm__("func_0002C878");
+    s32 Close() __asm__("func_0002C878");
 
     s32 unk4;
     s32 unk8;
@@ -4942,7 +4942,8 @@ void func_00019788(s32 **arg0);
 s32 func_000197C8(s32 *arg0, s32 arg1);
 s32 func_00019800(void *arg0);
 void *func_00019878(void **arg0);
-s32 func_0001992C(void);
+s32 func_0001992C(void *arg0);
+s32 func_00019948(void *arg0, s32 arg1);
 void *func_00019974(void **arg0);
 s32 func_00019A84(s32 arg0, s32 arg1);
 void func_00019ADC(void *arg0);
@@ -5332,7 +5333,7 @@ void func_0002C7D8(void *arg0);
 s32 func_0002C7F0(s32);
 void func_0002C818(s32 **arg0);
 void func_0002C840(s32 **arg0);
-s32 func_0002C878(void);
+s32 func_0002C894(void *arg0);
 #if FW_VERSION == 100
 s32 func_0002C8DC(void *arg0, s32 arg1);
 #endif
@@ -5949,12 +5950,15 @@ void func_0004B910(void *arg0);
 void func_0004B918(void *arg0);
 void func_0004B920(void);
 void func_0004B928(s32 arg0);
-void func_0004B9C0(void *arg0);
-s8 func_0004B9DC(void);
+s32 func_0004B9C0(void *arg0);
+s8 func_0004B9DC(void *arg0);
+s32 func_0004BA80(void *arg0);
+s32 func_0004BAA4(void *arg0);
+s32 func_0004BAC8(void *arg0);
 void func_0004B9F8(s32 arg0);
-void func_0004BA14(s32 arg0);
-void func_0004BA38(void);
-void func_0004BA5C(void);
+void func_0004BA14(void *arg0);
+void func_0004BA38(void *arg0);
+void func_0004BA5C(void *arg0);
 #if FW_VERSION == 100
 void func_0004BAEC(void *arg0);
 #endif

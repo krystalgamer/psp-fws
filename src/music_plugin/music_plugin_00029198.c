@@ -2040,7 +2040,9 @@ Class_0005DFF8::~Class_0005DFF8() {
     Close();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C878);
+s32 Class_0005DFF8::Close() {
+    return func_0002C894(this);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002C894);
 #endif
@@ -3820,7 +3822,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002ED98);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002EF90);
 
+#if FW_VERSION < 152
+s32 func_0002F074(void) {
+    s32 t = (D_00062E80 == 0);
+    __asm__ volatile("");
+    return -t & 0x9609;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002F074);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005E0FC);
 

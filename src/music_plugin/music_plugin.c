@@ -3877,7 +3877,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00019658);
 INCLUDE_ASM("nonmatchings/music_plugin", func_000196B4);
 
 Class_0005CE98::~Class_0005CE98() {
-    func_0001992C();
+    func_0001992C(this);
 }
 
 s32 func_000197C8(s32 *arg0, s32 arg1) {
@@ -3896,7 +3896,9 @@ s32 func_00019800(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019808);
 
-INCLUDE_ASM("nonmatchings/music_plugin", func_0001992C);
+s32 func_0001992C(void *arg0) {
+    return func_00019948(arg0, -1);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00019948);
 
