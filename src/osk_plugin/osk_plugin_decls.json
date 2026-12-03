@@ -82,6 +82,7 @@
   "func_000035EC": "void func_000035EC(void *w);",
   "func_0000382C": "void func_0000382C(void);",
   "func_00003AFC": "void func_00003AFC(paf::PhWidget *w);",
+  "func_00003BAC": "void func_00003BAC(OskWidget *w);",
   "func_00003E90": "void func_00003E90(paf::PhWidget *w);",
   "func_00003F24": "#ifdef __cplusplus\nvoid func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg);\n#endif",
   "func_00004044": "void func_00004044(void);",

@@ -1039,6 +1039,7 @@ s32 func_000035CC(OskWidget *w, s32 key, void *arg);
 void func_000035EC(void *w);
 void func_0000382C(void);
 void func_00003AFC(paf::PhWidget *w);
+void func_00003BAC(OskWidget *w);
 void func_00003E90(paf::PhWidget *w);
 #ifdef __cplusplus
 void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg);

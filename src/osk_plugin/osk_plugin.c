@@ -2800,10 +2800,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011F64);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C3F8);
 
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C538);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
-
 #endif
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001B50);
@@ -3341,7 +3337,99 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004B30);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003BAC);
+void func_00003BAC(OskWidget *w)
+{
+    s8 kind = func_00004FB4(w->name);
+    s32 found = 0;
+    s32 i = 0;
+
+    do {
+        if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+            paf::PhWidget *k;
+            switch (D_0000D528[i].index) {
+            case 0:
+            case 1:
+            case 10:
+            case 11:
+            case 66:
+            case 67:
+            case 68:
+            case 69:
+            case 70:
+            case 71:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F0D0;
+                    k->SetColor(c);
+                }
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F130;
+                    k->SetColor(c);
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F0E0;
+                    k->SetColor(c);
+                }
+                break;
+            case 78:
+                if (D_0000F291 == 1) {
+                    {
+                        OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                        k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                    }
+                    {
+                        vec4 c = D_0000F0D0;
+                        k->SetColor(c);
+                    }
+                    break;
+                }
+            case 79:
+            default:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                {
+                    vec4 c = D_0000F0F0;
+                    k->SetColor(c);
+                }
+                break;
+            }
+            found = 1;
+        }
+        if (found == 1) {
+            break;
+        }
+        i++;
+    } while (i < 0x50);
+    w->SetAnim(0x1000002, 40.0f, 0.0f, 3, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
+
+#endif
 
 void func_00003E90(paf::PhWidget *w)
 {
