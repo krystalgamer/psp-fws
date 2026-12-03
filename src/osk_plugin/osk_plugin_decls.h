@@ -261,6 +261,8 @@ public:
     int SetFontStyle(paf::PhFontStyle const&);
     int CharRight(unsigned int);
     int CharLeft(unsigned int);
+    int LineUp(unsigned int);
+    int LineDown(unsigned int);
     void EnsureVisible();
     int EraseText(unsigned int, unsigned int);
     int GetCurrentPos() const;
