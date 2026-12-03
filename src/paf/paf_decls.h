@@ -9074,6 +9074,7 @@ void func_000EC86C(s16 arg0);
 void func_000EC8E0(s16 arg0);
 s16 func_000EC978(void);
 s32 func_000ECA10(u8 arg0);
+s32 func_000ECA88(void *arg0);
 s32 func_000ECB64(void);
 u8 func_000ECE20(s16 arg0);
 s32 func_000ED1B0(void);
