@@ -13,62 +13,6 @@ extern "C" {
 
 #ifdef __cplusplus
 extern "C++" {
-namespace vsh {
-    int ShowButtonNavigation_Back(bool);
-    int ShowButtonNavigation_Enter(bool);
-    int ShowButtonNavigation_Option(bool);
-}
-}
-namespace paf {
-class PhSRender {
-public:
-    int SetStyle(int, int);
-    int GetStyle(int, int&) const;
-};
-}
-namespace paf {
-class PhAppear {
-public:
-    static paf::PhSRender *ShadowRender();
-};
-}
-namespace paf {
-class PhHandler {
-public:
-    int KillTimerCB(int);
-    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
-};
-}
-namespace paf {
-class PhText : public PhWidget {
-public:
-    int ShowCaret(bool);
-    int CharRight(unsigned int);
-    int CharLeft(unsigned int);
-    void EnsureVisible();
-    int EraseText(unsigned int, unsigned int);
-    int GetCurrentPos() const;
-    int GetTextLength() const;
-    float GetVisibleLines() const;
-    int GetLineCount() const;
-    int SetCurrentPos(unsigned int);
-    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    int AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
-    int RemoveAllAttrs();
-};
-}
-enum Locale {};
-extern "C++" {
-namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    int GetString_Back(Locale);
-    int ShowButtonNavigation_Back(bool);
-}
-}
-#endif
-
-#ifdef __cplusplus
-extern "C++" {
 namespace paf {
 class PhButton : public PhWidget {
 public:
@@ -254,6 +198,92 @@ typedef struct OskStrList {
 typedef char chk_OskStrList[(sizeof(OskStrList) == 0x18) ? 1 : -1];
 
 #ifdef __cplusplus
+/* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
+class OskWidget : public paf::PhWidget {
+public:
+    const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
+    u8 unk008[0x1D0 - 8];
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
+    u8 unk1D4[0x1FE - 0x1D4];
+    u8 unk1FE;              /* +0x1FE: camera update flags (cleared before UpdateCameras) */
+    u8 unk1FF;              /* +0x1FF */
+    u8 unk200[0x320 - 0x200];
+    vec4 unk320;            /* +0x320: the key widgets' base colour? */
+    const vec4 &GetUnk320() const { return unk320; }
+};
+#endif
+
+#ifdef __cplusplus
+namespace paf {
+/* the font style handed to PhText::SetFontStyle (1.00 osk: three shorts and the size) */
+class PhFontStyle {
+public:
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    float size;     /* +0x08 */
+};
+}
+#endif
+
+#ifdef __cplusplus
+extern "C++" {
+namespace vsh {
+    int ShowButtonNavigation_Back(bool);
+    int ShowButtonNavigation_Enter(bool);
+    int ShowButtonNavigation_Option(bool);
+}
+}
+namespace paf {
+class PhSRender {
+public:
+    int SetStyle(int, int);
+    int GetStyle(int, int&) const;
+};
+}
+namespace paf {
+class PhAppear {
+public:
+    static paf::PhSRender *ShadowRender();
+};
+}
+namespace paf {
+class PhHandler {
+public:
+    int KillTimerCB(int);
+    int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
+};
+}
+namespace paf {
+class PhText : public PhWidget {
+public:
+    int ShowCaret(bool);
+    int SetFontStyle(paf::PhFontStyle const&);
+    int CharRight(unsigned int);
+    int CharLeft(unsigned int);
+    void EnsureVisible();
+    int EraseText(unsigned int, unsigned int);
+    int GetCurrentPos() const;
+    int GetTextLength() const;
+    float GetVisibleLines() const;
+    int GetLineCount() const;
+    int SetCurrentPos(unsigned int);
+    int RemoveAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    int AddAttr(paf::PhTextAttrType, unsigned int, unsigned int);
+    int RemoveAllAttrs();
+};
+}
+enum Locale {};
+extern "C++" {
+namespace vsh {
+    RetByValue SetButtonNavigationString_Back(wchar_t const*);
+    int GetString_Back(Locale);
+    int ShowButtonNavigation_Back(bool);
+}
+}
+#endif
+
+#ifdef __cplusplus
 /* the text-input helper object (0x141C bytes, created by func_0000732C, OskEdit::sub) */
 struct OskSub {
     u8 enabled;                             /* +0x000 */
@@ -272,16 +302,21 @@ typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
 #ifdef __cplusplus
 struct OskSub;
 /* the edit-field state (D_0000F144; func_0000732C initialises it) */
+typedef void (*OskEditCb)(void *arg, s32 a);
+typedef void (*OskModeCb)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d);
 struct OskEdit {
+    OskEdit(paf::View *view, void *arg, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
+            OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
     ~OskEdit();
     s32 unk000;                             /* +0x000 */
     s32 unk004;                             /* +0x004 */
     OskSub *sub;                            /* +0x008 */
-    u8 unk00C[0x404];
+    char buf00C[0x400];                     /* +0x00C */
+    s32 unk40C;                             /* +0x40C */
     paf::PhText *text410;                   /* +0x410 */
     paf::View *view;                        /* +0x414 */
     paf::PhText *text418;                   /* +0x418 */
-    u8 unk41C;                              /* +0x41C */
+    bool unk41C;                            /* +0x41C */
     OskIme *ime;                            /* +0x420 */
     s32 unk424;                             /* +0x424 */
     void *cbArg;                            /* +0x428 */
@@ -311,19 +346,6 @@ struct OskEdit {
     s32 unk488;                             /* +0x488 */
     s32 unk48C;                             /* +0x48C */
     u8 unk490[6];                           /* +0x490 */
-};
-#endif
-
-#ifdef __cplusplus
-/* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
-class OskWidget : public paf::PhWidget {
-public:
-    const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
-    u8 unk008[0x1D0 - 8];
-    paf::PhWidget *unk1D0;  /* +0x1D0 */
-    u8 unk1D4[0x320 - 0x1D4];
-    vec4 unk320;            /* +0x320: the key widgets' base colour? */
-    const vec4 &GetUnk320() const { return unk320; }
 };
 #endif
 
@@ -556,6 +578,7 @@ typedef struct OskArg OskArg;
 typedef struct OskWidget OskWidget;
 typedef struct PhAppear PhAppear;
 typedef struct PhButton PhButton;
+typedef struct PhFontStyle PhFontStyle;
 typedef struct PhHandler PhHandler;
 typedef struct PhSRender PhSRender;
 typedef struct PhText PhText;
@@ -581,6 +604,9 @@ struct OskWidget {
     void *vptr;
     u8 pad4[0x1CC];
     paf::PhWidget *unk1D0;
+    u8 pad1D4[0x2A];
+    u8 unk1FE;
+    u8 unk1FF;
 };
 struct PhAppear {
     void *vptr;
@@ -718,6 +744,7 @@ extern vec4 D_0000F0F0;
 extern vec4 D_0000F100;
 extern vec4 D_0000F110;
 extern vec4 D_0000F120;
+extern vec4 D_0000F130;
 #ifdef __cplusplus
 extern paf::View *D_0000F140;
 #endif
@@ -918,6 +945,9 @@ void _ZN16Class_00010920_2D0Ev(M2C_UNK **arg0);
 s32 _ZN3paf4View12PageActivateEPKc(void);
 M2C_UNK _ZN3paf4View6UnloadEPS0_PFvPKcE(void *, M2C_UNK);
 s32 _ZN3paf6PhText10RemoveAttrENS_14PhTextAttrTypeEjj(struct Unk_func_0000C800_0 *arg0);
+#ifdef __cplusplus
+void _ZN7OskEditC1EPN3paf4ViewEPviPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_(OskEdit *o, paf::View *view, paf::PhWidget *w, s32 mode, void (*cb0)(s32, s32), void (*cb1)(s32, s32), void (*cb2)(s32, s32), void (*cb3)(s32, s32), void (*cb4)(s32, s32), void (*cb5)(s32, s32));
+#endif
 M2C_UNK func_00000000(...);
 #ifdef __cplusplus
 void func_0000015C(paf::View *view);
@@ -967,6 +997,7 @@ s32 func_0000192C(s32, s32);
 #endif
 void func_00001B18(s32 arg0);
 void func_00001B34(void);
+void func_00001B50(void);
 void func_00001B64(void);
 void func_00001B74(s32 arg0);
 void func_00001BC0(void);
@@ -993,6 +1024,7 @@ void func_00002EE8(s32 arg);
 void func_00002F9C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 s32 func_00002FA8(s32 id);
+void func_00003058(OskWidget *w, paf::PhEvent *e, void *arg);
 void func_0000326C(s32 arg0);
 #ifdef __cplusplus
 void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg);
@@ -1307,6 +1339,7 @@ M2C_UNK sceKernelPowerLock(M2C_UNK);
 M2C_UNK sceKernelPowerUnlock(M2C_UNK);
 s32 scePaf_1232B7A3(paf::PhText *text, u32 pos, const VWStr *str);
 s32 scePaf_8D7FC7DB(paf::PhText *text, u32 pos, u32 count, const VWStr *str);
+OskIme *scePaf_B9383A25(const void *funcs);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
@@ -1342,6 +1375,7 @@ void sce_paf_private_qsort(void *base, s32 n, s32 size, void (*cmp)());
 M2C_UNK sce_paf_private_strcmp(...);
 char *sce_paf_private_strcpy(char *dst, const char *src);
 s32 sce_paf_private_strlen(const char *s);
+s32 sce_paf_private_strncmp(const char *a, const char *b, s32 n);
 u16 *sce_paf_private_wcscpy(u16 *dst, const u16 *src);
 s32 sce_paf_private_wcslen(s32);
 
