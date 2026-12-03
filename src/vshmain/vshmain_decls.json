@@ -109,7 +109,7 @@
   "func_00003090": "M2C_UNK func_00003090();",
   "func_0000328C": "void func_0000328C(void);",
   "func_00003488": "void func_00003488(void);",
-  "func_000034D4": "s32 func_000034D4(void);",
+  "func_000034D4": "void func_000034D4(void);",
   "func_000035B0": "s32 func_000035B0(void);",
   "func_0000362C": "void func_0000362C(s32 arg0);",
   "func_00003668": "s32 func_00003668(void);",
