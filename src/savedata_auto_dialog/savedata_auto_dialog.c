@@ -2215,7 +2215,28 @@ s32 func_00004470(void *self, SuTable10 *t)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004470);
 #endif
 
+#if FW_VERSION == 100
+s32 func_00004518(Class_000200B8_2 *o, s32 job)
+{
+    if (func_00001870(M2C_FIELD(o, void **, 4)) == 5) {
+        if (func_00009A4C(M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x28), M2C_FIELD(o, s32 *, 0x10)) == 0) {
+            o->LoadTexture();
+            func_0000BD58(o, 4);
+            if (o->unk1C == 0) {
+                return -1;
+            }
+            func_00007824(o->unk1C, 3);
+            return 0;
+        }
+    }
+    if (Job_isCanceled(job) == 0) {
+        return func_0000EFD4(o, job);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004518);
+#endif
 
 void func_000045D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000F0B0(arg0, arg1, arg2, arg3);
@@ -2277,7 +2298,21 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D0Ev);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00004A04(Class_0001F9F8 *o, s32 owner, s32 c)
+{
+    func_0000F678(o, owner, c);
+    o->unk50 = (s32) new Class_0001FDE0(owner);
+    if (func_00001870((void *) owner) == 5) {
+        o->unk58 = (s32) new Class_000200B8_2(owner, 0);
+        func_0000EF10((void *) o->unk58, (s32) new Class_0001F5F8_2());
+        o->unk5C = (s32) new Class_000200B8_2(owner, 0);
+        func_0000EF10((void *) o->unk5C, (s32) new Class_0001F5F8_2());
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004A04);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2652,13 +2687,56 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000070F8);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00006714);
+void func_00006714(s32 a)
+{
+    void *g = (void *) D_00020A20;
+    s32 idx;
+    void *j;
+    Class_00020098Ex *l;
+
+    if (M2C_FIELD(g, s32 *, 0x58) >= 3) {
+        goto go;
+    }
+    return;
+go:
+    if (func_00001870(g) == 4) {
+        l = M2C_FIELD(g, Class_00020098Ex **, 0x20);
+        idx = -1;
+        if (M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x330) != 0) {
+            idx = M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x33C);
+        }
+        j = func_0000FC80(l, idx);
+        if (j != 0 && M2C_FIELD(M2C_FIELD(j, void **, 0x1C), s32 *, 0x10) == 2) {
+            return;
+        }
+    }
+    func_00003328(a);
+    func_000082F8(g, func_00001870(g));
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000067C8);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000068B4);
+s32 func_000068B4(void *self, s32 a, s32 b)
+{
+    switch (func_00001870(self)) {
+    case 2:
+        return func_00006A1C(self, a, b);
+    case 3:
+        return func_00006CC4(self, a, b);
+    case 4:
+        return ((s32 (*)(void *, s32, s32)) func_00006F0C)(self, a, b);
+    case 5:
+        return func_000070E4(self, a, b);
+    case 6:
+        return ((s32 (*)(void *, s32, s32)) func_00004D50)(self, a, b);
+    case 7:
+        return func_00007308(self, a, b);
+    default:
+        return 0x80103008;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3384,12 +3462,41 @@ clr:
     sce_paf_private_memset(M2C_FIELD(t, u8 **, 0xC) + idx * 0x34 + 0x20, 0, 0x10);
 }
 
-s32 func_000093CC(s32 arg0) {
+s32 func_000093CC(s32 arg0, s32 arg1) {
     func_000094AC(arg0, 0, -1);
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_000093F0(s32 self, s32 x, s32 n0)
+{
+    s32 n;
+    s32 ret;
+    SuEntry34 *buf;
+
+    if (M2C_FIELD(self, SuEntry34 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, SuEntry34 **, 0xC);
+        M2C_FIELD(self, SuEntry34 **, 0xC) = 0;
+    }
+    n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
+    buf = new SuEntry34[n];
+    M2C_FIELD(self, SuEntry34 **, 0xC) = buf;
+    ret = -100;
+    if (buf != 0) {
+        ret = func_00014398((u8 *) buf, n, x);
+        if (ret >= 0) {
+            M2C_FIELD(self, s32 *, 8) = n;
+            M2C_FIELD(self, SuEntry34 **, 0x10) = M2C_FIELD(self, SuEntry34 **, 0xC);
+            func_000093CC((s32) self, n);
+            M2C_FIELD(self, u8 *, 5) = 1;
+            ret = M2C_FIELD(self, s32 *, 8);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000093F0);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000094AC(s32 arg0, s32 idx, s32 n) {
@@ -3527,7 +3634,21 @@ s32 func_00009DE8(s32 a, s32 b) {
     return func_000146CC((s32) path) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009E24);
+s32 func_00009E24(void *self, s32 x, VStr *out)
+{
+    char buf[0x20];
+    s32 r;
+
+    out->Assign((const char *) &D_0001FDE8);
+    r = func_000147F4((s32) self, x, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    Str_0000053C tmp;
+    ((VStr *) &tmp)->Assign(buf);
+    *out = *(VStr *) &tmp;
+    return 0;
+}
 
 s32 func_00009ECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return __builtin_allegrex_min(func_000147F4(arg0, arg1, arg2, arg3), 0);

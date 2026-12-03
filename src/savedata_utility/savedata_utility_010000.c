@@ -135,7 +135,15 @@ void func_0001732C(void *arg0, M2C_UNK arg1) {
     ((paf::PhHandler *) (arg1))->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000173B0);
+void func_000173B0(paf::PhWidget *w, paf::PhEvent *e, void *o)
+{
+    if (M2C_FIELD(o, s32 *, 0x18) != 0) {
+        ((void (*)(s32, void *, void *)) func_0000A990)(M2C_FIELD(o, s32 *, 0x18), w, e);
+    }
+    if (M2C_FIELD(o, s32 *, 0x14) != 0) {
+        ((void (*)(s32, void *, void *)) func_00009FF4)(M2C_FIELD(o, s32 *, 0x14), w, e);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
 

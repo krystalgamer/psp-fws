@@ -145,7 +145,32 @@ s32 func_00012568(const char *pDirName, s32 type, s32 *size) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012624);
+s32 func_00012624(s32 n, u32 blk)
+{
+    s32 per;
+
+    switch (blk) {
+    case 0x2000:
+        per = 0x100;
+        break;
+    case 0x4000:
+        per = 0x200;
+        break;
+    case 0x8000:
+        per = 0x400;
+        break;
+    case 0x10000:
+        per = 0x800;
+        break;
+    case 0x20000:
+        per = 0x1000;
+        break;
+    default:
+        per = 0x400;
+        break;
+    }
+    return ((n + 1) / per + 1) * blk;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012694);
 
@@ -204,7 +229,19 @@ s32 func_00015094(const char *a, const char *b, s32 len) {
     return func_000151EC(buf, D_000213EC, b);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_000150F8);
+void func_000150F8(const char *dir, char *out)
+{
+    s32 len = sce_paf_private_strlen(dir);
+
+    if (dir[len - 1] != '/') {
+        sce_paf_private_memcpy(out, dir, len);
+        out[len] = '/';
+        out[len + 1] = 0;
+    } else {
+        sce_paf_private_memcpy(out, dir, len);
+        out[len] = 0;
+    }
+}
 
 s32 func_00015180(const char *path) {
     s32 len = sce_paf_private_strlen(path);

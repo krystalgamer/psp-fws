@@ -1684,7 +1684,32 @@ void VWStr::Assign(const u16 *s) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00001518);
+void func_00001518(s32 a)
+{
+    void *g = (void *) D_000205B0;
+    s32 idx;
+    void *j;
+    Class_00025348 *l;
+
+    if (M2C_FIELD(g, s32 *, 0x58) >= 3) {
+        goto go;
+    }
+    return;
+go:
+    if (func_000008C0(g) == 4) {
+        l = M2C_FIELD(g, Class_00025348 **, 0x20);
+        idx = -1;
+        if (M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x330) != 0) {
+            idx = M2C_FIELD(M2C_FIELD(g, void **, 0x38), s32 *, 0x33C);
+        }
+        j = func_00016C7C(l, idx);
+        if (j != 0 && M2C_FIELD(M2C_FIELD(j, void **, 0x1C), s32 *, 0x10) == 2) {
+            return;
+        }
+    }
+    func_0000A25C(a);
+    func_00003B24(g, func_000008C0(g));
+}
 #endif
 
 #if FW_VERSION < 282
@@ -1887,7 +1912,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001FF4);
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000020E0);
+s32 func_000020E0(void *self, s32 a, s32 b)
+{
+    switch (func_000008C0(self)) {
+    case 2:
+        return func_00002248(self, a, b);
+    case 3:
+        return func_000024F0(self, a, b);
+    case 4:
+        return ((s32 (*)(void *, s32, s32)) func_00002738)(self, a, b);
+    case 5:
+        return func_00002910(self, a, b);
+    case 6:
+        return ((s32 (*)(void *, s32, s32)) func_00002AF4)(self, a, b);
+    case 7:
+        return func_00002B34(self, a, b);
+    default:
+        return 0x80103008;
+    }
+}
 
 s32 func_000021DC(void *arg0) {
     s32 temp_a1;
