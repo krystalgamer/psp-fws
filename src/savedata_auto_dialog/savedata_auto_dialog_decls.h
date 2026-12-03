@@ -925,6 +925,21 @@ typedef struct SuPair120 {
     s32 unk128;
 } SuPair120;
 
+typedef struct SuRdr {
+    u8 unk0[0xC];
+    char dir[0xE0];
+    char name2[0x20];
+    char file[0x10];
+    s32 unk11C;
+    s32 unk120;
+    s32 size;
+    s32 pos;
+    s32 len;
+    s32 chunk;
+    s32 unk134;
+    s32 count;
+} SuRdr;
+
 #ifndef __cplusplus
 typedef struct Arr_00004210 Arr_00004210;
 typedef struct Arr_0000A670 Arr_0000A670;
@@ -2012,6 +2027,7 @@ s32 func_00012F98(void);
 s32 func_00012FC0(void);
 void func_00012FC8(s32 arg0, s32 arg1);
 char *func_00012FD8(char *buf, s32 type);
+s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 const char *func_00013290(const char *s, s32 *out);
 const char *func_00013360(const char *s, s32 *out);
 s32 func_0001345C(s32 arg0);
@@ -2282,7 +2298,9 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 ou
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+s32 sceIoMkdir(const char *dir, s32 mode);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);

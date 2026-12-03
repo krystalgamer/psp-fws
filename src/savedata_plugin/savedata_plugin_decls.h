@@ -810,6 +810,21 @@ struct SuCb12 {
 };
 #endif
 
+typedef struct SuRdr {
+    u8 unk0[0xC];
+    char dir[0xE0];
+    char name2[0x20];
+    char file[0x10];
+    s32 unk11C;
+    s32 unk120;
+    s32 size;
+    s32 pos;
+    s32 len;
+    s32 chunk;
+    s32 unk134;
+    s32 count;
+} SuRdr;
+
 struct Unk_D_00022EE0 {
     u8 pad0[0x58];
     void *unk58;
@@ -2787,7 +2802,7 @@ s32 func_00013738(struct Unk_func_00013738_0 *arg0);
 void func_00013740(void *arg0, s32 arg1);
 void func_00013764(struct Unk_func_00013764_0 *arg0, s32 arg1);
 void func_00013780(struct Unk_func_00013780_0 *arg0, s32 arg1);
-s32 func_0001378C(s32 a, s32 b, s32 c, s32 d);
+s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1);
 s32 func_0001393C(s32 arg0, u32 arg1);
 void func_000139B8(void *arg0, M2C_UNK arg1, void *arg2);
@@ -2972,7 +2987,9 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 ou
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+s32 sceIoMkdir(const char *dir, s32 mode);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);

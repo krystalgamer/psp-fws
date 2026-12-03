@@ -1058,6 +1058,21 @@ typedef struct SuPair120 {
     s32 unk128;
 } SuPair120;
 
+typedef struct SuRdr {
+    u8 unk0[0xC];
+    char dir[0xE0];
+    char name2[0x20];
+    char file[0x10];
+    s32 unk11C;
+    s32 unk120;
+    s32 size;
+    s32 pos;
+    s32 len;
+    s32 chunk;
+    s32 unk134;
+    s32 count;
+} SuRdr;
+
 #ifdef __cplusplus
 /* a 16-byte array element: a word and a string (real type unknown) */
 struct SuStrEntry {
@@ -2927,6 +2942,7 @@ void func_0001249C(s32 arg0);
 s32 func_000124D0(void *arg0);
 s32 func_000124E0(s32, s32);
 void func_00012504(void *arg0, s8 arg1);
+s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_000126C0(void *arg0, s32 arg1);
 s32 func_000127D8(s32 arg0);
 s32 func_00012848(s32, s32, s32, s32, s32);
@@ -2942,6 +2958,7 @@ s32 func_00012C98(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00012CD0(void *o, char *buf, s32 size);
 s32 func_00012CF0(s32 arg0);
 s32 func_00012E04(s32, s32, s32, s32);
+void func_00012E54(void *self, char *dir);
 void func_00012E6C(void *dst, void *src);
 void func_00012ED4(void *arg0);
 void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2);
@@ -3205,7 +3222,9 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 ou
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoIoctl(s32 fd, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+s32 sceIoMkdir(const char *dir, s32 mode);
 s32 sceIoOpen(void *, s32, s32);
+s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
 s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);

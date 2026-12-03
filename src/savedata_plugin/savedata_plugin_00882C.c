@@ -107,7 +107,7 @@ s32 func_000096D8(void *arg0) {
     if ((r = func_00013B3C(M2C_FIELD(arg0, s32 *, 0xA38))) <= 0) {
         return 0x80101011;
     }
-    r = func_0001378C(M2C_FIELD(arg0, s32 *, 0xA38), M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
+    r = func_0001378C((SuRdr *) M2C_FIELD(arg0, s32 *, 0xA38), (void *) M2C_FIELD(arg0, s32 *, 0xA3C), 0, 0);
     return (r < 0) ? r : 0;
 }
 #else
