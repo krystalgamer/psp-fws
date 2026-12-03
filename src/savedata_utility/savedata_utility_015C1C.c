@@ -38,7 +38,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00010360);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_0000E72C(void *arg0) {
+    s32 r;
+    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+        return -1;
+    }
+    r = func_000130FC(M2C_FIELD(arg0, s32 *, 4));
+    if (r != 0) {
+        sce_paf_private_printf("remove dir (%s, 0x%x\n)", M2C_FIELD(arg0, s32 *, 4), r);
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000E72C);
+#endif
 #endif
 
 #if FW_VERSION < 250

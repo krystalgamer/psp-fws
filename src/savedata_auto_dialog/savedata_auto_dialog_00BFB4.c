@@ -366,7 +366,18 @@ __asm__(".globl _ZTV14Class_0001FFD8\n_ZTV14Class_0001FFD8 = D_0001FFD8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FFE0);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EB0C);
+s32 func_0000EB0C(void *arg0) {
+    s32 r;
+    if (M2C_FIELD(arg0, s32 *, 8) == 0) {
+        return -1;
+    }
+    r = func_00013D80(M2C_FIELD(arg0, s32 *, 4));
+    if (r != 0) {
+        sce_paf_private_printf("remove dir (%s, 0x%x\n)", M2C_FIELD(arg0, s32 *, 4), r);
+        return r;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EB74);
 
