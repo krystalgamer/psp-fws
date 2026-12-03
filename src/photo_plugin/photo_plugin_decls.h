@@ -2450,6 +2450,11 @@ struct PhSaveReq {
     vsh::MessageDialog *dlg;
     paf::Image *img;
 };
+/* the image-save interface of the system view (GetInterface(1); a table of functions, real type unknown) */
+struct PhSaveIf {
+    void *unk0[3];
+    void (*Save)(paf::Image *img, void (*cb)(s32 err, PhSaveReq *r), PhSaveReq *r); /* +0xC */
+};
 #endif
 
 

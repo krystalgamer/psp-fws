@@ -1474,7 +1474,48 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C924);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007974);
+// symbol: func_00007974
+extern const char D_000229C8[];
+void PhSaveDone(s32 err, PhSaveReq *r) __asm__("func_00008B50");
+void PhViewerSave(void *v) __asm__("func_00007974");
+void PhViewerSave(void *v) {
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000305F4));
+
+    if (scene == NULL) {
+        return;
+    }
+    ((paf::View *) D_00031B30)->PageActivate((const char *) &D_000305F4);
+    s32 dlg;
+    {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_000229C8, -1));
+        dlg = sceVshCommonGui_1A6F3382(scene, &msg, 3, 0, 2, 0, 0);
+    }
+    vsh::BusyIcon_Inc();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (sys == NULL) {
+        return;
+    }
+    PhSaveIf *ifc = (PhSaveIf *) sys->GetInterface(1);
+    if (ifc == NULL) {
+        return;
+    }
+    paf::Image *img = M2C_FIELD(v, paf::Image **, 8);
+    switch (M2C_FIELD(v, s32 *, 0x14)) {
+    case 1:
+        img = img->Rotation90(1);
+        break;
+    case 3:
+        img = img->Rotation90(-1);
+        break;
+    case 2:
+        img = img->Rotation90(2);
+        break;
+    }
+    PhSaveReq *r = new PhSaveReq;
+    r->dlg = (vsh::MessageDialog *) dlg;
+    r->img = img == M2C_FIELD(v, paf::Image **, 8) ? 0 : img;
+    ifc->Save(img, PhSaveDone, r);
+}
 #endif
 
 #if FW_VERSION == 201
