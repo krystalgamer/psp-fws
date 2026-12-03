@@ -1810,7 +1810,34 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000086F0);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D3FC);
 #endif
 
+#if FW_VERSION == 100
+// symbol: func_0001D564
+extern const char D_000306A4[];
+extern const char D_000306B0[];
+void PhSetArrows(bool lr, bool ud) __asm__("func_0001FCEC");
+void PhViewerLayout(void *v) __asm__("func_0001D564");
+void PhViewerLayout(void *v) {
+    s32 slide = D_00031DE0;
+
+    if (__builtin_expect(slide == 0, 0)) {
+        vec4 p = PhImageExtentOf(v);
+        bool ud = 0.0f < p.y;
+        bool lr = 0.0f < p.x;
+        PhSetArrows((M2C_FIELD(v, u32 *, 0x14) & 1) == 0 ? ud : lr, (M2C_FIELD(v, u32 *, 0x14) & 1) == 0 ? lr : ud);
+        paf::PhButton *bt = PHOTO_WIDGET_CAST(paf::PhButton, ((paf::View *) D_00031B30)->FindWidget(D_000306B0));
+        if (bt != NULL) {
+            func_0001FCA4((paf::PhWidget *) bt, M2C_FIELD(v, s32 *, 0x18) != 2);
+        }
+    } else {
+        paf::PhButton *b = PHOTO_WIDGET_CAST(paf::PhButton, ((paf::View *) D_00031B30)->FindWidget(D_000306A4));
+        if (b != NULL) {
+            func_0001FCA4((paf::PhWidget *) b, (u8) func_000120D0(slide) ^ 1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D564);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001E244);
