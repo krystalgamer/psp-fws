@@ -370,7 +370,7 @@ struct CgSysIface34 {
     void (*unk34)(s32 dir, float time);
 };
 
-void func_00002988(paf::PhWidget *w, paf::PhTimer *t, void *arg) {
+void func_00002988(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     paf::View *view = (paf::View *) arg;
 
     if (view != 0) {
