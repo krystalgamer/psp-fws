@@ -383,7 +383,28 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CA04);
+void func_0000CA04(Unk_D_0003089C *m) {
+    s32 count;
+    s32 size;
+    s32 n;
+    VmMainContent *c;
+
+    if (m->unk70 != 0) {
+        return;
+    }
+    n = m->disc.unk18 < m->disc.unk14 ? m->disc.unk18 : m->disc.unk14;
+    sceVshCommonUtil_5A3449D5(&count);
+    if (count < n && count != 0) {
+        sce_paf_private_printf(D_0002A930);
+        size = 0x1000;
+    } else {
+        sce_paf_private_printf(D_0002A91C);
+        size = 0x100;
+    }
+    c = new VmMainContent;
+    sceVshCommonGui_35D57A35(c, m->view->FindWidget(D_0002A950), 0, size);
+    m->unk70 = c;
+}
 
 void func_0000CABC(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
