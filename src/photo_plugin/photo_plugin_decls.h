@@ -2350,6 +2350,15 @@ public:
 #endif
 
 #ifdef __cplusplus
+vec4 PhImageExtentOf(void *o) __asm__("func_000086F0");
+/* an object with the name of its image widget at +0x20 (real class unknown) */
+struct PhNamedView {
+    u8 unk0[0x20];
+    const char *name;
+};
+#endif
+
+#ifdef __cplusplus
 /* a buffer view (pointer and size) returned by value */
 struct PhBufRef {
     u32 ptr;

@@ -864,7 +864,32 @@ vec4 func_000045F4(const PhNamedGroup *o) {
     return vec4(0.0f, 0.0f, 0.0f, 1.0f);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00004690);
+// symbol: func_00004690
+void PhClampImagePos(PhNamedView *o) __asm__("func_00004690");
+/* keep the image widget "<name>..." inside half of the view on both axes */
+void PhClampImagePos(PhNamedView *o) {
+    vec4 lim = PhImageExtentOf(o);
+    char name[0x20];
+
+    PhotoStrcpy(name, o->name);
+    sce_paf_private_strcat(name, D_00022664);
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
+    if (w != NULL) {
+        vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+
+        if (p.x < -lim.x * 0.5f) {
+            p.x = -lim.x * 0.5f;
+        } else if (lim.x * 0.5f < p.x) {
+            p.x = lim.x * 0.5f;
+        }
+        if (p.y < -lim.y * 0.5f) {
+            p.y = -lim.y * 0.5f;
+        } else if (lim.y * 0.5f < p.y) {
+            p.y = lim.y * 0.5f;
+        }
+        w->SetPos(p);
+    }
+}
 #endif
 
 #if FW_VERSION == 150
