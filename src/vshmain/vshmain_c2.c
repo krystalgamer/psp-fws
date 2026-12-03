@@ -41,10 +41,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A558);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A564);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009128);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009630);
@@ -60,7 +56,43 @@ Unk_D_0003089C::~Unk_D_0003089C() {
     sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
 }
 
+#if FW_VERSION == 100
+struct BI { char b[0x88]; };
+extern BI D_00019BE0[];
+extern BI D_0001A4E8[];
+extern char D_00019758[], D_00019778[], D_00019768[], D_00018158[], D_0002A578[];
+namespace paf { class PhXmBar3 : public PhXmBar { public: void SetFocusIndex(int, int) __asm__("_ZN3paf7PhXmBar13SetFocusIndexEii"); void HideFade(float, float) __asm__("_ZN3paf7PhXmBar8HideFadeEff"); }; }
+void func_00009D58(Unk_D_0003089C *m) {
+    s32 i;
+    s32 j;
+    m->xmbar->vfunc6C(0xFF0043, 1);
+    BI *p = D_00019BE0;
+    for (i = 0; i < 10; i++) {
+        func_000174C0(m, 0, i, p);
+        p++;
+    }
+    func_000174C0(m, 4, 0, D_0001A4E8);
+    func_000174C0(m, 4, 0, D_0001A4E8 - 1);
+    for (j = 0; j < m->xmbar->numColumns; j++) {
+        m->xmbar->SetTexture(m->view->GetTexture(D_00019758 + j * 64), (j << 24) | 0x1E);
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, D_00019778 + j * 64, -1));
+            m->xmbar->vfuncB0(&s, (j << 24) | 0x27);
+        }
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left"), (j << 24) | 0x1C);
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
+        m->xmbar->SetTexture(m->view->GetTexture(D_00019768 + j * 64), (j << 24) | 0x1F);
+    }
+    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(0, 2);
+    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(1, 0);
+    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(2, 0);
+    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(3, 0);
+    ((paf::PhXmBar3 *) m->xmbar)->SetFocusIndex(4, 1);
+    ((paf::PhXmBar3 *) m->xmbar)->HideFade(0.0f, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A0A8);
 
