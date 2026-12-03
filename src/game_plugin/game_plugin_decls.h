@@ -1074,7 +1074,7 @@ extern const char D_00012240[];
 extern const char D_00012258[];
 extern const char D_00012264[];
 extern const char D_000122A0[];
-extern s8 D_000122C8;
+extern u8 D_000122C8[];
 extern u8 D_000122D0;
 extern M2C_UNK D_000122F8;
 #ifdef __cplusplus
@@ -1544,6 +1544,7 @@ s32 func_0000AFE0(void *arg0);
 s32 func_0000B43C(s32, s32);
 void func_0000B53C(void);
 void func_0000B55C(void);
+s32 func_0000B7C0(s32 arg0, s32 *arg1);
 void func_0000C1FC(s32 arg0);
 s32 func_0000C28C(void *arg0, void *arg1, void *data, u32 size);
 s32 func_0000C504(s32 arg0, s32 arg1);

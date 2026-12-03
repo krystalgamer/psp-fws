@@ -672,7 +672,19 @@ s32 func_00105CF0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     return i;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105DE4);
+s32 func_00105DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ret;
+    register s32 r;
+
+    if (arg1 != arg3) {
+        ret = 0;
+    } else {
+        r = func_00105748(arg0, arg2, arg1);
+        r = r == 0;
+        ret = r;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105E60);
 
