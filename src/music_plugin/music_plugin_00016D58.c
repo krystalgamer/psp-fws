@@ -28,7 +28,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_00017104);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_000171A8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_0001727C);
+extern "C" s32 func_00017058();
+extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2) {
+    if (arg2 == 0 && func_00017058() != 0) return 0x80004005;
+    return ((s32 (*)(s32 *))(*(s32 **)arg1)[6])(arg1);
+}
 
 s32 func_000172D0(u8 *arg0, s32 arg1) {
     s32 out[8];
