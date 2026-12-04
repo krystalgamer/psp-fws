@@ -61,7 +61,20 @@ void func_0005BB6C(s32 **arg0) {
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BBD8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0005BC68(u8 *a0, s32 n) {
+    if (n >= 0) {
+        if (n < *(s32 *)(a0 + 4)) {
+            a0 = *(u8 **)(a0 + 8);
+            while (n-- > 0) a0 = *(u8 **)(a0 + 8);
+            return (s32)a0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BC68);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_00065948);
 #endif

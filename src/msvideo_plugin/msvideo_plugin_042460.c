@@ -769,7 +769,21 @@ s32 func_0004B570(s32 arg0, s32 arg1, s32 arg2) {
     return x;
 }
 
+#if FW_VERSION == 100
+s32 func_0004B5A8_d(u8 *, s32, s32) __asm__("func_0004B5A8");
+s32 func_0004B5A8_d(u8 *a0, s32 a1, s32 a2) {
+    s32 sp;
+    register s32 r __asm__("$3") = -1;
+    if (a0 != 0 && *(s32 *)(a0 + 0x24) != 0) {
+        s32 t = func_0005CFDC(*(s32 *)(a0 + 0x38), a1, a2, (s32)&sp);
+        r = -1;
+        if (t == 0) r = sp;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B5A8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0005CFDC_4B5EC(s32, s32, s32, s32 *) __asm__("func_0005CFDC");
