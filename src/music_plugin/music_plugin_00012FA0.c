@@ -13,6 +13,7 @@ extern "C" void free2v(void *) __asm__("sce_paf_private_free2");
 struct LN12FA0 {
     LN12FA0 *next;
     LN12FA0 *prev;
+    s32 val;
 };
 struct LH12FA0 {
     LN12FA0 *head;
@@ -29,7 +30,18 @@ extern "C" void func_00012FA0(LH12FA0 *arg0) {
     arg0->count--;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_00012FFC);
+extern "C" void func_00012FFC(LH12FA0 *arg0, s32 *arg1) {
+    LN12FA0 *n = (LN12FA0 *)sce_paf_private_malloc2(12);
+    s32 *q = (s32 *)((u8 *)n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->count++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 extern "C" void func_0001307C(LH12FA0 *arg0) {
     if (arg0->count == 0) return;
