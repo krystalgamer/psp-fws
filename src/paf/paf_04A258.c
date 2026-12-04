@@ -581,7 +581,18 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003CDB4);
 #endif
 
 #if FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D040);
+void func_0003D040(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *temp_v1;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001270D8;
+    temp_v1 = arg0 + 4;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_001ABCF0;
+    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    func_00002AE4((s32) temp_v1, arg1);
+    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 250

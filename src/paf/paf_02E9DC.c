@@ -472,9 +472,25 @@ s32 func_00031DA8(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DB0);
+s32 func_00031DB0(u16 *arg0) {
+    s32 var_v1 = 0;
+    while (*arg0 != 0) {
+        arg0 += 1;
+        var_v1 += 1;
+    }
+    return var_v1;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DD4);
+u16 *func_00031DD4(u16 *arg0, u16 *arg1) {
+    u16 *ret = arg0;
+    while (*arg1 != 0) {
+        *arg0 = *arg1;
+        arg1 += 1;
+        arg0 += 1;
+    }
+    *arg0 = 0;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DFC);
 

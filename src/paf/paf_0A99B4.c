@@ -509,7 +509,13 @@ void func_000AE724(struct Unk_func_000AE724_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AE758);
 #else
+#if FW_VERSION < 270
+s32 *func_000AEA7C(void) {
+    return &D_00194F14;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AEA7C);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282

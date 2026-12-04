@@ -113,7 +113,15 @@ s32 func_00022404(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0012600C;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022418);
+s32 func_00022418(s32 arg0, s32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_0012600C) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
@@ -183,7 +191,15 @@ s32 func_00022A64(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00170F78;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022A78);
+s32 func_00022A78(s32 arg0, s32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_00170F78) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
@@ -358,7 +374,15 @@ s32 func_00025D6C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001261A0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025D80);
+s32 func_00025D80(s32 arg0, s32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_001261A0) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
@@ -531,7 +555,15 @@ s32 PSJSError::IsSubClass(unsigned short const* cxxp1) const {
 #endif
 
 #if FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00026180);
+s32 func_00026180(s32 arg0, s32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_0016FC7C) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 282
@@ -850,7 +882,13 @@ u8 func_0002A23C(void) {
     return D_001A4E48;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A248);
+s32 func_0002A248(s32 *arg0, s32 *arg1) {
+    s32 a = D_001A4E3C;
+    s32 b = D_001A4E38;
+    *arg0 = a;
+    *arg1 = b;
+    return 0;
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap14private_mallocEj);
