@@ -1477,7 +1477,30 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000160DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016314);
 
+#if FW_VERSION == 100
+extern "C" void fn_168F0(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000168F0");
+extern "C" void fn_168F0(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x38), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000168F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016C00);
 
@@ -1678,7 +1701,30 @@ void func_000147C4(void *arg0, s32 arg1, s32 arg2) {
     ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_000147F4), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 
+#if FW_VERSION == 100
+extern "C" void fn_147F4(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000147F4");
+extern "C" void fn_147F4(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000147F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000148EC);
 
@@ -1730,9 +1776,55 @@ extern "C" void func_00014D74_s92(int *a, int *b, char *c) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014D74);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void fn_14DC0(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00014DC0");
+extern "C" void fn_14DC0(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x28), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014DC0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void fn_14EB8(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00014EB8");
+extern "C" void fn_14EB8(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x2C), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014EB8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014FB0);
 
@@ -1847,19 +1939,157 @@ void func_000164E0(void *arg0, s32 arg1, s32 arg2) {
     ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00016AE0), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
 }
 
+#if FW_VERSION == 100
+extern "C" void fn_16510(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00016510");
+extern "C" void fn_16510(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x28), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016510);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void fn_16608(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00016608");
+extern "C" void fn_16608(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x2C), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016608);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void fn_16700(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00016700");
+extern "C" void fn_16700(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x30), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016700);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void fn_167F8(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000167F8");
+extern "C" void fn_167F8(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x34), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000167F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000168F0);
 
+#if FW_VERSION == 100
+extern "C" void fn_169E8(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000169E8");
+extern "C" void fn_169E8(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x3C), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000169E8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void fn_16AE0(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00016AE0");
+extern "C" void fn_16AE0(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x40), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00016AE0);
+#endif
 #endif
 
 #if FW_VERSION < 201
