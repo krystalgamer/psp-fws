@@ -360,7 +360,7 @@ s32 func_00002B3C(struct Unk_func_00002B3C_0 *arg0);
 s32 func_000039A8(struct Unk_func_000039A8_0 *arg0);
 s32 func_000053CC(struct Unk_func_000053CC_0 *arg0);
 void func_000053F4(void);
-s32 func_00005478(s32);
+SceModule *func_00005478(const char *name);
 void func_00005660(SceModule *mod);
 s32 func_00005BF8(const char *s1, const char *s2);
 s32 func_00005F98(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);

@@ -26,7 +26,7 @@
   "func_000039A8": "s32 func_000039A8(struct Unk_func_000039A8_0 *arg0);",
   "func_000053CC": "s32 func_000053CC(struct Unk_func_000053CC_0 *arg0);",
   "func_000053F4": "void func_000053F4(void);",
-  "func_00005478": "s32 func_00005478(s32);",
+  "func_00005478": "SceModule *func_00005478(const char *name);",
   "func_00005660": "void func_00005660(SceModule *mod);",
   "func_00005BF8": "s32 func_00005BF8(const char *s1, const char *s2);",
   "func_00005F98": "s32 func_00005F98(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);",
