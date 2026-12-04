@@ -6126,7 +6126,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D5C4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00043680_v100(s32 a0) __asm__("func_00043680");
+void func_00043680_v100(s32 a0) {
+    s32 o = *(s32 *)(a0 + 8);
+    if (o != 0) func_00041C08((void *)o);
+    func_00041C08((void *)a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00043680);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D68C);
 
