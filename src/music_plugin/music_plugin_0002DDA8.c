@@ -247,16 +247,7 @@ s32 func_0002E558(s32 arg0) {
     return var_v1;
 }
 
-s32 func_0002E584(void) {
-    s32 r = 0x8300;
-    if (D_00062D7C != 0) {
-        func_0002E638();
-        func_0002E724();
-        D_00062D7C = D_00062D78 = 0;
-        r = 0;
-    }
-    return r;
-}
+INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E584);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E5D8);
 
