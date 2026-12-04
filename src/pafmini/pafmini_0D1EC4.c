@@ -468,7 +468,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D8A80);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D8CB4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D9154);
+extern "C" s16 k360BCs __asm__("D_001360BC");
+extern "C" u16 k360BCu __asm__("D_001360BC");
+extern "C" s16 k360BEs __asm__("D_001360BE");
+extern "C" u16 k360BEu __asm__("D_001360BE");
+extern "C" s16 k37E22s __asm__("D_00137E22");
+extern "C" u16 k37E22u __asm__("D_00137E22");
+extern "C" u16 k37E24 __asm__("D_00137E24");
+extern "C" u8 k36BF3[] __asm__("D_00136BF3");
+extern "C" u8 k36BF2[] __asm__("D_00136BF2");
+extern "C" u8 k36BC0[] __asm__("D_00136BC0");
+extern "C" u8 k36BBF[] __asm__("D_00136BBF");
+extern "C" u16 k37E1C[] __asm__("D_00137E1C");
+extern "C" void func_000D9154_v100(s16, s16) __asm__("func_000D9154");
+void func_000D9154_v100(s16 a, s16 b) {
+    while (k360BCs != 0) {
+        if (k360BCs + a < 0x32 && k360BEs + b < 0x65) break;
+        k360BEu = k360BEu - (k36BF3[k360BCs] - k36BF2[k360BCs]);
+        k37E22u = k37E22u - (k36BC0[k360BCs] - k36BBF[k360BCs]);
+        k37E24 = ((struct { u16 pad[5]; u16 f; } *)(k37E22s * 2 + (s32)k37E1C))->f;
+        k360BCu = k360BCu - 1;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D9294);
 
