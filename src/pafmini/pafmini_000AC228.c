@@ -1338,58 +1338,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4788);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4954);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF598);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF5F4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF630);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF6B4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF748);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF7DC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF820);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF91C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF958);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AFA1C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AFADC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AFB98);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AFC80);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AFD50);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0140);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B019C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0380);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B03DC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B04A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0530);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B05F4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B08F4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0994);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0A08);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0CC4);
-#endif
-
 #if FW_VERSION == 282
 s32 func_0009754C(void *arg0, void *arg1, u32 arg2) {
     s32 temp_v0;
@@ -1476,10 +1424,8 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000980F4);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000982C0);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098308);
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098334);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1560,27 +1506,7 @@ s32 func_00098334(void) {
     func_00098B94();
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0DB8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0F74);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B0FC4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B119C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1200);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B12C0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1B88);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1BA4);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098354);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098448);
@@ -1597,59 +1523,9 @@ void func_00098B44(void) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098B4C);
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098B94);
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1CEC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1F74);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2028);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B210C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B21AC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2240);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B231C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B26B4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2758);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B279C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B29C4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2BEC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2C58);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4294);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4448);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B45A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B478C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B48C0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4988);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4B14);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4BB8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4C7C);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098C18);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00098DAC);
@@ -1699,25 +1575,23 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009A754);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB26C);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB27C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F5B94);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_001083D4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_001084D0);
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB29C);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3A4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3A8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F5CA8);
@@ -1727,6 +1601,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F5CA8);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3B0);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3B8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3C4);
@@ -1734,6 +1609,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3C4);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB3C8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB408);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B6F7C);
@@ -2118,304 +1994,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C260C);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C264C);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B4EAC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5444);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5478);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B555C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B55D4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5670);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5828);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B586C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B58B8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B59A8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5A80);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5B50);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5C50);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5E20);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5EA8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B5F2C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B6104);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B6580);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B66EC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B67F8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B688C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B701C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B70DC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B718C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7250);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7434);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B758C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7608);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7700);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7740);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7A00);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7BA4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7C38);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7CDC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7DD4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7E6C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7F04);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7FA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8040);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B80B4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8330);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8704);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8798);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8A98);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8B14);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8C40);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8CE4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8D78);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8EB4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9130);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9564);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9670);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9728);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B97E8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9840);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9934);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9AD0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9D00);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9DB0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9E24);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9F3C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9FFC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BA1A4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BA504);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BA6DC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BA810);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BAF0C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB1A8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB3D4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB470);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB5D0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB6C4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB814);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BB92C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBA24);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBAF4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBB28);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBCE8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBDBC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBEB4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BBFB4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BC0C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BC398);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BC610);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BC69C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BC7C0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BC9B8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BCB20);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BCCE0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BCF0C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BD224);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BD2E4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BD980);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BE48C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BE7C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BEA34);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF6A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF74C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF99C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BFBFC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BFC6C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BFCD0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BFD34);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BFDA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C00DC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C02C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C04E8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C09E0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C0EF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C1434);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C1548);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C1A88);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C1DE8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C20A4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C20D8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C21BC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C2C1C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C2EC0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3014);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3194);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3440);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C382C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3904);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C39D4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3B88);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3CB4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3E1C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3E9C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3F0C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C4080);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C4494);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C4668);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C4780);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C49D8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C4A78);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C4E34);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C51F8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C52E4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C5914);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C59D0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C5DB0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C5FD0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C61C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6260);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6530);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C65BC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C672C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C67B8);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009A8E8);
 
@@ -2786,10 +2364,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A5F78);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A5FB8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A60AC);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000A60AC(void) {
     func_000B3D68((s32) &D_00123418, 0x14);
@@ -2872,69 +2446,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C55C0);
 void func_000A60AC(void) {
     func_000976D4((s32) &D_00108130, 0x14);
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C693C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6988);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C69E4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6A2C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6D48);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6EA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6F4C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C70AC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7248);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7408);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C745C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C75EC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C77A8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C78A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7924);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7B34);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8904);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C9650);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C9788);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C9DC8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CA328);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CA3E0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CA94C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CA9C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CAA64);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CAC78);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CAE5C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB0A4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB114);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A60D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A6110);
@@ -3008,11 +2520,13 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A8EF4);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A8F2C);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB8A0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB8A8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB8DC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F620C);
@@ -3022,7 +2536,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F620C);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB914);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB920);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F6250);
@@ -3032,6 +2548,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F6250);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB958);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB964);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB988);
@@ -3043,19 +2560,17 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB99C);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB9B0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB9C0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F62C4);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_00108B04);
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB9CC);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB9D4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB9F4);
@@ -3065,28 +2580,23 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DBBE8);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DBDDC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DC1C4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F7A58);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_0010A298);
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DD160);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE3C4);
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_0010B9A8);
-#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE8B8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE8C0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F91C0);
@@ -3096,7 +2606,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F91C0);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE8C8);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE8D0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F91DC);
@@ -3106,9 +2618,11 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F91DC);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE8E4);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE8EC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DE928);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C560C);
@@ -3158,78 +2672,6 @@ void func_000C622C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6260);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C62A8);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB180);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB2A8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB320);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB3C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB474);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB520);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB658);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB7E8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB8C4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CB934);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CBB7C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CBC14);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CBF78);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC178);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC1AC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC220);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC2D4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC364);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC3AC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC3F4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC418);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC444);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC4B4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC5CC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC744);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC7C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC83C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC894);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC8EC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CC990);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCAB8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCB60);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCBF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCC9C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCCF4);
 #endif
 
 #if FW_VERSION == 282
@@ -3288,13 +2730,7 @@ void func_000A9C14(void) {
 void func_000A9C20(void) {
     func_000CB60C();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A9C20);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C62D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6308);
@@ -3336,13 +2772,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C685C);
 void func_000A9C20(void) {
     func_000AEF78();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCD54);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A9C3C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000A9C74);
@@ -3379,10 +2809,6 @@ void func_000AA1C0(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA1C8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA284);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000AA284(void) {
     M2C_VFIELD(&D_00122258, u16, 0x18D0) = (u16) M2C_FIELD(M2C_FIELD(&D_00122258, void **, 0x1ABC), u16 *, 2);
@@ -3415,29 +2841,7 @@ void func_000AA284(void) {
     func_000AA6DC();
     func_000AA338();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCED4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CCFA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD0A4);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD124);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD198);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD2D8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD3F8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD4B8);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD51C);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA2B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA338);
@@ -3461,13 +2865,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA6DC);
 void func_000AA78C(void) {
     func_000C6F64();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA78C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000C6E3C(void) {
     switch (D_00123B26) {                           /* irregular */
     default:
@@ -3516,19 +2914,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6F64);
 void func_000AA78C(void) {
     func_000AA8D0();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD644);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD72C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD7A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD7E4);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA7A8);
 
 void func_000AA844(void) {
@@ -3554,24 +2940,20 @@ void func_000AA89C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA8D0);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA924);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6FDC);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CD88C);
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AA948);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAAEC);
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAB08);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3588,10 +2970,6 @@ void func_000AAB08(void) {
     func_000AADB4();
     func_000AAD70();
 }
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAB34);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3618,19 +2996,7 @@ void func_000AAB34(void) {
     func_000AA948();
     func_000AAD70();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDB6C);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDCA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDCD0);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDD4C);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAB60);
 
 void func_000AABFC(s16 arg0) {
@@ -3640,10 +3006,6 @@ void func_000AABFC(s16 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAC08);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAC4C);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AACA4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3666,19 +3028,7 @@ void func_000AACA4(void) {
     func_000AB3DC();
     func_000AB48C();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDE30);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDEFC);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDF84);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CDFF4);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AACC8);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAD70);
@@ -3692,13 +3042,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAE08);
 void func_000AAE94(void) {
     func_000C7B7C();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAE94);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7544);
 #endif
 
@@ -3706,13 +3050,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7544);
 void func_000AAE94(void) {
     func_000AB4E8();
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CE0C8);
-#endif
-
-#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAEB0);
 
 void func_000AAF54(void) {
@@ -3734,10 +3072,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AAFF8);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AB030);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AB068);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000AB068(void) {
     func_000C7544(0);
@@ -3748,10 +3082,6 @@ void func_000AB068(void) {
 void func_000AB068(void) {
     func_000AD1C0(0);
 }
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AB084);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3780,27 +3110,13 @@ void func_000C7718(void) {
 void func_000AB084(void) {
     func_000AD1C0(1);
 }
-#endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CE210);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CE248);
-
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AB0A0);
-#endif
-
-#if FW_VERSION == 282
 void func_000AB0A0(void) {
     struct Unk_func_000AB0A0_temp_s0 *temp_s0;
 
     temp_s0 = (Unk_func_000AB0A0_temp_s0*) D_00108A2C;
     temp_s0->unk28 = func_000AB0D4(temp_s0->unk2C, (s32) temp_s0->unk4);
 }
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000CE2F4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
