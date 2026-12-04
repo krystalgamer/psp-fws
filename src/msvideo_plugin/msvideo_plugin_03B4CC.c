@@ -120,7 +120,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003BBF8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_0002EAE4_v100(u16 *a0, s32 a1) __asm__("func_0002EAE4");
+s32 func_0002EAE4_v100(u16 *a0, s32 a1) {
+    if (a0[0] > 10) func_0003A288(a1, *(s32 *)((s32)a0 + 0xC), a0[0] - 10);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002EAE4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
