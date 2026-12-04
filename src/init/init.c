@@ -218,7 +218,25 @@ s32 func_000001F0(void)
 
 INCLUDE_ASM("nonmatchings/init", func_00000260);
 
-INCLUDE_ASM("nonmatchings/init", func_00000358);
+s32 func_00000358(char *dst, const char *src, s32 len)
+{
+    s32 i;
+
+    for (i = 0; i < len; i++, src++) {
+        if (*src == ' ' || *src == '\t')
+            continue;
+        break;
+    }
+    for (; i < len; i++) {
+        if ((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_') {
+            *dst++ = *src++;
+            continue;
+        }
+        break;
+    }
+    *dst = '\0';
+    return i;
+}
 #endif
 
 #if FW_VERSION < 152
