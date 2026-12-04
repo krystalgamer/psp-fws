@@ -987,5 +987,14 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr
     AddRef();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00012EB8);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
