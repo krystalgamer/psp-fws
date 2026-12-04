@@ -2058,7 +2058,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040414);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_00059EEC { void *n; It_00059EEC(void *p) : n(p) {} It_00059EEC(const It_00059EEC &o) : n(o.n) {} };
+struct Pr_00059EEC { It_00059EEC first; bool second; Pr_00059EEC(const It_00059EEC &a, const bool &b) : first(a), second(b) {} Pr_00059EEC(const Pr_00059EEC &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_00059EEC(void *, void *, bool *) __asm__("func_0005A080");
+extern "C" Pr_00059EEC f_00059EEC(void *t, void *k) __asm__("func_00059EEC");
+extern "C" Pr_00059EEC f_00059EEC(void *t, void *k) {
+    bool b;
+    It_00059EEC it(ins_00059EEC(t, k, &b));
+    return Pr_00059EEC(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059EEC);
+#endif
 #endif
 
 #if FW_VERSION < 282

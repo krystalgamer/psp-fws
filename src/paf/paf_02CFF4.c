@@ -17,7 +17,19 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_00030400);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_0002AA78 { void *n; It_0002AA78(void *p) : n(p) {} It_0002AA78(const It_0002AA78 &o) : n(o.n) {} };
+struct Pr_0002AA78 { It_0002AA78 first; bool second; Pr_0002AA78(const It_0002AA78 &a, const bool &b) : first(a), second(b) {} Pr_0002AA78(const Pr_0002AA78 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0002AA78(void *, void *, bool *) __asm__("func_0002AB6C");
+extern "C" Pr_0002AA78 f_0002AA78(void *t, void *k) __asm__("func_0002AA78");
+extern "C" Pr_0002AA78 f_0002AA78(void *t, void *k) {
+    bool b;
+    It_0002AA78 it(ins_0002AA78(t, k, &b));
+    return Pr_0002AA78(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AA78);
+#endif
 #endif
 
 #if FW_VERSION == 282

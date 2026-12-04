@@ -60,7 +60,19 @@ s32 *func_0002C514(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct It_0002C54C { void *n; It_0002C54C(void *p) : n(p) {} It_0002C54C(const It_0002C54C &o) : n(o.n) {} };
+struct Pr_0002C54C { It_0002C54C first; bool second; Pr_0002C54C(const It_0002C54C &a, const bool &b) : first(a), second(b) {} Pr_0002C54C(const Pr_0002C54C &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0002C54C(void *, void *, bool *) __asm__("func_0002C718");
+extern "C" Pr_0002C54C f_0002C54C(void *t, void *k) __asm__("func_0002C54C");
+extern "C" Pr_0002C54C f_0002C54C(void *t, void *k) {
+    bool b;
+    It_0002C54C it(ins_0002C54C(t, k, &b));
+    return Pr_0002C54C(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C54C);
+#endif
 #endif
 
 #if FW_VERSION < 260

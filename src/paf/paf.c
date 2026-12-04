@@ -1883,7 +1883,19 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C714);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_0000C8B8 { void *n; It_0000C8B8(void *p) : n(p) {} It_0000C8B8(const It_0000C8B8 &o) : n(o.n) {} };
+struct Pr_0000C8B8 { It_0000C8B8 first; bool second; Pr_0000C8B8(const It_0000C8B8 &a, const bool &b) : first(a), second(b) {} Pr_0000C8B8(const Pr_0000C8B8 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000C8B8(void *, void *, bool *) __asm__("func_0000CEDC");
+extern "C" Pr_0000C8B8 f_0000C8B8(void *t, void *k) __asm__("func_0000C8B8");
+extern "C" Pr_0000C8B8 f_0000C8B8(void *t, void *k) {
+    bool b;
+    It_0000C8B8 it(ins_0000C8B8(t, k, &b));
+    return Pr_0000C8B8(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C8B8);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1926,7 +1938,19 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C950);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_0000C9D4 { void *n; It_0000C9D4(void *p) : n(p) {} It_0000C9D4(const It_0000C9D4 &o) : n(o.n) {} };
+struct Pr_0000C9D4 { It_0000C9D4 first; bool second; Pr_0000C9D4(const It_0000C9D4 &a, const bool &b) : first(a), second(b) {} Pr_0000C9D4(const Pr_0000C9D4 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000C9D4(void *, void *, bool *) __asm__("func_0000D198");
+extern "C" Pr_0000C9D4 f_0000C9D4(void *t, void *k) __asm__("func_0000C9D4");
+extern "C" Pr_0000C9D4 f_0000C9D4(void *t, void *k) {
+    bool b;
+    It_0000C9D4 it(ins_0000C9D4(t, k, &b));
+    return Pr_0000C9D4(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C9D4);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2017,7 +2041,19 @@ s32 *func_0000CB40(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct It_0000CB78 { void *n; It_0000CB78(void *p) : n(p) {} It_0000CB78(const It_0000CB78 &o) : n(o.n) {} };
+struct Pr_0000CB78 { It_0000CB78 first; bool second; Pr_0000CB78(const It_0000CB78 &a, const bool &b) : first(a), second(b) {} Pr_0000CB78(const Pr_0000CB78 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000CB78(void *, void *, bool *) __asm__("func_0000D488");
+extern "C" Pr_0000CB78 f_0000CB78(void *t, void *k) __asm__("func_0000CB78");
+extern "C" Pr_0000CB78 f_0000CB78(void *t, void *k) {
+    bool b;
+    It_0000CB78 it(ins_0000CB78(t, k, &b));
+    return Pr_0000CB78(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CB78);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -2034,7 +2070,19 @@ s32 *func_0000CC0C(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct It_0000CC44 { void *n; It_0000CC44(void *p) : n(p) {} It_0000CC44(const It_0000CC44 &o) : n(o.n) {} };
+struct Pr_0000CC44 { It_0000CC44 first; bool second; Pr_0000CC44(const It_0000CC44 &a, const bool &b) : first(a), second(b) {} Pr_0000CC44(const Pr_0000CC44 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000CC44(void *, void *, bool *) __asm__("func_0000D680");
+extern "C" Pr_0000CC44 f_0000CC44(void *t, void *k) __asm__("func_0000CC44");
+extern "C" Pr_0000CC44 f_0000CC44(void *t, void *k) {
+    bool b;
+    It_0000CC44 it(ins_0000CC44(t, k, &b));
+    return Pr_0000CC44(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC44);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -2720,7 +2768,19 @@ INCLUDE_ASM("nonmatchings/paf", func_0001059C);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_0000FA90 { void *n; It_0000FA90(void *p) : n(p) {} It_0000FA90(const It_0000FA90 &o) : n(o.n) {} };
+struct Pr_0000FA90 { It_0000FA90 first; bool second; Pr_0000FA90(const It_0000FA90 &a, const bool &b) : first(a), second(b) {} Pr_0000FA90(const Pr_0000FA90 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000FA90(void *, void *, bool *) __asm__("func_0000FC2C");
+extern "C" Pr_0000FA90 f_0000FA90(void *t, void *k) __asm__("func_0000FA90");
+extern "C" Pr_0000FA90 f_0000FA90(void *t, void *k) {
+    bool b;
+    It_0000FA90 it(ins_0000FA90(t, k, &b));
+    return Pr_0000FA90(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000FA90);
+#endif
 #endif
 
 #if FW_VERSION < 260

@@ -2777,7 +2777,19 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B248);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_0000C1D4 { void *n; It_0000C1D4(void *p) : n(p) {} It_0000C1D4(const It_0000C1D4 &o) : n(o.n) {} };
+struct Pr_0000C1D4 { It_0000C1D4 first; bool second; Pr_0000C1D4(const It_0000C1D4 &a, const bool &b) : first(a), second(b) {} Pr_0000C1D4(const Pr_0000C1D4 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000C1D4(void *, void *, bool *) __asm__("func_0000C7F8");
+extern "C" Pr_0000C1D4 f_0000C1D4(void *t, void *k) __asm__("func_0000C1D4");
+extern "C" Pr_0000C1D4 f_0000C1D4(void *t, void *k) {
+    bool b;
+    It_0000C1D4 it(ins_0000C1D4(t, k, &b));
+    return Pr_0000C1D4(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C1D4);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2811,7 +2823,19 @@ void func_0000B2F0(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B334);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct It_0000C2F0 { void *n; It_0000C2F0(void *p) : n(p) {} It_0000C2F0(const It_0000C2F0 &o) : n(o.n) {} };
+struct Pr_0000C2F0 { It_0000C2F0 first; bool second; Pr_0000C2F0(const It_0000C2F0 &a, const bool &b) : first(a), second(b) {} Pr_0000C2F0(const Pr_0000C2F0 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000C2F0(void *, void *, bool *) __asm__("func_0000CAB4");
+extern "C" Pr_0000C2F0 f_0000C2F0(void *t, void *k) __asm__("func_0000C2F0");
+extern "C" Pr_0000C2F0 f_0000C2F0(void *t, void *k) {
+    bool b;
+    It_0000C2F0 it(ins_0000C2F0(t, k, &b));
+    return Pr_0000C2F0(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C2F0);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -2858,7 +2882,19 @@ s32 *func_0000C45C(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct It_0000C494 { void *n; It_0000C494(void *p) : n(p) {} It_0000C494(const It_0000C494 &o) : n(o.n) {} };
+struct Pr_0000C494 { It_0000C494 first; bool second; Pr_0000C494(const It_0000C494 &a, const bool &b) : first(a), second(b) {} Pr_0000C494(const Pr_0000C494 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000C494(void *, void *, bool *) __asm__("func_0000CDA4");
+extern "C" Pr_0000C494 f_0000C494(void *t, void *k) __asm__("func_0000C494");
+extern "C" Pr_0000C494 f_0000C494(void *t, void *k) {
+    bool b;
+    It_0000C494 it(ins_0000C494(t, k, &b));
+    return Pr_0000C494(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C494);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -2875,7 +2911,19 @@ s32 *func_0000C528(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct It_0000C560 { void *n; It_0000C560(void *p) : n(p) {} It_0000C560(const It_0000C560 &o) : n(o.n) {} };
+struct Pr_0000C560 { It_0000C560 first; bool second; Pr_0000C560(const It_0000C560 &a, const bool &b) : first(a), second(b) {} Pr_0000C560(const Pr_0000C560 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000C560(void *, void *, bool *) __asm__("func_0000CF9C");
+extern "C" Pr_0000C560 f_0000C560(void *t, void *k) __asm__("func_0000C560");
+extern "C" Pr_0000C560 f_0000C560(void *t, void *k) {
+    bool b;
+    It_0000C560 it(ins_0000C560(t, k, &b));
+    return Pr_0000C560(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C560);
+#endif
 #endif
 
 #if FW_VERSION < 282

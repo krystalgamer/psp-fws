@@ -48,7 +48,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DD14_v250);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct It_0000F3AC { void *n; It_0000F3AC(void *p) : n(p) {} It_0000F3AC(const It_0000F3AC &o) : n(o.n) {} };
+struct Pr_0000F3AC { It_0000F3AC first; bool second; Pr_0000F3AC(const It_0000F3AC &a, const bool &b) : first(a), second(b) {} Pr_0000F3AC(const Pr_0000F3AC &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0000F3AC(void *, void *, bool *) __asm__("func_0000F548");
+extern "C" Pr_0000F3AC f_0000F3AC(void *t, void *k) __asm__("func_0000F3AC");
+extern "C" Pr_0000F3AC f_0000F3AC(void *t, void *k) {
+    bool b;
+    It_0000F3AC it(ins_0000F3AC(t, k, &b));
+    return Pr_0000F3AC(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3AC);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -4290,7 +4302,19 @@ extern "C" void func_0002A35C_s92(void *t, const char *s) { void *r = g_0002A35C
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A35C);
 #endif
 
+#if FW_VERSION == 100
+struct It_0002A394 { void *n; It_0002A394(void *p) : n(p) {} It_0002A394(const It_0002A394 &o) : n(o.n) {} };
+struct Pr_0002A394 { It_0002A394 first; bool second; Pr_0002A394(const It_0002A394 &a, const bool &b) : first(a), second(b) {} Pr_0002A394(const Pr_0002A394 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0002A394(void *, void *, bool *) __asm__("func_0002A488");
+extern "C" Pr_0002A394 f_0002A394(void *t, void *k) __asm__("func_0002A394");
+extern "C" Pr_0002A394 f_0002A394(void *t, void *k) {
+    bool b;
+    It_0002A394 it(ins_0002A394(t, k, &b));
+    return Pr_0002A394(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A394);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A3D8);
 
@@ -4616,7 +4640,19 @@ extern "C" int *func_0002BE30_s92(int *r, int a, int b) { r[0] = g_0002BE30(a, b
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002BE30);
 #endif
 
+#if FW_VERSION == 100
+struct It_0002BE68 { void *n; It_0002BE68(void *p) : n(p) {} It_0002BE68(const It_0002BE68 &o) : n(o.n) {} };
+struct Pr_0002BE68 { It_0002BE68 first; bool second; Pr_0002BE68(const It_0002BE68 &a, const bool &b) : first(a), second(b) {} Pr_0002BE68(const Pr_0002BE68 &o) : first(o.first), second(o.second) {} };
+extern "C" void *ins_0002BE68(void *, void *, bool *) __asm__("func_0002C034");
+extern "C" Pr_0002BE68 f_0002BE68(void *t, void *k) __asm__("func_0002BE68");
+extern "C" Pr_0002BE68 f_0002BE68(void *t, void *k) {
+    bool b;
+    It_0002BE68 it(ins_0002BE68(t, k, &b));
+    return Pr_0002BE68(it, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002BE68);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
