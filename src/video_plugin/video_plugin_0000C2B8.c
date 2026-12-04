@@ -289,7 +289,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DD80);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DDF8);
 
+#if FW_VERSION == 100
+typedef s32 (*VFAC_DF88)(void *);
+typedef void (*VFB0_DF88)(void *);
+extern "C" void func_0000DF88_v100(s32 a0) __asm__("func_0000DF88");
+void func_0000DF88_v100(s32 a0) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_DF88)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_0000DFF0(a0);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_DF88)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DF88);
+#endif
 
 void func_0000DFF0(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x24) != 2) {
@@ -299,11 +316,47 @@ void func_0000DFF0(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0000E094(void *);
+typedef s32 (*VFAC_E02C)(void *);
+typedef void (*VFB0_E02C)(void *);
+extern "C" void func_0000E02C_v100(s32 a0) __asm__("func_0000E02C");
+void func_0000E02C_v100(s32 a0) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_E02C)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_0000E094(a0);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_E02C)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E02C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E094);
 
+#if FW_VERSION == 100
+extern "C" void func_0000E1D8(void *);
+typedef s32 (*VFAC_E170)(void *);
+typedef void (*VFB0_E170)(void *);
+extern "C" void func_0000E170_v100(s32 a0) __asm__("func_0000E170");
+void func_0000E170_v100(s32 a0) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_E170)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_0000E1D8(a0);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_E170)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E170);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E1D8);
 
@@ -311,7 +364,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E2B4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E420);
 
+#if FW_VERSION == 100
+typedef s32 (*VFAC_E5C4)(void *);
+typedef void (*VFB0_E5C4)(void *);
+extern "C" void func_0000E5C4_v100(s32 a0) __asm__("func_0000E5C4");
+void func_0000E5C4_v100(s32 a0) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_E5C4)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_0000E62C(a0);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_E5C4)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E5C4);
+#endif
 
 void func_0000E62C(void *arg0) {
     void *sp0;
