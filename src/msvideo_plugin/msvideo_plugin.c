@@ -587,7 +587,52 @@ extern "C" void func_000004B4(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000004B4);
 #endif
 
+#if FW_VERSION == 100
+struct Obj4F8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    u8 pad[12];
+    u8 f10;
+    u8 pad2[7];
+    u8 f18;
+};
+extern Obj4F8 *D_00065DF4;
+extern "C" s32 func_0000EF10(Obj4F8 *);
+
+void Obj4F8_Update() __asm__("func_000004F8");
+void Obj4F8_Update() {
+    Obj4F8 *p = D_00065DF4;
+    if (p == 0) {
+        return;
+    }
+    if (p->f10 == 0) {
+        p->v2();
+        register s32 *vt __asm__("$5") = *(s32 **) p;
+        __asm__ volatile("" ::: "memory");
+        p->f10 = 1;
+        ((void (*)(Obj4F8 *)) vt[8])(p);
+    }
+    if (p->f18 == 0) {
+        return;
+    }
+    if (func_0000EF10(p) != 0) {
+        return;
+    }
+    p->v10();
+    p->v6();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000004F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000005A4);
 
@@ -612,7 +657,33 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000006C4);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+extern Obj4F8 *D_00065DF8;
+void Obj718_Update() __asm__("func_00000718");
+void Obj718_Update() {
+    Obj4F8 *p = D_00065DF8;
+    if (p == 0) {
+        return;
+    }
+    if (p->f10 == 0) {
+        p->v2();
+        register s32 *vt __asm__("$5") = *(s32 **) p;
+        __asm__ volatile("" ::: "memory");
+        p->f10 = 1;
+        ((void (*)(Obj4F8 *)) vt[8])(p);
+    }
+    if (p->f18 == 0) {
+        return;
+    }
+    if (func_0000EF10(p) != 0) {
+        return;
+    }
+    p->v10();
+    p->v6();
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000718);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
