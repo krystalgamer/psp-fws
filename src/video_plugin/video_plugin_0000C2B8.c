@@ -1311,9 +1311,39 @@ s32 func_00011DE8(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011E4C);
+extern "C" void func_00011E4C(s32 arg, s32 a) {
+    char *p = (char *)arg;
+    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
+    register void *vt __asm__("$2") = &D_000426E8;
+    register s32 m __asm__("$3") = -1;
+    *(void **)p = vt;
+    *(s32 *)(p + 0x30) = m;
+    *(s32 *)(p + 0x20) = 0;
+    *(s32 *)(p + 0x24) = 0;
+    *(s32 *)(p + 0x28) = 0;
+    *(s32 *)(p + 0x2C) = 0;
+    *(u8 *)(p + 0x34) = 0;
+    *(u8 *)(p + 0x35) = 0;
+    *(u8 *)(p + 0x36) = 0;
+    *(s32 *)(p + 0x38) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011EB4);
+extern "C" void func_00011EB4(s32 arg, s32 a) {
+    char *p = (char *)arg;
+    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
+    register void *vt __asm__("$2") = &D_000426E8;
+    register s32 m __asm__("$3") = -1;
+    *(void **)p = vt;
+    *(s32 *)(p + 0x30) = m;
+    *(s32 *)(p + 0x20) = 0;
+    *(s32 *)(p + 0x24) = 0;
+    *(s32 *)(p + 0x28) = 0;
+    *(s32 *)(p + 0x2C) = 0;
+    *(u8 *)(p + 0x34) = 0;
+    *(u8 *)(p + 0x35) = 0;
+    *(u8 *)(p + 0x36) = 0;
+    *(s32 *)(p + 0x38) = 0;
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000421A0);
 
