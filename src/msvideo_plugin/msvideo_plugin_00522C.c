@@ -3944,7 +3944,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010C94);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010CF8);
 
+#if FW_VERSION == 100
+__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_00047120 - 8\n");
+
+extern "C" void func_0001100C(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
+    if (arg1->unk1C == 2) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        switch (arg2) {
+        case 0x1000009:
+            ev.unk8 = 6;
+            break;
+        case 0x100000A:
+            ev.unk8 = 5;
+            break;
+        default:
+            return;
+        }
+        arg0->DoCallBack(0x80002, &ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001100C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000110C8);
 
