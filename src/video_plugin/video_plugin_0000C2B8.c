@@ -2656,7 +2656,13 @@ void func_0001FC48(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FC64);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FD1C);
+s32 func_0001FD1C(s32 arg0, s32 arg1) {
+    register s32 r __asm__("$3") = 1;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        r = func_0003790C(arg0 + 0x40);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FD4C);
 

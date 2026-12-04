@@ -5902,7 +5902,17 @@ void func_0001648C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000164A8);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+s32 func_0001FFF4_1(s32) __asm__("func_0001FFF4");
+s32 func_00016574_d(s32 arg0, s32 arg1) __asm__("func_00016574");
+s32 func_00016574_d(s32 arg0, s32 arg1) {
+    register s32 r __asm__("$3") = 1;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        r = func_0001FFF4_1(arg0 + 0x40);
+    }
+    return r;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016574);
 #endif
 
