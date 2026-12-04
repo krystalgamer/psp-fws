@@ -6072,6 +6072,7 @@ s32 func_00038A08(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_0003E870(const char *arg0);
 s32 func_00035D8C(const char *arg0);
 s32 func_000172D0(u8 *arg0, s32 arg1);
+u8 *func_000183F0(u8 *arg0, s32 *arg1);
 s32 *func_000186A0(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_000145F0(paf::PhWidget *arg0, const char *arg1);
 s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2);

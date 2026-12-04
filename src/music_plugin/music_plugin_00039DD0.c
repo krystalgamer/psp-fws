@@ -56,34 +56,4 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00039DD0", D_0005F454);
 INCLUDE_RODATA("nonmatchings/music_plugin_00039DD0", D_0005F4FC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003A8FC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003A9E8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AA4C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AAB0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AB14);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AB78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003ABD8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003ACE8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AD54);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003ADC0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AE4C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AEB0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003AF1C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003B014);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003B104);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039DD0", func_0003B1B0);
 #endif
