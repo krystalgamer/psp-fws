@@ -1,0 +1,188 @@
+/* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
+
+#if FW_VERSION >= 350
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00040C6C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049058);
+
+__asm__(".globl _ZTV14Class_00049058\n_ZTV14Class_00049058 = D_00049058 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049100);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00065454);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_0006546C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_0004918C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049194);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_000657B8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_000657D8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_000491AC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_000491CC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_000491E8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_000491F4);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049200);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_0004920C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_0004922C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049234);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049244);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049250);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049280);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00040D1C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00040D6C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_0005A1D0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00040F20);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_0004105C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000412E8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000413A8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00041454);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000414B8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000414F8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_0005A548);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000415B4);
+
+void func_00041618(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *temp_v0;
+
+    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
+        temp_v0 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
+        M2C_FIELD(temp_v0, s32 *, 0xC) = (s32) (((((arg2 * 0x3C) + arg3) * 0x3C) + arg4) * 0x15F90);
+        M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x1C) | 2);
+    }
+}
+
+void func_00041678(void *arg0, u32 arg1, s32 arg2) {
+    void *temp_v1;
+
+    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
+        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
+        M2C_FIELD(temp_v1, s32 *, 0xC) = arg2;
+        M2C_FIELD(temp_v1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v1, s32 *, 0x1C) | 2);
+    }
+}
+
+void func_000416AC(void *arg0, u32 arg1, s32 arg2) {
+    void *temp_v1;
+
+    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
+        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
+        M2C_FIELD(temp_v1, s32 *, 8) = arg2;
+        M2C_FIELD(temp_v1, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v1, s32 *, 0x1C) | 1);
+    }
+}
+
+s32 func_000416E0(void *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, s32 *arg6, s32 *arg7) {
+    void *temp_v1;
+
+    if (arg1 < (u32) M2C_FIELD(arg0, u32 *, 0xAC0)) {
+        temp_v1 = (arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8);
+        if (M2C_FIELD(temp_v1, s32 *, 0x1C) & 4) {
+            if (arg2 != NULL) {
+                *arg2 = (s32) M2C_FIELD(temp_v1, u16 *, 0x14);
+            }
+            if (arg3 != NULL) {
+                *arg3 = (s32) M2C_FIELD(temp_v1, u8 *, 0x16);
+            }
+            if (arg4 != NULL) {
+                *arg4 = (s32) M2C_FIELD(temp_v1, u8 *, 0x17);
+            }
+            if (arg5 != NULL) {
+                *arg5 = (s32) M2C_FIELD(temp_v1, u8 *, 0x18);
+            }
+            if (arg6 != NULL) {
+                *arg6 = (s32) M2C_FIELD(temp_v1, u8 *, 0x19);
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_0005A878);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00041828);
+
+void func_00041874(void *arg0) {
+    M2C_FIELD(arg0, s32 **, 0) = &D_00065A58;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
+void func_0004188C(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+
+void func_000418A4(void *arg0) {
+    s32 **temp_s0;
+    s32 **var_v0;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
+    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+        if (var_v0 != NULL) {
+            do {
+                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                if (var_v0 != NULL) {
+                    operator delete((void *) (var_v0));
+                }
+                var_v0 = temp_s0;
+            } while (temp_s0 != NULL);
+        }
+    }
+}
+
+void func_000418FC(void *arg0) {
+    s32 **temp_s0;
+    s32 **var_v0;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00065A58;
+    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+        var_v0 = M2C_FIELD(arg0, s32 ***, 8);
+        if (var_v0 != NULL) {
+            do {
+                temp_s0 = M2C_FIELD(var_v0, s32 ***, 8);
+                if (var_v0 != NULL) {
+                    operator delete((void *) (var_v0));
+                }
+                var_v0 = temp_s0;
+            } while (temp_s0 != NULL);
+        }
+    }
+}
+#endif
