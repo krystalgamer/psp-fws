@@ -3,6 +3,20 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+struct Q88U { s16 p[5]; s16 a; };
+extern s16 Q88_808C[] __asm__("D_0013808C");
+extern "C" void func_000D1E2C_v100(u16) __asm__("func_000D1E2C");
+
+extern s16 Q88_C4 __asm__("D_001360C4");
+extern s16 Q88_108 __asm__("D_00136108");
+extern s16 Q88_106 __asm__("D_00136106");
+extern s16 Q88_BA __asm__("D_001360BA");
+extern u8 Q88_BC1 __asm__("D_00136BC1");
+extern s16 Q88_D2 __asm__("D_001360D2");
+extern "C" void func_000D1B7C_h(s32) __asm__("func_000D1B7C");
+extern "C" void func_000CF37C_h(s16) __asm__("func_000CF37C");
+extern "C" void func_000D1DB8_v100(s16) __asm__("func_000D1DB8");
+
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000AD564);
 
@@ -378,9 +392,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1A24);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1B7C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1DB8);
+void func_000D1DB8_v100(s16 a) {
+    Q88_C4 = 0;
+    Q88_108 = 0;
+    Q88_106 = 0;
+    Q88_BA = Q88_BC1;
+    func_000D1B7C_h(1);
+    Q88_D2 = 8;
+    func_000CF37C_h(a);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1E2C);
+void func_000D1E2C_v100(u16 a) {
+    s16 i;
+    i = a;
+    while (i < 30) {
+        ((Q88U *)(i * 2 + (s32)Q88_808C))->a = 0;
+        i++;
+    }
+}
 #endif
 
 #if FW_VERSION == 282
