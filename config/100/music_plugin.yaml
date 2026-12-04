@@ -116,6 +116,7 @@ segments:
       - [0x2B810, c, music_plugin_0002B790]
       - [0x2C5E4, c, music_plugin_0002C564]
       - [0x2C710, c, music_plugin_0002C690]
+      - [0x2C828, c, music_plugin_0002C7A8]
       - [0x2C914, c, music_plugin_0002C894]
       - [0x2C95C, c, music_plugin_0002C8DC]
       - [0x2CC3C, c, music_plugin_0002CBBC]
