@@ -893,7 +893,23 @@ void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000445E4);
 
+#if FW_VERSION == 100
+extern "C" void png_error(s32, s32);
+extern "C" void func_0002F348(s32 a0, s32 a1, s32 a2);
+void func_0002F348(s32 a0, s32 a1, s32 a2) {
+    s32 *p = *(s32 **)(a0 + 0x414);
+    if ((u32)p[2] < (u32)(p[1] + a2)) {
+        p[3] = 1;
+        png_error(a0, (s32)"Read Error");
+    } else {
+        sce_paf_private_memcpy(a1, p[0], a2);
+        p[0] = p[0] + a2;
+        p[1] = p[1] + a2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002F348);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000445F8);
 
