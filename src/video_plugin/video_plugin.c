@@ -837,8 +837,25 @@ void func_00001D04(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001D04);
 #endif
 
+#if FW_VERSION == 100
+typedef void (*VF_1D34)(void *);
+extern "C" s32 func_00001D34(s32 *a0) {
+    void **o = (void **)a0[12];
+    if (__builtin_expect(o != 0, 0)) {
+        ((VF_1D34)((void **)*o)[1])(o);
+        a0[12] = 0;
+    }
+    a0[9] = 0;
+    a0[11] = 0;
+    a0[10] = 0;
+    return 1;
+}
+#endif
+
 #if FW_VERSION < 271
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001D34);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001D88);
 #endif
@@ -1489,7 +1506,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000036E0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000281C);
+extern const char D_00040AC4[];
+extern const char D_00040AD8[];
+extern "C" s32 func_0000277C(const char *, s32, s32);
+extern "C" s32 func_0000281C(s32 a0, s32 a1) {
+    s32 r = func_0000277C(D_00040AC4, a0, a1);
+    if (r != 0) return r;
+    r = func_0000277C(D_00040AD8, 0, 0);
+    if (r != 0) return r;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
