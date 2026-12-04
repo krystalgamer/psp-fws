@@ -2283,7 +2283,49 @@ s32 UFatDopen(SceIoIob *iob, char *dirname) {
 INCLUDE_ASM("nonmatchings/lfatfs", UFatDopen);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 UFatDclose(void *arg0) {
+    s32 ret;
+    SceUID sema;
+    s32 r;
+    UFatNode *node;
+    register UFatNode *next __asm__("$5");
+    register UFatNode *prev __asm__("$6");
+
+    sema = D_0000D354;
+    ret = sceKernelWaitSema(sema, 1, NULL);
+    if (ret != 0) {
+        Kprintf(D_0000CF5C, D_0000CF6C, ret);
+        Kprintf(D_0000CF9C, "UFatDclose", ret);
+        r = 0x80010005;
+    } else {
+        func_00008914();
+        node = M2C_FIELD(arg0, UFatNode **, 0x10);
+        if (node != NULL) {
+            next = node->next;
+            prev = node->prev;
+            node->unit->nodeCount--;
+            if (next != NULL) {
+                next->prev = prev;
+            } else {
+                D_0000D610 = (void **) prev;
+            }
+            if (node->prev != NULL) {
+                node->prev->next = next;
+            } else {
+                D_0000D60C = next;
+            }
+            node->next = D_0000D614;
+            __asm__ volatile("" ::: "memory");
+            D_0000D614 = node;
+        }
+        func_00008914();
+        sceKernelSignalSema(D_0000D354, 1);
+        r = 0;
+    }
+    return r;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/lfatfs", UFatDclose);
 #endif
 
