@@ -1043,7 +1043,19 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
 
+#if FW_VERSION == 100
+struct V_00070E58 { float v[4]; };
+struct O_00070E58 { void **vt; };
+extern float D_000D98A8;
+extern "C" void func_00070E58_s92(O_00070E58 *o, float a, float b, float c) __asm__("func_00070E58");
+extern "C" void func_00070E58_s92(O_00070E58 *o, float a, float b, float c) {
+    V_00070E58 v; float k = D_000D98A8;
+    v.v[0] = k; v.v[1] = k; v.v[2] = k; v.v[3] = a;
+    ((void (*)(O_00070E58 *, int, int, V_00070E58 *, float, float))(*(void ***)o)[0xC4 / 4])(o, 0x100000E, 4, &v, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E58);
+#endif
 
 #if FW_VERSION != 201
 int paf::PhXmList::SetArrowAlpha(float alpha, float a, float b) {
