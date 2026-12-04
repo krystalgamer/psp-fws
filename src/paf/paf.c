@@ -3897,7 +3897,30 @@ void func_00015614(void *arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/paf", func_00015614);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void fn_15644(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00015644");
+extern "C" void fn_15644(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00009228(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00015644);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_000157C8_h);
@@ -3957,9 +3980,55 @@ void func_00015BE4(struct Unk_func_00015BE4_0 *arg0, struct Unk_func_00015BE4_1 
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00015C30");
+extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00009228(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x28), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00015C30);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void fn_15D28(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00015D28");
+extern "C" void fn_15D28(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00009228(arg0, arg1, &v0)) {
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            s32 o = 0;
+            if (p != 0 && p->type == 9) {
+                o = (s32) p->obj;
+            }
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x2C), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00015D28);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00015EA4);

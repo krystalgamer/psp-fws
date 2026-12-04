@@ -1462,6 +1462,8 @@ enum PSJS_EXCEPTION_TYPE {};
 PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const&);
+extern "C" s32 func_00009228(void *, void *, PSJSValue *);
+void PSJS_ExecFunc(PSJSContext const&, PSJSValue const&, PSJSValue&, int, PSJSValue*, PSJSValue*);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 int PSJS_Free(void*);
 int PSJS_Malloc(unsigned int);

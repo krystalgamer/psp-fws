@@ -3851,6 +3851,8 @@ PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const&, int, PSJSValue*);
 void PSJS_BuildValueImpl_Error(PSJSContext const&, PSJS_EXCEPTION_TYPE, char const*);
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const&);
 void PSJS_BuildValue_TemporaryObject(PSJSContext const&);
+extern "C" s32 func_00008E10(void *, void *, PSJSValue *);
+extern "C" PSJSValue PSJS_BuildValueTmp(PSJSContext const&) __asm__("_Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext");
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const&, PSJSValue&);
 void PSJS_Exec(PSJSContext const&);
 void PSJS_Exec(PSJSContext const&, PSJSValue*);
