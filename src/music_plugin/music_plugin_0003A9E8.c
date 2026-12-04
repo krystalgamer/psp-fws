@@ -1,0 +1,103 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "music_plugin_decls.h"
+
+#if FW_VERSION == 100
+extern "C" void func_00031E7C(void *, s64);
+extern "C" void func_000322B4(void *, s32);
+extern "C" void func_0003C5A8(void *, s32);
+extern "C" void *func_0003A9E8(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x60) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x60));
+    return r;
+}
+
+extern "C" void *func_0003AA4C(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x64) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x64));
+    return r;
+}
+
+extern "C" void *func_0003AAB0(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x68) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x68));
+    return r;
+}
+
+extern "C" void *func_0003AB14(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x6C) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x6C));
+    return r;
+}
+
+extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    s32 v = *(s32 *)(arg0 + 0x5C);
+    func_00031E7C(r, (s64)v);
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003ABD8);
+
+extern "C" void *func_0003ACE8(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x80) < 0) return r;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0x80));
+    return r;
+}
+
+extern "C" void *func_0003AD54(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x7C) < 0) return r;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0x7C));
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003ADC0);
+
+extern "C" void *func_0003AE4C(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x74) == 0) return r;
+    if (arg1 != 4) return r;
+    r = operator new(36);
+    func_0003C5A8(r, *(s32 *)(arg0 + 0x74));
+    return r;
+}
+
+extern "C" void *func_0003AEB0(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x88) < 0) return r;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0x88));
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003AF1C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B014);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B104);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B1B0);
+#endif
