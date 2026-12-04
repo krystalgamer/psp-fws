@@ -22,6 +22,7 @@
   "df_rename": "s32 df_rename(void *iob, const char *oldname);",
   "df_rmdir": "s32 df_rmdir(void *iob, char *name);",
   "func_0000004C": "s32 func_0000004C(s32);",
+  "func_00000554": "s32 func_00000554(char *dst, const char *src, s32 len);",
   "func_00000684": "u32 func_00000684(char **pp);",
   "func_00000768": "void func_00000768(s32 arg0);",
   "func_00001290": "s32 func_00001290(void);",

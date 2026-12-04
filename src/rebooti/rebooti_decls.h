@@ -463,6 +463,7 @@ s32 df_remove(void *iob, char *name);
 s32 df_rename(void *iob, const char *oldname);
 s32 df_rmdir(void *iob, char *name);
 s32 func_0000004C(s32);
+s32 func_00000554(char *dst, const char *src, s32 len);
 u32 func_00000684(char **pp);
 void func_00000768(s32 arg0);
 s32 func_00001290(void);
