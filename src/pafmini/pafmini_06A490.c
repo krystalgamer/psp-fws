@@ -1642,7 +1642,23 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074554);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000745F0);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct V4_0008B0AC { float x, y, z, w; };
+struct W488_0008B0AC { char pad[0x208]; float alpha; float p; V4_0008B0AC col; };
+struct O488_0008B0AC { int a; W488_0008B0AC *w; char p[0x7C]; int c; };
+extern "C" void g_0008B0AC(void *, W488_0008B0AC *, V4_0008B0AC *) __asm__("_ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4");
+extern "C" void f_0008B0AC(char *o) __asm__("func_0008B0AC");
+extern "C" void f_0008B0AC(char *o) {
+    if (!((O488_0008B0AC *)o)->c) return;
+    W488_0008B0AC *w = ((O488_0008B0AC *)o)->w;
+    if (__builtin_expect(!w, 1)) return;
+    V4_0008B0AC c = w->col;
+    c.w *= w->alpha;
+    g_0008B0AC(o + 0x20, w, &c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B0AC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B11C);
 
@@ -1762,7 +1778,23 @@ void func_0008B39C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct V4_0008B3C0 { float x, y, z, w; };
+struct W488_0008B3C0 { char pad[0x208]; float alpha; float p; V4_0008B3C0 col; };
+struct O488_0008B3C0 { int a; W488_0008B3C0 *w; char p[0x7C]; int c; };
+extern "C" void g_0008B3C0(void *, W488_0008B3C0 *, V4_0008B3C0 *) __asm__("func_0003E294");
+extern "C" void f_0008B3C0(char *o) __asm__("func_0008B3C0");
+extern "C" void f_0008B3C0(char *o) {
+    if (!((O488_0008B3C0 *)o)->c) return;
+    W488_0008B3C0 *w = ((O488_0008B3C0 *)o)->w;
+    if (__builtin_expect(!w, 1)) return;
+    V4_0008B3C0 c = w->col;
+    c.w *= w->alpha;
+    g_0008B3C0(o + 0x20, w, &c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B3C0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B430);
 
@@ -2192,7 +2224,22 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9D38);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct V4_0008BE88 { float x, y, z, w; };
+struct W488_0008BE88 { char pad[0x208]; float alpha; float p; V4_0008BE88 col; };
+struct O488_0008BE88 { int a; W488_0008BE88 *w; char p[0x7C]; int c; };
+extern "C" void g_0008BE88(void *, W488_0008BE88 *, V4_0008BE88 *) __asm__("_ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4");
+extern "C" void f_0008BE88(char *o) __asm__("func_0008BE88");
+extern "C" void f_0008BE88(char *o) {
+    W488_0008BE88 *w = ((O488_0008BE88 *)o)->w;
+    if (__builtin_expect(!w, 1)) return;
+    V4_0008BE88 c = w->col;
+    c.w *= w->alpha;
+    g_0008BE88(o + 0x20, w, &c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008BE88);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2302,7 +2349,22 @@ s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1) {
     return 1;
 }
 
+#if FW_VERSION == 100
+struct V4_00075488 { float x, y, z, w; };
+struct W488_00075488 { char pad[0x208]; float alpha; float p; V4_00075488 col; };
+struct O488_00075488 { int a; W488_00075488 *w; };
+extern "C" void g_00075488(void *, W488_00075488 *, V4_00075488 *) __asm__("func_0003E294");
+extern "C" void f_00075488(char *o) __asm__("func_00075488");
+extern "C" void f_00075488(char *o) {
+    W488_00075488 *w = ((O488_00075488 *)o)->w;
+    if (__builtin_expect(!w, 1)) return;
+    V4_00075488 c = w->col;
+    c.w *= w->alpha;
+    g_00075488(o + 0x20, w, &c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075488);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void c_000754F0(void *, int) __asm__("func_0000AC60");
