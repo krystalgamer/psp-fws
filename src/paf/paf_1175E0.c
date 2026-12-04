@@ -268,7 +268,17 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_00110004);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEB2C);
 
+#if FW_VERSION == 100
+void f67500(void *, s32, u8 *) __asm__("func_00167500");
+u32 func_000BEC68(void *a) __asm__("func_000BEC68");
+u32 func_000BEC68(void *a) {
+    u8 b[32];
+    f67500(a, 0x10, b);
+    return b[0] << 24 | b[2] << 16 | b[4] << 8 | b[6];
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEC68);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BECB0);
 

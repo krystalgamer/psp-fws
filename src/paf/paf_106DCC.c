@@ -1001,7 +1001,16 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011690C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+s32 func_000B8E04(s32 *p) __asm__("func_000B8E04");
+s32 func_000B8E04(s32 *p) {
+    s32 r = 0;
+    if (p[0x12] == 0) { p[0x12] = 1; } else { sce_paf_private_printf("FONTCACHE> already locked.\n"); r = -1; }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E04);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000B8E4C(s32 *p) __asm__("func_000B8E4C");

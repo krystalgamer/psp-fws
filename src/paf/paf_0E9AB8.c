@@ -381,9 +381,33 @@ void func_000EA570(struct Unk_func_000EA570_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION == 100
+s32 f8C600(void *, s32, s32) __asm__("func_0008C600");
+s32 func_000EA5BC(char *p, s32 a, s32 c) __asm__("func_000EA5BC");
+s32 func_000EA5BC(char *p, s32 a, s32 c) {
+    if ((u16)c == 0xA) {
+        void *o = *(void **)(p + 0x6FC);
+        return (*(s32 (**)(void *, s32, s32))(*(char **)o + 0xA8))(o, a, 0);
+    }
+    return f8C600(p, a, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA5BC);
+#endif
 
+#if FW_VERSION == 100
+s32 f8C8F4(void *, s32, s32) __asm__("func_0008C8F4");
+s32 func_000EA604(char *p, s32 a, s32 c) __asm__("func_000EA604");
+s32 func_000EA604(char *p, s32 a, s32 c) {
+    if ((u16)c == 0xA) {
+        void *o = *(void **)(p + 0x6FC);
+        return (*(s32 (**)(void *, s32, s32))(*(char **)o + 0xB0))(o, a, 0);
+    }
+    return f8C8F4(p, a, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA604);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

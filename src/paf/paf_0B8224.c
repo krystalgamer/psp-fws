@@ -221,7 +221,19 @@ s32 InputDevice_PspPad_Get(void) {
     return D_001A5280;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceHprmReadLatch(u32 *);
+extern u32 g8EF0 __asm__("D_001A52D8");
+u32 func_000B8EF0() __asm__("func_000B8EF0");
+u32 func_000B8EF0() {
+    u32 b[4];
+    if (sceHprmReadLatch(b) == 0) return g8EF0;
+    g8EF0 = b[2] & ~b[1];
+    return g8EF0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8EF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8F38);
 
