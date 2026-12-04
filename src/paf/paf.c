@@ -395,7 +395,13 @@ void func_00001BE0(void *arg0, void *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_000023F0() __asm__("func_000023F0");
+void func_00002000(void) __asm__("func_00002000");
+void func_00002000(void) { func_000023F0(); }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00002000);
+#endif
 
 #if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/paf", func_0000202C);
@@ -1595,7 +1601,13 @@ void func_0000C450(void **arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/paf", func_0000C480);
 
+#if FW_VERSION == 100
+void func_0000CC60(s32 **) __asm__("func_0000CC60");
+void func_0000C4D0(s32 **a, s32 **b) __asm__("func_0000C4D0");
+void func_0000C4D0(s32 **a, s32 **b) { *a = *b; func_0000CC60(a); }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C4D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000C4F0);
 
@@ -1729,7 +1741,13 @@ void func_0000CAD4(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CAD4);
 #endif
 
+#if FW_VERSION == 100
+void func_0000CC88() __asm__("func_0000CC88");
+void func_0000CB2C(void) __asm__("func_0000CB2C");
+void func_0000CB2C(void) { func_0000CC88(); }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CB2C);
+#endif
 
 #if FW_VERSION < 260
 void func_0000CB58(void *arg0) __asm__("func_0000CB58");
@@ -1741,7 +1759,13 @@ void func_0000CB58(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CB58);
 #endif
 
+#if FW_VERSION == 100
+void func_0000CD20() __asm__("func_0000CD20");
+void func_0000CBB0(void) __asm__("func_0000CBB0");
+void func_0000CBB0(void) { func_0000CD20(); }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CBB0);
+#endif
 
 #if FW_VERSION < 260
 void func_0000CBDC(void *arg0) __asm__("func_0000CBDC");
@@ -1753,9 +1777,20 @@ void func_0000CBDC(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000CBDC);
 #endif
 
+#if FW_VERSION == 100
+void func_0000CDA8() __asm__("func_0000CDA8");
+void func_0000CC34(void) __asm__("func_0000CC34");
+void func_0000CC34(void) { func_0000CDA8(); }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC34);
+#endif
 
+#if FW_VERSION == 100
+void func_0000CC60(s32 **p) __asm__("func_0000CC60");
+void func_0000CC60(s32 **p) { s32 *q = *p; if (q != 0) q[1] = q[1] + 1; }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC60);
+#endif
 
 #if FW_VERSION < 260 || FW_VERSION == 282
 #if FW_VERSION < 260
@@ -1849,7 +1884,12 @@ void func_0000D1C0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf", func_0000D204);
 
+#if FW_VERSION == 100
+void func_0000D2DC(s32 **p) __asm__("func_0000D2DC");
+void func_0000D2DC(s32 **p) { s32 *q = *p; if (q != 0) q[1] = q[1] + 1; }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D2DC);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000CBEC);
@@ -2674,7 +2714,13 @@ void func_00010774(s32 arg0) {
     func_00010790();
 }
 
+#if FW_VERSION == 100
+void func_000102CC() __asm__("func_000102CC");
+void func_00010790(void) __asm__("func_00010790");
+void func_00010790(void) { func_000102CC(); }
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00010790);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_000106AC);

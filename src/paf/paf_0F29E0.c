@@ -1930,7 +1930,13 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A2128);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEDBC);
 #endif
 
+#if FW_VERSION == 100
+void func_000CE728(s32, s32, u8) __asm__("func_000CE728");
+void func_000FEE04(char *p, s32 a, u8 b) __asm__("func_000FEE04");
+void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEE04);
+#endif
 
 #if FW_VERSION < 282
 void func_000FEE24(struct Unk_func_000FEE24_0 *arg0) {

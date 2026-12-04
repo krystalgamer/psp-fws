@@ -15,7 +15,12 @@ void func_00106A8C(struct Unk_func_00106A8C_0 *arg0, float farg0) {
     }
 }
 
+#if FW_VERSION == 100
+float func_00106ABC(char *p) __asm__("func_00106ABC");
+float func_00106ABC(char *p) { char *q = *(char **)(p + 0x1C); if (q == 0) return 0.0f; return *(float *)(q + 0x14C); }
+#else
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106ABC);
+#endif
 
 void func_00106AD4(struct Unk_func_00106AD4_0 *arg0, float farg0) {
     s32 temp_v0;

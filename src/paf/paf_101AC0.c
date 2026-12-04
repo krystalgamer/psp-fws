@@ -380,7 +380,13 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BEE8);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 282
+#if FW_VERSION == 100
+void func_0000D2DC(s32 **) __asm__("func_0000D2DC");
+void func_00103654(s32 **a, s32 **b) __asm__("func_00103654");
+void func_00103654(s32 **a, s32 **b) { *a = *b; func_0000D2DC(a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103654);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

@@ -77,7 +77,13 @@ void func_00027AE4(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AE4);
 #endif
 
+#if FW_VERSION == 100
+void func_0002802C() __asm__("func_0002802C");
+void func_00027AF4(void) __asm__("func_00027AF4");
+void func_00027AF4(void) { func_0002802C(); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027B10);
 
