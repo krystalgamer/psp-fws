@@ -1123,7 +1123,18 @@ void func_00031F9C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
+#if FW_VERSION == 100
+typedef s32 (*VF31FB8)(void *, s32, s32, s32);
+extern "C" s32 func_00031FB8(void **a0, s32 a1, s32 a2, u8 a3) {
+    register s32 r __asm__("$7") = -1;
+    if (__builtin_expect(a1 == 0, 1)) {
+        r = ((VF31FB8)(*(void ***)a0)[3])(a0, a2, a3, -1);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00031FB8);
+#endif
 
 s32 func_00031FFC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 != 0) {
@@ -1637,7 +1648,18 @@ s32 func_000349A0(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_000349AC);
 
+#if FW_VERSION == 100
+extern "C" void func_00034B74(s32 a0) {
+    s32 *o = (s32 *)D_00046374;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = *(void ***)o;
+        o[5] = a0;
+        ((void (*)(void *))vt[2])(o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034B74);
+#endif
 
 s32 func_00034BB8(s32 arg0) {
     s32 temp_v0;
