@@ -1290,13 +1290,128 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116BF4);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116CE8);
 
+#if FW_VERSION == 100
+struct S_886C0 {
+    char pad[0x34];
+    void *(*alloc)(s32);
+    void (*release)(void *);
+    void (*copy)(void *, s32, s32);
+    s32 count;
+};
+struct N_886C0 {
+    s32 id;
+    char pad[0x10];
+    s32 size;
+    void *data;
+};
+extern "C" s32 f_886C0(S_886C0 *p, N_886C0 *n, s32 src, s32 size) __asm__("func_00116D44");
+extern "C" s32 f_886C0(S_886C0 *p, N_886C0 *n, s32 src, s32 size) {
+    if (!p) return -1;
+    if (!n) return -1;
+    if (n->data) p->release(n->data);
+    void *d = p->alloc(size);
+    n->data = d;
+    if (!d) {
+        func_00116AA0((s32) p, (s32) n);
+        return -1;
+    }
+    p->copy(d, src, size);
+    s32 c = p->count + 1;
+    n->size = size;
+    p->count = c;
+    n->id = c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116D44);
+#endif
 
+#if FW_VERSION == 100
+struct N_88790 {
+    s32 id;
+    char pad[0x18];
+    s32 size;
+    void *data;
+};
+extern "C" s32 f_88790(S_886C0 *p, N_88790 *n, s32 src, s32 size) __asm__("func_00116E14");
+extern "C" s32 f_88790(S_886C0 *p, N_88790 *n, s32 src, s32 size) {
+    if (!p) return -1;
+    if (!n) return -1;
+    if (n->data) p->release(n->data);
+    void *d = p->alloc(size);
+    n->data = d;
+    if (!d) {
+        func_00116AA0((s32) p, (s32) n);
+        return -1;
+    }
+    p->copy(d, src, size);
+    s32 c = p->count + 1;
+    n->size = size;
+    p->count = c;
+    n->id = c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116E14);
+#endif
 
+#if FW_VERSION == 100
+struct N_88860 {
+    s32 id;
+    char pad[0x20];
+    s32 size;
+    void *data;
+};
+extern "C" s32 f_88860(S_886C0 *p, N_88860 *n, s32 src, s32 size) __asm__("func_00116EE4");
+extern "C" s32 f_88860(S_886C0 *p, N_88860 *n, s32 src, s32 size) {
+    if (!p) return -1;
+    if (!n) return -1;
+    if (n->data) p->release(n->data);
+    void *d = p->alloc(size);
+    n->data = d;
+    if (!d) {
+        func_00116AA0((s32) p, (s32) n);
+        return -1;
+    }
+    p->copy(d, src, size);
+    s32 c = p->count + 1;
+    n->size = size;
+    p->count = c;
+    n->id = c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116EE4);
+#endif
 
+#if FW_VERSION == 100
+struct N_88930 {
+    s32 id;
+    char pad[0x28];
+    s32 size;
+    void *data;
+};
+extern "C" s32 f_88930(S_886C0 *p, N_88930 *n, s32 src, s32 size) __asm__("func_00116FB4");
+extern "C" s32 f_88930(S_886C0 *p, N_88930 *n, s32 src, s32 size) {
+    if (!p) return -1;
+    if (!n) return -1;
+    if (n->data) p->release(n->data);
+    void *d = p->alloc(size);
+    n->data = d;
+    if (!d) {
+        func_00116AA0((s32) p, (s32) n);
+        return -1;
+    }
+    p->copy(d, src, size);
+    s32 c = p->count + 1;
+    n->size = size;
+    p->count = c;
+    n->id = c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116FB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00117084);
 
