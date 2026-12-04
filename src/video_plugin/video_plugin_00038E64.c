@@ -228,11 +228,55 @@ s32 VidQueOwner_68::Post_0003B044() {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct PsArr { s32 *data; s32 cap; volatile s32 count; u8 pad[0xC]; CMutex mx; };
+#define PS_ARR_REMOVE(NAME, AOFF, MASK, MOFF) \
+extern "C" s32 NAME(char *t, char *m) { \
+    CMutex *mx = (CMutex *)(t + 0x9C); \
+    mx->Lock(); \
+    PsArr *arr = (PsArr *)(t + AOFF); \
+    arr->mx.Lock(); \
+    for (u32 i = 0; i < (u32)arr->count; i++) { \
+        if (arr->data[i] == (s32)m) { \
+            s32 n = arr->count; \
+            arr->count--; \
+            s32 c = arr->count; \
+            s32 last = arr->data[n - 1]; \
+            arr->data[i] = last; \
+            arr->data[c] = (s32)m; \
+            break; \
+        } \
+    } \
+    arr->mx.Unlock(); \
+    *(u32 *)(t + 0x778) &= ~(u32)MASK; \
+    mx->Unlock(); \
+    CMsg msg; \
+    msg.type = 3; \
+    msg.arg0 = *(s32 *)(m + MOFF); \
+    msg.arg1 = 0; \
+    msg.arg2 = 0; \
+    ((CMsgQue *)(t + 0x68))->Push(&msg); \
+    return 0; \
+}
+#endif
+
+#if FW_VERSION == 100
+PS_ARR_REMOVE(func_0003B07C, 0x848, 1, 0x10)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B07C);
+#endif
 
+#if FW_VERSION == 100
+PS_ARR_REMOVE(func_0003B17C, 0x8D8, 2, 0x8)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B17C);
+#endif
 
+#if FW_VERSION == 100
+PS_ARR_REMOVE(func_0003B27C, 0x920, 4, 0x8)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B27C);
+#endif
 
 s32 func_0003B37C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x94) = arg1;
