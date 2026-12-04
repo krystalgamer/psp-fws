@@ -878,7 +878,15 @@ s32 func_0001CC08(s32 arg0) {
     return (arg0 & 0xFFFF) == 3;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001CC18);
+s32 func_0001CC18(u16 a) {
+    s32 r;
+    switch (a) {
+    case 0: r = 1; break;
+    case 1: r = 2; break;
+    default: r = 0; break;
+    }
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1ED8);
 
