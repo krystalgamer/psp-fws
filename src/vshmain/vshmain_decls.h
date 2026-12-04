@@ -2292,7 +2292,7 @@ void func_00003C78(s32 arg0);
 void func_00003C94(s32 arg0);
 void func_00003CB0(void);
 s32 func_00003CCC(void *sf, const char *key, void *value);
-M2C_UNK func_00003D18(M2C_UNK, M2C_UNK);
+void func_00003D18(s32 init, s32 prio);
 void func_00003DFC(void);
 void func_00003E1C(void);
 s32 func_00003E3C(s32);

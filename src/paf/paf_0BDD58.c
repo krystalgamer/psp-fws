@@ -215,7 +215,21 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069170);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069234);
 
+#if FW_VERSION == 100
+s32 f69280d(char *p, s32 id, float v) __asm__("func_00069280");
+s32 f69280d(char *p, s32 id, float v) {
+    s32 r;
+    if (id < 0xD) {
+        r = ((paf::PhSRender *)*(char **)(p + 8))->SetStyle(id, v);
+    } else {
+        r = -1;
+        if (id == 0x14) { *(float *)(p + 0x10) = v; r = 0; }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069280);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -235,9 +249,29 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000693F8);
 
+#if FW_VERSION == 100
+s32 func_0006946C(char *p, s32 id, u8 *out) __asm__("func_0006946C");
+s32 func_0006946C(char *p, s32 id, u8 *out) {
+    s32 r;
+    if (id < 0xD) r = ((paf::PhSRender *)*(char **)(p + 8))->GetStyle(id, *(bool *)out);
+    else { r = -1; if (id == 0xD) { *out = p[0xC]; r = 0; } }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_0006946C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000694B4(char *p, s32 id, float *out) __asm__("func_000694B4");
+s32 func_000694B4(char *p, s32 id, float *out) {
+    s32 r;
+    if (id < 0xD) r = ((paf::PhSRender *)*(char **)(p + 8))->GetStyle(id, *out);
+    else { r = -1; if (id == 0x14) { *out = *(float *)(p + 0x10); r = 0; } }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000694B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000694FC);
 #endif

@@ -770,7 +770,15 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D7C);
 
+#if FW_VERSION == 100
+s32 func_00113DE4(char *p, s32 id, s32 v) __asm__("func_00113DE4");
+s32 func_00113DE4(char *p, s32 id, s32 v) {
+    if (id == 0x4C) return ((paf::PhSRender *)(p + 0x1B0))->SetStyle(6, v);
+    return (*(s32 (**)(void *, s32, s32))(*(char **)p + 0x10))(p, id, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113DE4);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010C720);
@@ -933,7 +941,19 @@ s32 func_001167F4(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001167FC);
 
+#if FW_VERSION == 100
+void f1169D8(void *) __asm__("func_001169D8");
+void func_00116858(char *p) __asm__("func_00116858");
+void func_00116858(char *p) {
+    if (p) {
+        f1169D8(p);
+        (*(void (**)(void *))(p + 0x38))(*(void **)(p + 0x4C));
+        (*(void (**)(void *))(p + 0x38))(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116858);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011689C);
 
@@ -983,7 +1003,16 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011690C);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E04);
 
+#if FW_VERSION == 100
+s32 func_000B8E4C(s32 *p) __asm__("func_000B8E4C");
+s32 func_000B8E4C(s32 *p) {
+    s32 r = 0;
+    if (p[0x12]) { p[0x12] = 0; } else { sce_paf_private_printf("FONTCACHE> already unlocked.\n"); r = -1; }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E4C);
+#endif
 #endif
 
 #if FW_VERSION == 271
