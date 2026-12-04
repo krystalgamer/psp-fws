@@ -1333,7 +1333,26 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002464);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_00002F1C);
+struct Ss_2F1C { char *d; int n; };
+extern "C" void fs_2F1C(void *) __asm__("sce_paf_private_free2");
+extern "C" void *ms_2F1C(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void cs_2F1C(void *, void *, unsigned) __asm__("sce_paf_private_memcpy");
+extern "C" Ss_2F1C *fz_2F1C(Ss_2F1C *t, Ss_2F1C *o) __asm__("func_00002F1C");
+extern "C" Ss_2F1C *fz_2F1C(Ss_2F1C *t, Ss_2F1C *o) {
+    if (t->d != (char*)&D_000E6030) fs_2F1C(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_000E6030;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)ms_2F1C(n + 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    cs_2F1C(p, o->d, m + 1);
+    return t;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000024B4);
