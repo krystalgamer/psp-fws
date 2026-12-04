@@ -7507,7 +7507,7 @@ s32 func_000B7FA0(void);
 s32 func_000B8040(void);
 s32 func_000B8704(void);
 void func_000B8808(void);
-void func_000B8A98(s32 arg0);
+s32 func_000B8A98(u16 arg0);
 void func_000B8B14(s32 arg0, s32 arg1);
 s16 func_000B8C40(u8 *arg0, u8 *arg1);
 void func_000B8CE4(void);
