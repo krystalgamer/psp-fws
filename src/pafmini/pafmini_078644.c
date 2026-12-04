@@ -15,7 +15,18 @@ s32 func_00078644(struct Unk_func_00078644_0 *arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 c_00078678(void *) __asm__("func_0004B880");
+extern "C" s32 func_00078678_s92(char *p) __asm__("func_00078678");
+extern "C" s32 func_00078678_s92(char *p) {
+    void *q = *(void **)(p + 0x1C);
+    s32 r = -1;
+    if (q) r = c_00078678(q);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078644", func_00078678);
+#endif
 
 s32 func_000786AC(struct Unk_func_000786AC_0 *arg0, s32 arg1) {
     s32 temp_v0;

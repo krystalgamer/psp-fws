@@ -321,7 +321,20 @@ void func_000672F4(struct Unk_func_000672F4_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+struct S_00067304 { void *p; s32 n; };
+extern "C" void fr_00067304(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_00067304_s92(S_00067304 *t) __asm__("func_00067304");
+extern "C" void func_00067304_s92(S_00067304 *t) {
+    void *p = t->p;
+    if (p) {
+        for (s32 i = t->n - 1; i >= 0; i--) {}
+        fr_00067304(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067304);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
 
