@@ -4098,4 +4098,6 @@ extern "C" void func_00011524_a(s32) __asm__("func_00011524");
 
 extern "C" void func_00001CD4_a(void *, s32, s32) __asm__("func_00001CD4");
 
+extern "C" void func_00012B90(s32, s32);
+
 #endif

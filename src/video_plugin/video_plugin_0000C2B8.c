@@ -1206,7 +1206,16 @@ void func_00012934(s32 arg0, void *arg1, void *arg2) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012A00);
 
+#if FW_VERSION == 100
+extern "C" void func_00012B54_v100(s32 a0, s32 *a1) __asm__("func_00012B54");
+void func_00012B54_v100(s32 a0, s32 *a1) {
+    if (a1[0] & 8) {
+        if (*(s32 *)(a0 + 0x24) != 0) func_00012B90(a0, a1[4]);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B54);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B90);
 
