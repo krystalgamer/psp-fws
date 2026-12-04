@@ -214,9 +214,71 @@ s32 func_00010DB8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010E04);
+#if FW_VERSION == 100
+s32 func_00010E04(s32 a0, s32 a1) {
+    Class_000201C8 *self = (Class_000201C8 *) a0;
+    const char *page = (const char *) a1;
+    VStrArray *a = &self->unk20;
+    s32 root;
 
+    if (a->count == 0) {
+        Str_0000053C s;
+        ((VStr *) &s)->Assign(page);
+        a->PushBack(*(VStr *) &s);
+    } else {
+        VStr *top = self->unk20.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
+            Str_0000053C s;
+            ((VStr *) &s)->Assign(page);
+            a->PushBack(*(VStr *) &s);
+        }
+    }
+    ((paf::View *) self->unk4)->PageOpen(page, 0, 0);
+    root = ((paf::View *) self->unk4)->PageRoot(page);
+    if (root != 0) {
+        self->unk1C = root;
+        ((paf::View *) self->unk4)->PageActivate(page);
+    } else {
+        VStr *top = self->unk20.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
+            func_00011294(a);
+        }
+    }
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010E04);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00010F10(s32 a0) {
+    Class_000201C8 *self = (Class_000201C8 *) a0;
+    VStrArray *a = &self->unk20;
+
+    if ((u32) a->count < 2) {
+        (*(s32 (***)(Class_000201C8 *, s32)) self)[5](self, 2);
+    } else {
+        VStr *top = self->unk20.data + a->count;
+        const char *name;
+        s32 page;
+
+        ((paf::View *) self->unk4)->PageClose(top[-1].buf);
+        func_00011294(a);
+        VStr *top2 = self->unk20.data + a->count;
+        name = top2[-1].buf;
+        page = ((paf::View *) self->unk4)->PageRoot(name);
+        if (__builtin_expect(page != 0, 1)) {
+            self->unk1C = page;
+            ((paf::View *) self->unk4)->PageActivate(name);
+        } else {
+            self->unk1C = 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010F10);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010FD4);
 
