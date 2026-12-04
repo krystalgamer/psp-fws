@@ -1581,6 +1581,7 @@ public:
     s32 unk8;
     VStr &operator=(const VStr &o);
     VStr &Assign(const char *s) __asm__("func_0001130C");
+    VStr &Assign(const char *s, s32 n) __asm__("func_00000890");
 };
 #endif
 

@@ -588,7 +588,14 @@ s32 func_0000094C(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_0001130C);
+// symbol: func_0001130C
+VStr &VStr::Assign(const char *s) {
+    s32 n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
+    }
+    return Assign(s, n);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000890);
 #endif
