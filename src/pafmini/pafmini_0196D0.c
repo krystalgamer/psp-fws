@@ -1312,7 +1312,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", png_create_info_struct);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003FAC0);
 
+#if FW_VERSION == 100
+void func_0001F5D0(s32 arg0) {
+    func_0001F5F4(&arg0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001F5D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001F5F4);
 

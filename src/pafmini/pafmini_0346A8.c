@@ -1364,7 +1364,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004077C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040808);
 
+#if FW_VERSION == 100
+void func_000408AC(void *arg0, s32 arg1) {
+    func_00040A0C((char *) arg0 + 0x1B4, &arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000408AC);
+#endif
 
 void func_000408D0(struct Unk_func_000408D0_0 *arg0) {
     arg0->unk0 = 0;

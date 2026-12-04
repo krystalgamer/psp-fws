@@ -2825,7 +2825,17 @@ u8 func_00027650(void) {
     return D_0010F1C8;
 }
 
+#if FW_VERSION == 100
+s32 func_0002765C(s32 *arg0, s32 *arg1) {
+    s32 a = D_0010F1C0;
+    s32 b = D_0010DDEC;
+    *arg0 = a;
+    *arg1 = b;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002765C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
