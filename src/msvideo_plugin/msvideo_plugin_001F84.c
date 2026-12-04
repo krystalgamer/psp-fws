@@ -730,7 +730,19 @@ u8 func_00004F24(struct Unk_func_00004F24_0 *arg0) {
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+extern "C" void func_00004F2C(s32 a0, s32 a1, s32 a2) {
+    u8 v = a2;
+    switch (a1) {
+    case 3: *(u8 *)(a0 + 0x37) = v; return;
+    case 2: *(u8 *)(a0 + 0x35) = v; return;
+    case 0: *(u8 *)(a0 + 0x36) = v; return;
+    case 1: *(u8 *)(a0 + 0x34) = v; return;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004F2C);
+#endif
 #endif
 
 #if FW_VERSION == 103
