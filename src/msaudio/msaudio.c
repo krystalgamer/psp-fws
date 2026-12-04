@@ -1073,7 +1073,30 @@ end:
 INCLUDE_ASM("nonmatchings/msaudio", func_000061E4);
 #endif
 
-INCLUDE_ASM("nonmatchings/msaudio", func_0000637C);
+s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+{
+	u32 tmp[2];
+	s32 ret;
+	s32 skip;
+
+	skip = (kicv < 0 || rnd == 0);
+	ret = 0;
+	if (!skip) {
+		out[0] = *(u32 *)(page + 0xFFC);
+		if (kicv >= 0) {
+			ret = func_00005C18((s32)tmp, page, (u8 *)out, a3, kicv, 1);
+			if (ret < 0)
+				return ret;
+			out[6] = tmp[0];
+			out[7] = tmp[1];
+		}
+		out[1] = rnd;
+		ret = sceMgrMSWritePoolPage(a0, out);
+		if (ret > skip)
+			ret = skip;
+	}
+	return ret;
+}
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msaudio", D_00003050);
