@@ -8,6 +8,11 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
+#if FW_VERSION == 100
+struct PsLN { s32 v; PsLN *next; };
+struct PsLL { s32 p0; s32 count; PsLN *head; };
+#endif
+
 s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
 s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
@@ -3373,7 +3378,34 @@ __asm__(".globl _ZTV14Class_00043828\n_ZTV14Class_00043828 = D_00043828 - 8\n");
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000252B0);
 
+#if FW_VERSION == 100
+extern "C" void func_00025380_a(PsLL *l, s32 v) __asm__("func_00025380");
+extern "C" void func_00025380_a(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025380);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_0004386C);
 
