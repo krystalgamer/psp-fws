@@ -10090,7 +10090,7 @@ s32 func_0012629C(s32, s32, s32, s32, s32);
 void func_001263EC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 s32 func_001269B8(void);
 void func_001271C8(void);
-M2C_UNK func_00127218(...);
+void func_00127218(void);
 s32 func_00127568(s32, s32, s32, s32);
 s32 func_00127880(...);
 s32 func_001278D0(void);
