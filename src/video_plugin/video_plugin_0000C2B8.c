@@ -1600,7 +1600,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000160E0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001629C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016348);
+extern "C" void h3_a(s32) __asm__("func_00005884");
+extern "C" void h3_b(void) __asm__("func_00011CA8");
+extern "C" void func_00016348(void) {
+    h3_b();
+    if (D_00045B60 != 0) h3_a(D_00045B60);
+}
 
 void func_00016384(void *arg0, s32 arg1, void *arg2) {
     void *temp_a0;
@@ -1724,9 +1729,23 @@ void func_00016924(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void h1_a(s32) __asm__("func_00014948");
+extern "C" void func_00016958(void) {
+    if (D_00045B40 != 0) h1_a(D_00045B40);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016958);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void h2_a(s32) __asm__("func_00005884");
+extern "C" void func_0001698C(void) {
+    if (D_00045B40 != 0) h2_a(D_00045B40);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001698C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000169C0);
 
@@ -2134,7 +2153,10 @@ void func_0001AEF0(void *arg0, void *arg1) {
     func_00017C44(M2C_FIELD(arg1, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0), (s32) M2C_FIELD(arg0, u8 *, 4));
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001AF18);
+extern "C" void g1_a(s32) __asm__("func_00017B94");
+extern "C" void func_0001AF18(void *a0, void *a1) {
+    g1_a(M2C_FIELD(a1, s32 *, 0x28));
+}
 
 void func_0001AF38(s32 arg0, void *arg1) {
     func_00017BD0(M2C_FIELD(arg1, s32 **, 0x28), 1);
@@ -2671,7 +2693,18 @@ s32 func_0001FEF8(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FF00(s32 b0, s32 b1) {
+    void *a0 = (void *)b0; s32 *a1 = (s32 *)b1;
+    if (__builtin_expect(a1 != 0, 1)) {
+        s32 *p = M2C_FIELD(a0, s32 **, 0x768);
+        *a1 = ((s32 (*)(s32 *))(*(s32 **)p)[2])(p);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FF00);
+#endif
 
 s32 func_0001FF40(s32 arg0) {
     __asm__ volatile("");
