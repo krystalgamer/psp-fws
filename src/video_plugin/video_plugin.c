@@ -3200,11 +3200,17 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000A488);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000A584);
 
+#if FW_VERSION == 100
+Class_00041910::~Class_00041910() {
+    D_00045A74 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00041910D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00041910D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00041910D0Ev);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041584);
 

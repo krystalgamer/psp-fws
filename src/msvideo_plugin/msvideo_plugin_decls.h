@@ -683,10 +683,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064AA0 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00064AA0 : public Class_00064400 {
 public:
     virtual ~Class_00064AA0();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -736,14 +738,55 @@ public:
     virtual ~Class_00048C70();
     virtual void vf5();
 };
+
+class Class_00064AA0 : public Class_00064400, public Class_00064420 {
+public:
+    u8 pad3C[0x1C];
+    Class_000644E8 m58;
+    u8 pad5C[0x110 - 0x5C];
+    Cx_00064AD8 m110;
+    u8 pad11C[8];
+    Cx_00064AD8 m124;
+    virtual ~Class_00064AA0();
+    virtual void vf5();
+};
+
+class Class_00064B30 : public Class_00064400, public Class_00064420 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    W8 m4C;
+    Class_000493E0 m54;
+    u8 pad58[0x88 - 0x58];
+    Cx_00064AD8 m88;
+    virtual ~Class_00064B30();
+    virtual void vf5();
+};
+
+void free_a(void *) __asm__("sce_paf_private_free");
+
+class Cp_paf {
+public:
+    void *p;
+    s32 pad4[5];
+    Class_000644E8 m18;
+    s32 pad1C;
+    ~Cp_paf() { free_a(p); }
+};
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064B30 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00064B30 : public Class_00064400 {
 public:
     virtual ~Class_00064B30();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -756,10 +799,29 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064BB8 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_00064BB8 : public Class_00064400, public Class_00064420 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x108 - 0x4C];
+    Cp_paf m108;
+    Cx_00064AD8 m128;
+    virtual ~Class_00064BB8();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+};
+#else
 class Class_00064BB8 {
 public:
     virtual ~Class_00064BB8();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -799,6 +861,17 @@ public:
 /* primary base at 0, secondary at PAF_BASE_SIZE (vptr label+0x2C: 9 primary slots) */
 class Class_00064CE0 : public Class_00064400, public Class_00064420 {
 public:
+#if FW_VERSION == 100
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x140 - 0x4C];
+    Cp_paf m140;
+    Cx_00064AD8 m160;
+#endif
     virtual ~Class_00064CE0();
     virtual void vf5();
     virtual void vf6();
@@ -833,8 +906,24 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064D88 is data (vptr = label - 8 + 8) */
-class Class_00064D88 : public Class_00064400 {
+class Class_00064D88 : public Class_00064400
+#if FW_VERSION == 100
+    , public Class_00064420
+#endif
+{
 public:
+#if FW_VERSION == 100
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x1E0 - 0x4C];
+    Cp_paf m1E0;
+    Cx_00064AD8 m200;
+    virtual void vf5();
+#endif
     virtual ~Class_00064D88();
 };
 #endif

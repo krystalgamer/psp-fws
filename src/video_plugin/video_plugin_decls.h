@@ -275,8 +275,31 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00041910 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Rc_paf {
+public:
+    virtual ~Rc_paf();
+    s32 ref;
+};
+
+class RcPtr_paf {
+public:
+    Rc_paf *p;
+    ~RcPtr_paf() {
+        if (p) {
+            if (--p->ref <= 0) delete p;
+        }
+    }
+};
+#endif
+
 class Class_00041910 : public Class_00042AE0 {
 public:
+#if FW_VERSION == 100
+    u8 pad4[0x8C - 4];
+    RcPtr_paf m8C[14];
+    RcPtr_paf mC4[14];
+#endif
     virtual ~Class_00041910();
 };
 #endif
@@ -488,10 +511,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00043B00 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00043B00 : public Class_000440B8 {
 public:
     virtual ~Class_00043B00();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -552,10 +577,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00043A60 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00043A60 : public Class_00043FD0 {
 public:
     virtual ~Class_00043A60();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -597,6 +624,67 @@ public:
     virtual ~Class_00043B98();
     virtual void v4();
     virtual void v2();
+};
+
+void free_a(void *) __asm__("sce_paf_private_free");
+
+class Cp_paf {
+public:
+    void *p;
+    s32 pad4[5];
+    Class_00044158 m18;
+    s32 pad1C;
+    ~Cp_paf() { free_a(p); }
+};
+
+class Class_00043A60 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_00044158 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x1E0 - 0x4C];
+    Cp_paf m1E0;
+    Cx_00043A98 m200;
+    virtual void v5();
+    virtual ~Class_00043A60();
+};
+
+class Class_00044EB8 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_00044158 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x108 - 0x4C];
+    Cp_paf m108;
+    Cx_00043A98 m128;
+    virtual ~Class_00044EB8();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+
+class Class_00043B00 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_00044158 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x140 - 0x4C];
+    Cp_paf m140;
+    Cx_00043A98 m160;
+    virtual ~Class_00043B00();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
 };
 #endif
 
@@ -776,10 +864,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00044EB8 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00044EB8 : public Class_000440B8 {
 public:
     virtual ~Class_00044EB8();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
