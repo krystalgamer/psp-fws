@@ -588,7 +588,14 @@ s32 func_0000094C(void *arg0) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_0001130C);
+// symbol: func_0001130C
+VStr &VStr::Assign(const char *s) {
+    s32 n = 0;
+    if (s != 0) {
+        n = sce_paf_private_strlen(s);
+    }
+    return Assign(s, n);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000890);
 #endif
@@ -1486,7 +1493,23 @@ void func_00003B18(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
+#if FW_VERSION == 100
+extern "C" void func_0000882C(s32, s32, void *);
+extern "C" void func_000062DC(s32, s32, void *);
+extern "C" void func_00003B70(s32 arg0, s32 arg1) {
+    func_00010104(3, 1);
+    switch (M2C_FIELD(M2C_FIELD(D_00022EE0, void **, 0x1C), s32 *, 0x30)) {
+    case 1:
+        func_0000882C(arg0, arg1, D_00022EE0);
+        break;
+    case 0:
+        func_000062DC(arg0, arg1, D_00022EE0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003B70);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -2195,7 +2218,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000054FC);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005DE4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
+extern "C" void func_00006080(s32 arg0, VWStr *arg1, s32 arg2) {
+    u16 sp10[8];
+    s32 sp20[4];
+    sce_paf_private_swprintf(sp10, 5, D_00021DF0, arg2);
+    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(sp20, arg0, sp10, 0, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = *(VWStr *) sp20;
+    ((Str_000020C4 *) sp20)->~Str_000020C4();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00006080);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000609C);
@@ -2644,7 +2679,25 @@ void func_00005DEC(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_000126DC(void *, s32);
+extern "C" void func_00005E68(void *arg0, s32 arg1) {
+    void **temp_v0 = M2C_FIELD(arg0, void ***, 0x50);
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        M2C_FIELD(*temp_v0, void (**)(void **), 4)(temp_v0);
+        M2C_FIELD(arg0, void ***, 0x50) = NULL;
+    }
+    temp_v0 = M2C_FIELD(arg0, void ***, 0x58);
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        M2C_FIELD(*temp_v0, void (**)(void **), 4)(temp_v0);
+        M2C_FIELD(arg0, void ***, 0x58) = NULL;
+    }
+    func_00005DEC((s32) arg0, M2C_FIELD(arg0, s32 *, 0x38), arg1);
+    func_000126DC(arg0, arg1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005E68);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2675,7 +2728,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005EF8);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_00003F78(void);
+extern "C" void c22488_5F3C(void *) __asm__("_ZN14Class_00022488C1Ev");
+extern "C" s32 func_00005F3C(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x10) < M2C_FIELD(arg0, s32 *, 0x3C)) {
+        void *o = operator new(0xA44);
+        c22488_5F3C(o);
+        if (o != 0) {
+            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00003F78);
+        }
+        return 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005F3C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

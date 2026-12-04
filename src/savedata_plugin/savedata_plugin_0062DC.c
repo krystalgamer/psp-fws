@@ -97,7 +97,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007E9C);
+extern "C" s32 func_00012D18(s32);
+extern "C" s32 func_00007E9C(void *arg0, s32 arg1) {
+    if (arg0 == NULL) return -1;
+    if (Job_isCanceled(arg1) != 0) return -1;
+    s32 t = func_00012D18(M2C_FIELD(arg0, s32 *, 0x20));
+    if (t == 0) return -1;
+    if (Job_isCanceled(arg1) != 0) return -1;
+    s32 u = M2C_FIELD(t, s32 *, 0x1C);
+    if (__builtin_expect(u != 0, 1)) {
+        func_000098B8((void *) u);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000092F0);
 
@@ -142,7 +154,17 @@ void func_000081E4(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000097D4);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009868);
+extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
+extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3) {
+    u16 sp10[8];
+    u16 sp20[8];
+    s32 sp30[4];
+    sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
+    sce_paf_private_swprintf(sp20, 4, D_00022348, arg3);
+    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(sp30, arg0, sp10, sp20, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = *(VWStr *) sp30;
+    ((Str_000020C4 *) sp30)->~Str_000020C4();
+}
 
 Str_00011150::~Str_00011150() {
     if (this->buf != &PRX_ZERO) {
