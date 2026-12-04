@@ -1893,3 +1893,4 @@ func_0011A80C = 0x0011A80C; // type:func
 func_0011A9F0 = 0x0011A9F0; // type:func
 func_000921EC = 0x000921EC; // type:func
 func_00107E80 = 0x00107E80; // type:func
+png_read_init = 0x000558B4; // type:func
