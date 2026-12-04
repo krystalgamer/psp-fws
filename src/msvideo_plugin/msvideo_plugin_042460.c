@@ -1348,7 +1348,16 @@ s32 func_00050C34(struct Unk_func_00050C34_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00059318);
 
+#if FW_VERSION == 100
+extern "C" void func_000408FC_v100(s32 a0, s32 *a1) __asm__("func_000408FC");
+void func_000408FC_v100(s32 a0, s32 *a1) {
+    if (a1[2] == 0) {
+        if (func_00013F98_a(a0, a1[0]) != 4) func_00050F1C_a(a1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000408FC);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
