@@ -239,7 +239,17 @@ void func_00009AB8(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009B10);
+void func_00009B10(void *arg0) __asm__("func_00009B10");
+void func_00009B10(void *arg0) {
+    s32 temp_v0;
+    void **temp_a0;
+
+    if ((arg0 == NULL) || (func_00010260(M2C_FIELD(arg0, s32 *, 0x2C)), temp_a0 = M2C_FIELD(arg0, void ***, 0x1C), temp_v0 = ((M2C_UNK) ((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->paf::View::PageRoot((char const*) ((s8 *) &D_00022378))), (temp_v0 == 0))) {
+
+    } else {
+        func_00008E98(temp_v0, (s32) arg0);
+    }
+}
 
 void func_000086E8(void) {
     func_00009B10();

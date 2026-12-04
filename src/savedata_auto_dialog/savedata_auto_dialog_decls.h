@@ -923,6 +923,7 @@ class VWStr {
 public:
     u16 *buf;
     s32 len;
+    VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
     void Assign(const u16 *s);

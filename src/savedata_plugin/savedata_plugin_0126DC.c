@@ -167,5 +167,15 @@ void func_00010BE0(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010C38);
+void VList::Clear() {
+    VListNode *n = head->next;
+    while (n != head) {
+        VListNode *next = n->next;
+        sce_paf_private_free2(n);
+        n = next;
+    }
+    head->next = head;
+    count = 0;
+    head->prev = head;
+}
 #endif
