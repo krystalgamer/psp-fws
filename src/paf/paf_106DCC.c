@@ -2,7 +2,12 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+void func_00106DCC(char *p, u8 v) __asm__("func_00106DCC");
+void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) q[0x160] = v; }
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DCC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DE4);
 

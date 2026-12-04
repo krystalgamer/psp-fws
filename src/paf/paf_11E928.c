@@ -115,7 +115,11 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011DB84);
 INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf7Surface10SetFeatureENS0_7FeatureEb);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+extern char D_0013BA64[];
+char *func_000C516C(u32 x) __asm__("func_000C516C");
+char *func_000C516C(u32 x) { return D_0013BA64 + ((x >> 4) & 0x3C); }
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C516C);
 #endif
 

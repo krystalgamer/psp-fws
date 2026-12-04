@@ -581,9 +581,21 @@ void func_000DE328(void **arg0, s32 arg1, void **arg2) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE328);
 #endif
 
+#if FW_VERSION == 100
+void func_000DDEDC(s32, s32) __asm__("func_000DDEDC");
+void func_000DE398(s32 a, s32 b, s32 c) __asm__("func_000DE398");
+void func_000DE398(s32 a, s32 b, s32 c) { func_000DDEDC(c, 0); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE398);
+#endif
 
+#if FW_VERSION == 100
+void func_000DDEDC(s32, s32) __asm__("func_000DDEDC");
+void func_000DE3B8(s32 a, s32 b, s32 c) __asm__("func_000DE3B8");
+void func_000DE3B8(s32 a, s32 b, s32 c) { func_000DDEDC(c, 1); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE3B8);
+#endif
 
 void func_000DE3D8(s32 arg0, s32 arg1, s32 arg2) {
     func_000DDFC8(arg2, -1);
