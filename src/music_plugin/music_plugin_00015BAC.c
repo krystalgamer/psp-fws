@@ -37,9 +37,33 @@ INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_000164F0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016580);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_000165FC);
+extern "C" s32 func_00016CEC_r(s32 *, s32 *) __asm__("func_00016CEC");
+extern "C" s32 *func_00016418_p(s32 *) __asm__("func_00016418");
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016660);
+extern "C" s32 func_000165FC(s32 *arg0) {
+    s32 *r = func_00016418_p(arg0);
+    s32 res = 0;
+    if (func_00016CEC_r(arg0, r) == 0) {
+        res = ((s32 (*)(s32 *))(*(s32 **)r)[10])(r);
+    }
+    return res;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_000166C4);
+extern "C" s32 func_00016660(s32 *arg0) {
+    s32 *r = func_00016418_p(arg0);
+    s32 res = 0;
+    if (func_00016CEC_r(arg0, r) == 0) {
+        res = ((s32 (*)(s32 *))(*(s32 **)r)[8])(r);
+    }
+    return res;
+}
+
+extern "C" s32 func_000166C4(s32 *arg0) {
+    s32 *r = func_00016418_p(arg0);
+    s32 res = 0;
+    if (func_00016CEC_r(arg0, r) == 0) {
+        res = ((s32 (*)(s32 *))(*(s32 **)r)[13])(r);
+    }
+    return res;
+}
 #endif
