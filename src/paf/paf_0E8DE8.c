@@ -191,7 +191,27 @@ INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9E70);
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9FF4);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA290);
+
+void func_000EA290(s16 arg0) {
+    s16 sp2;
+
+    arg0 = 0;
+    sp2 = func_000FA9B8(0, D_00177EA6, (u16) D_00176310);
+    if (sp2 != 0) {
+        D_0017613E = D_00177EA6 = sp2;
+        D_00177EA8 = ((struct { u8 p[0xA]; u16 f; } *)((u8 *)&D_00177EA0 + D_00177EA6 * 2))->f;
+    }
+    func_000F0628();
+    D_0017616C = 1;
+    if (((s16) D_00176156 == 2) && (D_0017618A == 0)) {
+        D_0017613E = (u16) D_00177EA6;
+    } else if ((s16) D_00176156 != 1) {
+        func_000EF4D8(0);
+    }
+    D_0017618A = 0;
+    D_0017618C = 0;
+    D_00176156 = 1; func_000FA4F4();
+}
 
 
 s32 func_000EA3B0(s16 arg0) {
