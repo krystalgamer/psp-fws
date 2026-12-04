@@ -1516,7 +1516,21 @@ void func_000350A0(u8 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000350D0_v100(s32 a0) __asm__("func_000350D0");
+void func_000350D0_v100(s32 a0) {
+    s32 f;
+    func_00005884(a0);
+    f = *(s32 *)(a0 + 0x20);
+    if (f != 0) {
+        ((void (*)(void))f)();
+        *(s32 *)(a0 + 0x20) = 0;
+    }
+    *(s32 *)(a0 + 0x24) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_000350D0);
+#endif
 
 s32 func_00035114(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
