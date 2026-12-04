@@ -1,34 +1,18 @@
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0003D9AC", func_0003D9AC);
+extern "C" void func_000322B4(void *, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003D9AC", func_0003DA10);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003D9AC", func_0003DB2C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003D9AC", func_0003DBC0);
-
-void func_0003DD94(void *arg0, s32 arg1, s32 arg2) {
-    void *var_a0;
-
-    var_a0 = M2C_FIELD(arg0, void **, 0x10);
-    if (var_a0 == NULL) {
-        var_a0 = arg0 + 0x14;
-    }
-    func_00033DB0((s32) var_a0, arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003D9AC", func_0003DDC0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003D9AC", func_0003DE7C);
-
-Class_0005F758::Class_0005F758() {
-    this->unk80 = 0;
-    this->unk58 = 3;
+extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (arg1 != 2) return r;
+    if (*(s32 *)(arg0 + 0x80) == 0) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x80));
+    return r;
 }
 #endif
