@@ -8803,10 +8803,10 @@ void func_000C99E0(struct Unk_func_000C99E0_0 *arg0);
 M2C_UNK func_000C9B0C(s32);
 s32 func_000C9CE4(void);
 s32 func_000C9FC0(s32, s32, s32);
-s16 func_000CA04C(void *);
+s16 func_000CA04C(u8 *arg0);
 void func_000CA0A8(s32, void *);
 void func_000CA158(void);
-M2C_UNK func_000CA168(u8 *, s16, M2C_UNK);
+void func_000CA168(s32 arg0, s16 arg1, u8 arg2);
 #if FW_VERSION == 100
 s32 func_000CA290(s32, s32);
 #endif
