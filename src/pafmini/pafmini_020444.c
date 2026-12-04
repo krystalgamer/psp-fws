@@ -255,30 +255,30 @@ s32 png_get_user_height_max(struct Unk_png_get_user_height_max_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-void func_00020D70(void *arg0) {
-    func_00020D90(arg0, 0, 0);
+void png_create_struct(void *arg0) {
+    png_create_struct_2(arg0, 0, 0);
 }
 #else
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020D70);
+INCLUDE_ASM("nonmatchings/pafmini_020444", png_create_struct);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020D90);
+INCLUDE_ASM("nonmatchings/pafmini_020444", png_create_struct_2);
 
 #if FW_VERSION == 100
-void func_00020E18(void *arg0) {
-    func_00020E38(arg0, 0, 0);
+void png_destroy_struct(void *arg0) {
+    png_destroy_struct_2(arg0, 0, 0);
 }
 #else
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020E18);
+INCLUDE_ASM("nonmatchings/pafmini_020444", png_destroy_struct);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020E38);
+INCLUDE_ASM("nonmatchings/pafmini_020444", png_destroy_struct_2);
 
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020E78);
+INCLUDE_ASM("nonmatchings/pafmini_020444", png_malloc);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020F10);
 
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020F4C);
+INCLUDE_ASM("nonmatchings/pafmini_020444", png_free);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020F94);
 
@@ -287,7 +287,7 @@ void func_00020FCC(struct Unk_func_00020FCC_0 *arg0) {
 
     temp_s1 = arg0->unk42C;
     arg0->unk42C = (s32) (temp_s1 | 0x100000);
-    func_00020E78();
+    png_malloc();
     arg0->unk42C = temp_s1;
 }
 
@@ -1193,19 +1193,19 @@ s32 func_0004F9E4(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 *func_0004F9EC(void) {
+s32 *get_crc_table(void) {
     return &D_000D3E64;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-M2C_UNK *func_0004F9EC(void) {
+M2C_UNK *get_crc_table(void) {
     return &D_000D3E64;
 }
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004F9F8);
+INCLUDE_ASM("nonmatchings/pafmini_020444", crc32);
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_0004FA24);
 
@@ -1221,7 +1221,7 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002F174);
 #endif
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_00050250);
+INCLUDE_ASM("nonmatchings/pafmini_020444", inflateReset);
 #endif
 
 #if FW_VERSION == 250

@@ -1003,3 +1003,4 @@ sce_paf_private_getheaparea1 = 0x000D35D4; // type:func
 sceRtcGetCurrentTick = 0x000D35DC; // type:func
 sceRtcGetCurrentClock = 0x000D35E4; // type:func
 sceRtcGetCurrentClockLocalTime = 0x000D35EC; // type:func
+get_crc_table = 0x0004F9EC; // type:func
