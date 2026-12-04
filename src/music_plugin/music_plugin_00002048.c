@@ -458,7 +458,14 @@ extern "C" void func_0000370C(paf::PhXmList *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003784);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E74);
+s32 func_00003E74(s32 arg0) {
+    register s32 r __asm__("$3") = 0;
+    s32 t = (arg0 == 2);
+    if (arg0 != 1) {
+        r = t;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E94);
 
