@@ -293,7 +293,39 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C43B8);
 
+#if FW_VERSION == 100
+struct V_000C44C8 { void **d; int n; int cap; };
+extern "C" void *ma_000C44C8(int) __asm__("sce_paf_private_malloc2");
+extern "C" void fr_000C44C8(void *) __asm__("sce_paf_private_free2");
+extern "C" void gr_000C44C8(V_000C44C8 *, int) __asm__("func_000C44C8");
+extern "C" void gr_000C44C8(V_000C44C8 *a, int n) {
+    typedef void *T;
+    if (a->d == 0) {
+        a->d = (T *)ma_000C44C8(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)ma_000C44C8(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        fr_000C44C8(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C44C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4588);
 
@@ -385,7 +417,39 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 
+#if FW_VERSION == 100
+struct V_000C517C { void **d; int n; int cap; };
+extern "C" void *ma_000C517C(int) __asm__("sce_paf_private_malloc2");
+extern "C" void fr_000C517C(void *) __asm__("sce_paf_private_free2");
+extern "C" void gr_000C517C(V_000C517C *, int) __asm__("func_000C517C");
+extern "C" void gr_000C517C(V_000C517C *a, int n) {
+    typedef void *T;
+    if (a->d == 0) {
+        a->d = (T *)ma_000C517C(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)ma_000C517C(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        fr_000C517C(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C517C);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000BE958);

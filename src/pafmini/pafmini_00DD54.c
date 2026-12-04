@@ -6521,7 +6521,39 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001301C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001310C);
 
+#if FW_VERSION == 100
+struct V_000131F8 { void **d; int n; int cap; };
+extern "C" void *ma_000131F8(int) __asm__("sce_paf_private_malloc2");
+extern "C" void fr_000131F8(void *) __asm__("sce_paf_private_free2");
+extern "C" void gr_000131F8(V_000131F8 *, int) __asm__("func_000131F8");
+extern "C" void gr_000131F8(V_000131F8 *a, int n) {
+    typedef void *T;
+    if (a->d == 0) {
+        a->d = (T *)ma_000131F8(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)ma_000131F8(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        fr_000131F8(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000131F8);
+#endif
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100

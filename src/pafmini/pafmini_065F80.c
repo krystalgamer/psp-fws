@@ -353,7 +353,39 @@ extern "C" void fp_7430(V_7430 *v, E_7430 *x) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);
 #endif
 
+#if FW_VERSION == 100
+struct V_000674A4 { void **d; int n; int cap; };
+extern "C" void *ma_000674A4(int) __asm__("sce_paf_private_malloc2");
+extern "C" void fr_000674A4(void *) __asm__("sce_paf_private_free2");
+extern "C" void gr_000674A4(V_000674A4 *, int) __asm__("func_000674A4");
+extern "C" void gr_000674A4(V_000674A4 *a, int n) {
+    typedef void *T;
+    if (a->d == 0) {
+        a->d = (T *)ma_000674A4(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)ma_000674A4(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        fr_000674A4(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000674A4);
+#endif
 
 s32 func_00067564(s32 arg0, s32 arg1) {
     s32 var_v0;
