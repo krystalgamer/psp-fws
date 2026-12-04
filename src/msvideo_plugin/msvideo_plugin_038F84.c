@@ -430,7 +430,20 @@ s32 func_0003957C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0003B094(s32, s32);
+extern "C" s32 func_000395A8(s32 *a0, s32 a1) {
+    register s32 r __asm__("$7") = 4;
+    if ((s32)a0 != 0 || a1 != 0) {
+        if (a0 == 0 || *a0 != 0) {
+            r = func_0003B094((s32)a0, a1);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_000395A8);
+#endif
 #endif
 
 #if FW_VERSION < 201

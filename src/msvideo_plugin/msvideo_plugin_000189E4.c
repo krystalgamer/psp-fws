@@ -448,7 +448,17 @@ void func_0001C500(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00020A08(void ***a0, s32 a1, s32 a2, u8 a3) {
+    register s32 r __asm__("$7") = -1;
+    if (__builtin_expect(a1 == 0, 1)) {
+        r = ((s32 (*)(void *, s32, s32))(*a0)[3])(a0, a2, a3);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020A08);
+#endif
 
 s32 func_00020A4C(s32 a, s32 f, s32 b, s32 c) {
     if (f) {

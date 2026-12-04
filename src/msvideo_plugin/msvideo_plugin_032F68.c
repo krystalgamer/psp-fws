@@ -55,11 +55,41 @@ extern "C" s32 func_000285A0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285A0);
 #endif
 
+#if FW_VERSION == 100
+s32 MsvQueOwner_32F68::Post_000285D4(s32 a1) {
+    CMsg msg;
+    register s32 r __asm__("$6") = -1;
+
+    if (enabled != 0) {
+        msg.type = 5;
+        msg.arg0 = a1;
+        que.Push(&msg);
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285D4);
+#endif
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 MsvQueOwner_32F68::Post_00032FEC(s32 a1) {
+    CMsg msg;
+    register s32 r __asm__("$6") = -1;
+
+    if (enabled != 0) {
+        msg.type = 6;
+        msg.arg0 = a1;
+        que.Push(&msg);
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00032FEC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00033030);
 #endif
@@ -104,7 +134,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000330CC);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
+    CMsg msg;
+    register s32 r __asm__("$6") = -1;
+
+    if (enabled != 0) {
+        msg.type = 7;
+        msg.arg0 = a1;
+        que.Push(&msg);
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00033114);
+#endif
 #endif
 
 #if FW_VERSION == 103
