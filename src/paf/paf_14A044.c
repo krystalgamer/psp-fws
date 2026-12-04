@@ -651,6 +651,7 @@ void *func_0010A93C(const void *s, s32 c, s32 n) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memcmp);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memcpy);
@@ -660,12 +661,13 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memmove);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memset);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AB00);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bcopy);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 void func_0010AB1C(s32 arg0, s32 arg1) {
     sce_paf_private_memmove(arg1, arg0);
 }
@@ -677,6 +679,7 @@ void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bzero);
 
 void func_0014E290(char **pp, s32 c) {
@@ -688,6 +691,7 @@ void func_0014E290(char **pp, s32 c) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014E2B4);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", func_001459D4);
@@ -701,27 +705,35 @@ void func_0014E2FC(struct Unk_func_0014E2FC_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_sprintf);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_snprintf);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_vsprintf);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_vsnprintf);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AC9C);
 #endif
 
+#if FW_VERSION >= 150
 void func_0014E438(void) {
     sce_paf_private_memset(&D_001AF50C, 0, 0x2020);
 }
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_14A044", D_001A19D0);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fopen);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6190);
@@ -731,21 +743,19 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_000F6190);
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7FDC);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AF3C);
-#endif
-
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", func_00145D78);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fflush);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0010AF44(void) {
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014E6A0);
 
 s32 sce_paf_private_fflush(void) {
@@ -757,6 +767,7 @@ s32 func_0014E7FC(void) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fread);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fwrite);
@@ -776,8 +787,9 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014EB5C);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fputc);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_ftell);
+#endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 150
 void func_0010B3C4(void *arg0) {
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -793,25 +805,13 @@ void func_000F65AC(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_0010B3EC(void *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
     if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
         var_v1 = ((u32) M2C_FIELD(arg0, u32 *, 8) >> 1) & 1;
-    }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0010B420(void *arg0) {
-    s32 var_v1;
-
-    var_v1 = 1;
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0) != 0) && (M2C_FIELD(arg0, s32 *, 4) >= 0)) {
-        var_v1 = M2C_FIELD(arg0, s32 *, 8) & 1;
     }
     return var_v1;
 }
@@ -854,22 +854,6 @@ s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0) {
         var_v1 = arg0->unk8 & 1;
     }
     return var_v1;
-}
-#endif
-
-#if FW_VERSION == 100
-extern "C" int func_0014EC94(int *p);
-
-int func_0014EC94(int *p)
-{
-    int r = -1;
-
-    if (p != NULL && p[0] != 0) {
-        r = p[1];
-        if (r < -1)
-            r = -1;
-    }
-    return r;
 }
 #endif
 
