@@ -3114,7 +3114,54 @@ void func_000C70AC_v100(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C70AC);
 #endif
 
+#if FW_VERSION == 100
+struct Q_C7248_S { u8 pad[3]; u8 b3; u8 pad2[32]; };
+extern struct Q_C7248_S Q_C7248_F8[] __asm__("D_00134AF8");
+extern s16 Q_C7248_94 __asm__("D_00135D94");
+extern s16 Q_C7248_EA __asm__("D_001358EA");
+extern s16 Q_C7248_E4 __asm__("D_001358E4");
+extern u16 Q_C7248_EAu __asm__("D_001358EA");
+extern u16 Q_C7248_A2 __asm__("D_00135DA2");
+extern u16 Q_C7248_A4 __asm__("D_00135DA4");
+extern s16 Q_C7248_92 __asm__("D_00134A92");
+extern u8 Q_C7248_FA __asm__("D_00134AFA");
+extern s16 Q_C7248_CD4 __asm__("D_00136CD4");
+extern u16 Q_C7248_CD6 __asm__("D_00136CD6");
+extern s16 Q_C7248_CD8 __asm__("D_00136CD8");
+extern s16 Q_C7248_CDA __asm__("D_00136CDA");
+extern s16 Q_C7248_20 __asm__("D_00137D20");
+extern "C" void func_000C7408_q(s32) __asm__("func_000C7408");
+extern "C" s16 func_000C4A78_q(void) __asm__("func_000C4A78");
+extern "C" void func_000C78A0_q(void) __asm__("func_000C78A0");
+extern "C" s16 func_000C7248_v100(s16 a) __asm__("func_000C7248");
+s16 func_000C7248_v100(s16 a) {
+    struct Q_C7248_S *p = (struct Q_C7248_S *)(Q_C7248_94 * 36 + (s32)Q_C7248_F8);
+    if ((Q_C7248_EA == 0 && p->b3) || (Q_C7248_EA == 1 && (p->b3 & 0xF) && (p->b3 & 0xF0))) {
+        func_000C7408_q(0);
+        Q_C7248_EAu = Q_C7248_EAu + 1;
+        a |= 0x10; goto end;
+    }
+    Q_C7248_A2 = 0;
+    if (Q_C7248_92 == -1 && Q_C7248_94 == 0) {
+        if ((s16)(Q_C7248_A2 = func_000C4A78_q()) == -1) {
+            a = 0;
+            Q_C7248_CD4 = 0;
+            Q_C7248_20 = Q_C7248_A4; goto end;
+        }
+    }
+    if (Q_C7248_CD8 > 0) func_000C7408_q(1);
+    if (Q_C7248_CD8 < Q_C7248_CDA) {
+        func_000C78A0_q();
+        Q_C7248_CD8 = Q_C7248_CD6 + Q_C7248_FA;
+        Q_C7248_E4 = 0;
+        Q_C7248_EA = 0;
+    }
+end:
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C7248);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C7408);
 
