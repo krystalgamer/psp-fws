@@ -1235,7 +1235,14 @@ void func_00012C6C(s32 arg0, u8 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00012CA0_v100(s32 a0, void *a1) __asm__("func_00012CA0");
+void func_00012CA0_v100(s32 a0, void *a1) {
+    if (a1 != 0) func_00012B54((s32)a1, (s32 *)a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012CA0);
+#endif
 
 void func_00012CCC(void **arg0) {
     M2C_FIELD(*arg0, s32 (**)(void *, s32, s32), 0x6C)(arg0, 6, 9);

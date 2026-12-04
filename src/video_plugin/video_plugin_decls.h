@@ -2365,7 +2365,7 @@ extern s32 func_000045E0;
 extern s32 func_00010074;
 extern M2C_UNK func_00012734;
 extern s32 func_000127BC;
-extern M2C_UNK func_00012CA0;
+extern "C" void func_00012CA0(s32, s32);
 extern s32 func_00034D24;
 
 M2C_UNK D_00043894(...);
@@ -4100,4 +4100,5 @@ extern "C" void func_00001CD4_a(void *, s32, s32) __asm__("func_00001CD4");
 
 extern "C" void func_00012B90(s32, s32);
 
+extern "C" void func_00012B54(s32, s32 *);
 #endif
