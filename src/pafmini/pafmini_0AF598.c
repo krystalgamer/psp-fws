@@ -56,7 +56,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B0CC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_00098308);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_00098334);
+s32 func_00098334(void) {
+    func_00098B94();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B0DB8);
 
@@ -70,7 +73,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B1200);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B12C0);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B1B88);
+void func_000B1B88(void) {
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B1BA4);
 
@@ -582,7 +586,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CC3AC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CC3F4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CC418);
+void func_000CC418(void) {
+    func_000D4BD0();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CC444);
 
@@ -612,7 +618,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CCC9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CCCF4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000A9C20);
+void func_000A9C20(void) {
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CCD54);
 
@@ -652,7 +659,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AA924);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CD88C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AAAEC);
+s32 func_000AAAEC(void) {
+    return func_000CD88C();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AAB08);
 
@@ -666,7 +675,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CDCD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CDD4C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AACA4);
+void func_000AACA4(void) {
+    func_000CE960();
+    func_000CEA9C();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CDE30);
 
@@ -676,13 +688,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CDF84);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CDFF4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AAE94);
+void func_000AAE94(void) {
+    func_000CEB48();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CE0C8);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AB068);
+void func_000AB068(void) {
+    func_000CE0C8(0);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AB084);
+void func_000AB084(void) {
+    func_000CE0C8(1);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000CE210);
 
