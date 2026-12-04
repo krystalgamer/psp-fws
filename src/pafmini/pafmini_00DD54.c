@@ -407,11 +407,47 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011870);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct O_00011170 { int pad[0x14/4]; int v; };
+struct B_00011170 { void *vt; int p[4]; O_00011170 val; int c; int d; int e; };
+extern char D_000FDDD8[];
+extern "C" void ctor_00011170(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00011170(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_00011170(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_00011170_s92(int *r, char *c, int x) __asm__("func_00011170");
+extern "C" void func_00011170_s92(int *r, char *c, int x) {
+    ctor_00011170(r, c + 0xE8);
+    r[0] = (int)D_000FDDD8;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_00011170(r + 5, c + 0x10C);
+    nt_00011170(r[8], 0x400, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011170);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct O_000111E4 { int pad[0x14/4]; int v; };
+struct B_000111E4 { void *vt; int p[4]; O_000111E4 val; int c; int d; int e; };
+extern char D_000FDDD8[];
+extern "C" void ctor_000111E4(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_000111E4(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_000111E4(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_000111E4_s92(int *r, char *c, int x) __asm__("func_000111E4");
+extern "C" void func_000111E4_s92(int *r, char *c, int x) {
+    ctor_000111E4(r, c + 0xE8);
+    r[0] = (int)D_000FDDD8;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_000111E4(r + 5, c + 0x10C);
+    nt_000111E4(r[8], 0x400, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000111E4);
+#endif
 
 s32 func_00011258(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB4C;
@@ -483,9 +519,45 @@ M2C_UNK *func_00011518(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct O_00011524 { int pad[0x14/4]; int v; };
+struct B_00011524 { void *vt; int p[4]; O_00011524 val; int c; int d; int e; };
+extern char D_000FDD68[];
+extern "C" void ctor_00011524(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00011524(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_00011524(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_00011524_s92(int *r, char *c, int x) __asm__("func_00011524");
+extern "C" void func_00011524_s92(int *r, char *c, int x) {
+    ctor_00011524(r, c + 0xE8);
+    r[0] = (int)D_000FDD68;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_00011524(r + 5, c + 0x114);
+    nt_00011524(r[8], 0x800, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011524);
+#endif
 
+#if FW_VERSION == 100
+struct O_00011598 { int pad[0x14/4]; int v; };
+struct B_00011598 { void *vt; int p[4]; O_00011598 val; int c; int d; int e; };
+extern char D_000FDD68[];
+extern "C" void ctor_00011598(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00011598(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_00011598(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_00011598_s92(int *r, char *c, int x) __asm__("func_00011598");
+extern "C" void func_00011598_s92(int *r, char *c, int x) {
+    ctor_00011598(r, c + 0xE8);
+    r[0] = (int)D_000FDD68;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_00011598(r + 5, c + 0x114);
+    nt_00011598(r[8], 0x800, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011598);
+#endif
 
 s32 func_0001160C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB78;
@@ -775,11 +847,47 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001249C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct O_00011D70 { int pad[0x14/4]; int v; };
+struct B_00011D70 { void *vt; int p[4]; O_00011D70 val; int c; int d; int e; };
+extern char D_000FDCF8[];
+extern "C" void ctor_00011D70(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00011D70(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_00011D70(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_00011D70_s92(int *r, char *c, int x) __asm__("func_00011D70");
+extern "C" void func_00011D70_s92(int *r, char *c, int x) {
+    ctor_00011D70(r, c + 0xE8);
+    r[0] = (int)D_000FDCF8;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_00011D70(r + 5, c + 0x11C);
+    nt_00011D70(r[8], 0x900, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011D70);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct O_00011DE4 { int pad[0x14/4]; int v; };
+struct B_00011DE4 { void *vt; int p[4]; O_00011DE4 val; int c; int d; int e; };
+extern char D_000FDCF8[];
+extern "C" void ctor_00011DE4(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00011DE4(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_00011DE4(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_00011DE4_s92(int *r, char *c, int x) __asm__("func_00011DE4");
+extern "C" void func_00011DE4_s92(int *r, char *c, int x) {
+    ctor_00011DE4(r, c + 0xE8);
+    r[0] = (int)D_000FDCF8;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_00011DE4(r + 5, c + 0x11C);
+    nt_00011DE4(r[8], 0x900, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011DE4);
+#endif
 
 s32 func_00011E58(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDBE8;
@@ -863,11 +971,47 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001294C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct O_00012218 { int pad[0x14/4]; int v; };
+struct B_00012218 { void *vt; int p[4]; O_00012218 val; int c; int d; int e; };
+extern char D_000FDC88[];
+extern "C" void ctor_00012218(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00012218(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_00012218(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_00012218_s92(int *r, char *c, int x) __asm__("func_00012218");
+extern "C" void func_00012218_s92(int *r, char *c, int x) {
+    ctor_00012218(r, c + 0xE8);
+    r[0] = (int)D_000FDC88;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_00012218(r + 5, c + 0x124);
+    nt_00012218(r[8], 0x600, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012218);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct O_0001228C { int pad[0x14/4]; int v; };
+struct B_0001228C { void *vt; int p[4]; O_0001228C val; int c; int d; int e; };
+extern char D_000FDC88[];
+extern "C" void ctor_0001228C(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_0001228C(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void nt_0001228C(int, int, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern "C" void func_0001228C_s92(int *r, char *c, int x) __asm__("func_0001228C");
+extern "C" void func_0001228C_s92(int *r, char *c, int x) {
+    ctor_0001228C(r, c + 0xE8);
+    r[0] = (int)D_000FDC88;
+    r[8] = x;
+    r[7] = (int)c;
+    asg_0001228C(r + 5, c + 0x124);
+    nt_0001228C(r[8], 0x600, r + 9);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001228C);
+#endif
 
 s32 func_00012300(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDC14;
