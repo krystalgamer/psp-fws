@@ -311,20 +311,63 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C638C);
 #endif
 
 #if FW_VERSION == 100
-void func_000C6500(float) __asm__("func_000C6500");
+float func_000C6500(float) __asm__("func_000C6500");
 void func_000C6480(char *p) __asm__("func_000C6480");
 void func_000C6480(char *p) { func_000C6500(*(float *)(p + 0x10)); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6480);
 #endif
 
+#if FW_VERSION == 100
+float func_000C64A0(void) __asm__("func_000C64A0");
+float func_000BBAAC(int, int *) __asm__("func_000BBAAC");
+float func_000C64A0(void) {
+    int out;
+    float r = func_000BBAAC(D_001A5B34, &out);
+    if (out != 0) r = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C64A0);
+#endif
 
+#if FW_VERSION == 100
+float func_000C64D0(void) __asm__("func_000C64D0");
+float func_000BBB38(int, int *) __asm__("func_000BBB38");
+float func_000C64D0(void) {
+    int out;
+    float r = func_000BBB38(D_001A5B34, &out);
+    if (out != 0) r = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C64D0);
+#endif
 
+#if FW_VERSION == 100
+float func_000BBBC4(int, int *) __asm__("func_000BBBC4");
+float func_000C6500(float) {
+    int out;
+    float r = func_000BBBC4(D_001A5B34, &out);
+    if (out != 0) r = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6500);
+#endif
 
+#if FW_VERSION == 100
+float func_000C6530(void) __asm__("func_000C6530");
+float func_000BBBF8(int, int *) __asm__("func_000BBBF8");
+float func_000C6530(void) {
+    int out;
+    float r = func_000BBBF8(D_001A5B34, &out);
+    if (out != 0) r = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6530);
+#endif
 
 #if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_462E5873);
@@ -1036,7 +1079,15 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9810);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9898);
 
+#if FW_VERSION == 100
+void func_000CAC40(paf::PhWidget *, paf::PhTimer *, int, void *) __asm__("func_000CAC40");
+int func_000C98D8(void *, void *) __asm__("func_000C98D8");
+int func_000C98D8(void *p, void *q) {
+    return (*(paf::PhWidget **) ((u8 *) p + 0x80))->SetTimeout(0, *(float *) (*(u8 **) ((u8 *) p + 0xEC) + 0x64), func_000CAC40, q);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C98D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C990C);
 
@@ -1065,7 +1116,14 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9B0C);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9C60);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+int func_00071140(void *p) __asm__("func_00071140");
+int func_00071140(void *p) {
+    return (u32) ((paf::PhText *) *(void **) ((u8 *) p + 0x8C))->GetLineCount() < 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071140);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
