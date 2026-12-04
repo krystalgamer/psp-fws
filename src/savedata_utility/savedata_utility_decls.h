@@ -1877,6 +1877,8 @@ public:
 
 typedef float f32;
 
+extern "C" void func_0000CC04(paf::PhWidget *w, void *o);
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -1958,6 +1960,7 @@ typedef struct SuMem_00012A5C SuMem_00012A5C;
 typedef struct SuObj SuObj;
 typedef struct UnkPolyObj UnkPolyObj;
 typedef struct VAlloc VAlloc;
+typedef struct VAlloc_00011F6C VAlloc_00011F6C;
 typedef struct VAlloc_00012980 VAlloc_00012980;
 typedef struct VAlloc_00012A0C VAlloc_00012A0C;
 typedef struct VAlloc_00012A5C VAlloc_00012A5C;
@@ -1973,6 +1976,15 @@ struct Arr_00015310 {
 };
 struct Class_000119A0 {
     void *vptr;
+    u8 pad4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x12];
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_0001F6D0 {
     void *vptr;
@@ -2124,6 +2136,15 @@ struct Class_00024E28 {
 };
 struct Class_00024F10 {
     void *vptr;
+    u8 pad4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x12];
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00024FA8 {
     void *vptr;
@@ -2344,6 +2365,9 @@ struct UnkPolyObj {
     void *vptr;
 };
 struct VAlloc {
+    void *vptr;
+};
+struct VAlloc_00011F6C {
     void *vptr;
 };
 struct VAlloc_00012980 {
@@ -3146,7 +3170,7 @@ s32 func_0001233C(void);
 void func_00012344(s32 arg0, s32 arg1);
 s32 func_00012368(const char *name, s32 chunk);
 void func_00012434(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK func_0001244C(s32, M2C_UNK);
+void func_0001244C(void *o, s32 x);
 void func_0001249C(s32 arg0);
 s32 func_000124D0(void *arg0);
 s32 func_000124E0(s32, s32);

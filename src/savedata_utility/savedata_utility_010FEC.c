@@ -460,7 +460,15 @@ s32 func_0000C620(void *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001244C);
+void func_0001244C(void *o, s32 x) {
+    SuList l;
+    SuList l2;
+    ((void (*)(SuList *, SuList *)) func_00012B78)(&l, &l2);
+    func_00012C0C((Unk_func_00012C0C_0 *) &l);
+    *(s32 *) ((u8 *) o + 0x38) = 0;
+    func_00012C68((u8 *) o + 8, &l);
+    func_00012BB4((void **) &l);
+}
 
 #if FW_VERSION < 282
 void func_0000A990(s32 arg0) {
