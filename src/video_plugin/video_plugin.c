@@ -87,7 +87,15 @@ s32 module_stop(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0000015C_v100(s32 a0, s32 a1) __asm__("func_0000015C");
+void func_0000015C_v100(s32 a0, s32 a1) {
+    s32 o = (s32)D_00045A3C;
+    if (o != 0) func_00001CD4_a((void *)o, a0, a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000015C);
+#endif
 #endif
 
 #if FW_VERSION == 271
