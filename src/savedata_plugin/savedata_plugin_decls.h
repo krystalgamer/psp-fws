@@ -3148,6 +3148,7 @@ M2C_UNK func_00018D78(...);
 #endif
 s32 func_00018DC4(s32, s32);
 s32 func_00018ED0(s32);
+s32 func_00016F84(s32, s32);
 void func_00018F94(struct Unk_func_00018F94_0 *arg0);
 void func_00018FA4(struct Unk_func_00018FA4_0 *arg0, s32 arg1);
 s32 func_00018FC4(SfFile *f);

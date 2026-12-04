@@ -2240,6 +2240,7 @@ void func_00010D80(void *arg0);
 s32 func_00010DB8(s32 arg0, s32 arg1);
 s32 func_00010E04(s32, s32);
 s32 func_00010F10(s32);
+s32 func_00010FD4(s32, s32);
 void func_000111BC(void *arg0);
 void func_000111CC(void *arg0, s32 arg1);
 void func_00011294(void *arg0);
