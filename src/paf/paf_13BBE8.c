@@ -2044,7 +2044,42 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F7EAC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F8B84);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F8E64);
+extern "C" u8 *func_000F8E64(u8 *arg0, s16 arg1, u16 *arg2) {
+    u32 i;
+    s16 sp10;
+    u16 cnt;
+    u8 *tbl;
+
+    i = 0;
+    sp10 = func_000CA04C(arg0);
+    cnt = 0;
+    tbl = (u8 *) D_0017AC40;
+    while (i < (u32) D_0017AC4C) {
+        s16 flags;
+        s16 len;
+        s16 r;
+
+        flags = tbl[i] & ~0x80;
+        len = *(tbl + i + 1) & 0x1F;
+        r = func_000F9020(arg0, tbl + i + 2, sp10, len);
+        if (r <= 0) {
+            u32 j;
+            u32 n;
+
+            n = D_0017AC4C - i;
+            for (j = 0; j < n; j++) {
+                tbl[arg1 + D_0017AC4C - j - 1] = tbl[D_0017AC4C - j - 1];
+            }
+            break;
+        }
+        i = flags + i + 1;
+        if (len != 0) {
+            cnt++;
+        }
+    }
+    *arg2 = cnt;
+    return tbl + i;
+}
 
 s32 func_000F9020(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3) {
     u16 spC;
@@ -2088,7 +2123,48 @@ void func_000F9294(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F9314);
+extern "C" void func_000F9314(void) {
+    u16 pos;
+    u8 last;
+    u8 *tbl;
+    u16 *idx;
+
+    pos = 0;
+    last = 0xFF;
+    tbl = (u8 *) D_0017AC40;
+    idx = (u16 *) D_0017AC50;
+    if (D_0017AC3C != 0) {
+        return;
+    }
+    {
+        func_000CA168((u8 *) idx, 0x200, 0xFF);
+        D_0017AC48 = 0;
+        while (pos < (u32) D_0017AC4C) {
+            s16 flags;
+            s16 len;
+            u16 start;
+
+            start = pos;
+            flags = tbl[pos++] & ~0x80;
+            if (flags <= 0) {
+                break;
+            }
+            len = tbl[pos++] & 0x1F;
+            if (len < 0) {
+                break;
+            }
+            if (len == 0) {
+            } else {
+                if (tbl[pos] != last) {
+                    idx[tbl[pos]] = start;
+                    last = tbl[pos];
+                }
+                D_0017AC48++;
+            }
+            pos = start + flags + 1;
+        }
+    }
+}
 
 void func_000F94C0(void) {
     func_000CA2D4(4, (D_00178022 * 6) + ((u8 *) &D_001A0E34 - 6), &D_0017802C);
