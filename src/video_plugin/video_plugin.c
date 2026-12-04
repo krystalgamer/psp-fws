@@ -764,7 +764,16 @@ s32 func_00001AFC_v100(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00001B34);
+extern "C" void f9E84_1B34(void *) __asm__("func_00009E84");
+extern "C" void func_00001B34(s32 a0, s32 a1, s32 a2, float f) {
+    u8 b = a2;
+    s32 o = *(s32 *)(a0 + 0x24);
+    if (o != 0) {
+        f9E84_1B34((void *)o);
+        *(float *)(*(s32 *)(a0 + 0x24) + 0x334) = f;
+        func_00009E8C(*(void **)(a0 + 0x24), b);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
