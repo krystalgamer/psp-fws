@@ -1,5 +1,6 @@
 /* cflags: -O2 -fno-reorder-blocks */
 /* lang: c++ */
+/* linkonce: after music_plugin_00054E44 */
 #include "common.h"
 #include "music_plugin_decls.h"
 
@@ -29,6 +30,7 @@ void func_00054BB4(s32 *arg0) {
 extern "C" void func_00057D84(char *);
 extern "C" char D_00060EF0[];
 void f_54BFC(char *arg0) __asm__("func_00054BFC");
+
 void f_54BFC(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = D_00060EF0;
@@ -51,12 +53,4 @@ void func_00054D84(void) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054D8C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054E44);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00054B50", D_00060EB8);
-
-__asm__(".globl _ZTV14Class_00060EB8\n_ZTV14Class_00060EB8 = D_00060EB8 - 8\n");
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054E84);
 #endif
