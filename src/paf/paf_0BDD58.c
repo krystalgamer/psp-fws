@@ -215,7 +215,21 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069170);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069234);
 
+#if FW_VERSION == 100
+s32 f69280d(char *p, s32 id, float v) __asm__("func_00069280");
+s32 f69280d(char *p, s32 id, float v) {
+    s32 r;
+    if (id < 0xD) {
+        r = ((paf::PhSRender *)*(char **)(p + 8))->SetStyle(id, v);
+    } else {
+        r = -1;
+        if (id == 0x14) { *(float *)(p + 0x10) = v; r = 0; }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069280);
+#endif
 #endif
 
 #if FW_VERSION == 282
