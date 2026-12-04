@@ -192,7 +192,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002908);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" void func_00002954_v100(s32 a0) __asm__("func_00002954");
+void func_00002954_v100(s32 a0) {
+    *(s32 *)(a0 + 0x38) = 0;
+    func_00003F70_a(a0);
+    func_00004C04_a(a0, *(s32 *)(a0 + 0x38));
+    *(s32 *)(a0 + 0x40) = 0;
+    *(s32 *)(a0 + 0x47C) = 0;
+    *(u8 *)(a0 + 0x4C) = 0;
+    *(u8 *)(a0 + 0x4D) = 0;
+    *(u8 *)(a0 + 0x4E) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002954);
+#endif
 #endif
 
 #if FW_VERSION == 103
