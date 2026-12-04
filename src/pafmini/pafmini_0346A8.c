@@ -2456,7 +2456,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045110);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045198);
 
+#if FW_VERSION == 100
+struct T_000451D8; struct W_000451D8;
+extern "C" void st_000451D8(void *, int, float, void (*)(W_000451D8 *, T_000451D8 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+extern "C" void cb_000451D8(W_000451D8 *, T_000451D8 *, int, void *) __asm__("func_00046540");
+extern "C" void func_000451D8_s92(char *o, void *a) __asm__("func_000451D8");
+extern "C" void func_000451D8_s92(char *o, void *a) { st_000451D8(*(void **)(o + 0x80), 0, *(float *)(*(char **)(o + 0xEC) + 0x64), cb_000451D8, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000451D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004520C);
 
