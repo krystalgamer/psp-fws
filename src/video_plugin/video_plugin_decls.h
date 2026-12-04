@@ -2269,7 +2269,9 @@ extern s32 D_00004950;
 extern s32 D_00004968;
 extern s32 D_00004CB8;
 extern s8 D_00004CC0;
+extern M2C_UNK D_00040940;
 extern s32 D_0004095C;
+extern M2C_UNK D_00040988;
 extern s32 D_00040A98;
 extern M2C_UNK D_00040AA8;
 #if FW_VERSION == 100
@@ -2654,7 +2656,7 @@ void func_00000F6C(void);
 s32 func_00000FA4(s32 arg0);
 s32 func_00001008(void *arg0);
 s32 func_00001060(s32);
-M2C_UNK func_00001094(s32, s32);
+void func_00001094(s32, s32);
 void func_00001104(s32 **arg0);
 void func_00001130(s32 **arg0);
 void func_0000115C(s32 **arg0);

@@ -617,7 +617,26 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00001008);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern "C" void func_00001024(s32 arg, s32 a) {
+    char *p = (char *)arg;
+    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_00040988, 1, 0);
+    *(void **)p = &D_00040E98;
+    *(s32 *)(p + 0x20) = 0;
+    *(s32 *)(p + 0x24) = 0;
+    *(s32 *)(p + 0x28) = 0;
+    *(s32 *)(p + 0x2C) = 0;
+    *(s32 *)(p + 0x30) = 0;
+    *(u8 *)(p + 0x34) = 0;
+    *(u8 *)(p + 0x35) = 0;
+    *(u8 *)(p + 0x36) = 0;
+    *(u8 *)(p + 0x37) = 0;
+    *(u8 *)(p + 0x38) = 0;
+    *(s32 *)(p + 0x3C) = 0x32;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001024);
+#endif
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 250
@@ -625,7 +644,26 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000011C0);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void func_00001094(s32 arg, s32 a) {
+    char *p = (char *)arg;
+    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_00040988, 1, 0);
+    *(void **)p = &D_00040E98;
+    *(s32 *)(p + 0x20) = 0;
+    *(s32 *)(p + 0x24) = 0;
+    *(s32 *)(p + 0x28) = 0;
+    *(s32 *)(p + 0x2C) = 0;
+    *(s32 *)(p + 0x30) = 0;
+    *(u8 *)(p + 0x34) = 0;
+    *(u8 *)(p + 0x35) = 0;
+    *(u8 *)(p + 0x36) = 0;
+    *(u8 *)(p + 0x37) = 0;
+    *(u8 *)(p + 0x38) = 0;
+    *(s32 *)(p + 0x3C) = 0x32;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001094);
+#endif
 #endif
 
 #if FW_VERSION == 201
@@ -2252,9 +2290,39 @@ void func_00004F3C(s32 *arg0, s32 arg1) {
     ((paf::SurfaceRCPtr<Rc_00005294> *) arg0)->AddRef();
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00004F5C(s32 a, s32 b) {
+    paf::SurfaceRCPtr<Rc_00005294> *t = (paf::SurfaceRCPtr<Rc_00005294> *)a;
+    Rc_00005294 *p = (Rc_00005294 *)b;
+    if (t->ptr != p) {
+        if (t->ptr != 0) {
+            if (--t->ptr->refCount <= 0) delete t->ptr;
+        }
+        t->ptr = p;
+        t->AddRef();
+    }
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004F5C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00004FD4(s32 a, s32 b) {
+    paf::SurfaceRCPtr<Rc_0000504C> *t = (paf::SurfaceRCPtr<Rc_0000504C> *)a;
+    Rc_0000504C *p = (Rc_0000504C *)b;
+    if (t->ptr != p) {
+        if (t->ptr != 0) {
+            if (--t->ptr->refCount <= 0) delete t->ptr;
+        }
+        t->ptr = p;
+        t->AddRef();
+    }
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004FD4);
+#endif
 
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef() {
     if (this->ptr != 0) {
