@@ -4033,7 +4033,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C61C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6260);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6530);
+typedef struct S_C6530 { u8 _0[0xB]; u8 fB; u8 _c[2]; u8 fE; u8 fF; } S_C6530;
+void func_000C6530(S_C6530 *arg0) {
+    u8 sp4;
+
+    if (arg0->fF != 0 || (arg0->fE & 2)) {
+        sp4 = 0x20;
+    } else if (arg0->fE & 0xD) {
+        sp4 = 0x80;
+    } else {
+        sp4 = 0x40;
+    }
+    arg0->fB = sp4;
+}
 
 #if FW_VERSION == 100
 extern s16 Q_65BC_24 __asm__("D_00137D24");
