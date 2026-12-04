@@ -952,7 +952,21 @@ void func_0001D384(void) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void func_0001D38C_x(void *arg0) __asm__("func_0001D38C");
+void func_0001D38C_x(void *arg0) {
+    void *temp_v0 = M2C_FIELD(arg0, void **, 0x74);
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        M2C_FIELD(temp_v0, s8 *, 0x1FE) = 0;
+        M2C_FIELD(temp_v0, s8 *, 0x1FF) = 0;
+        UpdCam(temp_v0);
+    }
+    M2C_FIELD(arg0, s32 *, 0xF0) = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D38C);
+#endif
 #endif
 
 #if FW_VERSION < 201

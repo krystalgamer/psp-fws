@@ -1002,7 +1002,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000340B8);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0005E278_0(void) __asm__("func_0005E278");
-s32 func_0003413C(s32 arg0, s32 arg1) {
+extern "C" s32 func_0003413C_v100(s32 arg0, s32 arg1) __asm__("func_0003413C");
+s32 func_0003413C_v100(s32 arg0, s32 arg1) {
     if (arg0 == 0) return 0x5001;
     func_0005E278_0();
     return func_0004EEB4(arg0, arg1);

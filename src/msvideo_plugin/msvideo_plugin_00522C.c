@@ -1412,7 +1412,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000084A0);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008644);
 
+#if FW_VERSION == 100
+extern "C" void Infobar_Close_(void) __asm__("_ZN3vsh13Infobar_CloseEv");
+extern "C" s32 func_000086E4_v100(void *arg0) __asm__("func_000086E4");
+s32 func_000086E4_v100(void *arg0) {
+    s32 temp_v0;
+
+    Infobar_Close_();
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp_v0 != 0) {
+        _ZN3paf9PhHandler11KillTimerCBEi((void **)temp_v0, 0x03000007);
+    }
+    func_00001200();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000086E4);
+#endif
 #endif
 
 #if FW_VERSION < 201

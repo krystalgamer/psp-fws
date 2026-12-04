@@ -786,21 +786,7 @@ __asm__(".globl _ZTV14Class_000A1BF0\n_ZTV14Class_000A1BF0 = D_000A1BF0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000A1C28);
 
-#if FW_VERSION == 100
-extern "C" void func_00022760_v100(MsvQueOwner_18700 *, s32, s32, s32) __asm__("func_00022760");
-void func_00022760_v100(MsvQueOwner_18700 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    switch (arg2) {
-    case 2:
-        arg0->Post_00022B24(arg3);
-        break;
-    case 1:
-        arg0->Post_00022AE8(arg3);
-        break;
-    }
-}
-#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00022760);
-#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 300
