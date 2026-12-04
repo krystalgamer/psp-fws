@@ -434,7 +434,21 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008F378);
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008F420);
 
+#if FW_VERSION == 100
+s32 q_E700C(void *, s32) __asm__("func_000E700C");
+s32 func_0008F4CC(char *p, s32 v) __asm__("func_0008F4CC");
+s32 func_0008F4CC(char *p, s32 v) {
+    s32 r = q_E700C(p, v);
+    if (!r) {
+        if (v != *(s32 *)(p + 0x6D0)) return 0;
+        p[0x6C8] = 1;
+        return 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0008F4CC);
+#endif
 #endif
 
 #if FW_VERSION == 282

@@ -1689,7 +1689,20 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf17PhAppearBtnShadowC1EPKNS_8PhWidg
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC69C);
 
+#if FW_VERSION == 100
+void q_C8BC(s32, s32) __asm__("func_0000C8BC");
+s32 q_FDA0C(void *) __asm__("func_000FDA0C");
+s32 func_000FC758(char *p, s32 x, s32 k) __asm__("func_000FC758");
+s32 func_000FC758(char *p, s32 x, s32 k) {
+    switch (k) {
+    case 3: q_C8BC(x, *(s32 *)(p + 0x94)); return 1;
+    case 4: q_C8BC(x, *(s32 *)(p + 0x154)); return 1;
+    }
+    return q_FDA0C(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC758);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F56AC);
