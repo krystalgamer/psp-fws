@@ -3376,7 +3376,42 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_00043828);
 
 __asm__(".globl _ZTV14Class_00043828\n_ZTV14Class_00043828 = D_00043828 - 8\n");
 
+#if FW_VERSION == 100
+extern char s_000252B0b[] __asm__("D_0004386C");
+extern char s_000252B0c[] __asm__("D_00043890");
+extern "C" s32 func_000252B0_a(PsLL *, s32) __asm__("func_000252B0");
+extern "C" s32 func_000252B0_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvPlayListMark*]", (s32 *) s_000252B0b, 0x53, (s32 *) s_000252B0c);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000252B0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00025380_a(PsLL *l, s32 v) __asm__("func_00025380");
