@@ -204,7 +204,35 @@ void func_0000B888(void *arg0, const SuCb12 *e) {
     v->count++;
 }
 
+#if FW_VERSION == 100
+s32 func_0000B914(s32 a0, s32 n) {
+    Vec12 *a = (Vec12 *) a0;
+    if (a->data == 0) {
+        a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
+        M2C_FIELD(a, s32 *, 8) = n;
+        return;
+    }
+    Elem12 *nd = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
+    for (s32 i = 0; i < a->count; i++) {
+        Elem12 *src = &a->data[i];
+        Elem12 *p = &nd[i];
+        if (p != 0) {
+            func_0000BA24(p, src);
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        func_0000B590((void **) &a->data[i]);
+    }
+    {
+        Elem12 *old = a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = nd;
+    M2C_FIELD(a, s32 *, 8) = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000B914);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BA24);
 
