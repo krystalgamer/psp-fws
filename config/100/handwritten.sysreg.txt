@@ -1,0 +1,2 @@
+# 1.00 sysreg handwritten (w-s104)
+sysregIntrHandler  # interrupt handler: mfc0, pinned regs

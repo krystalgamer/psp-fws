@@ -1,0 +1,2 @@
+# 1.00 display handwritten (w-s104)
+module_reboot_before  # cache ops handwritten, pinned regs
