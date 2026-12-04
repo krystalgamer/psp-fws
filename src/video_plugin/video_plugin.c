@@ -722,7 +722,24 @@ void func_00001A60_v100(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_00001A80_v100(s32 a0, s32 a1) __asm__("func_00001A80");
+void func_00001A80_v100(s32 a0, s32 a1) {
+    *(s32 *)(a0 + 0x20) = a1;
+    if (a1 != 0) {
+        if (*(s32 *)(a0 + 0x14) != 0) {
+            s32 *o = *(s32 **)(a0 + 0x30);
+            if (__builtin_expect(o != 0, 0)) {
+                ((void (*)(void *))(*(void ***)o)[1])(o);
+                *(s32 *)(a0 + 0x30) = 0;
+            }
+            *(s32 *)(a0 + 0x30) = func_00010D44(*(s32 *)(a0 + 0x14), *(s32 *)(a0 + 0x20));
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001A80);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -1494,7 +1511,21 @@ s32 func_00002690(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 sceIoRead(s32, void *, s32);
+extern "C" char *sce_paf_private_strcpy(char *, const char *);
+extern "C" s32 func_00002718_v100(s32 a0, char *a1, s32 a2) __asm__("func_00002718");
+s32 func_00002718_v100(s32 a0, char *a1, s32 a2) {
+    char buf[0x40];
+    if (a2 < 0x11) return -1;
+    if (sceIoRead(a0, buf, 0x40) < 0x20) return -1;
+    buf[0x1B] = 0;
+    sce_paf_private_strcpy(a1, buf + 0xB);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002718);
+#endif
 #endif
 
 #if FW_VERSION == 103
