@@ -2703,7 +2703,68 @@ s32 func_000BBFB4(u8 *arg0, u8 *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BBFB4);
 #endif
 
+#if FW_VERSION == 100
+extern s16 QC8_90 __asm__("D_00137F90");
+extern s16 QC8_8E __asm__("D_00137F8E");
+extern u8 QC8_BF0[] __asm__("D_00137BF0");
+extern u16 QC8_T1[] __asm__("D_00108B04");
+extern u16 QC8_T2[] __asm__("D_00108B06");
+extern u16 QC8_T3[] __asm__("D_000DE3C4");
+extern u16 QC8_T4[] __asm__("D_0010B4FE");
+extern u8 QC8_A298[] __asm__("D_0010A298");
+extern s16 QC8_68 __asm__("D_00135968");
+extern u8 QC8_6A[] __asm__("D_0013596A");
+extern "C" void fc8_a(s32, u8 *, u8 *) __asm__("func_000AF820");
+extern "C" s32 fc8_b(u8 *, u8 *, s16 *) __asm__("func_000BBEB4");
+extern "C" s32 fc8_c(u8 *, u8 *) __asm__("func_000BBFB4");
+extern "C" s16 func_000BC0C8_v100(s16) __asm__("func_000BC0C8");
+s16 func_000BC0C8_v100(s16 a) {
+    u8 buf[0x40];
+    u8 *p;
+    s16 lo, hi, mid, r, o, x, k;
+    p = 0;
+    fc8_a(QC8_90 - QC8_8E + 1, QC8_BF0 + QC8_8E, buf);
+    buf[QC8_90 - QC8_8E + 1] = 0;
+    k = 4;
+    if (a == 1) k += 2;
+    mid = 0;
+    lo = QC8_T1[a];
+    hi = QC8_T2[a] - 1;
+    x = -1;
+    for (;;) {
+        if (lo > hi) break;
+        mid = (lo + hi) >> 1;
+        p = QC8_A298 + QC8_T3[mid];
+        r = fc8_b(buf, p, &o);
+        if (r < 0) {
+            hi = mid - 1;
+        } else if (r > 0) {
+            lo = mid + 1;
+        } else {
+            x = 1;
+            break;
+        }
+    }
+    if (x == -1) {
+        QC8_68 = -1;
+        if (lo < 0x19A) {
+            if (fc8_c(buf, QC8_A298 + QC8_T3[lo]) == 0) x = 0;
+        }
+    } else {
+        x = p[o] & 0xF;
+        fc8_a(k * x, p + o + 1, QC8_6A);
+        if (mid != hi) {
+            QC8_68 = -1;
+            if (fc8_c(buf, QC8_A298 + QC8_T4[mid]) == 0) QC8_68 = 0;
+        } else {
+            QC8_68 = -1;
+        }
+    }
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BC0C8);
+#endif
 
 #if FW_VERSION == 100
 struct Q98_S { u8 b0, b1, p2[4], b6, p7[8], bF, p10[0xD], b1D; };
