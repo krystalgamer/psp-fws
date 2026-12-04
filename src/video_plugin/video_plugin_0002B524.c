@@ -1537,7 +1537,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034424);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_000344FC);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034560);
+extern "C" void func_00034560(s32 a0) {
+    s32 *o = (s32 *)D_00046370;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = *(void ***)o;
+        o[5] = a0;
+        ((void (*)(void *))vt[2])(o);
+    }
+}
 
 Class_00044D80::~Class_00044D80() {
     D_00046370 = 0;

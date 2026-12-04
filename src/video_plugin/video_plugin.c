@@ -189,8 +189,21 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000029C);
 INCLUDE_ASM("nonmatchings/video_plugin", func_000002D0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000003A8(s32 a0) {
+    s32 *o = (s32 *)D_00045A40;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = *(void ***)o;
+        o[5] = a0;
+        ((void (*)(void *))vt[2])(o);
+    }
+}
+#endif
+
 #if FW_VERSION < 271
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/video_plugin", func_000003A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000003EC);
 #endif
