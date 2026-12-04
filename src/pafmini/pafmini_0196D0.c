@@ -187,7 +187,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000161A0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" u8 D_000FF5B4_00013B68[] __asm__("D_000FF5B4");
+extern "C" void func_00013B68_s92(void **p) __asm__("func_00013B68");
+extern "C" void func_00013B68_s92(void **p) { p[0] = D_000FF5B4_00013B68; p[1] = 0; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013B68);
+#endif
 
 void func_00039CE4(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF5B4;

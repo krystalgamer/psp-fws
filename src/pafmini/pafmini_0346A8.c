@@ -2398,7 +2398,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004540C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045560);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 c_0005D0C4(void *) __asm__("_ZNK3paf6PhText12GetLineCountEv");
+extern "C" s32 func_0005D0C4_s92(char *p) __asm__("func_0005D0C4");
+extern "C" s32 func_0005D0C4_s92(char *p) { return (u32) c_0005D0C4(*(void **)(p + 0x8C)) < 2; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D0C4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2806,7 +2812,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060518);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" s32 g1_00060560 __asm__("D_0010EDE8");
+extern "C" s32 g2_00060560 __asm__("D_0010EDEC");
+extern "C" void func_00060560_s92(s32 a, s32 b) __asm__("func_00060560");
+extern "C" void func_00060560_s92(s32 a, s32 b) { g1_00060560 = a; g2_00060560 = b; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060560);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000494B8);
@@ -4655,7 +4668,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055C44);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055C80);
 
+#if FW_VERSION == 100
+struct V_00055CC0 { void **vt; };
+extern "C" void func_00055CC0_s92(V_00055CC0 *self, s32 a, u8 b) __asm__("func_00055CC0");
+extern "C" void func_00055CC0_s92(V_00055CC0 *self, s32 a, u8 b) { ((void (*)(V_00055CC0 *, s32, s32)) self->vt[0xC / 4])(self, a, b); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055CC0);
+#endif
 
 void func_00055CE4(struct Unk_vt_func_00055CE4_arg0 **arg0) {
     (*arg0)->unk10();
@@ -4669,7 +4688,13 @@ void func_00055D2C(struct Unk_vt_func_00055D2C_arg0 **arg0) {
     (*arg0)->unk18();
 }
 
+#if FW_VERSION == 100
+struct V_00055D50 { void **vt; };
+extern "C" void func_00055D50_s92(V_00055D50 *self, s32 a, s32 b, u8 c) __asm__("func_00055D50");
+extern "C" void func_00055D50_s92(V_00055D50 *self, s32 a, s32 b, u8 c) { ((void (*)(V_00055D50 *, s32, s32, s32)) self->vt[0x1C / 4])(self, a, b, c); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055D50);
+#endif
 
 void func_00055D74(struct Unk_vt_func_00055D74_arg0 **arg0) {
     (*arg0)->unk20();
@@ -5303,7 +5328,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070AB4);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void c_00070AD4(s32, s32) __asm__("func_000705F8");
+extern "C" void func_00070AD4_s92(s32 a, s32 b, s32 c) __asm__("func_00070AD4");
+extern "C" void func_00070AD4_s92(s32 a, s32 b, s32 c) { c_00070AD4(c, 1); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070AD4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

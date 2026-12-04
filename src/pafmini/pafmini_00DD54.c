@@ -3949,7 +3949,13 @@ void func_0000E808(void) {
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void c_0000E824(void) __asm__("func_0003032C");
+extern "C" void func_0000E824_s92(void) __asm__("func_0000E824");
+extern "C" void func_0000E824_s92(void) { c_0000E824(); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E824);
+#endif
 #endif
 
 #if FW_VERSION < 201

@@ -2851,7 +2851,13 @@ Class_000DB140::~Class_000DB140() {
 }
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" u8 tab_000AA6B8[] __asm__("D_0010FC74");
+extern "C" u8 *func_000AA6B8_s92(u32 a) __asm__("func_000AA6B8");
+extern "C" u8 *func_000AA6B8_s92(u32 a) { return tab_000AA6B8 + ((a >> 4) & 0x3C); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6D0);
 

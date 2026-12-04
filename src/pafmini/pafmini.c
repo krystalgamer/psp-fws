@@ -2574,7 +2574,13 @@ void func_0000AF80(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AF80);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void c6c4_0000AFD8(void) __asm__("func_0000C6C4");
+extern "C" void func_0000AFD8_s92(void) __asm__("func_0000AFD8");
+extern "C" void func_0000AFD8_s92(void) { c6c4_0000AFD8(); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AFD8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B004);
 

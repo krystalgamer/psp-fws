@@ -286,15 +286,25 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem11PlayerStartEff);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem9PlayerEndEff);
 
-#if FW_VERSION == 100 || FW_VERSION == 282
+#if FW_VERSION == 100
+struct V6B { void **vt; };
+#define V6B_WRAP(addr, k) \
+    extern "C" void func_000##addr##_d(struct V6B *self, s32 a) __asm__("func_000" #addr); \
+    extern "C" void func_000##addr##_d(struct V6B *self, s32 a) { \
+        ((void (*)(struct V6B *, s32, s32, s32)) self->vt[0xC4 / 4])(self, k, 4, a); \
+    }
+V6B_WRAP(6B418, 0x100001F)
+V6B_WRAP(6B448, 0x1000020)
+V6B_WRAP(6B478, 0x1000021)
+V6B_WRAP(6B4A8, 0x1000022)
+#else
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B418);
 #endif
-
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B448);
-
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B478);
-
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B4A8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00085AE8);
@@ -1595,7 +1605,13 @@ void func_0008EBF0(s32 arg0, s32 arg1, bool* arg2) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void c_0008B5AC(void *) __asm__("func_00055204");
+extern "C" void func_0008B5AC_s92(char *p) __asm__("func_0008B5AC");
+extern "C" void func_0008B5AC_s92(char *p) { c_0008B5AC(p + 0x20); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B5AC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -2181,7 +2197,13 @@ void func_00077B8C(void *arg0, float fparg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void c_00077BAC(void) __asm__("func_00077CFC");
+extern "C" void func_00077BAC_s92(char *p, float x) __asm__("func_00077BAC");
+extern "C" void func_00077BAC_s92(char *p, float x) { *(float *)(p + 0xE64) = x; c_00077BAC(); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077BAC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000775C0);
