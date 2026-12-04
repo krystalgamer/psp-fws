@@ -344,7 +344,13 @@ M2C_UNK *func_0011A570(void) {
     return &D_001A7D10;
 }
 
+#if FW_VERSION == 100
+void g_0011A5B0(void *, float, float, float) __asm__("func_0011A5B0");
+void *func_0011A57C(void *a, float *v) __asm__("func_0011A57C");
+void *func_0011A57C(void *a, float *v) { g_0011A5B0(a, v[0], v[1], v[2]); return a; }
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A57C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A5B0);
 
@@ -370,7 +376,13 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011ABD0);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AC6C);
 
+#if FW_VERSION == 100
+void g_0011AD3C(void *, float, float, float) __asm__("func_0011AD3C");
+void *func_0011AD08(void *a, float *v) __asm__("func_0011AD08");
+void *func_0011AD08(void *a, float *v) { g_0011AD3C(a, v[0], v[1], v[2]); return a; }
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AD08);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AD3C);
 
