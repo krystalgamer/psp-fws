@@ -13,6 +13,7 @@ extern "C" void free2v(void *) __asm__("sce_paf_private_free2");
 struct LN132D8 {
     LN132D8 *next;
     LN132D8 *prev;
+    s32 val;
 };
 struct LH132D8 {
     LN132D8 *head;
@@ -61,7 +62,18 @@ extern "C" void func_00013390(LH132D8 *arg0) {
     arg0->count--;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000133EC);
+extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
+    LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
+    s32 *q = (s32 *)((u8 *)n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->count++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 extern "C" void func_0001346C(LH132D8 *arg0) {
     if (arg0->count == 0) return;
@@ -73,7 +85,18 @@ extern "C" void func_0001346C(LH132D8 *arg0) {
     arg0->count--;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000134C8);
+extern "C" void func_000134C8(LH132D8 *arg0, s32 *arg1) {
+    LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
+    s32 *q = (s32 *)((u8 *)n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->count++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 void func_00013548(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
