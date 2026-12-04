@@ -2199,7 +2199,38 @@ s32 func_000E8FB8_v100(W69_8FB8 *a) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E902C);
+struct W72_T { s32 f0; s32 f4; s32 f8; };
+struct W72_O { s32 f0; s32 f4; };
+extern "C" u32 w72_8FB8(s32 *) __asm__("func_000E8FB8");
+extern "C" s32 w72_9960(s32 *, s32, u16 *) __asm__("func_000E9960");
+extern "C" u32 func_000E902C_v100(s32 *, u16) __asm__("func_000E902C");
+u32 func_000E902C_v100(s32 *a, u16 b) {
+    s32 base;
+    u8 *p;
+    u16 buf[8];
+    W72_T *tbl;
+    u32 r;
+    if (((W72_O *)a)->f4 != -1) {
+        if (w72_8FB8(a) <= b) goto z;
+        tbl = (W72_T *)((u8 *)a + 0x20);
+        if (tbl[b].f0 == 0) goto z;
+        if (w72_9960(a, tbl[b].f0, buf) == 0) goto z;
+        r = buf[0];
+        goto e;
+    } else {
+        base = *a;
+        if (base == 0) goto z;
+        tbl = (W72_T *)(base + 0x10);
+        if (tbl[b].f0 == 0) goto z;
+        p = (u8 *)(base + tbl[b].f0);
+        r = *(u16 *)p;
+        goto e;
+    }
+z:
+    r = 0;
+e:
+    return r;
+}
 
 struct W70A { u16 a; u16 f; };
 extern "C" s32 func_000E91B8_v100(s32*, u16, s32*) __asm__("func_000E91B8");
@@ -2278,7 +2309,39 @@ s32 func_000E93DC_v100(s32 *a, s32 b, s32 *c) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E944C);
+struct W72_T2 { s32 f0; s32 f4; s32 f8; };
+extern "C" u32 w72_8FB8b(s32 *) __asm__("func_000E8FB8");
+extern "C" u8 w72_A138(s32 *, s32, s32) __asm__("func_000EA138");
+extern "C" u32 func_000E944C_v100(s32 *, u16, s32) __asm__("func_000E944C");
+u32 func_000E944C_v100(s32 *a, u16 b, s32 c) {
+    W72_T2 *tbl;
+    u8 v;
+    s32 base;
+    u8 *p;
+    u32 r;
+    if (((W72_O *)a)->f4 != -1) {
+        if (w72_8FB8b(a) <= b) goto z;
+        tbl = (W72_T2 *)((u8 *)a + 0x20);
+        v = w72_A138(a, tbl[b].f8, c);
+        if (v == 0xFF) goto z;
+        r = v;
+        goto e;
+    } else {
+        base = *a;
+        if (base == 0) goto z;
+        tbl = (W72_T2 *)(base + 0x10);
+        if (tbl[b].f8 == 0) goto z;
+        p = (u8 *)(base + tbl[b].f8);
+        if (p != 0) {
+            r = *(u8 *)((s32)p + c);
+            goto e;
+        }
+    }
+z:
+    r = 0;
+e:
+    return r;
+}
 
 extern "C" s32 func_000E95C8_v100(s32, s32) __asm__("func_000E95C8");
 s32 func_000E95C8_v100(s32 a, s32 b) {
