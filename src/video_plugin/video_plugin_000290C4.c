@@ -424,7 +424,42 @@ void *func_0002A7C0(void *arg0, s32 arg1) {
 }
 
 
+#if FW_VERSION == 100
+extern char s_0002A810b[] __asm__("D_00043C3C");
+extern char s_0002A810c[] __asm__("D_00043C60");
+extern "C" s32 func_0002A810_a(PsLL *, s32) __asm__("func_0002A810");
+extern "C" s32 func_0002A810_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TMpsInfo*]", (s32 *) s_0002A810b, 0x53, (s32 *) s_0002A810c);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A810);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0002A8E0(PsLL *l, s32 v) {
@@ -525,9 +560,79 @@ s32 func_0002AA78(void) {
 }
 
 
+#if FW_VERSION == 100
+extern char s_0002AAC8b[] __asm__("D_00043C3C");
+extern char s_0002AAC8c[] __asm__("D_00043C60");
+extern "C" s32 func_0002AAC8_a(PsLL *, s32) __asm__("func_0002AAC8");
+extern "C" s32 func_0002AAC8_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TClip*]", (s32 *) s_0002AAC8b, 0x53, (s32 *) s_0002AAC8c);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AAC8);
+#endif
 
+#if FW_VERSION == 100
+extern char s_0002AB98b[] __asm__("D_00043C3C");
+extern char s_0002AB98c[] __asm__("D_00043C60");
+extern "C" s32 func_0002AB98_a(PsLL *, s32) __asm__("func_0002AB98");
+extern "C" s32 func_0002AB98_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TPlayList*]", (s32 *) s_0002AB98b, 0x53, (s32 *) s_0002AB98c);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AB98);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0002AC68(PsLL *l, s32 v) {
@@ -561,7 +666,42 @@ void func_0002ACEC(s32 **arg0) {
     *arg0 = &D_00043F30;
 }
 
+#if FW_VERSION == 100
+extern char s_0002ACFCb[] __asm__("D_00043C3C");
+extern char s_0002ACFCc[] __asm__("D_00043C60");
+extern "C" s32 func_0002ACFC_a(PsLL *, s32) __asm__("func_0002ACFC");
+extern "C" s32 func_0002ACFC_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvSequenceInfo_Stream*]", (s32 *) s_0002ACFCb, 0x53, (s32 *) s_0002ACFCc);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ACFC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0002ADCC(PsLL *l, s32 v) {
@@ -591,7 +731,43 @@ extern "C" void func_0002ADCC(PsLL *l, s32 v) {
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADCC);
 #endif
 
+#if FW_VERSION == 100
+extern char s_0002AE50b[] __asm__("D_00043C3C");
+extern char s_0002AE50c[] __asm__("D_00043C60");
+extern const char k_0002AE50[60] __asm__("D_00043EE4") = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
+extern "C" s32 func_0002AE50_a(PsLL *, s32) __asm__("func_0002AE50");
+extern "C" s32 func_0002AE50_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) k_0002AE50, (s32 *) s_0002AE50b, 0x53, (s32 *) s_0002AE50c);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AE50);
+#endif
 
 void func_0002AF20(s32 **arg0) {
     *arg0 = &D_00043F20;

@@ -577,7 +577,43 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044288);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442AC);
 
+#if FW_VERSION == 100
+extern char s_0002D374b[] __asm__("D_00044288");
+extern char s_0002D374c[] __asm__("D_000442AC");
+extern const char k_0002D374[64] __asm__("D_000442B0") = "T CItemList<T>::Remove(int) [with T = MutexParam*]";
+extern "C" s32 func_0002D374_a(PsLL *, s32) __asm__("func_0002D374");
+extern "C" s32 func_0002D374_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) k_0002D374, (s32 *) s_0002D374b, 0x53, (s32 *) s_0002D374c);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D374);
+#endif
 
 s32 func_0002D444(s32 arg0, s32 arg1) {
     s32 p;
@@ -733,7 +769,43 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044518);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_0004453C);
 
+#if FW_VERSION == 100
+extern char s_0002DDECb[] __asm__("D_00044518");
+extern char s_0002DDECc[] __asm__("D_0004453C");
+extern const char k_0002DDEC[72] __asm__("D_00044540") = "T CItemList<T>::Remove(int) [with T = taskManagementItem*]";
+extern "C" s32 func_0002DDEC_a(PsLL *, s32) __asm__("func_0002DDEC");
+extern "C" s32 func_0002DDEC_a(PsLL *l, s32 i) {
+    s32 v;
+    PsLN *c;
+    register s32 r __asm__("$3");
+    if (i < 0 || i >= l->count) {
+        func_0002C76C((s32 *) k_0002DDEC, (s32 *) s_0002DDECb, 0x53, (s32 *) s_0002DDECc);
+        r = 0;
+    } else {
+    register PsLN *n __asm__("$2") = l->head;
+    PsLN *p = n;
+    c = n->next;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        l->head = c;
+    } else {
+        i--;
+        if (i > 0) {
+            do { i--; p = c; c = c->next; } while (i > 0);
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    l->count--;
+    r = v;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DDEC);
+#endif
 
 s32 func_0002DEBC(s32 arg0, s32 arg1) {
     s32 p;
