@@ -8,6 +8,11 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
+#if FW_VERSION == 100
+struct PsLN { s32 v; PsLN *next; };
+struct PsLL { s32 p0; s32 count; PsLN *head; };
+#endif
+
 s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
 s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
@@ -376,7 +381,33 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C60);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A66C);
 
+#if FW_VERSION == 100
+extern "C" void func_0002A73C(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A73C);
+#endif
 
 void *func_0002A7C0(void *arg0, s32 arg1) {
     void **temp_v0;
@@ -395,7 +426,33 @@ void *func_0002A7C0(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A810);
 
+#if FW_VERSION == 100
+extern "C" void func_0002A8E0(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A8E0);
+#endif
 
 Class_00043F60::Class_00043F60() : unk4(0), unk8(0) {
 }
@@ -425,7 +482,33 @@ void func_0002A9DC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0002A9F4(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A9F4);
+#endif
 
 s32 func_0002AA78(void) {
     s32 *temp_v0;
@@ -446,7 +529,33 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AAC8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AB98);
 
+#if FW_VERSION == 100
+extern "C" void func_0002AC68(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AC68);
+#endif
 
 void func_0002ACEC(s32 **arg0) {
     *arg0 = &D_00043F30;
@@ -454,7 +563,33 @@ void func_0002ACEC(s32 **arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ACFC);
 
+#if FW_VERSION == 100
+extern "C" void func_0002ADCC(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADCC);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AE50);
 
@@ -468,7 +603,33 @@ Class_00043F20::Class_00043F20() : unk4(0), unk8(0) {
 Class_00043F30::Class_00043F30() : unk4(0), unk8(0) {
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0002AF60(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AF60);
+#endif
 
 extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
 
