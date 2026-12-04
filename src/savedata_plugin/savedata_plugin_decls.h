@@ -2175,6 +2175,9 @@ extern u8 D_00021AA8[];
 extern const paf::EventFunctionEntry D_00021AB8[];
 #endif
 extern char D_00021AE8[];  /* "topmenu_plugin" */
+#if FW_VERSION == 100
+extern char D_00021B5C[];  /* "page_context_menu" */
+#endif
 extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
 #if FW_VERSION == 100
@@ -2430,7 +2433,7 @@ M2C_UNK func_0000231C(void *, M2C_UNK);
 void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, void *arg1);
 s32 func_0000273C(s32);
-M2C_UNK func_0000283C(void *, M2C_UNK);
+void func_0000283C(void *, s32);
 void func_000028C8(paf::PhWidget *w);
 void func_00002BD8(s32 arg0);
 void func_00002C00(s32 arg0, void *arg1);
@@ -2922,7 +2925,7 @@ void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);
 void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o);
 void func_00013048(void **arg0);
 void func_000130A0(struct Unk_func_000130A0_0 *arg0);
-void func_000130FC(VList *l, void *const *v);
+extern "C" void func_000130FC(VList *a0, void *const *a1);
 void func_0001317C(VList *l, void *const *v);
 s32 func_000131E0(const char *path, u32 size);
 void ***func_000132BC(void ***arg0, struct Unk_func_000132BC_1 *arg1, void **arg2);

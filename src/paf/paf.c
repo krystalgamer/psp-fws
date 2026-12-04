@@ -408,12 +408,48 @@ INCLUDE_ASM("nonmatchings/paf", func_0000202C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Ss_2AE4 { char *d; int n; };
+extern "C" void fs_2AE4(void *) __asm__("sce_paf_private_free2");
+extern "C" void *ms_2AE4(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void cs_2AE4(void *, void *, unsigned) __asm__("sce_paf_private_memcpy");
+extern "C" Ss_2AE4 *fz_2AE4(Ss_2AE4 *t, Ss_2AE4 *o) __asm__("func_00002AE4");
+extern "C" Ss_2AE4 *fz_2AE4(Ss_2AE4 *t, Ss_2AE4 *o) {
+    if (t->d != (char*)&D_001ABCF0) fs_2AE4(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_001ABCF0;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)ms_2AE4(n + 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    cs_2AE4(p, o->d, m + 1);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00002AE4);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000207C);
 
+#if FW_VERSION == 100
+struct E_21F8 { int a[4]; };
+struct V_21F8 { E_21F8 *d; int n; int cap; };
+extern "C" void gr_21F8(V_21F8 *, int) __asm__("func_00002808");
+extern "C" void fp_21F8(V_21F8 *v, E_21F8 *x) __asm__("func_000021F8");
+extern "C" void fp_21F8(V_21F8 *v, E_21F8 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_21F8(v, v->cap + 10);
+    E_21F8 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000021F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000228C);
 

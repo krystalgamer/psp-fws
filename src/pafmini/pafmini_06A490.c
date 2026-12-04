@@ -1699,7 +1699,30 @@ extern "C" void f_0008B0AC(char *o) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B0AC);
 #endif
 
+#if FW_VERSION == 100
+struct RC_B11C { void (**vt)(RC_B11C *); int cnt; };
+struct O_B11C { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_B11C *p84; };
+extern char k1_B11C[] __asm__("D_00106B70");
+extern char k2_B11C[] __asm__("D_000D7548");
+extern char k3_B11C[] __asm__("D_000D7588");
+extern char k4_B11C[] __asm__("D_000D1930");
+extern char k5_B11C[] __asm__("D_000D80D8");
+extern "C" void fn_B11C_B11C(O_B11C *t) __asm__("func_0008B11C");
+extern "C" void fn_B11C_B11C(O_B11C *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_B11C;
+    RC_B11C *r = t->p84;
+    *b = k2_B11C;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_B11C;
+    t->vt0 = k5_B11C;
+    t->vt8 = k4_B11C;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B11C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B1B8);
 
@@ -1835,7 +1858,30 @@ extern "C" void f_0008B3C0(char *o) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B3C0);
 #endif
 
+#if FW_VERSION == 100
+struct RC_B430 { void (**vt)(RC_B430 *); int cnt; };
+struct O_B430 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_B430 *p84; };
+extern char k1_B430[] __asm__("D_00106C08");
+extern char k2_B430[] __asm__("D_000D7548");
+extern char k3_B430[] __asm__("D_000D7588");
+extern char k4_B430[] __asm__("D_000D1930");
+extern char k5_B430[] __asm__("D_000D80D8");
+extern "C" void fn_B11C_B430(O_B430 *t) __asm__("func_0008B430");
+extern "C" void fn_B11C_B430(O_B430 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_B430;
+    RC_B430 *r = t->p84;
+    *b = k2_B430;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_B430;
+    t->vt0 = k5_B430;
+    t->vt8 = k4_B430;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B430);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B4CC);
 
@@ -2320,7 +2366,30 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075124);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075168);
 #endif
 
+#if FW_VERSION == 100
+struct RC_519C { void (**vt)(RC_519C *); int cnt; };
+struct O_519C { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_519C *p84; };
+extern char k1_519C[] __asm__("D_000D9C98");
+extern char k2_519C[] __asm__("D_000D7548");
+extern char k3_519C[] __asm__("D_000D7588");
+extern char k4_519C[] __asm__("D_000D1930");
+extern char k5_519C[] __asm__("D_000D80D8");
+extern "C" void fn_B11C_519C(O_519C *t) __asm__("func_0007519C");
+extern "C" void fn_B11C_519C(O_519C *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_519C;
+    RC_519C *r = t->p84;
+    *b = k2_519C;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_519C;
+    t->vt0 = k5_519C;
+    t->vt8 = k4_519C;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0007519C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075238);
 
@@ -2420,7 +2489,30 @@ extern "C" int func_000754F0_s92(char *t, int *p) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000754F0);
 #endif
 
+#if FW_VERSION == 100
+struct RC_5524 { void (**vt)(RC_5524 *); int cnt; };
+struct O_5524 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_5524 *p84; };
+extern char k1_5524[] __asm__("D_000D9D38");
+extern char k2_5524[] __asm__("D_000D7548");
+extern char k3_5524[] __asm__("D_000D7588");
+extern char k4_5524[] __asm__("D_000D1930");
+extern char k5_5524[] __asm__("D_000D80D8");
+extern "C" void fn_B11C_5524(O_5524 *t) __asm__("func_00075524");
+extern "C" void fn_B11C_5524(O_5524 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_5524;
+    RC_5524 *r = t->p84;
+    *b = k2_5524;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_5524;
+    t->vt0 = k5_5524;
+    t->vt8 = k4_5524;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075524);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000755C0);
 

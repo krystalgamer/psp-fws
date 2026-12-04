@@ -1470,7 +1470,30 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC7C8);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC83C);
 
+#if FW_VERSION == 100
+struct Ss_C8B0 { char *d; int n; };
+extern "C" void fs_C8B0(void *) __asm__("sce_paf_private_free2");
+extern "C" void *ms_C8B0(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void cs_C8B0(void *, void *, unsigned) __asm__("sce_paf_private_memcpy");
+extern "C" Ss_C8B0 *fz_C8B0(Ss_C8B0 *t, Ss_C8B0 *o) __asm__("func_000CC8B0");
+extern "C" Ss_C8B0 *fz_C8B0(Ss_C8B0 *t, Ss_C8B0 *o) {
+    if (t->d != (char*)&D_001ABCF4) fs_C8B0(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_001ABCF4;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)ms_C8B0((n + 1) << 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    cs_C8B0(p, o->d, m * 2 + 2);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC8B0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");

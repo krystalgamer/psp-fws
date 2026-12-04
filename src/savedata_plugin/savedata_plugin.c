@@ -1236,7 +1236,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000026A0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000273C);
 
+#if FW_VERSION == 100
+extern "C" void func_0000283C(void *arg0, s32 arg1) {
+    void **temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+    if (((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->PageRoot(D_00021B5C) == 0) return;
+    if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
+    func_0000273C((s32) arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000283C);
+#endif
 
 #if FW_VERSION == 100
 void func_000028C8(paf::PhWidget *w) {
@@ -2500,7 +2509,21 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E48);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 150
+extern "C" void a5AA8_57D4(void *, s32) __asm__("func_00005AA8");
+extern "C" void func_000057D4(void *arg0) {
+    s32 *p = (s32 *)arg0;
+    s32 *q = p + 1;
+    if (q[1] != 0 && func_0000BC04((void *)p[0xD]) == 0) {
+        u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
+        p[5] = t;
+        a5AA8_57D4(q, t);
+        func_0000BDF0(p[0xD], p[6], p[7], (s32)(p + 5));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000057D4);
+#endif
 #endif
 
 #if FW_VERSION < 150
