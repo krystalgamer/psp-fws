@@ -102,7 +102,8 @@ struct UFatUnit {
     s32 cachedSector; /* 0x64 */
     u8 sectorBuf[0x200]; /* 0x68 */
     s32 nameMode; /* 0x268 */
-    u8 pad26C[0x8];
+    u32 (*nameConv)(u32 c); /* 0x26C */
+    u8 pad270[0x4];
 };
 
 typedef struct LFlashSegment LFlashSegment;

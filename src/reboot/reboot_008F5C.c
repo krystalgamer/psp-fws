@@ -145,7 +145,37 @@ s32 func_00007978(const u8 *a, const char *b) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000079E4);
 
+#if FW_VERSION == 100
+void func_00007C3C(UFatUnit *u, u8 *buf) {
+    u8 *dst;
+    u8 *src;
+    u32 c;
+
+    if (u->nameMode == 1) {
+        *buf = 0;
+        return;
+    }
+    dst = buf;
+    src = buf;
+    c = (src[1] << 8) | src[0];
+    while (c != 0) {
+        if (u->nameMode == 2) {
+            *dst++ = (c & 0xFF00) ? '?' : c;
+        } else {
+            c = u->nameConv(c);
+            if (c & 0xFF00) {
+                *dst++ = c >> 8;
+            }
+            *dst++ = c;
+        }
+        src += 2;
+        c = (src[1] << 8) | src[0];
+    }
+    *dst = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007C3C);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006AB4);
@@ -206,7 +236,53 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000155A8);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000155D4);
 
+#if FW_VERSION == 100
+s32 func_00008368(SceIoIob *iob, s32 offset, s32 whence) {
+    UFatNode *f = iob->i_private;
+    UFatUnit *u = f->unit;
+    s32 pos = f->pos;
+    s32 mask;
+    s32 off;
+    s32 np;
+
+    switch (whence) {
+    case 0:
+        np = offset;
+        break;
+    case 1:
+        np = pos + offset;
+        break;
+    case 2:
+        np = f->size + offset;
+        break;
+    default:
+        Kprintf("lfatfs.c:%s:unknown whence %d\n", "ufat_lseek", whence);
+        return 0x80010016;
+    }
+    if (np < 0 || f->size < np) {
+        return 0x80010016;
+    }
+    f->pos = np;
+    if (f->startCluster != 0) {
+        mask = u->clusterSize - 1;
+        if (((pos & mask) == 0)) {
+            pos--;
+        }
+        if (((pos ^ np) & ~mask) != 0) {
+            f->curCluster = -1;
+        } else {
+            off = np & mask;
+            f->clusterOff = off;
+            if (off == 0) {
+                f->curCluster = -1;
+            }
+        }
+    }
+    return f->pos;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008368);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008444);
 

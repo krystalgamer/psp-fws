@@ -124,6 +124,24 @@ struct SceIoStat {
     u32 st_private[6]; /* 0x40 */
 };
 
+typedef struct FatDirEntry FatDirEntry;
+/* FAT 8.3 directory entry (32 bytes) */
+struct FatDirEntry {
+    u8 name[8]; /* 0x0 */
+    u8 ext[3]; /* 0x8 */
+    u8 attr; /* 0xB */
+    u8 ntRes; /* 0xC */
+    u8 crtTimeTenth; /* 0xD */
+    u16 crtTime; /* 0xE */
+    u16 crtDate; /* 0x10 */
+    u16 lstAccDate; /* 0x12 */
+    u16 fstClusHi; /* 0x14 */
+    u16 wrtTime; /* 0x16 */
+    u16 wrtDate; /* 0x18 */
+    u16 fstClusLo; /* 0x1A */
+    u32 fileSize; /* 0x1C */
+};
+
 typedef struct UFatUnit UFatUnit;
 /* FAT volume (unit), 1.00: 0x274 bytes, array at D_0000D608, count D_0000D604 */
 struct UFatUnit {
@@ -154,7 +172,24 @@ struct UFatUnit {
     s32 cachedSector; /* 0x64 */
     u8 sectorBuf[0x200]; /* 0x68 */
     s32 nameMode; /* 0x268 */
-    u8 pad26C[0x8];
+    u32 (*nameConv)(u32 c); /* 0x26C */
+    u8 pad270[0x4];
+};
+
+typedef struct UFatNode UFatNode;
+/* open file/dir node (0x54 bytes); lists D_0000D60C (head) / D_0000D610 (tail), free list D_0000D614 */
+struct UFatNode {
+    struct UFatNode *next; /* 0x0 */
+    struct UFatNode *prev; /* 0x4 */
+    UFatUnit *unit; /* 0x8 */
+    u32 startCluster; /* 0xC */
+    s32 size; /* 0x10 */
+    s32 pos; /* 0x14 */
+    s32 clusterOff; /* 0x18 */
+    s32 curCluster; /* 0x1C */
+    u8 pad20[0x4];
+    FatDirEntry dirent; /* 0x24 */
+    u8 pad44[0x10];
 };
 
 typedef struct LFlashSegment LFlashSegment;
