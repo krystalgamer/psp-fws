@@ -2860,7 +2860,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D720);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void SetOther_(s32, f32, f32, f32) __asm__("_ZN3paf8PhXmList17SetOtherItemAlphaEfff");
+extern "C" void SetLabel_(s32, f32, f32, f32) __asm__("_ZN3paf8PhXmList13SetLabelAlphaEfff");
+extern "C" void func_0000D7B8_v100(void *arg0, f32 fparg0) __asm__("func_0000D7B8");
+void func_0000D7B8_v100(void *arg0, f32 fparg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x28);
+    if (temp_v0 == 0) {
+
+    } else {
+        SetOther_(temp_v0, 0, fparg0, 0);
+        SetLabel_(M2C_FIELD(arg0, s32 *, 0x28), 0, fparg0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D7B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D820);
 
@@ -3761,7 +3778,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FAD8);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern "C" void func_0000E200_v100(void **) __asm__("func_0000E200");
+void func_0000E200_v100(void **arg0) {
+    *arg0 = &D_000628C0;
+    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x01000009);
+    _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100000A);
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E200);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

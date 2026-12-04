@@ -786,7 +786,21 @@ __asm__(".globl _ZTV14Class_000A1BF0\n_ZTV14Class_000A1BF0 = D_000A1BF0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000A1C28);
 
+#if FW_VERSION == 100
+extern "C" void func_00022760_v100(MsvQueOwner_18700 *, s32, s32, s32) __asm__("func_00022760");
+void func_00022760_v100(MsvQueOwner_18700 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    switch (arg2) {
+    case 2:
+        arg0->Post_00022B24(arg3);
+        break;
+    case 1:
+        arg0->Post_00022AE8(arg3);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00022760);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 300
@@ -6232,7 +6246,20 @@ void func_0005D748(struct Unk_func_0005D748_0 *arg0) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void func_0005D78C_v100(void *arg0) __asm__("func_0005D78C");
+void func_0005D78C_v100(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 != 0) {
+        func_00041C08(temp_v0);
+    }
+    func_00041C08(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D78C);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6409,7 +6436,20 @@ void func_0005DC4C(void *arg0) {
     func_00041C08(arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0005DC90_v100(void *arg0) __asm__("func_0005DC90");
+void func_0005DC90_v100(void *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 != 0) {
+        func_00041C08(temp_v0);
+    }
+    func_00041C08(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005DC90);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6706,7 +6746,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EB40);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EBB0);
 
+#if FW_VERSION == 100
+extern "C" char *strcpy_3(s32, s32, u32) __asm__("sce_paf_private_strcpy");
+extern "C" char *strncpy_3(s32, s32, u32) __asm__("sce_paf_private_strncpy");
+extern "C" s32 func_0005EC60_v100(void *arg0, s32 arg1) __asm__("func_0005EC60");
+s32 func_0005EC60_v100(void *arg0, s32 arg1) {
+   
+    if (sce_paf_private_strlen(arg1) < 0x40U) {
+        strcpy_3((s32)arg0 + 0x20, arg1, 0x3F);
+    } else {
+        strncpy_3((s32)arg0 + 0x20, arg1, 0x3F);
+        M2C_FIELD(arg0, s8 *, 0x5F) = 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EC60);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280

@@ -497,7 +497,21 @@ u16 func_0003AA9C_v100(s32 *a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003AA9C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00013EE8_2(s32,s32) __asm__("func_00013EE8");
+extern "C" s16 func_0003AAEC_v100(s32 *arg0) __asm__("func_0003AAEC");
+s16 func_0003AAEC_v100(s32 *arg0) {
+    s16 sp0;
+
+    sp0 = 0;
+    if (func_00013EE8_2((s32)&sp0, *arg0) != 2) {
+        func_0004912C(0, 0x80000000, arg0);
+    }
+    return sp0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003AAEC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00059210);
 
