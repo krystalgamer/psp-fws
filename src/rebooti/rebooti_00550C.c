@@ -663,7 +663,38 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000BA18);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000BB44);
 
+#if FW_VERSION == 100
+s32 func_0000BD20(UFatNode *node, s32 grow) {
+    UFatUnit *unit = node->unit;
+    s32 cluster, ret;
+
+    if (grow != 0 && node->startCluster == 0) {
+        return 0x8001001C;
+    }
+    cluster = func_0000AE38(unit);
+    if (cluster < 0) {
+        return cluster;
+    }
+    if (grow != 0) {
+        ret = func_0000ABEC(unit, cluster, 0, 0, unit->clusterSize);
+        if (ret < 0) {
+            func_0000AEF0(unit, cluster);
+            return ret;
+        }
+    }
+    ret = func_0000BB44(unit, node->curCluster, cluster);
+    if (ret < 0) {
+        func_0000AEF0(unit, cluster);
+        return ret;
+    }
+    if (grow != 0) {
+        node->size += unit->clusterSize;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000BD20);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000BE00);
 

@@ -4210,7 +4210,34 @@ INCLUDE_ASM("nonmatchings/lfatfs", func_00003EA4);
 #else
 INCLUDE_ASM("nonmatchings/lfatfs", func_000075C8);
 
-INCLUDE_ASM("nonmatchings/lfatfs", func_000077A4);
+s32 func_000077A4(UFatNode *node, s32 grow) {
+    UFatUnit *unit = node->unit;
+    s32 cluster, ret;
+
+    if (grow != 0 && node->startCluster == 0) {
+        return 0x8001001C;
+    }
+    cluster = func_00005EC4(unit);
+    if (cluster < 0) {
+        return cluster;
+    }
+    if (grow != 0) {
+        ret = func_00005BE4(unit, cluster, 0, 0, unit->clusterSize);
+        if (ret < 0) {
+            func_00005F7C(unit, cluster);
+            return ret;
+        }
+    }
+    ret = func_000075C8(unit, node->curCluster, cluster);
+    if (ret < 0) {
+        func_00005F7C(unit, cluster);
+        return ret;
+    }
+    if (grow != 0) {
+        node->size += unit->clusterSize;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_00007884);
 #endif
