@@ -2178,6 +2178,12 @@ extern char D_00021AE8[];  /* "topmenu_plugin" */
 #if FW_VERSION == 100
 extern char D_00021B5C[];  /* "page_context_menu" */
 #endif
+#if FW_VERSION == 100
+extern char D_00021DF0[];  /* L"%d" */
+#endif
+#if FW_VERSION == 100
+extern char D_00022348[];  /* L"%d" */
+#endif
 extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
 #if FW_VERSION == 100
@@ -2507,7 +2513,7 @@ void func_00005D5C(M2C_UNK **arg0);
 void func_00005D84(M2C_UNK **arg0);
 void func_00005DAC(M2C_UNK **arg0);
 void func_00005DEC(s32 arg0, s32 arg1, s32 arg2);
-s32 func_00005E68(s32, s32);
+void func_00005E68(void *, s32);
 void func_00005EF8(s32 arg0);
 s32 func_00005FCC(s32, s32);
 void func_00006048(void *arg0);
