@@ -3302,6 +3302,7 @@ void func_00015B44(void *arg0);
 s32 func_00015B7C(s32 arg0, s32 arg1);
 s32 func_00015BC8(s32, s32);
 s32 func_00015CD4(s32);
+s32 func_00015D98(s32, s32);
 void func_00015C14(struct Unk_func_00015C14_0 *arg0, s32 arg1);
 s32 func_00015CEC(void);
 void func_00015F1C(struct Unk_func_00015F1C_0 *arg0, s32 arg1);
