@@ -9,6 +9,11 @@ struct PsLN { s32 v; PsLN *next; };
 struct PsLL { s32 p0; s32 count; PsLN *head; };
 #endif
 
+extern PsLL D_00045B9C;
+extern PsLL D_00045BA8;
+s32 *func_0002D2A0_b(PsLL *, s32) __asm__("func_0002D2A0");
+s32 *func_0002DD18_b(PsLL *, s32) __asm__("func_0002DD18");
+
 s32 * func_0002D444_a(...) __asm__("func_0002D444");
 
 s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
@@ -501,7 +506,18 @@ void func_0002CC74(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CC7C);
+extern "C" s32 func_0002CC7C(s32 obj, s32 *out) {
+    s32 *r = 0;
+    s32 n = D_00045B9C.count;
+    s32 i;
+    for (i = 0; i < n; i++) {
+        r = func_0002D2A0_b(&D_00045B9C, i);
+        if (*r == obj) break;
+        r = 0;
+    }
+    *out = i;
+    return (s32)r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CD0C);
 
@@ -521,7 +537,11 @@ s32 func_0002D1DC(void) {
     return -9;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D1E4);
+extern Class_000442F0 g45B9C __asm__("D_00045B9C");
+extern "C" s32 func_0002D1E4(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) new (&g45B9C) Class_000442F0();
+    if (prio == 0xFFFF && init == 0) g45B9C.~Class_000442F0();
+}
 
 void func_0002D260(void) {
     func_0002D1E4(1, 0xFFFF);
@@ -633,7 +653,18 @@ Class_000442F0::Class_000442F0() : unk4(0), unk8(0) {
 Class_000442F0::~Class_000442F0() {
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D4DC);
+extern "C" s32 func_0002D4DC(s32 obj, s32 outp) {
+    s32 *r = 0;
+    s32 n = D_00045BA8.count;
+    s32 i;
+    for (i = 0; i < n; i++) {
+        r = func_0002DD18_b(&D_00045BA8, i);
+        if (r[12] == obj) break;
+        r = 0;
+    }
+    *(s32 *)outp = i;
+    return (s32)r;
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442F0);
 
@@ -713,7 +744,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DB58);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DBE4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DC5C);
+extern Class_00044588 g45BA8 __asm__("D_00045BA8");
+extern "C" s32 func_0002DC5C(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) new (&g45BA8) Class_00044588();
+    if (prio == 0xFFFF && init == 0) g45BA8.~Class_00044588();
+}
 
 void func_0002DCD8(void) {
     func_0002DC5C(1, 0xFFFF);
