@@ -4221,7 +4221,34 @@ void func_0000AD70(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AD8C);
 
+#if FW_VERSION == 100
+extern "C" s32 InputDevice_PspPad_Unlock(void);
+struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
+struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
+struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
+struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
+extern "C" void func_0000AF2C(s32 a, void *pp, s32 b, s32 flag) {
+    SuAB4C *p = (SuAB4C *) pp;
+    if (p) {
+        SuAB4CVec *v = &p->vec;
+        if (flag == 0) {
+            s32 n = v->count - 1;
+            if (n >= 0) {
+                SuAB4CEnt *e = &v->data[n];
+                if (e->fn) {
+                    e->fn(e->a, e->b);
+                }
+                func_0000B7A8(v);
+                p->unk38 = 0;
+            }
+        }
+        ((void (*)(void)) InputDevice_PspPad_Unlock)();
+        p->unk4->unk51 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AF2C);
+#endif
 
 s32 func_0000AFB8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x38) != 0;
