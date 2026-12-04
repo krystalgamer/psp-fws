@@ -222,7 +222,13 @@ Class_000493E0::~Class_000493E0() {
 
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00041F88_h(s32 *p) {
+    return (u32) func_000252FC(p[1]) < 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041F88_h);
+#endif
 
 s32 func_00041FA8(void *arg0, s32 arg1) {
     return func_00025324(M2C_FIELD(arg0, s32 *, 4), ~arg1) == 0;

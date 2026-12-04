@@ -2503,7 +2503,22 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0009A9C8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00014FAC);
 
+#if FW_VERSION == 100
+template <> void paf::SurfaceRCPtr<Rc_00002888>::AddRef();
+template <> paf::SurfaceRCPtr<Rc_00002888> &paf::SurfaceRCPtr<Rc_00002888>::operator=(Rc_00002888 *p) __asm__("func_0000E7B0");
+template <> paf::SurfaceRCPtr<Rc_00002888> &paf::SurfaceRCPtr<Rc_00002888>::operator=(Rc_00002888 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E7B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00015044);
 
