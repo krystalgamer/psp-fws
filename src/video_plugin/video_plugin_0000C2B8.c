@@ -1381,7 +1381,22 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042760);
 
 __asm__(".globl _ZTV14Class_00042760\n_ZTV14Class_00042760 = D_00042760 - 8\n");
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000138B4);
+typedef struct { s32 a, b, c, d; } W4;
+typedef struct { u8 pad[0x10]; u8 x10; } W5;
+extern W4 D_00045B50;
+extern W5 *D_00045B40_p __asm__("D_00045B40");
+extern "C" void func_00014684(void *, void *, float *);
+extern "C" void func_000138B4(W4 *s) {
+    float v[4];
+    D_00045B50 = *s;
+    if (D_00045B40_p != 0 && D_00045B40_p->x10 != 0) {
+        v[0] = 1.0f;
+        v[1] = 1.0f;
+        v[2] = 1.0f;
+        v[3] = 1.0f;
+        func_00014684(D_00045B40_p, &D_00045B50, v);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013934);
 

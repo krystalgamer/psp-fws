@@ -665,6 +665,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CB0C);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CDAC);
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192C50);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192C6C);
