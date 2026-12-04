@@ -1,0 +1,2 @@
+// function starts pinned by tools/split_tu.py
+func_00000204 = 0x00000204; // type:func

@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.syscon
   symbol_addrs_path:
     - config/100/symbol_addrs.syscon.txt
+    - config/100/func_starts.syscon.txt
     - tmp/build/100/prx_syms.syscon.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.syscon.txt]
   asset_path: tmp/assets/100/syscon
@@ -53,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, syscon]
+      - [0x1450, c, syscon_13D0]
+      - [0x1A88, c, syscon_1A08]
       - { start: 0x3094, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x317C, type: prxpad, order: .text }
       - { start: 0x3180, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +68,7 @@ segments:
       - { start: 0x3284, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x36F0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x3764, .rodata, syscon]
+      - [0x3798, .rodata, syscon_1A08]
   - name: syscon_seg1
     type: code
     start: 0x37B0
