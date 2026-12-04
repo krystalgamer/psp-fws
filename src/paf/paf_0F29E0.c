@@ -498,14 +498,38 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem11PlayerStartEff);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem9PlayerEndEff);
 
 #if FW_VERSION == 100 || FW_VERSION == 282
+#if FW_VERSION == 100
+typedef s32 (*VF_func_000F5838)(void *, s32, s32, s32);
+s32 func_000F5838(void *o, s32 a) __asm__("func_000F5838");
+s32 func_000F5838(void *o, s32 a) { return (*(VF_func_000F5838 *)(*(char **)o + 0xC4))(o, 0x100001F, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5838);
 #endif
+#endif
 
+#if FW_VERSION == 100
+typedef s32 (*VF_func_000F5868)(void *, s32, s32, s32);
+s32 func_000F5868(void *o, s32 a) __asm__("func_000F5868");
+s32 func_000F5868(void *o, s32 a) { return (*(VF_func_000F5868 *)(*(char **)o + 0xC4))(o, 0x1000020, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5868);
+#endif
 
+#if FW_VERSION == 100
+typedef s32 (*VF_func_000F5898)(void *, s32, s32, s32);
+s32 func_000F5898(void *o, s32 a) __asm__("func_000F5898");
+s32 func_000F5898(void *o, s32 a) { return (*(VF_func_000F5898 *)(*(char **)o + 0xC4))(o, 0x1000021, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5898);
+#endif
 
+#if FW_VERSION == 100
+typedef s32 (*VF_func_000F58C8)(void *, s32, s32, s32);
+s32 func_000F58C8(void *o, s32 a) __asm__("func_000F58C8");
+s32 func_000F58C8(void *o, s32 a) { return (*(VF_func_000F58C8 *)(*(char **)o + 0xC4))(o, 0x1000022, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F58C8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009C628);
@@ -1147,9 +1171,21 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     func_000F9F74(this, 200.0f);
 }
 
+#if FW_VERSION == 100
+typedef s32 (*VF_func_000FA970)(void *, s32, s32, s32);
+s32 func_000FA970(void *o, s32 a) __asm__("func_000FA970");
+s32 func_000FA970(void *o, s32 a) { return (*(VF_func_000FA970 *)(*(char **)o + 0xC4))(o, 0x1000010, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FA970);
+#endif
 
+#if FW_VERSION == 100
+typedef s32 (*VF_func_000FA9A0)(void *, s32, s32, s32);
+s32 func_000FA9A0(void *o, s32 a) __asm__("func_000FA9A0");
+s32 func_000FA9A0(void *o, s32 a) { return (*(VF_func_000FA9A0 *)(*(char **)o + 0xC4))(o, 0x1000011, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FA9A0);
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 282
 void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {

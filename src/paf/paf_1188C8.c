@@ -296,7 +296,13 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011975C);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011985C);
 
+#if FW_VERSION == 100
+void func_00119BD0(float) __asm__("func_00119BD0");
+void *func_001199AC(void *p) __asm__("func_001199AC");
+void *func_001199AC(void *p) { func_00119BD0(1.0f); return p; }
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_001199AC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_001199DC);
 
