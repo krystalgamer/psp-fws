@@ -273,7 +273,15 @@ float func_00118FD8(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
 }
 
+#if FW_VERSION == 100
+float sqf108(float) __asm__("sce_paf_private_sqrtf");
+float func_00119018(float *v) __asm__("func_00119018");
+float func_00119018(float *v) {
+    return sqf108(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011905C);
 
@@ -356,7 +364,18 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A5B0);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A610);
 
+#if FW_VERSION == 100
+void f11A610(void *, float *) __asm__("func_0011A610");
+void *func_0011A758(void *p, float z, float a, float b, float c) __asm__("func_0011A758");
+void *func_0011A758(void *p, float z, float a, float b, float c) {
+    float v[4];
+    v[0] = a; v[1] = b; v[2] = c; v[3] = 1.0f;
+    f11A610(p, v);
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A758);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A79C);
 

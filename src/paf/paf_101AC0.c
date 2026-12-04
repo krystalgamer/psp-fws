@@ -124,7 +124,17 @@ void func_00101D50(struct Unk_func_00101D50_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101D94);
 
+#if FW_VERSION == 100
+void func_00101DF8(s32 *p) __asm__("func_00101DF8");
+void func_00101DF8(s32 *p) {
+    if (p && *(u8 *)p) {
+        p[7] = p[7] + 1;
+        sceKernelSignalSema(p[1], 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00101DF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A50F0);
 
