@@ -556,7 +556,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000064D0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000065A0);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006650);
+s32 func_00006650(void *a, s32 *b, s32 c) {
+    s32 r = 0x80103008;
+    if (b) {
+        if (b[0] && b[1]) {
+            r = ((s32 (*)(void *, void *, s32)) func_00015654)(a, b, c);
+            if (r >= 0) {
+                goto zero;
+            }
+        } else {
+            r = 0x80103008;
+            if (b[3] == 0) {
+zero:
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 282

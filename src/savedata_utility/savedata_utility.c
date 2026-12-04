@@ -3205,7 +3205,33 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000098C4);
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00006484);
 #else
+#if FW_VERSION == 100
+s32 func_00004418(void *o, u8 flag)
+{
+    s32 idx;
+    void *r;
+    Class_00025348 *l;
+    if (o != 0 && M2C_FIELD(o, u8 *, 0x51) == 0) {
+        if (flag != 0) {
+            idx = -1;
+            l = M2C_FIELD(o, Class_00025348 **, 0x20);
+            if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+                idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+            }
+            r = func_00016C7C(l, idx);
+        } else {
+            r = M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x5C);
+            if (r == 0) {
+                return 0;
+            }
+        }
+        func_00004318(o, r);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004418);
+#endif
 
 #if FW_VERSION == 100
 void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
