@@ -72,9 +72,26 @@ void func_0005546C(s32 *arg0) {
     *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000554B4);
+extern "C" void func_00057D84(char *);
+void f_554B4(char *arg0) __asm__("func_000554B4");
+void f_554B4(char *arg0) {
+    func_00057D84(arg0);
+    *(char **)arg0 = (char *)&D_00061028;
+    *(char **)(arg0 + 4) = (char *)&D_00061028 + 0x34;
+    *(char **)(arg0 + 8) = (char *)&D_00061028 + 0x4C;
+    *(s8 *)(arg0 + 0x4132) = 0;
+    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055508);
+void f_55508(char *arg0) __asm__("func_00055508");
+void f_55508(char *arg0) {
+    func_00057D84(arg0);
+    *(char **)arg0 = (char *)&D_00061028;
+    *(char **)(arg0 + 4) = (char *)&D_00061028 + 0x34;
+    *(char **)(arg0 + 8) = (char *)&D_00061028 + 0x4C;
+    *(s8 *)(arg0 + 0x4132) = 0;
+    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
+}
 
 Class_00061028::~Class_00061028() {
     if (unk44 != 0) {
@@ -110,7 +127,16 @@ void func_000557FC(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x44), s32 *, 0x28) = 4;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005580C);
+extern "C" char D_00060FB8[];
+void f_5580C(char *arg0) __asm__("func_0005580C");
+void f_5580C(char *arg0) {
+    func_00057D04((s32 *)arg0);
+    *(char **)arg0 = D_00060FB8;
+    *(char **)(arg0 + 4) = D_00060FB8 + 0x34;
+    *(char **)(arg0 + 8) = D_00060FB8 + 0x4C;
+    *(s32 *)(arg0 + 0x44) = 0;
+    *(s8 *)(arg0 + 0x8132) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005585C);
 

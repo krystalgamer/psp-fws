@@ -27,7 +27,24 @@ void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
+struct N88 { N88 *a; N88 *b; };
+void func_000D58C4(N88 **p) __asm__("func_000D58C4");
+void func_000D58C4(N88 **p) {
+    N88 *h = *p;
+    N88 *n = h->b;
+    while (n != h) {
+        N88 *nx = n->b;
+        hfree2(n);
+        n = nx;
+        h = *p;
+    }
+    hfree2(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D58C4);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199840);

@@ -2381,9 +2381,45 @@ s32 func_00033B6C(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033B9C);
 
+#if FW_VERSION == 100
+s32 func_00033BE4(char *p, u32 *out) __asm__("func_00033BE4");
+s32 func_00033BE4(char *p, u32 *out) {
+    s32 r = -0x72;
+    u8 *q = 0;
+    if (p) {
+        q = *(u8 **)(p + 0xC);
+    }
+    if (!q) {
+        *out = 0;
+        return r;
+    }
+    u32 x = q[0xD], y = q[0xC], z = q[0xE], w = q[0xF];
+    *out = w << 24 | (z << 16 | (x << 8 | y));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033BE4);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00033C38(char *p, u32 *out) __asm__("func_00033C38");
+s32 func_00033C38(char *p, u32 *out) {
+    s32 r = -0x72;
+    u8 *q = 0;
+    if (p) {
+        q = *(u8 **)(p + 0xC);
+    }
+    if (!q) {
+        *out = 0;
+        return r;
+    }
+    u32 x = q[5], y = q[4], z = q[6], w = q[7];
+    *out = w << 24 | (z << 16 | (x << 8 | y));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033C38);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033C8C);
 #endif

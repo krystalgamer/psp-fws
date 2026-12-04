@@ -1552,15 +1552,80 @@ s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float 
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC06C);
 
+#if FW_VERSION == 100
+extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
+struct N88 { N88 *a; N88 *b; };
+void func_000FC0A8(N88 **p) __asm__("func_000FC0A8");
+void func_000FC0A8(N88 **p) {
+    N88 *h = *p;
+    N88 *n = h->b;
+    while (n != h) {
+        N88 *nx = n->b;
+        hfree2(n);
+        n = nx;
+        h = *p;
+    }
+    hfree2(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC0A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC100);
 
+#if FW_VERSION == 100
+extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
+void func_000FC13C(N88 **p) __asm__("func_000FC13C");
+void func_000FC13C(N88 **p) {
+    N88 *h = *p;
+    N88 *n = h->b;
+    while (n != h) {
+        N88 *nx = n->b;
+        hfree2(n);
+        n = nx;
+        h = *p;
+    }
+    hfree2(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC13C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
+struct Nd { Nd *a; Nd *b; s32 v; };
+struct Hd { Nd *h; s32 c; };
+void func_000FC194(Hd *p, s32 *q) __asm__("func_000FC194");
+void func_000FC194(Hd *p, s32 *q) {
+    Nd *n = (Nd *)hmalloc2(0xC);
+    s32 *e = &n->v;
+    if (e) *e = *q;
+    n->a = p->h->a;
+    p->c++;
+    n->b = p->h;
+    p->h->a->b = n;
+    p->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC194);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
+void func_000FC214(Hd *p, s32 *q) __asm__("func_000FC214");
+void func_000FC214(Hd *p, s32 *q) {
+    Nd *n = (Nd *)hmalloc2(0xC);
+    s32 *e = &n->v;
+    if (e) *e = *q;
+    n->a = p->h->a;
+    p->c++;
+    n->b = p->h;
+    p->h->a->b = n;
+    p->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC214);
+#endif
 
 void ***func_000FC294(void ***arg0, struct Unk_func_000FC294_1 *arg1, void **arg2) {
     void **temp_s0;
