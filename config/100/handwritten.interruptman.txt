@@ -27,3 +27,4 @@ sceKernelCpuResumeIntr  # mtie .word + nop padding
 sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word
 func_00003414  # mfie .word; jr
 func_0000399C  # gas `blt`/`bgt` macro expansion via $at with unfilled slots
+module_bootstart  # ctc0/mfc0/mtc0 cp0 handwritten bootstrap
