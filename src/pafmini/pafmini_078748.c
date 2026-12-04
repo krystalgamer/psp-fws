@@ -920,7 +920,16 @@ s32 func_00088170(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088178);
 
+#if FW_VERSION == 100
+typedef void (*F_000881D4)(void *);
+extern "C" void g_000881D4(void *) __asm__("func_00088354");
+extern "C" void func_000881D4_s92(char *o) __asm__("func_000881D4");
+extern "C" void func_000881D4_s92(char *o) {
+    if (o) { g_000881D4(o); (*(F_000881D4 *)(o + 0x38))(*(void **)(o + 0x4C)); (*(F_000881D4 *)(o + 0x38))(o); }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000881D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088218);
 
@@ -2268,7 +2277,13 @@ float func_0008A954(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
 }
 
+#if FW_VERSION == 100
+extern "C" float sq_0008A994(float) __asm__("sce_paf_private_sqrtf");
+extern "C" float func_0008A994_s92(float *v) __asm__("func_0008A994");
+extern "C" float func_0008A994_s92(float *v) { return sq_0008A994(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A994);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A9D8);
 
