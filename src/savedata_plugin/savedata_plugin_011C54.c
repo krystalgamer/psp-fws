@@ -488,7 +488,21 @@ void func_00010BE0(void **arg0) {
     sce_paf_private_free2(var_a0);
 }
 
+#if FW_VERSION == 100
+void VList::Clear() {
+    VListNode *n = head->next;
+    while (n != head) {
+        VListNode *next = n->next;
+        sce_paf_private_free2(n);
+        n = next;
+    }
+    head->next = head;
+    count = 0;
+    head->prev = head;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010C38);
+#endif
 #endif
 
 #if FW_VERSION == 102

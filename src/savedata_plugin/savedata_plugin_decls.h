@@ -205,6 +205,7 @@ namespace paf {
 class MiconPointee {
 public:
     void AddRef();
+    void Release();
 };
 /* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
 template <class T> class MiconRCPtr {
