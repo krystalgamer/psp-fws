@@ -2338,17 +2338,70 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001939C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00019494);
 
+#if FW_VERSION == 100
+class PSJSContext;
+class PSJSValueImpl { public: int DecRef(); s32 refCount; };
+class PSJSValue {
+public:
+    PSJSValueImpl *impl;
+    ~PSJSValue() { if (impl) impl->DecRef(); }
+    PSJSValue() {}
+    PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+};
+PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &);
+void PSJS_ExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const &, PSJSValue &);
+extern "C" void ps_a2e8(s32, PSJSContext const &, s32, PSJSValue *, s32 *) __asm__("func_0001A2E8");
+extern "C" void ps_a770(s32, PSJSContext const &, s32, PSJSValue *, s32 *) __asm__("func_0001A770");
+extern "C" void ps_abf4(s32, PSJSContext const &, s32, PSJSValue *, s32 *) __asm__("func_0001ABF4");
+#define PS_EXEC_CB2(NAME, OFF, SUB, DEL) \
+extern "C" void NAME(char *t, s32 p, s32 a2, u8 flag) { \
+    if (flag) { \
+        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x24) + 0x10)); \
+        PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
+        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
+        SUB(p, ctx, *(s32 *)(t + 0x24), &arg, (s32 *)(t + 0x48)); \
+        PSJSValue ret; \
+        ret.impl = 0; \
+        PSJS_ExecFunc(ctx, *(PSJSValue *)(t + OFF), self, 1, &arg, &ret); \
+        PSJS_RecycleValue_TemporaryObject(ctx, arg); \
+        *(s32 *)(t + 0x48) = -1; \
+    } \
+    if (__builtin_expect(p != 0, 1)) DEL(p); \
+}
+#endif
+
+#if FW_VERSION == 100
+PS_EXEC_CB2(func_00019584, 0x30, ps_a2e8, func_0001CA7C)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00019584);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000196A4);
 
+#if FW_VERSION == 100
+PS_EXEC_CB2(func_000197BC, 0x38, ps_a770, func_0001CAEC)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000197BC);
+#endif
 
+#if FW_VERSION == 100
+PS_EXEC_CB2(func_000198DC, 0x3C, ps_abf4, func_0001CB24)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000198DC);
+#endif
 
+#if FW_VERSION == 100
+PS_EXEC_CB2(func_000199FC, 0x40, ps_abf4, func_0001CB24)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000199FC);
+#endif
 
+#if FW_VERSION == 100
+PS_EXEC_CB2(func_00019B1C, 0x44, ps_abf4, func_0001CB24)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00019B1C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001AE4C(void *, void *);

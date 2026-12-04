@@ -2899,13 +2899,56 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00041338);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000896C);
 
+#if FW_VERSION == 100
+class PSJSContext;
+class PSJSValueImpl { public: int DecRef(); s32 refCount; };
+class PSJSValue {
+public:
+    PSJSValueImpl *impl;
+    ~PSJSValue() { if (impl) impl->DecRef(); }
+    PSJSValue() {}
+    PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+};
+PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &);
+void PSJS_ExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
+void PSJS_RecycleValue_TemporaryObject(PSJSContext const &, PSJSValue &);
+#define PS_EXEC_CB(NAME, OFF) \
+extern "C" void NAME(char *t, s32 a1, s32 a2, u8 flag) { \
+    if (flag) { \
+        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x20) + 0x18)); \
+        PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
+        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
+        PSJSValue ret; \
+        ret.impl = 0; \
+        PSJS_ExecFunc(ctx, *(PSJSValue *)(t + OFF), self, 1, &arg, &ret); \
+        PSJS_RecycleValue_TemporaryObject(ctx, arg); \
+    } \
+}
+#endif
+
+#if FW_VERSION == 100
+PS_EXEC_CB(func_00008A34, 0x2C)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00008A34);
+#endif
 
+#if FW_VERSION == 100
+PS_EXEC_CB(func_00008B1C, 0x30)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00008B1C);
+#endif
 
+#if FW_VERSION == 100
+PS_EXEC_CB(func_00008C04, 0x34)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00008C04);
+#endif
 
+#if FW_VERSION == 100
+PS_EXEC_CB(func_00008CEC, 0x38)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00008CEC);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00008DD4);
 #endif
