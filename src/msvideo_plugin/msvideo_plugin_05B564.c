@@ -6714,9 +6714,47 @@ void func_0005E964(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0005E9DC(s32 arg0) {
+    u8 *a0 = (u8 *)arg0;
+    u32 n = *(u16 *)(a0 + 8);
+    u32 i = 0;
+    *(s32 *)a0 = 10;
+    if (n != 0) {
+        u8 *p = *(u8 **)(a0 + 0x10);
+        s32 t = 10;
+        do {
+            t += *(u16 *)p;
+            i++;
+            p += 0x2C;
+        } while (i < n);
+        *(s32 *)a0 = t;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E9DC);
+#endif
 
+#if FW_VERSION == 100
+void func_0005EA1C(void *arg0) {
+    u8 *a0 = (u8 *)arg0;
+    u32 n = *(u16 *)(a0 + 8);
+    u32 i = 0;
+    *(s32 *)a0 = 10;
+    if (n != 0) {
+        u8 *p = *(u8 **)(a0 + 0x10);
+        s32 t = 10;
+        do {
+            t += *(u16 *)p;
+            i++;
+            p += 0x10;
+        } while (i < n);
+        *(s32 *)a0 = t;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EA1C);
+#endif
 
 void func_0005EA5C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 8;
