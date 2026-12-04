@@ -3070,7 +3070,24 @@ void func_000909D8(void) {
     func_0009090C(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+struct N_000909F8 { N_000909F8 *a; N_000909F8 *b; s32 v; };
+struct H_000909F8 { N_000909F8 *h; s32 n; };
+extern "C" void *ma_000909F8(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_000909F8_s92(H_000909F8 *t, s32 *s) __asm__("func_000909F8");
+extern "C" void func_000909F8_s92(H_000909F8 *t, s32 *s) {
+    N_000909F8 *n = (N_000909F8 *) ma_000909F8(0xC);
+    s32 *pv = &n->v;
+    if (pv) *pv = *s;
+    n->a = t->h->a;
+    t->n++;
+    n->b = t->h;
+    t->h->a->b = n;
+    t->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000909F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090A78);
 
@@ -3105,7 +3122,25 @@ extern "C" void func_00090B6C_s92(H_00090B6C *t) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090B6C);
 #endif
 
+#if FW_VERSION == 100
+struct N_00090BA8 { N_00090BA8 *a; N_00090BA8 *b; };
+struct H_00090BA8 { N_00090BA8 *a; N_00090BA8 *b; };
+extern "C" void fr_00090BA8(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_00090BA8_s92(H_00090BA8 *t) __asm__("func_00090BA8");
+extern "C" void func_00090BA8_s92(H_00090BA8 *t) {
+    N_00090BA8 *h = t->a;
+    N_00090BA8 *n = h->b;
+    while (n != h) {
+        N_00090BA8 *nx = n->b;
+        fr_00090BA8(n);
+        n = nx;
+        h = t->a;
+    }
+    fr_00090BA8(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090BA8);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7Surface10SetFeatureENS0_7FeatureEb);

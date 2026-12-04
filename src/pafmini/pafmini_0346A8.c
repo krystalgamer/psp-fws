@@ -2777,7 +2777,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004813C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000481B0);
 
+#if FW_VERSION == 100
+struct N_0004824C { N_0004824C *a; N_0004824C *b; s32 v; };
+struct H_0004824C { N_0004824C *h; s32 n; };
+extern "C" void *ma_0004824C(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_0004824C_s92(H_0004824C *t, s32 *s) __asm__("func_0004824C");
+extern "C" void func_0004824C_s92(H_0004824C *t, s32 *s) {
+    N_0004824C *n = (N_0004824C *) ma_0004824C(0xC);
+    s32 *pv = &n->v;
+    if (pv) *pv = *s;
+    n->a = t->h->a;
+    t->n++;
+    n->b = t->h;
+    t->h->a->b = n;
+    t->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004824C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000482CC);
 
@@ -2798,7 +2815,25 @@ extern "C" void func_0004844C_s92(H_0004844C *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004844C);
 #endif
 
+#if FW_VERSION == 100
+struct N_00048488 { N_00048488 *a; N_00048488 *b; };
+struct H_00048488 { N_00048488 *a; N_00048488 *b; };
+extern "C" void fr_00048488(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_00048488_s92(H_00048488 *t) __asm__("func_00048488");
+extern "C" void func_00048488_s92(H_00048488 *t) {
+    N_00048488 *h = t->a;
+    N_00048488 *n = h->b;
+    while (n != h) {
+        N_00048488 *nx = n->b;
+        fr_00048488(n);
+        n = nx;
+        h = t->a;
+    }
+    fr_00048488(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048488);
+#endif
 
 void func_000484E0(s32 arg0) {
     sce_paf_private_memalign(0x10, arg0);
@@ -3329,7 +3364,25 @@ extern "C" void func_0004CD70_s92(H_0004CD70 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CD70);
 #endif
 
+#if FW_VERSION == 100
+struct N_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
+struct H_0004CDAC { N_0004CDAC *a; N_0004CDAC *b; };
+extern "C" void fr_0004CDAC(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_0004CDAC_s92(H_0004CDAC *t) __asm__("func_0004CDAC");
+extern "C" void func_0004CDAC_s92(H_0004CDAC *t) {
+    N_0004CDAC *h = t->a;
+    N_0004CDAC *n = h->b;
+    while (n != h) {
+        N_0004CDAC *nx = n->b;
+        fr_0004CDAC(n);
+        n = nx;
+        h = t->a;
+    }
+    fr_0004CDAC(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CDAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004CE04);
 
@@ -3363,7 +3416,24 @@ void ***func_0004D058(void ***arg0, struct Unk_func_0004D058_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct N_0004D0C0 { N_0004D0C0 *a; N_0004D0C0 *b; s32 v; };
+struct H_0004D0C0 { N_0004D0C0 *h; s32 n; };
+extern "C" void *ma_0004D0C0(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_0004D0C0_s92(H_0004D0C0 *t, s32 *s) __asm__("func_0004D0C0");
+extern "C" void func_0004D0C0_s92(H_0004D0C0 *t, s32 *s) {
+    N_0004D0C0 *n = (N_0004D0C0 *) ma_0004D0C0(0xC);
+    s32 *pv = &n->v;
+    if (pv) *pv = *s;
+    n->a = t->h->a;
+    t->n++;
+    n->b = t->h;
+    t->h->a->b = n;
+    t->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D0C0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D140);
 
@@ -4028,7 +4098,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050EC8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050F04);
 
+#if FW_VERSION == 100
+struct N_00050F60 { N_00050F60 *a; N_00050F60 *b; s32 v; };
+struct H_00050F60 { N_00050F60 *h; s32 n; };
+extern "C" void *ma_00050F60(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_00050F60_s92(H_00050F60 *t, s32 *s) __asm__("func_00050F60");
+extern "C" void func_00050F60_s92(H_00050F60 *t, s32 *s) {
+    N_00050F60 *n = (N_00050F60 *) ma_00050F60(0xC);
+    s32 *pv = &n->v;
+    if (pv) *pv = *s;
+    n->a = t->h->a;
+    t->n++;
+    n->b = t->h;
+    t->h->a->b = n;
+    t->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050F60);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050FE0);
 
@@ -4075,7 +4162,25 @@ void func_00051128(struct Unk_func_00051128_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct N_00051184 { N_00051184 *a; N_00051184 *b; };
+struct H_00051184 { N_00051184 *a; N_00051184 *b; };
+extern "C" void fr_00051184(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_00051184_s92(H_00051184 *t) __asm__("func_00051184");
+extern "C" void func_00051184_s92(H_00051184 *t) {
+    N_00051184 *h = t->a;
+    N_00051184 *n = h->b;
+    while (n != h) {
+        N_00051184 *nx = n->b;
+        fr_00051184(n);
+        n = nx;
+        h = t->a;
+    }
+    fr_00051184(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051184);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7CA0);

@@ -4692,7 +4692,16 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035708);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035768);
 
+#if FW_VERSION == 100
+extern "C" void fr_000357D4(void *) __asm__("sce_paf_private_free");
+extern "C" s32 func_000357D4_s92(void *p) __asm__("func_000357D4");
+extern "C" s32 func_000357D4_s92(void *p) {
+    if (p) fr_000357D4(p);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000357D4);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000105B0);
 
@@ -4789,7 +4798,16 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011838);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000118D4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void fr_00011A68(void *) __asm__("sce_paf_private_free");
+extern "C" s32 func_00011A68_s92(void *p) __asm__("func_00011A68");
+extern "C" s32 func_00011A68_s92(void *p) {
+    if (p) fr_00011A68(p);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011A68);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003635C);
@@ -4797,7 +4815,16 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003635C);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011A8C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void fr_00011C1C(void *) __asm__("sce_paf_private_free");
+extern "C" s32 func_00011C1C_s92(void *p) __asm__("func_00011C1C");
+extern "C" s32 func_00011C1C_s92(void *p) {
+    if (p) fr_00011C1C(p);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011C1C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011C40);
 
