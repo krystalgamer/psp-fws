@@ -675,7 +675,19 @@ void func_00006E28(struct Unk_func_00006E28_0 *arg0) {
     }
 }
 
+#if FW_VERSION < 201
+extern "C" void n1_a(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void func_00006E68(void *a0) {
+    void *t = M2C_FIELD(a0, void **, 0x14);
+    if (__builtin_expect(t != 0, 0)) {
+        M2C_FIELD(t, s8 *, 0x1FE) = 1;
+        M2C_FIELD(t, s8 *, 0x1FF) = 1;
+        n1_a(t);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006E68);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 300
@@ -691,7 +703,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001B628);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION < 201
+extern "C" void m3_a(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void func_00006EA0(void *a0) {
+    void *t = M2C_FIELD(a0, void **, 0x14);
+    if (__builtin_expect(t != 0, 0)) {
+        M2C_FIELD(t, s8 *, 0x1FE) = 0;
+        M2C_FIELD(t, s8 *, 0x1FF) = 0;
+        m3_a(t);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006EA0);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 300

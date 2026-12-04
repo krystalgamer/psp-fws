@@ -3503,7 +3503,21 @@ void func_0000B73C(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void k2_a(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void func_0000B744(s32 b0) {
+    void *a0 = (void *)b0;
+    void *t = M2C_FIELD(a0, void **, 0x74);
+    if (__builtin_expect(t != 0, 0)) {
+        M2C_FIELD(t, s8 *, 0x1FE) = 0;
+        M2C_FIELD(t, s8 *, 0x1FF) = 0;
+        k2_a(t);
+    }
+    M2C_FIELD(a0, s32 *, 0xFC) = -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B744);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B78C);
 #endif
