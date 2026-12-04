@@ -5073,7 +5073,14 @@ void func_00055E18(void *arg0, int arg1, void *arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E18);
 #endif
 
+#if FW_VERSION == 100
+struct V_00055E34;
+extern "C" int g_00055E34(char *, int, V_00055E34 *) __asm__("_ZNK3paf9PhSRender8GetStyleEiR4vec4");
+extern "C" int func_00055E34_s92(char *o, int a, V_00055E34 *v) __asm__("func_00055E34");
+extern "C" int func_00055E34_s92(char *o, int a, V_00055E34 *v) { return g_00055E34(o + 8, a, v); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E34);
+#endif
 
 #if FW_VERSION == 100
 struct V_00055E50 { void **vt; };

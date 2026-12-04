@@ -1936,7 +1936,13 @@ extern "C" int func_00074AE4_s92(A_00074AE4 *t, int a) { c_00074AE4(a, t->q + 0x
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074AE4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" int g_00074B10(int, int, int) __asm__("func_0004A290");
+extern "C" int func_00074B10_s92(char *o, int a) __asm__("func_00074B10");
+extern "C" int func_00074B10_s92(char *o, int a) { return g_00074B10(*(int *)(o + 0x1C), 0x12, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074B10);
+#endif
 
 #if FW_VERSION < 282
 void func_00074B34(struct Unk_func_00074B34_0 *arg0) {
