@@ -2548,7 +2548,15 @@ s32 func_00022F80(s32 *a0, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022F80);
 #endif
 
-#if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION == 100
+extern "C" s32 func_00023000_v100(s32 a0, s32 a1, s32 a2) __asm__("func_00023000");
+s32 func_00023000_v100(s32 a0, s32 a1, s32 a2) {
+    s32 v;
+    *(s32 *)(a0 + 4) = v = func_000251F0(a0 + (*(s32 *)(a0 + 0xC) << 6) + 0x4C, a1 - 1, a2);
+    if (v != 0) return v;
+    return 0;
+}
+#elif FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023000);
 #endif
 
