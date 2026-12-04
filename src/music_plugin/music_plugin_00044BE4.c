@@ -1,3 +1,4 @@
+/* cst: unmerged */
 /* cflags: -O2 */
 /* lang: c++ */
 #include "common.h"
@@ -194,9 +195,29 @@ s32 func_000469A4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x48);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_000469AC);
+extern "C" s32 func_000469AC(char *arg0, s32 arg1) {
+    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    if (*(s32 *)(arg0 + 0x20) != 2) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return 0x21;
+    }
+    *(s32 *)(arg0 + 0x4C) = arg1;
+    *(float *)(arg0 + 0x5C) = -1.0f;
+    func_0002DC98((s32)(arg0 + 0x14));
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046A28);
+extern "C" s32 func_00046A28(char *arg0, s32 arg1) {
+    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    if (*(s32 *)(arg0 + 0x20) != 2) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return 0x21;
+    }
+    *(s32 *)(arg0 + 0x50) = arg1;
+    *(float *)(arg0 + 0x5C) = -1.0f;
+    func_0002DC98((s32)(arg0 + 0x14));
+    return 0;
+}
 
 s32 func_00046AA4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C);
