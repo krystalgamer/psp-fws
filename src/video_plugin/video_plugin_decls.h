@@ -4200,4 +4200,6 @@ extern "C" s32 func_00037A34_a(void *, s32 *) __asm__("func_00037A34");
 extern "C" void func_0002C600_a(s32) __asm__("func_0002C600");
 extern "C" void func_0002C61C_a(s32) __asm__("func_0002C61C");
 
+extern "C" s32 func_000251F0_a(s32, s32) __asm__("func_000251F0");
+
 #endif
