@@ -683,10 +683,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064AA0 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00064AA0 : public Class_00064400 {
 public:
     virtual ~Class_00064AA0();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -734,6 +736,18 @@ public:
     u8 pad4C[0x74 - 0x4C - 0];
     Cx_00064AD8 m74;
     virtual ~Class_00048C70();
+    virtual void vf5();
+};
+
+class Class_00064AA0 : public Class_00064400, public Class_00064420 {
+public:
+    u8 pad3C[0x1C];
+    Class_000644E8 m58;
+    u8 pad5C[0x110 - 0x5C];
+    Cx_00064AD8 m110;
+    u8 pad11C[8];
+    Cx_00064AD8 m124;
+    virtual ~Class_00064AA0();
     virtual void vf5();
 };
 #endif
