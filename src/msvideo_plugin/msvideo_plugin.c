@@ -653,11 +653,37 @@ s32 func_00000E24(void) {
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+extern void **D_00065E04_o __asm__("D_00065E04");
+extern "C" void func_00000E40(s32 a0) {
+    void **o = D_00065E04_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000E40);
+#endif
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern void **D_00065DFC_o __asm__("D_00065DFC");
+extern "C" void func_00000E84(s32 a0) {
+    void **o = D_00065DFC_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000E84);
+#endif
 
 void func_00000EC8(s32 arg0, s32 arg1, s32 arg2) {
     s32 p = D_00065DFC;
@@ -1095,7 +1121,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000013B8);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern void **D_000496A4_o __asm__("D_000496A4");
+extern "C" void func_00001400(s32 a0) {
+    void **o = D_000496A4_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001400);
+#endif
 #endif
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
@@ -1192,7 +1231,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000198C);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern void **D_00065DE4_o __asm__("D_00065DE4");
+extern "C" void func_00001A2C(s32 a0) {
+    void **o = D_00065DE4_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001A2C);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1633,7 +1685,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000BDE8);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern void **D_00065E08_o __asm__("D_00065E08");
+extern "C" void func_00001AA4(s32 a0) {
+    void **o = D_00065E08_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001AA4);
+#endif
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 300
@@ -2540,7 +2605,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00017F80);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern void **D_00065E0C_o __asm__("D_00065E0C");
+extern "C" void func_00001AE8(s32 a0) {
+    void **o = D_00065E0C_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001AE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001B2C);
 #endif
