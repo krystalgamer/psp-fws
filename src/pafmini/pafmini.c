@@ -2170,7 +2170,13 @@ void paf::View::PlaySound(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void c_00009F50(void *) __asm__("func_00002128");
+extern "C" void func_00009F50_s92(void) __asm__("func_00009F50");
+extern "C" void func_00009F50_s92(void) { c_00009F50(D_000E15A8); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F50);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 

@@ -1993,7 +1993,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001EE9C);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" int c_0001F1E0(int, int, void *) __asm__("sceKernelWaitSema");
+extern "C" void func_0001F1E0_s92(void) __asm__("func_0001F1E0");
+extern "C" void func_0001F1E0_s92(void) { c_0001F1E0(*D_0010F1B8, 1, 0); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001F1E0);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2229,7 +2235,16 @@ s32 func_00021D20(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE71C;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00021D34_s92(s32 a0, s32 a1) __asm__("func_00021D34");
+extern "C" s32 func_00021D34_s92(s32 a0, s32 a1) {
+    s32 r = 1;
+    if (a1 != (s32) &D_000FE71C) r = ((PSJSObject *) a0)->PSJSObject::IsSubClass((unsigned short const *) a1);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021D34);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2273,7 +2288,16 @@ s32 func_00022380(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE768;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00022394_s92(s32 a0, s32 a1) __asm__("func_00022394");
+extern "C" s32 func_00022394_s92(s32 a0, s32 a1) {
+    s32 r = 1;
+    if (a1 != (s32) &D_000FE768) r = ((PSJSObject *) a0)->PSJSObject::IsSubClass((unsigned short const *) a1);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00022394);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2406,7 +2430,16 @@ s32 func_00025688(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE8B0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002569C_s92(s32 a0, s32 a1) __asm__("func_0002569C");
+extern "C" s32 func_0002569C_s92(s32 a0, s32 a1) {
+    s32 r = 1;
+    if (a1 != (s32) &D_000FE8B0) r = ((PSJSObject *) a0)->PSJSObject::IsSubClass((unsigned short const *) a1);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002569C);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2532,7 +2565,16 @@ s32 func_00025A88(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE970;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00025A9C_s92(s32 a0, s32 a1) __asm__("func_00025A9C");
+extern "C" s32 func_00025A9C_s92(s32 a0, s32 a1) {
+    s32 r = 1;
+    if (a1 != (s32) &D_000FE970) r = ((PSJSObject *) a0)->PSJSObject::IsSubClass((unsigned short const *) a1);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00025A9C);
+#endif
 #endif
 
 #if FW_VERSION == 100

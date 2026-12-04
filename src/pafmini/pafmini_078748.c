@@ -4,7 +4,14 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+#if FW_VERSION == 100
+struct Q_00078748 { char pad[0x160]; u8 v; };
+struct P_00078748 { char pad[0x1C]; Q_00078748 *q; };
+extern "C" void func_00078748_s92(P_00078748 *t, u8 b) __asm__("func_00078748");
+extern "C" void func_00078748_s92(P_00078748 *t, u8 b) { if (t->q) t->q->v = b; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078748);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078760);
 
@@ -1241,7 +1248,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374FC);
 
+#if FW_VERSION == 100
+struct P_000A049C { char pad[0x48]; u16 v; };
+extern "C" int func_000A049C_s92(P_000A049C *t, u16 b) __asm__("func_000A049C");
+extern "C" int func_000A049C_s92(P_000A049C *t, u16 b) { if (!t) return 0x80460002; t->v = b; return 0; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A049C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A04BC);
 #endif

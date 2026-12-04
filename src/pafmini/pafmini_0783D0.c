@@ -15,7 +15,14 @@ void func_00078408(struct Unk_func_00078408_0 *arg0, float farg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Q_00078438 { char pad[0x14C]; float v; };
+struct P_00078438 { char pad[0x1C]; Q_00078438 *q; };
+extern "C" float func_00078438_s92(P_00078438 *t) __asm__("func_00078438");
+extern "C" float func_00078438_s92(P_00078438 *t) { float r = 0.0f; if (t->q) r = t->q->v; return r; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0783D0", func_00078438);
+#endif
 
 void func_00078450(struct Unk_func_00078450_0 *arg0, float farg0) {
     s32 temp_v0;

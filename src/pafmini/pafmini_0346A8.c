@@ -1491,9 +1491,21 @@ void func_00040D38(s32 arg0) {
     Heap_Alloc(D_000E1F08, 0, arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" void c_00040D60(void *, int, void *) __asm__("Heap_Free");
+extern "C" void func_00040D60_s92(int a, void *b) __asm__("func_00040D60");
+extern "C" void func_00040D60_s92(int a, void *b) { c_00040D60(D_000E1F08, 0, b); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040D60);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void c_00040D88(void *, int, void *) __asm__("Heap_Free");
+extern "C" void func_00040D88_s92(void *b) __asm__("func_00040D88");
+extern "C" void func_00040D88_s92(void *b) { c_00040D88(D_000E1F08, 0, b); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040D88);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75E8);
 
