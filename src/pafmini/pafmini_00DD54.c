@@ -2344,7 +2344,31 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FE774);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct SI_ayD1Ev;
+extern "C" void dec_ayD1Ev(SI_ayD1Ev *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
+extern "C" void fr_ayD1Ev(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+struct Arr_ayD1Ev { SI_ayD1Ev **p; s32 n; };
+extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) __asm__("_ZN14PSJSValueArrayD1Ev");
+extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) {
+    SI_ayD1Ev **p = a->p;
+    if (p) {
+        s32 i = a->n - 1;
+        s32 o = i * 4;
+        if (i >= 0) {
+            do {
+                SI_ayD1Ev *s = *(SI_ayD1Ev **)((u8 *)p + o);
+                i--;
+                if (__builtin_expect(s != 0, 0)) { dec_ayD1Ev(s); p = a->p; }
+                o = i * 4;
+            } while (i >= 0);
+        }
+        fr_ayD1Ev(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN14PSJSValueArrayD1Ev);
+#endif
 
 void func_00020D28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -2352,7 +2376,31 @@ void func_00020D28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct SI_020D38;
+extern "C" void dec_020D38(SI_020D38 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
+extern "C" void fr_020D38(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+struct Arr_020D38 { SI_020D38 **p; s32 n; };
+extern "C" void fn_020D38(Arr_020D38 *a) __asm__("func_00020D38");
+extern "C" void fn_020D38(Arr_020D38 *a) {
+    SI_020D38 **p = a->p;
+    if (p) {
+        s32 i = a->n - 1;
+        s32 o = i * 4;
+        if (i >= 0) {
+            do {
+                SI_020D38 *s = *(SI_020D38 **)((u8 *)p + o);
+                i--;
+                if (__builtin_expect(s != 0, 0)) { dec_020D38(s); p = a->p; }
+                o = i * 4;
+            } while (i >= 0);
+        }
+        fr_020D38(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020D38);
+#endif
 
 void func_00020DAC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -2360,7 +2408,31 @@ void func_00020DAC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct SI_020DBC;
+extern "C" void dec_020DBC(SI_020DBC *) __asm__("_ZN13psjsname_impl6DecRefEv");
+extern "C" void fr_020DBC(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+struct Arr_020DBC { SI_020DBC **p; s32 n; };
+extern "C" void fn_020DBC(Arr_020DBC *a) __asm__("func_00020DBC");
+extern "C" void fn_020DBC(Arr_020DBC *a) {
+    SI_020DBC **p = a->p;
+    if (p) {
+        s32 i = a->n - 1;
+        s32 o = i * 4;
+        if (i >= 0) {
+            do {
+                SI_020DBC *s = *(SI_020DBC **)((u8 *)p + o);
+                i--;
+                if (__builtin_expect(s != 0, 0)) { dec_020DBC(s); p = a->p; }
+                o = i * 4;
+            } while (i >= 0);
+        }
+        fr_020DBC(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020DBC);
+#endif
 
 void func_00020E30(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
@@ -2368,7 +2440,31 @@ void func_00020E30(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct SI_020E40;
+extern "C" void dec_020E40(SI_020E40 *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
+extern "C" void fr_020E40(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+struct E_020E40 { s32 a; SI_020E40 *s; }; struct Arr_020E40 { E_020E40 *p; s32 n; };
+extern "C" void fn_020E40(Arr_020E40 *a) __asm__("func_00020E40");
+extern "C" void fn_020E40(Arr_020E40 *a) {
+    E_020E40 *p = a->p;
+    if (p) {
+        s32 i = a->n - 1;
+        s32 o = i * 8;
+        if (i >= 0) {
+            do {
+                SI_020E40 *s = ((E_020E40 *)((u8 *)p + o))->s;
+                i--;
+                if (__builtin_expect(s != 0, 0)) { dec_020E40(s); p = a->p; }
+                o = i * 8;
+            } while (i >= 0);
+        }
+        fr_020E40(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020E40);
+#endif
 
 void func_00020EB4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
