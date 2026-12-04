@@ -263,7 +263,33 @@ void func_00011294(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00011308);
+// symbol: func_00011308
+void VStrArray::Reserve(s32 n) {
+    if (this->data == 0) {
+        this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(Str_0000053C));
+        this->capacity = n;
+        return;
+    }
+    Str_0000053C *nd = (Str_0000053C *) sce_paf_private_malloc2(n * sizeof(Str_0000053C));
+    for (s32 i = 0; i < this->count; i++) {
+        Str_0000053C *src = (Str_0000053C *) &this->data[i];
+        Str_0000053C *p = &nd[i];
+        if (p != 0) {
+            p->buf = &PRX_ZERO;
+            p->len = 0;
+            *(VStr *) p = *(VStr *) src;
+        }
+    }
+    for (s32 i = 0; i < this->count; i++) {
+        ((Str_0000053C *) &this->data[i])->~Str_0000053C();
+    }
+    {
+        VStr *old = this->data;
+        sce_paf_private_free2(old);
+    }
+    this->data = (VStr *) nd;
+    this->capacity = n;
+}
 
 Class_000201C8_2::~Class_000201C8_2() {
     func_00010458((s32) ((u8 *) this + 0x20));
