@@ -774,7 +774,17 @@ void func_00011068(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000110E0_v100(s32 a0) __asm__("func_000110E0");
+void func_000110E0_v100(s32 a0) {
+    s32 o;
+    func_00011524_a(a0);
+    o = *(s32 *)(a0 + 0xC);
+    if (o != 0) func_0000D980((void **)o, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000110E0);
+#endif
 
 void func_00011124(void *arg0) {
     s32 temp_v0;
