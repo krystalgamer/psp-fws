@@ -732,7 +732,9 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_000F7FDC);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AF3C);
+M2C_UNK func_0010AF3C(s32 arg0) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

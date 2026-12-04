@@ -66,7 +66,16 @@ void func_00027A24(struct Unk_func_00027A24_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027A68);
 
+#if FW_VERSION < 260
+void func_00027AE4(void *arg0) __asm__("func_00027AE4");
+void func_00027AE4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AF4);
 

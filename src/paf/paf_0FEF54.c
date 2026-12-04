@@ -67,7 +67,17 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9E4);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA54);
 
+#if FW_VERSION < 260
+void func_000FFA7C(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) __asm__("func_000FFA7C");
+void func_000FFA7C(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) {
+    M2C_FIELD(arg0, s32 *, 0x50) = (s32) arg1->unk0;
+    M2C_FIELD(arg0, s32 *, 0x54) = (s32) arg1->unk4;
+    M2C_FIELD(arg0, s32 *, 0x58) = (s32) arg1->unk8;
+    M2C_FIELD(arg0, s32 *, 0x5C) = (s32) arg1->unkC;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA7C);
+#endif
 
 s32 func_000FFAA0(s32 arg0) {
     return arg0 + 0x50;
@@ -79,7 +89,12 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB04);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB44);
 
+#if FW_VERSION < 260
+void func_000FFB80(s32 *p, s32 v) __asm__("func_000FFB80");
+void func_000FFB80(s32 *p, s32 v) { p[10] = v; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB80);
+#endif
 
 s32 func_000FFB88(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);

@@ -506,7 +506,15 @@ void func_000C7108(void) {
     func_000C7124();
 }
 
+#if FW_VERSION < 260
+void func_000C7124(s32 *arg0) __asm__("func_000C7124");
+void func_000C7124(s32 *arg0) {
+    arg0[0] = 0;
+    arg0[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7124);
+#endif
 
 void func_000C717C(s32 arg0) {
     func_000C7198();
