@@ -166,6 +166,8 @@ segments:
       - [0x3EF34, c, music_plugin_03EEB4]
       - [0x3F5B0, c, music_plugin_0003F530]
       - [0x3F720, c, music_plugin_0003F6A0]
+      - [0x3FA58, c, music_plugin_0003F9D8]
+      - [0x3FAEC, c, music_plugin_0003FA6C]
       - [0x40490, c, music_plugin_0003FF6C]
       - [0x4066C, c, music_plugin_000405EC]
       - [0x406C0, c, music_plugin_00040640]

@@ -53,7 +53,22 @@ extern "C" void func_0001307C(LH12FA0 *arg0) {
     arg0->count--;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00012FA0", func_000130D8);
+struct VWStr178 { u16 *buf; s32 len; };
+
+extern "C" VWStr178 *func_000130D8(VWStr178 *self, const VWStr178 *o) {
+    if (self->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
+    }
+    if (o->len == 0) {
+        self->buf = (u16 *) &PRX_ZERO;
+        self->len = 0;
+    } else {
+        self->buf = (u16 *) sce_paf_private_malloc2((o->len + 1) << 1);
+        self->len = o->len;
+        sce_paf_private_memcpy(self->buf, o->buf, (self->len + 1) * sizeof(u16));
+    }
+    return self;
+}
 
 void func_00013174(void *arg0) {
     M2C_UNK *temp_v0;

@@ -111,7 +111,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001AFE4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B074);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B184);
+extern "C" void func_0001B184(void *dst, void *src) {
+    typedef void *T;
+    PushArr *d = (PushArr *) dst;
+    const PushArr *o = (const PushArr *) src;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B214);
 
