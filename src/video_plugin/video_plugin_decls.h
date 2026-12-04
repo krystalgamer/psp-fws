@@ -1447,6 +1447,9 @@ class VMap {
 public:
     VMapNode *root;
     s32 count;
+    VMapNode *First() __asm__("func_00005668");
+    VMapNode *FindNode(const VStr &key) __asm__("func_00005360");
+    void Clear() __asm__("func_000052B4");
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted) __asm__("func_00005430");
     void Rebalance(VMapNode *n) __asm__("func_000056A0");
     VMapInsertResult Insert(const VMapPair &kv);

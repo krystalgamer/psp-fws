@@ -18,7 +18,22 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00064D88);
 
 __asm__(".globl _ZTV14Class_00064D88\n_ZTV14Class_00064D88 = D_00064D88 - 8\n");
 
+#if FW_VERSION == 100
+extern "C" void png_error(s32, s32);
+extern "C" void func_000254CC(s32 a0, s32 a1, s32 a2) {
+    s32 *p = *(s32 **)(a0 + 0x414);
+    if ((u32)p[2] < (u32)(p[1] + a2)) {
+        p[3] = 1;
+        png_error(a0, (s32)"Read Error");
+    } else {
+        sce_paf_private_memcpy(a1, p[0], a2);
+        p[0] = p[0] + a2;
+        p[1] = p[1] + a2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_000254CC);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00048E5C);
 

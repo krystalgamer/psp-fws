@@ -1255,7 +1255,19 @@ void func_00007B38(void) {
 #if FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C14);
 
+#if FW_VERSION == 100
+extern char D_00061C14[];
+extern "C" void func_00007B40(void) {
+    paf::View *view;
+
+    view = (paf::View *) paf::View::Find((char const *) &D_00061C14);
+    if (view != NULL) {
+        view->PlaySound("snd_decide");
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00007B40);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00061C30);
 #endif
@@ -1946,7 +1958,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009BE8);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void *func_00009C54(s32 arg0, s32 arg1) {
+    s32 var_v0;
+    void *temp_v0;
+
+    var_v0 = D_000663E8;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x1A0)));
+        new ((void *) (temp_v0)) Class_00062608((int) (arg0), (int) (arg1));
+        D_000663E8 = (s32) temp_v0;
+        var_v0 = (s32) temp_v0;
+    }
+    return (void *) var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009C54);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3391,7 +3419,37 @@ void PArr_0000F20C::PushBack(const s32 &v) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F280);
 
+#if FW_VERSION == 100
+void PArr_0000F20C::Reserve(s32 n) {
+    PArr_0000F20C *a = this;
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F36C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000F42C(s32 arg0, s32 arg1) {
@@ -3679,7 +3737,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FDD4);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+typedef void (*VF_1D34)(void *);
+extern "C" s32 func_0000FE14(s32 *a0) {
+    void **o = (void **)a0[12];
+    if (__builtin_expect(o != 0, 0)) {
+        ((VF_1D34)((void **)*o)[1])(o);
+        a0[12] = 0;
+    }
+    a0[9] = 0;
+    a0[11] = 0;
+    a0[10] = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FE14);
+#endif
 #endif
 
 #if FW_VERSION < 201

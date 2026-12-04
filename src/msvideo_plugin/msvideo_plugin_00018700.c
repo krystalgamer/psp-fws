@@ -252,7 +252,15 @@ s32 func_00019014(s32 arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+void func_000140E8_h(s32 *a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00062640C2Eiiii)((s32)a, b, (s32)&D_000638C0, 0x1, 0x3);
+    a[0] = (s32)&D_00063900;
+    *(s32 *)((u8 *)a + 0x20) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000140E8_h);
+#endif
 #endif
 
 #if FW_VERSION == 100

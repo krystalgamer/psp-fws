@@ -2435,7 +2435,37 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00006CE8);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+void VMap::Clear() {
+    VMapNode *n = First();
+
+    while (n != NULL) {
+        if (n->left != NULL) {
+            n = n->left;
+        } else if (n->right != NULL) {
+            n = n->right;
+        } else {
+            VMapNode *p = n->parent;
+            if (p != NULL) {
+                if (p->left == n) {
+                    p->left = NULL;
+                } else {
+                    p->right = NULL;
+                }
+            }
+            Str_00001834 *k = (Str_00001834 *) &n->kv.key;
+            ((Str_00001834 *) &n->kv.val.str)->~Str_00001834();
+            k->~Str_00001834();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    this->root = NULL;
+    this->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000052B4);
+#endif
 #endif
 
 #if FW_VERSION == 250
@@ -2443,7 +2473,25 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000698C);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+VMapNode *VMap::FindNode(const VStr &key) {
+    VMapLess less;
+    VMapNode *node = this->root;
+
+    while (node != 0) {
+        if (less(key, node->kv.key)) {
+            node = node->left;
+        } else if (less(node->kv.key, key)) {
+            node = node->right;
+        } else {
+            return node;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005360);
+#endif
 
 static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
