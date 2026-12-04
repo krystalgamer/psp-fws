@@ -3453,9 +3453,59 @@ Class_0016F288::~Class_0016F288() {
 INCLUDE_ASM("nonmatchings/paf", func_00013640);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf", func_00013698);
+#if FW_VERSION == 100
+s32 _ZN11PSJSAttrMapD1Ev(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
+extern M2C_UNK D_0016F250;
+extern M2C_UNK D_001704C0;
 
+void func_00013698(void *arg0) __asm__("func_00013698");
+void func_00013698(void *arg0) {
+    s32 temp_v0;
+    void *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F250;
+    if ((temp_v1 == NULL) || (temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1, M2C_FIELD(temp_v1, s32 *, 4) = temp_v0, (temp_v0 > 0))) {
+
+    } else {
+        { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    _ZN11PSJSAttrMapD1Ev(arg0 + 8);
+}
+#else
+INCLUDE_ASM("nonmatchings/paf", func_00013698);
+#endif
+
+#if FW_VERSION == 100
+extern M2C_UNK D_0016F250;
+extern M2C_UNK D_001704C0;
+
+void func_00013728(void *arg0) __asm__("func_00013728");
+void func_00013728(void *arg0) {
+    s32 temp_v0;
+    void *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, void **, 0x1C);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0016F250;
+    if ((temp_v1 == NULL) || (temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1, M2C_FIELD(temp_v1, s32 *, 4) = temp_v0, (temp_v0 > 0))) {
+
+    } else {
+        { void **vt = *(void ***)temp_v1; ((void (*)(void *))vt[1])(temp_v1); }
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    _ZN11PSJSAttrMapD1Ev(arg0 + 8);
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013728);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_000137C0);
