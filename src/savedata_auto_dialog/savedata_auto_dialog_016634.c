@@ -103,13 +103,174 @@ void func_00016E0C(char *buf, SfIndexEntry *idx, s32 n) {
     }
 }
 
+#if FW_VERSION < 152
+s32 func_00016EB8(s32 fd, SfFile **out) {
+    SfFile *f;
+    u32 n;
+    s32 err;
+    u32 hdr[5];
+    u8 pad[4];
+    s32 ret;
+
+    f = NULL;
+    err = 0;
+    if (out == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        *out = 0;
+        n = 0x14;
+        if ((u32) sceIoRead(fd, hdr, n) < n) {
+            err = 0x80120002;
+            goto fail;
+        }
+        if (func_000139A4((const char *) hdr, D_0001B0E4, 4) != 0) {
+            err = 0x80120004;
+            goto fail;
+        }
+        if ((n &= 3) != 0) {
+            n = 4 - n;
+            if ((u32) sceIoRead(fd, pad, n) < n) {
+                err = 0x80120002;
+                goto fail;
+            }
+        }
+        if (func_00016634(hdr[1]) != 0) {
+            err = 0x80120007;
+            goto fail;
+        }
+        f = func_00016678(0, hdr[4]);
+        if (f == NULL) {
+            ret = 0x80120000;
+            ret |= 0x1;
+        } else {
+            if (((SfTable *) f->table)->dataTable < ((SfTable *) f->table)->keyTable) {
+                goto fail;
+            }
+            func_00013898((void *) f->table, hdr, 0x14);
+            f->numEntries = ((SfTable *) f->table)->count;
+            f->usedIndex = f->numEntries;
+            f->usedNames = f->numEntries;
+            n = ((SfTable *) f->table)->count * 0x10;
+            if ((u32) sceIoRead(fd, (void *) f->index, n) < n) {
+                err = 0x80120002;
+                goto fail;
+            }
+            n = ((SfTable *) f->table)->dataTable - ((SfTable *) f->table)->keyTable;
+            if ((u32) sceIoRead(fd, (void *) f->names, n) < n) {
+                err = 0x80120002;
+                goto fail;
+            }
+            func_00016E0C((char *) f->names, (SfIndexEntry *) f->index, ((SfTable *) f->table)->count);
+            func_00016B74(f);
+            f->unkC = fd;
+            f->flags |= 1;
+            f->flags |= 4;
+            *out = f;
+            ret = 0;
+            goto end;
+fail:
+            func_00019028(f);
+            ret = err;
+        }
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016EB8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000177EC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00017D10);
+#if FW_VERSION < 152
+s32 func_00017D10(SfFile *f, SfEntryRef *e, void *data, u32 size) {
+    SfFile *sf;
+    SfEntryRef *ent;
+    register u32 ret;
+    register s64 pos;
 
+    sf = f;
+    ent = e;
+    if (f == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (e == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if ((sf->flags & 1) == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (ent->idx->maxSize < size) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (sf->unkC < 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        pos = sceIoLseek(sf->unkC, ((SfTable *) sf->table)->dataTable + ent->idx->dataOffset, 0);
+        if (pos == -1) {
+            ret = 0x80120000;
+            ret |= 2;
+        } else if ((u32) sceIoWrite(sf->unkC, data, size) < size) {
+            ret = 0x80120000;
+            ret |= 2;
+        } else {
+            ent->idx->size = size;
+            ent->unkC |= 1;
+            ret = 0;
+        }
+    }
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00017D10);
+#endif
+
+#if FW_VERSION < 152
+s32 func_000181B8(SfFile *f) {
+    u32 i;
+    SfFile *sf;
+    SfEntryRef *ent;
+    register u32 ret;
+    register s64 pos;
+
+    sf = f;
+    if (f == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (sf->flags & 0x40) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if ((sf->flags & 1) == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        for (i = 0; i < ((SfTable *) sf->table)->count; i += 1) {
+            ent = (SfEntryRef *) (sf->entries + i * 0x10);
+            if (ent->unkC % 2) {
+                pos = sceIoLseek(sf->unkC, i * 0x10 + 0x18, 0);
+                if (pos == -1) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+                if ((u32) sceIoWrite(sf->unkC, (void *) ((u32) ent->idx + 4), 4) < 4U) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+                ent->unkC ^= 1;
+            }
+        }
+        ret = 0;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000181B8);
+#endif
 #endif
 
 #if FW_VERSION < 152
@@ -171,7 +332,55 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018578);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 152
+s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
+    SfFile *sp10;
+    SfFile *sp14;
+    SfEntryRef *sp18;
+    void *sp1C;
+    s32 ret;
+
+    sp10 = f;
+    if (f == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (e == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (!((sp10->flags & 1) == 0)) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        if (sp10->flags & 2) {
+            sp14 = sp10;
+            sp18 = e;
+            if ((u32) sp18->data < size) {
+                ret = 0x80120000;
+                ret |= 3;
+                goto end;
+            }
+            sp1C = (void *) (sp14->count + sp18->unkC);
+            func_00013898(sp1C, data, size);
+            sp18->name = (const char *) size;
+        } else {
+            sp1C = e;
+            if (((SfEntryRef *) sp1C)->idx->maxSize < size) {
+                ret = 0x80120000;
+                ret |= 3;
+                goto end;
+            }
+            func_00013898(((SfEntryRef *) sp1C)->data, data, size);
+            ((SfEntryRef *) sp1C)->idx->size = size;
+            ((SfEntryRef *) sp1C)->unkC |= 1;
+        }
+        ret = 0;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00018B90);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -321,7 +530,106 @@ end:
     return ret;
 }
 
+#if FW_VERSION < 152
+s32 func_00019B78(SfWriter *w, s32 a) {
+    SfFile *f;
+    s32 pad;
+    u32 keySize;
+    u32 i;
+    u32 pos;
+    u8 zero[0x20];
+    u32 s40;
+    u32 s44;
+    s32 ret;
+
+    f = (SfFile *) a;
+    pad = 0x14;
+    if (a == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (f->flags & 2) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        func_00019304(f, &keySize);
+        func_0001392C(zero, 0, 0x20);
+        ((SfTable *) f->table)->keyTable = (((SfTable *) f->table)->count * 4 + (pad + 3) / 4) * 4;
+        ((SfTable *) f->table)->dataTable = ((SfTable *) f->table)->keyTable + ((keySize + 3) >> 2) * 4;
+        if (w->write(w->ctx, (void *) f->table, pad) < pad) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+        if (func_00019A20(w, (pad + 3) / 4 * 4 - pad, zero, 0x20) < 0) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+        for (i = 0; i < ((SfTable *) f->table)->count; i += 1) {
+            s40 = f->entries + i * 0x10;
+            if (w->write(w->ctx, ((SfEntryRef *) s40)->idx, 0x10) < (u32) 0x10) {
+                ret = 0x80120000;
+                ret |= 2;
+                goto end;
+            }
+        }
+        for (i = 0; i < ((SfTable *) f->table)->count; i += 1) {
+            s40 = f->entries + i * 0x10;
+            s44 = func_00013AE8(((SfEntryRef *) s40)->name) + 1;
+            if (w->write(w->ctx, (void *) ((SfEntryRef *) s40)->name, s44) < s44) {
+                ret = 0x80120000;
+                ret |= 2;
+                goto end;
+            }
+        }
+        if (func_00019A20(w, ((keySize + 3) >> 2) * 4 - keySize, zero, 0x20) < 0) {
+            ret = 0x80120000;
+            ret |= 2;
+            goto end;
+        }
+        pos = 0;
+        for (i = 0; i < ((SfTable *) f->table)->count; i += 1) {
+            s44 = f->entries + i * 0x10;
+            if (pos < ((SfEntryRef *) s44)->idx->dataOffset) {
+                if (func_00019A20(w, ((SfEntryRef *) s44)->idx->dataOffset - pos, zero, 0x20) < 0) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+                pos = ((SfEntryRef *) s44)->idx->dataOffset;
+            }
+            s40 = ((SfEntryRef *) s44)->idx->size;
+            if (((SfEntryRef *) s44)->data != 0) {
+                if (w->write(w->ctx, ((SfEntryRef *) s44)->data, s40) < s40) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+            } else {
+                s40 = 0;
+            }
+            pos += s40;
+        }
+        if (((SfTable *) f->table)->count != 0) {
+            s44 = f->entries + ((SfTable *) f->table)->count * 0x10 - 0x10;
+            s40 = ((SfEntryRef *) s44)->idx->dataOffset + ((SfEntryRef *) s44)->idx->maxSize;
+            s40 = ((s40 + 3) >> 2) * 4;
+            if (pos < s40) {
+                if (func_00019A20(w, s40 - pos, zero, 0x20) < 0) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                    goto end;
+                }
+            }
+        }
+        ret = 0;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019B78);
+#endif
 
 s32 func_0001A75C(char *buf, u32 size, s32 a) {
     SfWriter w;

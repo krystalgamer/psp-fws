@@ -1022,6 +1022,13 @@ typedef struct SfKeyCtx {
     const char *keyTable;
 } SfKeyCtx;
 
+typedef struct __attribute__((packed)) SfEntryRef {
+    SfIndexEntry *idx;
+    const char *name;
+    void *data;
+    u32 unkC;
+} SfEntryRef;
+
 /* sysfile output callback + its context (the -O0 sceLibSysfile code) */
 typedef struct SfWriter {
     s32 (*write)(void *ctx, void *data, u32 size);
@@ -3316,6 +3323,7 @@ void func_000169EC(s32 arg0, s32 arg1);
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
 s32 func_00016A78(Class_00025348 *o, s32 id);
+s32 func_00016AD8(s32 fd, SfFile **out);
 void *func_00016C7C(Class_00025348 *o, s32 idx);
 s32 func_00016CE0(s32);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
@@ -3329,6 +3337,7 @@ void ***func_000170C4(void ***arg0, struct Unk_func_000170C4_1 *arg1, void **arg
 void func_000172AC(M2C_UNK **arg0);
 void func_0001732C(void *arg0, M2C_UNK arg1);
 void func_000173B0(paf::PhWidget *w, paf::PhEvent *e, void *o);
+s32 func_0001740C(SfFile *f, SfEntryRef *e, void *out);
 s32 func_00017598(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);
 s32 func_000175D0(void *arg0);
 s32 func_000175E0(s32, s32);
@@ -3341,6 +3350,7 @@ s32 func_0001764C(void);
 void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
+s32 func_00017930(SfFile *f, SfEntryRef *e, void *data, u32 size);
 s32 func_000179AC(s32, s32, s32, s32, s32);
 s32 func_00017CCC(const char *name, void *out);
 s32 func_00017D48(const char *pFilePath, s32 *size);
@@ -3350,7 +3360,7 @@ s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018198(void *buf, SfFile **out);
 s32 func_00018498(void *sfo, const char *path);
 s32 func_000186CC(s32 h, void *buf);
-s32 func_000187B0(SfFile *f, void *entry, const void *data, u32 size);
+s32 func_000187B0(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 s32 func_00018924(void *sfo, const char *key, void **val, s32 *len);
 s32 func_000189DC(const char *path);
 s32 func_00018A08(const char *a, const char *b, s32 len);

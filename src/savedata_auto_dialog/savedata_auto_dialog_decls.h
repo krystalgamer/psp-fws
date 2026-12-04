@@ -992,6 +992,13 @@ typedef struct SfKeyCtx {
     const char *keyTable;
 } SfKeyCtx;
 
+typedef struct __attribute__((packed)) SfEntryRef {
+    SfIndexEntry *idx;
+    const char *name;
+    void *data;
+    u32 unkC;
+} SfEntryRef;
+
 /* sysfile output callback + its context (the -O0 sceLibSysfile code) */
 typedef struct SfWriter {
     s32 (*write)(void *ctx, void *data, u32 size);
@@ -1157,9 +1164,31 @@ struct Class_0001F790 {
 };
 struct Class_0001F988 {
     void *vptr;
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_0001F988_2 {
     void *vptr;
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_0001F9F8 {
     void *vptr;
@@ -1229,6 +1258,17 @@ struct Class_0001FE18 {
 };
 struct Class_0001FE30 {
     void *vptr;
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_0001FE50 {
     void *vptr;
@@ -2365,6 +2405,7 @@ s32 func_000169B4(s32);
 void func_00016B74(SfFile *f);
 s32 func_00016C3C(s32, s32, s32);
 void func_00016E0C(char *buf, SfIndexEntry *idx, s32 n);
+s32 func_00016EB8(s32 fd, SfFile **out);
 s32 func_0001728C(void);
 M2C_UNK func_00017684(...);
 M2C_UNK func_000176EC(M2C_UNK, s32);
@@ -2373,12 +2414,15 @@ void func_000177EC(s32 arg0, M2C_UNK arg1);
 void func_00017810(void *arg0, s32 arg1);
 void func_0001789C(struct Unk_func_0001789C_0 *arg0, s32 arg1);
 void func_000179D8(void);
+s32 func_00017D10(SfFile *f, SfEntryRef *e, void *data, u32 size);
 s32 func_00017D9C(void);
 void func_000181AC(struct Unk_func_000181AC_0 *arg0);
+s32 func_000181B8(SfFile *f);
 s32 func_000181D4(struct Unk_func_000181D4_0 *arg0);
 s32 func_00018204(struct Unk_func_00018204_0 *arg0);
 u8 *func_00018554(u8 *arg0, u8 *arg1);
 s32 func_00018578(void *buf, SfFile **out);
+s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 s32 func_00018DEC(s32);
 s32 func_00019028(SfFile *f);
 s32 func_00019168(SfFile **out);

@@ -761,6 +761,13 @@ typedef struct SfKeyCtx {
     const char *keyTable;
 } SfKeyCtx;
 
+typedef struct __attribute__((packed)) SfEntryRef {
+    SfIndexEntry *idx;
+    const char *name;
+    void *data;
+    u32 unkC;
+} SfEntryRef;
+
 /* sysfile output callback + its context (the -O0 sceLibSysfile code) */
 typedef struct SfWriter {
     s32 (*write)(void *ctx, void *data, u32 size);
@@ -1768,6 +1775,7 @@ typedef struct Mp_00005BC4 Mp_00005BC4;
 typedef struct PafMutex PafMutex;
 typedef struct PhAppear PhAppear;
 typedef struct PhHandler PhHandler;
+typedef struct PhInfoList PhInfoList;
 typedef struct PhMenuList PhMenuList;
 typedef struct PhSRender PhSRender;
 typedef struct Rc_00011718 Rc_00011718;
@@ -1834,6 +1842,17 @@ struct Class_00020CB8 {
 };
 struct Class_00021038 {
     void *vptr;
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_000212C0 {
     void *vptr;
@@ -1930,6 +1949,17 @@ struct Class_00021E38 {
 };
 struct Class_00022070 {
     void *vptr;
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[0x2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 struct Class_00022070_b2 {
     void *vptr;
@@ -2105,6 +2135,9 @@ struct PhAppear {
     void *vptr;
 };
 struct PhHandler {
+    void *vptr;
+};
+struct PhInfoList {
     void *vptr;
 };
 struct PhMenuList {
@@ -3100,6 +3133,7 @@ s32 func_000171DC(s32, s32, s32, s32);
 s32 func_00017FD4(s32, s32, s32);
 s32 func_0001849C(s32, s32, s32);
 M2C_UNK func_0001851C(s32, M2C_UNK, M2C_UNK);
+s32 func_000185F8(SfFile *f, SfEntryRef *e, void *out);
 M2C_UNK *func_00018A1C(s32 arg0);
 M2C_UNK *func_00018A44(s32 arg0);
 s32 func_00018A60(s32, s32, s32, s32);
@@ -3115,6 +3149,7 @@ M2C_UNK func_00018D78(...);
 s32 func_00018DC4(s32, s32);
 void func_00018F94(struct Unk_func_00018F94_0 *arg0);
 void func_00018FA4(struct Unk_func_00018FA4_0 *arg0, s32 arg1);
+s32 func_00018FC4(SfFile *f);
 void func_0001906C(struct Unk_func_0001906C_0 *arg0);
 s32 func_000190E0(s32, s32);
 void func_00019204(M2C_UNK **arg0);
@@ -3125,12 +3160,15 @@ s32 func_00019650(s32, s32, s32, s32);
 void func_00019734(SfFile *f);
 void func_00019914(char *buf, SfIndexEntry *idx, s32 n);
 void func_0001A110(SfFile *f, u32 *keySize);
+s32 func_0001A8DC(s32 fd, SfFile **out);
+s32 func_0001B3A8(SfFile *f, SfEntryRef *e, void *data, u32 size);
 s32 func_0001B628(SfFile *f, u32 *out);
 s32 func_0001B984(void *buf, SfFile **out);
 void func_0001B9A8(SfFile *f);
 void *func_0001BCB0(SfFile *f, const char *name);
 void *func_0001BDEC(SfFile *f, const char *key);
 SfEntry *func_0001BEF0(SfFile *f);
+s32 func_0001BF30(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 s32 func_0001C2A0(SfFile *f);
 s32 func_0001C38C(SfFile **out);
 char *func_0001C3D0(SfFile *f);
