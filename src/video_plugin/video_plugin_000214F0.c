@@ -2580,7 +2580,21 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000233DC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct V234 { int pad[10]; int (*f28)(void *, int, int, int); };
+struct O234 { V234 *vt; int unk4; int pad8; int unkC; };
+extern "C" s32 func_000234C0(O234 *a0, s32 a1, s32 a2);
+s32 func_000234C0(O234 *a0, s32 a1, s32 a2) {
+    s32 sp0;
+    s32 sp4;
+    s32 r = func_00025764((s32 *)((s32)a0 + (a0->unkC << 6) + 0x24), &sp0, &sp4);
+    a0->unk4 = r;
+    if (r != 0) return r;
+    return a0->vt->f28(a0, sp0, a1, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000234C0);
+#endif
 #endif
 
 #if FW_VERSION < 271
