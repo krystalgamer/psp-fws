@@ -17,7 +17,15 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EA14);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
 
+#if FW_VERSION < 260
+void func_0002EB0C(void *arg0) __asm__("func_0002EB0C");
+void func_0002EB0C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB64);
 

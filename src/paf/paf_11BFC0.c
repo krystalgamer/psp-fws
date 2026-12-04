@@ -320,7 +320,14 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D414);
 #endif
 
 #if FW_VERSION < 270
+M2C_UNK func_0000C8BC(s32, s32);
+#if FW_VERSION < 260
+void func_000C3C98(void *arg0) {
+    func_0000C8BC((s32) ((char *) arg0 + 0x6C), 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C3C98);
+#endif
 
 int paf::Surface::AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const &clut) {
     int r = 0x66;

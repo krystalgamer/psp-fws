@@ -1709,24 +1709,64 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CA4C);
 INCLUDE_ASM("nonmatchings/paf", func_0000275C);
 #endif
 
+#if FW_VERSION < 260
+void func_0000CA7C(void *arg0) __asm__("func_0000CA7C");
+void func_0000CA7C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CA7C);
+#endif
 
+#if FW_VERSION < 260
+void func_0000CAD4(void *arg0) __asm__("func_0000CAD4");
+void func_0000CAD4(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CAD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000CB2C);
 
+#if FW_VERSION < 260
+void func_0000CB58(void *arg0) __asm__("func_0000CB58");
+void func_0000CB58(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CB58);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000CBB0);
 
+#if FW_VERSION < 260
+void func_0000CBDC(void *arg0) __asm__("func_0000CBDC");
+void func_0000CBDC(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CBDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000CC34);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000CC60);
 
 #if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION < 260
+void func_0000CC80(void *arg0) __asm__("func_0000CC80");
+void func_0000CC80(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC80);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -2620,7 +2660,15 @@ void func_00010700(void) {
     func_0001071C();
 }
 
+#if FW_VERSION < 260
+void func_0001071C(void *arg0) __asm__("func_0001071C");
+void func_0001071C(void *arg0) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0001071C);
+#endif
 
 void func_00010774(s32 arg0) {
     func_00010790();

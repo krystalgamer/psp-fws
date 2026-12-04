@@ -624,7 +624,12 @@ void func_000DA2AC(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2C8);
 
+#if FW_VERSION < 260
+s32 func_000DA2E4(char *t, int a, vec4 const &b) __asm__("func_000DA2E4");
+s32 func_000DA2E4(char *t, int a, vec4 const &b) { return ((paf::PhSRender *)(t + 8))->SetStyle(a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA300);
 
@@ -662,15 +667,30 @@ void func_000DA4FC(struct Unk_vt_func_000DA4FC_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
+#if FW_VERSION < 260
+s32 func_000DA520(char *t, int a, bool &b) __asm__("func_000DA520");
+s32 func_000DA520(char *t, int a, bool &b) { return ((paf::PhSRender *)(t + 8))->GetStyle(a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA520);
+#endif
 
 void func_000DA53C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
+#if FW_VERSION < 260
+s32 func_000DA558(char *t, int a, float &b) __asm__("func_000DA558");
+s32 func_000DA558(char *t, int a, float &b) { return ((paf::PhSRender *)(t + 8))->GetStyle(a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA558);
+#endif
 
+#if FW_VERSION < 260
+s32 func_000DA574(char *t, int a, vec4 &b) __asm__("func_000DA574");
+s32 func_000DA574(char *t, int a, vec4 &b) { return ((paf::PhSRender *)(t + 8))->GetStyle(a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA574);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA590);
 
