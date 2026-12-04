@@ -87,9 +87,41 @@ s32 func_0001BAB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001BB04);
+extern "C" void func_0001BB04(char *arg0, s32 arg1) {
+    *(s32 *)(arg0 + 4) = arg1;
+    *(s32 **)arg0 = &D_0005D078;
+    *(s32 *)(arg0 + 8) = 0;
+    *(s32 *)(arg0 + 0xC) = 0;
+    *(s32 *)(arg0 + 0x10) = 0;
+    *(s8 *)(arg0 + 0x14) = 0;
+    func_0001BCCC((s32)arg0);
+    *(s32 *)&D_00061FC0 = 0;
+    D_00061FC4 = 0;
+    D_00061FC8 = 0;
+    D_00061FCC = 0;
+    D_00061FD0 = 0;
+    D_00061FD4 = 0;
+    func_0001D6A8(arg0, 0);
+    func_0001C918((s32)arg0, 1);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001BB90);
+extern "C" void func_0001BB90(char *arg0, s32 arg1) {
+    *(s32 *)(arg0 + 4) = arg1;
+    *(s32 **)arg0 = &D_0005D078;
+    *(s32 *)(arg0 + 8) = 0;
+    *(s32 *)(arg0 + 0xC) = 0;
+    *(s32 *)(arg0 + 0x10) = 0;
+    *(s8 *)(arg0 + 0x14) = 0;
+    func_0001BCCC((s32)arg0);
+    *(s32 *)&D_00061FC0 = 0;
+    D_00061FC4 = 0;
+    D_00061FC8 = 0;
+    D_00061FCC = 0;
+    D_00061FD0 = 0;
+    D_00061FD4 = 0;
+    func_0001D6A8(arg0, 0);
+    func_0001C918((s32)arg0, 1);
+}
 
 Class_0005D078::~Class_0005D078() {
     func_0001BCE8();
