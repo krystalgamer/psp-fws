@@ -66,7 +66,18 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_0016FA10);
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024B9C);
 #endif
 
+#if FW_VERSION == 100
+extern s32 *g24E24 __asm__("D_001A4E30");
+void func_00024E24() __asm__("func_00024E24");
+void func_00024E24() {
+    s32 *p = (s32 *)operator new(4);
+    s32 s = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, 0);
+    *p = s;
+    g24E24 = p;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E24);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E74);
 

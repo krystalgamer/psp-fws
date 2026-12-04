@@ -4,7 +4,19 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void h14DE0(char *, char *) __asm__("func_00014DE0");
+extern "C" void hPSJA(char *, char *) __asm__("_ZN9PSJSValueaSERKS_");
+void func_00015F14(char *p, char *q) __asm__("func_00015F14");
+void func_00015F14(char *p, char *q) {
+    h14DE0(p, q);
+    *(void **)p = (void *)&D_0016F610;
+    *(s32 *)(p + 0x28) = 0;
+    hPSJA(p + 0x14, q + 0x100);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F14);
+#endif
 #else
 void func_00015F14(struct Unk_func_00015F14_0 *arg0, s32 arg1, s32 arg2) {
     func_00014DE0(arg0, arg1, arg2);
@@ -15,7 +27,19 @@ void func_00015F14(struct Unk_func_00015F14_0 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void h14DE0(char *, char *) __asm__("func_00014DE0");
+extern "C" void hPSJA(char *, char *) __asm__("_ZN9PSJSValueaSERKS_");
+void func_00015F64(char *p, char *q) __asm__("func_00015F64");
+void func_00015F64(char *p, char *q) {
+    h14DE0(p, q);
+    *(void **)p = (void *)&D_0016F610;
+    *(s32 *)(p + 0x28) = 0;
+    hPSJA(p + 0x14, q + 0x100);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F64);
+#endif
 #else
 void func_00015F64(struct Unk_func_00015F64_0 *arg0, s32 arg1, s32 arg2) {
     func_00014DE0(arg0, arg1, arg2);

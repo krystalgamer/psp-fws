@@ -1524,9 +1524,35 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00075908);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD164);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h528(char *, void *) __asm__("func_000CD528");
+extern "C" void h538(char *, char *) __asm__("func_000CD538");
+void func_000CD1A8(char *p, char *q) __asm__("func_000CD1A8");
+void func_000CD1A8(char *p, char *q) {
+    s32 t[4];
+    *(void **)p = (void *)&D_00199160;
+    char *r = p + 4;
+    h528(r, t);
+    h538(r, q);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD1A8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void h528(char *, void *) __asm__("func_000CD528");
+extern "C" void h538(char *, char *) __asm__("func_000CD538");
+void func_000CD1F8(char *p, char *q) __asm__("func_000CD1F8");
+void func_000CD1F8(char *p, char *q) {
+    s32 t[4];
+    *(void **)p = (void *)&D_00199160;
+    char *r = p + 4;
+    h528(r, t);
+    h538(r, q);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD1F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD248);
 
@@ -2705,7 +2731,17 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B88C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D50E0);
 
+#if FW_VERSION == 100
+extern "C" void hBF480(char *) __asm__("func_000BF480");
+s32 func_000D5170(char *p) __asm__("func_000D5170");
+s32 func_000D5170(char *p) {
+    PafSemaLock l((s32 *)(p + 0x24));
+    hBF480(p);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5170);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007D970);
