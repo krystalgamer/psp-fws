@@ -15,7 +15,32 @@ void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_bsearch);
+extern "C" void *bsearch_d(const void *key, const void *base, int n, int size, int (*cmp)(const void *, const void *)) __asm__("sce_paf_private_bsearch");
+extern "C" void *bsearch_d(const void *key, const void *base, int n, int size, int (*cmp)(const void *, const void *)) {
+    const char *p;
+    int lo, hi, mid, r;
+    if (base == 0 || cmp == 0) {
+    } else if (n == 0 || size == 0) {
+        p = 0;
+        return (void *)p;
+    } else {
+        hi = n - 1;
+        p = 0;
+        if (hi >= 0) {
+            lo = 0;
+            do {
+                mid = (hi + lo) / 2;
+                p = (const char *)base + mid * size;
+                r = cmp(p, key);
+                if (r == 0) return (void *)p;
+                if (r > 0) hi = mid - 1;
+                else lo = mid + 1;
+            } while (lo <= hi);
+        }
+    }
+    p = 0;
+    return (void *)p;
+}
 
 extern "C" int func_000C08A8(char c);
 
