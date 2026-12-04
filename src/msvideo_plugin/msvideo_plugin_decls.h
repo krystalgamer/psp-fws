@@ -7380,4 +7380,8 @@ extern "C" void func_0000D1CC(s32 a0, u8 a1, f32 f);
 
 extern "C" s32 func_000119F8(s32 a0, s32 a1);
 
+extern "C" s32 func_0001DD20(s32, s32, s32, s32, s32 *);
+extern "C" s32 func_0002534C(s32, s32, s32, s32 *);
+extern "C" s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3);
+
 #endif
