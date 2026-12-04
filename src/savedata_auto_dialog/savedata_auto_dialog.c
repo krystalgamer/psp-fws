@@ -70,7 +70,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000000AC);
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000010C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 module_start(s32 arg0, s32 *arg1) __asm__("module_start");
+s32 module_start(s32 arg0, s32 *arg1) {
+    func_00000000();
+    func_00000518(*arg1);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", module_start);
 #endif
 
@@ -2177,7 +2184,24 @@ void Arr_00004210::Clear() {
     }
 }
 
+#if FW_VERSION == 100
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004264);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
