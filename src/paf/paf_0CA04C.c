@@ -5,11 +5,6 @@
 
 #if FW_VERSION == 100
 extern "C" {
-struct L2240 { u8 pad[0x44]; struct Q2240 q; u8 pad2[8]; void *p; u8 pad3[0x20]; };
-struct Q2240 { s32 a, b, c, d; };
-struct A2240 { s32 f0, f4, f8; struct Q2240 *fC; };
-s32 func_000CD70C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern u8 D_0017843C[];
 void func_000E7B58(void);
 void func_000E7C4C(void);
 void func_000E7D8C(void);
@@ -394,27 +389,7 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCBC0);
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCC60);
 
-extern "C" {
-s32 func_000CCCF4(s32 a) {
-#define arg0 ((struct A2240 *)a)
-    struct L2240 s;
-    s32 r;
-    if (arg0 == 0) {
-        r = 0;
-    } else {
-        func_000CB86C();
-        if (arg0->f0 == -1) {
-            r = func_000CD70C(2, -1, arg0->f8, arg0->f4, (s32)&s);
-        } else {
-            s.q = *arg0->fC;
-            s.p = D_0017843C;
-            r = func_000CD70C(2, arg0->f0, 0, 0, (s32)&s);
-        }
-    }
-    return r;
-}
-#undef arg0
-}
+INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCCF4);
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCDD0);
 
