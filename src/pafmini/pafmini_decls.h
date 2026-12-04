@@ -7261,6 +7261,7 @@ s16 func_000AF598(u8 *arg0);
 void func_000AF5F4(s32 arg0, s32 arg1);
 s16 func_000AF630(s32 arg0, s32 arg1, u8 arg2);
 void func_000AF6B4(s32 arg0, s16 arg1, u8 arg2);
+void func_000AF748(s32 arg0, s16 arg1, u16 arg2);
 void func_000AF7DC(s32 arg0, s16 arg1);
 #endif
 void func_000AF820(s32, s32, s32);

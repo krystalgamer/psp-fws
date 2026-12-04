@@ -53,7 +53,19 @@ void func_000AF6B4(s32 arg0, s16 arg1, u8 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AF6B4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000AF748_v100(u16 *arg0, s16 arg1, u16 arg2) __asm__("func_000AF748");
+void func_000AF748_v100(u16 *arg0, s16 arg1, u16 arg2) {
+    if ((u16)arg1 > 0x8000) {
+        return;
+    }
+    while (--arg1 != -1) {
+        *arg0++ = arg2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AF748);
+#endif
 
 #if FW_VERSION == 100
 void func_000AF7DC(s32 arg0, s16 arg1) {
