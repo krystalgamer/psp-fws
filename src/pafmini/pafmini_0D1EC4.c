@@ -524,7 +524,42 @@ void func_000D9154_v100(s16 a, s16 b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D9294);
+struct W72_C { u8 p[0xC]; u16 f; };
+extern "C" s32 w72_A75C(s16) __asm__("func_000DA75C");
+extern "C" u8 w72_k560[] __asm__("D_00136560");
+extern "C" u8 w72_k55F[] __asm__("D_0013655F");
+extern "C" u16 w72_uBE __asm__("D_001360BE");
+extern "C" u8 w72_kBF4 __asm__("D_00136BF4");
+extern "C" u16 w72_u5CA __asm__("D_001365CA");
+extern "C" u8 w72_kC63 __asm__("D_00136C63");
+extern "C" s16 w72_s106 __asm__("D_00136106");
+extern "C" u8 w72_k4CC[] __asm__("D_001374CC");
+extern "C" void func_000D9294_v100(void) __asm__("func_000D9294");
+void func_000D9294_v100(void) {
+    s16 i;
+    s16 n;
+    i = 0;
+    n = 0;
+    do {
+        if (w72_A75C(w72_k560[i] << 8) != 0) {
+            i++;
+            n++;
+        }
+        i++;
+        n++;
+    } while (n < 100);
+    if (n >= 101) {
+        i--;
+        w72_k55F[i] = 0x20;
+    }
+    w72_uBE = i;
+    w72_kBF4 = w72_uBE;
+    w72_u5CA = w72_u5CA | 0x400;
+    w72_kC63 = 0;
+    if (w72_s106 != 0) {
+        ((W72_C *)(w72_k4CC + w72_s106 * 12))->f = ((W72_C *)(w72_k4CC + w72_s106 * 12))->f | 0x400;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D93F8);
 
@@ -1552,7 +1587,30 @@ void func_000E0E78_v100(W69_E78 *a) {
     q->f = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E0EC0);
+struct W72_Q { u8 p[0x3C]; u8 *f; };
+extern "C" void w72_AC10(u8 *, u8 *, s32) __asm__("func_000EAC10");
+extern "C" void func_000E0EC0_v100(u8 *, u32, u32) __asm__("func_000E0EC0");
+void func_000E0EC0_v100(u8 *a, u32 b, u32 c) {
+    u8 *base;
+    W72_Q *ec;
+    W72_Q *eb;
+    u8 *pc;
+    u8 *pb;
+    u8 tmp[0x50];
+    u32 i;
+    base = a + 0x3BE0;
+    eb = (W72_Q *)(base + b * 0x84);
+    ec = (W72_Q *)(base + c * 0x84);
+    for (i = 0; i < 2; i++) {
+        pc = a + (i * 0x32 + c) * 0x41;
+        pb = a + (i * 0x32 + b) * 0x41;
+        w72_AC10(tmp, pb, 0x41);
+        w72_AC10(pb, pc, 0x41);
+        w72_AC10(pc, tmp, 0x41);
+        ec[i].f = pc;
+        eb[i].f = pb;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E1030);
 
@@ -1788,7 +1846,38 @@ void func_000E5FE4_v100(W69_5FE4 *a) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E6058);
+struct W72_6058 { u8 p[0xC]; s32 f0C; };
+extern "C" void w72_ADAC(u8 *, s32, s32) __asm__("func_000EADAC");
+extern "C" void w72_AC10(u8 *, u8 *, s32) __asm__("func_000EAC10");
+extern "C" s32 w72_6F2C(s32, u16, u16, u8 *, u8 *, u8, u8 *, u8) __asm__("func_000E6F2C");
+extern "C" s32 w72_5A00(W72_6058 *, s32, s32, s32) __asm__("func_000E5A00");
+extern "C" void w72_5904(W72_6058 *) __asm__("func_000E5904");
+extern "C" const u8 w72_kEDDC[] __asm__("D_000DEDDC");
+extern "C" s32 func_000E6058_v100(W72_6058 *, u16, u16, u8 *, u32, u8 *, u8 *) __asm__("func_000E6058");
+s32 func_000E6058_v100(W72_6058 *a, u16 b, u16 c, u8 *d, u32 e, u8 *f, u8 *g) {
+    u8 buf[0x10];
+    s32 r;
+    u8 *p;
+    w72_ADAC(buf, 0, 4);
+    if (b == 0) {
+        r = w72_6F2C(a->f0C, b, c, buf, buf, 0, buf, 0);
+    } else {
+        if (e < 4) {
+            w72_AC10(buf, d, e);
+            e = 0;
+            p = (u8 *)w72_kEDDC;
+        } else {
+            w72_AC10(buf, d, 3);
+            p = d + 3;
+            e = e - 3;
+        }
+        r = w72_6F2C(a->f0C, b, c, buf, p, e, f, (u8)(s32)g);
+    }
+    if (r != 0) {
+        if (w72_5A00(a, 0, 0, 1) == 0) w72_5904(a);
+    }
+    return r;
+}
 
 struct W70S { s32 f0; s32 f4; s32 f8; };
 struct W70T { char pad[0xC]; struct W70S* fC; };
