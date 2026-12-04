@@ -769,13 +769,13 @@ public:
 
 void free_a(void *) __asm__("sce_paf_private_free");
 
-class Cp_00064CE0 {
+class Cp_paf {
 public:
     void *p;
     s32 pad4[5];
     Class_000644E8 m18;
     s32 pad1C;
-    ~Cp_00064CE0() { free_a(p); }
+    ~Cp_paf() { free_a(p); }
 };
 #endif
 
@@ -860,7 +860,7 @@ public:
     };
     W8 m44;
     u8 pad4C[0x140 - 0x4C];
-    Cp_00064CE0 m140;
+    Cp_paf m140;
     Cx_00064AD8 m160;
 #endif
     virtual ~Class_00064CE0();
@@ -897,8 +897,24 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064D88 is data (vptr = label - 8 + 8) */
-class Class_00064D88 : public Class_00064400 {
+class Class_00064D88 : public Class_00064400
+#if FW_VERSION == 100
+    , public Class_00064420
+#endif
+{
 public:
+#if FW_VERSION == 100
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x1E0 - 0x4C];
+    Cp_paf m1E0;
+    Cx_00064AD8 m200;
+    virtual void vf5();
+#endif
     virtual ~Class_00064D88();
 };
 #endif

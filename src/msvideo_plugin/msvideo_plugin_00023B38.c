@@ -6,8 +6,6 @@
 
 #if FW_VERSION >= 350
 void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
-__asm__(".globl func_000249F4\nfunc_000249F4 = _ZThn56_N14Class_00064CE0D1Ev\n");
-__asm__(".globl func_00024A10\nfunc_00024A10 = _ZThn56_N14Class_00064CE0D0Ev\n");
 #endif
 
 #include "common.h"
