@@ -3473,7 +3473,17 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000BA7C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_0000BD10_v100(s32 a0, s32 *a1) __asm__("func_0000BD10");
+void func_0000BD10_v100(s32 a0, s32 *a1) {
+    if (a1[7] == 2) {
+        s32 o = D_00045A74;
+        if (o) func_0000BDA0(o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000BD10);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
