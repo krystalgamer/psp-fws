@@ -117,7 +117,49 @@ s64 func_000062D0(SceOff off, s32 whence)
     return func_0000734C(D_000165C0, (s32)off, whence);
 }
 
+#if FW_VERSION == 100
+s32 func_00006324(UFatUnit *unit, s32 cluster) {
+    u8 buf[4];
+    s32 ret;
+    u32 v;
+
+    if (cluster < 2 || cluster >= unit->nClusters) {
+        return 0x80010005;
+    }
+    switch ((s32)unit->fatMask) {
+    case 0xFFF:
+        ret = func_000089A4(unit, unit->fatStart, cluster + (cluster >> 1), buf, 2);
+        if (ret < 0) {
+            return ret;
+        }
+        if (!(cluster & 1)) {
+            v = ((buf[1] & 0xF) << 8) | buf[0];
+        } else {
+            v = (buf[1] << 4) | (buf[0] >> 4);
+        }
+        break;
+    case 0xFFFF:
+        ret = func_000089A4(unit, unit->fatStart, cluster << 1, buf, 2);
+        if (ret < 0) {
+            return ret;
+        }
+        v = (buf[1] << 8) | buf[0];
+        break;
+    case 0xFFFFFFF:
+        ret = func_000089A4(unit, unit->fatStart, cluster << 2, buf, 4);
+        if (ret < 0) {
+            return ret;
+        }
+        v = (buf[3] << 24) | (buf[2] << 16) | (buf[1] << 8) | buf[0];
+        break;
+    default:
+        return -1;
+    }
+    return v & unit->fatMask;
+}
+#else
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006324);
+#endif
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006460);
 
