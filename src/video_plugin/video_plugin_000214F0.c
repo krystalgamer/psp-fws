@@ -4197,7 +4197,25 @@ s32 func_00026800(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 q_ebd0(void *, void *, s32) __asm__("func_0002EBD0");
+#define PS_PARSE_TAG(NAME, TAG) \
+extern "C" s32 NAME(s32 *t, s32 a1, s32 a2) { \
+    s32 w; \
+    s32 r = q_ebd0(&a1, &w, a2); \
+    if (r != 0) return r; \
+    if (w != TAG) return 2; \
+    t[1] = a2; \
+    t[0] = a1; \
+    return 0; \
+}
+#endif
+
+#if FW_VERSION == 100
+PS_PARSE_TAG(func_00026810, 0x1B)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026810);
+#endif
 
 s32 func_00026878(s32 *arg0) {
     return *arg0;
@@ -4286,7 +4304,11 @@ s32 func_000269F4(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+PS_PARSE_TAG(func_00026A04, 0xB1)
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026A04);
+#endif
 #endif
 
 #if FW_VERSION == 103
