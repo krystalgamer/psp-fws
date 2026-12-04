@@ -1005,7 +1005,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D8B4);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003EF80);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F05C);
+s32 func_0003F05C(s32 a0, s32 a1) { if (*(s32*)(a0 + 0x108) == 0) return 7; func_0004B860(a0 + 0x24, 0, 0, a1); return 0; }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F09C);
 #endif
