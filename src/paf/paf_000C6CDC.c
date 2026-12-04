@@ -197,7 +197,13 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121A74);
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121AA8);
 
+#if FW_VERSION == 100
+s32 f448c_(void *, void *) __asm__("func_0012448C");
+s32 func_00121ADC(u8 *p) __asm__("func_00121ADC");
+s32 func_00121ADC(u8 *p) { u16 b[3]; b[1] = 0; b[2] = 0; f448c_(*(void **) (p + 0x78), b); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121ADC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121B0C);
 
@@ -225,7 +231,13 @@ s32 func_00121C68(struct Unk_func_00121C68_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 f44b4_(void *, s32, s32, void *, s32, s32) __asm__("func_001244B4");
+s32 func_00121C88(u8 *p, s32 a, s32 b, s32 c, s32 d) __asm__("func_00121C88");
+s32 func_00121C88(u8 *p, s32 a, s32 b, s32 c, s32 d) { s32 loc[2]; return f44b4_(*(void **) (p + 0x78), a, b, loc, c, d); }
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121C88);
+#endif
 
 s32 func_00121CB0(void) {
     return 1;

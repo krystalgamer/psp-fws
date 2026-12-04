@@ -2054,6 +2054,18 @@ void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void cc8b0_(s32, s32) __asm__("func_000CC8B0");
+s32 func_000FEF04(u8 *p, s32 a) __asm__("func_000FEF04");
+s32 func_000FEF04(u8 *p, s32 a) { cc8b0_(a, *(s32 *) (p + 0x1C) + 0x34); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEF04);
+#endif
 
+#if FW_VERSION == 100
+void ce9d0_(s32, s32, s32) __asm__("func_000CE9D0");
+void func_000FEF30(u8 *p, s32 a) __asm__("func_000FEF30");
+void func_000FEF30(u8 *p, s32 a) { ce9d0_(*(s32 *) (p + 0x1C), 0x12, a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEF30);
+#endif

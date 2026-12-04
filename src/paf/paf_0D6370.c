@@ -651,7 +651,12 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA384);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA3C0);
 
+#if FW_VERSION == 100
+void func_000DA400(void *p, s32 a, u8 b) __asm__("func_000DA400");
+void func_000DA400(void *p, s32 a, u8 b) { (*(void (**)(void *, s32, s32)) (*(u8 **) p + 0xC))(p, a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA400);
+#endif
 
 void func_000DA424(struct Unk_vt_func_000DA424_arg0 **arg0) {
     (*arg0)->unk10();
@@ -665,7 +670,12 @@ void func_000DA46C(struct Unk_vt_func_000DA46C_arg0 **arg0) {
     (*arg0)->unk18();
 }
 
+#if FW_VERSION == 100
+void func_000DA490(void *p, s32 a, s32 b, u8 c) __asm__("func_000DA490");
+void func_000DA490(void *p, s32 a, s32 b, u8 c) { (*(void (**)(void *, s32, s32, s32)) (*(u8 **) p + 0x1C))(p, a, b, c); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA490);
+#endif
 
 void func_000DA4B4(struct Unk_vt_func_000DA4B4_arg0 **arg0) {
     (*arg0)->unk20();

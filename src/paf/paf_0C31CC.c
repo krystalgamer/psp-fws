@@ -214,7 +214,14 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B90);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 
+#if FW_VERSION == 100
+extern u8 D53DC_ __asm__("D_001A53DC");
+void c4344_(void *, void *) __asm__("func_000C4344");
+void func_000C3C88(s32 a) __asm__("func_000C3C88");
+void func_000C3C88(s32 a) { c4344_(&D53DC_, &a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3CB0);
 

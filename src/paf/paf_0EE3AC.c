@@ -195,7 +195,13 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF004);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF07C);
 
+#if FW_VERSION == 100
+void ef38c_(void *, void *) __asm__("func_000EF38C");
+void func_000EF118(u8 *p, s32 a) __asm__("func_000EF118");
+void func_000EF118(u8 *p, s32 a) { ef38c_(p + 0x550, &a); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF118);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF13C);
 

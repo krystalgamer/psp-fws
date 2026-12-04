@@ -1450,7 +1450,14 @@ void func_000CCE8C(float arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCE94);
 
+#if FW_VERSION == 100
+extern s32 D5BAC_ __asm__("D_001A5BAC");
+void c3b04_(s32) __asm__("func_000C3B04");
+void func_000CCEEC(void) __asm__("func_000CCEEC");
+void func_000CCEEC(void) { c3b04_(D5BAC_); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCEEC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCF10);
 
