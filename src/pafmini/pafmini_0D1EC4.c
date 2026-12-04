@@ -2626,7 +2626,45 @@ e:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E9BAC);
+struct W74D { u32 a; u32 b; u32 c; };
+struct W74F { u8 b[4]; };
+extern "C" u32 w74d_8FB8(u8 *) __asm__("func_000E8FB8");
+extern "C" W74F *w74d_A4B8(u8 *, u32) __asm__("func_000EA4B8");
+extern "C" W74F *w74d_A500(u8 *, u32) __asm__("func_000EA500");
+extern "C" u32 *w74d_99AC(u8 *, u32) __asm__("func_000E99AC");
+extern "C" u32 func_000E9BAC_v100(u8 *, u16, u8, u32 *) __asm__("func_000E9BAC");
+u32 func_000E9BAC_v100(u8 *a, u16 n, u8 c, u32 *out) {
+    W74D *base;
+    u32 *q;
+    W74F *p;
+    u8 t;
+    u32 v;
+
+    if (out == 0) goto z;
+    if (w74d_8FB8(a) <= n) goto z;
+    base = (W74D *)(a + 0x20);
+    p = w74d_A4B8(a, base[n].b);
+    if (p != 0) {
+        v = 0;
+        for (;;) {
+            if ((t = p->b[3]) == 0) break;
+            if (t == c) {
+                v = *(u32 *)p & 0xFFFFFF;
+                break;
+            }
+            p = w74d_A500(a, base[n].b);
+            if (p == 0) goto z;
+        }
+        if (v == 0) return 0;
+        q = w74d_99AC(a, v);
+        if (q != 0) {
+            *out = v;
+            return *q;
+        }
+    }
+z:
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E9D44);
 
@@ -2841,7 +2879,39 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB3AC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB570);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EBC10);
+struct W74G { u8 h[4]; u8 p[3]; u8 d[0x35]; u8 *f; };
+struct W74H { W74G e[2]; u8 pad; u8 n; };
+extern "C" void w74e_AC10(u8 *, u8 *, s32) __asm__("func_000EAC10");
+extern "C" s32 func_000EBC10_v100(W74H *, u8 *) __asm__("func_000EBC10");
+s32 func_000EBC10_v100(W74H *a, u8 *buf) {
+    u32 i;
+    u32 j;
+    s32 pos = 0;
+    W74G *e;
+    s32 len;
+    u8 *s;
+
+    for (i = 0; i < a->n; i++) {
+        e = &a->e[i];
+        for (j = 0;; j++) {
+            if (!(j < 3)) break;
+            if (e->p[j] == 0) break;
+            if (buf) buf[pos] = e->p[j];
+            pos++;
+        }
+        if (j >= 3) {
+            s = e->f;
+            if (s == 0) return -1;
+            len = *s & 0xF;
+            if (len != 0) {
+                if (buf) w74e_AC10(buf + pos, s + 1, len);
+                pos += len;
+            }
+        }
+    }
+    if (buf) buf[pos] = 0;
+    return pos;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EBDC4);
 
