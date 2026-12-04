@@ -5469,7 +5469,7 @@ void func_000119F0(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000119F8);
+s32 func_000119F8(s32 a0, s32 a1) { s32 r; switch (a1) { case 2: r = 0; break; case 3: r = 2; break; case -3: r = 3; break; default: r = 0; break; } return r; }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
