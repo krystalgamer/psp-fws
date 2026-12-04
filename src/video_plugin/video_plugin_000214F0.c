@@ -3326,7 +3326,21 @@ s32 func_000251D0(s32 arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_000251F0_v100(s32 a0, s32 a1, s32 *a2, s32 *a3) __asm__("func_000251F0");
+s32 func_000251F0_v100(s32 a0, s32 a1, s32 *a2, s32 *a3) {
+    s32 *p;
+    s32 r = func_00025248(a0, a1, (s32)&p);
+    if (r != 0) return r;
+    s32 y = p[2];
+    s32 x = p[4];
+    *a3 = x;
+    *a2 = y;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000251F0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00025248_v100(s32 a0, s32 a1, s32 *a2) __asm__("func_00025248");
