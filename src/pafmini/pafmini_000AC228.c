@@ -476,7 +476,16 @@ s32 func_000935E4(struct Unk_func_000935E4_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void g_00093604(int, int, int, int *, int, int) __asm__("func_00095E30");
+extern "C" void func_00093604_s92(int *p, int a, int b, int c, int d) __asm__("func_00093604");
+extern "C" void func_00093604_s92(int *p, int a, int b, int c, int d) {
+    int t;
+    g_00093604(p[0x78 / 4], a, b, &t, c, d);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093604);
+#endif
 
 s32 func_0009362C(void) {
     return 1;

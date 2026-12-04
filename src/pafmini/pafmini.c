@@ -2621,7 +2621,15 @@ extern "C" void func_0000AFD8_s92(void) { c6c4_0000AFD8(); }
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AFD8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000B004_s92(int **p) __asm__("func_0000B004");
+extern "C" void func_0000B004_s92(int **p) {
+    int *q = *p;
+    if (q) q[1] = q[1] + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B004);
+#endif
 
 #if FW_VERSION == 100
 void func_0000B024(void *arg0) {
@@ -2710,7 +2718,15 @@ void func_0000B38C(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B3D0);
 
+#if FW_VERSION == 100
+extern "C" void func_0000B4A8_s92(int **p) __asm__("func_0000B4A8");
+extern "C" void func_0000B4A8_s92(int **p) {
+    int *q = *p;
+    if (q) q[1] = q[1] + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B4A8);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B5AC);
