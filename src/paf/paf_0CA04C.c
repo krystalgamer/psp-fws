@@ -707,9 +707,35 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CC7A0);
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCA28);
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCADC);
+extern "C" {
+struct S_CCADC { s32 w0; s32 w4; s32 w8; s32 wC; s32 w10; };
+extern s32 D_00174884_i __asm__("D_00174884");
+extern s32 (*D_0017AE38)(s32, s32, s32);
+s32 func_000CCADC(s32 arg0, s32 arg1) {
+    if (D_00174884_i == -2) {
+        if (arg1 < 0 || arg1 > ((struct S_CCADC *)arg0)->wC) {
+            return 0;
+        }
+        ((struct S_CCADC *)arg0)->w10 = arg1;
+        return ((struct S_CCADC *)arg0)->w8 + arg1;
+    }
+    if (D_0017AE38(((struct S_CCADC *)arg0)->w4, arg1, 0) == -1) {
+        return 0;
+    }
+    ((struct S_CCADC *)arg0)->w10 = arg1;
+    return -1;
+}
+}
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCBC0);
+extern "C" {
+extern s32 (*D_0017AE3C)(s32, s32, u16);
+s32 func_000CCBC0(s32 arg0, s32 arg1, u16 arg2) {
+    if (((struct SW2 *)arg0)->w4 == -1 || ((struct SW2 *)arg0)->w4 == -2) {
+        return -1;
+    }
+    return (s16)D_0017AE3C(((struct SW2 *)arg0)->w4, arg1, arg2);
+}
+}
 
 s32 func_000CCC60_d(s32 arg0, s32 arg1, s32 arg2, u16 arg3) __asm__("func_000CCC60");
 s32 func_000CCC60_d(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
@@ -1734,7 +1760,17 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DA200);
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DA450);
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DA6B0_v100);
+extern "C" {
+extern u8 D_00175974_b[] __asm__("D_00175974");
+extern u8 D_00175976;
+extern u8 D_00175977;
+extern u8 D_00178029;
+void func_000DA6B0_v100(void) {
+    func_000CA3D0(&D_0017802C, D_00175974_b);
+    D_00175976 &= D_00178028;
+    D_00175977 &= D_00178029;
+}
+}
 
 extern "C" {
 void func_000DA720(s16 arg0, s16 arg1, s16 arg2) {
