@@ -45,8 +45,11 @@ extern char *sce_paf_private_strncpy(char *, const char *, size_t);
 #define strcpy sce_paf_private_strcpy
 #define strcmp sce_paf_private_strcmp
 #define strncpy sce_paf_private_strncpy
-extern int func_000F0A08(int);
-#define abs func_000F0A08
+#ifndef LIBC_ABS_NAME
+#define LIBC_ABS_NAME func_000F0A08
+#endif
+extern int LIBC_ABS_NAME(int);
+#define abs LIBC_ABS_NAME
 
 extern double sce_paf_private_powf(double, double);
 extern double sce_paf_private_floorf(double);

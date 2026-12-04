@@ -546,14 +546,17 @@ png_start_read_image(png_structp png_ptr)
    if (!(png_ptr->flags & PNG_FLAG_ROW_INIT))
       png_read_start_row(png_ptr);
 }
-extern const char png_str_000FFE90[] __asm__("D_000FFE90");
+#ifndef PNG_SONY_STR_LABEL
+#define PNG_SONY_STR_LABEL "D_000FFE90"
+#endif
+extern const char png_str_000FFE90[] __asm__(PNG_SONY_STR_LABEL);
 #ifdef PAFMINI_SONY_INSERT
 PAFMINI_SONY_INSERT
 #endif
 #endif /* PNG_NO_SEQUENTIAL_READ_SUPPORTED */
 
 #ifndef PNG_NO_SEQUENTIAL_READ_SUPPORTED
-const char png_str_000FFE90[] __asm__("D_000FFE90") = "Not enough image data";
+const char png_str_000FFE90[] __asm__(PNG_SONY_STR_LABEL) = "Not enough image data";
 void PNGAPI
 png_read_row(png_structp png_ptr, png_bytep row, png_bytep dsp_row)
 {
