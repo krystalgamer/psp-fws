@@ -742,7 +742,28 @@ s32 func_0002E3F8(void *arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E408);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002E4B8(s32 *a0, u8 *a1);
+s32 func_0002E4B8(s32 *a0, u8 *a1) {
+    u8 *s1 = (u8 *)*a0;
+    u8 *s2 = s1 + 0x24;
+    s32 n;
+    a1[0] = s2[4] >> 4;
+    sce_paf_private_memcpy(a1 + 8, s1 + 0x32, 4);
+    sce_paf_private_memcpy(a1 + 1, s1 + 0x2A, 7);
+    u8 len = s2[0x12];
+    *(s32 *)(a1 + 0xC) = len;
+    sce_paf_private_memcpy(a1 + 0x10, s1 + 0x37, len);
+    ((u8 *)(*(s32 *)(a1 + 0xC) + (s32)a1))[0x10] = 0;
+    n = func_0002F2C8((s32)(s1 + 0xB6));
+    *(s32 *)(a1 + 0x90) = n;
+    sce_paf_private_memcpy(a1 + 0x94, s1 + 0xB8, n);
+    ((u8 *)(*(s32 *)(a1 + 0x90) + (s32)a1))[0x94] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E4B8);
+#endif
 
 s32 func_0002E56C(s32 *arg0) {
     s32 temp_s0;
