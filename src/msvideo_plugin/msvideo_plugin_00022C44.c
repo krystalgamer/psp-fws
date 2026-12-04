@@ -343,21 +343,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00025828);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00025874);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00048EB0D2Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00048EB0D1Ev);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", _ZN14Class_00048EB0D0Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000259DC);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00025AE4);
-
-void func_00025DA4(s32 arg0) {
-    ((Class_00048EB0 *) (arg0 - 0x38))->Class_00048EB0::~Class_00048EB0();
-}
-
-void func_00025DC0(s32 arg0) {
-    _ZN14Class_00048EB0D0Ev(arg0 - (0x38 + LAYOUT_150_P4));
-}
 #endif

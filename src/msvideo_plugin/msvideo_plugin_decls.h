@@ -788,10 +788,20 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064BB8 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_00064BB8 : public Class_00064400, public Class_00064420 {
+public:
+    virtual ~Class_00064BB8();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+};
+#else
 class Class_00064BB8 {
 public:
     virtual ~Class_00064BB8();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
