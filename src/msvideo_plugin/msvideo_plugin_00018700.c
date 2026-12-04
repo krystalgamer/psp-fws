@@ -520,7 +520,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00016020);
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B0D4);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B1F4);
+extern "C" s32 q_FB04(s32 a, s32 b) __asm__("func_0001FB04");
+extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
+extern "C" void func_0001B1F4(s32 x, s32 a1) {
+    s32 t;
+    if (D_0007E584 != 0 && (t = M2C_FIELD(D_0007E584, s32 *, 0x7C)) != 0) {
+        if (q_FB04(t, a1) != 0) {
+            if (!(M2C_FIELD(M2C_FIELD(D_0007E584, s32 *, 0x7C), s32 *, 4) & 5)) {
+                s32 e = M2C_FIELD(D_0007E584, s32 *, 0x24);
+                if (e != 0) q_sei(e, 0, 0.0f, 1);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B278);
 
