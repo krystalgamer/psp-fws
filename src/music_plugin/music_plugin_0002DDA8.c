@@ -336,7 +336,33 @@ s32 func_0002E9F0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EA10);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EA88);
+extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
+M2C_UNK func_0002A6A8(s32, M2C_UNK *, M2C_UNK);     /* extern */
+extern M2C_UNK D_0005E11C;
+
+extern "C" s32 func_0002EA88(void *arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
+        temp_v0 = M2C_FIELD(arg0, s32 *, 0x6C);
+        if (temp_v0 != 0) {
+            func_0002A6A8(temp_v0, &D_0005E11C, 0x90);
+            M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+        }
+    } else {
+        temp_v0_2 = sceAudiocodecReleaseEDRAM(arg0);
+        var_s1 = temp_v0_2;
+        if (temp_v0_2 == 0) {
+            M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        } else {
+            var_s1 = 0x8300;
+        }
+    }
+    return var_s1;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EB08);
 
