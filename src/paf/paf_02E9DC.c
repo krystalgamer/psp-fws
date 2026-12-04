@@ -166,7 +166,19 @@ void func_0002F3E4(void *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern M2C_UNK D_001704C0;
+extern "C" void func_0002F434(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002CDDC);
@@ -362,7 +374,27 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000314BC);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031600);
 
+#if FW_VERSION == 100
+extern M2C_UNK D_00170818;
+extern "C" void func_0003170C(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    if (temp_v1 == 0) {
+
+    } else {
+        ((psjsstring_impl *) (temp_v1))->psjsstring_impl::DecRef();
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003170C);
+#endif
 
 #if FW_VERSION == 100
 s32 _ZN11PSJSAttrMapD1Ev(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
