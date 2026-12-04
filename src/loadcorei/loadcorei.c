@@ -919,7 +919,23 @@ void func_000053F4(void) {
     moduleAssert(g_ModuleType != NULL, "module.c", "ModuleServiceInit", 0x68);
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005478);
+SceModule *func_00005478(const char *name) {
+    SceModule *mod;
+    SceModule *found = NULL;
+    SceUID maxId = 0;
+    SceUID prev;
+
+    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
+    prev = maxId;
+    maxId = prev;
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (func_00005BF8(name, mod->modName) == 0 && maxId < mod->modId) {
+            maxId = mod->modId;
+            found = mod;
+        }
+    }
+    return found;
+}
 
 SceModule *sceKernelModuleFromUID(SceUID uid) {
     SceSysmemUidCB *cb;
@@ -1124,7 +1140,29 @@ char *func_00005CB0(char *dst, const char *src, s32 n) {
     return dst;
 }
 
-INCLUDE_ASM("nonmatchings/loadcorei", func_00005D2C);
+/* strncat; the body is an inlined helper (result pseudo in v1) */
+static inline char *strncat_inl(char *s1, const char *s2, int n)
+{
+    char *p;
+
+    p = s1;
+    if (s1 == NULL || s2 == NULL)
+        return NULL;
+    while (*p++)
+        ;
+    p--;
+    while ((*p++ = *s2++) != 0) {
+        if (--n < 0) {
+            p[-1] = 0;
+            break;
+        }
+    }
+    return s1;
+}
+char *func_00005D2C(char *s1, const char *s2, int n)
+{
+    return strncat_inl(s1, s2, n);
+}
 
 s32 func_00005D94(const char *s) {
     s32 len;

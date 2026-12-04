@@ -295,7 +295,17 @@ extern "C" void func_0005BFF8(const char *fmt, ...) {
     p5BFD4((s32)buf);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+extern "C" void func_0005C07C(const char *fmt, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 *a5, s32 a6) {
+    char *buf = (char *)operator new[](0x400);
+    char *end = buf + sce_paf_private_sprintf(buf, fmt, a1, a2, a3, a4, a5, a6);
+    if (end[-1] == 10) end[-1] = 0;
+    p5BFD4((s32)buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C07C);
+#endif
 
 void func_0004215C(s32 arg0) {
 
