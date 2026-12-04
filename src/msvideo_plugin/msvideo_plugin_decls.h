@@ -766,6 +766,17 @@ public:
     virtual ~Class_00064B30();
     virtual void vf5();
 };
+
+void free_a(void *) __asm__("sce_paf_private_free");
+
+class Cp_00064CE0 {
+public:
+    void *p;
+    s32 pad4[5];
+    Class_000644E8 m18;
+    s32 pad1C;
+    ~Cp_00064CE0() { free_a(p); }
+};
 #endif
 
 #ifdef __cplusplus
@@ -841,6 +852,17 @@ public:
 /* primary base at 0, secondary at PAF_BASE_SIZE (vptr label+0x2C: 9 primary slots) */
 class Class_00064CE0 : public Class_00064400, public Class_00064420 {
 public:
+#if FW_VERSION == 100
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x140 - 0x4C];
+    Cp_00064CE0 m140;
+    Cx_00064AD8 m160;
+#endif
     virtual ~Class_00064CE0();
     virtual void vf5();
     virtual void vf6();
