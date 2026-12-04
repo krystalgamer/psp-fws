@@ -157,7 +157,23 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE994);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
+#if FW_VERSION == 100
+extern char v92A18[] __asm__("D_0019AF58");
+extern "C" s32 hC3E50(char *) __asm__("func_000C3E50");
+extern "C" void hC3C00(char *) __asm__("func_000C3C00");
+extern "C" void hEF260(char *) __asm__("func_000EF260");
+extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_00092A18(char *p) __asm__("func_00092A18");
+void func_00092A18(char *p) {
+    *(void **)p = v92A18;
+    hC3E50(p);
+    if (__builtin_expect(*(s32 *)(p + 0x1CC) != 0, 0)) hC3C00(p);
+    hEF260(p + 0x550);
+    hWD2(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092A18);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
 

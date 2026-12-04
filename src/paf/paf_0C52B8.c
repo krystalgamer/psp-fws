@@ -2878,7 +2878,24 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5528);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5608);
 
+#if FW_VERSION == 100
+extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
+void func_000D5644(s32 *p) __asm__("func_000D5644");
+void func_000D5644(s32 *p) {
+    if (__builtin_expect(p[1] != 0, 0)) {
+        s32 *h = (s32 *)p[0];
+        s32 *n = (s32 *)h[1];
+        s32 *nn = (s32 *)n[1];
+        s32 *pp = (s32 *)n[0];
+        nn[0] = (s32)pp;
+        ((s32 *)n[0])[1] = (s32)nn;
+        hfree2(n);
+        p[1] = p[1] - 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5644);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
