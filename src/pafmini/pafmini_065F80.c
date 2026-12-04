@@ -26,7 +26,7 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00065FC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
-#if FW_VERSION < 201
+#if FW_VERSION > 100 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DD48);
 #endif
 
@@ -73,9 +73,11 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066220);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000662FC);
 
-#if FW_VERSION < 250
+#if FW_VERSION > 100 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007DF64);
+#endif
 
+#if FW_VERSION < 250
 Class_000D8F40::~Class_000D8F40() {
 }
 #endif
@@ -364,7 +366,9 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000676A8);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EE78);
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EF24);
+#endif
 #endif
 
 Class_000D9150::~Class_000D9150() {
