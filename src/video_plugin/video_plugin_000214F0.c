@@ -3784,7 +3784,19 @@ s32 func_00026100(s32 *arg0, u8 *arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026100);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 f64_v100(s32 *, s32) __asm__("func_00026164");
+extern "C" s32 f750_v100(s32, s32) __asm__("func_00026750");
+extern "C" s32 func_00026114(s32 *a0, s32 a1) {
+    register s32 r __asm__("$3");
+    s32 t = f64_v100(a0, a1);
+    r = 0;
+    if (__builtin_expect(t == 0, 1)) {
+        r = f750_v100(*a0 + 0x2F8, a1);
+    }
+    return r;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026114);
 #endif
 
