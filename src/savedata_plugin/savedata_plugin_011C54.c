@@ -224,7 +224,28 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_000121DC);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001209C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000E554(void *, s32, s32);
+extern "C" void func_0000FC20(void);
+extern "C" void func_0000FCFC(void);
+extern "C" s32 func_00012170(void *self, SuTable10 *t)
+{
+    VStr *name;
+    void *w;
+
+    func_0001186C(M2C_FIELD(self, s32 *, 0x1C));
+    name = (VStr *) (M2C_FIELD(self, u8 **, 0x1C) + 4);
+    name->Assign((const char *) func_0000A958(t, M2C_FIELD(self, s32 *, 0x10)));
+    func_0000C9A4(self, 2);
+    w = (void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000FC20, self, -1, -1, (M2C_UNK *) func_0000FCFC);
+    func_0000E500(w, M2C_FIELD(self, s32 *, 0xC));
+    func_0000E554((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012170);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FC20);

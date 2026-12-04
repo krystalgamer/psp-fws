@@ -14,7 +14,25 @@ template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", _ZN12Arr_0000E7B0D1Ev);
+struct ListElem12 {
+    s32 a, b, c;
+    ~ListElem12();
+};
+__asm__(".globl _ZN10ListElem12D1Ev\n_ZN10ListElem12D1Ev = func_0000E9F4\n");
+
+Arr_0000E7B0::~Arr_0000E7B0() {
+    if (this->data != 0) {
+        s32 i = this->count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (i = this->count - 1; i >= 0; i--) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+    }
+}
 
 Arr_0000E88C::Arr_0000E88C(const VAlloc_0000E88C &) : data(NULL), count(0), capacity(0) {
 }
@@ -44,7 +62,21 @@ void Arr_0000E88C::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", _ZN12Arr_0000E7B05ClearEv);
+void Arr_0000E7B0::Clear() {
+    if (this->data != 0) {
+        if (this->count <= 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (s32 i = 0; i < this->count; i++) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+        this->data = 0;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 void func_0000E9B8(SuList *l) {
     SuListNode *n;
