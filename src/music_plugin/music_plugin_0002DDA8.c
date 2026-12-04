@@ -531,7 +531,30 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030A84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030B04);
 
+#if FW_VERSION == 100
+extern s32 D_00063058;
+extern s32 D_00063068;
+extern "C" void func_00030D10(void) {
+    s32 i = 0, n;
+    do {
+        s32 off = i * 4;
+        n = i + 1;
+        s32 sq;
+        sq = n * n; i = n;
+        u8 *p = (u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]);
+        s32 av = (s32)((((s8 *)p)[1] << 8) + p[0]);
+        s32 bv = (s32)((((s8 *)p)[3] << 8) + p[2]);
+        s32 a = av / sq;
+        s32 b = bv / sq;
+        p[0] = (u8)a;
+        ((u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]))[1] = (u8)(a >> 8);
+        ((u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]))[2] = (u8)b;
+        ((u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]))[3] = (u8)(b >> 8);
+    } while (n < 0x400);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030D10);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030DE4);
 

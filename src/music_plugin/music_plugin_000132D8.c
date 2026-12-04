@@ -258,7 +258,18 @@ s32 func_00014020(void *arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" void *func_0001403C(s32 arg0) {
+    s32 i;
+    for (i = 0; i < func_00019800(D_00061FB0); i++) {
+        void *p = func_000197C8(D_00061FB0, i);
+        if (p != NULL && arg0 == M2C_FIELD(p, s32 *, 4)) return p;
+    }
+    return NULL;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001403C);
+#endif
 
 extern "C" s32 func_000140C0(u32 arg0) {
     s32 r = 0;
