@@ -318,7 +318,33 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_000190E0);
+// symbol: func_000190E0
+void VStrArray::Reserve(s32 n) {
+    if (this->data == 0) {
+        this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(Str_00011150));
+        this->capacity = n;
+        return;
+    }
+    Str_00011150 *nd = (Str_00011150 *) sce_paf_private_malloc2(n * sizeof(Str_00011150));
+    for (s32 i = 0; i < this->count; i++) {
+        Str_00011150 *src = (Str_00011150 *) &this->data[i];
+        Str_00011150 *p = &nd[i];
+        if (p != 0) {
+            p->buf = &PRX_ZERO;
+            p->len = 0;
+            *(VStr *) p = *(VStr *) src;
+        }
+    }
+    for (s32 i = 0; i < this->count; i++) {
+        ((Str_00011150 *) &this->data[i])->~Str_00011150();
+    }
+    {
+        VStr *old = this->data;
+        sce_paf_private_free2(old);
+    }
+    this->data = (VStr *) nd;
+    this->capacity = n;
+}
 
 Class_00022B58_2::~Class_00022B58_2() {
     func_00013604((s32) ((u8 *) this + 0x20));
