@@ -6855,6 +6855,7 @@ extern s32 D_0017AC48;
 #endif
 #if FW_VERSION == 100
 extern s32 D_0017AC4C;
+extern s32 D_0017AC50;
 #endif
 extern s32 D_0017AC54;
 extern s16 D_0017AC58;

@@ -5,9 +5,39 @@
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_00106F10);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_00106FE4);
+extern "C" s32 func_00106FE4(u8 *arg0) {
+    u16 v = (arg0[0] << 8) | arg0[1];
+    return (v % 31) == 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_0010702C);
+extern "C" s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4) {
+    u8 *p = arg0;
+    u8 *q = arg0;
+    u8 b0 = arg0[0];
+    u8 b1 = arg0[1];
+    s32 ret = 0x80000108;
+    u16 v = (b0 << 8) | b1;
+    if ((v % 31) == 0) {
+        if (arg1 != 0) {
+            *arg1 = b0;
+        }
+        if (arg2 != 0) {
+            *arg2 = b1;
+        }
+        p += 2;
+        if (b1 & 0x20) {
+            if (arg3 != 0) {
+                *arg3 = (q[2] << 24) | (p[1] << 16) | (p[2] << 8) | p[3];
+            }
+            p += 4;
+        }
+        if (arg4 != 0) {
+            *arg4 = p;
+        }
+        ret = 0;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_001070E8);
 
