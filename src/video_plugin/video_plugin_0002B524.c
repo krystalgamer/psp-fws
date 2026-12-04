@@ -643,7 +643,12 @@ void func_0002E058(s32 *arg0) {
     sce_paf_private_ftell(*arg0);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E074);
+s32 func_0002E074(s32 a0, s32 *a1) {
+    s32 st[24];
+    s32 r = sceIoGetstat(a0, st);
+    if (r == 0) *a1 = st[2];
+    return r;
+}
 
 void func_0002E0A8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) (func_0002F2C8(arg1) & 1);

@@ -4091,4 +4091,7 @@ extern "C" s32 func_0002CA68(s32, s32, s32, s32 *);
 
 extern "C" s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3);
 
+extern "C" s32 sceIoGetstat(s32, s32 *);
+extern "C" s32 func_0002E074(s32 a0, s32 *a1);
+
 #endif
