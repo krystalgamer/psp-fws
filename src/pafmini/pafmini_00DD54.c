@@ -419,9 +419,31 @@ M2C_UNK *func_00011028(void) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011034);
 
+#if FW_VERSION == 100
+extern "C" void g_000110C0(void *, void *, void *) __asm__("_ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue");
+extern "C" void func_000110C0_s92(int *p, int *n, void *v) __asm__("func_000110C0");
+extern "C" void func_000110C0_s92(int *p, int *n, void *v) {
+    int *o = (int *)p[7];
+    int k = n[0];
+    if (k == o[0x170 / 4] || k == o[0x174 / 4] || k == o[0x178 / 4]) return;
+    if (__builtin_expect(k != o[0x17C / 4], 0)) g_000110C0(p, n, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000110C0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void g_00011118(void *, void *) __asm__("_ZN10PSJSObject7DelAttrERK8psjsname");
+extern "C" void func_00011118_s92(int *p, int *n) __asm__("func_00011118");
+extern "C" void func_00011118_s92(int *p, int *n) {
+    int *o = (int *)p[7];
+    int k = n[0];
+    if (k == o[0x170 / 4] || k == o[0x174 / 4] || k == o[0x178 / 4]) return;
+    if (__builtin_expect(k != o[0x17C / 4], 0)) g_00011118(p, n);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011118);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -2242,7 +2242,16 @@ void func_000752DC(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" void g_00075300(void *, int, bool) __asm__("func_000551B8");
+extern "C" void func_00075300_s92(char *o, int s, bool b) __asm__("func_00075300");
+extern "C" void func_00075300_s92(char *o, int s, bool b) {
+    if ((u32)(s - 0xD) < 0xDU) g_00075300(o + 0x20, s, b);
+    else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075300);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075350);
@@ -2318,7 +2327,16 @@ void func_00075664(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" void g_00075688(void *, int, bool) __asm__("func_000551B8");
+extern "C" void func_00075688_s92(char *o, int s, bool b) __asm__("func_00075688");
+extern "C" void func_00075688_s92(char *o, int s, bool b) {
+    if ((u32)(s - 0xD) < 0xDU) g_00075688(o + 0x20, s, b);
+    else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075688);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void g_000756D8(void *, int, int) __asm__("func_0003DE84");
