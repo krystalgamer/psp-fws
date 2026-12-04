@@ -953,7 +953,19 @@ extern "C" void func_00011950(char *self, s32 a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011950);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000119A0_d(char *self, s32 a1) __asm__("func_000119A0");
+extern "C" void func_000119A0_d(char *self, s32 a1) {
+    func_c42(self, a1, (s32)&D_00042188, 0, 0);
+    *(s32 *)self = (s32)&D_00042708;
+    *(s32 *)(self + 0x20) = 0;
+    *(s32 *)(self + 0x24) = 0;
+    *((u8 *)self + 0x28) = 0;
+    *(s32 *)(self + 0x2C) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000119A0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041F30);
 
@@ -2656,7 +2668,13 @@ void func_0001FC48(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FC64);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FD1C);
+s32 func_0001FD1C(s32 arg0, s32 arg1) {
+    register s32 r __asm__("$3") = 1;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        r = func_0003790C(arg0 + 0x40);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FD4C);
 

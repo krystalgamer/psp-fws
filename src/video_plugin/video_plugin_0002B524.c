@@ -1469,7 +1469,11 @@ void func_000341D4(s32 *a, s32 b) {
     *(s32 *)((u8 *)a + 0x20) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034218);
+void func_00034218(s32 a, s32 b) {
+    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)(a, b, (s32)&D_00044D30, 0x1, 0x3);
+    *(s32 *)a = (s32)&D_00044D80;
+    *(s32 *)(a + 0x20) = 0;
+}
 
 extern "C" void func_0003425C(u8 *a) { s32 v = D_00045A78; *(s32 *)(a + 0x20) = v; func_00034080((s32)a, v); }
 

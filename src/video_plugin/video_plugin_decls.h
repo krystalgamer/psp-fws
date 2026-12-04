@@ -3997,7 +3997,7 @@ s32 func_000371C8(s32, s32, s32);
 s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3);
 s32 func_000378D4(void *arg0);
 s32 func_000378F0(void *arg0);
-s32 func_0003790C(s32, s32);
+s32 func_0003790C(s32);
 s32 func_00037A34(void *arg0, s32 *arg1);
 s32 func_00037A4C(u8 *a);
 s32 func_00037A98(s32, s32);

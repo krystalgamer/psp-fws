@@ -548,7 +548,17 @@ void func_0001B35C(void *arg0, s32 arg1, void *arg2) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0001A998_2(s32, s32) __asm__("func_0001A998");
+extern "C" void func_0001B3AC_d(s32 a0, s32 a1) __asm__("func_0001B3AC");
+extern "C" void func_0001B3AC_d(s32 a0, s32 a1) {
+    if (__builtin_expect(a1 != 0, 1)) {
+        func_0001A998_2(a1, a0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001B3AC);
+#endif
 #endif
 
 #if FW_VERSION < 201

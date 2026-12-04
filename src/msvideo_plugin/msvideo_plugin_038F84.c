@@ -33,7 +33,18 @@ s32 func_00038FBC(s32 *arg0) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+s32 func_0003A460_1(void) __asm__("func_0003A460");
+extern "C" s32 func_00038FF4(s32 arg0) {
+    register s32 r __asm__("$3") = 4;
+    if (arg0) {
+        r = func_0003A460_1();
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00038FF4);
+#endif
 
 s32 func_00039020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 var_v1;
@@ -1090,7 +1101,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A404);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002D440);
 
+#if FW_VERSION == 100
+s32 func_0003528C_1(void) __asm__("func_0003528C");
+extern "C" s32 func_0003A460_d(void) __asm__("func_0003A460");
+extern "C" s32 func_0003A460_d(void) {
+    register s32 r __asm__("$3");
+    s32 t = func_0003528C_1();
+    r = t;
+    if (t == 0) {
+        __asm__ volatile("addu %0,$0,$0" : "=r"(r));
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A460);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
