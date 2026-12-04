@@ -1960,7 +1960,52 @@ s32 func_000D6A68(u8 *arg0, u8 *arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D6B7C);
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D6E4C);
+struct W127f { u8 f0; u8 f1; u8 p[4]; u8 f6; u8 q[8]; u8 fF; u8 r[0xD]; u8 f1D; };
+extern u8 D_00174BE8_w122[] __asm__("D_00174BE8");
+extern u8 D_001759EE_a[] __asm__("D_001759EE");
+extern u8 D_001759CE_a[] __asm__("D_001759CE");
+extern u8 D_001759D1_a[] __asm__("D_001759D1");
+extern s16 func_000D6B7C_x(s16) __asm__("func_000D6B7C");
+extern void func_000DB494_x(s16) __asm__("func_000DB494");
+void func_000D6E4C(void) {
+    struct W127f *sp0;
+    s16 sp4;
+    s16 sp6;
+    s16 sp8;
+    u8 spA;
+
+    sp0 = (struct W127f *)(D_0017596A * 0x24 + (s32)D_00174BE8_w122);
+    D_00178012_s = sp0->f6 + D_00176D5A_s + D_0017596C_s;
+    D_00178014_s2 = (sp0->f1D + D_00176D5A_s + D_0017596C_s) - 1;
+    spA = sp0->fF;
+    if (sp0->f1 == 0x30) {
+        D_00178012_s -= 1;
+        if (D_00177C74_b[D_00178012_s] == 0xDE) {
+            D_00178012_s -= 1;
+        }
+    }
+    sp6 = func_000D6B7C_x(0);
+    if (sp6 > 0) {
+        for (sp4 = 0; sp4 < sp6; sp4 = (u16) sp4 + 1) {
+            func_000CA3D0(D_001759EE_a + sp4 * 4, D_001759CE_a);
+            if (sp0->f1 == 0x30) {
+                sp8 = (D_001759CE_a[0] & spA & 0xFF & 0x90) != 0;
+            } else {
+                sp8 = (D_001759CE_a[0] & spA & 0xFF & 0x6F) != 0;
+            }
+            if ((sp8 != 0) && (D_001759CE_a[0] & spA & 0xFF & 2) && (sp0->f6 == 1) && (D_00177C73_b[D_00178012_s] == 0xB2) && !(D_001759D1_a[0] & 0x20)) {
+                sp8 = 0;
+            }
+            if (sp8 != 0) {
+                func_000DB494_x(2);
+            }
+        }
+        return;
+    }
+    if (sp6 < 0) {
+        sp0->f0 = 0x20;
+    }
+}
 
 void func_000D70C4(void) {
     D_001759B8 = (struct S_BC610 *)(D_0017596A * 0x24 + (s32)D_00174BE8);
@@ -2138,7 +2183,65 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DBFFC);
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DC53C);
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DC89C);
+extern s16 D_001759E4;
+extern s16 D_001759E8;
+extern s16 D_001759EA;
+struct W127g { u8 p[4]; u8 f4; };
+extern u8 D_00177CD0_a[] __asm__("D_00177CD0");
+extern u8 D_00177C70_a[] __asm__("D_00177C70");
+extern s16 D_001759D8_s;
+struct W127h { u8 p[5]; u8 f5; u8 f6; u8 q[7]; u8 fE; };
+struct W127i { u8 p[10]; u16 f; };
+s16 func_000DC89C(void) {
+    u16 sp0;
+    s16 sp2;
+    s16 sp4;
+    s16 sp6;
+    s16 sp8;
+    struct W127h *spC;
+
+    sp2 = 0;
+    sp4 = D_00176D5A_s + D_0017596C_s;
+    if ((D_00177C72 != 2) && (D_00177C72 != 3)) {
+        sp0 = D_001759D6;
+        while (1) {
+        if ((s16) sp0 >= D_001759D8_s) {
+            break;
+        } else {
+            spC = (struct W127h *)((s16) sp0 * 0x24 + (s32)D_00174BE8_w122);
+            sp6 = spC->f5;
+            sp8 = spC->f6;
+            if (spC->fE & 4) {
+                if (((sp8 - sp6) == 1) && !(((struct W127i *)(((sp4 + sp6) * 2) + (s32)D_00177CD0_a))->f & 0x180) && (((struct W127g *)(sp4 + sp6 + (s32)D_00177C70_a))->f4 != 0xC6) && (((struct W127g *)(sp4 + sp6 + (s32)D_00177C70_a))->f4 != 0xD6)) {
+                    goto block_23;
+                }
+                if ((D_001759CC & 0xF0) && (D_001759E4 >= (sp8 - sp6))) {
+                    goto block_23;
+                }
+                if ((D_001759CC & 0xF) && (sp6 == 0)) {
+                    goto block_23;
+                }
+                if (((struct W127i *)(((sp4 + sp8) * 2) + (s32)D_00177CD0_a))->f & 0x180) {
+                    goto block_23;
+                }
+                if ((D_001759E8 != 0) && ((D_001759E8 >= (sp8 - sp6)) || (D_001759EA != 0xB))) {
+                    goto block_23;
+                }
+                sp2 = 1;
+                D_001759C4 = (u16) sp8;
+                D_00175972 = 0;
+                D_001759CA = 1;
+                D_001759CC |= 0xF0;
+                D_001759E4 = (u16) sp8 - (u16) sp6; break;
+            } else {
+block_23:
+                sp0 += 1;
+            }
+        }
+        }
+    }
+    return sp2;
+}
 
 void func_000DCB58(s32 arg0) {
     func_000DCB8C(arg0, 0);
