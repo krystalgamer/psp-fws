@@ -149,7 +149,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 250 && FW_VERSION < 300)
+#if FW_VERSION == 100
+extern s32 D_000496D4;
+Class_00061910::~Class_00061910() {
+    if (M2C_FIELD(this, Class_00061910 **, 8)) {
+        delete M2C_FIELD(this, Class_00061910 **, 8);
+        M2C_FIELD(this, Class_00061910 **, 8) = 0;
+    }
+    if (M2C_FIELD(this, Class_00061910 **, 0xC)) {
+        delete M2C_FIELD(this, Class_00061910 **, 0xC);
+        M2C_FIELD(this, Class_00061910 **, 0xC) = 0;
+    }
+    D_000496D4 = 0;
+}
+#elif FW_VERSION >= 250 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN14Class_00061910D2Ev);
 #endif
 
@@ -173,7 +186,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_2D1Ev);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_2D0Ev);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 250 && FW_VERSION < 300)
+#if FW_VERSION >= 250 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN14Class_00061910D1Ev);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN14Class_00061910D0Ev);

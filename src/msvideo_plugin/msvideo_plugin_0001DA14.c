@@ -268,7 +268,35 @@ s32 func_00025B20(void) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct PsLN { s32 v; PsLN *next; };
+struct PsLL { s32 p0; s32 count; PsLN *head; };
+extern "C" void func_00025B70(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025B70);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000645F8);
 
@@ -424,7 +452,33 @@ s32 func_000265A8(void) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000265F8(PsLL *l, s32 v) {
+    PsLN *m = (PsLN *)operator new(8);
+    m->next = 0;
+    register PsLN *n __asm__("$5") = m;
+    __asm__("" : "+r"(n));
+    register PsLN *h __asm__("$2") = l->head;
+    n->v = v;
+    if (__builtin_expect(h != 0, 0)) {
+        register PsLN *t __asm__("$3") = h;
+        PsLN *x = h->next;
+        if (x) {
+            register PsLN *c __asm__("$4") = x;
+            do { x = c->next; t = c; c = x; } while (x);
+        }
+        t->next = n;
+    } else {
+        l->head = n;
+    }
+    register s32 q __asm__("$2") = l->count;
+    register s32 k __asm__("$3") = q + 1;
+    __asm__("" : "+r"(q), "+r"(k));
+    l->count = k;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000265F8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000648AC);
 
