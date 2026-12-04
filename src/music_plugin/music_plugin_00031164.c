@@ -59,9 +59,23 @@ s32 func_00031E1C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031E24);
+extern "C" void func_00031E24(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    register s32 *self __asm__("$18") = arg0;
+    _ZN14Class_0005F628C2Ev(arg0);
+    self[5] = arg3;
+    self[0] = (s32)&D_0005E528;
+    self[1] = 1;
+    self[4] = arg2;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031E7C);
+extern "C" void func_00031E7C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    register s32 *self __asm__("$18") = arg0;
+    _ZN14Class_0005F628C2Ev(arg0);
+    self[5] = arg3;
+    self[0] = (s32)&D_0005E528;
+    self[1] = 1;
+    self[4] = arg2;
+}
 
 Class_0005E528_b2::~Class_0005E528_b2() {
 }
