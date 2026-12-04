@@ -115,7 +115,18 @@ Arr_00013558::~Arr_00013558() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013598);
+extern "C" void func_00013794(void *, s32);
+
+extern "C" void func_00013598(void *arr, const s32 *v) {
+    if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
+        func_00013794(arr, M2C_FIELD(arr, s32 *, 8) + 10);
+    }
+    s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
+    if (__builtin_expect(slot != 0, 1)) {
+        *slot = *v;
+    }
+    M2C_FIELD(arr, s32 *, 4) = M2C_FIELD(arr, s32 *, 4) + 1;
+}
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     if (this->ptr != 0) {
@@ -123,9 +134,43 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0000150C);
+struct VWStr178 { u16 *buf; s32 len; };
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000015C0);
+extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) __asm__("func_0000150C");
+extern "C" VWStr178 *Assign0000150C(VWStr178 *self, const u16 *s, s32 n) {
+    if (self->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
+    }
+    if (s != NULL && *s != 0) {
+        self->buf = (u16 *) sce_paf_private_malloc2((n + 1) << 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, (void *) s, n << 1);
+        self->buf[n] = 0;
+        return self;
+    }
+    self->buf = (u16 *) &PRX_ZERO;
+    self->len = 0;
+    return self;
+}
+
+struct VStr178 { char *buf; s32 len; };
+
+extern "C" VStr178 *Assign000015C0(VStr178 *self, const char *s, s32 n) __asm__("func_000015C0");
+extern "C" VStr178 *Assign000015C0(VStr178 *self, const char *s, s32 n) {
+    if (self->buf != &PRX_ZERO) {
+        sce_paf_private_free2(self->buf);
+    }
+    if (s != NULL && *s != 0) {
+        self->buf = (char *) sce_paf_private_malloc2(n + 1);
+        self->len = n;
+        sce_paf_private_memcpy(self->buf, (void *) s, n);
+        self->buf[n] = 0;
+        return self;
+    }
+    self->buf = &PRX_ZERO;
+    self->len = 0;
+    return self;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013794);
 

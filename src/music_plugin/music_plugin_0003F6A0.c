@@ -136,16 +136,4 @@ extern "C" s32 func_0003F994(s32 arg0, s32 arg1) {
     }
     return ret;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003F6A0", func_0003F9D8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003F6A0", func_0003FA6C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003F6A0", func_0003FF60);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003F6A0", func_00040088);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003F6A0", func_000401B0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003F6A0", func_000402E0);
 #endif
