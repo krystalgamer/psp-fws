@@ -5069,7 +5069,20 @@ s32 func_00012F40(struct Unk_func_00012F40_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012F68);
 
+#if FW_VERSION == 100
+struct S_00012FDC { void *p; s32 n; };
+extern "C" void fr_00012FDC(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_00012FDC_s92(S_00012FDC *t) __asm__("func_00012FDC");
+extern "C" void func_00012FDC_s92(S_00012FDC *t) {
+    void *p = t->p;
+    if (p) {
+        for (s32 i = t->n - 1; i >= 0; i--) {}
+        fr_00012FDC(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012FDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001301C);
 

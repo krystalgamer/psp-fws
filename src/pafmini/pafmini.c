@@ -1262,7 +1262,20 @@ void func_0000221C(struct Unk_func_0000221C_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+struct S_0000222C { void *p; s32 n; };
+extern "C" void fr_0000222C(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_0000222C_s92(S_0000222C *t) __asm__("func_0000222C");
+extern "C" void func_0000222C_s92(S_0000222C *t) {
+    void *p = t->p;
+    if (p) {
+        for (s32 i = t->n - 1; i >= 0; i--) {}
+        fr_0000222C(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000222C);
+#endif
 
 void func_0000226C(struct Unk_func_0000226C_0 *arg0) {
     arg0->unk0 = 0;
@@ -1270,7 +1283,20 @@ void func_0000226C(struct Unk_func_0000226C_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+struct S_0000227C { void *p; s32 n; };
+extern "C" void fr_0000227C(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_0000227C_s92(S_0000227C *t) __asm__("func_0000227C");
+extern "C" void func_0000227C_s92(S_0000227C *t) {
+    void *p = t->p;
+    if (p) {
+        for (s32 i = t->n - 1; i >= 0; i--) {}
+        fr_0000227C(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000227C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000022BC);
 
