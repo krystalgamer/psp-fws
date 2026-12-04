@@ -3534,8 +3534,31 @@ s32 func_00009220(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 d927C(s32 a0, s32 arg1) __asm__("func_0000927C");
+extern "C" s32 d927C(s32 a0, s32 arg1) {
+    void *arg0 = (void *) a0;
+    s32 r = func_000142A8(a0, arg1);
+    M2C_FIELD(arg0, u8 *, 4) = 1;
+    M2C_FIELD(arg0, s32 *, 8) = r;
+    if (r > 0) {
+        return 0;
+    }
+    if (r == 0) {
+        return 0x80102101;
+    }
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    if (r == 0x80081001) {
+        return 0x80101001;
+    }
+    return 0x80102101;
+}
+#else
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000927C);
+#endif
+#endif
+#if FW_VERSION < 150
 
 s32 func_000092F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 8);
