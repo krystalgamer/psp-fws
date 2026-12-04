@@ -2575,7 +2575,20 @@ M2C_UNK *func_000223C8(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void *n_000223D4(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
+extern "C" void as_000223D4(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" int g_000223D4(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
+extern "C" int f_000223D4(char *p, int *n, void *out) __asm__("func_000223D4");
+extern "C" int f_000223D4(char *p, int *n, void *out) {
+    char *ctx = ((char **)p)[6];
+    if (__builtin_expect(n[0] != (*(int **)ctx)[0xB4 / 4], 0)) return g_000223D4(p, n, out);
+    if (out) as_000223D4(out, n_000223D4(ctx, *(int *)(p + 0x20)));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000223D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002243C);
 
@@ -3474,7 +3487,20 @@ M2C_UNK *func_0002A928(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void *n_0002A934(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
+extern "C" void as_0002A934(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" int g_0002A934(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
+extern "C" int f_0002A934(char *p, int *n, void *out) __asm__("func_0002A934");
+extern "C" int f_0002A934(char *p, int *n, void *out) {
+    char *ctx = ((char **)p)[6];
+    if (__builtin_expect(n[0] != (*(int **)ctx)[0xB4 / 4], 0)) return g_0002A934(p, n, out);
+    if (out) as_0002A934(out, n_0002A934(ctx, *(u8 *)(p + 0x20)));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A934);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void g_0002A99C(void *, void *, void *) __asm__("_ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue");
@@ -3862,7 +3888,20 @@ M2C_UNK *func_0002C838(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void *n_0002C844(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
+extern "C" void as_0002C844(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" int g_0002C844(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
+extern "C" int f_0002C844(char *p, int *n, void *out) __asm__("func_0002C844");
+extern "C" int f_0002C844(char *p, int *n, void *out) {
+    char *ctx = ((char **)p)[6];
+    if (__builtin_expect(n[0] != (*(int **)ctx)[0xB4 / 4], 0)) return g_0002C844(p, n, out);
+    if (out) as_0002C844(out, n_0002C844(ctx, *(u8 *)(p + 0x20)));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C844);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void g_0002C8AC(void *, void *, void *) __asm__("_ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue");
