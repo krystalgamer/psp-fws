@@ -469,7 +469,12 @@ public:
 /* vtable _ZTV14Class_00043FF0 is data (vptr = label - 8 + 8) */
 class Class_00043FF0 {
 public:
+#if FW_VERSION == 100
     virtual ~Class_00043FF0();
+    virtual void v2() {}
+#else
+    virtual ~Class_00043FF0();
+#endif
 };
 #endif
 
@@ -499,10 +504,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00043B98 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00043B98 : public Class_000440B8 {
 public:
     virtual ~Class_00043B98();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -518,7 +525,13 @@ public:
 class Class_00044140 {
 public:
     Class_00044140();
+#if FW_VERSION == 100
+    virtual void v0() {}
     virtual ~Class_00044140();
+    virtual void v3() {}
+#else
+    virtual ~Class_00044140();
+#endif
 };
 #endif
 
@@ -526,8 +539,14 @@ public:
 /* vtable _ZTV14Class_00043FD0 is data (vptr = label - 8 + 8) */
 class Class_00043FD0 : public Class_00044140 {
 public:
+#if FW_VERSION == 100
+    u8 pad_[0x38 - sizeof(Class_00044140)];
+#endif
     Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2);
     virtual ~Class_00043FD0();
+#if FW_VERSION == 100
+    virtual void v4() {}
+#endif
 };
 #endif
 
@@ -552,6 +571,32 @@ public:
 class Class_00044158 {
 public:
     virtual ~Class_00044158();
+};
+#endif
+
+#if defined(__cplusplus) && FW_VERSION == 100
+class Cx_000440B8 {
+public:
+    ~Cx_000440B8();
+};
+
+class Cx_00043A98 : public Class_00044158 {
+public:
+    s32 pad4;
+    Cx_000440B8 x8;
+    virtual ~Cx_00043A98() {}
+    virtual void key();
+};
+
+class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad3C[0xC];
+    Class_00044158 m48;
+    u8 pad4C[0x74 - 0x4C];
+    Cx_00043A98 m74;
+    virtual ~Class_00043B98();
+    virtual void v4();
+    virtual void v2();
 };
 #endif
 

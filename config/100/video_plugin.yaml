@@ -58,6 +58,9 @@ segments:
       - [0xC1BC, c, video_plugin_0000C13C]
       - [0xC338, c, video_plugin_0000C2B8]
       - [0x21570, c, video_plugin_000214F0]
+      - [0x28930, c, video_plugin_000288B0]
+      - [0x28A94, c, video_plugin_00028A14]
+      - [0x29144, c, video_plugin_000290C4]
       - [0x2B470, c, video_plugin_0002B3F0]
       - [0x2B5A4, c, video_plugin_0002B524]
       - [0x3F3E8, c, video_plugin_crtend]
@@ -82,6 +85,8 @@ segments:
       - [0x408E8, .rodata, video_plugin]
       - [0x41990, .rodata, video_plugin_0000C2B8]
       - [0x4328C, .rodata, video_plugin_000214F0]
+      - [0x43AE0, .rodata, video_plugin_00028A14]
+      - [0x43C18, .rodata, video_plugin_000290C4]
       - [0x44018, .rodata, video_plugin_0002B524]
       - [0x45130, .rodata, video_plugin_crtend]
       - { start: 0x45358, type: prxpad, order: .rodata }
