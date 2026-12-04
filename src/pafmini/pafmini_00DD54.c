@@ -6555,7 +6555,34 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012FDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001301C);
 
+#if FW_VERSION == 100
+struct V_310C { void **d; int n; int cap; };
+struct It_310C { void **p; It_310C(void **q) : p(q) {} It_310C(const It_310C &o) : p(o.p) {}
+    int operator-(const It_310C &o) const { return p - o.p; }
+    It_310C operator+(int n) const { return It_310C(p + n); } };
+extern "C" void gr_310C(V_310C *, int) __asm__("func_000131F8");
+extern "C" It_310C er_310C(V_310C *a, const It_310C &first, const It_310C &last) __asm__("func_0001310C");
+extern "C" It_310C er_310C(V_310C *a, const It_310C &first, const It_310C &last) {
+    typedef void *T;
+    It_310C b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_310C(a, a->cap - 10);
+    }
+    return It_310C(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001310C);
+#endif
 
 #if FW_VERSION == 100
 struct V_000131F8 { void **d; int n; int cap; };

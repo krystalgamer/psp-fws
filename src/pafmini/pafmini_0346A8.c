@@ -1398,7 +1398,34 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F944);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F998);
 
+#if FW_VERSION == 100
+struct V_FB5C { void **d; int n; int cap; };
+struct It_FB5C { void **p; It_FB5C(void **q) : p(q) {} It_FB5C(const It_FB5C &o) : p(o.p) {}
+    int operator-(const It_FB5C &o) const { return p - o.p; }
+    It_FB5C operator+(int n) const { return It_FB5C(p + n); } };
+extern "C" void gr_FB5C(V_FB5C *, int) __asm__("func_0003FDCC");
+extern "C" It_FB5C er_FB5C(V_FB5C *a, const It_FB5C &first, const It_FB5C &last) __asm__("func_0003FB5C");
+extern "C" It_FB5C er_FB5C(V_FB5C *a, const It_FB5C &first, const It_FB5C &last) {
+    typedef void *T;
+    It_FB5C b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_FB5C(a, a->cap - 10);
+    }
+    return It_FB5C(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FB5C);
+#endif
 
 #if FW_VERSION == 100
 struct E_FC48 { void *a; };
@@ -1593,7 +1620,34 @@ extern "C" void func_000408E0_s92(S_000408E0 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000408E0);
 #endif
 
+#if FW_VERSION == 100
+struct V_0920 { void **d; int n; int cap; };
+struct It_0920 { void **p; It_0920(void **q) : p(q) {} It_0920(const It_0920 &o) : p(o.p) {}
+    int operator-(const It_0920 &o) const { return p - o.p; }
+    It_0920 operator+(int n) const { return It_0920(p + n); } };
+extern "C" void gr_0920(V_0920 *, int) __asm__("func_00040A80");
+extern "C" It_0920 er_0920(V_0920 *a, const It_0920 &first, const It_0920 &last) __asm__("func_00040920");
+extern "C" It_0920 er_0920(V_0920 *a, const It_0920 &first, const It_0920 &last) {
+    typedef void *T;
+    It_0920 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_0920(a, a->cap - 10);
+    }
+    return It_0920(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040920);
+#endif
 
 #if FW_VERSION == 100
 struct E_0A0C { void *a; };

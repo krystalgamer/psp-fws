@@ -336,7 +336,34 @@ extern "C" void func_00067304_s92(S_00067304 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067304);
 #endif
 
+#if FW_VERSION == 100
+struct V_7344 { void **d; int n; int cap; };
+struct It_7344 { void **p; It_7344(void **q) : p(q) {} It_7344(const It_7344 &o) : p(o.p) {}
+    int operator-(const It_7344 &o) const { return p - o.p; }
+    It_7344 operator+(int n) const { return It_7344(p + n); } };
+extern "C" void gr_7344(V_7344 *, int) __asm__("func_000674A4");
+extern "C" It_7344 er_7344(V_7344 *a, const It_7344 &first, const It_7344 &last) __asm__("func_00067344");
+extern "C" It_7344 er_7344(V_7344 *a, const It_7344 &first, const It_7344 &last) {
+    typedef void *T;
+    It_7344 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_7344(a, a->cap - 10);
+    }
+    return It_7344(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
+#endif
 
 #if FW_VERSION == 100
 struct E_7430 { void *a; };

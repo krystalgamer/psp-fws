@@ -287,7 +287,34 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4040);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4094);
 
+#if FW_VERSION == 100
+struct V_4258 { void **d; int n; int cap; };
+struct It_4258 { void **p; It_4258(void **q) : p(q) {} It_4258(const It_4258 &o) : p(o.p) {}
+    int operator-(const It_4258 &o) const { return p - o.p; }
+    It_4258 operator+(int n) const { return It_4258(p + n); } };
+extern "C" void gr_4258(V_4258 *, int) __asm__("func_000C44C8");
+extern "C" It_4258 er_4258(V_4258 *a, const It_4258 &first, const It_4258 &last) __asm__("func_000C4258");
+extern "C" It_4258 er_4258(V_4258 *a, const It_4258 &first, const It_4258 &last) {
+    typedef void *T;
+    It_4258 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_4258(a, a->cap - 10);
+    }
+    return It_4258(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4258);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
 
@@ -413,7 +440,34 @@ void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4FDC);
 
+#if FW_VERSION == 100
+struct V_501C { void **d; int n; int cap; };
+struct It_501C { void **p; It_501C(void **q) : p(q) {} It_501C(const It_501C &o) : p(o.p) {}
+    int operator-(const It_501C &o) const { return p - o.p; }
+    It_501C operator+(int n) const { return It_501C(p + n); } };
+extern "C" void gr_501C(V_501C *, int) __asm__("func_000C517C");
+extern "C" It_501C er_501C(V_501C *a, const It_501C &first, const It_501C &last) __asm__("func_000C501C");
+extern "C" It_501C er_501C(V_501C *a, const It_501C &first, const It_501C &last) {
+    typedef void *T;
+    It_501C b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_501C(a, a->cap - 10);
+    }
+    return It_501C(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 
