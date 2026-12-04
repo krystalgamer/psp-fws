@@ -2092,7 +2092,13 @@ vec4 operator-(vec4 const &a, vec4 const &b) {
     return vec4(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0008A400(vec4 const &a) {
+    return vec4(-a.x, -a.y, -a.z, -a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A400);
+#endif
 
 #if FW_VERSION >= 150
 vec4 operator*(vec4 const &a, vec4 const &b) {
@@ -2106,7 +2112,13 @@ vec4 operator*(vec4 const &v, float f) {
     return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0008A4B8(vec4 const &a, float f) {
+    return vec4(a.x * f, a.y * f, a.z * f, a.w * f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A4B8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAFE8);
 
@@ -2122,11 +2134,41 @@ vec4 operator/(vec4 const &v, float f) {
     return vec4(v.x * f, v.y * f, v.z * f, v.w * f);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 &func_0008A568(vec4 &a, vec4 const &b) {
+    a.x += b.x;
+    a.y += b.y;
+    a.z += b.z;
+    a.w += b.w;
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A568);
+#endif
 
+#if FW_VERSION == 100
+extern "C" vec4 &func_0008A5B0(vec4 &a, vec4 const &b) {
+    a.x -= b.x;
+    a.y -= b.y;
+    a.z -= b.z;
+    a.w -= b.w;
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5B0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" vec4 &func_0008A5F8(vec4 &a, vec4 const &b) {
+    a.x *= b.x;
+    a.y *= b.y;
+    a.z *= b.z;
+    a.w *= b.w;
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A5F8);
+#endif
 
 #if FW_VERSION >= 150
 vec4 &operator*=(vec4 &v, float f) {
