@@ -3,12 +3,12 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-typedef struct S_17633C S_17633C; struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[0xC]; u16 f3C; };
+typedef struct S_17633C S_17633C; struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[6]; u16 f36; u8 _38[4]; u16 f3C; };
 extern struct S_17633C *D_0017633C;
 extern u8 D_00176199;
 extern s16 D_0017615C, D_0017616E, D_0017617A, D_00176152, D_00176154, D_0017810C, D_0017614E;
 extern u16 D_00176150;
-s32 func_000EA3B0(s32);
+s32 func_000EA3B0(s16);
 void func_000F1EC4(void);
 void func_0013BBCC(void);
 void func_000E9550(void);
@@ -33,7 +33,17 @@ void func_000E8E40(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E8E98);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E92F8);
+
+void func_000E92F8(void) {
+    if (D_0017633C->f04 == 0) {
+        D_00176156 = 3;
+        D_0017618A = 0; func_00141D4C();
+    } else {
+        func_000EA3B0(D_0017633C->f04);
+        D_0017633C->f36 = D_0017618A;
+    }
+    func_000FA4F4();
+}
 
 void func_000E9380(void) {
     D_00176152 = 0;
@@ -156,7 +166,24 @@ INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9FF4);
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA290);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA3B0);
+
+s32 func_000EA3B0(s16 arg0) {
+    s32 sp4;
+
+    if (*(s16 *) &D_00176156 == 7) {
+        if ((arg0 > 0) && (arg0 <= D_0017618C)) {
+            D_0017618A = (u16) arg0 - 1;
+            func_000F3768(0);
+            sp4 = 1;
+        } else {
+            func_000F3768(0);
+            sp4 = 1;
+        }
+    } else {
+        sp4 = 0;
+    }
+    return sp4;
+}
 
 
 void func_000EA454(void) {
