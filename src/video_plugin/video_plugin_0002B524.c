@@ -1260,7 +1260,24 @@ void func_00032BF4(s32 arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032C24);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032CB0);
+extern "C" void func_00033C20_v(void *, s32, s32) __asm__("func_00033C20");
+typedef s32 (*VFn)(void *, s32);
+typedef s32 (*VFn1)(void *);
+extern "C" void func_00032CB0(void *arg0, s32 arg1, void *arg2) {
+    void *o;
+    s32 k;
+    if (arg0 == NULL || (k = ((VFn *) *(void **) arg0)[0](arg0, D_00045998), o = arg0, k == 0)) {
+        o = NULL;
+    }
+    if (o != NULL) {
+    if (arg2 != NULL) {
+        func_00033C20_v(arg2, M2C_FIELD(o, s32 *, 0x348), 1);
+        s32 r = ((VFn1 *) *(void **) o)[0xC8 / 4](o);
+        void *t = M2C_FIELD(arg2, void **, 0x4AC);
+        ((void (**)(void *, s32, s32)) *(void **) t)[0xB0 / 4](t, r, 0);
+    }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032D44);
 
