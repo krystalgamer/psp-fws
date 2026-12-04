@@ -840,6 +840,7 @@
   "func_0001FBB0": "M2C_UNK *func_0001FBB0(void);",
   "func_0001FBBC": "M2C_UNK *func_0001FBBC(void);",
   "func_0001FBC8": "const char * func_0001FBC8(void);",
+  "func_00040110": "s32 func_00040110(void *arg0);",
   "func_0001FC54": "void func_0001FC54(s32 arg0);",
   "func_0001FC70": "s32 func_0001FC70(void);",
   "func_0001FC90": "s32 func_0001FC90(void);",

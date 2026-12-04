@@ -1316,7 +1316,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001F6B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001FB40);
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00040110);
+s32 func_00040110(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x414);
+}
 
 #if FW_VERSION < 250
 const char * func_0001FBA4(void) {

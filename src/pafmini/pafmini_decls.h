@@ -5858,6 +5858,7 @@ const char * func_0001FBA4(void);
 M2C_UNK *func_0001FBB0(void);
 M2C_UNK *func_0001FBBC(void);
 const char * func_0001FBC8(void);
+s32 func_00040110(void *arg0);
 void func_0001FC54(s32 arg0);
 s32 func_0001FC70(void);
 s32 func_0001FC90(void);
