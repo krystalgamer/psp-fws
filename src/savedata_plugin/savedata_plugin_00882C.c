@@ -71,7 +71,22 @@ s32 func_0000ABCC(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009574);
+s32 func_00009574(void *a0) {
+    s32 r;
+    M2C_FIELD(a0, s32 *, 0x10) = 2;
+    r = func_0000F4BC(a0);
+    if (r < 0) {
+        s32 t = M2C_FIELD(a0, s32 *, 0xA34);
+        if (t != 0) {
+            func_0001646C(t);
+            M2C_FIELD(a0, s32 *, 0xA34) = 0;
+        }
+        return r;
+    }
+    func_0001646C(M2C_FIELD(a0, s32 *, 0xA34));
+    M2C_FIELD(a0, s32 *, 0xA34) = 0;
+    return 0;
+}
 
 s32 func_000095E4(void *arg0) {
     s32 out = 0;
