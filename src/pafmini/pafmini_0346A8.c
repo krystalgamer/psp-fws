@@ -2532,7 +2532,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045D94);
 
+#if FW_VERSION == 100
+struct T_00045E0C; struct W_00045E0C;
+extern "C" void st_00045E0C(void *, int, float, void (*)(W_00045E0C *, T_00045E0C *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) __asm__("func_00045E0C");
+extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) { d[0xF0] = 1; st_00045E0C(o, 2, 0.0f, 0, 0); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045E0C);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045E3C);
@@ -2910,7 +2917,16 @@ void func_0004874C(float arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048754);
 
+#if FW_VERSION == 100
+extern "C" void g_000487AC(s32) __asm__("func_0003F408");
+extern "C" void func_000487AC_s92() __asm__("func_000487AC");
+extern s32 D_000E1F34;
+extern "C" void func_000487AC_s92() {
+    g_000487AC(D_000E1F34);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000487AC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void c1_000487D0(void) __asm__("func_0004874C");
@@ -5272,7 +5288,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton19HandleFocusOutEvent
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 
+#if FW_VERSION == 100
+struct V_000564BC { char pad[0x80]; void (*fn)(V_000564BC **, int, int, float); };
+extern "C" void func_000564BC_s92(V_000564BC **o, char *b) __asm__("func_000564BC");
+extern "C" void func_000564BC_s92(V_000564BC **o, char *b) { (*o)->fn(o, 2, 0x14, *(float *)(b + 0x10)); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000564BC);
+#endif
 
 s32 func_000564E8(s32 arg0, s32 arg1) {
     s32 var_v0;

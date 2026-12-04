@@ -2068,7 +2068,13 @@ void func_0008A244(struct Unk_func_0008A244_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf6Thread5StartEv);
 #else
+#if FW_VERSION == 100
+extern "C" int g_000A49CC(int, int, void *) __asm__("sceKernelStartThread");
+extern "C" void func_000A49CC_s101(int *o) __asm__("func_000A49CC");
+extern "C" void func_000A49CC_s101(int *o) { int *l = o; g_000A49CC(o[1], 4, &l); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A49CC);
+#endif
 #endif
 
 void func_0008A2AC(void) {
@@ -2244,7 +2250,13 @@ float func_0008A6D0(void *arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A700);
 
+#if FW_VERSION == 100
+extern "C" float sq_0008A758(float) __asm__("sce_paf_private_sqrtf");
+extern "C" float func_0008A758_s92(float *v) __asm__("func_0008A758");
+extern "C" float func_0008A758_s92(float *v) { return sq_0008A758(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A758);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A790);
 
@@ -2397,7 +2409,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008CA74);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008CC24);
 
+#if FW_VERSION == 100
+extern "C" void g_0008CC94(void *, float, float, float, float) __asm__("func_0008CCCC");
+extern "C" void *func_0008CC94_s92(void *r, float *v) __asm__("func_0008CC94");
+extern "C" void *func_0008CC94_s92(void *r, float *v) { g_0008CC94(r, v[0], v[1], v[2], v[3]); return r; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008CC94);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008CCCC);
 

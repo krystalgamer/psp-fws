@@ -900,9 +900,21 @@ void paf::PhXmList::CloseOff(int i, float a, float b) {
     func_0006FB54(this, 200.0f);
 }
 
+#if FW_VERSION == 100
+struct V_00070550 { char pad[0xC4]; int (*fn)(V_00070550 **, int, int, int); };
+extern "C" int func_00070550_s92(V_00070550 **o, int a) __asm__("func_00070550");
+extern "C" int func_00070550_s92(V_00070550 **o, int a) { return (*o)->fn(o, 0x1000010, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070550);
+#endif
 
+#if FW_VERSION == 100
+struct V_00070580 { char pad[0xC4]; int (*fn)(V_00070580 **, int, int, int); };
+extern "C" int func_00070580_s92(V_00070580 **o, int a) __asm__("func_00070580");
+extern "C" int func_00070580_s92(V_00070580 **o, int a) { return (*o)->fn(o, 0x1000011, 4, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070580);
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 282
 void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
