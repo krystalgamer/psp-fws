@@ -2162,7 +2162,37 @@ void PArr_000174B8::PushBack(const s32 &v) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001752C);
 
+#if FW_VERSION == 100
+void PArr_000174B8::Reserve(s32 n) {
+    PArr_000174B8 *a = this;
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00017618);
+#endif
 
 s32 func_000176D8(void) {
     return 1;
