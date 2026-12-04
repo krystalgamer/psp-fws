@@ -375,6 +375,8 @@ int vshRegSysconfGetUserName(void *value);
 int vshRegSysconfOpenRegistry(SceRegParam *, u32 *);
 int vshRegSysconfSetAuthPassword(void *value);
 int vshRegSysconfSetDisplayLanguage(void *value);
+int vshRegSysconfSetUserName(void *value, int len);
+int vshRegSysconfSetTimezoneArea(void *value, int len);
 int vshRegSysconfSetRegistry(u32 h, char *path, int size, void *value);
 int vshRegSysconfSetTimezoneOffset(void *value);
 
