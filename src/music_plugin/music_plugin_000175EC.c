@@ -183,7 +183,20 @@ void ***func_00018574(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000185DC);
+struct LN185 { LN185 *next; LN185 *prev; s32 val; };
+struct LH185 { LN185 *head; s32 count; };
+extern "C" void func_000185DC(LH185 *arg0, s32 *arg1) {
+    LN185 *n = (LN185 *)sce_paf_private_malloc2(12);
+    s32 *q = (s32 *)((u8 *)n + 8);
+    if (q != 0) {
+        *q = *arg1;
+    }
+    arg0->count++;
+    n->next = arg0->head->next;
+    n->prev = arg0->head;
+    arg0->head->next->prev = n;
+    arg0->head->next = n;
+}
 
 VMapInsertResult VMap::Insert(const VMapPair &kv) {
     bool inserted;

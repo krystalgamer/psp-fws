@@ -4,7 +4,17 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044BE4);
+extern "C" s32 func_00044BE4(void *arg0) {
+    s32 r = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+        if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
+            if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
+                r = 1;
+            }
+        }
+    }
+    return r;
+}
 
 s32 func_00044C68(s32 arg0, s32 *arg1) {
     s32 p;

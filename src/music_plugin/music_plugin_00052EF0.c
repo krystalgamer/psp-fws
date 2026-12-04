@@ -54,7 +54,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000532B4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053380);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_0005340C);
+extern "C" s32 func_0005340C(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0x24) < 0) return 4;
+    if (arg1 == 0) return 0xF1;
+    if ((u32)(arg1 + 0x13) >= 0x27U) return 0xF1;
+    void *t = (u8 *)arg0 + 0x28;
+    func_0002DC5C(t);
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0x10004;
+    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+    func_0002DA7C((u8 *)arg0 + 0x30, 1);
+    func_0002DC98(t);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_0005349C);
 
