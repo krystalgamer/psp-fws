@@ -1858,7 +1858,13 @@ s32 func_00074F08(s32 arg0) {
 void func_00074F10(void *arg0, float arg1) {
 }
 
+#if FW_VERSION == 100
+float func_00074F18(s32 arg0) {
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074F18);
+#endif
 
 void func_00074F24(void *arg0, float arg1, float arg2) {
 }
@@ -1882,7 +1888,13 @@ s32 func_00074F4C(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+float func_00074F54(s32 arg0) {
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074F54);
+#endif
 
 void func_00074F60(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
