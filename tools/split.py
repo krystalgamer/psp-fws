@@ -162,12 +162,25 @@ def fix_ld_script(ld_path: Path, config_path: Path):
 
     # a unit marked `/* linkonce: last */` (a -ffunction-sections unit ending with C++ non-virtual thunks): its
     # .gnu.linkonce.t sections (thunks) go after all its functions, as in SCE's objects, not after each target
+    # `/* linkonce: after STEM */`: the thunks go after the functions of the unit STEM (SCE's thunks sit in a later object
+    # than the destructors that emitted them)
+    deferred = {}
+
     def linkonce_last(m):
         src = Path(re.sub(r"^tmp/build/[^/]+/", "", m[2]))
-        if src.suffix == ".o" and src.with_suffix("").exists() and "/* linkonce: last */" in src.with_suffix("").read_text():
-            return f"{m[1]}{m[2]}(.text .text.*);\n{m[1]}{m[2]}(.gnu.linkonce.t.*);"
+        if src.suffix == ".o" and src.with_suffix("").exists():
+            body = src.with_suffix("").read_text()
+            if "/* linkonce: last */" in body:
+                return f"{m[1]}{m[2]}(.text .text.*);\n{m[1]}{m[2]}(.gnu.linkonce.t.*);"
+            after = re.search(r"/\* linkonce: after (\w+) \*/", body)
+            if after:
+                deferred.setdefault(after[1], []).append(m[2])
+                return f"{m[1]}{m[2]}(.text .text.*);"
         return m[0]
     text = re.sub(r"^(\s*)(\S+\.c\.o)\(\.text \.text\.\* \.gnu\.linkonce\.t\.\*\);", linkonce_last, text, flags=re.M)
+    for stem, objs in deferred.items():
+        text = re.sub(rf"^(\s*)(\S*/{re.escape(stem)}\.c\.o)\(\.text[^)]*\);",
+                      lambda m: m[0] + "".join(f"\n{m[1]}{o}(.gnu.linkonce.t.*);" for o in objs), text, count=1, flags=re.M)
     # units built with -ffunction-sections (/* cflags: ... -ffunction-sections */): gcc 3.3 emits every
     # ctor/dtor clone; the original's linker dropped the unused ones (--gc-sections). A clone whose
     # sibling (D1 / C1) is in the config but itself isn't is discarded; so are D2 and D1 of a D0 named alone.
