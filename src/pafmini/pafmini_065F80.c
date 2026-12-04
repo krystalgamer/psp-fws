@@ -666,7 +666,19 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080D00);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080D14);
 #endif
 
+#if FW_VERSION == 100
+extern "C" int g_000695A0(int *, int, int) __asm__("scePaf_DB230BE1");
+extern "C" int func_000695A0_s92(int *p, int a, int c) __asm__("func_000695A0");
+extern "C" int func_000695A0_s92(int *p, int a, int c) {
+    if ((unsigned short)c == 8) {
+        int *o = (int *)p[0x670 / 4];
+        return ((int (*)(int *, int, int))((int *)o[0])[0xB0 / 4])(o, a, 0);
+    }
+    return g_000695A0(p, a, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000695A0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0006956C);

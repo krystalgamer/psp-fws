@@ -1547,7 +1547,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00005338);
 INCLUDE_ASM("nonmatchings/pafmini", func_000048D0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000053E4_s92(int *p) __asm__("func_000053E4");
+extern "C" void func_000053E4_s92(int *p) {
+    void (*fn)(int *) = (void (*)(int *))p[9];
+    if (__builtin_expect(fn != 0, 0)) fn(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000053E4);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00005414);
@@ -2100,7 +2108,15 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View9GetStringEPKc);
 INCLUDE_ASM("nonmatchings/pafmini", func_000094D8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void g_00009534(void) __asm__("func_00011A68");
+extern "C" void func_00009534_s92(int a) __asm__("func_00009534");
+extern "C" void func_00009534_s92(int a) {
+    if (__builtin_expect(a != 0, 1)) g_00009534();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009534);
+#endif
 
 void func_00009554(void) {
     sce_paf_private_free();
@@ -2309,7 +2325,16 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B98C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void g_0000B558(int, int, void *, void *) __asm__("func_0003635C");
+extern "C" void func_0000B558_s92(int *p) __asm__("func_0000B558");
+extern "C" void func_0000B558_s92(int *p) {
+    int t;
+    if (!p[0x1E0 / 4]) g_0000B558(p[0x50 / 4], 0x400, p + 0x54 / 4, &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B558);
+#endif
 
 void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
     if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
@@ -2318,7 +2343,16 @@ void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void g_0000B5C8(int, int, void *, void *) __asm__("func_0003635C");
+extern "C" void func_0000B5C8_s92(int *p) __asm__("func_0000B5C8");
+extern "C" void func_0000B5C8_s92(int *p) {
+    int t;
+    if (!p[0x1E0 / 4]) g_0000B5C8(p[0x50 / 4], 0x500, p + 0x58 / 4, &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B5C8);
+#endif
 
 void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
     if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
@@ -2327,7 +2361,16 @@ void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void g_0000B638(int, int, void *, void *) __asm__("func_0003635C");
+extern "C" void func_0000B638_s92(int *p) __asm__("func_0000B638");
+extern "C" void func_0000B638_s92(int *p) {
+    int t;
+    if (!p[0x1E0 / 4]) g_0000B638(p[0x50 / 4], 0x600, p + 0x5C / 4, &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B638);
+#endif
 #endif
 
 #if FW_VERSION == 282

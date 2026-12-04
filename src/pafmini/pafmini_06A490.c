@@ -118,7 +118,18 @@ void paf::PhText::RemoveAllAttrs() {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" int g_00081D2C(int) __asm__("func_00078800");
+extern "C" int func_00081D2C_s92(int *p) __asm__("func_00081D2C");
+extern "C" int func_00081D2C_s92(int *p) {
+    int r = 0;
+    int x = p[0x1E8 / 4];
+    if (__builtin_expect(x != 0, 1)) r = g_00081D2C(x);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00081D2C);
+#endif
 
 float paf::PhText::GetTextWidth() const {
     float r = 0.0f;
@@ -326,9 +337,33 @@ void paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem13SetLabelAlphaEfff);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006B578_s92(int *p, float x, float y, float z) __asm__("func_0006B578");
+extern "C" void func_0006B578_s92(int *p, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    ((void (*)(int *, int, int, float *, float, float))((int *)p[0])[0xC4 / 4])(p, 0x1000012, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B578);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006B5C4_s92(int *p, float x, float y, float z) __asm__("func_0006B5C4");
+extern "C" void func_0006B5C4_s92(int *p, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    ((void (*)(int *, int, int, float *, float, float))((int *)p[0])[0xC4 / 4])(p, 0x100000C, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B5C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006B610);
 
@@ -1053,7 +1088,19 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00070E0C_s92(int *p, float x, float y, float z) __asm__("func_00070E0C");
+extern "C" void func_00070E0C_s92(int *p, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    ((void (*)(int *, int, int, float *, float, float))((int *)p[0])[0xC4 / 4])(p, 0x100000F, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00070E0C);
+#endif
 
 #if FW_VERSION == 100
 struct V_00070E58 { float v[4]; };
@@ -2110,9 +2157,25 @@ void func_00074F80(s32 *arg0, s32 arg1) {
     func_00074FC8();
 }
 
+#if FW_VERSION == 100
+extern "C" void ar_00074FA0(void *) __asm__("_ZN3paf12MiconPointee6AddRefEv");
+extern "C" void func_00074FA0_s92(void **p) __asm__("func_00074FA0");
+extern "C" void func_00074FA0_s92(void **p) {
+    if (__builtin_expect(*p != 0, 1)) ar_00074FA0(*p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074FA0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void ar_00074FC8(void *) __asm__("_ZN3paf12MiconPointee6AddRefEv");
+extern "C" void func_00074FC8_s92(void **p) __asm__("func_00074FC8");
+extern "C" void func_00074FC8_s92(void **p) {
+    if (__builtin_expect(*p != 0, 1)) ar_00074FC8(*p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074FC8);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000768F4);

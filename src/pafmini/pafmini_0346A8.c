@@ -889,9 +889,27 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEif);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000550F4);
 
+#if FW_VERSION == 100
+extern "C" int func_000551B8_s92(int *p, int s, bool v) __asm__("func_000551B8");
+extern "C" int func_000551B8_s92(int *p, int s, bool v) {
+    if (s < 0xD) return ((paf::PhSRender *)p[2])->paf::PhSRender::SetStyle(s, v);
+    if (s == 0xD) { *(char *)(p + 3) = v; return 0; }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000551B8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int func_00055204_s92(int *p, int s, float v) __asm__("func_00055204");
+extern "C" int func_00055204_s92(int *p, int s, float v) {
+    if (s < 0xD) return ((paf::PhSRender *)p[2])->paf::PhSRender::SetStyle(s, v);
+    if (s == 0x14) { *(float *)(p + 4) = v; return 0; }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055204);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -911,9 +929,27 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005537C);
 
+#if FW_VERSION == 100
+extern "C" int func_000553F0_s92(int *p, int s, bool *v) __asm__("func_000553F0");
+extern "C" int func_000553F0_s92(int *p, int s, bool *v) {
+    if (s < 0xD) return ((paf::PhSRender *)p[2])->paf::PhSRender::GetStyle(s, *v);
+    if (s == 0xD) { *v = *(bool *)(p + 3); return 0; }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000553F0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int func_00055438_s92(int *p, int s, float *v) __asm__("func_00055438");
+extern "C" int func_00055438_s92(int *p, int s, float *v) {
+    if (s < 0xD) return ((paf::PhSRender *)p[2])->paf::PhSRender::GetStyle(s, *v);
+    if (s == 0x14) { *v = *(float *)(p + 4); return 0; }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055438);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055480);
 #endif
@@ -7912,9 +7948,33 @@ void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" int g_00062A48(int *, int, int) __asm__("func_00078544");
+extern "C" int func_00062A48_s92(int *p, int a, int c) __asm__("func_00062A48");
+extern "C" int func_00062A48_s92(int *p, int a, int c) {
+    if ((unsigned short)c == 0xA) {
+        int *o = (int *)p[0x6FC / 4];
+        return ((int (*)(int *, int, int))((int *)o[0])[0xA8 / 4])(o, a, 0);
+    }
+    return g_00062A48(p, a, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00062A48);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int g_00062A90(int *, int, int) __asm__("func_00078838_v100");
+extern "C" int func_00062A90_s92(int *p, int a, int c) __asm__("func_00062A90");
+extern "C" int func_00062A90_s92(int *p, int a, int c) {
+    if ((unsigned short)c == 0xA) {
+        int *o = (int *)p[0x6FC / 4];
+        return ((int (*)(int *, int, int))((int *)o[0])[0xB0 / 4])(o, a, 0);
+    }
+    return g_00062A90(p, a, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00062A90);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
