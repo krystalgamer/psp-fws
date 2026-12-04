@@ -1584,7 +1584,26 @@ Class_000FDF08::~Class_000FDF08() {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueListD1Ev);
 
+#if FW_VERSION == 100
+extern "C" void c13_00013FA0(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void a13_00013FA0(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void b13_00013FA0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void *n13_00013FA0(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern M2C_UNK D_000FE208;
+extern "C" void f13_00013FA0(char *t, char *c, int a) __asm__("func_00013FA0");
+extern "C" void f13_00013FA0(char *t, char *c, int a) {
+    char *q = t + 0x24;
+    c13_00013FA0(t, c + 0xE8);
+    *(char **)t = (char *)&D_000FE208;
+    *(int *)(t + 0x1C) = a;
+    *(char **)(t + 0x20) = c;
+    *(int *)q = 0;
+    a13_00013FA0(t + 0x14, c + 0xF8);
+    b13_00013FA0(q, n13_00013FA0(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013FA0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014028);
 
@@ -2395,7 +2414,23 @@ void func_00020F4C_v100(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct R_00020F80 { int rc; };
+struct V_00020F80 { R_00020F80 **d; int n; int cap; };
+extern "C" void gr_00020F80(V_00020F80 *, int) __asm__("func_0002159C");
+extern "C" R_00020F80 **pl_00020F80(int, void *) __asm__("func_0002F028");
+extern "C" void f_00020F80(V_00020F80 *v, R_00020F80 **xp) __asm__("func_00020F80");
+extern "C" void f_00020F80(V_00020F80 *v, R_00020F80 **xp) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_00020F80(v, v->cap + 10);
+    R_00020F80 **p = pl_00020F80(4, v->d + v->n);
+    R_00020F80 *x = *xp;
+    *p = x;
+    if (x) x->rc = x->rc + 1;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020F80);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

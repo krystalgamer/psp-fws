@@ -1433,7 +1433,24 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096C04);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096C4C);
 
+#if FW_VERSION == 100
+struct S96_00096E18 { char p0[0x1C]; char *base; };
+struct O96_00096E18 { char p[0xDB4]; S96_00096E18 *s; };
+extern "C" int g_00096E18(char *, int) __asm__("func_000939B8");
+extern "C" int f_00096E18(O96_00096E18 *o, int *pa, int *pb) __asm__("func_00096E18");
+extern "C" int f_00096E18(O96_00096E18 *o, int *pa, int *pb) {
+    S96_00096E18 *s = o->s;
+    int h = *(short *)((char *)s + 0x32);
+    int w = *(short *)((char *)s + 0x30);
+    if (h > 0) h = g_00096E18(s->base + w, h);
+    if (w > 0) w = g_00096E18(s->base, w);
+    if (pa) *pa = w;
+    if (pb) *pb = h;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096E18);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB1EC);
 
