@@ -314,7 +314,16 @@ void func_0002C7D4(s32 arg0) {
     sce_paf_private_printf("%s\n", arg0);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C7F8);
+extern "C" s32 vsp_2C7F8(char *, const char *, void *) __asm__("sce_paf_private_vsprintf");
+extern "C" void p2C7D4_(s32) __asm__("func_0002C7D4");
+extern "C" void func_0002C7F8(const char *fmt, ...) {
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    char *buf = (char *)operator new[](0x400);
+    char *end = buf + vsp_2C7F8(buf, fmt, ap);
+    if (end[-1] == 10) end[-1] = 0;
+    p2C7D4_((s32)buf);
+}
 
 extern "C" s32 sce_paf_private_sprintf(char *, ...);
 void *operator new[](unsigned int);

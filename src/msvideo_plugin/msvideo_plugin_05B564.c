@@ -271,7 +271,16 @@ void func_0005BFD4(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BFF8);
+extern "C" s32 vsp_5BFF8(char *, const char *, void *) __asm__("sce_paf_private_vsprintf");
+extern "C" void p5BFD4(s32) __asm__("func_0005BFD4");
+extern "C" void func_0005BFF8(const char *fmt, ...) {
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    char *buf = (char *)operator new[](0x400);
+    char *end = buf + vsp_5BFF8(buf, fmt, ap);
+    if (end[-1] == 10) end[-1] = 0;
+    p5BFD4((s32)buf);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C07C);
 
@@ -5974,7 +5983,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0006CB14);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C4FC);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C67C);
+extern "C" void *al_5C67C(s32) __asm__("func_00041908");
+extern "C" void cp_5C67C(void *, void *, s32) __asm__("func_0003A288");
+extern "C" s32 func_0005C67C(s32 *a0, s32 a1, void *a2) {
+    if (a0[13] != 0) return 0;
+    void *p = al_5C67C(a1);
+    a0[13] = (s32)p;
+    if (p == 0) return 1;
+    cp_5C67C(p, a2, a1);
+    a0[14] = a1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C6FC);
 #endif
