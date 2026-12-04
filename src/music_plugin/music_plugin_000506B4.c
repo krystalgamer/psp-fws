@@ -16,7 +16,16 @@ void func_000506EC(s32 arg0) {
     func_0005031C(arg0 - 8);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_00050708);
+extern s32 D_00060BC0;
+extern "C" void func_0004F7FC(char *, s32);
+void f_50708(char *arg0, s32 arg1) __asm__("func_00050708");
+void f_50708(char *arg0, s32 arg1) {
+    _ZN14Class_00060D70C2Ev((s32 **)arg0);
+    func_0004F7FC(arg0 + 4, arg1);
+    *(char **)arg0 = (char *)&D_00060BC0;
+    *(char **)(arg0 + 4) = (char *)&D_00060BC0 + 0x28;
+    *(s32 *)(arg0 + 0x38) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_0005075C);
 
