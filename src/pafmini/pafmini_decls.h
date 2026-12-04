@@ -6602,6 +6602,7 @@ M2C_UNK func_00068F38(...);
 #ifdef __cplusplus
 M2C_UNK func_00068FD4(...);
 #endif
+void func_00069474(char *p, s32 v);
 s32 func_00069934(void *arg0, s32 arg1);
 s32 func_0006996C(struct Unk_func_0006996C_0 *arg0, s32 arg1);
 void func_00069BB8(void *, int);
@@ -7225,6 +7226,8 @@ s32 func_0009CE78(s32, s32);
 s32 func_0009D5DC(void);
 s32 func_0009D6F4(void);
 s32 func_0009E02C(s32);
+s32 func_0009E350(s32 *p);
+s32 func_0009E398(s32 *p);
 s32 func_0009EA14(s32, s32);
 s32 func_0009ED0C(s32);
 void func_0009EDA0(s32 arg0);

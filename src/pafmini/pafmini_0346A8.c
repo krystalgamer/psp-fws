@@ -4751,7 +4751,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000524CC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget13DestroyWidgetEv);
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00069474);
+void func_00069474(char *p, s32 v) {
+    s32 *o = *(s32 **)(p + 0x1E8);
+    if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[1](o);
+    *(s32 *)(p + 0x1E8) = v;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif

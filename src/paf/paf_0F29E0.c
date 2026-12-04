@@ -1675,9 +1675,47 @@ void ***func_000FC2FC(void ***arg0, struct Unk_func_000FC2FC_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct Nd134 { Nd134 *prev; Nd134 *next; int v; };
+struct Ls134 { Nd134 *head; int cnt; };
+extern "C" void *mn134(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void func_000FC364(Ls134 *l, int *x) __asm__("func_000FC364");
+extern "C" void func_000FC364(Ls134 *l, int *x) {
+    Nd134 *n = (Nd134 *)mn134(12);
+    int *p = &n->v;
+    if (p) *p = *x;
+    n->prev = l->head;
+    l->cnt = l->cnt + 1;
+    n->next = l->head->next;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC364);
+#endif
 
+#if FW_VERSION == 100
+struct Nd134b { Nd134b *prev; Nd134b *next; int v; };
+struct Ls134b { Nd134b *head; int cnt; };
+struct It134 { Nd134b *n; };
+extern "C" void *mn134b(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" It134 *func_000FC3E4(It134 *out, Ls134b *l, It134 *pos, int *x) __asm__("func_000FC3E4");
+extern "C" It134 *func_000FC3E4(It134 *out, Ls134b *l, It134 *pos, int *x) {
+    Nd134b *at = pos->n;
+    Nd134b *n = (Nd134b *)mn134b(12);
+    int *p = &n->v;
+    if (p) *p = *x;
+    n->prev = at->prev;
+    n->next = at;
+    l->cnt = l->cnt + 1;
+    at->prev->next = n;
+    at->prev = n;
+    out->n = n;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC3E4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B960);
 
