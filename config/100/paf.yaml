@@ -168,6 +168,8 @@ segments:
       - [0x106F90, c, paf_13BBE8_d]
       - [0x1077E0, c, paf_14A044]
       - [0x10A9F4, c, paf_100_libc2]
+      - [0x10AFCC, c, paf_100_stdio]
+      - [0x10B444, c, paf_100_libc3]
       - [0x10B4F8, c, paf_100_stdlib]
       - [0x10B584, c, paf_100_14ED3C]
       - [0x10E498, c, paf_gmo_callback]
