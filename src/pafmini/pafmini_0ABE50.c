@@ -4,6 +4,8 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+extern "C" void func_000CF540_v100(s16, u8 *, s16, s16) __asm__("func_000CF540");
+
 extern s16 Q88_DCs __asm__("D_001360DC");
 extern s16 Q88_DE __asm__("D_001360DE");
 extern s16 Q88_E2 __asm__("D_001360E2");
@@ -438,7 +440,45 @@ void func_000CF3BC_v100(s16 a) {
     func_000CF140_h(a);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF540);
+void func_000CF540_v100(s16 mode, u8 *s, s16 n, s16 m) {
+    s16 i;
+    s16 len;
+    u8 ch;
+    s16 cnt;
+    s16 kind;
+    s16 delta;
+    len = n;
+    cnt = 0;
+    for (i = 0;; i++) {
+        if (i >= len) break;
+        ch = s[i];
+        kind = 0;
+        if (!func_000E0828_h(ch)) {
+            delta = 0x20;
+            if (ch >= 0x61 && ch <= 0x7A) kind = 1;
+            else if (ch >= 0x41 && ch <= 0x5A) kind = 2;
+            if (kind) cnt++;
+        } else {
+            i++;
+            delta = 0x21;
+            if (ch == 0x82) {
+                ch = s[i];
+                if (ch >= 0x81 && ch <= 0x9A) kind = 1;
+                else if (ch >= 0x60 && ch <= 0x79) kind = 2;
+                if (kind) cnt++;
+            } else {
+                continue;
+            }
+        }
+        if (mode == 2 || (mode == 3 && cnt != 1)) {
+            if (kind == 2) ch += delta;
+            s[i] = ch;
+        } else if (mode == 1 || (mode == 3 && cnt == 1)) {
+            if (kind == 1) ch -= delta;
+            s[i] = ch;
+        }
+    }
+}
 
 void func_000CF7DC_v100(s16 a) {
     s16 t;
