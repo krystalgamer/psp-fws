@@ -152,7 +152,15 @@ void func_000081E4(void *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000097D4);
+extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
+extern "C" void func_000097D4(s32 arg0, VWStr *arg1, s32 arg2) {
+    u16 sp10[8];
+    s32 sp20[4];
+    sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
+    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(sp20, arg0, sp10, 0, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = *(VWStr *) sp20;
+    ((Str_000020C4 *) sp20)->~Str_000020C4();
+}
 
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3) {
