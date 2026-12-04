@@ -507,7 +507,18 @@ u16 *func_00031DD4(u16 *arg0, u16 *arg1) {
     return ret;
 }
 
+#if FW_VERSION == 100
+u16 *func_00031DFC(u16 *d, u16 *s) __asm__("func_00031DFC");
+u16 *func_00031DFC(u16 *d, u16 *s) {
+    u16 *r = d;
+    while (*d) d++;
+    while (*s) { *d++ = *s++; }
+    *d = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031E44);
 
@@ -2216,7 +2227,18 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003EEE4);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeTable);
 
+#if FW_VERSION == 100
+s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
+s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) {
+    u32 x = p[0xD], y = p[0xC], z = p[0xE], w = p[0xF];
+    u32 o = w << 24 | (z << 16 | (x << 8 | y));
+    if (o) { *out = p + o; return 0; }
+    *out = 0;
+    return -0x67;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeFirstChild);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000336BC);
@@ -2224,7 +2246,18 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000336BC);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003F0BC);
 #endif
 
+#if FW_VERSION == 100
+s32 PAF_Resource_DOMGetNodeNext(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeNext");
+s32 PAF_Resource_DOMGetNodeNext(u8 *p, u8 **out) {
+    u32 x = p[0x15], y = p[0x14], z = p[0x16], w = p[0x17];
+    u32 o = w << 24 | (z << 16 | (x << 8 | y));
+    if (o) { *out = p + o; return 0; }
+    *out = 0;
+    return -0x68;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeNext);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeChildByID);
 
@@ -2260,9 +2293,31 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003F340);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00033ADC(u8 *p, u8 **out) __asm__("func_00033ADC");
+s32 func_00033ADC(u8 *p, u8 **out) {
+    u32 x = p[0x1D], y = p[0x1C], z = p[0x1E], w = p[0x1F];
+    u32 o = w << 24 | (z << 16 | (x << 8 | y));
+    if (o) { *out = p - o; return 0; }
+    *out = 0;
+    return -0x74;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033ADC);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00033B24(u8 *p, u8 **out) __asm__("func_00033B24");
+s32 func_00033B24(u8 *p, u8 **out) {
+    u32 x = p[0x19], y = p[0x18], z = p[0x1A], w = p[0x1B];
+    u32 o = w << 24 | (z << 16 | (x << 8 | y));
+    if (o) { *out = p - o; return 0; }
+    *out = 0;
+    return -0x75;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033B24);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
