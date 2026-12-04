@@ -2008,9 +2008,56 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CC44);
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000CC88);
 
+#if FW_VERSION == 100
+extern "C" void free1_t(void *) __asm__("sce_paf_private_free2");
+struct TNode_CD20 { TNode_CD20 *parent; TNode_CD20 *left; TNode_CD20 *right; };
+struct TTree_CD20 { TNode_CD20 *first; TNode_CD20 *last; };
+extern "C" void tclr_CD20(TTree_CD20 *t) __asm__("func_0000CD20");
+extern "C" void tclr_CD20(TTree_CD20 *t) {
+    TNode_CD20 *n = (TNode_CD20 *) func_0000D824((void **) t);
+    while (n) {
+        if (n->left) n = n->left;
+        else if (n->right) n = n->right;
+        else {
+            TNode_CD20 *p = n->parent;
+            if (p) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            free1_t(n);
+            n = p;
+        }
+    }
+    t->first = 0;
+    t->last = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CD20);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void tclr_CDA8(TTree_CD20 *t) __asm__("func_0000CDA8");
+extern "C" void tclr_CDA8(TTree_CD20 *t) {
+    TNode_CD20 *n = (TNode_CD20 *) func_0000D85C((void **) t);
+    while (n) {
+        if (n->left) n = n->left;
+        else if (n->right) n = n->right;
+        else {
+            TNode_CD20 *p = n->parent;
+            if (p) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            free1_t(n);
+            n = p;
+        }
+    }
+    t->first = 0;
+    t->last = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CDA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000CE30);
 #endif
