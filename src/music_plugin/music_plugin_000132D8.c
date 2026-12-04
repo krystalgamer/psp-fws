@@ -9,7 +9,25 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000132D8);
+extern "C" void free2v(void *) __asm__("sce_paf_private_free2");
+struct LN132D8 {
+    LN132D8 *next;
+    LN132D8 *prev;
+};
+struct LH132D8 {
+    LN132D8 *head;
+    s32 count;
+};
+
+extern "C" void func_000132D8(LH132D8 *arg0) {
+    if (arg0->count == 0) return;
+    LN132D8 *n = arg0->head->next;
+    LN132D8 *p = n->prev;
+    p->next = n->next;
+    n->next->prev = p;
+    free2v(n);
+    arg0->count--;
+}
 
 void func_00013334(void *arg0) {
     M2C_UNK *temp_v0;
@@ -33,11 +51,27 @@ void func_00013334(void *arg0) {
     *temp_v0 = temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013390);
+extern "C" void func_00013390(LH132D8 *arg0) {
+    if (arg0->count == 0) return;
+    LN132D8 *n = arg0->head->prev;
+    LN132D8 *p = n->prev;
+    p->next = n->next;
+    n->next->prev = p;
+    free2v(n);
+    arg0->count--;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000133EC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001346C);
+extern "C" void func_0001346C(LH132D8 *arg0) {
+    if (arg0->count == 0) return;
+    LN132D8 *n = arg0->head->prev;
+    LN132D8 *p = n->prev;
+    p->next = n->next;
+    n->next->prev = p;
+    free2v(n);
+    arg0->count--;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000134C8);
 
