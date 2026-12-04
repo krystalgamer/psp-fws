@@ -3798,7 +3798,15 @@ s32 func_000262E4(s32 arg0) {
     return M2C_FIELD(*(void **)(arg0), s32 *, 0x308);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000262F0);
+s32 func_000262F0(s32 a0, s32 a1) {
+    s32 n = 0;
+    s32 i;
+    for (i = 0; i < func_000262E4(a0); i++) {
+        s32 *p = (s32 *)func_00025404((s32 **)(*(s32 *)a0 + 0x304), i);
+        n += (p[2] == a1);
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026370);
 
