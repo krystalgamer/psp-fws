@@ -1,0 +1,150 @@
+/* cflags: -O2 -frename-registers -mulsw -mext */
+/* compiler[271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "syscon_decls.h"
+
+#if FW_VERSION < 271
+u32 sceSysconIsLowBattery(void) {
+    return (D_00004600.unk45 >> 5) & 1;
+}
+
+u32 sceSysconGetPowerSwitch(void) {
+    return (D_00004600.unk45 >> 4) & 1;
+}
+
+u32 sceSysconIsAlarmed(void) {
+    return ((D_00004600.unk45 ^ 8) >> 3) & 1;
+}
+
+s32 sceSysconIsAcSupplied(void) {
+    return D_00004600.unk45 & 1;
+}
+
+s8 sceSysconGetHPConnect(void) {
+    return (s8) D_00004600.unk38;
+}
+
+s8 sceSysconGetWlanSwitch(void) {
+    return (s8) D_00004600.unk39;
+}
+
+s8 sceSysconGetHoldSwitch(void) {
+    return (s8) D_00004600.unk3A;
+}
+
+s8 sceSysconGetUmdSwitch(void) {
+    return (s8) D_00004600.unk3B;
+}
+
+u32 sceSysconGetHRPowerStatus(void) {
+    return (D_00004600.unk45 >> 2) & 1;
+}
+
+u32 sceSysconGetWlanPowerStatus(void) {
+    return (D_00004600.unk45 >> 1) & 1;
+}
+
+s32 func_00001AC0(s32 arg0) {
+    D_00004600.unk3C = arg0;
+    return 0;
+}
+
+s8 sceSysconGetLeptonPowerCtrl(void) {
+    return (s8) D_00004600.unk3C;
+}
+
+s32 func_00001AE8(s32 arg0) {
+    D_00004600.unk3D = arg0;
+    return 0;
+}
+
+s8 sceSysconGetMsPowerCtrl(void) {
+    return (s8) D_00004600.unk3D;
+}
+
+s32 func_00001B10(s32 arg0) {
+    D_00004600.unk3E = arg0;
+    return 0;
+}
+
+s8 sceSysconGetWlanPowerCtrl(void) {
+    return (s8) D_00004600.unk3E;
+}
+
+s32 func_00001B38(s32 arg0) {
+    D_00004600.unk3F = arg0;
+    return 0;
+}
+
+s8 sceSysconGetTachyonVmePowerCtrl(void) {
+    return (s8) D_00004600.unk3F;
+}
+
+s32 func_00001B60(s32 arg0) {
+    D_00004600.unk40 = arg0;
+    return 0;
+}
+
+s8 sceSysconGetTachyonAwPowerCtrl(void) {
+    return (s8) D_00004600.unk40;
+}
+
+s32 func_00001B88(s32 arg0) {
+    D_00004600.unk41 = arg0;
+    return 0;
+}
+
+s8 sceSysconGetTachyonAvcPowerCtrl(void) {
+    return (s8) D_00004600.unk41;
+}
+
+s32 func_00001BB0(s32 arg0) {
+    D_00004600.unk42 = arg0;
+    return 0;
+}
+
+s8 sceSysconGetLcdPowerCtrl(void) {
+    return (s8) D_00004600.unk42;
+}
+
+s32 func_00001BD8(s32 arg0) {
+    D_00004600.unk43 = arg0;
+    return 0;
+}
+
+s8 sceSysconGetHRPowerCtrl(void) {
+    return (s8) D_00004600.unk43;
+}
+
+s32 func_00001C00(s32 arg0) {
+    D_00004600.unk44 = arg0;
+    return 0;
+}
+
+s8 sceSysconGetWlanLedCtrl(void) {
+    return (s8) D_00004600.unk44;
+}
+
+INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001CA0);
+
+INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001D14);
+
+INCLUDE_ASM("nonmatchings/syscon_13D0", func_00001E60);
+
+s32 sceSysconGetTimeStamp(s8 *timeStamp) {
+    SceSysconPacket packet;
+    s32 ret;
+
+    if (timeStamp == NULL)
+        return 0x80000103;
+    packet.tx[0] = 0x11;
+    packet.tx[1] = 2;
+    ret = sceSysconCmdExec(&packet, 0);
+    if (ret < 0)
+        return ret;
+    memcpy(timeStamp, &packet.rx[3], 12);
+    timeStamp[12] = 0;
+    return 0;
+}
+#endif

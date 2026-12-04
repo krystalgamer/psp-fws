@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, syscon]
+      - [0x1674, c, syscon_13D0]
+      - [0x1CB8, c, syscon_1A08]
       - { start: 0x3410, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3508, type: prxpad, order: .text }
       - { start: 0x3510, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -66,6 +68,7 @@ segments:
       - { start: 0x3618, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x3A94, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x3B10, .rodata, syscon]
+      - [0x3B44, .rodata, syscon_1A08]
       - { start: 0x3B5C, type: prxpad, order: .rodata }
   - name: syscon_seg1
     type: code
