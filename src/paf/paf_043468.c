@@ -79,7 +79,34 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
 
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043608);
 
+#if FW_VERSION == 100
+struct V_36F8 { void **d; int n; int cap; };
+struct It_36F8 { void **p; It_36F8(void **q) : p(q) {} It_36F8(const It_36F8 &o) : p(o.p) {}
+    int operator-(const It_36F8 &o) const { return p - o.p; }
+    It_36F8 operator+(int n) const { return It_36F8(p + n); } };
+extern "C" void gr_36F8(V_36F8 *, int) __asm__("func_000437E4");
+extern "C" It_36F8 er_36F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last) __asm__("func_000436F8");
+extern "C" It_36F8 er_36F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last) {
+    typedef void *T;
+    It_36F8 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_36F8(a, a->cap - 10);
+    }
+    return It_36F8(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_043468", func_000436F8);
+#endif
 
 #if FW_VERSION == 100
 struct V_000437E4 { void **d; int n; int cap; };

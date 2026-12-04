@@ -255,7 +255,34 @@ void func_000EF250(struct Unk_func_000EF250_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF260);
 
+#if FW_VERSION == 100
+struct V_F2A0 { void **d; int n; int cap; };
+struct It_F2A0 { void **p; It_F2A0(void **q) : p(q) {} It_F2A0(const It_F2A0 &o) : p(o.p) {}
+    int operator-(const It_F2A0 &o) const { return p - o.p; }
+    It_F2A0 operator+(int n) const { return It_F2A0(p + n); } };
+extern "C" void gr_F2A0(V_F2A0 *, int) __asm__("func_000EF400");
+extern "C" It_F2A0 er_F2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 &last) __asm__("func_000EF2A0");
+extern "C" It_F2A0 er_F2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 &last) {
+    typedef void *T;
+    It_F2A0 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_F2A0(a, a->cap - 10);
+    }
+    return It_F2A0(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF2A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF38C);
 

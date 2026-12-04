@@ -1298,7 +1298,34 @@ extern "C" void func_0000227C_s92(S_0000227C *t) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000227C);
 #endif
 
+#if FW_VERSION == 100
+struct V_22BC { void **d; int n; int cap; };
+struct It_22BC { void **p; It_22BC(void **q) : p(q) {} It_22BC(const It_22BC &o) : p(o.p) {}
+    int operator-(const It_22BC &o) const { return p - o.p; }
+    It_22BC operator+(int n) const { return It_22BC(p + n); } };
+extern "C" void gr_22BC(V_22BC *, int) __asm__("func_000029F8");
+extern "C" It_22BC er_22BC(V_22BC *a, const It_22BC &first, const It_22BC &last) __asm__("func_000022BC");
+extern "C" It_22BC er_22BC(V_22BC *a, const It_22BC &first, const It_22BC &last) {
+    typedef void *T;
+    It_22BC b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_22BC(a, a->cap - 10);
+    }
+    return It_22BC(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000022BC);
+#endif
 
 #if FW_VERSION == 100
 struct E_23A8 { void *a; };

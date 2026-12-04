@@ -373,7 +373,34 @@ void func_00001E34(struct Unk_func_00001E34_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf", func_00001E44);
 
+#if FW_VERSION == 100
+struct V_1E84 { void **d; int n; int cap; };
+struct It_1E84 { void **p; It_1E84(void **q) : p(q) {} It_1E84(const It_1E84 &o) : p(o.p) {}
+    int operator-(const It_1E84 &o) const { return p - o.p; }
+    It_1E84 operator+(int n) const { return It_1E84(p + n); } };
+extern "C" void gr_1E84(V_1E84 *, int) __asm__("func_000025C0");
+extern "C" It_1E84 er_1E84(V_1E84 *a, const It_1E84 &first, const It_1E84 &last) __asm__("func_00001E84");
+extern "C" It_1E84 er_1E84(V_1E84 *a, const It_1E84 &first, const It_1E84 &last) {
+    typedef void *T;
+    It_1E84 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        gr_1E84(a, a->cap - 10);
+    }
+    return It_1E84(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00001E84);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00001F70);
 
