@@ -134,7 +134,20 @@ s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00028FE0_v100(s32 *a0) __asm__("func_00028FE0");
+s32 func_00028FE0_v100(s32 *a0) {
+    ((CMutex *)(a0 + 0x12))->Lock();
+    if (a0[0x6C / 4] != 0) {
+        ((VidQueOwner_14 *)a0[0x40 / 4])->Post_00028000(a0[0x6C / 4]);
+        a0[0x6C / 4] = 0;
+    }
+    ((CMutex *)(a0 + 0x12))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028FE0);
+#endif
 
 void func_0002903C(s32 a, s32 b) { s32 c = a + 0x38; M2C_FIELD(a, s32 *, 0x40) = b; func_0002B9C0(c, b + 0x160, 1); }
 

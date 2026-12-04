@@ -2665,7 +2665,22 @@ u8 func_000205CC(void *arg0) {
     return M2C_FIELD(arg0, u8 *, (0x7D0 + LAYOUT_150_P80 + LAYOUT_260_P608));
 }
 
+#if FW_VERSION == 100
+typedef struct { s32 w[13]; } S34;
+extern "C" s32 func_000205D4_v100(s32 a0, S34 *a1) __asm__("func_000205D4");
+s32 func_000205D4_v100(s32 a0, S34 *a1) {
+    if (a1 == 0) {
+        return 1;
+    }
+    if (*(u8 *)(a0 + 0x7D0) == 0) {
+        return 0x401;
+    }
+    *a1 = *(S34 *)(a0 + 0x7A0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000205D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020634);
 

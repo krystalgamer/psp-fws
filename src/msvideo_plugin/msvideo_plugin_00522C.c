@@ -365,7 +365,19 @@ s32 func_00005DA8(struct Unk_func_00005DA8_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00005DA8_v100(s32 *a0) __asm__("func_00005DA8");
+s32 func_00005DA8_v100(s32 *a0) {
+    func_00001B80(0, 0);
+    a0[0x20 / 4] = 0;
+    a0[0x24 / 4] = 0;
+    a0[0x28 / 4] = 0;
+    func_00000AD0();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005DA8);
+#endif
 #endif
 
 #if FW_VERSION < 280
@@ -5635,7 +5647,22 @@ s32 func_00016340(struct Unk_func_00016340_0 *arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_0001636C_v100(s32 a0, u32 a1, s32 a2, s32 a3) __asm__("func_0001636C");
+s32 func_0001636C_v100(s32 a0, u32 a1, s32 a2, s32 a3) {
+    s32 *p = (s32 *)(a1 * 12 + a0);
+    s32 r = 1;
+    if (a1 < 3) {
+        r = 0;
+        p[0x980 / 4] = a1;
+        p[0x97C / 4] = a2;
+        p[0x984 / 4] = a3;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001636C);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

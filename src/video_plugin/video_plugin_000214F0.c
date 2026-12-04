@@ -1774,7 +1774,23 @@ s32 func_00021A54(void *arg0, s32 arg1) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00021A90_v100(s32 *a0) __asm__("func_00021A90");
+s32 func_00021A90_v100(s32 *a0) {
+    s32 i;
+    s32 r;
+    for (i = 0; i < 3; i++) {
+        r = func_00021B98((s32)a0, i);
+        a0[1] = r;
+        if (r != 0) {
+            return a0[1];
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021A90);
+#endif
 
 void func_00021AEC(void *arg0, s32 *arg1) {
     func_000292F0(M2C_FIELD(arg0, s32 *, 8), arg1);
@@ -3210,7 +3226,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026D38);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 func_0002516C_v100(s32 *a0) __asm__("func_0002516C");
+s32 func_0002516C_v100(s32 *a0) {
+    s32 i;
+    for (i = a0[1] - 1; i >= 0; i--) {
+        func_000252B0((s32 **)a0, i);
+    }
+    return a0[1] != 0 ? 0xA : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002516C);
+#endif
 #endif
 
 #if FW_VERSION < 271
@@ -3407,7 +3434,17 @@ s32 func_00025764(s32 *arg0, s32 *arg1, s32 *arg2) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000257E4_2(s32, s32) __asm__("func_000257E4");
+extern "C" s32 func_0002549C_b(s32, s32) __asm__("func_0002549C");
+extern "C" s32 func_00025788_v100(s32 a0, s32 a1, s32 a2) __asm__("func_00025788");
+s32 func_00025788_v100(s32 a0, s32 a1, s32 a2) {
+    func_0002549C_b(a1, a2);
+    return func_000257E4_2(a0, func_0002549C(a1, a2));
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025788);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000257E4);
 #endif
@@ -3700,9 +3737,35 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026194);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_00026114(s32 *, s32);
+extern "C" void func_00025714(s32 *, s32, s32);
+extern "C" s32 func_000261A0_v100(s32 *a0, s32 a1) __asm__("func_000261A0");
+s32 func_000261A0_v100(s32 *a0, s32 a1) {
+    s32 r = func_00026114(a0, a1);
+    if (r == 0) {
+        return 6;
+    }
+    func_00025714(a0 + 3, a1, r);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000261A0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000261F8_v100(s32 *a0, s32 *a1, s32 a2) __asm__("func_000261F8");
+s32 func_000261F8_v100(s32 *a0, s32 *a1, s32 a2) {
+    s32 r = func_00026114(a0, a2);
+    if (r == 0) {
+        return 6;
+    }
+    func_00025714(a1, a2, r);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000261F8);
+#endif
 #endif
 
 #if FW_VERSION == 103

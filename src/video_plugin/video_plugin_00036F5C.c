@@ -103,7 +103,21 @@ s32 func_00037A4C(u8 *a) { u8 *p = a + 0x58; ((void (*)(u8 *))func_0002C600)(p);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037A98);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00028FE0(s32 *);
+extern "C" s32 func_00038384_v100(s32 *a0) __asm__("func_00038384");
+s32 func_00038384_v100(s32 *a0) {
+    ((CMutex *)(a0 + 0x16))->Lock();
+    if (*(u8 *)((s32)a0 + 0x81) != 0) {
+        func_00028FE0((s32 *)a0[0x40 / 4]);
+        *(u8 *)((s32)a0 + 0x81) = 0;
+    }
+    ((CMutex *)(a0 + 0x16))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038384);
+#endif
 
 s32 func_000383E0(s32 arg0, s32 arg1) {
     s32 b;
