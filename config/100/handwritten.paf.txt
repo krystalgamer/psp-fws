@@ -1,0 +1,7 @@
+# 1.00 paf*: hand-written asm inflate core; bit buffer pinned in $24/$25/$20 across fragments (non-ABI), shared branch targets between the split pieces (w-s98)
+func_00107120  # inflate decode core fragment, fixed regs $20/$24/$25
+func_001073F0  # inflate decode core fragment, fixed regs $20/$24/$25
+func_0010740C  # inflate decode core fragment, fixed regs $20/$24/$25
+func_00107498  # inflate decode core fragment, fixed regs $20/$24/$25
+func_00107524  # inflate decode core fragment, fixed regs $20/$24/$25
+func_00107528  # inflate decode core fragment, fixed regs $20/$24/$25
