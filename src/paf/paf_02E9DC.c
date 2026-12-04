@@ -2245,7 +2245,12 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeID);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeData);
 
+#if FW_VERSION == 100
+void *func_0003F340(u8 *p) __asm__("func_0003F340");
+void *func_0003F340(u8 *p) { return p + 0x20; }
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003F340);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033ADC);
@@ -2532,7 +2537,16 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035DEC);
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035E4C);
 
+#if FW_VERSION == 100
+void sce_paf_private_free(void *) __asm__("sce_paf_private_free");
+s32 func_00035EB8(void *p) __asm__("func_00035EB8");
+s32 func_00035EB8(void *p) {
+    if (p) sce_paf_private_free(p);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035EB8);
+#endif
 #endif
 
 #if FW_VERSION == 282

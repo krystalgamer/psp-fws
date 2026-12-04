@@ -300,7 +300,16 @@ s32 sce_paf_private_check_leak2(void) {
 
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Create);
 
+#if FW_VERSION == 100
+void func_0014BCD8(void *) __asm__("func_0014BCD8");
+s32 Heap_Destroy(void *p) __asm__("Heap_Destroy");
+s32 Heap_Destroy(void *p) {
+    if (p) func_0014BCD8(p);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Destroy);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Alloc);
 
@@ -415,7 +424,13 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0010977C);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
 
+#if FW_VERSION == 100
+void func_0014CE08(s32, s32, s32, s32) __asm__("func_0014CE08");
+void func_0014CDE8(s32 a, s32 b, s32 c) __asm__("func_0014CDE8");
+void func_0014CDE8(s32 a, s32 b, s32 c) { func_0014CE08(a, b, 0, c); }
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CE08);
 
@@ -528,7 +543,13 @@ s8 sce_paf_private_tolower(s8 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern s8 D_001A4B70[] __asm__("D_001A4B70");
+s32 sce_paf_private_look_ctype_table(s32 c) __asm__("sce_paf_private_look_ctype_table");
+s32 sce_paf_private_look_ctype_table(s32 c) { return D_001A4B70[c + 1]; }
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_look_ctype_table);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 *func_00109EEC(void) {
