@@ -502,9 +502,31 @@ void func_0000096C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = temp_s1;
 }
 
+#if FW_VERSION <= 103
+extern "C" void func_ctor_base(void *a0, s32 a1, s32 a2) __asm__("_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE");
+extern "C" void func_4BAC_2(void *a0, void *a1) __asm__("func_00004BAC");
+extern "C" void func_000009A0(Class_00040EB8 *self, s32 a1, s32 a2) {
+    s32 tmp;
+    func_ctor_base(self, a1, a2);
+    *(s32 **)self = &D_00040EB8;
+    func_4BAC_2(&self->unk330, &tmp);
+    func_4BAC_2(&self->unk340, &tmp);
+    *((u8 *)self + 0x350) = 0;
+}
+
+extern "C" void func_000009EC(Class_00040EB8 *self, s32 a1, s32 a2) {
+    s32 tmp;
+    func_ctor_base(self, a1, a2);
+    *(s32 **)self = &D_00040EB8;
+    func_4BAC_2(&self->unk330, &tmp);
+    func_4BAC_2(&self->unk340, &tmp);
+    *((u8 *)self + 0x350) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000009A0);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000009EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000A38);
 
