@@ -68,7 +68,17 @@ s32 func_00021B64(void *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00021BA8_v100(s32 a0) __asm__("func_00021BA8");
+s32 func_00021BA8_v100(s32 a0) {
+    ((CMutex *)(a0 + 0x44))->Lock();
+    *(s32 *)(a0 + 0x64) = 1;
+    ((CMutex *)(a0 + 0x44))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021BA8);
+#endif
 
 s32 func_00021BF0(void *arg0) {
     void *temp_s1;

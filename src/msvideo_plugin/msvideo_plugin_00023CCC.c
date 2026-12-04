@@ -24,7 +24,13 @@ void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024184);
+extern "C" s32 func_00024184_v100(s32 a0) __asm__("func_00024184");
+s32 func_00024184_v100(s32 a0) {
+    ((CMutex *)(a0 + 0x44))->Lock();
+    *(u8 *)(a0 + 0x4C) = 1;
+    ((CMutex *)(a0 + 0x44))->Unlock();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_000241CC);
 
