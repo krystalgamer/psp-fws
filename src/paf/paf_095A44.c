@@ -754,7 +754,9 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CE3C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_095A44", func_00053954);
+s32 func_00053954(s32 arg0, s32 arg1) {
+    return func_0009CE3C(arg0, 0, arg1) == 0;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -795,7 +797,13 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D1B8);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D648);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0005414C);
+#else
+s32 func_0005414C(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x414);
+}
+#endif
 
 #if FW_VERSION < 250
 const char * func_0009D6AC(void) {

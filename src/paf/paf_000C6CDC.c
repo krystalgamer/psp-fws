@@ -152,7 +152,9 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_F93D4E1F);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC554);
 #else
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7EE0);
+s32 func_000C7EE0(void) {
+    return 0;
+}
 #endif
 
 s32 func_00121740(void) {
