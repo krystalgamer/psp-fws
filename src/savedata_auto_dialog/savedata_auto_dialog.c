@@ -2283,9 +2283,25 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001F9F8D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001F9F8D1Ev);
+Class_0001F9F8::~Class_0001F9F8() {
+    if (unk50 != 0) {
+        delete (UnkPolyObj *) unk50;
+        unk50 = 0;
+    }
+    if (unk58 != 0) {
+        delete (UnkPolyObj *) unk58;
+        unk58 = 0;
+    }
+    if (unk5C != 0) {
+        delete (UnkPolyObj *) unk5C;
+        unk5C = 0;
+    }
+    if (unk60 != 0) {
+        delete[] (char *) unk60;
+        unk60 = 0;
+    }
+    unk64 = 0;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2294,10 +2310,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000487C);
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D1Ev);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001F9F8D0Ev);
 #endif
 
 #if FW_VERSION == 102
