@@ -1015,7 +1015,27 @@ s16 func_000E03A4_v100(u16 a, u16 b, u16 c) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E0474);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E05CC);
+extern "C" u8 D_00136298_w70 __asm__("D_00136298");
+extern "C" s32 w70_A75C(s16) __asm__("func_000DA75C");
+extern "C" s32 w70_AB78(u16) __asm__("func_000DAB78");
+extern "C" void func_000E05CC_v100(u8*) __asm__("func_000E05CC");
+void func_000E05CC_v100(u8* p) {
+    s16 x;
+    if (D_00136298_w70 == 1) {
+        return;
+    }
+    while (*p != 0) {
+        x = *p++ << 8;
+        if (w70_A75C(x) != 0) {
+            if (w70_AB78((u16)(x + *p++)) != 0) {
+                p--;
+                p--;
+                *p++ = 0x81;
+                *p++ = 0xA1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E06D8);
 
@@ -1458,7 +1478,40 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E6D84);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E6F2C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E74A8);
+struct W70Q { s32 f0; s32 f4; s32 f8; };
+extern "C" u8* func_000E74A8_v100(struct W70Q*, u8*) __asm__("func_000E74A8");
+u8* func_000E74A8_v100(struct W70Q* a, u8* b) {
+    s32 n;
+    u8* r;
+    if (a == 0) {
+        r = 0;
+        goto e;
+    }
+    if (b == 0) {
+        if (a->f8 == 0) {
+            r = 0;
+            goto e;
+        }
+        b = (u8*)a + a->f8;
+    } else {
+        if (b == (u8*)a + a->f4) {
+            r = 0;
+            goto e;
+        }
+    }
+    n = *b;
+    if (n <= 0) {
+        r = 0;
+        goto e;
+    }
+    if (b == (u8*)a + 0xC) {
+        b = (u8*)a + a->f0;
+    }
+    b = b - n;
+    r = b;
+e:
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E75A4);
 
@@ -1756,7 +1809,23 @@ void func_000EA500_v100(W69_A500 *a, s32 b) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EA554);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EAABC);
+extern "C" s32 func_000EAABC_v100(u8, u8, u8*, s32) __asm__("func_000EAABC");
+s32 func_000EAABC_v100(u8 a, u8 b, u8* c, s32 d) {
+    s32 i;
+    i = 0;
+    c[i] = a;
+    i = i + 1;
+    if (d > i) {
+        if (a == 0xC2 && d > i) {
+            c[i] = -0x51;
+            i = i + 1;
+        } else if (b == 0xDE && (u32)(a - 0xCA) < 5) {
+            c[i] = -0x4D;
+            i = i + 1;
+        }
+    }
+    return i;
+}
 
 extern "C" s32 func_000EABB8_v100(s8 *) __asm__("func_000EABB8");
 s32 func_000EABB8_v100(s8 *s) {
