@@ -1,6 +1,6 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
 /* lang: c++ */
-/* linkonce: after music_plugin_000405EC */
+/* linkonce: after music_plugin_00040640 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
