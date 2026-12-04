@@ -2454,7 +2454,23 @@ void func_0002100C_v100(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct R_1040 { int rc; };
+struct V_1040 { R_1040 **d; int n; int cap; };
+extern "C" void gr_1040(V_1040 *, int) __asm__("func_000216B4");
+extern "C" R_1040 **pl_1040(int, void *) __asm__("func_0002A0B0");
+extern "C" void f__1040(V_1040 *v, R_1040 **xp) __asm__("func_00021040");
+extern "C" void f__1040(V_1040 *v, R_1040 **xp) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_1040(v, v->cap + 10);
+    R_1040 **p = pl_1040(4, v->d + v->n);
+    R_1040 *x = *xp;
+    *p = x;
+    if (x) x->rc = x->rc + 1;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021040);
+#endif
 
 void func_000210CC(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
@@ -2476,7 +2492,23 @@ void func_00021194(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000211C8);
 
+#if FW_VERSION == 100
+struct R_1250 { int rc; };
+struct V_1250 { R_1250 **d; int n; int cap; };
+extern "C" void gr_1250(V_1250 *, int) __asm__("func_000218DC");
+extern "C" R_1250 **pl_1250(int, void *) __asm__("func_00032DF8");
+extern "C" void f__1250(V_1250 *v, R_1250 **xp) __asm__("func_00021250");
+extern "C" void f__1250(V_1250 *v, R_1250 **xp) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_1250(v, v->cap + 10);
+    R_1250 **p = pl_1250(4, v->d + v->n);
+    R_1250 *x = *xp;
+    *p = x;
+    if (x) x->rc = x->rc + 1;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021250);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000212DC);
 
@@ -2496,7 +2528,20 @@ void func_000214B0(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct E_14F4 { int a[1]; };
+struct V_14F4 { E_14F4 *d; int n; int cap; };
+extern "C" void gr_14F4(V_14F4 *, int) __asm__("func_000219F4");
+extern "C" void fp_14F4(V_14F4 *v, E_14F4 *x) __asm__("func_000214F4");
+extern "C" void fp_14F4(V_14F4 *v, E_14F4 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_14F4(v, v->cap + 10);
+    E_14F4 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000214F4);
+#endif
 
 void func_00021570(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;

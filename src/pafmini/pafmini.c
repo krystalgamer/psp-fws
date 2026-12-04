@@ -1357,7 +1357,20 @@ extern "C" Ss_2F1C *fz_2F1C(Ss_2F1C *t, Ss_2F1C *o) {
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000024B4);
 
+#if FW_VERSION == 100
+struct E_2630 { int a[4]; };
+struct V_2630 { E_2630 *d; int n; int cap; };
+extern "C" void gr_2630(V_2630 *, int) __asm__("func_00002C40");
+extern "C" void fp_2630(V_2630 *v, E_2630 *x) __asm__("func_00002630");
+extern "C" void fp_2630(V_2630 *v, E_2630 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_2630(v, v->cap + 10);
+    E_2630 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002630);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000026C4);
 
