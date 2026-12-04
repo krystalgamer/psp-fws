@@ -247,7 +247,7 @@ s32 func_0002E558(s32 arg0) {
     return var_v1;
 }
 
-s32 func_0002E584(void) {
+extern "C" s32 func_0002E584(void) {
     s32 r = 0x8300;
     if (D_00062D7C != 0) {
         func_0002E638();
