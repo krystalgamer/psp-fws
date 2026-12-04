@@ -128,7 +128,22 @@ Class_0005E718::~Class_0005E718() {
     func_00035C84((s32) this);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00035A8C);
+extern "C" s32 func_00035A8C(u8 *arg0, const char *arg1) {
+    s32 r = 0x80070057;
+    if (arg1 != 0) {
+        r = 0x8000FFFF;
+        if (arg0[4] == 0) {
+            s32 fd = sceIoOpen(arg1, 1, 0);
+            *(s32 *)(arg0 + 8) = fd;
+            r = 0x80070005;
+            if (fd >= 0) {
+                arg0[4] = 1;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
 
 extern "C" s32 func_00035B00(s32 arg0) {
     s32 ret = 0x8000FFFF;
@@ -158,7 +173,22 @@ extern "C" s32 func_00035BD0(s32 arg0, s32 off, s32 whence) {
     return r < 0 ? -0x7FFFBFFB : 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00035C14);
+extern "C" void *sce_paf_private_memalign(s32, s32);
+extern "C" s32 func_00035C14(s32 arg0, s32 arg1) {
+    s32 *self = (s32 *)arg0;
+    void *p;
+    s32 r;
+    func_00035C84(arg0);
+    p = sce_paf_private_memalign(0x40, arg1);
+    self[3] = (s32)p;
+    r = 0x8007000E;
+    if (__builtin_expect(p != 0, 0)) {
+        sce_paf_private_memset(p, 0, arg1);
+        self[4] = arg1;
+        r = 0;
+    }
+    return r;
+}
 
 extern "C" s32 func_00035C84(s32 arg0) {
     s32 p = M2C_FIELD(arg0, s32 *, 0xC);
