@@ -4,6 +4,7 @@
 #define LIBC_STUB_H
 
 typedef unsigned int size_t;
+typedef int ptrdiff_t;
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
@@ -13,6 +14,8 @@ extern int sprintf(char *, const char *, ...);
 extern FILE *stderr;
 #define EOF (-1)
 
+#define malloc sce_paf_private_malloc
+#define free sce_paf_private_free
 extern void *malloc(unsigned long);
 extern void free(void *);
 extern void abort(void);
@@ -33,6 +36,7 @@ extern int sce_paf_private_memcmp(const void *, const void *, size_t);
 extern size_t sce_paf_private_strlen(const char *);
 extern char *sce_paf_private_strcpy(char *, const char *);
 extern int sce_paf_private_strcmp(const char *, const char *);
+extern char *sce_paf_private_strncpy(char *, const char *, size_t);
 #define memset sce_paf_private_memset
 #define memcpy sce_paf_private_memcpy
 #define memmove sce_paf_private_memmove
@@ -40,6 +44,9 @@ extern int sce_paf_private_strcmp(const char *, const char *);
 #define strlen sce_paf_private_strlen
 #define strcpy sce_paf_private_strcpy
 #define strcmp sce_paf_private_strcmp
+#define strncpy sce_paf_private_strncpy
+extern int func_000F0A08(int);
+#define abs func_000F0A08
 
 extern double sce_paf_private_powf(double, double);
 extern double sce_paf_private_floorf(double);

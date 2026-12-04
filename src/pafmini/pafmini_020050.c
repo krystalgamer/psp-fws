@@ -17,6 +17,7 @@ void func_00020050(struct Unk_func_00020050_0 *arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION >= 150
 s32 func_00020070(s32 arg0, struct Unk_func_00020070_1 *arg1, s32 arg2) {
     s32 var_v0;
 
@@ -158,6 +159,7 @@ u8 func_0002040C(s32 arg0, struct Unk_func_0002040C_1 *arg1) {
     }
     return var_v0;
 }
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 s32 func_0003FC2C(s32 arg0, s32 arg1) {
@@ -165,7 +167,7 @@ s32 func_0003FC2C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_020050", func_00040934);
 #endif
 
