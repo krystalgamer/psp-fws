@@ -1471,9 +1471,48 @@ void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct Ndq_00071F44 { Ndq_00071F44 *prev; Ndq_00071F44 *next; int val; };
+struct Lsq_00071F44 { Ndq_00071F44 *head; int n; };
+extern "C" void *mq_00071F44(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void fq_00071F44(Lsq_00071F44 *l, int *x) __asm__("func_00071F44");
+extern "C" void fq_00071F44(Lsq_00071F44 *l, int *x) {
+    Ndq_00071F44 *n = (Ndq_00071F44 *)mq_00071F44(12);
+    int *p = &n->val;
+    if (p) *p = *x;
+    n->prev = l->head;
+    l->n = l->n + 1;
+    n->next = l->head->next;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071F44);
+#endif
 
+#if FW_VERSION == 100
+struct Ndq_00071FC4 { Ndq_00071FC4 *prev; Ndq_00071FC4 *next; int val; };
+struct Lsq_00071FC4 { Ndq_00071FC4 *head; int n; };
+struct Itq_00071FC4 { Ndq_00071FC4 *p; };
+extern "C" void *mq_00071FC4(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" Itq_00071FC4 *fq_00071FC4(Itq_00071FC4 *r, Lsq_00071FC4 *l, Itq_00071FC4 *pos, int *x) __asm__("func_00071FC4");
+extern "C" Itq_00071FC4 *fq_00071FC4(Itq_00071FC4 *r, Lsq_00071FC4 *l, Itq_00071FC4 *pos, int *x) {
+    Ndq_00071FC4 *at = pos->p;
+    Ndq_00071FC4 *n = (Ndq_00071FC4 *)mq_00071FC4(12);
+    int *p = &n->val;
+    if (p) *p = *x;
+    n->next = at;
+    n->prev = at->prev;
+    l->n = l->n + 1;
+    Ndq_00071FC4 *pv = at->prev;
+    at->prev = n;
+    pv->next = n;
+    r->p = n;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071FC4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D98A8);
 
