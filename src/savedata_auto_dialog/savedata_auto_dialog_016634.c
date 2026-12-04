@@ -181,7 +181,66 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016EB8);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000177EC(SfFile *f, SfEntryRef *e, void *out) {
+    SfFile *sf;
+    SfFile *mem;
+    SfEntryRef *key;
+    SfFile *p;
+    register u32 ret;
+    register s64 pos;
+
+    sf = f;
+    if (f == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else if (e == NULL) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        if ((sf->flags & 2) != 0) {
+            mem = sf;
+            key = e;
+            p = (SfFile *) (mem->count + key->unkC);
+            func_00013898(out, p, (u32) key->name);
+            goto ok;
+        }
+        p = sf;
+        key = e;
+        if (key->idx == NULL) {
+            ret = 0x80120000;
+            ret |= 3;
+        } else {
+            if (key->data != NULL) {
+                func_00013898(out, (void *) key->data, key->idx->size);
+                goto ok;
+            }
+            if (p->unkC >= 0) {
+                pos = sceIoLseek(p->unkC, ((SfTable *) p->table)->dataTable + key->idx->dataOffset, 0);
+                if (pos == -1) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                } else if ((u32) sceIoRead(p->unkC, out, key->idx->size) < key->idx->size) {
+                    ret = 0x80120000;
+                    ret |= 2;
+                } else {
+                    goto ok;
+                }
+            } else {
+                ret = 0x80120000;
+                ret |= 3;
+            }
+        }
+    }
+    goto end;
+ok:
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_000177EC);
+#endif
 
 #if FW_VERSION < 152
 s32 func_00017D10(SfFile *f, SfEntryRef *e, void *data, u32 size) {
