@@ -173,7 +173,22 @@ extern "C" s32 func_00035BD0(s32 arg0, s32 off, s32 whence) {
     return r < 0 ? -0x7FFFBFFB : 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00035C14);
+extern "C" void *sce_paf_private_memalign(s32, s32);
+extern "C" s32 func_00035C14(s32 arg0, s32 arg1) {
+    s32 *self = (s32 *)arg0;
+    void *p;
+    s32 r;
+    func_00035C84(arg0);
+    p = sce_paf_private_memalign(0x40, arg1);
+    self[3] = (s32)p;
+    r = 0x8007000E;
+    if (__builtin_expect(p != 0, 0)) {
+        sce_paf_private_memset(p, 0, arg1);
+        self[4] = arg1;
+        r = 0;
+    }
+    return r;
+}
 
 extern "C" s32 func_00035C84(s32 arg0) {
     s32 p = M2C_FIELD(arg0, s32 *, 0xC);
