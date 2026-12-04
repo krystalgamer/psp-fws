@@ -4,7 +4,17 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00042204);
+extern "C" s32 func_00042204(void *arg0) {
+    s32 r = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) >= 0 && func_0002DC50((u8 *)arg0 + 0xC) != 0) {
+        if (func_0002D9C4((u8 *)arg0 + 4) != 0 && func_0002DC50((u8 *)arg0 + 0x2C) != 0) {
+            if (func_0002D9C4((u8 *)arg0 + 0x24) != 0) {
+                r = 1;
+            }
+        }
+    }
+    return r;
+}
 
 s32 func_00042288(s32 arg0, s32 *arg1) {
     s32 p;
@@ -139,7 +149,37 @@ s32 *func_0004312C(void) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00043138);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00043470);
+extern "C" s32 func_00043470(void *arg0, void **arg1) {
+    s32 var_v0;
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+    void **temp_v0_4;
+
+    var_v0 = 0xF1;
+    if (arg1 != NULL) {
+        temp_v0 = func_00052F7C(arg1);
+        if (temp_v0 != NULL) {
+            M2C_FIELD(*temp_v0, M2C_UNK (**)(void **), 4)(temp_v0);
+        }
+        temp_v0_2 = func_00052F84(arg1);
+        if (temp_v0_2 != NULL) {
+            M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **), 4)(temp_v0_2);
+        }
+        temp_v0_3 = func_00052F8C(arg1);
+        if (temp_v0_3 != NULL) {
+            M2C_FIELD(*temp_v0_3, M2C_UNK (**)(void **), 4)(temp_v0_3);
+        }
+        temp_v0_4 = func_00052F94(arg1);
+        if (temp_v0_4 != NULL) {
+            M2C_FIELD(*temp_v0_4, M2C_UNK (**)(void **), 4)(temp_v0_4);
+        }
+        M2C_FIELD(*arg1, M2C_UNK (**)(void **), 4)(arg1);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_0004352C);
 
