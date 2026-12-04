@@ -44,7 +44,17 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00021938", D_00064B10);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_0002194C);
 
+#if FW_VERSION == 100
+void func_00021F70_2(s32, s32) __asm__("func_00021F70");
+extern "C" void func_00021ADC_d(s32 a0, s32 a1, s32 a2, s32 a3) __asm__("func_00021ADC");
+extern "C" void func_00021ADC_d(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (!a2) {
+        func_00021F70_2(a0, a3);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021ADC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021B08);
 
