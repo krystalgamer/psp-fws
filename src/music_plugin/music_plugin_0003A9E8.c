@@ -97,7 +97,72 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003AF1C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B014);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B104);
+extern s32 D_0005F600;
+extern "C" void func_0003B104(char *arg0) {
+    _ZN14Class_0005E670C2Ev(arg0);
+    *(s32 *)(arg0 + 0xB4) = 0;
+    *(s32 *)(arg0 + 0x5C) = 0;
+    *(s32 *)(arg0 + 0x60) = -1;
+    *(s32 *)(arg0 + 0x64) = 0;
+    *(s32 *)(arg0 + 0x68) = 0;
+    *(s32 *)(arg0 + 0x6C) = -1;
+    *(s32 *)(arg0 + 0x70) = 0;
+    *(s32 *)(arg0 + 0x74) = 0;
+    *(s32 *)(arg0 + 0x78) = -1;
+    *(s32 *)(arg0 + 0x7C) = 0;
+    *(s32 *)(arg0 + 0x80) = 0;
+    *(s32 *)(arg0 + 0x84) = -1;
+    *(s32 *)(arg0 + 0x88) = 0;
+    *(s32 *)(arg0 + 0x8C) = 0;
+    *(s32 *)(arg0 + 0x90) = -1;
+    *(s32 *)(arg0 + 0x94) = 0;
+    *(s32 *)(arg0 + 0x98) = -1;
+    *(s32 *)(arg0 + 0x9C) = -1;
+    *(s32 *)(arg0 + 0xA0) = -1;
+    *(s32 *)(arg0 + 0xA4) = -1;
+    *(s32 *)(arg0 + 0xB8) = -1;
+    *(s32 *)(arg0 + 0xBC) = -1;
+    *(s32 *)(arg0 + 0x58) = 1;
+    *(s16 *)(arg0 + 0xA8) = 0;
+    *(s16 *)(arg0 + 0xAA) = 0;
+    *(s16 *)(arg0 + 0xAC) = 0;
+    *(s16 *)(arg0 + 0xAE) = 0;
+    *(s16 *)(arg0 + 0xB0) = 0;
+    *(s16 *)(arg0 + 0xB2) = 0;
+    *(char **)arg0 = (char *)&D_0005F600;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003A9E8", func_0003B1B0);
+extern "C" void func_0003B1B0(char *arg0) {
+    _ZN14Class_0005E670C2Ev(arg0);
+    *(s32 *)(arg0 + 0xB4) = 0;
+    *(s32 *)(arg0 + 0x5C) = 0;
+    *(s32 *)(arg0 + 0x60) = -1;
+    *(s32 *)(arg0 + 0x64) = 0;
+    *(s32 *)(arg0 + 0x68) = 0;
+    *(s32 *)(arg0 + 0x6C) = -1;
+    *(s32 *)(arg0 + 0x70) = 0;
+    *(s32 *)(arg0 + 0x74) = 0;
+    *(s32 *)(arg0 + 0x78) = -1;
+    *(s32 *)(arg0 + 0x7C) = 0;
+    *(s32 *)(arg0 + 0x80) = 0;
+    *(s32 *)(arg0 + 0x84) = -1;
+    *(s32 *)(arg0 + 0x88) = 0;
+    *(s32 *)(arg0 + 0x8C) = 0;
+    *(s32 *)(arg0 + 0x90) = -1;
+    *(s32 *)(arg0 + 0x94) = 0;
+    *(s32 *)(arg0 + 0x98) = -1;
+    *(s32 *)(arg0 + 0x9C) = -1;
+    *(s32 *)(arg0 + 0xA0) = -1;
+    *(s32 *)(arg0 + 0xA4) = -1;
+    *(s32 *)(arg0 + 0xB8) = -1;
+    *(s32 *)(arg0 + 0xBC) = -1;
+    *(s32 *)(arg0 + 0x58) = 1;
+    *(s16 *)(arg0 + 0xA8) = 0;
+    *(s16 *)(arg0 + 0xAA) = 0;
+    *(s16 *)(arg0 + 0xAC) = 0;
+    *(s16 *)(arg0 + 0xAE) = 0;
+    *(s16 *)(arg0 + 0xB0) = 0;
+    *(s16 *)(arg0 + 0xB2) = 0;
+    *(char **)arg0 = (char *)&D_0005F600;
+}
 #endif
