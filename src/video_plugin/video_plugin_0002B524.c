@@ -1880,7 +1880,20 @@ void func_00034C9C(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern void **D_00046378_o __asm__("D_00046378");
+extern "C" void func_00034CE0(s32 a0) {
+    void **o = D_00046378_o;
+    if (__builtin_expect(o != 0, 0)) {
+        register void **vt __asm__("$3") = (void **)*o;
+        register s32 b __asm__("$5") = a0;
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[2])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034CE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034D24);
 
