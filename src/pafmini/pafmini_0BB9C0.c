@@ -415,7 +415,17 @@ void func_000EECCC(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EECCC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void g_BE738(int, int *, int, int) __asm__("func_000BE784");
+extern "C" void f_BE738(int a, int b, int c) __asm__("func_000BE738");
+extern "C" void f_BE738(int a, int b, int c) {
+    int t[4];
+    t[0] = b;
+    g_BE738(a, t, 3, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE738);
+#endif
 
 #if FW_VERSION == 100
 void func_000BE764(s32 arg0, s32 arg1, s32 arg2) {
