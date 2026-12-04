@@ -1674,7 +1674,12 @@ s32 func_000A07F0(void *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0854);
+s32 func_000A0854(s32 *p) {
+    ((void (*)(s32, s32))p[4])(p[0], p[11]);
+    ((void (*)(s32, s32))p[4])(p[0], p[12]);
+    ((void (*)(s32, s32 *))p[4])(p[0], p);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A08A8);
 

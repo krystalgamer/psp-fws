@@ -269,7 +269,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BCDA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_free2);
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_mtrim2);
+void sce_paf_private_mtrim2(void) {
+    if (D_000E603C == 0) {
+        func_000BCBC0();
+    }
+    func_000BD378(D_000E603C);
+}
 
 #if FW_VERSION == 100
 void func_000ED3D0(s32 arg0, s32 arg1) {
@@ -312,7 +317,10 @@ s32 sce_paf_private_check_leak2(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_Create);
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_Destroy);
+s32 Heap_Destroy(void *p) {
+    if (p) func_000BD654(p);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", Heap_Alloc);
 

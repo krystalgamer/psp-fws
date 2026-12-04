@@ -146,7 +146,9 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_F93D4E1F);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B1894);
 #else
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AD42C);
+s32 func_000AD42C(void) {
+    return 0;
+}
 #endif
 
 s32 func_000930BC(void) {
@@ -595,7 +597,11 @@ s32 func_000936C8(struct Unk_func_000936C8_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_60CBB63F);
 
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ADA78);
+void func_000ADA78(u8 *s, u16 *d) {
+    if (s == 0 || d == 0) return;
+    while (*s) { *d = *s; s++; d++; }
+    *d = 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_D6CDB3BB);
 
