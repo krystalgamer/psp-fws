@@ -126,7 +126,21 @@ template <> void paf::SurfaceRCPtr<Rc_00002888>::AddRef() {
     }
 }
 
+#if FW_VERSION == 100
+extern s32 D_000496D4;
+extern "C" void q_2A14(void *o, s32 a) __asm__("func_00002A14");
+void *operator new(unsigned int);
+extern "C" s32 func_000028A8(s32 arg0) {
+    if (D_000496D4 == 0 && __builtin_expect(arg0 != 0, 1)) {
+        void *o = operator new(0x484);
+        q_2A14(o, arg0);
+        D_000496D4 = (s32)o;
+    }
+    return D_000496D4;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000028A8);
+#endif
 #endif
 
 #if FW_VERSION < 300

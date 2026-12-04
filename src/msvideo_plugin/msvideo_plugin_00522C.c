@@ -1704,7 +1704,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009724);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009798);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000980C);
+extern "C" s32 q_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
+extern "C" s32 q_sig(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 func_0000980C(void *arg0) {
+    s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x3C);
+    q_wait(M2C_FIELD(arg0, s32 *, 0x3C), 1, 0);
+    s32 r = M2C_FIELD(arg0, s32 *, 4)++;
+    q_sig(*p, 1);
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009870);
 
@@ -5075,7 +5083,19 @@ s32 func_00013BB0(struct Unk_vt_func_00013BB0_arg0 **arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+extern "C" s32 func_00013C0C(s32 a0, u8 arg1) {
+    void **arg0 = (void **)a0;
+    typedef void (*F0)(void *);
+    typedef s32 (*F1)(void *, s32);
+    ((F0)(*(void ***)arg0)[0xB8 / 4])(arg0);
+    s32 r = ((F1)(*(void ***)arg0)[0x78 / 4])(arg0, arg1);
+    ((F0)(*(void ***)arg0)[0xBC / 4])(arg0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00013C0C);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -5128,7 +5148,19 @@ s32 func_00013CD4(struct Unk_vt_func_00013CD4_arg0 **arg0, M2C_UNK arg1) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+extern "C" s32 func_00013D38(s32 a0, u8 arg1) {
+    void **arg0 = (void **)a0;
+    typedef void (*F0)(void *);
+    typedef s32 (*F1)(void *, s32);
+    ((F0)(*(void ***)arg0)[0xB8 / 4])(arg0);
+    s32 r = ((F1)(*(void ***)arg0)[0x84 / 4])(arg0, arg1);
+    ((F0)(*(void ***)arg0)[0xBC / 4])(arg0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00013D38);
+#endif
 #endif
 
 #if FW_VERSION < 201

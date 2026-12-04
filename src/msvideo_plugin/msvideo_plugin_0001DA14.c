@@ -126,9 +126,43 @@ s32 func_00025324(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002534C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001DD20);
+extern "C" s32 q_wait(s32 id, u32 bits, u32 wait, u32 *out, u32 *to) __asm__("sceKernelWaitEventFlag");
+extern "C" s32 func_0001DD20(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) {
+    s32 r = 0;
+    u32 w = 0;
+    if (mode & 0x10) w = 0x20;
+    switch (mode & 1) {
+    case 0:
+        break;
+    case 1:
+        w |= 1;
+        break;
+    default:
+        return -0x11;
+    }
+    s32 e = q_wait(id, bits, w, (u32 *)out, (u32 *)&timeout);
+    if (e != 0) r = (e == (s32)0x800201A8) ? -0x32 : -5;
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001DDA4);
+extern "C" s32 q_poll(s32 id, u32 bits, u32 wait, u32 *out) __asm__("sceKernelPollEventFlag");
+extern "C" s32 func_0001DDA4(s32 id, s32 bits, s32 mode, s32 *out) {
+    s32 r;
+    u32 w = 0;
+    if (mode & 0x10) w = 0x20;
+    switch (mode & 1) {
+    case 0:
+        break;
+    case 1:
+        w |= 1;
+        break;
+    default:
+        return -0x11;
+    }
+    r = 0;
+    if (q_poll(id, bits, w, (u32 *)out) != 0) r = -5;
+    return r;
+}
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelReferEventFlagStatus(s32, s32 *);
