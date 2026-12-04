@@ -1,0 +1,110 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+#if FW_VERSION >= 350
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION == 100
+void func_00022594(s32 arg0) {
+    D_0004E518 = arg0;
+}
+
+void func_000225A0(s32 arg0) {
+
+}
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B1C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B30);
+
+__asm__(".globl _ZTV14Class_00064B30\n_ZTV14Class_00064B30 = D_00064B30 - 8\n");
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B60);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B70);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B80);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00022594", D_00064B90);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000225A8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022760);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000227AC);
+
+// symbol: func_0002281C
+
+s32 MsvQueOwner_18700::Post_0002281C() {
+    CMsg msg;
+
+    msg.type = 2;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022854);
+
+s32 func_0002289C(void *arg0) {
+    void *temp_s1;
+
+    temp_s1 = arg0 + (PAF_BASE_SIZE + 0x10);
+    func_000250D4((s32) temp_s1);
+    M2C_FIELD(arg0, s8 *, (PAF_BASE_SIZE + 0x18)) = 0;
+    func_000250F0((s32) temp_s1);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000228E0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022930);
+
+// symbol: func_00022AE8
+
+s32 MsvQueOwner_18700::Post_00022AE8(s32 a1) {
+    CMsg msg;
+
+    msg.type = 5;
+    msg.arg0 = a1;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
+
+// symbol: func_00022B24
+
+s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
+    CMsg msg;
+
+    msg.type = 6;
+    msg.arg0 = a1;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022B60);
+
+void func_00022BBC(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x38;
+    *(s32 *)(arg0 + 0x40) = arg1;
+    func_0001D340(a, arg1 + 0x160, 1);
+}
+
+void func_00022BE4(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x38;
+    *(s32 *)(arg0 + 0x44) = arg1;
+    func_0001D340(a, arg1 + 0x200, 2);
+}
+#endif
