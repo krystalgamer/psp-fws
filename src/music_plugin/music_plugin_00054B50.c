@@ -26,7 +26,17 @@ void func_00054BB4(s32 *arg0) {
     *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054BFC);
+extern "C" void func_00057D84(char *);
+extern "C" char D_00060EF0[];
+void f_54BFC(char *arg0) __asm__("func_00054BFC");
+void f_54BFC(char *arg0) {
+    func_00057D84(arg0);
+    *(char **)arg0 = D_00060EF0;
+    *(char **)(arg0 + 4) = D_00060EF0 + 0x34;
+    *(char **)(arg0 + 8) = D_00060EF0 + 0x4C;
+    *(s8 *)(arg0 + 0x4132) = 0;
+    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054C50);
 
