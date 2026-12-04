@@ -3039,7 +3039,21 @@ s32 func_00007034(void *self)
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000070E4);
 
+#if FW_VERSION == 100
+void func_00007224(paf::PhWidget *h, s32 a, s32 b, void *o) {
+    void *p = M2C_FIELD(o, void **, 0x20);
+    if (func_0000BDF0(M2C_FIELD(p, void **, 0x58))) {
+        if (func_0000BDF0(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x5C)) && h) {
+            register void *w __asm__("$6") = M2C_FIELD(o, void **, 0x20);
+            (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
+            func_000059E4(M2C_FIELD(o, void **, 0x20));
+            ((SuWidgetV *) h)->KillTimerV(0x32);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007224);
+#endif
 #endif
 
 #if FW_VERSION >= 282

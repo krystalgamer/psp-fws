@@ -202,7 +202,7 @@
   "func_00002854": "void func_00002854(M2C_UNK **arg0, s32 arg1);",
   "func_00002860": "s32 func_00002860(void *self);",
   "func_00002910": "s32 func_00002910(void *self, s32 a, s32 b);",
-  "func_00002A50": "void func_00002A50(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);",
+  "func_00002A50": "void func_00002A50(paf::PhWidget *w, s32 a, s32 b, void *o);",
   "func_00002AD8": "void func_00002AD8(s32 arg0);",
   "func_00002AF4": "void func_00002AF4(s32 arg0);",
   "func_00002B10": "s32 func_00002B10(void *arg0, s32 arg1);",
