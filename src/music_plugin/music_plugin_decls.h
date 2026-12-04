@@ -685,10 +685,25 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005F880 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_0005F880 : public Class_0005FDD0, public Class_00060900 {
+public:
+    virtual ~Class_0005F880();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+#else
 class Class_0005F880 : public Class_00060928 {
 public:
     virtual ~Class_0005F880();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -1010,19 +1025,29 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */
-class Class_00060968 : public Class_00061158 {
-public:
-    virtual ~Class_00060968();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00061168 is data (vptr = label - 8 + 8) */
 class Class_00061168 {
 public:
     Class_00061168();
     virtual ~Class_00061168();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_00060968 : public Class_00061168, public Class_000610F0 {
+#else
+class Class_00060968 : public Class_00061158 {
+#endif
+public:
+    virtual ~Class_00060968();
+#if FW_VERSION == 100
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+#endif
 };
 #endif
 
@@ -1085,20 +1110,29 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00060EB8 is data (vptr = label - 8 + 8) */
-class Class_00060EB8 : public Class_00061208 {
-public:
-    virtual ~Class_00060EB8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00061220 is data (vptr = label - 8 + 8) */
 class Class_00061220 {
 public:
     Class_00061220();
     virtual ~Class_00061220();
 };
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00060EB8 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_00060EB8 : public Class_00061208, public Class_00061220 {
+public:
+    virtual ~Class_00060EB8();
+    virtual void v08();
+    virtual void v0C();
+};
+#else
+class Class_00060EB8 : public Class_00061208 {
+public:
+    virtual ~Class_00060EB8();
+};
+#endif
 #endif
 
 #ifdef __cplusplus

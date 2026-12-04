@@ -76,6 +76,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E470);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004E628);
 
+#if FW_VERSION != 100
 void func_0004E74C(s32 arg0) {
     ((Class_00060968 *) (arg0 - 4))->Class_00060968::~Class_00060968();
 }
@@ -83,6 +84,7 @@ void func_0004E74C(s32 arg0) {
 void func_0004E768(s32 arg0) {
     _ZN14Class_00060968D0Ev(arg0 - 4);
 }
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
