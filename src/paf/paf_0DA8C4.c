@@ -160,9 +160,37 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAC6C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD00);
 
+#if FW_VERSION == 100
+extern char vDAD94[] __asm__("D_00199E60");
+void func_000DAD94(char *p) __asm__("func_000DAD94");
+void func_000DAD94(char *p) {
+    *(void **)p = vDAD94;
+    s32 *q = *(s32 **)(p + 0x34);
+    if (q) {
+        s32 c = q[1] - 1;
+        q[1] = c;
+        if (c <= 0) (*(void (***)(void *))q)[1](q);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD94);
+#endif
 
+#if FW_VERSION == 100
+extern char vDAD94[] __asm__("D_00199E60");
+void func_000DADE8(char *p) __asm__("func_000DADE8");
+void func_000DADE8(char *p) {
+    *(void **)p = vDAD94;
+    s32 *q = *(s32 **)(p + 0x34);
+    if (q) {
+        s32 c = q[1] - 1;
+        q[1] = c;
+        if (c <= 0) (*(void (***)(void *))q)[1](q);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DADE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000814D4);
 
