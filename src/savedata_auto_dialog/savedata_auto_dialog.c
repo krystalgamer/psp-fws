@@ -3906,15 +3906,27 @@ Class_0001FE18::~Class_0001FE18() {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30C2Eii);
+struct VAlloc_0000A6C0 {
+    ~VAlloc_0000A6C0() {}
+};
+void func_0000A6C0(void *self, const VAlloc_0000A6C0 &a) __asm__("func_0000A6C0");
+Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
+    new ((char *) this + 4) Arr_0000A670(VAlloc_0000A670());
+    func_0000A6C0((char *) this + 0x24, VAlloc_0000A6C0());
+    unk38 = arg1;
+    unk34 = arg2;
+    unk18 = 0;
+    unk1C = 0;
+    ((Arr_00004210 *) ((char *) this + 4))->Clear();
+    unk14 = 0;
+    unk20 = 0;
+    unk21 = 0;
+    ((Arr_0000A670 *) ((char *) this + 0x24))->Clear();
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A09C);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_0001FE30C1Eii);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

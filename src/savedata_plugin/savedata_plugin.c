@@ -2474,8 +2474,17 @@ VWStr &VWStr::operator=(const VWStr &o) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+static inline s32 junk() {
+    s32 x;
+    return x;
+}
+Class_00022070::Class_00022070() : Class_00021038(junk(), junk()) {
+}
+#else
 Class_00022070::Class_00022070() {
 }
+#endif
 #endif
 
 #if FW_VERSION >= 282

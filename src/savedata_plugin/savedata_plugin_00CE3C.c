@@ -967,7 +967,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D778);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D7F4);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct VAlloc_0000B37C {
+    ~VAlloc_0000B37C() {}
+};
+void func_0000B37C(void *self, const VAlloc_0000B37C &a) __asm__("func_0000B37C");
+Class_00021038::Class_00021038(s32 arg1, s32 arg2) {
+    new ((char *) this + 4) Arr_0000E83C(VAlloc_0000E83C());
+    func_0000B37C((char *) this + 0x24, VAlloc_0000B37C());
+    unk38 = arg1;
+    unk34 = arg2;
+    unk18 = 0;
+    unk1C = 0;
+    ((Arr_0000DDFC *) ((char *) this + 4))->Clear();
+    unk14 = 0;
+    unk20 = 0;
+    unk21 = 0;
+    ((Arr_0000E83C *) ((char *) this + 0x24))->Clear();
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00021038C2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00021038C1Ev);

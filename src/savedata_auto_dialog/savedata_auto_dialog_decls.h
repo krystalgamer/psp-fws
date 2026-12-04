@@ -253,6 +253,17 @@ class Class_0001FE30 {
 public:
     Class_0001FE30(s32 arg1, s32 arg2);
     virtual ~Class_0001FE30();
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
 };
 #endif
 
