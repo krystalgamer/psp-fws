@@ -115,7 +115,59 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B184);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B214);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B324);
+extern "C" void func_0001B324(void *arg, s32 n) {
+    PushArr *a = (PushArr *) arg;
+    typedef void *T;
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001ADB4", func_0001B3E4);
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+
+extern "C" void func_0001B3E4(void *arg, s32 n) {
+    PushArr *a = (PushArr *) arg;
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
 #endif
