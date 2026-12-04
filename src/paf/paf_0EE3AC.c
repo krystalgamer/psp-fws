@@ -259,7 +259,39 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF2A0);
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF38C);
 
+#if FW_VERSION == 100
+struct V_000EF400 { void **d; int n; int cap; };
+extern "C" void *ma_000EF400(int) __asm__("sce_paf_private_malloc2");
+extern "C" void fr_000EF400(void *) __asm__("sce_paf_private_free2");
+extern "C" void gr_000EF400(V_000EF400 *, int) __asm__("func_000EF400");
+extern "C" void gr_000EF400(V_000EF400 *a, int n) {
+    typedef void *T;
+    if (a->d == 0) {
+        a->d = (T *)ma_000EF400(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)ma_000EF400(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        fr_000EF400(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF400);
+#endif
 
 s32 func_000EF4C0(s32 arg0, s32 arg1) {
     s32 var_v0;
