@@ -364,7 +364,32 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031600);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003170C);
 
+#if FW_VERSION == 100
+s32 _ZN11PSJSAttrMapD1Ev(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
+extern M2C_UNK D_001704C0;
+extern M2C_UNK D_00170818;
+
+void func_00031784(void *arg0) __asm__("func_00031784");
+void func_00031784(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    if (temp_v1 == 0) {
+
+    } else {
+        _ZN15psjsstring_impl6DecRefEv(temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    _ZN11PSJSAttrMapD1Ev(arg0 + 8);
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031784);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F188);
 

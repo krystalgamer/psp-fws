@@ -394,7 +394,33 @@ void func_0001B1FC(s32 **arg0, s32 **arg1) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0001B21C(s32 **arg0, s32 **arg1) {
+    s32 *temp_s0;
+    s32 *var_v1;
+    s32 temp_v0;
+
+    var_v1 = *arg1;
+    temp_s0 = *arg0;
+    if (temp_s0 != var_v1) {
+        if (temp_s0 != NULL) {
+            temp_v0 = *temp_s0 - 1;
+            *temp_s0 = temp_v0;
+            if (temp_v0 <= 0) {
+                func_0001B198(temp_s0);
+                _ZdlPv(temp_s0);
+                var_v1 = *arg1;
+            }
+        }
+        *arg0 = var_v1;
+        if (var_v1 != NULL) {
+            *var_v1 += 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B21C);
+#endif
 
 void func_0001B2A4(s32 **arg0) {
     s32 *temp_s0;
