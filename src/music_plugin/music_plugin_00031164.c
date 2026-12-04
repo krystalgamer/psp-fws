@@ -7,15 +7,37 @@
 extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
+extern "C" void func_000322B4(void *, s32);
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031164);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_0003169C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031768);
+extern "C" void *func_00031768(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x6c) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x6c));
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_000317CC);
+extern "C" void *func_000317CC(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x70) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x70));
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031830);
+extern "C" void *func_00031830(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x74) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x74));
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031894);
 
