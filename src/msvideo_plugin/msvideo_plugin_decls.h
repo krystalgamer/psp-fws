@@ -7343,4 +7343,9 @@ s32 sce_paf_private_wcslen(s32);
 }
 #endif
 
+#if defined(__cplusplus) && FW_VERSION < 150
+s32 * func_0002674C_a(...) __asm__("func_0002674C");
+s32 * func_00025CC4_a(...) __asm__("func_00025CC4");
+#endif
+
 #endif
