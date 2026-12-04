@@ -2950,9 +2950,25 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000616A4);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048A24);
 #endif
 
+#if FW_VERSION == 100
+extern char D_75C0_00048A68[] __asm__("D_000D75C0");
+extern "C" void g_00048A68(int *, void *) __asm__("func_00048DE8");
+extern "C" void h_00048A68(int *, void *) __asm__("func_00048DF8");
+extern "C" void func_00048A68_s92(int *r, void *a) __asm__("func_00048A68");
+extern "C" void func_00048A68_s92(int *r, void *a) { int t[2]; r[0] = (int)D_75C0_00048A68; g_00048A68(r + 1, t); h_00048A68(r + 1, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048A68);
+#endif
 
+#if FW_VERSION == 100
+extern char D_75C0_00048AB8[] __asm__("D_000D75C0");
+extern "C" void g_00048AB8(int *, void *) __asm__("func_00048DE8");
+extern "C" void h_00048AB8(int *, void *) __asm__("func_00048DF8");
+extern "C" void func_00048AB8_s92(int *r, void *a) __asm__("func_00048AB8");
+extern "C" void func_00048AB8_s92(int *r, void *a) { int t[2]; r[0] = (int)D_75C0_00048AB8; g_00048AB8(r + 1, t); h_00048AB8(r + 1, a); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048AB8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B08);
 
