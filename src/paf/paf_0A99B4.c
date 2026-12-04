@@ -174,7 +174,17 @@ INCLUDE_RODATA("nonmatchings/paf_0A99B4", D_00137F98);
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000ABB04);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_0006290C);
+#else
+void func_0006290C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (func_000ABC9C(arg0, arg1, arg2, arg3) == 0) {
+
+    } else {
+        png_error(arg0, (s32) &D_001946AC);
+    }
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000ABC9C);
 
@@ -203,16 +213,31 @@ s32 func_000AC348(struct Unk_func_000AC348_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AC364);
 
-#if FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00063158);
+#endif
+
+#if FW_VERSION == 100
+void func_00063158(void *arg0, s32 arg1, s32 arg2) {
+    M2C_FIELD(arg0, s32 *, 0x5D8) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x5D4) = arg1;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AC4C4);
 
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_000AC530);
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0A99B4", func_00063238);
+#endif
+
+#if FW_VERSION == 100
+void func_00063238(s32 arg0, void *arg1, s32 arg2) {
+    if ((arg0 != 0) & (arg1 != NULL)) {
+        M2C_FIELD(arg1, s32 *, 8) = (s32) (M2C_FIELD(arg1, s32 *, 8) & ~arg2);
+    }
+}
 #endif
 
 void func_000AC5C4(void) {
