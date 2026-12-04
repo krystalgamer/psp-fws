@@ -967,7 +967,13 @@ s32 func_00095E08(void **arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct V_00095E30 { char pad[0xD9C]; int (*fn)(V_00095E30 *, int, int, int, int); };
+extern "C" int func_00095E30_s92(V_00095E30 **o, int a, int b, int c, int d, int e) __asm__("func_00095E30");
+extern "C" int func_00095E30_s92(V_00095E30 **o, int a, int b, int c, int d, int e) { V_00095E30 *q = *o; q->fn(q, a, b, d, e); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E30);
+#endif
 
 s32 func_00095E5C(void) {
     return 0;
