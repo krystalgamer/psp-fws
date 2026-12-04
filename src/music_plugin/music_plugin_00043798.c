@@ -1,3 +1,4 @@
+/* cst: unmerged */
 /* lang: c++ */
 /* cflags[100,103,150,152]: -O2 */
 /* cflags: -O2 -fno-reorder-blocks */
@@ -33,9 +34,37 @@ s32 func_00043CC4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x3C);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00043CCC(char *arg0, s32 arg1) {
+    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    if (*(s32 *)(arg0 + 0x20) != 2) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return 0x21;
+    }
+    *(s32 *)(arg0 + 0x40) = arg1;
+    *(float *)(arg0 + 0x4C) = -1.0f;
+    func_0002DC98((s32)(arg0 + 0x14));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043CCC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00043D48(char *arg0, s32 arg1) {
+    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    if (*(s32 *)(arg0 + 0x20) != 2) {
+        func_0002DC98((s32)(arg0 + 0x14));
+        return 0x21;
+    }
+    *(s32 *)(arg0 + 0x44) = arg1;
+    *(float *)(arg0 + 0x4C) = -1.0f;
+    func_0002DC98((s32)(arg0 + 0x14));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043D48);
+#endif
 
 s32 func_00043DC4(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x40);
