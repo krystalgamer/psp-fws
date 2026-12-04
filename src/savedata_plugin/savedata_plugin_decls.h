@@ -2766,7 +2766,7 @@ void func_0000DEF4(struct Unk_func_0000DEF4_0 *arg0);
 s32 func_0000DF38(s32, s32);
 s32 func_0000E180(s32, s32, s32);
 void func_0000E274(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK func_0000E28C(s32, M2C_UNK);
+void func_0000E28C(void *o, s32 x);
 void func_0000E2DC(s32 arg0);
 void func_0000E500(void *arg0, s32 arg1);
 void func_0000E6A0(s32 arg0, void **arg1, s32 arg2);

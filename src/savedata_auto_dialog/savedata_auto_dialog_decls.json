@@ -384,7 +384,7 @@
   "func_0000ACF8": "void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);",
   "func_0000AD10": "void func_0000AD10(void);",
   "func_0000AD18": "void func_0000AD18(void);",
-  "func_0000AD20": "M2C_UNK func_0000AD20(s32, M2C_UNK);",
+  "func_0000AD20": "void func_0000AD20(void *o, s32 x);",
   "func_0000AD70": "void func_0000AD70(s32 arg0);",
   "func_0000AEF0": "void func_0000AEF0(void *arg0);",
   "func_0000AF14": "void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);",
@@ -1020,7 +1020,8 @@
   "x_savedata_utility_SuEntry34": "/* a 0x34-byte entry of the SuTable10 list (real type unknown) */\ntypedef struct SuEntry34 {\n    u8 unk0[0x34];\n} SuEntry34;\n/* a table with its entry count at 8 and entries at 0x10 (real type unknown) */\ntypedef struct SuTable10 {\n    s32 unk0;\n    s32 unk4;\n    s32 count;\n    s32 unkC;\n    SuEntry34 *items;\n} SuTable10;",
   "x_savedata_utility_SuList": "/* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */\ntypedef struct SuListNode {\n    struct SuListNode *next;\n    struct SuListNode *prev;\n    u8 data[0x14];\n} SuListNode;\ntypedef struct SuList {\n    SuListNode *head;\n    s32 count;\n} SuList;",
   "x_savedata_utility_SuPair120": "/* two (a, b) pairs compared by func_00012C64 (real type unknown) */\ntypedef struct SuPair120 {\n    u8 unk0[0x11C];\n    s32 unk11C;\n    s32 unk120;\n    s32 unk124;\n    s32 unk128;\n} SuPair120;",
-  "x_savedata_utility_SuRdr": "typedef struct SuRdr {\n    u8 unk0[0xC];\n    char dir[0xE0];\n    char name2[0x20];\n    char file[0x10];\n    s32 unk11C;\n    s32 unk120;\n    s32 size;\n    s32 pos;\n    s32 len;\n    s32 chunk;\n    s32 unk134;\n    s32 count;\n} SuRdr;"
+  "x_savedata_utility_SuRdr": "typedef struct SuRdr {\n    u8 unk0[0xC];\n    char dir[0xE0];\n    char name2[0x20];\n    char file[0x10];\n    s32 unk11C;\n    s32 unk120;\n    s32 size;\n    s32 pos;\n    s32 len;\n    s32 chunk;\n    s32 unk134;\n    s32 count;\n} SuRdr;",
+  "x_savedata_utility_Unk_func_00012C0C_0": "struct Unk_func_00012C0C_0 {\n    M2C_UNK *unk0;\n    s32 unk4;\n};"
  },
  "vars": {
   "D_00010839": "extern s8 D_00010839;",

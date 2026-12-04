@@ -1383,7 +1383,15 @@ s32 func_0000CB18(void *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E28C);
+void func_0000E28C(void *o, s32 x) {
+    SuList l;
+    SuList l2;
+    ((void (*)(SuList *, SuList *)) func_0000E9B8)(&l, &l2);
+    func_0000EA4C((Unk_func_0000EA4C_0 *) &l);
+    *(s32 *) ((u8 *) o + 0x38) = 0;
+    func_0000EAA8((u8 *) o + 8, &l);
+    func_0000E9F4((void **) &l);
+}
 
 #if FW_VERSION < 282
 void func_0000B9BC(s32 arg0) {

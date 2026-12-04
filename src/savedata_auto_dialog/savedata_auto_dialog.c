@@ -4160,7 +4160,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000BA3C);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000AD20);
+void func_0000AD20(void *o, s32 x) {
+    SuList l;
+    SuList l2;
+    ((void (*)(SuList *, SuList *)) func_0000B554)(&l, &l2);
+    func_0000B5E8((Unk_func_00012C0C_0 *) &l);
+    *(s32 *) ((u8 *) o + 0x38) = 0;
+    func_0000B644((u8 *) o + 8, &l);
+    func_0000B590((void **) &l);
+}
 
 void func_0000AD70(s32 arg0) {
     func_0000B6CC(arg0 + 8);

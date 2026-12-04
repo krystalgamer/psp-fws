@@ -154,7 +154,24 @@ void func_0000C860(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000C868);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000CB70);
+void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
+{
+    s32 idx;
+    Class_00025348 *l;
+    void *r;
+
+    idx = -1;
+    l = M2C_FIELD(o, Class_00025348 **, 0x20);
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    r = func_00016C7C(l, idx);
+    if (r != 0 && func_0000BA10(r) != 0
+        && func_0000BA10((void *) M2C_FIELD(M2C_FIELD(o, void **, 0x20), s32 *, 0x50)) != 0) {
+        func_0000CC04(w, o);
+        w->KillTimerCB(0xCA);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_00025148);
 

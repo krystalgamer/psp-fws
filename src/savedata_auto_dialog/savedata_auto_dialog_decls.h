@@ -1052,6 +1052,11 @@ typedef struct SuRdr {
     s32 count;
 } SuRdr;
 
+struct Unk_func_00012C0C_0 {
+    M2C_UNK *unk0;
+    s32 unk4;
+};
+
 #ifndef __cplusplus
 typedef struct Arr_00004210 Arr_00004210;
 typedef struct Arr_0000A670 Arr_0000A670;
@@ -2000,7 +2005,7 @@ void func_0000ACE0(void *arg0, s32 arg1, s32 arg2);
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000AD10(void);
 void func_0000AD18(void);
-M2C_UNK func_0000AD20(s32, M2C_UNK);
+void func_0000AD20(void *o, s32 x);
 void func_0000AD70(s32 arg0);
 void func_0000AEF0(void *arg0);
 void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);
