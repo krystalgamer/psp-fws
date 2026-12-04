@@ -164,7 +164,24 @@ s32 func_0000D4C8(s32 self) {
     return r;
 }
 
+#if FW_VERSION == 100
+typedef s32 (*VFAC_D504)(void *);
+typedef void (*VFB0_D504)(void *);
+extern "C" void func_0000D504_v100(s32 a0) __asm__("func_0000D504");
+void func_0000D504_v100(s32 a0) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_D504)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_0000D56C(a0);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_D504)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D504);
+#endif
 
 void func_0000D56C(void *arg0) {
     void *sp0;
@@ -201,7 +218,24 @@ void func_0000D56C(void *arg0) {
 
 s32 func_0000D650(s32 arg0) { s32 o = *(s32 *)(arg0 + 8); if (o == 0) return 0; return ((s32 (*)(s32, s32, s32))(*(s32 **)o)[0x2C / 4])(o, 2, 1) == 0; }
 
+#if FW_VERSION == 100
+typedef s32 (*VFAC_D694)(void *);
+typedef void (*VFB0_D694)(void *);
+extern "C" void func_0000D694_v100(s32 a0) __asm__("func_0000D694");
+void func_0000D694_v100(s32 a0) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_D694)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_0000D6FC(a0);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_D694)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D694);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D6FC);
 
