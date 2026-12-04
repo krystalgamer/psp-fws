@@ -1821,7 +1821,22 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDCD8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDD50);
 
+#if FW_VERSION == 100
+struct VDE34 { char p[0x18]; void (*f)(void *, int, void *); };
+struct WDE34 { char p[0x18]; int (*f)(void *, int, void *); };
+struct ODE34 { VDE34 *vt; };
+struct PDE34 { WDE34 *vt; };
+struct ADE34 { char p[0x1c]; void *x1c; PDE34 *x20; ODE34 *x24; };
+void ce9d0_DE34(void *, int, void *) __asm__("func_000CE9D0");
+void fde34_DE34(ADE34 *a, void *v) __asm__("func_000FDE34");
+void fde34_DE34(ADE34 *a, void *v) {
+    a->x24->vt->f(a->x24, 0x12, v);
+    if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
+    if (a->x1c) ce9d0_DE34(a->x1c, 0x12, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDE34);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FDEC8);
 
