@@ -467,10 +467,46 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
 
+#if FW_VERSION == 100
+extern "C" void d_440B8_a(...) __asm__("_ZN14Class_000440B8D2Ev");
+extern "C" void d_44158_2_a(...) __asm__("_ZN14Class_00044158D2Ev");
+extern "C" void d_45238_a(...) __asm__("_ZN14Class_00045238D1Ev");
+extern "C" void d_44158_1_a(...) __asm__("_ZN14Class_00044158D1Ev");
+extern "C" void d_43FD0_a(...) __asm__("_ZN14Class_00043FD0D2Ev");
+extern "C" void rb_destruct_a(...) __asm__("sceMpegRingbufferDestruct");
+extern char D_00045218[];
+extern "C" void func_0003E85C(char *p) {
+    char *q = p + 0x5C;
+    *(char **) p = D_00045218;
+    rb_destruct_a(*(void **) (p + 0x54));
+    register void *r __asm__("$3") = *(void **) (p + 0x54);
+    if (r != 0) operator delete(r);
+    *(char **) (p + 0x5C) = (char *) &D_00043A98;
+    d_440B8_a(p + 0x64);
+    d_44158_2_a(q);
+    d_45238_a(p + 0x4C);
+    d_44158_1_a(p + 0x44);
+    d_44158_1_a(p + 0x3C);
+    d_43FD0_a(p);
+}
+extern "C" void func_0003E8F4(char *p) {
+    char *q = p + 0x5C;
+    *(char **) p = D_00045218;
+    rb_destruct_a(*(void **) (p + 0x54));
+    register void *r __asm__("$3") = *(void **) (p + 0x54);
+    if (r != 0) operator delete(r);
+    *(char **) (p + 0x5C) = (char *) &D_00043A98;
+    d_440B8_a(p + 0x64);
+    d_44158_2_a(q);
+    d_45238_a(p + 0x4C);
+    d_44158_1_a(p + 0x44);
+    d_44158_1_a(p + 0x3C);
+    d_43FD0_a(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E85C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E8F4);
-
+#endif
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
 
 void func_0003EA2C(s32 arg0) {
