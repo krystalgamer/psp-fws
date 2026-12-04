@@ -620,7 +620,31 @@ int vshRegSysconfGetUserName(void *value) {
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetUserName);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int vshRegSysconfSetUserName(void *value, int len) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+    char *k = D_0000ABA0;
+
+    if (__builtin_expect(len >= 0x80, 0)) {
+        return 0x80108401;
+    }
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, k, len + 1, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetUserName);
 #endif
 
@@ -696,7 +720,31 @@ int vshRegSysconfGetTimezoneArea(void *value) {
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfGetTimezoneArea);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+int vshRegSysconfSetTimezoneArea(void *value, int len) {
+    SceRegParam reg;
+    u32 h;
+    int r;
+    char *k = D_0000ABD8;
+
+    if (__builtin_expect(len >= 0x30, 0)) {
+        return 0x80108401;
+    }
+    r = vshRegSysconfOpenRegistry(&reg, &h);
+    if (r != 0) {
+        return r;
+    }
+    r = vshRegSysconfSetRegistry(h, k, len + 1, value);
+    if (r != 0) {
+        vshRegSysconfCloseRegistry(h, 0);
+        return r;
+    }
+    vshRegSysconfCloseRegistry(h, 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfSetTimezoneArea);
 #endif
 
