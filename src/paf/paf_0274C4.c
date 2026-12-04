@@ -251,9 +251,44 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022748);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000227F4);
 
+#if FW_VERSION == 100
+extern M2C_UNK D_00126028;
+extern M2C_UNK D_001704C0;
+extern "C" void func_000228A4(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126028;
+    ((PSJSValueArray *) ((u8 *) arg0 + 0x20))->PSJSValueArray::~PSJSValueArray();
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x1C)))->PSJSValueImpl::DecRef();
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000228A4);
+#endif
 
+#if FW_VERSION == 100
+extern M2C_UNK D_00126028;
+extern M2C_UNK D_001704C0;
+extern "C" void func_00022924(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126028;
+    ((PSJSValueArray *) ((u8 *) arg0 + 0x20))->PSJSValueArray::~PSJSValueArray();
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x1C)))->PSJSValueImpl::DecRef();
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022924);
+#endif
 #endif
 
 #if FW_VERSION < 200
