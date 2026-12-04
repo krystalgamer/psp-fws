@@ -2849,9 +2849,56 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C560);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C5A4);
 
+#if FW_VERSION == 100
+extern "C" void free1_t(void *) __asm__("sce_paf_private_free2");
+struct TNode_C63C { TNode_C63C *parent; TNode_C63C *left; TNode_C63C *right; };
+struct TTree_C63C { TNode_C63C *first; TNode_C63C *last; };
+extern "C" void tclr_C63C(TTree_C63C *t) __asm__("func_0000C63C");
+extern "C" void tclr_C63C(TTree_C63C *t) {
+    TNode_C63C *n = (TNode_C63C *) func_0000D140((void **) t);
+    while (n) {
+        if (n->left) n = n->left;
+        else if (n->right) n = n->right;
+        else {
+            TNode_C63C *p = n->parent;
+            if (p) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            free1_t(n);
+            n = p;
+        }
+    }
+    t->first = 0;
+    t->last = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C63C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void tclr_C6C4(TTree_C63C *t) __asm__("func_0000C6C4");
+extern "C" void tclr_C6C4(TTree_C63C *t) {
+    TNode_C63C *n = (TNode_C63C *) func_0000D178((void **) t);
+    while (n) {
+        if (n->left) n = n->left;
+        else if (n->right) n = n->right;
+        else {
+            TNode_C63C *p = n->parent;
+            if (p) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            free1_t(n);
+            n = p;
+        }
+    }
+    t->first = 0;
+    t->last = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C6C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C74C);
 #endif
