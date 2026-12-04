@@ -63,6 +63,9 @@ segments:
       - [0x29144, c, video_plugin_000290C4]
       - [0x2B470, c, video_plugin_0002B3F0]
       - [0x2B5A4, c, video_plugin_0002B524]
+      - [0x36038, c, video_plugin_00035FB8]
+      - [0x361D8, c, video_plugin_00036158]
+      - [0x36B64, c, video_plugin_00036AE4]
       - [0x3F3E8, c, video_plugin_crtend]
       - { start: 0x3F440, type: asm, name: fini, linker_section: .fini }
       - { start: 0x3F45C, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -88,6 +91,8 @@ segments:
       - [0x43AE0, .rodata, video_plugin_00028A14]
       - [0x43C18, .rodata, video_plugin_000290C4]
       - [0x44018, .rodata, video_plugin_0002B524]
+      - [0x44E70, .rodata, video_plugin_00036158]
+      - [0x44FD8, .rodata, video_plugin_00036AE4]
       - [0x45130, .rodata, video_plugin_crtend]
       - { start: 0x45358, type: prxpad, order: .rodata }
   - name: video_plugin_seg1
