@@ -2948,7 +2948,30 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000480C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004813C);
 
+#if FW_VERSION == 100
+struct Ss_81B0 { char *d; int n; };
+extern "C" void fs_81B0(void *) __asm__("sce_paf_private_free2");
+extern "C" void *ms_81B0(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void cs_81B0(void *, void *, unsigned) __asm__("sce_paf_private_memcpy");
+extern "C" Ss_81B0 *fz_81B0(Ss_81B0 *t, Ss_81B0 *o) __asm__("func_000481B0");
+extern "C" Ss_81B0 *fz_81B0(Ss_81B0 *t, Ss_81B0 *o) {
+    if (t->d != (char*)&D_000E6034) fs_81B0(t->d);
+    int n = o->n;
+    if (n == 0) {
+        t->d = (char*)&D_000E6034;
+        t->n = 0;
+        return t;
+    }
+    char *p = (char *)ms_81B0((n + 1) << 1);
+    t->d = p;
+    int m = o->n;
+    t->n = m;
+    cs_81B0(p, o->d, m * 2 + 2);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000481B0);
+#endif
 
 #if FW_VERSION == 100
 struct N_0004824C { N_0004824C *a; N_0004824C *b; s32 v; };
@@ -5639,7 +5662,29 @@ extern "C" void fq_0005758C(Lsq_0005758C *l, void *x) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005758C);
 #endif
 
+#if FW_VERSION == 100
+struct Nd_7618 { Nd_7618 *prev; Nd_7618 *next; char v[12]; };
+struct It_7618 { Nd_7618 *n; };
+struct Ls_7618 { Nd_7618 *head; int cnt; };
+extern "C" void *mn_7618(unsigned) __asm__("sce_paf_private_malloc2");
+extern "C" void ct_7618(void *, void *) __asm__("func_00057818");
+extern "C" It_7618 *fn_7618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x) __asm__("func_00057618");
+extern "C" It_7618 *fn_7618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x) {
+    Nd_7618 *at = pos->n;
+    Nd_7618 *n = (Nd_7618 *)mn_7618(0x18);
+    void *p = n->v;
+    if (p) ct_7618(p, x);
+    n->prev = at->prev;
+    n->next = at;
+    l->cnt = l->cnt + 1;
+    at->prev->next = n;
+    at->prev = n;
+    out->n = n;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00057618);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000576B4);
 
