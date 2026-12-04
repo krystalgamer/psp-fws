@@ -859,7 +859,35 @@ s32 func_000DD210_v100(s16 a) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DD26C);
+extern "C" u8* D_0013ABBC_w70 __asm__("D_0013ABBC");
+extern "C" u32 D_0013ABC8_w70 __asm__("D_0013ABC8");
+extern "C" u32 D_0013ABC0_w70 __asm__("D_0013ABC0");
+extern "C" void w70o_F820(u32, u8*, u8*) __asm__("func_000AF820");
+extern "C" s32 func_000DD26C_v100() __asm__("func_000DD26C");
+s32 func_000DD26C_v100() {
+    u32 i;
+    u8* p;
+    u32 end;
+    u32 n;
+    s16 x;
+    s16 y;
+    p = D_0013ABBC_w70;
+    end = D_0013ABC8_w70;
+    i = 0;
+    do {
+        x = p[i] & ~0x80;
+        y = p[i + 1];
+        if (y == 0) {
+            n = x + i + 1;
+            w70o_F820(end - n, p + n, p + i);
+            end = end - x - 1;
+        } else {
+            i = x + i + 1;
+        }
+    } while (i < end);
+    D_0013ABC8_w70 = end;
+    return D_0013ABC0_w70 - D_0013ABC8_w70;
+}
 
 extern "C" s32 D_0013ABBC_w69 __asm__("D_0013ABBC");
 extern "C" u8 D_0013ABB8_w69[] __asm__("D_0013ABB8");
@@ -1313,7 +1341,36 @@ s32 func_000E5978_v100(W69_5978 *a, u8 *b, s32 c) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E5A00);
+struct W70U { char pad[0x126]; u16 f126; u16 f128; u16 f12A; };
+struct W70V { char pad[0x14]; struct W70U* f14; };
+extern "C" s32 func_000E5A00_v100(struct W70V*, s32, s32, s32) __asm__("func_000E5A00");
+s32 func_000E5A00_v100(struct W70V* a, s32 b, s32 c, s32 d) {
+    struct W70U* p;
+    s32 r;
+    p = a->f14;
+    if (p == 0) {
+        r = 0;
+        goto e;
+    }
+    if ((u32)(p->f128 + b) > 0xFFFF) {
+        r = 0;
+        goto e;
+    }
+    if ((u32)(p->f12A + c) > 0xFFFF) {
+        r = 0;
+        goto e;
+    }
+    if ((u32)(p->f126 + d) > 0xFFFF) {
+        r = 0;
+        goto e;
+    }
+    p->f128 = p->f128 + (u16)b;
+    p->f12A = p->f12A + (u16)c;
+    p->f126 = p->f126 + (u16)d;
+    r = 1;
+e:
+    return r;
+}
 
 struct W69_5B18b { u8 p[0x88]; u8 b88; };
 struct W69_5B18 { u8 p[0x14]; W69_5B18b *q; };
@@ -1353,7 +1410,37 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E5C0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E5D78);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E5EC4);
+struct W70Y { s32 f0; };
+struct W70X { s32 p0; s32 p4; struct W70Y* f8; struct W70Y* fC; };
+extern "C" void w70_7728(struct W70Y*, struct W70Y*) __asm__("func_000E7728");
+extern "C" u8* w70p_74A8(struct W70Y*, s32) __asm__("func_000E74A8");
+extern "C" void w70p_6058(struct W70X*, s32, s32, s32, s32, s32, s32) __asm__("func_000E6058");
+extern "C" void func_000E5EC4_v100(struct W70X*) __asm__("func_000E5EC4");
+void func_000E5EC4_v100(struct W70X* a) {
+    struct W70X* p;
+    struct W70Y* q;
+    u8* r;
+    u16 x;
+    p = a;
+    if (p->f8 != 0) {
+        q = p->fC;
+        if (q != 0) {
+            if (q->f0 == 0) {
+                w70_7728(p->fC, p->f8);
+                w70p_6058(a, 0, 0, 0, 0, 0, 0);
+            } else {
+                x = 0;
+                r = w70p_74A8(a->fC, 0);
+                if (r != 0) {
+                    if (r[5] == *((u8*)&x + 1) && r[4] == *(u8*)&x) {
+                    } else {
+                        w70p_6058(a, 0, 0, 0, 0, 0, 0);
+                    }
+                }
+            }
+        }
+    }
+}
 
 struct W69_5FE4 { u8 p[8]; s32 f8; s32 fC; };
 extern "C" void w69_7728(s32, s32) __asm__("func_000E7728");
@@ -1370,7 +1457,43 @@ void func_000E5FE4_v100(W69_5FE4 *a) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E6058);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E61BC);
+struct W70S { s32 f0; s32 f4; s32 f8; };
+struct W70T { char pad[0xC]; struct W70S* fC; };
+extern "C" u8* func_000E61BC_v100(struct W70T*) __asm__("func_000E61BC");
+u8* func_000E61BC_v100(struct W70T* a) {
+    struct W70S* p;
+    s32 n;
+    u8* q;
+    u8* r;
+    p = a->fC;
+    q = 0;
+    if (p == 0) {
+        r = 0;
+        goto e;
+    }
+    if (p->f8 == 0) {
+        r = 0;
+        goto e;
+    }
+    q = (u8*)p + p->f8;
+    n = *q;
+    if (n <= 0) {
+        r = 0;
+        goto e;
+    }
+    if (q == (u8*)p + 0xC) {
+        q = (u8*)p + p->f0;
+    }
+    q = q - n;
+    if (p->f4 == q - (u8*)p) {
+        p->f8 = 0;
+    } else {
+        p->f8 = q - (u8*)p;
+    }
+    r = q;
+e:
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E62CC);
 
@@ -1779,7 +1902,38 @@ s32 func_000E9A40_v100(s32 a, s32 b, s32 c) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E9A90);
+struct W70W { s32 f0; s32 p[2]; };
+extern "C" s32 w70_8FB8(s32) __asm__("func_000E8FB8");
+extern "C" s32 w70_9960(s32, s32, u16*) __asm__("func_000E9960");
+extern "C" s32 func_000E9A90_v100(s32, u16, s32*) __asm__("func_000E9A90");
+s32 func_000E9A90_v100(s32 a, u16 b, s32* c) {
+    struct W70W* p;
+    u16 v[8];
+    u32 n;
+    s32 r;
+    if (c == 0) {
+        goto z;
+    }
+    *c = 0;
+    n = w70_8FB8(a);
+    if (b >= n) {
+        goto z;
+    }
+    p = (struct W70W*)(a + 0x20);
+    if (w70_9960(a, p[b].f0, v) == 0) {
+        goto z;
+    }
+    if (v[1] >= n) {
+        goto z;
+    }
+    *c = p[b].f0;
+    r = v[1];
+    goto e;
+z:
+    r = 0;
+e:
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E9BAC);
 
