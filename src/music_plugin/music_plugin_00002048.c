@@ -558,7 +558,37 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000068D4);
 
+#if FW_VERSION == 100
+struct Fw178 { u8 pad[0x90]; s32 unk90; };
+extern "C" {
+s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
+s32 PAF_Resource_DOMGetNodeData(s32);
+s32 PAF_Resource_ResolveRefWString(s32, s32, s32, void *, s32 *, s32 *);
+Fw178 *_ZN3paf9Framework8InstanceEv(void);
+}
+struct VsRes178 { s32 pad[0x50 / 4]; s32 resource; };
+struct Tmp178 { Str_000012C0 s; s32 len; s32 pad[6]; };
+
+extern "C" void func_0000717C(paf::PhWidget *list, s32 *item, s32 node) {
+    u8 work[0x10];
+    Tmp178 t;
+    s32 child;
+    s32 str;
+    s32 len;
+    s32 res = ((VsRes178 *) D_00061DFC)->resource;
+    s32 pos = item[3];
+    PAF_Resource_DOMGetNodeChildByPos(res, node, pos, &child);
+    s32 data = PAF_Resource_DOMGetNodeData(child);
+    s32 lang = _ZN3paf9Framework8InstanceEv()->unk90;
+    PAF_Resource_ResolveRefWString(res, data, lang, work, &str, &len);
+    ((s32 *) &t)[0] = (s32) &PRX_ZERO;
+    ((s32 *) &t)[1] = 0;
+    func_000012F0((s32) &t, str);
+    ((paf::PhWidget *) list)->vfuncB0((s32) &t, (pos << 16) | 0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000717C);
+#endif
 
 void func_00007254(void *arg0) {
     void **temp_v0;
