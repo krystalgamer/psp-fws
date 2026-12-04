@@ -7375,4 +7375,7 @@ s32 * func_0002674C_a(...) __asm__("func_0002674C");
 s32 * func_00025CC4_a(...) __asm__("func_00025CC4");
 #endif
 
+extern "C" void func_0000D8B0(s32, s32);
+extern "C" void func_0000D1CC(s32 a0, u8 a1, f32 f);
+
 #endif
