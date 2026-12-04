@@ -298,7 +298,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B0530);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B05F4);
 
+#if FW_VERSION == 100
+extern "C" u8 f_B08F4q(u8) __asm__("func_000B0994");
+extern "C" void func_000B08F4_v100(u8 *src, s16 n, u8 *dst) __asm__("func_000B08F4");
+void func_000B08F4_v100(u8 *src, s16 n, u8 *dst) {
+    if (dst != 0) { while (n-- > 0) { register u8 c = f_B08F4q(*src++); *dst++ = c; continue; } }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B08F4);
+#endif
 
 #if FW_VERSION == 100
 extern u8 D_001084D0[];
@@ -2538,7 +2546,47 @@ fin:
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BC7C0);
 #endif
 
+#if FW_VERSION == 100
+struct Q_BC9B8_S { u8 pad[7]; u8 b7; u8 b8; u8 pad2[0x15]; u8 b1E; u8 b1F; u8 b20; };
+extern struct Q_BC9B8_S *Q_BC9B8_P __asm__("D_00135934");
+extern u8 Q_BC9B8_38 __asm__("D_00135938");
+extern u8 Q_BC9B8_39 __asm__("D_00135939");
+extern u8 Q_BC9B8_14[] __asm__("D_00135914");
+extern u8 Q_BC9B8_15 __asm__("D_00135915");
+extern u8 Q_BC9B8_16 __asm__("D_00135916");
+extern u8 Q_BC9B8_20 __asm__("D_00135920");
+extern u8 Q_BC9B8_36[] __asm__("D_00136F36");
+extern "C" void f_BC9B8a(s32, u8 *, u8 *) __asm__("func_000AF820");
+extern "C" void f_BC9B8b(u8 *, s32) __asm__("func_000AF7DC");
+extern "C" void f_BC9B8c(void) __asm__("func_000BCCE0");
+extern "C" void func_000BC9B8_v100(void) __asm__("func_000BC9B8");
+void func_000BC9B8_v100(void) {
+    s16 i;
+    s16 m;
+    s16 k;
+    if (Q_BC9B8_P->b20) {
+        i = Q_BC9B8_P->b1E;
+        k = Q_BC9B8_P->b1F;
+        if (i > k) m = 0x59; else m = k;
+        Q_BC9B8_39 = 0;
+        Q_BC9B8_38 = 0;
+top:
+        while (i <= m) {
+            f_BC9B8a(0x10, &Q_BC9B8_36[i * 16], Q_BC9B8_14);
+            f_BC9B8c();
+            i++;
+        }
+        if (m == 0x59 && k != 0x59) { m = k; i = 0; goto top; }
+    } else {
+        f_BC9B8b(Q_BC9B8_14, 0x10);
+        Q_BC9B8_15 = Q_BC9B8_P->b7;
+        Q_BC9B8_16 = 2;
+        Q_BC9B8_20 = Q_BC9B8_P->b8, f_BC9B8c();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BC9B8);
+#endif
 
 #if FW_VERSION == 100
 struct Q_BCB20_S { u8 b0, b1, b2, b3, b4, b5; u16 h6; u8 b8, b9, bA, bB, bC, bD, bE, bF; };
