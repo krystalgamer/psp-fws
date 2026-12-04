@@ -252,8 +252,25 @@ namespace vsh {
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:
+#if FW_VERSION == 100
+    Class_00021038(s32 arg1, s32 arg2);
+#else
     Class_00021038();
+#endif
     virtual ~Class_00021038();
+#if FW_VERSION == 100
+    u8 unk4[0x10];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[2];
+    u8 unk24[0xC];
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+#endif
 };
 #endif
 
