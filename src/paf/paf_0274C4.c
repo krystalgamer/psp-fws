@@ -12,7 +12,23 @@ void func_000274C4(struct Unk_func_000274C4_0 *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct R_74F8 { int rc; };
+struct V_74F8 { R_74F8 **d; int n; int cap; };
+extern "C" void gr_74F8(V_74F8 *, int) __asm__("func_00027B10");
+extern "C" R_74F8 **pl_74F8(int, void *) __asm__("func_00031DA0");
+extern "C" void f__74F8(V_74F8 *v, R_74F8 **xp) __asm__("func_000274F8");
+extern "C" void f__74F8(V_74F8 *v, R_74F8 **xp) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_74F8(v, v->cap + 10);
+    R_74F8 **p = pl_74F8(4, v->d + v->n);
+    R_74F8 *x = *xp;
+    *p = x;
+    if (x) x->rc = x->rc + 1;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000274F8);
+#endif
 
 void func_00027584(struct Unk_func_00027584_0 *arg0, s32 arg1) {
     if (arg0->unk8 >= arg1) {
@@ -22,7 +38,23 @@ void func_00027584(struct Unk_func_00027584_0 *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct R_75B8 { int rc; };
+struct V_75B8 { R_75B8 **d; int n; int cap; };
+extern "C" void gr_75B8(V_75B8 *, int) __asm__("func_00027C28");
+extern "C" R_75B8 **pl_75B8(int, void *) __asm__("func_0002CD8C");
+extern "C" void f__75B8(V_75B8 *v, R_75B8 **xp) __asm__("func_000275B8");
+extern "C" void f__75B8(V_75B8 *v, R_75B8 **xp) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_75B8(v, v->cap + 10);
+    R_75B8 **p = pl_75B8(4, v->d + v->n);
+    R_75B8 *x = *xp;
+    *p = x;
+    if (x) x->rc = x->rc + 1;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000275B8);
+#endif
 
 void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1) {
     if (arg0->unk8 >= arg1) {
@@ -44,7 +76,23 @@ void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027740);
 
+#if FW_VERSION == 100
+struct R_77C8 { int rc; };
+struct V_77C8 { R_77C8 **d; int n; int cap; };
+extern "C" void gr_77C8(V_77C8 *, int) __asm__("func_00027E50");
+extern "C" R_77C8 **pl_77C8(int, void *) __asm__("func_000334DC");
+extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) __asm__("func_000277C8");
+extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_77C8(v, v->cap + 10);
+    R_77C8 **p = pl_77C8(4, v->d + v->n);
+    R_77C8 *x = *xp;
+    *p = x;
+    if (x) x->rc = x->rc + 1;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000277C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027854);
 
@@ -64,7 +112,20 @@ void func_00027A24(struct Unk_func_00027A24_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct E_7A68 { int a[1]; };
+struct V_7A68 { E_7A68 *d; int n; int cap; };
+extern "C" void gr_7A68(V_7A68 *, int) __asm__("func_00027F68");
+extern "C" void fp_7A68(V_7A68 *v, E_7A68 *x) __asm__("func_00027A68");
+extern "C" void fp_7A68(V_7A68 *v, E_7A68 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7A68(v, v->cap + 10);
+    E_7A68 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027A68);
+#endif
 
 #if FW_VERSION < 260
 void func_00027AE4(void *arg0) __asm__("func_00027AE4");
