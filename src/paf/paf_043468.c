@@ -69,7 +69,13 @@ s32 func_0004352C(struct Unk_func_0004352C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043554);
 
+#if FW_VERSION == 100
+void fr000435C8_(void *) __asm__("sce_paf_private_free2");
+void func_000435C8(s32 *p) __asm__("func_000435C8");
+void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr000435C8_(q); } }
+#else
 INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043608);
 

@@ -972,7 +972,13 @@ void func_000C8C10(struct Unk_func_000C8C10_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8C20);
 
+#if FW_VERSION == 100
+void *m000C8C60_(u32) __asm__("sce_paf_private_malloc2");
+void func_000C8C60(void **a) __asm__("func_000C8C60");
+void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)m000C8C60_(56); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8C60);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8C9C);
 
@@ -1442,7 +1448,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC9CC);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCA8C);
 
+#if FW_VERSION == 100
+void *m000CCB4C_(u32) __asm__("sce_paf_private_malloc2");
+void func_000CCB4C(void **a) __asm__("func_000CCB4C");
+void func_000CCB4C(void **a) { a[1] = 0; void **n = (void **)m000CCB4C_(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCB4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCB88);
 
@@ -2010,7 +2022,13 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00077998);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1390);
 
+#if FW_VERSION == 100
+void *m000D14B0_(u32) __asm__("sce_paf_private_malloc2");
+void func_000D14B0(void **a) __asm__("func_000D14B0");
+void func_000D14B0(void **a) { a[1] = 0; void **n = (void **)m000D14B0_(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D14B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D14EC);
 
@@ -2638,7 +2656,13 @@ void func_0007B43C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+void fr0007B44C_(void *) __asm__("sce_paf_private_free2");
+void func_0007B44C(s32 *p) __asm__("func_0007B44C");
+void func_0007B44C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr0007B44C_(q); } }
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B44C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
