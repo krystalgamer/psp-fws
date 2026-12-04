@@ -37,9 +37,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A674);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D800);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D8C0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002D964_v100(s32 a0, s32 *a1) __asm__("func_0002D964");
+
 s32 func_0002D964_v100(s32 a0, s32 *a1) {
     s32 r = 0x2003;
     s32 v = func_0003E62C_a(a0 + 0x178, a1);
@@ -47,9 +49,10 @@ s32 func_0002D964_v100(s32 a0, s32 *a1) {
     if (v != 7) r = v;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D964);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002D964);
 #endif
 
 #if FW_VERSION < 152
@@ -131,7 +134,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AC0C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AD1C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0002DF2C);
 #endif
 
@@ -155,11 +158,11 @@ s32 func_0003AE38(void **arg0, s32 *arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AE64);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002DFB4(void **arg0, s32 *arg1) {
     s32 var_v1;
     struct Unk_func_0003AEC0_temp_a0 *temp_a0;
@@ -188,7 +191,7 @@ s32 func_0002DFD8(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_0002DFD8(s32 *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_a1;
@@ -205,7 +208,7 @@ s32 func_0002DFD8(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002E02C(void **arg0, u16 *arg1) {
     s32 var_v1;
     void *temp_a0;
@@ -224,7 +227,7 @@ s32 func_0002E02C(void **arg0, u16 *arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003AF58);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
     s32 temp_v0;
     s32 var_a2;
