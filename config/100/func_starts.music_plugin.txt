@@ -131,7 +131,6 @@ func_00011CF4 = 0x00011CF4; // type:func
 func_00011D40 = 0x00011D40; // type:func
 func_00011FE4 = 0x00011FE4; // type:func
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = 0x00012E98; // type:func
-func_00012EB8 = 0x00012EB8; // type:func
 func_00012F80 = 0x00012F80; // type:func
 func_00012FA0 = 0x00012FA0; // type:func
 func_00012FFC = 0x00012FFC; // type:func
