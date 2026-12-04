@@ -445,7 +445,30 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001037A8);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001037EC);
 #endif
 
+#if FW_VERSION == 100
+struct RC_3820 { void (**vt)(RC_3820 *); int cnt; };
+struct O_3820 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3820 *p84; };
+extern char k1_3820[] __asm__("D_0019BEE8");
+extern char k2_3820[] __asm__("D_001990E8");
+extern char k3_3820[] __asm__("D_00199128");
+extern char k4_3820[] __asm__("D_0016EE58");
+extern char k5_3820[] __asm__("D_00199C78");
+extern "C" void fn_B11C_3820(O_3820 *t) __asm__("func_00103820");
+extern "C" void fn_B11C_3820(O_3820 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_3820;
+    RC_3820 *r = t->p84;
+    *b = k2_3820;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_3820;
+    t->vt0 = k5_3820;
+    t->vt8 = k4_3820;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103820);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001038BC);
 
@@ -533,7 +556,30 @@ s32 func_00103B74(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103B74);
 #endif
 
+#if FW_VERSION == 100
+struct RC_3BA8 { void (**vt)(RC_3BA8 *); int cnt; };
+struct O_3BA8 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3BA8 *p84; };
+extern char k1_3BA8[] __asm__("D_0019BF88");
+extern char k2_3BA8[] __asm__("D_001990E8");
+extern char k3_3BA8[] __asm__("D_00199128");
+extern char k4_3BA8[] __asm__("D_0016EE58");
+extern char k5_3BA8[] __asm__("D_00199C78");
+extern "C" void fn_B11C_3BA8(O_3BA8 *t) __asm__("func_00103BA8");
+extern "C" void fn_B11C_3BA8(O_3BA8 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_3BA8;
+    RC_3BA8 *r = t->p84;
+    *b = k2_3BA8;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_3BA8;
+    t->vt0 = k5_3BA8;
+    t->vt8 = k4_3BA8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103BA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103C44);
 

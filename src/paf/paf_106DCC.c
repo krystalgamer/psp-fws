@@ -625,7 +625,28 @@ void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct V4_145C { float x, y, z, w; };
+struct B_145C { char pad[0x4a0]; V4_145C c0, c1; };
+struct W_145C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_145C *); };
+struct Oo_145C { char pad[0x1E8]; W_145C *w; };
+extern "C" V4_145C *ml_145C(V4_145C *, const V4_145C *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_145C *pl_145C(V4_145C *, const V4_145C *, const V4_145C *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_145C __asm__("D_0019C5D0");
+extern "C" void fn_2DD8_145C(Oo_145C *o, float *a, int, B_145C *b) __asm__("func_0011145C");
+extern "C" void fn_2DD8_145C(Oo_145C *o, float *a, int, B_145C *b) {
+    V4_145C r0, r1, r2;
+    V4_145C *c1 = &b->c1;
+    W_145C *w = o->w;
+    float t = a[4];
+    ml_145C(&r1, &b->c0, k_83_145C - t);
+    ml_145C(&r2, c1, t);
+    pl_145C(&r0, &r1, &r2);
+    w->v14(0x36, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011145C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001114FC);
 
@@ -648,13 +669,97 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111BE4);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111DD8);
 
+#if FW_VERSION == 100
+struct V4_1FCC { float x, y, z, w; };
+struct B_1FCC { char pad[0x620]; V4_1FCC c0, c1; };
+struct W_1FCC { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_1FCC *); };
+struct Oo_1FCC { char pad[0x1E8]; W_1FCC *w; };
+extern "C" V4_1FCC *ml_1FCC(V4_1FCC *, const V4_1FCC *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_1FCC *pl_1FCC(V4_1FCC *, const V4_1FCC *, const V4_1FCC *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_1FCC __asm__("D_0019C614");
+extern "C" void fn_3948_1FCC(Oo_1FCC *o, float *a, int, B_1FCC *b) __asm__("func_00111FCC");
+extern "C" void fn_3948_1FCC(Oo_1FCC *o, float *a, int, B_1FCC *b) {
+    V4_1FCC r0, r1, r2;
+    V4_1FCC *c1 = &b->c1;
+    W_1FCC *w = o->w;
+    float t = a[4];
+    ml_1FCC(&r1, &b->c0, k_83_1FCC - t);
+    ml_1FCC(&r2, c1, t);
+    pl_1FCC(&r0, &r1, &r2);
+    w->v14(0x32, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00111FCC);
+#endif
 
+#if FW_VERSION == 100
+struct V4_206C { float x, y, z, w; };
+struct B_206C { char pad[0x640]; V4_206C c0, c1; };
+struct W_206C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_206C *); };
+struct Oo_206C { char pad[0x1E8]; W_206C *w; };
+extern "C" V4_206C *ml_206C(V4_206C *, const V4_206C *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_206C *pl_206C(V4_206C *, const V4_206C *, const V4_206C *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_206C __asm__("D_0019C618");
+extern "C" void fn_39E8_206C(Oo_206C *o, float *a, int, B_206C *b) __asm__("func_0011206C");
+extern "C" void fn_39E8_206C(Oo_206C *o, float *a, int, B_206C *b) {
+    V4_206C r0, r1, r2;
+    V4_206C *c1 = &b->c1;
+    W_206C *w = o->w;
+    float t = a[4];
+    ml_206C(&r1, &b->c0, k_83_206C - t);
+    ml_206C(&r2, c1, t);
+    pl_206C(&r0, &r1, &r2);
+    w->v14(0x33, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011206C);
+#endif
 
+#if FW_VERSION == 100
+struct V4_210C { float x, y, z, w; };
+struct B_210C { char pad[0x660]; V4_210C c0, c1; };
+struct W_210C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_210C *); };
+struct Oo_210C { char pad[0x1E8]; W_210C *w; };
+extern "C" V4_210C *ml_210C(V4_210C *, const V4_210C *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_210C *pl_210C(V4_210C *, const V4_210C *, const V4_210C *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_210C __asm__("D_0019C61C");
+extern "C" void fn_3A88_210C(Oo_210C *o, float *a, int, B_210C *b) __asm__("func_0011210C");
+extern "C" void fn_3A88_210C(Oo_210C *o, float *a, int, B_210C *b) {
+    V4_210C r0, r1, r2;
+    V4_210C *c1 = &b->c1;
+    W_210C *w = o->w;
+    float t = a[4];
+    ml_210C(&r1, &b->c0, k_83_210C - t);
+    ml_210C(&r2, c1, t);
+    pl_210C(&r0, &r1, &r2);
+    w->v14(0x34, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011210C);
+#endif
 
+#if FW_VERSION == 100
+struct V4_21AC { float x, y, z, w; };
+struct B_21AC { char pad[0x680]; V4_21AC c0, c1; };
+struct W_21AC { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_21AC *); };
+struct Oo_21AC { char pad[0x1E8]; W_21AC *w; };
+extern "C" V4_21AC *ml_21AC(V4_21AC *, const V4_21AC *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_21AC *pl_21AC(V4_21AC *, const V4_21AC *, const V4_21AC *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_21AC __asm__("D_0019C620");
+extern "C" void fn_3B28_21AC(Oo_21AC *o, float *a, int, B_21AC *b) __asm__("func_001121AC");
+extern "C" void fn_3B28_21AC(Oo_21AC *o, float *a, int, B_21AC *b) {
+    V4_21AC r0, r1, r2;
+    V4_21AC *c1 = &b->c1;
+    W_21AC *w = o->w;
+    float t = a[4];
+    ml_21AC(&r1, &b->c0, k_83_21AC - t);
+    ml_21AC(&r2, c1, t);
+    pl_21AC(&r0, &r1, &r2);
+    w->v14(0x35, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001121AC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B84DC);
@@ -859,11 +964,74 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115B18);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115BF8);
 
+#if FW_VERSION == 100
+struct V4_5DC4 { float x, y, z, w; };
+struct B_5DC4 { char pad[0x360]; V4_5DC4 c0, c1; };
+struct W_5DC4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_5DC4 *); };
+struct Oo_5DC4 { char pad[0x1E8]; W_5DC4 *w; };
+extern "C" V4_5DC4 *ml_5DC4(V4_5DC4 *, const V4_5DC4 *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_5DC4 *pl_5DC4(V4_5DC4 *, const V4_5DC4 *, const V4_5DC4 *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_5DC4 __asm__("D_0019CCD8");
+extern "C" void fn_7740_5DC4(Oo_5DC4 *o, float *a, int, B_5DC4 *b) __asm__("func_00115DC4");
+extern "C" void fn_7740_5DC4(Oo_5DC4 *o, float *a, int, B_5DC4 *b) {
+    V4_5DC4 r0, r1, r2;
+    V4_5DC4 *c1 = &b->c1;
+    W_5DC4 *w = o->w;
+    float t = a[4];
+    ml_5DC4(&r1, &b->c0, k_83_5DC4 - t);
+    ml_5DC4(&r2, c1, t);
+    pl_5DC4(&r0, &r1, &r2);
+    w->v14(0x46, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115DC4);
+#endif
 
+#if FW_VERSION == 100
+struct V4_5E64 { float x, y, z, w; };
+struct B_5E64 { char pad[0x380]; V4_5E64 c0, c1; };
+struct W_5E64 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_5E64 *); };
+struct Oo_5E64 { char pad[0x1E8]; W_5E64 *w; };
+extern "C" V4_5E64 *ml_5E64(V4_5E64 *, const V4_5E64 *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_5E64 *pl_5E64(V4_5E64 *, const V4_5E64 *, const V4_5E64 *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_5E64 __asm__("D_0019CCDC");
+extern "C" void fn_77E0_5E64(Oo_5E64 *o, float *a, int, B_5E64 *b) __asm__("func_00115E64");
+extern "C" void fn_77E0_5E64(Oo_5E64 *o, float *a, int, B_5E64 *b) {
+    V4_5E64 r0, r1, r2;
+    V4_5E64 *c1 = &b->c1;
+    W_5E64 *w = o->w;
+    float t = a[4];
+    ml_5E64(&r1, &b->c0, k_83_5E64 - t);
+    ml_5E64(&r2, c1, t);
+    pl_5E64(&r0, &r1, &r2);
+    w->v14(0x47, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115E64);
+#endif
 
+#if FW_VERSION == 100
+struct V4_5F04 { float x, y, z, w; };
+struct B_5F04 { char pad[0x340]; V4_5F04 c0, c1; };
+struct W_5F04 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_5F04 *); };
+struct Oo_5F04 { char pad[0x1E8]; W_5F04 *w; };
+extern "C" V4_5F04 *ml_5F04(V4_5F04 *, const V4_5F04 *, float) __asm__("_ZmlRK4vec4f");
+extern "C" V4_5F04 *pl_5F04(V4_5F04 *, const V4_5F04 *, const V4_5F04 *) __asm__("_ZplRK4vec4S1_");
+extern const float k_83_5F04 __asm__("D_0019CCE0");
+extern "C" void fn_7880_5F04(Oo_5F04 *o, float *a, int, B_5F04 *b) __asm__("func_00115F04");
+extern "C" void fn_7880_5F04(Oo_5F04 *o, float *a, int, B_5F04 *b) {
+    V4_5F04 r0, r1, r2;
+    V4_5F04 *c1 = &b->c1;
+    W_5F04 *w = o->w;
+    float t = a[4];
+    ml_5F04(&r1, &b->c0, k_83_5F04 - t);
+    ml_5F04(&r2, c1, t);
+    pl_5F04(&r0, &r1, &r2);
+    w->v14(0x48, &r0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115F04);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00115FA4);
 

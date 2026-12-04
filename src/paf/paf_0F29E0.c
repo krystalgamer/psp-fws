@@ -1871,7 +1871,30 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE884);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1A3C);
 
+#if FW_VERSION == 100
+struct RC_1AAC { void (**vt)(RC_1AAC *); int cnt; };
+struct O_1AAC { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_1AAC *p84; };
+extern char k1_1AAC[] __asm__("D_001300B0");
+extern char k2_1AAC[] __asm__("D_001990E8");
+extern char k3_1AAC[] __asm__("D_00199128");
+extern char k4_1AAC[] __asm__("D_0016EE58");
+extern char k5_1AAC[] __asm__("D_00199C78");
+extern "C" void fn_B11C_1AAC(O_1AAC *t) __asm__("func_000A1AAC");
+extern "C" void fn_B11C_1AAC(O_1AAC *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_1AAC;
+    RC_1AAC *r = t->p84;
+    *b = k2_1AAC;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_1AAC;
+    t->vt0 = k5_1AAC;
+    t->vt8 = k4_1AAC;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1AAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1B48);
 
@@ -1984,7 +2007,30 @@ void func_000A1D2C(s32 arg0, s32 arg1) {
 #if FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1D50);
 
+#if FW_VERSION == 100
+struct RC_1DC0 { void (**vt)(RC_1DC0 *); int cnt; };
+struct O_1DC0 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_1DC0 *p84; };
+extern char k1_1DC0[] __asm__("D_00130148");
+extern char k2_1DC0[] __asm__("D_001990E8");
+extern char k3_1DC0[] __asm__("D_00199128");
+extern char k4_1DC0[] __asm__("D_0016EE58");
+extern char k5_1DC0[] __asm__("D_00199C78");
+extern "C" void fn_B11C_1DC0(O_1DC0 *t) __asm__("func_000A1DC0");
+extern "C" void fn_B11C_1DC0(O_1DC0 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_1DC0;
+    RC_1DC0 *r = t->p84;
+    *b = k2_1DC0;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_1DC0;
+    t->vt0 = k5_1DC0;
+    t->vt8 = k4_1DC0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1DC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1E5C);
 
