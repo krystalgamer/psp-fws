@@ -56,7 +56,15 @@ s32 _ZN14Class_000644E8D1Ev(s32 arg0) {
     return func_00025708(M2C_FIELD(arg0, s32 *, 4));
 }
 
+#if FW_VERSION == 100
+extern "C" void _ZN14Class_000644E8D0Ev(s32 arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644E8;
+    func_00025708(M2C_FIELD(arg0, s32 *, 4));
+    operator delete((void *) arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", _ZN14Class_000644E8D0Ev);
+#endif
 
 void func_0001DB9C(void) {
 
