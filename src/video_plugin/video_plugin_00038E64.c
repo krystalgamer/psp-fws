@@ -449,7 +449,20 @@ s32 func_0003ECCC(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ED1C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EDB8);
+extern "C" s32 func_0003EDB8(s32 a0, s32 a1) {
+    CMsg msg;
+    s32 r = 0;
+    if (*(s32 *)(a0 + 0x70) != 1) {
+        r = -1;
+    } else {
+        msg.type = 2;
+        msg.arg0 = a1;
+        msg.arg1 = 0;
+        msg.arg2 = 0;
+        ((CMsgQue *)(a0 + 0x14))->Push(&msg);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
 

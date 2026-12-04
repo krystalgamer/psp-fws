@@ -997,7 +997,21 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_000446E8D1Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_000446E8D0Ev);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002FFE0);
+extern "C" s32 SurfaceLock_2FFE0(s32) __asm__("_ZN3paf7Surface4LockEv");
+extern "C" void SurfaceUnlock_2FFE0(s32) __asm__("_ZN3paf7Surface6UnlockEv");
+extern "C" void func_0002FFE0(s32 a0) {
+    s32 *p = (s32 *)SurfaceLock_2FFE0(*(s32 *)(a0 + 0x420));
+    if (p != 0) {
+        s32 i = 0xBF;
+        p += 0xF000;
+        do {
+            i--;
+            *p++ = 0;
+        } while (i != -1);
+    }
+    SurfaceUnlock_2FFE0(*(s32 *)(a0 + 0x420));
+    *(u8 *)(a0 + 0x414) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00030040);
 
