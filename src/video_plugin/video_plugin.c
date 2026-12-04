@@ -2290,9 +2290,39 @@ void func_00004F3C(s32 *arg0, s32 arg1) {
     ((paf::SurfaceRCPtr<Rc_00005294> *) arg0)->AddRef();
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00004F5C(s32 a, s32 b) {
+    paf::SurfaceRCPtr<Rc_00005294> *t = (paf::SurfaceRCPtr<Rc_00005294> *)a;
+    Rc_00005294 *p = (Rc_00005294 *)b;
+    if (t->ptr != p) {
+        if (t->ptr != 0) {
+            if (--t->ptr->refCount <= 0) delete t->ptr;
+        }
+        t->ptr = p;
+        t->AddRef();
+    }
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004F5C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00004FD4(s32 a, s32 b) {
+    paf::SurfaceRCPtr<Rc_0000504C> *t = (paf::SurfaceRCPtr<Rc_0000504C> *)a;
+    Rc_0000504C *p = (Rc_0000504C *)b;
+    if (t->ptr != p) {
+        if (t->ptr != 0) {
+            if (--t->ptr->refCount <= 0) delete t->ptr;
+        }
+        t->ptr = p;
+        t->AddRef();
+    }
+    return a;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004FD4);
+#endif
 
 template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef() {
     if (this->ptr != 0) {
