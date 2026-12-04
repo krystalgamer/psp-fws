@@ -1816,7 +1816,13 @@ void func_000A1CB4(s32 arg0, s32 arg1, void* arg2) {
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
+s32 func_000A1CD0(char *p, s32 *q) __asm__("func_000A1CD0");
+s32 func_000A1CD0(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC(d, v); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1CD0);
+#endif
 
 s32 func_000A1D04(void *arg0, s32 arg1) {
     func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));
@@ -1909,7 +1915,13 @@ void func_000A1FC8(s32 arg0, s32 arg1, void* arg2) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
+s32 func_000A1FE4(char *p, s32 *q) __asm__("func_000A1FE4");
+s32 func_000A1FE4(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC(d, v); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1FE4);
+#endif
 
 s32 func_000A2018(void *arg0, s32 arg1) {
     func_0000C8BC(arg1, M2C_FIELD(arg0, s32 *, 0x84));

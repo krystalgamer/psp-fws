@@ -273,9 +273,21 @@ s32 func_00121B0C(u8 *p) { u16 b[3]; b[0] = 6; b[1] = 0; b[2] = 0; f448c_(*(void
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121B0C);
 #endif
 
+#if FW_VERSION == 100
+s32 f448c_(void *, void *) __asm__("func_0012448C");
+s32 func_00121B40(u8 *p) __asm__("func_00121B40");
+s32 func_00121B40(u8 *p) { u16 b[3]; b[0] = 11; b[1] = 0; b[2] = 0; f448c_(*(void **) (p + 0x78), b); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121B40);
+#endif
 
+#if FW_VERSION == 100
+s32 f448c_(void *, void *) __asm__("func_0012448C");
+s32 func_00121B74(u8 *p) __asm__("func_00121B74");
+s32 func_00121B74(u8 *p) { u16 b[3]; b[0] = 10; b[1] = 0; b[2] = 0; f448c_(*(void **) (p + 0x78), b); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121B74);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121BA8);
 

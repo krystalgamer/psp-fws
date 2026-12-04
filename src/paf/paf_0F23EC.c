@@ -116,7 +116,13 @@ void paf::PhText::RemoveAllAttrs() {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00106E84(void *) __asm__("func_00106E84");
+s32 func_000961D0(char *p) __asm__("func_000961D0");
+s32 func_000961D0(char *p) { s32 r = 0; void *q = *(void **)(p + 0x1E8); if (q) r = func_00106E84(q); return r; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0F23EC", func_000961D0);
+#endif
 
 float paf::PhText::GetTextWidth() const {
     float r = 0.0f;

@@ -15,7 +15,14 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C3B0);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EA14);
 #endif
 
+#if FW_VERSION == 100
+void *g1_(void *) __asm__("func_0002EB64");
+void h1_(void *, void *) __asm__("func_0002C590");
+void func_0002EAC8(void *a) __asm__("func_0002EAC8");
+void func_0002EAC8(void *a) { void *r = g1_(a); if (r) h1_(a, r); }
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EAC8);
+#endif
 
 #if FW_VERSION < 260
 void func_0002EB0C(void *arg0) __asm__("func_0002EB0C");

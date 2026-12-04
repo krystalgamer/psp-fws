@@ -415,7 +415,13 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BE48);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103674);
 #endif
 
+#if FW_VERSION == 100
+void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
+s32 func_00103774(char *p, s32 *q) __asm__("func_00103774");
+s32 func_00103774(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC(d, v); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103774);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000FC7F0);
@@ -464,7 +470,13 @@ s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103B0C);
 
+#if FW_VERSION == 100
+void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");
+s32 func_00103B74(char *p, s32 *q) __asm__("func_00103B74");
+s32 func_00103B74(char *p, s32 *q) { u32 *s = (u32 *)(p + 0x20); char *d = p + 0x84; s32 v = *q; s[1] |= 0x8000; func_0000C8BC(d, v); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103B74);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103BA8);
 
