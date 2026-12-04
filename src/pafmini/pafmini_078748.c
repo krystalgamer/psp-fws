@@ -2594,7 +2594,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ED1C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ED90);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_000A91E4(void *arg0) {
+    func_0000AC60((s32) ((char *) arg0 + 0x6C), 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A91E4);
+#endif
 
 int paf::Surface::AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const &clut) {
     int r = 0x66;

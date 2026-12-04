@@ -399,7 +399,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EECCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE738);
 
+#if FW_VERSION == 100
+void func_000BE764(s32 arg0, s32 arg1, s32 arg2) {
+    func_000BE784(arg0, arg1, 0, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE764);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE784);
 

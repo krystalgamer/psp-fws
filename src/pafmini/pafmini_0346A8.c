@@ -1700,7 +1700,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041BE0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041C8C);
 #endif
 
+#if FW_VERSION == 100
+void func_00041D80(void *arg0) {
+    func_00041E00(M2C_FIELD(arg0, float *, 0x10));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041D80);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041DA0);
 
@@ -4605,15 +4611,36 @@ void func_00055B44(struct Unk_func_00055B44_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 SetStyle_b(void *, int, bool) __asm__("_ZN3paf9PhSRender8SetStyleEib");
+void func_00055B4C(void *arg0, int arg1, bool arg2) {
+    SetStyle_b((char *) arg0 + 8, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055B4C);
+#endif
 
 void func_00055B6C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 SetStyle_f(void *, int, float) __asm__("_ZN3paf9PhSRender8SetStyleEif");
+void func_00055B88(void *arg0, int arg1, float arg2) {
+    SetStyle_f((char *) arg0 + 8, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055B88);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 SetStyle_v(void *, int, void *) __asm__("_ZN3paf9PhSRender8SetStyleEiRK4vec4");
+void func_00055BA4(void *arg0, int arg1, void *arg2) {
+    SetStyle_v((char *) arg0 + 8, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055BA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055BC0);
 
@@ -4651,13 +4678,27 @@ void func_00055DBC(struct Unk_vt_func_00055DBC_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
+#if FW_VERSION == 100
+extern "C" s32 GetStyle_b(void *, int, void *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRb");
+void func_00055DE0(void *arg0, int arg1, void *arg2) {
+    GetStyle_b((char *) arg0 + 8, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055DE0);
+#endif
 
 void func_00055DFC(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 GetStyle_f(void *, int, void *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRf");
+void func_00055E18(void *arg0, int arg1, void *arg2) {
+    GetStyle_f((char *) arg0 + 8, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E18);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E34);
 
@@ -5247,7 +5288,13 @@ void func_00070A44(void **arg0, s32 arg1, void **arg2) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00070AB4(s32 arg0, s32 arg1, s32 arg2) {
+    func_000705F8(arg2, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070AB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00070AD4);
 #endif

@@ -2406,7 +2406,14 @@ void func_0000A8F8(void **arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini", func_000340C4);
 #endif
 
+#if FW_VERSION == 100
+void func_0000A8D8(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    func_0000B004(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A8D8);
+#endif
 
 #if FW_VERSION == 282
 void func_0000A8F8(void **arg0, void *arg1) {

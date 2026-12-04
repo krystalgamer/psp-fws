@@ -254,11 +254,23 @@ s32 png_get_user_height_max(struct Unk_png_get_user_height_max_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00020D70(void *arg0) {
+    func_00020D90(arg0, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020D70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020D90);
 
+#if FW_VERSION == 100
+void func_00020E18(void *arg0) {
+    func_00020E38(arg0, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020E18);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_00020E38);
 
@@ -1219,7 +1231,13 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0002F2E8);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000502A8);
 
+#if FW_VERSION == 100
+void func_000503C0(s32 arg0, s32 arg1, s32 arg2) {
+    func_000502A8(arg0, 0xF, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000503C0);
+#endif
 #endif
 
 #if FW_VERSION == 250

@@ -1460,7 +1460,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B11C);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B1B8);
 
+#if FW_VERSION == 100
+void func_0008B25C(void *arg0, s32 arg1, bool arg2) {
+    func_000551B8((char *) arg0 + 0x20, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B25C);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1561,7 +1567,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B430);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B4CC);
 
+#if FW_VERSION == 100
+void func_0008B570(void *arg0, s32 arg1, bool arg2) {
+    func_000551B8((char *) arg0 + 0x20, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B570);
+#endif
 
 void func_0008B590(s32 arg0) {
     func_0003DE84(arg0 + 0x20);
@@ -1678,7 +1690,13 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000748F0);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0007499C);
 #endif
 
+#if FW_VERSION == 100
+void func_000749E4(void *arg0, s32 arg1, bool arg2) {
+    func_00049FE8(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000749E4);
+#endif
 
 #if FW_VERSION < 282
 void func_00074A04(struct Unk_func_00074A04_0 *arg0) {
