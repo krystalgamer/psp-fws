@@ -202,7 +202,29 @@ s32 func_0001DE54_v100(s32 a0, s32 *a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001DE54);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 CItemList_Get2(s32, s32) __asm__("func_00025B20");
+extern s32 D_000CD700[];
+
+s32 FindItem_254FC(s32 arg0, s32 *arg1) __asm__("func_000254FC");
+s32 FindItem_254FC(s32 arg0, s32 *arg1) {
+    s32 r = 0;
+    s32 i;
+    s32 n = D_000CD700[1];
+    for (i = 0; i < n; i++) {
+        r = CItemList_Get2((s32) D_000CD700, i);
+        if (*(s32 *) r == arg0) {
+            *arg1 = i;
+            return r;
+        }
+        r = 0;
+    }
+    *arg1 = i;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000254FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002558C);
 
@@ -275,7 +297,29 @@ void func_00025D0C(void *arg0) {
 Class_00064670::~Class_00064670() {
 }
 
+#if FW_VERSION == 100
+extern "C" s32 CItemList_Get(s32, s32) __asm__("func_000265A8");
+extern s32 D_000CD70C[];
+
+s32 FindItem_25D5C(s32 arg0, s32 *arg1) __asm__("func_00025D5C");
+s32 FindItem_25D5C(s32 arg0, s32 *arg1) {
+    s32 r = 0;
+    s32 i;
+    s32 n = D_000CD70C[1];
+    for (i = 0; i < n; i++) {
+        r = CItemList_Get((s32) D_000CD70C, i);
+        if (*(s32 *) (r + 0x30) == arg0) {
+            *arg1 = i;
+            return r;
+        }
+        r = 0;
+    }
+    *arg1 = i;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025D5C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_00064670);
 
