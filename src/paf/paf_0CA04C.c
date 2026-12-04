@@ -1989,7 +1989,25 @@ s32 func_000DE2E0(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DE3B8_v100);
+s16 func_000DE3B8_v100(void) {
+    s16 r = -1;
+    if (D_001762FA & 1) {
+        r = func_000D4AB0(3);
+    }
+    if (D_001762FA & 2) {
+        r = func_000D4AB0(4);
+    }
+    if (D_001762FA & 4) {
+        r = func_000D4AB0(6);
+    }
+    if (D_001762FA & 8) {
+        r = func_000D4AB0(5);
+    }
+    if (D_001762FA & 0x10) {
+        r = func_000D4AB0(7);
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DE488);
 
