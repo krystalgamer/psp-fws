@@ -685,10 +685,25 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005F880 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_0005F880 : public Class_0005FDD0, public Class_00060900 {
+public:
+    virtual ~Class_0005F880();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+#else
 class Class_0005F880 : public Class_00060928 {
 public:
     virtual ~Class_0005F880();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
