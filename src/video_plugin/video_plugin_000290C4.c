@@ -363,9 +363,154 @@ s32 func_0002A20C(void *arg0, u32 arg1) {
 
 
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002E8CC_a(...) __asm__("func_0002E8CC");
+extern "C" s32 func_0002EA60_a(...) __asm__("func_0002EA60");
+extern "C" s32 func_0002EB28_a(...) __asm__("func_0002EB28");
+extern "C" s32 func_00029F7C_a(...) __asm__("func_00029F7C");
+extern "C" s32 func_0002EE78_a(...) __asm__("func_0002EE78");
+extern "C" s32 func_0002EF04_a(...) __asm__("func_0002EF04");
+extern "C" s32 func_0002EFD8_a(...) __asm__("func_0002EFD8");
+extern "C" void func_0002AF60_a(...) __asm__("func_0002AF60");
+extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+extern const char D_00043BFC[];
+extern const char D_00043C04[];
+extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
+    s32 a, b, c, d;
+    s32 r;
+    void *q;
+    void *n;
+    void *p;
+    s32 i;
+    new ((void *) ((s32) (arg0 + 0x20))) Class_00043F20();
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    d = 0;
+    sce_paf_private_memcpy((u8 *) arg0 + 0x2C, arg1, 5);
+    M2C_FIELD(arg0, u8 *, 0x31) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    r = func_0002E8CC_a(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    r = func_0002EA60_a((u8 *) arg0 + 4, (u8 *) arg0 + 0x4C);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    if (sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043C04, 4) != 0) {
+        M2C_FIELD(arg0, s32 *, 0) = 3;
+        goto fail;
+    }
+    r = func_0002EB28_a((u8 *) arg0 + 4, (u8 *) arg0 + 0xC);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    p = operator new(0x1C);
+    new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
+    M2C_FIELD(arg0, void **, 0x1C) = p;
+    r = func_00029F7C_a(arg0, p);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    r = func_0002EE78_a((u8 *) arg0 + 4, &c, a, b);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    r = func_0002EF04_a(&d, c, a, b);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    for (i = 0; i < c; i++) {
+        q = operator new(0xC);
+        r = func_0002EFD8_a((u8 *) arg0 + 4, i, d, a, b, q);
+        M2C_FIELD(arg0, s32 *, 0) = r;
+        if (r != 0) {
+            operator delete(q);
+            goto fail;
+        }
+        if (M2C_FIELD(q, s32 *, 8) > 0) {
+            n = operator new(4);
+            M2C_FIELD(n, void **, 0) = q;
+            func_0002AF60_a((u8 *) arg0 + 0x20, n);
+        } else {
+            operator delete(q);
+        }
+    }
+    goto done;
+fail:
+    func_0002A138((s32) arg0);
+done:
+    func_0002EFB8(d);
+    func_0002DFC8((s32 *) b);
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A21C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
+    s32 a, b, c, d;
+    s32 r;
+    void *q;
+    void *n;
+    void *p;
+    s32 i;
+    new ((void *) ((s32) (arg0 + 0x20))) Class_00043F20();
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    d = 0;
+    sce_paf_private_memcpy((u8 *) arg0 + 0x2C, arg1, 5);
+    M2C_FIELD(arg0, u8 *, 0x31) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    r = func_0002E8CC_a(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    r = func_0002EA60_a((u8 *) arg0 + 4, (u8 *) arg0 + 0x4C);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    if (sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp((u8 *) arg0 + 0x4C, D_00043C04, 4) != 0) {
+        M2C_FIELD(arg0, s32 *, 0) = 3;
+        goto fail;
+    }
+    r = func_0002EB28_a((u8 *) arg0 + 4, (u8 *) arg0 + 0xC);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    p = operator new(0x1C);
+    new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
+    M2C_FIELD(arg0, void **, 0x1C) = p;
+    r = func_00029F7C_a(arg0, p);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    r = func_0002EE78_a((u8 *) arg0 + 4, &c, a, b);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    r = func_0002EF04_a(&d, c, a, b);
+    M2C_FIELD(arg0, s32 *, 0) = r;
+    if (r != 0) goto fail;
+    for (i = 0; i < c; i++) {
+        q = operator new(0xC);
+        r = func_0002EFD8_a((u8 *) arg0 + 4, i, d, a, b, q);
+        M2C_FIELD(arg0, s32 *, 0) = r;
+        if (r != 0) {
+            operator delete(q);
+            goto fail;
+        }
+        if (M2C_FIELD(q, s32 *, 8) > 0) {
+            n = operator new(4);
+            M2C_FIELD(n, void **, 0) = q;
+            func_0002AF60_a((u8 *) arg0 + 0x20, n);
+        } else {
+            operator delete(q);
+        }
+    }
+    goto done;
+fail:
+    func_0002A138((s32) arg0);
+done:
+    func_0002EFB8(d);
+    func_0002DFC8((s32 *) b);
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A43C);
+#endif
 
 void func_0002A65C(s32 **arg0) {
     *arg0 = &D_00043F70;
