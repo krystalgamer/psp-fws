@@ -110,7 +110,25 @@ void sceKernelAssert(s32 test, s32 lvl) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot", func_00000554);
+s32 func_00000554(char *dst, const char *src, s32 len)
+{
+    s32 i;
+
+    for (i = 0; i < len; i++, src++) {
+        if (*src == ' ' || *src == '\t')
+            continue;
+        break;
+    }
+    for (; i < len; i++) {
+        if ((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_') {
+            *dst++ = *src++;
+            continue;
+        }
+        break;
+    }
+    *dst = '\0';
+    return i;
+}
 
 u32 func_00000684(char **pp) {
     char *p = *pp;
