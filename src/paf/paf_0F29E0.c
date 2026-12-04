@@ -1691,7 +1691,13 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1AAC);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1B48);
 
+#if FW_VERSION == 100
+void func_000A1BEC(void *arg0, s32 arg1, bool arg2) {
+    func_00069234((char *) arg0 + 0x20, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1BEC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -1792,7 +1798,13 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1DC0);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1E5C);
 
+#if FW_VERSION == 100
+void func_000A1F00(void *arg0, s32 arg1, bool arg2) {
+    func_00069234((char *) arg0 + 0x20, arg1, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000A1F00);
+#endif
 
 void func_000A1F20(s32 arg0) {
     func_000C2580(arg0 + 0x20);

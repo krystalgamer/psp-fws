@@ -884,6 +884,19 @@ void func_000E9100(struct Unk_func_000E9100_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk14 = 0x100;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE);
+void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 var_a2;
+
+    var_a2 = arg2;
+    if (var_a2 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x70)));
+        func_000FF148(temp_v0, arg0);
+        var_a2 = temp_v0;
+    }
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(arg0, arg1, var_a2);
+    arg0->unk0 = &D_0019A7B8;
+    arg0->unk14 = 0x100;
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E3F8);
