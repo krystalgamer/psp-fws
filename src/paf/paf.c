@@ -2737,7 +2737,21 @@ int PSJSExec::RegistExecTopPriority(void (*cb)(void*, void*, void*, bool), void 
 INCLUDE_ASM("nonmatchings/paf", func_00010420);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00010904);
+#else
+s32 func_00010904(void **arg0, void (*arg1)(void *, void *, void *, u8), void *arg2, void *arg3, void *arg4) {
+    s32 var_v1;
+    void *temp_v0;
+
+    temp_v0 = *arg0;
+    var_v1 = -1;
+    if (temp_v0 != NULL) {
+        var_v1 = func_00011178(temp_v0, arg1, arg2, arg3, arg4, 1);
+    }
+    return var_v1;
+}
+#endif
 
 int PSJSExec::RegistFinalExecWithClearSync(void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c) {
     int r = -1;

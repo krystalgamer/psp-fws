@@ -6870,6 +6870,9 @@ extern M2C_UNK D_00191190;
 extern M2C_UNK D_001911A4;
 extern M2C_UNK D_00192C90;
 extern M2C_UNK D_00192EFC;
+#if FW_VERSION == 100
+extern M2C_UNK D_001946AC;
+#endif
 extern s32 D_00196E48;
 extern M2C_UNK D_00196FCC;
 extern M2C_UNK D_0019705C;
@@ -7653,6 +7656,9 @@ void func_00010700(void);
 M2C_UNK func_0001071C(...);
 void func_00010774(s32 arg0);
 M2C_UNK func_00010790(...);
+#if FW_VERSION == 100
+s32 func_00010904(void **arg0, void (*arg1)(void *, void *, void *, u8), void *arg2, void *arg3, void *arg4);
+#endif
 M2C_UNK func_00010B58(s32, M2C_UNK, M2C_UNK);
 int func_00011014(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int, bool);
 int func_00011178(void *, void (*)(void*, void*, void*, bool), void *, void *, void *, int);
@@ -8132,6 +8138,12 @@ s32 func_000544E4(s32, s32);
 s32 func_00054588(void *arg0);
 s32 func_000549F8(s32);
 s32 func_00054BBC(s32, s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_00054C7C(s32 arg0, void *arg1, s32 *arg2);
+#endif
+#if FW_VERSION == 100
+s32 func_000551E4(s32 arg0, void *arg1, s32 *arg2);
+#endif
 u8 func_00055210(void *arg0);
 s32 func_00055224(void *arg0);
 s32 func_00055238(void *arg0);
@@ -8198,6 +8210,15 @@ void func_0005C508(struct Unk_vt_func_0005C508_arg0 **arg0, struct Unk_vt_func_0
 M2C_UNK func_0005CB58(...);
 s32 func_0005FEFC(s32 arg0);
 s32 func_0005FFE0(s32, s32, s32, s32);
+#if FW_VERSION == 100
+void func_0006290C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+#if FW_VERSION == 100
+void func_00063158(void *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION == 100
+void func_00063238(s32 arg0, void *arg1, s32 arg2);
+#endif
 void func_000633D0(void *arg0);
 void func_000633E4(void *arg0);
 void func_000633F8(void *arg0);
@@ -8487,6 +8508,9 @@ s32 func_0009DF34(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 s32 func_0009E0FC(s32 arg0, void *arg1, float *arg2);
 #endif
+#if FW_VERSION == 100
+s32 func_0009E13C(s32 arg0, void *arg1, s32 *arg2);
+#endif
 M2C_UNK func_0009E980(...);
 M2C_UNK func_0009EA54(...);
 void func_0009EAD4(struct Unk_func_0009EAD4_0 *arg0);
@@ -8536,6 +8560,9 @@ void func_000A99B4(s32 arg0, struct Unk_func_000A99B4_1 *arg1);
 s32 func_000AA884(s32);
 void func_000AABD0(s32 arg0, struct Unk_func_000AABD0_1 *arg1, M2C_UNK arg2);
 void func_000AB98C(s32 arg0, struct Unk_func_000AB98C_1 *arg1, M2C_UNK arg2);
+#if FW_VERSION == 100
+s32 func_000ABC9C(s32, s32, s32, s32);
+#endif
 s32 func_000AC348(struct Unk_func_000AC348_0 *arg0, s32 arg1);
 void func_000AC5C4(void);
 void func_000AC5CC(void *arg0, s8 arg1, s32 arg2);
