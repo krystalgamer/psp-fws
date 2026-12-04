@@ -3,6 +3,31 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+extern u8 Q88_DC __asm__("D_001360DC");
+extern s16 Q88_DE __asm__("D_001360DE");
+extern s16 Q88_E2 __asm__("D_001360E2");
+extern s16 Q88_6CDC __asm__("D_00136CDC");
+extern u16 Q88_6CDCu __asm__("D_00136CDC");
+extern s16 Q88_6CDA __asm__("D_00136CDA");
+extern s16 Q88_7BEE __asm__("D_00137BEE");
+extern s16 Q88_1A __asm__("D_00137E1A");
+extern u16 Q88_1Au __asm__("D_00137E1A");
+extern u8 Q88_1Ab __asm__("D_00137E1A");
+extern s16 Q88_1C __asm__("D_00137E1C");
+extern u16 Q88_1Cu __asm__("D_00137E1C");
+extern u8 Q88_1Cb __asm__("D_00137E1C");
+extern u8 Q88_C63 __asm__("D_00136C63");
+extern u8 Q88_5E2E[] __asm__("D_00135E2E");
+extern u8 Q88_7BEA[] __asm__("D_00137BEA");
+extern u8 Q88_6157[] __asm__("D_00136157");
+extern u8 Q88_6176[] __asm__("D_00136176");
+extern "C" void func_000D9804_h(void) __asm__("func_000D9804");
+extern "C" void func_000C67B8_h(s32) __asm__("func_000C67B8");
+extern "C" void func_000AF91C_h2(void *, void *) __asm__("func_000AF91C");
+extern "C" void func_000AF7DC_h(void *, s32) __asm__("func_000AF7DC");
+extern "C" void func_000C69E4_h2(void) __asm__("func_000C69E4");
+extern "C" void func_000D1508_v100(void) __asm__("func_000D1508");
+
 struct Q88V { s16 p[5]; u16 a; };
 extern s16 Q88_BE __asm__("D_001360BE");
 extern u16 Q88_BEu __asm__("D_001360BE");
@@ -404,7 +429,33 @@ void func_000B36C8(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1508);
+void func_000D1508_v100(void) {
+    if (Q88_108 == 0) {
+        Q88_6CDC = 1, func_000D9804_h();
+        func_000C67B8_h(0);
+        if (Q88_BC < 10) {
+            func_000AF91C_h2(Q88_5E2E, Q88_7BEA);
+            func_000C67B8_h(1);
+        }
+        func_000AF7DC_h(Q88_6157, 0x1F);
+        func_000AF7DC_h(Q88_6176, 0x20);
+        Q88_7BEE = 2;
+        Q88_6CDA = Q88_BC1, func_000C69E4_h2();
+        if (Q88_BC1 == Q88_DC) {
+            Q88_DE = Q88_1Au;
+            Q88_E2 = Q88_1Cu;
+            if (Q88_1C > 0 && Q88_1C < 17 && Q88_1A <= Q88_1C) {
+                if (Q88_1A == 0) Q88_1A = 1;
+                Q88_C63 = ((Q88_1Cb - 1) << 4) | (Q88_1Ab - 1);
+            } else {
+                Q88_C63 = 0;
+            }
+        }
+        Q88_108 = Q88_6CDCu;
+        func_000C67B8_h(0);
+        Q88_106 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D16AC);
 

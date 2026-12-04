@@ -4,6 +4,20 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+extern "C" s32 func_000DA8CC_h(s32, s32) __asm__("func_000DA8CC");
+extern "C" s32 func_000DA96C_h(s32) __asm__("func_000DA96C");
+extern "C" s32 func_000DA9D8_h(s32) __asm__("func_000DA9D8");
+extern "C" s32 func_000D04F8_v100(u8, u8, u8, u8 *) __asm__("func_000D04F8");
+
+struct Q88Y { u8 p[4]; s16 h4; u8 q[0x22]; u16 h28; u8 r[2]; u8 *p2C; };
+extern Q88Y *Q88_B8y __asm__("D_001362B8");
+extern u16 Q88_8090 __asm__("D_00138090");
+extern s16 Q88_627E __asm__("D_0013627E");
+extern "C" void func_000CFF6C_h(void) __asm__("func_000CFF6C");
+extern "C" s32 func_000E0828_h(s32) __asm__("func_000E0828");
+extern "C" void func_000CFFD8_h(s32, s32) __asm__("func_000CFFD8");
+extern "C" void func_000D0364_v100(void) __asm__("func_000D0364");
+
 extern s16 Q88_BE __asm__("D_001360BE");
 extern u16 Q88_BEu __asm__("D_001360BE");
 extern s16 Q88_C4 __asm__("D_001360C4");
@@ -714,9 +728,68 @@ void func_000D0310_v100(void) {
     Q88_15 = 0, func_000DFA40_hx();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D0364);
+void func_000D0364_v100(void) {
+    s16 i;
+    u8 *p;
+    s16 len;
+    s16 sv;
+    s16 ch;
+    s16 k;
+    s16 fl;
+    p = Q88_B8y->p2C;
+    len = Q88_B8y->h28;
+    fl = Q88_B8y->h4 == 1;
+    if (p != 0) {
+        if (len == 0) return;
+        Q88_15 = 1, func_000CFF6C_h();
+        sv = Q88_8090;
+        i = 0;
+        k = 0;
+        do {
+            if (i >= len) break;
+            if (func_000E0828_h(p[i])) {
+                ch = (p[i] << 8) + p[i + 1];
+                i += 2;
+            } else {
+                ch = p[i];
+                i++;
+            }
+            func_000CFFD8_h(ch, fl);
+        } while ((s16)(k = k + 1) < Q88_627E);
+        Q88_8090 = sv;
+        Q88_15 = 0, func_000DFA40_hx();
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D04F8);
+s32 func_000D04F8_v100(u8 a, u8 b, u8 c, u8 *out) {
+    s32 r;
+    if (func_000DA8CC_h(b, c)) {
+        if ((a == 0xDE && c == 0xDE) || (a == 0xDF && c == 0xDF)) {
+            r = 0;
+            goto end;
+        }
+        out[0] = b;
+        out[1] = a;
+        r = 2;
+        goto end;
+    } else {
+        if ((a == 0xDE && func_000DA96C_h(b)) || (a == 0xDF && func_000DA9D8_h(b))) {
+            out[0] = b;
+            out[1] = a;
+            r = 2;
+            goto end;
+        }
+        if (a == 0xDE && b == 0xAF) {
+            out[0] = 0xC2;
+            out[1] = 0xDE;
+            r = 2;
+            goto end;
+        }
+        r = 0;
+    }
+end:
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D0694);
 
