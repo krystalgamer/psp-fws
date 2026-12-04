@@ -750,14 +750,32 @@ public:
     virtual ~Class_00064AA0();
     virtual void vf5();
 };
+
+class Class_00064B30 : public Class_00064400, public Class_00064420 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    W8 m4C;
+    Class_000493E0 m54;
+    u8 pad58[0x88 - 0x58];
+    Cx_00064AD8 m88;
+    virtual ~Class_00064B30();
+    virtual void vf5();
+};
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00064B30 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00064B30 : public Class_00064400 {
 public:
     virtual ~Class_00064B30();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
