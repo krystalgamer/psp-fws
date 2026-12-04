@@ -17,7 +17,24 @@ void func_000246F0(void) {
 
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0002439C(s32, s32);
+extern "C" void func_00025F58(s32);
+extern "C" s32 func_000246F8_v100(s32 *a0) __asm__("func_000246F8");
+s32 func_000246F8_v100(s32 *a0) {
+    s32 b[4];
+    b[0] = 0;
+    b[1] = 0;
+    b[2] = 0;
+    b[3] = 0;
+    func_0002439C((s32)(a0 + 5), (s32)b);
+    func_00025F58(a0[1]);
+    a0[1] = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_000246F8);
+#endif
 
 void func_00024758(void) {
 
