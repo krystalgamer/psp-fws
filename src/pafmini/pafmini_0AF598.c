@@ -1567,7 +1567,69 @@ void func_000B7700(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B7700);
 #endif
 
+#if FW_VERSION == 100
+struct S77P { u8 _0[0x32]; u8 f32; };
+extern struct S77P *Q77_P10 __asm__("D_00134810");
+struct S77C { s16 h; s16 h2; };
+extern struct S77C *Q77_CC __asm__("D_001348CC");
+struct S77A { s32 w0; s16 h4; s16 h6; };
+extern struct S77A *Q77_C8 __asm__("D_001348C8");
+extern s16 Q77_F8 __asm__("D_001348F8");
+extern s16 Q77_D6 __asm__("D_001348D6");
+extern u16 Q77_D6u __asm__("D_001348D6");
+extern s16 Q77_FA __asm__("D_001348FA");
+extern u8 Q77_T[] __asm__("D_00135DDC");
+extern u8 Q77_T1[] __asm__("D_00135DDD");
+extern u8 Q77_E4[] __asm__("D_001348E4");
+extern u8 *Q77_D4 __asm__("D_00135DD4");
+extern "C" s16 f77_a(void) __asm__("func_000B7BA4");
+extern "C" s16 f77_b(s16, s16, s16) __asm__("func_000B7C38");
+extern "C" s16 f77_c(s16, s16, s16, s16) __asm__("func_000B7CDC");
+extern "C" s16 f77_d(s16, s16, s16) __asm__("func_000B7A00");
+extern "C" s16 f77_e(u16, s16) __asm__("func_000B58B8");
+extern "C" s32 f77_f(u8 *, u8 *) __asm__("func_000AFADC");
+extern "C" s32 func_000B7740_v100(s16) __asm__("func_000B7740");
+s32 func_000B7740_v100(s16 a) {
+    u8 b2;
+    s16 i, w6, w8, A, C, E;
+    u8 sv;
+    s32 ret;
+    sv = Q77_P10->f32;
+    Q77_F8 = 1;
+    Q77_D6 = 0; if ((s16)f77_a() == -1) { ret = -1; goto end; }
+    A = 1;
+    i = 0;
+    E = Q77_C8[Q77_FA].h4 / 4;
+    for (;; i++) {
+        b2 = Q77_T[i];
+        C = *(u16 *)((u8 *)Q77_CC + A * 4) + *(u16 *)(Q77_D4 + b2 * 2);
+        if (C >= E) { ret = -1; goto end; }
+        w6 = *(u16 *)((u8 *)Q77_CC + C * 4 + 2);
+        if (!f77_b(w6, C, A)) {
+            if (b2 == sv) {
+                w8 = f77_c(a, w6, C, A);
+                if (!w8) { ret = 0; goto end; }
+                if (w8 == -2) goto L792C;
+            }
+            ret = -1; goto end;
+        } else {
+            if (*(s16 *)((u8 *)Q77_CC + C * 4) < 0) goto L792C;
+            A = C;
+        }
+    }
+L792C:
+    if (b2 != sv) Q77_D6 = f77_d(a, 1, C);
+    if (f77_e(Q77_D6u, a) == -1) { ret = -1; goto end; }
+    w8 = f77_f(Q77_T1 + i, Q77_E4);
+    if (w8 == 1) { ret = 0; goto end; }
+    if (w8 == 0) Q77_F8 = 0;
+    ret = -1;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B7740);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B7A00);
 
