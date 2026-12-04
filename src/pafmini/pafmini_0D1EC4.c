@@ -1762,7 +1762,42 @@ e:
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E2180);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E23DC);
+struct W86D { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 n7; u8 pad[0x34]; u8 *f; };
+struct W86S { u16 h0; u16 pad; u8 b4; u8 b5; u8 b6; };
+struct W86B { W86D ec[2]; u8 pad; u8 n; };
+struct W86C { u8 pad[0x88]; u8 n; };
+extern "C" void f_EADAC_w(void *, s32, s32) __asm__("func_000EADAC");
+extern "C" u8 f_EABB8_w(u8 *) __asm__("func_000EABB8");
+extern "C" void f_EAC10_w(u8 *, u8 *, s32) __asm__("func_000EAC10");
+extern "C" void f_EAD3C_w(u8 *, u8 *) __asm__("func_000EAD3C");
+extern "C" s32 func_000E23DC_v100(W86C *a, W86B *b) __asm__("func_000E23DC");
+s32 func_000E23DC_v100(W86C *a, W86B *b) {
+    W86D *dst;
+    W86S *src;
+    u8 *ptr;
+    s32 n;
+    u32 i;
+    b->n = a->n;
+    for (i = 0; i < b->n; i++) {
+        src = (W86S *)(i * 0x4C + (s32)a + 0x8C);
+        dst = &b->ec[i];
+        f_EADAC_w(&b->ec[i], 0, 0x40);
+        dst->h0 = src->h0;
+        dst->n7 = f_EABB8_w((u8 *)src + 0x18);
+        dst->h2 = 0xFF;
+        dst->b4 = src->b4;
+        dst->b5 = src->b5;
+        dst->b6 = src->b6;
+        ptr = (u8 *)a + i * 66;
+        dst->f = ptr;
+        n = f_EABB8_w((u8 *)src + 4) - 3;
+        if (n < 0) n = 0;
+        *ptr = n;
+        if (n > 0) f_EAC10_w(ptr + 1, (u8 *)src + 7, n);
+        f_EAD3C_w(ptr + n + 1, (u8 *)src + 0x18);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E25C0);
 
@@ -2875,7 +2910,49 @@ z:
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB330);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB3AC);
+struct W86W { u8 p[7]; u8 n; u8 d[0x34]; u8 *f; };
+struct W86A { W86W ec[2]; u8 pad; u8 n; };
+extern "C" s32 f_EAC94_w(u8 *, u8 *, u32) __asm__("func_000EAC94");
+extern "C" s32 func_000EB3AC_v100(W86A *a, u8 *b, u32 c) __asm__("func_000EB3AC");
+s32 func_000EB3AC_v100(W86A *a, u8 *b, u32 c) {
+    W86W *p;
+    u8 *q;
+    u32 i;
+    u32 off;
+    u8 len;
+    s32 r;
+    off = 0;
+    for (i = 0; i < a->n; i++) {
+        p = &a->ec[i];
+        q = p->f;
+        if (q == 0) break;
+        if (*q & 0x10) {
+            if (c - off < p->n) {
+                r = 0;
+                goto end;
+            }
+            if (f_EAC94_w(b + off, p->d, p->n) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + p->n;
+        } else {
+            len = p->n;
+            if (c - off < len) {
+                r = 0;
+                goto end;
+            }
+            if (f_EAC94_w(b + off, (u8 *)((*q & 0xF) + (s32)q + 1), len) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + len;
+        }
+    }
+    r = off == c;
+end:
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB570);
 
