@@ -946,7 +946,31 @@ s16 func_000CF374(s16 arg0, s16 arg1, s32 arg2) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CF43C);
+
+void func_000CF43C_d(s16 arg0) __asm__("func_000CF43C");
+void func_000CF43C_d(s16 arg0) {
+    u8 sp2;
+    s16 sp4;
+    s16 sp6;
+
+    sp2 = *(u8 *)(arg0 * 5 + D_0017498C);
+    if (sp2 < 0x10U) {
+        sp6 = 9;
+        sp4 = (u16) arg0 - 1;
+        while (sp4 >= 0) {
+            if (*(u8 *)(sp4 * 5 + D_0017498C) >= 0x10U) {
+                func_000CA2D4(sp2, arg0 * 5 + D_0017498C - 5, D_00174982);
+                break;
+            }
+            sp4 = (u16) sp4 - 1;
+        }
+        func_000CA2D4(4, arg0 * 5 + D_0017498C + 1, sp2 + D_00174982);
+    } else {
+        sp6 = 5;
+        func_000CA2D4(5, arg0 * 5 + D_0017498C, D_00174982);
+    }
+    D_00174982[sp6] = 0;
+}
 
 s32 func_000CF5C8(s32 arg0, s32 arg1) {
     s32 p = arg1;
