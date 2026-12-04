@@ -405,7 +405,21 @@ void func_0003F2F8(struct Unk_func_0003F2F8_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern char D_0004918C[];
+extern "C" void func_00059318_2(s32, s32) __asm__("func_00059318");
+extern "C" void func_0003F378_v100(void *arg0, s32 arg1) __asm__("func_0003F378");
+void func_0003F378_v100(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+    } else {
+        func_0003F09C((s32)D_0004918C, (s32)arg0, arg1);
+        func_00059318_2(M2C_FIELD(arg0, s32 *, 0x18), arg1);
+        func_00059318_2(M2C_FIELD(arg0, s32 *, 0x20), arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003F378);
+#endif
 #endif
 
 #if FW_VERSION == 152
