@@ -2287,6 +2287,7 @@ extern u8 D_00041DE0[];
 extern s32 D_00041E30;
 extern s32 D_00041F08;
 extern s32 D_00041F30;
+extern M2C_UNK D_000421A0;
 extern s32 D_000426E8;
 extern s32 D_00042708;
 extern M2C_UNK D_00042738;
