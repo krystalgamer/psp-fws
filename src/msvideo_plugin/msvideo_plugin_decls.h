@@ -7483,4 +7483,6 @@ extern "C" void func_0000464C(s32);
 extern "C" void func_00003F70_a(s32) __asm__("func_00003F70");
 extern "C" void func_00004C04_a(s32, s32) __asm__("func_00004C04");
 
+extern "C" void func_000250D4_a(s32) __asm__("func_000250D4");
+extern "C" void func_000250F0_a(s32) __asm__("func_000250F0");
 #endif

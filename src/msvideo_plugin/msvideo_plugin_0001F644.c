@@ -97,7 +97,19 @@ s32 func_0002011C(void *arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00020134_v100(s32 a0) __asm__("func_00020134");
+s32 func_00020134_v100(s32 a0) {
+    s32 o = a0 + 0x58;
+    func_000250D4_a(o);
+    *(u8 *)(a0 + 0x78) = 1;
+    *(s32 *)(a0 + 0x7C) = 0;
+    func_000250F0_a(o);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020134);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020180);
 
