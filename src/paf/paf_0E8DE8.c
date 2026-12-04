@@ -7,7 +7,14 @@
 struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[0xC]; u16 f3C; };
 extern struct S_17633C *D_0017633C;
 extern u8 D_00176199;
+extern s16 D_0017615C, D_0017616E, D_0017617A, D_00176152, D_00176154, D_0017810C, D_0017614E;
+extern u16 D_00176150;
 extern "C" {
+s32 func_000EA3B0(s32);
+void func_000F1EC4(void);
+void func_0013BBCC(void);
+void func_000E9550(void);
+void func_000E9380(void);
 s32 func_000E8E98(void *, s32);
 void func_000E9E70(s16);
 s32 func_000EAA8C(s32, s32);
@@ -31,11 +38,34 @@ INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E8E98);
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E92F8);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9380);
+void func_000E9380(void) {
+    D_00176152 = 0;
+    D_00176154 = 0;
+    if (D_0017810C == 1) {
+        D_00176154 = 1;
+    }
+    if (D_0017614E == -1) {
+        if (D_00176150 & 0x200) {
+            D_00176152 = 1;
+        }
+        D_00176150 = D_00176150 & 0xFF;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9414);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9550);
+void func_000E9550(void) {
+    func_000E126C(0);
+    D_0017ACB8 = 0;
+    D_00177EA8 = 0;
+    D_0017613A = 0;
+    D_0017613C = 0;
+    D_0017615C = 0;
+    D_00176156 = 0;
+    D_0017616E = 0;
+    D_00176140 = 0;
+    D_0017617A = 1;
+}
 
 void func_000E95C8(u16 a) { D_0017633C->f3C = a; }
 
@@ -66,7 +96,10 @@ INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA3B0);
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA454);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_0013BBCC);
+void func_0013BBCC(void) {
+    func_000EF684_v100();
+    D_00176156 = 0, func_000FA4F4();
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA4EC);
 
