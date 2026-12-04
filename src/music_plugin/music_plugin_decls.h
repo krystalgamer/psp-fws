@@ -735,14 +735,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_000609C0_2 is data (vptr = label - 8 + 8) */
-class Class_000609C0_2 : public Class_00060C38 {
-public:
-    virtual ~Class_000609C0_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_000609C0_3 is data (vptr = label - 8 + 8) */
 class Class_000609C0_3 : public Class_00060C38 {
 public:
@@ -757,6 +749,38 @@ public:
     Class_00060D20();
     virtual ~Class_00060D20();
 };
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000609C0_2 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_000609C0_2 : public Class_00060B30, public Class_00060D20 {
+public:
+    char pad8[0x2C];
+    Class_0005E098 unk34;
+    char pad38[8];
+    Class_00060C38 unk40;
+    virtual ~Class_000609C0_2();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+};
+#else
+class Class_000609C0_2 : public Class_00060C38 {
+public:
+    virtual ~Class_000609C0_2();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
