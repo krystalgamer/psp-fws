@@ -165,6 +165,7 @@ segments:
       - [0xE8E68, c, paf_0E8DE8]
       - [0xEBFB0, c, paf_13BBE8]
       - [0x1018B8, c, paf_13BBE8_c]
+      - [0x106B00, c, paf_13BBE8_e]
       - [0x106F90, c, paf_13BBE8_d]
       - [0x1077E0, c, paf_14A044]
       - [0x10A9F4, c, paf_100_libc2]

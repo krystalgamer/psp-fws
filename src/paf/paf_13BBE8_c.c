@@ -693,10 +693,4 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106024);
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001066C4);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106878);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106A80);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106BD8);
-
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106DB8);
 #endif
