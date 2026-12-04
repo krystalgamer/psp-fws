@@ -276,7 +276,17 @@ u16 func_000B03DC(u16 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B03DC);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B04A0);
+
+s32 func_000B04A0(s16 arg0, u8 arg1, u8 arg2) {
+    s32 r;
+
+    if (arg0 == 0 && arg1 == 0xB3 && arg2 == 0xDE) {
+        r = 1;
+    } else {
+        r = func_000B0530(arg1, arg2);
+    }
+    return r;
+}
 
 #if FW_VERSION == 100
 s32 func_000B0530(u8 arg0, u8 arg1) {
