@@ -1950,7 +1950,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008AA0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_000087DC);
+void func_000087DC(void) {
+
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000086DC);
@@ -2085,7 +2087,9 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B12C);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini", func_0000ADD0);
+s32 func_0000ADD0(s32 arg0, s32 arg1) {
+    return 0;
+}
 #endif
 
 s32 paf::View::GetModel(char const* cxxp1) const {
@@ -2262,11 +2266,21 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B98C);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B558);
 
-INCLUDE_ASM("nonmatchings/pafmini", func_0000B590);
+void func_0000B590(struct Unk_func_0000C0A0_0 *arg0) {
+    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
+        func_00011C1C(M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_P4)));
+        M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_150_P4)) = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B5C8);
 
-INCLUDE_ASM("nonmatchings/pafmini", func_0000B600);
+void func_0000B600(struct Unk_func_0000C174_0 *arg0) {
+    if (M2C_FIELD(arg0, s32 *, (0x1E0 + LAYOUT_150_P4)) == 0) {
+        func_00011C1C(M2C_FIELD(arg0, s32 *, (0x58 + LAYOUT_150_P4)));
+        M2C_FIELD(arg0, s32 *, (0x58 + LAYOUT_150_P4)) = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B638);
 #endif

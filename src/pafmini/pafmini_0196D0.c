@@ -425,7 +425,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C6D0);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C95C);
+void func_0003C95C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *temp_v1;
+
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000FF7E8;
+    temp_v1 = arg0 + 4;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_000E6030;
+    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    func_00002F1C((s32) temp_v1, arg1);
+    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1333,7 +1344,13 @@ M2C_UNK *func_0001FBBC(void) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D22B4);
 
+#if FW_VERSION == 100
+const char * func_0001FBC8(void) {
+    return (s8 *) " libpng version 1.2.6 - August 15, 2004 (header)\n";
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001FBC8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001FBD4);
 
