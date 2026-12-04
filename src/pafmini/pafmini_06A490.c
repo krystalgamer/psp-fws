@@ -1453,7 +1453,18 @@ void func_0007286C(struct Unk_func_0007286C_0 *arg0) {
     (*temp_a0)->unk28(temp_a0);
 }
 
+#if FW_VERSION == 100
+struct A_00072894 { char pad[0x1C]; void *q; };
+extern "C" int c_00072894(void *) __asm__("func_0004BE34");
+extern "C" int func_00072894_s92(A_00072894 *t) __asm__("func_00072894");
+extern "C" int func_00072894_s92(A_00072894 *t) {
+    int r = 1;
+    if (t->q) r = c_00072894(t->q);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00072894);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000728CC);
 
@@ -2211,7 +2222,19 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C968);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CAB4);
 
+#if FW_VERSION == 100
+struct V_0008CC08 { void **vt; char pad[0xB64 - 4]; s32 x; };
+extern "C" void c_0008CC08(V_0008CC08 *) __asm__("func_0008CFE0");
+extern "C" s32 func_0008CC08_s92(V_0008CC08 *t, s32 a, s32 b) __asm__("func_0008CC08");
+extern "C" s32 func_0008CC08_s92(V_0008CC08 *t, s32 a, s32 b) {
+    if (a != 0xE) return ((s32 (*)(V_0008CC08 *, s32, s32)) t->vt[0x10 / 4])(t, a, b);
+    t->x = b;
+    c_0008CC08(t);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CC08);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CC48);
 
@@ -2297,7 +2320,19 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00076EB8);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000770F8);
 
+#if FW_VERSION == 100
+struct V_00077340 { void **vt; char pad[0xE68 - 4]; s32 x; };
+extern "C" void c_00077340(V_00077340 *) __asm__("func_0008E568");
+extern "C" s32 func_00077340_s92(V_00077340 *t, s32 a, s32 b) __asm__("func_00077340");
+extern "C" s32 func_00077340_s92(V_00077340 *t, s32 a, s32 b) {
+    if (a != 0xE) return ((s32 (*)(V_00077340 *, s32, s32)) t->vt[0x10 / 4])(t, a, b);
+    t->x = b;
+    c_00077340(t);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077340);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9EB0);
 

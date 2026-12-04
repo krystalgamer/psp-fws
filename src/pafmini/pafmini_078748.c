@@ -13,9 +13,29 @@ extern "C" void func_00078748_s92(P_00078748 *t, u8 b) { if (t->q) t->q->v = b; 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078748);
 #endif
 
+#if FW_VERSION == 100
+struct A_00078760 { char pad[0x1C]; void *q; };
+extern "C" int c_00078760(void *) __asm__("func_0004C148");
+extern "C" int func_00078760_s92(A_00078760 *t) __asm__("func_00078760");
+extern "C" int func_00078760_s92(A_00078760 *t) {
+    int r; if (t->q) { r = c_00078760(t->q); return r; } r = 0; return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078760);
+#endif
 
+#if FW_VERSION == 100
+struct A_00078798 { char pad[0x1C]; void *q; };
+extern "C" int c_00078798(void *) __asm__("func_0004C310");
+extern "C" int func_00078798_s92(A_00078798 *t) __asm__("func_00078798");
+extern "C" int func_00078798_s92(A_00078798 *t) {
+    int r = 0;
+    if (t->q) r = c_00078798(t->q);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078798);
+#endif
 
 void func_000787D0(struct Unk_func_000787D0_0 *arg0) {
     s32 temp_v0;
@@ -76,7 +96,18 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00092874);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078880);
 #endif
 
+#if FW_VERSION == 100
+struct A_00078894 { char pad[0x1C]; void *q; };
+extern "C" int c_00078894(void *) __asm__("func_0004BE34");
+extern "C" int func_00078894_s92(A_00078894 *t) __asm__("func_00078894");
+extern "C" int func_00078894_s92(A_00078894 *t) {
+    int r = 1;
+    if (t->q) r = c_00078894(t->q);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078894);
+#endif
 
 void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
     struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;

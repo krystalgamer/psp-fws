@@ -4985,11 +4985,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055BA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055BC0);
 
+#if FW_VERSION == 100
+struct V_00055C04 { void **vt; };
+extern "C" s32 func_00055C04_s92(V_00055C04 *self, s32 a, s32 b, s32 c) __asm__("func_00055C04");
+extern "C" s32 func_00055C04_s92(V_00055C04 *self, s32 a, s32 b, s32 c) {
+    if (a != 0) return -1;
+    return ((s32 (*)(V_00055C04 *, s32, s32)) self->vt[4])(self, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055C04);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055C44);
 
+#if FW_VERSION == 100
+struct V_00055C80 { void **vt; };
+extern "C" s32 func_00055C80_s92(V_00055C80 *self, s32 a, s32 b, s32 c) __asm__("func_00055C80");
+extern "C" s32 func_00055C80_s92(V_00055C80 *self, s32 a, s32 b, s32 c) {
+    if (a != 0) return -1;
+    return ((s32 (*)(V_00055C80 *, s32, s32)) self->vt[6])(self, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055C80);
+#endif
 
 #if FW_VERSION == 100
 struct V_00055CC0 { void **vt; };
@@ -5057,13 +5075,49 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E18);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E34);
 
+#if FW_VERSION == 100
+struct V_00055E50 { void **vt; };
+extern "C" s32 func_00055E50_s92(V_00055E50 *self, s32 a, s32 b, s32 c) __asm__("func_00055E50");
+extern "C" s32 func_00055E50_s92(V_00055E50 *self, s32 a, s32 b, s32 c) {
+    if (a != 0) return -1;
+    return ((s32 (*)(V_00055E50 *, s32, s32)) self->vt[19])(self, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E50);
+#endif
 
+#if FW_VERSION == 100
+struct V_00055E90 { void **vt; };
+extern "C" s32 func_00055E90_s92(V_00055E90 *self, s32 a, s32 b, s32 c) __asm__("func_00055E90");
+extern "C" s32 func_00055E90_s92(V_00055E90 *self, s32 a, s32 b, s32 c) {
+    if (a != 0) return -1;
+    return ((s32 (*)(V_00055E90 *, s32, s32)) self->vt[20])(self, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055E90);
+#endif
 
+#if FW_VERSION == 100
+struct V_00055ED0 { void **vt; };
+extern "C" s32 func_00055ED0_s92(V_00055ED0 *self, s32 a, s32 b, s32 c) __asm__("func_00055ED0");
+extern "C" s32 func_00055ED0_s92(V_00055ED0 *self, s32 a, s32 b, s32 c) {
+    if (a != 0) return -1;
+    return ((s32 (*)(V_00055ED0 *, s32, s32)) self->vt[21])(self, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055ED0);
+#endif
 
+#if FW_VERSION == 100
+struct V_00055F10 { void **vt; };
+extern "C" s32 func_00055F10_s92(V_00055F10 *self, s32 a, s32 b, s32 c) __asm__("func_00055F10");
+extern "C" s32 func_00055F10_s92(V_00055F10 *self, s32 a, s32 b, s32 c) {
+    if (a != 0) return -1;
+    return ((s32 (*)(V_00055F10 *, s32, s32)) self->vt[22])(self, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00055F10);
+#endif
 
 void func_00055F50(void) {
 }
