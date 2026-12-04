@@ -172,6 +172,7 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJ
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BBB4);
 
 // symbol: _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext
+
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
     u8 *c = *(u8 **) &ctx;
 
@@ -222,8 +223,16 @@ void PSJS_RecycleValue_TemporaryObject(PSJSContext const &ctx, PSJSValue &v) {
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BD8C);
+#endif
+
+#if FW_VERSION == 100
+s32 *func_0001BD8C(void) {
+    return &D_001261A0;
+}
 #endif
 
 M2C_UNK *func_0001C91C(void) {

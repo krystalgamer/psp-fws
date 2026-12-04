@@ -96,8 +96,14 @@ INCLUDE_ASM("nonmatchings/paf_042054", func_00042800);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image4LoadEb);
 
-#if FW_VERSION < 200
+#if FW_VERSION != 100 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_042054", func_0003738C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0003738C(void) {
+    return 1;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image8ToBufferEb);
