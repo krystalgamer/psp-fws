@@ -755,7 +755,15 @@ void func_000DA698_v100(s32 a, u16 b) {
     w69_A6DC(a, (u8)b, 0);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DA6DC);
+
+u8 *func_000DA6DC(u8 *arg0, u8 arg1, u8 arg2) {
+    while (*arg0 != arg1) {
+        if (*arg0++ == arg2) {
+            return NULL;
+        }
+    }
+    return arg0;
+}
 
 extern s32 func_000DA75C_v100(s16) __asm__("func_000DA75C");
 s32 func_000DA75C_v100(s16 a) {
@@ -2913,7 +2921,42 @@ s32 func_000EAFF4_v100(s32 a, s32 b, s32 c, s32 d) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB05C);
+
+s32 func_000EB05C(u8 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
+    s32 cnt;
+    u8 x;
+
+    cnt = 0;
+    x = arg2;
+    if (arg1 >= 2) {
+        if (x != 0) {
+            if (x != arg0[1]) {
+                return -1;
+            }
+            cnt += 1;
+        } else {
+            if (arg4 != 0) {
+            } else {
+                return -1;
+            }
+        }
+    }
+    x = arg3;
+    if (arg1 >= 3) {
+        if (x != 0) {
+            if (x != arg0[2]) {
+                return -1;
+            }
+            cnt += 1;
+        } else {
+            if (arg4 != 0) {
+            } else {
+                return -1;
+            }
+        }
+    }
+    return cnt;
+}
 
 extern s32 w69_B23C(s32, s32, s32, s32, s32) __asm__("func_000EB23C");
 extern s32 func_000EB194_v100(s32, s32, u8 *, s32) __asm__("func_000EB194");
