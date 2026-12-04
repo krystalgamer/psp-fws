@@ -21,7 +21,22 @@ Class_0005E038_2::~Class_0005E038_2() {
     func_0002CF3C((s32) this);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002CBBC", func_0002CCF0);
+extern "C" s32 func_0002CCF0(u8 *arg0, const char *arg1) {
+    s32 r = 0x80070057;
+    if (arg1 != 0) {
+        r = 0x8000FFFF;
+        if (arg0[4] == 0) {
+            s32 fd = sceIoOpen(arg1, 1, 0);
+            *(s32 *)(arg0 + 8) = fd;
+            r = 0x80070005;
+            if (fd >= 0) {
+                arg0[4] = 1;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
 
 extern "C" s32 func_0002CD64(s32 arg0) {
     s32 ret = 0x8000FFFF;
