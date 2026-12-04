@@ -470,7 +470,32 @@ extern "C" void fn_B11C_3820(O_3820 *t) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103820);
 #endif
 
+#if FW_VERSION == 100
+struct RC_75238 { void (**vt)(RC_75238 *); int cnt; };
+struct O_75238 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_75238 *p84; };
+extern char k1_75238[] __asm__("D_0019BEE8");
+extern char k2_75238[] __asm__("D_001990E8");
+extern char k3_75238[] __asm__("D_00199128");
+extern char k4_75238[] __asm__("D_0016EE58");
+extern char k5_75238[] __asm__("D_00199C78");
+extern "C" void dl_75238(void *) __asm__("_ZdlPv");
+extern "C" void fn_75238(O_75238 *t) __asm__("func_001038BC");
+extern "C" void fn_75238(O_75238 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_75238;
+    RC_75238 *r = t->p84;
+    *b = k2_75238;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_75238;
+    t->vt0 = k5_75238;
+    t->vt8 = k4_75238;
+    dl_75238(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001038BC);
+#endif
 
 void func_00103960(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
@@ -581,7 +606,32 @@ extern "C" void fn_B11C_3BA8(O_3BA8 *t) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103BA8);
 #endif
 
+#if FW_VERSION == 100
+struct RC_755C0 { void (**vt)(RC_755C0 *); int cnt; };
+struct O_755C0 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_755C0 *p84; };
+extern char k1_755C0[] __asm__("D_0019BF88");
+extern char k2_755C0[] __asm__("D_001990E8");
+extern char k3_755C0[] __asm__("D_00199128");
+extern char k4_755C0[] __asm__("D_0016EE58");
+extern char k5_755C0[] __asm__("D_00199C78");
+extern "C" void dl_755C0(void *) __asm__("_ZdlPv");
+extern "C" void fn_755C0(O_755C0 *t) __asm__("func_00103C44");
+extern "C" void fn_755C0(O_755C0 *t) {
+    void **b = &t->vt20;
+    t->vt0 = k1_755C0;
+    RC_755C0 *r = t->p84;
+    *b = k2_755C0;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = k3_755C0;
+    t->vt0 = k5_755C0;
+    t->vt8 = k4_755C0;
+    dl_755C0(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103C44);
+#endif
 
 void func_00103CE8(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
