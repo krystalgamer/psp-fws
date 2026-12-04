@@ -1,108 +1,57 @@
 /* lang: c++ */
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00038AB4);
+extern "C" s32 h_375EC(s32, s32, s32 *, M2C_UNK) __asm__("func_000375EC");
 
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00038B5C);
+extern "C" s32 h_00038264(s32, s32, s32 *, M2C_UNK) __asm__("func_00038264");
 
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00038C04);
-
-void func_00038C7C(MusicCmd *cmd) {
-    cmd->unk20 = 0;
-    cmd->unk0 = 0;
-    cmd->unk4 = 0;
-    cmd->unk8 = 0;
-    cmd->unkC = 0;
-    cmd->unk10 = 0;
-    cmd->unk14 = 0;
-    cmd->unk1C = 0;
-    cmd->unk18 = 1;
-}
-
-s32 func_00038CA8(s32 arg0, s32 arg1, u32 arg2) {
-    s32 var_v1;
-
-    var_v1 = 0x5001;
-    if (arg2 < 3U) {
-        M2C_FIELD(&D_00063070, s32 *, 0) = arg0;
-        var_v1 = 0;
-        M2C_FIELD(&D_00063070, s32 *, 0x1C) = arg1;
-        M2C_FIELD(&D_00063070, u32 *, 0x50) = arg2;
-    }
-    return var_v1;
-}
-
-extern "C" s32 func_00038CD4(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 func_00038AB4(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     s32 r = 0;
-    if (D_00063070.unk1C != 0) {
-        if (arg2 <= 0 || arg0 < arg2) {
-            r = 0x5007;
-        } else {
-            D_00063070.unk0 = arg0;
-            D_00063070.unk4 = arg2;
-            D_00063070.unk1C = arg1;
+    s32 s;
+
+    *arg2 = 0;
+    if (D_00063070.unk18 != 1) {
+        s = M2C_VFIELD(&D_00063070, s32, 0x58);
+        switch (s) {
+        case 1:
+            r = h_00038264(arg0, arg1, arg2, arg3);
+            break;
+        case 2:
+            r = h_375EC(arg0, arg1, arg2, arg3);
+            *arg2 = s;
+            break;
         }
-    } else {
-        r = 0x5008;
     }
-    return r;
+    M2C_VFIELD(&D_00063070, s32, 0x58) = 0;
+    func_00038F5C(arg3, r);
+    return 0;
 }
 
-s32 func_00038D18(s32 arg0) {
-    return M2C_VFIELD(&D_00063070, s32, 0x30) == M2C_FIELD(((arg0 * 0xC) + M2C_VFIELD(&D_00063070, s32, 0x1C)), s32 *, -8);
-}
+extern "C" s32 h_00038318(s32, s32, s32 *, M2C_UNK) __asm__("func_00038318");
 
-extern "C" s32 func_00038D48(s32 arg0, s32 arg1) {
-    s32 r = (arg1 <= 0) ? 0x5003 : 0;
-    s32 q = (arg0 <= 0 || arg1 < arg0) ? 0x5007 : 0;
-    return r ? r : q;
-}
+extern "C" s32 func_00038B5C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
+    s32 r = 0;
+    s32 s;
 
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00038D78);
-
-s32 func_00038EFC(void) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (M2C_VFIELD(&D_00063070, s32, 0x30) != -1) {
-        var_v0 = M2C_FIELD(D_0006306C, s32 (**)(), 0x18)();
-        M2C_VFIELD(&D_00063070, s32, 0x30) = -1;
-        D_0006306C = NULL;
+    *arg2 = 0;
+    if (D_00063070.unk18 != 1) {
+        s = M2C_VFIELD(&D_00063070, s32, 0x58);
+        switch (s) {
+        case 1:
+            r = h_00038318(arg0, arg1, arg2, arg3);
+            break;
+        case 2:
+            r = h_375EC(arg0, arg1, arg2, arg3);
+            *arg2 = s;
+            break;
+        }
     }
-    return var_v0;
+    M2C_VFIELD(&D_00063070, s32, 0x58) = 0;
+    func_00038F5C(arg3, r);
+    return 0;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00038F5C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00039008);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00039074);
-
-s32 func_00039210(s32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 1;
-    if (arg0 != 5) {
-        var_v1 = arg0;
-    }
-    return var_v1;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00039228);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_0003942C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_000394F8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_000396B4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_00039764);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_000397EC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00038AB4", func_000398E8);
 #endif
