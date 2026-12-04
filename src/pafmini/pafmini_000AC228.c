@@ -183,13 +183,75 @@ extern "C" s32 func_000930F8_s92(void **p) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000930F8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 c_0009312C(void *, void *) __asm__("func_00095E08");
+extern "C" s32 func_0009312C_s92(void **p, s32 a) __asm__("func_0009312C");
+extern "C" s32 func_0009312C_s92(void **p, s32 a) {
+    s16 buf[3];
+    buf[0] = 0x13;
+    buf[2] = a;
+    buf[1] = 0;
+    c_0009312C(p[0x78 / 4], buf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009312C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 c_00093164(void *, void *) __asm__("func_00095E08");
+extern "C" s32 func_00093164_s92(void **p, s32 a) __asm__("func_00093164");
+extern "C" s32 func_00093164_s92(void **p, s32 a) {
+    s16 buf[3];
+    buf[0] = 0x12;
+    buf[2] = a;
+    buf[1] = 0;
+    c_00093164(p[0x78 / 4], buf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00093164);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 c_0009319C(void *, void *) __asm__("func_00095E08");
+extern "C" s32 func_0009319C_s92(void **p, s32 a) __asm__("func_0009319C");
+extern "C" s32 func_0009319C_s92(void **p, s32 a) {
+    s16 buf[3];
+    buf[0] = 3;
+    buf[1] = a;
+    buf[2] = 0;
+    c_0009319C(p[0x78 / 4], buf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009319C);
+#endif
 
+#if FW_VERSION == 100
+struct B_000931D4 { s16 a; s16 b; s16 c; char *p; };
+struct O_000931D4 { char pad[0x78]; void *q; char *(*alloc)(int, int); };
+extern "C" u32 sl_000931D4(const char *) __asm__("sce_paf_private_strlen");
+extern "C" char *sc_000931D4(char *, const char *, u32) __asm__("sce_paf_private_strncpy");
+extern "C" s32 c_000931D4(void *, void *) __asm__("func_00095E08");
+extern "C" s32 func_000931D4_s92(O_000931D4 *t, const char *s) __asm__("func_000931D4");
+extern "C" s32 func_000931D4_s92(O_000931D4 *t, const char *s) {
+    if (!s) return 1;
+    B_000931D4 b;
+    u32 n = sl_000931D4(s);
+    b.a = 4;
+    b.b = 0;
+    b.c = n;
+    b.p = t->alloc(0, n + 1);
+    if (!b.p) return 6;
+    sc_000931D4(b.p, s, n);
+    b.p[n] = 0;
+    c_000931D4(t->q, &b);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000931D4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 c_00093280(void *, void *) __asm__("func_00095E08");

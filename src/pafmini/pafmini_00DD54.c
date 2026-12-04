@@ -326,7 +326,20 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010A6C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010AA0);
 
+#if FW_VERSION == 100
+struct N_00010AE0 { N_00010AE0 *a; N_00010AE0 *b; };
+struct H_00010AE0 { N_00010AE0 *a; N_00010AE0 *b; };
+extern "C" void *m_00010AE0(u32) __asm__("func_0002767C");
+extern "C" void func_00010AE0_s92(H_00010AE0 *t) __asm__("func_00010AE0");
+extern "C" void func_00010AE0_s92(H_00010AE0 *t) {
+    t->b = 0;
+    t->a = (N_00010AE0 *) m_00010AE0(0x1C);
+    t->a->a = t->a;
+    t->a->b = t->a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010AE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010B1C);
 
@@ -1343,7 +1356,20 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013C38);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013C90);
 
+#if FW_VERSION == 100
+struct N_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; };
+struct H_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; };
+extern "C" void *m_00013CF4(u32) __asm__("func_0002767C");
+extern "C" void func_00013CF4_s92(H_00013CF4 *t) __asm__("func_00013CF4");
+extern "C" void func_00013CF4_s92(H_00013CF4 *t) {
+    t->b = 0;
+    t->a = (N_00013CF4 *) m_00013CF4(0xC);
+    t->a->a = t->a;
+    t->a->b = t->a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013CF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013D30);
 
@@ -3134,7 +3160,14 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A224);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A298);
 
+#if FW_VERSION == 100
+extern "C" void *g_0002A35C(void *, const char *) __asm__("func_0002A298");
+extern "C" void c_0002A35C(void *, void *) __asm__("func_0002A3D8");
+extern "C" void func_0002A35C_s92(void *t, const char *s) __asm__("func_0002A35C");
+extern "C" void func_0002A35C_s92(void *t, const char *s) { void *r = g_0002A35C(t, s); if (r) c_0002A35C(t, r); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A35C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A394);
 

@@ -2178,7 +2178,14 @@ extern "C" void func_00009F50_s92(void) { c_00009F50(D_000E15A8); }
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F50);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *g_00009F74(void *, const char *) __asm__("_ZN3paf4View8GetSoundEPKc");
+extern "C" void c_00009F74(void *, void *) __asm__("func_00009F50");
+extern "C" void func_00009F74_s92(void *t, const char *s) __asm__("func_00009F74");
+extern "C" void func_00009F74_s92(void *t, const char *s) { void *r = g_00009F74(t, s); if (r) c_00009F74(t, r); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View12StopSoundAllEv);
@@ -2652,7 +2659,14 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B128);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B298);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void *g_0000B2F0(void *, const char *) __asm__("func_0000B298");
+extern "C" void c_0000B2F0(void *, void *) __asm__("func_0000C964");
+extern "C" void func_0000B2F0_s92(void *t, const char *s) __asm__("func_0000B2F0");
+extern "C" void func_0000B2F0_s92(void *t, const char *s) { void *r = g_0000B2F0(t, s); if (r) c_0000B2F0(t, r); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B2F0);
+#endif
 #else
 void func_0000B2F0(s32 arg0, s32 arg1) {
     struct Unk_func_0000B2F0_temp_v0 *temp_v0;
@@ -2673,7 +2687,14 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C2F0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void *g_0000B38C(void *, const char *) __asm__("func_0000B334");
+extern "C" void c_0000B38C(void *, void *) __asm__("func_0000CC38");
+extern "C" void func_0000B38C_s92(void *t, const char *s) __asm__("func_0000B38C");
+extern "C" void func_0000B38C_s92(void *t, const char *s) { void *r = g_0000B38C(t, s); if (r) c_0000B38C(t, r); }
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B38C);
+#endif
 #else
 void func_0000B38C(s32 arg0, s32 arg1) {
     struct Unk_func_0000B38C_temp_v0 *temp_v0;

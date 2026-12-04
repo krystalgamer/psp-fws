@@ -2290,7 +2290,14 @@ M2C_UNK *func_0008BEEC(void) {
     return &D_000E2050;
 }
 
+#if FW_VERSION == 100
+struct V_0008BEF8 { float x, y, z; };
+extern "C" void c_0008BEF8(float, float, float) __asm__("func_0008BF2C");
+extern "C" void *func_0008BEF8_s92(void *t, V_0008BEF8 *v) __asm__("func_0008BEF8");
+extern "C" void *func_0008BEF8_s92(void *t, V_0008BEF8 *v) { c_0008BEF8(v->x, v->y, v->z); return t; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008BEF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008BF2C);
 
@@ -2316,7 +2323,14 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C54C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C5E8);
 
+#if FW_VERSION == 100
+struct V_0008C684 { float x, y, z; };
+extern "C" void c_0008C684(float, float, float) __asm__("func_0008C6B8");
+extern "C" void *func_0008C684_s92(void *t, V_0008C684 *v) __asm__("func_0008C684");
+extern "C" void *func_0008C684_s92(void *t, V_0008C684 *v) { c_0008C684(v->x, v->y, v->z); return t; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C684);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C6B8);
 
