@@ -3343,6 +3343,7 @@
   "Unk_vt_func_0007286C_temp_a0": "struct Unk_vt_func_0007286C_temp_a0 {\n    u8 pad0[0x28];\n    M2C_UNK (*unk28)(void **);\n};",
   "Unk_vt_scePaf_4EA868E6_temp_v1": "struct Unk_vt_scePaf_4EA868E6_temp_v1 {\n    u8 pad0[0x74];\n    s32 (*unk74)(void **);\n};",
   "Unk_vt_scePaf_C2E4423A_temp_v1": "struct Unk_vt_scePaf_C2E4423A_temp_v1 {\n    u8 pad0[0x7C];\n    s32 (*unk7C)(void **);\n};",
+  "hand_func_000B7A00": "struct B7W { u8 p[0x32]; u8 f; };",
   "hand_func_000CE028": "typedef void (*func_ptr)(void);",
   "x_paf_Unk_func_0000C0A0_0": "struct Unk_func_0000C0A0_0 {\n    u8 pad0[0x5C];\n    s32 unk5C;\n    u8 pad60[0x170];\n    s32 unk1D0;\n};",
   "x_paf_Unk_func_0000C174_0": "struct Unk_func_0000C174_0 {\n    u8 pad0[0x60];\n    s32 unk60;\n    u8 pad64[0x16C];\n    s32 unk1D0;\n};",
