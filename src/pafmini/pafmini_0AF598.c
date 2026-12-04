@@ -2714,7 +2714,48 @@ s32 func_000BF6A0(u8 *arg0, s16 arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BF6A0);
 #endif
 
+#if FW_VERSION == 100
+struct Q_BF74C_S { u8 pad[4]; u8 b4; u8 b5; u8 b6; u8 pad2[8]; u8 bF; u8 pad3[0x13]; u8 b23; };
+struct Q_BF74C_U { u8 pad[9]; u8 b9; u8 pad2[26]; };
+extern struct Q_BF74C_S Q_BF74C_T[] __asm__("D_00134B64");
+extern struct Q_BF74C_U Q_BF74C_U7E[] __asm__("D_00134B7E");
+extern u8 Q_BF74C_F4[] __asm__("D_001358F4");
+extern u8 Q_BF74C_F5[] __asm__("D_001358F5");
+extern s16 Q_BF74C_50 __asm__("D_00135950");
+extern "C" void f_BF74Ca(u8 *, s32, s32) __asm__("func_000AF6B4");
+extern "C" void f_BF74Cb(s32, u8 *, u8 *) __asm__("func_000AF820");
+extern "C" void func_000BF74C_v100(s16 a, s16 b) __asm__("func_000BF74C");
+void func_000BF74C_v100(s16 a, s16 b) {
+    struct Q_BF74C_S *p = (struct Q_BF74C_S *)(b * 36 + (s32)Q_BF74C_T);
+    s16 j;
+    s16 q;
+    s16 t;
+    s16 m;
+    m = p->b6;
+    if (m == 0) m = 100;
+    if (m == 1 && (p->bF & 0x20)) m++;
+    else if (p->bF & 0x10) m += 5;
+    t = m - p->b5 - p->b4;
+    p->b23 = t >= 0 ? t : 0;
+    if (a == 0) {
+        f_BF74Ca(Q_BF74C_F4, 0x20, 0xFF);
+        Q_BF74C_F4[0] = b;
+        Q_BF74C_50 = 1;
+    } else {
+        for (j = 0; j < Q_BF74C_50 && j < 0x20; j++) {
+            q = ((struct Q_BF74C_U *)(Q_BF74C_F4[j] * 36 + (s32)Q_BF74C_U7E))->b9;
+            if (q < t) {
+                f_BF74Cb(Q_BF74C_50 - j, &Q_BF74C_F4[j], &Q_BF74C_F5[j]);
+                break;
+            }
+        }
+        Q_BF74C_F4[j] = b;
+        Q_BF74C_50++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BF74C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BF99C);
 
