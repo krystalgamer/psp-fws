@@ -2416,7 +2416,22 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000056A8);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005854);
 
+#if FW_VERSION == 100
+struct SuWidgetV : paf::PhWidget { void KillTimerV(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi"); };
+extern "C" void func_00002EE4(s32, s32, s32);
+extern const float D_0001F9A8;
+s32 func_00005970(s32 a0, s32 a1) {
+    void *arg0 = (void *) a0;
+    void *arg1 = (void *) a1;
+    s32 x = M2C_FIELD(arg1, s32 *, 0x1CC);
+    func_00002EE4(x, M2C_FIELD(arg0, s32 *, 0x38), 0);
+    ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
+    ((SuWidgetV *) arg1)->KillTimerV(0x6E);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6E, D_0001F9A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005A50, arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005970);
+#endif
 
 void func_000059E4(void *arg0) {
     s32 temp_v0;

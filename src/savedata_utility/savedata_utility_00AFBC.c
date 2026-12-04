@@ -15,7 +15,25 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 SuMem_00012980::SuMem_00012980(const VAlloc_00012980 &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", _ZN14SuMem_00012980D1Ev);
+struct ListElem12 {
+    s32 a, b, c;
+    ~ListElem12();
+};
+__asm__(".globl _ZN10ListElem12D1Ev\n_ZN10ListElem12D1Ev = func_00012BB4\n");
+
+SuMem_00012980::~SuMem_00012980() {
+    if (this->data != 0) {
+        s32 i = this->count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (i = this->count - 1; i >= 0; i--) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+    }
+}
 
 SuMem_00012A5C::SuMem_00012A5C(const VAlloc_00012A5C &) : unk0(NULL), unk4(0), unk8(0) {
 }

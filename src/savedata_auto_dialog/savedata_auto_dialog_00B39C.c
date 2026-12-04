@@ -18,7 +18,25 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", _ZN12Arr_0000B39CD1Ev);
+struct ListElem12 {
+    s32 a, b, c;
+    ~ListElem12();
+};
+__asm__(".globl _ZN10ListElem12D1Ev\n_ZN10ListElem12D1Ev = func_0000B590\n");
+
+Arr_0000B39C::~Arr_0000B39C() {
+    if (this->data != 0) {
+        s32 i = this->count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (i = this->count - 1; i >= 0; i--) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+    }
+}
 
 Arr_0000B438::Arr_0000B438(const VAlloc_0000B438 &) : data(NULL), count(0), capacity(0) {
 }
@@ -48,7 +66,21 @@ void Arr_0000B438::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", _ZN12Arr_0000B39C5ClearEv);
+void Arr_0000B39C::Clear() {
+    if (this->data != 0) {
+        if (this->count <= 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (s32 i = 0; i < this->count; i++) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+        this->data = 0;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 
 void func_0000B554(SuList *l) {
     SuListNode *n;

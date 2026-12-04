@@ -141,7 +141,29 @@ void func_00010260(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000D894);
 
+#if FW_VERSION == 100
+extern "C" void func_0000DC30(void *, void *);
+extern "C" void func_0000DB9C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
+{
+    s32 idx;
+    Class_000227B8Ex *l;
+    void *r;
+
+    idx = -1;
+    l = M2C_FIELD(o, Class_000227B8Ex **, 0x20);
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    r = func_00012CB4(l, idx);
+    if (r != 0 && func_0000CA3C(r) != 0
+        && func_0000CA3C((void *) M2C_FIELD(M2C_FIELD(o, void **, 0x20), s32 *, 0x50)) != 0) {
+        func_0000DC30(w, o);
+        w->KillTimerCB(0xCA);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000DB9C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CC00", D_00022560);
 
@@ -360,7 +382,23 @@ void func_00011834(s32 arg0) {
     func_0001186C(arg0);
 }
 
+#if FW_VERSION == 100
+extern const char D_000226C0[];
+extern "C" void func_0001186C(s32 arg0) {
+    func_0000F644((void *) arg0);
+    ((VStr *) (arg0 + 4))->Assign(D_000226C0);
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s16 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x114) = 0;
+    M2C_FIELD(arg0, s16 *, 0x118) = 0;
+    M2C_FIELD(arg0, s32 *, 0x918) = 0;
+    M2C_FIELD(arg0, s16 *, 0x91C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xA1C) = 0;
+    M2C_FIELD(arg0, u8 *, 0xA30) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0001186C);
+#endif
 
 void func_0000F480(void *arg0) {
     s32 temp_v0;
