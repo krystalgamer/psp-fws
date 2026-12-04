@@ -622,9 +622,89 @@ s32 func_000B2758(s32 arg0, s32 arg1, s32 arg2) {
     return ~func_000B26B4(arg0, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000AF598_q(u8 *) __asm__("func_000AF598");
+extern "C" void func_000B279C_v100(u8 *p) __asm__("func_000B279C");
+void func_000B279C_v100(u8 *p) {
+    *p = 0x73;
+    *(p + 1) = 0x41;
+    *(p + 2) = 0x6A;
+    *(p + 3) = 0x77;
+    *(p + 4) = 0x48;
+    *(p + 5) = 0x47;
+    *(p + 6) = 0x41;
+    *(p + 7) = 0x43;
+    *(p + 8) = 0x4B;
+    *(p + 9) = 0x71;
+    *(p + 10) = 0x4C;
+    *(p + 11) = 0x65;
+    *(p + 12) = 0x34;
+    *(p + 13) = 0x50;
+    *(p + 14) = 0x4A;
+    *(p + 15) = 0x54;
+    *(p + 16) = 0x65;
+    *(p + 17) = 0x42;
+    *(p + 18) = 0x30;
+    *(p + 19) = 0x52;
+    *(p + 20) = 0x4E;
+    *(p + 21) = 0x4A;
+    *(p + 22) = 0x4F;
+    *(p + 23) = 0x35;
+    *(p + 24) = 0x31;
+    *(p + 25) = 0x39;
+    *(p + 26) = 0x67;
+    *(p + 27) = 0x62;
+    *(p + 28) = 0x63;
+    *(p + 29) = 0x6F;
+    *(p + 30) = 0x4F;
+    *(p + 31) = 0;
+    func_000AF598_q(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B279C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000AF598_Z29C4(u8 *) __asm__("func_000AF598");
+extern "C" void func_000B29C4_v100(u8 *p) __asm__("func_000B29C4");
+void func_000B29C4_v100(u8 *p) {
+    *p = 0x48;
+    *(p + 1) = 0x30;
+    *(p + 2) = 0x38;
+    *(p + 3) = 0x41;
+    *(p + 4) = 0x32;
+    *(p + 5) = 0x73;
+    *(p + 6) = 0x56;
+    *(p + 7) = 0x5A;
+    *(p + 8) = 0x74;
+    *(p + 9) = 0x67;
+    *(p + 10) = 0x47;
+    *(p + 11) = 0x42;
+    *(p + 12) = 0x34;
+    *(p + 13) = 0x4C;
+    *(p + 14) = 0x4F;
+    *(p + 15) = 0x74;
+    *(p + 16) = 0x4F;
+    *(p + 17) = 0x4A;
+    *(p + 18) = 0x6F;
+    *(p + 19) = 0x33;
+    *(p + 20) = 0x55;
+    *(p + 21) = 0x33;
+    *(p + 22) = 0x36;
+    *(p + 23) = 0x73;
+    *(p + 24) = 0x78;
+    *(p + 25) = 0x43;
+    *(p + 26) = 0x6A;
+    *(p + 27) = 0x79;
+    *(p + 28) = 0x71;
+    *(p + 29) = 0x39;
+    *(p + 30) = 0x41;
+    *(p + 31) = 0;
+    func_000AF598_Z29C4(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B29C4);
+#endif
 
 #if FW_VERSION == 100
 void func_000B2BEC(u32 arg0, u8 *arg1) {
@@ -2606,7 +2686,50 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BFDA0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C00DC);
 
+#if FW_VERSION == 100
+struct S02C8 { u8 _0[0x14]; u8 b14; u8 _15[15]; };
+extern struct S02C8 Q_02C8_EC[] __asm__("D_00134AEC");
+extern s16 Q_02C8_EE __asm__("D_00137BEE");
+extern s8 Q_02C8_94 __asm__("D_00137F94");
+extern u8 Q_02C8_8A __asm__("D_00137F8A");
+extern s16 Q_02C8_8C __asm__("D_00137F8C");
+extern "C" s32 func_000C02C8_v100(s16 a) __asm__("func_000C02C8");
+s32 func_000C02C8_v100(s16 a) {
+    s16 r;
+    u8 v;
+    v = ((struct S02C8 *)(a * 36 + (s32)Q_02C8_EC))->b14;
+    if (v == 0x10) { r = 3; }
+    else if (v == 2 || v == 3) { r = 1; }
+    else if (v == 4 || v == 6 || v == 0x16) { r = 2; }
+    else if (v == 8) { r = 4; }
+    else r = 0;
+    if (Q_02C8_EE == 2) {
+        Q_02C8_94 = -1;
+        Q_02C8_8A = 0xC;
+        Q_02C8_8C = 1;
+    } else {
+        Q_02C8_94 = -2;
+        Q_02C8_8A = 0xC;
+        Q_02C8_8C = 0;
+        switch (v) {
+        case 4:
+            Q_02C8_94 = -0x11;
+            Q_02C8_8A = 8;
+            Q_02C8_8C = 1; break;
+        case 0x10:
+            Q_02C8_94 = -0x11;
+            Q_02C8_8A = 4; break;
+        case 0x16:
+            Q_02C8_94 = -0x11;
+            Q_02C8_8A = 8;
+            Q_02C8_8C = 1; break;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C02C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C04E8);
 
@@ -3055,7 +3178,64 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C5914);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C59D0);
 
+#if FW_VERSION == 100
+struct S5DB0 { u8 _0[36]; };
+extern u16 Q_5DB0_A92 __asm__("D_00134A92");
+extern u16 Q_5DB0_E6u __asm__("D_001358E6");
+extern s16 Q_5DB0_E6 __asm__("D_001358E6");
+extern u16 Q_5DB0_90E __asm__("D_0013490E");
+extern u16 Q_5DB0_90C __asm__("D_0013490C");
+extern u16 Q_5DB0_910 __asm__("D_00134910");
+extern u16 Q_5DB0_914 __asm__("D_00134914");
+extern u16 Q_5DB0_EC __asm__("D_001358EC");
+extern u16 Q_5DB0_12 __asm__("D_00138012");
+extern u8 Q_5DB0_918[] __asm__("D_00134918");
+extern u8 Q_5DB0_F0[] __asm__("D_001358F0");
+extern u8 Q_5DB0_924[] __asm__("D_00134924");
+extern u8 Q_5DB0_961[] __asm__("D_00134961");
+extern u8 Q_5DB0_99E[] __asm__("D_0013499E");
+extern u8 Q_5DB0_A18[] __asm__("D_00134A18");
+extern u8 Q_5DB0_FD4[] __asm__("D_00137FD4");
+extern struct S5DB0 Q_5DB0_T[] __asm__("D_00134B64");
+extern struct S5DB0 Q_5DB0_F8[] __asm__("D_00134AF8");
+extern struct S5DB0 Q_5DB0_B04[] __asm__("D_00134B04");
+extern "C" void func_000AF5F4_z(u8 *, u8 *) __asm__("func_000AF5F4");
+extern "C" void func_000AF820_g(s32, void *, void *) __asm__("func_000AF820");
+extern "C" void func_000AF91C_z(u8 *, void *) __asm__("func_000AF91C");
+extern "C" void func_000C6260_q(void *) __asm__("func_000C6260");
+extern "C" void func_000C6530_q(void *) __asm__("func_000C6530");
+extern "C" void func_000C5DB0_v100(s16 a) __asm__("func_000C5DB0");
+void func_000C5DB0_v100(s16 a) {
+    u8 *p;
+    p = 0;
+    switch (a) {
+    case 0:
+        Q_5DB0_E6u = Q_5DB0_A92;
+        Q_5DB0_90C = Q_5DB0_90E;
+        p = Q_5DB0_918;
+        func_000AF5F4_z(Q_5DB0_924, Q_5DB0_961);
+        break;
+    case 1:
+        Q_5DB0_E6u = Q_5DB0_EC;
+        Q_5DB0_910 = Q_5DB0_12;
+        p = Q_5DB0_F0;
+        func_000AF5F4_z(Q_5DB0_99E, Q_5DB0_FD4);
+        break;
+    case 2:
+        Q_5DB0_E6u = Q_5DB0_EC;
+        Q_5DB0_914 = Q_5DB0_12;
+        p = Q_5DB0_F0;
+        func_000AF5F4_z(Q_5DB0_A18, Q_5DB0_FD4);
+        break;
+    }
+    func_000AF820_g(0x24, &Q_5DB0_T[Q_5DB0_E6], &Q_5DB0_F8[a]);
+    func_000AF91C_z(p, &Q_5DB0_B04[a]);
+    func_000C6260_q(&Q_5DB0_F8[a]);
+    func_000C6530_q(&Q_5DB0_F8[a]);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C5DB0);
+#endif
 
 #if FW_VERSION == 100
 struct S5FD0a { u8 _0[0xE]; u8 bE; u8 _f[0x15]; };
