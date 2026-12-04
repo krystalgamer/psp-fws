@@ -1875,7 +1875,13 @@ void func_00042A7C(void) {
     func_00042A98();
 }
 
+#if FW_VERSION == 100
+void func_00042A98(void) {
+    func_0005A694();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042A98);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A694);
@@ -2707,7 +2713,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000487D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048804);
 
+#if FW_VERSION == 100
+void func_0005FAC4(void) {
+    func_00051570();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FAC4);
+#endif
 
 void func_000488EC(float arg0) {
     func_000515A4(arg0);

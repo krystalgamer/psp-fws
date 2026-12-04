@@ -134,7 +134,13 @@ void func_0000FBB0(void) {
     func_0000FBCC();
 }
 
+#if FW_VERSION == 100
+void func_0000FBCC(void) {
+    func_0000FBE8();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FBCC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FBE8);
 
@@ -2195,7 +2201,13 @@ void func_00021570(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+void func_00021580(void) {
+    func_00021AB8();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021580);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002159C);
 
