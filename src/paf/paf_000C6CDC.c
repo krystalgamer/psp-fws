@@ -864,7 +864,13 @@ s32 func_0012441C(struct Unk_func_0012441C_0 *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+void func_00124658(void *) __asm__("func_00124658");
+s32 func_0012446C(void **p) __asm__("func_0012446C");
+s32 func_0012446C(void **p) { func_00124658(*p); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0012446C);
+#endif
 
 s32 func_0012448C(void **arg0) {
     struct Unk_func_0012448C_temp_a0 *temp_a0;

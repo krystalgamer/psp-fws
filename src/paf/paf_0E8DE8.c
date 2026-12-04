@@ -1,15 +1,13 @@
 /* cflags: -O0 -gstabs */
-/* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[0xC]; u16 f3C; };
+typedef struct S_17633C S_17633C; struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[0xC]; u16 f3C; };
 extern struct S_17633C *D_0017633C;
 extern u8 D_00176199;
 extern s16 D_0017615C, D_0017616E, D_0017617A, D_00176152, D_00176154, D_0017810C, D_0017614E;
 extern u16 D_00176150;
-extern "C" {
 s32 func_000EA3B0(s32);
 void func_000F1EC4(void);
 void func_0013BBCC(void);
@@ -25,7 +23,6 @@ void func_000EAD70(void);
 void func_000EADC4(void);
 void func_0013B558(void);
 void func_0013B574(void);
-}
 void func_0013B558(void) { func_000EC3B8(0); }
 
 void func_0013B574(void) { func_000EC3B8(1); }

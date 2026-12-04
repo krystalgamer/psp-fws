@@ -83,6 +83,7 @@ void func_00000BE4(void *addr, u32 size);
 s32 func_000010E0(void);
 void func_00001830(SceKernelUtilsMd5Context *ctx, u8 *block);
 void func_00001B70(u8 *data, u32 size, u8 *digest);
+void func_00001990(u32 *w, SceKernelUtilsSha1Context *ctx);
 s32 func_000026B4(void);
 int printf(const char *fmt, ...);
 void sceKernelAssert(s32 test, s32 lvl);

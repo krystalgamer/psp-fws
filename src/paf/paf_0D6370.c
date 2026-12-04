@@ -616,13 +616,25 @@ void func_000DA284(struct Unk_func_000DA284_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
 }
 
+#if FW_VERSION == 100
+void ss2(u8 *, s32, u8) __asm__("_ZN3paf9PhSRender8SetStyleEib");
+void func_000DA28C(u8 *p, s32 a, u8 b) __asm__("func_000DA28C");
+void func_000DA28C(u8 *p, s32 a, u8 b) { ss2(p + 8, a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA28C);
+#endif
 
 void func_000DA2AC(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
+#if FW_VERSION == 100
+void ss(u8 *, s32, float) __asm__("_ZN3paf9PhSRender8SetStyleEif");
+void func_000DA2C8(u8 *p, s32 a, float b) __asm__("func_000DA2C8");
+void func_000DA2C8(u8 *p, s32 a, float b) { ss(p + 8, a, b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2C8);
+#endif
 
 #if FW_VERSION < 260
 s32 func_000DA2E4(char *t, int a, vec4 const &b) __asm__("func_000DA2E4");

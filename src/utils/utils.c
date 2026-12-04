@@ -774,9 +774,102 @@ s32 sceKernelUtilsSha1BlockInit(SceKernelUtilsSha1Context *ctx)
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockInit);
 #else
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockUpdate);
+s32 sceKernelUtilsSha1BlockUpdate(SceKernelUtilsSha1Context *ctx, u8 *data, u32 size)
+{
+    u32 k1 = shiftK1Noreorder();
+    u32 w[16];
+    u32 total;
+    u32 n;
+    u32 len;
+    u32 i;
+    u32 *p;
 
-INCLUDE_ASM("nonmatchings/utils", sceKernelUtilsSha1BlockResult);
+    if (!utilsK1PtrOk(ctx) || !utilsK1RangeOk(data, size) || ctx == NULL || data == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    if (ctx->usComputed != 0) {
+        setK1(k1);
+        return -1;
+    }
+    ctx->ullTotalLen += size;
+    total = ctx->usRemains + size;
+    while (total >= 64) {
+        n = ctx->usRemains;
+        if (n != 0) {
+            len = 64 - n;
+            u_memcpy(w, ctx->buf, n);
+            u_memcpy((u8 *)w + ctx->usRemains, data, len);
+            data += len;
+            ctx->usRemains = 0;
+        } else {
+            u_memcpy(w, data, 64);
+            data += 64;
+        }
+        for (i = 0; i < 16; i++) {
+            u32 v = w[i];
+            __asm__ volatile("wsbw %0, %0" : "+r"(v));
+            w[i] = v;
+        }
+        func_00001990(w, ctx);
+        total -= 64;
+    }
+    if (total != 0)
+        u_memcpy(ctx->buf + ctx->usRemains, data, total - ctx->usRemains);
+    ctx->usRemains = total;
+    setK1(k1);
+    return 0;
+}
+
+s32 sceKernelUtilsSha1BlockResult(SceKernelUtilsSha1Context *ctx, u8 *digest)
+{
+    u8 buf[64] __attribute__((aligned(4)));
+    u32 k1 = shiftK1Noreorder();
+    u32 n;
+    u64 bits;
+    s32 i;
+    u32 j;
+    u32 *p;
+
+    if (!utilsK1PtrOk(ctx) || !utilsK1PtrOk(digest) || ctx == NULL || digest == NULL) {
+        setK1(k1);
+        return 0x800200D3;
+    }
+    if (ctx->usComputed == 0) {
+        n = ctx->usRemains;
+        u_memset(buf, 0, 64);
+        u_memcpy(buf, ctx->buf, n);
+        buf[n] = 0x80;
+        if (n >= 0x38) {
+            for (j = 0; j < 16; j++) {
+                u32 v = ((u32 *)buf)[j];
+                __asm__ volatile("wsbw %0, %0" : "+r"(v));
+                ((u32 *)buf)[j] = v;
+            }
+            func_00001990((u32 *)buf, ctx);
+            u_memset(buf, 0, 64);
+        }
+        bits = ctx->ullTotalLen << 3;
+        for (i = 0; i < 8; i++)
+            buf[0x38 + i] = bits >> (56 - i * 8);
+        for (j = 0; j < 16; j++) {
+            u32 v = ((u32 *)buf)[j];
+            __asm__ volatile("wsbw %0, %0" : "+r"(v));
+            ((u32 *)buf)[j] = v;
+        }
+        func_00001990((u32 *)buf, ctx);
+        for (j = 0; j < 5; j++) {
+            u32 v = ctx->h[j];
+            __asm__ volatile("wsbw %0, %0" : "+r"(v));
+            ctx->h[j] = v;
+        }
+        ctx->usComputed = 1;
+        u_memset(ctx->buf, 0, 64);
+    }
+    u_memcpy(digest, ctx->h, 20);
+    setK1(k1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

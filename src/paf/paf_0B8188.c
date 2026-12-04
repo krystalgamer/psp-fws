@@ -17,7 +17,20 @@ void func_000B8194(struct Unk_func_000B8194_0 *arg0, M2C_UNK *arg1) {
     *temp_v1 = arg1;
 }
 
+#if FW_VERSION == 100
+s32 func_000B81AC(u8 *p) __asm__("func_000B81AC");
+s32 func_000B81AC(u8 *p) {
+    s32 n = 0;
+    u8 *q = *(u8 **) p;
+    while (q) {
+        q = *(u8 **) q;
+        n++;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8188", func_000B81AC);
+#endif
 
 void func_000B81CC(struct Unk_func_000B81CC_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
