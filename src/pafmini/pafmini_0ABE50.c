@@ -4,6 +4,130 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+extern s16 Q88_BE __asm__("D_001360BE");
+extern u16 Q88_BEu __asm__("D_001360BE");
+extern s16 Q88_C4 __asm__("D_001360C4");
+extern u16 Q88_C4u __asm__("D_001360C4");
+extern s16 Q88_C6 __asm__("D_001360C6");
+extern s16 Q88_C8 __asm__("D_001360C8");
+extern "C" void func_000C69E4_h2(void) __asm__("func_000C69E4");
+extern "C" void func_000CF3BC_v100(s16) __asm__("func_000CF3BC");
+
+extern u16 Q88_B6u __asm__("D_001360B6");
+extern "C" void func_000D4BD0_h(void) __asm__("func_000D4BD0");
+extern "C" void func_000D11CC_v100(void) __asm__("func_000D11CC");
+
+extern u16 Q88_B8u __asm__("D_001360B8");
+extern u16 Q88_6AF6 __asm__("D_00136AF6");
+extern s16 Q88_7C4C[] __asm__("D_00137C4C");
+extern s16 Q88_8As __asm__("D_0013808A");
+extern s16 Q88_8086 __asm__("D_00138086");
+extern "C" s16 func_000D6518_h(s32) __asm__("func_000D6518");
+extern "C" void func_000D645C_h(void) __asm__("func_000D645C");
+extern "C" s32 func_000D5B74_h2(void) __asm__("func_000D5B74");
+extern "C" void func_000CFC04_v100(void) __asm__("func_000CFC04");
+
+extern u16 Q88_7Eu __asm__("D_0013627E");
+extern s16 Q88_7E __asm__("D_0013627E");
+extern u16 Q88_9Au __asm__("D_0013629A");
+extern s16 Q88_9A __asm__("D_0013629A");
+extern u16 Q88_28Cu __asm__("D_0013628C");
+extern s16 Q88_28C __asm__("D_0013628C");
+extern u8 Q88_808E __asm__("D_0013808E");
+extern u16 Q88_ECu __asm__("D_001360EC");
+extern "C" void func_000CE960_v100(void) __asm__("func_000CE960");
+
+struct Q88W { s16 a; s16 b; };
+extern u8 Q88_808D __asm__("D_0013808D");
+extern u16 Q88_BCu __asm__("D_001360BC");
+extern s16 Q88_6CD8 __asm__("D_00136CD8");
+extern u16 Q88_6CD8u __asm__("D_00136CD8");
+extern s16 Q88_6CD6 __asm__("D_00136CD6");
+extern s16 Q88_6CDA __asm__("D_00136CDA");
+extern s16 Q88_7BEE __asm__("D_00137BEE");
+extern u16 Q88_FAu __asm__("D_001360FA");
+extern s16 Q88_FA __asm__("D_001360FA");
+extern Q88W Q88_5E2A[] __asm__("D_00135E2A");
+extern u8 Q88_7BEA[] __asm__("D_00137BEA");
+extern "C" void func_000C67B8_h(s32) __asm__("func_000C67B8");
+extern "C" void func_000AF91C_h(s32, s32) __asm__("func_000AF91C");
+extern "C" s16 func_000C69E4_h(void) __asm__("func_000C69E4");
+extern "C" void func_000D42F4_h(void) __asm__("func_000D42F4");
+extern "C" void func_000CF014_v100(void) __asm__("func_000CF014");
+
+extern s16 Q88_B8s __asm__("D_001360B8");
+extern "C" void func_000D5554_h(void) __asm__("func_000D5554");
+extern "C" void func_000D134C_v100(s32) __asm__("func_000D134C");
+
+extern s16 Q88_B6 __asm__("D_001360B6");
+extern s16 Q88_EA __asm__("D_001360EA");
+extern s16 Q88_EC __asm__("D_001360EC");
+extern s16 Q88_EE __asm__("D_001360EE");
+extern u16 Q88_8A __asm__("D_0013808A");
+extern "C" s16 func_000CEEE8_v100(void) __asm__("func_000CEEE8");
+
+extern s16 Q88_BC __asm__("D_001360BC");
+extern s16 Q88_E6 __asm__("D_001360E6");
+extern s16 Q88_F6 __asm__("D_001360F6");
+extern u16 Q88_BAu __asm__("D_001360BA");
+extern u8 Q88_6BC0[] __asm__("D_00136BC0");
+extern "C" void func_000B6E30_h(void) __asm__("func_000B6E30");
+extern "C" void func_000D41D4_h(void) __asm__("func_000D41D4");
+extern "C" void func_000CF140_h(s32) __asm__("func_000CF140");
+extern "C" void func_000CF254_v100(s16) __asm__("func_000CF254");
+
+struct Q88V { s16 p[5]; u16 a; };
+extern s16 Q88_BA __asm__("D_001360BA");
+extern s16 Q88_E8 __asm__("D_001360E8");
+extern s16 Q88_7E22 __asm__("D_00137E22");
+extern u16 Q88_7E22u __asm__("D_00137E22");
+extern s16 Q88_7E24 __asm__("D_00137E24");
+extern u16 Q88_628C __asm__("D_0013628C");
+extern s16 Q88_7E1C[] __asm__("D_00137E1C");
+extern "C" s16 func_000DFF04_h(s32, s32, s32) __asm__("func_000DFF04");
+extern "C" void func_000D5B74_h(void) __asm__("func_000D5B74");
+extern "C" void func_000D4A24_h(s32) __asm__("func_000D4A24");
+extern "C" void func_000CF7DC_v100(s16) __asm__("func_000CF7DC");
+
+extern s16 Q88_D4 __asm__("D_001360D4");
+extern u16 Q88_108u __asm__("D_00136108");
+extern "C" void func_000D16AC_h(s32) __asm__("func_000D16AC");
+extern "C" void func_000CF140_v100(s16) __asm__("func_000CF140");
+
+extern s16 Q88_108 __asm__("D_00136108");
+extern "C" void func_000D8CB4_h(s32) __asm__("func_000D8CB4");
+extern "C" s32 func_000CF8FC_v100(s16) __asm__("func_000CF8FC");
+
+extern s16 Q88_106 __asm__("D_00136106");
+extern "C" void func_000B36C8_h(void) __asm__("func_000B36C8");
+extern "C" void func_000CE844_v100(void) __asm__("func_000CE844");
+
+extern u16 Q88_D2u __asm__("D_001360D2");
+extern s16 Q88_D2 __asm__("D_001360D2");
+extern "C" void func_000AACA4_h(void) __asm__("func_000AACA4");
+extern "C" void func_000CFF6C_v100(void) __asm__("func_000CFF6C");
+
+extern "C" s16 func_000CF8FC_h(s32) __asm__("func_000CF8FC");
+extern "C" void func_000D7410_h(void) __asm__("func_000D7410");
+extern "C" void func_000CF9A0_v100(void) __asm__("func_000CF9A0");
+
+extern "C" s16 func_000CE3E4_h(s32, s32) __asm__("func_000CE3E4");
+extern "C" void func_000CE38C_v100(void) __asm__("func_000CE38C");
+
+extern "C" void func_000D0310_v100(void) __asm__("func_000D0310");
+
+extern "C" void func_000D02BC_v100(void) __asm__("func_000D02BC");
+
+extern "C" void func_000CF3BC_hx(s16) __asm__("func_000CF3BC");
+extern "C" void func_000CFFD8_hx(s16, s32) __asm__("func_000CFFD8");
+extern "C" void func_000DFA40_hx(void) __asm__("func_000DFA40");
+extern "C" void func_000CF37C_v100(s16) __asm__("func_000CF37C");
+
+struct Q88S { u8 p[4]; s16 h4; u8 q[0x22]; s16 h28; u8 r[2]; s32 w2C; u8 t0[4]; s16 h34; s16 h36; u8 t1[4]; u16 h3C; };
+extern Q88S *Q88_B8 __asm__("D_001362B8");
+extern u8 Q88_15 __asm__("D_00136115");
+extern "C" void func_000CEB14_v100(u16) __asm__("func_000CEB14");
+
 #if FW_VERSION == 282
 void func_000ABE50(void) {
     func_000AEF78();
@@ -94,11 +218,22 @@ void func_000ACEF0(void) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE38C);
+void func_000CE38C_v100(void) {
+    Q88_B8->h28 = func_000CE3E4_h(Q88_B8->w2C, Q88_B8->h4);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE3E4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE844);
+void func_000CE844_v100(void) {
+    if (Q88_B8->h4 == 0) {
+        Q88_D2 = 3;
+        Q88_106 = 0, func_000B36C8_h();
+    } else {
+        func_000CF8FC_h(Q88_B8->h4);
+        Q88_B8->h36 = Q88_106;
+    }
+    func_000DFA40_hx();
+}
 
 void func_000CE8CC(void) {
     D_001360CE = 0;
@@ -114,7 +249,25 @@ void func_000CE8CC(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CE960);
+void func_000CE960_v100(void) {
+    Q88_9A = Q88_7Eu;
+    if (Q88_8A & 8) {
+        if (Q88_9A >= 0x33) Q88_9A = 0x32;
+        Q88_9A = Q88_9A * 2;
+        Q88_EC = Q88_9Au - 1;
+    } else {
+        Q88_EC = Q88_9Au - 1;
+        Q88_EC = Q88_EC * 2;
+    }
+    Q88_EE = 0x1E;
+    if (Q88_8A & 4) Q88_EE = Q88_9Au;
+    if (Q88_7E != 0) {
+        Q88_28C = Q88_7E * 2;
+        if (Q88_808E != 0) Q88_28C = Q88_28Cu + 1;
+    } else {
+        Q88_28C = 0x33;
+    }
+}
 
 void func_000CEA9C(void) {
     func_000C67B8(0);
@@ -129,7 +282,9 @@ void func_000CEA9C(void) {
     D_001360F6 = 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEB14);
+void func_000CEB14_v100(u16 a) {
+    Q88_B8->h3C = a;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEB48);
 
@@ -139,25 +294,161 @@ void func_000CEE68(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEEE8);
+s16 func_000CEEE8_v100(void) {
+    s16 r;
+    r = 1;
+    if (Q88_7E22 + Q88_B6 < 100 && Q88_7E24 + Q88_B6 < 150) {
+        if (Q88_EA > Q88_EC) goto end;
+        if (Q88_8A & 8) {
+            if (Q88_8A & 4) {
+                if (Q88_7E24 + Q88_B6 >= 100) goto end;
+            } else {
+                if (Q88_7E22 + Q88_B6 >= 100) goto end;
+            }
+        }
+        if (Q88_B6 >= Q88_EE) goto end;
+        r = 0;
+    }
+end:
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF014);
+void func_000CF014_v100(void) {
+    s16 i;
+    s16 t;
+    if (Q88_808D == 0) {
+        if (Q88_E6 != 0) {
+            Q88_6CD8 = Q88_6BC0[Q88_BC];
+            Q88_6CD6 = Q88_6CD8u;
+            Q88_E6 = 0;
+            func_000C67B8_h(0);
+            i = Q88_BCu;
+            if (i < 11) {
+                func_000AF91C_h(i * 4 + (s32)Q88_5E2A, (s32)Q88_7BEA);
+            }
+            func_000C67B8_h(1);
+        }
+        for (;;) {
+            Q88_6CDA = t = Q88_7E22u;
+            Q88_7BEE = 0, Q88_FA = func_000C69E4_h();
+            if (Q88_FAu & 2) func_000D42F4_h();
+            if (t < Q88_7E22) continue;
+            break;
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF140);
+void func_000CF140_v100(s16 a) {
+    if (Q88_D4 == 0 && a == 0) return;
+    func_000D16AC_h(a);
+    if (Q88_108 != 0 && Q88_D2 == 7) {
+        Q88_B8->h34 = Q88_108u;
+        if (a == 0) {
+            Q88_B8->h36 = Q88_106 = 0;
+        } else {
+            Q88_B8->h36 = Q88_106 = Q88_108u - 1;
+        }
+        func_000CF8FC_h(Q88_B8->h4);
+    } else if (Q88_D2 == 3) {
+        func_000D16AC_h(a);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF254);
+void func_000CF254_v100(s16 a) {
+    s16 t;
+    func_000B6E30_h();
+    if (Q88_F6 == 1) Q88_F6 = 2;
+    if (Q88_E8 != 0) func_000D4A24_h(Q88_BA);
+    func_000D41D4_h();
+    Q88_BA = Q88_6BC0[Q88_BC];
+    Q88_7E22 = Q88_BAu;
+    Q88_7E24 = ((Q88V *)(Q88_7E22 * 2 + (s32)Q88_7E1C))->a;
+    if (Q88_BC != 0) t = 2; else t = 1;
+    Q88_D2u = t;
+    Q88_E6 = 1;
+    Q88_106 = 0;
+    Q88_108 = 0;
+    func_000CF140_h(a);
+    func_000DFA40_hx();
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF37C);
+void func_000CF37C_v100(s16 a) {
+    func_000CF3BC_hx(a);
+    func_000DFA40_hx();
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF3BC);
+void func_000CF3BC_v100(s16 a) {
+    s16 be;
+    s16 bc;
+    be = Q88_BEu;
+    bc = Q88_BCu;
+    func_000D4A24_h(0);
+    Q88_BE = be;
+    Q88_BC = bc;
+    Q88_C8 = 0;
+    Q88_C6 = 0;
+    Q88_6CDA = Q88_BAu;
+    if (Q88_7E22 > Q88_C4) {
+        Q88_7E22 = Q88_C4u;
+        Q88_7E24 = ((Q88V *)(Q88_7E22 * 2 + (s32)Q88_7E1C))->a;
+    }
+    Q88_7BEE = 3, func_000C69E4_h2();
+    func_000D41D4_h();
+    Q88_C8 = 0;
+    Q88_C6 = 0;
+    Q88_C4 = 0;
+    Q88_BA = Q88_6BC0[Q88_BC];
+    Q88_6CD6 = Q88_6CD8 = Q88_7E22 = Q88_BAu;
+    Q88_7E24 = ((Q88V *)(Q88_7E22 * 2 + (s32)Q88_7E1C))->a;
+    func_000C67B8_h(0);
+    Q88_D2 = 2;
+    func_000CF140_h(a);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF540);
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF7DC);
+void func_000CF7DC_v100(s16 a) {
+    s16 t;
+    a = 0;
+    t = func_000DFF04_h(0, Q88_7E22, Q88_628C);
+    if (t != 0) {
+        Q88_BA = Q88_7E22 = t;
+        Q88_7E24 = ((Q88V *)(Q88_7E22 * 2 + (s32)Q88_7E1C))->a;
+    }
+    func_000D5B74_h();
+    Q88_E8 = 1;
+    if (Q88_D2 == 2 && Q88_106 == 0) {
+        Q88_BA = Q88_7E22u;
+    } else if (Q88_D2 != 1) {
+        func_000D4A24_h(0);
+    }
+    Q88_106 = 0;
+    Q88_108 = 0;
+    Q88_D2 = 1, func_000DFA40_hx();
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF8FC);
+s32 func_000CF8FC_v100(s16 a) {
+    s32 r;
+    if (Q88_D2 == 7) {
+        if (a > 0 && a <= Q88_108) {
+            Q88_106 = a - 1;
+            func_000D8CB4_h(0);
+            r = 1;
+        } else {
+            func_000D8CB4_h(0);
+            r = 1;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF9A0);
+void func_000CF9A0_v100(void) {
+    if (func_000CF8FC_h(Q88_B8->h4) == -1) return;
+    func_000D7410_h();
+    func_000DFA40_hx();
+}
 #endif
 
 #if FW_VERSION == 282
@@ -378,17 +669,50 @@ void func_000AD548(void) {
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CFA38);
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CFC04);
+void func_000CFC04_v100(void) {
+    s16 c;
+    Q88_E8 = 1;
+    if (Q88_B6 != 0 && Q88_B8s != 0) {
+        c = Q88_6AF6;
+    } else {
+        c = ((Q88V *)(func_000D6518_h(Q88_BA) * 2 + (s32)Q88_7C4C))->a;
+    }
+    if (Q88_B8s > 0 && Q88_B6 != 0) {
+        Q88_B8s = Q88_B8u - 1;
+    } else if (Q88_BA > 0) {
+        func_000D645C_h();
+        if (c == Q88_8As && Q88_8086 == 0 && (c & 4) && func_000D5B74_h2()) {
+            Q88_B8s = Q88_B8u - 1;
+        } else {
+            Q88_BA = func_000D6518_h(Q88_BA);
+        }
+    }
+    func_000DFA40_hx();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CFD58);
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CFF6C);
+void func_000CFF6C_v100(void) {
+    u16 t;
+    if (Q88_D2 >= 2 && Q88_D2 < 8) {
+        t = Q88_D2u, func_000D7410_h();
+        Q88_D2u = t, func_000AACA4_h();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CFFD8);
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D02BC);
+void func_000D02BC_v100(void) {
+    Q88_15 = 1;
+    func_000CFFD8_hx(Q88_B8->h4, 0);
+    Q88_15 = 0, func_000DFA40_hx();
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D0310);
+void func_000D0310_v100(void) {
+    Q88_15 = 1;
+    func_000CFFD8_hx(Q88_B8->h4, 1);
+    Q88_15 = 0, func_000DFA40_hx();
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D0364);
 
@@ -398,7 +722,40 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D0694);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D0BE4);
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D11CC);
+void func_000D11CC_v100(void) {
+    s16 old;
+    s16 t;
+    old = Q88_BAu;
+    if (Q88_BA != 0) Q88_E8 = 1;
+    if (!(Q88_8A & 4) && Q88_BA == Q88_7E22) {
+    } else {
+        func_000D5B74_h();
+    }
+    if (Q88_BA != 0) {
+        t = Q88_B8u;
+        Q88_B8s = Q88_B6u;
+        Q88_BA = func_000D6518_h(Q88_BA), func_000D5554_h();
+        Q88_B8s = t;
+    }
+    if (Q88_BA != 0) Q88_E8 = 1;
+    if (Q88_B6 == 0 && Q88_BA == Q88_7E22) func_000D5B74_h();
+    if (old != Q88_BA) func_000D4A24_h(Q88_BA);
+    if (Q88_7E22 == 0 && Q88_B6 == 0) {
+        Q88_D2 = 0, func_000D4BD0_h();
+    }
+    func_000DFA40_hx();
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000D134C);
+void func_000D134C_v100(s32 a) {
+    if (Q88_BA == Q88_7E22 && Q88_B8s == Q88_B6) return;
+    if (Q88_E8 != 0) func_000D4A24_h(Q88_BA);
+    func_000D5B74_h();
+    func_000D5554_h();
+    if (a != 0) {
+        while (Q88_BA < Q88_7E22) func_000D5554_h();
+    }
+    if (Q88_B6 == 0 && Q88_BA == Q88_7E22) func_000D5B74_h();
+    if (Q88_7E22 == 0 && Q88_B6 == 0) Q88_D2 = 0;
+    func_000DFA40_hx();
+}
 #endif
