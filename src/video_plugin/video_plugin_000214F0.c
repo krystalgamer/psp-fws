@@ -3742,7 +3742,31 @@ void func_00025FC8(void *arg0) {
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026004);
 
+#if FW_VERSION == 100
+extern "C" void func_00026004_v(void *) __asm__("func_00026004");
+extern "C" void func_000266A4_v(void *, s32 *) __asm__("func_000266A4");
+extern "C" s32 func_00026698_v(void *, s32) __asm__("func_00026698");
+extern "C" void func_000261A0_v(void *, s32) __asm__("func_000261A0");
+extern "C" void func_00026250_v(void *) __asm__("func_00026250");
+extern "C" s32 func_00026070_v(void *, s32, s32) __asm__("func_00026070");
+s32 func_00026070_v(void *arg0, s32 arg1, s32 arg2) {
+    s32 sp;
+    s32 r;
+    func_00026004_v(arg0);
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 0) = arg2;
+    func_000266A4_v(arg0, &sp);
+    r = func_00026698_v(arg0, sp);
+    if (r == 0) {
+        func_000261A0_v(arg0, 0);
+        func_00026250_v(arg0);
+        return 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026070);
+#endif
 
 s32 func_000260F8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);

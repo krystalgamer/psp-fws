@@ -531,7 +531,20 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B164);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B240);
 
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B2E8);
+extern M2C_UNK D_00043F98;
+extern "C" s32 func_0002C998_x(void *, s32) __asm__("func_0002C998");
+extern "C" s32 func_0002C6B0_x(void *, s32) __asm__("func_0002C6B0");
+void *operator new[](unsigned int);
+void func_0002B2E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg0, void **, 0) = (void *) &D_00043F98;
+    M2C_FIELD(arg0, void **, 8) = (void *) &D_00043FA8;
+    func_0002C998_x((u8 *) arg0 + 0xC, arg3);
+    func_0002C6B0_x((u8 *) arg0 + 0x1C, arg2);
+    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    M2C_FIELD(arg0, void **, 0x10) = operator new[](arg1 << 4);
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B36C);
 #endif
