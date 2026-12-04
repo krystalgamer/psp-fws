@@ -257,7 +257,12 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B428);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_free2);
 
-INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_mtrim2);
+void sce_paf_private_mtrim2(void) {
+    if (D_001ABCFC == 0) {
+        func_0014B244();
+    }
+    func_0014B9FC(D_001ABCFC);
+}
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4EDC_h);
@@ -567,7 +572,15 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D504);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D564);
 
-INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fabsf);
+float sce_paf_private_fabsf(float fparg0) {
+    float var_f1;
+
+    var_f1 = -fparg0;
+    if (!(fparg0 < 0.0f)) {
+        var_f1 = fparg0;
+    }
+    return var_f1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D5DC);
 

@@ -94,7 +94,18 @@ extern "C" char *strcpy_d(char *d, const char *s) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014F3A8);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010BB4C);
+char *func_0010BB4C(const char *s, int c) {
+    c = (char)c;
+    if (s == NULL) {
+        return NULL;
+    }
+    do {
+        if (*s == c) {
+            return (char *)s;
+        }
+    } while (*s++ != '\0');
+    return NULL;
+}
 
 char *func_0014F444(const char *s, char c) {
     const char *p = s;
