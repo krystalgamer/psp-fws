@@ -3125,7 +3125,15 @@ Class_000D1930::~Class_000D1930() {
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CAD8);
 
+#if FW_VERSION == 100
+struct C0_0000CB00 { int a, b, c, d; char e, f; int g; };
+extern "C" void f_CB00(C0_0000CB00 *o, int a, int b, int c) __asm__("func_0000CB00");
+extern "C" void f_CB00(C0_0000CB00 *o, int a, int b, int c) {
+    o->a = a; o->b = b; o->c = c; o->d = 0; o->e = 0; o->f = 0; o->g = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CB00);
+#endif
 
 void func_0000CB28(struct Unk_func_0000CB28_0 *arg0) {
     s32 temp_v0;

@@ -787,7 +787,17 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008567C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000856F8);
 
+#if FW_VERSION == 100
+struct B60_00085760 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual int f(int, int); };
+extern "C" int g_85760(void *, int, int) __asm__("_ZN3paf9PhSRender8SetStyleEii");
+extern "C" int f_85760(char *o, int sel, int v) __asm__("func_00085760");
+extern "C" int f_85760(char *o, int sel, int v) {
+    if (__builtin_expect(sel == 0x4C, 0)) return g_85760(o + 0x1B0, 6, v);
+    return ((B60_00085760 *)o)->f(sel, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085760);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084DE8);
