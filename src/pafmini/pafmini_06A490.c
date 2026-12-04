@@ -2399,13 +2399,58 @@ extern "C" s32 func_0008CC08_s92(V_0008CC08 *t, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CC08);
 #endif
 
+#if FW_VERSION == 100
+struct B8 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual int f(int, int, bool); };
+extern "C" int g_8CC48(void *, int, bool) __asm__("func_000551B8");
+extern "C" int func_0008CC48_s116(char *o, int sel, int s, bool v) __asm__("func_0008CC48");
+extern "C" int func_0008CC48_s116(char *o, int sel, int s, bool v) {
+    switch (sel) {
+    case 1: o += 0x20; break;
+    case 2: o += 0x3E0; break;
+    case 3: o += 0x7A0; break;
+    default: return ((B8 *)o)->f(sel, s, v);
+    }
+    return g_8CC48(o, s, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CC48);
+#endif
 
+#if FW_VERSION == 100
+struct B_0008CCBC { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual int f(int, int, int); };
+extern "C" int g_0008CCBC(void *, int, int) __asm__("func_0003DE84");
+extern "C" int func_0008CCBC_s116(char *o, int sel, int s, int v) __asm__("func_0008CCBC");
+extern "C" int func_0008CCBC_s116(char *o, int sel, int s, int v) {
+    switch (sel) {
+    case 1: o += 0x20; break;
+    case 2: o += 0x3E0; break;
+    case 3: o += 0x7A0; break;
+    default: return ((B_0008CCBC *)o)->f(sel, s, v);
+    }
+    return g_0008CCBC(o, s, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CCBC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CD2C);
 
+#if FW_VERSION == 100
+struct B_0008CD9C { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual int f(int, int, int); };
+extern "C" int g_0008CD9C(void *, int, int) __asm__("_ZN3paf7PhSPrim8SetStyleEiRK4vec4");
+extern "C" int func_0008CD9C_s116(char *o, int sel, int s, int v) __asm__("func_0008CD9C");
+extern "C" int func_0008CD9C_s116(char *o, int sel, int s, int v) {
+    switch (sel) {
+    case 1: o += 0x20; break;
+    case 2: o += 0x3E0; break;
+    case 3: o += 0x7A0; break;
+    default: return ((B_0008CD9C *)o)->f(sel, s, v);
+    }
+    return g_0008CD9C(o, s, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CD9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CE0C);
 
