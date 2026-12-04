@@ -40,7 +40,19 @@ void func_000257D8_v100(u16 *a0, u16 *a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_000257D8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 D_00048EB0;
+extern "C" s32 D_0004ED40;
+extern "C" void func_00022C60(void *a0);
+extern "C" void func_00025828(char *self) {
+    func_00022C60(self);
+    *(s32 *)self = (s32)&D_00048EB0;
+    *(s32 *)(self + 0x38) = (s32)&D_00048EB0 + 0x28;
+    sce_paf_private_memset(&D_0004ED40, 0, 0x4000);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00025828);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00025874);
 #endif

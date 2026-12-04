@@ -299,7 +299,19 @@ template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_ctor_base(void *a0, s32 a1, s32 a2) __asm__("_ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE");
+extern "C" void func_1AA28_2(void *a0, void *a1) __asm__("func_0001AA28");
+extern "C" void func_000202D8(Class_00063FA0 *self, s32 a1, s32 a2) {
+    s32 tmp;
+    func_ctor_base(self, a1, a2);
+    *(s32 **)self = &D_00063FA0;
+    func_1AA28_2(&self->unk330, &tmp);
+    *(s32 *)((char *)self + 0x340) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000202D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002031C);
 
