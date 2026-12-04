@@ -207,7 +207,7 @@ Class_000493E0::~Class_000493E0() {
     func_000252D4(M2C_FIELD(this, s32 *, 4));
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041F48);
+s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041F88_h);
 

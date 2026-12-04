@@ -200,7 +200,17 @@ void func_0001A17C(void) {
 
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0001A184_v100(s32 a0) __asm__("func_0001A184");
+void func_0001A184_v100(s32 a0) {
+    s32 o;
+    func_00000480();
+    o = *(s32 *)(a0 + 0xC);
+    if (o != 0) func_0000464C(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A184);
+#endif
 
 void func_0001A1C4(void *arg0) {
     s32 temp_v0;

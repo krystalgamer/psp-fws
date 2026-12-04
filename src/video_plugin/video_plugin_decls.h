@@ -2396,7 +2396,7 @@ extern s32 func_000045E0;
 extern s32 func_00010074;
 extern M2C_UNK func_00012734;
 extern s32 func_000127BC;
-extern M2C_UNK func_00012CA0;
+extern "C" void func_00012CA0(s32, s32);
 extern s32 func_00034D24;
 
 M2C_UNK D_00043894(...);
@@ -4117,4 +4117,19 @@ void vsh_78A67F41(void);
 }
 #endif
 
+extern "C" s32 func_0002CAC4(s32, s32, s32, s32, s32 *);
+extern "C" s32 func_0002CA68(s32, s32, s32, s32 *);
+
+extern "C" s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3);
+
+extern "C" s32 sceIoGetstat(s32, s32 *);
+extern "C" s32 func_0002E074(s32 a0, s32 *a1);
+
+extern "C" void func_00011524_a(s32) __asm__("func_00011524");
+
+extern "C" void func_00001CD4_a(void *, s32, s32) __asm__("func_00001CD4");
+
+extern "C" void func_00012B90(s32, s32);
+
+extern "C" void func_00012B54(s32, s32 *);
 #endif

@@ -3357,7 +3357,7 @@ s32 func_0000D194(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D1CC);
+void func_0000D1CC(s32 a0, u8 a1, f32 f) { s32 o = *(s32*)(a0 + 0x24); if (o) { *(f32*)(o + 0x330) = f; func_0000D8B0(o, a1); } }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D200);
 #endif
@@ -5469,7 +5469,7 @@ void func_000119F0(void) {
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000119F8);
+s32 func_000119F8(s32 a0, s32 a1) { s32 r; switch (a1) { case 2: r = 0; break; case 3: r = 2; break; case -3: r = 3; break; default: r = 0; break; } return r; }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
