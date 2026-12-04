@@ -316,7 +316,15 @@ void func_0002C7D4(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C7F8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C87C);
+extern "C" s32 sce_paf_private_sprintf(char *, ...);
+void *operator new[](unsigned int);
+
+void func_0002C87C(const char *fmt, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 *a5, s32 a6) {
+    char *buf = (char *)operator new[](0x400);
+    char *end = buf + sce_paf_private_sprintf(buf, fmt, a1, a2, a3, a4, a5, a6);
+    if (end[-1] == 10) end[-1] = 0;
+    func_0002C7D4((s32)buf);
+}
 
 void func_0002C940(s32 arg0) {
 
