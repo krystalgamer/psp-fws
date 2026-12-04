@@ -5574,7 +5574,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001310C);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000131F8);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct C0_00037A9C { int a, b, c, d; char e, f; };
+extern "C" void f_37A9C(C0_00037A9C *o) __asm__("func_00037A9C");
+extern "C" void f_37A9C(C0_00037A9C *o) {
+    o->a = 0; o->b = 0; o->c = 0; o->d = 0; o->e = 0; o->f = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00037A9C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", scePaf_891B7F7F);
 

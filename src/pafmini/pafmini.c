@@ -3123,7 +3123,15 @@ paf::PhEvent::~PhEvent() {
 Class_000D1930::~Class_000D1930() {
 }
 
+#if FW_VERSION == 100
+struct C0_0000CAD8 { int a, b, c, d; char e, f; int g; };
+extern "C" void f_CAD8(C0_0000CAD8 *o, int a, int b, int c) __asm__("func_0000CAD8");
+extern "C" void f_CAD8(C0_0000CAD8 *o, int a, int b, int c) {
+    o->a = a; o->b = b; o->c = c; o->d = 0; o->e = 0; o->f = 0; o->g = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CAD8);
+#endif
 
 #if FW_VERSION == 100
 struct C0_0000CB00 { int a, b, c, d; char e, f; int g; };
