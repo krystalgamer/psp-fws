@@ -76,7 +76,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00049504);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_000495C4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_000497B0);
+void f_497B0(char *arg0) __asm__("func_000497B0");
+void f_497B0(char *arg0) {
+    *(char **)arg0 = (char *)&D_00060540;
+    func_0004B918(arg0 + 4);
+    *(s32 *)(arg0 + 0x1C) = -1;
+    *(s32 *)(arg0 + 0x10) = 0xFF;
+    *(s32 *)(arg0 + 0x14) = 0;
+    *(s8 *)(arg0 + 0x18) = 0;
+    *(s32 *)(arg0 + 0x20) = 0xFF;
+    *(s32 *)(arg0 + 0x24) = 0xFF;
+    *(s32 *)(arg0 + 0x28) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00049808);
 
