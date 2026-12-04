@@ -101,7 +101,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000369C0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036ABC);
 
+#if FW_VERSION == 100
+extern "C" s32 (*D_00061C34)(s32);
+extern "C" s32 func_00036B28(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
+    s32 v;
+    *arg2 = 0;
+    v = func_00038EFC();
+    s32 r = D_00061C34(D_00063070.unk2C);
+    if (r == 0) r = v;
+    func_00038F5C(arg3, r);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036B28);
+#endif
 
 s32 func_00036B8C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     *arg2 = 0;

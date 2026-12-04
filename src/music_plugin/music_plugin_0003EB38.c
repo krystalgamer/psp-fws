@@ -75,9 +75,21 @@ Class_0005F860::Class_0005F860(s32 arg1) {
 
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003EB38", func_0003F440);
+extern "C" void func_0003F440(u8 *arg0, u8 *arg1) {
+    *(void **)arg0 = &D_0005F860;
+    s32 t = (s32)operator new(0x4184);
+    s32 v = ((s32 (*)(s32))func_000405EC)(*(s32 *)(arg1 + 4));
+    func_000402E0(t, v);
+    *(s32 *)(arg0 + 4) = t;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003EB38", func_0003F4A4);
+extern "C" void func_0003F4A4(u8 *arg0, u8 *arg1) {
+    *(void **)arg0 = &D_0005F860;
+    s32 t = (s32)operator new(0x4184);
+    s32 v = ((s32 (*)(s32))func_000405EC)(*(s32 *)(arg1 + 4));
+    func_000402E0(t, v);
+    *(s32 *)(arg0 + 4) = t;
+}
 
 Class_0005F860::Class_0005F860() : unk4(0) {
 }
