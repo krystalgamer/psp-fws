@@ -2655,7 +2655,18 @@ void func_0007B0E4(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern void *g7B134 __asm__("D_00139804");
+extern "C" void h781BC(void *) __asm__("func_000781BC");
+void func_0007B134() __asm__("func_0007B134");
+void func_0007B134() {
+    void *s = g7B134;
+    if (__builtin_expect(s != 0, 0)) { h781BC(s); ::operator delete(s); }
+    g7B134 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B134);
+#endif
 
 void func_0007B184(void) {
     if (D_00139804 != NULL) {

@@ -300,7 +300,15 @@ void paf::PhXmBar::HideLabel(int i, float a, float b) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->SetLabelAlpha(0.0f, a, b);
 }
 
+#if FW_VERSION == 100
+extern "C" void hFB000(void *, s32) __asm__("func_000FB000");
+void func_000980A4(char *p, s32 i, s32 v) __asm__("func_000980A4");
+void func_000980A4(char *p, s32 i, s32 v) {
+    if (i >= 0 && i <= *(s32 *)(p + 0x334) - 1) { char *arr = *(char **)(p + 0x360); hFB000(*(void **)(arr + (i << 2)), v); }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000980A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8ShowFadeEff);
 
@@ -352,7 +360,15 @@ void paf::PhXmBar::AnimIconStop(int i, int j) {
     (*(PafArray<paf::PhXmList *> *) ((u8 *) this + 0x360))[i]->AnimIconStop(j);
 }
 
+#if FW_VERSION == 100
+extern "C" void hPLS(void *, s32, float, float, float) __asm__("_ZN3paf8PhXmList15ProgressLineSetEifff");
+void func_000983B8(char *p, s32 i, s32 v, float a, float b, float c) __asm__("func_000983B8");
+void func_000983B8(char *p, s32 i, s32 v, float a, float b, float c) {
+    if (i >= 0 && i <= *(s32 *)(p + 0x334) - 1) { char *arr = *(char **)(p + 0x360); hPLS(*(void **)(arr + (i << 2)), v, a, b, c); }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000983B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098404);
 
