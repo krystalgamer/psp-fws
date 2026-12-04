@@ -802,6 +802,15 @@ public:
 #if FW_VERSION == 100
 class Class_00064BB8 : public Class_00064400, public Class_00064420 {
 public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_000644E8 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x108 - 0x4C];
+    Cp_paf m108;
+    Cx_00064AD8 m128;
     virtual ~Class_00064BB8();
     virtual void vf5();
     virtual void vf6();
