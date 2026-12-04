@@ -2147,7 +2147,29 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00003AB4);
 INCLUDE_ASM("nonmatchings/vshmain", func_00003C18);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void f49D8(void *, void *) __asm__("func_000049D8");
+extern "C" void f49E8(void *, void *) __asm__("func_000049E8");
+
+extern "C" void func_00003D18(s32 init, s32 prio) {
+    s32 t0[4];
+    s32 t1[4];
+    if (prio == 0xFFFF && init == 1) {
+        f49D8(&D_0003030C, t0);
+        f49E8(&D_0003031C, t1);
+        f49E8(&D_0003032C, t1);
+        f49E8(&D_0003033C, t1);
+    }
+    if (prio == 0xFFFF && init == 0) {
+        ((Arr_000049F8 *) &D_0003033C)->~Arr_000049F8();
+        ((Arr_000049F8 *) &D_0003032C)->~Arr_000049F8();
+        ((Arr_000049F8 *) &D_0003031C)->~Arr_000049F8();
+        ((Arr_00004A38 *) &D_0003030C)->~Arr_00004A38();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain", func_00003D18);
+#endif
 
 #if FW_VERSION < 201
 void func_00001AD4(void) {
