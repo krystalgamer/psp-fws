@@ -118,7 +118,25 @@ s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003AA88(s32 a0, s32 *a1, s32 *a2);
+
+s32 func_0003AA88(s32 a0, s32 *a1, s32 *a2) {
+    ((CMutex *)(a0 + 0x9C))->Lock();
+    if (*(u8 *)(a0 + 0x420) != 0) {
+        s32 y = *(s32 *)(a0 + 0xE8);
+        *a2 = *(s32 *)(a0 + 0xEC);
+        *a1 = y;
+    } else {
+        *a2 = 1;
+        *a1 = 0;
+    }
+    ((CMutex *)(a0 + 0x9C))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AA88);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AB08);
 
