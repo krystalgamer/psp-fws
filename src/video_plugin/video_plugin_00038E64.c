@@ -453,7 +453,13 @@ Class_00045238::~Class_00045238() {
     func_0002C9E4(M2C_FIELD(this, s32 *, 4));
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F0D0);
+s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 buf;
+    s32 r;
+    if (a3 == -1) r = func_0002CA68(a0[1], a1, a2, &buf);
+    else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
+    return r == 0;
+}
 
 s32 func_0003F110(void *arg0, u32 arg1) {
     return func_0002CA10(M2C_FIELD(arg0, s32 *, 4), arg1) == 0;
