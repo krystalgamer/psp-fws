@@ -870,7 +870,37 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5F2C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B6104);
 
+#if FW_VERSION == 100
+extern u8 Q_B6580_AB __asm__("D_00137FAB");
+extern u8 Q_B6580_AC __asm__("D_00137FAC");
+extern "C" void func_000B67F8_r(s32) __asm__("func_000B67F8");
+extern "C" void func_000B6580_v100(u8 a) __asm__("func_000B6580");
+void func_000B6580_v100(u8 a) {
+    u8 v;
+    v = Q_B6580_AB;
+    switch (a & 0x70) {
+    case 0x10:
+        v |= -128; break;
+    case 0x20:
+        v |= 0x40;
+        func_000B67F8_r(a);
+        break;
+    case 0x30:
+        v |= 0x20;
+        Q_B6580_AC |= 0x40; break;
+    case 0x40:
+        v |= 0x10; break;
+    case 0x50:
+        v |= 8; break;
+    case 0x60:
+        v |= 4;
+        break;
+    }
+    Q_B6580_AB = v;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B6580);
+#endif
 
 #if FW_VERSION == 100
 extern u8 D_00137FAA_u __asm__("D_00137FAA");
@@ -2394,7 +2424,42 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6260);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6530);
 
+#if FW_VERSION == 100
+extern s16 Q_65BC_24 __asm__("D_00137D24");
+extern s16 Q_65BC_22 __asm__("D_00137D22");
+extern u8 *Q_65BC_94 __asm__("D_00135994");
+extern u8 Q_65BC_6C __asm__("D_00137D6C");
+extern u8 Q_65BC_2A __asm__("D_00137D2A");
+extern u8 Q_65BC_26 __asm__("D_00137D26");
+extern u8 Q_65BC_B00 __asm__("D_00134B00");
+extern u8 Q_65BC_C4 __asm__("D_001359C4");
+extern s32 Q_65BC_90 __asm__("D_00135990");
+extern "C" void func_000B1F74_r(void) __asm__("func_000B1F74");
+extern "C" void func_000C672C_r(void) __asm__("func_000C672C");
+extern "C" void func_000C65BC_v100(void) __asm__("func_000C65BC");
+void func_000C65BC_v100(void) {
+    if (Q_65BC_24) {
+        Q_65BC_94 = &Q_65BC_6C;
+    } else if (Q_65BC_22) {
+        Q_65BC_94 = &Q_65BC_2A;
+    }
+    if (Q_65BC_24 == 2) return;
+    if (Q_65BC_24 == 1 || Q_65BC_22 == 1) {
+        Q_65BC_90 = 2, func_000B1F74_r();
+        if (Q_65BC_24 != 1) {
+            func_000AF91C((s32)&Q_65BC_26, (s32)&Q_65BC_B00);
+            if (Q_65BC_B00 == 4 || Q_65BC_B00 == 6 || Q_65BC_B00 == 0x16) {
+                Q_65BC_B00 = 0;
+            }
+        }
+        func_000AF91C((s32)&Q_65BC_B00, (s32)&Q_65BC_C4);
+    } else if (Q_65BC_22 == 2) {
+        func_000C672C_r();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C65BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C672C);
 
