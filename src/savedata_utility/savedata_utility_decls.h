@@ -1879,6 +1879,8 @@ typedef float f32;
 
 extern "C" void func_0000CC04(paf::PhWidget *w, void *o);
 
+extern "C" s32 func_0001B948(s32, void *, s32);
+
 typedef void (*func_ptr)(void);
 
 #ifndef __cplusplus
@@ -3278,6 +3280,7 @@ M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
 void func_00015834(s32 arg0);
+s32 func_000159B8(void *o);
 void func_00015A68(struct Unk_func_00015A68_0 *arg0);
 void func_00015A90(void *arg0, s32 arg1);
 #if FW_VERSION == 100

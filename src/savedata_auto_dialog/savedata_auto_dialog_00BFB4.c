@@ -414,7 +414,28 @@ void func_0000E900(void *arg0) {
     func_0000EA3C((s32) arg0, (s32) buf);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E95C);
+s32 func_0000E95C(void *o) {
+    s32 sz;
+    if (func_00012000(M2C_FIELD(o, const char **, 4), 0, &sz) < 0) {
+        goto clr;
+    }
+    func_0000E9F8(o);
+    M2C_FIELD(o, s32 *, 0xA28) = sz;
+    M2C_FIELD(o, char **, 0xA20) = new char[sz];
+    if (M2C_FIELD(o, char **, 0xA20) != 0) {
+        M2C_FIELD(o, s32 *, 0xA24) = M2C_FIELD(o, s32 *, 0xA28);
+        if (func_00016060(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
+            func_0000E9F8(o);
+            return 0;
+        }
+    }
+    return 1;
+clr:
+    M2C_FIELD(o, s32 *, 0xA20) = 0;
+    M2C_FIELD(o, s32 *, 0xA24) = 0;
+    M2C_FIELD(o, s32 *, 0xA28) = 0;
+    return 0;
+}
 
 void func_0000E9F8(void *arg0) {
     s32 temp_v0;

@@ -539,6 +539,7 @@
   "func_000117F8": "void func_000117F8(M2C_UNK **arg0);",
   "func_00011834": "void func_00011834(s32 arg0);",
   "func_0001186C": "M2C_UNK func_0001186C(s32);",
+  "func_000119F0": "s32 func_000119F0(void *o);",
   "func_00011A84": "void func_00011A84(void *arg0);",
   "func_00011AA0": "void func_00011AA0(struct Unk_func_00011AA0_0 *arg0);",
   "func_00011AE4": "void func_00011AE4(void *arg0, void *buf);",

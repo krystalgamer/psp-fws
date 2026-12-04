@@ -931,6 +931,8 @@ public:
 
 typedef float f32;
 
+extern "C" s32 func_00016060(s32, void *, s32);
+
 typedef void (*func_ptr)(void);
 
 /* sceLibSysfile structures are packed (their u16/u32 fields are read byte by byte) */
@@ -2117,6 +2119,7 @@ void func_0000E7E0(s32 arg0);
 void func_0000E834(void *arg0);
 s32 func_0000E870(void *o);
 void func_0000E900(void *arg0);
+s32 func_0000E95C(void *o);
 void func_0000E9F8(void *arg0);
 s32 func_0000EA3C(s32, s32);
 s32 func_0000EB0C(void *arg0);
