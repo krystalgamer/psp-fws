@@ -3090,7 +3090,20 @@ void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct N_00090B6C { N_00090B6C *a; N_00090B6C *b; };
+struct H_00090B6C { N_00090B6C *a; N_00090B6C *b; };
+extern "C" void *sce_paf_private_malloc2_00090B6C(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_00090B6C_s92(H_00090B6C *t) __asm__("func_00090B6C");
+extern "C" void func_00090B6C_s92(H_00090B6C *t) {
+    t->b = 0;
+    t->a = (N_00090B6C *) sce_paf_private_malloc2_00090B6C(0xC);
+    t->a->a = t->a;
+    t->a->b = t->a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090B6C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090BA8);
 

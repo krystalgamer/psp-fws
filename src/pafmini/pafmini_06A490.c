@@ -1260,11 +1260,37 @@ s32 func_00071BF8(struct Unk_func_00071BF8_0 *arg0, s32 arg1, float arg2, float 
     return var_v0;
 }
 
+#if FW_VERSION == 100
+struct N_00071C4C { N_00071C4C *a; N_00071C4C *b; };
+struct H_00071C4C { N_00071C4C *a; N_00071C4C *b; };
+extern "C" void *sce_paf_private_malloc2_00071C4C(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_00071C4C_s92(H_00071C4C *t) __asm__("func_00071C4C");
+extern "C" void func_00071C4C_s92(H_00071C4C *t) {
+    t->b = 0;
+    t->a = (N_00071C4C *) sce_paf_private_malloc2_00071C4C(0xC);
+    t->a->a = t->a;
+    t->a->b = t->a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071C4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071C88);
 
+#if FW_VERSION == 100
+struct N_00071CE0 { N_00071CE0 *a; N_00071CE0 *b; };
+struct H_00071CE0 { N_00071CE0 *a; N_00071CE0 *b; };
+extern "C" void *sce_paf_private_malloc2_00071CE0(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_00071CE0_s92(H_00071CE0 *t) __asm__("func_00071CE0");
+extern "C" void func_00071CE0_s92(H_00071CE0 *t) {
+    t->b = 0;
+    t->a = (N_00071CE0 *) sce_paf_private_malloc2_00071CE0(0xC);
+    t->a->a = t->a;
+    t->a->b = t->a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071CE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00071D1C);
 
