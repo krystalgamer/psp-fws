@@ -285,7 +285,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DAD0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DBAC);
 
+#if FW_VERSION == 100
+extern "C" void func_DDF8_a(s32, s32) __asm__("func_0000DDF8");
+typedef s32 (*VFAC_DD80)(void *);
+typedef void (*VFB0_DD80)(void *);
+extern "C" void func_0000DD80_v100(s32 a0, s32 a1) __asm__("func_0000DD80");
+void func_0000DD80_v100(s32 a0, s32 a1) {
+    void **o = *(void ***)(a0 + 8);
+    if (__builtin_expect(o != 0, 0)) {
+        if (((VFAC_DD80)(*(void ***)o)[0xAC / 4])(o) == 0) {
+            func_DDF8_a(a0, a1);
+            void **q = *(void ***)(a0 + 8);
+            register void **vt __asm__("$3") = *(void ***)q;
+            ((VFB0_DD80)vt[0xB0 / 4])(q);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DD80);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DDF8);
 
