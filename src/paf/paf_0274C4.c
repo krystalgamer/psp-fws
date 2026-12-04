@@ -234,7 +234,16 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022AB8);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022B20);
 
+#if FW_VERSION == 100
+extern "C" void hDelAttr(char *, s32 *) __asm__("_ZN10PSJSObject7DelAttrERK8psjsname");
+void func_00022B90(char *p, s32 *n) __asm__("func_00022B90");
+void func_00022B90(char *p, s32 *n) {
+    char **o = *(char ***)(p + 0x18);
+    if (__builtin_expect(*n != *(s32 *)(*o + 0xB4), 0)) hDelAttr(p, n);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022B90);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022BCC);
 #endif

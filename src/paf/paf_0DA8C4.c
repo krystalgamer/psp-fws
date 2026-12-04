@@ -216,9 +216,47 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00081690);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 
+#if FW_VERSION == 100
+extern char vDB318[] __asm__("D_00199E70");
+extern "C" void hEF07C(void *, void *) __asm__("func_000EF07C");
+extern "C" void hBB18(char *) __asm__("func_000DBB18");
+extern "C" void hBAA0(char *) __asm__("func_000DBAA0");
+extern "C" void hADE8(char *) __asm__("func_000DADE8");
+extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_000DB318(char *p) __asm__("func_000DB318");
+void func_000DB318(char *p) {
+    void *a = *(void **)(p + 0x1D0);
+    *(void **)p = vDB318;
+    hEF07C(a, p);
+    hBB18(p + 0x470);
+    hBAA0(p + 0x460);
+    hADE8(p + 0x420);
+    hWD2(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB318);
+#endif
 
+#if FW_VERSION == 100
+extern char vDB318[] __asm__("D_00199E70");
+extern "C" void hEF07C(void *, void *) __asm__("func_000EF07C");
+extern "C" void hBB18(char *) __asm__("func_000DBB18");
+extern "C" void hBAA0(char *) __asm__("func_000DBAA0");
+extern "C" void hADE8(char *) __asm__("func_000DADE8");
+extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_000DB370(char *p) __asm__("func_000DB370");
+void func_000DB370(char *p) {
+    void *a = *(void **)(p + 0x1D0);
+    *(void **)p = vDB318;
+    hEF07C(a, p);
+    hBB18(p + 0x470);
+    hBAA0(p + 0x460);
+    hADE8(p + 0x420);
+    hWD2(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
 

@@ -695,9 +695,33 @@ Class_001270BC::Class_001270BC(s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern char vA001270BC[] __asm__("D_001270BC");
+extern char vB3D[] __asm__("D_00126EC8");
+void func_0003D7B8(char *p) __asm__("func_0003D7B8");
+void func_0003D7B8(char *p) {
+    *(void **)p = vA001270BC;
+    s32 *o = *(s32 **)(p + 0xC);
+    if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[3](o);
+    *(void **)p = vB3D;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D7B8);
+#endif
 
+#if FW_VERSION == 100
+extern char vA001270BC[] __asm__("D_001270BC");
+extern char vB3D[] __asm__("D_00126EC8");
+void func_0003D814(char *p) __asm__("func_0003D814");
+void func_0003D814(char *p) {
+    *(void **)p = vA001270BC;
+    s32 *o = *(s32 **)(p + 0xC);
+    if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[3](o);
+    *(void **)p = vB3D;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D814);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D870);
 
@@ -719,9 +743,33 @@ Class_001270A0::Class_001270A0(s32 arg1, s32 arg2) {
     this->unkC = 0;
 }
 
+#if FW_VERSION == 100
+extern char vA001270A0[] __asm__("D_001270A0");
+extern char vB3D[] __asm__("D_00126EC8");
+void func_0003D9E8(char *p) __asm__("func_0003D9E8");
+void func_0003D9E8(char *p) {
+    *(void **)p = vA001270A0;
+    s32 *o = *(s32 **)(p + 0xC);
+    if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[3](o);
+    *(void **)p = vB3D;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D9E8);
+#endif
 
+#if FW_VERSION == 100
+extern char vA001270A0[] __asm__("D_001270A0");
+extern char vB3D[] __asm__("D_00126EC8");
+void func_0003DA44(char *p) __asm__("func_0003DA44");
+void func_0003DA44(char *p) {
+    *(void **)p = vA001270A0;
+    s32 *o = *(s32 **)(p + 0xC);
+    if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[3](o);
+    *(void **)p = vB3D;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DA44);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DAA0);
 

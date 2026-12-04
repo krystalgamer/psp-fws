@@ -453,7 +453,17 @@ void func_00103960(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" void h69234(char *, s32, s32) __asm__("func_00069234");
+extern "C" void hSS(char *, s32, s32) __asm__("_ZN3paf9PhSRender8SetStyleEib");
+void func_00103984(char *p, s32 id, u8 v) __asm__("func_00103984");
+void func_00103984(char *p, s32 id, u8 v) {
+    if ((u32)(id - 0xD) < 0xD) h69234(p + 0x20, id, v);
+    else hSS(p + 8, id, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103984);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001039D4);
@@ -531,7 +541,17 @@ void func_00103CE8(s32 arg0, M2C_UNK arg1) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle(0x12, *(vec4 const *) (arg1));
 }
 
+#if FW_VERSION == 100
+extern "C" void h69234(char *, s32, s32) __asm__("func_00069234");
+extern "C" void hSS(char *, s32, s32) __asm__("_ZN3paf9PhSRender8SetStyleEib");
+void func_00103D0C(char *p, s32 id, u8 v) __asm__("func_00103D0C");
+void func_00103D0C(char *p, s32 id, u8 v) {
+    if ((u32)(id - 0xD) < 0xD) h69234(p + 0x20, id, v);
+    else hSS(p + 8, id, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D0C);
+#endif
 
 #if FW_VERSION == 100
 void fC2580(s32, s32, s32) __asm__("func_000C2580");

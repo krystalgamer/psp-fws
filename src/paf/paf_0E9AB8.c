@@ -248,7 +248,18 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA44C);
 #endif
 
 #if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void h8BB34(char *, s32, s32, u8) __asm__("func_0008BB34");
+void func_000EA488(char *p, s32 id, s32 x, u8 y) __asm__("func_000EA488");
+void func_000EA488(char *p, s32 id, s32 x, u8 y) {
+    if (__builtin_expect((u16)id == 0xA, 0)) {
+        char *t = *(char **)(p + 0x6FC);
+        (*(s32 (***)(void *, s32, s32))t)[0x1A](t, x, y);
+    } else h8BB34(p, id, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA488);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 250

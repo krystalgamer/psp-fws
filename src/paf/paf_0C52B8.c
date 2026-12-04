@@ -1104,9 +1104,39 @@ INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_0019930C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9540);
 
+#if FW_VERSION == 100
+extern "C" void h720(char *) __asm__("func_000CC720");
+extern "C" void h6D0(char *) __asm__("func_000CC6D0");
+extern "C" void hC450(char *) __asm__("func_0000C450");
+void func_000C9788(char *p) __asm__("func_000C9788");
+void func_000C9788(char *p) {
+    void (*fn)(void *) = *(void (**)(void *))(p + 0xE0);
+    if (__builtin_expect(fn != 0, 0)) fn(*(void **)(p + 0xF4));
+    h720(p + 0xC8);
+    h6D0(p + 0xB8);
+    hC450(p + 0xAC);
+    hC450(p + 0xA0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9788);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void h720(char *) __asm__("func_000CC720");
+extern "C" void h6D0(char *) __asm__("func_000CC6D0");
+extern "C" void hC450(char *) __asm__("func_0000C450");
+void func_000C9810(char *p) __asm__("func_000C9810");
+void func_000C9810(char *p) {
+    void (*fn)(void *) = *(void (**)(void *))(p + 0xE0);
+    if (__builtin_expect(fn != 0, 0)) fn(*(void **)(p + 0xF4));
+    h720(p + 0xC8);
+    h6D0(p + 0xB8);
+    hC450(p + 0xAC);
+    hC450(p + 0xA0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9810);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9898);
 
@@ -2655,7 +2685,18 @@ void func_0007B0E4(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern void *g7B134 __asm__("D_00139804");
+extern "C" void h781BC(void *) __asm__("func_000781BC");
+void func_0007B134() __asm__("func_0007B134");
+void func_0007B134() {
+    void *s = g7B134;
+    if (__builtin_expect(s != 0, 0)) { h781BC(s); ::operator delete(s); }
+    g7B134 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B134);
+#endif
 
 void func_0007B184(void) {
     if (D_00139804 != NULL) {

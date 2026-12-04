@@ -100,7 +100,16 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D6C0C);
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13DestroyWidgetEv);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+void func_0007D530(char *p, s32 v) __asm__("func_0007D530");
+void func_0007D530(char *p, s32 v) {
+    s32 *o = *(s32 **)(p + 0x1E8);
+    if (__builtin_expect(o != 0, 0)) (*(void (***)(void *))o)[1](o);
+    *(s32 *)(p + 0x1E8) = v;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007D530);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget13SetAppearanceEPNS_8PhAppearE);
 #endif
