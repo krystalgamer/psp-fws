@@ -24,9 +24,233 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00038E8C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003936C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003984C);
+extern "C" void sceMpegUnRegistStream(...);
+extern "C" void sceMpegAvcDecodeStop(...);
+extern "C" void sceMpegDelete(...);
+extern "C" void _ZdaPv(...);
+extern "C" void func_0003E8F4_a(...) __asm__("func_0003E8F4");
+extern "C" void d44158_d1(...) __asm__("_ZN14Class_00044158D1Ev");
+extern "C" void d44158_d2(...) __asm__("_ZN14Class_00044158D2Ev");
+extern "C" void d440b8_d2(...) __asm__("_ZN14Class_000440B8D2Ev");
+extern "C" void d43ff0_d2(...) __asm__("_ZN14Class_00043FF0D2Ev");
+extern "C" void d43fd0_d2(...) __asm__("_ZN14Class_00043FD0D2Ev");
+extern char D_000450B0[], D_00045158[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00039AE4);
+s32 func_0003984C(s32 arg0) {
+    char *p = (char *) arg0;
+    register char *vt __asm__("$2") = D_000450B0;
+    *(char **) (p + 0x54) = vt + 0x78;
+    *(char **) (p + 0x8C) = vt + 0x94;
+    *(char **) p = vt;
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x958);
+        register s32 t __asm__("$3");
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            t = i < 9;
+            __asm__("" : "+r"(t));
+        } while (t);
+    }
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x97C);
+        register s32 t __asm__("$3");
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            t = i < 8;
+            __asm__("" : "+r"(t));
+        } while (t);
+    }
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x99C);
+        register s32 t __asm__("$3");
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            t = i < 32;
+            __asm__("" : "+r"(t));
+        } while (t);
+    }
+    char stk[4];
+    sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
+    sceMpegDelete(*(s32 *) (p + 0x940));
+    if (*(s32 *) (p + 0x944)) _ZdaPv(*(s32 *) (p + 0x944));
+    _ZdlPv(*(void **) (p + 0x940));
+    {
+        char **q = (char **) (p + 0x7C4);
+        s32 i = 2;
+        do {
+            _ZdlPv(*q);
+            i--;
+            q = (char **) ((char *) q + 0x38);
+        } while (i >= 0);
+    }
+    char **r = (char **) (p + 0x878);
+    s32 n = 3;
+    do {
+        char *o = *r;
+        n--;
+        r = (char **) ((char *) r + 0x1C);
+        sce_paf_private_free(*(s32 *) (o + 0x10));
+        _ZdlPv(o);
+    } while (n >= 0);
+    r = (char **) (p + 0x904);
+    n = 1;
+    do {
+        char *o = *r;
+        n--;
+        r = (char **) ((char *) r + 0x14);
+        sce_paf_private_free(*(s32 *) (o + 0x10));
+        _ZdlPv(o);
+    } while (n >= 0);
+    if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
+    func_0003E8F4_a(p + 0xA1C);
+    char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
+    sce_paf_private_free(*(s32 *) (p + 0x920));
+    d44158_d1(p + 0x938);
+    sce_paf_private_free(*(s32 *) (p + 0x8D8));
+    d44158_d1(p + 0x8F0);
+    sce_paf_private_free(*(s32 *) (p + 0x848));
+    d44158_d1(p + 0x860);
+    d44158_d1(p + 0xCC);
+    d44158_d1(p + 0x9C);
+    d43ff0_d2(p + 0x8C);
+    d43fd0_d2(p + 0x54);
+    *(char **) p = D_00045158;
+    *(char **) m40 = (char *) &D_00043A98;
+    d440b8_d2(p + 0x48);
+    d44158_d2(m40);
+    *(char **) m2c = (char *) &D_00043A98;
+    d440b8_d2(p + 0x34);
+    d44158_d2(m2c);
+    *(char **) m18 = (char *) &D_00043A98;
+    d440b8_d2(p + 0x20);
+    d44158_d2(m18);
+    *(char **) m4 = (char *) &D_00043A98;
+    d440b8_d2(p + 0xC);
+    d44158_d2(m4);
+}
+
+s32 func_00039AE4(s32 arg0) {
+    char *p = (char *) arg0;
+    register char *vt __asm__("$2") = D_000450B0;
+    *(char **) (p + 0x54) = vt + 0x78;
+    *(char **) (p + 0x8C) = vt + 0x94;
+    *(char **) p = vt;
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x958);
+        register s32 t __asm__("$3");
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            t = i < 9;
+            __asm__("" : "+r"(t));
+        } while (t);
+    }
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x97C);
+        register s32 t __asm__("$3");
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            t = i < 8;
+            __asm__("" : "+r"(t));
+        } while (t);
+    }
+    {
+        s32 i = 0;
+        char **q = (char **) (p + 0x99C);
+        register s32 t __asm__("$3");
+        do {
+            char *v = *q;
+            i++;
+            q++;
+            if (!v) break;
+            sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
+            t = i < 32;
+            __asm__("" : "+r"(t));
+        } while (t);
+    }
+    char stk[4];
+    sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
+    sceMpegDelete(*(s32 *) (p + 0x940));
+    if (*(s32 *) (p + 0x944)) _ZdaPv(*(s32 *) (p + 0x944));
+    _ZdlPv(*(void **) (p + 0x940));
+    {
+        char **q = (char **) (p + 0x7C4);
+        s32 i = 2;
+        do {
+            _ZdlPv(*q);
+            i--;
+            q = (char **) ((char *) q + 0x38);
+        } while (i >= 0);
+    }
+    char **r = (char **) (p + 0x878);
+    s32 n = 3;
+    do {
+        char *o = *r;
+        n--;
+        r = (char **) ((char *) r + 0x1C);
+        sce_paf_private_free(*(s32 *) (o + 0x10));
+        _ZdlPv(o);
+    } while (n >= 0);
+    r = (char **) (p + 0x904);
+    n = 1;
+    do {
+        char *o = *r;
+        n--;
+        r = (char **) ((char *) r + 0x14);
+        sce_paf_private_free(*(s32 *) (o + 0x10));
+        _ZdlPv(o);
+    } while (n >= 0);
+    if (*(volatile s32 *) (p + 0x770)) sceIoClose(*(volatile s32 *) (p + 0x770));
+    func_0003E8F4_a(p + 0xA1C);
+    char *m40 = p + 0x40, *m2c = p + 0x2C, *m18 = p + 0x18, *m4 = p + 4;
+    sce_paf_private_free(*(s32 *) (p + 0x920));
+    d44158_d1(p + 0x938);
+    sce_paf_private_free(*(s32 *) (p + 0x8D8));
+    d44158_d1(p + 0x8F0);
+    sce_paf_private_free(*(s32 *) (p + 0x848));
+    d44158_d1(p + 0x860);
+    d44158_d1(p + 0xCC);
+    d44158_d1(p + 0x9C);
+    d43ff0_d2(p + 0x8C);
+    d43fd0_d2(p + 0x54);
+    *(char **) p = D_00045158;
+    *(char **) m40 = (char *) &D_00043A98;
+    d440b8_d2(p + 0x48);
+    d44158_d2(m40);
+    *(char **) m2c = (char *) &D_00043A98;
+    d440b8_d2(p + 0x34);
+    d44158_d2(m2c);
+    *(char **) m18 = (char *) &D_00043A98;
+    d440b8_d2(p + 0x20);
+    d44158_d2(m18);
+    *(char **) m4 = (char *) &D_00043A98;
+    d440b8_d2(p + 0xC);
+    d44158_d2(m4);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00039D7C);
 
