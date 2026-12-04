@@ -9346,6 +9346,7 @@ void func_000E960C(M2C_UNK **arg0);
 s32 func_000E9634(s32 arg0, s32 arg1);
 s32 func_000E9660(void);
 s16 func_000E985C(s32 arg0);
+void func_000E991C(void);
 s32 func_000E9958(s32 arg0);
 s32 func_000E9998(s32);
 s32 func_000E99A8(s16 arg0);
@@ -9953,6 +9954,7 @@ void func_0010B3C4(void *arg0);
 s32 func_0010B3EC(void *arg0);
 s32 func_0010B420(void *arg0);
 M2C_UNK func_0010B438(s32, s32);
+char *func_0010BB4C(const char *s, int c);
 s32 func_0010BEEC(s32, s32, s32);
 int func_0010C2B4(unsigned int ch, int *left, int *right);
 int func_0010C3A4(unsigned int ch, unsigned int left, unsigned int right);
@@ -10862,6 +10864,7 @@ s32 sce_paf_private_check_leak2(void);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_cosf(...);
 #endif
+float sce_paf_private_fabsf(float fparg0);
 M2C_UNK sce_paf_private_fclose(s32);
 s32 sce_paf_private_feof(struct Unk_scePaf_680513D9_0 *arg0);
 s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);
@@ -10902,6 +10905,7 @@ M2C_UNK sce_paf_private_memmove(M2C_UNK, s32);
 M2C_UNK sce_paf_private_memset(...);
 #endif
 void sce_paf_private_mtrim(void);
+void sce_paf_private_mtrim2(void);
 int sce_paf_private_printf(const char *, ...);
 void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus

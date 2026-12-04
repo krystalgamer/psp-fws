@@ -68,7 +68,11 @@ void func_000E95C8(u16 a) { D_0017633C->f3C = a; }
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E95FC);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E991C);
+void func_000E991C(void) {
+    if (D_0017613C < D_0017613A) {
+        func_000F0588((s32) (s16) ((u16) D_0017613C + 1), (s32) D_0017613C, (s32) (s16) ((u16) D_0017613A - (u16) D_0017613C));
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E999C);
 
