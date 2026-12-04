@@ -315,7 +315,26 @@ M2C_UNK func_0000E264(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+// symbol: func_0000E2CC
+void Arr_0000E254::Clear() {
+    SuStrEntry *p = (SuStrEntry *) data;
+    if (p != 0) {
+        for (s32 i = 0; i < count; i++) {
+            ((SuStrEntry *) data)[i].str.~Str_0000053C();
+        }
+        {
+            SuStrEntry *old = (SuStrEntry *) data;
+            sce_paf_private_free2(old);
+        }
+        data = 0;
+        count = 0;
+        capacity = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E2CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000E348);
 

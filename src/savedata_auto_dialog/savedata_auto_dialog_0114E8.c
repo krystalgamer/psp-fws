@@ -38,7 +38,22 @@ __asm__(".globl _ZTV14Class_000201C8\n_ZTV14Class_000201C8 = D_000201C8 - 8\n");
 
 __asm__(".globl _ZTV16Class_000201C8_2\n_ZTV16Class_000201C8_2 = D_000201C8 - 8\n");
 
+#if FW_VERSION == 100
+extern "C" s32 func_00011710(void) {
+    if (D_00020A2C != 0) {
+        for (s32 i = 0; i < D_00020A30; i++) {
+            s32 p = ((s32 *) D_00020A2C)[i * 2];
+            if (p != 0) {
+                func_00007FCC(p);
+            }
+        }
+        func_00007FCC(D_00020A2C);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011710);
+#endif
 
 s32 func_000117A0(void) {
     s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);

@@ -36,7 +36,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00021340);
 
 __asm__(".globl _ZTV14Class_00021340\n_ZTV14Class_00021340 = D_00021340 - 8\n");
 
+#if FW_VERSION == 100
+extern "C" s32 func_00011C78(void) {
+    if (D_00021CB8 != 0) {
+        for (s32 i = 0; i < D_00021CBC; i++) {
+            s32 p = ((s32 *) D_00021CB8)[i * 2];
+            if (p != 0) {
+                func_00013D04(p);
+            }
+        }
+        func_00013D04(D_00021CB8);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011C78);
+#endif
 
 s32 func_00011D08(void) {
     s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
