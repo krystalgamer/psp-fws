@@ -909,7 +909,21 @@ void func_00041928(s32 arg0) {
     sce_paf_private_malloc(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00041944);
+extern "C" s32 q_1908(u32 a) __asm__("func_00041908");
+extern "C" void q_A288(s32 a, s32 b, u32 c) __asm__("func_0003A288");
+extern "C" s32 func_00041944(s32 *arg0, u32 arg1, u32 arg2) {
+    s32 n = q_1908(arg2);
+    u32 c;
+    s32 r = 1;
+    if (n != 0) {
+        if (arg1 < arg2) c = arg1; else c = arg2;
+        q_A288(n, *arg0, c);
+        sce_paf_private_free((void *)*arg0);
+        *arg0 = n;
+        r = 0;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

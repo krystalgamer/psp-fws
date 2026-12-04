@@ -1576,7 +1576,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CD8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008F8C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009100);
+extern "C" s32 q_FB04(s32 a, s32 b) __asm__("func_0001FB04");
+extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
+extern "C" void func_00009100(s32 x, s32 a1) {
+    s32 t;
+    if (D_00065FC0 != 0 && (t = M2C_FIELD(D_00065FC0, s32 *, 0x28)) != 0) {
+        if (q_FB04(t, a1) != 0) {
+            if (!(M2C_FIELD(M2C_FIELD(D_00065FC0, s32 *, 0x28), s32 *, 4) & 5)) {
+                s32 e = M2C_FIELD(D_00065FC0, s32 *, 0x24);
+                if (e != 0) q_sei(e, 0, 0.0f, 1);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2940,7 +2952,26 @@ void func_0000D72C(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" void q_AC7C(void *a) __asm__("func_0000AC7C");
+extern "C" s32 q_5730(s32 a, s32 b) __asm__("func_00005730");
+extern "C" void q_2DE0(s32 a) __asm__("func_00002DE0");
+extern "C" void func_0000B950(void *arg0, s32 x) {
+    s32 a2 = M2C_FIELD(arg0, s32 *, 0x30);
+    s32 a3;
+    void *p;
+    if (a2 >= 0 && (p = M2C_FIELD(arg0, void **, 0x28), a3 = -1, p != 0)) {
+        if (M2C_FIELD(p, s32 *, 0x330) != 0) a3 = M2C_FIELD(p, s32 *, 0x33C);
+        if (a2 == a3) { q_AC7C(arg0); return; }
+    }
+    s32 o = M2C_FIELD(arg0, s32 *, 0x20);
+    if (o) {
+        if (q_5730(o, x)) q_2DE0(M2C_FIELD(arg0, s32 *, 0x20));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B950);
+#endif
 #endif
 
 #if FW_VERSION == 103

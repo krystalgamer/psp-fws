@@ -268,7 +268,23 @@ void func_0001FDA8(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A300);
+extern "C" void *q_Open(const char *p, void *a, s32 f, u32 b, u32 c) __asm__("_ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj");
+extern "C" void q_SetExtent(void *o, s32 *e, s32 t) __asm__("_ZN3paf5Image9SetExtentERKNS_11ImageExtentENS_12OpResizeTypeE");
+extern "C" void q_Load(void *o, s32 b) __asm__("_ZN3paf5Image4LoadEb");
+extern "C" void *func_0001A300(const char *arg0, s32 w, s32 h) {
+    void *o = 0;
+    if (arg0) {
+        o = q_Open(arg0, 0, 0, 0, 0);
+        if (o) {
+            s32 e[2];
+            e[0] = w;
+            e[1] = h;
+            q_SetExtent(o, e, 0);
+            q_Load(o, 1);
+        }
+    }
+    return o;
+}
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
 
