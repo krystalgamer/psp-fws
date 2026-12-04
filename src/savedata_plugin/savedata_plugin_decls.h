@@ -205,6 +205,7 @@ namespace paf {
 class MiconPointee {
 public:
     void AddRef();
+    void Release();
 };
 /* paf's smart pointer for MiconPointee-derived resources (layout from its AddRef/ctor) */
 template <class T> class MiconRCPtr {
@@ -2566,6 +2567,7 @@ M2C_UNK func_0000947C(void *, M2C_UNK);
 void func_000094B0(M2C_UNK **arg0);
 void func_000094E8(M2C_UNK **arg0);
 s32 func_00009528(s32, s32, s32);
+s32 func_00009574(void *a0);
 s32 func_000095E4(void *arg0);
 s32 func_00009680(void *arg0);
 s32 func_000096D8(void *arg0);

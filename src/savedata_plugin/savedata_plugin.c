@@ -1832,9 +1832,31 @@ template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005A64);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005ADC);
+extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
+    paf::MiconRCPtr<Mp_00005B94> *self = (paf::MiconRCPtr<Mp_00005B94> *)a0;
+    Mp_00005B94 *p = (Mp_00005B94 *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0) {
+            self->ptr->Release();
+        }
+        self->ptr = p;
+        self->AddRef();
+    }
+    return self;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005B38);
+extern "C" M2C_UNK func_00005B38(void *a0, M2C_UNK a1) {
+    paf::MiconRCPtr<Mp_00005BC4> *self = (paf::MiconRCPtr<Mp_00005BC4> *)a0;
+    Mp_00005BC4 *p = (Mp_00005BC4 *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0) {
+            self->ptr->Release();
+        }
+        self->ptr = p;
+        self->AddRef();
+    }
+    return self;
+}
 
 template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef() {
     if (this->ptr != 0) {
