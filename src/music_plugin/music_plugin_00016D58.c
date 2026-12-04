@@ -22,15 +22,28 @@ INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_00016E18);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_00016FB8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00017058(s32 arg0, void **arg1) {
+    s32 r = 0;
+    s32 n = M2C_FIELD(*arg1, s32 (**)(void **), 0x34)(arg1);
+    s32 i = 0;
+    for (; i < n; i++) {
+        r = func_000172D0(arg0, M2C_FIELD(*arg1, s32 (**)(void **, s32), 0x30)(arg1, i));
+        if (r == 1) break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_00017058);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_00017104);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00016D58", func_000171A8);
 
-extern "C" s32 func_00017058();
+extern "C" s32 func_00017058(s32 arg0, void **arg1);
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2) {
-    if (arg2 == 0 && func_00017058() != 0) return 0x80004005;
+    if (arg2 == 0 && func_00017058(arg0, (void **)arg1) != 0) return 0x80004005;
     return ((s32 (*)(s32 *))(*(s32 **)arg1)[6])(arg1);
 }
 
