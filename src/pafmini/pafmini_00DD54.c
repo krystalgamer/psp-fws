@@ -2729,7 +2729,17 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEA18);
 Class_000FE940::~Class_000FE940() {
 }
 
+#if FW_VERSION == 100
+extern "C" void ctor_00025A28(void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern int D_000FE988;
+extern "C" void func_00025A28_s92(int *r) __asm__("func_00025A28");
+extern "C" void func_00025A28_s92(int *r) {
+    ctor_00025A28(r);
+    r[0] = (int)&D_000FE988;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00025A28);
+#endif
 
 void func_00025A58(s32 **arg0) {
     _ZN10PSJSObjectC2ERK11PSJSContext();
@@ -4018,7 +4028,16 @@ void func_0002EB8C(struct Unk_func_0003191C_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void fr_0002EBBC(void *) __asm__("_Z9PSJS_FreePv");
+extern "C" void func_0002EBBC_s92(int *p) __asm__("func_0002EBBC");
+extern "C" void func_0002EBBC_s92(int *p) {
+    int x = p[2];
+    if (x) fr_0002EBBC((void *)x);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EBBC);
+#endif
 
 void psjsstring_impl::DecRef() {
     if (--refCount <= 0) {

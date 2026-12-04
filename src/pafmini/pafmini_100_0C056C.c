@@ -301,7 +301,20 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C1CF0);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_swprintf);
 
+#if FW_VERSION == 100
+extern "C" void g_000C1D84(void *, void *) __asm__("func_000C2AFC");
+extern "C" void h_000C1D84(void) __asm__("func_000C1CF0");
+extern "C" void func_000C1D84_s92(int a, int b) __asm__("func_000C1D84");
+extern "C" void func_000C1D84_s92(int a, int b) {
+    int s[3];
+    s[0] = b - 1;
+    s[1] = 0;
+    s[2] = a;
+    g_000C1D84((void *)h_000C1D84, s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C1D84);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_setjmp);
 
