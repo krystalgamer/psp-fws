@@ -596,7 +596,13 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041E10);
 
 __asm__(".globl _ZTV14Class_00041E10\n_ZTV14Class_00041E10 = D_00041E10 - 8\n");
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000FDA0);
+void func_0000FDA0(s32 a, s32 b) {
+    if (D_00045A8C) {
+        float fa = (float)a * 854.0f * 704.0f / 345600.0f;
+        float fb = (float)b * 480.0f / 270.0f;
+        func_00007B24(D_00045A8C, (s32)(fa + 0.5f), (s32)(fb + 0.5f));
+    }
+}
 
 void func_0000FE44(void) {
     int p = (int)D_00045A80;
@@ -1269,7 +1275,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012D1C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012E14);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012F54);
+typedef struct V4 { float x, y, z, w; } V4;
+extern V4 D_00045AC0, D_00045AD0, D_00045AE0, D_00045AF0;
+extern float D_0004583C;
+void func_00012F54(V4 *a, V4 *b, V4 *c, V4 *d, float f) {
+    D_00045AC0 = *a; D_00045AD0 = *b; D_00045AE0 = *c; D_00045AF0 = *d; D_0004583C = f;
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000426C4);
 

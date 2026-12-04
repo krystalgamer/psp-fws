@@ -2071,7 +2071,19 @@ void func_00004BAC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION < 260
+struct E12 { s32 a, b, c; };
+struct Vec12 { E12 *data; s32 count; s32 cap; void Reserve(s32 n) __asm__("func_0000506C"); };
+extern "C" void func_00004BBC(Vec12 *v, E12 *e) {
+    if (v->cap < v->count + 1) v->Reserve(v->cap + 10);
+    s32 n = v->count;
+    E12 *p = &v->data[n];
+    if (p) *p = *e;
+    v->count = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004BBC);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004C48);
 
