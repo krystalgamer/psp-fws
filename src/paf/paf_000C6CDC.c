@@ -419,7 +419,16 @@ s32 func_00121D4C(struct Unk_func_00121D4C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_60CBB63F);
 
+#if FW_VERSION == 100
+void func_000C852C(u8 *s, u16 *d) __asm__("func_000C852C");
+void func_000C852C(u8 *s, u16 *d) {
+    if (s == 0 || d == 0) return;
+    while (*s) { *d = *s; s++; d++; }
+    *d = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C852C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_D6CDB3BB);
 

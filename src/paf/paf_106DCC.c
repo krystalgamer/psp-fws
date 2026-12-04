@@ -983,7 +983,16 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011690C);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E04);
 
+#if FW_VERSION == 100
+s32 func_000B8E4C(s32 *p) __asm__("func_000B8E4C");
+s32 func_000B8E4C(s32 *p) {
+    s32 r = 0;
+    if (p[0x12]) { p[0x12] = 0; } else { sce_paf_private_printf("FONTCACHE> already unlocked.\n"); r = -1; }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E4C);
+#endif
 #endif
 
 #if FW_VERSION == 271
