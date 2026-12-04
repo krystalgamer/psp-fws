@@ -92,7 +92,9 @@ void func_000BFDB4(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_libc2", sce_paf_private_fopen);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_libc2", func_000F048C);
+s32 func_000F048C(void) {
+    return 0;
+}
 
 M2C_UNK func_000C001C(s32 arg0) {
     return 0;

@@ -1343,7 +1343,36 @@ e:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DEB9C);
+s32 func_000DEB9C(s32 arg0, s32 arg1, s32 arg2) {
+    s16 n;
+    u8 buf[0x21];
+    s16 dummy;
+
+    if (arg1 == 0) {
+        arg1 = (s32) &dummy;
+    }
+    *(s16 *) arg1 = 0;
+    if (arg0 == 0) {
+        return -3;
+    }
+    n = func_000B0A08(arg0, func_000AF598((void *) arg0), buf, 0x20, 0);
+    if (n == -1) {
+        *(s16 *) arg1 = D_0013E7C8;
+        return -3;
+    }
+    buf[n] = 0;
+    if (n > 0x10) {
+        return -2;
+    }
+    if (n == 0 || func_000E06D8(buf, n, 1)) {
+        *(s16 *) arg1 = func_000E0ACC(buf, n, D_0013E7C8);
+        return -3;
+    }
+    if (arg2 != 0) {
+        func_000AF5F4(arg2, buf);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DED0C);
 
@@ -1590,7 +1619,30 @@ e:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E0994);
+s32 func_000E0994(s32 arg0, s16 arg1, s16 *arg2) {
+    u8 *p = (u8 *) arg0;
+
+    if (arg1 > 0x32) {
+        *arg2 = 0x32;
+        return 1;
+    }
+    do {
+        switch (func_000E0B80(*p++)) {
+        case 1:
+            arg1--;
+            if (func_000DAC14(*p++)) {
+                goto found;
+            }
+            break;
+        case 2:
+            goto found;
+        }
+    } while (--arg1 > 0);
+    return 0;
+found:
+    *arg2 = (s16) ((s32) p - arg0 - 1);
+    return 1;
+}
 
 extern s32 w69_0828(s32) __asm__("func_000E0828");
 extern s16 func_000E0ACC_v100(u8 *, s16, s16) __asm__("func_000E0ACC");
@@ -2828,7 +2880,16 @@ u8 *func_000EAC10_v100(u8 *d, u8 *s, s32 n) {
     return p;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EAC94);
+s32 func_000EAC94(const s8 *arg0, const s8 *arg1, s32 arg2) {
+    if (arg2 <= 0) {
+        return 0;
+    }
+    while (--arg2 && *arg0 == *arg1) {
+        arg0++;
+        arg1++;
+    }
+    return *(u8 *) arg0 - *(u8 *) arg1;
+}
 
 extern u8 *func_000EAD3C_v100(u8 *, u8 *) __asm__("func_000EAD3C");
 u8 *func_000EAD3C_v100(u8 *a, u8 *s) {
@@ -3004,7 +3065,19 @@ z:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000EB330);
+s32 func_000EB330(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ret;
+    register s32 r;
+
+    if (arg1 != arg3) {
+        ret = 0;
+    } else {
+        r = func_000EAC94(arg0, arg2, arg1);
+        r = r == 0;
+        ret = r;
+    }
+    return ret;
+}
 
 typedef struct W86W W86W; struct W86W { u8 p[7]; u8 n; u8 d[0x34]; u8 *f; };
 typedef struct W86A W86A; struct W86A { W86W ec[2]; u8 pad; u8 n; };
