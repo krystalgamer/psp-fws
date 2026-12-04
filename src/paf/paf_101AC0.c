@@ -339,7 +339,12 @@ s32 func_001031AC(s32 arg0) {
     return func_00158AAC(M2C_FIELD(arg0, s32 *, 0x20));
 }
 
+#if FW_VERSION == 100
+void func_001031C8(u8 *p, s32 v) __asm__("func_001031C8");
+void func_001031C8(u8 *p, s32 v) { sceGmoMotionSetFrameRepeat(*(struct Unk_func_00158ADC_0 **) (p + 0x20), v); }
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001031C8);
+#endif
 
 s32 func_001031E4(s32 arg0) {
     return func_00158B08(M2C_FIELD(arg0, Unk_func_00158B08_0 **, 0x20));
@@ -349,7 +354,12 @@ s32 func_00103200(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x24);
 }
 
+#if FW_VERSION == 100
+void func_00103208(u8 *p, int v) __asm__("func_00103208");
+void func_00103208(u8 *p, int v) { *(int *) (p + 0x24) = v; }
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103208);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103210);
 

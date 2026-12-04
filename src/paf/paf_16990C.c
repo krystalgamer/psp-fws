@@ -21,7 +21,13 @@ u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_16990C", func_0016991C);
 
+#if FW_VERSION == 100
+void func_0016B084(void *) __asm__("func_0016B084");
+void func_00169950(u8 *p) __asm__("func_00169950");
+void func_00169950(u8 *p) { func_0016B084(*(u8 **) (p + 0x20) + 8); }
+#else
 INCLUDE_ASM("nonmatchings/paf_16990C", func_00169950);
+#endif
 
 #if FW_VERSION < 200
 s32 func_00121AD8(void *arg0, void *arg1) {

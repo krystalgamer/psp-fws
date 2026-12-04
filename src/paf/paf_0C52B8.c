@@ -270,7 +270,17 @@ void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_000C5EAC(u8 *p, s32 a) __asm__("func_000C5EAC");
+s32 func_000C5EAC(u8 *p, s32 a) {
+    u8 *q;
+    if (a == 0) q = *(u8 **) p; else q = *(u8 **) (p + 4);
+    if (!q) return 0;
+    return *(s32 *) q;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5EAC);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006D800);

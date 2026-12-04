@@ -1315,7 +1315,20 @@ s32 func_0004E948(s32 arg0) {
     return (arg0 & 0xFFFF) == 3;
 }
 
+#if FW_VERSION == 100
+s32 func_0004E958(u16 a) __asm__("func_0004E958");
+s32 func_0004E958(u16 a) {
+    s32 r;
+    switch (a) {
+    case 0: r = 1; break;
+    case 1: r = 2; break;
+    default: r = 0; break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E958);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E97C);
@@ -1967,7 +1980,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000530E4);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00041A5C);
 
+#if FW_VERSION == 100
+void func_00041B04(s32 *p) __asm__("func_00041B04");
+void func_00041B04(s32 *p) { *p = (s32) &D_00171A5C; }
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00041B04);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

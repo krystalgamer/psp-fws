@@ -90,7 +90,16 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BBBC4);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BBBF8);
 
+#if FW_VERSION == 100
+s32 func_000BAF50(u8 *p, u16 v) __asm__("func_000BAF50");
+s32 func_000BAF50(u8 *p, u16 v) {
+    if (!p) return 0x80460002;
+    *(u16 *) (p + 0x48) = v;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BAF50);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BAF70);
 #endif

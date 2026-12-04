@@ -30,7 +30,12 @@ s32 func_001207C0(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void sceCccSetTable(s32 a, s32 b) __asm__("sceCccSetTable");
+void sceCccSetTable(s32 a, s32 b) { D_001A7DDC = a; D_001A7DE0 = b; }
+#else
 INCLUDE_ASM("nonmatchings/paf_12038C", sceCccSetTable);
+#endif
 
 void scePaf_8D3EAEA3(s32 arg0) {
     D_001A7DDC = arg0;

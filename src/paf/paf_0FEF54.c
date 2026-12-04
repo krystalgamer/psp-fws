@@ -108,7 +108,12 @@ s32 func_000FFBEC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFBF4);
 
+#if FW_VERSION == 100
+float func_000FFC50(u8 *p) __asm__("func_000FFC50");
+float func_000FFC50(u8 *p) { return *(float *) (p + 0x30); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
 
@@ -125,7 +130,12 @@ void func_000FFCB0(struct Unk_func_000FFCB0_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk3C = var_v0;
 }
 
+#if FW_VERSION == 100
+int func_000FFCD8(u8 *p, int v) __asm__("func_000FFCD8");
+int func_000FFCD8(u8 *p, int v) { return *(int *) (p + 0x3C) & v; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFCD8);
+#endif
 
 s32 func_000FFCE4(s32 arg0) {
     return func_00100D2C(M2C_FIELD(arg0, Unk_func_00100D2C_0 **, 0x1C));
