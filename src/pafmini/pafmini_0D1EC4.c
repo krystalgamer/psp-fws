@@ -1635,7 +1635,40 @@ void func_000E1F00_v100(s32 a) {
     w69_5904(a);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E1F30);
+struct W72_S { u8 p[0x88]; u8 b88; u8 p2[0x9D]; u16 h126; u8 b128[4]; u8 *f12C; };
+struct W72_A { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; W72_S *f14; };
+extern "C" s32 w72_5B18(W72_A *) __asm__("func_000E5B18");
+extern "C" void w72_23DC(W72_S *, s32) __asm__("func_000E23DC");
+extern "C" s32 w72_61BC(W72_A *) __asm__("func_000E61BC");
+extern "C" s32 w72_74A8(s32, s32) __asm__("func_000E74A8");
+extern "C" void w72_6058(W72_A *, s32, s32, s32, s32, s32, s32) __asm__("func_000E6058");
+extern "C" void w72_ADAC(u8 *, s32, s32) __asm__("func_000EADAC");
+extern "C" u8 *func_000E1F30_v100(W72_A *) __asm__("func_000E1F30");
+u8 *func_000E1F30_v100(W72_A *a) {
+    W72_S *s;
+    s32 b;
+    s32 p;
+    u32 i;
+    s32 t;
+    b = a->f4;
+    s = a->f14;
+    if (s == 0) return 0;
+    if (w72_5B18(a) == 0) return 0;
+    p = b + 0x39F4;
+    s->f12C = (u8 *)s + 0x130;
+    w72_23DC(s, p);
+    b = a->f4;
+    for (i = 0; i < s->h126; i++) {
+        t = w72_61BC(a);
+        if (t == 0) break;
+    }
+    t = w72_74A8(a->fC, 0);
+    if (t == 0) w72_6058(a, 0, 0, 0, 0, 0, 0);
+    s->b88 = 0;
+    s->h126 = 0;
+    w72_ADAC((u8 *)s + 0x8C, 0, 0x98);
+    return (u8 *)s + 0x128;
+}
 
 struct W70H { char pad[0x124]; u8 f124; u8 pad2; u16 f126; u16 f128; u16 f12A; };
 struct W70I { s32 p0; struct W70J* f4; };
