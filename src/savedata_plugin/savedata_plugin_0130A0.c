@@ -41,7 +41,23 @@ extern "C" void func_000130FC(VList *a0, void *const *a1) {
     a0->head->next = n;
 }
 
+#if FW_VERSION != 103
+void func_0001317C(VList *l, void *const *v) {
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = *v;
+    }
+    l->count++;
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001317C);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001196C);
