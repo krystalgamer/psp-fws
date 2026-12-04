@@ -205,7 +205,24 @@ extern "C" void func_000003A8(s32 a0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_000003A8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000004A8(s32 *arg0, s32 arg1);
+extern "C" void *func_000003EC(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_00045A44;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x30)));
+        func_000004A8((s32 *) temp_v0, arg0);
+        D_00045A44 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return (void *) var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000003EC);
+#endif
 #endif
 
 #if FW_VERSION < 250
@@ -3260,7 +3277,27 @@ Class_00041598::~Class_00041598() {
     ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
 }
 
+#if FW_VERSION == 100
+__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_00041668 - 8\n");
+extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
+    if (arg1->unk1C == 2) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        switch (arg2) {
+        case 0x1000009:
+            ev.unk8 = 4;
+            break;
+        case 0x100000A:
+            ev.unk8 = 3;
+            break;
+        default:
+            return;
+        }
+        arg0->DoCallBack(0x80001, &ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00009CB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00009D70);
 
