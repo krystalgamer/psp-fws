@@ -1644,7 +1644,13 @@ void func_0008B6B0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B6D4);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B798);
+void func_0008B798(void *arg0, s32 arg1) {
+    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
+        func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+        M2C_FIELD(arg0, u8 *, 0x20) = 0U;
+    }
+    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074730);
 #endif

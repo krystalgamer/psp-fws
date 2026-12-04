@@ -522,9 +522,118 @@ void func_000B6348(struct Unk_func_000B6348_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1F5C);
+s32 func_000D1F5C(u8 arg0) {
+    s32 sp4;
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1FD4);
+    if ((arg0 != 0) && (arg0 < 3U)) {
+
+    } else {
+        arg0 = 1;
+    }
+    if (arg0 == 1) {
+        sp4 = 1;
+    } else {
+        sp4 = 3;
+    }
+    return sp4;
+}
+
+s32 func_000D1FD4(void *arg0) {
+    u8 sp4;
+    u8 sp5;
+    u8 sp6;
+    u8 sp7;
+    s32 sp8;
+    sp4 = *((u8 *) arg0);
+    sp5 = *((u8 *) arg0 + 1);
+    sp6 = *((u8 *) arg0 + 2);
+    sp7 = *((u8 *) arg0 + 3);
+    if (sp4 & 8) {
+        if (sp7 & 0x10) {
+            if (sp7 & 8) {
+                sp8 = 2;
+            } else if (sp7 & 4) {
+                sp8 = 3;
+            } else if (sp7 & 2) {
+                sp8 = 4;
+            } else {
+                sp8 = 5;
+            }
+        } else {
+            sp8 = 1;
+        }
+    } else switch (sp4 & 1) {
+    default:
+        sp8 = 0xF;
+        break;
+    case 0:
+    if (sp4 & 2) {
+        sp8 = 0x21;
+    } else if (sp4 & 4) {
+        sp8 = 0x10;
+    } else if (sp4 & 0x10) {
+        sp8 = 0xE;
+    } else if (sp4 & 0x20) {
+        sp8 = 0xA;
+    } else if (sp4 & 0x40) {
+        sp8 = 9;
+    } else if ((s8) sp4 < 0) {
+        sp8 = 0xB;
+    } else switch (sp5 & 1) {
+    default:
+        sp8 = 0x20;
+        break;
+    case 0:
+    if (sp5 & 2) {
+        sp8 = 0x1F;
+    } else if (sp5 & 4) {
+        sp8 = 0x1E;
+    } else if (sp5 & 0x88) {
+        sp8 = 0x1D;
+    } else if (sp5 & 0x10) {
+        sp8 = 0x1C;
+    } else if (sp5 & 0x20) {
+        sp8 = 0x1B;
+    } else if (sp5 & 0x40) {
+        switch (sp6 & 1) {
+        default:
+            goto block_59;
+        case 0:
+            break;
+        }
+        if (sp6 & 8) {
+            sp8 = 0x13;
+        } else if (sp6 & 2) {
+            sp8 = 0x14;
+        } else if (sp6 & 0x10) {
+            sp8 = 0x12;
+        } else if (sp6 & 0x20) {
+            sp8 = 0x11;
+        } else if (sp6 & 0x40) {
+            sp8 = 0x1A;
+        } else if (sp7 & 0x84) {
+            sp8 = 0x19;
+        } else if (sp7 & 8) {
+            sp8 = 0x18;
+        } else if (sp7 & 0x10) {
+            sp8 = 0x17;
+        } else if (sp7 & 0x20) {
+            sp8 = 0x16;
+        } else if (sp7 & 0x40) {
+            sp8 = 0x15;
+        } else {
+            goto block_59;
+        }
+    } else {
+block_59:
+        sp8 = 0;
+    }
+    break;
+    }
+    break;
+    }
+    return sp8;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D236C);
 
@@ -568,7 +677,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D3A5C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D3E5C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D40B0);
+s32 func_000D40B0(u16 arg0) {
+    u8 sp2;
+    s32 sp4;
+    sp2 = (u8) arg0;
+    if ((arg0 & 0xFF00) != 0x2300) {
+        sp4 = -1;
+    } else if (sp2 < 0x30U) {
+        sp4 = -1;
+    } else if (sp2 < 0x3AU) {
+        sp4 = (s32) (s16) (sp2 | 0x2000);
+    } else if (sp2 < 0x41U) {
+        sp4 = -1;
+    } else if (sp2 < 0x5BU) {
+        sp4 = (s32) (s16) (sp2 | 0x2000);
+    } else if (sp2 < 0x61U) {
+        sp4 = -1;
+    } else if (sp2 < 0x7BU) {
+        sp4 = (s32) (s16) (sp2 | 0x2000);
+    } else {
+        sp4 = -1;
+    }
+    return sp4;
+}
 
 void func_000D41D4(void) {
     D_00136CDA = D_00137E22;
