@@ -131,7 +131,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
 
+#if FW_VERSION == 100
+void func_000DABFC(void *p, void *q) __asm__("func_000DABFC");
+void func_000DABFC(void *p, void *q) { (*(void (**)(void *, s32, s32, float)) (*(u8 **) p + 0x80))(p, 2, 0x14, *(float *) ((u8 *) q + 0x10)); }
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DABFC);
+#endif
 
 s32 func_000DAC28(s32 arg0, s32 arg1) {
     s32 var_v0;

@@ -294,7 +294,13 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern s32 D8CA4_[] __asm__("D_00138CA4");
+s32 func_000C61B4(u8 *p) __asm__("func_000C61B4");
+s32 func_000C61B4(u8 *p) { u32 i = *(u32 *) (p + 8); if (i < 8) return D8CA4_[i]; return -1; }
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C61B4);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282

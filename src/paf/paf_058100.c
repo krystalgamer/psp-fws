@@ -52,7 +52,13 @@ void func_0005849C(s32 arg0, s32 arg1, s32 arg2) {
     sce_paf_private_fseek(arg0, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+s32 f8b68_(void *, void *, void *, s32) __asm__("func_00058B68");
+s32 func_000584B8(u8 *p) __asm__("func_000584B8");
+s32 func_000584B8(u8 *p) { return f8b68_(p, p, p + 0x1C, 0xE) == 0xE; }
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
 

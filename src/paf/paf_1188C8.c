@@ -95,7 +95,13 @@ void func_001188C8(struct Unk_func_001188C8_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", _ZN3paf6Thread5StartEv);
 #else
+#if FW_VERSION == 100
+s32 sceKernelStartThread(s32, s32, void *) __asm__("sceKernelStartThread");
+s32 func_000BF480(u8 *p) __asm__("func_000BF480");
+s32 func_000BF480(u8 *p) { s32 v = (s32) p; return sceKernelStartThread(*(s32 *) (p + 4), 4, &v); }
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_000BF480);
+#endif
 #endif
 
 void func_00118930(void) {

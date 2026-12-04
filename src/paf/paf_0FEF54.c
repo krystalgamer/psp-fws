@@ -61,11 +61,23 @@ s32 func_000FF924(struct Unk_func_000FF924_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF94C);
 
+#if FW_VERSION == 100
+s32 f24b4_(s32, s32) __asm__("func_001024B4");
+s32 func_000FF9BC(u8 *p, s32 a) __asm__("func_000FF9BC");
+s32 func_000FF9BC(u8 *p, s32 a) { f24b4_(a, *(s32 *) (p + 0x48)); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9E4);
 
+#if FW_VERSION == 100
+s32 f2510_(s32, s32) __asm__("func_00102510");
+s32 func_000FFA54(u8 *p, s32 a) __asm__("func_000FFA54");
+s32 func_000FFA54(u8 *p, s32 a) { f2510_(a, *(s32 *) (p + 0x4C)); return 0; }
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFA54);
+#endif
 
 #if FW_VERSION < 260
 void func_000FFA7C(struct Unk_func_00050144_0 *arg0, struct Unk_func_00050144_1 *arg1) __asm__("func_000FFA7C");

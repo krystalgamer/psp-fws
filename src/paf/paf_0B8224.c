@@ -128,7 +128,18 @@ void InputDevice_PspPad_EnableAnalogThreshold(s32 arg0) {
     InputDevice_PspPad_EnableAnalog();
 }
 
+#if FW_VERSION == 100
+s32 sceCtrlSetSamplingMode(u32);
+extern s32 D8F94_ __asm__("D_00138F94");
+s32 InputDevice_PspPad_DisableAnalog(void) __asm__("InputDevice_PspPad_DisableAnalog");
+s32 InputDevice_PspPad_DisableAnalog(void) {
+    s32 r = sceCtrlSetSamplingMode(0);
+    if (r >= 0) D8F94_ = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_DisableAnalog);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_SetKeyAssign);
 
