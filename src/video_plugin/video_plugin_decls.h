@@ -275,8 +275,31 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00041910 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Rc_paf {
+public:
+    virtual ~Rc_paf();
+    s32 ref;
+};
+
+class RcPtr_paf {
+public:
+    Rc_paf *p;
+    ~RcPtr_paf() {
+        if (p) {
+            if (--p->ref <= 0) delete p;
+        }
+    }
+};
+#endif
+
 class Class_00041910 : public Class_00042AE0 {
 public:
+#if FW_VERSION == 100
+    u8 pad4[0x8C - 4];
+    RcPtr_paf m8C[14];
+    RcPtr_paf mC4[14];
+#endif
     virtual ~Class_00041910();
 };
 #endif
