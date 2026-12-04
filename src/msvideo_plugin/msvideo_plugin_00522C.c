@@ -1761,9 +1761,43 @@ Class_00062138_4::~Class_00062138_4() {
 #endif
 
 #if FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000941C);
+extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
+extern s32 D_00062168;
+extern "C" void func_0000941C(s32 *);
+extern "C" void func_0000941C(s32 *a) {
+    a[0] = (s32)&D_00062180;
+    a[1] = 0;
+    *(u8 *)((u8 *)a + 0x20) = 0;
+    a[0x24 / 4] = 0;
+    *(u8 *)((u8 *)a + 0x28) = 0;
+    a[0x2c / 4] = 0;
+    *(u8 *)((u8 *)a + 0x30) = 0;
+    a[0x34 / 4] = 0;
+    *(u8 *)((u8 *)a + 0x38) = 0;
+    a[0x3c / 4] = sceKernelCreateSema(&D_00062168, 0x100, 1, 1, 0);
+    a[2] = 0;
+    a[3] = 0;
+    a[4] = 0;
+    a[0x14 / 4] = 0;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009498);
+extern "C" void func_00009498(s32 *);
+extern "C" void func_00009498(s32 *a) {
+    a[0] = (s32)&D_00062180;
+    a[1] = 0;
+    *(u8 *)((u8 *)a + 0x20) = 0;
+    a[0x24 / 4] = 0;
+    *(u8 *)((u8 *)a + 0x28) = 0;
+    a[0x2c / 4] = 0;
+    *(u8 *)((u8 *)a + 0x30) = 0;
+    a[0x34 / 4] = 0;
+    *(u8 *)((u8 *)a + 0x38) = 0;
+    a[0x3c / 4] = sceKernelCreateSema(&D_00062168, 0x100, 1, 1, 0);
+    a[2] = 0;
+    a[3] = 0;
+    a[4] = 0;
+    a[0x14 / 4] = 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
