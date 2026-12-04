@@ -4207,4 +4207,6 @@ extern "C" s32 func_000226EC_a(s32 *, u8 *) __asm__("func_000226EC");
 extern "C" s32 func_000227C4_a(s32 *, s32, s32, u8 *) __asm__("func_000227C4");
 extern "C" s32 func_00022714_a(s32 *, s32, u8 *) __asm__("func_00022714");
 
+extern "C" s32 sceKernelReferEventFlagStatus(s32, s32 *);
+
 #endif
