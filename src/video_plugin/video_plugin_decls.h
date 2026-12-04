@@ -4191,4 +4191,8 @@ extern "C" void func_00001CD4_a(void *, s32, s32) __asm__("func_00001CD4");
 extern "C" void func_00012B90(s32, s32);
 
 extern "C" void func_00012B54(s32, s32 *);
+extern "C" s32 func_0002F2C8_a(void *) __asm__("func_0002F2C8");
+extern "C" s32 sceMpegbase_AC9E717E(s32, s32);
+extern u8 D_00045968[];
+
 #endif
