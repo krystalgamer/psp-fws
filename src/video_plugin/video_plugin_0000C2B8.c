@@ -1660,9 +1660,81 @@ extern "C" void func_000138B4(W4 *s) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013934);
+extern "C" void func_00013934(s32 arg, s32 a) {
+    Class_00042AC0 *p = (Class_00042AC0 *)arg;
+    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
+    register void *vt __asm__("$2") = &D_00042AC0;
+    *(void **)p = vt;
+    p->unk20 = 0;
+    p->unk24 = 0;
+    p->unk28 = 0;
+    p->unk2C = 0;
+    p->unk30 = 0;
+    p->unk34 = 0;
+    p->unk38 = 0;
+    p->unk3C = 0;
+    p->unk40 = 0;
+    p->unk44 = 0;
+    p->unk48 = 0;
+    p->unk4C = 0;
+    p->unk50 = 0;
+    p->unk54 = 0;
+    p->unk58 = 0;
+    p->unk5C = 0;
+    p->unk60 = 0;
+    p->unk64 = 0;
+    p->unk68 = 0;
+    p->unk6C = 0;
+    p->unk70 = 0;
+    p->unk74 = 0;
+    p->unk78 = 0;
+    p->unk7C = 0;
+    p->unk80 = 0;
+    p->unk84 = 0;
+    p->unk88 = 0;
+    p->unk8C = 0;
+    p->unk94 = 0;
+    p->unkB0 = 0;
+    p->unkB4 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000139F0);
+extern "C" void func_000139F0(s32 arg, s32 a) {
+    Class_00042AC0 *p = (Class_00042AC0 *)arg;
+    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
+    register void *vt __asm__("$2") = &D_00042AC0;
+    *(void **)p = vt;
+    p->unk20 = 0;
+    p->unk24 = 0;
+    p->unk28 = 0;
+    p->unk2C = 0;
+    p->unk30 = 0;
+    p->unk34 = 0;
+    p->unk38 = 0;
+    p->unk3C = 0;
+    p->unk40 = 0;
+    p->unk44 = 0;
+    p->unk48 = 0;
+    p->unk4C = 0;
+    p->unk50 = 0;
+    p->unk54 = 0;
+    p->unk58 = 0;
+    p->unk5C = 0;
+    p->unk60 = 0;
+    p->unk64 = 0;
+    p->unk68 = 0;
+    p->unk6C = 0;
+    p->unk70 = 0;
+    p->unk74 = 0;
+    p->unk78 = 0;
+    p->unk7C = 0;
+    p->unk80 = 0;
+    p->unk84 = 0;
+    p->unk88 = 0;
+    p->unk8C = 0;
+    p->unk94 = 0;
+    p->unkB0 = 0;
+    p->unkB4 = 0;
+}
 
 Class_00042AC0::~Class_00042AC0() {
     D_00045B60 = 0;
