@@ -29,7 +29,18 @@ s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return ((VidQueOwner_14 *)arg0)->Post_00027FC4(p[0], p[1], p[2]);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00027E9C_v100(s32 a0) __asm__("func_00027E9C");
+s32 func_00027E9C_v100(s32 a0) {
+    s32 o = a0 + 0x44;
+    func_0002C600_a(o);
+    *(u8 *)(a0 + 0x4C) = 1;
+    func_0002C61C_a(o);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00027E9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000279E4", func_00027EE4);
 

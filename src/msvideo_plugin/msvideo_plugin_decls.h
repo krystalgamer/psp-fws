@@ -7485,4 +7485,14 @@ extern "C" void func_00004C04_a(s32, s32) __asm__("func_00004C04");
 
 extern "C" void func_000250D4_a(s32) __asm__("func_000250D4");
 extern "C" void func_000250F0_a(s32) __asm__("func_000250F0");
+extern "C" s32 func_00013F98_a(s32, s32) __asm__("func_00013F98");
+extern "C" void func_00050F1C_a(void *) __asm__("func_00050F1C");
+
+extern "C" s32 func_00013E70_a(void *, s32) __asm__("func_00013E70");
+extern "C" s32 func_00018D54_a(void *, s32) __asm__("func_00018D54");
+extern "C" void func_0004912C_a(s32, s32, s32) __asm__("func_0004912C");
+extern "C" s32 func_00013FA8_a(s32, s32) __asm__("func_00013FA8");
+
+extern "C" s32 func_0003E62C_a(s32, s32 *) __asm__("func_0003E62C");
+
 #endif

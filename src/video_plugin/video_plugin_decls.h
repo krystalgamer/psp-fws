@@ -4191,4 +4191,22 @@ extern "C" void func_00001CD4_a(void *, s32, s32) __asm__("func_00001CD4");
 extern "C" void func_00012B90(s32, s32);
 
 extern "C" void func_00012B54(s32, s32 *);
+extern "C" s32 func_0002F2C8_a(void *) __asm__("func_0002F2C8");
+extern "C" s32 sceMpegbase_AC9E717E(s32, s32);
+extern u8 D_00045968[];
+
+extern "C" s32 func_0003797C_a(void *, s32 *) __asm__("func_0003797C");
+extern "C" s32 func_00037A34_a(void *, s32 *) __asm__("func_00037A34");
+extern "C" void func_0002C600_a(s32) __asm__("func_0002C600");
+extern "C" void func_0002C61C_a(s32) __asm__("func_0002C61C");
+
+extern "C" s32 func_000251F0_a(s32, s32) __asm__("func_000251F0");
+
+extern "C" s32 func_00021D00_a(s32 *, u8 *) __asm__("func_00021D00");
+extern "C" s32 func_000226EC_a(s32 *, u8 *) __asm__("func_000226EC");
+extern "C" s32 func_000227C4_a(s32 *, s32, s32, u8 *) __asm__("func_000227C4");
+extern "C" s32 func_00022714_a(s32 *, s32, u8 *) __asm__("func_00022714");
+
+extern "C" s32 sceKernelReferEventFlagStatus(s32, s32 *);
+
 #endif

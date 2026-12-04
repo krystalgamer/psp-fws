@@ -92,7 +92,18 @@ s32 func_00028D1C(void *arg0) {
 }
 
 
+#if FW_VERSION == 100
+extern "C" s32 func_00028D60_v100(s32 a0, u8 a1) __asm__("func_00028D60");
+s32 func_00028D60_v100(s32 a0, u8 a1) {
+    s32 o = a0 + 0x48;
+    func_0002C600_a(o);
+    *(u8 *)(a0 + 0x58) = a1;
+    func_0002C61C_a(o);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028D60);
+#endif
 
 
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028DB0);
