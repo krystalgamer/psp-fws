@@ -1192,7 +1192,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032390);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032710);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032A90);
+extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void func_00032A90(Class_000449D8 *self) {
+    *(s32 *)self = (s32)&D_000449D8;
+    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x0100000A);
+    func_phw_d2(self);
+}
 
 Class_000449D8::~Class_000449D8() {
     ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x01000009);
@@ -1442,9 +1448,23 @@ s32 func_00034610(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034674);
+extern "C" void func_c42(void *a0, s32 a1, s32 a2, s32 a3, s32 a4) __asm__("_ZN14Class_00042AE0C2Eiiii");
+extern "C" void func_4D64_2(void *a0, s32 a1) __asm__("func_00004D64");
+extern "C" void func_00034674(s32 a0, s32 a1) {
+    char *self = (char *)a0;
+    func_c42(self, a1, (s32)&D_00044D98, 0, 3);
+    *(s32 *)self = (s32)&D_00044DF0;
+    func_4D64_2(self + 0x20, 0);
+    *(s32 *)(self + 0x24) = 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_000346C4);
+extern "C" void func_000346C4(s32 a0, s32 a1) {
+    char *self = (char *)a0;
+    func_c42(self, a1, (s32)&D_00044D98, 0, 3);
+    *(s32 *)self = (s32)&D_00044DF0;
+    func_4D64_2(self + 0x20, 0);
+    *(s32 *)(self + 0x24) = 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00044DF0D2Ev);
 

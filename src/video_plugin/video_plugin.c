@@ -3043,7 +3043,13 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B124);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_00009BBC);
+extern "C" void func_phw_d2(void *a0) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void func_00009BBC(Class_00041598 *self) {
+    *(s32 *)self = (s32)&D_00041598;
+    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x01000009);
+    ((paf::PhHandler *) ((s32) self))->paf::PhHandler::KillTimerCB(0x0100000A);
+    func_phw_d2(self);
+}
 #endif
 
 #if FW_VERSION < 271
