@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
@@ -349,13 +350,151 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018B4C);
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018CF4);
 
+#if FW_VERSION == 100
+struct Lk18E88 { s32 state; Lk18E88(s32 s) { state = s; } ~Lk18E88() { sceKernelResumeDispatchThread(state); } };
+extern "C" float tf_18E88(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
+extern "C" void *ed_18E88(int) __asm__("func_0003F340");
+extern "C" s32 fn_18E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_00018E88");
+extern "C" s32 fn_18E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
+    if (argc > 0) {
+        c = tf_18E88(argv);
+        if (argc >= 2) {
+            a = tf_18E88(argv + 1);
+            if (argc >= 3) {
+                d = tf_18E88(argv + 2);
+                if (argc >= 4) {
+                    b = tf_18E88(argv + 3);
+                }
+            }
+        }
+    }
+    PSJSValueImpl *impl = self->impl;
+    s32 o = 0;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        Lk18E88 lock(t0);
+        void **r = (void **) ed_18E88(k);
+        void *p = *r;
+        if (p) {
+            float v[4];
+            v[0] = c;
+            v[1] = a;
+            v[2] = d;
+            v[3] = 1.0f;
+            register void **vt __asm__("$3") = *(void ***) p;
+            register void *fp __asm__("$2") = vt[0xC4 / 4];
+            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000001, 0, b, 0.0f, v);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018E88);
+#endif
 
+#if FW_VERSION == 100
+struct Lk18FDC { s32 state; Lk18FDC(s32 s) { state = s; } ~Lk18FDC() { sceKernelResumeDispatchThread(state); } };
+extern "C" float tf_18FDC(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
+extern "C" void *ed_18FDC(int) __asm__("func_0003F340");
+extern "C" s32 fn_18FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_00018FDC");
+extern "C" s32 fn_18FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
+    if (argc > 0) {
+        c = tf_18FDC(argv);
+        if (argc >= 2) {
+            a = tf_18FDC(argv + 1);
+            if (argc >= 3) {
+                d = tf_18FDC(argv + 2);
+                if (argc >= 4) {
+                    b = tf_18FDC(argv + 3);
+                }
+            }
+        }
+    }
+    PSJSValueImpl *impl = self->impl;
+    s32 o = 0;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        Lk18FDC lock(t0);
+        void **r = (void **) ed_18FDC(k);
+        void *p = *r;
+        if (p) {
+            float v[4];
+            v[0] = c;
+            v[1] = a;
+            v[2] = d;
+            v[3] = 1.0f;
+            register void **vt __asm__("$3") = *(void ***) p;
+            register void *fp __asm__("$2") = vt[0xC4 / 4];
+            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000005, 0, b, 0.0f, v);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018FDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_00019130);
 
+#if FW_VERSION == 100
+struct Lk192A0 { s32 state; Lk192A0(s32 s) { state = s; } ~Lk192A0() { sceKernelResumeDispatchThread(state); } };
+extern "C" float tf_192A0(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
+extern "C" void *ed_192A0(int) __asm__("func_0003F340");
+extern "C" s32 fn_192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_000192A0");
+extern "C" s32 fn_192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
+    if (argc > 0) {
+        c = tf_192A0(argv);
+        if (argc >= 2) {
+            a = tf_192A0(argv + 1);
+            if (argc >= 3) {
+                d = tf_192A0(argv + 2);
+                if (argc >= 4) {
+                    b = tf_192A0(argv + 3);
+                }
+            }
+        }
+    }
+    PSJSValueImpl *impl = self->impl;
+    s32 o = 0;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 k = *(s32 *) (o + 0x1C);
+        Lk192A0 lock(t0);
+        void **r = (void **) ed_192A0(k);
+        void *p = *r;
+        if (p) {
+            float v[4];
+            v[0] = c;
+            v[1] = a;
+            v[2] = d;
+            v[3] = 1.0f;
+            register void **vt __asm__("$3") = *(void ***) p;
+            register void *fp __asm__("$2") = vt[0xC4 / 4];
+            ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000006, 0, b, 0.0f, v);
+        }
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", func_000192A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_016744", func_000193F4);
 
