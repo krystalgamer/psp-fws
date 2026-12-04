@@ -3366,9 +3366,43 @@ s32 func_00012D5C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct O_00012D64 { int pad[0x14/4]; int v; };
+extern char D_0016F170[];
+extern "C" void ctor_00012D64(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00012D64(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void func_00012D64_s162(int *r, char *c, int x, int y) __asm__("func_00012D64");
+extern "C" void func_00012D64_s162(int *r, char *c, int x, int y) {
+    ctor_00012D64(r, c + 0xE8);
+    r[0] = (int)D_0016F170;
+    r[8] = x;
+    r[9] = y;
+    r[7] = (int)c;
+    void *s = c + 0x120;
+    asg_00012D64(r + 5, s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012D64);
+#endif
 
+#if FW_VERSION == 100
+struct O_00012DD4 { int pad[0x14/4]; int v; };
+extern char D_0016F170[];
+extern "C" void ctor_00012DD4(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00012DD4(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void func_00012DD4_s162(int *r, char *c, int x, int y) __asm__("func_00012DD4");
+extern "C" void func_00012DD4_s162(int *r, char *c, int x, int y) {
+    ctor_00012DD4(r, c + 0xE8);
+    r[0] = (int)D_0016F170;
+    r[8] = x;
+    r[9] = y;
+    r[7] = (int)c;
+    void *s = c + 0x120;
+    asg_00012DD4(r + 5, s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012DD4);
+#endif
 
 s32 func_00012E44(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F0A4;
@@ -3436,9 +3470,43 @@ s32 func_0001320C(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct O_00013214 { int pad[0x14/4]; int v; };
+extern char D_0016F100[];
+extern "C" void ctor_00013214(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00013214(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void func_00013214_s162(int *r, char *c, int x, int y) __asm__("func_00013214");
+extern "C" void func_00013214_s162(int *r, char *c, int x, int y) {
+    ctor_00013214(r, c + 0xE8);
+    r[0] = (int)D_0016F100;
+    r[8] = x;
+    r[9] = y;
+    r[7] = (int)c;
+    void *s = c + 0x128;
+    asg_00013214(r + 5, s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013214);
+#endif
 
+#if FW_VERSION == 100
+struct O_00013284 { int pad[0x14/4]; int v; };
+extern char D_0016F100[];
+extern "C" void ctor_00013284(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00013284(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void func_00013284_s162(int *r, char *c, int x, int y) __asm__("func_00013284");
+extern "C" void func_00013284_s162(int *r, char *c, int x, int y) {
+    ctor_00013284(r, c + 0xE8);
+    r[0] = (int)D_0016F100;
+    r[8] = x;
+    r[9] = y;
+    r[7] = (int)c;
+    void *s = c + 0x128;
+    asg_00013284(r + 5, s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013284);
+#endif
 
 s32 func_000132F4(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F0D4;
