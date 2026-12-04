@@ -280,7 +280,19 @@ M2C_UNK *func_0002FC88(void) {
     return &D_001705A0;
 }
 
+#if FW_VERSION == 100
+void *f31F10(void *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring");
+void *func_0002FC94(void **t, char *s) __asm__("func_0002FC94");
+void *func_0002FC94(void **t, char *s) {
+    void *q = *(void **)(s + 0x18);
+    s32 *x = (s32 *)f31F10(q, s + 0x1C);
+    *t = x;
+    if (x) *x = *x + 1;
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FC94);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FCE0);
 

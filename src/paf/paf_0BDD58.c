@@ -213,7 +213,17 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEif);
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069170);
 
+#if FW_VERSION == 100
+s32 func_00069234(char *p, s32 id, bool v) __asm__("func_00069234");
+s32 func_00069234(char *p, s32 id, bool v) {
+    s32 r;
+    if (id < 0xD) r = ((paf::PhSRender *)*(char **)(p + 8))->SetStyle(id, v);
+    else { r = -1; if (id == 0xD) { p[0xC] = v; r = 0; } }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069234);
+#endif
 
 #if FW_VERSION == 100
 s32 f69280d(char *p, s32 id, float v) __asm__("func_00069280");
