@@ -28,7 +28,18 @@ void func_000130A0(struct Unk_func_000130A0_0 *arg0) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000130FC);
+extern "C" void func_000130FC(VList *a0, void *const *a1) {
+    VListNode *n = (VListNode *)sce_paf_private_malloc2(0xC);
+    void **q = &n->value;
+    if (q) {
+        *q = *a1;
+    }
+    n->prev = a0->head;
+    a0->count++;
+    n->next = a0->head->next;
+    a0->head->next->prev = n;
+    a0->head->next = n;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001317C);
 
