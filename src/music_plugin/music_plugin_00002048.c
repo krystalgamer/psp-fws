@@ -484,7 +484,28 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000046F8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004B6C);
+extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    s32 a;
+    u16 t = M2C_FIELD(arg1, u16 *, 4);
+    switch (t) {
+    case 0x401:
+        if (M2C_FIELD(arg1, s32 *, 0xC) == 0 && D_000613D4 == 0) {
+            a = 2;
+            D_000613D4 = 1;
+            goto call;
+        }
+        break;
+    case 0x400:
+        if (M2C_FIELD(arg1, s32 *, 0xC) == 0 && D_000613D5 == 0) {
+            func_0001E368(func_0001E318());
+            a = 1;
+            D_000613D5 = a;
+call:
+            func_0000B7E8(a);
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004C00);
 
