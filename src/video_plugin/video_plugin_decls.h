@@ -629,6 +629,23 @@ public:
     virtual ~Class_00043A60();
 };
 
+class Class_00044EB8 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad3C[8];
+    struct W8 {
+        Class_00044158 b;
+        s32 p;
+    };
+    W8 m44;
+    u8 pad4C[0x108 - 0x4C];
+    Cp_paf m108;
+    Cx_00043A98 m128;
+    virtual ~Class_00044EB8();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+};
+
 class Class_00043B00 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u8 pad3C[8];
@@ -824,10 +841,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00044EB8 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_00044EB8 : public Class_000440B8 {
 public:
     virtual ~Class_00044EB8();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
