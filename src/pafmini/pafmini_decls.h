@@ -2925,6 +2925,8 @@ struct Unk_vt_scePaf_C2E4423A_temp_v1 {
     s32 (*unk7C)(void **);
 };
 
+struct B7W { u8 p[0x32]; u8 f; };
+
 typedef void (*func_ptr)(void);
 
 struct Unk_func_0000C0A0_0 {

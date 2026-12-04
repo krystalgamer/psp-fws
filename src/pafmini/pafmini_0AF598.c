@@ -1640,7 +1640,32 @@ end:
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B7740);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B7A00);
+// symbol: func_000B7A00
+u16 f7a_B7A00(s16 arg0, s16 arg1, s16 arg2) __asm__("func_000B7A00");
+u16 f7a_B7A00(s16 arg0, s16 arg1, s16 arg2) {
+    u16 sp6;
+    u16 sp8;
+
+    if (arg1 == 1) {
+        sp8 = (u16) arg2;
+    } else {
+        sp8 = *(u16 *)(Q_B0DB8_PCC + arg2 * 4) + *(u16 *)(Q_B0DB8_PD4 + ((struct B7W *)Q_B0DB8_P10)->f * 2);
+    }
+    sp6 = *(u16 *)(Q_B0DB8_PCC + sp8 * 4 + 2);
+    if ((s16) sp6 & 0xF000) {
+        D_001348F6 = (s16) ((s32) (sp6 & 0x7000) >> 0xC);
+    }
+    if ((arg0 == 0) && (arg1 == 0)) {
+        if ((sp6 & 0x8FF) == 0x8FF) {
+            func_000AF6B4((s32) &D_00137FA8, 4, 0xFFU);
+        } else {
+            sp6 &= 0xFF;
+            D_00137FAA = (s8) (*(u16 *)(Q_B0DB8_PD8 + (s16) sp6 * 2) >> 8);
+            D_00137FAB = *(s8 *)(Q_B0DB8_PD8 + (s16) sp6 * 2) & 0xFF & ~0;
+        }
+    }
+    return (u16) (*(s16 *)(Q_B0DB8_PCC + sp8 * 4) * 0xFFFF);
+}
 
 #if FW_VERSION == 100
 extern u8 D_00135DDC[];
