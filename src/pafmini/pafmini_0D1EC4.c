@@ -260,7 +260,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D4D08);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D5554);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D596C);
+extern "C" u16 D_0013610C_u __asm__("D_0013610C");
+extern "C" s16 D_0013610C_s __asm__("D_0013610C");
+extern "C" u16 D_00136110_u __asm__("D_00136110");
+extern "C" s16 D_0013610A_s __asm__("D_0013610A");
+extern "C" char D_00136490_w70[] __asm__("D_00136490");
+extern "C" void w70_F820(s16, char*, char*) __asm__("func_000AF820");
+extern "C" void func_000D596C_v100(u16, u16, s16, s32) __asm__("func_000D596C");
+void func_000D596C_v100(u16 a, u16 b, s16 c, s32 d) {
+    D_0013610C_u = D_0013610C_u + b;
+    D_00136110_u = D_00136110_u + b;
+    w70_F820(c, &D_00136490_w70[D_0013610A_s], &D_00136490_w70[D_0013610C_s]);
+    w70_F820(b, (char*)d, &D_00136490_w70[D_0013610A_s]);
+}
 
 extern "C" void w69_F820(s32, u8 *, u8 *) __asm__("func_000AF820");
 extern "C" u8 D_00137BF0_w69b[] __asm__("D_00137BF0");
@@ -660,7 +672,14 @@ void func_000DB96C_v100(s32 a, s32 b, s32 c) {
     w69_B888(a, (s16)b, c);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DB9B0);
+extern "C" u16 D_00144FA4_w70 __asm__("D_00144FA4");
+extern "C" s16 func_000DB9B0_v100(s32) __asm__("func_000DB9B0");
+s16 func_000DB9B0_v100(s32 a) {
+    u16 old;
+    old = D_00144FA4_w70;
+    D_00144FA4_w70 = (u16)a;
+    return old;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DB9EC);
 
@@ -801,7 +820,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DF054);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DF1AC);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DF978);
+extern "C" s16 D_00136290_w70 __asm__("D_00136290");
+extern "C" u8 D_00136294_w70 __asm__("D_00136294");
+extern "C" u8 D_0013604E_w70[] __asm__("D_0013604E");
+extern "C" void func_000DF978_v100() __asm__("func_000DF978");
+void func_000DF978_v100() {
+    D_0013604E_w70[D_00136290_w70] = D_00136294_w70;
+}
 
 extern "C" s16 D_00136290_w69 __asm__("D_00136290");
 extern "C" u16 D_00136290_w69u __asm__("D_00136290");
@@ -825,7 +850,30 @@ INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DFA40);
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DFF04);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E03A4);
+struct W70B { u16 pad[5]; u16 f; };
+extern "C" u16 D_00137E1C_w70[] __asm__("D_00137E1C");
+extern "C" u16 D_0013808A_w70 __asm__("D_0013808A");
+extern "C" s16 func_000E03A4_v100(u16, u16, u16) __asm__("func_000E03A4");
+s16 func_000E03A4_v100(u16 a, u16 b, u16 c) {
+    u16 i;
+    u16 v;
+    b = b - a;
+    i = b;
+    while (1) {
+        v = ((struct W70B*)(D_00137E1C_w70 + (s16)b))->f;
+        if (v != 0xFFFF) {
+            if ((D_0013808A_w70 & 8) == 0) {
+                v = v << 1;
+            }
+            if ((s16)v > (s16)c) {
+                break;
+            }
+            b = i;
+        }
+        i = i + 1;
+    }
+    return b;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E0474);
 
@@ -1240,7 +1288,26 @@ s32 func_000E8FB8_v100(W69_8FB8 *a) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E902C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E91B8);
+struct W70A { u16 a; u16 f; };
+extern "C" s32 func_000E91B8_v100(s32*, u16, s32*) __asm__("func_000E91B8");
+s32 func_000E91B8_v100(s32* a, u16 b, s32* c) {
+    char* p;
+    s32* t;
+    s32 r;
+    p = *(char**)a;
+    if (p == 0) {
+        r = 0;
+    } else {
+        t = (s32*)(p + 0x10);
+        if (t[b * 3] == 0) {
+            r = 0;
+        } else {
+            *c = (s32)p + t[b * 3];
+            r = ((struct W70A*)*c)->f;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E9284);
 
@@ -1352,7 +1419,19 @@ s32 func_000E9960_v100(s32 a, s32 b, s32 c) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000E99AC);
+extern "C" s32 w70_9898(s32, s32, s32, s32*) __asm__("func_000E9898");
+extern "C" s32* func_000E99AC_v100(s32, s32) __asm__("func_000E99AC");
+s32* func_000E99AC_v100(s32 a, s32 b) {
+    s32* p;
+    p = (s32*)(a + 0x207C);
+    if (b != *p) {
+        if (w70_9898(a, b, 12, p + 1) == 0) {
+            return 0;
+        }
+        *p = b;
+    }
+    return p + 1;
+}
 
 extern "C" s32 w69_974C(s32, s32, s32, s32) __asm__("func_000E974C");
 extern "C" s32 func_000E9A40_v100(s32, s32, s32) __asm__("func_000E9A40");
