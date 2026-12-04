@@ -1549,7 +1549,39 @@ s32 func_000D42F4(s16 arg0, s32 arg1) {
 }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D43E8);
+extern "C" void func_000D48D8(void);
+extern "C" {
+s32 func_000D43E8(u8 *arg0, s16 arg1) {
+    s16 i;
+    s16 start;
+    s16 len;
+    if (D_001781D0 == 0) {
+        D_001781D8_s = D_001781DA_s = D_001781D6_s = 0;
+        return -1;
+    }
+    len = func_000CA04C(arg0);
+    if ((u16)len < 2) {
+        return 0;
+    }
+    func_000D42F4(0, (s32)arg0);
+    while (1) {
+        if (D_001781D6_s != 0) {
+            D_001781D6_u++;
+        }
+        i = start = D_001781D6_u;
+        if (i + (u16)len + 3 > D_001781D4) {
+            D_001781D6_s = 0;
+            D_001781DA_u = (u16)i - 1; continue;
+        }
+        func_000CA2D4((u16)len, (s32)arg0, i + (s32)D_001781D0);
+        i = (u16)i + (u16)len;
+        D_001781D0[i++] = arg1;
+        D_001781D0[i] = (u8)i - (u8)start + 1;
+        D_001781D6_u = i; func_000D48D8();
+        return 0;
+    }
+}
+}
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D4584);
 
