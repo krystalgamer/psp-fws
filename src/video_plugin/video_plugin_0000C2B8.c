@@ -1191,7 +1191,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000123E4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000126E4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000128B0);
+extern "C" s32 q_FB04(s32 a, s32 b) __asm__("func_00010F58");
+extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
+extern "C" void func_000128B0(s32 x, s32 a1) {
+    s32 t;
+    if (D_00045B04 != 0 && (t = M2C_FIELD(D_00045B04, s32 *, 0x2C)) != 0) {
+        if (q_FB04(t, a1) != 0) {
+            if (!(M2C_FIELD(M2C_FIELD(D_00045B04, s32 *, 0x2C), s32 *, 4) & 5)) {
+                s32 e = M2C_FIELD(D_00045B04, s32 *, 0x20);
+                if (e != 0) q_sei(e, 0, 0.0f, 1);
+            }
+        }
+    }
+}
 
 void func_00012934(s32 arg0, void *arg1, void *arg2) {
     s32 temp_a0;
@@ -1319,7 +1331,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000134A4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013518);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001358C);
+extern "C" s32 q_wait_s(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
+extern "C" s32 q_sig_s(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 func_0001358C(void *arg0) {
+    s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x44);
+    q_wait_s(M2C_FIELD(arg0, s32 *, 0x44), 1, 0);
+    s32 r = M2C_FIELD(arg0, s32 *, 4)++;
+    q_sig_s(*p, 1);
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000135F0);
 
@@ -2345,7 +2365,15 @@ s32 func_0001DE60(s32 arg0) {
     return temp_s1;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DEBC);
+extern "C" s32 func_0001DEBC(s32 a0, u8 arg1) {
+    void **arg0 = (void **)a0;
+    typedef void (*F0)(void *);
+    typedef s32 (*F1)(void *, s32);
+    ((F0)(*(void ***)arg0)[0xB8 / 4])(arg0);
+    s32 r = ((F1)(*(void ***)arg0)[0x78 / 4])(arg0, arg1);
+    ((F0)(*(void ***)arg0)[0xBC / 4])(arg0);
+    return r;
+}
 
 s32 func_0001DF20(s32 arg0, s32 arg1) {
     M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0xB8)();
@@ -2361,7 +2389,15 @@ s32 func_0001DF80(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DFE0);
+extern "C" s32 func_0001DFE0(s32 a0, u8 arg1) {
+    void **arg0 = (void **)a0;
+    typedef void (*F0)(void *);
+    typedef s32 (*F1)(void *, s32);
+    ((F0)(*(void ***)arg0)[0xB8 / 4])(arg0);
+    s32 r = ((F1)(*(void ***)arg0)[0x84 / 4])(arg0, arg1);
+    ((F0)(*(void ***)arg0)[0xBC / 4])(arg0);
+    return r;
+}
 
 s32 func_0001E044(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
