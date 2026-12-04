@@ -588,7 +588,33 @@ s32 func_00030E44(void) {
     return 0x0A1FAFFB;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030E50);
+extern "C" void func_00030E50(s32 *arg0) {
+    _ZN14Class_0005E670C2Ev(arg0);
+    arg0[0] = (s32)&D_0005E500;
+    arg0[0x17] = 0;
+    arg0[0x18] = 0;
+    arg0[0x19] = 0;
+    arg0[0x1A] = -1;
+    arg0[0x1F] = -1;
+    arg0[0x1B] = 0;
+    arg0[0x1C] = 0;
+    arg0[0x1D] = 0;
+    arg0[0x1E] = 0;
+    arg0[0x16] = 4;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030EB0);
+extern "C" void func_00030EB0(s32 *arg0) {
+    _ZN14Class_0005E670C2Ev(arg0);
+    arg0[0] = (s32)&D_0005E500;
+    arg0[0x17] = 0;
+    arg0[0x18] = 0;
+    arg0[0x19] = 0;
+    arg0[0x1A] = -1;
+    arg0[0x1F] = -1;
+    arg0[0x1B] = 0;
+    arg0[0x1C] = 0;
+    arg0[0x1D] = 0;
+    arg0[0x1E] = 0;
+    arg0[0x16] = 4;
+}
 #endif
