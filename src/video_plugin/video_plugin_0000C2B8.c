@@ -521,7 +521,15 @@ u8 func_0000EDD0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x37);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EDD8);
+extern "C" void func_0000EDD8(s32 a0, s32 a1, s32 a2) {
+    u8 v = a2;
+    switch (a1) {
+    case 3: *(u8 *)(a0 + 0x37) = v; return;
+    case 2: *(u8 *)(a0 + 0x35) = v; return;
+    case 0: *(u8 *)(a0 + 0x36) = v; return;
+    case 1: *(u8 *)(a0 + 0x34) = v; return;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EE38);
 
@@ -1091,7 +1099,16 @@ void func_00011BDC(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011C0C);
+extern "C" void func_00011C0C(s32 a0, s32 *a1) {
+    if (a1[7] == 2) {
+        s32 o = D_00045AAC;
+        if (o != 0) {
+            void (*cb)(void) = *(void (**)(void))(o + 0x2C);
+            func_000116B4();
+            if (cb != 0) cb();
+        }
+    }
+}
 
 s32 func_00011C64(void *arg0) {
     s32 temp_v0;
