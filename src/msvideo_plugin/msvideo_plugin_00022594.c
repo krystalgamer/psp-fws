@@ -52,7 +52,17 @@ s32 MsvQueOwner_18700::Post_0002281C() {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00022854_v100(s32 a0) __asm__("func_00022854");
+s32 func_00022854_v100(s32 a0) {
+    ((CMutex *)(a0 + 0x48))->Lock();
+    *(s32 *)(a0 + 0x54) = 1;
+    ((CMutex *)(a0 + 0x48))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022854);
+#endif
 
 s32 func_0002289C(void *arg0) {
     void *temp_s1;

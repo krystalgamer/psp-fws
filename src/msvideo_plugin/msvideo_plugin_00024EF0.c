@@ -62,7 +62,17 @@ void func_000250C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000251A0(arg0, arg3);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000250DC_v100(s32 a0) __asm__("func_000250DC");
+s32 func_000250DC_v100(s32 a0) {
+    ((CMutex *)(a0 + 0x44))->Lock();
+    *(u8 *)(a0 + 0x4C) = 1;
+    ((CMutex *)(a0 + 0x44))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024EF0", func_000250DC);
+#endif
 
 // symbol: func_00025124
 

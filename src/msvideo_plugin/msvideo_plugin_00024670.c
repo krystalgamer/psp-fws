@@ -73,7 +73,21 @@ __asm__(".globl _ZTV14Class_00064420\n_ZTV14Class_00064420 = D_00064420 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024A8C);
 
+#if FW_VERSION == 100
+extern "C" void func_000260B8(s32);
+extern "C" s32 func_00024B68_v100(s32 *a0) __asm__("func_00024B68");
+s32 func_00024B68_v100(s32 *a0) {
+    s32 r = 0;
+    if (a0[1] != 0) {
+        func_000260B8(a0[1]);
+        a0[1] = 0;
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024B68);
+#endif
 
 s32 func_0001D790(s32 a) {
     s32 r = 0;
