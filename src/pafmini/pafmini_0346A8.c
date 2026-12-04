@@ -1400,7 +1400,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F998);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FB5C);
 
+#if FW_VERSION == 100
+struct E_FC48 { void *a; };
+struct V_FC48 { E_FC48 *d; int n; int cap; };
+extern "C" void gr_FC48(V_FC48 *, int) __asm__("func_0003FDCC");
+extern "C" void fp_FC48(V_FC48 *v, E_FC48 *x) __asm__("func_0003FC48");
+extern "C" void fp_FC48(V_FC48 *v, E_FC48 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_FC48(v, v->cap + 10);
+    E_FC48 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FC48);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FCBC);
 
@@ -1550,7 +1563,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000408E0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040920);
 
+#if FW_VERSION == 100
+struct E_0A0C { void *a; };
+struct V_0A0C { E_0A0C *d; int n; int cap; };
+extern "C" void gr_0A0C(V_0A0C *, int) __asm__("func_00040A80");
+extern "C" void fp_0A0C(V_0A0C *v, E_0A0C *x) __asm__("func_00040A0C");
+extern "C" void fp_0A0C(V_0A0C *v, E_0A0C *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_0A0C(v, v->cap + 10);
+    E_0A0C *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040A0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040A80);
 
@@ -2958,9 +2984,35 @@ void ***func_00048060(void ***arg0, struct Unk_func_00048060_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct E_80C8 { void *a; };
+struct V_80C8 { E_80C8 *d; int n; int cap; };
+extern "C" void gr_80C8(V_80C8 *, int) __asm__("func_000482CC");
+extern "C" void fp_80C8(V_80C8 *v, E_80C8 *x) __asm__("func_000480C8");
+extern "C" void fp_80C8(V_80C8 *v, E_80C8 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_80C8(v, v->cap + 10);
+    E_80C8 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000480C8);
+#endif
 
+#if FW_VERSION == 100
+struct E_813C { void *a; };
+struct V_813C { E_813C *d; int n; int cap; };
+extern "C" void gr_813C(V_813C *, int) __asm__("func_0004838C");
+extern "C" void fp_813C(V_813C *v, E_813C *x) __asm__("func_0004813C");
+extern "C" void fp_813C(V_813C *v, E_813C *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_813C(v, v->cap + 10);
+    E_813C *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004813C);
+#endif
 
 #if FW_VERSION == 100
 struct Ss_81B0 { char *d; int n; };
@@ -4301,7 +4353,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00067424);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct E_751C { void *a; };
+struct V_751C { E_751C *d; int n; int cap; };
+extern "C" void gr_751C(V_751C *, int) __asm__("func_00050844");
+extern "C" void fp_751C(V_751C *v, E_751C *x) __asm__("func_0006751C");
+extern "C" void fp_751C(V_751C *v, E_751C *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_751C(v, v->cap + 10);
+    E_751C *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006751C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -6476,7 +6541,21 @@ extern "C" void func_0005AB94_s92(S_0005AB94 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005AB94);
 #endif
 
+#if FW_VERSION == 100
+struct E_ABD4 { int a[4]; };
+struct V_ABD4 { E_ABD4 *d; int n; int cap; };
+extern "C" void gr_ABD4(V_ABD4 *, int) __asm__("func_0005AE7C");
+extern "C" void ct_ABD4(void *, void *) __asm__("func_0005AC54");
+extern "C" void fp_ABD4(V_ABD4 *v, E_ABD4 *x) __asm__("func_0005ABD4");
+extern "C" void fp_ABD4(V_ABD4 *v, E_ABD4 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_ABD4(v, v->cap + 10);
+    E_ABD4 *p = v->d + v->n;
+    if (p) ct_ABD4(p, x);
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005ABD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005AC54);
 

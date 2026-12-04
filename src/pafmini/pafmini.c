@@ -1300,7 +1300,20 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000227C);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000022BC);
 
+#if FW_VERSION == 100
+struct E_23A8 { void *a; };
+struct V_23A8 { E_23A8 *d; int n; int cap; };
+extern "C" void gr_23A8(V_23A8 *, int) __asm__("func_000029F8");
+extern "C" void fp_23A8(V_23A8 *v, E_23A8 *x) __asm__("func_000023A8");
+extern "C" void fp_23A8(V_23A8 *v, E_23A8 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_23A8(v, v->cap + 10);
+    E_23A8 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000023A8);
+#endif
 
 void func_0000241C(void) {
     func_00002438();

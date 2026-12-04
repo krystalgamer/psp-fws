@@ -338,7 +338,20 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067304);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067344);
 
+#if FW_VERSION == 100
+struct E_7430 { void *a; };
+struct V_7430 { E_7430 *d; int n; int cap; };
+extern "C" void gr_7430(V_7430 *, int) __asm__("func_000674A4");
+extern "C" void fp_7430(V_7430 *v, E_7430 *x) __asm__("func_00067430");
+extern "C" void fp_7430(V_7430 *v, E_7430 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7430(v, v->cap + 10);
+    E_7430 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000674A4);
 
