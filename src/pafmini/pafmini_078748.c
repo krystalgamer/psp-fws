@@ -977,9 +977,17 @@ s32 func_000884E8(struct Unk_func_000884E8_0 *arg0, struct Unk_func_000884E8_1 *
 }
 
 #if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009E350);
+s32 func_0009E350(s32 *p) {
+    s32 r = 0;
+    if (p[0x12] == 0) { p[0x12] = 1; } else { sce_paf_private_printf("FONTCACHE> already locked.\n"); r = -1; }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009E398);
+s32 func_0009E398(s32 *p) {
+    s32 r = 0;
+    if (p[0x12]) { p[0x12] = 0; } else { sce_paf_private_printf("FONTCACHE> already unlocked.\n"); r = -1; }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 250
