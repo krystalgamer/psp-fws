@@ -716,6 +716,7 @@
   "func_00015770": "s32 func_00015770(s32);",
   "func_000157FC": "void func_000157FC(s32 arg0);",
   "func_00015834": "void func_00015834(s32 arg0);",
+  "func_000159B8": "s32 func_000159B8(void *o);",
   "func_00015A68": "void func_00015A68(struct Unk_func_00015A68_0 *arg0);",
   "func_00015A90": "void func_00015A90(void *arg0, s32 arg1);",
   "func_00015AAC": "#if FW_VERSION == 100\nvoid func_00015AAC(void *arg0, void *buf);\n#else\nM2C_UNK func_00015AAC();\n#endif",
@@ -1156,6 +1157,7 @@
   "VWStr": "#ifdef __cplusplus\n/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */\nclass VWStr {\npublic:\n    u16 *buf;\n    s32 len;\n    VWStr &operator=(const VWStr &o);\n    VWStr &Append(const u16 *s, s32 n);\n    VWStr &Assign(const u16 *s, s32 n);\n    void Assign(const u16 *s);\n};\n#endif",
   "hand_func_000001C0": "typedef float f32;",
   "hand_func_0000CB70": "extern \"C\" void func_0000CC04(paf::PhWidget *w, void *o);",
+  "hand_func_000159B8": "extern \"C\" s32 func_0001B948(s32, void *, s32);",
   "hand_func_000237C8": "typedef void (*func_ptr)(void);"
  },
  "vars": {

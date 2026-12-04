@@ -436,7 +436,28 @@ void func_0000E520(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000E520);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_000159B8);
+s32 func_000159B8(void *o) {
+    s32 sz;
+    if (func_0001137C(M2C_FIELD(o, const char **, 4), 0, &sz) < 0) {
+        goto clr;
+    }
+    func_0000E618(o);
+    M2C_FIELD(o, s32 *, 0xA28) = sz;
+    M2C_FIELD(o, char **, 0xA20) = new char[sz];
+    if (M2C_FIELD(o, char **, 0xA20) != 0) {
+        M2C_FIELD(o, s32 *, 0xA24) = M2C_FIELD(o, s32 *, 0xA28);
+        if (func_0001B948(M2C_FIELD(o, s32 *, 4), (u8 *) o + 0xA20, 0) <= 0) {
+            func_0000E618(o);
+            return 0;
+        }
+    }
+    return 1;
+clr:
+    M2C_FIELD(o, s32 *, 0xA20) = 0;
+    M2C_FIELD(o, s32 *, 0xA24) = 0;
+    M2C_FIELD(o, s32 *, 0xA28) = 0;
+    return 0;
+}
 
 void func_0000E618(void *arg0) {
     s32 temp_v0;
