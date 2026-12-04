@@ -470,7 +470,24 @@ s32 func_000CA4D0(u8 *arg0, u8 *arg1, s16 arg2) {
 }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CA590);
+s32 func_000CA590_d(u8 *arg0, u8 *arg1) __asm__("func_000CA590");
+s32 func_000CA590_d(u8 *arg0, u8 *arg1) {
+    while (*arg0 != 0) {
+        if (*arg0 != *arg1) {
+            if (*arg0 == 0xFD) {
+                return 0;
+            }
+            return -1;
+        }
+        arg0++;
+        arg1++;
+    }
+    if (*arg1 != 0) {
+        return 0;
+    }
+    return 1;
+}
+
 
 extern "C" {
 s32 func_000CA64C(u8 *arg0, u8 *arg1, s16 arg2) {
@@ -659,7 +676,16 @@ void func_000CC63C(void) {
 }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CC658);
+u8 *func_000CC658_d(u8 *arg0, s16 arg1, u16 *arg2) __asm__("func_000CC658");
+u8 *func_000CC658_d(u8 *arg0, s16 arg1, u16 *arg2) {
+    s16 i;
+    for (i = 0; i < arg1; i++) {
+        *arg0++ = (u8)arg2[i];
+        *arg0++ = arg2[i] >> 8;
+    }
+    return arg0;
+}
+
 
 void func_00127218(void) {
     func_000D3798();
@@ -685,7 +711,21 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCADC);
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCBC0);
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CCC60);
+s32 func_000CCC60_d(s32 arg0, s32 arg1, s32 arg2, u16 arg3) __asm__("func_000CCC60");
+s32 func_000CCC60_d(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
+    s32 r = 0;
+    r = func_000CCADC(arg0, arg2);
+    if (r != 0) {
+        if (((struct SW2 *)arg0)->w4 != -2) {
+            func_000CCBC0(arg0, arg1, arg3);
+            r = arg1;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
+
 
 extern "C" {
 s32 func_000CCCF4(s32 a) {
@@ -2794,7 +2834,16 @@ void func_000E8784(u16 arg0) {
 }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000E8800);
+void func_000E8800_d(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) __asm__("func_000E8800");
+void func_000E8800_d(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
+    D_0017657C_b[arg2++] = arg0;
+    D_0017657C_b[arg2] = arg1;
+    D_00176144_u = arg3;
+    D_00176146_u = arg4;
+    D_00176174_s = arg4;
+    func_000E8754(2);
+}
+
 
 void func_00139328(void) {
     func_000E9414();
