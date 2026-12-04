@@ -1445,7 +1445,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000038D8);
 #endif
 
 #if FW_VERSION != 271
+#if FW_VERSION < 150
+extern "C" void func_00003934(paf::PhWidget *w) {
+    paf::PhInfoList *l = (w != NULL && w->vIsInherit(paf::PhInfoList::WidgetType())) ? (paf::PhInfoList *) w : NULL;
+    if (l != NULL) {
+        l->vfunc54(1, 0.0f);
+        l->KillTimerCB(0x1000003);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003934);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000039E4);
 
@@ -1862,7 +1872,22 @@ template <> paf::MiconRCPtr<Mp_00005BC4>::MiconRCPtr(Mp_00005BC4 *p) : ptr(p) {
     AddRef();
 }
 
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_00005A64(void *a0, M2C_UNK a1) {
+    paf::SurfaceRCPtr<paf::Surface> *self = (paf::SurfaceRCPtr<paf::Surface> *)a0;
+    paf::Surface *p = (paf::Surface *)a1;
+    if (self->ptr != p) {
+        if (self->ptr != 0 && --self->ptr->refCount <= 0) {
+            delete self->ptr;
+        }
+        self->ptr = p;
+        self->AddRef();
+    }
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005A64);
+#endif
 
 extern "C" M2C_UNK func_00005ADC(void *a0, M2C_UNK a1) {
     paf::MiconRCPtr<Mp_00005B94> *self = (paf::MiconRCPtr<Mp_00005B94> *)a0;

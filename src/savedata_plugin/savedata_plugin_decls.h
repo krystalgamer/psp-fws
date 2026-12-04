@@ -157,6 +157,12 @@ public:
 };
 }
 namespace paf {
+class PhInfoList : public PhWidget {
+public:
+    static const char *WidgetType();
+};
+}
+namespace paf {
 class PhAppear {
 public:
     static int ShadowRender();
@@ -2179,12 +2185,6 @@ extern char D_00021AE8[];  /* "topmenu_plugin" */
 #if FW_VERSION == 100
 extern char D_00021B5C[];  /* "page_context_menu" */
 #endif
-#if FW_VERSION == 100
-extern char D_00021DF0[];  /* L"%d" */
-#endif
-#if FW_VERSION == 100
-extern char D_00022348[];  /* L"%d" */
-#endif
 extern const char *D_00021C24[];  /* SFO key names */
 extern const char *const D_00021C54[];  /* file names */
 #if FW_VERSION == 100
@@ -2199,12 +2199,18 @@ extern s32 D_00021CBC;
 extern s32 D_00021DC0;
 #endif
 extern M2C_UNK D_00021DD0;
+#if FW_VERSION == 100
+extern char D_00021DF0[];  /* L"%d" */
+#endif
 extern M2C_UNK D_00021E38;
 extern M2C_UNK D_00021FAC;
 extern M2C_UNK D_00022070;
 extern M2C_UNK D_00022088;
 extern s8 D_000221AC;
 extern s32 D_00022270;
+#if FW_VERSION == 100
+extern char D_00022348[];  /* L"%d" */
+#endif
 extern s32 D_00022378;
 extern M2C_UNK D_00022488;
 extern M2C_UNK D_000224C8;
@@ -2498,7 +2504,7 @@ void func_0000574C(M2C_UNK **arg0);
 void func_00005774(M2C_UNK **arg0);
 void func_00005A24(s32 *arg0, s32 arg1);
 void func_00005A44(s32 *arg0, s32 arg1);
-M2C_UNK func_00005A64(void *, M2C_UNK);
+extern "C" M2C_UNK func_00005A64(void *a0, M2C_UNK a1);
 void func_00005AA8(void *arg0);
 M2C_UNK func_00005ADC(void *, M2C_UNK);
 s32 func_00005AEC(s32, s32);
@@ -2581,6 +2587,7 @@ s32 func_00009574(void *a0);
 s32 func_000095E4(void *arg0);
 s32 func_00009680(void *arg0);
 s32 func_000096D8(void *arg0);
+void func_0000978C(void *arg0, s32 *arg1, s32 *arg2);
 s32 func_00009804(void *arg0);
 s32 func_000098B8(void *arg0);
 #if FW_VERSION == 100

@@ -77,7 +77,22 @@ s32 func_0000CE9C(void *arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 260)
+void func_0000978C(void *arg0, s32 *arg1, s32 *arg2) {
+    s32 sp[2];
+    sp[0] = 0;
+    sp[1] = 0;
+    func_00013E84(M2C_FIELD(arg0, void **, 0xA38), &sp[0], &sp[1]);
+    if (arg1 != NULL) {
+        *arg1 = sp[0] / 2;
+    }
+    if (arg2 != NULL) {
+        *arg2 = (sp[1] / 2) + 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000978C);
+#endif
 #endif
 
 #if FW_VERSION == 100
