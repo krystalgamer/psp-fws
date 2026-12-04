@@ -552,7 +552,38 @@ extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006764);
+struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
+extern s32 D_00061DF0;
+extern LNode_6764 *D_00061DCC;
+
+extern "C" void func_00006764(void) {
+    if (D_00061DF0 != 0) {
+        Job_Cancel2(0, D_00061DF0);
+        D_00061DF0 = 0;
+    }
+    LNode_6764 *loc[9];
+    __asm__ volatile("" :: "r"(loc));
+    LNode_6764 *h = D_00061DCC;
+    LNode_6764 *n = h->next;
+    loc[4] = h;
+    loc[0] = n;
+    if (n != h) {
+        do {
+            func_00017D58(D_00061E34, *loc[0]->data, 0);
+            register LNode_6764 *t __asm__("$3") = loc[0];
+            operator delete(t->data);
+            LNode_6764 *c = loc[0];
+            LNode_6764 *e = D_00061DCC;
+            loc[8] = c;
+            LNode_6764 *nx = c->next;
+            loc[4] = e;
+            loc[0] = nx;
+            h = e;
+            n = nx;
+        } while (n != h);
+    }
+    func_0001322C(&D_00061DCC);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
 
@@ -721,7 +752,38 @@ extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A24C);
+struct LNode_A24C { LNode_A24C *prev; LNode_A24C *next; s32 *data; };
+extern s32 D_00061DF4;
+extern LNode_A24C *D_00061DD8;
+
+extern "C" void func_0000A24C(void) {
+    if (D_00061DF4 != 0) {
+        Job_Cancel2(0, D_00061DF4);
+        D_00061DF4 = 0;
+    }
+    LNode_A24C *loc[9];
+    __asm__ volatile("" :: "r"(loc));
+    LNode_A24C *h = D_00061DD8;
+    LNode_A24C *n = h->next;
+    loc[4] = h;
+    loc[0] = n;
+    if (n != h) {
+        do {
+            func_00017D58(D_00061E34, *loc[0]->data, 0);
+            register LNode_A24C *t __asm__("$3") = loc[0];
+            operator delete(t->data);
+            LNode_A24C *c = loc[0];
+            LNode_A24C *e = D_00061DD8;
+            loc[8] = c;
+            LNode_A24C *nx = c->next;
+            loc[4] = e;
+            loc[0] = nx;
+            h = e;
+            n = nx;
+        } while (n != h);
+    }
+    func_00013334(&D_00061DD8);
+}
 
 extern "C" void func_0000A2F4(paf::PhWidget *arg0, s32 arg1, void *arg2) {
     arg0->SetCallBack(0x10001, func_0000A42C, arg2);
