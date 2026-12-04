@@ -1999,7 +1999,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001865C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001874C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001883C);
+extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+extern "C" s32 func_0001883C(s32 a0, s32 a1);
+s32 func_0001883C(s32 a0, s32 a1) {
+    s32 t = a1 == 0xFFFF;
+    if (t && a0 == 1) {
+        D_00045B7C = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, 0);
+    }
+    if (t && a0 == 0) {
+        sceKernelDeleteSema(D_00045B7C);
+    }
+}
 
 void func_000188C8(void) {
     func_0001883C(1, 0xFFFF);
