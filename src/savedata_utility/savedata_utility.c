@@ -2254,7 +2254,17 @@ s32 func_00002860(void *self)
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002910);
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00002A50);
+void func_00002A50(paf::PhWidget *h, s32 a, s32 b, void *o) {
+    void *p = M2C_FIELD(o, void **, 0x20);
+    if (func_0000BA10(M2C_FIELD(p, void **, 0x58))) {
+        if (func_0000BA10(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x5C)) && h) {
+            register void *w __asm__("$6") = M2C_FIELD(o, void **, 0x20);
+            (*(void (**)(void *, void *))(*(u8 **) w + 0x10))(w, h);
+            func_00008210(M2C_FIELD(o, void **, 0x20));
+            ((SuWidgetV *) h)->KillTimerV(0x32);
+        }
+    }
+}
 
 void func_00002AD8(s32 arg0) {
     func_000026C0(arg0);
