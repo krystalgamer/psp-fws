@@ -152,11 +152,13 @@ INCLUDE_ASM("nonmatchings/paf_087074", default_decompress_parms);
 INCLUDE_ASM("nonmatchings/paf_087074", jpeg_read_header);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008A3BC);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_000442BC);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_00044320);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_087074", D_001853D8);
@@ -164,11 +166,15 @@ INCLUDE_RODATA("nonmatchings/paf_087074", D_001853D8);
 INCLUDE_RODATA("nonmatchings/paf_087074", D_00185418);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008A588);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008A69C);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008A7F4);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_087074", func_00085D9C);
@@ -180,7 +186,7 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_00085FC4);
 INCLUDE_ASM("nonmatchings/paf_087074", func_00086060);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_087074", func_00044724);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004481C);
@@ -200,6 +206,7 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_0008AB50);
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008ABEC);
 #endif
 
+#if FW_VERSION >= 150
 void func_0008ACDC(struct Unk_func_0008ACDC_0 *arg0) {
     arg0->unk18->unk24 = 1;
 }
@@ -212,6 +219,7 @@ void func_0008AE3C(void) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008AE44);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_087074", func_00086380);
@@ -249,6 +257,7 @@ INCLUDE_ASM("nonmatchings/paf_087074", jinit_huff_decoder);
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008BD60);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008BDA4);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008C024);
@@ -308,6 +317,7 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_0008E980);
 INCLUDE_ASM("nonmatchings/paf_087074", func_000479FC);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008EAE0);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_087074", D_001912A8);
@@ -315,6 +325,7 @@ INCLUDE_RODATA("nonmatchings/paf_087074", D_001912A8);
 INCLUDE_RODATA("nonmatchings/paf_087074", D_001912E8);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008EBBC);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0008EE8C);
@@ -406,8 +417,9 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_0009184C);
 INCLUDE_ASM("nonmatchings/paf_087074", func_00091B0C);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_00091B40);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004AAF8);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004AB74);
@@ -449,7 +461,9 @@ INCLUDE_ASM("nonmatchings/paf_087074", func_0004BAC8);
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004BCF4);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004BE90);
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_087074", emit_message);
 
 INCLUDE_ASM("nonmatchings/paf_087074", format_message);
@@ -493,9 +507,11 @@ INCLUDE_ASM("nonmatchings/paf_087074", free_pool);
 INCLUDE_ASM("nonmatchings/paf_087074", self_destruct);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_00092F40);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0004C02C(s32 arg0, s32 arg1) {
     sce_paf_private_malloc(arg1);
 }
@@ -565,7 +581,9 @@ void func_0004CFC0(void) {
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004CFC8);
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0004CFF4);
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_087074", jpeg_get_small);
 
 INCLUDE_ASM("nonmatchings/paf_087074", jpeg_free_small);
@@ -621,6 +639,7 @@ INCLUDE_ASM("nonmatchings/paf_087074", new_color_map_1_quant);
 INCLUDE_ASM("nonmatchings/paf_087074", jinit_1pass_quantizer);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_087074", func_00094168);
 
 void *func_000941F8(void *arg0, s32 arg1) {
@@ -705,3 +724,4 @@ void func_0009584C(struct Unk_func_0009584C_0 *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_087074", func_0009585C);
+#endif

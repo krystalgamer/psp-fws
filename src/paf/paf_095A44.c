@@ -2,6 +2,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION >= 150
 s32 func_00095A44(s32 arg0, s32 arg1) {
     return (s32) ((arg0 + arg1) - 1) / arg1;
 }
@@ -16,17 +17,8 @@ void func_00095AF4(s32 arg0, M2C_UNK arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00095B1C);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_095A44", func_0004EAC0);
-
-INCLUDE_ASM("nonmatchings/paf_095A44", func_0004EB38_v100);
-
-INCLUDE_ASM("nonmatchings/paf_095A44", func_0004EB7C);
-
-INCLUDE_ASM("nonmatchings/paf_095A44", func_0004EBA8);
-#endif
-
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00095B3C);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00091000);
@@ -36,7 +28,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_00091118);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_000913F0);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_0004EC24(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x90) = 0;
     func_00095B3C((s32) arg0);
@@ -59,7 +51,9 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_00095CA4);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00095F7C);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00096224);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009187C);
@@ -77,7 +71,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_00091D88);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00091DF0);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0004F1C8);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0004F424);
@@ -117,6 +111,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_00096920);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009698C);
 #endif
 
+#if FW_VERSION >= 150
 void func_00096A24(void) {
 }
 
@@ -259,15 +254,17 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191D38);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191D58);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191D90);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_0018C358);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191DBC);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191DDC);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E00);
@@ -275,15 +272,17 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E00);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E28);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E40);
+#endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_0018C3F0);
 #endif
 
-#if FW_VERSION < 270 || FW_VERSION == 282
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E54);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E78);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00191E88);
@@ -385,6 +384,7 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_001925F4);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192620);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_0019264C);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_0018B184);
@@ -394,6 +394,7 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_0018B1F4);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_0018B214);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192840);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192848);
@@ -403,6 +404,7 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192850);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192950);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_0019295C);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00091E90);
@@ -578,13 +580,15 @@ void func_0009A120(void) {
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009A128);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009A330);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009A5FC);
+#endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_095A44", func_000509E4);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00050B8C);
@@ -602,6 +606,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_000517D0);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0005183C);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009A6C4);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009A7E8);
@@ -623,6 +628,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0009AED4);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192B90);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192C10);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00096498);
@@ -632,7 +638,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_00096698);
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00096908);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00128AFC);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00128B3C);
@@ -646,6 +652,7 @@ INCLUDE_ASM("nonmatchings/paf_095A44", jpeg_fdct_ifast);
 INCLUDE_ASM("nonmatchings/paf_095A44", jpeg_fdct_islow);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009B840);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009BC60);
@@ -707,10 +714,13 @@ INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192D68);
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192D84);
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192DA0);
+#endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_095A44", png_set_sig_bytes);
-#else
+#endif
+
+#if FW_VERSION >= 151
 void png_set_sig_bytes(struct Unk_scePaf_1A1F232F_0 *arg0, s32 arg1) {
     if (arg1 < 9) {
 
@@ -743,52 +753,51 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_00052D74);
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00054944);
-#endif
 
-#if FW_VERSION < 151
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00128D1C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CE3C);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00053954(s32 arg0, s32 arg1) {
-    return func_0009CE3C(arg0, 0, arg1) == 0;
-}
-#endif
-
 #if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CE3C);
+
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192DE0);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CEF4);
 
 void func_0009CF74(s32 arg0) {
     func_0009EA54();
 }
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CF90);
-#else
+#endif
+
+#if FW_VERSION == 282
 void func_0009CF90(struct Unk_func_0009CF90_0 *arg0) {
     arg0->unk4D0 = crc32(0, 0, 0);
 }
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009CFC4);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", png_create_info_struct);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00053AFC);
+#endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00053B5C);
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_095A44", png_info_init);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D0FC);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_00053BD4);
@@ -797,15 +806,10 @@ INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D1B8);
 
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0009D648);
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_095A44", func_0005414C);
-#else
-s32 func_0005414C(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x414);
-}
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 const char * func_0009D6AC(void) {
     return (s8 *) "\n libpng version 1.2.6 - August 15, 2004\n   Copyright (c) 1998-2004 Glenn Randers-Pehrson\n   Copyright (c) 1996-1997 Andreas Dilger\n   Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n";
 }
@@ -821,6 +825,7 @@ const char *func_0009D6AC(void) {
 }
 #endif
 
+#if FW_VERSION >= 150
 M2C_UNK *func_0009D6B8(void) {
     return &D_00192EFC;
 }
@@ -830,3 +835,4 @@ M2C_UNK *func_0009D6C4(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/paf_095A44", D_00192EFC);
+#endif

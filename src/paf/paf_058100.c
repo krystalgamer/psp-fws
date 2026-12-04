@@ -3117,23 +3117,13 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00084FD4);
 INCLUDE_ASM("nonmatchings/paf_058100", func_000851AC);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_058100", func_00043D70);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_058100", func_00043D70);
+
 void func_00043E98(s32 arg0) {
     func_00044DD8(arg0);
 }
-#endif
 
-#if FW_VERSION == 100
-void func_00043E98(s32 arg0) {
-    func_0004EB38_v100(arg0);
-}
-#endif
-
-#if FW_VERSION < 282
 void func_00043EB4(s32 arg0) {
     func_0004EAC0(arg0);
 }
@@ -3145,11 +3135,13 @@ INCLUDE_RODATA("nonmatchings/paf_058100", D_00171A5C);
 INCLUDE_RODATA("nonmatchings/paf_058100", D_00171A9C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_058100", func_00043ED0);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_000440E0);
-#else
+#endif
+
+#if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058BB8);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_00058D4C);
