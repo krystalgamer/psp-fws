@@ -126,12 +126,12 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B98);
 
 __asm__(".globl _ZTV14Class_00043B98\n_ZTV14Class_00043B98 = D_00043B98 - 8\n");
 
-extern const char k_00043BC8[0xC] __asm__("D_00043BC8") = "IN_time: ";
-extern const char k_00043BD4[0xC] __asm__("D_00043BD4") = "OUT_Time:";
+extern const char D_00043BC8[0xC] = "IN_time: ";
+extern const char D_00043BD4[0xC] = "OUT_Time:";
 
 extern "C" void func_00029288(s32 arg0, s32 arg1) {
-    func_000290E0((s32) k_00043BC8, arg1 + 0x24);
-    func_000290E0((s32) k_00043BD4, arg1 + 0x2C);
+    func_000290E0((s32) D_00043BC8, arg1 + 0x24);
+    func_000290E0((s32) D_00043BD4, arg1 + 0x2C);
 }
 
 
@@ -376,13 +376,13 @@ s32 func_0002A20C(void *arg0, u32 arg1) {
 
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002E8CC_a(...) __asm__("func_0002E8CC");
+extern "C" s32 func_0002E8CC(...);
 extern "C" s32 func_0002EA60_a(...) __asm__("func_0002EA60");
 extern "C" s32 func_0002EB28_a(...) __asm__("func_0002EB28");
-extern "C" s32 func_00029F7C_a(...) __asm__("func_00029F7C");
-extern "C" s32 func_0002EE78_a(...) __asm__("func_0002EE78");
-extern "C" s32 func_0002EF04_a(...) __asm__("func_0002EF04");
-extern "C" s32 func_0002EFD8_a(...) __asm__("func_0002EFD8");
+extern "C" s32 func_00029F7C(...);
+extern "C" s32 func_0002EE78(...);
+extern "C" s32 func_0002EF04(...);
+extern "C" s32 func_0002EFD8(...);
 extern "C" void func_0002AF60_a(...) __asm__("func_0002AF60");
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 extern const char D_00043BFC[];
@@ -401,7 +401,7 @@ extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, u8 *, 0x31) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    r = func_0002E8CC_a(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
+    r = func_0002E8CC(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     r = func_0002EA60_a((u8 *) arg0 + 4, (u8 *) arg0 + 0x4C);
@@ -418,18 +418,18 @@ extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
     p = operator new(0x1C);
     new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
     M2C_FIELD(arg0, void **, 0x1C) = p;
-    r = func_00029F7C_a(arg0, p);
+    r = func_00029F7C(arg0, p);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
-    r = func_0002EE78_a((u8 *) arg0 + 4, &c, a, b);
+    r = func_0002EE78((u8 *) arg0 + 4, &c, a, b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
-    r = func_0002EF04_a(&d, c, a, b);
+    r = func_0002EF04(&d, c, a, b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     for (i = 0; i < c; i++) {
         q = operator new(0xC);
-        r = func_0002EFD8_a((u8 *) arg0 + 4, i, d, a, b, q);
+        r = func_0002EFD8((u8 *) arg0 + 4, i, d, a, b, q);
         M2C_FIELD(arg0, s32 *, 0) = r;
         if (r != 0) {
             operator delete(q);
@@ -470,7 +470,7 @@ extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, u8 *, 0x31) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    r = func_0002E8CC_a(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
+    r = func_0002E8CC(arg1, arg2, (u8 *) arg0 + 4, &a, &b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     r = func_0002EA60_a((u8 *) arg0 + 4, (u8 *) arg0 + 0x4C);
@@ -487,18 +487,18 @@ extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
     p = operator new(0x1C);
     new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
     M2C_FIELD(arg0, void **, 0x1C) = p;
-    r = func_00029F7C_a(arg0, p);
+    r = func_00029F7C(arg0, p);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
-    r = func_0002EE78_a((u8 *) arg0 + 4, &c, a, b);
+    r = func_0002EE78((u8 *) arg0 + 4, &c, a, b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
-    r = func_0002EF04_a(&d, c, a, b);
+    r = func_0002EF04(&d, c, a, b);
     M2C_FIELD(arg0, s32 *, 0) = r;
     if (r != 0) goto fail;
     for (i = 0; i < c; i++) {
         q = operator new(0xC);
-        r = func_0002EFD8_a((u8 *) arg0 + 4, i, d, a, b, q);
+        r = func_0002EFD8((u8 *) arg0 + 4, i, d, a, b, q);
         M2C_FIELD(arg0, s32 *, 0) = r;
         if (r != 0) {
             operator delete(q);
@@ -720,8 +720,8 @@ s32 func_0002AA78(void) {
 #if FW_VERSION == 100
 extern char s_0002AAC8b[] __asm__("D_00043C3C");
 extern char s_0002AAC8c[] __asm__("D_00043C60");
-extern "C" s32 func_0002AAC8_a(PsLL *, s32) __asm__("func_0002AAC8");
-extern "C" s32 func_0002AAC8_a(PsLL *l, s32 i) {
+extern "C" s32 func_0002AAC8(PsLL *, s32);
+extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     register s32 r __asm__("$3");
@@ -891,14 +891,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADCC);
 #if FW_VERSION == 100
 extern char s_0002AE50b[] __asm__("D_00043C3C");
 extern char s_0002AE50c[] __asm__("D_00043C60");
-extern const char k_0002AE50[60] __asm__("D_00043EE4") = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
+extern const char D_00043EE4[60] = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
 extern "C" s32 func_0002AE50_a(PsLL *, s32) __asm__("func_0002AE50");
 extern "C" s32 func_0002AE50_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
     register s32 r __asm__("$3");
     if (i < 0 || i >= l->count) {
-        func_0002C76C((s32 *) k_0002AE50, (s32 *) s_0002AE50b, 0x53, (s32 *) s_0002AE50c);
+        func_0002C76C((s32 *) D_00043EE4, (s32 *) s_0002AE50b, 0x53, (s32 *) s_0002AE50c);
         r = 0;
     } else {
     register PsLN *n __asm__("$2") = l->head;
@@ -1042,12 +1042,12 @@ void func_0002B2E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern "C" void c1DBF4_2B36C(s32 *, s32) __asm__("func_0002C998");
 extern "C" void c25184_2B36C(s32 *, s32) __asm__("func_0002C6B0");
-extern s32 vt1_2B36C __asm__("D_00043F98");
-extern s32 vt2_2B36C __asm__("D_00043FA8");
+extern s32 D_00043F98;
+extern s32 D_00043FA8;
 extern "C" M2C_UNK func_0002B36C(void *b0, M2C_UNK a1, M2C_UNK a2, M2C_UNK a3) {
     s32 *a0 = (s32 *)b0;
-    a0[0] = (s32)&vt1_2B36C;
-    a0[2] = (s32)&vt2_2B36C;
+    a0[0] = (s32)&D_00043F98;
+    a0[2] = (s32)&D_00043FA8;
     c1DBF4_2B36C(a0 + 3, a3);
     c25184_2B36C(a0 + 7, a2);
     a0[6] = a1;

@@ -9,8 +9,8 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000581E0);
 #if FW_VERSION < 200
 #if FW_VERSION == 100
 extern "C" void *fopen_(const char *, const char *) __asm__("sce_paf_private_fopen");
-extern "C" void a_37D88(s32) __asm__("func_00037D88");
-extern const char D_00171A9C[] __asm__("D_00171A9C");
+extern "C" void func_00037D88(s32);
+extern const char D_00171A9C[];
 struct St {
     u8 a, b;
     void *f4, *f8, *fC, *f10;
@@ -27,7 +27,7 @@ extern "C" void func_00043480(St *self, const char *path) {
     void *fp = fopen_(path, D_00171A9C);
     self->f10 = fp;
     if (fp == 0) {
-        a_37D88(5);
+        func_00037D88(5);
         register s32 one __asm__("$3") = 1;
         self->a = one;
     }
@@ -44,7 +44,7 @@ extern "C" void func_00043504(St *self, const char *path) {
     void *fp = fopen_(path, D_00171A9C);
     self->f10 = fp;
     if (fp == 0) {
-        a_37D88(5);
+        func_00037D88(5);
         register s32 one __asm__("$3") = 1;
         self->a = one;
     }
@@ -101,7 +101,7 @@ void func_0005849C(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 s32 f8b68_(void *, void *, void *, s32) __asm__("func_00058B68");
-s32 func_000584B8(u8 *p) __asm__("func_000584B8");
+extern "C" s32 func_000584B8(u8 *p);
 s32 func_000584B8(u8 *p) { return f8b68_(p, p, p + 0x1C, 0xE) == 0xE; }
 #else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584B8);
@@ -112,8 +112,8 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
 INCLUDE_ASM("nonmatchings/paf_058100", func_000585F0);
 
 #if FW_VERSION == 100
-extern "C" s32 d586C0(char *p) __asm__("func_000586C0");
-extern "C" s32 d586C0(char *p) {
+extern "C" s32 func_000586C0(char *p);
+extern "C" s32 func_000586C0(char *p) {
     s32 s;
     if (*(s32 *)(p + 0x3C) != 3) return 1;
     s = *(s32 *)(p + 0x64);
@@ -178,8 +178,8 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058A64);
 
 #endif
 #if FW_VERSION == 100
-u32 d58AC0(void *a) __asm__("func_00058AC0");
-u32 d58AC0(void *a) {
+extern "C" u32 func_00058AC0(void *a);
+u32 func_00058AC0(void *a) {
     u8 buf[4];
     u32 v = 0;
     if (h58B68(a, a, buf, 2) == 2) v = (buf[1] << 8) | buf[0];
@@ -190,8 +190,8 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058AC0);
 
 #endif
 #if FW_VERSION == 100
-u32 d58B08(void *a) __asm__("func_00058B08");
-u32 d58B08(void *a) {
+extern "C" u32 func_00058B08(void *a);
+u32 func_00058B08(void *a) {
     u8 buf[4];
     u32 v = 0;
     if (h58B68(a, a, buf, 4) == 4) v = buf[0] | (buf[1] << 8) | (buf[2] << 16) | (buf[3] << 24);

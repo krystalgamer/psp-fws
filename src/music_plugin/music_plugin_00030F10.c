@@ -26,5 +26,4 @@ Class_0005E500_2::~Class_0005E500_2() {
     }
 }
 
-__asm__(".globl _ZTV16Class_0005E500_2\n_ZTV16Class_0005E500_2 = D_0005E500 - 8\n");
 #endif

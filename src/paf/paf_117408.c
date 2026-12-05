@@ -89,8 +89,8 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BBB38);
 #if FW_VERSION == 100
 extern const u32 d_k_c4b[1] __asm__("D_001316CC") = {0x3C638E39};
 extern const float k_c4b __asm__("D_001316CC");
-extern "C" float pC4b(char *p, s32 *err, float f) __asm__("func_000BBBC4");
-extern "C" float pC4b(char *p, s32 *err, float f) {
+extern "C" float func_000BBBC4(char *p, s32 *err, float f);
+extern "C" float func_000BBBC4(char *p, s32 *err, float f) {
     *err = 0;
     if (p == 0) {
         *err = 0x80460002;
@@ -105,8 +105,8 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BBBC4);
 #if FW_VERSION == 100
 extern const u32 d_k_c4[1] __asm__("D_001316D0") = {0x3C638E39};
 extern const float k_c4 __asm__("D_001316D0");
-extern "C" float pC4(char *p, s32 *err, float f) __asm__("func_000BBBF8");
-extern "C" float pC4(char *p, s32 *err, float f) {
+extern "C" float func_000BBBF8(char *p, s32 *err, float f);
+extern "C" float func_000BBBF8(char *p, s32 *err, float f) {
     *err = 0;
     if (p == 0) {
         *err = 0x80460002;
@@ -119,7 +119,7 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BBBF8);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000BAF50(u8 *p, u16 v) __asm__("func_000BAF50");
+extern "C" s32 func_000BAF50(u8 *p, u16 v);
 s32 func_000BAF50(u8 *p, u16 v) {
     if (!p) return 0x80460002;
     *(u16 *) (p + 0x48) = v;
@@ -207,7 +207,7 @@ s32 func_000BB2A4(void *arg0) {
 }
 
 #if FW_VERSION == 100
-s32 func_000BB308(s32 *p) __asm__("func_000BB308");
+extern "C" s32 func_000BB308(s32 *p);
 s32 func_000BB308(s32 *p) {
     ((void (*)(s32, s32))p[4])(p[0], p[11]);
     ((void (*)(s32, s32))p[4])(p[0], p[12]);
@@ -216,7 +216,7 @@ s32 func_000BB308(s32 *p) {
 }
 #else
 #if FW_VERSION == 100
-s32 func_000BB308(s32 *p) __asm__("func_000BB308");
+extern "C" s32 func_000BB308(s32 *p);
 s32 func_000BB308(s32 *p) {
     ((void (*)(s32, s32))p[4])(p[0], p[11]);
     ((void (*)(s32, s32))p[4])(p[0], p[12]);
@@ -230,11 +230,11 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BB308);
 
 #if FW_VERSION == 100
 extern const char D_001314E8[];
-extern "C" s32 hb98dc(u8 *, s32 *) __asm__("func_000B98DC");
-extern "C" u8 *hbb35c(u8 *self, s32 idx, s32 *out) __asm__("func_000BB35C");
-u8 *hbb35c(u8 *self, s32 idx, s32 *out) {
+extern "C" s32 func_000B98DC(u8 *, s32 *);
+extern "C" u8 *func_000BB35C(u8 *self, s32 idx, s32 *out);
+u8 *func_000BB35C(u8 *self, s32 idx, s32 *out) {
     *out = 0;
-    if (idx < 0 || idx >= hb98dc(self, out)) {
+    if (idx < 0 || idx >= func_000B98DC(self, out)) {
         if (*out != 0) return (u8 *)D_001314E8;
         idx = 0;
     }

@@ -92,7 +92,7 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_00043554);
 
 #if FW_VERSION == 100
 void fr000435C8_(void *) __asm__("sce_paf_private_free2");
-void func_000435C8(s32 *p) __asm__("func_000435C8");
+extern "C" void func_000435C8(s32 *p);
 void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr000435C8_(q); } }
 #else
 INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
@@ -106,8 +106,8 @@ struct It_36F8 { void **p; It_36F8(void **q) : p(q) {} It_36F8(const It_36F8 &o)
     int operator-(const It_36F8 &o) const { return p - o.p; }
     It_36F8 operator+(int n) const { return It_36F8(p + n); } };
 extern "C" void gr_36F8(V_36F8 *, int) __asm__("func_000437E4");
-extern "C" It_36F8 er_36F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last) __asm__("func_000436F8");
-extern "C" It_36F8 er_36F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last) {
+extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last);
+extern "C" It_36F8 func_000436F8(V_36F8 *a, const It_36F8 &first, const It_36F8 &last) {
     typedef void *T;
     It_36F8 b(a->d);
     int l = last - b;

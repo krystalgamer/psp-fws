@@ -117,7 +117,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", _ZN3paf7Surface10SetFeatureENS0_7FeatureE
 
 #if FW_VERSION == 100
 extern char D_0013BA64[];
-char *func_000C516C(u32 x) __asm__("func_000C516C");
+extern "C" char *func_000C516C(u32 x);
 char *func_000C516C(u32 x) { return D_0013BA64 + ((x >> 4) & 0x3C); }
 #elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C516C);
@@ -129,8 +129,8 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
 extern "C" s32 hc61b4(s32 *) __asm__("func_000C61B4");
-extern "C" s32 hc52c8(s32 *self) __asm__("func_000C52C8");
-s32 hc52c8(s32 *self) {
+extern "C" s32 func_000C52C8(s32 *self);
+s32 func_000C52C8(s32 *self) {
     s32 p = self[0x18];
     if (p == 0) return 0x64;
     s32 pitch = 0;
@@ -146,8 +146,8 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C52C8);
 
 #if FW_VERSION == 100
 extern "C" void sceGuDepthBuffer(s32, s32);
-extern "C" s32 hc535c(s32 *self) __asm__("func_000C535C");
-s32 hc535c(s32 *self) {
+extern "C" s32 func_000C535C(s32 *self);
+s32 func_000C535C(s32 *self) {
     s32 p = self[0x18];
     if (p == 0) return 0x64;
     s32 pitch = 0;
@@ -230,8 +230,8 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5524);
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" s32 hc61b4(s32 *) __asm__("func_000C61B4");
-extern "C" s32 hc5548(s32 *self) __asm__("func_000C5548");
-s32 hc5548(s32 *self) {
+extern "C" s32 func_000C5548(s32 *self);
+s32 func_000C5548(s32 *self) {
     if (self[8] == 0) return 0x64;
     if (self[2] >= 4U) return 0x65;
     sceGuClutMode(hc61b4(self), 0, 0xFF, 0);
@@ -345,9 +345,9 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern s32 D8CA4_[] __asm__("D_00138CA4");
+extern s32 D_00138CA4[];
 s32 func_000C61B4(u8 *p) __asm__("func_000C61B4");
-s32 func_000C61B4(u8 *p) { u32 i = *(u32 *) (p + 8); if (i < 8) return D8CA4_[i]; return -1; }
+s32 func_000C61B4(u8 *p) { u32 i = *(u32 *) (p + 8); if (i < 8) return D_00138CA4[i]; return -1; }
 #else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C61B4);
 #endif
@@ -431,23 +431,23 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EEFC);
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 #if FW_VERSION == 100
-extern char x0011EF90o[] __asm__("D_001A7D98");
-extern s32 x0011EF90s __asm__("D_001A7DA4");
-extern char x0011EF90k[] __asm__("D_0019D3A4");
+extern char D_001A7D98[];
+extern s32 D_001A7DA4;
+extern char D_0019D3A4[];
 extern "C" void x0011EF90a(void *, void *) __asm__("func_0011F1F0");
 extern "C" void x0011EF90b(void *) __asm__("func_0011F22C");
 extern "C" s32 x0011EF90c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
-extern "C" s32 x0011EF90d(s32) __asm__("sceKernelDeleteSema");
+extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" void x0011EF90x(u32 a, u32 b) __asm__("func_0011EF90");
 extern "C" void x0011EF90x(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
-        x0011EF90a(x0011EF90o, t);
-        x0011EF90s = x0011EF90c(x0011EF90k, 0x100, 1, 1, 0);
+        x0011EF90a(D_001A7D98, t);
+        D_001A7DA4 = x0011EF90c(D_0019D3A4, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
-        x0011EF90d(x0011EF90s);
-        x0011EF90b(x0011EF90o);
+        sceKernelDeleteSema(D_001A7DA4);
+        x0011EF90b(D_001A7D98);
     }
 }
 #else
@@ -466,7 +466,7 @@ void func_0011F05C(void) {
 extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
 struct Nd { Nd *a; Nd *b; s32 v; };
 struct Hd { Nd *h; s32 c; };
-void func_0011F07C(Hd *p, s32 *q) __asm__("func_0011F07C");
+extern "C" void func_0011F07C(Hd *p, s32 *q);
 void func_0011F07C(Hd *p, s32 *q) {
     Nd *n = (Nd *)hmalloc2(0xC);
     s32 *e = &n->v;

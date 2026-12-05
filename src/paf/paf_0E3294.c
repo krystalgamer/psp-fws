@@ -94,8 +94,8 @@ INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A380);
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
 
 #if FW_VERSION == 100
-extern "C" s32 dE3704(void **arg0, s32 arg1, s32 arg2) __asm__("func_000E3704");
-extern "C" s32 dE3704(void **arg0, s32 arg1, s32 arg2) {
+extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
+extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
     register s32 m __asm__("$3");
     s32 temp_s0;
     func_000F0E94();
@@ -252,7 +252,7 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A498);
 #if FW_VERSION == 100
 extern char v8A55C[] __asm__("D_0019A4A0");
 extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-void func_0008A55C(char *p) __asm__("func_0008A55C");
+extern "C" void func_0008A55C(char *p);
 void func_0008A55C(char *p) {
     *(void **)p = v8A55C;
     hWD2(p);

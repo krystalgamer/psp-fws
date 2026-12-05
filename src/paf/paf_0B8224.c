@@ -41,12 +41,12 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_00068E08);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" s32 c67DE0x(PafRtcTime *, s32) __asm__("sceRtcGetCurrentClock");
-paf::DateTime x67DE0x() __asm__("func_00067DE0");
-paf::DateTime x67DE0x() {
+extern "C" s32 sceRtcGetCurrentClock(PafRtcTime *, s32);
+extern "C" paf::DateTime func_00067DE0();
+paf::DateTime func_00067DE0() {
     PafRtcTime t;
 
-    c67DE0x(&t, 0);
+    sceRtcGetCurrentClock(&t, 0);
     paf::DateTime r(t.year, t.month, t.day, t.hour, t.minute, t.second);
     r.microsecond = t.microsecond;
     return r;
@@ -118,16 +118,16 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8804);
 #if FW_VERSION == 100
 extern "C" void phI2(void (*)(void)) __asm__("InputDevice_PspPad_SetDigitalHandler");
 extern "C" void pfI2(void) __asm__("func_000B87D0");
-extern s32 pg_i2a __asm__("D_001A5280");
-extern s32 pg_i2b __asm__("D_001A5284");
-extern s32 pg_i2c[13] __asm__("D_001A5288");
-extern s32 pg_i2d __asm__("D_001A52BC");
-extern "C" s32 pI2(void) __asm__("func_000B882C");
-extern "C" s32 pI2(void) {
-    pg_i2a = 0;
-    pg_i2b = 0;
-    for (u32 i = 0; i < 13; i++) pg_i2c[i] = 0;
-    pg_i2d = 0;
+extern s32 D_001A5280;
+extern s32 D_001A5284;
+extern s32 D_001A5288[13];
+extern s32 D_001A52BC;
+extern "C" s32 func_000B882C(void);
+extern "C" s32 func_000B882C(void) {
+    D_001A5280 = 0;
+    D_001A5284 = 0;
+    for (u32 i = 0; i < 13; i++) D_001A5288[i] = 0;
+    D_001A52BC = 0;
     phI2(pfI2);
     return 1;
 }
@@ -171,11 +171,11 @@ void InputDevice_PspPad_EnableAnalogThreshold(s32 arg0) {
 
 #if FW_VERSION == 100
 s32 sceCtrlSetSamplingMode(u32);
-extern s32 D8F94_ __asm__("D_00138F94");
-s32 InputDevice_PspPad_DisableAnalog(void) __asm__("InputDevice_PspPad_DisableAnalog");
+extern s32 D_00138F94;
+extern "C" s32 InputDevice_PspPad_DisableAnalog(void);
 s32 InputDevice_PspPad_DisableAnalog(void) {
     s32 r = sceCtrlSetSamplingMode(0);
-    if (r >= 0) D8F94_ = 0;
+    if (r >= 0) D_00138F94 = 0;
     return r;
 }
 #else
@@ -184,20 +184,20 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", InputDevice_PspPad_DisableAnalog);
 
 #if FW_VERSION == 100
 struct PI4E { s32 a, b; };
-extern s32 pg_i4 __asm__("D_001A52C0");
-extern PI4E pt_i4[13] __asm__("D_001A3C54");
-extern "C" void pI4(s32 f) __asm__("InputDevice_PspPad_SetKeyAssign");
-extern "C" void pI4(s32 f) {
+extern s32 D_001A52C0;
+extern PI4E D_001A3C54[13];
+extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f);
+extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f) {
     s32 p = 0x2000, q = 0x4000;
-    pg_i4 = f;
+    D_001A52C0 = f;
     if (f) {
         p = 0x4000;
         q = 0x2000;
     }
     for (u32 i = 0; i < 13; i++) {
-        s32 v = pt_i4[i].b;
-        if (v == p) pt_i4[i].a = 0x1A;
-        else if (v == q) pt_i4[i].a = 0x1B;
+        s32 v = D_001A3C54[i].b;
+        if (v == p) D_001A3C54[i].a = 0x1A;
+        else if (v == q) D_001A3C54[i].a = 0x1B;
     }
 }
 #else
@@ -237,13 +237,13 @@ void InputDevice_PspPad_Unlock(void) {
 #endif
 
 #if FW_VERSION == 100
-extern s32 g_h5[4] __asm__("D_001A3CC4");
-extern "C" s32 pH5(s32 key, u32 i) __asm__("InputDevice_PspPad_SetModifierKey");
-extern "C" s32 pH5(s32 key, u32 i) {
+extern s32 D_001A3CC4[4];
+extern "C" s32 InputDevice_PspPad_SetModifierKey(s32 key, u32 i);
+extern "C" s32 InputDevice_PspPad_SetModifierKey(s32 key, u32 i) {
     s32 r = -1;
     if (i < 4) {
-        r = g_h5[i];
-        g_h5[i] = key;
+        r = D_001A3CC4[i];
+        D_001A3CC4[i] = key;
     }
     return r;
 }
@@ -297,13 +297,13 @@ s32 InputDevice_PspPad_Get(void) {
 
 #if FW_VERSION == 100
 extern "C" s32 sceHprmReadLatch(u32 *);
-extern u32 g8EF0 __asm__("D_001A52D8");
+extern u32 D_001A52D8;
 u32 func_000B8EF0() __asm__("func_000B8EF0");
 u32 func_000B8EF0() {
     u32 b[4];
-    if (sceHprmReadLatch(b) == 0) return g8EF0;
-    g8EF0 = b[2] & ~b[1];
-    return g8EF0;
+    if (sceHprmReadLatch(b) == 0) return D_001A52D8;
+    D_001A52D8 = b[2] & ~b[1];
+    return D_001A52D8;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8EF0);
@@ -312,16 +312,16 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8EF0);
 #if FW_VERSION == 100
 extern "C" void phI3(void (*)(void)) __asm__("InputDevice_PspHprm_SetDigitalHandler");
 extern "C" void pfI3(void) __asm__("func_000B8EF0");
-extern s32 pg_i3a __asm__("D_001A52DC");
-extern s32 pg_i3b __asm__("D_001A52E0");
-extern s32 pg_i3c[6] __asm__("D_001A52E4");
-extern s32 pg_i3d __asm__("D_001A52FC");
-extern "C" s32 pI3(void) __asm__("func_000B8F38");
-extern "C" s32 pI3(void) {
-    pg_i3a = 0;
-    pg_i3b = 0;
-    for (u32 i = 0; i < 6; i++) pg_i3c[i] = 0;
-    pg_i3d = 0;
+extern s32 D_001A52DC;
+extern s32 D_001A52E0;
+extern s32 D_001A52E4[6];
+extern s32 D_001A52FC;
+extern "C" s32 func_000B8F38(void);
+extern "C" s32 func_000B8F38(void) {
+    D_001A52DC = 0;
+    D_001A52E0 = 0;
+    for (u32 i = 0; i < 6; i++) D_001A52E4[i] = 0;
+    D_001A52FC = 0;
     phI3(pfI3);
     return 1;
 }

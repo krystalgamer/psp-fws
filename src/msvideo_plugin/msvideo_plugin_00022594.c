@@ -84,8 +84,8 @@ s32 MsvQueOwner_18700::Post_0002281C() {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00022854_v100(s32 a0) __asm__("func_00022854");
-s32 func_00022854_v100(s32 a0) {
+extern "C" s32 func_00022854(s32 a0);
+s32 func_00022854(s32 a0) {
     ((CMutex *)(a0 + 0x48))->Lock();
     *(s32 *)(a0 + 0x54) = 1;
     ((CMutex *)(a0 + 0x48))->Unlock();
@@ -106,8 +106,8 @@ s32 func_0002289C(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000228E0_v100(s32 a0, u8 a1) __asm__("func_000228E0");
-s32 func_000228E0_v100(s32 a0, u8 a1) {
+extern "C" s32 func_000228E0(s32 a0, u8 a1);
+s32 func_000228E0(s32 a0, u8 a1) {
     s32 o = a0 + 0x48;
     func_000250D4_a(o);
     *(u8 *)(a0 + 0x58) = a1;
@@ -147,8 +147,8 @@ s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00022B60_v100(s32 a0) __asm__("func_00022B60");
-s32 func_00022B60_v100(s32 a0) {
+extern "C" s32 func_00022B60(s32 a0);
+s32 func_00022B60(s32 a0) {
     ((CMutex *)(a0 + 0x48))->Lock();
     s32 t = *(s32 *)(a0 + 0x6C);
     if (t != 0) {

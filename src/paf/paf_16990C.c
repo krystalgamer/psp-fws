@@ -20,8 +20,8 @@ u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-void h16991C(char *p) __asm__("func_0016991C");
-void h16991C(char *p) {
+extern "C" void func_0016991C(char *p);
+void func_0016991C(char *p) {
     struct Unk_func_0016B04C_0 b;
     char *q = *(char **)(p + 0x20);
     b.unk0 = q[2] & 0x1F;
@@ -57,8 +57,8 @@ s32 func_00121AD8(void *arg0, void *arg1) {
 }
 
 #if FW_VERSION == 100
-s32 h00121B48(char *self, s32 *out) __asm__("func_00121B48");
-s32 h00121B48(char *self, s32 *out) {
+extern "C" s32 func_00121B48(char *self, s32 *out);
+s32 func_00121B48(char *self, s32 *out) {
     u8 *p = *(u8 **)(self + 0x20);
     s32 r = 0;
     s32 v = func_0012172C(p[0], p[1]);

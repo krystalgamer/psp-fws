@@ -354,8 +354,8 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018CF4);
 struct Lk18E88 { s32 state; Lk18E88(s32 s) { state = s; } ~Lk18E88() { sceKernelResumeDispatchThread(state); } };
 extern "C" float tf_18E88(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
 extern "C" void *ed_18E88(int) __asm__("func_0003F340");
-extern "C" s32 fn_18E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_00018E88");
-extern "C" s32 fn_18E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+extern "C" s32 func_00018E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
+extern "C" s32 func_00018E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
         c = tf_18E88(argv);
@@ -402,8 +402,8 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018E88);
 struct Lk18FDC { s32 state; Lk18FDC(s32 s) { state = s; } ~Lk18FDC() { sceKernelResumeDispatchThread(state); } };
 extern "C" float tf_18FDC(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
 extern "C" void *ed_18FDC(int) __asm__("func_0003F340");
-extern "C" s32 fn_18FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_00018FDC");
-extern "C" s32 fn_18FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
+extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
         c = tf_18FDC(argv);
@@ -452,8 +452,8 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00019130);
 struct Lk192A0 { s32 state; Lk192A0(s32 s) { state = s; } ~Lk192A0() { sceKernelResumeDispatchThread(state); } };
 extern "C" float tf_192A0(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
 extern "C" void *ed_192A0(int) __asm__("func_0003F340");
-extern "C" s32 fn_192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_000192A0");
-extern "C" s32 fn_192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+extern "C" s32 func_000192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
+extern "C" s32 func_000192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
         c = tf_192A0(argv);
@@ -592,7 +592,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001A22C);
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B198);
 
 #if FW_VERSION == 100
-s32 func_0001B83C(u32 *p) __asm__("func_0001B83C");
+extern "C" s32 func_0001B83C(u32 *p);
 s32 func_0001B83C(u32 *p) { return p[0] == 0x584D5356 && p[1] <= 0x1FFFF; }
 #else
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001B83C);

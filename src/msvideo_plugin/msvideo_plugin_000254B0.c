@@ -40,8 +40,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00048E5C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_0002554C);
 
 #if FW_VERSION == 100
-extern "C" void func_000257D8_v100(u16 *a0, u16 *a1) __asm__("func_000257D8");
-void func_000257D8_v100(u16 *a0, u16 *a1) {
+extern "C" void func_000257D8(u16 *a0, u16 *a1);
+void func_000257D8(u16 *a0, u16 *a1) {
     u32 i = 0;
     do {
         i += 2;

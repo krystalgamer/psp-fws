@@ -88,8 +88,8 @@ s32 module_stop(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0000015C_v100(s32 a0, s32 a1) __asm__("func_0000015C");
-void func_0000015C_v100(s32 a0, s32 a1) {
+extern "C" void func_0000015C(s32 a0, s32 a1);
+void func_0000015C(s32 a0, s32 a1) {
     s32 o = (s32)D_00045A3C;
     if (o != 0) func_00001CD4_a((void *)o, a0, a1);
 }
@@ -778,8 +778,8 @@ void func_00001A60_v100(void) {
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-extern "C" void func_00001A80_v100(s32 a0, s32 a1) __asm__("func_00001A80");
-void func_00001A80_v100(s32 a0, s32 a1) {
+extern "C" void func_00001A80(s32 a0, s32 a1);
+void func_00001A80(s32 a0, s32 a1) {
     *(s32 *)(a0 + 0x20) = a1;
     if (a1 != 0) {
         if (*(s32 *)(a0 + 0x14) != 0) {
@@ -1569,8 +1569,8 @@ s32 func_00002690(void) {
 #if FW_VERSION == 100
 extern "C" s32 sceIoRead(s32, void *, s32);
 extern "C" char *sce_paf_private_strcpy(char *, const char *);
-extern "C" s32 func_00002718_v100(s32 a0, char *a1, s32 a2) __asm__("func_00002718");
-s32 func_00002718_v100(s32 a0, char *a1, s32 a2) {
+extern "C" s32 func_00002718(s32 a0, char *a1, s32 a2);
+s32 func_00002718(s32 a0, char *a1, s32 a2) {
     char buf[0x40];
     if (a2 < 0x11) return -1;
     if (sceIoRead(a0, buf, 0x40) < 0x20) return -1;
@@ -3050,7 +3050,7 @@ extern "C" void Cb_8A34(void) __asm__("func_00008A34");
 extern "C" void Cb_8B1C(void) __asm__("func_00008B1C");
 extern "C" void Cb_8C04(void) __asm__("func_00008C04");
 extern "C" void Cb_8CEC(void) __asm__("func_00008CEC");
-extern "C" void Cb_8DD4(void) __asm__("func_00008DD4");
+extern "C" void func_00008DD4(void);
 extern "C" void Reg_896C(void *, ExecCb_896C, void *, void *, void *, u8) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void RegFinal_896C(void *, ExecCb_896C, void *, void *, void *) __asm__("_ZN8PSJSExec28RegistFinalExecWithClearSyncEPFvPvS0_S0_bES0_S0_S0_");
 extern "C" s32 func_0000896C(s32 sel, char *o) {
@@ -3059,7 +3059,7 @@ extern "C" s32 func_0000896C(s32 sel, char *o) {
     case 0: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8CEC, o, 0, 0, 0); break;
     case 1: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8B1C, o, 0, 0, 0); break;
     case 2: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8C04, o, 0, 0, 0); break;
-    case 7: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)Cb_8DD4, o, 0, 0, 1); break;
+    case 7: Reg_896C(*(char **)(o + 0x1C) + 0xF0, (ExecCb_896C)func_00008DD4, o, 0, 0, 1); break;
     }
     return 0;
 }
@@ -3925,8 +3925,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000BA7C);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" void func_0000BD10_v100(s32 a0, s32 *a1) __asm__("func_0000BD10");
-void func_0000BD10_v100(s32 a0, s32 *a1) {
+extern "C" void func_0000BD10(s32 a0, s32 *a1);
+void func_0000BD10(s32 a0, s32 *a1) {
     if (a1[7] == 2) {
         s32 o = D_00045A74;
         if (o) func_0000BDA0(o);

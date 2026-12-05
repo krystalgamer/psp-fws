@@ -27,8 +27,8 @@ void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000230E8", func_00023340);
 
 #if FW_VERSION == 100
-extern "C" s32 q_23408(u8 *) __asm__("func_00023408");
-s32 q_23408(u8 *a) {
+extern "C" s32 func_00023408(u8 *);
+s32 func_00023408(u8 *a) {
     ((CMutex *)(a + 0x44))->Lock();
     volatile s32 *q = (volatile s32 *)(a + 0x108);
     *(s32 *)(a + 0x64) = (s32)(a + 0x60);

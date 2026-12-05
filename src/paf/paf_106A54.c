@@ -4,8 +4,8 @@
 
 #if FW_VERSION == 100
 void a_CE9D0(void *, s32, s32) __asm__("func_000CE9D0");
-void h106A54(char *self, s32 a1) __asm__("func_00106A54");
-void h106A54(char *self, s32 a1) {
+extern "C" void func_00106A54(char *self, s32 a1);
+void func_00106A54(char *self, s32 a1) {
     void *o = *(void **)(self + 0x1C);
     if (__builtin_expect(o != 0, 0))
         a_CE9D0(o, 0x12, a1);

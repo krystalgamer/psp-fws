@@ -54,7 +54,7 @@ s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION == 100
 extern "C" s32 q_250D4(s32) __asm__("func_000250D4");
 extern "C" s32 q_250F0(s32) __asm__("func_000250F0");
-extern "C" void q_21BA8(s32, s32) __asm__("func_00021BA8");
+extern "C" void func_00021BA8(s32, s32);
 extern "C" s32 func_0001FCD4(u8 *a0) {
     s32 p44;
     q_250D4((s32)(a0 + 0x58));
@@ -67,7 +67,7 @@ extern "C" s32 func_0001FCD4(u8 *a0) {
             p44 = *(s32 *)(a0 + 0x44);
             a0[0x80] = 0;
             *(volatile s32 *)(a0 + 0x7C) = one;
-            q_21BA8(p44, one);
+            func_00021BA8(p44, one);
             *(s32 *)(a0 + 0x70) = 0;
             *(s32 *)(a0 + 0xC8) = 0;
 L50:
@@ -127,8 +127,8 @@ s32 func_0002011C(void *arg0, s32 *arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00020134_v100(s32 a0) __asm__("func_00020134");
-s32 func_00020134_v100(s32 a0) {
+extern "C" s32 func_00020134(s32 a0);
+s32 func_00020134(s32 a0) {
     s32 o = a0 + 0x58;
     func_000250D4_a(o);
     *(u8 *)(a0 + 0x78) = 1;
@@ -144,8 +144,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020180);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00022B60(s32);
-extern "C" s32 func_00020A6C_v100(s32 a0) __asm__("func_00020A6C");
-s32 func_00020A6C_v100(s32 a0) {
+extern "C" s32 func_00020A6C(s32 a0);
+s32 func_00020A6C(s32 a0) {
     ((CMutex *)(a0 + 0x58))->Lock();
     if (*(u8 *)(a0 + 0x81) != 0) {
         func_00022B60(*(s32 *)(a0 + 0x40));

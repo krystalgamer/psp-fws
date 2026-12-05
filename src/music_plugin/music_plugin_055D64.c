@@ -164,17 +164,13 @@ Class_00061108::~Class_00061108() {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00060FB8);
 
-__asm__(".globl _ZTV14Class_00060FB8\n_ZTV14Class_00060FB8 = D_00060FB8 - 8\n");
 
-__asm__(".globl _ZTV14Class_00060FB8\n_ZTV14Class_00060FB8 = D_00060FB8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00061028);
 #endif
 
 #if FW_VERSION == 150
-__asm__(".globl _ZTV14Class_00061028\n_ZTV14Class_00061028 = D_00061028 - 8\n");
 
-__asm__(".globl _ZTV14Class_00061028\n_ZTV14Class_00061028 = D_00061028 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00065A90);
 
@@ -182,9 +178,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00065AB0);
 #endif
 
 #if FW_VERSION == 152
-__asm__(".globl _ZTV14Class_00061028\n_ZTV14Class_00061028 = D_00061028 - 8\n");
 
-__asm__(".globl _ZTV14Class_00061028\n_ZTV14Class_00061028 = D_00061028 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00065428);
 
@@ -196,13 +190,11 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_000610E0);
 #endif
 
 #if FW_VERSION == 152
-__asm__(".globl _ZTV16Class_000610E0_2\n_ZTV16Class_000610E0_2 = D_000610E0 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_000610F0);
 
-__asm__(".globl _ZTV14Class_000610F0\n_ZTV14Class_000610F0 = D_000610F0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00056E08);
 
@@ -220,7 +212,6 @@ Class_00061128::~Class_00061128() {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00061108);
 
-__asm__(".globl _ZTV14Class_00061108\n_ZTV14Class_00061108 = D_00061108 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005710C);
 
@@ -241,7 +232,6 @@ Class_00061148::~Class_00061148() {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00061128);
 
-__asm__(".globl _ZTV14Class_00061128\n_ZTV14Class_00061128 = D_00061128 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005757C);
 

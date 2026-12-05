@@ -20,11 +20,11 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_00030400);
 #if FW_VERSION == 100
 struct It_0002AA78 { void *n; It_0002AA78(void *p) : n(p) {} It_0002AA78(const It_0002AA78 &o) : n(o.n) {} };
 struct Pr_0002AA78 { It_0002AA78 first; bool second; Pr_0002AA78(const It_0002AA78 &a, const bool &b) : first(a), second(b) {} Pr_0002AA78(const Pr_0002AA78 &o) : first(o.first), second(o.second) {} };
-extern "C" void *ins_0002AA78(void *, void *, bool *) __asm__("func_0002AB6C");
+extern "C" void *func_0002AB6C(void *, void *, bool *);
 extern "C" Pr_0002AA78 f_0002AA78(void *t, void *k) __asm__("func_0002AA78");
 extern "C" Pr_0002AA78 f_0002AA78(void *t, void *k) {
     bool b;
-    It_0002AA78 it(ins_0002AA78(t, k, &b));
+    It_0002AA78 it(func_0002AB6C(t, k, &b));
     return Pr_0002AA78(it, b);
 }
 #else
@@ -48,12 +48,12 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D288);
 #if FW_VERSION == 100
 void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern char vt_0002AE40[] __asm__("D_00170380");
-void h02AE40(char *p, char **ctx, s32 v, u8 f) __asm__("func_0002AE40");
-void h02AE40(char *p, char **ctx, s32 v, u8 f) {
+extern char D_00170380[];
+extern "C" void func_0002AE40(char *p, char **ctx, s32 v, u8 f);
+void func_0002AE40(char *p, char **ctx, s32 v, u8 f) {
     sjC(p, ctx);
     p[0x20] = f;
-    *(void **)p = vt_0002AE40;
+    *(void **)p = D_00170380;
     *(s32 *)(p + 0x1C) = v;
     sjA(p + 0x14, *ctx + 0xD8);
 }
@@ -65,12 +65,12 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AE40);
 #if FW_VERSION == 100
 void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern char vt_0002D40C[] __asm__("D_00170380");
-void h02D40C(char *p, char **ctx, s32 v, u8 f) __asm__("func_0002D40C");
-void h02D40C(char *p, char **ctx, s32 v, u8 f) {
+extern char D_00170380[];
+extern "C" void func_0002D40C(char *p, char **ctx, s32 v, u8 f);
+void func_0002D40C(char *p, char **ctx, s32 v, u8 f) {
     sjC(p, ctx);
     p[0x20] = f;
-    *(void **)p = vt_0002D40C;
+    *(void **)p = D_00170380;
     *(s32 *)(p + 0x1C) = v;
     sjA(p + 0x14, *ctx + 0xD8);
 }

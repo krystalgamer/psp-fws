@@ -477,12 +477,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006258);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-void func_000064E8_2(s32, s32) __asm__("func_000064E8");
+extern "C" void func_000064E8(s32, s32);
 extern "C" void func_000064B0_d(s32 a0, s32 a1, s32 a2, s32 a3) __asm__("func_000064B0");
 extern "C" void func_000064B0_d(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 t = D_00065FB0;
     if (t) {
-        func_000064E8_2(t, a3);
+        func_000064E8(t, a3);
     }
 }
 #else
@@ -1439,8 +1439,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008644);
 
 #if FW_VERSION == 100
 extern "C" void Infobar_Close_(void) __asm__("_ZN3vsh13Infobar_CloseEv");
-extern "C" s32 func_000086E4_v100(void *arg0) __asm__("func_000086E4");
-s32 func_000086E4_v100(void *arg0) {
+extern "C" s32 func_000086E4(void *arg0);
+s32 func_000086E4(void *arg0) {
     s32 temp_v0;
 
     Infobar_Close_();
@@ -1681,12 +1681,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008CD8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008F8C);
 
-extern "C" s32 q_FB04(s32 a, s32 b) __asm__("func_0001FB04");
+extern "C" s32 func_0001FB04(s32 a, s32 b);
 extern "C" void q_sei(s32 t, s32 a, float f, s32 b) __asm__("_ZN3paf12PhDispatcher14SetEventIgnoreEifb");
 extern "C" void func_00009100(s32 x, s32 a1) {
     s32 t;
     if (D_00065FC0 != 0 && (t = M2C_FIELD(D_00065FC0, s32 *, 0x28)) != 0) {
-        if (q_FB04(t, a1) != 0) {
+        if (func_0001FB04(t, a1) != 0) {
             if (!(M2C_FIELD(M2C_FIELD(D_00065FC0, s32 *, 0x28), s32 *, 4) & 5)) {
                 s32 e = M2C_FIELD(D_00065FC0, s32 *, 0x24);
                 if (e != 0) q_sei(e, 0, 0.0f, 1);
@@ -1844,12 +1844,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009724);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009798);
 
 extern "C" s32 q_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
-extern "C" s32 q_sig(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 func_0000980C(void *arg0) {
     s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x3C);
     q_wait(M2C_FIELD(arg0, s32 *, 0x3C), 1, 0);
     s32 r = M2C_FIELD(arg0, s32 *, 4)++;
-    q_sig(*p, 1);
+    sceKernelSignalSema(*p, 1);
     return r;
 }
 
@@ -3014,8 +3014,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D720);
 #if FW_VERSION == 100
 extern "C" void SetOther_(s32, f32, f32, f32) __asm__("_ZN3paf8PhXmList17SetOtherItemAlphaEfff");
 extern "C" void SetLabel_(s32, f32, f32, f32) __asm__("_ZN3paf8PhXmList13SetLabelAlphaEfff");
-extern "C" void func_0000D7B8_v100(void *arg0, f32 fparg0) __asm__("func_0000D7B8");
-void func_0000D7B8_v100(void *arg0, f32 fparg0) {
+extern "C" void func_0000D7B8(void *arg0, f32 fparg0);
+void func_0000D7B8(void *arg0, f32 fparg0) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x28);
@@ -3164,8 +3164,8 @@ void func_0000D72C(void) {
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-extern "C" void q_AC7C(void *a) __asm__("func_0000AC7C");
-extern "C" s32 q_5730(s32 a, s32 b) __asm__("func_00005730");
+extern "C" void func_0000AC7C(void *a);
+extern "C" s32 func_00005730(s32 a, s32 b);
 extern "C" void q_2DE0(s32 a) __asm__("func_00002DE0");
 extern "C" void func_0000B950(void *arg0, s32 x) {
     s32 a2 = M2C_FIELD(arg0, s32 *, 0x30);
@@ -3173,11 +3173,11 @@ extern "C" void func_0000B950(void *arg0, s32 x) {
     void *p;
     if (a2 >= 0 && (p = M2C_FIELD(arg0, void **, 0x28), a3 = -1, p != 0)) {
         if (M2C_FIELD(p, s32 *, 0x330) != 0) a3 = M2C_FIELD(p, s32 *, 0x33C);
-        if (a2 == a3) { q_AC7C(arg0); return; }
+        if (a2 == a3) { func_0000AC7C(arg0); return; }
     }
     s32 o = M2C_FIELD(arg0, s32 *, 0x20);
     if (o) {
-        if (q_5730(o, x)) q_2DE0(M2C_FIELD(arg0, s32 *, 0x20));
+        if (func_00005730(o, x)) q_2DE0(M2C_FIELD(arg0, s32 *, 0x20));
     }
 }
 #else
@@ -3933,14 +3933,14 @@ extern const u32 d_D9D8_2[1] __asm__("D_0004703C") = {0x3F800000};
 extern const float k_D9D8_0 __asm__("D_00047034");
 extern const float k_D9D8_1 __asm__("D_00047038");
 extern const float k_D9D8_2 __asm__("D_0004703C");
-extern float g_D9D8[4] __asm__("D_00049F00");
+extern float D_00049F00[4];
 extern "C" void dD9D8(s32 a, s32 b) __asm__("func_0000D9D8");
 extern "C" void dD9D8(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
-        g_D9D8[0] = k_D9D8_0;
-        g_D9D8[2] = 0;
-        g_D9D8[1] = k_D9D8_1;
-        g_D9D8[3] = k_D9D8_2;
+        D_00049F00[0] = k_D9D8_0;
+        D_00049F00[2] = 0;
+        D_00049F00[1] = k_D9D8_1;
+        D_00049F00[3] = k_D9D8_2;
     }
 }
 #else
@@ -4025,8 +4025,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FAD8);
 
 #if FW_VERSION < 152
 #if FW_VERSION == 100
-extern "C" void func_0000E200_v100(void **) __asm__("func_0000E200");
-void func_0000E200_v100(void **arg0) {
+extern "C" void func_0000E200(void **);
+void func_0000E200(void **arg0) {
     *arg0 = &D_000628C0;
     _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x01000009);
     _ZN3paf9PhHandler11KillTimerCBEi(arg0, 0x0100000A);
@@ -4105,15 +4105,15 @@ extern const u32 d_11594_0[1] __asm__("D_00047244") = {0x43900000};
 extern const u32 d_11594_1[1] __asm__("D_00047248") = {0x42C80000};
 extern const float k_11594_0 __asm__("D_00047244");
 extern const float k_11594_1 __asm__("D_00047248");
-extern const float k_11594_2 __asm__("D_00062CF4");
-extern float g_11594[4] __asm__("D_00049F10");
+extern const float D_00062CF4;
+extern float D_00049F10[4];
 extern "C" void d11594(s32 a, s32 b) __asm__("func_00011594");
 extern "C" void d11594(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
-        g_11594[0] = k_11594_0;
-        g_11594[2] = 0;
-        g_11594[1] = k_11594_1;
-        g_11594[3] = k_11594_2;
+        D_00049F10[0] = k_11594_0;
+        D_00049F10[2] = 0;
+        D_00049F10[1] = k_11594_1;
+        D_00049F10[3] = D_00062CF4;
     }
 }
 #else
@@ -7032,8 +7032,8 @@ void func_00012D34(s32 arg0) {
 #if FW_VERSION == 100
 struct S_00012D50 { s32 w[10]; };
 extern "C" void func_00013EE0(s32, s32);
-extern "C" void func_00012D50_d(s32 a, S_00012D50 *p) __asm__("func_00012D50");
-extern "C" void func_00012D50_d(s32 a, S_00012D50 *p) {
+extern "C" void func_00012D50(s32 a, S_00012D50 *p);
+extern "C" void func_00012D50(s32 a, S_00012D50 *p) {
     S_00012D50 t = *p;
     func_00013EE0(a - 0x38, (s32)&t);
 }
@@ -7114,8 +7114,8 @@ void func_0001306C(s32 a) { func_00011B54(a - 0x38); }
 #if FW_VERSION == 100
 struct S_00013088 { s32 w[10]; };
 extern "C" void func_00015E28(s32, s32);
-extern "C" void func_00013088_d(s32 a, S_00013088 *p) __asm__("func_00013088");
-extern "C" void func_00013088_d(s32 a, S_00013088 *p) {
+extern "C" void func_00013088(s32 a, S_00013088 *p);
+extern "C" void func_00013088(s32 a, S_00013088 *p) {
     S_00013088 t = *p;
     func_00015E28(a - 0x38, (s32)&t);
 }

@@ -9,13 +9,13 @@ s32 func_0016888C(s32 arg0, s32 arg1, s32 *arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 xa1688A4(s32) __asm__("func_001687AC");
-extern "C" s32 xb1688A4(s32) __asm__("func_001687E0");
-s32 h001688A4(s32 self, s32 *out) __asm__("func_001688A4");
-s32 h001688A4(s32 self, s32 *out) {
-    s32 r = xa1688A4(self);
+extern "C" s32 func_001687AC(s32);
+extern "C" s32 func_001687E0(s32);
+extern "C" s32 func_001688A4(s32 self, s32 *out);
+s32 func_001688A4(s32 self, s32 *out) {
+    s32 r = func_001687AC(self);
     if (r != 0) goto fail;
-    r = xb1688A4(self);
+    r = func_001687E0(self);
     if (r < 0) goto fail;
     {
         s32 v = func_0016B084(self + 8);
@@ -73,13 +73,13 @@ INCLUDE_ASM("nonmatchings/paf_16888C", func_0012137C);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" u32 xa1213A0(s32, s32) __asm__("func_0016AD78");
-extern "C" s32 xb1213A0(s32, s32, s32) __asm__("func_00168A88");
-s32 h001213A0(s32 self, s32 x, s32 y) __asm__("func_001213A0");
-s32 h001213A0(s32 self, s32 x, s32 y) {
-    u32 v = xa1213A0(x, y);
+extern "C" u32 func_0016AD78(s32, s32);
+extern "C" s32 func_00168A88(s32, s32, s32);
+extern "C" s32 func_001213A0(s32 self, s32 x, s32 y);
+s32 func_001213A0(s32 self, s32 x, s32 y) {
+    u32 v = func_0016AD78(x, y);
     if (v == 0x806101FE) return 0x806151FE;
-    return xb1213A0(self, v >> 24, (v >> 16) & 0xFF);
+    return func_00168A88(self, v >> 24, (v >> 16) & 0xFF);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_16888C", func_001213A0);

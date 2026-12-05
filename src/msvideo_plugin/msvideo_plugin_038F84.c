@@ -366,8 +366,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00021904);
 #if FW_VERSION < 280
 #if FW_VERSION == 100
 extern "C" s32 func_0003AF58_2(void **, s32) __asm__("func_0003AF58");
-extern "C" s32 func_00039508_v100(void **a0, u16 a1) __asm__("func_00039508");
-s32 func_00039508_v100(void **a0, u16 a1) {
+extern "C" s32 func_00039508(void **a0, u16 a1);
+s32 func_00039508(void **a0, u16 a1) {
     if (a0 == 0) {
         return 4;
     }
@@ -1068,8 +1068,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003073C);
 
 #if FW_VERSION < 152
 #if FW_VERSION == 100
-extern "C" s32 func_0002D220_v100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) __asm__("func_0002D220");
-s32 func_0002D220_v100(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+extern "C" s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s = a0;
     if (~a1 < s) return 0x1018;
     s += a1;
@@ -1115,10 +1115,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A404);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002D440);
 
 #if FW_VERSION == 100
-s32 func_0003528C_a(void) __asm__("func_0003528C");
+extern "C" s32 func_0003528C(void);
 s32 func_0003A460_d(void) __asm__("func_0003A460");
 s32 func_0003A460_d(void) {
-    s32 t = func_0003528C_a();
+    s32 t = func_0003528C();
     if (t != 0) return t; return 0;
 }
 #else
