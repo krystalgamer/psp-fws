@@ -7996,7 +7996,25 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image10Rotation90Ei);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000125D4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_000376A4(u32 arg0) {
+    s32 v;
+    switch (arg0) {
+    case 2: v = 2; break;
+    default:
+        D_000E067C = 1;
+        return 0;
+    case 1: v = 1; break;
+    case 3: v = 3; break;
+    case 4: v = 4; break;
+    case 5: v = 5; break;
+    case 6: v = 6; break;
+    case 7: v = 7; break;
+    }
+    D_000E067C = v;
+    return 1;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000376A4);
 #endif
 
