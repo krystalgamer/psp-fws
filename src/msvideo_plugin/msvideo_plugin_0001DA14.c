@@ -415,7 +415,25 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_0006471C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025FF0);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+extern "C" void q_k(s32, s32) __asm__("func_0002667C");
+extern s32 D_0006471C[];
+extern "C" s32 func_000260B8(s32 arg0) {
+    s32 x;
+    s32 obj = func_00025D5C(arg0, (s32) &x);
+    if (obj != 0) {
+        if (sceKernelTerminateDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        q_k((s32) D_000CD70C, x);
+        delete (char *) obj;
+        return 0;
+    }
+    func_000267E4((s32) "OSW_ER osw_task_kill(long unsigned int)", (s32) &D_000646AC, 0xC2, (s32) D_0006471C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000260B8);
+#endif
 
 extern s32 D_0006471C[];
 extern "C" s32 sceKernelSuspendThread(s32);
@@ -463,7 +481,26 @@ M2C_UNK *func_000263B0(s32 arg0) {
     return var_s0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelChangeThreadPriority(s32, s32);
+extern s32 D_0006471C[];
+extern "C" s32 q_p(s32, s32) __asm__("func_000263E8");
+extern "C" s32 q_p(s32 arg0, s32 arg1) {
+    s32 x;
+    s32 obj = func_00025D5C(arg0, (s32) &x);
+    if (obj != 0) {
+        *(s32 *) (obj + 0x28) = arg1;
+        if (*(u8 *) (obj + 0x38) != 0) {
+            if (sceKernelChangeThreadPriority(*(s32 *) (obj + 0x34), arg1) != 0) return -5;
+        }
+        return 0;
+    }
+    func_000267E4((s32) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", (s32) &D_000646AC, 0x15D, (s32) D_0006471C);
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000263E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001EE10);
 
