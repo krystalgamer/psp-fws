@@ -396,7 +396,22 @@ float func_0003AD40_s(float x) {
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD40);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k3_3A6B0[1] __asm__("D_00126F10") = {0x40400000};
+extern const float k3_3A6B0 __asm__("D_00126F10");
+float sc_3A6B0(float) __asm__("func_0003AD40");
+float func_0003AD94_s(float x) __asm__("func_0003AD94");
+float func_0003AD94_s(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < k3_3A6B0) {
+        float a = sc_3A6B0(x);
+        return a * sc_3A6B0(x / k3_3A6B0);
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD94);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AE04);
 #endif

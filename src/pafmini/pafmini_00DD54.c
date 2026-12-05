@@ -7222,7 +7222,22 @@ s32 paf::Image::Copy() {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image6ResizeERKNS_11ImageExtentENS_12OpResizeTypeE);
 #else
+#if FW_VERSION == 100
+void *nw_375A0(unsigned int) __asm__("_Znwj");
+void ct_375A0(void *, int, int) __asm__("func_0001A9F8");
+int rg_375A0(void *, void *) __asm__("func_00012684");
+int func_000375A0_s(void *self, int a, int b) __asm__("func_000375A0");
+int func_000375A0_s(void *self, int a, int b) {
+    void *o = nw_375A0(0x14);
+    ct_375A0(o, a, b);
+    if (o) {
+        return rg_375A0(self, o);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000375A0);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image10Rotation90Ei);

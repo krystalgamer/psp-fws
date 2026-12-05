@@ -359,7 +359,22 @@ float func_0003A65C_s(float x) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A65C);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k3_3A6B0[1] __asm__("D_000FF620") = {0x40400000};
+extern const float k3_3A6B0 __asm__("D_000FF620");
+float sc_3A6B0(float) __asm__("func_0003A65C");
+float func_0003A6B0_s(float x) __asm__("func_0003A6B0");
+float func_0003A6B0_s(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < k3_3A6B0) {
+        float a = sc_3A6B0(x);
+        return a * sc_3A6B0(x / k3_3A6B0);
+    }
+    return 0.0f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A6B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A720);
 #endif
