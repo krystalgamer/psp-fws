@@ -331,7 +331,30 @@ extern "C" void d2200C(S2200C *o, s32 i) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000226F0);
 #endif
 
+#if FW_VERSION == 100
+struct V22064 { PSJSValueImpl **d; int n; int cap; };
+struct S22064 { char p[0x1C]; PSJSValueImpl *k; V22064 v; };
+extern "C" void x22748(S22064 *t) __asm__("func_00022748");
+extern "C" void x22748(S22064 *t) {
+    unsigned i = 0;
+    V22064 *vv = &t->v;
+    if (vv->n != 0) {
+        do {
+            PSJSValueImpl **e = t->v.d + i;
+            i++;
+            PSJSValueImpl *p = *e;
+            if (__builtin_expect(p != 0, 0)) p->DecRef();
+            else __asm__ volatile("" ::: "memory");
+            *e = 0;
+        } while (i < (unsigned) vv->n);
+    }
+    if (t->k) t->k->DecRef();
+    t->k = 0;
+    func_0002E248((s32) t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022748);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000227F4);
 
@@ -896,7 +919,27 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FCB8);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000281E4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void ts28538(psjsstring *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
+extern "C" void *er28538(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
+extern "C" void *f28538(void *, int, void *) __asm__("func_0001C3F8");
+extern "C" void as28538(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" int x28538(void *, int, int, int, void *, void *) __asm__("func_00028538");
+extern "C" int x28538(void *c, int a1, int a2, int argc, void *argv, void *out) {
+    if (argc <= 0) {
+        as28538(out, er28538(c, 0, 0));
+        return 1;
+    }
+    {
+        psjsstring s;
+        ts28538(&s, argv);
+        as28538(out, f28538(c, 0, &s));
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028538);
+#endif
 
 #if FW_VERSION == 100
 struct SI_85D4;
