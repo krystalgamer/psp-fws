@@ -254,11 +254,80 @@ s32 FindItem_254FC(s32 arg0, s32 *arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000254FC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelCreateSema(s32, s32, s32, s32, s32);
+extern "C" void v_ad3(s32, s32 *) __asm__("func_00025B70");
+extern "C" s32 v_cmx3(s32 *) __asm__("func_0002558C");
+extern "C" s32 v_cmx3(s32 *out) {
+    s32 *o = (s32 *) operator new(12);
+    s32 s, e;
+    if (o == 0) return -5;
+    s = sceKernelCreateSema((s32) "OsWrapMtx", 0, 1, 1, 0);
+    if (s > 0) {
+        o[0] = s;
+        e = sceKernelCreateEventFlag((s32) "OsWrapMtx", 0x200, 0, 0);
+        if (e > 0) {
+            o[1] = e;
+            o[2] = -1;
+            *out = o[0];
+            v_ad3((s32) D_000CD700, o);
+            return 0;
+        }
+    }
+    delete (char *) o;
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002558C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelCreateSema(s32, s32, s32, s32, s32);
+extern "C" void v_ad3(s32, s32 *) __asm__("func_00025B70");
+extern "C" s32 v_cmx(s32 *, void *) __asm__("func_0002564C");
+extern "C" s32 v_cmx(s32 *out, void *name) {
+    s32 *o = (s32 *) operator new(12);
+    s32 s, e;
+    if (o == 0) return -5;
+    s = sceKernelCreateSema((s32) name, 0, 1, 1, 0);
+    if (s > 0) {
+        o[0] = s;
+        e = sceKernelCreateEventFlag((s32) name, 0x200, 0, 0);
+        if (e > 0) {
+            o[1] = e;
+            o[2] = -1;
+            *out = o[0];
+            v_ad3((s32) D_000CD700, o);
+            return 0;
+        }
+    }
+    delete (char *) o;
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002564C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void v_k3(s32, s32) __asm__("func_00025BF4");
+extern "C" s32 v_m(s32) __asm__("func_00025708");
+extern "C" s32 v_m(s32 arg0) {
+    s32 x;
+    s32 *obj = (s32 *) FindItem_254FC(arg0, &x);
+    if (obj != 0) {
+        if (sceKernelDeleteSema(obj[0]) != 0) return -5;
+        if (sceKernelDeleteEventFlag(obj[1]) != 0) return -5;
+        __asm__ volatile("" ::: "memory");
+        v_k3((s32) D_000CD700, x);
+        delete (char *) obj;
+        return 0;
+    }
+    func_000267E4((s32) "OSW_ER osw_mutex_destroy(long unsigned int)", (s32) "../video_plugin/VideoCore/Shell/OsWrap/psp/OsWrapApi_Mtx.cpp", 0x8B, (s32) "pItem != NULL");
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025708);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000257A0);
 
