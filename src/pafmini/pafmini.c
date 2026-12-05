@@ -2970,7 +2970,36 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AC60);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000ACD8);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 hC45C(s32 *, s32, s32) __asm__("func_0000C45C");
+extern "C" void h2F1C(s32 *, s32) __asm__("func_00002F1C");
+extern "C" void hC494(s32 *, s32, s32 *) __asm__("func_0000C494");
+extern "C" void h21EC(s32 *) __asm__("func_000021EC");
+extern "C" s32 dBE40(s32 a0, s32 a1) __asm__("func_0000BE40");
+extern "C" s32 dBE40(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[8];
+    s32 sp40[4];
+    register s32 q __asm__("$16");
+    s32 t;
+    hC45C(sp0, a0, a1);
+    sp10[0] = 0;
+    t = sp0[0];
+    q = t + 0x18;
+    if (t == 0) {
+        sp20[0] = (s32) &D_000E6030;
+        sp20[1] = 0;
+        h2F1C(sp20, a1);
+        hC494(sp40, a0, sp20);
+        q = sp40[0] + 0x18;
+        h21EC(sp20);
+    }
+    return q;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000BE40);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AD50);
 #endif
