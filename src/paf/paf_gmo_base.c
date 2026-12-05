@@ -113,7 +113,27 @@ void func_0015A2D0(void) {
 
 }
 
+#if FW_VERSION == 100
+s32 a_func_0015A330(...) __asm__("func_0015A330");
+void h15A2D8(void **arg0, void *arg1) __asm__("func_0015A2D8");
+void h15A2D8(void **arg0, void *arg1) {
+    void **temp_v0;
+
+    if (arg1 != NULL) {
+        temp_v0 = M2C_FIELD(arg1, void ***, 4);
+        if (temp_v0 != arg0) {
+            a_func_0015A330(temp_v0);
+            M2C_FIELD(arg1, void ***, 4) = arg0;
+            if (arg0 != NULL) {
+                M2C_FIELD(arg1, void **, 0) = (void *) *arg0;
+                *arg0 = arg1;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A2D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A330);
 #endif

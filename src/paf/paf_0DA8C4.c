@@ -1066,7 +1066,28 @@ extern "C" void fp_1628(V_1628 *v, E_1628 *x) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1628);
 #endif
 
+#if FW_VERSION == 100
+void h0E16BC(s32 **arg0, s32 arg1, s32 *arg2) __asm__("func_000E16BC");
+void h0E16BC(s32 **arg0, s32 arg1, s32 *arg2) {
+    s32 *p = (s32 *)sce_paf_private_malloc2(arg1 * 4);
+    arg0[0] = p;
+    arg0[2] = (s32 *)arg1;
+    arg0[1] = (s32 *)arg1;
+    if (arg1 > 0) {
+        s32 *q = p;
+        s32 n = arg1;
+        do {
+            n -= 1;
+            if (q != 0) {
+                *q = *arg2;
+            }
+            q += 1;
+        } while (n != 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E16BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1730);
 
@@ -1143,11 +1164,69 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1B4C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1BD0);
 
+#if FW_VERSION == 100
+void h0E1C54(void **arg0) __asm__("func_000E1C54");
+void h0E1C54(void **arg0) {
+    extern char D_0019A2B0[];
+    arg0[0] = D_0019A2B0;
+    s32 i = 9;
+    s32 *p = (s32 *)((char *)arg0 + 0x35C);
+    do {
+        i -= 1;
+        func_000CE0A8(*p);
+        p += 1;
+    } while (i >= 0);
+    func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
+    register void *a __asm__("$2") = &D_0016EE58;
+    arg0[0x348 / 4] = a;
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1C54);
+#endif
 
+#if FW_VERSION == 100
+void h0E1CF0(void **arg0) __asm__("func_000E1CF0");
+void h0E1CF0(void **arg0) {
+    extern char D_0019A2B0[];
+    arg0[0] = D_0019A2B0;
+    s32 i = 9;
+    s32 *p = (s32 *)((char *)arg0 + 0x35C);
+    do {
+        i -= 1;
+        func_000CE0A8(*p);
+        p += 1;
+    } while (i >= 0);
+    func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
+    register void *a __asm__("$2") = &D_0016EE58;
+    arg0[0x348 / 4] = a;
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1CF0);
+#endif
 
+#if FW_VERSION == 100
+void h0E1D8C(void **arg0) __asm__("func_000E1D8C");
+void h0E1D8C(void **arg0) {
+    extern char D_0019A2B0[];
+    arg0[0] = D_0019A2B0;
+    s32 i = 9;
+    s32 *p = (s32 *)((char *)arg0 + 0x35C);
+    do {
+        i -= 1;
+        func_000CE0A8(*p);
+        p += 1;
+    } while (i >= 0);
+    func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
+    register void *a __asm__("$2") = &D_0016EE58;
+    arg0[0x348 / 4] = a;
+    _ZN3paf8PhWidgetD2Ev(arg0);
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1D8C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A170);
 

@@ -1064,7 +1064,31 @@ void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)m000C8C60_(56); a[0
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8C60);
 #endif
 
+#if FW_VERSION == 100
+s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
+
+void h0C8C9C(void **arg0) __asm__("func_000C8C9C");
+void h0C8C9C(void **arg0) {
+    void *temp_s0;
+    void *var_a0;
+    void *var_v1;
+
+    var_a0 = *arg0;
+    var_v1 = M2C_FIELD(var_a0, void **, 4);
+    if (var_v1 != var_a0) {
+        do {
+            M2C_FIELD(var_v1, M2C_UNK **, 0xC) = &D_00199AF8;
+            temp_s0 = M2C_FIELD(var_v1, void **, 4);
+            a_sce_paf_private_free2(var_v1);
+            var_a0 = *arg0;
+            var_v1 = temp_s0;
+        } while (temp_s0 != var_a0);
+    }
+    a_sce_paf_private_free2(var_a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8C9C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000716C4);
@@ -2118,7 +2142,28 @@ extern "C" void func_000CDFD8(void *p) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDFD8);
 #endif
 
+#if FW_VERSION == 100
+s32 a_func_0000C450(...) __asm__("func_0000C450");
+s32 a_func_000D0C18(...) __asm__("func_000D0C18");
+
+void h0CE03C(void *arg0) __asm__("func_000CE03C");
+void h0CE03C(void *arg0) {
+    extern M2C_UNK D_00199128;
+    extern M2C_UNK D_001997D8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001997D8;
+    a_func_000D0C18(arg0);
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x18C));
+    func_000D14EC(arg0 + 0x178);
+    func_000D0FC4(arg0 + 0x16C);
+    func_000C5A2C(arg0 + 0x40);
+    a_func_0000C450(arg0 + 0x34);
+    register void *a __asm__("$2") = &D_00199128;
+    M2C_FIELD(arg0, void **, 0) = a;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CE03C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CE0A8);
 
@@ -2286,7 +2331,33 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFCB0);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFD10);
 
+#if FW_VERSION == 100
+s32 a_func_000D0D3C(...) __asm__("func_000D0D3C");
+
+u32 h0CFD84(void *arg0, u32 arg1) __asm__("func_000CFD84");
+u32 h0CFD84(void *arg0, u32 arg1) {
+    u32 temp_v1;
+    u32 var_s0;
+
+    temp_v1 = M2C_FIELD(arg0, u32 *, 0x15C);
+    var_s0 = arg1;
+    if (temp_v1 < arg1) {
+        M2C_FIELD(arg0, s32 *, 0x158) = 0;
+        var_s0 = temp_v1;
+        a_func_000D0D3C(arg0);
+    }
+    if (var_s0 != 0) {
+        u32 c = M2C_FIELD(arg0, u32 *, 0x15C);
+        s32 f = M2C_FIELD(arg0, s32 *, 0x184);
+        M2C_FIELD(arg0, u32 *, 0x15C) = c - var_s0;
+        D_001397E8 = 0;
+        M2C_FIELD(arg0, s32 *, 0x184) = f | 0x8020;
+    }
+    return var_s0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFD84);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFDFC);
 
@@ -2487,7 +2558,33 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1800);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1880);
 
+#if FW_VERSION == 100
+s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
+void h0D1910(void *arg0) __asm__("func_000D1910");
+void h0D1910(void *arg0) {
+    M2C_UNK *temp_v0;
+    M2C_UNK *var_v1;
+    void *temp_s0;
+    void *var_v0;
+
+    var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    var_v0 = M2C_FIELD(var_v1, void **, 4);
+    if (var_v0 != var_v1) {
+        do {
+            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            a_sce_paf_private_free2(var_v0);
+            var_v1 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_v1);
+    }
+    M2C_FIELD(var_v1, M2C_UNK **, 4) = var_v1;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    *temp_v0 = temp_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1910);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D196C);
 
