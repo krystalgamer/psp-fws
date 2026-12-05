@@ -1029,8 +1029,27 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8D98);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8EA0);
 
+#if FW_VERSION == 100
+extern M2C_UNK D_00199AF8;
+extern "C" void free2_c8f80(void *) __asm__("sce_paf_private_free2");
+
+extern "C" void ***func_000C8F80(void ***arg0, void *arg1, void **arg2) {
+    void **n = (void **) *arg2;
+    void **next = (void **) n[1];
+    void **prev = (void **) n[0];
+
+    n[3] = &D_00199AF8;
+    *next = prev;
+    ((void **) n[0])[1] = next;
+    free2_c8f80(n);
+    *arg0 = next;
+    ((s32 *) arg1)[1] = ((s32 *) arg1)[1] - 1;
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8F80);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8FF4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

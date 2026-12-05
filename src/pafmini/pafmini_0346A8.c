@@ -1029,14 +1029,92 @@ void func_0003E610(void) {
     func_0003E584(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_000D7548;
+extern M2C_UNK D_000D7588;
+
+extern "C" void func_0003E630(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_000D7548;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_000D7588;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E630);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000D7548;
+extern M2C_UNK D_000D7588;
+
+extern "C" void func_0003E69C(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_000D7548;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_000D7588;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E69C);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000D7548;
+extern M2C_UNK D_000D7588;
+
+extern "C" void func_0003E710(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_000D7548;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_000D7588;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E710);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000D7548;
+extern M2C_UNK D_000D7588;
+
+extern "C" void func_0003E77C(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_000D7548;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_000D7588;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E77C);
 
+#endif
 #if FW_VERSION == 100
 void func_0003E7F0(s32 arg0, s32 arg1, s32 arg2) {
     func_000551B8(arg0, arg1, arg2 & 0xFF);
@@ -1159,8 +1237,22 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7588);
 
 __asm__(".globl _ZTV14Class_000D7588\n_ZTV14Class_000D7588 = D_000D7588 - 8\n");
 
+#if FW_VERSION == 100
+extern s32 D_000E1784;
+extern const char D_000D7598[0x18] __asm__("D_000D7598") = "phi_manager";
+
+extern "C" void func_0003EA60(void) {
+    s32 temp_v0;
+
+    temp_v0 = _Znwj(0x330);
+    _ZN3paf8PhWidgetC1EPS0_PNS_8PhAppearE(temp_v0, 0, 0);
+    D_000E1784 = temp_v0;
+    func_00002464(temp_v0 + 4, D_000D7598);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EA60);
 
+#endif
 Class_000D75B0::~Class_000D75B0() {
 }
 
@@ -2667,8 +2759,27 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044698);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000447A0);
 
+#if FW_VERSION == 100
+extern M2C_UNK D_000D7F58;
+extern "C" void free2_44880(void *) __asm__("sce_paf_private_free2");
+
+extern "C" void ***func_00044880(void ***arg0, void *arg1, void **arg2) {
+    void **n = (void **) *arg2;
+    void **next = (void **) n[1];
+    void **prev = (void **) n[0];
+
+    n[3] = &D_000D7F58;
+    *next = prev;
+    ((void **) n[0])[1] = next;
+    free2_44880(n);
+    *arg0 = next;
+    ((s32 *) arg1)[1] = ((s32 *) arg1)[1] - 1;
+    return arg0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044880);
 
+#endif
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000448F4);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

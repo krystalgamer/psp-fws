@@ -645,12 +645,58 @@ Class_000FF7CC::Class_000FF7CC(s32 arg1, s32 arg2) {
     this->unkC = 0;
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_000FF5D8;
+extern M2C_UNK D_000FF7CC;
+
+extern "C" void func_0003D0D4(void *arg0) {
+    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    *(M2C_UNK **) arg0 = &D_000FF7CC;
+    if (__builtin_expect(p != NULL, 0)) {
+        register void **vt __asm__("$2") = (void **) *p;
+        ((void (*)(void *)) vt[3])(p);
+    }
+    *(M2C_UNK **) arg0 = &D_000FF5D8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D0D4);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000FF5D8;
+extern M2C_UNK D_000FF7CC;
+
+extern "C" void func_0003D130(void *arg0) {
+    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    *(M2C_UNK **) arg0 = &D_000FF7CC;
+    if (__builtin_expect(p != NULL, 0)) {
+        register void **vt __asm__("$2") = (void **) *p;
+        ((void (*)(void *)) vt[3])(p);
+    }
+    *(M2C_UNK **) arg0 = &D_000FF5D8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D130);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000FF5D8;
+extern M2C_UNK D_000FF7CC;
+
+extern "C" void func_0003D18C(void *arg0) {
+    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    *(M2C_UNK **) arg0 = &D_000FF7CC;
+    if (__builtin_expect(p != NULL, 0)) {
+        register void **vt __asm__("$2") = (void **) *p;
+        ((void (*)(void *)) vt[3])(p);
+    }
+    *(M2C_UNK **) arg0 = &D_000FF5D8;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D18C);
 
+#endif
 s32 func_0003D1F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 
@@ -667,12 +713,58 @@ Class_000FF7B0::Class_000FF7B0(s32 arg1, s32 arg2) {
     this->unkC = 0;
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_000FF5D8;
+extern M2C_UNK D_000FF7B0;
+
+extern "C" void func_0003D304(void *arg0) {
+    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    *(M2C_UNK **) arg0 = &D_000FF7B0;
+    if (__builtin_expect(p != NULL, 0)) {
+        register void **vt __asm__("$2") = (void **) *p;
+        ((void (*)(void *)) vt[3])(p);
+    }
+    *(M2C_UNK **) arg0 = &D_000FF5D8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D304);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000FF5D8;
+extern M2C_UNK D_000FF7B0;
+
+extern "C" void func_0003D360(void *arg0) {
+    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    *(M2C_UNK **) arg0 = &D_000FF7B0;
+    if (__builtin_expect(p != NULL, 0)) {
+        register void **vt __asm__("$2") = (void **) *p;
+        ((void (*)(void *)) vt[3])(p);
+    }
+    *(M2C_UNK **) arg0 = &D_000FF5D8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D360);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_000FF5D8;
+extern M2C_UNK D_000FF7B0;
+
+extern "C" void func_0003D3BC(void *arg0) {
+    void **p = M2C_FIELD(arg0, void ***, 0xC);
+    *(M2C_UNK **) arg0 = &D_000FF7B0;
+    if (__builtin_expect(p != NULL, 0)) {
+        register void **vt __asm__("$2") = (void **) *p;
+        ((void (*)(void *)) vt[3])(p);
+    }
+    *(M2C_UNK **) arg0 = &D_000FF5D8;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D3BC);
 
+#endif
 s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;
 

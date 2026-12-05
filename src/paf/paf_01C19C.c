@@ -169,8 +169,19 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ErrorRK11PSJSCont
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
 #else
+#if FW_VERSION == 100
+extern "C" void ctor_0001BBB4(void *, void *, int, int) __asm__("func_0002D40C");
+extern "C" void func_0001BBB4_s209(PSJSContext const &ctx, int x, u8 f) __asm__("func_0001BBB4");
+extern "C" void func_0001BBB4_s209(PSJSContext const &ctx, int x, u8 f) {
+    void *obj = PSJSObject::operator new(0x24);
+
+    ctor_0001BBB4(obj, (void *) &ctx, x, f);
+    PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001BBB4);
 
+#endif
 // symbol: _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext
 
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
