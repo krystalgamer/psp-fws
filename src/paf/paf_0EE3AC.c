@@ -17,7 +17,17 @@ void func_000EE370(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void hDL_000EE3AC(void *) __asm__("_ZdlPv");
+void func_000EE3AC(char *p) __asm__("func_000EE3AC");
+void func_000EE3AC(char *p) {
+    *(void **)p = v000EE370;
+    hWD2_000EE370(p);
+    hDL_000EE3AC(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -294,7 +304,24 @@ extern "C" It_F2A0 er_F2A0(V_F2A0 *a, const It_F2A0 &first, const It_F2A0 &last)
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF2A0);
 #endif
 
+#if FW_VERSION == 100
+struct VP000EF38C { s32 *data; s32 n; s32 cap; };
+extern "C" void vg000EF38C(VP000EF38C *, int) __asm__("func_000EF400");
+void vp000EF38C(VP000EF38C *, s32 *) __asm__("func_000EF38C");
+void vp000EF38C(VP000EF38C *v, s32 *x) {
+    s32 n = v->n;
+    if (v->cap < n + 1) {
+        vg000EF38C(v, v->cap + 10);
+        n = v->n;
+    }
+    __asm__("" : "+r"(n));
+    s32 *d = v->data + n;
+    if (d != 0) *d = *x;
+    v->n = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF38C);
+#endif
 
 #if FW_VERSION == 100
 struct V_000EF400 { void **d; int n; int cap; };

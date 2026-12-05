@@ -652,7 +652,18 @@ s32 func_000DA2E4(char *t, int a, vec4 const &b) { return ((paf::PhSRender *)(t 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2E4);
 #endif
 
+#if FW_VERSION == 100
+s32 h0DA300(char *o, s32 a, s32 b, u8 c) __asm__("func_000DA300");
+s32 h0DA300(char *o, s32 a, s32 b, u8 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0xC))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA300);
+#endif
 
 #if FW_VERSION == 100
 s32 h0DA344(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA344");
