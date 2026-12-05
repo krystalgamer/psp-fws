@@ -1406,7 +1406,13 @@ void paf::View::PlaySound(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000BAC8(void) {
+    func_00001CF0((s32)D_001A4E1C);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BAC8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
 

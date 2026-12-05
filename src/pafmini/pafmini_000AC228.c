@@ -1006,7 +1006,21 @@ s32 func_000AE01C(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E6C);
 
+#if FW_VERSION == 100
+struct O_95F78 { char pad0[0xD0]; void (*fD0)(O_95F78 *, O_95F78 *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };
+void fn_961A4_95F78(void *) __asm__("func_000961A4");
+extern "C" s32 func_00095F78(void *p) {
+    O_95F78 *t = (O_95F78 *)p;
+    t->fD3C();
+    fn_961A4_95F78((char *)t + 0x100);
+    fn_961A4_95F78((char *)t + 0x710);
+    register void (*f)(O_95F78 *, O_95F78 *) __asm__("$3") = t->fD0;
+    f(t, t);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095F78);
+#endif
 
 s32 func_00095FC4(void) {
     return 0;
