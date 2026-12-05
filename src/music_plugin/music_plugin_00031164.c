@@ -45,7 +45,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_000319AC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031ABC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_00031C28);
+extern "C" void f_31E7C(void *, long long) __asm__("func_00031E7C");
+extern "C" void *func_00031C28(char *arg0, s32 arg1) {
+    register void *r __asm__("$16") = 0;
+    if (*(s32 *) (arg0 + 0x7C) >= 0) {
+        if (arg1 == 1) {
+            r = operator new(0x18);
+            f_31E7C(r, (long long) *(s32 *) (arg0 + 0x7C));
+        }
+    }
+    return r;
+}
 
 extern "C" void *_Znwj(u32);
 extern "C" void func_0003221C(void *, void *);
