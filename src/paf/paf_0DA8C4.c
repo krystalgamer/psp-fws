@@ -431,7 +431,28 @@ void h0DBB58(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB58);
 #endif
 
+#if FW_VERSION == 100
+struct DN { DN *a; DN *b; };
+struct DL { DN *head; s32 cnt; };
+DN *a_dbbc4_m(s32) __asm__("sce_paf_private_malloc2");
+void a_dbbc4_c(void *, s32) __asm__("func_000DBF58");
+
+void h0DBBC4(DL *l, s32 x) __asm__("func_000DBBC4");
+void h0DBBC4(DL *l, s32 x) {
+    DN *n = a_dbbc4_m(0x18);
+    s32 q = (s32)n + 8;
+    if (__builtin_expect(q != 0, 1)) {
+        a_dbbc4_c((void *)q, x);
+    }
+    n->a = l->head;
+    l->cnt++;
+    n->b = l->head->b;
+    l->head->b->a = n;
+    l->head->b = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBBC4);
+#endif
 
 #if FW_VERSION == 100
 struct E_BC50 { float a[2]; };
@@ -448,7 +469,26 @@ extern "C" void fp_BC50(V_BC50 *v, E_BC50 *x) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBC50);
 #endif
 
+#if FW_VERSION == 100
+DN *a_dbbc4_m(s32) __asm__("sce_paf_private_malloc2");
+void a_dbbc4_c(void *, s32) __asm__("func_000DBF58");
+
+void h0DBCCC(DL *l, s32 x) __asm__("func_000DBCCC");
+void h0DBCCC(DL *l, s32 x) {
+    DN *n = a_dbbc4_m(0x18);
+    s32 q = (s32)n + 8;
+    if (__builtin_expect(q != 0, 1)) {
+        a_dbbc4_c((void *)q, x);
+    }
+    n->a = l->head->a;
+    l->cnt++;
+    n->b = l->head;
+    l->head->a->b = n;
+    l->head->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBCCC);
+#endif
 
 #if FW_VERSION == 100
 struct Nd_BD58 { Nd_BD58 *prev; Nd_BD58 *next; char v[12]; };

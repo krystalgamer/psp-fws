@@ -5333,10 +5333,54 @@ INCLUDE_ASM("nonmatchings/paf", func_000157C8_h);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+void sjI(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+void *sjN(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
+extern char vt_00014FD0[] __asm__("D_0016F680");
+
+void h014FD0(char *p, char *ctx) __asm__("func_00014FD0");
+void h014FD0(char *p, char *ctx) {
+    s32 *a = (s32 *)(p + 0x28);
+    s32 *b = (s32 *)(p + 0x2C);
+    char *c = ctx + 0xE8;
+    a_14fd0_base(p, ctx);
+    *(void **)p = vt_00014FD0;
+    *a = 0;
+    *b = 0;
+    sjA(p + 0x14, ctx + 0xFC);
+    sjI(a, sjN(c));
+    sjI(b, sjN(c));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014FD0);
 #endif
+#endif
 
+#if FW_VERSION == 100
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+void sjI(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+void *sjN(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
+extern char vt_000157C8[] __asm__("D_0016F680");
+
+void h0157C8(char *p, char *ctx) __asm__("func_000157C8");
+void h0157C8(char *p, char *ctx) {
+    s32 *a = (s32 *)(p + 0x28);
+    s32 *b = (s32 *)(p + 0x2C);
+    char *c = ctx + 0xE8;
+    a_14fd0_base(p, ctx);
+    *(void **)p = vt_000157C8;
+    *a = 0;
+    *b = 0;
+    sjA(p + 0x14, ctx + 0xFC);
+    sjI(a, sjN(c));
+    sjI(b, sjN(c));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000157C8);
+#endif
 
 s32 func_00015854(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F3F8;

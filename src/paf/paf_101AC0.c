@@ -442,7 +442,28 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102D38);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102FCC);
 
+#if FW_VERSION == 100
+void a_103008_a(s32) __asm__("func_00152108");
+s32 a_103008_b(s32, s32) __asm__("func_0015215C");
+s32 a_103008_c(s32, s32) __asm__("func_00153164");
+void a_103008_d(s32, s32, float) __asm__("func_00152E8C");
+void a_103008_e(s32, s32, s32) __asm__("func_00152F64");
+
+s32 h103008(char *self, s32 x) __asm__("func_00103008");
+s32 h103008(char *self, s32 x) {
+    if (*(s32 *)(self + 0x1C) != x) {
+        a_103008_a(*(s32 *)(self + 0x1C));
+        s32 t = a_103008_b(x, 2);
+        *(s32 *)(self + 0x1C) = t;
+        *(s32 *)(self + 0x20) = a_103008_c(t, 0);
+        a_103008_d(*(s32 *)(self + 0x1C), 0, 0.0f);
+        a_103008_e(*(s32 *)(self + 0x1C), 2, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103008);
+#endif
 
 s32 func_0010308C(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1C);
