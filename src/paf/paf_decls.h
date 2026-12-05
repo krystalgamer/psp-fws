@@ -10977,6 +10977,11 @@ void func_000D0FC4(void *);
 void func_000C5A2C(void *);
 void func_00074964(void *p);
 void func_000CDFD8(void *p);
+s32 func_000C6CF8(u32 arg0);
+s32 func_0011A9F0(s32 arg0);
+extern void *D_0013BA1C;
+s32 func_0011C3C8(s32 *arg0);
+s32 func_0012698C(s32 arg0);
 #ifdef __cplusplus
 }
 #endif

@@ -15,7 +15,18 @@ void func_000AC228(s32 arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_000AC244(u32 arg0) {
+    s32 r = 0;
+    if (arg0 <= 0x10FFFFU) {
+        s32 t = (arg0 + 0xFFFF2800) < 0x800U;
+        r = t == 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC244);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1531,7 +1542,22 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096EA8);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009716C);
 #endif
 
+#if FW_VERSION == 100
+struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
+s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) __asm__("func_000972A8");
+s32 fn_972A8(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
+    arg0->a = a;
+    arg0->b = b;
+    arg0->c = c;
+    func_00098308((s32)arg0);
+    if (out != NULL) {
+        *out = arg0->f;
+    }
+    return arg0->e;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000972A8);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB234);

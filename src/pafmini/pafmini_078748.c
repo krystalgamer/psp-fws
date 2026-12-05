@@ -2952,7 +2952,19 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D9A8);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DBB0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0008DD44(s32 *arg0) {
+    s32 r = 0x64;
+    if (__builtin_expect(arg0[0x18] != 0, 1)) {
+        func_000A82B4(arg0);
+        D_0010FC2C = arg0;
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DD44);
+#endif
 
 #if FW_VERSION == 100
 Class_000DB0D8::~Class_000DB0D8() {
@@ -3535,7 +3547,18 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
     return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000AB700(void *arg0) {
+    u32 i = *(u32 *)((u8 *)arg0 + 8);
+    s32 r = -1;
+    if (i < 8U) {
+        r = D_0010F070[i];
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB700);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

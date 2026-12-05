@@ -9,7 +9,18 @@ void func_000C6CDC(s32 arg0) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" s32 func_000C6CF8(u32 arg0) {
+    s32 r = 0;
+    if (arg0 <= 0x10FFFFU) {
+        s32 t = (arg0 + 0xFFFF2800) < 0x800U;
+        r = t == 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C6CF8);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270

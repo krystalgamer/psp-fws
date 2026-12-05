@@ -230,7 +230,25 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_000610A4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00079FE0);
 
+#if FW_VERSION == 100
+void free2_1(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_0006129C(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        free2_1(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0006129C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_000612F0);
 

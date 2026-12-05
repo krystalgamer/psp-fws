@@ -8219,6 +8219,10 @@ void func_0004CDAC(void *);
 void func_0004C884(void *);
 void func_0004132C(void *);
 void func_000608A8(void *p);
+extern s32 D_0010F070[];
+s32 func_000AB700(void *arg0);
+extern void *D_0010FC2C;
+s32 func_0008DD44(s32 *arg0);
 #ifdef __cplusplus
 }
 #endif

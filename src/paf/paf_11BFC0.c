@@ -37,7 +37,19 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C234);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_0011C3C8(s32 *arg0) {
+    s32 r = 0x64;
+    if (__builtin_expect(arg0[0x18] != 0, 1)) {
+        func_000C2D68(arg0);
+        D_0013BA1C = arg0;
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C3C8);
+#endif
 #endif
 
 #if FW_VERSION == 100

@@ -791,7 +791,25 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8C78);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8CDC);
 #endif
 
+#if FW_VERSION == 100
+void free2_1(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_000E8E10(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        free2_1(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8E10);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8E64);
 

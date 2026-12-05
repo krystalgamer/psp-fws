@@ -459,7 +459,22 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_0012552C);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_001257F0);
 #endif
 
+#if FW_VERSION == 100
+struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
+s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) __asm__("func_0012592C");
+s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
+    arg0->a = a;
+    arg0->b = b;
+    arg0->c = c;
+    func_0012698C((s32)arg0);
+    if (out != NULL) {
+        *out = arg0->f;
+    }
+    return arg0->e;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_0012592C);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_124B74", D_0019D484);
