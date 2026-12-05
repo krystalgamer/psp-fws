@@ -342,7 +342,18 @@ M4 *h119a94(M4 *self, s32 x) {
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119A94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_00119B00(void *self, float f) {
+    float *p = (float *) self;
+    func_000BF7E4(p, f);
+    func_000BF7E4(p + 4, f);
+    func_000BF7E4(p + 8, f);
+    func_000BF7E4(p + 12, f);
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119B00);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119B58);
 

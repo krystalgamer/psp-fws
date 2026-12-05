@@ -463,7 +463,21 @@ s32 func_000BEA5C(void) {
 }
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" u32 func_000EF044(s32 mem) {
+    u32 *c;
+    u32 sz;
+    if (mem != 0) {
+        c = (u32 *) (mem - 8);
+        sz = c[1];
+        if (sz & 2) return (sz & ~3U) - 8;
+        if (((u32 *) ((s32) c + (sz & ~1U)))[1] & 1) return (sz & ~3U) - 4;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF044);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEA80);
 #endif

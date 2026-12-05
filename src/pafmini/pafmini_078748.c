@@ -796,7 +796,20 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083BC8);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084058);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_000DA404, D_000DA408, D_000DA40C, D_000DA410;
+void func_00084464(s32 a, s32 b) {
+    if (b == 0xFFFF && a == 1) {
+        float *p = (float *) &D_000E2000;
+        p[1] = D_000DA408;
+        p[0] = D_000DA404;
+        p[2] = D_000DA40C;
+        p[3] = D_000DA410;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00084464);
+#endif
 
 void func_000844BC(void) {
     func_00084464(1, 0xFFFF);
@@ -1876,7 +1889,16 @@ void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1) {
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3954);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000A39D4(float a, float b) {
+    register float r __asm__("$f0");
+    if (a < b) r = a / b;
+    else r = b / a;
+    return r > 0.999f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A39D4);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -2735,7 +2757,18 @@ M4 *h8b410(M4 *self, s32 x) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B410);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void *func_0008B47C(void *self, float f) {
+    float *p = (float *) self;
+    func_000A4D30(p, f);
+    func_000A4D30(p + 4, f);
+    func_000A4D30(p + 8, f);
+    func_000A4D30(p + 12, f);
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B47C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B4D4);
 
