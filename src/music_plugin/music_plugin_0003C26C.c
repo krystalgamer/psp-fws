@@ -17,9 +17,15 @@ Class_0005F628::Class_0005F628() {
 Class_0005F628::~Class_0005F628() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003C26C", _ZN14Class_0005F638C2Eiiiiii);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003C26C", _ZN14Class_0005F638C1Eiiiiii);
+Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    unk4 = 4;
+    unkC = a;
+    unk10 = b;
+    unk14 = c;
+    unk18 = d;
+    unk1C = e;
+    unk20 = f;
+}
 
 Class_0005F638::Class_0005F638(Class_0005F638 &o) {
     unk4 = 4;
