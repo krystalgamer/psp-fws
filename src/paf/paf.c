@@ -1338,7 +1338,15 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View9GetStringEPKc);
 INCLUDE_ASM("nonmatchings/paf", func_0000AD5C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000ADB8(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_00042054(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000ADB8);
+#endif
 
 void func_0000ADD8(void) {
     sce_paf_private_free();
@@ -2489,9 +2497,33 @@ paf::PhEvent::~PhEvent() {
 Class_0016EE58::~Class_0016EE58() {
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0000EA44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    M2C_FIELD(arg0, s32 *, 8) = arg3;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s8 *, 0x10) = 0;
+    M2C_FIELD(arg0, s8 *, 0x11) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000EA44);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000EA6C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    M2C_FIELD(arg0, s32 *, 8) = arg3;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s8 *, 0x10) = 0;
+    M2C_FIELD(arg0, s8 *, 0x11) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000EA6C);
+#endif
 
 void func_0000EA94(struct Unk_func_0000EA94_0 *arg0) {
     s32 temp_v0;

@@ -706,6 +706,7 @@ void func_0010AB00(void) { sce_paf_private_memcmp(); }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AB00);
 #endif
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_bcopy);

@@ -72,7 +72,21 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AD534);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F04);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00106F18(void *arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 1;
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (temp_v0 != 0) {
+        var_v1 = func_000D0574(temp_v0);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F18);
+#endif
 
 void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& cxxp1) {
     struct Unk_scePaf_D4C6CC7A_0 *arg0 = (struct Unk_scePaf_D4C6CC7A_0 *) this;
