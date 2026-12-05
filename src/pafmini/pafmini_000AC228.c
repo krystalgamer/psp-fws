@@ -1291,7 +1291,20 @@ s32 func_0009671C(struct Unk_func_0009671C_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009674C);
 
+#if FW_VERSION == 100
+struct I_96834 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_96834 { char pad[0xDB4]; I_96834 *p; };
+extern "C" s32 func_00096834(void *p, char *dst, s32 max) {
+    O_96834 *t = (O_96834 *)p;
+    I_96834 *i = t->p;
+    s32 n = __builtin_allegrex_min(max - 1, i->len);
+    sce_paf_private_memcpy(dst, i->buf, n);
+    dst[n] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096834);
+#endif
 
 s32 func_00096888(void) {
     return 0;
