@@ -859,7 +859,20 @@ extern "C" void func_00001B34(s32 a0, s32 a1, s32 a2, float f) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00001B98(void) {
+    u8 *o = (u8 *) D_00045A48;
+    if (o == 0) return;
+    s32 *a = *(s32 **) (o + 0x20);
+    if (a == 0) return;
+    if (*(u8 **) (o + 0x24) == 0) return;
+    Vec4i v = D_00040A2C;
+    func_0000FBE0(a, &v);
+    *(Vec4i *) (*(u8 **) ((u8 *) D_00045A48 + 0x24) + 0x34C) = v;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001B98);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -1871,7 +1884,18 @@ extern "C" void f_000045E0(s32 a0, u16 *a1) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_0000464C(s32 h, s32 a, s32 *out) {
+    u8 buf[2];
+    sce_paf_private_memset(buf, 0, 2);
+    s32 r = sceVshCommonUtil_53CF01CA(h, a, 4, 2, buf);
+    if (r == 0 && out != 0) {
+        *out = (buf[0] << 8) | buf[1];
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000464C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000046D0);
 #endif

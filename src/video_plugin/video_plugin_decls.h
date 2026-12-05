@@ -285,6 +285,13 @@ extern "C" char PRX_ZERO;
 #endif
 
 #ifdef __cplusplus
+/* a 0x28-byte event/message passed by value (real name unknown) */
+struct Msg28 {
+    s32 w[10];
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -2390,6 +2397,8 @@ extern void *D_00045A3C;
 extern void *D_00045A40;
 extern s32 D_00045A44;
 extern s32 D_00045A48;
+struct Vec4i { s32 a, b, c, d; };
+extern const Vec4i D_00040A2C;
 extern u8 D_00045A4C;
 extern s32 D_00045A50; extern s32 D_00045A54;
 extern s32 D_00045A58;
@@ -2855,7 +2864,7 @@ s32 func_0000E84C(s32);
 s32 func_0000E8E8(s32 arg0);
 s32 func_0000E92C(void *arg0);
 s32 func_0000E9D0(s32, s32);
-s32 func_0000EA48(s32, s32);
+void func_0000EA48(s32, s32);
 u8 func_0000EAAC(void *arg0);
 extern "C" void func_0000EB68(u8 *a);
 s32 func_0000EC0C(s32 arg0);
@@ -2874,7 +2883,7 @@ void func_0000F5C0(void *arg0);
 void func_0000FA94(s32 arg0, s32 arg1, s32 arg2);
 void func_0000FAB0(s32 arg0, s32 arg1, s32 arg2);
 extern "C" void *func_0000FB7C(void);
-s32 func_0000FBE0(s32 *arg0);
+s32 func_0000FBE0(s32 *arg0, void *arg1);
 s32 func_0000FC1C(s32 *arg0);
 s32 func_0000FC58(s32);
 u8 func_0000FD18(void);
@@ -2925,7 +2934,11 @@ s32 func_00011CA8(void);
 s32 func_00011DE8(s32 arg0);
 s32 func_00012394(s32 arg0);
 void func_00012934(s32 arg0, void *arg1, void *arg2);
+#if FW_VERSION == 100
+void func_00012BF4(s32 obj, s32 arg1);
+#else
 s32 func_00012BF4(s32);
+#endif
 void func_00012C38(s32 arg0, u8 arg1);
 void func_00012C6C(s32 arg0, u8 arg1);
 void func_00012CCC(void **arg0);
@@ -3027,7 +3040,12 @@ s32 func_00017BD0(s32 *arg0, s32 arg1);
 s32 func_00017C0C(s32 *arg0, s32 arg1);
 s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 func_00017C80(s32, Msg28);
+extern "C" s32 func_0000D030(s32, Msg28);
+#else
 void func_00017C80(s32, void *);
+#endif
 #endif
 s32 func_00017CFC(s32 *arg0, s32 arg1);
 u8 func_00017DEC(s32);
@@ -3952,7 +3970,11 @@ void func_00033AA0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
 s32 func_00033AAC(void);
 s32 func_00033AB4(void *arg0);
 void func_00033B80(void *arg0, u32 arg1);
+#if FW_VERSION == 100
+void func_00033BAC(void *arg0, s32 arg1);
+#else
 void func_00033BAC(void *arg0, s32 arg1, s32 arg2);
+#endif
 void func_00033BCC(void *arg0, s8 arg1);
 void func_00033BF4(void *arg0, s8 arg1);
 s32 func_00033C20(s32, s32, s32);
@@ -4196,6 +4218,7 @@ M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
+s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, void *out);
 M2C_UNK sce_paf_private_printf(const char *, ...);
 s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(s32, s32, s32);
@@ -4240,5 +4263,37 @@ extern "C" s32 func_000227C4(s32 *, s32, s32, u8 *);
 extern "C" s32 func_00022714(s32 *, s32, u8 *);
 
 extern "C" s32 sceKernelReferEventFlagStatus(s32, s32 *);
+extern "C" s32 sceKernelWaitSema(s32, s32, s32);
+extern "C" s32 sceKernelSignalSema(s32, s32);
+
+/* holds a semaphore for its scope */
+class SemaLock {
+public:
+    s32 *sema;
+    SemaLock(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock() { sceKernelSignalSema(*sema, 1); }
+};
+
+/* a semaphore-protected mailbox set (real name unknown) */
+struct Mailbox {
+    s32 unk0;
+    s32 count;
+    s32 val8;
+    bool flagC;
+    u8 padD[3];
+    u8 buf10[0x18];
+    u8 flag28;
+    u8 pad29[3];
+    s32 val2C;
+    u8 flag30;
+    u8 pad31[3];
+    s32 val34;
+    u8 flag38;
+    u8 pad39[3];
+    s32 val3C;
+    u8 flag40;
+    u8 pad41[3];
+    s32 sema;
+};
 
 #endif

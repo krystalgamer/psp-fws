@@ -2470,7 +2470,15 @@ void func_00022BA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_00022BC0(s32 arg0, u32 arg1, u32 arg2, s32 arg3) {
+    u32 t = arg1;
+    if (arg1 < arg2) t = 0;
+    func_00022B38(arg0, t - arg2, arg3);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022BC0);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

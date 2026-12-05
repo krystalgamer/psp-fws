@@ -1889,7 +1889,11 @@ void func_00033B80(void *arg0, u32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+void func_00033BAC(void *arg0, s32 arg1) {
+#else
 void func_00033BAC(void *arg0, s32 arg1, s32 arg2) {
+#endif
     M2C_FIELD(arg0, s32 *, 0x504) = arg1;
     func_00033DA4((s32) arg0);
 }
