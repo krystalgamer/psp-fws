@@ -1116,7 +1116,29 @@ s32 func_00124828(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 h124830(char *arg0, char *arg1) __asm__("func_00124830");
+s32 h124830(char *arg0, char *arg1) {
+    s32 a = *(s32 *)(arg0 + 0x608);
+    s32 b = *(s32 *)(arg0 + 0x60C);
+    s32 r = 2;
+    if (a != b) {
+        s32 i = *(s32 *)(arg0 + 0x600);
+        struct V3 { s32 x, y, z; };
+        V3 *e = (V3 *)(i * 12 + (s32)arg0);
+        r = 0;
+        e->x = *(s32 *)(arg1 + 0);
+        e->y = *(s32 *)(arg1 + 4);
+        e->z = *(s32 *)(arg1 + 8);
+        s32 m = (i + 1) % b;
+        *(s32 *)(arg0 + 0x608) = a + 1;
+        *(s32 *)(arg0 + 0x600) = m;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124830);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
 

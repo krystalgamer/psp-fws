@@ -3,7 +3,17 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void h15A0E4(s32 *arg0) __asm__("func_0015A0E4");
+void h15A0E4(s32 *arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_0015A290(arg0);
+        func_0015A210((struct Unk_func_0015A210_0 *)(arg0 + 1));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A0E4);
+#endif
 
 #if FW_VERSION == 100
 void h15A118(s32 arg0) __asm__("func_0015A118");

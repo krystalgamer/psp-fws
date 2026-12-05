@@ -3,9 +3,34 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void h0D5814(void *arg0) __asm__("func_000D5814");
+void h0D5814(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199A10;
+    func_000BF204(arg0 + 0x28);
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x24));
+    func_000D58C4(arg0 + 0x14);
+    func_000D58C4(arg0 + 8);
+    _ZN14Class_0019D238D2Ev(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5814);
+#endif
 
+#if FW_VERSION == 100
+void h0D5868(void *arg0) __asm__("func_000D5868");
+void h0D5868(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199A10;
+    func_000BF204(arg0 + 0x28);
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, 0x24));
+    func_000D58C4(arg0 + 0x14);
+    func_000D58C4(arg0 + 8);
+    _ZN14Class_0019D238D2Ev(arg0);
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5868);
+#endif
 #else
 void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
     arg0->unk0 = &D_00199A10;

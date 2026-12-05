@@ -1053,11 +1053,49 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106454);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001064E0);
 
+#if FW_VERSION == 100
+extern char D_0019C290[];
+void h10656C(void **p) __asm__("func_0010656C");
+void h10656C(void **p) {
+    p[0] = &D_0019C290;
+    func_000CE0A8((s32)p[7]);
+    register void *a __asm__("$2") = &D_0016EE58;
+    register void *b __asm__("$3") = &D_00199C78;
+    p[0] = b;
+    p[2] = a;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010656C);
+#endif
 
+#if FW_VERSION == 100
+void h1065B8(void **p) __asm__("func_001065B8");
+void h1065B8(void **p) {
+    p[0] = &D_0019C290;
+    func_000CE0A8((s32)p[7]);
+    register void *a __asm__("$2") = &D_0016EE58;
+    register void *b __asm__("$3") = &D_00199C78;
+    p[0] = b;
+    p[2] = a;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001065B8);
+#endif
 
+#if FW_VERSION == 100
+void h106604(void **p) __asm__("func_00106604");
+void h106604(void **p) {
+    p[0] = &D_0019C290;
+    func_000CE0A8((s32)p[7]);
+    register void *a __asm__("$2") = &D_00199C78;
+    p[0] = a;
+    a = &D_0016EE58;
+    p[2] = a;
+    _ZdlPv(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106604);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106658);
 
