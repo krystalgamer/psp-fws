@@ -1097,7 +1097,18 @@ void h106604(void **p) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106604);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 h77(s32, s32, s32) __asm__("func_000CE728");
+extern "C" s32 func_00106658(s32 **self, s32 a, u8 b) {
+    s32 p = (s32) self[7];
+    if (p == 0 || h77(p, a, b) != 0) {
+        return ((s32 (*)(s32 **, s32, s32)) self[0][3])(self, a, b);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106658);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001066D0);

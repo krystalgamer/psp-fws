@@ -9981,7 +9981,7 @@ void func_0011140C(void *arg0, void *arg1, s32 arg2, void *arg3);
 #if FW_VERSION == 100
 void func_00111B94(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
-M2C_UNK func_00112AE8(M2C_UNK, M2C_UNK);
+void func_00112AE8(M2C_UNK, M2C_UNK);
 void func_00112B40(void);
 s32 func_0011591C(s32, s32);
 s32 func_00116678(s32, s32);

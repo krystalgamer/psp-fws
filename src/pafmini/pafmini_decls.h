@@ -6893,7 +6893,7 @@ void func_00082EBC(s32 arg0, float a, float b, float c);
 #if FW_VERSION == 100
 void func_00083510(void *arg0, void *arg1, s32 arg2, void *arg3);
 #endif
-M2C_UNK func_00084464(M2C_UNK, M2C_UNK);
+void func_00084464(M2C_UNK, M2C_UNK);
 void func_000844BC(void);
 #ifdef __cplusplus
 void func_00085AE8(void *, vec4 const &, float, float);
