@@ -3752,6 +3752,7 @@
   "cur_matrix": "extern s32 cur_matrix;",
   "D_0010F070": "extern s32 D_0010F070[];",
   "D_0010FC2C": "extern void *D_0010FC2C;",
-  "D_000D1410": "extern char D_000D1410[];"
+  "D_000D1410": "extern char D_000D1410[];",
+  "D_000E1ED0": "extern s32 D_000E1ED0;"
  }
 }
