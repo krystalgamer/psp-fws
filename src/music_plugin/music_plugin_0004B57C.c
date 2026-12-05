@@ -28,7 +28,9 @@ void func_0004B920(void) {
 void func_0004B928(s32 arg0) {
 
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B930);
 
 s32 func_0004B9C0(void *arg0) {
@@ -173,9 +175,7 @@ void func_0004C260(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[12] = arg1;
     arg0[13] = arg2;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C290);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060928D2Ev);
