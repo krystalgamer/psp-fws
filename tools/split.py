@@ -345,7 +345,32 @@ def _patch_c_detection():
         setattr(CommonSegC, name, staticmethod(lambda c_file, _o=orig: _o(_P(Path(c_file)))))
 
 
+def _patch_claimed_rodata():
+    """Rodata symbols listed in a unit's INCLUDE_RODATA are never migrated into a function."""
+    from splat.segtypes.common.c import CommonSegC
+    from spimdisasm.mips import FuncRodataEntry as fre
+
+    cls = fre.FunctionRodataEntry
+    claimed = set()
+    orig_split = CommonSegC.split
+    orig_should = cls._shouldMigrateRodataSymbolToFunction
+
+    def split(self, rom_bytes):
+        claimed.clear()
+        claimed.update(self.global_asm_rodata_syms)
+        return orig_split(self, rom_bytes)
+
+    def should(rodataSym, intersection, funcName, already):
+        if rodataSym.getNameUnquoted() in claimed:
+            return False
+        return orig_should(rodataSym, intersection, funcName, already)
+
+    cls._shouldMigrateRodataSymbolToFunction = staticmethod(should)
+    CommonSegC.split = split
+
+
 _patch_c_detection()
+_patch_claimed_rodata()
 
 if __name__ == "__main__":
     sys.argv[1:1] = ["split"]
