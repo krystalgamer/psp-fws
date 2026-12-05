@@ -1096,7 +1096,21 @@ s32 func_00088170(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h88354(s32 *, s32) __asm__("func_00088354");
+extern "C" s32 h88178(s32 *self, s32 flag) __asm__("func_00088178");
+s32 h88178(s32 *self, s32 flag) {
+    if (flag == 0) {
+        if (self[0x12] != 0) return -1;
+        self[0x12] = 1;
+    }
+    h88354(self, flag);
+    if (flag == 0) self[0x12] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088178);
+#endif
 
 #if FW_VERSION == 100
 typedef void (*F_000881D4)(void *);
@@ -1109,7 +1123,19 @@ extern "C" void func_000881D4_s92(char *o) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000881D4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h88280(s32 *, s32) __asm__("func_00088280");
+extern "C" void h88218(s32 *self) __asm__("func_00088218");
+void h88218(s32 *self) {
+    if (self != 0) {
+        if (self[0x13] != 0) {
+            for (s32 i = 0; i < self[0x11]; i++) h88280(self, i);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088218);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088280);
 
@@ -2683,7 +2709,17 @@ extern "C" char *func_0008B3B4_s92(char *d, char *s) { g_0008B3B4(d, s); g_0008B
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B3B4);
 #endif
 
+#if FW_VERSION == 100
+struct M4 { float m[16]; };
+extern "C" M4 h8b720(M4 *, s32) __asm__("func_0008B720");
+extern "C" M4 *h8b410(M4 *self, s32 x) __asm__("func_0008B410");
+M4 *h8b410(M4 *self, s32 x) {
+    *self = h8b720(self, x);
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B410);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B47C);
 

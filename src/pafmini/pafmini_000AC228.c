@@ -34,7 +34,17 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00090810);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_000AC194(u32);
+extern "C" s32 func_000AC274(u32 arg0) {
+    s32 r = 1;
+    u32 c = arg0 & 0xFFFF;
+    if (__builtin_expect(c < 0x80U || (c - 0xA0U) < 0x40U, 0)) return r;
+    return func_000AC194(c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC274);
+#endif
 #endif
 
 #if FW_VERSION < 282

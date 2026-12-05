@@ -330,7 +330,17 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_001199DC);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119A38);
 
+#if FW_VERSION == 100
+struct M4 { float m[16]; };
+extern "C" M4 h119da4(M4 *, s32) __asm__("func_00119DA4");
+extern "C" M4 *h119a94(M4 *self, s32 x) __asm__("func_00119A94");
+M4 *h119a94(M4 *self, s32 x) {
+    *self = h119da4(self, x);
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119A94);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119B00);
 
