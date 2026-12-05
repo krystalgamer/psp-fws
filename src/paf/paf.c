@@ -1583,7 +1583,39 @@ INCLUDE_ASM("nonmatchings/paf", func_000095AC);
 
 INCLUDE_ASM("nonmatchings/paf", func_000097F8);
 
+#if FW_VERSION == 100
+extern "C" void *n999C(u32) __asm__("_ZN10PSJSObjectnwEj");
+extern "C" void m999C(void *, char *, s32, s32) __asm__("func_00012600");
+extern "C" s32 *v999C(char *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject");
+extern "C" s32 *l999C(s32 *, char *, s32 *) __asm__("func_0000C374");
+extern "C" s32 *p999C(char *, s32 *) __asm__("func_0000C2DC");
+extern "C" void a999C(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" s32 **f999C(s32 **out, char *self, s32 key) __asm__("func_0000999C");
+extern "C" s32 **f999C(s32 **out, char *self, s32 key) {
+    s32 sp0[4];
+    s32 sp10[4];
+    sp0[0] = 0;
+    l999C(sp10, self + 0x198, &key);
+    s32 *t = (s32 *)sp10[0];
+    sp10[0] = 0;
+    sp0[0] = (s32) t;
+    if (t) {
+        s32 *v = (s32 *)t[4];
+        out[0] = v;
+        if (v) v[0]++;
+    } else {
+        void *o = n999C(0x2C);
+        m999C(o, self, *(s32 *)(self + 0x50), key);
+        s32 *v = v999C(self + 0xE8, o);
+        a999C(p999C(self + 0x198, &key), v);
+        out[0] = v;
+        if (v) v[0]++;
+    }
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000999C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00009768);
