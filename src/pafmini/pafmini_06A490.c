@@ -666,15 +666,13 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000F21D0_v151);
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000F3F50);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_00106708);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D96D0);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9744);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D7C1C);
@@ -704,11 +702,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000F3FCC);
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000F3FF0);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_00106784);
-
-INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067A8);
-#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D974C);
@@ -734,7 +727,83 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 
+#if FW_VERSION == 100
+extern "C" void hFB6C5C8(void *, int, int, void *) __asm__("func_000719FC");
+extern "C" int hKey6C5C8(void *, void *) __asm__("_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE");
+extern "C" void hSU6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE");
+extern "C" void hSD6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE");
+extern const float k6C5C8 __asm__("D_001067F8");
+int h6C5C8(char *self, char *ev) __asm__("func_0006C5C8");
+int h6C5C8(char *self, char *ev) {
+    if (*(u16 *) (ev + 4) == 0x11) {
+        u32 fl = *(u32 *) (ev + 8);
+        s32 n;
+        s32 idx;
+        switch (fl & 0xFF) {
+        case 26:
+            n = *(s32 *) (self + 0x330);
+            if (n > 0) {
+                if ((fl >> 8) & 0x80) break;
+                hFB6C5C8(self, 0x80006, 0, ev);
+                n = *(s32 *) (self + 0x330);
+            }
+            idx = -1;
+            if (n != 0) idx = *(s32 *) (self + 0x33C);
+            hFB6C5C8(self, 0x80001, idx, ev);
+            break;
+        case 1:
+            if (*(s32 *) (self + 0x33C) > 0) {
+                hFB6C5C8(self, 0x80007, 0, ev);
+            }
+            hSU6C5C8(self, k6C5C8, ev);
+            break;
+        case 2:
+            if (*(s32 *) (self + 0x33C) < *(s32 *) (self + 0x330) - 1) {
+                hFB6C5C8(self, 0x80007, 0, ev);
+            }
+            hSD6C5C8(self, k6C5C8, ev);
+            break;
+        case 27:
+            if (*(s32 *) (self + 0x330) > 0) {
+                if ((fl >> 8) & 0x80) break;
+                hFB6C5C8(self, 0x80008, 0, ev);
+            }
+            break;
+        case 28:
+            if ((fl >> 8) & 0x80) break;
+            idx = -1;
+            if (*(s32 *) (self + 0x330) != 0) idx = *(s32 *) (self + 0x33C);
+            hFB6C5C8(self, 0x80002, idx, ev);
+            break;
+        case 0: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+        case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22:
+        case 23: case 24: case 25:
+        default:
+            break;
+        }
+    }
+    hKey6C5C8(self, ev);
+    return 1;
+}
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9744);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_00106784);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067A8);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067C8);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067CC);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067D0);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067D4);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067D8);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067DC);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067E0);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067E4);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067E8);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067EC);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067F0);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067F4);
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_001067F8);
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C5C8);
+#endif
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100

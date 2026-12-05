@@ -1159,15 +1159,13 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011B7A0);
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011D620);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FC48);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B788);
 #endif
 
+#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B7FC);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B414);
@@ -1217,12 +1215,6 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011D69C);
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011D6C0);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FCC4);
-
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FCE8);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B804);
 
@@ -1247,7 +1239,83 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F67B8);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F68CC);
 
+#if FW_VERSION == 100
+extern "C" void hFB69E8(void *, int, int, void *) __asm__("func_000FBE1C");
+extern "C" int hKey69E8(void *, void *) __asm__("_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE");
+extern "C" void hSU69E8(void *, float, void *) __asm__("_ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE");
+extern "C" void hSD69E8(void *, float, void *) __asm__("_ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE");
+extern const float k69E8 __asm__("D_0012FD38");
+int h69E8(char *self, char *ev) __asm__("func_000F69E8");
+int h69E8(char *self, char *ev) {
+    if (*(u16 *) (ev + 4) == 0x11) {
+        u32 fl = *(u32 *) (ev + 8);
+        s32 n;
+        s32 idx;
+        switch (fl & 0xFF) {
+        case 26:
+            n = *(s32 *) (self + 0x330);
+            if (n > 0) {
+                if ((fl >> 8) & 0x80) break;
+                hFB69E8(self, 0x80006, 0, ev);
+                n = *(s32 *) (self + 0x330);
+            }
+            idx = -1;
+            if (n != 0) idx = *(s32 *) (self + 0x33C);
+            hFB69E8(self, 0x80001, idx, ev);
+            break;
+        case 1:
+            if (*(s32 *) (self + 0x33C) > 0) {
+                hFB69E8(self, 0x80007, 0, ev);
+            }
+            hSU69E8(self, k69E8, ev);
+            break;
+        case 2:
+            if (*(s32 *) (self + 0x33C) < *(s32 *) (self + 0x330) - 1) {
+                hFB69E8(self, 0x80007, 0, ev);
+            }
+            hSD69E8(self, k69E8, ev);
+            break;
+        case 27:
+            if (*(s32 *) (self + 0x330) > 0) {
+                if ((fl >> 8) & 0x80) break;
+                hFB69E8(self, 0x80008, 0, ev);
+            }
+            break;
+        case 28:
+            if ((fl >> 8) & 0x80) break;
+            idx = -1;
+            if (*(s32 *) (self + 0x330) != 0) idx = *(s32 *) (self + 0x33C);
+            hFB69E8(self, 0x80002, idx, ev);
+            break;
+        case 0: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+        case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22:
+        case 23: case 24: case 25:
+        default:
+            break;
+        }
+    }
+    hKey69E8(self, ev);
+    return 1;
+}
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B7FC);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FCC4);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FCE8);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD08);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD0C);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD10);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD14);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD18);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD1C);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD20);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD24);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD28);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD2C);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD30);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD34);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012FD38);
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F69E8);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6BBC);
