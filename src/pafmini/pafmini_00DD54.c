@@ -3479,7 +3479,21 @@ extern "C" void func_000222C8_s209(int *r, char *c) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000222C8);
 
 #endif
+#if FW_VERSION == 100
+extern "C" void ctor_00022324(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00022324(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void cp_00022324(void *, void *) __asm__("func_00020EB4");
+extern "C" void func_00022324_s238(int *r, char *c) __asm__("func_00022324");
+extern "C" void func_00022324_s238(int *r, char *c) {
+    int tmp[3];
+    ctor_00022324(r, c);
+    r[0] = (int)&D_000FE880;
+    cp_00022324(r + 7, tmp);
+    asg_00022324(r + 5, *(char **)c + 0xEC);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00022324);
+#endif
 
 s32 func_00022380(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE768;
@@ -6246,7 +6260,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeID);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeData);
 
+#if FW_VERSION == 100
+extern "C" char *ed54_def(char *p) __asm__("func_0000ED54");
+extern "C" char *ed54_def(char *p) { return p + 0x20; }
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000ED54);
+#endif
 
 #if FW_VERSION < 282
 #if FW_VERSION < 151
