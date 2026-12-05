@@ -613,7 +613,25 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030618);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0003082C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030A84);
+struct E30 { s32 a; s32 b; s32 c; s32 d; s32 e; };
+extern E30 *D_00063040;
+extern s32 D_00063044[];
+extern s32 D_00063064;
+extern "C" s32 func_00030A84(void) {
+    s32 s = D_00063064;
+    E30 *t = D_00063040;
+    s32 i = 0;
+    s32 sum = 0;
+    do {
+        s32 k = (s + i) % 16;
+        E30 *e = (E30 *)(k * 20 + (s32)t);
+        i++;
+        if (e->e == 0) break;
+        if (D_00063044[2] != e->a) break;
+        sum += e->b;
+    } while (i < 16);
+    return sum;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030B04);
 
