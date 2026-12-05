@@ -2065,13 +2065,65 @@ void func_000524AC(struct Unk_func_000524AC_0 *arg0) {
     func_000523A0((s32) arg0);
 }
 
+#if FW_VERSION == 100
+struct S08_000524D8 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void g1_524D8(S08_000524D8 *, int) __asm__("func_000523A0");
+extern "C" void g2_524D8(S08_000524D8 *, int, int) __asm__("func_00052930");
+extern "C" void f_524D8(S08_000524D8 *o, int x, int y) __asm__("func_000524D8");
+extern "C" void f_524D8(S08_000524D8 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    g1_524D8(o, x);
+    if (__builtin_expect(!o->b, 0)) g2_524D8(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000524D8);
+#endif
 
+#if FW_VERSION == 100
+struct S08_00052548 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void g1_52548(S08_00052548 *, int) __asm__("func_000523A0");
+extern "C" void g2_52548(S08_00052548 *, int, int) __asm__("func_00052930");
+extern "C" void f_52548(S08_00052548 *o, int x, int y) __asm__("func_00052548");
+extern "C" void f_52548(S08_00052548 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    g1_52548(o, x);
+    if (__builtin_expect(!o->b, 0)) g2_52548(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052548);
+#endif
 
+#if FW_VERSION == 100
+struct S08_00040E20 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void g1_40E20(S08_00040E20 *, int) __asm__("func_000523A0");
+extern "C" void g2_40E20(S08_00040E20 *, int, int) __asm__("func_00052978");
+extern "C" void f_40E20(S08_00040E20 *o, int x, int y) __asm__("func_00040E20");
+extern "C" void f_40E20(S08_00040E20 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    g1_40E20(o, x);
+    if (__builtin_expect(!o->b, 0)) g2_40E20(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00040E20);
+#endif
 
+#if FW_VERSION == 100
+struct S08_00052628 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void g1_52628(S08_00052628 *, int) __asm__("func_000523A0");
+extern "C" void g2_52628(S08_00052628 *, int, int) __asm__("func_00052978");
+extern "C" void f_52628(S08_00052628 *o, int x, int y) __asm__("func_00052628");
+extern "C" void f_52628(S08_00052628 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    g1_52628(o, x);
+    if (__builtin_expect(!o->b, 0)) g2_52628(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052628);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00040F00);

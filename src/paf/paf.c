@@ -4357,7 +4357,21 @@ INCLUDE_ASM("nonmatchings/paf", func_00012954);
 INCLUDE_ASM("nonmatchings/paf", func_00012A08);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00012A94(s32 node) {
+    s32 n = 0;
+    s32 c;
+    PAF_Resource_DOMGetNodeFirstChild(node, (s32) &c);
+    while (c != 0) {
+        n++;
+        n += func_00012A94(c);
+        PAF_Resource_DOMGetNodeNext(c, &c);
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012A94);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00012B80);
