@@ -3574,7 +3574,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060610);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006075C);
 
+#if FW_VERSION == 100
+void fn_A8F8_608A8(void *) __asm__("func_0000A8F8");
+extern char k1_608A8[] __asm__("D_000D7C38");
+extern char k2_608A8[] __asm__("D_000D7588");
+extern "C" void func_000608A8(void *p) {
+    char *t = (char *)p;
+    *(void **)t = k1_608A8;
+    func_0004C4D8((s32)t);
+    sceKernelDeleteSema(*(s32 *)(t + 0x18C));
+    func_0004CDAC(t + 0x178);
+    func_0004C884(t + 0x16C);
+    func_0004132C(t + 0x40);
+    fn_A8F8_608A8(t + 0x34);
+    *(void **)t = k2_608A8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000608A8);
+#endif
 #endif
 
 #if FW_VERSION == 282

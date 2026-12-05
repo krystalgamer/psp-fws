@@ -2856,9 +2856,31 @@ void func_0008D800(void) {
     func_0008D76C(1, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern char k_8D820[] __asm__("D_000DB0D8");
+void fn_8E13C_8D820(void *, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0008E13C");
+extern "C" void func_0008D820(void *p) {
+    void **t = (void **)p;
+    fn_8E13C_8D820(t, 0, 0, -1, 1, 1, 1, 0, 0);
+    t[0] = k_8D820;
+    t[0x78 / 4] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D820);
+#endif
 
+#if FW_VERSION == 100
+extern char k_8D878[] __asm__("D_000DB0D8");
+void fn_8E13C_8D878(void *, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0008E13C");
+extern "C" void func_0008D878(void *p) {
+    void **t = (void **)p;
+    fn_8E13C_8D878(t, 0, 0, -1, 1, 1, 1, 0, 0);
+    t[0] = k_8D878;
+    t[0x78 / 4] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D878);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000AC144(void *arg0) {

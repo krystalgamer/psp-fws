@@ -571,9 +571,31 @@ void func_0011BE84(void) {
     func_0011BDF0(1, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern char k_11BEA4[] __asm__("D_0019D328");
+void fn_8E13C_11BEA4(void *, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0011C7C0");
+extern "C" void func_0011BEA4(void *p) {
+    void **t = (void **)p;
+    fn_8E13C_11BEA4(t, 0, 0, -1, 1, 1, 1, 0, 0);
+    t[0] = k_11BEA4;
+    t[0x78 / 4] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BEA4);
+#endif
 
+#if FW_VERSION == 100
+extern char k_11BEFC[] __asm__("D_0019D328");
+void fn_8E13C_11BEFC(void *, s32, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0011C7C0");
+extern "C" void func_0011BEFC(void *p) {
+    void **t = (void **)p;
+    fn_8E13C_11BEFC(t, 0, 0, -1, 1, 1, 1, 0, 0);
+    t[0] = k_11BEFC;
+    t[0x78 / 4] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BEFC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
