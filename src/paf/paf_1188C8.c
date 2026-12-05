@@ -372,9 +372,33 @@ void *func_001199AC(void *p) { func_00119BD0(1.0f); return p; }
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_001199AC);
 #endif
 
+#if FW_VERSION == 100
+void a_8BEC(void *, void *) __asm__("func_00118BEC");
+void *h1199DC(char *dst, char *src) __asm__("func_001199DC");
+void *h1199DC(char *dst, char *src) {
+    a_8BEC(dst, src);
+    a_8BEC(dst + 0x10, src + 0x10);
+    a_8BEC(dst + 0x20, src + 0x20);
+    a_8BEC(dst + 0x30, src + 0x30);
+    return dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_001199DC);
+#endif
 
+#if FW_VERSION == 100
+void a_8C34(void *, void *) __asm__("func_00118C34");
+void *h119A38(char *dst, char *src) __asm__("func_00119A38");
+void *h119A38(char *dst, char *src) {
+    a_8C34(dst, src);
+    a_8C34(dst + 0x10, src + 0x10);
+    a_8C34(dst + 0x20, src + 0x20);
+    a_8C34(dst + 0x30, src + 0x30);
+    return dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119A38);
+#endif
 
 #if FW_VERSION == 100
 struct M4 { float m[16]; };

@@ -410,15 +410,102 @@ int d98404(paf::PhHandler *h, int i, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00098404);
 
 #endif
+#if FW_VERSION == 100
+void a_DoCb(void *, s32, void *) __asm__("_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE");
+void h0F4A98(void *a, char *ev, char *self) __asm__("func_000F4A98");
+void h0F4A98(void *a, char *ev, char *self) {
+    s32 off = *(s32 *)(self + 0x338) << 2;
+    void *o = *(void **)(*(s32 *)(self + 0x360) + off);
+    if (o == a) {
+        *(s32 *)(ev + 0x10) = *(s32 *)(ev + 0xC);
+        *(s32 *)(ev + 0xC) = *(s32 *)(self + 0x338);
+        a_DoCb(self, 0x80001, ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4A98);
+#endif
 
+#if FW_VERSION == 100
+void a_DoCb(void *, s32, void *) __asm__("_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE");
+void h0F4AFC(void *a, char *ev, char *self) __asm__("func_000F4AFC");
+void h0F4AFC(void *a, char *ev, char *self) {
+    s32 off = *(s32 *)(self + 0x338) << 2;
+    void *o = *(void **)(*(s32 *)(self + 0x360) + off);
+    if (o == a) {
+        *(s32 *)(ev + 0x10) = *(s32 *)(ev + 0xC);
+        *(s32 *)(ev + 0xC) = *(s32 *)(self + 0x338);
+        a_DoCb(self, 0x80002, ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4AFC);
+#endif
 
+#if FW_VERSION == 100
+void a_DoCb(void *, s32, void *) __asm__("_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE");
+void h0F4B60(void *a, char *ev, char *self) __asm__("func_000F4B60");
+void h0F4B60(void *a, char *ev, char *self) {
+    s32 off = *(s32 *)(self + 0x338) << 2;
+    void *o = *(void **)(*(s32 *)(self + 0x360) + off);
+    if (o == a) {
+        s32 t = *(s32 *)(ev + 0x10);
+        s32 u = *(s32 *)(ev + 0xC);
+        *(s32 *)(ev + 0x18) = t;
+        s32 c = *(s32 *)(self + 0x338);
+        *(s32 *)(ev + 0x10) = u;
+        *(s32 *)(ev + 0x14) = c;
+        *(s32 *)(ev + 0xC) = *(s32 *)(self + 0x338);
+        a_DoCb(self, 0x80005, ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4B60);
+#endif
 
+#if FW_VERSION == 100
+void a_DoCb(void *, s32, void *) __asm__("_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE");
+void h0F4BD4(void *a, char *ev, char *self) __asm__("func_000F4BD4");
+void h0F4BD4(void *a, char *ev, char *self) {
+    s32 n = *(s32 *)(self + 0x334);
+    s32 i = 0;
+    if (n > 0) {
+        void **p = *(void ***)(self + 0x360);
+        for (; i < n; i++, p++) {
+            if (*p == a)
+                break;
+        }
+    }
+    s32 old = *(s32 *)(ev + 0xC);
+    *(s32 *)(ev + 0xC) = i;
+    *(s32 *)(ev + 0x10) = old;
+    a_DoCb(self, 0x80003, ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4BD4);
+#endif
 
+#if FW_VERSION == 100
+void a_DoCb(void *, s32, void *) __asm__("_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE");
+void h0F4C38(void *a, char *ev, char *self) __asm__("func_000F4C38");
+void h0F4C38(void *a, char *ev, char *self) {
+    s32 n = *(s32 *)(self + 0x334);
+    s32 i = 0;
+    if (n > 0) {
+        void **p = *(void ***)(self + 0x360);
+        for (; i < n; i++, p++) {
+            if (*p == a)
+                break;
+        }
+    }
+    s32 old = *(s32 *)(ev + 0xC);
+    *(s32 *)(ev + 0xC) = i;
+    *(s32 *)(ev + 0x10) = old;
+    a_DoCb(self, 0x80004, ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4C38);
+#endif
 
 void func_000F4C9C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));

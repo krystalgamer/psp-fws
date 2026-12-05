@@ -162,13 +162,43 @@ s32 func_000FFB88(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
 
+#if FW_VERSION == 100
+void a_C90(void *) __asm__("func_00100C90");
+void a_1850(void *, s32) __asm__("func_00101850");
+void h0FFB90(char *self, s32 v) __asm__("func_000FFB90");
+void h0FFB90(char *self, s32 v) {
+    void *o = *(void **)(self + 0x1C);
+    *(s32 *)(self + 0x2C) = v;
+    if (o != 0)
+        a_C90(o);
+    void *p = *(void **)(self + 0x20);
+    if (p != 0)
+        a_1850(p, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB90);
+#endif
 
 s32 func_000FFBEC(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2C);
 }
 
+#if FW_VERSION == 100
+void a_CA0(void *) __asm__("func_00100CA0");
+void a_187C(void *, float) __asm__("func_0010187C");
+void h0FFBF4(char *self, float v) __asm__("func_000FFBF4");
+void h0FFBF4(char *self, float v) {
+    void *o = *(void **)(self + 0x1C);
+    *(float *)(self + 0x30) = v;
+    if (o != 0)
+        a_CA0(o);
+    void *p = *(void **)(self + 0x20);
+    if (p != 0)
+        a_187C(p, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFBF4);
+#endif
 
 #if FW_VERSION == 100
 float func_000FFC50(u8 *p) __asm__("func_000FFC50");
@@ -450,7 +480,24 @@ void dA4978(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
 #endif
+#if FW_VERSION == 100
+void a_20E4(s32) __asm__("func_001020E4");
+s32 a_Atrac(s32) __asm__("sceAtracReleaseAtracID");
+void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
+void h101718(char *self) __asm__("func_00101718");
+void h101718(char *self) {
+    a_20E4(*(s32 *)(self + 0x18));
+    a_Atrac(*(s32 *)(self + 8));
+    sce_paf_private_free(*(void **)(self + 0xC));
+    sce_paf_private_free(*(void **)(self + 0x10));
+    void *o = *(void **)(self + 0x1C);
+    D_001A5C85 = 0;
+    if (__builtin_expect(o != 0, 0))
+        a_Rel(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);
+#endif
 
 #if FW_VERSION == 100
 s32 aStartThread(s32, s32, void *) __asm__("sceKernelStartThread");
