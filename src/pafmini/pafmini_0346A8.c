@@ -1459,8 +1459,19 @@ s32 paf::PhApplication::SetInitialShadowBlendMode(int cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern s32 D_000E178C;
+
+extern "C" s32 func_0003F754(s32 arg0) {
+    if (D_000E178C == 0) return 0;
+    if (arg0 != 0 && arg0 != D_000E178C) return -1;
+    D_000E178C = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F754);
 
+#endif
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F784);
 
 void func_0003F904(void) {
@@ -2241,8 +2252,32 @@ void func_000421A8(s32 arg0, s32 arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000421EC);
+#if FW_VERSION == 100
+extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
+    void *n = *(void **) arg0;
+    u32 key;
+    u32 k;
+    s32 pad;
 
+    if (n != 0) {
+        key = *(u32 *) arg1;
+        do {
+            k = M2C_FIELD(n, u32 *, 0xC);
+            if (key < k) {
+                n = M2C_FIELD(n, void **, 4);
+            } else if (k < key) {
+                n = M2C_FIELD(n, void **, 8);
+            } else {
+                return (s32) n;
+            }
+        } while (n != 0);
+    }
+    __asm__ volatile("" : "=m"(pad));
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000421EC);
+#endif
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040414);
 #endif

@@ -1213,8 +1213,16 @@ INCLUDE_ASM("nonmatchings/paf", func_00008E00);
 
 INCLUDE_ASM("nonmatchings/paf", func_00008E6C);
 
+#if FW_VERSION == 100
+extern "C" void func_00009070(s32 arg0, paf::PhHandler *h, s32 arg2, s32 arg3, void *arg4) {
+    if (arg4 != 0) {
+        h->SetCallBack(arg3 | 0x100000, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000052E8, arg4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00009070);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf", func_000090A8);
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b);
@@ -1943,8 +1951,33 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C8B8);
 INCLUDE_ASM("nonmatchings/paf", func_0000CD84);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
+    void *n = *(void **) arg0;
+    u32 key;
+    u32 k;
+    s32 pad;
+
+    if (n != 0) {
+        key = *(u32 *) arg1;
+        do {
+            k = M2C_FIELD(n, u32 *, 0xC);
+            if (key < k) {
+                n = M2C_FIELD(n, void **, 4);
+            } else if (k < key) {
+                n = M2C_FIELD(n, void **, 8);
+            } else {
+                return (s32) n;
+            }
+        } while (n != 0);
+    }
+    __asm__ volatile("" : "=m"(pad));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CEF4);
 
+#endif
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000CF4C);
 #endif
@@ -1971,7 +2004,32 @@ void func_0000CF4C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
+    void *n = *(void **) arg0;
+    u32 key;
+    u32 k;
+    s32 pad;
+
+    if (n != 0) {
+        key = *(u32 *) arg1;
+        do {
+            k = M2C_FIELD(n, u32 *, 0xC);
+            if (key < k) {
+                n = M2C_FIELD(n, void **, 4);
+            } else if (k < key) {
+                n = M2C_FIELD(n, void **, 8);
+            } else {
+                return (s32) n;
+            }
+        } while (n != 0);
+    }
+    __asm__ volatile("" : "=m"(pad));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CF90);
+#endif
 #endif
 
 #if FW_VERSION == 250
@@ -2098,7 +2156,32 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CB78);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
+    void *n = *(void **) arg0;
+    s32 key;
+    s32 k;
+    s32 pad;
+
+    if (n != 0) {
+        key = *(s32 *) arg1;
+        do {
+            k = M2C_FIELD(n, s32 *, 0xC);
+            if (key < k) {
+                n = M2C_FIELD(n, void **, 4);
+            } else if (k < key) {
+                n = M2C_FIELD(n, void **, 8);
+            } else {
+                return (s32) n;
+            }
+        } while (n != 0);
+    }
+    __asm__ volatile("" : "=m"(pad));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D4EC);
+#endif
 #endif
 
 #if FW_VERSION == 250
