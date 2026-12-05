@@ -126,7 +126,22 @@ extern float De_ __asm__("D_001A47A8");
 void func_000D5CB0(float f) __asm__("func_000D5CB0");
 void func_000D5CB0(float f) { f = f * 0.001f; Dc_ = f; De_ = f; Dd_ = 1.0f / f; }
 #else
+#if FW_VERSION == 100
+extern const u32 d_k_h4a[1] __asm__("D_00199A24") = {0x3A83126F};
+extern const u32 d_k_h4b[1] __asm__("D_00199A28") = {0x3F800000};
+extern const float k_h4a __asm__("D_00199A24");
+extern const float k_h4b __asm__("D_00199A28");
+extern float D_001A47A0, D_001A47A4, D_001A47A8;
+extern "C" void pH4(float x) __asm__("func_000D5CB0");
+extern "C" void pH4(float x) {
+    x *= k_h4a;
+    D_001A47A8 = x;
+    D_001A47A0 = x;
+    D_001A47A4 = k_h4b / x;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CB0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -169,7 +184,17 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
 
+#if FW_VERSION == 100
+extern const u32 d_k_p1[1] __asm__("D_0012DFC8") = {0x3F800000};
+extern const float k_p1 __asm__("D_0012DFC8");
+extern "C" void pH1h(float) __asm__("func_000D5FD4");
+extern "C" void pH1(void *o, s32 f) __asm__("func_000D5F18");
+extern "C" void pH1(void *o, s32 f) {
+    if (__builtin_expect(f != 0, 1)) pH1h(k_p1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
 
