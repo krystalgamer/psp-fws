@@ -352,7 +352,14 @@ u32 func_0001A708(void) {
     return 0x80004001;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A714);
+struct S1A714 { s32 *vt; u8 pad[0x78]; s32 *tab; };
+extern "C" s32 func_0001A714(S1A714 *self, s32 idx) {
+    s32 n = ((s32 (*)(S1A714 *))self->vt[0x44 / 4])(self);
+    if (idx < 0 || idx >= n) return 0;
+    s32 a = idx;
+    if (self->tab) a = self->tab[idx];
+    return ((s32 (*)(S1A714 *, s32))self->vt[0x24 / 4])(self, a);
+}
 
 void func_0001A798(void **arg0) {
     M2C_FIELD(*(void **)(arg0), M2C_UNK (**)(), 0x28)();
