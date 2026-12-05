@@ -173,6 +173,7 @@ segments:
       - [0x10B444, c, paf_100_libc3]
       - [0x10B4F8, c, paf_100_stdlib]
       - [0x10B584, c, paf_100_14ED3C]
+      - [0x10E458, c, paf_100_10E3D8]
       - [0x10E498, c, paf_gmo_callback]
       - [0x10E654, c, paf_gmo_model]
       - [0x10F1F0, c, paf_gmo_model_os]

@@ -10964,6 +10964,9 @@ s32 func_00121F5C(s32 arg0);
 void func_0000ADB8(s32 arg0);
 void func_000F339C(s32, s32, s32);
 void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
+void func_0010E36C(s32 arg0, s32 arg1);
+void func_0010E3D8(void);
+void func_0010E3F8(void);
 #ifdef __cplusplus
 }
 #endif

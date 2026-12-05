@@ -369,7 +369,4 @@ s32 func_0010E364(void) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010E36C);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010E3D8);
-
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010E3F8);
 #endif
