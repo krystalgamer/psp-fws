@@ -1237,7 +1237,24 @@ INCLUDE_ASM("nonmatchings/umdman", func_00004720);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00004890);
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdManRandTranslationReply);
+s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2)
+{
+    s32 ret = 0;
+    u32 t = func_00001FD0(a1);
+
+    if (t == 1) {
+        func_000057A0(a1, drive, a2);
+    } else if (t == 8) {
+        ret = func_00004BB4(a1, drive, a2);
+    } else if (t == 2) {
+        ret = func_00004C0C(a1, drive, a2);
+    } else if (t == 4) {
+        ret = func_00004B24(a1, drive, a2);
+    } else if (t != 0x10) {
+        return 0x8021101D;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201
