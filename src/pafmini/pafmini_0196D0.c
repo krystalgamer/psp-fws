@@ -371,7 +371,34 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A538);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A56C);
 
+#if FW_VERSION == 100
+extern const u32 d_k1_3A5D4[1] __asm__("D_000FF604") = {0x3F800000};
+extern const u32 d_k2_3A5D4[1] __asm__("D_000FF608") = {0x3F000000};
+extern const u32 d_k3_3A5D4[1] __asm__("D_000FF60C") = {0x3F2AAAAB};
+extern const u32 d_k4_3A5D4[1] __asm__("D_000FF610") = {0x40000000};
+extern const u32 d_k5_3A5D4[1] __asm__("D_000FF614") = {0x3E2AAAAB};
+extern const float k1_3A5D4 __asm__("D_000FF604");
+extern const float k2_3A5D4 __asm__("D_000FF608");
+extern const float k3_3A5D4 __asm__("D_000FF60C");
+extern const float k4_3A5D4 __asm__("D_000FF610");
+extern const float k5_3A5D4 __asm__("D_000FF614");
+extern "C" float bs3A5D4(float x) __asm__("func_0003A5D4");
+extern "C" float bs3A5D4(float x) {
+    float z = 0.0f;
+    if (x < z) x = -x;
+    if (x < k1_3A5D4) {
+        float s = x * x;
+        return s * k2_3A5D4 * x - s + k3_3A5D4;
+    }
+    if (x < k4_3A5D4) {
+        x = k4_3A5D4 - x;
+        return x * x * x * k5_3A5D4;
+    }
+    return z;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A5D4);
+#endif
 
 #if FW_VERSION == 100
 extern const u32 d_pi_3A65C[1] __asm__("D_000FF618") = {0x40490FDB};
