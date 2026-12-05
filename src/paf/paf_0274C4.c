@@ -566,7 +566,15 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022CDC);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022D34);
 
+#if FW_VERSION == 100
+extern "C" void f228(char *self, PSJSValue const *v) __asm__("func_0003BDD8");
+extern "C" void f228(char *self, PSJSValue const *v) {
+ PSJSContext const *c = *(PSJSContext const **)(self + 0x18); PSJSValue t(func_00030598(c, v->impl));
+ func_000277C8(self + 0x1C, &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0003BDD8);
+#endif
 #endif
 
 #if FW_VERSION == 100
