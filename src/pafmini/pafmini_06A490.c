@@ -1045,7 +1045,18 @@ void paf::PhXmList::HideItems(float a, float b) {
     func_000707BC(this, 0.0f, a, b);
 }
 
+#if FW_VERSION == 100
+struct VT_707BC { char pad[0xC4]; void (*f)(void *, s32, s32, vec4 *, float, float); };
+struct O_707BC { VT_707BC *vt; };
+extern "C" void c_707BC(char *self, float x, float a, float b) __asm__("func_000707BC");
+extern "C" void c_707BC(char *self, float x, float a, float b) {
+    vec4 v(x, 0.0f, 0.0f, 1.0f);
+    O_707BC *o = *(O_707BC **)(self + 0x354);
+    o->vt->f(o, 0x1000003, 4, &v, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000707BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb);
 
