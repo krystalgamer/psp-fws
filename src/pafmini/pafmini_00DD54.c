@@ -2075,7 +2075,24 @@ extern "C" void f13_00013FA0(char *t, char *c, int a) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013FA0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void c14028(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void *n14028(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern "C" void a14028(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void b14028(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void func_00014028(int *t, char *c, int d) {
+    c14028(t, c + 0xE8);
+    t[0] = (int) &D_000FE208;
+    t[8] = (int) c;
+    t[7] = d;
+    int *q = t + 9;
+    *q = 0;
+    a14028(t + 5, c + 0xF8);
+    b14028(q, n14028(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014028);
+#endif
 
 s32 func_000140B0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDF38;

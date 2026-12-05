@@ -1447,7 +1447,19 @@ void func_0001E4F0(struct Unk_func_0001E4F0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const char D_000D1FF8[];
+struct PngIo { char *base; int pos; int size; };
+extern "C" void func_0001E56C(char *png, void *data, int len) {
+    PngIo *io = *(PngIo **)(png + 0x414);
+    if (io->size - io->pos < len) png_error((int) png, (int) D_000D1FF8);
+    sce_paf_private_memcpy(data, io->base, len);
+    io->base = io->base + len;
+    io->pos = io->pos + len;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E56C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 f1E5F8(void *, s32, s32, void *) __asm__("sce_paf_private_fread");
