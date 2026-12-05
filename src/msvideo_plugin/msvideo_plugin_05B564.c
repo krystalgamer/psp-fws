@@ -6330,7 +6330,22 @@ void func_0005D7D0(s32 arg0) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_0005D7EC(s32 arg0) {
+    s32 *v;
+    func_00043888(arg0 + 0x2C);
+    v = *(s32 **) (arg0 + 0x158);
+    if (v != (s32 *) (arg0 + 0x4C)) {
+        if (__builtin_expect(v != 0, 0)) {
+            func_0005D964(v);
+        }
+    }
+    *(s32 *) (arg0 + 0x158) = 0;
+    func_00043978(arg0 + 0x4C);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D7EC);
+#endif
 #endif
 
 #if FW_VERSION < 201

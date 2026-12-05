@@ -988,6 +988,7 @@
   "func_000254B8": "s32 func_000254B8(s32 *arg0);",
   "func_000254C4": "s32 func_000254C4(s32 *arg0, s32 arg1);",
   "func_000254FC": "s32 func_000254FC(s32 arg0);",
+  "func_00025518": "#if FW_VERSION == 100\ns32 func_00025518(s32);\n#endif",
   "func_000255B0": "s32 func_000255B0(s32, s32, s32);",
   "func_00025670": "void func_00025670(void *arg0);",
   "func_000256C0": "s32 func_000256C0(void *arg0);",

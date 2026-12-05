@@ -643,7 +643,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000288D8);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_0003FB3C(s32 *arg0) {
+    u32 i;
+    arg0[0] = 8;
+    if (arg0[2] != 0) {
+        arg0[2] = 0x10;
+        arg0[0] = 0x18;
+    }
+    for (i = 0; i < (u32) arg0[6]; i++) {
+        s32 *e = (s32 *) arg0[7 + i];
+        if (e != 0) {
+            *e = 0x20;
+            arg0[0] += 0x20;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FB3C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FBA8);
 #endif
