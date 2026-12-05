@@ -2301,7 +2301,22 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074730);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern M2C_UNK D_000D1930;
+extern M2C_UNK D_000D80D8;
+extern M2C_UNK D_00106CA8;
+extern "C" void d74830(void *arg0) __asm__("func_00074830");
+extern "C" void d74830(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00106CA8;
+    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
+        func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D80D8;
+    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074830);
+#endif
 #else
 void func_00074830(struct Unk_func_00074830_0 *arg0) {
     arg0->unk0 = &D_000D9B60;

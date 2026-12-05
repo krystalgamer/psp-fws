@@ -192,7 +192,28 @@ void func_000DADE8(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DADE8);
 #endif
 
+#if FW_VERSION == 100
+extern M2C_UNK D_00199E60;
+extern "C" void d814D4(void *arg0) __asm__("func_000814D4");
+extern "C" void d814D4(void *arg0) {
+    s32 temp_v0;
+    void *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199E60;
+    if (temp_v1 != NULL) {
+        temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
+        M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
+        if (temp_v0 <= 0) {
+            register void **vt __asm__("$2") = *(void ***) temp_v1;
+            ((void (*)(void *)) vt[1])(temp_v1);
+        }
+    }
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000814D4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199BA0);
 
