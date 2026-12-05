@@ -613,7 +613,25 @@ void func_0003F9E8(struct Unk_func_0003F9E8_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0003FA1C(s32 *arg0) {
+    s32 *next;
+    s32 a;
+    if (arg0 != 0) {
+        do {
+            a = arg0[7];
+            next = (s32 *) arg0[8];
+            if (a != 0) {
+                func_0005DADC(a);
+            }
+            func_00041C08(arg0);
+            arg0 = next;
+        } while (arg0 != 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FA1C);
+#endif
 #endif
 
 #if FW_VERSION < 201
