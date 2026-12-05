@@ -1239,9 +1239,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001F204);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_019268", D_00022B58);
 
-__asm__(".globl _ZTV16Class_00022B58_2\n_ZTV16Class_00022B58_2 = D_00022B58 - 8\n");
 
-__asm__(".globl _ZTV14Class_00022B58\n_ZTV14Class_00022B58 = D_00022B58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_019268", D_00022BA8);
 
