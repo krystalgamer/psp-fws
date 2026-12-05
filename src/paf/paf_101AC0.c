@@ -508,7 +508,22 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BEE8);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct V220 { float x, y, z, w; };
+extern "C" void hA693Cr(void *, void *, V220 *) __asm__("_ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4");
+extern "C" void dA693C(char *p) __asm__("func_000A693C");
+extern "C" void dA693C(char *p) {
+    char *w = *(char **)(p + 4);
+    V220 c;
+    if (__builtin_expect(w != 0, 0)) {
+        c = *(V220 *)(w + 0x210);
+        c.w *= *(float *)(w + 0x208);
+        hA693Cr(p + 0x20, w, &c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A693C);
+#endif
 #endif
 
 #if FW_VERSION == 282

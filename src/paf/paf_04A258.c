@@ -464,11 +464,31 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C1AC);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void h3C454a(void *) __asm__("func_00044154");
+extern "C" void d3C454(s32 *p, s32 n) __asm__("func_0003C454");
+extern "C" void d3C454(s32 *p, s32 n) {
+    h3C454a(p);
+    p[0] = (s32)&D_001717B4;
+    p[2] = n % 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C454);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void h3C4ACa(void *) __asm__("func_00044154");
+extern "C" void d3C4AC(s32 *p, s32 n) __asm__("func_0003C4AC");
+extern "C" void d3C4AC(s32 *p, s32 n) {
+    h3C4ACa(p);
+    p[0] = (s32)&D_001717B4;
+    p[2] = n % 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C4AC);
+#endif
 #endif
 
 #if FW_VERSION < 200
@@ -1407,8 +1427,21 @@ s32 func_0004E7DC(void) {
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E7E4);
 
+#if FW_VERSION == 100
+extern "C" s32 d4E920(u16 x) __asm__("func_0004E920");
+extern "C" s32 d4E920(u16 x) {
+    s32 r;
+    switch (x) {
+    case 1: r = 1; break;
+    case 2: r = 2; break;
+    default: r = 0; break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E920);
 
+#endif
 s32 func_0004E948(s32 arg0) {
     return (arg0 & 0xFFFF) == 3;
 }
@@ -1658,8 +1691,31 @@ void func_000507E8(struct Unk_func_000507E8_0 *arg0) {
     arg0->unk18->unk24 = 1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 h507F8a(s32, s32, s32) __asm__("func_0005073C");
+extern "C" s32 d507F8(char *p) __asm__("func_000507F8");
+extern "C" s32 d507F8(char *p) {
+    char *st = *(char **)(p + 0x18);
+    s32 r = h507F8a(*(s32 *)(st + 0x1C), *(s32 *)(st + 0x20), 0x1000);
+    if (r == 0) {
+        if (__builtin_expect(*(s32 *)(st + 0x24) != 0, 0)) {
+            char *o = *(char **)p;
+            *(s32 *)(o + 0x14) = 0x2A;
+            (*(void (**)(char *))o)(p);
+        }
+        **(s8 **)(st + 0x20) = -1;
+        (*(s8 **)(st + 0x20))[1] = -0x27;
+        r = 2;
+    }
+    *(s32 *)(st + 4) = r;
+    *(s32 *)st = *(s32 *)(st + 0x20);
+    *(s32 *)(st + 0x24) = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000507F8);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00050898);
 
 void func_0005091C(void) {

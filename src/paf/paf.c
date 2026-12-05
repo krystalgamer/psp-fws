@@ -785,8 +785,16 @@ INCLUDE_ASM("nonmatchings/paf", func_000050B0);
 INCLUDE_ASM("nonmatchings/paf", func_00004980);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void d515C(char *p) __asm__("func_0000515C");
+extern "C" void d515C(char *p) {
+    void (*f)(char *) = *(void (**)(char *))(p + 0x24);
+    if (__builtin_expect(f != 0, 0)) f(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000515C);
 
+#endif
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf", func_0000518C);
 #endif
