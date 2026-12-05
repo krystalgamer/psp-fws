@@ -3945,7 +3945,23 @@ INCLUDE_ASM("nonmatchings/paf", func_000118A4);
 
 INCLUDE_ASM("nonmatchings/paf", func_00011940);
 
+#if FW_VERSION == 100
+extern "C" void f2_119CC(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+extern "C" void f1_119CC(s32 *t) __asm__("func_000119CC");
+extern "C" void f1_119CC(s32 *t) {
+    if (t[1] != 0) {
+        s32 **n = *(s32 ***)t;
+        s32 **node = (s32 **)n[0];
+        s32 **prev = (s32 **)node[1];
+        prev[0] = node[0];
+        ((s32 **)node[0])[1] = (s32 *)prev;
+        f2_119CC(node);
+        t[1]--;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000119CC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00011ACC);

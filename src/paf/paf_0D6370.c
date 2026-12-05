@@ -295,7 +295,21 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D91D4);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9270);
 
+#if FW_VERSION == 100
+extern "C" void d1_D930C(s32 *, s32 *, float, s32 *) __asm__("func_0011B4E0");
+extern "C" void d2_D930C(s32 *, s32 *) __asm__("func_0011B410");
+extern "C" void d3_D930C(s32 *, s32 *, s32) __asm__("func_000D8138");
+extern "C" void d4_D930C(s32 *a, float *b, s32 c, s32 *d) __asm__("func_000D930C");
+extern "C" void d4_D930C(s32 *a, float *b, s32 c, s32 *d) {
+    s32 t1[4];
+    s32 t2[4];
+    d1_D930C(t2, d, b[4], d + 4);
+    d2_D930C(t1, t2);
+    d3_D930C(a, t1, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D930C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9368);
 

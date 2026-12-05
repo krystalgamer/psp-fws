@@ -8228,6 +8228,7 @@ s32 func_00062F70(u8 *arg0, s32 arg1);
 void func_000AA988(s32 *arg0, s32 arg1);
 void func_00013208(s32 arg0);
 extern char D_000D1410[];
+extern s32 D_000E1ED0;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
 int sce_paf_private_strcmp(const char *a, const char *b);
 s32 func_0001ED90(s32 arg0);

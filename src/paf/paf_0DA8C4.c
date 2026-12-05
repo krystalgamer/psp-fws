@@ -875,7 +875,19 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE780);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE7CC);
 
+#if FW_VERSION == 100
+extern "C" void h1_DE91C(void *, void *) __asm__("_ZN3paf8PhWidget11RemoveChildEPKS0_");
+extern "C" void h2_DE91C(char *t, s32 ***c) __asm__("func_000DE91C");
+extern "C" void h2_DE91C(char *t, s32 ***c) {
+    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    if (((s32 (*)(void *, s32))(**c))(c, ty)) {
+        *(s32 *)(t + 0x35C) = 0;
+    }
+    h1_DE91C(t, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE91C);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000850D8);
