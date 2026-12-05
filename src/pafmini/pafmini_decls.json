@@ -528,7 +528,7 @@
   "func_0000B024": "void func_0000B024(void *arg0);",
   "func_0000B050": "s32 func_0000B050(M2C_UNK, M2C_UNK);",
   "func_0000B0CC": "s32 func_0000B0CC(s32 arg0, s32 arg1);",
-  "func_0000B0EC": "#ifdef __cplusplus\nint func_0000B0EC(...);\n#endif",
+  "func_0000B0EC": "#ifdef __cplusplus\ns32 func_0000B0EC(s32 arg0, s32 *arg1);\n#endif",
   "func_0000B298": "s32 func_0000B298(M2C_UNK, M2C_UNK);",
   "func_0000B2F0": "void func_0000B2F0(s32 arg0, s32 arg1);",
   "func_0000B334": "s32 func_0000B334(M2C_UNK, M2C_UNK);",
@@ -2879,7 +2879,13 @@
   "func_00088664": "s32 func_00088664(s32 *arg0, s32 *arg1, s32 *arg2);",
   "func_00062F70": "s32 func_00062F70(u8 *arg0, s32 arg1);",
   "func_000AA988": "void func_000AA988(s32 *arg0, s32 arg1);",
-  "func_00013208": "void func_00013208(s32 arg0);"
+  "func_00013208": "void func_00013208(s32 arg0);",
+  "PAF_Resource_DOMGetNodeID": "char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);",
+  "sce_paf_private_strcmp": "int sce_paf_private_strcmp(const char *a, const char *b);",
+  "func_0001ED90": "s32 func_0001ED90(s32 arg0);",
+  "func_0000FFCC": "void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);",
+  "func_0000C560": "s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);",
+  "func_0000C1D4": "s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);"
  },
  "types": {
   "0_cxx_a_psjs": "#ifdef __cplusplus\nclass PSJSValueImpl;\n/* name -> value tree; name guessed (see paf) */\nclass PSJSAttrMap {\npublic:\n    void *root;\n    s32 unk4;\n    s32 unk8;\n    ~PSJSAttrMap();\n};\nstruct PSJSValueListNode {\n    PSJSValueListNode *prev;\n    PSJSValueListNode *next;\n    PSJSValueImpl *value;\n};\n/* circular list of PSJSValueImpl references; name guessed */\nclass PSJSValueList {\npublic:\n    PSJSValueListNode *head;\n    ~PSJSValueList();\n};\n/* array of PSJSValueImpl references; name guessed */\nclass PSJSValueArray {\npublic:\n    PSJSValueImpl **data;\n    s32 count;\n    ~PSJSValueArray();\n};\n#endif",

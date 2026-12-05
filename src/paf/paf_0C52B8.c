@@ -454,7 +454,29 @@ s32 *func_000C6840(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_0006DE6C(s32 arg0, s32 *key) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_000C6840(sp0, arg0, (s32)key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0x10;
+    if (t == 0) {
+        sp20[0] = key[0];
+        func_0006DF68(sp30, arg0, sp20);
+        t = sp30[0];
+        r = t + 0x10;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DE6C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6878);
 #endif

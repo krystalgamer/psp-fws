@@ -7637,7 +7637,7 @@ void func_0000ACA8(struct Unk_func_0000ACA8_0 *arg0, s32 arg1);
 void func_0000ADD8(void);
 s32 func_0000B7B0(s32 arg0, s32 arg1);
 #ifdef __cplusplus
-int func_0000B7D0(...);
+s32 func_0000B7D0(s32 arg0, s32 *arg1);
 #endif
 M2C_UNK func_0000B914(void *, s32);
 void func_0000BEDC(s32 arg0);
@@ -10985,6 +10985,12 @@ s32 func_0012698C(s32 arg0);
 s32 func_00116CE8(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_000EAAE4(u8 *arg0, s32 arg1);
 void func_000C543C(s32 *arg0, s32 arg1);
+extern char D_0016E6F4[];
+char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
+s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
+s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
+s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
 #ifdef __cplusplus
 }
 #endif

@@ -1562,7 +1562,29 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002920);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void func_00002814(s32 *t) {
+    PafLess cmp;
+    s32 *vt = (s32 *)&D_000E6030;
+    t[0] = (s32)vt;
+    t[0xC / 4] = (s32)vt;
+    t[0x24 / 4] = (s32)vt;
+    t[0x34 / 4] = 0x64;
+    t[1] = 0;
+    t[0x10 / 4] = 0;
+    t[0x18 / 4] = 0;
+    t[0x1C / 4] = 0;
+    t[0x20 / 4] = 0;
+    t[0x28 / 4] = 0;
+    t[0x30 / 4] = 0;
+    t[0x38 / 4] = 0;
+    t[0x3C / 4] = 0;
+    func_0000A708((void *)((s32)t + 0x40), cmp);
+    t[0x4C / 4] = 0xC;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002814);
+#endif
 #endif
 
 #if FW_VERSION < 200
@@ -2206,7 +2228,19 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009268);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00009350);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00009F68(s32 *a) {
+    s32 r = func_0001ED90((s32)a + 0xE8);
+    if (a[0xF0 / 4] == 0) {
+        void *p = (void *)_Znwj(0x40);
+        func_0000FFCC(p, 0x44, 0xA000);
+        a[0xF0 / 4] = (s32)p;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F68);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2410,8 +2444,17 @@ s32 func_0000B0CC(s32 arg0, s32 arg1) {
     return *func_0000ED54(arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000B0EC(s32 arg0, s32 *obj) {
+    char *id = PAF_Resource_DOMGetNodeID(obj[0], arg0);
+    if (sce_paf_private_strcmp(id, (const char *)obj[1]) != 0) return 1;
+    obj[2] = *func_0000ED54(arg0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B0EC);
 
+#endif
 void *paf::View::FindWidget(char const *name) const {
     s32 table;
     PafFindWidgetCtx *ctx;
@@ -2646,7 +2689,29 @@ s32 *func_0000A808(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_0000B84C(s32 arg0, s32 *key) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_0000A870(sp0, arg0, (s32)key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0x10;
+    if (t == 0) {
+        sp20[0] = key[0];
+        func_0000C1D4(sp30, arg0, sp20);
+        t = sp30[0];
+        r = t + 0x10;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B84C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A840);
 #endif
@@ -2790,8 +2855,31 @@ s32 *func_0000ADB8(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" void **func_0000ADF0(void *a0, int *key) {
+    s32 arg0 = (s32)a0;
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_0000C528(sp0, arg0, (s32)key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0x10;
+    if (t == 0) {
+        sp20[0] = key[0];
+        func_0000C560(sp30, arg0, sp20);
+        t = sp30[0];
+        r = t + 0x10;
+    }
+    return (void **)r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000ADF0);
 
+#endif
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 #endif
