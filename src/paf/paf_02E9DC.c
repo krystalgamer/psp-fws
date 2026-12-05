@@ -1508,13 +1508,15 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170BE4);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00166494);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126C00);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170C10);
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170C1C);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170C28);
@@ -1552,7 +1554,7 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00166588);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001665B4);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126C40);
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126C68);
@@ -1634,6 +1636,62 @@ extern "C" void *u2_31C84(void *t) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031C84);
 #endif
 
+#if FW_VERSION == 100
+extern const unsigned short ts_s0[] __asm__("D_00170B44");
+extern const unsigned short ts_s1[] __asm__("D_00170B58");
+extern const unsigned short ts_s2[] __asm__("D_00170B64");
+extern const unsigned short ts_s3[] __asm__("D_00170B74");
+extern const unsigned short ts_s5[] __asm__("D_00170B84");
+extern const unsigned short ts_s6[] __asm__("D_00170B8C");
+extern const unsigned short ts_s7[] __asm__("D_00170BA0");
+extern const unsigned short ts_s8[] __asm__("D_00170BB4");
+extern const unsigned short ts_s9[] __asm__("D_00170BD4");
+extern "C" psjsstring *g_31CF4(psjsstring *out, unsigned k) __asm__("func_00031CF4");
+extern "C" psjsstring *g_31CF4(psjsstring *out, unsigned k) {
+    const unsigned short *p = 0;
+    switch (k) {
+    case 0: p = ts_s0; break;
+    case 1: p = ts_s1; break;
+    case 2: p = ts_s2; break;
+    case 3: case 4: p = ts_s3; break;
+    case 5: p = ts_s5; break;
+    case 6: p = ts_s6; break;
+    case 7: p = ts_s7; break;
+    case 8: p = ts_s8; break;
+    case 9: p = ts_s9; break;
+    }
+    new (out) psjsstring(p);
+    return out;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170C10);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170C1C);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126C40);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126C68);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126C90);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126CB8);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126CE0);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D08);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D30);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D34);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D38);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D3C);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D40);
+
+INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126D44);
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031CF4);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031D54);
@@ -1651,6 +1709,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031D90);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031D9C);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031DA8_h);
+
+#endif
 #endif
 
 #if FW_VERSION == 282
