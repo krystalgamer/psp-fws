@@ -1716,7 +1716,21 @@ extern "C" s32 d507F8(char *p) {
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000507F8);
 
 #endif
+#if FW_VERSION == 100
+extern "C" void func_00050898(char *self, s32 n) {
+    s32 *p = *(s32 **) (self + 0x18);
+    if (n > 0) {
+        while (p[1] < n) {
+            n -= p[1];
+            d507F8(self);
+        }
+        p[1] -= n;
+        p[0] += n;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00050898);
+#endif
 
 void func_0005091C(void) {
 }

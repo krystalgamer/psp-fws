@@ -7,9 +7,56 @@ INCLUDE_ASM("nonmatchings/paf_058100", func_00058100);
 INCLUDE_ASM("nonmatchings/paf_058100", func_000581E0);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void *fopen_(const char *, const char *) __asm__("sce_paf_private_fopen");
+extern "C" void a_37D88(s32) __asm__("func_00037D88");
+extern const char D_00171A9C[] __asm__("D_00171A9C");
+struct St {
+    u8 a, b;
+    void *f4, *f8, *fC, *f10;
+    s32 f14, f18;
+    u8 pad[0x3C];
+    s32 f58;
+};
+extern "C" void func_00043480(St *self, const char *path) {
+    self->f4 = (void *) func_00058478;
+    self->f8 = (void *) func_0005849C;
+    self->f58 = 0;
+    self->a = 0;
+    self->b = 0;
+    void *fp = fopen_(path, D_00171A9C);
+    self->f10 = fp;
+    if (fp == 0) {
+        a_37D88(5);
+        register s32 one __asm__("$3") = 1;
+        self->a = one;
+    }
+    self->f18 = 0;
+    self->f14 = 0;
+    self->fC = *(void *volatile *) &self->f10;
+}
+extern "C" void func_00043504(St *self, const char *path) {
+    self->f4 = (void *) func_00058478;
+    self->f8 = (void *) func_0005849C;
+    self->f58 = 0;
+    self->a = 0;
+    self->b = 0;
+    void *fp = fopen_(path, D_00171A9C);
+    self->f10 = fp;
+    if (fp == 0) {
+        a_37D88(5);
+        register s32 one __asm__("$3") = 1;
+        self->a = one;
+    }
+    self->f18 = 0;
+    self->f14 = 0;
+    self->fC = *(void *volatile *) &self->f10;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_00043480);
 
 INCLUDE_ASM("nonmatchings/paf_058100", func_00043504);
+#endif
 
 void func_00043588(struct Unk_func_00058420_0 *arg0) {
     s32 temp_v0;

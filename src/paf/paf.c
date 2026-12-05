@@ -3698,6 +3698,17 @@ int PSJSExec::RegistExecTopPriority(void (*cb)(void*, void*, void*, bool), void 
     }
     return r;
 }
+#elif FW_VERSION == 100
+int h00010420(void **self, void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) __asm__("func_00010420");
+int h00010420(void **self, void (*cb)(void*, void*, void*, bool), void *a, void *b, void *c, bool sync) {
+    int r = -1;
+    void *p = *self;
+
+    if (p != 0) {
+        r = func_00011014(p, cb, a, b, c, 1, sync);
+    }
+    return r;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00010420);
 #endif
