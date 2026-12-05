@@ -1019,7 +1019,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D894);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void KillT(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+extern "C" M2C_UNK func_0001D8E4(s32 a0_) {
+    char *a0 = (char *)a0_;
+    char *o = *(char **)(a0 + 0x78);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam(o);
+        char *t = *(char **)(a0 + 0x84);
+        if (t) KillT(t, 0x3000005);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D8E4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
