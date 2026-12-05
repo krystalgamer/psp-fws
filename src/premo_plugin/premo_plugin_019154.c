@@ -61,7 +61,6 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002ACF0);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AD10);
 
-__asm__(".globl _ZTV14Class_0002AD10\n_ZTV14Class_0002AD10 = D_0002AD10 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AD80);
 
@@ -71,33 +70,23 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002ADE0);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AE28);
 
-__asm__(".globl _ZTV16Class_0002AE28_2\n_ZTV16Class_0002AE28_2 = D_0002AE28 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002AE28\n_ZTV14Class_0002AE28 = D_0002AE28 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AE78);
 
-__asm__(".globl _ZTV14Class_0002AE78\n_ZTV14Class_0002AE78 = D_0002AE78 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AE90);
 
-__asm__(".globl _ZTV14Class_0002AE90\n_ZTV14Class_0002AE90 = D_0002AE90 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AED8);
 
-__asm__(".globl _ZTV16Class_0002AED8_4\n_ZTV16Class_0002AED8_4 = D_0002AED8 - 8\n");
 
-__asm__(".globl _ZTV16Class_0002AED8_3\n_ZTV16Class_0002AED8_3 = D_0002AED8 - 8\n");
 
-__asm__(".globl _ZTV16Class_0002AED8_2\n_ZTV16Class_0002AED8_2 = D_0002AED8 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002AED8\n_ZTV14Class_0002AED8 = D_0002AED8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AEF8);
 
-__asm__(".globl _ZTV16Class_0002AEF8_2\n_ZTV16Class_0002AEF8_2 = D_0002AEF8 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002AEF8\n_ZTV14Class_0002AEF8 = D_0002AEF8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AF28);
 
@@ -107,9 +96,7 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002AFA0);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B000);
 
-__asm__(".globl _ZTV16Class_0002B000_2\n_ZTV16Class_0002B000_2 = D_0002B000 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002B000\n_ZTV14Class_0002B000 = D_0002B000 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B010);
 
@@ -310,7 +297,6 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B058);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B078);
 
-__asm__(".globl _ZTV14Class_0002B078\n_ZTV14Class_0002B078 = D_0002B078 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B0E8);
 
@@ -383,7 +369,6 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B1BC);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B158);
 
-__asm__(".globl _ZTV14Class_0002B158\n_ZTV14Class_0002B158 = D_0002B158 - 8\n");
 
 INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001B1C4);
 
@@ -757,9 +742,7 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B498);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B4C8);
 
-__asm__(".globl _ZTV16Class_0002B4C8_2\n_ZTV16Class_0002B4C8_2 = D_0002B4C8 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002B4C8\n_ZTV14Class_0002B4C8 = D_0002B4C8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B4F8);
 
@@ -897,7 +880,6 @@ INCLUDE_ASM("nonmatchings/premo_plugin_019154", func_0001E5CC);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B5F0);
 
-__asm__(".globl _ZTV14Class_0002B5F0\n_ZTV14Class_0002B5F0 = D_0002B5F0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B650);
 
@@ -1156,11 +1138,9 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B704);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B740);
 
-__asm__(".globl _ZTV14Class_0002B740\n_ZTV14Class_0002B740 = D_0002B740 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B7F0);
 
-__asm__(".globl _ZTV14Class_0002B7F0\n_ZTV14Class_0002B7F0 = D_0002B7F0 - 8\n");
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/premo_plugin_019154", D_0002B800);

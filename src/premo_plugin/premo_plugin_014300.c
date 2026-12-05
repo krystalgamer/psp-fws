@@ -42,5 +42,4 @@ INCLUDE_RODATA("nonmatchings/premo_plugin_014300", D_00023DA0);
 #endif
 
 #if FW_VERSION < 330
-__asm__(".globl _ZTV14Class_00023DA0\n_ZTV14Class_00023DA0 = D_00023DA0 - 8\n");
 #endif
