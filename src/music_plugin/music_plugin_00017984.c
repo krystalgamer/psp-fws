@@ -22,7 +22,16 @@ extern "C" s32 func_00017984(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00017984", func_000179E4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00017984", func_00017A80);
+extern "C" s32 func_00017A80(s32 arg0, s32 arg1, s32 arg2) {
+    s32 sp;
+    s32 t = f_16CEC(arg0, arg1);
+    if (__builtin_expect(t == 0, 0)) {
+        sp = arg1;
+        s32 *r = (s32 *)func_000183F0((u8 *)arg0 + 0xC, &sp);
+        r[0xC] = arg2;
+    }
+    return t;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00017984", func_00017AEC);
 
