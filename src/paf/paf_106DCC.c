@@ -918,7 +918,23 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113BC8);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
 
+#if FW_VERSION == 100
+extern "C" s32 d113D7C(void *arg0, void *arg1, s32 arg2) __asm__("func_00113D7C");
+extern "C" s32 d113D7C(void *arg0, void *arg1, s32 arg2) {
+    void *t;
+    if (arg2 != 0x1A) {
+        return -1;
+    }
+    t = M2C_FIELD(arg0, void **, 0xE0);
+    if (__builtin_expect(t != NULL, 0)) {
+        func_000CECE4(t);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), s8 *, 0xC) = (s8) (M2C_FIELD(arg1, s32 *, 4) != 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D7C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00113DE4(char *p, s32 id, s32 v) __asm__("func_00113DE4");

@@ -245,7 +245,20 @@ int paf::PhXmItem::FocusIn(float a, float b) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem7FocusInEff);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_6AF3C[1] __asm__("D_001065B8") = {0x3F800000};
+extern const float k_6AF3C __asm__("D_001065B8");
+struct V6AF3C { float x, y, z, w; };
+extern "C" void d6AF3C(void ***self, float a, float b) __asm__("func_0006AF3C");
+extern "C" void d6AF3C(void ***self, float a, float b) {
+    register void **vt __asm__("$8") = *self;
+    float one = k_6AF3C;
+    V6AF3C v = {one, one, one, one};
+    ((void (*)(void ***, s32, float, float, s32, V6AF3C *)) vt[0xC4 / 4])(self, 0x100000B, a, b, 4, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AF3C);
+#endif
 
 void func_0006AF84(void) {
 }
@@ -405,9 +418,34 @@ void func_00082EBC(s32 arg0, float a, float b, float c) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BA5C);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_6BBD4[1] __asm__("D_00106610") = {0x3F800000};
+extern const float k_6BBD4 __asm__("D_00106610");
+struct V6BBD4 { float x, y, z, w; };
+extern "C" void d6BBD4(void ***self, float a, float b) __asm__("func_0006BBD4");
+extern "C" void d6BBD4(void ***self, float a, float b) {
+    register void **vt __asm__("$8") = *self;
+    float one = k_6BBD4;
+    V6BBD4 v = {one, one, one, one};
+    ((void (*)(void ***, s32, float, float, s32, V6BBD4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
+#endif
 
+#if FW_VERSION == 100
+extern const float k_6BC30 __asm__("D_000D95D4");
+struct V6BC30 { float x, y, z, w; };
+extern "C" void d6BC30(void ***self, float a, float b) __asm__("func_0006BC30");
+extern "C" void d6BC30(void ***self, float a, float b) {
+    register void **vt __asm__("$8") = *self;
+    float one = k_6BC30;
+    V6BC30 v = {one, one, one, one};
+    ((void (*)(void ***, s32, float, float, s32, V6BC30 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BC30);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BC8C);

@@ -903,7 +903,23 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085544);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008567C);
 
+#if FW_VERSION == 100
+extern "C" s32 d856F8(void *arg0, void *arg1, s32 arg2) __asm__("func_000856F8");
+extern "C" s32 d856F8(void *arg0, void *arg1, s32 arg2) {
+    void *t;
+    if (arg2 != 0x1A) {
+        return -1;
+    }
+    t = M2C_FIELD(arg0, void **, 0xE0);
+    if (__builtin_expect(t != NULL, 0)) {
+        func_0004A5A4(t);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), s8 *, 0xC) = (s8) (M2C_FIELD(arg1, s32 *, 4) != 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000856F8);
+#endif
 
 #if FW_VERSION == 100
 struct B60_00085760 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual int f(int, int); };
@@ -2768,7 +2784,27 @@ void *func_000A4D30(void *arg0, float fparg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_8A678[1] __asm__("D_00108034") = {0x3F800000};
+extern const float k_8A678 __asm__("D_00108034");
+extern "C" float *d8A678(float *v, float s) __asm__("func_0008A678");
+extern "C" float *d8A678(float *v, float s) {
+    if (s != 0.0f) {
+        float x = v[0];
+        float y = v[1];
+        float z = v[2];
+        float w = v[3];
+        s = k_8A678 / s;
+        v[3] = w * s;
+        v[1] = y * s;
+        v[2] = z * s;
+        v[0] = x * s;
+    }
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A678);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A6D0);

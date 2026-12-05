@@ -199,7 +199,25 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const float D_000D8F2C;
+extern "C" void d66980(void *arg0, void *arg1) __asm__("func_00066980");
+extern "C" void d66980(void *arg0, void *arg1) {
+    float t = *(float *) ((u8 *) arg1 + 0x10);
+    float v;
+    if (t < D_000D8F2C) {
+        float a = *(float *) ((u8 *) arg0 + 0x338);
+        v = (*(float *) ((u8 *) arg0 + 0x33C) - a) * t + a;
+    } else {
+        v = *(float *) ((u8 *) arg0 + 0x33C);
+    }
+    *(float *) ((u8 *) arg0 + 0x330) = v;
+    __asm__ volatile("" ::: "memory");
+    func_0008CFC0(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066980);
+#endif
 
 s32 func_000669F4(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -503,7 +521,25 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
+#if FW_VERSION == 100
+extern const float D_000D913C;
+extern "C" void d67BEC(void *arg0, void *arg1) __asm__("func_00067BEC");
+extern "C" void d67BEC(void *arg0, void *arg1) {
+    float t = *(float *) ((u8 *) arg1 + 0x10);
+    float v;
+    if (t < D_000D913C) {
+        float a = *(float *) ((u8 *) arg0 + 0x33C);
+        v = (*(float *) ((u8 *) arg0 + 0x340) - a) * t + a;
+    } else {
+        v = *(float *) ((u8 *) arg0 + 0x340);
+    }
+    *(float *) ((u8 *) arg0 + 0x330) = v;
+    __asm__ volatile("" ::: "memory");
+    func_00077B8C(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067BEC);
+#endif
 
 s32 func_00067C4C(s32 arg0, s32 arg1) {
     s32 var_v0;

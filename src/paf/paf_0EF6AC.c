@@ -51,7 +51,25 @@ void paf::PhScroll::SetShadowRender(paf::PhSRender* cxxp1) {
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFA00);
 
+#if FW_VERSION == 100
+extern const float D_0019B044;
+extern "C" void dEFB48(void *arg0, void *arg1) __asm__("func_000EFB48");
+extern "C" void dEFB48(void *arg0, void *arg1) {
+    float t = *(float *) ((u8 *) arg1 + 0x10);
+    float v;
+    if (t < D_0019B044) {
+        float a = *(float *) ((u8 *) arg0 + 0x33C);
+        v = (*(float *) ((u8 *) arg0 + 0x340) - a) * t + a;
+    } else {
+        v = *(float *) ((u8 *) arg0 + 0x340);
+    }
+    *(float *) ((u8 *) arg0 + 0x330) = v;
+    __asm__ volatile("" ::: "memory");
+    func_00106210(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFB48);
+#endif
 
 s32 func_000EFBA8(s32 arg0, s32 arg1) {
     s32 var_v0;
