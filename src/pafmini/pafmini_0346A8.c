@@ -5473,7 +5473,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000677D0);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" void x509A0x(S_677D0 *self, s32 a1) __asm__("func_000509A0");
+extern "C" void x509A0x(S_677D0 *self, s32 a1) {
+    char t[16];
+    c_A4810(self, a1, 0x1000, 0);
+    self->vt = (char *)&D_000D7E70;
+    c_50EC8(self->f8, t);
+    c_50EC8(self->f14, t);
+    self->f20 = 0;
+    self->f24 = c_Sema(D_000D7E50, 0x100, 1, 1, 0);
+    s32 *sp_ = &self->f24;
+    c_A46F8(self->f28, sp_, D_000D7E5C);
+    self->f30 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000509A0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 hF6a(s32, s32, s32) __asm__("sceKernelWaitSema");
