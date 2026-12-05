@@ -1771,7 +1771,21 @@ extern "C" void j3_400E8(char *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000400E8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void j1_40148(void *) __asm__("func_000408E0");
+extern "C" void j2_40148(void *) __asm__("func_00042D04");
+extern "C" void j3_40148(char *t) __asm__("func_00040148");
+extern "C" void j3_40148(char *t) {
+    *(void **)t = &D_000D75E8;
+    s32 ***o = *(s32 ****)(t + 0x1C8);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
+    j1_40148(t + 0x1B4);
+    j2_40148(t);
+    _ZdlPv(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040148);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12PhDispatcher14SetEventIgnoreEifb);
 
