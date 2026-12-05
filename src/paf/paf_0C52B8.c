@@ -1686,7 +1686,16 @@ void scePaf_86C87E62(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     func_000CBC88(arg0, arg1, arg2, arg3, arg4, (s32) &D_001A4628, arg5);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 c_xCBC88x(s32, s32, s32, s32, s32, s32, s32, s32, float, s32) __asm__("scePaf_6840D208");
+extern const char k_xCBC88x __asm__("D_001A4628");
+extern "C" s32 xCBC88x(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) __asm__("func_000CBC88");
+extern "C" s32 xCBC88x(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+    return c_xCBC88x(a, b, c, d, e, (s32)&k_xCBC88x, 0, 0, 0.0f, g);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CBC88);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6840D208);
 
