@@ -962,9 +962,30 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9470);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeEfff);
 
+#if FW_VERSION == 100
+void paf::PhText::SetSize(const vec4 &v) {
+    *(bool *) ((u8 *) this + 0x334) = true;
+    *(bool *) ((u8 *) this + 0x335) = true;
+    ((paf::PhWidget *) this)->SetSize(v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeERK4vec4);
+#endif
 
+#if FW_VERSION == 100
+int paf::PhText::SetFontStyle(const PhFontStyle &st) {
+    paf::PhTextImpl *p = *(paf::PhTextImpl **) ((u8 *) this + 0x1E8);
+    int r = -1;
+    if (p != 0) {
+        *(bool *) ((u8 *) this + 0x334) = true;
+        *(bool *) ((u8 *) this + 0x335) = true;
+        r = p->SetFontStyle(st);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText12SetFontStyleERKNS_11PhFontStyleE);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText15SetShadowRenderEPNS_9PhSRenderE);

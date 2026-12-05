@@ -8038,7 +8038,23 @@ s32 func_00012988(s32 arg0, s32 arg1) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+int paf::Image::SetExtent(const paf::ImageExtent &e, paf::OpResizeType t) {
+    if (e.w <= 0 || e.h <= 0) {
+        return 0;
+    }
+    if (format == 0 || format == 4) {
+        return 0;
+    }
+    extent = e;
+    paf::ImageRect r(0, 0, e.w, e.h);
+    rect = r;
+    resizeType = t;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image9SetExtentERKNS_11ImageExtentENS_12OpResizeTypeE);
+#endif
 
 paf::ImageExtent paf::Image::GetOriginalExtent() const {
     return originalExtent;

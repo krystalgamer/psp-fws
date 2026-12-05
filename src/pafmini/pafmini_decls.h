@@ -3059,6 +3059,18 @@ public:
     s32 h;
 };
 }
+namespace paf { enum OpResizeType {}; enum ImageFormat {}; }
+namespace paf {
+class ImageRect {
+public:
+    ImageRect() {}
+    ImageRect(s32 x_, s32 y_, s32 w_, s32 h_) : x(x_), y(y_), w(w_), h(h_) {}
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+};
+}
 namespace paf {
 /* colour lookup table surface (layout checked for 1.00 only) */
 class SurfaceCLUT {
@@ -3384,10 +3396,18 @@ public:
     s32 CopyWithEdge();
     s32 Mirror();
     s32 SetCancelFunc(bool (*)(void*), void*);
+    int UnLoad();
+    int SetExtent(paf::ImageExtent const&, paf::OpResizeType);
+    s32 Rotation90(int);
     static void OpenGIM(void*, unsigned int);
     paf::ImageExtent GetOriginalExtent() const;
-    u8 unk0[0x34];
+    u8 unk0[0x2C];
+    paf::ImageExtent extent;
     paf::ImageExtent originalExtent;
+    paf::ImageRect rect;
+    u8 unk4C[0x5C - 0x4C];
+    paf::OpResizeType resizeType;
+    s32 format;
 };
 }
 namespace paf {
@@ -3597,6 +3617,7 @@ public:
     s32 SetAnimTime(float);
 };
 }
+namespace paf { class PhFontStyle; }
 namespace paf {
 class PhText {
 public:
@@ -3622,6 +3643,20 @@ public:
     s32 LineUp(unsigned int);
     s32 LineDown(unsigned int);
     void SetPrivateSurfacePool(paf::SurfacePool*);
+    void SetSize(float, float, float);
+    void SetSize(const vec4&);
+    int SetFontStyle(const PhFontStyle&);
+};
+}
+namespace paf {
+class PhTextImpl {
+public:
+PAF_VSLOT(00); PAF_VSLOT(01); PAF_VSLOT(02); PAF_VSLOT(03); PAF_VSLOT(04); PAF_VSLOT(05); PAF_VSLOT(06); PAF_VSLOT(07); 
+PAF_VSLOT(08); PAF_VSLOT(09); PAF_VSLOT(0A); PAF_VSLOT(0B); PAF_VSLOT(0C); PAF_VSLOT(0D); PAF_VSLOT(0E); PAF_VSLOT(0F); 
+PAF_VSLOT(10); PAF_VSLOT(11); PAF_VSLOT(12); PAF_VSLOT(13); PAF_VSLOT(14); PAF_VSLOT(15); PAF_VSLOT(16); PAF_VSLOT(17); 
+PAF_VSLOT(18); PAF_VSLOT(19); PAF_VSLOT(1A); PAF_VSLOT(1B); PAF_VSLOT(1C); PAF_VSLOT(1D); PAF_VSLOT(1E); PAF_VSLOT(1F); 
+PAF_VSLOT(20); PAF_VSLOT(21); PAF_VSLOT(22); PAF_VSLOT(23); 
+virtual int SetFontStyle(const PhFontStyle &);   /* +0x90 */
 };
 }
 namespace paf {
