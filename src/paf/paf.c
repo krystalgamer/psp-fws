@@ -3292,9 +3292,31 @@ s32 func_00012140(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000C4D0(s32 *, s32 *);
+extern "C" void pc_q3(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void pa_q3(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern M2C_UNK D_0016F250;
+extern "C" void func_00012148(char *t, char *c, int a) {
+    pc_q3(t, c + 0xE8);
+    *(char **) t = (char *) &D_0016F250;
+    func_0000C4D0((s32 *) (t + 0x1C), (s32 *) a);
+    pa_q3(t + 0x14, c + 0x110);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012148);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000121B4(char *t, char *c, int a) {
+    pc_q3(t, c + 0xE8);
+    *(char **) t = (char *) &D_0016F250;
+    func_0000C4D0((s32 *) (t + 0x1C), (s32 *) a);
+    pa_q3(t + 0x14, c + 0x110);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000121B4);
+#endif
 
 s32 func_00012220(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F010;
@@ -4286,10 +4308,25 @@ INCLUDE_ASM("nonmatchings/paf", func_00015EA4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf", func_00015694);
+extern "C" void p_00014DE0(char *t, char *c, int a) __asm__("func_00014DE0");
+extern "C" void pa_00015694(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern M2C_UNK D_0016F648;
+extern "C" void func_00015694(char *t, char *c, int a) {
+    p_00014DE0(t, c, a);
+    *(char **) t = (char *) &D_0016F648;
+    pa_00015694(t + 0x14, c + 0xF8);
+}
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00015E70(char *t, char *c, int a) {
+    p_00014DE0(t, c, a);
+    *(char **) t = (char *) &D_0016F648;
+    pa_00015694(t + 0x14, c + 0xF8);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00015E70);
+#endif
 
 s32 func_00015EC0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F404;
