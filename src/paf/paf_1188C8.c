@@ -401,18 +401,95 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A840);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A8E4);
 
+#if FW_VERSION == 100
+struct M_8C304 { float m[16]; };
+extern "C" void rx_8C304(M_8C304 *, float) __asm__("func_0011A79C");
+extern "C" void ry_8C304(M_8C304 *, float) __asm__("func_0011A840");
+extern "C" void rz_8C304(M_8C304 *, float) __asm__("func_0011A8E4");
+extern "C" void mul_8C304(M_8C304 *, M_8C304 *, M_8C304 *) __asm__("func_00119634");
+extern "C" M_8C304 *func_0011A988(M_8C304 *out, float *e) {
+    M_8C304 t, a, b, c;
+    rx_8C304(&a, e[0]);
+    ry_8C304(&b, e[1]);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, e[2]);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011A988);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0011AA18(M_8C304 *out, float *e) {
+    M_8C304 t, a, b, c;
+    ry_8C304(&a, e[1]);
+    rx_8C304(&b, e[0]);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, e[2]);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AA18);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0011AAA8(M_8C304 *out, float *e) {
+    M_8C304 t, a, b, c;
+    rz_8C304(&a, e[2]);
+    ry_8C304(&b, e[1]);
+    mul_8C304(&t, &a, &b);
+    rx_8C304(&c, e[0]);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AAA8);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0011AB38(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t, a, b, c;
+    rx_8C304(&a, x);
+    ry_8C304(&b, y);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, z);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AB38);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0011ABD0(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t, a, b, c;
+    ry_8C304(&a, y);
+    rx_8C304(&b, x);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, z);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011ABD0);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0011AC6C(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t, a, b, c;
+    rz_8C304(&a, z);
+    ry_8C304(&b, y);
+    mul_8C304(&t, &a, &b);
+    rx_8C304(&c, x);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011AC6C);
 
+#endif
 #if FW_VERSION == 100
 void g_0011AD3C(void *, float, float, float) __asm__("func_0011AD3C");
 void *func_0011AD08(void *a, float *v) __asm__("func_0011AD08");
