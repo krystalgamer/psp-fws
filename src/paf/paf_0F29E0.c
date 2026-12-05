@@ -346,7 +346,14 @@ void func_000980A4(char *p, s32 i, s32 v) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000980A4);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_0019B534;
+void paf::PhXmBar::ShowFade(float a, float b) {
+    SetFade(D_0019B534, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar8ShowFadeEff);
+#endif
 
 void paf::PhXmBar::HideFade(float a, float b) {
     SetFade(0.0f, a, b);

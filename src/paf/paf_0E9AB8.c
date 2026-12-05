@@ -643,7 +643,27 @@ void func_000EBBB8(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk330 = 0;
 }
 
+#if FW_VERSION == 100
+void a_pm_c1(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2) __asm__("_ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE");
+void a_pm_c1(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 var_a2;
+
+    var_a2 = arg2;
+    if (var_a2 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x1AC)));
+        func_001026B4(temp_v0, arg0);
+        var_a2 = temp_v0;
+    }
+    _ZN3paf8PhWidgetC2EPS0_PNS_8PhAppearE(arg0, arg1, var_a2);
+    arg0->unk14 = 0x100;
+    arg0->unk0 = &D_0019AB08;
+    arg0->unk334 = 0;
+    arg0->unk330 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 #if FW_VERSION == 100
 extern char v0009013C[] __asm__("D_0019AB08");

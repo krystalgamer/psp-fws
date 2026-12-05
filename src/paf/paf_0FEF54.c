@@ -19,7 +19,23 @@ void paf::MiconPointee::AddRef() {
     sceKernelSignalSema((s32) D_001A5C80, 1);
 }
 
+#if FW_VERSION == 100
+void paf::MiconPointee::Release() {
+    sceKernelWaitSema(D_001A5C80, 1, NULL);
+    s32 c = refCount - 1;
+    refCount = c;
+    if (c <= 0) {
+        sceKernelSignalSema((s32) D_001A5C80, 1);
+        if (this) {
+            delete this;
+        }
+    } else {
+        sceKernelSignalSema((s32) D_001A5C80, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", _ZN3paf12MiconPointee7ReleaseEv);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000FF044(void) {
@@ -145,7 +161,23 @@ s32 func_000FFAA0(s32 arg0) {
     return arg0 + 0x50;
 }
 
+#if FW_VERSION == 100
+s32 a_ffaa8_a(s32, s32) __asm__("func_00100C44");
+s32 a_ffaa8_b(s32, s32) __asm__("func_00101818");
+
+s32 h0FFAA8(char *self, s32 n) __asm__("func_000FFAA8");
+s32 h0FFAA8(char *self, s32 n) {
+    if (n) {
+        if (a_ffaa8_a(*(s32 *)(self + 0x1C), n)) {
+            return 1;
+        }
+        return a_ffaa8_b(*(s32 *)(self + 0x20), n) != 0;
+    }
+    return ((u8 *)self)[0x24];
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB04);
 

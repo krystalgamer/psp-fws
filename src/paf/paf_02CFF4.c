@@ -45,10 +45,38 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AB6C);
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D288);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern char vt_0002AE40[] __asm__("D_00170380");
+void h02AE40(char *p, char **ctx, s32 v, u8 f) __asm__("func_0002AE40");
+void h02AE40(char *p, char **ctx, s32 v, u8 f) {
+    sjC(p, ctx);
+    p[0x20] = f;
+    *(void **)p = vt_0002AE40;
+    *(s32 *)(p + 0x1C) = v;
+    sjA(p + 0x14, *ctx + 0xD8);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002AE40);
 #endif
+#endif
 
+#if FW_VERSION == 100
+void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern char vt_0002D40C[] __asm__("D_00170380");
+void h02D40C(char *p, char **ctx, s32 v, u8 f) __asm__("func_0002D40C");
+void h02D40C(char *p, char **ctx, s32 v, u8 f) {
+    sjC(p, ctx);
+    p[0x20] = f;
+    *(void **)p = vt_0002D40C;
+    *(s32 *)(p + 0x1C) = v;
+    sjA(p + 0x14, *ctx + 0xD8);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D40C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001702B4);
 

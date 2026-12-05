@@ -216,10 +216,40 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern char vt_0002CDDC[] __asm__("D_00170570");
+void h02CDDC(char *p, char **ctx, s32 v, u8 f, u16 h) __asm__("func_0002CDDC");
+void h02CDDC(char *p, char **ctx, s32 v, u8 f, u16 h) {
+    sjC(p, ctx);
+    p[0x20] = f;
+    *(void **)p = vt_0002CDDC;
+    *(s32 *)(p + 0x1C) = v;
+    *(u16 *)(p + 0x22) = h;
+    sjA(p + 0x14, *ctx + 0xD4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002CDDC);
 #endif
+#endif
 
+#if FW_VERSION == 100
+void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern char vt_0002F508[] __asm__("D_00170570");
+void h02F508(char *p, char **ctx, s32 v, u8 f, u16 h) __asm__("func_0002F508");
+void h02F508(char *p, char **ctx, s32 v, u8 f, u16 h) {
+    sjC(p, ctx);
+    p[0x20] = f;
+    *(void **)p = vt_0002F508;
+    *(s32 *)(p + 0x1C) = v;
+    *(u16 *)(p + 0x22) = h;
+    sjA(p + 0x14, *ctx + 0xD4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F508);
+#endif
 
 s32 func_0002F584(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001704F0;
@@ -316,7 +346,25 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern char vt_0002D4B8[] __asm__("D_00170818");
+void h02D4B8(char *p, char **ctx, s32 **v) __asm__("func_0002D4B8");
+void h02D4B8(char *p, char **ctx, s32 **v) {
+    s32 *r;
+    sjC(p, ctx);
+    r = *v;
+    *(void **)p = vt_0002D4B8;
+    *(s32 **)(p + 0x1C) = r;
+    if (r) {
+        *r = *r + 1;
+    }
+    sjA(p + 0x14, *ctx + 0xE4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002D4B8);
+#endif
 #endif
 
 #if FW_VERSION >= 150
