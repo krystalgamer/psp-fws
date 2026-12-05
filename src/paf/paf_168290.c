@@ -52,9 +52,38 @@ INCLUDE_ASM("nonmatchings/paf_168290", func_001210CC);
 INCLUDE_ASM("nonmatchings/paf_168290", func_001683E0);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" s32 xg00121174(s32 *, s32, s32) __asm__("func_00121674");
+s32 h00121174(s32 *arg0, s32, s32) __asm__("func_00121174");
+s32 h00121174(s32 *arg0, s32 a1, s32 a2) {
+    s32 t = *arg0;
+    s32 r = 0x80615001;
+    if ((t & 0xF) == 0xF) {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg00121174(arg0, a1, a2);
+        }
+    }
+    return r;
+}
+extern "C" s32 xg001211C8(s32 *, s32) __asm__("func_00169B44");
+s32 h001211C8(s32 *arg0, s32) __asm__("func_001211C8");
+s32 h001211C8(s32 *arg0, s32 a1) {
+    s32 t = *arg0;
+    s32 r = 0x80615001;
+    if ((t & 0xF) == 0xF) {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg001211C8(arg0, a1);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_168290", func_00121174);
 
 INCLUDE_ASM("nonmatchings/paf_168290", func_001211C8);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282

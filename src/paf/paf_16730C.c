@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -frename-registers */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -69,9 +70,38 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_00167DF8);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern "C" s32 xg00120E2C(s32 *) __asm__("func_001697EC");
+s32 h00120E2C(s32 *arg0) __asm__("func_00120E2C");
+s32 h00120E2C(s32 *arg0) {
+    s32 t = *arg0;
+    s32 r = 0x80615001;
+    if (t & 8) {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg00120E2C(arg0);
+        }
+    }
+    return r;
+}
+extern "C" s32 xg00120E7C(s32 *) __asm__("func_0016980C");
+s32 h00120E7C(s32 *arg0) __asm__("func_00120E7C");
+s32 h00120E7C(s32 *arg0) {
+    s32 t = *arg0;
+    s32 r = 0x80615001;
+    if (t & 8) {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg00120E7C(arg0);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120E2C);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120E7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120ECC);
 #endif
