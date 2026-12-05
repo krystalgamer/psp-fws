@@ -66,17 +66,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000412E8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000413A8);
 
 #if FW_VERSION == 100
-extern "C" s32 swp(s32, s32, s32, s32, s32) __asm__("sce_paf_private_swprintf");
+extern "C" s32 sce_paf_private_swprintf(s32, s32, s32, s32, s32);
 extern char D_00065948[];
-extern "C" void func_00041454_v100(void *arg0, u32 arg1, s16 *arg2, s32 arg3) __asm__("func_00041454");
-void func_00041454_v100(void *arg0, u32 arg1, s16 *arg2, s32 arg3) {
+extern "C" void func_00041454(void *arg0, u32 arg1, s16 *arg2, s32 arg3);
+void func_00041454(void *arg0, u32 arg1, s16 *arg2, s32 arg3) {
     void *temp_v0;
     if (arg2 != NULL) {
         if (arg1 >= M2C_FIELD(arg0, u32 *, 0xAC0)) {
             *arg2 = 0;
         } else {
             temp_v0 = (void *)((arg1 << 5) + M2C_FIELD(arg0, s32 *, 0xAB8));
-            swp((s32) arg2, arg3, (s32) D_00065948, (s32) M2C_FIELD(temp_v0, u8 *, 1), (s32) M2C_FIELD(temp_v0, u16 *, 6));
+            sce_paf_private_swprintf((s32) arg2, arg3, (s32) D_00065948, (s32) M2C_FIELD(temp_v0, u8 *, 1), (s32) M2C_FIELD(temp_v0, u16 *, 6));
         }
     }
 }
@@ -85,8 +85,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00041454);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000414B8_v100(s32 a0, u32 a1) __asm__("func_000414B8");
-s32 func_000414B8_v100(s32 a0, u32 a1) {
+extern "C" s32 func_000414B8(s32 a0, u32 a1);
+s32 func_000414B8(s32 a0, u32 a1) {
     s32 r = 0;
     if (a1 < *(u32 *)(a0 + 0xAC0)) {
         *(u8 *)(*(s32 *)(a0 + 0xAB8) + a1 * 32) = 2;

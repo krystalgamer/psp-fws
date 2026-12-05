@@ -17,10 +17,10 @@ public:
     virtual ~V63F38();
 };
 
-void func_00018A1C_a(void *) __asm__("func_00018A1C");
+extern "C" void func_00018A1C(void *);
 
 Class_00063F38::~Class_00063F38() {
-    func_00018A1C_a(this);
+    func_00018A1C(this);
     if (M2C_FIELD(this, V63F38 **, 0x1C)) {
         M2C_FIELD(this, V63F38 **, 0x1C)->~V63F38();
         M2C_FIELD(this, V63F38 **, 0x1C) = 0;

@@ -137,12 +137,12 @@ template <> void paf::SurfaceRCPtr<Rc_00002888>::AddRef() {
 
 #if FW_VERSION == 100
 extern s32 D_000496D4;
-extern "C" void q_2A14(void *o, s32 a) __asm__("func_00002A14");
+extern "C" void func_00002A14(void *o, s32 a);
 void *operator new(unsigned int);
 extern "C" s32 func_000028A8(s32 arg0) {
     if (D_000496D4 == 0 && __builtin_expect(arg0 != 0, 1)) {
         void *o = operator new(0x484);
-        q_2A14(o, arg0);
+        func_00002A14(o, arg0);
         D_000496D4 = (s32)o;
     }
     return D_000496D4;
@@ -225,8 +225,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DD4);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" void func_00002908_v100(s32 a0) __asm__("func_00002908");
-void func_00002908_v100(s32 a0) {
+extern "C" void func_00002908(s32 a0);
+void func_00002908(s32 a0) {
     *(s32 *)(a0 + 0x38) = 0;
     func_00003F70_a(a0);
     *(s32 *)(a0 + 0x3C) = 0;
@@ -244,8 +244,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002908);
 
 #if FW_VERSION < 150
 #if FW_VERSION == 100
-extern "C" void func_00002954_v100(s32 a0) __asm__("func_00002954");
-void func_00002954_v100(s32 a0) {
+extern "C" void func_00002954(s32 a0);
+void func_00002954(s32 a0) {
     *(s32 *)(a0 + 0x38) = 0;
     func_00003F70_a(a0);
     func_00004C04_a(a0, *(s32 *)(a0 + 0x38));
@@ -448,8 +448,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004370);
 #if FW_VERSION < 300
 #if FW_VERSION == 100
 extern "C" void func_000044D4(s32 a0, s32 a1);
-extern "C" void func_00004440_v100(s32 *a0, s32 a1) __asm__("func_00004440");
-void func_00004440_v100(s32 *a0, s32 a1) {
+extern "C" void func_00004440(s32 *a0, s32 a1);
+void func_00004440(s32 *a0, s32 a1) {
     void ***o = (void ***)a0[2];
     if (__builtin_expect(o != 0, 0)) {
         register void **vt __asm__("$3") = *o;
@@ -588,8 +588,8 @@ u8 func_00004C5C(struct Unk_func_00004C5C_0 *arg0) {
 
 #if FW_VERSION < 300
 #if FW_VERSION == 100
-extern "C" void func_00004C64_v100(s32 *a0) __asm__("func_00004C64");
-void func_00004C64_v100(s32 *a0) {
+extern "C" void func_00004C64(s32 *a0);
+void func_00004C64(s32 *a0) {
     s32 sp;
     sp = func_00004D58((s32)a0);
     void ***o = (void ***)a0[2];
@@ -606,8 +606,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004C64);
 
 #if FW_VERSION == 100
 extern "C" u32 g_00004D58(void) __asm__("func_00004D58");
-extern "C" void f_00004CCC(char *a0) __asm__("func_00004CCC");
-extern "C" void f_00004CCC(char *a0) {
+extern "C" void func_00004CCC(char *a0);
+extern "C" void func_00004CCC(char *a0) {
     u32 x = g_00004D58();
     s32 *o = *(s32 **)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
@@ -744,8 +744,8 @@ extern const u32 d_404C_1[4] __asm__("D_00046290") = {0x47AFC800, 0, 0, 0};
 extern const float k_404C_0 __asm__("D_0004628C");
 extern const float k_404C_1 __asm__("D_00046290");
 extern "C" u32 h_404C() __asm__("func_00004D58");
-extern "C" float d404C() __asm__("func_0000404C");
-extern "C" float d404C() {
+extern "C" float func_0000404C();
+extern "C" float func_0000404C() {
     return (float)h_404C() * k_404C_0 / k_404C_1;
 }
 #else

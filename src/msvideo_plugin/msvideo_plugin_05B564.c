@@ -64,8 +64,8 @@ struct R202 { s32 a, b; };
 struct N202 { R202 r; N202 *next; };
 struct L202 { s32 x; s32 count; N202 *head; };
 void *operator new(unsigned int);
-extern "C" s32 q_5BBD8(L202 *l, R202 *src) __asm__("func_0005BBD8");
-extern "C" s32 q_5BBD8(L202 *l, R202 *src) {
+extern "C" s32 func_0005BBD8(L202 *l, R202 *src);
+extern "C" s32 func_0005BBD8(L202 *l, R202 *src) {
     R202 t = *src;
     N202 *n = (N202 *)operator new(12);
     n->next = 0;
@@ -312,15 +312,15 @@ void func_0005BFD4(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
-extern "C" s32 vsp_5BFF8(char *, const char *, void *) __asm__("sce_paf_private_vsprintf");
-extern "C" void p5BFD4(s32) __asm__("func_0005BFD4");
+extern "C" s32 sce_paf_private_vsprintf(char *, const char *, void *);
+extern "C" void func_0005BFD4(s32);
 extern "C" void func_0005BFF8(const char *fmt, ...) {
     __builtin_va_list ap;
     __builtin_va_start(ap, fmt);
     char *buf = (char *)operator new[](0x400);
-    char *end = buf + vsp_5BFF8(buf, fmt, ap);
+    char *end = buf + sce_paf_private_vsprintf(buf, fmt, ap);
     if (end[-1] == 10) end[-1] = 0;
-    p5BFD4((s32)buf);
+    func_0005BFD4((s32)buf);
 }
 
 #if FW_VERSION == 100
@@ -329,7 +329,7 @@ extern "C" void func_0005C07C(const char *fmt, s32 *a1, s32 *a2, s32 *a3, s32 a4
     char *buf = (char *)operator new[](0x400);
     char *end = buf + sce_paf_private_sprintf(buf, fmt, a1, a2, a3, a4, a5, a6);
     if (end[-1] == 10) end[-1] = 0;
-    p5BFD4((s32)buf);
+    func_0005BFD4((s32)buf);
 }
 #else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C07C);
@@ -6215,8 +6215,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D5C4);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" void func_00043680_v100(s32 a0) __asm__("func_00043680");
-void func_00043680_v100(s32 a0) {
+extern "C" void func_00043680(s32 a0);
+void func_00043680(s32 a0) {
     s32 o = *(s32 *)(a0 + 8);
     if (o != 0) func_00041C08((void *)o);
     func_00041C08((void *)a0);
@@ -6226,9 +6226,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00043680);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0005DE98_a(void *) __asm__("func_0005DE98");
-extern "C" void func_0005D68C_v100(s32 a0) __asm__("func_0005D68C");
-void func_0005D68C_v100(s32 a0) {
+extern "C" void func_0005DE98(void *);
+extern "C" void func_0005D68C(s32 a0);
+void func_0005D68C(s32 a0) {
     func_00043808(a0 + 0x98);
     func_00043734(a0 + 0x7C);
     s32 p = *(s32 *)(a0 + 0x28C);
@@ -6237,7 +6237,7 @@ void func_0005D68C_v100(s32 a0) {
     }
     p = *(s32 *)(a0 + 0x288);
     if (__builtin_expect(p != 0, 0)) {
-        func_0005DE98_a((void *)p);
+        func_0005DE98((void *)p);
     }
     func_00041C08((void *)a0);
 }
@@ -6525,8 +6525,8 @@ void func_0005DC4C(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0005DC90_v100(void *arg0) __asm__("func_0005DC90");
-void func_0005DC90_v100(void *arg0) {
+extern "C" void func_0005DC90(void *arg0);
+void func_0005DC90(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
@@ -6893,8 +6893,8 @@ void func_0005EA5C(void *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EAAC);
 
 #if FW_VERSION == 100
-extern "C" void func_0005EB40_v100(s32 *a0) __asm__("func_0005EB40");
-void func_0005EB40_v100(s32 *a0) {
+extern "C" void func_0005EB40(s32 *a0);
+void func_0005EB40(s32 *a0) {
     if (*(u8 *)((s32)a0 + 0xB) == 0 && a0[1] == 0x75726C20) {
         a0[0] = 0xC;
         if (a0[3] != 0) {
@@ -6912,14 +6912,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EBB0);
 
 #if FW_VERSION == 100
 extern "C" char *strcpy_3(s32, s32, u32) __asm__("sce_paf_private_strcpy");
-extern "C" char *strncpy_3(s32, s32, u32) __asm__("sce_paf_private_strncpy");
-extern "C" s32 func_0005EC60_v100(void *arg0, s32 arg1) __asm__("func_0005EC60");
-s32 func_0005EC60_v100(void *arg0, s32 arg1) {
+extern "C" char *sce_paf_private_strncpy(s32, s32, u32);
+extern "C" s32 func_0005EC60(void *arg0, s32 arg1);
+s32 func_0005EC60(void *arg0, s32 arg1) {
    
     if (sce_paf_private_strlen(arg1) < 0x40U) {
         strcpy_3((s32)arg0 + 0x20, arg1, 0x3F);
     } else {
-        strncpy_3((s32)arg0 + 0x20, arg1, 0x3F);
+        sce_paf_private_strncpy((s32)arg0 + 0x20, arg1, 0x3F);
         M2C_FIELD(arg0, s8 *, 0x5F) = 0;
     }
     return 1;
