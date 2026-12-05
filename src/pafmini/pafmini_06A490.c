@@ -119,8 +119,8 @@ void paf::PhText::RemoveAllAttrs() {
 }
 
 #if FW_VERSION == 100
-extern "C" int func_00081D2C_s92(int *p) __asm__("func_00081D2C");
-extern "C" int func_00081D2C_s92(int *p) {
+extern "C" int func_00081D2C(int *p);
+extern "C" int func_00081D2C(int *p) {
     int r = 0;
     int x = p[0x1E8 / 4];
     if (__builtin_expect(x != 0, 1)) r = ((int(*)(int))func_00078800)(x);
@@ -1696,8 +1696,8 @@ void func_0007286C(struct Unk_func_0007286C_0 *arg0) {
 
 #if FW_VERSION == 100
 struct A_00072894 { char pad[0x1C]; void *q; };
-extern "C" int func_00072894_s92(A_00072894 *t) __asm__("func_00072894");
-extern "C" int func_00072894_s92(A_00072894 *t) {
+extern "C" int func_00072894(A_00072894 *t);
+extern "C" int func_00072894(A_00072894 *t) {
     int r = 1;
     if (t->q) r = ((int(*)(void *))func_0004BE34)(t->q);
     return r;

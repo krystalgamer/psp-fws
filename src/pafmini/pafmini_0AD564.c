@@ -13,7 +13,7 @@ typedef struct Q88X Q88X; struct Q88X { s32 a, b, c; };
 typedef struct Q88Z4 Q88Z4; struct Q88Z4 { u8 p[4]; u8 a; };
 typedef struct Q88Z7 Q88Z7; struct Q88Z7 { u8 p[7]; u8 a; };
 extern u8 Q88_C63a[] __asm__("D_00136C63");
-extern void func_000D1B7C_v100(s16) __asm__("func_000D1B7C");
+extern void func_000D1B7C(s16);
 
 extern s16 Q88_6CDC __asm__("D_00136CDC");
 extern u16 Q88_6CDCu __asm__("D_00136CDC");
@@ -37,7 +37,6 @@ extern s16 Q88_808C[] __asm__("D_0013808C");
 extern void func_000D1E2C_v100(u16) __asm__("func_000D1E2C");
 
 extern s16 Q88_C4 __asm__("D_001360C4");
-extern void func_000D1B7C_h(s32) __asm__("func_000D1B7C");
 extern void func_000D1DB8(s16);
 
 #if FW_VERSION == 282
@@ -478,11 +477,11 @@ void func_000D1904_v100(s16 a) {
         func_000B6E30();
         (*(s16*)&D_001360BA) = D_00136BC1;
         Q88_C4 = 0;
-        func_000D1B7C_h(D_001360BC);
+        ((void(*)(s32))func_000D1B7C)(D_001360BC);
     }
     if (a == 0) {
         if ((*(s16*)&D_001360BA) == Q88_C4) {
-            func_000D1B7C_h(1);
+            ((void(*)(s32))func_000D1B7C)(1);
             if ((*(s16*)&D_001360BA) == Q88_C4) (*(s16*)&D_001360BA) = 0;
         }
         (*(s16*)&D_001360BA) = ((s16(*)(s32))func_000D65B0)((*(s16*)&D_001360BA));
@@ -515,7 +514,7 @@ void func_000D1A24(void) {
     D_00136106 = 0, ((void(*)(void))func_000DFA40)();
 }
 
-void func_000D1B7C_v100(s16 a) {
+void func_000D1B7C(s16 a) {
     u8 x;
     s16 y;
     s16 i;
@@ -550,7 +549,7 @@ void func_000D1DB8(s16 a) {
     D_00136108 = 0;
     D_00136106 = 0;
     (*(s16*)&D_001360BA) = D_00136BC1;
-    func_000D1B7C_h(1);
+    ((void(*)(s32))func_000D1B7C)(1);
     D_001360D2 = 8;
     func_000CF37C(a);
 }

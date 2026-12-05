@@ -9350,6 +9350,7 @@ extern void func_000509A0(void);
 extern void func_00050A30(void);
 extern void func_0004B5D0(void);
 extern void func_000C1D84(void);
+extern u8 D_00138148[];
 #ifdef __cplusplus
 }
 #endif
