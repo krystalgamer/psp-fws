@@ -405,7 +405,27 @@ s32 func_0002CA3C(s32 arg0, u32 arg1) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 q_wait_b(s32 id, u32 bits, u32 wait, u32 *out, u32 *to) __asm__("sceKernelWaitEventFlag");
+extern "C" s32 func_0002CA68(s32 id, s32 bits, s32 mode, s32 *out) {
+    s32 r;
+    u32 w = (mode << 1) & 0x20;
+    switch (mode & 1) {
+    case 0:
+        break;
+    case 1:
+        w |= 1;
+        break;
+    default:
+        return -0x11;
+    }
+    r = 0;
+    if (q_wait_b(id, bits, w, (u32 *)out, 0) != 0) r = -5;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CA68);
+#endif
 
 extern "C" s32 q_wait_a(s32 id, u32 bits, u32 wait, u32 *out, u32 *to) __asm__("sceKernelWaitEventFlag");
 extern "C" s32 func_0002CAC4(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) {
