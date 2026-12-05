@@ -7,7 +7,6 @@
 #if FW_VERSION == 100
 extern "C" void func_00031E7C(void *, s64);
 extern "C" void func_000322B4(void *, s32);
-extern "C" void func_0003C5A8(void *, s32);
 extern "C" void *func_0003A9E8(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (*(s32 *)(arg0 + 0x60) == 0) return r;
@@ -101,8 +100,7 @@ extern "C" void *func_0003AE4C(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (*(s32 *)(arg0 + 0x74) == 0) return r;
     if (arg1 != 4) return r;
-    r = operator new(36);
-    func_0003C5A8(r, *(s32 *)(arg0 + 0x74));
+    r = new Class_0005F638(*(Class_0005F638 *)*(s32 *)(arg0 + 0x74));
     return r;
 }
 
