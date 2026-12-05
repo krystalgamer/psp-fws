@@ -68,7 +68,42 @@ __asm__(".globl _ZTV16Class_000FF78C_2\n_ZTV16Class_000FF78C_2 = D_000D1E30 - 8\
 __asm__(".globl _ZTV14Class_000D1E30\n_ZTV14Class_000D1E30 = D_000D1E30 - 8\n");
 #endif
 
+#if FW_VERSION == 100
+extern "C" void p1A5DC(void *, s32, s32, s32, s32, s32) __asm__("func_0001A5DC");
+extern "C" void p398D8(void *, s32, s32, s32, s32, s32) __asm__("func_000398D8");
+extern "C" void p1A8B8(void *, s32, s32, s32, s32, s32) __asm__("func_0001A8B8");
+extern "C" void p39788(void *, s32, s32, s32, s32, s32) __asm__("func_00039788");
+
+extern "C" s32 func_0001A508(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    s32 r = 0;
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        p1A5DC(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 3:
+    case 7:
+        p39788(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 4:
+        p398D8(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 5:
+        p1A8B8(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    }
+    return r;
+}
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A508);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000D1E74);
@@ -562,7 +597,33 @@ Class_000FF78C_3::~Class_000FF78C_3() {
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BEA8);
 
+#if FW_VERSION == 100
+extern "C" void p3C130(void *, s32, s32, s32, s32, s32) __asm__("func_0003C130");
+extern "C" void p3C400(void *, s32, s32, s32, s32, s32) __asm__("func_0003C400");
+extern "C" void p3C6D0(void *, s32, s32, s32, s32, s32) __asm__("func_0003C6D0");
+
+extern "C" s32 func_0003C078(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        p3C130(obj, x, *a, *b, *c, self[2]);
+        return 1;
+    case 3:
+    case 7:
+        p3C400(obj, x, *a, *b, *c, self[2]);
+        return 1;
+    case 5:
+        p3C6D0(obj, x, *a, *b, *c, self[2]);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C130);
 

@@ -83,7 +83,42 @@ __asm__(".globl _ZTV14Class_00171640\n_ZTV14Class_00171640 = D_00171640 - 8\n");
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void p4B164(void *, s32, s32, s32, s32, s32) __asm__("func_0004B164");
+extern "C" void p39FBC(void *, s32, s32, s32, s32, s32) __asm__("func_00039FBC");
+extern "C" void p4B440(void *, s32, s32, s32, s32, s32) __asm__("func_0004B440");
+extern "C" void p39E6C(void *, s32, s32, s32, s32, s32) __asm__("func_00039E6C");
+
+extern "C" s32 func_0004B090(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    s32 r = 0;
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        p4B164(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 3:
+    case 7:
+        p39E6C(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 4:
+        p39FBC(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 5:
+        p4B440(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    }
+    return r;
+}
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B090);
+#endif
 #endif
 
 #if FW_VERSION < 270
@@ -693,7 +728,33 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00046D44);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C58C);
 
+#if FW_VERSION == 100
+extern "C" void p3C814(void *, s32, s32, s32, s32, s32) __asm__("func_0003C814");
+extern "C" void p3CAE4(void *, s32, s32, s32, s32, s32) __asm__("func_0003CAE4");
+extern "C" void p3CDB4(void *, s32, s32, s32, s32, s32) __asm__("func_0003CDB4");
+
+extern "C" s32 func_0003C75C(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        p3C814(obj, x, *a, *b, *c, self[2]);
+        return 1;
+    case 3:
+    case 7:
+        p3CAE4(obj, x, *a, *b, *c, self[2]);
+        return 1;
+    case 5:
+        p3CDB4(obj, x, *a, *b, *c, self[2]);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C75C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C814);
 
@@ -1129,7 +1190,42 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B100);
 #endif
 
 #if FW_VERSION == 280
+#if FW_VERSION == 100
+extern "C" void p4B164(void *, s32, s32, s32, s32, s32) __asm__("func_0004B164");
+extern "C" void p39FBC(void *, s32, s32, s32, s32, s32) __asm__("func_00039FBC");
+extern "C" void p4B440(void *, s32, s32, s32, s32, s32) __asm__("func_0004B440");
+extern "C" void p39E6C(void *, s32, s32, s32, s32, s32) __asm__("func_00039E6C");
+
+extern "C" s32 func_0004B090(s32 *self, s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    s32 r = 0;
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        p4B164(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 3:
+    case 7:
+        p39E6C(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 4:
+        p39FBC(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    case 5:
+        p4B440(obj, x, *a, *b, *c, 0);
+        r = 1;
+        break;
+    }
+    return r;
+}
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B090);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 280

@@ -3314,7 +3314,23 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016EE68);
 
 __asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_0016EE68 - 8\n");
 
+#if FW_VERSION == 100
+extern const char d_EC48[40] __asm__("D_001252E8") = "unknown animation function type. - %d\n";
+
+extern "C" s32 func_0000EC48(u32 arg0) {
+    switch (arg0) {
+    case 0: return 0;
+    case 1: return 2;
+    case 2: return 1;
+    case 3: return 3;
+    case 4: return 4;
+    }
+    sce_paf_private_printf(d_EC48, arg0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000EC48);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000ECBC);
 
