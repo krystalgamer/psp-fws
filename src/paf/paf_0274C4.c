@@ -217,7 +217,23 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022458);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000224E8);
 
+#if FW_VERSION == 100
+extern "C" void g21E98d(void *, void *) __asm__("_ZN10PSJSObject7DelAttrERK8psjsname");
+extern "C" void *g21E98n(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern "C" void g21E98a(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void func_0002257C(int *p, int *n) {
+    int *k = *(int **)p[6];
+    if (n[0] != k[0xB4 / 4]) {
+        if (__builtin_expect(n[0] == k[0xB8 / 4], 1)) {
+            g21E98a(p + 7, g21E98n((void *)p[6]));
+        } else {
+            g21E98d(p, n);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002257C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000225E0);
 #endif
