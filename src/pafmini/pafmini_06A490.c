@@ -119,12 +119,11 @@ void paf::PhText::RemoveAllAttrs() {
 }
 
 #if FW_VERSION == 100
-extern "C" int g_00081D2C(int) __asm__("func_00078800");
 extern "C" int func_00081D2C_s92(int *p) __asm__("func_00081D2C");
 extern "C" int func_00081D2C_s92(int *p) {
     int r = 0;
     int x = p[0x1E8 / 4];
-    if (__builtin_expect(x != 0, 1)) r = g_00081D2C(x);
+    if (__builtin_expect(x != 0, 1)) r = ((int(*)(int))func_00078800)(x);
     return r;
 }
 #else
@@ -726,7 +725,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 
 #if FW_VERSION == 100
-extern "C" void hFB6C5C8(void *, int, int, void *) __asm__("func_000719FC");
 extern "C" int hKey6C5C8(void *, void *) __asm__("_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE");
 extern "C" void hSU6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE");
 extern "C" void hSD6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE");
@@ -741,36 +739,36 @@ int h6C5C8(char *self, char *ev) {
             n = *(s32 *) (self + 0x330);
             if (n > 0) {
                 if ((fl >> 8) & 0x80) break;
-                hFB6C5C8(self, 0x80006, 0, ev);
+                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80006, 0, ev);
                 n = *(s32 *) (self + 0x330);
             }
             idx = -1;
             if (n != 0) idx = *(s32 *) (self + 0x33C);
-            hFB6C5C8(self, 0x80001, idx, ev);
+            ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80001, idx, ev);
             break;
         case 1:
             if (*(s32 *) (self + 0x33C) > 0) {
-                hFB6C5C8(self, 0x80007, 0, ev);
+                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80007, 0, ev);
             }
             hSU6C5C8(self, D_001067F8, ev);
             break;
         case 2:
             if (*(s32 *) (self + 0x33C) < *(s32 *) (self + 0x330) - 1) {
-                hFB6C5C8(self, 0x80007, 0, ev);
+                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80007, 0, ev);
             }
             hSD6C5C8(self, D_001067F8, ev);
             break;
         case 27:
             if (*(s32 *) (self + 0x330) > 0) {
                 if ((fl >> 8) & 0x80) break;
-                hFB6C5C8(self, 0x80008, 0, ev);
+                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80008, 0, ev);
             }
             break;
         case 28:
             if ((fl >> 8) & 0x80) break;
             idx = -1;
             if (*(s32 *) (self + 0x330) != 0) idx = *(s32 *) (self + 0x33C);
-            hFB6C5C8(self, 0x80002, idx, ev);
+            ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80002, idx, ev);
             break;
         case 0: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
         case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22:
@@ -1698,11 +1696,10 @@ void func_0007286C(struct Unk_func_0007286C_0 *arg0) {
 
 #if FW_VERSION == 100
 struct A_00072894 { char pad[0x1C]; void *q; };
-extern "C" int c_00072894(void *) __asm__("func_0004BE34");
 extern "C" int func_00072894_s92(A_00072894 *t) __asm__("func_00072894");
 extern "C" int func_00072894_s92(A_00072894 *t) {
     int r = 1;
-    if (t->q) r = c_00072894(t->q);
+    if (t->q) r = ((int(*)(void *))func_0004BE34)(t->q);
     return r;
 }
 #else
@@ -1728,7 +1725,6 @@ struct VT_72F40 { void *pad[7]; int (*f)(void *, int, int); };
 struct Q_72F40 { VT_72F40 *vt; };
 struct O_72F40 { char pad[0x1C]; void *p1C; Q_72F40 *p20; Q_72F40 *p24; };
 extern "C" int g1_72F40(void *, int, int) __asm__("func_00049D40");
-extern "C" int g2_72F40(void *, int, int) __asm__("func_000553F0");
 extern "C" int func_00072F40(O_72F40 *t, unsigned sel, int a, int b);
 extern "C" int func_00072F40(O_72F40 *t, unsigned sel, int a, int b) {
     switch (sel) {
@@ -1739,9 +1735,9 @@ extern "C" int func_00072F40(O_72F40 *t, unsigned sel, int a, int b) {
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
     case 3:
-        return g2_72F40((char *)t + 0x30, a, b);
+        return ((int(*)(void *,int,int))func_000553F0)((char *)t + 0x30, a, b);
     case 4:
-        return g2_72F40((char *)t + 0xF0, a, b);
+        return ((int(*)(void *,int,int))func_000553F0)((char *)t + 0xF0, a, b);
     case 0:
     default:
         return t->p24->vt->f(t->p24, a, b);
@@ -1784,7 +1780,6 @@ struct VT_730A8 { void *pad[9]; int (*f)(void *, int, int); };
 struct Q_730A8 { VT_730A8 *vt; };
 struct O_730A8 { char pad[0x1C]; void *p1C; Q_730A8 *p20; Q_730A8 *p24; };
 extern "C" int g1_730A8(void *, int, int) __asm__("func_00049E08");
-extern "C" int g2_730A8(void *, int, int) __asm__("func_00055438");
 extern "C" int func_000730A8(O_730A8 *t, unsigned sel, int a, int b);
 extern "C" int func_000730A8(O_730A8 *t, unsigned sel, int a, int b) {
     switch (sel) {
@@ -1795,9 +1790,9 @@ extern "C" int func_000730A8(O_730A8 *t, unsigned sel, int a, int b) {
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
     case 3:
-        return g2_730A8((char *)t + 0x30, a, b);
+        return ((int(*)(void *,int,int))func_00055438)((char *)t + 0x30, a, b);
     case 4:
-        return g2_730A8((char *)t + 0xF0, a, b);
+        return ((int(*)(void *,int,int))func_00055438)((char *)t + 0xF0, a, b);
     case 0:
     default:
         return t->p24->vt->f(t->p24, a, b);
@@ -1812,7 +1807,6 @@ struct VT_7315C { void *pad[10]; int (*f)(void *, int, int); };
 struct Q_7315C { VT_7315C *vt; };
 struct O_7315C { char pad[0x1C]; void *p1C; Q_7315C *p20; Q_7315C *p24; };
 extern "C" int g1_7315C(void *, int, int) __asm__("func_00049EAC");
-extern "C" int g2_7315C(void *, int, int) __asm__("func_00055480");
 extern "C" int func_0007315C(O_7315C *t, unsigned sel, int a, int b);
 extern "C" int func_0007315C(O_7315C *t, unsigned sel, int a, int b) {
     switch (sel) {
@@ -1823,9 +1817,9 @@ extern "C" int func_0007315C(O_7315C *t, unsigned sel, int a, int b) {
         if (!t->p20) return -1;
         return t->p20->vt->f(t->p20, a, b);
     case 3:
-        return g2_7315C((char *)t + 0x30, a, b);
+        return ((int(*)(void *,int,int))func_00055480)((char *)t + 0x30, a, b);
     case 4:
-        return g2_7315C((char *)t + 0xF0, a, b);
+        return ((int(*)(void *,int,int))func_00055480)((char *)t + 0xF0, a, b);
     case 0:
     default:
         return t->p24->vt->f(t->p24, a, b);
@@ -2228,7 +2222,6 @@ void func_0008B39C(s32 arg0, s32 arg1) {
 struct V4_0008B3C0 { float x, y, z, w; };
 struct W488_0008B3C0 { char pad[0x208]; float alpha; float p; V4_0008B3C0 col; };
 struct O488_0008B3C0 { int a; W488_0008B3C0 *w; char p[0x7C]; int c; };
-extern "C" void g_0008B3C0(void *, W488_0008B3C0 *, V4_0008B3C0 *) __asm__("func_0003E294");
 extern "C" void func_0008B3C0(char *o);
 extern "C" void func_0008B3C0(char *o) {
     if (!((O488_0008B3C0 *)o)->c) return;
@@ -2236,7 +2229,7 @@ extern "C" void func_0008B3C0(char *o) {
     if (__builtin_expect(!w, 1)) return;
     V4_0008B3C0 c = w->col;
     c.w *= w->alpha;
-    g_0008B3C0(o + 0x20, w, &c);
+    ((void(*)(void *,W488_0008B3C0 *,V4_0008B3C0 *))func_0003E294)(o + 0x20, w, &c);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B3C0);
@@ -2855,10 +2848,9 @@ void func_000752DC(s32 arg0, M2C_UNK arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void g_00075300(void *, int, bool) __asm__("func_000551B8");
 extern "C" void func_00075300(char *o, int s, bool b);
 extern "C" void func_00075300(char *o, int s, bool b) {
-    if ((u32)(s - 0xD) < 0xDU) g_00075300(o + 0x20, s, b);
+    if ((u32)(s - 0xD) < 0xDU) ((void(*)(void *,int,bool))func_000551B8)(o + 0x20, s, b);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, b);
 }
 #else
@@ -2899,10 +2891,9 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000753D8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void g_0007541C(void *, int, vec4 *) __asm__("func_00055480");
 extern "C" void func_0007541C(char *o, int s, vec4 *v);
 extern "C" void func_0007541C(char *o, int s, vec4 *v) {
-    if ((u32)(s - 0xD) < 0xDU) g_0007541C(o + 0x20, s, v);
+    if ((u32)(s - 0xD) < 0xDU) ((void(*)(void *,int,vec4 *))func_00055480)(o + 0x20, s, v);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::GetStyle(s, *v);
 }
 #else
@@ -2918,14 +2909,13 @@ s32 func_00075460(struct Unk_func_00075460_0 *arg0, s32 arg1) {
 struct V4_00075488 { float x, y, z, w; };
 struct W488_00075488 { char pad[0x208]; float alpha; float p; V4_00075488 col; };
 struct O488_00075488 { int a; W488_00075488 *w; };
-extern "C" void g_00075488(void *, W488_00075488 *, V4_00075488 *) __asm__("func_0003E294");
 extern "C" void func_00075488(char *o);
 extern "C" void func_00075488(char *o) {
     W488_00075488 *w = ((O488_00075488 *)o)->w;
     if (__builtin_expect(!w, 1)) return;
     V4_00075488 c = w->col;
     c.w *= w->alpha;
-    g_00075488(o + 0x20, w, &c);
+    ((void(*)(void *,W488_00075488 *,V4_00075488 *))func_0003E294)(o + 0x20, w, &c);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075488);
@@ -3001,10 +2991,9 @@ void func_00075664(s32 arg0, M2C_UNK arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void g_00075688(void *, int, bool) __asm__("func_000551B8");
 extern "C" void func_00075688(char *o, int s, bool b);
 extern "C" void func_00075688(char *o, int s, bool b) {
-    if ((u32)(s - 0xD) < 0xDU) g_00075688(o + 0x20, s, b);
+    if ((u32)(s - 0xD) < 0xDU) ((void(*)(void *,int,bool))func_000551B8)(o + 0x20, s, b);
     else ((paf::PhSRender *)(o + 8))->paf::PhSRender::SetStyle(s, b);
 }
 #else
@@ -3074,7 +3063,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CC08);
 
 #if FW_VERSION == 100
 struct B8 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual int f(int, int, bool); };
-extern "C" int g_8CC48(void *, int, bool) __asm__("func_000551B8");
 extern "C" int func_0008CC48(char *o, int sel, int s, bool v);
 extern "C" int func_0008CC48(char *o, int sel, int s, bool v) {
     switch (sel) {
@@ -3083,7 +3071,7 @@ extern "C" int func_0008CC48(char *o, int sel, int s, bool v) {
     case 3: o += 0x7A0; break;
     default: return ((B8 *)o)->f(sel, s, v);
     }
-    return g_8CC48(o, s, v);
+    return ((int(*)(void *,int,bool))func_000551B8)(o, s, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CC48);
@@ -3246,23 +3234,22 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9ED0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 x77380a(u8 *, s32, bool) __asm__("func_000551B8");
 extern "C" s32 func_00077380(u8 *arg0, s32 sel, s32 v, bool w) {
     s32 r;
     switch (sel) {
-    case 1: return x77380a(arg0 + 0x20, v, w);
-    case 2: return x77380a(arg0 + 0x3E0, v, w);
-    case 3: return x77380a(arg0 + 0x7A0, v, w);
+    case 1: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x20, v, w);
+    case 2: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x3E0, v, w);
+    case 3: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x7A0, v, w);
     case 4:
-        r = x77380a(arg0 + 0xB60, v, w);
-        return r | x77380a(arg0 + 0xCE0, v, w);
+        r = ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xB60, v, w);
+        return r | ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xCE0, v, w);
     case 5:
-        r = x77380a(arg0 + 0xC20, v, w);
-        return r | x77380a(arg0 + 0xDA0, v, w);
-    case 6: return x77380a(arg0 + 0xB60, v, w);
-    case 7: return x77380a(arg0 + 0xC20, v, w);
-    case 8: return x77380a(arg0 + 0xCE0, v, w);
-    case 9: return x77380a(arg0 + 0xDA0, v, w);
+        r = ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xC20, v, w);
+        return r | ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xDA0, v, w);
+    case 6: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xB60, v, w);
+    case 7: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xC20, v, w);
+    case 8: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xCE0, v, w);
+    case 9: return ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xDA0, v, w);
     }
     return (*(s32 (**)(u8 *, s32, s32, bool)) (*(u8 **) arg0 + 0x1C))(arg0, sel, v, w);
 }
@@ -3271,7 +3258,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077380);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 x7748Ca(u8 *, s32, s32) __asm__("func_000550F4");
 extern "C" s32 x7748Cc(u8 *, s32, s32) __asm__("func_0003DE84");
 extern "C" s32 func_0007748C(u8 *arg0, s32 sel, s32 v, s32 w) {
     s32 r;
@@ -3280,15 +3266,15 @@ extern "C" s32 func_0007748C(u8 *arg0, s32 sel, s32 v, s32 w) {
     case 2: return x7748Cc(arg0 + 0x3E0, v, w);
     case 3: return x7748Cc(arg0 + 0x7A0, v, w);
     case 4:
-        r = x7748Ca(arg0 + 0xB60, v, w);
-        return r | x7748Ca(arg0 + 0xCE0, v, w);
+        r = ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xB60, v, w);
+        return r | ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xCE0, v, w);
     case 5:
-        r = x7748Ca(arg0 + 0xC20, v, w);
-        return r | x7748Ca(arg0 + 0xDA0, v, w);
-    case 6: return x7748Ca(arg0 + 0xB60, v, w);
-    case 7: return x7748Ca(arg0 + 0xC20, v, w);
-    case 8: return x7748Ca(arg0 + 0xCE0, v, w);
-    case 9: return x7748Ca(arg0 + 0xDA0, v, w);
+        r = ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xC20, v, w);
+        return r | ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xDA0, v, w);
+    case 6: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xB60, v, w);
+    case 7: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xC20, v, w);
+    case 8: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xCE0, v, w);
+    case 9: return ((s32(*)(u8 *,s32,s32))func_000550F4)(arg0 + 0xDA0, v, w);
     }
     return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
 }

@@ -16,12 +16,11 @@ s32 func_00078644(struct Unk_func_00078644_0 *arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 c_00078678(void *) __asm__("func_0004B880");
 extern "C" s32 func_00078678(char *p);
 extern "C" s32 func_00078678(char *p) {
     void *q = *(void **)(p + 0x1C);
     s32 r = -1;
-    if (q) r = c_00078678(q);
+    if (q) r = ((s32(*)(void *))func_0004B880)(q);
     return r;
 }
 #else

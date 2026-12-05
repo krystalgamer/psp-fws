@@ -18,13 +18,12 @@ extern "C" int vsn_d(char *buf, int n, const char *fmt, __builtin_va_list ap) __
 extern "C" int printf_d(const char *fmt, ...) __asm__("sce_paf_private_printf");
 extern "C" int printf_d(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = vsn_d(buf, 0x400, fmt, ap); if (n > 0) func_000F3954(buf, n); return n; }
 
-extern "C" int vswn_d(unsigned short *buf, int n, const char *fmt, __builtin_va_list ap) __asm__("func_000C1D84");
 extern "C" int sce_paf_private_wprintf(const char *fmt, ...);
 
 extern "C" int sce_paf_private_wprintf(const char *fmt, ...) {
     unsigned short wb[0x400]; char b[0x400];
     __builtin_va_list ap; __builtin_va_start(ap, fmt);
-    int n = vswn_d(wb, 0x400, fmt, ap);
+    int n = ((int(*)(unsigned short *,int,const char *,__builtin_va_list))func_000C1D84)(wb, 0x400, fmt, ap);
     int i = 0;
     do { b[i] = wb[i]; i++; } while (i < 0x400);
     if (n > 0) func_000F3954(b, n);

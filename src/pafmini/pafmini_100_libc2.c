@@ -62,14 +62,13 @@ void func_000BFC0C(char **pp, s32 c) {
 
 typedef __builtin_va_list va_list;
 struct SnCtx { int lim; int cnt; char *p; };
-extern "C" void cbs_d(char **pp, int c) __asm__("func_000BFC0C");
 extern "C" void func_000BFC30(SnCtx *pp, int c);
 extern "C" int fmt_d(void (*cb)(), void *ctx, const char *fmt, va_list ap) __asm__("func_000C2150");
 extern "C" void func_000BFC30(SnCtx *c, int ch)
 { if (ch < 256 && c->cnt < c->lim) { *c->p++ = ch; c->cnt++; } else *c->p = 0; }
 
 extern "C" int sce_paf_private_sprintf(char *buf, const char *fmt, ...);
-extern "C" int sce_paf_private_sprintf(char *buf, const char *fmt, ...) { va_list ap; __builtin_va_start(ap, fmt); char *p = buf; return fmt_d((void (*)())cbs_d, &p, fmt, ap); }
+extern "C" int sce_paf_private_sprintf(char *buf, const char *fmt, ...) { va_list ap; __builtin_va_start(ap, fmt); char *p = buf; return fmt_d((void (*)())((void(*)(char * *,int))func_000BFC0C), &p, fmt, ap); }
 
 extern "C" int sn_d(char *buf, int n, const char *fmt, ...) __asm__("sce_paf_private_snprintf");
 extern "C" int sn_d(char *buf, int n, const char *fmt, ...) { va_list ap; __builtin_va_start(ap, fmt); SnCtx c; c.lim = n - 1; c.cnt = 0; c.p = buf; return fmt_d((void (*)())func_000BFC30, &c, fmt, ap); }
@@ -78,7 +77,7 @@ extern "C" int sce_paf_private_vsprintf(char *buf, const char *fmt, va_list ap);
 
 extern "C" int sce_paf_private_vsprintf(char *buf, const char *fmt, va_list ap)
 {
-    char *p = buf; return fmt_d((void (*)())cbs_d, &p, fmt, ap);
+    char *p = buf; return fmt_d((void (*)())((void(*)(char * *,int))func_000BFC0C), &p, fmt, ap);
 }
 
 extern "C" int func_000F01EC(char *buf, int n, const char *fmt, va_list ap);

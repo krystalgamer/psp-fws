@@ -30,9 +30,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078514);
 
 #if FW_VERSION == 100
 struct A_00078548 { char pad[0x1C]; void *q; };
-extern "C" int c_00078548(void *) __asm__("func_0004B5D0");
 extern "C" int func_00078548_s92(A_00078548 *t) __asm__("func_00078548");
-extern "C" int func_00078548_s92(A_00078548 *t) { int r = -1; if (t->q) r = c_00078548(t->q); return r; }
+extern "C" int func_00078548_s92(A_00078548 *t) { int r = -1; if (t->q) r = ((int(*)(void *))func_0004B5D0)(t->q); return r; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078548);
 #endif
