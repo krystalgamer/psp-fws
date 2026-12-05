@@ -1443,7 +1443,20 @@ void sv000FB22C(char *o, float x, float y, float z) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB22C);
 #endif
 
+#if FW_VERSION == 100
+extern const float kFB278 __asm__("D_0019B960");
+void svFB278(char *, float, float, float) __asm__("func_000FB278");
+void svFB278(char *o, float x, float y, float z) {
+    float v[4];
+    v[0] = kFB278;
+    v[1] = kFB278;
+    v[2] = kFB278;
+    v[3] = x;
+    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000E, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB278);
+#endif
 
 #if FW_VERSION < 200 || FW_VERSION >= 250
 int paf::PhXmList::SetArrowAlpha(float alpha, float a, float b) {

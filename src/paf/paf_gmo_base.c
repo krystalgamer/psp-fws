@@ -39,7 +39,17 @@ void h15A1C8(s32 arg0) {
     }
 }
 
+#if FW_VERSION == 100
+void ha26c(s32) __asm__("func_0015A26C");
+void h15A1E8(s32 arg0) __asm__("func_0015A1E8");
+void h15A1E8(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        ha26c(arg0 + 4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A1E8);
+#endif
 
 void func_0015A210(struct Unk_func_0015A210_0 *arg0) {
     if (arg0 != NULL) {

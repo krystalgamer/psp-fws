@@ -213,11 +213,40 @@ s32 func_000F0DB8(struct Unk_func_000F0DB8_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E3C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xSetI_F0E94(void *, s32, s32) __asm__("_ZN3paf8PhWidget8SetStyleEii");
+extern "C" void xF18E8(void *) __asm__("func_000F18E8");
+s32 hF0E94(char *o, s32 id, s32 v) __asm__("func_000F0E94");
+s32 hF0E94(char *o, s32 id, s32 v) {
+    if (id == 0xE) {
+        *(s32 *)(o + 0x350) = v;
+        xF18E8(o);
+        (*(void (**)(char *))(*(char **)o + 0xC8))(o);
+        return 0;
+    }
+    return xSetI_F0E94(o, id, v);
+}
+
+INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
+
+extern "C" s32 xGetI_F0F30(void *, s32, s32 *) __asm__("_ZN3paf8PhWidget8GetStyleEiRi");
+s32 hF0F30(char *o, s32 id, s32 *out) __asm__("func_000F0F30");
+s32 hF0F30(char *o, s32 id, s32 *out) {
+    s32 r = 0;
+    if (id == 0xE) {
+        *out = *(s32 *)(o + 0x350);
+    } else {
+        r = xGetI_F0F30(o, id, out);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E94);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
 
@@ -299,7 +328,19 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951A4);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xDB230BE1(void *, s32, s32) __asm__("scePaf_DB230BE1");
+s32 hF14FC(char *o, s32 a, s32 b) __asm__("func_000F14FC");
+s32 hF14FC(char *o, s32 a, s32 b) {
+    if ((u16)b == 8) {
+        char *w = *(char **)(o + 0x670);
+        return (*(s32 (**)(char *, s32, s32))(*(char **)w + 0xB0))(w, a, 0);
+    }
+    return xDB230BE1(o, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F14FC);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EA774);

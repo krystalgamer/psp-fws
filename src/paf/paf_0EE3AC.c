@@ -17,7 +17,17 @@ void func_000EE370(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void hDL_000EE3AC(void *) __asm__("_ZdlPv");
+void func_000EE3AC(char *p) __asm__("func_000EE3AC");
+void func_000EE3AC(char *p) {
+    *(void **)p = v000EE370;
+    hWD2_000EE370(p);
+    hDL_000EE3AC(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
