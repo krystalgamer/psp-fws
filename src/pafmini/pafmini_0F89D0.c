@@ -268,16 +268,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0F89D0", func_000F93EC);
 
 #if FW_VERSION == 100
 struct E4C { u8 pad0[0x18]; u32 flags; s32 f1C; u8 pad1[0x4C - 0x20]; };
-extern struct E4C Q_VA[] __asm__("D_00106A98");
 extern struct E4C Q_VB[] __asm__("D_00134584");
 
 s32 func_000F9478(u32 arg0) {
     s32 r = 0x80440005;
     if (arg0 < 8) {
         r = 0;
-        if (Q_VA[arg0].f1C != 0) {
+        if (((struct E4C*)D_00106A98)[arg0].f1C != 0) {
             Q_VB[arg0].f1C = 0;
-            Q_VA[arg0].flags |= 0x140000;
+            ((struct E4C*)D_00106A98)[arg0].flags |= 0x140000;
         }
     }
     return r;

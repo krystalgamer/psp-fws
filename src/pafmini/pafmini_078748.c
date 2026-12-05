@@ -2043,7 +2043,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9224);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D7610);
 
-__asm__(".globl _ZTV14Class_000D7610\n_ZTV14Class_000D7610 = D_000D7610 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9318);
 #endif
@@ -2053,7 +2052,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D75FC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D7610);
 
-__asm__(".globl _ZTV14Class_000D7610\n_ZTV14Class_000D7610 = D_000D7610 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D76F0_v201);
 #endif
@@ -3307,13 +3305,11 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAC90);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DACA8);
 
-__asm__(".globl _ZTV14Class_001057D8\n_ZTV14Class_001057D8 = D_000DACA8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAD7C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAD98);
 
-__asm__(".globl _ZTV14Class_000D8F40\n_ZTV14Class_000D8F40 = D_000DAD98 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAE78);
 
@@ -3458,7 +3454,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A4B8);
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DAFE8);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_000DAFE8\n_ZTV14Class_000DAFE8 = D_000DAFE8 - 8\n");
 #endif
 
 vec4 operator/(vec4 const &v, float f) {
@@ -4242,7 +4237,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB0C0);
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB0D8);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_000DB0D8\n_ZTV14Class_000DB0D8 = D_000DB0D8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00108118);
 
@@ -4262,7 +4256,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_001081E8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB140);
 
-__asm__(".globl _ZTV14Class_000DB140\n_ZTV14Class_000DB140 = D_000DB140 - 8\n");
 
 s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
     if (mode == 1) {
@@ -4483,7 +4476,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB130);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB140);
 
-__asm__(".globl _ZTV14Class_000DB140\n_ZTV14Class_000DB140 = D_000DB140 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090100);

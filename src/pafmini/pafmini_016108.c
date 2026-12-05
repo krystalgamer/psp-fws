@@ -15,7 +15,6 @@ Class_000D1EB0::~Class_000D1EB0() {
 
 INCLUDE_RODATA("nonmatchings/pafmini_016108", D_000D1CA0);
 
-__asm__(".globl _ZTV14Class_000D1E74\n_ZTV14Class_000D1E74 = D_000D1CA0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_016108", func_000161E4);
 
