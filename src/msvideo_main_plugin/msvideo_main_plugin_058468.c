@@ -959,15 +959,12 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0005FBF4);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3D28);
 
-__asm__(".globl _ZTV14Class_000B3D28\n_ZTV14Class_000B3D28 = D_000B3D28 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3D80);
 
-__asm__(".globl _ZTV14Class_000B3D80\n_ZTV14Class_000B3D80 = D_000B3D80 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3DE0);
 
-__asm__(".globl _ZTV14Class_000B3DE0\n_ZTV14Class_000B3DE0 = D_000B3DE0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3E38);
 
@@ -1001,7 +998,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3EC4);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3ED0);
 
-__asm__(".globl _ZTV14Class_000B3ED0\n_ZTV14Class_000B3ED0 = D_000B3ED0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B3F30);
 
@@ -1058,7 +1054,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4010);
 #if FW_VERSION >= 310 && FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B5528);
 
-__asm__(".globl _ZTV14Class_000B5528\n_ZTV14Class_000B5528 = D_000B5528 - 8\n");
 #endif
 
 #if FW_VERSION < 350
@@ -1263,15 +1258,12 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4230);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4080);
 
 #if FW_VERSION == 300
-__asm__(".globl _ZTV14Class_000B4080\n_ZTV14Class_000B4080 = D_000B4080 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B40A0);
 
 #if FW_VERSION >= 350
-__asm__(".globl _ZTV14Class_000B40A0\n_ZTV14Class_000B40A0 = D_000B40A0 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_000B40A0\n_ZTV14Class_000B40A0 = D_000B40A0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0005F8D4);
 
@@ -1297,7 +1289,6 @@ void func_00060A90(void) {
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B40B8);
 
 #if FW_VERSION == 352
-__asm__(".globl _ZTV16Class_000B40B8_2\n_ZTV16Class_000B40B8_2 = D_000B40B8 - 8\n");
 #endif
 
 #if FW_VERSION < 350
@@ -1459,21 +1450,17 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B40C8);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B40E0);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-__asm__(".globl _ZTV14Class_000B40E0\n_ZTV14Class_000B40E0 = D_000B40E0 - 8\n");
 #endif
 
 #if FW_VERSION < 350
-__asm__(".globl _ZTV14Class_000B40E0\n_ZTV14Class_000B40E0 = D_000B40E0 - 8\n");
 #endif
 
 #if FW_VERSION == 352
-__asm__(".globl _ZTV14Class_000B40E0\n_ZTV14Class_000B40E0 = D_000B40E0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B40F0);
 
 #if FW_VERSION == 352
-__asm__(".globl _ZTV14Class_000B40F0\n_ZTV14Class_000B40F0 = D_000B40F0 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00061220);
@@ -1485,7 +1472,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4104);
 #if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4118);
 
-__asm__(".globl _ZTV14Class_000B4118\n_ZTV14Class_000B4118 = D_000B4118 - 8\n");
 #endif
 
 s32 func_0006126C(s32 *arg0, M2C_UNK arg1) {
@@ -1654,7 +1640,6 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00061E44);
 #if FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4118);
 
-__asm__(".globl _ZTV14Class_000B4118\n_ZTV14Class_000B4118 = D_000B4118 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00061EF4);
@@ -1762,7 +1747,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4104);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4118);
 
-__asm__(".globl _ZTV14Class_000B4118\n_ZTV14Class_000B4118 = D_000B4118 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4120);
@@ -2372,7 +2356,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4244);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4250);
 
-__asm__(".globl _ZTV14Class_000B4250\n_ZTV14Class_000B4250 = D_000B4250 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4280);
 
@@ -2391,9 +2374,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B42CC);
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B42E0);
 
 #if FW_VERSION >= 350
-__asm__(".globl _ZTV16Class_000B42E0_2\n_ZTV16Class_000B42E0_2 = D_000B42E0 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_000B42E0\n_ZTV14Class_000B42E0 = D_000B42E0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4310);
@@ -2408,7 +2389,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B434C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4368);
 
-__asm__(".globl _ZTV14Class_000B4368\n_ZTV14Class_000B4368 = D_000B4368 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00068C14);
 
@@ -2595,7 +2575,6 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0006AA0C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B43E8);
 
-__asm__(".globl _ZTV14Class_000B43E8\n_ZTV14Class_000B43E8 = D_000B43E8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4440);
 
@@ -2643,7 +2622,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B44B4);
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B44C8);
 
-__asm__(".globl _ZTV14Class_000B44C8\n_ZTV14Class_000B44C8 = D_000B44C8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_058468", D_000B4518);
 
