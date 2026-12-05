@@ -27,7 +27,24 @@ s32 func_00042288(s32 arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_000422C8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_000423C8);
+extern void (*D_000630D4)(s32, s32, u32);
+extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
+    s32 r;
+    if (D_000630D4 != 0) {
+        switch (code) {
+        case 0: r = 0; break;
+        case 4: r = 0x9624; break;
+        case 0x11: r = 0x9617; break;
+        case 0x13:
+        case 0x14: r = 0x960A; break;
+        case 0x51:
+        case 0x61: r = 0x9620; break;
+        case 0xF1: r = 0x9619; break;
+        default: r = 0x8300; break;
+        }
+        D_000630D4(r, b, code);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00042470);
 
