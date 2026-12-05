@@ -75,10 +75,6 @@ INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011B4A8);
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0011D328);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F950);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0019B478);
 #endif
@@ -104,7 +100,46 @@ Class_0019B548::~Class_0019B548() {
     func_000F4D30((s32) ((u8 *) this + 0x360));
 }
 
+#if FW_VERSION == 100
+extern "C" int hKey2D88(void *, void *) __asm__("_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE");
+extern "C" int hCb2D88(void *, int, void *) __asm__("_ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE");
+extern "C" void hSL2D88(void *, float, void *) __asm__("_ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE");
+extern "C" void hSR2D88(void *, float, void *) __asm__("_ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE");
+extern const float k2D88 __asm__("D_0012F9D4");
+int h2D88(char *self, char *ev) __asm__("func_000F2D88");
+int h2D88(char *self, char *ev) {
+    if (*(u16 *) (ev + 4) == 0x11) {
+        switch (*(u8 *) (ev + 8)) {
+        case 3:
+            if (*(s32 *) (self + 0x338) > 0) {
+                hCb2D88(self, 0x80007, ev);
+            }
+            hSL2D88(self, k2D88, 0);
+            break;
+        case 4:
+            if (*(s32 *) (self + 0x338) < *(s32 *) (self + 0x334) - 1) {
+                hCb2D88(self, 0x80007, ev);
+            }
+            hSR2D88(self, k2D88, 0);
+            break;
+        case 0: case 1: case 2: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13:
+        case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
+        case 25: case 26: case 27: case 28:
+        default:
+            break;
+        }
+    }
+    hKey2D88(self, ev);
+    return 1;
+}
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9C4);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9C8);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9CC);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9D0);
+INCLUDE_RODATA("nonmatchings/paf_0F29E0", D_0012F9D4);
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
 

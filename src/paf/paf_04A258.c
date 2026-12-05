@@ -495,7 +495,16 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00045A30);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AEC4);
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003BA5C);
+#endif
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F48);
+INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F4C);
+INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F50);
+INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F54);
 #endif
 
 #if FW_VERSION < 282
@@ -504,6 +513,38 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F58);
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F5C);
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F60);
+#endif
+
+#if FW_VERSION == 100
+extern "C" int h3AEC4(void *, float) __asm__("func_0003AEC4");
+extern "C" void h3F1(void) __asm__("func_0003AC1C");
+extern "C" void h3F2(void) __asm__("func_0003AC50");
+extern "C" void h3F3(void) __asm__("func_0003ACB8");
+extern "C" void h3F4(void) __asm__("func_0003ABD0");
+extern "C" void h3F5(void) __asm__("func_0003AD94");
+extern "C" void h3F6(void) __asm__("func_0003AE04");
+extern const float k3b1 __asm__("D_00126F48");
+extern const float k3b2 __asm__("D_00126F4C");
+extern const float k3b3 __asm__("D_00126F50");
+extern const float k3b4 __asm__("D_00126F54");
+int h3BA5C(char *self) __asm__("func_0003BA5C");
+int h3BA5C(char *a0) {
+    register char *self __asm__("$11") = a0;
+    void (*p)(void);
+    float f;
+    switch (*(u32 *) (self + 0x10)) {
+    case 1: f = k3b1; p = h3F1; break;
+    case 2: f = k3b2; p = h3F2; break;
+    case 3: f = k3b3; p = h3F3; break;
+    case 4: f = k3b1; p = h3F4; break;
+    case 5: f = k3b4; p = h3F5; break;
+    case 6: f = k3b3; p = h3F6; break;
+    default: return 0;
+    }
+    register void (*fn)(void) __asm__("$10") = p;
+    __asm__ volatile("" :: "r"(fn));
+    return h3AEC4(self, f);
+}
 #endif
 
 #if FW_VERSION == 280
@@ -548,10 +589,6 @@ INCLUDE_RODATA("nonmatchings/paf_04A258", D_00112A30);
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_001148B0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_04A258", D_00126F64);
 #endif
 
 #if FW_VERSION < 200
