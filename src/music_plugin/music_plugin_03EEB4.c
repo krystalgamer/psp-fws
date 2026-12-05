@@ -58,9 +58,20 @@ Class_0005F848::Class_0005F848() : unk4(0xFF) {
 Class_0005F848::~Class_0005F848() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F838C2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F838C1Ev);
+Class_0005F838::Class_0005F838() {
+    s32 unused[2]; /* dead local: the original ctor has an empty 16-byte frame */
+    unused[0] = 0;
+    unused[1] = 0;
+    unk4 = 0;
+    unk8 = 0xFF;
+    unkC.buf = (char *)&PRX_ZERO;
+    unk10 = 0;
+    unk18 = 0xFF;
+    unk1C.buf = (char *)&PRX_ZERO;
+    unk20 = 0;
+    unk28 = 0;
+    unk2C = 0;
+}
 
 Class_0005F838::~Class_0005F838() {
     if (unk28) {
