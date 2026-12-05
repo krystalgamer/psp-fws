@@ -3059,7 +3059,19 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B4E0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct V7B5D8 { void **d; int n; int cap; };
+extern "C" void hgr7B5D8(V7B5D8 *, int) __asm__("func_000D4F84");
+void d7B5D8(V7B5D8 *a, void **x) __asm__("func_0007B5D8");
+void d7B5D8(V7B5D8 *a, void **x) {
+    if (a->cap < a->n + 1) hgr7B5D8(a, a->cap + 10);
+    void **p = &a->d[a->n];
+    if (p) *p = *x;
+    a->n++;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B5D8);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
