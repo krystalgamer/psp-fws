@@ -2700,9 +2700,47 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AAAC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _Z6clamp4RK4vec4ff);
 
+#if FW_VERSION == 100
+extern "C" float *func_0008ABE8(float *out, float *v, float s) {
+    float a, b, c, t;
+    t = v[0];
+    a = s < t ? s : t;
+    t = v[1];
+    b = s < t ? s : t;
+    t = v[2];
+    c = s < t ? s : t;
+    t = v[3];
+    s = s < t ? s : t;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = s;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ABE8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" float *func_0008AC5C(float *out, float *v, float s) {
+    float a, b, c, t;
+    t = v[0];
+    a = t < s ? s : t;
+    t = v[1];
+    b = t < s ? s : t;
+    t = v[2];
+    c = t < s ? s : t;
+    t = v[3];
+    s = t < s ? s : t;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = s;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AC5C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ACD0);
 

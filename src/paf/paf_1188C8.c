@@ -297,9 +297,47 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119130);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", _Z6clamp4RK4vec4ff);
 
+#if FW_VERSION == 100
+extern "C" float *func_0011926C(float *out, float *v, float s) {
+    float a, b, c, t;
+    t = v[0];
+    a = s < t ? s : t;
+    t = v[1];
+    b = s < t ? s : t;
+    t = v[2];
+    c = s < t ? s : t;
+    t = v[3];
+    s = s < t ? s : t;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = s;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011926C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" float *func_001192E0(float *out, float *v, float s) {
+    float a, b, c, t;
+    t = v[0];
+    a = t < s ? s : t;
+    t = v[1];
+    b = t < s ? s : t;
+    t = v[2];
+    c = t < s ? s : t;
+    t = v[3];
+    s = t < s ? s : t;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = s;
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_001192E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119354);
 
