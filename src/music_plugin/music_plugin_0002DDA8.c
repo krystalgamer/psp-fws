@@ -435,7 +435,19 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E134);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F08C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F19C);
+extern s32 D_00062EC0;
+extern M2C_UNK D_0005E14C;
+s32 f_2F19C(void) __asm__("func_0002F19C");
+s32 f_2F19C(void) {
+    func_000208E8(D_00061834, -1);
+    if (D_00062EC0 != 0) {
+        func_0002A6A8(D_00062EC0, &D_0005E14C, 0x66);
+        D_00062EC0 = 0;
+    }
+    D_00062F1C = 0;
+    func_0002088C(D_00061834);
+    return 0;
+}
 
 s32 func_0002F210(void) {
     s32 temp_s1;

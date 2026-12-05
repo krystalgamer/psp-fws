@@ -46,5 +46,17 @@ void f_4FFA0(char *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004FD94", func_0004FFF8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD94", func_00050060);
+extern "C" void func_0004F7FC(char *, s32);
+void f_50060(char *arg0, s32 arg1) __asm__("func_00050060");
+
+void f_50060(char *arg0, s32 arg1) {
+    _ZN14Class_00060D70C2Ev((s32 **)arg0);
+    _ZN14Class_00060D58C2Ev((s32 **)(arg0 + 4));
+    func_0004F7FC(arg0 + 8, arg1);
+    *(char **)arg0 = (char *)&D_00060B50;
+    *(char **)(arg0 + 4) = (char *)&D_00060B50 + 0x30;
+    *(char **)(arg0 + 8) = (char *)&D_00060B50 + 0x48;
+    *(s32 *)(arg0 + 0x3C) = 0;
+    *(s32 *)(arg0 + 0x40) = 0;
+}
 #endif

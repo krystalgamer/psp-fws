@@ -9,7 +9,21 @@ extern "C" s32 func_000363AC(void *arg0);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000325F8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_0003266C);
+extern "C" s32 D_0005E618;
+void func_0003266C(void *a0) {
+    char *arg0 = (char *)a0;
+    s32 *p;
+    s32 v;
+    func_0003245C(arg0);
+    *(char **)arg0 = (char *)&D_0005E618;
+    *(s32 *)(arg0 + 0x80) = 1;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema((char *)&D_0005E5A8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x84) = p;
+}
 
 Class_00062130_b3::~Class_00062130_b3() {
 }
