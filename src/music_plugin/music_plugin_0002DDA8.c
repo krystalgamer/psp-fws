@@ -378,7 +378,20 @@ extern "C" s32 func_0002EA88(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EB08);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EC9C);
+extern "C" void func_0002F19C(void);
+extern "C" char D_00062E00[];
+
+extern "C" s32 func_0002EC9C(void) {
+    s32 r = 0x9609;
+    if (__builtin_expect(D_00062E80 != 0, 0)) {
+        func_0002F19C();
+        func_0002EA88(D_00062E00);
+        func_0002EA88(D_00062E00 - 0x80);
+        D_00062E80 = 0;
+        r = 0;
+    }
+    return r;
+}
 
 struct E2ED00 { s32 id; s32 key; u8 flag; };
 extern struct E2ED00 D_00061B28[];
