@@ -490,7 +490,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00017820);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A7E0);
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B378);
+#endif
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF658);
+INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF65C);
+INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF660);
+INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF664);
 #endif
 
 #if FW_VERSION < 282
@@ -499,6 +508,38 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF668);
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF66C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF670);
+#endif
+
+#if FW_VERSION == 100
+extern "C" int h3A7E0(void *, float) __asm__("func_0003A7E0");
+extern "C" void h3F1(void) __asm__("func_0003A538");
+extern "C" void h3F2(void) __asm__("func_0003A56C");
+extern "C" void h3F3(void) __asm__("func_0003A5D4");
+extern "C" void h3F4(void) __asm__("func_0003A4EC");
+extern "C" void h3F5(void) __asm__("func_0003A6B0");
+extern "C" void h3F6(void) __asm__("func_0003A720");
+extern const float k3b1 __asm__("D_000FF658");
+extern const float k3b2 __asm__("D_000FF65C");
+extern const float k3b3 __asm__("D_000FF660");
+extern const float k3b4 __asm__("D_000FF664");
+int h3B378(char *a0) __asm__("func_0003B378");
+int h3B378(char *a0) {
+    register char *self __asm__("$11") = a0;
+    void (*p)(void);
+    float f;
+    switch (*(u32 *) (self + 0x10)) {
+    case 1: f = k3b1; p = h3F1; break;
+    case 2: f = k3b2; p = h3F2; break;
+    case 3: f = k3b3; p = h3F3; break;
+    case 4: f = k3b1; p = h3F4; break;
+    case 5: f = k3b4; p = h3F5; break;
+    case 6: f = k3b3; p = h3F6; break;
+    default: return 0;
+    }
+    register void (*fn)(void) __asm__("$10") = p;
+    __asm__ volatile("" :: "r"(fn));
+    return h3A7E0(self, f);
+}
 #endif
 
 #if FW_VERSION == 250
@@ -523,10 +564,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000EB0C0);
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000ECE40);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF674);
 #endif
 
 #if FW_VERSION < 201
