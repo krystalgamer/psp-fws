@@ -215,7 +215,22 @@ s32 func_000EA2D8(struct Unk_func_000EA2D8_0 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
+#if FW_VERSION == 100
+s32 a_func_0008B9EC(...) __asm__("func_0008B9EC");
+s32 h0EA314(void **arg0, s32 arg1, s32 arg2) __asm__("func_000EA314");
+s32 h0EA314(void **arg0, s32 arg1, s32 arg2) {
+    a_func_0008B9EC();
+    if (arg1 != 0xE) {
+
+    } else {
+        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
+        func_000EB508(arg0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EA314);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

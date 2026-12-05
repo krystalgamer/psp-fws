@@ -433,7 +433,29 @@ void h11F1F0(void *p) {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F1F0);
 #endif
 
+#if FW_VERSION == 100
+s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
+void h11F22C(void **arg0) __asm__("func_0011F22C");
+void h11F22C(void **arg0) {
+    void *temp_s0;
+    void *var_a0;
+    void *var_v0;
+
+    var_a0 = *arg0;
+    var_v0 = M2C_FIELD(var_a0, void **, 4);
+    if (var_v0 != var_a0) {
+        do {
+            temp_s0 = M2C_FIELD(var_v0, void **, 4);
+            a_sce_paf_private_free2(var_v0);
+            var_a0 = *arg0;
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_a0);
+    }
+    a_sce_paf_private_free2(var_a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F22C);
+#endif
 #endif
 
 #if FW_VERSION == 282
