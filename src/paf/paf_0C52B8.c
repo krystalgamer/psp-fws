@@ -1360,8 +1360,21 @@ void func_000CB824(s32 arg0) {
     func_000C9B0C(arg0);
 }
 
+#if FW_VERSION == 100
+struct V_6741 { float x, y; s32 z; float w; char b; };
+extern "C" void c_4540C_6741(void *) __asm__("func_000C9B0C");
+extern "C" void scePaf_6741C662(V_6741 *self, float x, float y) {
+    self->x = x;
+    self->y = y;
+    self->z = 0;
+    self->w = 1.0f;
+    self->b = 0;
+    c_4540C_6741(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_6741C662);
 
+#endif
 #if FW_VERSION < 200
 void paf::MessageBox::SetColor(float r, float g, float b, float a) {
     s32 p = *(s32 *) ((u8 *) this + 0x88);
@@ -3102,7 +3115,36 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007D804);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void c_A4810(void *, s32, s32, s32) __asm__("func_000BF2C4");
+extern "C" void c_50EC8(void *, void *) __asm__("func_000D5608");
+extern "C" s32 c_Sema(char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" void c_A46F8(void *, void *, void *) __asm__("func_000BF1AC");
+extern "C" char D_001999F0[], D_001999FC[];
+struct S_677D0 {
+    char *vt;
+    s32 p4;
+    char f8[12];
+    char f14[12];
+    s32 f20, f24;
+    char f28[8];
+    char f30;
+};
+extern "C" void func_0007B88C(S_677D0 *self, s32 a1) {
+    char t[16];
+    c_A4810(self, a1, 0x1000, 0);
+    self->vt = (char *)&D_00199A10;
+    c_50EC8(self->f8, t);
+    c_50EC8(self->f14, t);
+    self->f20 = 0;
+    self->f24 = c_Sema(D_001999F0, 0x100, 1, 1, 0);
+    s32 *sp_ = &self->f24;
+    c_A46F8(self->f28, sp_, D_001999FC);
+    self->f30 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B88C);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D50E0);
