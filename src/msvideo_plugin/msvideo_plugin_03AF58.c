@@ -33,7 +33,57 @@ s32 func_0003AF58(void **arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 q_42330(void *, s32, void *) __asm__("func_00042330");
+extern "C" s32 q_3AFC4(void **a0, s32 a1, s32 *a2) __asm__("func_0003AFC4");
+extern "C" s32 q_3AFC4(void **a0, s32 a1, s32 *a2) {
+    register s32 r __asm__("$3") = 0x2003;
+    s32 buf[4];
+    void *o = *a0;
+    if (*(s32 *)o != 0) {
+        if (a1 == 0) {
+            r = 6;
+        } else {
+            s32 t = q_42330(o, a1, buf);
+            r = 0x2002;
+            if (t == 0) {
+                r = 0;
+                *a2 = buf[0];
+            }
+        }
+    }
+    return r;
+}
+#else
+#if FW_VERSION == 100
+extern "C" s32 q_3A404(u8 **a0, s32 a1, s32 *a2) __asm__("func_0003A404");
+extern "C" s32 q_3A404(u8 **a0, s32 a1, s32 *a2) {
+    u8 *o = *a0;
+    s32 r = 0x2003;
+    if (*(s32 *)(o + 0xCC) != 0) {
+        u32 n = *(u16 *)(o + 0xDC);
+        u32 i = 0;
+        *a2 = 0;
+        if (n != 0) {
+            s32 *p = *(s32 **)(o + 0xE0);
+            do {
+                s32 v = *p;
+                i++;
+                if (__builtin_expect(v == a1, 0)) {
+                    *a2 = 1;
+                    return 0;
+                }
+                p++;
+            } while (i < n);
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003AFC4);
+#endif
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B020);
 
