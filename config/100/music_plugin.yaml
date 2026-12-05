@@ -242,6 +242,7 @@ segments:
       - [0x4B478, c, music_plugin_04B3F8]
       - [0x4B508, c, music_plugin_04B488]
       - [0x4B5FC, c, music_plugin_0004B57C]
+      - [0x4B9B0, c, music_plugin_0004B930]
       - [0x4C310, c, music_plugin_0004C290]
       - [0x4C3FC, c, music_plugin_0004C37C]
       - [0x4C8DC, c, music_plugin_0004C85C]
