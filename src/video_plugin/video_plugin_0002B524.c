@@ -1142,7 +1142,24 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044588);
 
 __asm__(".globl _ZTV14Class_00044588\n_ZTV14Class_00044588 = D_00044588 - 8\n");
 
+#if FW_VERSION == 100
+extern "C" s32 *g_0002F30C(s32) __asm__("func_0002F30C");
+extern "C" s32 sce_paf_private_fopen(char *, const char *);
+extern "C" s32 *f_0002DF54(char *a0) __asm__("func_0002DF54");
+extern "C" s32 *f_0002DF54(char *a0) {
+    s32 *o = g_0002F30C(4);
+    if (o == 0) return 0;
+    s32 f = sce_paf_private_fopen(a0, "r");
+    o[0] = f;
+    if (f == 0) {
+        sce_paf_private_free((s32)o);
+        return 0;
+    }
+    return o;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DF54);
+#endif
 
 s32 func_0002DFC8(s32 *arg0) {
     s32 var_s1;
