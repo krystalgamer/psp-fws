@@ -1500,7 +1500,21 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf10MessageBox8SetColorEffff);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00072600);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void c_CB92C_h(char *) __asm__("func_000C9B0C");
+extern "C" void dCB92C(char *p, float a, float b) __asm__("func_000CB92C");
+extern "C" void dCB92C(char *p, float a, float b) {
+    float *q = (float *)(p + 0x60);
+    *q = a;
+    q[3] = 1.0f;
+    q[1] = b;
+    *(u8 *)(p + 0x70) = 0;
+    *(s32 *)(q + 2) = 0;
+    c_CB92C_h(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CB92C);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_09AC6844);
