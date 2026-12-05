@@ -149,7 +149,25 @@ s32 func_00035B14(s32 arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 q_3E6F4(void *) __asm__("func_0003E6F4");
+extern "C" s32 q_35B88(u8 *a0, s32 *a1) __asm__("func_00035B88");
+extern "C" s32 q_35B88(u8 *a0, s32 *a1) {
+    register s32 r __asm__("$7") = 0x2003;
+    if (*(s32 *)(a0 + 0xA0) != 0) {
+        u8 *o = *(u8 **)(a0 + 0x294);
+        if (o != 0 && *(s32 *)(o + 0x84) == 0) {
+            r = 0;
+            *a1 = *(s32 *)(a0 + 0xB8);
+        } else {
+            r = q_3E6F4(a0 + 0x178);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00035B88);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -204,7 +222,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043E10);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004405C);
 
+#if FW_VERSION == 100
+extern "C" s32 q_440BC(u32 *a0, u32 *a1, u32 a2, u32 a3) __asm__("func_000440BC");
+extern "C" s32 q_440BC(u32 *a0, u32 *a1, u32 a2, u32 a3) {
+    s32 r;
+    u32 lo = *a1;
+    u32 borrow = 0;
+    u32 d = lo - a3;
+    if (lo < a3) borrow = 1;
+    u32 hi = *a0;
+    u32 sub = a2 + borrow;
+    r = 0x500D;
+    if (hi >= sub) {
+        *a0 = hi - sub;
+        r = 0;
+        *a1 = d;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000440BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000440F8);
 

@@ -14,7 +14,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B5BC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B618);
 
+#if FW_VERSION == 100
+extern "C" s32 q_3B618(void *, s32, void *) __asm__("func_0003B618");
+extern "C" s32 q_3B68C(void *a0, u8 *a1) __asm__("func_0003B68C");
+extern "C" s32 q_3B68C(void *a0, u8 *a1) {
+    u8 buf[0x20];
+    s32 r = q_3B618(a0, 0, buf);
+    if (r == 0) {
+        *(s32 *)(a1 + 0) = *(s32 *)(buf + 0);
+        *(s32 *)(a1 + 4) = *(s32 *)(buf + 8);
+        *(u16 *)(a1 + 8) = *(u16 *)(buf + 0x10);
+        *(s32 *)(a1 + 0xC) = *(s32 *)(buf + 0x14);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B68C);
+#endif
 
 #if FW_VERSION < 201
 s32 func_0003B6DC(s32 arg0, s32 *arg1) {
@@ -37,7 +53,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B6DC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void q_3A288(void *, void *, u32) __asm__("func_0003A288");
+extern "C" s32 q_2E820(u8 *a0, void *a1) __asm__("func_0002E820");
+extern "C" s32 q_2E820(u8 *a0, void *a1) {
+    register s32 r __asm__("$7") = 0x2003;
+    u8 *o = *(u8 **)(a0 + 0x24);
+    if (o != 0) {
+        u32 n = *(u32 *)o;
+        if (n >= 0xC) {
+            void *p = *(void **)(o + 0xC);
+            if (__builtin_expect(p != 0, 0)) {
+                q_3A288(a1, p, n - 0xC);
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002E820);
+#endif
 
 s32 func_0002E878(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -320,7 +356,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003DC3C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 q_30BF0(u8 *a0, s32 a1, void **a2) __asm__("func_00030BF0");
+extern "C" s32 q_30BF0(u8 *a0, s32 a1, void **a2) {
+    u32 n = *(u32 *)(a0 + 0x18);
+    u32 i = 0;
+    if (n != 0) {
+        void **p = (void **)(a0 + 0x1C);
+        do {
+            u8 *o = (u8 *)*p;
+            i++;
+            p++;
+            if (o != 0 && *(s32 *)(o + 0x14) == a1) {
+                *a2 = o;
+                return 0;
+            }
+        } while (i < n);
+    }
+    return 0x2002;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00030BF0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00030C38);
 #endif
