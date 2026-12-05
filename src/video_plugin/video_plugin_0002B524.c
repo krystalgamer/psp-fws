@@ -1895,7 +1895,13 @@ extern "C" void func_00034CE0(s32 a0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034CE0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void q34D24(void) __asm__("func_00034D24");
+extern "C" void q34D24(void) {
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034D24);
+#endif
 
 Class_00044E20::~Class_00044E20() {
     D_00046378 = 0;
