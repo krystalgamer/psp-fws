@@ -179,14 +179,9 @@ vec4 operator*(vec4 const &a, vec4 const &b) {
 }
 #else
 #if FW_VERSION == 100
-struct V4_A4B28 { float x, y, z, w; };
-V4_A4B28 fn_000BF5DC(const V4_A4B28 &b, const V4_A4B28 &c) __asm__("func_000BF5DC");
-V4_A4B28 fn_000BF5DC(const V4_A4B28 &b, const V4_A4B28 &c) {
-    V4_A4B28 r;
-    r.x = b.x * c.x;
-    r.y = b.y * c.y;
-    r.z = b.z * c.z;
-    r.w = b.w * c.w;
+static inline void v4set(float *r, float x, float y, float z, float w) { r[0] = x; r[1] = y; r[2] = z; r[3] = w; }
+extern "C" float *func_000BF5DC(float *r, float *a, float *b) {
+    v4set(r, a[0] * b[0], a[1] * b[1], a[2] * b[2], a[3] * b[3]);
     return r;
 }
 #else
@@ -278,20 +273,7 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118E14);
 
-#if FW_VERSION == 100
-struct V4_8A854 { float x, y, z, w; };
-V4_8A854 fn_00118ED8(const V4_8A854 &a, const V4_8A854 &b, float t) __asm__("func_00118ED8");
-V4_8A854 fn_00118ED8(const V4_8A854 &a, const V4_8A854 &b, float t) {
-    V4_8A854 r;
-    r.x = (b.x - a.x) * t + a.x;
-    r.y = (b.y - a.y) * t + a.y;
-    r.z = (b.z - a.z) * t + a.z;
-    r.w = a.w;
-    return r;
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
 
@@ -311,20 +293,7 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011905C);
 
-#if FW_VERSION == 100
-struct V4_8AAAC { float x, y, z, w; };
-V4_8AAAC fn_00119130(const V4_8AAAC &a, const V4_8AAAC &b, float t) __asm__("func_00119130");
-V4_8AAAC fn_00119130(const V4_8AAAC &a, const V4_8AAAC &b, float t) {
-    V4_8AAAC r;
-    r.x = (b.x - a.x) * t + a.x;
-    r.y = (b.y - a.y) * t + a.y;
-    r.z = (b.z - a.z) * t + a.z;
-    r.w = (b.w - a.w) * t + a.w;
-    return r;
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119130);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", _Z6clamp4RK4vec4ff);
 
@@ -369,11 +338,21 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119B58);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119BD0);
 
+#if FW_VERSION == 100
+extern "C" void g_00119BD0_4(void *, s32, void *, float) __asm__("func_00119BD0");
+extern "C" void *func_00119CB4(void *r, s32 b, void *v) { g_00119BD0_4(r, b, v, ((float *) v)[3]); return r; }
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119CB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119CE0);
 
+#if FW_VERSION == 100
+extern "C" void g_00119CE0_4(void *, s32, void *, float) __asm__("func_00119CE0");
+extern "C" void *func_00119D78(void *r, s32 b, void *v) { g_00119CE0_4(r, b, v, ((float *) v)[3]); return r; }
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119D78);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119DA4);
 

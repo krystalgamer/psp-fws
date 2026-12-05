@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -225,9 +226,33 @@ INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_001991F0);
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00196C78);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000C58FC(u32 *s) {
+    s[0] = 0;
+    s[1] = 0;
+    ((u16 *) s)[4] = 0;
+    ((u16 *) s)[5] = 0;
+    ((u16 *) s)[6] = 0;
+    *(float *) &s[4] = 14.0f;
+    func_0006DAD8((s32) s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C58FC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000C5950(u32 *s) {
+    s[0] = 0;
+    s[1] = 0;
+    ((u16 *) s)[4] = 0;
+    ((u16 *) s)[5] = 0;
+    ((u16 *) s)[6] = 0;
+    *(float *) &s[4] = 14.0f;
+    func_0006DAD8((s32) s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5950);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C59A4);
 

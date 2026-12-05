@@ -45,7 +45,14 @@ void scePaf_C8E7B03F(s32 arg0) {
     D_001A7DE0 = arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" void g_15939BB8() __asm__("scePaf_15939BB8");
+extern "C" void g_8D736C8F(s32) __asm__("scePaf_8D736C8F");
+extern "C" void sceCccSetCTable_s203(s32 a, s32 b) __asm__("sceCccSetCTable");
+extern "C" void sceCccSetCTable_s203(s32 a, s32 b) { g_15939BB8(); g_8D736C8F(b); }
+#else
 INCLUDE_ASM("nonmatchings/paf_12038C", sceCccSetCTable);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_12038C", scePaf_15939BB8);
 

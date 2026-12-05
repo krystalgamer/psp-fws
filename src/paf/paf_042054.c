@@ -132,7 +132,35 @@ s32 paf::Image::Convert32() {
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042D64);
 
+#if FW_VERSION == 100
+extern "C" void func_00043608(void *, s32);
+struct V12808 { s32 *data; s32 n; };
+struct O12808 { char pad[0x90]; V12808 v; };
+extern "C" void func_00042DF4(O12808 *o, s32 x) {
+    V12808 *v = &o->v;
+    s32 n = v->n;
+    func_00043608(v, n + 1);
+    s32 *d = o->v.data;
+    d += n;
+    *d = x;
+}
+#else
+#if FW_VERSION == 100
+extern "C" void func_00043608(void *, s32);
+struct V12808 { s32 *data; s32 n; };
+struct O12808 { char pad[0x90]; V12808 v; };
+extern "C" void func_00042DF4(O12808 *o, s32 x) {
+    V12808 *v = &o->v;
+    s32 n = v->n;
+    func_00043608(v, n + 1);
+    s32 *d = o->v.data;
+    d += n;
+    *d = x;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042DF4);
+#endif
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042E48);
 

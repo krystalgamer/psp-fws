@@ -285,7 +285,52 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010259C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A5880);
 
+#if FW_VERSION == 100
+extern char vtA[] __asm__("D_0019BE48");
+extern char vtB[] __asm__("D_0016EE58");
+struct C26Sub {
+    char *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+void h1026B4(s32 arg0, void *a1) __asm__("func_001026B4");
+void h1026B4(s32 arg0, void *a1) {
+    char *p = (char *) arg0;
+    C26Sub *sub = (C26Sub *) (p + 8);
+    s32 i;
+    sub->vt = vtB;
+    *(void **)(p + 4) = a1;
+    sub->f4 = 1;
+    sub->f8 = 1;
+    sub->fC = 0x1110140;
+    sub->f10 = 0;
+    *(char **)p = vtA;
+    s32 *q = (s32 *)(p + 0x28);
+    for (i = 31; i != -1; i--) {
+        func_0000C344(q, 0);
+        q++;
+    }
+    q = (s32 *)(p + 0xA8);
+    for (i = 31; i != -1; i--) {
+        func_0000C344(q, 0);
+        q++;
+    }
+    *(s32 *)(p + 0x1C) = 0;
+    *(s32 *)(p + 0x20) = 0;
+    *(s32 *)(p + 0x1A8) = 0;
+    *(s32 *)(p + 0x24) = 4;
+    s32 *r = (s32 *)(p + 0x128);
+    s32 j;
+    for (j = 31; j >= 0; j--) {
+        *r = 0;
+        r++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001026B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010279C);
 
@@ -730,7 +775,28 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104680);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001047A0);
 
+#if FW_VERSION == 100
+extern "C" void func_001048B8(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    char *p;
+    switch (arg1) {
+    case 1:
+        p = arg0 + 0x20;
+        break;
+    case 2:
+        p = arg0 + 0x3E0;
+        break;
+    case 3:
+        p = arg0 + 0x7A0;
+        break;
+    default:
+        (*(void (**)(char *))(*(char **)arg0 + 0x28))(arg0);
+        return;
+    }
+    ((paf::PhSPrim *) p)->paf::PhSPrim::SetStyle(arg2, *(vec4 const *) arg3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001048B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
 

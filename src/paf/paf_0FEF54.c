@@ -406,7 +406,16 @@ void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1) {
     }
 }
 #else
+#if FW_VERSION == 100
+void func_00101850(struct Unk_func_00101850_0 *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        s32 t = arg1 == 0;
+        sceAtracSetLoopNum(arg0->unk8, t - 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101850);
+#endif
 #endif
 
 void func_0010187C(struct Unk_func_0010187C_0 *arg0) {

@@ -99,11 +99,37 @@ s32 func_000414B8_v100(s32 a0, u32 a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000414B8);
 #endif
 
+#if FW_VERSION == 100
+void func_000414F8(u8 *arg0, u32 arg1, s32 arg2) {
+    if (arg1 < *(u32 *) (arg0 + 0xAC0)) {
+        *(*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20) &= 0xF;
+        if (arg2 == 1) {
+            *(*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20) |= 0x10;
+        } else if (__builtin_expect(arg2 != 0, 0)) {
+            *(*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20) |= 0x20;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000414F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_0005A548);
 
+#if FW_VERSION == 100
+void func_000415B4(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    if (arg1 < *(u32 *) (arg0 + 0xAC0)) {
+        *(u16 *) (*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20 + 0x14) = arg2;
+        *(u8 *) (*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20 + 0x16) = arg3;
+        *(u8 *) (*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20 + 0x17) = arg4;
+        *(u8 *) (*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20 + 0x18) = arg5;
+        *(u8 *) (*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20 + 0x19) = arg6;
+        *(u32 *) (*(u8 **) (arg0 + 0xAB8) + arg1 * 0x20 + 0x1C) |= 4;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000415B4);
+#endif
 
 void func_00041618(void *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *temp_v0;

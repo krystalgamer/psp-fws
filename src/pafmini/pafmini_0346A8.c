@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
@@ -1943,9 +1944,33 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7640);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7650);
 
+#if FW_VERSION == 100
+extern "C" void func_000411FC(u32 *s) {
+    s[0] = 0;
+    s[1] = 0;
+    ((u16 *) s)[4] = 0;
+    ((u16 *) s)[5] = 0;
+    ((u16 *) s)[6] = 0;
+    *(float *) &s[4] = 14.0f;
+    func_00059A5C((s32) s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000411FC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00041250(u32 *s) {
+    s[0] = 0;
+    s[1] = 0;
+    ((u16 *) s)[4] = 0;
+    ((u16 *) s)[5] = 0;
+    ((u16 *) s)[6] = 0;
+    *(float *) &s[4] = 14.0f;
+    func_00059A5C((s32) s);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041250);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000412A4);
 
