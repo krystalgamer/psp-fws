@@ -56,7 +56,20 @@ extern "C" void func_00021ADC_d(s32 a0, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021ADC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00021B08(char *a0) {
+    char *p = a0 + 0x44;
+    func_000250D4(p);
+    register s32 one __asm__("$2") = 1;
+    register char *o __asm__("$5") = *(char **)(a0 + 0x40);
+    a0[0x5D] = one;
+    (*(void (**)(char *))(*(char **)o + 0x18))(o);
+    func_000250F0(p);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021B08);
+#endif
 
 s32 func_00021B64(void *arg0) {
     void *temp_s1;

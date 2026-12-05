@@ -1133,11 +1133,47 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D2A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D318);
 
+#if FW_VERSION == 100
+extern "C" s32 q_f(char *a0, u32 a1) __asm__("func_0004D38C");
+extern "C" void q_c(char *, u32, s32) __asm__("func_0003CF0C");
+extern "C" s32 q_f(char *a0, u32 a1) {
+    s32 r = 7; s32 junk;
+    char *o = *(char **)(a0 + 0x108);
+    if (o) {
+        u32 t = *(u32 *)(o + 4);
+        r = 0x2002;
+        if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xC4)) {
+            q_c(a0 + 0xB4, a1 - t, junk);
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D38C);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 q_g(char *a0, u32 a1) __asm__("func_0003E96C");
+extern "C" void q_d(char *, u32, s32) __asm__("func_0004B6EC");
+extern "C" s32 q_g(char *a0, u32 a1) {
+    s32 r = 7; s32 junk;
+    char *o = *(char **)(a0 + 0x108);
+    if (o) {
+        u32 t = *(u32 *)(o + 0);
+        r = 0x2002;
+        if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xA0)) {
+            q_d(a0 + 0x90, a1 - t, junk);
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003E96C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
