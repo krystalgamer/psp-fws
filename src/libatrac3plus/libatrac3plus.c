@@ -1432,7 +1432,39 @@ INCLUDE_RODATA("nonmatchings/libatrac3plus", D_000038A4);
 INCLUDE_RODATA("nonmatchings/libatrac3plus", D_000038B4);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+int func_00002A78(AtracInfo *info) {
+    u32 *w = (u32 *) info;
+    u32 end, a;
+
+    switch (w[0x34 / 4]) {
+    case 1:
+        return -1;
+    case 0:
+        return 0;
+    case 2:
+        end = w[0x2C / 4] + w[0x3C / 4];
+        if (w[0x28 / 4] < end) {
+            return (end - w[0x28 / 4]) / w[8 / 4];
+        }
+        return 0;
+    case 3:
+c3:
+        return func_00002D4C(info);
+    case 4:
+c4:
+        return func_00002D84((s32) info);
+    case 5:
+        a = w[0xC / 4];
+        if (w[0x1C / 4] >= a) {
+            goto c4;
+        }
+        goto c3;
+    default:
+        return 0;
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/libatrac3plus", func_00002A78);
 #endif
 
