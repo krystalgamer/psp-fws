@@ -482,11 +482,37 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025B8C);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void ctor_00025BF8(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00025BF8(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern int D_00126230;
+extern "C" void func_00025BF8(int *self, int *ctx, u8 flag) {
+    ctor_00025BF8(self, ctx);
+    int c = *ctx;
+    self[0] = (int)&D_00126230;
+    *(u8 *)(self + 7) = flag;
+    asg_00025BF8(self + 5, (void *)(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025BF8);
+#endif
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void ctor_00025C54(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00025C54(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern int D_00126230;
+extern "C" void func_00025C54(int *self, int *ctx, u8 flag) {
+    ctor_00025C54(self, ctx);
+    int c = *ctx;
+    self[0] = (int)&D_00126230;
+    *(u8 *)(self + 7) = flag;
+    asg_00025C54(self + 5, (void *)(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025C54);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025CB0);
 

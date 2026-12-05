@@ -659,7 +659,16 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170858);
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_0017085C);
 
+#if FW_VERSION == 100
+extern "C" char *func_00031FA4(s32);
+extern "C" void func_0003200C(s32 arg0) {
+    char *s = func_00031FA4(arg0);
+    sce_paf_private_printf("%s", s);
+    ::PSJS_Free(s);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003200C);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003555C);
