@@ -3754,6 +3754,7 @@
   "D_0010FC2C": "extern void *D_0010FC2C;",
   "D_000D1410": "extern char D_000D1410[];",
   "D_000E1ED0": "extern s32 D_000E1ED0;",
-  "D_000D82D0": "extern M2C_UNK D_000D82D0;"
+  "D_000D82D0": "extern M2C_UNK D_000D82D0;",
+  "D_000D7C38": "extern M2C_UNK D_000D7C38;"
  }
 }

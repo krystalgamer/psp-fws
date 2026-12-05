@@ -297,6 +297,18 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
 
+#if FW_VERSION == 100
+extern "C" float r1_D62D4(void *, float, float) __asm__("func_000D5D08");
+extern "C" float r2_D62D4(void *, float, float) __asm__("func_000D6338");
+extern "C" float r3_D62D4(char *t, float a, float b) __asm__("func_000D62D4");
+extern "C" float r3_D62D4(char *t, float a, float b) {
+    s32 n = (s32)r1_D62D4(t, a, b);
+    float x = *(float *)(t + 0x10);
+    for (; n > 0; n--) x = r2_D62D4(t, x, b);
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D62D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6338);
