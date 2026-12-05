@@ -1407,7 +1407,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E64C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E694);
 
+#if FW_VERSION == 100
+extern const char D_000D2004[];
+extern "C" void *fo1E788(const char *, const char *) __asm__("sce_paf_private_fopen");
+extern "C" void er1E788(s32) __asm__("func_000376A4");
+extern "C" void rf1E788(void *, void *, void *) __asm__("png_set_read_fn");
+extern "C" void rd1E788(void *, void *, void *) __asm__("func_0001E5F8");
+extern "C" void func_0001E788(char *o, const char **path) {
+    const char *name = *path;
+    void *fp = fo1E788(name, D_000D2004);
+    *(void **) (o + 0x20) = fp;
+    if (fp == 0) {
+        er1E788(5);
+        register s32 one __asm__("$3") = 1;
+        *(u8 *) o = one;
+        png_destroy_read_struct(o + 4, o + 8, o + 0xC);
+        return;
+    }
+    rf1E788(*(void **) (o + 4), fp, (void *) rd1E788);
+    o[0x10] = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E788);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E80C);
 
@@ -1435,7 +1457,19 @@ void func_0001E940(struct Unk_func_0001E940_0 *arg0) {
     func_00023AC0(arg0->unk4);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 png_get_tRNS(s32, s32, s32, s32, s32 *);
+extern "C" s32 func_0001E95C(s32 *o, s32 p, s32 q) {
+    s32 sp0;
+    s32 r = 0;
+    if (func_00020070(o[1], (Unk_func_00020070_1 *) o[2], 0x10) != 0) {
+        r = png_get_tRNS(o[1], o[2], p, q, &sp0);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E95C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E9D0);
 

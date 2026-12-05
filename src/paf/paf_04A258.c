@@ -2304,7 +2304,19 @@ void func_00052C24(struct Unk_func_00052C24_0 *arg0) {
     func_000A15C8(arg0->unk4);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 png_get_tRNS(s32, s32, s32, s32, s32 *);
+extern "C" s32 func_00052C40(s32 *o, s32 p, s32 q) {
+    s32 sp0;
+    s32 r = 0;
+    if (func_0009DB78(o[1], (Unk_func_0009DB78_1 *) o[2], 0x10) != 0) {
+        r = png_get_tRNS(o[1], o[2], p, q, &sp0);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052C40);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052CB4);
 
