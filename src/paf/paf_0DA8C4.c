@@ -308,7 +308,24 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
 
+#if FW_VERSION == 100
+struct y57048T { float a, b, c, d; };
+struct y57048U { char *p; float f; };
+extern "C" void y57048a(y57048T *, char *, char *) __asm__("func_001199AC");
+extern "C" void y57048b(void *, y57048U *) __asm__("func_000DBC50");
+extern "C" void y57048c(char *a, char *b, void *c) __asm__("func_000DB788");
+extern "C" void y57048c(char *a, char *b, void *c) {
+    y57048T t;
+    y57048U u;
+    y57048a(&t, a + 0x390, b + 0x2D0);
+    *(float *)(b + 0x1F8) = t.c;
+    u.p = b;
+    u.f = t.c + *(float *)(b + 0x1F4);
+    y57048b(c, &u);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB788);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB7F0);
 

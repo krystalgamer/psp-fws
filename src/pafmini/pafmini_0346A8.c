@@ -1020,7 +1020,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005558C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void x556C4d(s32) __asm__("sceGuEnable");
+extern "C" void x556C4e(s32) __asm__("sceGuDisable");
+extern "C" void x556C4a(void) __asm__("func_0005558C");
+extern "C" s32 x556C4b(void *, float, float, float, float) __asm__("func_0008EC24");
+extern "C" s32 x556C4c(char *self, void **o, float *v) __asm__("func_000556C4");
+extern "C" s32 x556C4c(char *self, void **o, float *v) {
+    x556C4a();
+    if (*o) {
+        if (x556C4b(*o, v[0], v[1], v[2], v[3]) == 0) {
+            x556C4d(9);
+            return 1;
+        }
+    }
+    x556C4e(9);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000556C4);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -7823,11 +7842,70 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005AFB0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B034);
 
+#if FW_VERSION == 100
+extern char x5B0B8a[] __asm__("D_00105508");
+extern char x5B0B8b[] __asm__("D_000D1930");
+extern "C" void x5B0B8c(void *) __asm__("func_00049968");
+extern "C" void x5B0B8d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void x5B0B8e(char *self) __asm__("func_0005B0B8");
+extern "C" void x5B0B8e(char *self) {
+    *(char **)self = x5B0B8a;
+    void **p = (void **)(self + 0x35C);
+    for (s32 i = 9; i >= 0; i--) {
+        x5B0B8c(*p);
+        p++;
+    }
+    x5B0B8c(*(void **)(self + 0x384));
+    *(char **)(self + 0x348) = x5B0B8b;
+    x5B0B8d(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B0B8);
+#endif
 
+#if FW_VERSION == 100
+extern char x5B154a[] __asm__("D_00105508");
+extern char x5B154b[] __asm__("D_000D1930");
+extern "C" void x5B154c(void *) __asm__("func_00049968");
+extern "C" void x5B154d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void x5B154e(char *self) __asm__("func_0005B154");
+extern "C" void x5B154e(char *self) {
+    *(char **)self = x5B154a;
+    void **p = (void **)(self + 0x35C);
+    for (s32 i = 9; i >= 0; i--) {
+        x5B154c(*p);
+        p++;
+    }
+    x5B154c(*(void **)(self + 0x384));
+    *(char **)(self + 0x348) = x5B154b;
+    x5B154d(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B154);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void x5B1F0f(void *) __asm__("_ZdlPv");
+extern char x5B1F0a[] __asm__("D_00105508");
+extern char x5B1F0b[] __asm__("D_000D1930");
+extern "C" void x5B1F0c(void *) __asm__("func_00049968");
+extern "C" void x5B1F0d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void x5B1F0e(char *self) __asm__("func_0005B1F0");
+extern "C" void x5B1F0e(char *self) {
+    *(char **)self = x5B1F0a;
+    void **p = (void **)(self + 0x35C);
+    for (s32 i = 9; i >= 0; i--) {
+        x5B1F0c(*p);
+        p++;
+    }
+    x5B1F0c(*(void **)(self + 0x384));
+    *(char **)(self + 0x348) = x5B1F0b;
+    x5B1F0d(self);
+    x5B1F0f(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005B1F0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8450);
 
