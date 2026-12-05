@@ -79,7 +79,17 @@ void func_00024E24() {
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E24);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00024E74() {
+    s32 *s = D_001A4E30;
+    if (__builtin_expect(s != 0, 0)) {
+        sceKernelDeleteSema(*s);
+        _ZdlPv(s);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024E74);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C97C", _Z9PSJS_ExecRK11PSJSContext);

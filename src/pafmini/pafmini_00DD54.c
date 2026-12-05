@@ -21,7 +21,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F204_v100);
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DD8C);
 #else
+#if FW_VERSION == 100
+extern "C" void a0F3F0(s32, s32) __asm__("func_0000F3F0");
+extern "C" void func_0000DDF4(s32 a, s32 b) {
+    s32 p = func_0000DE70(a, b);
+    if (__builtin_expect(p != 0, 1)) {
+        a0F3F0(a, p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DDF4);
+#endif
 #endif
 
 #if FW_VERSION == 250
@@ -2923,7 +2933,17 @@ extern "C" void func_0001ECFC() {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ECFC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001ED4C() {
+    s32 *s = D_0010F1B8;
+    if (__builtin_expect(s != 0, 0)) {
+        sceKernelDeleteSema(*s);
+        _ZdlPv(s);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ED4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ED90);
 
@@ -6877,7 +6897,18 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012808);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001285C);
 
+#if FW_VERSION == 100
+extern "C" void d128F8(void ***pp) __asm__("func_000128F8");
+extern "C" void d128F8(void ***pp) {
+    void **p = *pp;
+    if (__builtin_expect(p != 0, 0)) {
+        ((void (*)(void **)) ((void **) *p)[0x10 / 4])(p);
+    }
+    *pp = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000128F8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image6UnLoadEv);
 
