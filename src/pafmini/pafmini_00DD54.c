@@ -6785,7 +6785,26 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031EE4);
 
+#if FW_VERSION == 100
+struct VT_31F28 { int pad[9]; int (*fn)(void *, int, void *); };
+struct O_31F28 { VT_31F28 *vt; };
+struct I_31F28 { int a; int type; O_31F28 *obj; };
+void *nf_31F28(const void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+void as_31F28(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+int func_00031F28_s(I_31F28 **p, const void *ctx, int idx, void *out) __asm__("func_00031F28");
+int func_00031F28_s(I_31F28 **p, const void *ctx, int idx, void *out) {
+    I_31F28 *v = *p;
+    if (v != 0 && v->type == 9) {
+        return v->obj->vt->fn(v->obj, idx, out);
+    }
+    if (out != 0) {
+        as_31F28(out, nf_31F28(ctx));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031F28);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031FA8);
 

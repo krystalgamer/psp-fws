@@ -1631,7 +1631,26 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000325C8);
 #endif
 
+#if FW_VERSION == 100
+struct VT_351A0 { int pad[9]; int (*fn)(void *, int, void *); };
+struct O_351A0 { VT_351A0 *vt; };
+struct I_351A0 { int a; int type; O_351A0 *obj; };
+void *nf_351A0(const void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+void as_351A0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+int func_000351A0_s(I_351A0 **p, const void *ctx, int idx, void *out) __asm__("func_000351A0");
+int func_000351A0_s(I_351A0 **p, const void *ctx, int idx, void *out) {
+    I_351A0 *v = *p;
+    if (v != 0 && v->type == 9) {
+        return v->obj->vt->fn(v->obj, idx, out);
+    }
+    if (out != 0) {
+        as_351A0(out, nf_351A0(ctx));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000351A0);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003268C);
