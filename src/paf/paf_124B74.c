@@ -405,7 +405,26 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_00125288);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_001252D0);
 
+#if FW_VERSION == 100
+extern "C" s32 xa12549C(s32, s32) __asm__("func_0012203C");
+s32 h0012549C(char *self, s32 *o1, s32 *o2) __asm__("func_0012549C");
+s32 h0012549C(char *self, s32 *o1, s32 *o2) {
+    char *p = *(char **)(self + 0xDB4);
+    s32 x = *(s16 *)(p + 0x32);
+    s32 y = *(s16 *)(p + 0x30);
+    if (x > 0) {
+        x = xa12549C(*(s32 *)(p + 0x1C) + y, x);
+    }
+    if (y > 0) {
+        y = xa12549C(*(s32 *)(p + 0x1C), y);
+    }
+    if (o1) *o1 = y;
+    if (o2) *o2 = x;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_0012549C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_124B74", D_0019D43C);
 
