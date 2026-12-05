@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -15,7 +15,34 @@ INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000176EC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_00017768);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000177DC);
+extern "C" s32 func_000175EC(void);
+extern "C" s32 func_000177DC(void) {
+    s32 r = 0x14;
+    switch (func_000175EC()) {
+    case 0x2030: r = 5; break;
+    case 0x100282E: r = 0xA; break;
+    case 0x10028B9: r = 0xC; break;
+    case 0x4002900: r = 0x10; break;
+    case 0x10055AA: r = 0xE; break;
+    case 0x10055FF: r = 0xF; break;
+    case 0x400A900: r = 0x11; break;
+    case 0x400AA00: r = 0x12; break;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000178C0);
+extern "C" s32 func_000178C0(void) {
+    s32 r = 0;
+    switch (func_000175EC()) {
+    case 0x2030:
+    case 0x100282E:
+    case 0x10028B9:
+    case 0x4002900: r = 0xAC44; break;
+    case 0x10055AA:
+    case 0x10055FF: r = 0xBB80; break;
+    case 0x400A900:
+    case 0x400AA00: r = 0x17700; break;
+    }
+    return r;
+}
 #endif
