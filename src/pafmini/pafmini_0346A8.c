@@ -6606,7 +6606,28 @@ extern "C" void func_000566A8_s92(int *r) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000566A8);
 #endif
 
+#if FW_VERSION == 100
+extern M2C_UNK D_000D82C0;
+extern "C" void d6D418(void *arg0) __asm__("func_0006D418");
+extern "C" void d6D418(void *arg0) {
+    s32 temp_v0;
+    void *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, void **, 0x34);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D82C0;
+    if (temp_v1 != NULL) {
+        temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
+        M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
+        if (temp_v0 <= 0) {
+            register void **vt __asm__("$2") = *(void ***) temp_v1;
+            ((void (*)(void *)) vt[1])(temp_v1);
+        }
+    }
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006D418);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D8000);
 

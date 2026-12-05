@@ -1150,13 +1150,62 @@ void h88218(s32 *self) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088218);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void d88280(void *arg0, s32 arg1) __asm__("func_00088280");
+extern "C" void d88280(void *arg0, s32 arg1) {
+    if (arg0 != NULL) {
+        u8 *t = *(u8 **) ((u8 *) arg0 + 0x4C);
+        if (t != 0) {
+            u8 *v = t + arg1 * 0x34;
+            *(s32 *) (v + 0) = 0;
+            *(s32 *) (v + 0x14) = 0;
+            *(s32 *) (v + 0x18) = 0;
+            *(s32 *) (v + 0x1C) = 0;
+            *(s32 *) (v + 0x20) = 0;
+            *(s32 *) (v + 0x24) = 0;
+            *(s32 *) (v + 0x28) = 0;
+            *(s32 *) (v + 0x2C) = 0;
+            *(s32 *) (v + 0x30) = 0;
+            *(s32 *) (v + 4) = 0;
+            *(s32 *) (v + 8) = 0;
+            *(s32 *) (v + 0xC) = 0;
+            *(s32 *) (v + 0x10) = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088280);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000882DC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void d88354(void *arg0) __asm__("func_00088354");
+extern "C" void d88354(void *arg0) {
+    if (arg0 != NULL) {
+        s32 a1 = M2C_FIELD(arg0, s32 *, 0x4C);
+        if (a1 != 0) {
+            s32 i = 0;
+            s32 off = 0;
+            if (M2C_FIELD(arg0, s32 *, 0x44) > 0) {
+                register s32 n __asm__("$2");
+                do {
+                    func_0008841C(arg0, a1 + off);
+                    i++;
+                    off += 0x34;
+                    n = M2C_FIELD(arg0, s32 *, 0x44);
+                    if (i >= n) break;
+                    a1 = M2C_FIELD(arg0, s32 *, 0x4C);
+                } while (1);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088354);
+#endif
 
 void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1) {
     s32 temp_v0;
@@ -1169,7 +1218,42 @@ void func_000883DC(struct Unk_func_000883DC_0 *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void d8841C(void *arg0, void *arg1) __asm__("func_0008841C");
+extern "C" void d8841C(void *arg0, void *arg1) {
+    s32 temp_a0;
+    s32 temp_a0_2;
+    s32 temp_a0_3;
+    s32 temp_a0_4;
+
+    if (arg0 != NULL) { if (arg1 != NULL) {
+        temp_a0 = M2C_FIELD(arg1, s32 *, 0x18);
+        if (temp_a0 != 0) {
+            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0);
+            M2C_FIELD(arg1, s32 *, 0x18) = 0;
+        }
+        temp_a0_2 = M2C_FIELD(arg1, s32 *, 0x20);
+        if (temp_a0_2 != 0) {
+            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0_2);
+            M2C_FIELD(arg1, s32 *, 0x20) = 0;
+        }
+        temp_a0_3 = M2C_FIELD(arg1, s32 *, 0x28);
+        if (temp_a0_3 != 0) {
+            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0_3);
+            M2C_FIELD(arg1, s32 *, 0x28) = 0;
+        }
+        temp_a0_4 = M2C_FIELD(arg1, s32 *, 0x30);
+        if (temp_a0_4 != 0) {
+            M2C_FIELD(arg0, M2C_UNK (**)(s32), 0x38)(temp_a0_4);
+            M2C_FIELD(arg1, s32 *, 0x30) = 0;
+        }
+        M2C_FIELD(arg1, s32 *, 0) = 0;
+    }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008841C);
+#endif
 
 s32 func_000884E8(struct Unk_func_000884E8_0 *arg0, struct Unk_func_000884E8_1 *arg1) {
     s32 var_a2;
