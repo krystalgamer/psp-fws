@@ -227,7 +227,19 @@ s32 hF0E94(char *o, s32 id, s32 v) {
     return xSetI_F0E94(o, id, v);
 }
 
-INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
+extern "C" s32 hF0EE4(u8 *self, s32 id, bool *out0) __asm__("func_000F0EE4");
+extern "C" s32 hF0EE4(u8 *self, s32 id, bool *out0) {
+    register bool *out __asm__("$6") = out0;
+    register s32 r __asm__("$3") = 0;
+    if (id == 0x30) {
+        *(u8 *)out = self[0x330];
+    } else if (id == 0x31) {
+        *(u8 *)out = self[0x331];
+    } else {
+        r = (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
+    }
+    return r;
+}
 
 extern "C" s32 xGetI_F0F30(void *, s32, s32 *) __asm__("_ZN3paf8PhWidget8GetStyleEiRi");
 s32 hF0F30(char *o, s32 id, s32 *out) __asm__("func_000F0F30");

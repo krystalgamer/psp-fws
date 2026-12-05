@@ -645,7 +645,22 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068EE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F38);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out0) {
+    register bool *out __asm__("$6") = out0;
+    register s32 r __asm__("$3") = 0;
+    if (id == 0x30) {
+        *(u8 *)out = self[0x330];
+    } else if (id == 0x31) {
+        *(u8 *)out = self[0x331];
+    } else {
+        r = (s32) _ZN3paf8PhWidget8GetStyleEiRb(self, id, out);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F88);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int g_00068FD4(int *, int, int *) __asm__("_ZN3paf8PhWidget8GetStyleEiRi");
