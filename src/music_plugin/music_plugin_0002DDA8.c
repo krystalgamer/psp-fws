@@ -368,7 +368,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EB08);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EC9C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002ED00);
+struct E2ED00 { s32 id; s32 key; u8 flag; };
+extern struct E2ED00 D_00061B28[];
+extern "C" s32 func_0002ED00(s32 arg0, s32 arg1) {
+    s32 i = 0;
+    u8 k = arg1;
+    while (D_00061B28[i].id != -1) {
+        if (D_00061B28[i].key == arg0 && D_00061B28[i].flag == k) break;
+        i++;
+    }
+    return D_00061B28[i].id;
+}
 
 s32 func_0002ED6C(void) {
     s32 var_v1;

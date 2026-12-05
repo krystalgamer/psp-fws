@@ -83,7 +83,17 @@ extern "C" s32 func_0005349C(s32 *arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_052F7C", func_000534E0);
+extern "C" s32 func_000534E0(s32 *arg0) {
+    s32 r = 4;
+    if (arg0[9] >= 0) {
+        func_0002DC5C(arg0 + 10);
+        arg0[0xF] = 0x10005;
+        func_0002DA7C(arg0 + 0xC, 1);
+        func_0002DC98((s32)(arg0 + 10));
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060CE8);
 
