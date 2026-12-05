@@ -1682,7 +1682,24 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00002CFC);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern const char D_000025EC[];
+extern "C" s32 func_0000808C(void);
+extern "C" void func_00002CFC(s32);
+extern "C" void func_0000363C(paf::View *v) {
+    if (*(s32 *)((char *)v + 0xE8) != 0 && func_0000808C() != 0) {
+        D_00045A1C = 1;
+        paf::View::Argument a = v->GetArg(D_000025EC);
+        s32 r = a;
+        ((Str_00001834 *)a.str)->~Str_00001834();
+        func_00002CFC(r);
+        return;
+    }
+    func_00002690();
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000363C);
+#endif
 #endif
 
 #if FW_VERSION == 103
