@@ -568,7 +568,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B2D94);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 extern "C" s32 xAE478a(u8 *, s32, bool) __asm__("func_00069234");
-extern "C" s32 xAE478b(s32, s32, bool) __asm__("func_000CE728");
+extern "C" s32 func_000CE728(s32, s32, bool);
 extern "C" s32 func_000AE478(u8 *arg0, s32 sel, s32 v, bool w) {
     switch (sel) {
     case 0: xAE478a(arg0 + 0x20, v, w); break;
@@ -580,13 +580,13 @@ extern "C" s32 func_000AE478(u8 *arg0, s32 sel, s32 v, bool w) {
         if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0x1B0) + 0xC))(*(s32 *) (arg0 + 0x1B0), v, w);
         break;
     case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) xAE478b(*(s32 *) (arg0 + 0x280), v, w);
+        if (*(s32 *) (arg0 + 0x280) != 0) func_000CE728(*(s32 *) (arg0 + 0x280), v, w);
         break;
     case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) xAE478b(*(s32 *) (arg0 + 0x284), v, w);
+        if (*(s32 *) (arg0 + 0x284) != 0) func_000CE728(*(s32 *) (arg0 + 0x284), v, w);
         break;
     case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) xAE478b(*(s32 *) (arg0 + 0x288), v, w);
+        if (*(s32 *) (arg0 + 0x288) != 0) func_000CE728(*(s32 *) (arg0 + 0x288), v, w);
         break;
     case 7: xAE478a(arg0 + 0x8D0, v, w); break;
     case 8: xAE478a(arg0 + 0x1C0, v, w); break;
@@ -771,7 +771,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AE92C);
 
 #if FW_VERSION == 100
 extern "C" s32 xAEE50a(u8 *, s32, bool) __asm__("func_00069234");
-extern "C" s32 xAEE50b(s32, s32, bool) __asm__("func_000CE728");
+extern "C" s32 func_000CE728(s32, s32, bool);
 extern "C" s32 func_000AEE50(u8 *arg0, s32 sel, s32 v, bool w) {
     switch (sel) {
     case 0: xAEE50a(arg0 + 0x20, v, w); break;
@@ -783,13 +783,13 @@ extern "C" s32 func_000AEE50(u8 *arg0, s32 sel, s32 v, bool w) {
         if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0x1B0) + 0xC))(*(s32 *) (arg0 + 0x1B0), v, w);
         break;
     case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) xAEE50b(*(s32 *) (arg0 + 0x280), v, w);
+        if (*(s32 *) (arg0 + 0x280) != 0) func_000CE728(*(s32 *) (arg0 + 0x280), v, w);
         break;
     case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) xAEE50b(*(s32 *) (arg0 + 0x284), v, w);
+        if (*(s32 *) (arg0 + 0x284) != 0) func_000CE728(*(s32 *) (arg0 + 0x284), v, w);
         break;
     case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) xAEE50b(*(s32 *) (arg0 + 0x288), v, w);
+        if (*(s32 *) (arg0 + 0x288) != 0) func_000CE728(*(s32 *) (arg0 + 0x288), v, w);
         break;
     case 7: xAEE50a(arg0 + 0x8D0, v, w); break;
     case 8: xAEE50a(arg0 + 0x1C0, v, w); break;
@@ -1217,14 +1217,14 @@ struct W_145C { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_145C { char pad[0x1E8]; W_145C *w; };
 extern "C" V4_145C *ml_145C(V4_145C *, const V4_145C *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_145C *pl_145C(V4_145C *, const V4_145C *, const V4_145C *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_145C __asm__("D_0019C5D0");
-extern "C" void fn_2DD8_145C(Oo_145C *o, float *a, int, B_145C *b) __asm__("func_0011145C");
-extern "C" void fn_2DD8_145C(Oo_145C *o, float *a, int, B_145C *b) {
+extern const float D_0019C5D0;
+extern "C" void func_0011145C(Oo_145C *o, float *a, int, B_145C *b);
+extern "C" void func_0011145C(Oo_145C *o, float *a, int, B_145C *b) {
     V4_145C r0, r1, r2;
     V4_145C *c1 = &b->c1;
     W_145C *w = o->w;
     float t = a[4];
-    ml_145C(&r1, &b->c0, k_83_145C - t);
+    ml_145C(&r1, &b->c0, D_0019C5D0 - t);
     ml_145C(&r2, c1, t);
     pl_145C(&r0, &r1, &r2);
     w->v14(0x36, &r0);
@@ -1261,14 +1261,14 @@ struct W_1FCC { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_1FCC { char pad[0x1E8]; W_1FCC *w; };
 extern "C" V4_1FCC *ml_1FCC(V4_1FCC *, const V4_1FCC *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_1FCC *pl_1FCC(V4_1FCC *, const V4_1FCC *, const V4_1FCC *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_1FCC __asm__("D_0019C614");
-extern "C" void fn_3948_1FCC(Oo_1FCC *o, float *a, int, B_1FCC *b) __asm__("func_00111FCC");
-extern "C" void fn_3948_1FCC(Oo_1FCC *o, float *a, int, B_1FCC *b) {
+extern const float D_0019C614;
+extern "C" void func_00111FCC(Oo_1FCC *o, float *a, int, B_1FCC *b);
+extern "C" void func_00111FCC(Oo_1FCC *o, float *a, int, B_1FCC *b) {
     V4_1FCC r0, r1, r2;
     V4_1FCC *c1 = &b->c1;
     W_1FCC *w = o->w;
     float t = a[4];
-    ml_1FCC(&r1, &b->c0, k_83_1FCC - t);
+    ml_1FCC(&r1, &b->c0, D_0019C614 - t);
     ml_1FCC(&r2, c1, t);
     pl_1FCC(&r0, &r1, &r2);
     w->v14(0x32, &r0);
@@ -1284,14 +1284,14 @@ struct W_206C { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_206C { char pad[0x1E8]; W_206C *w; };
 extern "C" V4_206C *ml_206C(V4_206C *, const V4_206C *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_206C *pl_206C(V4_206C *, const V4_206C *, const V4_206C *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_206C __asm__("D_0019C618");
-extern "C" void fn_39E8_206C(Oo_206C *o, float *a, int, B_206C *b) __asm__("func_0011206C");
-extern "C" void fn_39E8_206C(Oo_206C *o, float *a, int, B_206C *b) {
+extern const float D_0019C618;
+extern "C" void func_0011206C(Oo_206C *o, float *a, int, B_206C *b);
+extern "C" void func_0011206C(Oo_206C *o, float *a, int, B_206C *b) {
     V4_206C r0, r1, r2;
     V4_206C *c1 = &b->c1;
     W_206C *w = o->w;
     float t = a[4];
-    ml_206C(&r1, &b->c0, k_83_206C - t);
+    ml_206C(&r1, &b->c0, D_0019C618 - t);
     ml_206C(&r2, c1, t);
     pl_206C(&r0, &r1, &r2);
     w->v14(0x33, &r0);
@@ -1307,14 +1307,14 @@ struct W_210C { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_210C { char pad[0x1E8]; W_210C *w; };
 extern "C" V4_210C *ml_210C(V4_210C *, const V4_210C *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_210C *pl_210C(V4_210C *, const V4_210C *, const V4_210C *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_210C __asm__("D_0019C61C");
-extern "C" void fn_3A88_210C(Oo_210C *o, float *a, int, B_210C *b) __asm__("func_0011210C");
-extern "C" void fn_3A88_210C(Oo_210C *o, float *a, int, B_210C *b) {
+extern const float D_0019C61C;
+extern "C" void func_0011210C(Oo_210C *o, float *a, int, B_210C *b);
+extern "C" void func_0011210C(Oo_210C *o, float *a, int, B_210C *b) {
     V4_210C r0, r1, r2;
     V4_210C *c1 = &b->c1;
     W_210C *w = o->w;
     float t = a[4];
-    ml_210C(&r1, &b->c0, k_83_210C - t);
+    ml_210C(&r1, &b->c0, D_0019C61C - t);
     ml_210C(&r2, c1, t);
     pl_210C(&r0, &r1, &r2);
     w->v14(0x34, &r0);
@@ -1330,14 +1330,14 @@ struct W_21AC { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_21AC { char pad[0x1E8]; W_21AC *w; };
 extern "C" V4_21AC *ml_21AC(V4_21AC *, const V4_21AC *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_21AC *pl_21AC(V4_21AC *, const V4_21AC *, const V4_21AC *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_21AC __asm__("D_0019C620");
-extern "C" void fn_3B28_21AC(Oo_21AC *o, float *a, int, B_21AC *b) __asm__("func_001121AC");
-extern "C" void fn_3B28_21AC(Oo_21AC *o, float *a, int, B_21AC *b) {
+extern const float D_0019C620;
+extern "C" void func_001121AC(Oo_21AC *o, float *a, int, B_21AC *b);
+extern "C" void func_001121AC(Oo_21AC *o, float *a, int, B_21AC *b) {
     V4_21AC r0, r1, r2;
     V4_21AC *c1 = &b->c1;
     W_21AC *w = o->w;
     float t = a[4];
-    ml_21AC(&r1, &b->c0, k_83_21AC - t);
+    ml_21AC(&r1, &b->c0, D_0019C620 - t);
     ml_21AC(&r2, c1, t);
     pl_21AC(&r0, &r1, &r2);
     w->v14(0x35, &r0);
@@ -1537,8 +1537,8 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 d113D7C(void *arg0, void *arg1, s32 arg2) __asm__("func_00113D7C");
-extern "C" s32 d113D7C(void *arg0, void *arg1, s32 arg2) {
+extern "C" s32 func_00113D7C(void *arg0, void *arg1, s32 arg2);
+extern "C" s32 func_00113D7C(void *arg0, void *arg1, s32 arg2) {
     void *t;
     if (arg2 != 0x1A) {
         return -1;
@@ -1555,7 +1555,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D7C);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00113DE4(char *p, s32 id, s32 v) __asm__("func_00113DE4");
+extern "C" s32 func_00113DE4(char *p, s32 id, s32 v);
 s32 func_00113DE4(char *p, s32 id, s32 v) {
     if (id == 0x4C) return ((paf::PhSRender *)(p + 0x1B0))->SetStyle(6, v);
     return (*(s32 (**)(void *, s32, s32))(*(char **)p + 0x10))(p, id, v);
@@ -1617,12 +1617,12 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113E28);
 
 #if FW_VERSION == 100
 extern "C" s32 x13F58a(u8 *, s32, bool) __asm__("func_00069234");
-extern "C" s32 x13F58b(s32, s32, bool) __asm__("func_000CE728");
+extern "C" s32 func_000CE728(s32, s32, bool);
 extern "C" s32 func_00113F58(u8 *arg0, s32 sel, s32 v, bool w) {
     switch (sel) {
     case 0x19: x13F58a(arg0 + 0x20, v, w); break;
     case 0x1A:
-        if (*(s32 *) (arg0 + 0xE0) != 0) x13F58b(*(s32 *) (arg0 + 0xE0), v, w);
+        if (*(s32 *) (arg0 + 0xE0) != 0) func_000CE728(*(s32 *) (arg0 + 0xE0), v, w);
         break;
     case 0x1C: x13F58a(arg0 + 0xF0, v, w); break;
     case 0x1D: x13F58a(arg0 + 0x350, v, w); break;
@@ -1682,12 +1682,12 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00114158);
 
 #if FW_VERSION == 100
 extern "C" s32 x1448Ca(u8 *, s32, bool) __asm__("func_00069234");
-extern "C" s32 x1448Cb(s32, s32, bool) __asm__("func_000CE728");
+extern "C" s32 func_000CE728(s32, s32, bool);
 extern "C" s32 func_0011448C(u8 *arg0, s32 sel, s32 v, bool w) {
     switch (sel) {
     case 0x19: x1448Ca(arg0 + 0x20, v, w); break;
     case 0x1A:
-        if (*(s32 *) (arg0 + 0xE0) != 0) x1448Cb(*(s32 *) (arg0 + 0xE0), v, w);
+        if (*(s32 *) (arg0 + 0xE0) != 0) func_000CE728(*(s32 *) (arg0 + 0xE0), v, w);
         break;
     case 0x1C: x1448Ca(arg0 + 0xF0, v, w); break;
     case 0x1D: x1448Ca(arg0 + 0x350, v, w); break;
@@ -1783,14 +1783,14 @@ struct W_5DC4 { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_5DC4 { char pad[0x1E8]; W_5DC4 *w; };
 extern "C" V4_5DC4 *ml_5DC4(V4_5DC4 *, const V4_5DC4 *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_5DC4 *pl_5DC4(V4_5DC4 *, const V4_5DC4 *, const V4_5DC4 *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_5DC4 __asm__("D_0019CCD8");
-extern "C" void fn_7740_5DC4(Oo_5DC4 *o, float *a, int, B_5DC4 *b) __asm__("func_00115DC4");
-extern "C" void fn_7740_5DC4(Oo_5DC4 *o, float *a, int, B_5DC4 *b) {
+extern const float D_0019CCD8;
+extern "C" void func_00115DC4(Oo_5DC4 *o, float *a, int, B_5DC4 *b);
+extern "C" void func_00115DC4(Oo_5DC4 *o, float *a, int, B_5DC4 *b) {
     V4_5DC4 r0, r1, r2;
     V4_5DC4 *c1 = &b->c1;
     W_5DC4 *w = o->w;
     float t = a[4];
-    ml_5DC4(&r1, &b->c0, k_83_5DC4 - t);
+    ml_5DC4(&r1, &b->c0, D_0019CCD8 - t);
     ml_5DC4(&r2, c1, t);
     pl_5DC4(&r0, &r1, &r2);
     w->v14(0x46, &r0);
@@ -1806,14 +1806,14 @@ struct W_5E64 { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_5E64 { char pad[0x1E8]; W_5E64 *w; };
 extern "C" V4_5E64 *ml_5E64(V4_5E64 *, const V4_5E64 *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_5E64 *pl_5E64(V4_5E64 *, const V4_5E64 *, const V4_5E64 *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_5E64 __asm__("D_0019CCDC");
-extern "C" void fn_77E0_5E64(Oo_5E64 *o, float *a, int, B_5E64 *b) __asm__("func_00115E64");
-extern "C" void fn_77E0_5E64(Oo_5E64 *o, float *a, int, B_5E64 *b) {
+extern const float D_0019CCDC;
+extern "C" void func_00115E64(Oo_5E64 *o, float *a, int, B_5E64 *b);
+extern "C" void func_00115E64(Oo_5E64 *o, float *a, int, B_5E64 *b) {
     V4_5E64 r0, r1, r2;
     V4_5E64 *c1 = &b->c1;
     W_5E64 *w = o->w;
     float t = a[4];
-    ml_5E64(&r1, &b->c0, k_83_5E64 - t);
+    ml_5E64(&r1, &b->c0, D_0019CCDC - t);
     ml_5E64(&r2, c1, t);
     pl_5E64(&r0, &r1, &r2);
     w->v14(0x47, &r0);
@@ -1829,14 +1829,14 @@ struct W_5F04 { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Oo_5F04 { char pad[0x1E8]; W_5F04 *w; };
 extern "C" V4_5F04 *ml_5F04(V4_5F04 *, const V4_5F04 *, float) __asm__("_ZmlRK4vec4f");
 extern "C" V4_5F04 *pl_5F04(V4_5F04 *, const V4_5F04 *, const V4_5F04 *) __asm__("_ZplRK4vec4S1_");
-extern const float k_83_5F04 __asm__("D_0019CCE0");
-extern "C" void fn_7880_5F04(Oo_5F04 *o, float *a, int, B_5F04 *b) __asm__("func_00115F04");
-extern "C" void fn_7880_5F04(Oo_5F04 *o, float *a, int, B_5F04 *b) {
+extern const float D_0019CCE0;
+extern "C" void func_00115F04(Oo_5F04 *o, float *a, int, B_5F04 *b);
+extern "C" void func_00115F04(Oo_5F04 *o, float *a, int, B_5F04 *b) {
     V4_5F04 r0, r1, r2;
     V4_5F04 *c1 = &b->c1;
     W_5F04 *w = o->w;
     float t = a[4];
-    ml_5F04(&r1, &b->c0, k_83_5F04 - t);
+    ml_5F04(&r1, &b->c0, D_0019CCE0 - t);
     ml_5F04(&r2, c1, t);
     pl_5F04(&r0, &r1, &r2);
     w->v14(0x48, &r0);
@@ -1951,8 +1951,8 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116858);
 
 #if FW_VERSION == 100
 extern "C" void h116904(s32 *, s32) __asm__("func_00116904");
-extern "C" void h11689c(s32 *self) __asm__("func_0011689C");
-void h11689c(s32 *self) {
+extern "C" void func_0011689C(s32 *self);
+void func_0011689C(s32 *self) {
     if (self != 0) {
         if (self[0x13] != 0) {
             for (s32 i = 0; i < self[0x11]; i++) h116904(self, i);
@@ -2092,7 +2092,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011690C);
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-s32 func_000B8E04(s32 *p) __asm__("func_000B8E04");
+extern "C" s32 func_000B8E04(s32 *p);
 s32 func_000B8E04(s32 *p) {
     s32 r = 0;
     if (p[0x12] == 0) { p[0x12] = 1; } else { sce_paf_private_printf("FONTCACHE> already locked.\n"); r = -1; }
@@ -2103,7 +2103,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B8E04);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000B8E4C(s32 *p) __asm__("func_000B8E4C");
+extern "C" s32 func_000B8E4C(s32 *p);
 s32 func_000B8E4C(s32 *p) {
     s32 r = 0;
     if (p[0x12]) { p[0x12] = 0; } else { sce_paf_private_printf("FONTCACHE> already unlocked.\n"); r = -1; }
@@ -2241,8 +2241,8 @@ struct N_886C0 {
     s32 size;
     void *data;
 };
-extern "C" s32 f_886C0(S_886C0 *p, N_886C0 *n, s32 src, s32 size) __asm__("func_00116D44");
-extern "C" s32 f_886C0(S_886C0 *p, N_886C0 *n, s32 src, s32 size) {
+extern "C" s32 func_00116D44(S_886C0 *p, N_886C0 *n, s32 src, s32 size);
+extern "C" s32 func_00116D44(S_886C0 *p, N_886C0 *n, s32 src, s32 size) {
     if (!p) return -1;
     if (!n) return -1;
     if (n->data) p->release(n->data);
@@ -2270,8 +2270,8 @@ struct N_88790 {
     s32 size;
     void *data;
 };
-extern "C" s32 f_88790(S_886C0 *p, N_88790 *n, s32 src, s32 size) __asm__("func_00116E14");
-extern "C" s32 f_88790(S_886C0 *p, N_88790 *n, s32 src, s32 size) {
+extern "C" s32 func_00116E14(S_886C0 *p, N_88790 *n, s32 src, s32 size);
+extern "C" s32 func_00116E14(S_886C0 *p, N_88790 *n, s32 src, s32 size) {
     if (!p) return -1;
     if (!n) return -1;
     if (n->data) p->release(n->data);
@@ -2299,8 +2299,8 @@ struct N_88860 {
     s32 size;
     void *data;
 };
-extern "C" s32 f_88860(S_886C0 *p, N_88860 *n, s32 src, s32 size) __asm__("func_00116EE4");
-extern "C" s32 f_88860(S_886C0 *p, N_88860 *n, s32 src, s32 size) {
+extern "C" s32 func_00116EE4(S_886C0 *p, N_88860 *n, s32 src, s32 size);
+extern "C" s32 func_00116EE4(S_886C0 *p, N_88860 *n, s32 src, s32 size) {
     if (!p) return -1;
     if (!n) return -1;
     if (n->data) p->release(n->data);
@@ -2328,8 +2328,8 @@ struct N_88930 {
     s32 size;
     void *data;
 };
-extern "C" s32 f_88930(S_886C0 *p, N_88930 *n, s32 src, s32 size) __asm__("func_00116FB4");
-extern "C" s32 f_88930(S_886C0 *p, N_88930 *n, s32 src, s32 size) {
+extern "C" s32 func_00116FB4(S_886C0 *p, N_88930 *n, s32 src, s32 size);
+extern "C" s32 func_00116FB4(S_886C0 *p, N_88930 *n, s32 src, s32 size) {
     if (!p) return -1;
     if (!n) return -1;
     if (n->data) p->release(n->data);

@@ -97,7 +97,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
 #if FW_VERSION == 100
 extern char v0008A810[] __asm__("D_0012EA98");
 extern "C" void hWD2_0008A810(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-void func_0008A810(char *p) __asm__("func_0008A810");
+extern "C" void func_0008A810(char *p);
 void func_0008A810(char *p) {
     *(void **)p = v0008A810;
     hWD2_0008A810(p);
@@ -441,8 +441,8 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
 #if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void h1_E50D4(void *, void *) __asm__("_ZN3paf8PhWidget11RemoveChildEPKS0_");
-extern "C" void h2_E50D4(char *t, s32 ***c) __asm__("func_000E50D4");
-extern "C" void h2_E50D4(char *t, s32 ***c) {
+extern "C" void func_000E50D4(char *t, s32 ***c);
+extern "C" void func_000E50D4(char *t, s32 ***c) {
     s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x6B4) = 0;
@@ -481,17 +481,17 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5428);
 #endif
 
 #if FW_VERSION == 100
-void hE8714(paf::PhWidget *) __asm__("func_000E8714");
-void hE8898(paf::PhWidget *) __asm__("func_000E8898");
-int hE54F4(paf::PhWidget *self, int id, float v) __asm__("func_000E54F4");
-int hE54F4(paf::PhWidget *self, int id, float v) {
+extern "C" void func_000E8714(paf::PhWidget *);
+extern "C" void func_000E8898(paf::PhWidget *);
+extern "C" int func_000E54F4(paf::PhWidget *self, int id, float v);
+int func_000E54F4(paf::PhWidget *self, int id, float v) {
     if (id != 0x30)
         return self->SetStyle(id, v);
     int r = 0;
     if (v > 0.0f) {
         *(float *)((char *)self + 0x334) = v;
-        hE8714(self);
-        hE8898(self);
+        func_000E8714(self);
+        func_000E8898(self);
     }
     return r;
 }
@@ -967,7 +967,7 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
 #if FW_VERSION == 100
 extern char v0008E3F8[] __asm__("D_0019A7B8");
 extern "C" void hWD2_0008E3F8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-void func_0008E3F8(char *p) __asm__("func_0008E3F8");
+extern "C" void func_0008E3F8(char *p);
 void func_0008E3F8(char *p) {
     *(void **)p = v0008E3F8;
     hWD2_0008E3F8(p);

@@ -68,7 +68,7 @@ INCLUDE_ASM("nonmatchings/paf_01C97C", func_00024B9C);
 
 #if FW_VERSION == 100
 extern s32 *g24E24 __asm__("D_001A4E30");
-void func_00024E24() __asm__("func_00024E24");
+extern "C" void func_00024E24();
 void func_00024E24() {
     s32 *p = (s32 *)operator new(4);
     s32 s = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, 0);
@@ -240,8 +240,8 @@ struct SI_020D38;
 extern "C" void dec_020D38(SI_020D38 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 extern "C" void fr_020D38(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 struct Arr_020D38 { SI_020D38 **p; s32 n; };
-extern "C" void fn_020D38(Arr_020D38 *a) __asm__("func_000272B0");
-extern "C" void fn_020D38(Arr_020D38 *a) {
+extern "C" void func_000272B0(Arr_020D38 *a);
+extern "C" void func_000272B0(Arr_020D38 *a) {
     SI_020D38 **p = a->p;
     if (p) {
         s32 i = a->n - 1;
@@ -272,8 +272,8 @@ struct SI_020DBC;
 extern "C" void dec_020DBC(SI_020DBC *) __asm__("_ZN13psjsname_impl6DecRefEv");
 extern "C" void fr_020DBC(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 struct Arr_020DBC { SI_020DBC **p; s32 n; };
-extern "C" void fn_020DBC(Arr_020DBC *a) __asm__("func_00027334");
-extern "C" void fn_020DBC(Arr_020DBC *a) {
+extern "C" void func_00027334(Arr_020DBC *a);
+extern "C" void func_00027334(Arr_020DBC *a) {
     SI_020DBC **p = a->p;
     if (p) {
         s32 i = a->n - 1;

@@ -240,8 +240,8 @@ extern const float k_ED864b __asm__("D_0012F15C");
 struct V4_ED864 { float x, y, z, w; };
 struct VT_ED864 { char pad[0x74]; void (*f)(void *, s32, V4_ED864 *); };
 struct O_ED864 { VT_ED864 *vt; };
-extern "C" void dED864(char *p) __asm__("func_000ED864");
-extern "C" void dED864(char *p) {
+extern "C" void func_000ED864(char *p);
+extern "C" void func_000ED864(char *p) {
     float v = 0.0f;
     u32 fl = *(u32 *)(p + 0x350);
     if (fl & 1) {

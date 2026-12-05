@@ -377,8 +377,8 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CDF5C);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 h0C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) __asm__("func_000C961C");
-s32 h0C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
+extern "C" s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3);
+s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
     char *s = *(char **)(arg0 + 0xDB4);
     *arg3 = 0;
     *arg2 = 0;
@@ -406,17 +406,17 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_00125288);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_001252D0);
 
 #if FW_VERSION == 100
-extern "C" s32 xa12549C(s32, s32) __asm__("func_0012203C");
-s32 h0012549C(char *self, s32 *o1, s32 *o2) __asm__("func_0012549C");
-s32 h0012549C(char *self, s32 *o1, s32 *o2) {
+extern "C" s32 func_0012203C(s32, s32);
+extern "C" s32 func_0012549C(char *self, s32 *o1, s32 *o2);
+s32 func_0012549C(char *self, s32 *o1, s32 *o2) {
     char *p = *(char **)(self + 0xDB4);
     s32 x = *(s16 *)(p + 0x32);
     s32 y = *(s16 *)(p + 0x30);
     if (x > 0) {
-        x = xa12549C(*(s32 *)(p + 0x1C) + y, x);
+        x = func_0012203C(*(s32 *)(p + 0x1C) + y, x);
     }
     if (y > 0) {
-        y = xa12549C(*(s32 *)(p + 0x1C), y);
+        y = func_0012203C(*(s32 *)(p + 0x1C), y);
     }
     if (o1) *o1 = y;
     if (o2) *o2 = x;

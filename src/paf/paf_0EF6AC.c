@@ -53,8 +53,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000EFA00);
 
 #if FW_VERSION == 100
 extern const float D_0019B044;
-extern "C" void dEFB48(void *arg0, void *arg1) __asm__("func_000EFB48");
-extern "C" void dEFB48(void *arg0, void *arg1) {
+extern "C" void func_000EFB48(void *arg0, void *arg1);
+extern "C" void func_000EFB48(void *arg0, void *arg1) {
     float t = *(float *) ((u8 *) arg1 + 0x10);
     float v;
     if (t < D_0019B044) {
@@ -233,20 +233,20 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E3C);
 
 #if FW_VERSION == 100
 extern "C" s32 xSetI_F0E94(void *, s32, s32) __asm__("_ZN3paf8PhWidget8SetStyleEii");
-extern "C" void xF18E8(void *) __asm__("func_000F18E8");
+extern "C" void func_000F18E8(void *);
 s32 hF0E94(char *o, s32 id, s32 v) __asm__("func_000F0E94");
 s32 hF0E94(char *o, s32 id, s32 v) {
     if (id == 0xE) {
         *(s32 *)(o + 0x350) = v;
-        xF18E8(o);
+        func_000F18E8(o);
         (*(void (**)(char *))(*(char **)o + 0xC8))(o);
         return 0;
     }
     return xSetI_F0E94(o, id, v);
 }
 
-extern "C" s32 hF0EE4(u8 *self, s32 id, bool *out0) __asm__("func_000F0EE4");
-extern "C" s32 hF0EE4(u8 *self, s32 id, bool *out0) {
+extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out0);
+extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out0) {
     register bool *out __asm__("$6") = out0;
     register s32 r __asm__("$3") = 0;
     if (id == 0x30) {
@@ -360,8 +360,8 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000951B8);
 
 #if FW_VERSION == 100
 extern "C" s32 xDB230BE1(void *, s32, s32) __asm__("scePaf_DB230BE1");
-s32 hF14FC(char *o, s32 a, s32 b) __asm__("func_000F14FC");
-s32 hF14FC(char *o, s32 a, s32 b) {
+extern "C" s32 func_000F14FC(char *o, s32 a, s32 b);
+s32 func_000F14FC(char *o, s32 a, s32 b) {
     if ((u16)b == 8) {
         char *w = *(char **)(o + 0x670);
         return (*(s32 (**)(char *, s32, s32))(*(char **)w + 0xB0))(w, a, 0);

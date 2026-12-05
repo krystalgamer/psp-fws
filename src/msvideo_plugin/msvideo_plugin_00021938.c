@@ -45,11 +45,11 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00021938", D_00064B10);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_0002194C);
 
 #if FW_VERSION == 100
-void func_00021F70_2(s32, s32) __asm__("func_00021F70");
+extern "C" void func_00021F70(s32, s32);
 extern "C" void func_00021ADC_d(s32 a0, s32 a1, s32 a2, s32 a3) __asm__("func_00021ADC");
 extern "C" void func_00021ADC_d(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (!a2) {
-        func_00021F70_2(a0, a3);
+        func_00021F70(a0, a3);
     }
 }
 #else
@@ -82,8 +82,8 @@ s32 func_00021B64(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00021BA8_v100(s32 a0) __asm__("func_00021BA8");
-s32 func_00021BA8_v100(s32 a0) {
+extern "C" s32 func_00021BA8(s32 a0);
+s32 func_00021BA8(s32 a0) {
     ((CMutex *)(a0 + 0x44))->Lock();
     *(s32 *)(a0 + 0x64) = 1;
     ((CMutex *)(a0 + 0x44))->Unlock();
@@ -140,11 +140,11 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021DC0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 q_23408(void *) __asm__("func_00023408");
-extern "C" s32 q_21E2C(u8 *) __asm__("func_00021E2C");
-s32 q_21E2C(u8 *a) {
+extern "C" s32 func_00023408(void *);
+extern "C" s32 func_00021E2C(u8 *);
+s32 func_00021E2C(u8 *a) {
     ((CMutex *)(a + 0x44))->Lock();
-    q_23408(*(void **)(a + 0x40));
+    func_00023408(*(void **)(a + 0x40));
     *(s32 *)(a + 0x84) = (s32)(a + 0x80);
     *(s32 *)(a + 0x64) = 2;
     *(s32 *)(a + 0x6C) = -1;
@@ -235,13 +235,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00022190);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 q_rel_22218(void) __asm__("vshVaudioChRelease");
+extern "C" s32 vshVaudioChRelease(void);
 extern "C" s32 q_22218(u8 *) __asm__("func_00022218");
 s32 q_22218(u8 *a) {
     s32 r = 0;
     ((CMutex *)(a + 0x44))->Lock();
     if (a[0x5C] != 0) {
-        r = q_rel_22218();
+        r = vshVaudioChRelease();
         if (r == 0) { *(volatile u8 *)(a + 0x5C) = 0; }
     }
     ((CMutex *)(a + 0x44))->Unlock();

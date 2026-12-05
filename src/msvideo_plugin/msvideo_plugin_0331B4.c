@@ -1064,8 +1064,8 @@ void func_0002E62C(void *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002B070);
 
 #if FW_VERSION == 100
-extern "C" void func_0002B158_v100(s32 *a0, s32 *a1) __asm__("func_0002B158");
-void func_0002B158_v100(s32 *a0, s32 *a1) {
+extern "C" void func_0002B158(s32 *a0, s32 *a1);
+void func_0002B158(s32 *a0, s32 *a1) {
     if (a1[4] != a1[7]) {
         s32 x = a0[5];
         if (x == -1) a0[5] = 0;

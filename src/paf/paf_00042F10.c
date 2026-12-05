@@ -76,9 +76,9 @@ s32 paf::Image::Copy() {
 void *nw_375A0(unsigned int) __asm__("_Znwj");
 void ct_375A0(void *, int, int) __asm__("func_0004B580");
 int rg_375A0(void *, void *) __asm__("func_00042C70");
-int func_00037C84_s(void *self, int a, int b) __asm__("func_00037C84");
+extern "C" int func_00037C84(void *self, int a, int b);
 
-int func_00037C84_s(void *self, int a, int b) {
+int func_00037C84(void *self, int a, int b) {
     void *o = nw_375A0(0x14);
     ct_375A0(o, a, b);
     if (o) {

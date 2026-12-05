@@ -105,8 +105,8 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
 #if FW_VERSION == 100
 u32 a_12176c_f(char *) __asm__("func_0016B084");
 
-s32 h12176C(char *p, s32 n, u32 lim) __asm__("func_0012176C");
-s32 h12176C(char *p, s32 n, u32 lim) {
+extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
+s32 func_0012176C(char *p, s32 n, u32 lim) {
     s32 i = 0;
     if (n > 0) {
         do {
