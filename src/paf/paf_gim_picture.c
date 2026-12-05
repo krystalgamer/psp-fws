@@ -174,7 +174,12 @@ void sceGimPictureAnimate( SceGimPicture *picture, float step )
 
 INCLUDE_ASM("nonmatchings/paf_gim_picture", sceGimPictureActivate);
 
-INCLUDE_ASM("nonmatchings/paf_gim_picture", func_001177F0);
+void func_001177F0( SceGimPicture *picture, unsigned int mask, unsigned int value )
+{
+ if ( picture == 0 ) return ;
+ unsigned int *bits = (unsigned int *)( (char *)picture + 0x2C ) ;
+ *bits = ( *bits & ~mask ) | ( mask & value ) ;
+}
 
 int sceGimPictureGetEnableBits( SceGimPicture *picture )
 {

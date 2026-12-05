@@ -279,9 +279,23 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001024B4);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102510);
 
+#if FW_VERSION == 100
+void h10256C(paf::MiconPointee **p) __asm__("func_0010256C");
+void h10256C(paf::MiconPointee **p) {
+    if (*p != 0) (*p)->AddRef();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010256C);
+#endif
 
+#if FW_VERSION == 100
+void h10259C(paf::MiconPointee **p) __asm__("func_0010259C");
+void h10259C(paf::MiconPointee **p) {
+    if (*p != 0) (*p)->AddRef();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010259C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A5880);
 

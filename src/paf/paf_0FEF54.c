@@ -141,7 +141,17 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
 
+#if FW_VERSION == 100
+void *h0FFC8C(char *p) __asm__("func_000FFC8C");
+void *h0FFC8C(char *p) {
+    float a = *(float *)(p + 0x34);
+    float b = *(float *)(p + 0x38);
+    if (b <= a) return 0;
+    return p + 0x34;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC8C);
+#endif
 
 void func_000FFCB0(struct Unk_func_000FFCB0_0 *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;

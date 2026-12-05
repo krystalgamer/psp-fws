@@ -21,7 +21,12 @@ INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A150);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_00116998);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A1C8);
+void h15A1C8(s32 arg0) __asm__("func_0015A1C8");
+void h15A1C8(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_0015A330();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A1E8);
 

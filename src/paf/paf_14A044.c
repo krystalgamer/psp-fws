@@ -126,7 +126,16 @@ void _ZdaPv(void) {
     sce_paf_private_free();
 }
 
+#if FW_VERSION == 100
+void h14AE78(void) __asm__("func_0014AE78");
+void h14AE78(void) {
+    s32 v[2];
+    func_001083F0(D_001ABCF8, v);
+    sce_paf_private_printf(D_001A17D0, v[0], v[1]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014AE78);
+#endif
 
 s32 func_0014AEB0(void) {
     void *sp0;
@@ -216,7 +225,16 @@ s32 sce_paf_private_check_leak(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+void h14B20C(void) __asm__("func_0014B20C");
+void h14B20C(void) {
+    s32 v[2];
+    func_001083F0(D_001ABCFC, v);
+    sce_paf_private_printf(D_001A17D0, v[0], v[1]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014B20C);
+#endif
 
 s32 func_0014B244(void) {
     void *sp0;
@@ -427,7 +445,15 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0010977C);
 #endif
 #endif
 
+#if FW_VERSION == 100
+s32 h14CDBC(s32 a, s32 b, s32 c) __asm__("func_0014CDBC");
+s32 h14CDBC(s32 a, s32 b, s32 c) {
+    s32 t = b;
+    return func_0014CE08(a, &t, 3, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014CDBC);
+#endif
 
 #if FW_VERSION == 100
 void func_0014CE08(s32, s32, s32, s32) __asm__("func_0014CE08");

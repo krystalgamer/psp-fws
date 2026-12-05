@@ -9,9 +9,27 @@ void func_00106DCC(char *p, u8 v) { char *q = *(char **)(p + 0x1C); if (q != 0) 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DCC);
 #endif
 
+#if FW_VERSION == 100
+s32 h106DE4(char *o) __asm__("func_00106DE4");
+s32 h106DE4(char *o) {
+    s32 r = 0;
+    if (*(s32 *)(o + 0x1C) != 0) r = func_000D0888(*(s32 *)(o + 0x1C));
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106DE4);
+#endif
 
+#if FW_VERSION == 100
+s32 h106E1C(char *o) __asm__("func_00106E1C");
+s32 h106E1C(char *o) {
+    s32 r = 0;
+    if (*(s32 *)(o + 0x1C) != 0) r = func_000D0A50(*(s32 *)(o + 0x1C));
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106E1C);
+#endif
 
 void func_00106E54(struct Unk_func_00106E54_0 *arg0) {
     s32 temp_v0;

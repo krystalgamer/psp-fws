@@ -180,9 +180,17 @@ void func_0011347C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_0011347C);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156D54);
+int func_00156D54(char *m)
+{
+ if ( m == 0 ) return 0 ;
+ return *(int *)( m + 0x8 ) ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156D68);
+int func_00156D68(char *m)
+{
+ if ( m == 0 ) return 0 ;
+ return *(int *)( m + 0x3C ) ;
+}
 
 SceGmoLayer *func_00156D7C( SceGmoMaterial *material, int index )
 {

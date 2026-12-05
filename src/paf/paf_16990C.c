@@ -19,7 +19,18 @@ u32 func_0016990C(struct Unk_func_0016990C_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void h16991C(char *p) __asm__("func_0016991C");
+void h16991C(char *p) {
+    struct Unk_func_0016B04C_0 b;
+    char *q = *(char **)(p + 0x20);
+    b.unk0 = q[2] & 0x1F;
+    b.unk1 = q[3];
+    func_0016B04C(&b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16990C", func_0016991C);
+#endif
 
 #if FW_VERSION == 100
 void func_0016B084(void *) __asm__("func_0016B084");

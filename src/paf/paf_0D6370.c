@@ -656,7 +656,18 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA300);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA344);
 
+#if FW_VERSION == 100
+s32 h0DA384(char *o, s32 a, s32 b) __asm__("func_000DA384");
+s32 h0DA384(char *o, s32 a, s32 b) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32))(*(char **)o + 0x14))(o, b);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA384);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA3C0);
 

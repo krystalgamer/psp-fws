@@ -10977,6 +10977,13 @@ void func_000D0FC4(void *);
 void func_000C5A2C(void *);
 void func_00074964(void *p);
 void func_000CDFD8(void *p);
+void func_0015A330(void);
+s32 func_0014CE08(s32, s32 *, s32, s32);
+s32 func_000C6C48(s32);
+s32 func_000D0888(s32);
+s32 func_000D0A50(s32);
+void func_001083F0(s32, s32 *);
+extern const char D_001A17D0[];
 #ifdef __cplusplus
 }
 #endif

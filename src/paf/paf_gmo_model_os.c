@@ -22,6 +22,7 @@ void func_00152A7C( SceGmoModel *model );
 void func_00152C00( SceGmoModel *model, float step );
 void func_00152CB8( SceGmoModel *model );
 void sceGmoModelDraw( SceGmoModel *model );
+void func_00158B24( SceGmoMotion *motion, float frame );
 void func_00152E8C( SceGmoModel *model, int index, float delay );
 SceGmoBone *func_00153194( SceGmoModel *model, int index, SceGmoBone *bone, int flags );
 SceGmoPart *func_0015322C( SceGmoModel *model, int index, SceGmoPart *part, int flags );
@@ -128,7 +129,13 @@ const mat4 *func_00152E80( SceGmoModel *model )
  return &( model->m_world_matrix ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model_os", func_00152E8C);
+void func_00152E8C( SceGmoModel *model, int index, float delay )
+{
+ if ( model == 0 ) return ;
+ model->m_change_motion = delay ;
+ model->m_current_motion = index ;
+ func_00158B24( func_00153164( model, index ), 0.0f ) ;
+}
 
 int func_00152EC0( SceGmoModel *model )
 {
@@ -138,7 +145,12 @@ int func_00152EC0( SceGmoModel *model )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_model_os", func_00152ED4);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_model_os", func_00152F40);
+void *func_00152F40( SceGmoModel *model )
+{
+ if ( model == 0 ) return 0 ;
+ if ( !( model->m_flags & 8 ) ) return 0 ;
+ return (char *)model + 0x100 ;
+}
 
 void func_00152F64( SceGmoModel *model, int bits, int value )
 {

@@ -8,7 +8,7 @@
 #include "paf_gmo_private.h"
 
 _Bool func_00158158( SceGmoTexture *texture, SceGmoChunk *chunk );
-_Bool func_001583E0( SceGmoTexture *texture );
+int func_001583E0( SceGmoTexture *texture );
 
 SceGmoTexture *func_00157F90( SceGmoChunk *chunk )
 {
@@ -119,5 +119,9 @@ SceGimPicture *func_001583CC( SceGmoTexture *texture )
  return texture->m_picture ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_texture", func_001583E0);
+int func_001583E0( SceGmoTexture *texture )
+{
+ if ( texture == 0 ) return 0 ;
+ return func_0015B334( texture->m_picture ) ;
+}
 #endif
