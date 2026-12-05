@@ -727,7 +727,20 @@ extern "C" void n2_3D17C(char *t) {
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D17C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void n1_3D1E0(void *) __asm__("func_00001DB4");
+extern "C" void n2_3D1E0(char *t) __asm__("func_0003D1E0");
+extern "C" void n2_3D1E0(char *t) {
+    *(void **)t = &D_001270D8;
+    s32 ***o = *(s32 ****)(t + 0x18);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
+    n1_3D1E0(t + 4);
+    *(void **)t = &D_00126EC8;
+    _ZdlPv(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D1E0);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
