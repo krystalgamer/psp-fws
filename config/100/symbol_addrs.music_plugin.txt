@@ -754,3 +754,4 @@ _ZN14Class_0005F80014GetDescriptionEPci = 0x0003ECC4; // type:func
 _ZN14Class_0005F8009GetStringEiPci = 0x0003F098; // type:func
 _ZN14Class_0005F8009FindEntryEihPi = 0x0003EF04; // type:func
 _ZN14Class_0005F7C84LoadEv = 0x0003EC30; // type:func
+_ZN14Class_0005F7B84InitEPKvi = 0x0003EA34; // type:func
