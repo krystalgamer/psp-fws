@@ -94,7 +94,16 @@ extern "C" s32 func_00019308(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001934C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_000195E0);
+extern "C" s32 func_000195E0(void *arg0) {
+    s32 r = 0;
+    if (M2C_FIELD(arg0, void **, 0x10)) {
+        delete[] M2C_FIELD(arg0, char **, 0x10);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x8)) {
+        r = sceIoClose(M2C_FIELD(arg0, s32 *, 0x8));
+    }
+    return r;
+}
 
 s32 func_00019648(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);

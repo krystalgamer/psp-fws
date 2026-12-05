@@ -8,7 +8,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_000248FC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024970);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_000249E4);
+extern "C" s32 sce_paf_private_toupper(s32);
+extern "C" s32 func_000249E4(const char *arg0, const char *arg1) {
+    s32 a, b;
+    do {
+        a = sce_paf_private_toupper(*arg0++);
+        b = sce_paf_private_toupper(*arg1++);
+    } while (((a == b) & (a != 0)) && b != 0);
+    return a - b;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024A5C);
 
