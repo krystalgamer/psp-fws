@@ -178,7 +178,22 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication11CancelEventEPKNS_
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C4B8);
 #endif
 
+#if FW_VERSION == 100
+extern char D_001A5408[];
+extern "C" void ph3EF(void *) __asm__("_ZN3paf7PhEventC1Ev");
+extern "C" void a3ECA4(void *) __asm__("func_000C33A0");
+extern "C" s32 a48B70(void *, void *) __asm__("func_000CD2B0");
+extern "C" s32 func_000C36A0() {
+    u32 ev[8];
+    ph3EF(ev);
+    while (a48B70(&D_001A5408, ev) != 0) {
+        a3ECA4(ev);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C36A0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C5BC);

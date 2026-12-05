@@ -1765,7 +1765,23 @@ void func_000055A4(s32 arg0, s32 arg1, s32 arg2) {
     func_00005D80(*func_0000ED54(arg2), arg0, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" void ph55(void *, u32, s32) __asm__("_ZN3paf7PhEventC1Eji");
+extern "C" void a3ECA4(void *) __asm__("func_0003ECA4");
+extern "C" s32 func_000055E8(s32 a) {
+    s32 *p = (s32 *) *func_0000ED54(a);
+    u32 ev[8];
+    if (p != 0) {
+        ph55(ev, 0x103, (s32) p);
+        a3ECA4(ev);
+        register void *vt __asm__("$3") = &D_000D1940;
+        *(void **) ev = vt;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000055E8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 View_GetPage(s32 *v, s32 name) __asm__("_ZNK3paf4View7GetPageEPKc");

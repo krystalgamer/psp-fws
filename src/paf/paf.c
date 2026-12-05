@@ -891,7 +891,23 @@ void func_0000531C(s32 arg0, s32 arg1, s32 arg2) {
     func_00005AF8(*func_0003F340(arg2), arg0, arg2);
 }
 
+#if FW_VERSION == 100
+extern "C" void ph55(void *, u32, s32) __asm__("_ZN3paf7PhEventC1Eji");
+extern "C" void a3ECA4(void *) __asm__("func_000C33A0");
+extern "C" s32 func_00005360(s32 a) {
+    s32 *p = (s32 *) *func_0003F340(a);
+    u32 ev[8];
+    if (p != 0) {
+        ph55(ev, 0x103, (s32) p);
+        a3ECA4(ev);
+        register void *vt __asm__("$3") = &D_0016EE68;
+        *(void **) ev = vt;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00005360);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 View_GetPage(s32 *v, s32 name) __asm__("_ZNK3paf4View7GetPageEPKc");
@@ -1742,7 +1758,27 @@ void paf::View::SetDrawPriority(int prio) {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000336BC(s32, s32 *);
+extern "C" s32 func_00033B24(s32, s32 *);
+int paf::View::GetTopPage() const {
+    s32 table;
+    s32 node;
+
+    if (__builtin_expect(PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) == 0, 1)) {
+        func_000336BC(table, &node);
+        while (node != 0) {
+            if (*func_0003F340(node) != 0) {
+                return node;
+            }
+            func_00033B24(node, &node);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTopPageEv);
+#endif
 
 #if FW_VERSION < 200
 int paf::View::GetBottomPage() const {
