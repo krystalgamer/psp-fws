@@ -2199,7 +2199,31 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009534_v201);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_0000A590(s32 arg0) {
+    s32 r;
+    switch (arg0) {
+    case 0:
+        r = 1;
+        break;
+    case 1:
+        r = 2;
+        break;
+    case 4:
+        r = 3;
+        break;
+    case 5:
+        r = 4;
+        break;
+    default:
+        r = 0;
+        break;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A590);
+#endif
 #endif
 
 #if FW_VERSION == 282

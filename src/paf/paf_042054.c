@@ -110,10 +110,62 @@ INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image8ToBufferEb);
 
 INCLUDE_ASM("nonmatchings/paf_042054", _ZN3paf5Image12ToCLUTBufferEb);
 
+#if FW_VERSION == 100
+struct P36 { s32 x; s32 y; };
+struct R36 { s32 a; s32 b; P36 s; };
+extern "C" s32 func_000374FC(char *arg0, P36 *arg1) {
+    P36 o;
+    P36 sz;
+    s32 r = 0;
+    R36 *rc;
+
+    o.x = 0;
+    o.y = 0;
+    if (arg1->x >= 0) {
+        if (arg1->y >= 0) {
+            rc = (R36 *) (arg0 + 4);
+            sz = rc->s;
+            if (arg1->x < sz.x && arg1->y < sz.y) {
+                *(s32 *) (arg0 + 0x80) = arg1->x;
+                *(s32 *) (arg0 + 0x84) = arg1->y;
+                r = 1;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_042054", func_000374FC);
 
+#endif
+#if FW_VERSION == 100
+struct P42C04 { s32 x; s32 y; };
+struct R42C04 { s32 a; s32 b; P42C04 s; };
+extern "C" s32 func_00042C04(char *arg0, P42C04 *arg1) {
+    P42C04 o;
+    P42C04 sz;
+    s32 r = 0;
+    R42C04 *rc;
+
+    o.x = 0;
+    o.y = 0;
+    if (arg1->x >= 0) {
+        if (arg1->y >= 0) {
+            rc = (R42C04 *) (arg0 + 0x18);
+            sz = rc->s;
+            if (arg1->x < sz.x && arg1->y < sz.y) {
+                *(s32 *) (arg0 + 0x88) = arg1->x;
+                *(s32 *) (arg0 + 0x8C) = arg1->y;
+                r = 1;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042C04);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_042054", func_00042C70);
 
 s32 paf::Image::Convert32() {
