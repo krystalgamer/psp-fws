@@ -36,17 +36,145 @@ extern "C" int g_49DA4(unsigned char *p, int k, int *out) {
     return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104740);
+extern "C" float g_41DA0(float) __asm__("func_00041DA0");
+extern "C" float g_41DD0(float) __asm__("func_00041DD0");
+extern "C" int g_49E08(unsigned char *p, int k, float *out) __asm__("func_00049E08");
+extern "C" int g_49E08(unsigned char *p, int k, float *out) {
+    float v;
+    switch (k) {
+    case 20: v = *(float *)(p + 0x10); break;
+    case 27: v = *(float *)(p + 0x50); break;
+    case 28: v = g_41DA0(*(float *)(p + 0x68)); break;
+    case 29: v = g_41DA0(*(float *)(p + 0x6C)); break;
+    case 30: v = g_41DA0(*(float *)(p + 0x70)); break;
+    case 31: v = g_41DA0(*(float *)(p + 0x74)); break;
+    case 32: v = g_41DD0(*(float *)(p + 0x78)); break;
+    default: return -1;
+    }
+    *out = v;
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104774);
+struct V4 { int a, b, c, d; };
+extern "C" int g_49EAC(unsigned char *p, int k, V4 *out) __asm__("func_00049EAC");
+extern "C" int g_49EAC(unsigned char *p, int k, V4 *out) {
+    switch (k) {
+    case 16: *out = *(V4 *)(p + 0x20); break;
+    case 18: *out = *(V4 *)(p + 0x120); break;
+    case 37: *out = *(V4 *)(p + 0x90); break;
+    case 38: *out = *(V4 *)(p + 0xA0); break;
+    case 40: *out = *(V4 *)(p + 0xC0); break;
+    case 41: *out = *(V4 *)(p + 0xD0); break;
+    case 44: *out = *(V4 *)(p + 0xF0); break;
+    case 45: *out = *(V4 *)(p + 0x100); break;
+    default: return -1;
+    }
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_001047EC);
+extern "C" void g_494B8(unsigned char *, int) __asm__("func_000494B8");
+extern "C" int g_49FE8(unsigned char *p, int k, unsigned char v) __asm__("func_00049FE8");
+extern "C" int g_49FE8(unsigned char *p, int k, unsigned char v) {
+    switch (k) {
+    case 13: p[0xC] = v; break;
+    case 33:
+        if (p[0x7C] != v) { p[0x7C] = v; g_494B8(p, 0); }
+        break;
+    case 35:
+        if (p[0x7E] != v) { p[0x7E] = v; g_494B8(p, 0); }
+        break;
+    case 39:
+        if (p[0xB0] != v) p[0xB0] = v;
+        break;
+    case 43:
+        if (p[0xE0] != v) { p[0xE0] = v; g_494B8(p, 1); }
+        break;
+    default: return -1;
+    }
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104868);
+extern "C" int g_4A0A4(unsigned char *p, int k, int v) __asm__("func_0004A0A4");
+extern "C" int g_4A0A4(unsigned char *p, int k, int v) {
+    switch (k) {
+    case 14: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFFFF0000) | v; break;
+    case 15: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFF00FFFF) | (v << 16); g_494B8(p, 0); break;
+    case 34:
+        if (p[0x7D] != v) { p[0x7D] = v != 0; g_494B8(p, 1); }
+        break;
+    case 36:
+        if ((unsigned)v > 2) return -1;
+        if (*(int *)(p + 0x80) != v) { *(int *)(p + 0x80) = v; g_494B8(p, 0); }
+        break;
+    case 46:
+        if (*(int *)(p + 0x110) != v) { *(int *)(p + 0x110) = v; g_494B8(p, 0); }
+        break;
+    default: return -1;
+    }
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_001048EC);
+extern "C" void g_4175C(unsigned char *, float) __asm__("func_0004175C");
+extern "C" float g_41D80(unsigned char *) __asm__("func_00041D80");
+extern "C" void g_4C594(unsigned char *) __asm__("func_0004C594");
+extern "C" float g_41E00(float) __asm__("func_00041E00");
+extern "C" float g_41E30(float) __asm__("func_00041E30");
+extern "C" int g_4A184(unsigned char *p, int k, float v) __asm__("func_0004A184");
+extern "C" int g_4A184(unsigned char *p, int k, float v) {
+    switch (k) {
+    case 20: *(float *)(p + 0x10) = v; break;
+    case 27: {
+        unsigned char *s = p + 0x40;
+        if (*(float *)(s + 0x10) != v) {
+            g_4175C(s, v);
+            *(float *)(p + 0x154) = g_41D80(s);
+            g_4C594(p);
+            g_494B8(p, 0);
+        }
+        break;
+    }
+    case 28: *(float *)(p + 0x68) = g_41E00(v); g_494B8(p, 0); break;
+    case 29: *(float *)(p + 0x6C) = g_41E00(v); g_494B8(p, 0); break;
+    case 30: *(float *)(p + 0x70) = g_41E00(v); g_494B8(p, 0); break;
+    case 31: *(float *)(p + 0x74) = g_41E00(v); g_494B8(p, 0); break;
+    case 32: *(float *)(p + 0x78) = g_41E30(v); g_4C594(p); g_494B8(p, 2); break;
+    default: return -1;
+    }
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104920);
+vec4 clamp4(const vec4 &, float, float);
+extern const float k_4A10 __asm__("D_00104A10");
+extern const float k_4A14 __asm__("D_00104A14");
+extern "C" int g_4A290(unsigned char *p, int k, vec4 *in) __asm__("func_0004A290");
+extern "C" int g_4A290(unsigned char *p, int k, vec4 *in) {
+    switch (k) {
+    case 16: *(V4 *)(p + 0x20) = *(V4 *)in; break;
+    case 18: {
+        if (*(float *)(p + 0x120) != in->x || *(float *)(p + 0x124) != in->y) g_494B8(p, 0);
+        *(V4 *)(p + 0x120) = *(V4 *)in;
+        g_4C594(p);
+        break;
+    }
+    case 37: *(vec4 *)(p + 0x90) = clamp4(*in, 0.0f, k_4A10); break;
+    case 38: *(vec4 *)(p + 0xA0) = clamp4(*in, 0.0f, k_4A10); break;
+    case 40: *(vec4 *)(p + 0xC0) = clamp4(*in, 0.0f, k_4A10); break;
+    case 41: *(vec4 *)(p + 0xD0) = clamp4(*in, 0.0f, k_4A10); break;
+    case 42: {
+        vec4 t = clamp4(*in, 0.0f, k_4A10);
+        unsigned r = (int)(t.x * k_4A14);
+        r |= (int)(t.y * k_4A14) << 8;
+        r |= (int)(t.z * k_4A14) << 16;
+        r |= (int)(t.w * k_4A14) << 24;
+        *(unsigned *)(p + 0x164) = r;
+        break;
+    }
+    case 44: *(V4 *)(p + 0xF0) = *(V4 *)in; break;
+    case 45: *(vec4 *)(p + 0x100) = clamp4(*in, 0.0f, k_4A10); break;
+    default: return -1;
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7B58);
 
@@ -62,43 +190,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A08);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A0C);
 
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00049E08);
+INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A10);
 
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060E4C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060E54);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060E68);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060E70);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060E78);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060E80);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00049EAC);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060F8C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00060FAC);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00049FE8);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0004A0A4);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0004A184);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0006121C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0006122C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0006123C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0006124C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0006125C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0004A290);
+INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A14);
 
 extern "C" void hI7a(char *) __asm__("func_0004177C");
 extern "C" float hI7b(char *) __asm__("func_00041D80");
