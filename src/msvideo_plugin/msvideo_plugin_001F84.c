@@ -738,7 +738,19 @@ s32 func_00004008(s32 arg0, s32 arg1) {
     return x;
 }
 
+#if FW_VERSION == 100
+extern const u32 d_404C_0[1] __asm__("D_0004628C") = {0x41F00000};
+extern const u32 d_404C_1[4] __asm__("D_00046290") = {0x47AFC800, 0, 0, 0};
+extern const float k_404C_0 __asm__("D_0004628C");
+extern const float k_404C_1 __asm__("D_00046290");
+extern "C" u32 h_404C() __asm__("func_00004D58");
+extern "C" float d404C() __asm__("func_0000404C");
+extern "C" float d404C() {
+    return (float)h_404C() * k_404C_0 / k_404C_1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000404C);
+#endif
 
 s32 func_000040AC(s32 arg0) {
     s32 o = *(s32 *) (arg0 + 0x8);
