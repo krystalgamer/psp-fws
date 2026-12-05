@@ -34,8 +34,31 @@ void func_0002EB0C(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB0C);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB64);
+#if FW_VERSION == 100
+static inline bool lt2BDD8(const s32 &a, const s32 &b) {
+    return a < b;
+}
+extern "C" s32 func_0002EB64(s32 arg0, s32 arg1) {
+    void *n = *(void **) arg0;
+    s32 pad;
 
+    if (n != 0) {
+        do {
+            if (lt2BDD8(*(s32 *) arg1, M2C_FIELD(n, s32 *, 0xC))) {
+                n = M2C_FIELD(n, void **, 4);
+            } else if (lt2BDD8(M2C_FIELD(n, s32 *, 0xC), *(s32 *) arg1)) {
+                n = M2C_FIELD(n, void **, 8);
+            } else {
+                return (s32) n;
+            }
+        } while (n != 0);
+    }
+    __asm__ volatile("" : "=m"(pad));
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002EB64);
+#endif
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F34);
 #endif

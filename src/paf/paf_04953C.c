@@ -21,8 +21,29 @@ s32 func_000498D8(struct Unk_func_000498D8_0 *arg0, s32 arg1) {
     return var_a3;
 }
 
+#if FW_VERSION == 100
+struct P18D84 { s32 x; s32 y; };
+extern "C" s32 func_0004990C(char *arg0, P18D84 *arg1) {
+    P18D84 o;
+    P18D84 sz;
+    s32 r = 0;
+
+    o.x = 0;
+    o.y = 0;
+    if (arg1->x >= 0) {
+        if (arg1->y >= 0) {
+            sz = *(P18D84 *) (arg0 + 8);
+            if (arg1->x < sz.x && arg1->y < sz.y) {
+                r = *(s32 *) arg0 + (arg1->y * sz.x + arg1->x) * 8;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04953C", func_0004990C);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_04953C", func_00049978);
 
 INCLUDE_ASM("nonmatchings/paf_04953C", func_00049AA4);

@@ -271,8 +271,19 @@ s32 paf::PhApplication::SetInitialShadowBlendMode(int cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern s32 D_001A5404;
+
+extern "C" s32 func_000C3E50(s32 arg0) {
+    if (D_001A5404 == 0) return 0;
+    if (arg0 != 0 && arg0 != D_001A5404) return -1;
+    D_001A5404 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E50);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E80);
 
 void func_000C4000(void) {
