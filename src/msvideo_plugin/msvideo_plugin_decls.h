@@ -7259,7 +7259,7 @@ s32 func_0004D830(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 s32 func_0004EEB4(s32, s32);
 void func_0004EFEC(s32 arg0, s32 arg1);
 void func_0004F654(struct Unk_func_0004F654_0 *arg0, s32 arg1);
-M2C_UNK func_0004F6B4(void *, s32);
+void func_0004F6B4(void *, s32);
 void func_0004F7C0(struct Unk_func_0004F7C0_0 *arg0, s32 arg1);
 void func_0004F978(struct Unk_func_0004F978_0 *arg0, s32 arg1);
 void func_0004FA08(struct Unk_func_0004FA08_0 *arg0, s32 arg1);

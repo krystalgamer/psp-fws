@@ -1454,7 +1454,20 @@ void func_0004F654(struct Unk_func_0004F654_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void func_000503E4(s32, s32, s32, s32);
+void func_0004F6B4(void *a0, s32 arg1) {
+    s32 *arg0 = (s32 *) a0;
+    s32 *p;
+    func_0003F09C((s32) &D_00049194, (s32) arg0, arg1);
+    if (arg0[3] != 0) {
+        p = (s32 *) arg0[4];
+        if (__builtin_expect(p != 0, 0)) {
+            func_000503E4((s32) p, 3, arg0[3], arg1);
+        }
+    }
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004F6B4);
 #endif
 

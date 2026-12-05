@@ -2710,7 +2710,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00018554);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C06C);
 
+#if FW_VERSION == 100
+extern char D_00062484[];
+extern char D_00062494[];
+extern "C" void func_0000C14C(void *arg0, s32 arg1, s32 *arg2) {
+    paf::View *view;
+    if (((u32) arg2[2] >> 8) & 0x80) {
+        return;
+    }
+    view = (paf::View *) paf::View::Find(D_00062484);
+    if (view != NULL) {
+        view->PlaySound(D_00062494);
+    }
+    func_00002188(M2C_FIELD(arg0, u8 *, 0x34) ? 3 : 2);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000C14C);
+#endif
 #endif
 
 #if FW_VERSION == 103
