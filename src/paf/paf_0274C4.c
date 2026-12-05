@@ -354,8 +354,20 @@ M2C_UNK *func_00022AAC(void) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+s32 d22AB8(PSJSObject *self, psjsname const *n, PSJSValue *out) __asm__("func_00022AB8");
+s32 d22AB8(PSJSObject *self, psjsname const *n, PSJSValue *out) {
+    PSJSContext const *ctx = *(PSJSContext const **)((char *)self + 0x18);
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        return self->PSJSObject::GetAttr(*n, out);
+    }
+    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *(s32 *)((char *)self + 0x20));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022AB8);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022B20);
 
 #if FW_VERSION == 100

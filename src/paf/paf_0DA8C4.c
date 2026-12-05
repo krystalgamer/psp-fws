@@ -1433,8 +1433,22 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2784);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void hEFBEC(void *) __asm__("func_000EFBEC");
+extern "C" void h8A1C8(void *, void *) __asm__("func_0008A1C8");
+extern char v891FC[] __asm__("D_0019A3B8");
+void d891FC(char *p) __asm__("func_000891FC");
+void d891FC(char *p) {
+    char buf[16];
+    hEFBEC(p);
+    *(void **)p = v891FC;
+    p[0x674] = 0;
+    h8A1C8(p + 0x678, buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000891FC);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008923C);
 #endif
 
