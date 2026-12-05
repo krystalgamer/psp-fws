@@ -5071,7 +5071,27 @@ void h14B34(LH11784 *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_00014B34);
 #endif
 
+#if FW_VERSION == 100
+struct N13D30 { N13D30 *next; N13D30 *prev; };
+struct L13D30 { N13D30 *head; s32 count; };
+struct V13D30 { s32 rc; };
+extern "C" void *m13D30(u32) __asm__("func_00027D60");
+extern "C" void *pn13D30(u32, void *) __asm__("func_000334DC");
+extern "C" void func_00014B70(L13D30 *l, V13D30 **val) {
+    N13D30 *n = (N13D30 *) m13D30(0xC);
+    V13D30 **pl = (V13D30 **) pn13D30(4, (char *) n + 8);
+    V13D30 *v = *val;
+    *pl = v;
+    if (v) v->rc++;
+    n->next = l->head->next;
+    l->count++;
+    n->prev = l->head;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014B70);
+#endif
 
 void ***func_00014C08(void ***arg0, struct Unk_func_00014C08_1 *arg1, void **arg2) {
     s32 temp_v1;

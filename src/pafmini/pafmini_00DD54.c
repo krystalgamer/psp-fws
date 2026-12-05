@@ -1928,9 +1928,48 @@ extern "C" void func_00013CF4_s92(H_00013CF4 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013CF4);
 #endif
 
+#if FW_VERSION == 100
+struct N13D30 { N13D30 *next; N13D30 *prev; };
+struct L13D30 { N13D30 *head; s32 count; };
+struct V13D30 { s32 rc; };
+extern "C" void *m13D30(u32) __asm__("func_0002767C");
+extern "C" void *pn13D30(u32, void *) __asm__("func_00032DF8");
+extern "C" void func_00013D30(L13D30 *l, V13D30 **val) {
+    N13D30 *n = (N13D30 *) m13D30(0xC);
+    V13D30 **pl = (V13D30 **) pn13D30(4, (char *) n + 8);
+    V13D30 *v = *val;
+    *pl = v;
+    if (v) v->rc++;
+    n->next = l->head->next;
+    l->count++;
+    n->prev = l->head;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013D30);
+#endif
 
+#if FW_VERSION == 100
+struct N13DC8 { N13DC8 *next; N13DC8 *prev; void *val; };
+struct L13DC8 { N13DC8 *head; s32 count; };
+extern "C" void fr13DC8(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+extern "C" void dr13DC8(void *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
+extern "C" N13DC8 **func_00013DC8(N13DC8 **ret, L13DC8 *l, N13DC8 **it) {
+    N13DC8 *n = *it;
+    N13DC8 *prev = n->prev;
+    n->prev->next = n->next;
+    void *v = n->val;
+    n->next->prev = prev;
+    if (__builtin_expect(v != 0, 0)) dr13DC8(v);
+    fr13DC8(n);
+    l->count--;
+    *ret = prev;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013DC8);
+#endif
 
 Class_000FDF08::~Class_000FDF08() {
 }
@@ -5770,9 +5809,49 @@ psjsstring::psjsstring(unsigned short const *s) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void f2ED8C(psjsstring *t, unsigned short const *s, s32 n) __asm__("func_0002ED8C");
+extern "C" void f2ED8C(psjsstring *t, unsigned short const *s, s32 n) {
+    if (s == 0) {
+        s = D_000FF198;
+        n = 0;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_0002EF48(0xC);
+    func_0002EB18(p, s, n);
+    t->impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            t->impl = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002ED8C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void f2EE30(psjsstring *t, unsigned short const *s, s32 n) __asm__("func_0002EE30");
+extern "C" void f2EE30(psjsstring *t, unsigned short const *s, s32 n) {
+    if (s == 0) {
+        s = D_000FF198;
+        n = 0;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_0002EF48(0xC);
+    func_0002EB18(p, s, n);
+    t->impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            t->impl = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EE30);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EED4);
 

@@ -613,9 +613,49 @@ psjsstring::psjsstring(unsigned short const *s) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void f2F470(psjsstring *t, unsigned short const *s, s32 n) __asm__("func_0002F470");
+extern "C" void f2F470(psjsstring *t, unsigned short const *s, s32 n) {
+    if (s == 0) {
+        s = D_00170848;
+        n = 0;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_00031CC0(0xC);
+    func_00031878(p, s, n);
+    t->impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            t->impl = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F470);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void f31C1C(psjsstring *t, unsigned short const *s, s32 n) __asm__("func_00031C1C");
+extern "C" void f31C1C(psjsstring *t, unsigned short const *s, s32 n) {
+    if (s == 0) {
+        s = D_00170848;
+        n = 0;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_00031CC0(0xC);
+    func_00031878(p, s, n);
+    t->impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            t->impl = 0;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031C1C);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F5B8);
