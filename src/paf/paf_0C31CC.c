@@ -233,7 +233,18 @@ s32 func_000C3D20(s32 arg0) {
     return temp_v0;
 }
 
+#if FW_VERSION == 100
+s32 h0C3D30(s32 a, u8 f) __asm__("func_000C3D30");
+s32 h0C3D30(s32 a, u8 f) {
+    if (D_001A5400 == 0) return 0;
+    if (a != 0 && a != D_001A5400) return -1;
+    D_001A5400 = 0;
+    if (f) D_001A5404 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3D30);
+#endif
 
 #if FW_VERSION < 250
 s32 func_0006B960(s32 arg0) {

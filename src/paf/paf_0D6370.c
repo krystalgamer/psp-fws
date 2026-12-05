@@ -654,7 +654,18 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2E4);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA300);
 
+#if FW_VERSION == 100
+s32 h0DA344(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA344");
+s32 h0DA344(char *o, s32 a, s32 b, s32 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0x10))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA344);
+#endif
 
 #if FW_VERSION == 100
 s32 h0DA384(char *o, s32 a, s32 b) __asm__("func_000DA384");
@@ -669,7 +680,18 @@ s32 h0DA384(char *o, s32 a, s32 b) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA384);
 #endif
 
+#if FW_VERSION == 100
+s32 h0DA3C0(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA3C0");
+s32 h0DA3C0(char *o, s32 a, s32 b, s32 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0x18))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA3C0);
+#endif
 
 #if FW_VERSION == 100
 void func_000DA400(void *p, s32 a, u8 b) __asm__("func_000DA400");
@@ -734,13 +756,57 @@ s32 func_000DA574(char *t, int a, vec4 &b) { return ((paf::PhSRender *)(t + 8))-
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA574);
 #endif
 
+#if FW_VERSION == 100
+s32 h0DA590(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA590");
+s32 h0DA590(char *o, s32 a, s32 b, s32 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0x4C))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA590);
+#endif
 
+#if FW_VERSION == 100
+s32 h0DA5D0(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA5D0");
+s32 h0DA5D0(char *o, s32 a, s32 b, s32 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0x50))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA5D0);
+#endif
 
+#if FW_VERSION == 100
+s32 h0DA610(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA610");
+s32 h0DA610(char *o, s32 a, s32 b, s32 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0x54))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA610);
+#endif
 
+#if FW_VERSION == 100
+s32 h0DA650(char *o, s32 a, s32 b, s32 c) __asm__("func_000DA650");
+s32 h0DA650(char *o, s32 a, s32 b, s32 c) {
+    s32 r = -1;
+    if (__builtin_expect(a == 0, 1)) {
+        r = (*(s32 (**)(char *, s32, s32))(*(char **)o + 0x58))(o, b, c);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA650);
+#endif
 
 void func_000DA690(void) {
 }

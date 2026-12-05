@@ -295,7 +295,20 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB7F0);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB934);
 
+#if FW_VERSION == 100
+void h0DBA64(void *p) __asm__("func_000DBA64");
+void h0DBA64(void *p) {
+    struct LN { LN *next; LN *prev; };
+    struct LH { LN *node; s32 n; };
+    LH *l = (LH *)p;
+    l->n = 0;
+    l->node = (LN *)sce_paf_private_malloc2(0x18);
+    l->node->next = l->node;
+    l->node->prev = l->node;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBA64);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBAA0);
 

@@ -3085,7 +3085,20 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5494);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5528);
 
+#if FW_VERSION == 100
+void h0D5608(void *p) __asm__("func_000D5608");
+void h0D5608(void *p) {
+    struct LN { LN *next; LN *prev; };
+    struct LH { LN *node; s32 n; };
+    LH *l = (LH *)p;
+    l->n = 0;
+    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node->next = l->node;
+    l->node->prev = l->node;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D5608);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");

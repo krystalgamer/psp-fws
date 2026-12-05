@@ -1605,7 +1605,20 @@ s32 func_000FC018(struct Unk_func_000FC018_0 *arg0, s32 arg1, float arg2, float 
     return var_v0;
 }
 
+#if FW_VERSION == 100
+void h0FC06C(void *p) __asm__("func_000FC06C");
+void h0FC06C(void *p) {
+    struct LN { LN *next; LN *prev; };
+    struct LH { LN *node; s32 n; };
+    LH *l = (LH *)p;
+    l->n = 0;
+    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node->next = l->node;
+    l->node->prev = l->node;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC06C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
@@ -1626,7 +1639,20 @@ void func_000FC0A8(N88 **p) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC0A8);
 #endif
 
+#if FW_VERSION == 100
+void h0FC100(void *p) __asm__("func_000FC100");
+void h0FC100(void *p) {
+    struct LN { LN *next; LN *prev; };
+    struct LH { LN *node; s32 n; };
+    LH *l = (LH *)p;
+    l->n = 0;
+    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node->next = l->node;
+    l->node->prev = l->node;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FC100);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");

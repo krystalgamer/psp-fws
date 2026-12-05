@@ -134,11 +134,26 @@ void func_00159A00( int mask, int bits )
  }
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00159A6C);
+void func_00159A6C( const rect *offs )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ if ( offs == 0 ) offs = &D_001A4D14 ;
+ c->m_default_offs = *offs ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00116238);
+void func_00116238( const rect *offs )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ if ( offs == 0 ) offs = &D_001A4D14 ;
+ c->m_default_crop = *offs ;
+}
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_00116274);
+void func_00116274( const rect *crop )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ if ( crop == 0 ) crop = &D_001A4D14 ;
+ c->m_default_trim = *crop ;
+}
 
 void func_00159B20( const rect *offs )
 {

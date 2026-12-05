@@ -410,7 +410,20 @@ void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+void h11F1F0(void *p) __asm__("func_0011F1F0");
+void h11F1F0(void *p) {
+    struct LN { LN *next; LN *prev; };
+    struct LH { LN *node; s32 n; };
+    LH *l = (LH *)p;
+    l->n = 0;
+    l->node = (LN *)sce_paf_private_malloc2(0xC);
+    l->node->next = l->node;
+    l->node->prev = l->node;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F1F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F22C);
 #endif

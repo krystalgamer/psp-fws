@@ -10984,6 +10984,11 @@ s32 func_000D0888(s32);
 s32 func_000D0A50(s32);
 void func_001083F0(s32, s32 *);
 extern const char D_001A17D0[];
+s32 func_00106CFC(s32, s32, s32);
+extern s32 (*D_001D7790)(char *);
+extern const char D_001A1E54[];
+extern const char D_001A4D14[];
+extern s32 D_001D77B0[];
 #ifdef __cplusplus
 }
 #endif
