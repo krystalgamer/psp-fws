@@ -1131,7 +1131,26 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8C9C);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000716C4);
 #endif
 
+#if FW_VERSION == 100
+struct V12_C8D04 { s32 a, b, c; };
+struct V16_C8D04 { V12_C8D04 v; u8 d; u8 pad[3]; };
+struct Vec16_C8D04 { V16_C8D04 *data; s32 size; s32 cap; };
+extern "C" void func_000C8FF4(Vec16_C8D04 *, s32);
+extern "C" void func_000C8D04(Vec16_C8D04 *v, V16_C8D04 *e) {
+    if (v->cap < v->size + 1) {
+        func_000C8FF4(v, v->cap + 10);
+    }
+
+    V16_C8D04 *p = v->data + v->size;
+    if (p != 0) {
+        p->v = e->v;
+        p->d = e->d;
+    }
+    v->size++;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8D04);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8D98);
 
@@ -2658,7 +2677,28 @@ void func_000D1800(Hd *p, s32 *q) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1800);
 #endif
 
+#if FW_VERSION == 100
+struct LNode_D1880 { LNode_D1880 *next; LNode_D1880 *prev; s32 val; };
+struct LIter_D1880 { LNode_D1880 *node; };
+struct LList_D1880 { LNode_D1880 *head; s32 size; };
+extern "C" LIter_D1880 *func_000D1880(LIter_D1880 *ret, LList_D1880 *list, LIter_D1880 *pos, s32 *val) {
+    LNode_D1880 *p = pos->node;
+    LNode_D1880 *n = (LNode_D1880 *) sce_paf_private_malloc2(12);
+    s32 *q = (s32 *) ((char *) n + 8);
+    if (q != 0) {
+        *q = *val;
+    }
+    n->prev = p;
+    n->next = p->next;
+    list->size++;
+    p->next->prev = n;
+    p->next = n;
+    ret->node = n;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1880);
+#endif
 
 #if FW_VERSION == 100
 s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
@@ -3294,7 +3334,24 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B35C);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4D2C);
 #endif
 
+#if FW_VERSION == 100
+struct V12_D4E20 { s32 a, b, c; };
+struct Vec12_D4E20 { V12_D4E20 *data; s32 size; s32 cap; };
+extern "C" void func_0007B6E8(Vec12_D4E20 *, s32);
+extern "C" void func_000D4E20(Vec12_D4E20 *v, V12_D4E20 *e) {
+    if (v->cap < v->size + 1) {
+        func_0007B6E8(v, v->cap + 10);
+    }
+    s32 n = v->size;
+    V12_D4E20 *p = v->data + n;
+    if (p != 0) {
+        *p = *e;
+    }
+    v->size = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4E20);
+#endif
 
 #if FW_VERSION < 282
 void func_0007B43C(void *arg0) {
