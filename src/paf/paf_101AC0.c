@@ -729,7 +729,23 @@ s32 func_00103AE4(struct Unk_func_00103AE4_0 *arg0, s32 arg1) {
     return 1;
 }
 
+#if FW_VERSION == 100
+void a_103B0C_f(void *, void *, void *) __asm__("func_000C2990");
+struct V4 { float x, y, z, w; };
+
+void h103B0C(char *self) __asm__("func_00103B0C");
+void h103B0C(char *self) {
+    register char *o __asm__("$7") = *(char **)(self + 4);
+    V4 v;
+    if (__builtin_expect(o != 0, 0)) {
+        v = *(V4 *)(o + 0x210);
+        v.w = v.w * *(float *)(o + 0x208);
+        a_103B0C_f(self + 0x20, o, &v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103B0C);
+#endif
 
 #if FW_VERSION == 100
 void func_0000C8BC(char *, s32) __asm__("func_0000C8BC");

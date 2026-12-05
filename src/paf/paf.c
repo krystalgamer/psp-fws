@@ -1680,7 +1680,20 @@ extern "C" void func_0000BAC8(void) {
 INCLUDE_ASM("nonmatchings/paf", func_0000BAC8);
 #endif
 
+#if FW_VERSION == 100
+void *a_BAEC_GetSound(void *self, const char *n) __asm__("_ZN3paf4View8GetSoundEPKc");
+void a_BAEC_BAC8(void *self, void *snd) __asm__("func_0000BAC8");
+
+void h00BAEC(void *self, const char *name) __asm__("func_0000BAEC");
+void h00BAEC(void *self, const char *name) {
+    void *snd = a_BAEC_GetSound(self, name);
+    if (snd) {
+        a_BAEC_BAC8(self, snd);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12StopSoundAllEv);
@@ -2350,7 +2363,14 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CC80);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 h00C7CC(void) __asm__("func_0000C7CC");
+s32 h00C7CC(void) {
+    func_0000CE30();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C7CC);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000CCAC);
