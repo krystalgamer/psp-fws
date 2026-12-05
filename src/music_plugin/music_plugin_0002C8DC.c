@@ -24,35 +24,4 @@ Class_0005E020::Class_0005E020() {
 Class_0005E020::~Class_0005E020() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002C8DC", func_0002CA1C);
-
-s32 func_0002CA9C(s32 arg0) {
-    return 0;
-}
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0002C8DC", D_0005DFA0);
-
-__asm__(".globl _ZTV14Class_0005DFA0\n_ZTV14Class_0005DFA0 = D_0005DFA0 - 8\n");
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0002C8DC", D_0005DFF8);
-
-__asm__(".globl _ZTV14Class_0005DFF8\n_ZTV14Class_0005DFF8 = D_0005DFF8 - 8\n");
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002C8DC", func_0002CAA4);
-
-void func_0002CB18(s32 *arg0) {
-    *arg0 = 0;
-}
-
-void func_0002CB20(s32 *arg0) {
-    *arg0 = 0;
-}
-
-void func_0002CB28(s32 arg0) {
-    func_0002CBBC(arg0);
-}
-
-void func_0002CB44(s32 arg0) {
-    func_0002CBBC(arg0);
-}
 #endif
