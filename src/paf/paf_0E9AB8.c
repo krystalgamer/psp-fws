@@ -615,4 +615,14 @@ void func_000EBBB8(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf7PhModelC1EPNS_8PhWidgetEPNS_8PhAppearE);
 
+#if FW_VERSION == 100
+extern char v0009013C[] __asm__("D_0019AB08");
+extern "C" void hWD2_0009013C(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_0009013C(char *p) __asm__("func_0009013C");
+void func_0009013C(char *p) {
+    *(void **)p = v0009013C;
+    hWD2_0009013C(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0009013C);
+#endif

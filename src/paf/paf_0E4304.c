@@ -94,7 +94,17 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern char v0008A810[] __asm__("D_0012EA98");
+extern "C" void hWD2_0008A810(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_0008A810(char *p) __asm__("func_0008A810");
+void func_0008A810(char *p) {
+    *(void **)p = v0008A810;
+    hWD2_0008A810(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A810);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -899,4 +909,14 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
     arg0->unk14 = 0x100;
 }
 
+#if FW_VERSION == 100
+extern char v0008E3F8[] __asm__("D_0019A7B8");
+extern "C" void hWD2_0008E3F8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_0008E3F8(char *p) __asm__("func_0008E3F8");
+void func_0008E3F8(char *p) {
+    *(void **)p = v0008E3F8;
+    hWD2_0008E3F8(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E3F8);
+#endif
