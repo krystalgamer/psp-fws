@@ -262,7 +262,40 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0012DFF0);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199AA0);
 #endif
 
+#if FW_VERSION == 100
+struct Q5F3C {
+    void m0(float, float) __asm__("func_000D61B0");
+    void m1(float, float) __asm__("func_000D61E8");
+    void m2(float, float) __asm__("func_000D6228");
+    void m3(float, float) __asm__("func_000D6260");
+    void m4(float, float) __asm__("func_000D62D4");
+};
+extern "C" void x5F3C(Q5F3C *p, s32 sel) __asm__("func_000D5F3C");
+extern "C" void x5F3C(Q5F3C *p, s32 sel) {
+    float u;
+    switch (sel) {
+    case 1:
+        p->m1(u, ((float *)p)[1]);
+        break;
+    default:
+    case 0:
+        p->m0(u, ((float *)p)[1]);
+        break;
+    case 2:
+        p->m2(u, ((float *)p)[1]);
+        break;
+    case 3:
+        p->m3(u, ((float *)p)[1]);
+        break;
+    case 4:
+        p->m4(u, ((float *)p)[1]);
+        break;
+    }
+}
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F3C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);
 

@@ -104,11 +104,91 @@ INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_00198728);
 
 INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_0019872C);
 
+#if FW_VERSION == 100
+extern char *xB7CACp __asm__("D_001A523C");
+extern s32 xB7CACn __asm__("D_001A5240");
+extern "C" void *xB7Ca(void *, s32) __asm__("func_000B81E8");
+extern "C" void *xB7Cb(void *) __asm__("func_000B81D4");
+extern "C" void *xB7Cc(void *, s32) __asm__("func_000B8224");
+extern "C" s32 xB7Cd(s32) __asm__("func_000B7878");
+extern "C" void xB7Ce(s32) __asm__("func_000B7C18");
+extern "C" void xB7Cf(void *) __asm__("sce_paf_private_free");
+struct X335 { s32 pad0; s32 a; s32 pad8; s32 padc; s32 b; void (*cb)(s32, s32, X335 *, s32); s32 pad18; s32 kind; };
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+extern "C" s32 sceKernelDeleteSema(s32);
+extern "C" s32 func_000B7AE4(void) {
+    s32 i;
+    void *p;
+    for (i = 0; i < xB7CACn; i++) {
+        p = xB7Ca(xB7CACp + i * 8, 0);
+        if (p != 0) do {
+            u8 *e = (u8 *)xB7Cb(p);
+            s32 a;
+            switch (*(u32 *)(e + 0x18)) {
+            case 0:
+                a = 1;
+                break;
+            case 1:
+            case 3:
+                sceKernelTerminateDeleteThread(*(s32 *)(e + 0x1C));
+                a = 2;
+                break;
+            case 2:
+                a = 0;
+                break;
+            case 4:
+                a = 2;
+                break;
+            default:
+                a = 0;
+                break;
+            }
+            s32 q = *(s32 *)(e + 0x10);
+            s32 w = *(s32 *)(e + 4);
+            (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
+            xB7Cf(xB7Cc(xB7CACp + i * 8, 0));
+            p = xB7Ca(xB7CACp + i * 8, 0);
+        } while (p != 0);
+    }
+    xB7Cf(xB7CACp);
+    xB7CACp = 0;
+    sceKernelDeleteSema(xB77ECs);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7AE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7C18);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000B7CAC(void) {
+    s32 i;
+    for (i = 0; i < xB7CACn; i++) {
+        X335 *e = (X335 *)xB7Cb(xB7Ca(xB7CACp + i * 8, 0));
+        if (e) {
+            switch (*(u32 *)((u8 *)e + 0x18)) {
+            case 0:
+            case 1:
+            case 3:
+                break;
+            case 2:
+                (*(void (**)(s32, s32, void *, s32))((u8 *)e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
+                xB7Cf(xB7Cc(xB7CACp + i * 8, 0));
+                if (!xB7Cd(i)) return 0;
+                break;
+            case 4:
+                xB7Ce(i);
+                if (!xB7Cd(i)) return 0;
+                break;
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7CAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_66D54", Job_Start);
 
