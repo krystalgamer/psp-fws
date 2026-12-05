@@ -521,7 +521,26 @@ INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_000E02D0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_000E0314);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuInit);
+void sceGuInit(void)
+{
+	struct {
+		void (*sig)(int, void *);
+		void *sigarg;
+		void (*fin)(int, void *);
+		void *finarg;
+	} callback;
+
+	callback.sig = (void (*)(int, void *))callback_sig;
+	callback.sigarg = &D_0012B34C;
+	callback.fin = (void (*)(int, void *))callback_fin;
+	callback.finarg = &D_0012B34C;
+	intrCode = sceGeSetCallback(&callback);
+	vram_top = sceGeEdramGetAddr();
+	queid[0] = sceGeListEnQueue((void *)(((unsigned int)initList) & 0x1fffffff), 0, intrCode, 0);
+	reset_static_value();
+	D_0012B34C.event = sceKernelCreateEventFlag("SceGuSignal", 512, 3, 0);
+	sceGeListSync(queid[0], 0);
+}
 
 void func_000F4130(void)
 {
@@ -1440,7 +1459,10 @@ void sceGuMorphWeight(int index, float weight)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F715C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F72A8);
+void func_000F72A8(void)
+{
+	func_000C3580();
+}
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {
