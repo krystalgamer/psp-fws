@@ -1843,7 +1843,21 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000054D4);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin", func_000043BC);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000045E0);
+extern "C" void f_000045E0(s32 a0, u16 *a1) __asm__("func_000045E0");
+extern "C" void f_000045E0(s32 a0, u16 *a1) {
+    if (a1[2] == 0x400) {
+        if (*(s32 *)(a1 + 6) == 0) {
+            void **v;
+            D_00045A21 = 1;
+            v = D_00045A38;
+            if (v != 0) {
+                func_0000D980(v, 0);
+            } else {
+                func_00002188(0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 271
