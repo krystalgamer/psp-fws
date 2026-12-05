@@ -17,33 +17,19 @@ Class_0005F628::Class_0005F628() {
 Class_0005F628::~Class_0005F628() {
 }
 
-extern "C" void func_0003C404(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    _ZN14Class_0005F628C2Ev(arg0);
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg5;
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005F638;
-    M2C_FIELD(arg0, s32 *, 4) = 4;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg6;
+INCLUDE_ASM("nonmatchings/music_plugin_0003C26C", _ZN14Class_0005F638C2Eiiiiii);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003C26C", _ZN14Class_0005F638C1Eiiiiii);
+
+Class_0005F638::Class_0005F638(Class_0005F638 &o) {
+    unk4 = 4;
+    unkC = o.unkC;
+    unk10 = o.unk10;
+    unk14 = o.unk14;
+    unk18 = o.unk18;
+    unk1C = o.unk1C;
+    unk20 = o.unk20;
 }
-
-extern "C" void func_0003C49C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    _ZN14Class_0005F628C2Ev(arg0);
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg5;
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005F638;
-    M2C_FIELD(arg0, s32 *, 4) = 4;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg6;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003C26C", func_0003C534);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003C26C", func_0003C5A8);
 
 Class_0005F638::~Class_0005F638() {
 }

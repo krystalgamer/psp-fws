@@ -323,7 +323,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D980);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D9F8);
 
+#if FW_VERSION == 100
+extern "C" void func_0000AC14(s32, s32);
+extern "C" void func_0000DAD0(char *self, s32 code) {
+    s32 r = 0;
+    switch (code) {
+    case 0x10: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_1", -1); break;
+    case 0x11: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_2", -1); break;
+    case 0x12: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_3", -1); break;
+    case 0x20: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_1", -1); break;
+    case 0x21: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_2", -1); break;
+    case 0x22: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_3", -1); break;
+    default: break;
+    }
+    s32 h = *(s32 *)(self + 0x14);
+    if (h != 0 && r != 0) func_0000AC14(h, 6);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DAD0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DBAC);
 
@@ -2236,9 +2254,44 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016C04);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016CD8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", _ZN14Class_00042AE0C2Eiiii);
+#if FW_VERSION == 100
+struct PArrSlot : PArr_000174B8 {
+    s32 pad;
+};
+extern PArrSlot *D_00045B70;
+extern s32 D_00045B74;
 
+Class_00042AE0::Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    view = (paf::View *) arg1;
+    name = (const char *) arg2;
+    page = 0;
+    opened = 0;
+    unk14 = 0;
+    flag = arg3;
+    slot = arg4;
+    if (view != 0) {
+        if (__builtin_expect(name != 0, 1)) {
+            page = view->GetPage(name);
+        }
+        PArrSlot *tbl = D_00045B70;
+        if (tbl != 0) {
+            if (flag != 0 && slot >= 0 && slot < D_00045B74) {
+                s32 t = (s32) this;
+                tbl[slot + 1].PushBack(t);
+            } else {
+                s32 t = (s32) this;
+                D_00045B70->PushBack(t);
+            }
+        }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", _ZN14Class_00042AE0C2Eiiii);
+#endif
+
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", _ZN14Class_00042AE0C1Eiiii);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", _ZN14Class_00042AE0D2Ev);
 
