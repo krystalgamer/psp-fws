@@ -418,7 +418,24 @@ void func_000F4D20(struct Unk_func_000F4D20_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4D30);
 
+#if FW_VERSION == 100
+struct VP000F4D70 { s32 *data; s32 n; s32 cap; };
+extern "C" void vg000F4D70(VP000F4D70 *, int) __asm__("func_000F4DE4");
+void vp000F4D70(VP000F4D70 *, s32 *) __asm__("func_000F4D70");
+void vp000F4D70(VP000F4D70 *v, s32 *x) {
+    s32 n = v->n;
+    if (v->cap < n + 1) {
+        vg000F4D70(v, v->cap + 10);
+        n = v->n;
+    }
+    __asm__("" : "+r"(n));
+    s32 *d = v->data + n;
+    if (d != 0) *d = *x;
+    v->n = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4D70);
+#endif
 
 #if FW_VERSION == 100
 struct V_000F4DE4 { void **d; int n; int cap; };
@@ -615,9 +632,33 @@ void paf::PhXmItem::SetLabelAlpha(float alpha, float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem13SetLabelAlphaEfff);
 #endif
 
+#if FW_VERSION == 100
+void sv000F5998(char *, float, float, float) __asm__("func_000F5998");
+void sv000F5998(char *o, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x1000012, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5998);
+#endif
 
+#if FW_VERSION == 100
+void sv000F59E4(char *, float, float, float) __asm__("func_000F59E4");
+void sv000F59E4(char *o, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000C, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F59E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F5A30);
 
@@ -1388,7 +1429,19 @@ void paf::PhXmList::SetOtherItemAlpha(float alpha, float a, float b) {
 }
 #endif
 
+#if FW_VERSION == 100
+void sv000FB22C(char *, float, float, float) __asm__("func_000FB22C");
+void sv000FB22C(char *o, float x, float y, float z) {
+    float v[4];
+    v[0] = x;
+    v[1] = x;
+    v[2] = x;
+    v[3] = x;
+    (*(void (**)(char *, s32, s32, float *, float, float))(*(char **)o + 0xC4))(o, 0x100000F, 4, v, y, z);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB22C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FB278);
 

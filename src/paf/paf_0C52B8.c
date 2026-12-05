@@ -1560,9 +1560,43 @@ void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg
     return arg0;
 }
 
+#if FW_VERSION == 100
+struct VP000CC7C8 { s32 *data; s32 n; s32 cap; };
+extern "C" void vg000CC7C8(VP000CC7C8 *, int) __asm__("func_000CC9CC");
+void vp000CC7C8(VP000CC7C8 *, s32 *) __asm__("func_000CC7C8");
+void vp000CC7C8(VP000CC7C8 *v, s32 *x) {
+    s32 n = v->n;
+    if (v->cap < n + 1) {
+        vg000CC7C8(v, v->cap + 10);
+        n = v->n;
+    }
+    __asm__("" : "+r"(n));
+    s32 *d = v->data + n;
+    if (d != 0) *d = *x;
+    v->n = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC7C8);
+#endif
 
+#if FW_VERSION == 100
+struct VP000CC83C { s32 *data; s32 n; s32 cap; };
+extern "C" void vg000CC83C(VP000CC83C *, int) __asm__("func_000CCA8C");
+void vp000CC83C(VP000CC83C *, s32 *) __asm__("func_000CC83C");
+void vp000CC83C(VP000CC83C *v, s32 *x) {
+    s32 n = v->n;
+    if (v->cap < n + 1) {
+        vg000CC83C(v, v->cap + 10);
+        n = v->n;
+    }
+    __asm__("" : "+r"(n));
+    s32 *d = v->data + n;
+    if (d != 0) *d = *x;
+    v->n = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC83C);
+#endif
 
 #if FW_VERSION == 100
 struct Ss_C8B0 { char *d; int n; };

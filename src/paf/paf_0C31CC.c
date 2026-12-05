@@ -216,9 +216,10 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C00);
 
 #if FW_VERSION == 100
 extern u8 D53DC_ __asm__("D_001A53DC");
-void c4344_(void *, void *) __asm__("func_000C4344");
+struct V4344 { s32 *data; s32 n; s32 cap; };
+void c4344_(V4344 *, s32 *) __asm__("func_000C4344");
 void func_000C3C88(s32 a) __asm__("func_000C3C88");
-void func_000C3C88(s32 a) { c4344_(&D53DC_, &a); }
+void func_000C3C88(s32 a) { c4344_((V4344 *)&D53DC_, &a); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
 #endif
@@ -295,7 +296,6 @@ extern "C" s32 func_000C3E50(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E50);
 #endif
 
-#endif
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E80);
 
 void func_000C4000(void) {
@@ -357,7 +357,22 @@ extern "C" It_4258 er_4258(V_4258 *a, const It_4258 &first, const It_4258 &last)
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4258);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void g4344(V4344 *, int) __asm__("func_000C44C8");
+void c4344_(V4344 *v, s32 *x) {
+    s32 n = v->n;
+    if (v->cap < n + 1) {
+        g4344(v, v->cap + 10);
+        n = v->n;
+    }
+    __asm__("" : "+r"(n));
+    s32 *d = v->data + n;
+    if (d != 0) *d = *x;
+    v->n = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C43B8);
 
@@ -518,7 +533,24 @@ extern "C" It_501C er_501C(V_501C *a, const It_501C &first, const It_501C &last)
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
 #endif
 
+#if FW_VERSION == 100
+struct VP000C5108 { s32 *data; s32 n; s32 cap; };
+extern "C" void vg000C5108(VP000C5108 *, int) __asm__("func_000C517C");
+void vp000C5108(VP000C5108 *, s32 *) __asm__("func_000C5108");
+void vp000C5108(VP000C5108 *v, s32 *x) {
+    s32 n = v->n;
+    if (v->cap < n + 1) {
+        vg000C5108(v, v->cap + 10);
+        n = v->n;
+    }
+    __asm__("" : "+r"(n));
+    s32 *d = v->data + n;
+    if (d != 0) *d = *x;
+    v->n = n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
+#endif
 
 #if FW_VERSION == 100
 struct V_000C517C { void **d; int n; int cap; };
