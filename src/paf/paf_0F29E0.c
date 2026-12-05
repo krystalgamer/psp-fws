@@ -87,7 +87,16 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2A5C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2B94);
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+extern char v9668C[] __asm__("D_0019B548");
+extern "C" void hWD2b(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_0009668C(char *p) __asm__("func_0009668C");
+void func_0009668C(char *p) {
+    *(void **)p = v9668C;
+    func_000F4D30((s32) (p + 0x360));
+    hWD2b(p);
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009668C);
 #endif
 

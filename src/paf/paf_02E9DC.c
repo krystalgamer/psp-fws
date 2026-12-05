@@ -216,11 +216,38 @@ M2C_UNK *func_0002F5CC(void) {
     return &D_001704F0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002F5D8(PSJSObject *self, psjsname const *n, PSJSValue *out) {
+    PSJSContext const *ctx = *(PSJSContext const **)((char *)self + 0x18);
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        return self->PSJSObject::GetAttr(*n, out);
+    }
+    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *((u8 *)self + 0x20));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F5D8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002F640(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::SetAttr(*n, *v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F640);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002F680(PSJSObject *self, psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::DelAttr(*n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F680);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F6C0);
 
@@ -320,9 +347,25 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FC94);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FCE0);
 
+#if FW_VERSION == 100
+extern "C" void func_0002FD58(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::SetAttr(*n, *v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FD58);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002FD98(PSJSObject *self, psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::DelAttr(*n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FD98);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FDD8);
 

@@ -691,7 +691,16 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000260B4);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern char vtFCD0[] __asm__("D_0016FCD0");
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void func_0002610C(char *p, void *ctx) {
+    hObjCtor(p, ctx);
+    *(char **)p = vtFCD0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002610C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -703,7 +712,14 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN9PSJSErrorC2ERK11PSJSContext);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void func_00028160(char *p, void *ctx) {
+    hObjCtor(p, ctx);
+    *(char **)p = vtFCD0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028160);
+#endif
 
 s32 func_00028190(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016FC7C;
