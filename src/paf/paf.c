@@ -1805,7 +1805,25 @@ INCLUDE_ASM("nonmatchings/paf", func_0000B5AC);
 
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8GetModelEPKc);
 
+#if FW_VERSION == 100
+extern char D_0016ED98[];
+int paf::View::GetSound(const char *name) {
+    int h, r;
+    if (__builtin_expect(resource != 0, 1)) {
+        if (func_0003FA44(resource, name, &h) == 0) {
+            r = h;
+        } else {
+            sce_paf_private_printf(D_0016ED98, name);
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View8GetSoundEPKc);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000B914);
 

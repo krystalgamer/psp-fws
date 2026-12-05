@@ -3132,8 +3132,8 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033CA4);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00034250);
 #endif
 
-void func_0003FA44(s32 arg0, s32 arg1, s32 arg2) {
-    func_0004051C(arg0, arg1, 0x600, arg2, 0);
+s32 func_0003FA44(s32 arg0, const char *name, s32 *out) {
+    return func_0004051C(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003FA68);

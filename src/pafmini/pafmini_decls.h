@@ -5672,7 +5672,7 @@ s32 *func_0000ED54(...);
 s32 func_0000EE38(s32);
 void func_0000F1E0(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F2D0(s32 arg0, s32 arg1, s32 arg2);
-void func_0000F458(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0000F458(s32 arg0, const char *name, s32 *out);
 s32 func_0000F464(s32, s32);
 void func_0000FB08(M2C_UNK **arg0, M2C_UNK *arg1);
 void func_0000FB48(M2C_UNK **arg0, M2C_UNK *arg1);

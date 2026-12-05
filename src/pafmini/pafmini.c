@@ -2636,7 +2636,25 @@ s32 paf::View::GetModel(char const* cxxp1) const {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern char D_000D1874[];
+int paf::View::GetSound(const char *name) {
+    int h, r;
+    if (__builtin_expect(resource != 0, 1)) {
+        if (func_0000F458(resource, name, &h) == 0) {
+            r = h;
+        } else {
+            sce_paf_private_printf(D_000D1874, name);
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View8GetSoundEPKc);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_00009D9C);
 

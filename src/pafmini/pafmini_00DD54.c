@@ -1653,7 +1653,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000145A8);
 Class_000FDF08::~Class_000FDF08() {
 }
 
+#if FW_VERSION == 100
+PSJSValueList::~PSJSValueList() {
+    PSJSValueListNode *h = head;
+    PSJSValueListNode *n = h->next;
+    while (n != h) {
+        PSJSValueListNode *nx = n->next;
+        if (n->value) {
+            n->value->DecRef();
+        }
+        PSJSHeap::private_free(n);
+        h = head;
+        n = nx;
+    }
+    PSJSHeap::private_free(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueListD1Ev);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014780);
 
@@ -7397,8 +7414,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003361C);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033B6C);
 #endif
 
-void func_0000F458(s32 arg0, s32 arg1, s32 arg2) {
-    func_0000FF30(arg0, arg1, 0x600, arg2, 0);
+s32 func_0000F458(s32 arg0, const char *name, s32 *out) {
+    return func_0000FF30(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F47C);
@@ -7647,7 +7664,7 @@ extern "C" s32 func_00035D7C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, 
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = ((s32(*)(s32 *,s32,s32 *))func_0000F458)(self, p1, &loc);
+        r = func_0000F458((s32) self, (const char *) p1, &loc);
         if (r == 0) {
             r = func_00035E38(self, loc, p2, p3, p4, p5, p6, p7);
         }
