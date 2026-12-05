@@ -4122,7 +4122,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000496C4);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049834);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void o1_49898(void *) __asm__("func_0004C4D8");
+extern "C" void o2_49898(void *) __asm__("func_0004CDAC");
+extern "C" void o3_49898(void *) __asm__("func_0004C884");
+extern "C" void o4_49898(void *) __asm__("func_0004132C");
+extern "C" void o5_49898(void *) __asm__("func_0000A8F8");
+extern "C" void o6_49898(char *t) __asm__("func_00049898");
+extern "C" void o6_49898(char *t) {
+    *(void **)t = &D_000D7C38;
+    o1_49898(t);
+    sceKernelDeleteSema(*(s32 *)(t + 0x18C));
+    o2_49898(t + 0x178);
+    o3_49898(t + 0x16C);
+    o4_49898(t + 0x40);
+    o5_49898(t + 0x34);
+    *(void **)t = &D_000D7588;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049898);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000498FC);
 
@@ -4788,7 +4807,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F158);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F414);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void q1_4F574(void *, s32) __asm__("func_00050290");
+extern "C" s32 q2_4F574(u32 *t, u32 x, s32 unused, u32 y) __asm__("func_0004F574");
+extern "C" s32 q2_4F574(u32 *t, u32 x, s32 unused, u32 y) {
+    s32 r = t[7] < x;
+    if (x < t[8]) t[8] += y;
+    if (x < t[7]) t[7] += y;
+    q1_4F574(t, 0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F574);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2) {
@@ -5634,7 +5665,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051AE8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B20);
 
+#if FW_VERSION == 100
+extern "C" float r1_51B94(void *, float, float) __asm__("func_000515C8");
+extern "C" float r2_51B94(void *, float, float) __asm__("func_00051BF8");
+extern "C" float r3_51B94(char *t, float a, float b) __asm__("func_00051B94");
+extern "C" float r3_51B94(char *t, float a, float b) {
+    s32 n = (s32)r1_51B94(t, a, b);
+    float x = *(float *)(t + 0x10);
+    for (; n > 0; n--) x = r2_51B94(t, x, b);
+    return x;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B94);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051BF8);
 

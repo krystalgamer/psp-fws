@@ -2976,7 +2976,19 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3898);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3B54);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void q1_D3CB4(void *, s32) __asm__("func_000D49D0");
+extern "C" s32 q2_D3CB4(u32 *t, u32 x, s32 unused, u32 y) __asm__("func_000D3CB4");
+extern "C" s32 q2_D3CB4(u32 *t, u32 x, s32 unused, u32 y) {
+    s32 r = t[7] < x;
+    if (x < t[8]) t[8] += y;
+    if (x < t[7]) t[7] += y;
+    q1_D3CB4(t, 0);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3CB4);
+#endif
 
 #if FW_VERSION >= 150
 s32 func_000D3D14(struct Unk_func_000D3D14_0 *arg0, u32 arg1, u32 arg2) {
