@@ -1057,5 +1057,4 @@ s32 func_00004B8C(s32 arg0) {
 }
 
 /* Class_0000E6C0's vtable is data (INCLUDE_RODATA D_0000E490 above) */
-__asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E490 - 8\n");
 #endif

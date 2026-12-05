@@ -17,7 +17,6 @@ Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
     : Class_00024FE0(PhBaseName(c), x), child(c) {
 }
 
-__asm__(".globl _ZTV19Class_00023FE0_v100\n_ZTV19Class_00023FE0_v100 = D_00023FE0_v100 - 8\n");
 
 Class_00023FE0_v100::~Class_00023FE0_v100() {
     if (this->child != NULL) {

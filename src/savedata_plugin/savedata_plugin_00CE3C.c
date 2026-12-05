@@ -242,7 +242,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CE04);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00023078);
 
-__asm__(".globl _ZTV14Class_00023078\n_ZTV14Class_00023078 = D_00023078 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00023088);
 
@@ -292,7 +291,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022488);
 
-__asm__(".globl _ZTV14Class_00022488\n_ZTV14Class_00022488 = D_00022488 - 8\n");
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -480,7 +478,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CEB8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000224C8);
 
-__asm__(".globl _ZTV14Class_000224C8\n_ZTV14Class_000224C8 = D_000224C8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000224D8);
 
@@ -1052,36 +1049,30 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00020FF4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000224F8);
 
-__asm__(".globl _ZTV14Class_000224F8\n_ZTV14Class_000224F8 = D_000224F8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022508);
 
 #if FW_VERSION < 282
-__asm__(".globl _ZTV14Class_00022508\n_ZTV14Class_00022508 = D_00022508 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022518);
 
-__asm__(".globl _ZTV14Class_00022518\n_ZTV14Class_00022518 = D_00022518 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DA2C);
 
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000224F0);
 
-__asm__(".globl _ZTV14Class_000224F0\n_ZTV14Class_000224F0 = D_000224F0 - 8\n");
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021038);
 
-__asm__(".globl _ZTV14Class_00021038\n_ZTV14Class_00021038 = D_00021038 - 8\n");
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022550);
 
-__asm__(".globl _ZTV14Class_00022550\n_ZTV14Class_00022550 = D_00022550 - 8\n");
 #endif
 
 #if FW_VERSION < 282
@@ -1552,11 +1543,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BDF0);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021038);
 
-__asm__(".globl _ZTV14Class_00021038\n_ZTV14Class_00021038 = D_00021038 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022550);
 
-__asm__(".globl _ZTV14Class_00022550\n_ZTV14Class_00022550 = D_00022550 - 8\n");
 
 #if FW_VERSION == 100
 PafMutex D_00021CB4("ScePafMutex");
@@ -2362,11 +2351,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DB9C);
 #if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022560);
 
-__asm__(".globl _ZTV14Class_00022560\n_ZTV14Class_00022560 = D_00022560 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022578);
 
-__asm__(".globl _ZTV14Class_00022578\n_ZTV14Class_00022578 = D_00022578 - 8\n");
 #endif
 
 #if FW_VERSION == 271
@@ -2551,19 +2538,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000102EC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022530);
 
-__asm__(".globl _ZTV14Class_000224F0\n_ZTV14Class_000224F0 = D_00022530 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022550);
 
-__asm__(".globl _ZTV14Class_00022550\n_ZTV14Class_00022550 = D_00022550 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022560);
 
-__asm__(".globl _ZTV14Class_00022560\n_ZTV14Class_00022560 = D_00022560 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022578);
 
-__asm__(".globl _ZTV14Class_00022578\n_ZTV14Class_00022578 = D_00022578 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022588);
 
@@ -2653,11 +2636,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000EDCC);
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000226A0);
 
-__asm__(".globl _ZTV14Class_000226A0\n_ZTV14Class_000226A0 = D_000226A0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000226B8);
 
-__asm__(".globl _ZTV14Class_000226B8\n_ZTV14Class_000226B8 = D_000226B8 - 8\n");
 #endif
 
 #if FW_VERSION == 271

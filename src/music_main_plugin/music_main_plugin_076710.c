@@ -18,11 +18,9 @@ s32 func_00076710(struct Unk_func_00076710_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_076710", D_000A1628);
 
-__asm__(".globl _ZTV14Class_000A1628\n_ZTV14Class_000A1628 = D_000A1628 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_main_plugin_076710", D_000A1668);
 
-__asm__(".globl _ZTV14Class_000A1668\n_ZTV14Class_000A1668 = D_000A1668 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_076710", func_00076744);
 

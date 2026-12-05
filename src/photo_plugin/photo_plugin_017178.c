@@ -3739,9 +3739,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024538);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024550);
 
-__asm__(".globl _ZTV16Class_00024550_2\n_ZTV16Class_00024550_2 = D_00024550 - 8\n");
 
-__asm__(".globl _ZTV14Class_00024550\n_ZTV14Class_00024550 = D_00024550 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024568);
 
@@ -3753,7 +3751,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024598);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000245B8);
 
-__asm__(".globl _ZTV16Class_000245B8_2\n_ZTV16Class_000245B8_2 = D_000245B8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000245C0);
 
@@ -4020,7 +4017,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030C60);
 #endif
 
 #if FW_VERSION == 201
-__asm__(".globl _ZTV14Class_00030C60\n_ZTV14Class_00030C60 = D_00030C60 - 8\n");
 #endif
 
 #if FW_VERSION >= 250
@@ -4034,7 +4030,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00032180);
 #endif
 
 #if FW_VERSION == 250
-__asm__(".globl _ZTV14Class_00032180\n_ZTV14Class_00032180 = D_00032180 - 8\n");
 #endif
 
 #if FW_VERSION >= 103
@@ -5349,7 +5344,6 @@ public:
     PhSubList(s32 owner) : Class_00024550_2(owner) {}
     virtual ~PhSubList();
 };
-__asm__(".globl _ZTV9PhSubList\n_ZTV9PhSubList = D_00024538 - 8\n");
 void PhListDefault(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000CE48");
 void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000F8C8");
 void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) {

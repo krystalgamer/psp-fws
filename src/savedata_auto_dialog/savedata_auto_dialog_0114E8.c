@@ -34,9 +34,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0001156C);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_000201C8);
 
-__asm__(".globl _ZTV14Class_000201C8\n_ZTV14Class_000201C8 = D_000201C8 - 8\n");
 
-__asm__(".globl _ZTV16Class_000201C8_2\n_ZTV16Class_000201C8_2 = D_000201C8 - 8\n");
 
 #if FW_VERSION == 100
 extern "C" s32 func_00011710(void) {

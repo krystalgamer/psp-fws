@@ -300,35 +300,27 @@ Class_00025040::Class_00025040(Class_00024FE0 *c, s32 x)
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EC8);
 
-__asm__(".globl _ZTV14Class_00024EC8\n_ZTV14Class_00024EC8 = D_00024EC8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00023FE0_v100);
 
-__asm__(".globl _ZTV19Class_00023FE0_v100\n_ZTV19Class_00023FE0_v100 = D_00023FE0_v100 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EF0);
 
-__asm__(".globl _ZTV14Class_00024EF0\n_ZTV14Class_00024EF0 = D_00024EF0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F30);
 
-__asm__(".globl _ZTV14Class_00024F30\n_ZTV14Class_00024F30 = D_00024F30 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024F70);
 
-__asm__(".globl _ZTV14Class_00024F70\n_ZTV14Class_00024F70 = D_00024F70 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FA8);
 
-__asm__(".globl _ZTV14Class_00024FA8\n_ZTV14Class_00024FA8 = D_00024FA8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024FE0);
 
-__asm__(".globl _ZTV14Class_00024FE0\n_ZTV14Class_00024FE0 = D_00024FE0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00025008);
 
-__asm__(".globl _ZTV14Class_00025008\n_ZTV14Class_00025008 = D_00025008 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024168);
 

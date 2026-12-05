@@ -336,5 +336,4 @@ void Arr_00003514::PopBack() {
 
 
 /* Class_00004490's vtable is data (INCLUDE_RODATA D_000043B8, first in this unit's .rodata) */
-__asm__(".globl _ZTV14Class_00004490\n_ZTV14Class_00004490 = D_000043B8 - 8\n");
 #endif

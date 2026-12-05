@@ -532,17 +532,13 @@ INCLUDE_ASM("nonmatchings/netplay_server_plus_utility", func_00003C08);
 INCLUDE_RODATA("nonmatchings/netplay_server_plus_utility", D_00004750);
 
 #if FW_VERSION >= 282
-__asm__(".globl _ZTV16Class_00004750_2\n_ZTV16Class_00004750_2 = D_00004750 - 8\n");
 #endif
 
 #if FW_VERSION >= 260
-__asm__(".globl _ZTV14Class_00004750\n_ZTV14Class_00004750 = D_00004750 - 8\n");
 #endif
 
 #if FW_VERSION < 282
-__asm__(".globl _ZTV16Class_00004750_2\n_ZTV16Class_00004750_2 = D_00004750 - 8\n");
 #endif
 
 #if FW_VERSION == 250
-__asm__(".globl _ZTV14Class_00004750\n_ZTV14Class_00004750 = D_00004750 - 8\n");
 #endif

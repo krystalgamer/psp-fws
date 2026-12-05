@@ -77,7 +77,6 @@ s32 func_0006C22C(struct Unk_func_0006C22C_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/msvideo_main_plugin_06BE1C", D_000B4618);
 
-__asm__(".globl _ZTV14Class_000B4618\n_ZTV14Class_000B4618 = D_000B4618 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_06BE1C", func_0006C264);
 

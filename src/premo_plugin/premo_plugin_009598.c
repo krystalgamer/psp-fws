@@ -468,7 +468,6 @@ INCLUDE_ASM("nonmatchings/premo_plugin_009598", func_0000C0F8);
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A310);
 
-__asm__(".globl _ZTV14Class_0002A310\n_ZTV14Class_0002A310 = D_0002A310 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/premo_plugin_009598", D_0002A318);
 

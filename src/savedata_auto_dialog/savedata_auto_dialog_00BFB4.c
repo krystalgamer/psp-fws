@@ -164,11 +164,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000CF50);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FE90);
 
-__asm__(".globl _ZTV14Class_0001FE90\n_ZTV14Class_0001FE90 = D_0001FE90 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FEA0);
 
-__asm__(".globl _ZTV14Class_0001FEA0\n_ZTV14Class_0001FEA0 = D_0001FEA0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000CFE4);
 
@@ -494,11 +492,9 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EA3C);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FFC8);
 
-__asm__(".globl _ZTV14Class_0001FFC8\n_ZTV14Class_0001FFC8 = D_0001FFC8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FFD8);
 
-__asm__(".globl _ZTV14Class_0001FFD8\n_ZTV14Class_0001FFD8 = D_0001FFD8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_0001FFE0);
 
@@ -557,7 +553,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020008);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00BFB4", D_00020010);
 
-__asm__(".globl _ZTV14Class_00020010\n_ZTV14Class_00020010 = D_00020010 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EE7C);
 

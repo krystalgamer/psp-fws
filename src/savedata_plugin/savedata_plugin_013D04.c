@@ -20,21 +20,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011AD4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000227B8);
 
-__asm__(".globl _ZTV14Class_000227B8\n_ZTV14Class_000227B8 = D_000227B8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000212C0);
 
-__asm__(".globl _ZTV14Class_000212C0\n_ZTV14Class_000212C0 = D_000212C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022738);
 
-__asm__(".globl _ZTV14Class_00022738\n_ZTV14Class_00022738 = D_00022738 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00021330);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00021340);
 
-__asm__(".globl _ZTV14Class_00021340\n_ZTV14Class_00021340 = D_00021340 - 8\n");
 
 #if FW_VERSION == 100
 extern "C" s32 func_00011C78(void) {

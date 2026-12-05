@@ -20,21 +20,17 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000108E8);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_00025348);
 
-__asm__(".globl _ZTV14Class_00025348\n_ZTV14Class_00025348 = D_00025348 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FC80);
 
-__asm__(".globl _ZTV14Class_0001FC80\n_ZTV14Class_0001FC80 = D_0001FC80 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FC98);
 
-__asm__(".globl _ZTV14Class_0001FC98\n_ZTV14Class_0001FC98 = D_0001FC98 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FCF0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FD00);
 
-__asm__(".globl _ZTV14Class_0001FD00\n_ZTV14Class_0001FD00 = D_0001FD00 - 8\n");
 
 #if FW_VERSION == 100
 s32 Class_0001FD00::Release() {

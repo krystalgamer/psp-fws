@@ -2946,9 +2946,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000BF1C);
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E6C0);
 
-__asm__(".globl _ZTV16Class_0000E6C0_2\n_ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8\n");
 
-__asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E6C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E628);
 
@@ -3074,9 +3072,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_0000C004);
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E6C0);
 
-__asm__(".globl _ZTV16Class_0000E6C0_2\n_ZTV16Class_0000E6C0_2 = D_0000E6C0 - 8\n");
 
-__asm__(".globl _ZTV14Class_0000E6C0\n_ZTV14Class_0000E6C0 = D_0000E6C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/netplay_client_plugin", D_0000E710);
 

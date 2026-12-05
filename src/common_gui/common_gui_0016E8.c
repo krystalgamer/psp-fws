@@ -436,7 +436,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu18SetTheme_Colo
 #if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 
-__asm__(".globl _ZTV14Class_00008148\n_ZTV14Class_00008148 = D_00008148 - 8\n");
 #endif
 
 #if FW_VERSION != 100
@@ -450,7 +449,6 @@ INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00007FB8);
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00008148);
 
-__asm__(".globl _ZTV14Class_00008148\n_ZTV14Class_00008148 = D_00008148 - 8\n");
 #endif
 
 #if FW_VERSION == 100

@@ -1340,5 +1340,4 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility", func_00003738);
 INCLUDE_ASM("nonmatchings/netplay_server_utility", func_0000385C);
 
 /* Class_00004490's vtable is data (INCLUDE_RODATA D_000043B8 above) */
-__asm__(".globl _ZTV14Class_00004490\n_ZTV14Class_00004490 = D_000043B8 - 8\n");
 #endif

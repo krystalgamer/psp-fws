@@ -117,7 +117,6 @@ INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F490);
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F498);
 
-__asm__(".globl _ZTV14Class_0000F498\n_ZTV14Class_0000F498 = D_0000F498 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F4A0);
 
@@ -400,7 +399,6 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_00004A30);
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F890);
 
-__asm__(".globl _ZTV14Class_0000F890\n_ZTV14Class_0000F890 = D_0000F890 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000F898);
 
@@ -608,7 +606,6 @@ void func_000068F8(void) {
 
 INCLUDE_RODATA("nonmatchings/license_plugin", D_0000FB18);
 
-__asm__(".globl _ZTV14Class_0000FB18\n_ZTV14Class_0000FB18 = D_0000FB18 - 8\n");
 
 INCLUDE_ASM("nonmatchings/license_plugin", func_00006914);
 

@@ -151,9 +151,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN9PhDcimDirC1E12Str_0000389C);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);
 
-__asm__(".globl _ZTV14Class_00025040\n_ZTV14Class_00025040 = D_00025040 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025068);
 
-__asm__(".globl _ZTV14Class_00025068\n_ZTV14Class_00025068 = D_00025068 - 8\n");
 #endif

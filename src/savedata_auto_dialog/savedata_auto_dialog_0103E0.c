@@ -159,21 +159,17 @@ Class_000201C8::Class_000201C8(s32 n) : unk4(0), unk8(0), unkC(0), unk10(0), unk
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020098);
 
-__asm__(".globl _ZTV14Class_00020098\n_ZTV14Class_00020098 = D_00020098 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_000200B8);
 
-__asm__(".globl _ZTV16Class_000200B8_2\n_ZTV16Class_000200B8_2 = D_000200B8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_000200D0);
 
-__asm__(".globl _ZTV14Class_000200D0\n_ZTV14Class_000200D0 = D_000200D0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020128);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
 
-__asm__(".globl _ZTV14Class_00020138\n_ZTV14Class_00020138 = D_00020138 - 8\n");
 
 void func_00010CCC(void *arg0, s32 arg1) {
     s32 *o = (s32 *) arg0;

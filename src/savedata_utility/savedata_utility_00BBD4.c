@@ -175,11 +175,9 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_00025148);
 
-__asm__(".globl _ZTV14Class_00025148\n_ZTV14Class_00025148 = D_00025148 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_00BBD4", D_00025160);
 
-__asm__(".globl _ZTV14Class_00025160\n_ZTV14Class_00025160 = D_00025160 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000CC04);
 

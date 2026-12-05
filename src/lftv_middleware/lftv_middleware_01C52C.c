@@ -167,9 +167,7 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_01C52C", D_00054C60);
 INCLUDE_RODATA("nonmatchings/lftv_middleware_01C52C", D_00054D80);
 
 #if FW_VERSION == 352
-__asm__(".globl _ZTV14Class_00054D80\n_ZTV14Class_00054D80 = D_00054D80 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_00054D80\n_ZTV14Class_00054D80 = D_00054D80 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_01C52C", D_00054DD0);
