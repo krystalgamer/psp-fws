@@ -17,7 +17,18 @@ void h15A118(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A118);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0015A150(s32 arg0, s32 arg1) {
+    if (((arg0 == 0) | (arg1 == 0)) != 0) {
+
+    } else {
+        func_0015A2D0();
+        func_0015A244(arg0 + 4, arg1 + 4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A150);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_00116998);
 
