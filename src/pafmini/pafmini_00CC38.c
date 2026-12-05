@@ -52,7 +52,22 @@ __asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_000D1940 - 8\n");
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
 
+#if FW_VERSION == 100
+extern "C" int g0CD50(int, int, int *) __asm__("func_0003419C");
+extern "C" int h0CD50(int, int) __asm__("func_0000B0CC");
+extern const char k0CD50[44] __asm__("D_000FDA34") = "animation tartget widget doesn't exist.\n";
+extern "C" int func_0000CD50(int *t, int a1) {
+    int w;
+    g0CD50(*(int *)(*t + 0x50), a1, &w);
+    if (w == 0) return t[1];
+    int r = h0CD50(*t, w);
+    if (r) return r;
+    sce_paf_private_printf(k0CD50);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CD50);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CDBC);
 
