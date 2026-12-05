@@ -46,7 +46,18 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5484);
 
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199188);
 
+#if FW_VERSION == 100
+extern "C" void *fopen_(const char *, const char *) __asm__("sce_paf_private_fopen");
+extern const char D_0012D798[2] __asm__("D_0012D798") = "r";
+extern "C" s32 func_000C54AC(s32 unused, char *path, s32 *out) {
+    s32 fp = (s32) fopen_(path, D_0012D798);
+    if (fp != 0) *out = 0;
+    else *out = 0x80460005;
+    return fp;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C54AC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C54F4);
 

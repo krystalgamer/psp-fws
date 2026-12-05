@@ -264,7 +264,15 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN11PSJSContext11SetUserDataEPv);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl);
 
+#if FW_VERSION == 100
+extern "C" void c117E0(void *) __asm__("func_000117E0");
+extern "C" int cFD3C(char *, void (*)(void *), void *, int, int, int) __asm__("func_0000FD3C");
+void PSJSPageTable::PageCloseAll(paf::View *v) {
+    cFD3C((char *) this + 0xF0, c117E0, (void *) this, 0, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext);
 

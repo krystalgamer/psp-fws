@@ -1903,7 +1903,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040D88);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D75E8);
 
+#if FW_VERSION == 100
+extern "C" void *fopen_(const char *, const char *) __asm__("sce_paf_private_fopen");
+extern const char D_001044D8[2] __asm__("D_001044D8") = "r";
+extern "C" s32 func_00040DB0(s32 unused, char *path, s32 *out) {
+    s32 fp = (s32) fopen_(path, D_001044D8);
+    if (fp != 0) *out = 0;
+    else *out = 0x80460005;
+    return fp;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040DB0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040DF8);
 
@@ -2205,13 +2216,54 @@ void func_00041D80(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041D80);
 #endif
 
+#if FW_VERSION == 100
+extern "C" float func_000373B0(s32, s32 *);
+extern "C" float func_00041DA0(void) {
+    s32 x;
+    float r = func_000373B0(D_000E1EBC, &x);
+    if (x != 0) r = 0.0f;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041DA0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" float func_0003743C(s32, s32 *);
+extern "C" float func_00041DD0(void) {
+    s32 x;
+    float r = func_0003743C(D_000E1EBC, &x);
+    if (x != 0) r = 0.0f;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041DD0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" float func_000374C8(s32, s32 *);
+extern "C" float dE00(void) __asm__("func_00041E00");
+extern "C" float dE00(void) {
+    s32 x;
+    float r = func_000374C8(D_000E1EBC, &x);
+    if (x != 0) r = 0.0f;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041E00);
+#endif
 
+#if FW_VERSION == 100
+extern "C" float func_000374FC(s32, s32 *);
+extern "C" float func_00041E30(void) {
+    s32 x;
+    float r = func_000374FC(D_000E1EBC, &x);
+    if (x != 0) r = 0.0f;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041E30);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003ED98);

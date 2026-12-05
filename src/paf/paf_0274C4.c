@@ -1428,7 +1428,17 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002973C);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002BCBC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" float c2F194(PSJSContext const *) __asm__("func_00031F0C");
+extern "C" s32 d2963C(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out) __asm__("func_0002C304");
+extern "C" s32 d2963C(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out) {
+    float f = c2F194(c);
+    *out = PSJSValueImpl::NewFromPool(*c, f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C304);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029D6C);

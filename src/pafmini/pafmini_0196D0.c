@@ -1285,7 +1285,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E56C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E5F8);
 
+#if FW_VERSION == 100
+struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
+extern "C" void c1E56C(void) __asm__("func_0001E56C");
+extern "C" void cpng(void *, void *, void (*)(void)) __asm__("png_set_read_fn");
+extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
+    o->a = x;
+    o->c = y;
+    o->b = 0;
+    cpng(o->png, &o->a, c1E56C);
+    s32 r = 1;
+    o->flag = r;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E64C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E694);
 
