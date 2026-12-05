@@ -4913,7 +4913,27 @@ extern "C" void func_0002A1F4_s92(void *a, int **b) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A1F4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void g2A224(void *, void *, void *) __asm__("func_0000DE38");
+extern "C" void h2A224(void *, void *, void *) __asm__("func_0002A394");
+extern "C" char *func_0002A224(void *t, int *key) {
+    int *a[4];
+    int *z[4];
+    int *b[4];
+    int *c[4];
+    g2A224(a, t, key);
+    int *r = a[0];
+    z[0] = 0;
+    if (!r) {
+        b[0] = (int *) key[0];
+        h2A224(c, t, b);
+        return (char *) c[0] + 0xC;
+    }
+    return (char *) r + 0xC;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A224);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A298);
 
