@@ -1487,7 +1487,21 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071160);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA1D0);
 #endif
 
+#if FW_VERSION == 100
+struct T_xCA494; struct W_xCA494;
+extern "C" void sfCA494x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
+extern "C" void stCA494x(void *, int, float, void (*)(W_xCA494 *, T_xCA494 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+extern "C" void cbCA494x(W_xCA494 *, T_xCA494 *, int, void *) __asm__("func_000CA50C");
+extern "C" void xCA494x(void *w, int, int, char *o) __asm__("func_000CA494");
+extern "C" void xCA494x(void *w, int, int, char *o) {
+    sfCA494x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
+    stCA494x(w, 1, 0.0f, 0, 0);
+    register char *q __asm__("$3") = *(char **)(o + 0xEC);
+    stCA494x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cbCA494x, o);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA494);
+#endif
 
 #if FW_VERSION == 100
  extern "C" s32 aSTO(void *, s32, float, void *, void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
@@ -2154,7 +2168,29 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD8B8);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD96C);
 
+#if FW_VERSION == 100
+extern "C" void cCDA98a(void) __asm__("func_0007B0E4");
+extern "C" void cCDA98b(void *, void *) __asm__("func_000D50E0");
+extern "C" void cCDA98c(void *) __asm__("func_000D5170");
+extern void *xCDA98g __asm__("D_001397E4");
+extern void *xCDA98h __asm__("D_00139800");
+extern "C" s32 xCDA98x(void *a, void *b) __asm__("func_000CDA98");
+extern "C" s32 xCDA98x(void *a, void *b) {
+    xCDA98h = a;
+    cCDA98a();
+    void *g = xCDA98g;
+    if (__builtin_expect(!g, 1)) {
+        g = operator new(0x34);
+        cCDA98b(g, b);
+        xCDA98g = g;
+        if (!g) return -1;
+    }
+    cCDA98c(g);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDA98);
+#endif
 
 #if FW_VERSION == 100
 extern void *y493D4d __asm__("D_001397E4");

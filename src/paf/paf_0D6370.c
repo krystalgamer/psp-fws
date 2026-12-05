@@ -628,7 +628,17 @@ s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
     return arg0->unk1D4;
 }
 
+#if FW_VERSION == 100
+extern const u32 d_xDA1D4[3] __asm__("D_00199B94") = {0x3F800000, 0, 0};
+extern const float k_xDA1D4 __asm__("D_00199B94");
+vec4 clamp4(const vec4 &, float, float);
+extern "C" void xDA1D4x(char *self, const vec4 *v) __asm__("func_000DA1D4");
+extern "C" void xDA1D4x(char *self, const vec4 *v) {
+    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, k_xDA1D4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA1D4);
+#endif
 
 s32 func_000DA228(struct Unk_func_000DA228_0 *arg0, s32 arg1) {
     arg0->unk1EC = arg1;

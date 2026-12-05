@@ -40,7 +40,20 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_00068E08);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 c67DE0x(PafRtcTime *, s32) __asm__("sceRtcGetCurrentClock");
+paf::DateTime x67DE0x() __asm__("func_00067DE0");
+paf::DateTime x67DE0x() {
+    PafRtcTime t;
+
+    c67DE0x(&t, 0);
+    paf::DateTime r(t.year, t.month, t.day, t.hour, t.minute, t.second);
+    r.microsecond = t.microsecond;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_00067DE0);
+#endif
 #endif
 
 #if FW_VERSION >= 260
