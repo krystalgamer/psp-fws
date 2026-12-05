@@ -804,7 +804,35 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C5D0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C8A4);
 
+#if FW_VERSION == 100
+extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void KillT(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+extern "C" void q_1CBB4(char *) __asm__("func_0001CBB4");
+extern "C" void q_1CBB4(char *a) {
+    char *o = *(char **)(a + 0x24);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam(o);
+    }
+    o = *(char **)(a + 0x28);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam(o);
+    }
+    o = *(char **)(a + 0x50);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam(o);
+    }
+    o = *(char **)(a + 0x14);
+    if (__builtin_expect(o != 0, 0)) KillT(o, 0x3000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001CBB4);
+#endif
 
 void func_0001CC60(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {

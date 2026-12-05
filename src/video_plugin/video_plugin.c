@@ -3577,7 +3577,35 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_0004D564);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000AC14);
 
+#if FW_VERSION == 100
+extern "C" void UpdCam_AF6C(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
+extern "C" void KillT_AF6C(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
+extern "C" void q_AF6C(char *) __asm__("func_0000AF6C");
+extern "C" void q_AF6C(char *a) {
+    char *o = *(char **)(a + 0x24);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam_AF6C(o);
+    }
+    o = *(char **)(a + 0x28);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam_AF6C(o);
+    }
+    o = *(char **)(a + 0x50);
+    if (__builtin_expect(o != 0, 0)) {
+        o[0x1FE] = 0;
+        o[0x1FF] = 0;
+        UpdCam_AF6C(o);
+    }
+    o = *(char **)(a + 0x14);
+    if (__builtin_expect(o != 0, 0)) KillT_AF6C(o, 0x3000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000AF6C);
+#endif
 
 void func_0000B010(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, s32 *, 0x1C) != 2) {
