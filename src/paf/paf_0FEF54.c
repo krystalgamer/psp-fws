@@ -21,7 +21,19 @@ void paf::MiconPointee::AddRef() {
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", _ZN3paf12MiconPointee7ReleaseEv);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000FF044(void) {
+    s32 var_a0;
+
+    var_a0 = 0;
+    if ((D_001A5C84 != 0) || (D_001A5C85 != 0)) {
+        var_a0 = 1;
+    }
+    return var_a0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF044);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BB70);
 

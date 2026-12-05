@@ -9722,7 +9722,7 @@ void func_000FEECC(struct Unk_func_000FEECC_0 *arg0);
 void func_000FEEE8(struct Unk_func_000FEEE8_0 *arg0);
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0);
 #ifdef __cplusplus
-M2C_UNK func_000FF044(...);
+s32 func_000FF044(void);
 #endif
 s32 func_000FF148(s32, s32);
 s32 func_000FF900(s32 arg0, s32 *arg1);
@@ -10651,7 +10651,7 @@ void func_00169B1C(struct Unk_func_00169B1C_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00169C20(s32, s32, s32);
 s32 func_0016B04C(struct Unk_func_0016B04C_0 *arg0);
 s32 func_0016B064(struct Unk_func_0016B064_0 *arg0);
-s32 func_0016B084(s32);
+s32 func_0016B084(s32 arg0);
 void func_0016B0B0(void);
 #ifdef __cplusplus
 M2C_UNK func_0016BE0C(...);
@@ -10951,6 +10951,19 @@ void write_file_trailer(s32 arg0);
 void write_marker_byte(void);
 s32 zlibCompileFlags(void);
 
+void func_0000EA44(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0000EA6C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_00038180(void *arg0);
+extern u8 D_001A5C84;
+extern u8 D_001A5C85;
+s32 func_000FCCB4(void *arg0);
+s32 func_00106F18(void *arg0);
+s32 func_001244B4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+extern M2C_UNK D_001A2D00;
+s32 func_00121F5C(s32 arg0);
+void func_0000ADB8(s32 arg0);
+void func_000F339C(s32, s32, s32);
+void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 #ifdef __cplusplus
 }
 #endif

@@ -979,7 +979,17 @@ s32 func_0012448C(void **arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_001244B4(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    void *temp_a0;
+
+    temp_a0 = *arg0;
+    M2C_FIELD(temp_a0, M2C_UNK (**)(void *, s32, s32, s32, s32), 0xD9C)(temp_a0, arg1, arg2, arg4, arg5);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001244B4);
+#endif
 
 s32 func_001244E0(void) {
     return 0;

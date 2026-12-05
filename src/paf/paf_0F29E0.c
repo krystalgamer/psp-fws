@@ -130,7 +130,14 @@ void paf::PhXmBar::DeleteItem(int i, int j, float t) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    s32 t = *arg3;
+    func_000F339C(arg0, t >> 0x10, t & 0xFFFF);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
 
@@ -1807,7 +1814,21 @@ void func_000FCC8C(struct Unk_func_000FCC8C_0 *arg0) {
     (*temp_a0)->unk28(temp_a0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000FCCB4(void *arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 1;
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (temp_v0 != 0) {
+        var_v1 = func_000D0574(temp_v0);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCCB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FCCEC);
 

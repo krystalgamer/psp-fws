@@ -223,7 +223,14 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00044120);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_00044154(struct Unk_func_00044154_0 *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126EA4;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00044154);
+#endif
 
 void func_0003A3C8(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00126EA4;
