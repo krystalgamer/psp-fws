@@ -734,7 +734,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BE4);
 
+#if FW_VERSION == 100
+s32 func_000F4C14(s32 arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg0 < 0x16) {
+        var_v1 = ((u32) __gu_status >> arg0) & 1;
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4C14);
+#endif
 
 unsigned int sceGuGetAllStatus(void)
 {

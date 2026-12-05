@@ -729,7 +729,19 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9B8);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9C0);
 
+#if FW_VERSION == 100
+s32 func_0011A9F0(s32 arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg0 < 0x16) {
+        var_v1 = ((u32) D_001D7A68 >> arg0) & 1;
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9F0);
+#endif
 
 unsigned int func_0015EEC8(void)
 {
