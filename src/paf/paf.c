@@ -2407,7 +2407,18 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CEF4);
 
 #endif
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_0000CEF4(s32, s32);
+extern "C" void aCF4C(s32, s32) __asm__("func_0000D048");
+extern "C" void func_0000CF4C(s32 a, s32 b) {
+    s32 p = func_0000CEF4(a, b);
+    if (__builtin_expect(p != 0, 1)) {
+        aCF4C(a, p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CF4C);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -2485,7 +2496,18 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CFE8);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000D168);
 #else
+#if FW_VERSION == 100
+extern "C" s32 func_0000CF90(s32, s32);
+extern "C" void aD1C0(s32, s32) __asm__("func_0000D31C");
+extern "C" void func_0000D1C0(s32 a, s32 b) {
+    s32 p = func_0000CF90(a, b);
+    if (__builtin_expect(p != 0, 1)) {
+        aD1C0(a, p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D1C0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -3391,7 +3413,18 @@ INCLUDE_ASM("nonmatchings/paf", func_0000FCF8);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_0000FDDC(s32, s32);
+extern "C" void aFD60(s32, s32) __asm__("func_0000FAD4");
+extern "C" void func_0000FD60(s32 a, s32 b) {
+    s32 p = func_0000FDDC(a, b);
+    if (__builtin_expect(p != 0, 1)) {
+        aFD60(a, p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000FD60);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
