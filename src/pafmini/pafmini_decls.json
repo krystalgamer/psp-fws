@@ -3002,7 +3002,24 @@
   "func_000C2074": "#if (FW_VERSION == 100)\nvoid *func_000C2074(void *d, const void *s, int n);\n#endif",
   "func_000C20F0": "#if (FW_VERSION == 100)\nvoid *func_000C20F0(void *d, int c, int n);\n#endif",
   "sce_paf_private_fread": "#if (FW_VERSION == 100)\nint sce_paf_private_fread(void *b, int sz, int n, void *fp);\n#endif",
-  "func_000F3954": "#if (FW_VERSION == 100)\nvoid func_000F3954(const char *b, int n);\n#endif"
+  "func_000F3954": "#if (FW_VERSION == 100)\nvoid func_000F3954(const char *b, int n);\n#endif",
+  "func_0001B190": "extern void func_0001B190(void);",
+  "sceGuEnable": "extern void sceGuEnable(void);",
+  "func_0005558C": "extern void func_0005558C(void);",
+  "func_0008EC24": "extern void func_0008EC24(void);",
+  "func_0003E294": "extern void func_0003E294(void);",
+  "func_000D666C": "extern void func_000D666C(void);",
+  "func_000D6090": "extern void func_000D6090(void);",
+  "func_000D65B0": "extern void func_000D65B0(void);",
+  "func_000CFFD8": "extern void func_000CFFD8(void);",
+  "func_000D6518": "extern void func_000D6518(void);",
+  "func_000D4A24": "extern void func_000D4A24(void);",
+  "func_000DAA94": "extern void func_000DAA94(void);",
+  "func_000DD3F8": "extern void func_000DD3F8(void);",
+  "func_000DD38C": "extern void func_000DD38C(void);",
+  "func_000DBACC": "extern void func_000DBACC(void);",
+  "func_000DCE84": "extern void func_000DCE84(void);",
+  "func_000EA2F4": "extern void func_000EA2F4(void);"
  },
  "types": {
   "0_cxx_a_psjs": "#ifdef __cplusplus\nclass PSJSValueImpl;\n/* name -> value tree; name guessed (see paf) */\nclass PSJSAttrMap {\npublic:\n    void *root;\n    s32 unk4;\n    s32 unk8;\n    ~PSJSAttrMap();\n};\nstruct PSJSValueListNode {\n    PSJSValueListNode *prev;\n    PSJSValueListNode *next;\n    PSJSValueImpl *value;\n};\n/* circular list of PSJSValueImpl references; name guessed */\nclass PSJSValueList {\npublic:\n    PSJSValueListNode *head;\n    ~PSJSValueList();\n};\n/* array of PSJSValueImpl references; name guessed */\nclass PSJSValueArray {\npublic:\n    PSJSValueImpl **data;\n    s32 count;\n    ~PSJSValueArray();\n};\n#endif",
@@ -4151,6 +4168,15 @@
   "D_001360D6": "extern u8 D_001360D6[];",
   "D_0013610C": "extern u8 D_0013610C[];",
   "D_001360F4": "extern u8 D_001360F4[];",
-  "D_0013ABBC": "extern u8 D_0013ABBC[];"
+  "D_0013ABBC": "extern u8 D_0013ABBC[];",
+  "func_000D11CC": "extern u8 func_000D11CC[];",
+  "func_000CFA38": "extern u8 func_000CFA38[];",
+  "func_000CFC04": "extern u8 func_000CFC04[];",
+  "func_000CF9A0": "extern u8 func_000CF9A0[];",
+  "func_000CE38C": "extern u8 func_000CE38C[];",
+  "func_000CE844": "extern u8 func_000CE844[];",
+  "func_000D02BC": "extern u8 func_000D02BC[];",
+  "func_000D0364": "extern u8 func_000D0364[];",
+  "func_000D0310": "extern u8 func_000D0310[];"
  }
 }
