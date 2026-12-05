@@ -1159,13 +1159,106 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C11C);
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C120);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 x05A04a(u8 *, s32, bool) __asm__("func_00069234");
+extern "C" s32 func_00105A04(u8 *arg0, s32 sel, s32 v, bool w) {
+    s32 r;
+    switch (sel) {
+    case 1: return x05A04a(arg0 + 0x20, v, w);
+    case 2: return x05A04a(arg0 + 0x3E0, v, w);
+    case 3: return x05A04a(arg0 + 0x7A0, v, w);
+    case 4:
+        r = x05A04a(arg0 + 0xB60, v, w);
+        return r | x05A04a(arg0 + 0xCE0, v, w);
+    case 5:
+        r = x05A04a(arg0 + 0xC20, v, w);
+        return r | x05A04a(arg0 + 0xDA0, v, w);
+    case 6: return x05A04a(arg0 + 0xB60, v, w);
+    case 7: return x05A04a(arg0 + 0xC20, v, w);
+    case 8: return x05A04a(arg0 + 0xCE0, v, w);
+    case 9: return x05A04a(arg0 + 0xDA0, v, w);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, bool)) (*(u8 **) arg0 + 0x1C))(arg0, sel, v, w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105A04);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 x05B10a(u8 *, s32, s32) __asm__("func_00069170");
+extern "C" s32 x05B10c(u8 *, s32, s32) __asm__("func_000C2580");
+extern "C" s32 func_00105B10(u8 *arg0, s32 sel, s32 v, s32 w) {
+    s32 r;
+    switch (sel) {
+    case 1: return x05B10c(arg0 + 0x20, v, w);
+    case 2: return x05B10c(arg0 + 0x3E0, v, w);
+    case 3: return x05B10c(arg0 + 0x7A0, v, w);
+    case 4:
+        r = x05B10a(arg0 + 0xB60, v, w);
+        return r | x05B10a(arg0 + 0xCE0, v, w);
+    case 5:
+        r = x05B10a(arg0 + 0xC20, v, w);
+        return r | x05B10a(arg0 + 0xDA0, v, w);
+    case 6: return x05B10a(arg0 + 0xB60, v, w);
+    case 7: return x05B10a(arg0 + 0xC20, v, w);
+    case 8: return x05B10a(arg0 + 0xCE0, v, w);
+    case 9: return x05B10a(arg0 + 0xDA0, v, w);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105B10);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 x05C2Ca(u8 *, s32, float) __asm__("func_00069280");
+extern "C" s32 func_00105C2C(u8 *arg0, s32 sel, s32 v, float f) {
+    s32 r;
+    switch (sel) {
+    case 1: return x05C2Ca(arg0 + 0x20, v, f);
+    case 2: return x05C2Ca(arg0 + 0x3E0, v, f);
+    case 3: return x05C2Ca(arg0 + 0x7A0, v, f);
+    case 4:
+        r = x05C2Ca(arg0 + 0xB60, v, f);
+        return r | x05C2Ca(arg0 + 0xCE0, v, f);
+    case 5:
+        r = x05C2Ca(arg0 + 0xC20, v, f);
+        return r | x05C2Ca(arg0 + 0xDA0, v, f);
+    case 6: return x05C2Ca(arg0 + 0xB60, v, f);
+    case 7: return x05C2Ca(arg0 + 0xC20, v, f);
+    case 8: return x05C2Ca(arg0 + 0xCE0, v, f);
+    case 9: return x05C2Ca(arg0 + 0xDA0, v, f);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105C2C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 x05D30a(u8 *, s32, s32 *) __asm__("_ZN3paf7PhSPrim8SetStyleEiRK4vec4");
+extern "C" s32 func_00105D30(u8 *arg0, s32 sel, s32 v, s32 *w) {
+    s32 r;
+    switch (sel) {
+    case 1: return x05D30a(arg0 + 0x20, v, w);
+    case 2: return x05D30a(arg0 + 0x3E0, v, w);
+    case 3: return x05D30a(arg0 + 0x7A0, v, w);
+    case 4:
+        r = x05D30a(arg0 + 0xB60, v, w);
+        return r | x05D30a(arg0 + 0xCE0, v, w);
+    case 5:
+        r = x05D30a(arg0 + 0xC20, v, w);
+        return r | x05D30a(arg0 + 0xDA0, v, w);
+    case 6: return x05D30a(arg0 + 0xB60, v, w);
+    case 7: return x05D30a(arg0 + 0xC20, v, w);
+    case 8: return x05D30a(arg0 + 0xCE0, v, w);
+    case 9: return x05D30a(arg0 + 0xDA0, v, w);
+    }
+    return (*(s32 (**)(u8 *, s32, s32, s32 *)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105D30);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105E3C);
 
