@@ -3729,11 +3729,8 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_000466A0);
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00046880);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00041818);
-#endif
 
-#if FW_VERSION < 271
+#if FW_VERSION < 271 && FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041850);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041868);
@@ -3785,7 +3782,7 @@ s32 func_0000B130(void *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 201 && FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/video_plugin", D_000418D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_000418DC);
@@ -3831,7 +3828,63 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B54C);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
+extern const float d_k65 __asm__("D_000418F8");
+extern const float d_k1 __asm__("D_000418FC");
+extern "C" s32 func_0000B58C(s32 b0, s32 k) {
+    char *self = (char *) b0;
+    float f = 0.0f;
+    int idx;
+    switch (k) {
+    case 0: idx = 0; break;
+    case 1: idx = 0xC; break;
+    case 2: idx = 1; break;
+    case 3: f = d_k65; idx = 4; break;
+    case 4: f = d_k65; idx = 5; break;
+    case 5: f = d_k65; idx = 6; break;
+    case 6: f = d_k65; idx = 7; break;
+    case 7: f = d_k65; idx = 8; break;
+    case 8: f = d_k65; idx = 9; break;
+    case 9: idx = 2; break;
+    case 10: idx = 3; break;
+    case 11: idx = 0xA; break;
+    case 12: idx = 0xB; break;
+    case 13: idx = 0xD; break;
+    default: return 0;
+    }
+    paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x74);
+    if (w == 0) return 1;
+    if (idx >= 0) {
+        char *p = self + idx * 4;
+        M2C_FIELD(*(void **) w, s32 (**)(void *, void *, int), 0xA8)(w, p + 0x8C, 0);
+        M2C_FIELD(*M2C_FIELD(self, void ***, 0x74), s32 (**)(void *, void *, int), 0xA8)(M2C_FIELD(self, void **, 0x74), p + 0xC4, 3);
+        M2C_FIELD(self, paf::PhWidget **, 0x74)->SetPos(*(vec4 *) (self + 0x100) + vec4(f, 0.0f, 0.0f, d_k1));
+        w = M2C_FIELD(self, paf::PhWidget **, 0x74);
+    }
+    ((char *) w)[0x1FE] = 1;
+    ((char *) w)[0x1FF] = 1;
+    w->UpdateCameras();
+    return 1;
+}
+INCLUDE_RODATA("nonmatchings/video_plugin", D_00041850);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_00041868);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_00041888);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418A8);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418C0);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418D8);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418DC);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418E0);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418E4);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418E8);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418EC);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418F0);
+INCLUDE_RODATA("nonmatchings/video_plugin", D_000418F4);
+extern const u32 d_ka[1] __asm__("D_000418F8") = {0x40D00000};
+extern const u32 d_kb[1] __asm__("D_000418FC") = {0x3F800000};
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B58C);
+#endif
 #endif
 
 #if FW_VERSION < 201
