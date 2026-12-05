@@ -2104,7 +2104,18 @@ void func_00021F2C(void *arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_00021F54_v100(s32 a0, s32 *a1, s32 *a2) __asm__("func_00021F54");
+s32 func_00021F54_v100(s32 a0, s32 *a1, s32 *a2) {
+    s32 r = func_00025B5C(a0 + (*(s32 *)(a0 + 0xC) << 6) + 0x24);
+    register s32 t __asm__("$3") = *(s32 *)(a0 + 0xC);
+    *a1 = r;
+    *a2 = func_00025B68(a0 + (t << 6) + 0x24);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021F54);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
