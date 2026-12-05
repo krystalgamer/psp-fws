@@ -5,7 +5,16 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+#if FW_VERSION == 100
+extern "C" s32 dS2(void) __asm__("InputDevice_PspPad_DisableAnalog");
+extern "C" s32 dS2(void) {
+    s32 r = sceCtrlSetSamplingMode(0);
+    if (r >= 0) D_0010F200 = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", InputDevice_PspPad_DisableAnalog);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", InputDevice_PspPad_SetKeyAssign);
 
@@ -1381,7 +1390,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058744_v150);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F38C);
 #endif
 
+#if FW_VERSION == 100
+struct O3F408 { void **vt; };
+extern "C" void d3F408(void) __asm__("func_0003F408");
+extern "C" void d3F408(void) {
+    O3F408 *o;
+    sceDisplayWaitVblankStart();
+    o = (O3F408 *) D_000E17B4;
+    if (__builtin_expect(o != 0, 0)) ((void (*)(O3F408 *)) o->vt[3])(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F408);
+#endif
 
 #if FW_VERSION == 100
 struct T_0003F458 { int *a; int n; };
@@ -3552,7 +3572,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048908);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000489A4);
 
+#if FW_VERSION == 100
+extern "C" void xEvC1_PS(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
+extern "C" void xEDF4_PS(void *) __asm__("func_0003EDF4");
+extern "C" void dPS(u32 a, s32 b, s32 c) __asm__("PhiPostSystemEvent");
+extern "C" void dPS(u32 a, s32 b, s32 c) {
+    char ev[0x20];
+    xEvC1_PS(ev, a, 0x200000, 0, b, c, 0, 0);
+    xEDF4_PS(ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", PhiPostSystemEvent);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000616A4);

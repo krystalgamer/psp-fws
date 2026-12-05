@@ -699,7 +699,23 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C5C8);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 hfs839(s32, s32) __asm__("_ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE");
+extern "C" s32 func_000839C4(s32 *self, u8 *ev) {
+    u8 t = ev[8];
+    if (t != 0) {
+        if (t < 3) return 0;
+        if (t < 5) {
+            s32 v = -1;
+            if (self[0xCC] != 0) v = self[0xCF];
+            *(s32 *) (ev + 0xC) = v;
+        }
+    }
+    return hfs839((s32) self, (s32) ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000839C4);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C79C);
 #endif

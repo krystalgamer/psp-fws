@@ -30,7 +30,28 @@ extern "C" s32 q_3B5BC(void *a0, u8 *a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B5BC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 f_0003B618(char *a0, u16 *a1, s32 *a2) __asm__("func_0003B618");
+extern "C" s32 f_0003B618(char *a0, u16 *a1, s32 *a2) {
+    char *s;
+    if (*(s32 *)(a0 + 0x10) != 0x736F756E) return 4;
+    a2[0] = *(s32 *)(a0 + 4);
+    s32 r = 0;
+    a2[1] = 0;
+    a2[2] = *(s32 *)(a0 + 0x14);
+    s = *(char **)(a0 + 0x20);
+    a2[3] = *(s32 *)(s + 4);
+    *(u16 *)(a2 + 4) = *(u16 *)(s + 8);
+    a2[5] = *(s32 *)(s + 0x10);
+    a2[6] = *(s32 *)(s + 0x14);
+    *(u16 *)((char *)a2 + 0x12) = *(u16 *)(s + 0xA);
+    a2[7] = *(s32 *)(s + 0x20);
+    if (a1 != 0) *a1 = *(u16 *)s;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B618);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 q_3B618(void *, s32, void *) __asm__("func_0003B618");

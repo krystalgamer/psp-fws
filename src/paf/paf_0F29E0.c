@@ -1055,7 +1055,23 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F69E8);
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6BBC);
 #else
+#if FW_VERSION == 100
+extern "C" s32 hfs839(s32, s32) __asm__("_ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE");
+extern "C" s32 func_0009A354(s32 *self, u8 *ev) {
+    u8 t = ev[8];
+    if (t != 0) {
+        if (t < 3) return 0;
+        if (t < 5) {
+            s32 v = -1;
+            if (self[0xCC] != 0) v = self[0xCF];
+            *(s32 *) (ev + 0xC) = v;
+        }
+    }
+    return hfs839((s32) self, (s32) ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009A354);
+#endif
 #endif
 
 s32 paf::PhXmList::SetItemNum(int cxxp1) {

@@ -4447,7 +4447,14 @@ void func_00029F58(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
     func_0002A0C0(arg0, *arg1 + 0x64, arg2, arg3);
 }
 
+#if FW_VERSION == 100
+extern "C" void dNM(s32 a0, s32 *a1, s32 a2, s32 a3) __asm__("_ZN8psjsnameC1ERK11PSJSContextPKti");
+extern "C" void dNM(s32 a0, s32 *a1, s32 a2, s32 a3) {
+    func_0002A0C0(a0, *a1 + 0x64, a2, a3);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8psjsnameC1ERK11PSJSContextPKti);
+#endif
 
 void func_00029F98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002A0C0(arg0, arg1, arg2, arg3);
@@ -4772,7 +4779,20 @@ void PSJSObject::SetAttr(int i, PSJSValue const &val) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObject7DelAttrEi);
 
+#if FW_VERSION == 100
+extern "C" void h12DC4(s32) __asm__("func_00012DC4");
+extern "C" void hDecRef(void *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
+extern "C" void d2B598(s32 *a0) __asm__("func_0002B598");
+extern "C" void d2B598(s32 *a0) {
+    s32 p;
+    h12DC4((s32) (a0 + 2));
+    p = a0[5];
+    if (p != 0) hDecRef((void *) p);
+    a0[5] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002B598);
+#endif
 
 void func_0002B5E0(s32 arg0) {
     func_00012DC4(arg0 + 8);
@@ -6080,7 +6100,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E950);
 #endif
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeTable);
 
+#if FW_VERSION == 100
+extern "C" s32 dFC(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
+extern "C" s32 dFC(u8 *p, s32 *out) {
+    u32 b1 = p[0xD];
+    u32 b3 = p[0xF];
+    u32 b0 = p[0xC];
+    u32 b2 = p[0xE];
+    u32 v = (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+    if (v != 0) {
+        *out = (s32) (p + v);
+        return 0;
+    }
+    *out = 0;
+    return -0x67;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeFirstChild);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00032FD8);
@@ -6088,7 +6125,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00032FD8);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000EAD0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 dNX(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeNext");
+extern "C" s32 dNX(u8 *p, s32 *out) {
+    u32 b1 = p[0x15];
+    u32 b3 = p[0x17];
+    u32 b0 = p[0x14];
+    u32 b2 = p[0x16];
+    u32 v = (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+    if (v != 0) {
+        *out = (s32) (p + v);
+        return 0;
+    }
+    *out = 0;
+    return -0x68;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeNext);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeChildByID);
 

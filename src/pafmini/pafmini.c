@@ -1201,7 +1201,24 @@ s32 func_0000122C(struct Unk_func_0000122C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00001250);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h3D4C(s32 *) __asm__("func_00003D4C");
+extern "C" void d12CC(s32 *a0, s32 *a1) __asm__("func_000012CC");
+extern "C" void d12CC(s32 *a0, s32 *a1) {
+    s32 *p;
+    void (*f)(s32) = (void (*)(s32)) a1[1];
+    if (__builtin_expect(f != 0, 0)) f(((s32 *) a1[0])[1]);
+    p = (s32 *) a1[0];
+    if (__builtin_expect(p != 0, 0)) {
+        h3D4C(p);
+        operator delete(p);
+    }
+    operator delete(a1);
+    InputDevice_PspPad_Unlock();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000012CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf9Framework3RunEi);
 
@@ -1956,7 +1973,27 @@ void paf::View::PageInactivate(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 *hB84C(s32, s32 *) __asm__("func_0000B84C");
+extern "C" void hCB00(s32 *, s32, s32, s32) __asm__("func_0000CB00");
+extern "C" void hCBA8(s32 *) __asm__("func_0000CBA8");
+extern "C" void d5D80(s32 a0, s32 a1, s32 a2) __asm__("func_00005D80");
+extern "C" void d5D80(s32 a0, s32 a1, s32 a2) {
+    s32 sp0;
+    s32 *o;
+    s32 *r;
+    sp0 = a1;
+    func_000050EC(a0, a1);
+    o = (s32 *) operator new(0x18);
+    hCB00(o, a0, sp0, a2);
+    r = hB84C(a0 + 0x44, &sp0);
+    *r = (s32) o;
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(sp0, 0x100004, (s32) func_00005E10, a0);
+    hCBA8(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00005D80);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", func_00005E10);
@@ -2290,7 +2327,27 @@ s32 func_00008EC0(void) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00008EC8);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void dA164(s32 *a0, s32 a1, s32 a2) __asm__("func_0000A164");
+extern "C" void dA164(s32 *a0, s32 a1, s32 a2) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    s32 t;
+    s32 base = a2 + 0x1A4;
+    sp30[0] = a0[7];
+    func_0000ABA0(sp0, base, (s32) sp30);
+    sp10[0] = 0;
+    t = sp0[0];
+    if (t != 0) {
+        sp20[0] = t;
+        func_0000ABD8(base, sp20);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A164);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000090CC);
@@ -2461,7 +2518,23 @@ int paf::View::GetWidget(void* cxxp1) const {
     return *func_0000ED54(arg1);
 }
 #else
+#if FW_VERSION == 100
+extern "C" void h2128(void *, s32) __asm__("func_00002128");
+extern "C" void dB054(s32 *a0) __asm__("func_0000B054");
+extern "C" void dB054(s32 *a0) {
+    s32 sp0;
+    s32 sp4;
+    if (a0[0x50 / 4] == 0) return;
+    if (PAF_Resource_DOMGetNodeTable(a0[0x50 / 4], 0x600, &sp0) != 0) return;
+    PAF_Resource_DOMGetNodeFirstChild(sp0, (s32) &sp4);
+    while (sp4 != 0) {
+        h2128((void *) D_000E15A8, sp4);
+        PAF_Resource_DOMGetNodeNext(sp4, &sp4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B054);
+#endif
 
 s32 func_0000B0CC(s32 arg0, s32 arg1) {
     return *func_0000ED54(arg1);
@@ -2830,7 +2903,36 @@ s32 *func_0000BBC0(s32 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void hC2F0(s32 *, s32, s32 *) __asm__("func_0000C2F0");
+extern "C" void hDecRef(void *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
+extern "C" s32 dBBF8(s32 a0, s32 *key) __asm__("func_0000BBF8");
+extern "C" s32 dBBF8(s32 a0, s32 *key) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_0000ABA0(sp0, a0, (s32) key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0x10;
+    if (t == 0) {
+        sp20[0] = key[0];
+        sp20[1] = 0;
+        hC2F0(sp30, a0, sp20);
+        s32 q;
+        s32 u = sp20[1];
+        q = sp30[0] + 0x10;
+        if (u != 0) hDecRef((void *) u);
+        r = q;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000BBF8);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -2868,7 +2970,36 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000AC60);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000ACD8);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 hC45C(s32 *, s32, s32) __asm__("func_0000C45C");
+extern "C" void h2F1C(s32 *, s32) __asm__("func_00002F1C");
+extern "C" void hC494(s32 *, s32, s32 *) __asm__("func_0000C494");
+extern "C" void h21EC(s32 *) __asm__("func_000021EC");
+extern "C" s32 dBE40(s32 a0, s32 a1) __asm__("func_0000BE40");
+extern "C" s32 dBE40(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[8];
+    s32 sp40[4];
+    register s32 q __asm__("$16");
+    s32 t;
+    hC45C(sp0, a0, a1);
+    sp10[0] = 0;
+    t = sp0[0];
+    q = t + 0x18;
+    if (t == 0) {
+        sp20[0] = (s32) &D_000E6030;
+        sp20[1] = 0;
+        h2F1C(sp20, a1);
+        hC494(sp40, a0, sp20);
+        q = sp40[0] + 0x18;
+        h21EC(sp20);
+    }
+    return q;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000BE40);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AD50);
 #endif
@@ -3226,7 +3357,36 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C560);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void hFree2(void *) __asm__("sce_paf_private_free2");
+extern "C" s32 hD108(s32 *) __asm__("func_0000D108");
+extern "C" void h21EC(s32 *) __asm__("func_000021EC");
+extern "C" void dC5A4(s32 *a0) __asm__("func_0000C5A4");
+extern "C" void dC5A4(s32 *a0) {
+    s32 *n = (s32 *) hD108(a0);
+    s32 *p;
+    while (n != 0) {
+        if (n[1] != 0) {
+            n = (s32 *) n[1];
+        } else if (n[2] != 0) {
+            n = (s32 *) n[2];
+        } else {
+            p = (s32 *) n[0];
+            if (p != 0) {
+                if (p[1] == (s32) n) p[1] = 0;
+                else p[2] = 0;
+            }
+            h21EC(n + 3);
+            hFree2(n);
+            n = p;
+        }
+    }
+    a0[0] = 0;
+    a0[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C5A4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void free1_t(void *) __asm__("sce_paf_private_free2");
