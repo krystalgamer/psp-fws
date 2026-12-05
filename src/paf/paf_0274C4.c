@@ -1582,6 +1582,29 @@ void func_0002CED0(s32 arg0, s32 *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 d2CF00(s32, s32 *) __asm__("func_0002CF00");
+extern "C" s32 d2CF00(s32 arg0, s32 *key) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_0002CE98(sp0, arg0, (s32)key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0xC;
+    if (t == 0) {
+        sp20[0] = key[0];
+        func_0002AA78(sp30, arg0, sp20);
+        t = sp30[0];
+        r = t + 0xC;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CF00);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CF30);
