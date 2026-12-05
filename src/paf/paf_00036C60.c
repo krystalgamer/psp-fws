@@ -4,9 +4,55 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void a_36C60(void *, int) __asm__("func_000494E4");
+void b_36C60(void *) __asm__("func_00049E00");
+void c_36C60(void *, int, void *, void *) __asm__("func_00043554");
+void func_00036C60_s(char *p) __asm__("func_00036C60");
+void func_00036C60_s(char *p) {
+    int y[4];
+    int x;
+    *(int *)p = 0;
+    a_36C60(p + 4, 0);
+    a_36C60(p + 0x18, 0);
+    b_36C60(p + 0x2C);
+    *(int *)(p + 0x80) = 0;
+    *(int *)(p + 0x84) = 0;
+    *(int *)(p + 0x88) = 0;
+    *(int *)(p + 0x8C) = 0;
+    x = 0;
+    c_36C60(p + 0x90, 0, &x, y);
+    *(int *)(p + 0xA0) = 0;
+    *(int *)(p + 0xA4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00036C60);
+#endif
 
+#if FW_VERSION == 100
+void a_422EC(void *, int) __asm__("func_000494E4");
+void b_422EC(void *) __asm__("func_00049E00");
+void c_422EC(void *, int, void *, void *) __asm__("func_00043554");
+void func_000422EC_s(char *p) __asm__("func_000422EC");
+void func_000422EC_s(char *p) {
+    int y[4];
+    int x;
+    *(int *)p = 0;
+    a_422EC(p + 4, 0);
+    a_422EC(p + 0x18, 0);
+    b_422EC(p + 0x2C);
+    *(int *)(p + 0x80) = 0;
+    *(int *)(p + 0x84) = 0;
+    *(int *)(p + 0x88) = 0;
+    *(int *)(p + 0x8C) = 0;
+    x = 0;
+    c_422EC(p + 0x90, 0, &x, y);
+    *(int *)(p + 0xA0) = 0;
+    *(int *)(p + 0xA4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_000422EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042360);
 

@@ -6617,7 +6617,22 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031300);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue7ToFloatEv);
 
+#if FW_VERSION == 100
+extern const char D_000FF27C[];
+int sn_31524(char *, int, const char *, int) __asm__("sce_paf_private_snprintf");
+int sl_31524(const char *) __asm__("sce_paf_private_strlen");
+psjsstring *func_00031524_s(psjsstring *out, int v) __asm__("func_00031524");
+psjsstring *func_00031524_s(psjsstring *out, int v) {
+    unsigned char b[0x30];
+    unsigned short w[0x28];
+    sn_31524((char *)b, 0x21, D_000FF27C, v);
+    int n = sl_31524((char *)b) + 1;
+    for (int i = 0; i < n; i++) w[i] = b[i];
+    return new (out) psjsstring(w);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031524);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void u1_315A0(u8 *, s32) __asm__("func_0002F2D0");
@@ -7370,7 +7385,30 @@ extern "C" s32 func_00011C40(s32 a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011C40);
 #endif
 
+#if FW_VERSION == 100
+void a_3657C(void *, int) __asm__("func_0001895C");
+void b_3657C(void *) __asm__("func_00019278");
+void c_3657C(void *, int, void *, void *) __asm__("func_00012F68");
+void func_0003657C_s(char *p) __asm__("func_0003657C");
+void func_0003657C_s(char *p) {
+    int y[4];
+    int x;
+    *(int *)p = 0;
+    a_3657C(p + 4, 0);
+    a_3657C(p + 0x18, 0);
+    b_3657C(p + 0x2C);
+    *(int *)(p + 0x80) = 0;
+    *(int *)(p + 0x84) = 0;
+    *(int *)(p + 0x88) = 0;
+    *(int *)(p + 0x8C) = 0;
+    x = 0;
+    c_3657C(p + 0x90, 0, &x, y);
+    *(int *)(p + 0xA0) = 0;
+    *(int *)(p + 0xA4) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003657C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011D00);
 
