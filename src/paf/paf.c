@@ -3838,11 +3838,43 @@ void *func_00013570(void **arg0) {
 #endif
 
 #if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void ctor_00013D5C(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00013D5C(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void func_00014B34(void *, void *);
+extern int D_0016F3B8;
+extern "C" void func_00013D5C(int *self, int ctx) {
+    int tmp[2];
+    ctor_00013D5C(self, (void *)(ctx + 0xE8));
+    self[0] = (int)&D_0016F3B8;
+    self[7] = ctx;
+    func_00014B34(self + 8, tmp);
+    *(u8 *)(self + 0xB) = 1;
+    asg_00013D5C(self + 5, (void *)(ctx + 0x130));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013D5C);
+#endif
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void ctor_00013614(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_00013614(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void func_00014B34(void *, void *);
+extern int D_0016F3B8;
+extern "C" void func_00013614(int *self, int ctx) {
+    int tmp[2];
+    ctor_00013614(self, (void *)(ctx + 0xE8));
+    self[0] = (int)&D_0016F3B8;
+    self[7] = ctx;
+    func_00014B34(self + 8, tmp);
+    *(u8 *)(self + 0xB) = 1;
+    asg_00013614(self + 5, (void *)(ctx + 0x130));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013614);
+#endif
 #endif
 
 s32 func_00013DC8(s32 arg0, s32 arg1) {
