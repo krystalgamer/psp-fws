@@ -12,32 +12,29 @@ extern "C" void func_0003EB38(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
 }
 
-Class_0005F7C8::Class_0005F7C8() {
-    M2C_FIELD(this, s32 *, 0x2C) = 0;
-    M2C_FIELD(this, s32 *, 0x30) = 0;
+Class_0005F7C8::Class_0005F7C8() : unk2C(0), unk30(0) {
 }
 
 Class_0005F7C8::~Class_0005F7C8() {
 }
 
-extern "C" s32 func_0003EE08(s32 *);
-extern "C" s32 func_0003EC30(s32 *arg0) {
-    register s32 r __asm__("$3") = func_0003EE08(arg0);
+s32 Class_0005F7C8::Load() {
+    register s32 r __asm__("$3") = Class_0005F800::Load(); /* stand-in */
     if (r >= 0) {
-        arg0[0xB] = func_00035CCC(arg0, 0x34C);
-        arg0[0xC] = func_00035CCC(arg0, 0x34D);
-        arg0[0xD] = func_00035CCC(arg0, 0x36D);
+        unk2C = GetU8(0x34C);
+        unk30 = GetU8(0x34D);
+        unk34 = GetU8(0x36D);
         r = 0;
     }
     return r;
 }
 
-void func_0003EC98(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x20, arg1, arg2);
+void Class_0005F800::GetTitle(char *buf, s32 len) {
+    GetString(0x20, buf, len);
 }
 
-void func_0003ECC4(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x120, arg1, arg2);
+void Class_0005F800::GetDescription(char *buf, s32 len) {
+    GetString(0x120, buf, len);
 }
 
 Class_0005F800::Class_0005F800() : unk18(0), unk1C(0), unk20(0), unk24(1), unk28(1) {

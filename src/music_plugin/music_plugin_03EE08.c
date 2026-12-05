@@ -5,16 +5,16 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003EE08(void *arg0) {
-    s32 r = func_00035B4C(arg0, 0x4000);
+s32 Class_0005F800::Load() {
+    s32 r = Class_0005E718::Read(0x4000);
     if (r >= 0) {
         r = 0x8000FFFF;
-        if (M2C_FIELD(arg0, s32 *, 0xC) != 0 && M2C_FIELD(arg0, s32 *, 0x10) == 0x4000) {
-            M2C_FIELD(arg0, s32 *, 0x18) = func_00035CFC(arg0, 0x10);
-            M2C_FIELD(arg0, s32 *, 0x1C) = func_00035CFC(arg0, 0x12);
-            M2C_FIELD(arg0, s32 *, 0x20) = func_00035CFC(arg0, 0x14);
-            M2C_FIELD(arg0, s32 *, 0x24) = func_00035CFC(arg0, 0x16);
-            M2C_FIELD(arg0, s32 *, 0x28) = func_00035D38(arg0, 0x18);
+        if (unkC != 0 && unk10 == 0x4000) {
+            unk18 = GetU16(0x10);
+            unk1C = GetU16(0x12);
+            unk20 = GetU16(0x14);
+            unk24 = GetU16(0x16);
+            unk28 = GetU32(0x18);
             r = 0;
         }
     }

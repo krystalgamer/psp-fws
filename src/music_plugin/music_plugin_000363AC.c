@@ -4,7 +4,13 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7984LoadEv);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7989FindEntryEi);
+
+INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7989GetStringEiPci);
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000363AC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036448);
@@ -25,13 +31,22 @@ INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003667C);
 #endif
 
 #if FW_VERSION < 260
-Class_0005E7C8::Class_0005E7C8() {
-    M2C_FIELD(this, s32 *, 0x28) = 0;
+Class_0005E7C8::Class_0005E7C8() : unk28(0) {
 }
 
 Class_0005E7C8::~Class_0005E7C8() {
 }
 
+#if FW_VERSION == 100
+s32 Class_0005E7C8::Load() {
+    s32 ret = Class_0005E798::Load();
+    if (ret >= 0) {
+        unk28 = GetU16(0x16);
+        return 0;
+    }
+    return ret;
+}
+#else
 extern "C" s32 func_000363AC(void *arg0);
 
 extern "C" s32 func_0003676C(s32 *arg0) {
@@ -42,6 +57,7 @@ extern "C" s32 func_0003676C(s32 *arg0) {
     }
     return ret;
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000367B4);
 
