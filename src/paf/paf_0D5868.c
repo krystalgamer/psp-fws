@@ -295,7 +295,20 @@ float func_000D6228(float f) { if (f >= Dk2_) return Dk2_; if (f <= 0.0f) return
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 #endif
 
+#if FW_VERSION == 100
+extern const float k1_xD6260x __asm__("D_00199A8C");
+extern const float kh_xD6260x __asm__("D_00199A90");
+extern const float kp_xD6260x __asm__("D_00199A94");
+extern "C" float sn_xD6260x(float) __asm__("sce_paf_private_sinf");
+extern "C" float xD6260x(float x) __asm__("func_000D6260");
+extern "C" float xD6260x(float x) {
+    if (x >= k1_xD6260x) return k1_xD6260x;
+    if (x <= 0.0f) return 0.0f;
+    return (sn_xD6260x((x - kh_xD6260x) * kp_xD6260x) + k1_xD6260x) * kh_xD6260x;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
+#endif
 
 #if FW_VERSION == 100
 extern "C" float r1_D62D4(void *, float, float) __asm__("func_000D5D08");

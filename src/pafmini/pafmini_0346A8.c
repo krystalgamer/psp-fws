@@ -988,7 +988,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRf);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
+#if FW_VERSION == 100
+extern "C" s32 gs5537C(void *, s32, s32 *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRi");
+extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) __asm__("func_0005537C");
+extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) {
+    if (k < 13) return gs5537C(*(void **)(o + 8), k, out);
+    register s32 v __asm__("$2");
+    switch (k) {
+    case 14: v = *(u16 *)(o + 0x60); break;
+    case 15: v = *(u8 *)(o + 0x62); break;
+    case 24: v = *(s32 *)(o + 0xB0); break;
+    default: return -1;
+    }
+    *out = v;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005537C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int func_000553F0_s92(int *p, int s, bool *v) __asm__("func_000553F0");
@@ -5925,7 +5942,20 @@ extern "C" float dC2(float x) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051AE8);
 #endif
 
+#if FW_VERSION == 100
+extern const float k1_x51B20x __asm__("D_000D7EEC");
+extern const float kh_x51B20x __asm__("D_000D7EF0");
+extern const float kp_x51B20x __asm__("D_000D7EF4");
+extern "C" float sn_x51B20x(float) __asm__("sce_paf_private_sinf");
+extern "C" float x51B20x(float x) __asm__("func_00051B20");
+extern "C" float x51B20x(float x) {
+    if (x >= k1_x51B20x) return k1_x51B20x;
+    if (x <= 0.0f) return 0.0f;
+    return (sn_x51B20x((x - kh_x51B20x) * kp_x51B20x) + k1_x51B20x) * kh_x51B20x;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00051B20);
+#endif
 
 #if FW_VERSION == 100
 extern "C" float r1_51B94(void *, float, float) __asm__("func_000515C8");
@@ -7841,7 +7871,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A2DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A55C);
 
+#if FW_VERSION == 100
+extern const u32 d_x5A5ECx[1] __asm__("D_001053AC") = {0x3F800000};
+extern const float k_x5A5ECx __asm__("D_001053AC");
+extern "C" void c5A5ECa(char *) __asm__("func_00072EFC");
+extern "C" void c5A5ECb(char *) __asm__("func_0005A2DC");
+extern "C" void x5A5ECx(char *self, char *p) __asm__("func_0005A5EC");
+extern "C" void x5A5ECx(char *self, char *p) {
+    float t = *(float *)(p + 0x10);
+    float r;
+    if (t < k_x5A5ECx) {
+        float lo = *(float *)(self + 0x344);
+        r = (*(float *)(self + 0x348) - lo) * t + lo;
+    } else {
+        r = *(float *)(self + 0x348);
+    }
+    *(float *)(self + 0x33C) = r;
+    c5A5ECa(self);
+    c5A5ECb(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005A5EC);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059B44);

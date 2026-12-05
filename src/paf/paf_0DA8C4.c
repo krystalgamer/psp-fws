@@ -1092,7 +1092,28 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0E78);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E10F8);
 
+#if FW_VERSION == 100
+extern const u32 d_xE1188x[1] __asm__("D_0012E66C") = {0x3F800000};
+extern const float k_xE1188x __asm__("D_0012E66C");
+extern "C" void cE1188a(char *) __asm__("func_00086FB8");
+extern "C" void cE1188b(char *) __asm__("func_000E0E78");
+extern "C" void xE1188x(char *self, char *p) __asm__("func_000E1188");
+extern "C" void xE1188x(char *self, char *p) {
+    float t = *(float *)(p + 0x10);
+    float r;
+    if (t < k_xE1188x) {
+        float lo = *(float *)(self + 0x344);
+        r = (*(float *)(self + 0x348) - lo) * t + lo;
+    } else {
+        r = *(float *)(self + 0x348);
+    }
+    *(float *)(self + 0x33C) = r;
+    cE1188a(self);
+    cE1188b(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1188);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DA964);

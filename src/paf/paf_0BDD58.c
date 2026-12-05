@@ -257,7 +257,24 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRf);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
+#if FW_VERSION == 100
+extern "C" s32 gs693F8(void *, s32, s32 *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRi");
+extern "C" s32 x693F8x(char *o, s32 k, s32 *out) __asm__("func_000693F8");
+extern "C" s32 x693F8x(char *o, s32 k, s32 *out) {
+    if (k < 13) return gs693F8(*(void **)(o + 8), k, out);
+    register s32 v __asm__("$2");
+    switch (k) {
+    case 14: v = *(u16 *)(o + 0x60); break;
+    case 15: v = *(u8 *)(o + 0x62); break;
+    case 24: v = *(s32 *)(o + 0xB0); break;
+    default: return -1;
+    }
+    *out = v;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000693F8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0006946C(char *p, s32 id, u8 *out) __asm__("func_0006946C");
