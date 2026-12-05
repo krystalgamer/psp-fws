@@ -6661,7 +6661,7 @@ s32 func_000290A8(void);
 s32 func_000290B0(void);
 s32 func_000294D8(s32 **arg0);
 s32 func_0002952C(void *arg0);
-s32 func_000296D0(s32);
+s32 func_000296D0(s32 *);
 void func_00029CE0(s32 arg0);
 void func_00029CFC(s32 arg0);
 void func_00029D18(s32 arg0);
