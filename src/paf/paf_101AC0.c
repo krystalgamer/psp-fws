@@ -237,7 +237,18 @@ void func_00102234(struct Unk_func_00102234_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern const u32 d_102278[1] __asm__("D_001302A8") = {0x47000000};
+extern const float k_102278 __asm__("D_001302A8");
+extern "C" void d102278(char *p, float f) __asm__("func_00102278");
+extern "C" void d102278(char *p, float f) {
+    if (p != 0) {
+        *(s32 *)(p + 0x24) = (s32)(f * k_102278);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102278);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102298);
 

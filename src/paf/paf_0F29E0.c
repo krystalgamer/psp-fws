@@ -157,7 +157,18 @@ extern "C" void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_F339C[1] __asm__("D_0019B504") = {0x43480000};
+extern const float k_F339C __asm__("D_0019B504");
+extern "C" void h_F339C(void *, s32, float) __asm__("_ZN3paf8PhXmList10DeleteItemEif");
+extern "C" void dF339C(char *p, s32 i, s32 n) __asm__("func_000F339C");
+extern "C" void dF339C(char *p, s32 i, s32 n) {
+    register void **q __asm__("$2") = *(void ***)(p + 0x360) + i;
+    h_F339C(*q, n, k_F339C);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
+#endif
 
 #if FW_VERSION < 250
 void paf::PhXmBar::InsertItem(int i, int j) {

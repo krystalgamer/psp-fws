@@ -3926,7 +3926,26 @@ s32 func_0000D9A0(void *arg0) {
     return temp_a1;
 }
 
+#if FW_VERSION == 100
+extern const u32 d_D9D8_0[1] __asm__("D_00047034") = {0x43700000};
+extern const u32 d_D9D8_1[1] __asm__("D_00047038") = {0x42000000};
+extern const u32 d_D9D8_2[1] __asm__("D_0004703C") = {0x3F800000};
+extern const float k_D9D8_0 __asm__("D_00047034");
+extern const float k_D9D8_1 __asm__("D_00047038");
+extern const float k_D9D8_2 __asm__("D_0004703C");
+extern float g_D9D8[4] __asm__("D_00049F00");
+extern "C" void dD9D8(s32 a, s32 b) __asm__("func_0000D9D8");
+extern "C" void dD9D8(s32 a, s32 b) {
+    if (b == 0xFFFF && a == 1) {
+        g_D9D8[0] = k_D9D8_0;
+        g_D9D8[2] = 0;
+        g_D9D8[1] = k_D9D8_1;
+        g_D9D8[3] = k_D9D8_2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D9D8);
+#endif
 
 void func_0000DA28(void) {
     func_0000D9D8(1, 0xFFFF);
@@ -4081,7 +4100,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000113E0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000114B8);
 
+#if FW_VERSION == 100
+extern const u32 d_11594_0[1] __asm__("D_00047244") = {0x43900000};
+extern const u32 d_11594_1[1] __asm__("D_00047248") = {0x42C80000};
+extern const float k_11594_0 __asm__("D_00047244");
+extern const float k_11594_1 __asm__("D_00047248");
+extern const float k_11594_2 __asm__("D_00062CF4");
+extern float g_11594[4] __asm__("D_00049F10");
+extern "C" void d11594(s32 a, s32 b) __asm__("func_00011594");
+extern "C" void d11594(s32 a, s32 b) {
+    if (b == 0xFFFF && a == 1) {
+        g_11594[0] = k_11594_0;
+        g_11594[2] = 0;
+        g_11594[1] = k_11594_1;
+        g_11594[3] = k_11594_2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011594);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
