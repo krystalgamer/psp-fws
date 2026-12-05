@@ -790,7 +790,16 @@ extern "C" float d31F0C() {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F0C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" unsigned short *func_00031F3C(const char *s) {
+    int n = sce_paf_private_strlen(s) + 1;
+    unsigned short *d = (unsigned short *) PSJS_Malloc(n * 2);
+    for (int i = 0; i < n; i++) d[i] = (unsigned char) s[i];
+    return d;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F3C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" u8 *f_31FA4(u16 *s) __asm__("func_00031FA4");

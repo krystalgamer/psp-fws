@@ -1486,9 +1486,53 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C8C4);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C93C);
 
+#if FW_VERSION == 100
+extern "C" void *gB2A3BC(void *, int, void *) __asm__("func_0002CE98");
+extern "C" void hB2A3BC(int, void *) __asm__("func_0002CED0");
+extern "C" void func_0002A3BC(void *o0) {
+    char *o = (char *)o0;
+    int out[4];
+    int tmp[4];
+    int s[4];
+    int k[4];
+    if (*(int *)(o + 8)) {
+        k[0] = *(int *)(o + 8);
+        gB2A3BC(out, *(int *)(o + 0xC), k);
+        tmp[0] = 0;
+        if (out[0]) {
+            s[0] = out[0];
+            hB2A3BC(*(int *)(o + 0xC), s);
+        }
+        PSJS_Free(*(void **)(o + 8));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A3BC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void *gB2CA24(void *, int, void *) __asm__("func_0002CE98");
+extern "C" void hB2CA24(int, void *) __asm__("func_0002CED0");
+extern "C" void func_0002CA24(void *o0) {
+    char *o = (char *)o0;
+    int out[4];
+    int tmp[4];
+    int s[4];
+    int k[4];
+    if (*(int *)(o + 8)) {
+        k[0] = *(int *)(o + 8);
+        gB2CA24(out, *(int *)(o + 0xC), k);
+        tmp[0] = 0;
+        if (out[0]) {
+            s[0] = out[0];
+            hB2CA24(*(int *)(o + 0xC), s);
+        }
+        PSJS_Free(*(void **)(o + 8));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CA24);
+#endif
 
 #if FW_VERSION < 200
 void psjsname_impl::DecRef() {
