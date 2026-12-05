@@ -1909,6 +1909,7 @@
   "func_0003FDAC": "M2C_UNK func_0003FDAC(s32 *);",
   "func_0003FE84": "s32 func_0003FE84(struct Unk_func_0003FE84_0 *arg0, s32 arg1);",
   "func_00040020": "s32 *func_00040020(void *, u32);",
+  "func_00040B88": "#if FW_VERSION == 100\ns32 func_00040B88(s32, s32, s32 *, s32 *);\n#endif",
   "func_00040CD8": "s32 func_00040CD8(void *arg0, u32 arg1, s32 *arg2);",
   "func_00040D10": "s32 func_00040D10(void *arg0, u32 arg1, s32 *arg2);",
   "func_00040D48": "s32 func_00040D48(void *arg0, u32 arg1, s32 *arg2);",
