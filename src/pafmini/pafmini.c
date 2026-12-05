@@ -1002,8 +1002,14 @@ void acosf(void) {
     sce_paf_private_acosf();
 }
 
+#if FW_VERSION == 100
+extern "C" s32 printf(const char *fmt, ...) {
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", printf);
 
+#endif
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini", fwrite);
 #endif
@@ -1667,8 +1673,20 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00005414);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View6GetArgEPKc);
 
+#if FW_VERSION == 100
+extern "C" void func_00005518(s32 arg0, s32 arg1, s32 arg2) {
+    s32 *p = (s32*)*func_0000ED54(arg2);
+    if (__builtin_expect(p == 0, 0)) {
+        sce_paf_private_printf(D_000D1410, 0, 0);
+    } else {
+        s32 *vt = (s32*)p[0];
+        ((void (*)(s32 *))vt[0xB8 / 4])(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00005518);
 
+#endif
 void func_00005570(s32 arg0, s32 arg1, s32 arg2) {
     func_00009D9C(*func_0000ED54(arg2), arg2);
 }
@@ -1679,8 +1697,22 @@ void func_000055A4(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000055E8);
 
+#if FW_VERSION == 100
+extern "C" s32 View_GetPage(s32 *v, s32 name) __asm__("_ZNK3paf4View7GetPageEPKc");
+extern "C" s32 View_GetPage(s32 *v, s32 name) {
+    s32 sp;
+    s32 res = v[0x50 / 4];
+    s32 r = 0;
+    if (__builtin_expect(res != 0, 1)) {
+        if (PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0) return r;
+        r = sp;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View7GetPageEPKc);
 
+#endif
 INCLUDE_RODATA("nonmatchings/pafmini", D_000D137C);
 
 INCLUDE_RODATA("nonmatchings/pafmini", D_000D1380);
@@ -1921,10 +1953,34 @@ s32 paf::View::PageRoot(void* cxxp1) const {
     return *func_0000ED54(arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 View_PageRootN(s32 *v, s32 name) __asm__("_ZNK3paf4View8PageRootEPKc");
+extern "C" s32 View_PageRootN(s32 *v, s32 name) {
+    s32 sp;
+    s32 res = v[0x50 / 4];
+    s32 r = 0;
+    if (__builtin_expect(res != 0, 1)) {
+        if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0, 0)) return r;
+        r = _ZNK3paf4View8PageRootEPv((s32)v, sp);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8PageRootEPKc);
 
+#endif
+#if FW_VERSION == 100
+extern "C" void *PhScene_GetCamera(void *, s32) __asm__("_ZNK3paf7PhScene9GetCameraEi");
+void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
+    void *scene = (void *)*func_0000ED54((s32)node);
+    s32 k = 500;
+    void *cam = PhScene_GetCamera(scene, 0);
+    _ZN3paf8PhCamera16SetVirtualScreenEfff(cam, (float)w, (float)h, (float)k);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View20SetVirtualScreenSizeEPvii);
 
+#endif
 #if FW_VERSION < 201
 void paf::View::SetVirtualScreenSize(char const *name, int w, int h) {
     s32 node;
