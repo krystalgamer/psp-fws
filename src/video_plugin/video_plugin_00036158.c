@@ -204,7 +204,27 @@ void func_00036994(s32 arg0, s32 arg1) {
     func_000369B0(arg0, arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 vshVaudioChReserve(s32, s32, s32);
+extern "C" s32 v_r(s32, s32) __asm__("func_000369B0");
+extern "C" s32 v_r(s32 b0, s32 b1) {
+    char *a0 = (char *)b0;
+    s32 r = 0;
+    ((CMutex *)(a0 + 0x44))->Lock();
+    if (*(u8 *)(a0 + 0x5C) == 0) {
+        r = vshVaudioChReserve(b1, 0xBB80, 2);
+        if (r == 0) {
+            *(u8 *)(a0 + 0x5C) = 1;
+        } else {
+            r = 1;
+        }
+    }
+    ((CMutex *)(a0 + 0x44))->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000369B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036A38);
 #endif
