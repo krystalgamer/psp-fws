@@ -549,7 +549,32 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CF20);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D010);
 
+#if FW_VERSION == 100
+extern "C" s32 q2D0C0_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
+extern "C" s32 q2D0C0_sig(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 q2D0C0_tid(void) __asm__("sceKernelGetThreadId");
+extern "C" s32 *q2D0C0_get(void *, void *) __asm__("func_0002CC7C");
+extern "C" s32 func_0002D0C0(s32 a) {
+    s32 sp[4];
+    s32 r = 0;
+    s32 *o = q2D0C0_get((void *)a, sp);
+    if (o == 0) return -5;
+    if (q2D0C0_wait(o[0], 1, 0) != 0) {
+        r = -5;
+    } else {
+        if (o[2] == q2D0C0_tid()) {
+            o[2] = -1;
+            sceKernelSetEventFlag(o[1], 1);
+        } else {
+            r = -5;
+        }
+        q2D0C0_sig(o[0], 1);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D0C0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sema_wait_2D160(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
@@ -776,7 +801,36 @@ extern "C" s32 func_0002D8B0(s32 arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelResumeThread(s32);
+extern "C" s32 sceKernelStartThread(s32, s32, s32 *);
+extern "C" s32 q_2D914(s32) __asm__("func_0002D914");
+extern "C" s32 q_2D914(s32 arg0) {
+    s32 x;
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    register s32 r __asm__("$3");
+    if (obj != 0) {
+                if (*(u8 *) (obj + 0x38) != 0) {
+            s32 t = sceKernelResumeThread(*(s32 *) (obj + 0x34));
+            r = -5;
+            if (t != 0) goto done;
+        } else {
+            s32 t = sceKernelStartThread(*(s32 *) (obj + 0x34), 4, &obj);
+            r = -5;
+            if (t != 0) goto done;
+            *(u8 *) (obj + 0x38) = 1;
+        }
+        r = 0;
+            } else {
+        func_0002C76C((s32 *) "OSW_ER osw_task_resume(long unsigned int)", D_0004432C, 0xF1, D_00044388);
+        r = 0;
+    }
+    done:
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D914);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D9B0);
 

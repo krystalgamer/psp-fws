@@ -264,7 +264,32 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000257A0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001E23C);
 
+#if FW_VERSION == 100
+extern "C" s32 q25940_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
+extern "C" s32 q25940_sig(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 q25940_tid(void) __asm__("sceKernelGetThreadId");
+extern "C" s32 *q25940_get(void *, void *) __asm__("func_000254FC");
+extern "C" s32 func_00025940(s32 a) {
+    s32 sp[4];
+    s32 r = 0;
+    s32 *o = q25940_get((void *)a, sp);
+    if (o == 0) return -5;
+    if (q25940_wait(o[0], 1, 0) != 0) {
+        r = -5;
+    } else {
+        if (o[2] == q25940_tid()) {
+            o[2] = -1;
+            sceKernelSetEventFlag(o[1], 1);
+        } else {
+            r = -5;
+        }
+        q25940_sig(o[0], 1);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025940);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sema_wait_1E38C(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
@@ -475,7 +500,36 @@ extern "C" s32 func_00026140(s32 arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelResumeThread(s32);
+extern "C" s32 sceKernelStartThread(s32, s32, s32 *);
+extern "C" s32 q_261A4(s32) __asm__("func_000261A4");
+extern "C" s32 q_261A4(s32 arg0) {
+    s32 x;
+    s32 obj = func_00025D5C(arg0, (s32) &x);
+    register s32 r __asm__("$3");
+    if (obj != 0) {
+                if (*(u8 *) (obj + 0x38) != 0) {
+            s32 t = sceKernelResumeThread(*(s32 *) (obj + 0x34));
+            r = -5;
+            if (t != 0) goto done;
+        } else {
+            s32 t = sceKernelStartThread(*(s32 *) (obj + 0x34), 4, &obj);
+            r = -5;
+            if (t != 0) goto done;
+            *(u8 *) (obj + 0x38) = 1;
+        }
+        r = 0;
+            } else {
+        func_000267E4((s32) "OSW_ER osw_task_resume(long unsigned int)", (s32) &D_000646AC, 0xF1, (s32) D_0006471C);
+        r = 0;
+    }
+    done:
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000261A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001EBDC);
 
