@@ -1826,7 +1826,18 @@ void hCD0E4(u32 a, s32 b, s32 c, s32 d) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD0E4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void xEvC1_PSp(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
+extern "C" void xC34F0_PSp(void *) __asm__("func_000C34F0");
+extern "C" void dPSp(u32 a, s32 b, s32 c) __asm__("PhiPostSystemEvent");
+extern "C" void dPSp(u32 a, s32 b, s32 c) {
+    char ev[0x20];
+    xEvC1_PSp(ev, a, 0x200000, 0, b, c, 0, 0);
+    xC34F0_PSp(ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", PhiPostSystemEvent);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00075908);
