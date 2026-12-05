@@ -2162,7 +2162,36 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C8BC);
 INCLUDE_ASM("nonmatchings/paf", func_0000C934);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 hCB40(s32 *, s32, s32) __asm__("func_0000CB40");
+extern "C" void h2AE4(s32 *, s32) __asm__("func_00002AE4");
+extern "C" void hCB78(s32 *, s32, s32 *) __asm__("func_0000CB78");
+extern "C" void h1DB4(s32 *) __asm__("func_00001DB4");
+extern "C" s32 dC524(s32 a0, s32 a1) __asm__("func_0000C524");
+extern "C" s32 dC524(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[8];
+    s32 sp40[4];
+    register s32 q __asm__("$16");
+    s32 t;
+    hCB40(sp0, a0, a1);
+    sp10[0] = 0;
+    t = sp0[0];
+    q = t + 0x18;
+    if (t == 0) {
+        sp20[0] = (s32) &D_001ABCF0;
+        sp20[1] = 0;
+        h2AE4(sp20, a1);
+        hCB78(sp40, a0, sp20);
+        q = sp40[0] + 0x18;
+        h1DB4(sp20);
+    }
+    return q;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C524);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000C9AC);
 #endif
@@ -3283,7 +3312,36 @@ s32 *func_0000FCC0(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 hFCC0(s32 *, s32, s32) __asm__("func_0000FCC0");
+extern "C" void h2AE4b(s32 *, s32) __asm__("func_00002AE4");
+extern "C" void hFA90(s32 *, s32, s32 *) __asm__("func_0000FA90");
+extern "C" void h1DB4b(s32 *) __asm__("func_00001DB4");
+extern "C" s32 dF8E8(s32 a0, s32 a1) __asm__("func_0000F8E8");
+extern "C" s32 dF8E8(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[8];
+    s32 sp40[4];
+    register s32 q __asm__("$16");
+    s32 t;
+    hFCC0(sp0, a0, a1);
+    sp10[0] = 0;
+    t = sp0[0];
+    q = t + 0x18;
+    if (t == 0) {
+        sp20[0] = (s32) &D_001ABCF0;
+        sp20[1] = 0;
+        h2AE4b(sp20, a1);
+        hFA90(sp40, a0, sp20);
+        q = sp40[0] + 0x18;
+        h1DB4b(sp20);
+    }
+    return q;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000F8E8);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000FCF8);
 #endif
