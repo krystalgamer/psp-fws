@@ -180,22 +180,27 @@ float func_000D5D08(void) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);
-
-INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
-
 #if FW_VERSION == 100
+extern const u32 dp_0012DF7C[1] __asm__("D_0012DF7C") = {0x3A83126F};
+extern const u32 dp_0012DF80[1] __asm__("D_0012DF80") = {0x3F7FFFEF};
+extern const u32 dp_0012DF84[1] __asm__("D_0012DF84") = {0x3F800000};
+extern const u32 dp_0012DF88[1] __asm__("D_0012DF88") = {0x3F7EB9F3};
+extern const u32 dp_0012DF8C[1] __asm__("D_0012DF8C") = {0x3F67AC99};
+extern const u32 dp_0012DF90[1] __asm__("D_0012DF90") = {0x3F4A5F1D};
+extern const u32 dp_0012DF94[1] __asm__("D_0012DF94") = {0x3F2FF1EC};
+extern const u32 dp_0012DF98[1] __asm__("D_0012DF98") = {0x3F1AAECB};
+extern const u32 dp_0012DF9C[1] __asm__("D_0012DF9C") = {0x3F09A269};
+extern const u32 dp_0012DFA0[1] __asm__("D_0012DFA0") = {0x3EF7F11F};
+extern const u32 dp_0012DFA4[1] __asm__("D_0012DFA4") = {0x3EE10E10};
+extern const u32 dp_0012DFA8[1] __asm__("D_0012DFA8") = {0x3ECD9F5B};
+extern const u32 dp_0012DFAC[1] __asm__("D_0012DFAC") = {0x3EBDA12F};
+extern const u32 dp_0012DFB0[1] __asm__("D_0012DFB0") = {0x3EAFA4AB};
+extern const u32 dp_0012DFB4[1] __asm__("D_0012DFB4") = {0x3EA39409};
+extern const u32 dp_0012DFB8[1] __asm__("D_0012DFB8") = {0x3E991074};
+extern const u32 dp_0012DFBC[1] __asm__("D_0012DFBC") = {0x3E8FD1FA};
+extern const u32 dp_0012DFC0[1] __asm__("D_0012DFC0") = {0x4071999A};
+extern const u32 dp_0012DFC4[1] __asm__("D_0012DFC4") = {0x3E91EB85};
 extern const u32 d_k_p1[1] __asm__("D_0012DFC8") = {0x3F800000};
-extern const float k_p1 __asm__("D_0012DFC8");
-extern "C" void pH1h(float) __asm__("func_000D5FD4");
-extern "C" void pH1(void *o, s32 f) __asm__("func_000D5F18");
-extern "C" void pH1(void *o, s32 f) {
-    if (__builtin_expect(f != 0, 1)) pH1h(k_p1);
-}
-#else
-INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
-#endif
-
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
 
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A80);
@@ -213,6 +218,107 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A94);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A98);
 
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
+extern const float K7C __asm__("D_0012DF7C");
+extern const float K80 __asm__("D_0012DF80");
+extern const float K84 __asm__("D_0012DF84");
+extern const float K88 __asm__("D_0012DF88");
+extern const float K8C __asm__("D_0012DF8C");
+extern const float K90 __asm__("D_0012DF90");
+extern const float K94 __asm__("D_0012DF94");
+extern const float K98 __asm__("D_0012DF98");
+extern const float K9C __asm__("D_0012DF9C");
+extern const float KA0 __asm__("D_0012DFA0");
+extern const float KA4 __asm__("D_0012DFA4");
+extern const float KA8 __asm__("D_0012DFA8");
+extern const float KAC __asm__("D_0012DFAC");
+extern const float KB0 __asm__("D_0012DFB0");
+extern const float KB4 __asm__("D_0012DFB4");
+extern const float KB8 __asm__("D_0012DFB8");
+extern const float KBC __asm__("D_0012DFBC");
+extern const float KC0 __asm__("D_0012DFC0");
+extern const float KC4 __asm__("D_0012DFC4");
+extern float D_001A47A0, D_001A47A4;
+struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
+extern "C" void pT_D5D14(PT *t, int mode, float a, float b) __asm__("func_000D5D14");
+extern "C" void pT_D5D14(PT *t, int mode, float a, float b) {
+    float f;
+    int n;
+    float mn = D_001A47A0;
+    b *= K7C;
+    a *= K7C;
+    t->fC = 0;
+    t->f4 = a;
+    t->f18 = b;
+    if (b < mn) t->f1C = 1;
+    n = (int) (t->f4 * D_001A47A4);
+    t->f20 = mode;
+    t->f10 = 0;
+    f = (float) n * D_001A47A0 * K80;
+    t->f4 = f;
+    if (f < D_001A47A0) t->f4 = D_001A47A0;
+    float q = t->f4;
+    t->f8 = K84 / q;
+    if (t->f20 != 4) return;
+    if (n < 15) {
+        switch (n) {
+    case 1: f = K88; break;
+    case 2: f = K8C; break;
+    case 3: f = K90; break;
+    case 4: f = K94; break;
+    case 5: f = K98; break;
+    case 6: f = K9C; break;
+    case 7: f = KA0; break;
+    case 8: f = KA4; break;
+    case 9: f = KA8; break;
+    case 10: f = KAC; break;
+    case 11: f = KB0; break;
+    case 12: f = KB4; break;
+    case 13: f = KB8; break;
+    case 14: f = KBC; break;
+        default: f = K84; break;
+        }
+    } else {
+        t->f14 = K84 / ((float) (n - 15) * KC4 + KC0);
+        return;
+    }
+    t->f14 = f;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);
+#endif
+
+INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
+
+#if FW_VERSION == 100
+extern const float k_p1 __asm__("D_0012DFC8");
+extern "C" void pH1h(float) __asm__("func_000D5FD4");
+extern "C" void pH1(void *o, s32 f) __asm__("func_000D5F18");
+extern "C" void pH1(void *o, s32 f) {
+    if (__builtin_expect(f != 0, 1)) pH1h(k_p1);
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
+#endif
+
+#if FW_VERSION != 100
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A80);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A84);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A88);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A8C);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A90);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A94);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A98);
+
+INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_001996B0);
@@ -254,9 +360,6 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00119AE0);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0011B960);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0012DFF0);
-#endif
 
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199AA0);
