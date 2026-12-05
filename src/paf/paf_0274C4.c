@@ -292,12 +292,40 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022924);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void ctor_func_000229AC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_func_000229AC(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void cp_func_000229AC(void *, void *) __asm__("func_0002742C");
+extern "C" void func_000229AC_s209(int *r, char *c) __asm__("func_000229AC");
+extern "C" void func_000229AC_s209(int *r, char *c) {
+    int tmp[3];
+    ctor_func_000229AC(r, c);
+    r[0] = (int)&D_00126170;
+    cp_func_000229AC(r + 7, tmp);
+    asg_func_000229AC(r + 5, *(char **)c + 0xEC);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000229AC);
+#endif
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void ctor_func_0003B844(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_func_0003B844(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void cp_func_0003B844(void *, void *) __asm__("func_0002742C");
+extern "C" void func_0003B844_s209(int *r, char *c) __asm__("func_0003B844");
+extern "C" void func_0003B844_s209(int *r, char *c) {
+    int tmp[3];
+    ctor_func_0003B844(r, c);
+    r[0] = (int)&D_00126170;
+    cp_func_0003B844(r + 7, tmp);
+    asg_func_0003B844(r + 5, *(char **)c + 0xEC);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0003B844);
 
+#endif
 s32 func_00022A64(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00170F78;
 }

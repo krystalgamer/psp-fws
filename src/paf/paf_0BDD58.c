@@ -351,14 +351,92 @@ void func_000C2D0C(void) {
     func_000C2C80(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern M2C_UNK D_001990E8;
+extern M2C_UNK D_00199128;
+
+extern "C" void func_000C2D2C(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_001990E8;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_00199128;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2D2C);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_001990E8;
+extern M2C_UNK D_00199128;
+
+extern "C" void func_000C2D98(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_001990E8;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_00199128;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2D98);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_001990E8;
+extern M2C_UNK D_00199128;
+
+extern "C" void func_000C2E0C(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_001990E8;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_00199128;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E0C);
 
+#endif
+#if FW_VERSION == 100
+extern M2C_UNK D_001990E8;
+extern M2C_UNK D_00199128;
+
+extern "C" void func_000C2E78(void *arg0) {
+    s32 *p = *(s32 **) ((u8 *) arg0 + 0x64);
+    *(M2C_UNK **) arg0 = &D_001990E8;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            register void **vt __asm__("$2") = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    *(M2C_UNK **) arg0 = &D_00199128;
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2E78);
 
+#endif
 #if FW_VERSION >= 150
 void func_000C2EEC(s32 arg0, s32 arg1, s32 arg2) {
     _ZN3paf7PhSPrim8SetStyleEib(arg0, arg1, arg2 & 0xFF);

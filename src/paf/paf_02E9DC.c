@@ -1254,8 +1254,18 @@ s32 func_00031F38(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" int func_00031F40_s209(void *a0, int ***a1) __asm__("func_00031F40");
+extern "C" int func_00031F40_s209(void *a0, int ***a1) {
+    int *q = **(int ***) ((char *) a1 + 8);
+    register int r __asm__("$4") = 0;
+    if (q == 0 || q[1] == 0) r = 1;
+    return r ^ 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F40);
 
+#endif
 s32 func_00031F68(void) {
     return 1;
 }
@@ -1897,7 +1907,22 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003C93C);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" s32 func_000334EC(void *arg0, void **arg1) {
+    s32 r = 0;
+    void *t = M2C_FIELD(arg0, void **, 0xC);
+    u8 *p = (u8 *) t + 0xA4;
+    if (__builtin_expect(((p[1] << 8) | p[0]) == 0x101, 1)) {
+        *arg1 = p;
+    } else {
+        *arg1 = NULL;
+        r = -0x64;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000334EC);
+#endif
 #endif
 
 #if FW_VERSION == 282

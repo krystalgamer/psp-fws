@@ -2602,8 +2602,34 @@ void func_0001AB18(s32 **arg0, s32 **arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0001AB38(s32 **arg0, s32 **arg1) {
+    s32 *temp_s0;
+    s32 *var_v1;
+    s32 temp_v0;
+
+    var_v1 = *arg1;
+    temp_s0 = *arg0;
+    if (temp_s0 != var_v1) {
+        if (temp_s0 != NULL) {
+            temp_v0 = *temp_s0 - 1;
+            *temp_s0 = temp_v0;
+            if (temp_v0 <= 0) {
+                func_0001A17C(temp_s0);
+                _ZdlPv(temp_s0);
+                var_v1 = *arg1;
+            }
+        }
+        *arg0 = var_v1;
+        if (var_v1 != NULL) {
+            *var_v1 += 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001AB38);
 
+#endif
 void func_0001ABC0(s32 **arg0) {
     s32 *temp_s0;
     s32 temp_v0;
@@ -2728,8 +2754,19 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FE2FC);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void ctor_0001B4D0(void *, void *, int, int) __asm__("func_0002A7C8");
+extern "C" void func_0001B4D0_s209(PSJSContext const &ctx, int x, u8 f) __asm__("func_0001B4D0");
+extern "C" void func_0001B4D0_s209(PSJSContext const &ctx, int x, u8 f) {
+    void *obj = PSJSObject::operator new(0x24);
+
+    ctor_0001B4D0(obj, (void *) &ctx, x, f);
+    PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B4D0);
 
+#endif
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
 
 // symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
@@ -3348,8 +3385,23 @@ extern "C" void func_00022240(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00022240);
 #endif
 
+#if FW_VERSION == 100
+extern char D_000FE880[];
+extern "C" void ctor_000222C8(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void asg_000222C8(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void cp_000222C8(void *, void *) __asm__("func_00020EB4");
+extern "C" void func_000222C8_s209(int *r, char *c) __asm__("func_000222C8");
+extern "C" void func_000222C8_s209(int *r, char *c) {
+    int tmp[3];
+    ctor_000222C8(r, c);
+    r[0] = (int)D_000FE880;
+    cp_000222C8(r + 7, tmp);
+    asg_000222C8(r + 5, *(char **)c + 0xEC);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000222C8);
 
+#endif
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00022324);
 
 s32 func_00022380(s32 arg0, s32 arg1) {
@@ -5840,8 +5892,18 @@ s32 func_00031854(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" int func_0003185C_s209(void *a0, int ***a1) __asm__("func_0003185C");
+extern "C" int func_0003185C_s209(void *a0, int ***a1) {
+    int *q = **(int ***) ((char *) a1 + 8);
+    register int r __asm__("$4") = 0;
+    if (q == 0 || q[1] == 0) r = 1;
+    return r ^ 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003185C);
 
+#endif
 s32 func_00031884(void) {
     return 1;
 }
@@ -5940,8 +6002,23 @@ void PSJSHeap::private_free(void* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000E950(void *arg0, void **arg1) {
+    s32 r = 0;
+    void *t = M2C_FIELD(arg0, void **, 0xC);
+    u8 *p = (u8 *) t + 0xA4;
+    if (__builtin_expect(((p[1] << 8) | p[0]) == 0x101, 1)) {
+        *arg1 = p;
+    } else {
+        *arg1 = NULL;
+        r = -0x64;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E950);
 
+#endif
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeTable);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_DOMGetNodeFirstChild);
