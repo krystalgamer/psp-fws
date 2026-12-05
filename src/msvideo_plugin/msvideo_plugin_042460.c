@@ -1459,7 +1459,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004F6B4);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_00059318_a(s32, s32) __asm__("func_00059318");
+extern "C" M2C_UNK func_00059450_a(s32, s32, s32) __asm__("func_00059450");
+extern "C" void func_0003F780_v100(s32 *a0, s32 a1) __asm__("func_0003F780");
+void func_0003F780_v100(s32 *a0, s32 a1) {
+    func_00059318_a(a0[0], a1);
+    func_00059318_a(a0[1], a1);
+    if (a0[2] != 0 && !((u32)a0[0] < 9)) {
+        func_00059450_a(a0[2], a0[0] - 8, a1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F780);
+#endif
 
 void func_0004F7C0(struct Unk_func_0004F7C0_0 *arg0, s32 arg1) {
     func_0003F09C((s32) &D_000491E8, (s32) arg0, arg1);
