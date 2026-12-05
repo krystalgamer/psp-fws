@@ -1009,7 +1009,25 @@ void func_000E1584(struct Unk_func_000E1584_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1594);
 #endif
 
+#if FW_VERSION == 100
+void free2_1(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_000E15D4(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        free2_1(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E15D4);
+#endif
 
 #if FW_VERSION == 100
 struct E_1628 { int a[3]; };
@@ -1428,8 +1446,22 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E2784);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void hEFBEC(void *) __asm__("func_000EFBEC");
+extern "C" void h8A1C8(void *, void *) __asm__("func_0008A1C8");
+extern char v891FC[] __asm__("D_0019A3B8");
+void d891FC(char *p) __asm__("func_000891FC");
+void d891FC(char *p) {
+    char buf[16];
+    hEFBEC(p);
+    *(void **)p = v891FC;
+    p[0x674] = 0;
+    h8A1C8(p + 0x678, buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000891FC);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008923C);
 #endif
 

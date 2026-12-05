@@ -2873,7 +2873,12 @@
   "func_0004CDAC": "void func_0004CDAC(void *);",
   "func_0004C884": "void func_0004C884(void *);",
   "func_0004132C": "void func_0004132C(void *);",
-  "func_000608A8": "void func_000608A8(void *p);"
+  "func_000608A8": "void func_000608A8(void *p);",
+  "func_000AB700": "s32 func_000AB700(void *arg0);",
+  "func_0008DD44": "s32 func_0008DD44(s32 *arg0);",
+  "func_00088664": "s32 func_00088664(s32 *arg0, s32 *arg1, s32 *arg2);",
+  "func_00062F70": "s32 func_00062F70(u8 *arg0, s32 arg1);",
+  "func_000AA988": "void func_000AA988(s32 *arg0, s32 arg1);"
  },
  "types": {
   "0_cxx_a_psjs": "#ifdef __cplusplus\nclass PSJSValueImpl;\n/* name -> value tree; name guessed (see paf) */\nclass PSJSAttrMap {\npublic:\n    void *root;\n    s32 unk4;\n    s32 unk8;\n    ~PSJSAttrMap();\n};\nstruct PSJSValueListNode {\n    PSJSValueListNode *prev;\n    PSJSValueListNode *next;\n    PSJSValueImpl *value;\n};\n/* circular list of PSJSValueImpl references; name guessed */\nclass PSJSValueList {\npublic:\n    PSJSValueListNode *head;\n    ~PSJSValueList();\n};\n/* array of PSJSValueImpl references; name guessed */\nclass PSJSValueArray {\npublic:\n    PSJSValueImpl **data;\n    s32 count;\n    ~PSJSValueArray();\n};\n#endif",
@@ -3736,6 +3741,8 @@
   "pList": "extern void *pList;",
   "queid": "extern s32 queid;",
   "vram_top": "extern void *vram_top;",
-  "cur_matrix": "extern s32 cur_matrix;"
+  "cur_matrix": "extern s32 cur_matrix;",
+  "D_0010F070": "extern s32 D_0010F070[];",
+  "D_0010FC2C": "extern void *D_0010FC2C;"
  }
 }

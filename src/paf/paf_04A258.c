@@ -243,7 +243,18 @@ Class_00126EC8::~Class_00126EC8() {
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+s32 func_000441D0(struct Unk_func_000441D0_0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 var_v1 = 0;
+    if (*(s32 *) arg1 != 0) {
+        arg0->unk4 = arg1;
+        var_v1 = arg0->unk0->unk18(arg0, (u8 *) arg1 + 0x2C, (u8 *) arg1 + 4, (u8 *) arg1 + 0x18, arg4, arg2, arg3);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000441D0);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -1578,8 +1589,19 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003EB5C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F0F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h43E98(void *) __asm__("func_00043E98");
+extern "C" void hfclose(void *) __asm__("sce_paf_private_fclose");
+s32 d4F234(char *p, void *f) __asm__("func_0004F234");
+s32 d4F234(char *p, void *f) {
+    h43E98(p + 4);
+    if (f) hfclose(f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F234);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F270);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F4A0);

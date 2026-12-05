@@ -283,10 +283,11 @@ s32 paf::PhApplication::SetInitialShadowBlendMode(int cxxp1) {
 #endif
 
 #if FW_VERSION == 100
-s32 h0C3E50(s32 a) __asm__("func_000C3E50");
-s32 h0C3E50(s32 a) {
+extern s32 D_001A5404;
+
+extern "C" s32 func_000C3E50(s32 arg0) {
     if (D_001A5404 == 0) return 0;
-    if (a != 0 && a != D_001A5404) return -1;
+    if (arg0 != 0 && arg0 != D_001A5404) return -1;
     D_001A5404 = 0;
     return 1;
 }
@@ -294,6 +295,7 @@ s32 h0C3E50(s32 a) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E50);
 #endif
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3E80);
 
 void func_000C4000(void) {
@@ -304,7 +306,25 @@ void func_000C4020(void) {
     func_000C3E80(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+void free2_1(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_000C4040(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        free2_1(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4040);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4094);
 
@@ -437,7 +457,15 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4AD8);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4C10);
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+s32 func_0006C994(char *p, s32 i) __asm__("func_0006C994");
+s32 func_0006C994(char *p, s32 i) {
+    if (i < *(s32 *) (p + 0x1B8)) {
+        return (*(PafArray<s32> const *) (p + 0x1B4))[i];
+    }
+    return 0;
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C994);
 #endif
 

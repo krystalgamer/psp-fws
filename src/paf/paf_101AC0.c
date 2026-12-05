@@ -297,8 +297,6 @@ void h10259C(paf::MiconPointee **p) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010259C);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A5880);
-
 #if FW_VERSION == 100
 extern char vtA[] __asm__("D_0019BE48");
 extern char vtB[] __asm__("D_0016EE58");
@@ -309,6 +307,39 @@ struct C26Sub {
     s32 fC;
     s32 f10;
 };
+void h0A5880(s32 arg0, void *a1) __asm__("func_000A5880");
+void h0A5880(s32 arg0, void *a1) {
+    char *p = (char *) arg0;
+    C26Sub *sub = (C26Sub *) (p + 8);
+    s32 i;
+    sub->vt = vtB;
+    *(void **)(p + 4) = a1;
+    sub->f4 = 1;
+    sub->f8 = 1;
+    sub->fC = 0x1110140;
+    sub->f10 = 0;
+    *(char **)p = vtA;
+    s32 *q = (s32 *)(p + 0x28);
+    for (i = 31; i != -1; i--) {
+        func_0000C344(q, 0);
+        q++;
+    }
+    q = (s32 *)(p + 0xA8);
+    for (i = 31; i != -1; i--) {
+        func_0000C344(q, 0);
+        q++;
+    }
+    *(s32 *)(p + 0x1C) = 0;
+    *(s32 *)(p + 0x20) = 0;
+    *(s32 *)(p + 0x1A8) = 0;
+    *(s32 *)(p + 0x24) = 4;
+    s32 *r = (s32 *)(p + 0x128);
+    s32 j;
+    for (j = 31; j >= 0; j--) {
+        *r = 0;
+        r++;
+    }
+}
 void h1026B4(s32 arg0, void *a1) __asm__("func_001026B4");
 void h1026B4(s32 arg0, void *a1) {
     char *p = (char *) arg0;
@@ -343,6 +374,8 @@ void h1026B4(s32 arg0, void *a1) {
     }
 }
 #else
+INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A5880);
+
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001026B4);
 #endif
 

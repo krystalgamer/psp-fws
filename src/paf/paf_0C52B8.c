@@ -502,7 +502,32 @@ void func_000C68A8(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 260 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
+    void *n = *(void **) arg0;
+    u32 key;
+    u32 k;
+    s32 pad;
+
+    if (n != 0) {
+        key = *(u32 *) arg1;
+        do {
+            k = M2C_FIELD(n, u32 *, 0xC);
+            if (key < k) {
+                n = M2C_FIELD(n, void **, 4);
+            } else if (k < key) {
+                n = M2C_FIELD(n, void **, 8);
+            } else {
+                return (s32) n;
+            }
+        } while (n != 0);
+    }
+    __asm__ volatile("" : "=m"(pad));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C68EC);
+#endif
 #endif
 
 #if FW_VERSION == 250
@@ -2951,7 +2976,25 @@ void func_000D4CDC(struct Unk_func_000D4CDC_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4CEC);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void free2_1(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_0007B35C(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        free2_1(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B35C);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D4D2C);
 #endif
@@ -2979,7 +3022,25 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007D448);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void free2_1(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_0007B48C(s32 *arg0) {
+    s32 *p = (s32 *)arg0[0];
+    if (p != NULL) {
+        s32 i = arg0[1];
+        if (i > 0) {
+            do {
+            } while (--i != 0);
+        }
+        free2_1(p);
+        arg0[0] = 0;
+        arg0[1] = 0;
+        arg0[2] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B48C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B4E0);
 #endif

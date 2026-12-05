@@ -302,7 +302,21 @@ int func_0011F22C_v100(unsigned int ch, int mode)
 
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011F28C);
 
+#if FW_VERSION == 100
+s32 func_0011F318(u32 arg0) {
+    s32 r = 0x80440005;
+    if (arg0 < 8) {
+        r = 0;
+        if (D_001E09E8[arg0].stat != 0) {
+            D_001745FC[arg0].stat = 0;
+            D_001E09E8[arg0].flags |= 0x140000;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011F318);
+#endif
 
 int func_0011F378(unsigned int ch)
 {

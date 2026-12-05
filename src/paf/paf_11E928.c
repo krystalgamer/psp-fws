@@ -154,7 +154,15 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011DEA4);
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" void func_000C543C(s32 *arg0, s32 arg1) {
+    s32 sz = arg0[8] == 2 ? (arg1 + 7) & ~7 : arg1;
+    s32 sh = arg0[0x19];
+    arg0[0x10] = (arg0[0x11] * sz + (1 << sh) - 1) & (-1 << sh);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C543C);
+#endif
 
 s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;

@@ -354,8 +354,20 @@ M2C_UNK *func_00022AAC(void) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+s32 d22AB8(PSJSObject *self, psjsname const *n, PSJSValue *out) __asm__("func_00022AB8");
+s32 d22AB8(PSJSObject *self, psjsname const *n, PSJSValue *out) {
+    PSJSContext const *ctx = *(PSJSContext const **)((char *)self + 0x18);
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        return self->PSJSObject::GetAttr(*n, out);
+    }
+    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *(s32 *)((char *)self + 0x20));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022AB8);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022B20);
 
 #if FW_VERSION == 100
@@ -691,7 +703,16 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000260B4);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern char vtFCD0[] __asm__("D_0016FCD0");
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void func_0002610C(char *p, void *ctx) {
+    hObjCtor(p, ctx);
+    *(char **)p = vtFCD0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002610C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -703,7 +724,14 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN9PSJSErrorC2ERK11PSJSContext);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void func_00028160(char *p, void *ctx) {
+    hObjCtor(p, ctx);
+    *(char **)p = vtFCD0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028160);
+#endif
 
 s32 func_00028190(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016FC7C;

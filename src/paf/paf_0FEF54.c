@@ -371,8 +371,25 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
 
+#if FW_VERSION == 100
+extern "C" void h20E4(void *) __asm__("func_001020E4");
+extern "C" void hAtrac(s32) __asm__("sceAtracReleaseAtracID");
+extern "C" void hFree(void *) __asm__("sce_paf_private_free");
+extern u8 vA5C85 __asm__("D_001A5C85");
+void dA4978(char *p) __asm__("func_000A4978");
+void dA4978(char *p) {
+    h20E4(*(void **)(p + 0x18));
+    hAtrac(*(s32 *)(p + 8));
+    hFree(*(void **)(p + 0xC));
+    hFree(*(void **)(p + 0x10));
+    paf::MiconPointee *m = *(paf::MiconPointee **)(p + 0x1C);
+    vA5C85 = 0;
+    if (__builtin_expect(m != 0, 0)) m->Release();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010177C);

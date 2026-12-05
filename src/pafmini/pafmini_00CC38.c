@@ -93,7 +93,34 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EC2C);
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZN3paf6ModuleC1EPKcS2_i);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern M2C_UNK D_000E15AC;
+extern s32 D_000E15B8;
+
+extern "C" void func_0000EEF4(void **arg0) {
+    s32 temp_v0;
+    void *temp_s0;
+    void *temp_v1;
+
+    sceKernelWaitSema(D_000E15B8, 1, 0);
+    temp_v1 = *arg0;
+    temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x1C) - 1;
+    M2C_FIELD(temp_v1, s32 *, 0x1C) = temp_v0;
+    if (temp_v0 == 0) {
+        func_0000DDF4(&D_000E15AC, temp_v1);
+        sceKernelSignalSema(D_000E15B8, 1);
+        temp_s0 = *arg0;
+        if (__builtin_expect(temp_s0 != NULL, 0)) {
+            func_0000D644(temp_s0);
+            _ZdlPv(temp_s0);
+        }
+    } else {
+        sceKernelSignalSema(D_000E15B8, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000EEF4);
+#endif
 #endif
 
 paf::Module::~Module() {
