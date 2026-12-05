@@ -5,7 +5,17 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern char v000EE370[] __asm__("D_0019AE48");
+extern "C" void hWD2_000EE370(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_000EE370(char *p) __asm__("func_000EE370");
+void func_000EE370(char *p) {
+    *(void **)p = v000EE370;
+    hWD2_000EE370(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
 #endif
@@ -357,5 +367,15 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000E88B0);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_0009331C);
 
+#if FW_VERSION == 100
+extern char v000933C8[] __asm__("D_0019B058");
+extern "C" void hWD2_000933C8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
+void func_000933C8(char *p) __asm__("func_000933C8");
+void func_000933C8(char *p) {
+    *(void **)p = v000933C8;
+    hWD2_000933C8(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000933C8);
+#endif
 #endif
