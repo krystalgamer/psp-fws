@@ -29,11 +29,13 @@ INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049BD0);
 
 #if FW_VERSION != 270
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049CB0);
+#endif
 
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049D58);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_00038A98(struct Unk_func_00049E00_0 *arg0) {
     arg0->unk50 = -1;
     arg0->unk0 = 0;
@@ -63,7 +65,7 @@ void func_00038A98(struct Unk_func_00049E00_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049E00);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_00049E00(struct Unk_func_00049E00_0 *arg0) {
     arg0->unk50 = -1;
     arg0->unk0 = 0;
@@ -132,7 +134,7 @@ INCLUDE_RODATA("nonmatchings/paf_049B9C", D_001715E0);
 __asm__(".globl _ZTV14Class_001717B4\n_ZTV14Class_001717B4 = D_001715E0 - 8\n");
 #endif
 
-#if FW_VERSION != 270
+#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049E60);
 
 INCLUDE_ASM("nonmatchings/paf_049B9C", func_00049EB8);

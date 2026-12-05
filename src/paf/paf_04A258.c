@@ -376,7 +376,34 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC1C);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC50);
 
+#if FW_VERSION == 100
+extern const u32 d_k1_3ACB8[1] __asm__("D_00126EF4") = {0x3F800000};
+extern const u32 d_k2_3ACB8[1] __asm__("D_00126EF8") = {0x3F000000};
+extern const u32 d_k3_3ACB8[1] __asm__("D_00126EFC") = {0x3F2AAAAB};
+extern const u32 d_k4_3ACB8[1] __asm__("D_00126F00") = {0x40000000};
+extern const u32 d_k5_3ACB8[1] __asm__("D_00126F04") = {0x3E2AAAAB};
+extern const float k1_3ACB8 __asm__("D_00126EF4");
+extern const float k2_3ACB8 __asm__("D_00126EF8");
+extern const float k3_3ACB8 __asm__("D_00126EFC");
+extern const float k4_3ACB8 __asm__("D_00126F00");
+extern const float k5_3ACB8 __asm__("D_00126F04");
+extern "C" float bs3ACB8(float x) __asm__("func_0003ACB8");
+extern "C" float bs3ACB8(float x) {
+    float z = 0.0f;
+    if (x < z) x = -x;
+    if (x < k1_3ACB8) {
+        float s = x * x;
+        return s * k2_3ACB8 * x - s + k3_3ACB8;
+    }
+    if (x < k4_3ACB8) {
+        x = k4_3ACB8 - x;
+        return x * x * x * k5_3ACB8;
+    }
+    return z;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ACB8);
+#endif
 
 #if FW_VERSION == 100
 extern const u32 d_pi_3A65C[1] __asm__("D_00126F08") = {0x40490FDB};
@@ -1613,7 +1640,24 @@ __asm__(".globl _ZTV16Class_00171704_2\n_ZTV16Class_00171704_2 = D_00171704 - 8\
 __asm__(".globl _ZTV14Class_00171704\n_ZTV14Class_00171704 = D_00171704 - 8\n");
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_0004E97C(u16 arg0) {
+    s32 r;
+    switch (arg0) {
+    case 0: r = 0; break;
+    case 1: r = 1; break;
+    case 2: r = 2; break;
+    case 3: r = 3; break;
+    case 4: r = 4; break;
+    case 5: r = 5; break;
+    case 6: r = 6; break;
+    case 7: r = 7; break;
+    default: r = -1; break;
+    }
+    return r;
+}
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#elif FW_VERSION < 201 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E97C);
 #endif
 
