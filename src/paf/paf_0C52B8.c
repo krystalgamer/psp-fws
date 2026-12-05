@@ -384,7 +384,28 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5ED8);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C600C);
 #endif
 
+#if FW_VERSION == 100
+extern char D_001A5B38;
+struct R_C6198 { int *p; int q; int cnt; };
+void a_C6198(void *, void *) __asm__("func_000C68A8");
+void b_C6198(void *) __asm__("func_000BA36C");
+void f_C6198(void *) __asm__("sce_paf_private_free");
+void func_000C6198_s(R_C6198 *o) __asm__("func_000C6198");
+void func_000C6198_s(R_C6198 *o) {
+    if (o) {
+        if (--o->cnt <= 0) {
+            if (o->p) {
+                b_C6198(o->p);
+            }
+            int t = o->q;
+            a_C6198(&D_001A5B38, &t);
+            f_C6198(o);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6198);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DA1C);

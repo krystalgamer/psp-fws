@@ -1050,7 +1050,27 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003D130);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf9PhSRender12SetupTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEERK4vec4);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_3D330[1] __asm__("D_00104350") = {0x3F800000};
+extern const float k_3D330 __asm__("D_00104350");
+void p_3D330(int) __asm__("func_0005558C");
+int q_3D330(void *, float, float, float, float) __asm__("func_0008EC24");
+void ge_3D330(int) __asm__("sceGuEnable");
+void gd_3D330(int) __asm__("sceGuDisable");
+int func_0003D330_s(int a, void **p) __asm__("func_0003D330");
+int func_0003D330_s(int a, void **p) {
+    p_3D330(a);
+    void *o = *p;
+    if (o && !q_3D330(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
+        ge_3D330(9);
+        return 1;
+    }
+    gd_3D330(9);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003D330);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrimC2ERNS_9PhSRenderE);
@@ -2411,7 +2431,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000417D8);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004190C);
 #endif
 
+#if FW_VERSION == 100
+extern char D_000E1EC0;
+struct R_41A98 { int *p; int q; int cnt; };
+void a_41A98(void *, void *) __asm__("func_000421A8");
+void b_41A98(void *) __asm__("func_0009F8B8");
+void f_41A98(void *) __asm__("sce_paf_private_free");
+void func_00041A98_s(R_41A98 *o) __asm__("func_00041A98");
+void func_00041A98_s(R_41A98 *o) {
+    if (o) {
+        if (--o->cnt <= 0) {
+            if (o->p) {
+                b_41A98(o->p);
+            }
+            int t = o->q;
+            a_41A98(&D_000E1EC0, &t);
+            f_41A98(o);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041A98);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000599A0);

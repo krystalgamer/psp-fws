@@ -321,7 +321,27 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C182C);
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender12SetupTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEERK4vec4);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_3D330[1] __asm__("D_0012D614") = {0x3F800000};
+extern const float k_3D330 __asm__("D_0012D614");
+void p_3D330(int) __asm__("func_00069608");
+int q_3D330(void *, float, float, float, float) __asm__("func_0011D2A8");
+void ge_3D330(int) __asm__("sceGuEnable");
+void gd_3D330(int) __asm__("sceGuDisable");
+int func_000C1A2C_s(int a, void **p) __asm__("func_000C1A2C");
+int func_000C1A2C_s(int a, void **p) {
+    p_3D330(a);
+    void *o = *p;
+    if (o && !q_3D330(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
+        ge_3D330(9);
+        return 1;
+    }
+    gd_3D330(9);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C1A2C);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrimC2ERNS_9PhSRenderE);
