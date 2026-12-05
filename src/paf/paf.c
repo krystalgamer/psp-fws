@@ -1267,6 +1267,21 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidgetEPKc
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);
+#elif FW_VERSION == 100
+extern "C" void f519C(s32 a0, s32 a1) __asm__("func_0000519C");
+extern "C" void f519C(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    func_0000C3E8(sp0, a0 + 0x44, (s32) &a1);
+    sp10[0] = 0;
+    if (sp0[0] != 0) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(a1, 0x100004, 0, 0);
+        func_0000EB48((struct Unk_func_0000EB48_0 *) *(s32 *) (sp0[0] + 0x10));
+        sp20[0] = sp0[0];
+        func_0000C420(a0 + 0x44, sp20);
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000519C);
 #endif
@@ -1538,7 +1553,28 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b);
 INCLUDE_ASM("nonmatchings/paf", func_000094E4);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void a9228(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" s32 f9228(char *self, s32 key, void *out) __asm__("func_00009228");
+extern "C" s32 f9228(char *self, s32 key, void *out) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 r;
+    sp0[0] = 0;
+    func_0000C768(sp10, (s32) (self + 0x1A4), (s32) &key);
+    r = 0;
+    s32 t = sp10[0];
+    sp10[0] = 0;
+    sp0[0] = t;
+    if (t) {
+        if (out) a9228(out, (void *) (t + 0x10));
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00009228);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00009528);
 #endif
