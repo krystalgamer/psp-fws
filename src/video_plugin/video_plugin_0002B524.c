@@ -711,7 +711,29 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044388);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D768);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+extern "C" void v_k(s32, s32) __asm__("func_0002DDEC");
+extern "C" s32 v_f(s32, s32 *) __asm__("func_0002D4DC");
+extern "C" void v_a(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
+extern s32 D_0004432C[];
+extern s32 D_00044388[];
+extern "C" s32 v_t(s32) __asm__("func_0002D828");
+extern "C" s32 v_t(s32 arg0) {
+    s32 x;
+    s32 obj = v_f(arg0, &x);
+    if (obj != 0) {
+        if (sceKernelTerminateDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        v_k((s32) &D_00045BA8, x);
+        delete (char *) obj;
+        return 0;
+    }
+    v_a((s32 *) "OSW_ER osw_task_kill(long unsigned int)", D_0004432C, 0xC2, D_00044388);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D828);
+#endif
 
 extern "C" s32 sceKernelSuspendThread(s32);
 extern s32 D_0004432C[];
@@ -760,7 +782,29 @@ M2C_UNK *func_0002DB20(s32 arg0) {
     return var_s0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelChangeThreadPriority(s32, s32);
+extern "C" s32 v_f2(s32, s32 *) __asm__("func_0002D4DC");
+extern "C" void v_a2(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
+extern s32 D_0004432C[];
+extern s32 D_00044388[];
+extern "C" s32 v_p(s32, s32) __asm__("func_0002DB58");
+extern "C" s32 v_p(s32 arg0, s32 arg1) {
+    s32 x;
+    s32 obj = v_f2(arg0, &x);
+    if (obj != 0) {
+        *(s32 *) (obj + 0x28) = arg1;
+        if (*(u8 *) (obj + 0x38) != 0) {
+            if (sceKernelChangeThreadPriority(*(s32 *) (obj + 0x34), arg1) != 0) return -5;
+        }
+        return 0;
+    }
+    v_a2((s32 *) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", D_0004432C, 0x15D, D_00044388);
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DB58);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DBE4);
 
