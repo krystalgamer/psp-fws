@@ -277,7 +277,25 @@ void func_0000D8D4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C) = -1;
 }
 
+#if FW_VERSION == 100
+extern "C" void q_D9F8(void *, s32) __asm__("func_0000D9F8");
+extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
+    u8 b = a1;
+    register void **o __asm__("$3") = (void **)a0[2];
+    if (__builtin_expect(o != 0, 0)) {
+        void **v = o;
+        register void **vt __asm__("$3") = (void **)*v;
+        if (((s32 (*)(void *))vt[0xAC / 4])(v) == 0) {
+            q_D9F8(a0, b);
+            register void **o2 __asm__("$4") = (void **)a0[2];
+            register void **vt2 __asm__("$3") = (void **)*o2;
+            ((void (*)(void *))vt2[0xB0 / 4])(o2);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D980);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D9F8);
 
