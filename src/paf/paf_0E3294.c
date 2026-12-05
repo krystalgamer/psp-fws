@@ -93,7 +93,23 @@ INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A380);
 
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
 
+#if FW_VERSION == 100
+extern "C" s32 dE3704(void **arg0, s32 arg1, s32 arg2) __asm__("func_000E3704");
+extern "C" s32 dE3704(void **arg0, s32 arg1, s32 arg2) {
+    register s32 m __asm__("$3");
+    s32 temp_s0;
+    func_000F0E94();
+    m = ~0xF0;
+    temp_s0 = arg2 & m;
+    if (arg1 == 0xE) {
+        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 8, 0xE, temp_s0);
+        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, temp_s0 | 0x30);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E3704);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089834);

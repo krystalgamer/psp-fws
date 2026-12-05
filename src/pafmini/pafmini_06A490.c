@@ -3225,9 +3225,45 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077DD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077E5C);
 
-INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077EE8);
+#if FW_VERSION == 100
+extern M2C_UNK D_000D1930;
+extern M2C_UNK D_000D80D8;
+extern M2C_UNK D_000DA040;
 
+extern "C" void d77EE8(void *arg0) __asm__("func_00077EE8");
+extern "C" void d77EE8(void *arg0) {
+    register M2C_UNK *a __asm__("$2");
+    register M2C_UNK *b __asm__("$3");
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000DA040;
+    func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+    a = &D_000D1930;
+    b = &D_000D80D8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = b;
+    M2C_FIELD(arg0, M2C_UNK **, 8) = a;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077EE8);
+#endif
+
+#if FW_VERSION == 100
+extern M2C_UNK D_000D1930;
+extern M2C_UNK D_000D80D8;
+extern M2C_UNK D_000DA040;
+
+extern "C" void d77F34(void *arg0) __asm__("func_00077F34");
+extern "C" void d77F34(void *arg0) {
+    register M2C_UNK *a __asm__("$2");
+    register M2C_UNK *b __asm__("$3");
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000DA040;
+    func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+    a = &D_000D1930;
+    b = &D_000D80D8;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = b;
+    M2C_FIELD(arg0, M2C_UNK **, 8) = a;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077F34);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077F80);
 

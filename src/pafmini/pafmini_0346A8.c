@@ -8471,7 +8471,23 @@ Class_00105610::~Class_00105610() {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007527C);
 
+#if FW_VERSION == 100
+extern "C" s32 d756E4(void **arg0, s32 arg1, s32 arg2) __asm__("func_000756E4");
+extern "C" s32 d756E4(void **arg0, s32 arg1, s32 arg2) {
+    register s32 m __asm__("$3");
+    s32 temp_s0;
+    func_00068F38();
+    m = ~0xF0;
+    temp_s0 = arg2 & m;
+    if (arg1 == 0xE) {
+        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 8, 0xE, temp_s0);
+        M2C_FIELD(*arg0, M2C_UNK (**)(void **, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, temp_s0 | 0x30);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000756E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00075778);
 
