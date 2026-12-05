@@ -50,7 +50,23 @@ INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
 
 __asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_000D1940 - 8\n");
 
+#if FW_VERSION == 100
+extern const char d_CCDC[40] __asm__("D_000FD9F8") = "unknown animation function type. - %d\n";
+
+extern "C" s32 func_0000CCDC(u32 arg0) {
+    switch (arg0) {
+    case 0: return 0;
+    case 1: return 2;
+    case 2: return 1;
+    case 3: return 3;
+    case 4: return 4;
+    }
+    sce_paf_private_printf(d_CCDC, arg0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int g0CD50(int, int, int *) __asm__("func_0003419C");

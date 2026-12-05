@@ -88,6 +88,4 @@ int func_00037C84_s(void *self, int a, int b) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_00042F10", _ZN3paf5Image10Rotation90Ei);
-
-INCLUDE_ASM("nonmatchings/paf_00042F10", func_00037D88);
 #endif
