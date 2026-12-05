@@ -630,7 +630,78 @@ extern "C" s32 func_000AE478(u8 *arg0, s32 sel, s32 v, bool w) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AE478);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xAE5D0a(u8 *, s32, s32, ...) __asm__("func_00069170");
+extern "C" s32 xAE5D0b(s32, s32, s32, ...) __asm__("func_000CE7E4");
+extern "C" s32 xAE5D0c(u8 *, s32, s32, ...) __asm__("func_000C2580");
+extern "C" s32 func_000AE5D0(u8 *arg0, s32 sel, s32 v, s32 w) {
+    switch (sel) {
+    case 0: xAE5D0a(arg0 + 0x20, v, w); break;
+    case 1:
+        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xE0) + 0x10))(*(s32 *) (arg0 + 0xE0), v, w);
+        break;
+    case 2: xAE5D0a(arg0 + 0xF0, v, w); break;
+    case 3:
+        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x1B0) + 0x10))(*(s32 *) (arg0 + 0x1B0), v, w);
+        break;
+    case 4:
+        if (*(s32 *) (arg0 + 0x280) != 0) xAE5D0b(*(s32 *) (arg0 + 0x280), v, w);
+        break;
+    case 5:
+        if (*(s32 *) (arg0 + 0x284) != 0) xAE5D0b(*(s32 *) (arg0 + 0x284), v, w);
+        break;
+    case 6:
+        if (*(s32 *) (arg0 + 0x288) != 0) xAE5D0b(*(s32 *) (arg0 + 0x288), v, w);
+        break;
+    case 7: xAE5D0c(arg0 + 0x8D0, v, w); break;
+    case 8: xAE5D0a(arg0 + 0x1C0, v, w); break;
+    case 9: xAE5D0a(arg0 + 0x750, v, w); break;
+    case 10: xAE5D0a(arg0 + 0xC90, v, w); break;
+    case 11: xAE5D0a(arg0 + 0x810, v, w); break;
+    case 12:
+        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD50) + 0x10))(*(s32 *) (arg0 + 0xD50), v, w);
+        break;
+    case 13:
+        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD54) + 0x10))(*(s32 *) (arg0 + 0xD54), v, w);
+        break;
+    case 14: xAE5D0c(arg0 + 0x2C0, v, w); break;
+    case 15: xAE5D0a(arg0 + 0x680, v, w); break;
+    case 16:
+        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x740) + 0x10))(*(s32 *) (arg0 + 0x740), v, w);
+        break;
+    case 17:
+        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD58) + 0x10))(*(s32 *) (arg0 + 0xD58), v, w);
+        break;
+    case 18:
+        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD5C) + 0x10))(*(s32 *) (arg0 + 0xD5C), v, w);
+        break;
+    case 19:
+        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD60) + 0x10))(*(s32 *) (arg0 + 0xD60), v, w);
+        break;
+    case 20:
+        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD64) + 0x10))(*(s32 *) (arg0 + 0xD64), v, w);
+        break;
+    case 21:
+        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD68) + 0x10))(*(s32 *) (arg0 + 0xD68), v, w);
+        break;
+    case 22:
+        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD6C) + 0x10))(*(s32 *) (arg0 + 0xD6C), v, w);
+        break;
+    default: return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
+    }
+    if (sel == 0) {
+        xAE5D0c(arg0 + 0x2C0, v, w);
+        xAE5D0c(arg0 + 0x8D0, v, w);
+    }
+    if (sel == 3) {
+        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x1B0) + 0x10))(*(s32 *) (arg0 + 0x1B0), v, w);
+        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x740) + 0x10))(*(s32 *) (arg0 + 0x740), v, w);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AE5D0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 xAE7D4a(u8 *, s32, float) __asm__("func_00069280");
@@ -762,7 +833,70 @@ extern "C" s32 func_000AEE50(u8 *arg0, s32 sel, s32 v, bool w) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AEE50);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xAEFA8a(u8 *, s32, s32, ...) __asm__("func_00069170");
+extern "C" s32 xAEFA8b(s32, s32, s32, ...) __asm__("func_000CE7E4");
+extern "C" s32 xAEFA8c(u8 *, s32, s32, ...) __asm__("func_000C2580");
+extern "C" s32 func_000AEFA8(u8 *arg0, s32 sel, s32 v, s32 w) {
+    switch (sel) {
+    case 0: xAEFA8a(arg0 + 0x20, v, w); break;
+    case 1:
+        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xE0) + 0x10))(*(s32 *) (arg0 + 0xE0), v, w);
+        break;
+    case 2: xAEFA8a(arg0 + 0xF0, v, w); break;
+    case 3:
+        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x1B0) + 0x10))(*(s32 *) (arg0 + 0x1B0), v, w);
+        break;
+    case 4:
+        if (*(s32 *) (arg0 + 0x280) != 0) xAEFA8b(*(s32 *) (arg0 + 0x280), v, w);
+        break;
+    case 5:
+        if (*(s32 *) (arg0 + 0x284) != 0) xAEFA8b(*(s32 *) (arg0 + 0x284), v, w);
+        break;
+    case 6:
+        if (*(s32 *) (arg0 + 0x288) != 0) xAEFA8b(*(s32 *) (arg0 + 0x288), v, w);
+        break;
+    case 7: xAEFA8c(arg0 + 0x8D0, v, w); break;
+    case 8: xAEFA8a(arg0 + 0x1C0, v, w); break;
+    case 9: xAEFA8a(arg0 + 0x750, v, w); break;
+    case 10: xAEFA8a(arg0 + 0xC90, v, w); break;
+    case 11: xAEFA8a(arg0 + 0x810, v, w); break;
+    case 12:
+        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD50) + 0x10))(*(s32 *) (arg0 + 0xD50), v, w);
+        break;
+    case 13:
+        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD54) + 0x10))(*(s32 *) (arg0 + 0xD54), v, w);
+        break;
+    case 14: xAEFA8c(arg0 + 0x2C0, v, w); break;
+    case 15: xAEFA8a(arg0 + 0x680, v, w); break;
+    case 16:
+        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x740) + 0x10))(*(s32 *) (arg0 + 0x740), v, w);
+        break;
+    case 17:
+        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD58) + 0x10))(*(s32 *) (arg0 + 0xD58), v, w);
+        break;
+    case 18:
+        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD5C) + 0x10))(*(s32 *) (arg0 + 0xD5C), v, w);
+        break;
+    case 19:
+        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD60) + 0x10))(*(s32 *) (arg0 + 0xD60), v, w);
+        break;
+    case 20:
+        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD64) + 0x10))(*(s32 *) (arg0 + 0xD64), v, w);
+        break;
+    case 21:
+        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD68) + 0x10))(*(s32 *) (arg0 + 0xD68), v, w);
+        break;
+    case 22:
+        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD6C) + 0x10))(*(s32 *) (arg0 + 0xD6C), v, w);
+        break;
+    default: return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AEFA8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 xAF110a(u8 *, s32, float) __asm__("func_00069280");
