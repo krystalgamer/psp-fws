@@ -438,8 +438,8 @@ extern "C" void x0011EF90a(void *, void *) __asm__("func_0011F1F0");
 extern "C" void x0011EF90b(void *) __asm__("func_0011F22C");
 extern "C" s32 x0011EF90c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 sceKernelDeleteSema(s32);
-extern "C" void x0011EF90x(u32 a, u32 b) __asm__("func_0011EF90");
-extern "C" void x0011EF90x(u32 a, u32 b) {
+extern "C" void func_0011EF90(u32 a, u32 b);
+extern "C" void func_0011EF90(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
         x0011EF90a(D_001A7D98, t);

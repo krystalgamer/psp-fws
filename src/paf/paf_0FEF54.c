@@ -233,7 +233,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFBF4);
 #endif
 
 #if FW_VERSION == 100
-float func_000FFC50(u8 *p) __asm__("func_000FFC50");
+extern "C" float func_000FFC50(u8 *p);
 float func_000FFC50(u8 *p) { return *(float *) (p + 0x30); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
@@ -253,8 +253,8 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
 #endif
 
 #if FW_VERSION == 100
-void *h0FFC8C(char *p) __asm__("func_000FFC8C");
-void *h0FFC8C(char *p) {
+extern "C" void *func_000FFC8C(char *p);
+void *func_000FFC8C(char *p) {
     float a = *(float *)(p + 0x34);
     float b = *(float *)(p + 0x38);
     if (b <= a) return 0;

@@ -115,8 +115,8 @@ void func_0015A2D0(void) {
 
 #if FW_VERSION == 100
 s32 a_func_0015A330(...) __asm__("func_0015A330");
-void h15A2D8(void **arg0, void *arg1) __asm__("func_0015A2D8");
-void h15A2D8(void **arg0, void *arg1) {
+extern "C" void func_0015A2D8(void **arg0, void *arg1);
+void func_0015A2D8(void **arg0, void *arg1) {
     void **temp_v0;
 
     if (arg1 != NULL) {

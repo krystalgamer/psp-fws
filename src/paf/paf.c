@@ -553,7 +553,7 @@ void func_00001BE0(void *arg0, void *arg1) {
 
 #if FW_VERSION == 100
 void func_000023F0() __asm__("func_000023F0");
-void func_00002000(void) __asm__("func_00002000");
+extern "C" void func_00002000(void);
 void func_00002000(void) { func_000023F0(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00002000);
@@ -2497,7 +2497,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CAD4);
 
 #if FW_VERSION == 100
 void func_0000CC88() __asm__("func_0000CC88");
-void func_0000CB2C(void) __asm__("func_0000CB2C");
+extern "C" void func_0000CB2C(void);
 void func_0000CB2C(void) { func_0000CC88(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CB2C);
@@ -2515,7 +2515,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CB58);
 
 #if FW_VERSION == 100
 void func_0000CD20() __asm__("func_0000CD20");
-void func_0000CBB0(void) __asm__("func_0000CBB0");
+extern "C" void func_0000CBB0(void);
 void func_0000CBB0(void) { func_0000CD20(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CBB0);
@@ -2533,7 +2533,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CBDC);
 
 #if FW_VERSION == 100
 void func_0000CDA8() __asm__("func_0000CDA8");
-void func_0000CC34(void) __asm__("func_0000CC34");
+extern "C" void func_0000CC34(void);
 void func_0000CC34(void) { func_0000CDA8(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC34);
@@ -3629,8 +3629,8 @@ extern "C" void x0000FBD4a(void *, void *) __asm__("func_00010700");
 extern "C" void x0000FBD4b(void *) __asm__("func_00010774");
 extern "C" s32 x0000FBD4c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 sceKernelDeleteSema(s32);
-extern "C" void x0000FBD4x(u32 a, u32 b) __asm__("func_0000FBD4");
-extern "C" void x0000FBD4x(u32 a, u32 b) {
+extern "C" void func_0000FBD4(u32 a, u32 b);
+extern "C" void func_0000FBD4(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
         x0000FBD4a(x0000FBD4o, t);
@@ -3874,7 +3874,7 @@ void func_00010774(s32 arg0) {
 
 #if FW_VERSION == 100
 void func_000102CC() __asm__("func_000102CC");
-void func_00010790(void) __asm__("func_00010790");
+extern "C" void func_00010790(void);
 void func_00010790(void) { func_000102CC(); }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00010790);
@@ -5065,7 +5065,7 @@ s32 _ZN11PSJSAttrMapD1Ev(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
 extern M2C_UNK D_0016F250;
 extern M2C_UNK D_001704C0;
 
-void func_00013698(void *arg0) __asm__("func_00013698");
+extern "C" void func_00013698(void *arg0);
 void func_00013698(void *arg0) {
     s32 temp_v0;
     void *temp_v1;

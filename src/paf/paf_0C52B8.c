@@ -537,9 +537,9 @@ extern "C" void x000C6754a(void *, void *) __asm__("func_000C7108");
 extern "C" void x000C6754b(void *) __asm__("func_000C717C");
 extern "C" s32 x000C6754c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 sceKernelDeleteSema(s32);
-extern "C" void x000C6754x(u32 a, u32 b) __asm__("func_000C6754");
+extern "C" void func_000C6754(u32 a, u32 b);
 
-extern "C" void x000C6754x(u32 a, u32 b) {
+extern "C" void func_000C6754(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
         x000C6754a(x000C6754o, t);
@@ -798,7 +798,7 @@ void func_000C717C(s32 arg0) {
 
 #if FW_VERSION == 100
 extern "C" void func_0006E710();
-void func_000C7198(void) __asm__("func_000C7198");
+extern "C" void func_000C7198(void);
 void func_000C7198(void) { func_0006E710(); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7198);

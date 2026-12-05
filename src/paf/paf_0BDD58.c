@@ -482,8 +482,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2B64);
 struct O_C2C80 { const void *vt; u32 a; u32 b; u32 c; u32 d; };
 extern O_C2C80 xC2C80o __asm__("D_001A53C8");
 extern char xC2C80k[] __asm__("D_0016EE58");
-extern "C" void xC2C80x(u32 a, u32 b) __asm__("func_000C2C80");
-extern "C" void xC2C80x(u32 a, u32 b) {
+extern "C" void func_000C2C80(u32 a, u32 b);
+extern "C" void func_000C2C80(u32 a, u32 b) {
     if (b == 0xFFFF && a == 1) {
         xC2C80o.vt = xC2C80k;
         xC2C80o.a = 1;

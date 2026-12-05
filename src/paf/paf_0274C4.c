@@ -178,7 +178,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AE4);
 
 #if FW_VERSION == 100
 extern "C" void func_0002802C();
-void func_00027AF4(void) __asm__("func_00027AF4");
+extern "C" void func_00027AF4(void);
 void func_00027AF4(void) { func_0002802C(); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AF4);
