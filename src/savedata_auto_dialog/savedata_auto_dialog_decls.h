@@ -1803,6 +1803,7 @@ void func_00001470(void *arg0);
 s32 func_000017C8(void);
 s32 func_00001800(void *arg0);
 s32 func_00001870(void *arg0);
+s32 func_0000189C(s32, void *);
 void func_0000187C(s32 arg0);
 s32 func_00001888(void);
 void func_00001B9C(void);

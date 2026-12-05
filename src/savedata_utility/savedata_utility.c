@@ -1910,7 +1910,36 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00001A98);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001CA4);
 
+#if FW_VERSION == 100
+s32 func_00001FF4(void *self) {
+    u8 b = 0;
+    s32 r = func_000008EC(*(s32 *) ((u8 *) self + 0x54), &b);
+    if (r < 0) {
+        return func_00001A98(r);
+    }
+    u8 *p = *(u8 **) ((u8 *) self + 0x24);
+    u8 c = b;
+    p[0x29] = c;
+    switch (func_000008C0(self)) {
+    case 2:
+        return func_000021DC(self);
+    case 3:
+        return func_00002454(self);
+    case 4:
+        return func_000026C0(self);
+    case 5:
+        return func_00002860(self);
+    case 6:
+        return ((s32 (*)(void *)) func_00002AD8)(self);
+    case 7:
+        return ((s32 (*)(void *)) func_00002B10)(self);
+    default:
+        return 0x80103008;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001FF4);
+#endif
 
 s32 func_000020E0(void *self, s32 a, s32 b)
 {

@@ -2804,7 +2804,32 @@ go:
     func_000082F8(g, func_00001870(g));
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000067C8);
+s32 func_000067C8(void *self) {
+    u8 b = 0;
+    s32 r = func_0000189C(*(s32 *) ((u8 *) self + 0x54), &b);
+    if (r < 0) {
+        return (s32) func_00001F34(r);
+    }
+    u8 *p = *(u8 **) ((u8 *) self + 0x24);
+    u8 c = b;
+    p[0x29] = c;
+    switch (func_00001870(self)) {
+    case 2:
+        return func_000069B0(self);
+    case 3:
+        return func_00006C28(self);
+    case 4:
+        return func_00006E94(self);
+    case 5:
+        return func_00007034(self);
+    case 6:
+        return ((s32 (*)(void *)) func_00004D0C)(self);
+    case 7:
+        return ((s32 (*)(void *)) func_000072E4)(self);
+    default:
+        return 0x80103008;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
