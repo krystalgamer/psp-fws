@@ -1362,7 +1362,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication11CancelEventEP
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058298);
 #endif
 
+#if FW_VERSION == 100
+extern char D_000E1790[];
+extern "C" void ph3EF(void *) __asm__("_ZN3paf7PhEventC1Ev");
+extern "C" void a3ECA4(void *) __asm__("func_0003ECA4");
+extern "C" s32 a48B70(void *, void *) __asm__("func_00048B70");
+extern "C" s32 func_0003EFA4() {
+    u32 ev[8];
+    ph3EF(ev);
+    while (a48B70(&D_000E1790, ev) != 0) {
+        a3ECA4(ev);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EFA4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005839C);
@@ -1704,7 +1719,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00058918(s32 *self, s32 idx) {
+    if (idx < self[0x1B8 / 4]) {
+        s32 off = idx << 2;
+        s32 base = self[0x1B4 / 4];
+        return *(s32 *) (base + off);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058918);
+#endif
 #endif
 
 s32 func_00040774(struct Unk_func_00040774_0 *arg0) {
@@ -3709,7 +3735,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B70);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FD88);
 
+#if FW_VERSION == 100
+extern "C" void func_00049178(s32, s32);
+extern "C" s32 func_00048C48(s32 a, s32 b) {
+    s32 r = 0;
+    if (__builtin_expect(b != 0, 1)) {
+        func_00049178(a + 4, b);
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C48);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C78);
 
