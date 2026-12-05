@@ -1613,7 +1613,24 @@ __asm__(".globl _ZTV16Class_00171704_2\n_ZTV16Class_00171704_2 = D_00171704 - 8\
 __asm__(".globl _ZTV14Class_00171704\n_ZTV14Class_00171704 = D_00171704 - 8\n");
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" s32 func_0004E97C(u16 arg0) {
+    s32 r;
+    switch (arg0) {
+    case 0: r = 0; break;
+    case 1: r = 1; break;
+    case 2: r = 2; break;
+    case 3: r = 3; break;
+    case 4: r = 4; break;
+    case 5: r = 5; break;
+    case 6: r = 6; break;
+    case 7: r = 7; break;
+    default: r = -1; break;
+    }
+    return r;
+}
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#elif FW_VERSION < 201 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004E97C);
 #endif
 
