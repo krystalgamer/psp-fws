@@ -551,7 +551,27 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D010);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D0C0);
 
+#if FW_VERSION == 100
+extern "C" s32 sema_wait_2D160(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
+extern "C" s32 sema_sig_2D160(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 *get_2D160(void *, void *) __asm__("func_0002CC7C");
+extern "C" s32 func_0002D160(void *a) {
+    s32 sp[4];
+    s32 r = 0;
+    s32 *o = get_2D160(a, sp);
+    if (o == 0) return -5;
+    if (sema_wait_2D160(o[0], 1, 0) == 0) {
+        o[2] = 0;
+        sceKernelSetEventFlag(o[1], 1);
+        sema_sig_2D160(o[0], 1);
+    } else {
+        r = -5;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D160);
+#endif
 
 s32 func_0002D1DC(void) {
     return -9;

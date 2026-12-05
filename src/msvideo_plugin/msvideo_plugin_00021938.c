@@ -217,5 +217,20 @@ extern "C" s32 q_r(s32 b0, s32 b1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00022190);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 q_rel_22218(void) __asm__("vshVaudioChRelease");
+extern "C" s32 q_22218(u8 *) __asm__("func_00022218");
+s32 q_22218(u8 *a) {
+    s32 r = 0;
+    ((CMutex *)(a + 0x44))->Lock();
+    if (a[0x5C] != 0) {
+        r = q_rel_22218();
+        if (r == 0) { *(volatile u8 *)(a + 0x5C) = 0; }
+    }
+    ((CMutex *)(a + 0x44))->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00022218);
+#endif
 #endif
