@@ -6637,7 +6637,52 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 xA2FEB4(s32) __asm__("func_0003032C");
+extern "C" s32 *xB2FEB4(s32) __asm__("func_0002EFB8");
+extern "C" s32 x2FEB4(s32 **ctx, s32 *src) __asm__("func_0002FEB4");
+extern "C" s32 x2FEB4(s32 **ctx, s32 *src) {
+    s32 *dst = 0;
+    if (*ctx != 0) {
+        dst = (s32 *)xA2FEB4((s32)*ctx + 8);
+        if (dst != 0) {
+        dst[1] = src[1];
+        switch (src[1]) {
+        case 2:
+            *(u8 *)(dst + 2) = *(u8 *)(src + 2);
+            break;
+        case 3:
+            dst[2] = src[2];
+            break;
+        case 4:
+            *(float *)(dst + 2) = *(float *)(src + 2);
+            break;
+        case 8: {
+            s32 *t = xB2FEB4(4);
+            s32 *p = **(s32 ***)(src + 2);
+            *(s32 **)t = p;
+            if (p != 0) ++*p;
+            dst[2] = (s32)t;
+            break;
+        }
+        case 9: {
+            s32 *p;
+            dst[2] = src[2];
+            p = (s32 *)src[2];
+            if (p == 0) dst[1] = 0;
+            else ++p[1];
+            break;
+        }
+        default:
+            break;
+        }
+        }
+    }
+    return (s32)dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002FEB4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void ds2FFA8(void *) __asm__("_ZN15psjsstring_impl6DecRefEv");

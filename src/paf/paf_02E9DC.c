@@ -1113,7 +1113,52 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 xA30598(s32) __asm__("func_000331AC");
+extern "C" s32 *xB30598(s32) __asm__("func_00031D30");
+extern "C" s32 x30598(s32 **ctx, s32 *src) __asm__("func_00030598");
+extern "C" s32 x30598(s32 **ctx, s32 *src) {
+    s32 *dst = 0;
+    if (*ctx != 0) {
+        dst = (s32 *)xA30598((s32)*ctx + 8);
+        if (dst != 0) {
+        dst[1] = src[1];
+        switch (src[1]) {
+        case 2:
+            *(u8 *)(dst + 2) = *(u8 *)(src + 2);
+            break;
+        case 3:
+            dst[2] = src[2];
+            break;
+        case 4:
+            *(float *)(dst + 2) = *(float *)(src + 2);
+            break;
+        case 8: {
+            s32 *t = xB30598(4);
+            s32 *p = **(s32 ***)(src + 2);
+            *(s32 **)t = p;
+            if (p != 0) ++*p;
+            dst[2] = (s32)t;
+            break;
+        }
+        case 9: {
+            s32 *p;
+            dst[2] = src[2];
+            p = (s32 *)src[2];
+            if (p == 0) dst[1] = 0;
+            else ++p[1];
+            break;
+        }
+        default:
+            break;
+        }
+        }
+    }
+    return (s32)dst;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030598);
+#endif
 #endif
 
 #if FW_VERSION < 200
