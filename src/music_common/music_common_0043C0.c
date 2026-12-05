@@ -372,12 +372,10 @@ INCLUDE_RODATA("nonmatchings/music_common_0043C0", D_0001EF10);
 #endif
 
 #if FW_VERSION == 260
-__asm__(".globl _ZTV14Class_0001EF10\n_ZTV14Class_0001EF10 = D_0001EF10 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/music_common_0043C0", D_0001EF20);
 
-__asm__(".globl _ZTV14Class_0001EF20\n_ZTV14Class_0001EF20 = D_0001EF20 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_common_0043C0", D_0001EF28);
 

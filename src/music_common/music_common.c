@@ -229,11 +229,9 @@ INCLUDE_ASM("nonmatchings/music_common", music_common_C65931C4);
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/music_common", D_0001C528);
 
-__asm__(".globl _ZTV14Class_0001C528\n_ZTV14Class_0001C528 = D_0001C528 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_common", D_0001C538);
 
-__asm__(".globl _ZTV14Class_0001C538\n_ZTV14Class_0001C538 = D_0001C538 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_common", music_common_6D7F04FA);
 
