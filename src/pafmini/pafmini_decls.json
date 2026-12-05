@@ -4184,6 +4184,7 @@
   "func_000CE844": "extern u8 func_000CE844[];",
   "func_000D02BC": "extern u8 func_000D02BC[];",
   "func_000D0364": "extern u8 func_000D0364[];",
-  "func_000D0310": "extern u8 func_000D0310[];"
+  "func_000D0310": "extern u8 func_000D0310[];",
+  "D_00138148": "extern u8 D_00138148[];"
  }
 }

@@ -96,8 +96,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00078880);
 
 #if FW_VERSION == 100
 struct A_00078894 { char pad[0x1C]; void *q; };
-extern "C" int func_00078894_s92(A_00078894 *t) __asm__("func_00078894");
-extern "C" int func_00078894_s92(A_00078894 *t) {
+extern "C" int func_00078894(A_00078894 *t);
+extern "C" int func_00078894(A_00078894 *t) {
     int r = 1;
     if (t->q) r = ((int(*)(void *))func_0004BE34)(t->q);
     return r;
@@ -3543,8 +3543,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A700);
 
 #if FW_VERSION == 100
 extern "C" float sq_0008A758(float) __asm__("sce_paf_private_sqrtf");
-extern "C" float func_0008A758_s92(float *v) __asm__("func_0008A758");
-extern "C" float func_0008A758_s92(float *v) { return sq_0008A758(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
+extern "C" float func_0008A758(float *v);
+extern "C" float func_0008A758(float *v) { return sq_0008A758(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A758);
 #endif
@@ -3561,8 +3561,8 @@ float func_0008A954(void *arg0, void *arg1) {
 
 #if FW_VERSION == 100
 extern "C" float sq_0008A994(float) __asm__("sce_paf_private_sqrtf");
-extern "C" float func_0008A994_s92(float *v) __asm__("func_0008A994");
-extern "C" float func_0008A994_s92(float *v) { return sq_0008A994(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]); }
+extern "C" float func_0008A994(float *v);
+extern "C" float func_0008A994(float *v) { return sq_0008A994(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A994);
 #endif
@@ -3883,8 +3883,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008CFF0);
 extern "C" float cs_D21C(float) __asm__("sce_paf_private_cosf");
 extern "C" float sn_D21C(float) __asm__("sce_paf_private_sinf");
 struct Q_D21C { float x, y, z, w; };
-extern "C" Q_D21C *fn_D21C(Q_D21C *r, float const *e) __asm__("func_0008D21C");
-extern "C" Q_D21C *fn_D21C(Q_D21C *r, float const *e) {
+extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e);
+extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
     float c = e[2] * 0.5f;
@@ -3908,8 +3908,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D21C);
 extern "C" float cs_D330(float) __asm__("sce_paf_private_cosf");
 extern "C" float sn_D330(float) __asm__("sce_paf_private_sinf");
 struct Q_D330 { float x, y, z, w; };
-extern "C" Q_D330 *fn_D330(Q_D330 *r, float const *e) __asm__("func_0008D330");
-extern "C" Q_D330 *fn_D330(Q_D330 *r, float const *e) {
+extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e);
+extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
     float c = e[2] * 0.5f;
@@ -4496,7 +4496,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6D0);
 
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
-extern "C" s32 hab700(s32 *) __asm__("func_000AB700");
 extern "C" s32 func_000AA814(s32 *self);
 s32 func_000AA814(s32 *self) {
     s32 p = self[0x18];
@@ -4505,7 +4504,7 @@ s32 func_000AA814(s32 *self) {
     if (self[0x16] == 0) pitch = self[0x14];
     if (self[2] >= 4U) return 0x65;
     s32 addr = p + self[0x10] * pitch - 0x4000000;
-    sceGuDrawBuffer(hab700(self), addr, (self[0x11] << 3) >> self[3]);
+    sceGuDrawBuffer(((s32(*)(s32 *))func_000AB700)(self), addr, (self[0x11] << 3) >> self[3]);
     return 0;
 }
 #else
@@ -4597,12 +4596,11 @@ s32 func_000AAA70(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 hab700(s32 *) __asm__("func_000AB700");
 extern "C" s32 func_000AAA94(s32 *self);
 s32 func_000AAA94(s32 *self) {
     if (self[8] == 0) return 0x64;
     if (self[2] >= 4U) return 0x65;
-    sceGuClutMode(hab700(self), 0, 0xFF, 0);
+    sceGuClutMode(((s32(*)(s32 *))func_000AB700)(self), 0, 0xFF, 0);
     sceGuClutLoad(((self[9] << 3) >> self[3]) >> (8 - self[3]), (void *)self[8]);
     return 0;
 }

@@ -576,9 +576,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00065F6C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0006623C);
 
-extern "C" s32 q2_4F574(u32 *t, u32 x, s32 unused, u32 y) __asm__("func_0004F574");
+extern "C" s32 func_0004F574(u32 *t, u32 x, s32 unused, u32 y);
 
-extern "C" s32 q2_4F574(u32 *t, u32 x, s32 unused, u32 y) {
+extern "C" s32 func_0004F574(u32 *t, u32 x, s32 unused, u32 y) {
     s32 r = t[7] < x;
     if (x < t[8]) t[8] += y;
     if (x < t[7]) t[7] += y;
@@ -1144,9 +1144,9 @@ extern "C" float func_00051A70(float x) {
 }
 
 extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
-extern "C" float dE3(float x) __asm__("func_00051AA8");
+extern "C" float func_00051AA8(float x);
 
-extern "C" float dE3(float x) {
+extern "C" float func_00051AA8(float x) {
     if (x >= D_000D7EE4) return D_000D7EE4;
     if (x <= 0.0f) return 0.0f;
     return hE3(x);
@@ -1161,9 +1161,9 @@ extern "C" float func_00051AE8(float x) {
 }
 
 extern "C" float sn_x51B20x(float) __asm__("sce_paf_private_sinf");
-extern "C" float x51B20x(float x) __asm__("func_00051B20");
+extern "C" float func_00051B20(float x);
 
-extern "C" float x51B20x(float x) {
+extern "C" float func_00051B20(float x) {
     if (x >= D_000D7EEC) return D_000D7EEC;
     if (x <= 0.0f) return 0.0f;
     return (sn_x51B20x((x - D_000D7EF0) * D_000D7EF4) + D_000D7EEC) * D_000D7EF0;
@@ -1393,9 +1393,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00054A94);
 
 INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00054B30);
 
-extern "C" void d4_54BCC(s32 *a, float *b, s32 c, s32 *d) __asm__("func_00054BCC");
+extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d);
 
-extern "C" void d4_54BCC(s32 *a, float *b, s32 c, s32 *d) {
+extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d) {
     s32 t1[4];
     s32 t2[4];
     func_0008CE5C(t2, d, b[4], d + 4);
@@ -2007,9 +2007,9 @@ extern "C" void func_00056654(int *r) {
 }
 
 extern int D_000D82C0;
-extern "C" void func_000566A8_s92(int *r) __asm__("func_000566A8");
+extern "C" void func_000566A8(int *r);
 
-extern "C" void func_000566A8_s92(int *r) {
+extern "C" void func_000566A8(int *r) {
     r[0] = (int)&D_000D82C0;
     int *x = (int *)r[0x34 / 4];
     if (x) {
@@ -2066,7 +2066,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00056C30);
 
 extern "C" void m2_56C88(void *) __asm__("func_000573D8");
 extern "C" void m3_56C88(void *) __asm__("func_00057360");
-extern "C" void m4_56C88(void *) __asm__("func_000566A8");
 extern "C" void m5_56C88(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_00056C88(char *t);
 
@@ -2076,7 +2075,7 @@ extern "C" void func_00056C88(char *t) {
     func_00067120(o, t);
     m2_56C88(t + 0x470);
     m3_56C88(t + 0x460);
-    m4_56C88(t + 0x420);
+    ((void(*)(void *))func_000566A8)(t + 0x420);
     m5_56C88(t);
     _ZdlPv(t);
 }
@@ -2993,9 +2992,9 @@ s32 paf::PhItemSpin::WidgetType() {
 }
 
 extern int D_00105610;
-extern "C" void func_00075140_s92(int *p) __asm__("func_00075140");
+extern "C" void func_00075140(int *p);
 
-extern "C" void func_00075140_s92(int *p) {
+extern "C" void func_00075140(int *p) {
     int t;
     func_00067C90(p);
     p[0] = (int)&D_00105610;
@@ -3004,9 +3003,9 @@ extern "C" void func_00075140_s92(int *p) {
 }
 
 extern int D_00105610;
-extern "C" void func_00075180_s92(int *p) __asm__("func_00075180");
+extern "C" void func_00075180(int *p);
 
-extern "C" void func_00075180_s92(int *p) {
+extern "C" void func_00075180(int *p) {
     int t;
     func_00067C90(p);
     p[0] = (int)&D_00105610;

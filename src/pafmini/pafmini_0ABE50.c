@@ -47,14 +47,13 @@ extern void func_000D134C_v100(s32) __asm__("func_000D134C");
 extern u16 Q88_8A __asm__("D_0013808A");
 extern s16 func_000CEEE8(void);
 
-extern void func_000CF140_h(s32) __asm__("func_000CF140");
 extern void func_000CF254(s16);
 
 typedef struct Q88V Q88V; struct Q88V { s16 p[5]; u16 a; };
 extern void func_000D5B74_h(void) __asm__("func_000D5B74");
 extern void func_000CF7DC_v100(s16) __asm__("func_000CF7DC");
 
-extern void func_000CF140_v100(s16) __asm__("func_000CF140");
+extern void func_000CF140(s16);
 
 extern s32 func_000CF8FC_v100(s16) __asm__("func_000CF8FC");
 
@@ -286,7 +285,7 @@ void func_000CF014(void) {
     }
 }
 
-void func_000CF140_v100(s16 a) {
+void func_000CF140(s16 a) {
     if (D_001360D4 == 0 && a == 0) return;
     func_000D16AC(a);
     if (D_00136108 != 0 && D_001360D2 == 7) {
@@ -316,7 +315,7 @@ void func_000CF254(s16 a) {
     D_001360E6 = 1;
     D_00136106 = 0;
     D_00136108 = 0;
-    func_000CF140_h(a);
+    ((void(*)(s32))func_000CF140)(a);
     ((void(*)(void))func_000DFA40)();
 }
 
@@ -350,7 +349,7 @@ void func_000CF3BC(s16 a) {
     D_00137E24 = ((Q88V *)((*(s16*)&D_00137E22) * 2 + (s32)((s16*)D_00137E1C)))->a;
     ((void(*)(s32))func_000C67B8)(0);
     D_001360D2 = 2;
-    func_000CF140_h(a);
+    ((void(*)(s32))func_000CF140)(a);
 }
 
 void func_000CF540(s16 mode, u8 *s, s16 n, s16 m) {
