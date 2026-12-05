@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
 #if FW_VERSION >= 350
@@ -490,7 +491,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019E54);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019FCC);
 
+#if FW_VERSION == 100
+extern "C" void h_1A078(void *, float *, float *) __asm__("func_0001A0DC");
+extern "C" void d1A078(char *p) __asm__("func_0001A078");
+extern "C" void d1A078(char *p) {
+    float a[4], b[4];
+    a[0] = 0.1f;
+    a[1] = 0.3f;
+    a[2] = 0.9f;
+    a[3] = 1.0f;
+    b[0] = 1.0f;
+    b[1] = 1.0f;
+    b[2] = 1.0f;
+    b[3] = 1.0f;
+    p[0x70] = 0;
+    h_1A078(p, a, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A078);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A0DC);
 
