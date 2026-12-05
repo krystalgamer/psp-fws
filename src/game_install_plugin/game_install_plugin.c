@@ -252,7 +252,6 @@ INCLUDE_ASM("nonmatchings/game_install_plugin", func_00001710);
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_00003CC0);
 
-__asm__(".globl _ZTV14Class_00003CC0\n_ZTV14Class_00003CC0 = D_00003CC0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_install_plugin", D_00003CC8);
 
