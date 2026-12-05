@@ -9,7 +9,23 @@ void func_00169B1C(struct Unk_func_00169B1C_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xa169B44(s32, s32, s32) __asm__("func_0012176C");
+s32 h00169B44(char *self, s32 a1) __asm__("func_00169B44");
+s32 h00169B44(char *self, s32 a1) {
+    s32 r;
+    if (func_0016B084(*(s32 *)(self + 0x20) + 8) == 0) {
+        r = 0x80615025;
+    } else {
+        s32 b = *(s32 *)(self + 0x20);
+        s32 c = *(s32 *)(self + 0x24);
+        r = xa169B44(c, func_0016B084(b + 8), a1);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_169B1C", func_00169B44);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_169B1C", func_00121C68_h);

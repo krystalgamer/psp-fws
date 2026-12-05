@@ -115,9 +115,46 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_0015F44C);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION == 100
+extern "C" s32 xg00120F20(s32 *, s32 *) __asm__("func_001698E4");
+s32 h00120F20(s32 *arg0, s32 *arg1) __asm__("func_00120F20");
+s32 h00120F20(s32 *arg0, s32 *arg1) {
+    s32 t = *arg0;
+    s32 r;
+    s32 lo = t & 0xF;
+    if (lo != 0xF) {
+        r = 0x80615001;
+        *arg1 = 0;
+    } else {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg00120F20(arg0, arg1);
+        }
+    }
+    return r;
+}
+extern "C" s32 xg00120F78(s32 *, s32 *) __asm__("func_001698F8");
+s32 h00120F78(s32 *arg0, s32 *arg1) __asm__("func_00120F78");
+s32 h00120F78(s32 *arg0, s32 *arg1) {
+    s32 t = *arg0;
+    s32 r;
+    s32 lo = t & 0xF;
+    if (lo != 0xF) {
+        r = 0x80615001;
+        *arg1 = 0;
+    } else {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg00120F78(arg0, arg1);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120F20);
 
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120F78);
+#endif
 #endif
 
 #if FW_VERSION == 282
