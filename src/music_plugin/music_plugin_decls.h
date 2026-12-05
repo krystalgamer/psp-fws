@@ -530,6 +530,26 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_0005F838 is data (only D1/D0); two buffered fields plus an owned heap block */
+class Class_0005F838 {
+public:
+    s32 unk4;
+    s32 unk8;
+    MuBuf_00001290 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    MuBuf_00001290 unk1C;
+    s32 unk20;
+    s32 unk24;
+    char *unk28;
+    s32 unk2C;
+    Class_0005F838();
+    virtual ~Class_0005F838();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_0005F848 is data (vptr = label - 8 + 8) */
 class Class_0005F848 {
 public:
