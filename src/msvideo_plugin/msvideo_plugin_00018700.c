@@ -1027,11 +1027,47 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001AAA4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" void q_a(void *, void *) __asm__("func_00019404");
+extern "C" void q_b(void *, void *) __asm__("func_00040AE8");
+extern "C" u8 D_00063F38[];
+extern "C" u8 D_00063EE0[];
+extern "C" void q_f(s32 *a0, s32 a1) __asm__("func_000187F8");
+extern "C" void q_f(s32 *a0, s32 a1) {
+    s32 tmp[4];
+    a0[0] = (s32) D_00063F38;
+    a0[1] = a1;
+    a0[2] = 0;
+    q_a(a0 + 3, tmp);
+    void *p = operator new(0xAC8);
+    q_b(p, D_00063EE0);
+    a0[7] = (s32) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000187F8);
+#endif
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" void q_a(void *, void *) __asm__("func_00019404");
+extern "C" void q_b(void *, void *) __asm__("func_00040AE8");
+extern "C" u8 D_00063F38[];
+extern "C" u8 D_00063EE0[];
+extern "C" void q_g(s32 *a0, s32 a1) __asm__("func_0001D9C0");
+extern "C" void q_g(s32 *a0, s32 a1) {
+    s32 tmp[4];
+    a0[0] = (s32) D_00063F38;
+    a0[1] = a1;
+    a0[2] = 0;
+    q_a(a0 + 3, tmp);
+    void *p = operator new(0xAC8);
+    q_b(p, D_00063EE0);
+    a0[7] = (s32) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001D9C0);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
