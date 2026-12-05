@@ -353,19 +353,19 @@ def _patch_claimed_rodata():
     cls = fre.FunctionRodataEntry
     claimed = set()
     orig_split = CommonSegC.split
-    orig_should = cls._shouldMigrateRodataSymbolToFunction
+    orig_update = cls._updateMigrableSymbolsSets
 
     def split(self, rom_bytes):
         claimed.clear()
         claimed.update(self.global_asm_rodata_syms)
         return orig_split(self, rom_bytes)
 
-    def should(rodataSym, intersection, funcName, already):
+    def update(rodataSym, intersection, funcName, migrable, maybe, somewhereElse, already):
         if rodataSym.getNameUnquoted() in claimed:
-            return False
-        return orig_should(rodataSym, intersection, funcName, already)
+            return somewhereElse
+        return orig_update(rodataSym, intersection, funcName, migrable, maybe, somewhereElse, already)
 
-    cls._shouldMigrateRodataSymbolToFunction = staticmethod(should)
+    cls._updateMigrableSymbolsSets = staticmethod(update)
     CommonSegC.split = split
 
 
