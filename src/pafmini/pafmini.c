@@ -2593,7 +2593,25 @@ void paf::View::SetDrawPriority(int prio) {
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetDrawPriorityEi);
 #endif
 
+#if FW_VERSION == 100
+int paf::View::GetTopPage() const {
+    s32 table;
+    s32 node;
+
+    if (__builtin_expect(PAF_Resource_DOMGetNodeTable(resource, 0x800, &table) == 0, 1)) {
+        func_00032FD8(table, &node);
+        while (node != 0) {
+            if (*func_0000ED54(node) != 0) {
+                return node;
+            }
+            func_00033440((u8 *) node, (u8 **) &node);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View10GetTopPageEv);
+#endif
 
 #if FW_VERSION < 201
 int paf::View::GetBottomPage() const {
