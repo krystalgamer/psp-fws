@@ -3920,7 +3920,24 @@ void func_00025FC8(void *arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 f_00026004(s32 arg0) __asm__("func_00026004");
+extern "C" s32 f_00026004(s32 arg0) {
+    s32 *p = (s32 *)arg0;
+    s32 r;
+    p[1] = 0;
+    p[0] = 0;
+    r = func_00026698(p, 0);
+    if (r != 0) return r;
+    r = func_000256C0(p + 3);
+    if (r != 0) return r;
+    r = func_0002516C_v100(p + 13);
+    if (r != 0) return r;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026004);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00026004_v(void *) __asm__("func_00026004");
