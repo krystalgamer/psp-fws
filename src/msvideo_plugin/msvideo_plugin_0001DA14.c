@@ -454,7 +454,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025E50);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000646AC);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelWaitThreadEnd(s32, s32);
+extern "C" s32 sceKernelDeleteThread(s32);
+extern "C" void q_k2(s32, s32) __asm__("func_0002667C");
+extern s32 D_0006471C[];
+extern "C" s32 func_00025F58(s32 arg0) {
+    s32 x;
+    s32 obj = func_00025D5C(arg0, (s32) &x);
+    if (obj != 0) {
+        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
+        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        q_k2((s32) D_000CD70C, x);
+        delete (char *) obj;
+        return 0;
+    }
+    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8E, (s32) D_0006471C);
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025F58);
+#endif
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_0006471C);
 

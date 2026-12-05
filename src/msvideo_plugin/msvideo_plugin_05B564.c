@@ -59,7 +59,29 @@ void func_0005BB6C(s32 **arg0) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct R202 { s32 a, b; };
+struct N202 { R202 r; N202 *next; };
+struct L202 { s32 x; s32 count; N202 *head; };
+void *operator new(unsigned int);
+extern "C" s32 q_5BBD8(L202 *l, R202 *src) __asm__("func_0005BBD8");
+extern "C" s32 q_5BBD8(L202 *l, R202 *src) {
+    R202 t = *src;
+    N202 *n = (N202 *)operator new(12);
+    n->next = 0;
+    n->r = t;
+    if (l->head == 0) {
+        l->head = n;
+    } else {
+        N202 *p = l->head;
+        while (p->next) p = p->next;
+        p->next = n;
+    }
+    return ++l->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BBD8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0005BC68(u8 *a0, s32 n) {
