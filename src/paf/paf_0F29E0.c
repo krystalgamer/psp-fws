@@ -2618,6 +2618,18 @@ void func_000A2128(void *arg0, s32 arg1) {
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEB50);
+#elif FW_VERSION == 100
+void hEC50(void **) __asm__("func_000FEC50");
+void hEC50(void **arg0) {
+    arg0[0] = &D_0019BC18;
+    if (*(u8 *)((char *)arg0 + 0x20) != 0) {
+        func_000CE0A8((s32)arg0[7]);
+    }
+    register void *a __asm__("$2") = &D_0016EE58;
+    register void *b __asm__("$3") = &D_00199C78;
+    arg0[0] = b;
+    arg0[2] = a;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEC50);
 #endif
