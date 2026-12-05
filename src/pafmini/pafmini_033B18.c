@@ -40,7 +40,20 @@ INCLUDE_ASM("nonmatchings/pafmini_033B18", func_00054C28_h);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 c53DA4x(PafRtcTime *, s32) __asm__("sceRtcGetCurrentClock");
+paf::DateTime x53DA4x() __asm__("func_00053DA4");
+paf::DateTime x53DA4x() {
+    PafRtcTime t;
+
+    c53DA4x(&t, 0);
+    paf::DateTime r(t.year, t.month, t.day, t.hour, t.minute, t.second);
+    r.microsecond = t.microsecond;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_033B18", func_00053DA4);
+#endif
 #endif
 
 #if FW_VERSION == 282
