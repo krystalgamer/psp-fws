@@ -515,9 +515,35 @@ void h0C4738(char *self) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4738);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void j1_C4784(void *) __asm__("func_000C4FDC");
+extern "C" void j2_C4784(void *) __asm__("func_000C7404");
+extern "C" void j3_C4784(char *t) __asm__("func_000C4784");
+extern "C" void j3_C4784(char *t) {
+    *(void **)t = &D_00199188;
+    s32 ***o = *(s32 ****)(t + 0x1C8);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
+    j1_C4784(t + 0x1B4);
+    j2_C4784(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4784);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void j1_C47E4(void *) __asm__("func_000C4FDC");
+extern "C" void j2_C47E4(void *) __asm__("func_000C7404");
+extern "C" void j3_C47E4(char *t) __asm__("func_000C47E4");
+extern "C" void j3_C47E4(char *t) {
+    *(void **)t = &D_00199188;
+    s32 ***o = *(s32 ****)(t + 0x1C8);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
+    j1_C47E4(t + 0x1B4);
+    j2_C47E4(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C47E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4844);
 

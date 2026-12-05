@@ -10999,6 +10999,7 @@ s32 func_000EAAE4(u8 *arg0, s32 arg1);
 void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
+extern M2C_UNK D_00199E70;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
