@@ -521,7 +521,26 @@ INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_000E02D0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_000E0314);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuInit);
+void sceGuInit(void)
+{
+	struct {
+		void (*sig)(int, void *);
+		void *sigarg;
+		void (*fin)(int, void *);
+		void *finarg;
+	} callback;
+
+	callback.sig = (void (*)(int, void *))callback_sig;
+	callback.sigarg = &D_0012B34C;
+	callback.fin = (void (*)(int, void *))callback_fin;
+	callback.finarg = &D_0012B34C;
+	intrCode = sceGeSetCallback(&callback);
+	vram_top = sceGeEdramGetAddr();
+	queid[0] = sceGeListEnQueue((void *)(((unsigned int)initList) & 0x1fffffff), 0, intrCode, 0);
+	reset_static_value();
+	D_0012B34C.event = sceKernelCreateEventFlag("SceGuSignal", 512, 3, 0);
+	sceGeListSync(queid[0], 0);
+}
 
 void func_000F4130(void)
 {
@@ -592,11 +611,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4428);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F44FC);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F45D4);
+void func_000F45D4(int mode)
+{
+	call_mode = mode;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F45E0);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F465C);
+extern int D_0012B380[];
+void func_000F465C(int mode)
+{
+	sceGeBreak(mode, D_0012B380);
+}
 
 void sceGuContinue(void)
 {
@@ -607,7 +633,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4698);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4728);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4794);
+int func_000F4794(void)
+{
+	return (int)pList->current - (int)pList->start;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F47AC);
 
@@ -808,7 +837,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuDrawSpline);
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F5350);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F5458);
+void func_000F5458(void)
+{
+	unsigned int *current = pList->current;
+	pList->current = p_bbox[n_bbox - 1];
+	send_commandi(16, ((unsigned int)current >> 8) & 0xf0000);
+	send_commandi(9, (unsigned int)current & 0xffffff);
+	pList->current = current;
+	sceGeListUpdateStallAddr(queid[0], current);
+	n_bbox--;
+}
 
 void sceGuDrawSprite(int x, int y, int z, int u, int v, int flip, int rotate)
 {
@@ -1124,7 +1162,11 @@ void sceGuColorMaterial(int components)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuMaterial);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6484);
+void func_000F6484(unsigned int c)
+{
+	send_commandi(85, c & 0xffffff);
+	send_commandi(88, c >> 24);
+}
 
 void sceGuModelColor(unsigned int emissive, unsigned int ambient, unsigned int diffuse, unsigned int specular)
 {
@@ -1356,9 +1398,25 @@ void sceGuPixelMask(unsigned int mask)
 	send_commandi(233, mask >> 24);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6ED4);
+void func_000F6ED4(int x, int y, int w, int h)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+	int ex = x + w;
+	int ey = y + h;
+	context->scissor_start[0] = x;
+	context->scissor_start[1] = y;
+	context->scissor_end[0] = ex - 1;
+	context->scissor_end[1] = ey - 1;
+	if (context->scissor_enable) {
+		send_commandi(212, (y << 10) | x);
+		send_commandi(213, ((ey - 1) << 10) | (ex - 1));
+	}
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6F74);
+void func_000F6F74(int a, int b, int c)
+{
+	send_commandi(220, ((c & 0xff) << 16) | ((b & 0xff) << 8) | a);
+}
 
 void sceGuLogicalOp(int op)
 {
@@ -1401,7 +1459,10 @@ void sceGuMorphWeight(int index, float weight)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F715C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F72A8);
+void func_000F72A8(void)
+{
+	func_000C3580();
+}
 
 void *sceGuSetCallback(int signal, void (*callback)(int))
 {
