@@ -8223,6 +8223,9 @@ extern s32 D_0010F070[];
 s32 func_000AB700(void *arg0);
 extern void *D_0010FC2C;
 s32 func_0008DD44(s32 *arg0);
+s32 func_00088664(s32 *arg0, s32 *arg1, s32 *arg2);
+s32 func_00062F70(u8 *arg0, s32 arg1);
+void func_000AA988(s32 *arg0, s32 arg1);
 #ifdef __cplusplus
 }
 #endif

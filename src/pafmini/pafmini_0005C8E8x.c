@@ -501,7 +501,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0007B364);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0007B410);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00062F70(u8 *arg0, s32 arg1) {
+    s32 r = -1;
+    if (arg0[0x330] != 0) {
+        if (arg1 >= -1) {
+            if (arg1 < *(s32 *)(arg0 + 0x33C)) {
+                *(s32 *)(arg0 + 0x6CC) = arg1;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00062F70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", _ZN3paf10PhMenuList11SetSelectedEi);
 

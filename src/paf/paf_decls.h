@@ -10982,6 +10982,9 @@ s32 func_0011A9F0(s32 arg0);
 extern void *D_0013BA1C;
 s32 func_0011C3C8(s32 *arg0);
 s32 func_0012698C(s32 arg0);
+s32 func_00116CE8(s32 *arg0, s32 *arg1, s32 *arg2);
+s32 func_000EAAE4(u8 *arg0, s32 arg1);
+void func_000C543C(s32 *arg0, s32 arg1);
 #ifdef __cplusplus
 }
 #endif
