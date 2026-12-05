@@ -103,7 +103,23 @@ INCLUDE_ASM("nonmatchings/paf_16730C", func_00120E2C);
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120E7C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xg120ECC(s32 *) __asm__("func_00121A40_v100");
+s32 h120ECC(s32 *arg0) __asm__("func_00120ECC");
+s32 h120ECC(s32 *arg0) {
+    s32 t = *arg0;
+    s32 r = 0x80615001;
+    if ((t & 0xE) == 0xE) {
+        r = 0x80615004;
+        if ((u32)(t >> 4) < 3U) {
+            r = xg120ECC(arg0);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16730C", func_00120ECC);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
