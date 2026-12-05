@@ -440,7 +440,24 @@ void func_0011F05C(void) {
     func_0011EF90(0, 0xFFFF);
 }
 
+#if FW_VERSION == 100
+extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
+struct Nd { Nd *a; Nd *b; s32 v; };
+struct Hd { Nd *h; s32 c; };
+void func_0011F07C(Hd *p, s32 *q) __asm__("func_0011F07C");
+void func_0011F07C(Hd *p, s32 *q) {
+    Nd *n = (Nd *)hmalloc2(0xC);
+    s32 *e = &n->v;
+    if (e) *e = *q;
+    n->a = p->h->a;
+    p->c++;
+    n->b = p->h;
+    p->h->a->b = n;
+    p->h->a = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F07C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F0FC);
 

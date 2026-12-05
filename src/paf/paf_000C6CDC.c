@@ -221,7 +221,31 @@ s32 func_00121820(u8 *p, u16 a) { u16 b[3]; b[0] = 3; b[1] = a; b[2] = 0; f448c_
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121820);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xa121858(void *, void *) __asm__("func_0012448C");
+s32 h00121858(char *self, char *str) __asm__("func_00121858");
+s32 h00121858(char *self, char *str) {
+    s32 r = 1;
+    if (str) {
+        s32 len = sce_paf_private_strlen(str);
+        struct { s16 a; s16 b; s16 c; s16 d; char *buf; } m;
+        m.a = 4;
+        m.b = 0;
+        m.c = len;
+        m.buf = (*(char *(**)(s32, s32))(self + 0x7C))(0, len + 1);
+        r = 6;
+        if (__builtin_expect(m.buf != 0, 1)) {
+            sce_paf_private_strncpy(m.buf, str, len);
+            m.buf[len] = 0;
+            xa121858(*(void **)(self + 0x78), &m);
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121858);
+#endif
 
 #if FW_VERSION == 100
 s32 f448c_(void *, void *) __asm__("func_0012448C");
