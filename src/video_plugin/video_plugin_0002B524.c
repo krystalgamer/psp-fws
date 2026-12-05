@@ -138,7 +138,29 @@ void func_0002BB34(void *arg0) {
     operator delete((void *) (arg0));
 }
 
+#if FW_VERSION == 100
+struct R202 { s32 a, b; };
+struct N202 { R202 r; N202 *next; };
+struct L202 { s32 x; s32 count; N202 *head; };
+void *operator new(unsigned int);
+extern "C" s32 q_2BBA0(L202 *l, R202 *src) __asm__("func_0002BBA0");
+extern "C" s32 q_2BBA0(L202 *l, R202 *src) {
+    R202 t = *src;
+    N202 *n = (N202 *)operator new(12);
+    n->next = 0;
+    n->r = t;
+    if (l->head == 0) {
+        l->head = n;
+    } else {
+        N202 *p = l->head;
+        while (p->next) p = p->next;
+        p->next = n;
+    }
+    return ++l->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BBA0);
+#endif
 
 extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[2]; return n; } return 0; }
 
@@ -750,7 +772,31 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D5D0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_0004432C);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelWaitThreadEnd(s32, s32);
+extern "C" s32 sceKernelDeleteThread(s32);
+extern "C" void v_k(s32, s32) __asm__("func_0002DDEC");
+extern "C" s32 v_f(s32, s32 *) __asm__("func_0002D4DC");
+extern "C" void v_a(s32 *, s32 *, s32, s32 *) __asm__("func_0002C76C");
+extern s32 D_0004432C[];
+extern s32 D_00044388[];
+extern "C" s32 v_d(s32) __asm__("func_0002D6D8");
+extern "C" s32 v_d(s32 arg0) {
+    s32 x;
+    s32 obj = v_f(arg0, &x);
+    if (obj != 0) {
+        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
+        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        v_k((s32) &D_00045BA8, x);
+        delete (char *) obj;
+        return 0;
+    }
+    v_a((s32 *) "OSW_ER osw_task_delete(long unsigned int)", D_0004432C, 0x8E, D_00044388);
+    return -5;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D6D8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044388);
 
