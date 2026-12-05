@@ -4,8 +4,8 @@
 
 #if FW_VERSION == 100
 extern "C" void g_000783D0(int, int, int) __asm__("func_0004A290");
-extern "C" void func_000783D0_s92(int *p, int a) __asm__("func_000783D0");
-extern "C" void func_000783D0_s92(int *p, int a) {
+extern "C" void func_000783D0(int *p, int a);
+extern "C" void func_000783D0(int *p, int a) {
     int x = p[0x1C / 4];
     if (x) g_000783D0(x, 0x12, a);
 }

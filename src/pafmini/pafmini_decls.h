@@ -4922,7 +4922,9 @@ extern M2C_UNK D_0012A264;
 extern M2C_UNK D_0012B34C;
 extern s32 D_0012B378;
 extern M2C_UNK D_00135E2A;
-extern M2C_UNK D_0013604E;
+#if (FW_VERSION == 100)
+extern u8 D_0013604E[];
+#endif
 extern s16 D_001360B6;
 extern s16 D_001360B8;
 extern u16 D_001360BA;
@@ -4986,7 +4988,9 @@ extern s32 D_0013E6BC;
 #endif
 extern s32 D_0013E6C0;
 extern s32 D_0013E6C4;
-extern M2C_UNK D_0013E6C8;
+#if (FW_VERSION == 100)
+extern u8 D_0013E6C8[];
+#endif
 #if FW_VERSION == 100
 extern s16 D_0013E7C8;
 #endif
@@ -8230,7 +8234,9 @@ void func_00013208(s32 arg0);
 extern char D_000D1410[];
 extern s32 D_000E1ED0;
 extern M2C_UNK D_000D82D0;
-extern M2C_UNK D_000D7C38;
+#if (FW_VERSION == 100)
+extern char D_000D7C38[];
+#endif
 extern M2C_UNK D_000D7690;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
 int sce_paf_private_strcmp(const char *a, const char *b);
@@ -8239,6 +8245,1032 @@ void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
 s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
 void func_00032FD8(s32 arg0, s32 *arg1);
+#if (FW_VERSION >= 201 && FW_VERSION < 282) && (FW_VERSION == 100)
+void func_000117E0(void *);
+#endif
+#if (FW_VERSION >= 201 && FW_VERSION < 282) && (FW_VERSION == 100)
+int func_0000FD3C(char *, void (*)(void *), void *, int, int, int);
+#endif
+#if (FW_VERSION == 100)
+void func_00003D4C(s32 *);
+#endif
+#if (FW_VERSION == 100)
+s32 func_000F93EC(s32);
+#endif
+#if (FW_VERSION == 100)
+void func_0003ECA4(void *);
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+void func_000118A0(void *, char *, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_00011A68(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_0003635C(int, int, void *, void *);
+#endif
+#if (FW_VERSION < 282) && (FW_VERSION == 100)
+void func_0000C964(void *, void *);
+#endif
+#if (FW_VERSION == 100)
+extern const float D_00104A10;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_00104A14;
+#endif
+#if (FW_VERSION == 100)
+void func_000A4810(void *, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_000A46F8(void *, void *, void *);
+#endif
+#if (FW_VERSION == 100)
+void func_00051894(float);
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D7EE0;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D7EE4;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D7EE8;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D7EEC;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D7EF0;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D7EF4;
+#endif
+#if (FW_VERSION == 100)
+float func_00051BF8(void *, float, float);
+#endif
+#if (FW_VERSION == 100)
+void func_0008CE5C(s32 *, s32 *, float, s32 *);
+#endif
+#if (FW_VERSION == 100)
+void func_000539F8(s32 *, s32 *, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_00067120(void *, void *);
+#endif
+#if (FW_VERSION == 100)
+void func_00057818(void *, void *);
+#endif
+#if (FW_VERSION == 100)
+void func_0005A2DC(char *);
+#endif
+#if (FW_VERSION == 100)
+void func_0005AC54(void *, void *);
+#endif
+#if (FW_VERSION == 100)
+extern char D_00105508[];
+#endif
+#if (FW_VERSION == 100)
+void func_00067C90(void *);
+#endif
+#if (FW_VERSION == 100)
+int func_000939B8(char *, int);
+#endif
+#if (FW_VERSION == 100)
+int func_0003419C(int, int, int *);
+#endif
+#if (!(FW_VERSION == 282)) && (FW_VERSION == 100)
+void func_0000F3F0(s32, s32);
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+void func_00021358(u8 *, s32);
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+void func_0002A3D8(void *, void *);
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+void func_0002BEAC_v100(int *, int);
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+void func_0002F2D0(u8 *, s32);
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF280[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF294[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF2A0[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF2B0[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF2C0[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF2C8[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF2DC[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF2F0[];
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern const unsigned short D_000FF300[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_00035E38(s32 *, s32, s32, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_00036144(s32 *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+s32 func_000EC45C(s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_0001A5DC(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_000398D8(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_0001A8B8(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_00039788(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+int func_0003A7E0(void *, float);
+#endif
+#if (FW_VERSION == 100)
+void func_0003A56C(void);
+#endif
+#if (FW_VERSION == 100)
+void func_0003A720(void);
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000FF658;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000FF65C;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000FF660;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000FF664;
+#endif
+#if (FW_VERSION < 282) && (FW_VERSION == 100)
+void func_0003C130(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION < 282) && (FW_VERSION == 100)
+void func_0003C400(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION < 282) && (FW_VERSION == 100)
+void func_0003C6D0(void *, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_000E160C;
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_000E1610[13];
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_000E0730[4];
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_000E1668;
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_000E166C[6];
+#endif
+#if (FW_VERSION == 100)
+void func_000557A4(void *);
+#endif
+#if (FW_VERSION == 100)
+void func_0003E468(void *);
+#endif
+#if (FW_VERSION == 100)
+extern char D_000D7508[];
+#endif
+#if (FW_VERSION == 100)
+void func_000A80E4(void *, int, int, int, int, int, int);
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_0010F2E8;
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_0010F2EC;
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_0010ED2C;
+#endif
+#if (FW_VERSION == 100)
+extern char D_0010F2F8[];
+#endif
+#if (FW_VERSION == 100)
+void sceGuDisplay(s32);
+#endif
+#if (FW_VERSION == 100)
+void func_000F7738(void *, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+s32 func_00048B70(void *, void *);
+#endif
+#if (FW_VERSION == 100)
+extern char D_000D7634[];
+#endif
+#if (FW_VERSION == 100)
+void func_00059F30(void *, void *);
+#endif
+#if (FW_VERSION == 100)
+s32 scePaf_6840D208(s32, s32, s32, s32, s32, s32, s32, s32, float, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_00049444();
+#endif
+#if (FW_VERSION == 100)
+void func_00057268(s32);
+#endif
+#if (FW_VERSION == 100)
+void func_0003F07C(s32);
+#endif
+#if (FW_VERSION == 100)
+void func_0003EDF4(void *);
+#endif
+#if (FW_VERSION == 100)
+extern void *D_0010FA50;
+#endif
+#if (FW_VERSION == 100)
+void func_00067078(void);
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_0010EDE8;
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_0010EDEC;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000D95D4;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_001067F8;
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+extern char D_00106B70[];
+#endif
+#if (FW_VERSION < 282) && (FW_VERSION == 100)
+extern char D_00106C08[];
+#endif
+#if (FW_VERSION == 100)
+extern char D_000D9C98[];
+#endif
+#if (FW_VERSION == 100)
+extern char D_000D9D38[];
+#endif
+#if (FW_VERSION == 100)
+s32 func_0004B570(void *);
+#endif
+#if (FW_VERSION == 100)
+s32 func_0004B644(void *);
+#endif
+#if (FW_VERSION == 100)
+int func_0004B6BC(void *);
+#endif
+#if (FW_VERSION == 100)
+int func_0004C148(void *);
+#endif
+#if (FW_VERSION == 100)
+int func_0004C310(void *);
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DA380;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DA3C4;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DA3C8;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DA3CC;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DA3D0;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DAA88;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DAA8C;
+#endif
+#if (FW_VERSION == 100)
+extern const float D_000DAA90;
+#endif
+#if (FW_VERSION < 201) && (FW_VERSION == 100)
+s32 func_0009EE28(u8 *, s32 *);
+#endif
+#if (!(FW_VERSION >= 150)) && (FW_VERSION == 100)
+int sceKernelStartThread(int, int, void *);
+#endif
+#if (FW_VERSION == 100)
+void func_0008B65C(void *, s32, void *, float);
+#endif
+#if (FW_VERSION == 100)
+void func_0008BF2C(float, float, float);
+#endif
+#if (FW_VERSION == 100)
+void func_0008C6B8(float, float, float);
+#endif
+#if (FW_VERSION == 100)
+void func_0008CCCC(void *, float, float, float, float);
+#endif
+#if (FW_VERSION == 100)
+void func_0008E13C(void *, s32, s32, s32, s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION < 282) && (FW_VERSION == 100)
+extern u8 D_0010FC74[];
+#endif
+extern u8 D_00136BC1;
+extern u8 D_00136C63;
+#if (FW_VERSION == 100)
+extern u8 D_00136C63;
+#endif
+extern u8 D_00135E2E[];
+void func_000D7DE8(void);
+void func_000D68A8(s32, s32);
+s32 func_000DA8CC(s32, s32);
+s32 func_000DA96C(s32);
+s32 func_000DA9D8(s32);
+s32 func_000E0828(s32);
+extern s16 D_001360C6;
+extern s16 D_001360C8;
+extern s16 D_00137C4C[];
+void func_000D645C(void);
+extern u8 D_0013808E;
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_0013808E;
+#endif
+extern u8 D_0013808D;
+void func_000D5554(void);
+extern s16 D_001360EE;
+extern u8 D_00136BC0[];
+#if (FW_VERSION == 100)
+extern u8 D_00136BC0[];
+#endif
+s16 func_000DFF04(s32, s32, s32);
+extern s16 D_001360D4;
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_001360D4;
+#endif
+void func_000D7410(void);
+s16 func_000CE3E4(s32, s32);
+extern u8 D_00136115;
+extern s16 D_00136288;
+extern u8 D_001374CC[];
+#if (FW_VERSION == 100)
+extern u8 D_001374CC[];
+#endif
+extern u8 D_00136324[];
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136324[];
+#endif
+extern u8 D_00136BF3[];
+#if (FW_VERSION == 100)
+extern u8 D_00136BF3[];
+#endif
+extern u8 D_00136BBC[];
+extern u8 D_00136BEC[];
+extern u8 D_00136560[];
+#if (FW_VERSION == 100)
+extern u8 D_00136560[];
+#endif
+extern u8 D_00136157[];
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136157[];
+#endif
+extern u8 D_00136176[];
+void func_000D9804(void);
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_000B05F4(u16);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_000D3E5C(u16);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_0013627E;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136298;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136298;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_0013629A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00138083;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00138083;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00138084;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00138092;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00138092;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000D9A58(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_0013815A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern struct S4448A D_001381A8[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern struct S4448B D_001381B8[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_001348F8;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_001348D8;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_001348DC;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135DD2;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137F88;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_000B1CEC(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001348E4[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137FAB;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135DF1;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s32 D_00134804;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s32 D_00134808;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s32 D_0013480C;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137FAF;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135DDD[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00138144;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00138146;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_0013813C;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00138150;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137F9C;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137F9D;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137F96;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00108A8F[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_001358EE;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_000DB920[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00108B04[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00108B06[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_000DE3C4[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_0010B4FE[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_0010A298[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135968;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000C09E0(s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135938;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135939;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_0013593A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136F3E[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136F42[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135915;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135916;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135920;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000BCCE0(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00135924;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135926;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00135927;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135944;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135958;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135956;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137F98;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135DB0;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001358F5[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137F92;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_000DB3C8[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137F8A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137F8C;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000C2C1C(struct Q_C3014_S *);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137E1A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001374D7;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136CDD[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_000C3440(s16);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_000C4080(s32, s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_0013611A[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00138014;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137FAD;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137FA9;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135962;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00135960;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_00137FD2;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_0013ABD6;
+#endif
+#if (FW_VERSION == 100)
+extern s16 D_0013ABD6;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s16 D_0013ABD8;
+#endif
+#if (FW_VERSION == 100)
+extern s16 D_0013ABD8;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_0013490E;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00134910;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00134914;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern struct S5DB0 D_00134B04[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000C6260(void *);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00134A98[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 *D_00135994;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137D6C;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137D2A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s32 D_00135990;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000B1F74(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000C672C(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s8 D_00134B72;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s8 D_00134B65;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00135D54;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00137BE8;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137BE6;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001359A5;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_0013AC33;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_0013599A;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s16 func_000C4A78(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00108A4B[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001359A3;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00134912;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00134916;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00134AB8[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00134AD8[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00134B1E;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00134B42;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_000C9788(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00134802[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137DCD[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137DCC[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_000DE8D0[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00137DCF[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001362BC[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_001360F2;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_00136BF4;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136BF4;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00136282;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00136284;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_00136280;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001360F8;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001360B2;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 D_001360B3;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u8 func_000D0BE4[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern u16 D_000DEB9C[];
+#endif
+#if (FW_VERSION == 100)
+void func_000ED940(int, int *);
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00138094;
+#endif
+#if (FW_VERSION == 100)
+void func_000D2AAC(s32, s32);
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_001360E4;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_001360E0;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00138095;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_001360C4;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_00136110;
+#endif
+#if (FW_VERSION == 100)
+extern s16 D_0013610A;
+#endif
+#if (FW_VERSION == 100)
+extern char D_00136490[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136A90[];
+#endif
+#if (FW_VERSION == 100)
+void func_000D5B74(void);
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136361[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_001363C6[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00137D44[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00137D2F[];
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC46;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00137D2E;
+#endif
+#if (FW_VERSION == 100)
+void func_000D9D0C(s32);
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136BF2[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136BBF[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0013655F[];
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_001365CA;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_001360DA;
+#endif
+#if (FW_VERSION == 100)
+extern s16 D_001374E0;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00136C26[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_00137EF0[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0013AD14[];
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC38;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC3A;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC3C;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC3E;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC40;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC42;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC44;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013AC36;
+#endif
+#if (FW_VERSION == 100)
+void func_000E19A4(s32, s32);
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0014421C[];
+#endif
+#if (FW_VERSION == 100)
+s32 func_000E86AC(s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_000E62CC(s32, s32*);
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_00144FA2;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0013ABB8[];
+#endif
+#if (FW_VERSION == 100)
+extern s16 D_0013ABD4;
+#endif
+#if (FW_VERSION == 100)
+void func_000DED0C(s32, s32);
+#endif
+#if (FW_VERSION == 100)
+extern s32 D_0013ABD0;
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_000DEBE4[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0010BD1A[];
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013628E;
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0013808A;
+#endif
+#if (FW_VERSION == 100)
+extern char D_00144FA8[];
+#endif
+#if (FW_VERSION == 100)
+s32 func_000E8C38(s32, char*);
+#endif
+#if (FW_VERSION == 100)
+s32 func_000E7820(s32, s32, s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+void func_000E2180(char*, struct W70H*);
+#endif
+#if (FW_VERSION == 100)
+void func_000E3684(s32, s32, s32);
+#endif
+#if (FW_VERSION == 100)
+s32 func_000E6F2C(s32, u16, u16, u8 *, u8 *, u8, u8 *, u8);
+#endif
+#if (FW_VERSION == 100)
+extern const u8 D_000DEDDC[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0010BE4C[];
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_0010BED0[];
+#endif
+#if (FW_VERSION == 100)
+extern u8 D_0010BE14[];
+#endif
+#if (FW_VERSION == 100)
+extern u16 D_000DED28[];
+#endif
+#if (FW_VERSION == 100)
+u16 func_000E6B98(s32);
+#endif
+#if (FW_VERSION == 100)
+u8 func_000EA138(s32 *, s32, s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000C2AFC(void *, void *);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_000C1CF0(void);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 sce_paf_private_fseek(s32, s32, s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 sce_paf_private_ftell(s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern s32 D_000E15C0;
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+extern char D_000D6B8C[];
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+s32 func_0003316C(s32);
+#endif
+#if (FW_VERSION == 100) && (FW_VERSION == 100)
+void func_0003350C(s32);
+#endif
+#if (FW_VERSION == 100)
+void *func_000C2074(void *d, const void *s, int n);
+#endif
+#if (FW_VERSION == 100)
+void *func_000C20F0(void *d, int c, int n);
+#endif
+#if (FW_VERSION == 100)
+int sce_paf_private_fread(void *b, int sz, int n, void *fp);
+#endif
+#if (FW_VERSION == 100)
+void func_000F3954(const char *b, int n);
+#endif
 #ifdef __cplusplus
 }
 #endif

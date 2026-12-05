@@ -342,8 +342,8 @@ void func_000672F4(struct Unk_func_000672F4_0 *arg0) {
 #if FW_VERSION == 100
 struct S_00067304 { void *p; s32 n; };
 extern "C" void fr_00067304(void *) __asm__("sce_paf_private_free2");
-extern "C" void func_00067304_s92(S_00067304 *t) __asm__("func_00067304");
-extern "C" void func_00067304_s92(S_00067304 *t) {
+extern "C" void func_00067304(S_00067304 *t);
+extern "C" void func_00067304(S_00067304 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
@@ -360,8 +360,8 @@ struct It_7344 { void **p; It_7344(void **q) : p(q) {} It_7344(const It_7344 &o)
     int operator-(const It_7344 &o) const { return p - o.p; }
     It_7344 operator+(int n) const { return It_7344(p + n); } };
 extern "C" void gr_7344(V_7344 *, int) __asm__("func_000674A4");
-extern "C" It_7344 er_7344(V_7344 *a, const It_7344 &first, const It_7344 &last) __asm__("func_00067344");
-extern "C" It_7344 er_7344(V_7344 *a, const It_7344 &first, const It_7344 &last) {
+extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 &last);
+extern "C" It_7344 func_00067344(V_7344 *a, const It_7344 &first, const It_7344 &last) {
     typedef void *T;
     It_7344 b(a->d);
     int l = last - b;
@@ -523,8 +523,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067AA4);
 
 #if FW_VERSION == 100
 extern const float D_000D913C;
-extern "C" void d67BEC(void *arg0, void *arg1) __asm__("func_00067BEC");
-extern "C" void d67BEC(void *arg0, void *arg1) {
+extern "C" void func_00067BEC(void *arg0, void *arg1);
+extern "C" void func_00067BEC(void *arg0, void *arg1) {
     float t = *(float *) ((u8 *) arg1 + 0x10);
     float v;
     if (t < D_000D913C) {
@@ -791,8 +791,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00080D14);
 
 #if FW_VERSION == 100
 extern "C" int g_000695A0(int *, int, int) __asm__("scePaf_DB230BE1");
-extern "C" int func_000695A0_s92(int *p, int a, int c) __asm__("func_000695A0");
-extern "C" int func_000695A0_s92(int *p, int a, int c) {
+extern "C" int func_000695A0(int *p, int a, int c);
+extern "C" int func_000695A0(int *p, int a, int c) {
     if ((unsigned short)c == 8) {
         int *o = (int *)p[0x670 / 4];
         return ((int (*)(int *, int, int))((int *)o[0])[0xB0 / 4])(o, a, 0);

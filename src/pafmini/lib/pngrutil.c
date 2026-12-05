@@ -1326,7 +1326,7 @@ static const char png_str_001009C4[] = "Invalid bKGD after IDAT";
 static const char png_str_001009DC[] = "Duplicate bKGD chunk";
 static const char png_str_001009F4[] = "Incorrect bKGD chunk length";
 static const char png_str_00100A10[] = "Incorrect bKGD chunk index value";
-const char png_str_00100A34[] __asm__("D_00100A34") = "Missing PLTE before bKGD";
+const char D_00100A34[] = "Missing PLTE before bKGD";
 __asm__(".globl D_00100A44\nD_00100A44 = D_00100A34 + 0x10");
 static const char png_str_00100A50[] = "Missing IHDR before bKGD";
 void /* PRIVATE */
@@ -1348,7 +1348,7 @@ png_handle_bKGD(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    else if (png_ptr->color_type == PNG_COLOR_TYPE_PALETTE &&
             !(png_ptr->mode & PNG_HAVE_PLTE))
    {
-      png_warning(png_ptr, png_str_00100A34);
+      png_warning(png_ptr, D_00100A34);
       png_crc_finish(png_ptr, length);
       return;
    }
@@ -1420,10 +1420,10 @@ png_handle_bKGD(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #if defined(PNG_READ_hIST_SUPPORTED)
 static const char png_str_00100A6C[] = "Missing PLTE before hIST";
 static const char png_str_00100A88[] = "Duplicate hIST chunk";
-const char png_str_00100AA0[] __asm__("D_00100AA0") = "Incorrect hIST chunk length";
+const char D_00100AA0[] = "Incorrect hIST chunk length";
 __asm__(".globl D_00100AB4\nD_00100AB4 = D_00100AA0 + 0x14");
 static const char png_str_00100ABC[] = "Invalid hIST after IDAT";
-const char png_str_00100AD4[] __asm__("D_00100AD4") = "Missing IHDR before hIST";
+const char D_00100AD4[] = "Missing IHDR before hIST";
 void /* PRIVATE */
 png_handle_hIST(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 {
@@ -1433,7 +1433,7 @@ png_handle_hIST(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    png_debug(1, "in png_handle_hIST\n");
 
    if (!(png_ptr->mode & PNG_HAVE_IHDR))
-      png_error(png_ptr, png_str_00100AD4);
+      png_error(png_ptr, D_00100AD4);
    else if (png_ptr->mode & PNG_HAVE_IDAT)
    {
       png_warning(png_ptr, png_str_00100ABC);
@@ -1457,7 +1457,7 @@ png_handle_hIST(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    if (num != (unsigned int) png_ptr->num_palette || num >
       (unsigned int) PNG_MAX_PALETTE_LENGTH)
    {
-      png_warning(png_ptr, png_str_00100AA0);
+      png_warning(png_ptr, D_00100AA0);
       png_crc_finish(png_ptr, length);
       return;
    }
@@ -1479,7 +1479,7 @@ png_handle_hIST(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 
 #if defined(PNG_READ_pHYs_SUPPORTED)
 static const char png_str_00100AF0[] = "Invalid pHYs after IDAT";
-const char png_str_00100B08[] __asm__("D_00100B08") = "Duplicate pHYs chunk";
+const char D_00100B08[] = "Duplicate pHYs chunk";
 __asm__(".globl D_00100B14\nD_00100B14 = D_00100B08 + 0xc");
 static const char png_str_00100B20[] = "Incorrect pHYs chunk length";
 static const char png_str_00100B3C[] = "Missing IHDR before pHYs";
@@ -1502,7 +1502,7 @@ png_handle_pHYs(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    }
    else if (info_ptr != NULL && (info_ptr->valid & PNG_INFO_pHYs))
    {
-      png_warning(png_ptr, png_str_00100B08);
+      png_warning(png_ptr, D_00100B08);
       png_crc_finish(png_ptr, length);
       return;
    }
