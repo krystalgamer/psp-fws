@@ -119,7 +119,49 @@ s64 func_000072FC(SceOff off, s32 whence)
     return func_00008368(D_00018490, (s32)off, whence);
 }
 
+#if FW_VERSION == 100
+s32 func_00007350(UFatUnit *unit, s32 cluster) {
+    u8 buf[4];
+    s32 ret;
+    u32 v;
+
+    if (cluster < 2 || cluster >= unit->nClusters) {
+        return 0x80010005;
+    }
+    switch ((s32)unit->fatMask) {
+    case 0xFFF:
+        ret = func_00009AD4(unit, unit->fatStart, cluster + (cluster >> 1), buf, 2);
+        if (ret < 0) {
+            return ret;
+        }
+        if (!(cluster & 1)) {
+            v = ((buf[1] & 0xF) << 8) | buf[0];
+        } else {
+            v = (buf[1] << 4) | (buf[0] >> 4);
+        }
+        break;
+    case 0xFFFF:
+        ret = func_00009AD4(unit, unit->fatStart, cluster << 1, buf, 2);
+        if (ret < 0) {
+            return ret;
+        }
+        v = (buf[1] << 8) | buf[0];
+        break;
+    case 0xFFFFFFF:
+        ret = func_00009AD4(unit, unit->fatStart, cluster << 2, buf, 4);
+        if (ret < 0) {
+            return ret;
+        }
+        v = (buf[3] << 24) | (buf[2] << 16) | (buf[1] << 8) | buf[0];
+        break;
+    default:
+        return -1;
+    }
+    return v & unit->fatMask;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007350);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006204);
@@ -178,7 +220,46 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007C3C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
+    u8 seq = ent[0];
+    s32 idx = seq & 0x3F;
+    s32 off, n;
+
+    if (idx == 0 || idx >= 10) {
+        return -1;
+    }
+    if (seq & 0x40) {
+        chk = ent[0xD];
+    } else if (chk != ent[0xD]) {
+        return -1;
+    }
+    off = ((ent[0] & 0x3F) * 13 - 13) << 1;
+    n = func_00009D10(unit, dst + off, ent + 1, 10);
+    if (n < 0) {
+        return -1;
+    }
+    if (n == 0) {
+        return chk;
+    }
+    off += n;
+    n = func_00009D10(unit, dst + off, ent + 0xE, 12);
+    if (n < 0) {
+        return -1;
+    }
+    if (n == 0) {
+        return chk;
+    }
+    off += n;
+    n = func_00009D10(unit, dst + off, ent + 0x1C, 4);
+    if (n < 0) {
+        return -1;
+    }
+    return chk;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006AB4);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007D24);
 #endif
@@ -704,7 +785,59 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000C7EC);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CA14);
 
+#if FW_VERSION == 100
+s32 func_0000CBD4(SceIoIob *iob, s32 cmd, void *arg) {
+    UFatNode *node = iob->i_private;
+    UFatUnit *unit = node->unit;
+    s32 *out = arg;
+    s32 ret = 0x80010016;
+
+    switch (cmd) {
+    case 0x55465400:
+        unit->nameMode = 1;
+        unit->nameConv = 0;
+        unit->nameConv2 = 0;
+        ret = 0;
+        break;
+    case 0x55465401:
+        unit->nameMode = 2;
+        unit->nameConv = 0;
+        unit->nameConv2 = 0;
+        ret = 0;
+        break;
+    case 0x55465402:
+        if (arg != 0) {
+            ret = 0;
+            unit->nameConv = arg;
+            unit->nameMode = 3;
+        }
+        break;
+    case 0x55465403:
+        if (arg != 0) {
+            ret = 0;
+            unit->nameConv2 = arg;
+            unit->nameMode = 3;
+        }
+        break;
+    case 0x55465404:
+        if (arg != 0) {
+            out[0] = unit->clusterSize;
+            out[2] = func_0000D34C(unit);
+            out[1] = unit->nClusters - out[2] - 2;
+            out[4] = func_0000D3DC(unit);
+            ret = 0;
+            out[3] = unit->rootEntries - out[4];
+        }
+        break;
+    case 0x8003:
+        ret = 0;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CBD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000CD00);
 
@@ -775,7 +908,54 @@ s32 func_0000D3DC(UFatUnit *unit) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000D480);
 
+#if FW_VERSION == 100
+void func_0000D588(UFatUnit *unit, u8 *ent, s32 first, s32 last, const u8 *name) {
+    const u8 *src = name;
+    s32 rem, n, off, len;
+    u8 *dst;
+    u32 c;
+
+    len = strlen(name) + 1;
+    off = 13 * (last - first) - 13;
+    rem = len - off;
+    src += off;
+    dst = ent + 1;
+    for (n = 10; n > 0; n -= 2) {
+        c = 0xFFFF;
+        if (rem > 0) {
+            c = *src++;
+            rem--;
+        }
+        dst[0] = c;
+        dst[1] = c >> 8;
+        dst += 2;
+    }
+    dst = ent + 0xE;
+    for (n = 12; n > 0; n -= 2) {
+        c = 0xFFFF;
+        if (rem > 0) {
+            c = *src++;
+            rem--;
+        }
+        dst[0] = c;
+        dst[1] = c >> 8;
+        dst += 2;
+    }
+    dst = ent + 0x1C;
+    for (n = 4; n > 0; n -= 2) {
+        c = 0xFFFF;
+        if (rem > 0) {
+            c = *src++;
+            rem--;
+        }
+        dst[0] = c;
+        dst[1] = c >> 8;
+        dst += 2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000D588);
+#endif
 
 s32 func_0000D694(struct Unk_func_0000D694_0 *arg0) {
     return (arg0->unk2 << 8) | arg0->unk3;

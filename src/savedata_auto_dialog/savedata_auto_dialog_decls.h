@@ -1918,6 +1918,7 @@ s32 func_00006E94(void *self);
 s32 func_00006F0C(s32);
 s32 func_00007034(void *self);
 s32 func_000070E4(void *self, s32 a, s32 b);
+void func_00007224(paf::PhWidget *w, s32 a, s32 b, void *o);
 void func_000072DC(void);
 s32 func_000072E4(void *arg0);
 s32 func_00007308(void *self, s32 a, s32 b);
