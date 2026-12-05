@@ -1034,19 +1034,26 @@ float func_000515C8(void) {
     return D_000E121C;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_000515D4);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00051794);
-
+extern const u32 dp_00104CBC[1] __asm__("D_00104CBC") = {0x3A83126F};
+extern const u32 dp_00104CC0[1] __asm__("D_00104CC0") = {0x3F7FFFEF};
+extern const u32 dp_00104CC4[1] __asm__("D_00104CC4") = {0x3F800000};
+extern const u32 dp_00104CC8[1] __asm__("D_00104CC8") = {0x3F7EB9F3};
+extern const u32 dp_00104CCC[1] __asm__("D_00104CCC") = {0x3F67AC99};
+extern const u32 dp_00104CD0[1] __asm__("D_00104CD0") = {0x3F4A5F1D};
+extern const u32 dp_00104CD4[1] __asm__("D_00104CD4") = {0x3F2FF1EC};
+extern const u32 dp_00104CD8[1] __asm__("D_00104CD8") = {0x3F1AAECB};
+extern const u32 dp_00104CDC[1] __asm__("D_00104CDC") = {0x3F09A269};
+extern const u32 dp_00104CE0[1] __asm__("D_00104CE0") = {0x3EF7F11F};
+extern const u32 dp_00104CE4[1] __asm__("D_00104CE4") = {0x3EE10E10};
+extern const u32 dp_00104CE8[1] __asm__("D_00104CE8") = {0x3ECD9F5B};
+extern const u32 dp_00104CEC[1] __asm__("D_00104CEC") = {0x3EBDA12F};
+extern const u32 dp_00104CF0[1] __asm__("D_00104CF0") = {0x3EAFA4AB};
+extern const u32 dp_00104CF4[1] __asm__("D_00104CF4") = {0x3EA39409};
+extern const u32 dp_00104CF8[1] __asm__("D_00104CF8") = {0x3E991074};
+extern const u32 dp_00104CFC[1] __asm__("D_00104CFC") = {0x3E8FD1FA};
+extern const u32 dp_00104D00[1] __asm__("D_00104D00") = {0x4071999A};
+extern const u32 dp_00104D04[1] __asm__("D_00104D04") = {0x3E91EB85};
 extern const u32 d_k_h1[1] __asm__("D_00104D08") = {0x3F800000};
-extern const float k_h1 __asm__("D_00104D08");
-extern "C" void hH1(float) __asm__("func_00051894");
-extern "C" void dH1(void *o, s32 f) __asm__("func_000517D8");
-
-extern "C" void dH1(void *o, s32 f) {
-    if (__builtin_expect(f != 0, 1)) hH1(k_h1);
-}
-
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7EDC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7EE0);
@@ -1064,8 +1071,83 @@ INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7EF4);
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7EF8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7EFC);
+extern const float K00 __asm__("D_00104CBC");
+extern const float K01 __asm__("D_00104CC0");
+extern const float K02 __asm__("D_00104CC4");
+extern const float K03 __asm__("D_00104CC8");
+extern const float K04 __asm__("D_00104CCC");
+extern const float K05 __asm__("D_00104CD0");
+extern const float K06 __asm__("D_00104CD4");
+extern const float K07 __asm__("D_00104CD8");
+extern const float K08 __asm__("D_00104CDC");
+extern const float K09 __asm__("D_00104CE0");
+extern const float K10 __asm__("D_00104CE4");
+extern const float K11 __asm__("D_00104CE8");
+extern const float K12 __asm__("D_00104CEC");
+extern const float K13 __asm__("D_00104CF0");
+extern const float K14 __asm__("D_00104CF4");
+extern const float K15 __asm__("D_00104CF8");
+extern const float K16 __asm__("D_00104CFC");
+extern const float K17 __asm__("D_00104D00");
+extern const float K18 __asm__("D_00104D04");
+struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
+extern float D_000E1210, D_000E1214;
+extern "C" void pT_515D4(PT *t, int mode, float a, float b) __asm__("func_000515D4");
+extern "C" void pT_515D4(PT *t, int mode, float a, float b) {
+    float f;
+    int n;
+    float mn = D_000E1210;
+    b *= K00;
+    a *= K00;
+    t->fC = 0;
+    t->f4 = a;
+    t->f18 = b;
+    if (b < mn) t->f1C = 1;
+    n = (int) (t->f4 * D_000E1214);
+    t->f20 = mode;
+    t->f10 = 0;
+    f = (float) n * D_000E1210 * K01;
+    t->f4 = f;
+    if (f < D_000E1210) t->f4 = D_000E1210;
+    float q = t->f4;
+    t->f8 = K02 / q;
+    if (t->f20 != 4) return;
+    if (n < 15) {
+        switch (n) {
+    case 1: f = K03; break;
+    case 2: f = K04; break;
+    case 3: f = K05; break;
+    case 4: f = K06; break;
+    case 5: f = K07; break;
+    case 6: f = K08; break;
+    case 7: f = K09; break;
+    case 8: f = K10; break;
+    case 9: f = K11; break;
+    case 10: f = K12; break;
+    case 11: f = K13; break;
+    case 12: f = K14; break;
+    case 13: f = K15; break;
+    case 14: f = K16; break;
+        default: f = K02; break;
+        }
+    } else {
+        t->f14 = K02 / ((float) (n - 15) * K18 + K17);
+        return;
+    }
+    t->f14 = f;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104D30);
+INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00051794);
+
+extern const float k_h1 __asm__("D_00104D08");
+extern "C" void hH1(float) __asm__("func_00051894");
+extern "C" void dH1(void *o, s32 f) __asm__("func_000517D8");
+
+extern "C" void dH1(void *o, s32 f) {
+    if (__builtin_expect(f != 0, 1)) hH1(k_h1);
+}
+
+
 
 INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_000517FC);
 
