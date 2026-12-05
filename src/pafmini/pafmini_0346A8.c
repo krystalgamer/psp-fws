@@ -7486,9 +7486,41 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059C44);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const u32 d_k_73310[1] __asm__("D_001053B0") = {0x3F800000};
+extern const float k_73310 __asm__("D_001053B0");
+struct V73310 { float x, y, z, w; };
+extern "C" void h73310(void *, s32, V73310 *) __asm__("func_000767EC");
+extern "C" void d73310(void *a0, float *a1, void *a2, s32 *a3) __asm__("func_00073310");
+extern "C" void d73310(void *a0, float *a1, void *a2, s32 *a3) {
+    float w = a1[4];
+    float one = k_73310;
+    V73310 v;
+    v.x = one;
+    v.y = one;
+    v.z = one;
+    v.w = w;
+    h73310(a0, a3[1], &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00073310);
+#endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_7334C[1] __asm__("D_001053B4") = {0x3F800000};
+extern const float k_7334C __asm__("D_001053B4");
+struct V7334C { float x, y, z, w; };
+extern "C" void h7334C(void *, s32, V7334C *) __asm__("func_000767EC");
+extern "C" void d7334C(void *a0, float *a1, void *a2, s32 *a3) __asm__("func_0007334C");
+extern "C" void d7334C(void *a0, float *a1, void *a2, s32 *a3) {
+    float w = a1[4];
+    float one = k_7334C;
+    V7334C v = {one, one, one, one - w};
+    h7334C(a0, a3[1], &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007334C);
+#endif
 #endif
 
 #if FW_VERSION == 282
