@@ -476,7 +476,14 @@ extern "C" void func_00004408(paf::PhWidget *arg0) {
     D_00061E40 = (s32) (arg0->vIsInherit(paf::PhPlane::WidgetType()) ? arg0 : 0);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00004478(s32 *arg0, s32 arg1) {
+    *(V16_15C1C *)(arg0 + 1) = func_00015C1C(D_00061E34, arg0[0], 1, arg1, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004478);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000044DC);
 

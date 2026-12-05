@@ -307,7 +307,19 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E0D4);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E0DC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E8D4);
+extern "C" {
+
+extern s32 D_000617F4;
+void func_00024D58(void *, s32, const char *, const char *);
+s32 func_00026E68(void);
+}
+extern "C" s32 func_0002E8D4(void) {
+    func_00026E68();
+    if (func_000204EC(D_000617F4, 0x40) != 0) {
+        func_00024D58((void *)&D_0005E0B8, 0x8E, "arf_cra_init", "A_CRM03");
+    }
+    return 0;
+}
 
 s32 func_0002E934(s32 arg0) {
     func_0002E968();
@@ -495,7 +507,20 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E2D0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E2D8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002FB30);
+extern "C" {
+extern char D_0005E2B4[];
+
+extern s32 D_000617F4;
+void func_00024D58(void *, s32, const char *, const char *);
+s32 func_00026E68(void);
+}
+extern "C" s32 func_0002FB30(void) {
+    func_00026E68();
+    if (func_000204EC(D_000617F4, 0x10) != 0) {
+        func_00024D58(D_0005E2B4, 0x98, "amf_msa_init", "A_MSM03");
+    }
+    return 0;
+}
 
 s32 func_0002FB90(s32 arg0) {
     func_0002FBC4();
