@@ -126,9 +126,39 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C516C);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 
+#if FW_VERSION == 100
+extern "C" void sceGuDrawBuffer(s32, s32, s32);
+extern "C" s32 hc61b4(s32 *) __asm__("func_000C61B4");
+extern "C" s32 hc52c8(s32 *self) __asm__("func_000C52C8");
+s32 hc52c8(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] >= 4U) return 0x65;
+    s32 addr = p + self[0x10] * pitch - 0x4000000;
+    sceGuDrawBuffer(hc61b4(self), addr, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C52C8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void sceGuDepthBuffer(s32, s32);
+extern "C" s32 hc535c(s32 *self) __asm__("func_000C535C");
+s32 hc535c(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] != 0x64) return 0x65;
+    sceGuDepthBuffer(p + self[0x10] * pitch - 0x4000000, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C535C);
+#endif
 #endif
 
 #if FW_VERSION < 270
@@ -198,7 +228,19 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5524);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 hc61b4(s32 *) __asm__("func_000C61B4");
+extern "C" s32 hc5548(s32 *self) __asm__("func_000C5548");
+s32 hc5548(s32 *self) {
+    if (self[8] == 0) return 0x64;
+    if (self[2] >= 4U) return 0x65;
+    sceGuClutMode(hc61b4(self), 0, 0xFF, 0);
+    sceGuClutLoad(((self[9] << 3) >> self[3]) >> (8 - self[3]), (void *)self[8]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5548);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C55CC);
 #endif

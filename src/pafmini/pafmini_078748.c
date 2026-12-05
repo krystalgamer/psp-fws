@@ -1732,7 +1732,21 @@ s32 func_000A0854(s32 *p) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern const char D_00107E10[];
+extern "C" s32 h9ee28(u8 *, s32 *) __asm__("func_0009EE28");
+extern "C" u8 *ha08a8(u8 *self, s32 idx, s32 *out) __asm__("func_000A08A8");
+u8 *ha08a8(u8 *self, s32 idx, s32 *out) {
+    *out = 0;
+    if (idx < 0 || idx >= h9ee28(self, out)) {
+        if (*out != 0) return (u8 *)D_00107E10;
+        idx = 0;
+    }
+    return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A08A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A092C);
 
@@ -3533,9 +3547,39 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6D0);
 
+#if FW_VERSION == 100
+extern "C" void sceGuDrawBuffer(s32, s32, s32);
+extern "C" s32 hab700(s32 *) __asm__("func_000AB700");
+extern "C" s32 haa814(s32 *self) __asm__("func_000AA814");
+s32 haa814(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] >= 4U) return 0x65;
+    s32 addr = p + self[0x10] * pitch - 0x4000000;
+    sceGuDrawBuffer(hab700(self), addr, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA814);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void sceGuDepthBuffer(s32, s32);
+extern "C" s32 haa8a8(s32 *self) __asm__("func_000AA8A8");
+s32 haa8a8(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] != 0x64) return 0x65;
+    sceGuDepthBuffer(p + self[0x10] * pitch - 0x4000000, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA8A8);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3605,7 +3649,19 @@ s32 func_000AAA70(void *arg0) {
     return (((s32) ((M2C_FIELD(arg0, s32 *, 0x18) << M2C_FIELD(arg0, s32 *, 0xC)) + 7) >> 3) + 0x1F) & ~0x1F;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 hab700(s32 *) __asm__("func_000AB700");
+extern "C" s32 haaa94(s32 *self) __asm__("func_000AAA94");
+s32 haaa94(s32 *self) {
+    if (self[8] == 0) return 0x64;
+    if (self[2] >= 4U) return 0x65;
+    sceGuClutMode(hab700(self), 0, 0xFF, 0);
+    sceGuClutLoad(((self[9] << 3) >> self[3]) >> (8 - self[3]), (void *)self[8]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AAA94);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AAB18);
 

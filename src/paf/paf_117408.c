@@ -200,7 +200,21 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BB308);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern const char D_001314E8[];
+extern "C" s32 hb98dc(u8 *, s32 *) __asm__("func_000B98DC");
+extern "C" u8 *hbb35c(u8 *self, s32 idx, s32 *out) __asm__("func_000BB35C");
+u8 *hbb35c(u8 *self, s32 idx, s32 *out) {
+    *out = 0;
+    if (idx < 0 || idx >= hb98dc(self, out)) {
+        if (*out != 0) return (u8 *)D_001314E8;
+        idx = 0;
+    }
+    return *(u8 **)(self + 0x44) + idx * 0xA8 + 0x60;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BB35C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BB3E0);
 
