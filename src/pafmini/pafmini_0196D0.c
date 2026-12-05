@@ -206,7 +206,18 @@ Class_000FF5D8::~Class_000FF5D8() {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00013BE4(struct Unk_func_00013BE4_0 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 var_v1 = 0;
+    if (*(s32 *) arg1 != 0) {
+        arg0->unk4 = arg1;
+        var_v1 = arg0->unk0->unk18(arg0, (u8 *) arg1 + 0x2C, (u8 *) arg1 + 4, (u8 *) arg1 + 0x18, arg4, arg2, arg3);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00013BE4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

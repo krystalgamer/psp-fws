@@ -2113,8 +2113,27 @@ void func_0004177C(struct Unk_func_0004177C_0 *arg0, struct Unk_func_0004177C_1 
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000417AC_s209(void *arg0, s32 arg1) __asm__("func_000417AC");
+extern "C" s32 func_000417AC_s209(void *arg0, s32 arg1) {
+    s32 *var_a0;
+    s32 var_v0;
+
+    if (__builtin_expect((arg1 != 0), 0)) {
+        var_a0 = M2C_FIELD(arg0, s32 **, 4);
+    } else {
+        var_a0 = M2C_FIELD(arg0, s32 **, 0);
+    }
+    var_v0 = 0;
+    if (var_a0 != NULL) {
+        var_v0 = *var_a0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000417AC);
 
+#endif
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059784);
 #else

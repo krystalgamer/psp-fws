@@ -2699,7 +2699,34 @@ INCLUDE_ASM("nonmatchings/paf", func_0000F310);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf6ModuleC1EPKcS2_i);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern M2C_UNK D_001A4E20;
+extern s32 D_001A4E2C;
+
+extern "C" void func_0000F5D8(void **arg0) {
+    s32 temp_v0;
+    void *temp_s0;
+    void *temp_v1;
+
+    sceKernelWaitSema(D_001A4E2C, 1, 0);
+    temp_v1 = *arg0;
+    temp_v0 = M2C_FIELD(temp_v1, s32 *, 0x1C) - 1;
+    M2C_FIELD(temp_v1, s32 *, 0x1C) = temp_v0;
+    if (temp_v0 == 0) {
+        func_0000FD60(&D_001A4E20, temp_v1);
+        sceKernelSignalSema(D_001A4E2C, 1);
+        temp_s0 = *arg0;
+        if (__builtin_expect(temp_s0 != NULL, 0)) {
+            func_0000F5B0(temp_s0);
+            _ZdlPv(temp_s0);
+        }
+    } else {
+        sceKernelSignalSema(D_001A4E2C, 1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000F5D8);
+#endif
 #endif
 
 paf::Module::~Module() {
@@ -3174,16 +3201,51 @@ INCLUDE_ASM("nonmatchings/paf", func_000113EC);
 
 INCLUDE_ASM("nonmatchings/paf", func_000114CC);
 
+#if FW_VERSION == 100
+extern "C" void func_00011590(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+    register s32 a __asm__("$18");
+    register s32 b __asm__("$19");
+    register s32 c __asm__("$20");
+    s32 d;
+
+    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x2C), 1, 0);
+    a = M2C_FIELD(arg0, s32 *, 0x20);
+    b = M2C_FIELD(arg0, s32 *, 0x24);
+    c = M2C_FIELD(arg0, s32 *, 0x28);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    d = M2C_FIELD(arg0, u8 *, 0x18) ^ 1;
+    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x2C), 1);
+    if (arg1 != NULL) {
+        arg1(a, b, c, d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011590);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf", func_0001162C);
 
 INCLUDE_ASM("nonmatchings/paf", func_000116CC);
 
 INCLUDE_ASM("nonmatchings/paf", func_00011708);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00011744(void *arg0) {
+    register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8");
+    s32 var_v0;
+
+    temp_a4 = M2C_FIELD(arg0, M2C_UNK (**)(s32, s32, s32, u8, M2C_UNK), 0);
+    var_v0 = 1;
+    if (__builtin_expect(temp_a4 != NULL, 0)) {
+        temp_a4(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, u8 *, 0x10), temp_a4);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011744);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf", func_00011784);
 
 void func_000117C0(void **arg0) {

@@ -2744,7 +2744,23 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035B2C);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035D24);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00035DEC(void *arg0) {
+    void *p = M2C_FIELD(arg0, void **, 0xC);
+    if (__builtin_expect(p != NULL, 0)) {
+        s32 fd;
+        sce_paf_private_free(p);
+        fd = M2C_FIELD(arg0, s32 *, 4);
+        if (fd != -1) {
+            sceIoClose(fd);
+        }
+        sce_paf_private_free(arg0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00035DEC);
+#endif
 #endif
 
 #if FW_VERSION < 260

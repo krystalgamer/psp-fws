@@ -351,16 +351,51 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001075C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010838);
 
+#if FW_VERSION == 100
+extern "C" void func_000108FC(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
+    register s32 a __asm__("$18");
+    register s32 b __asm__("$19");
+    register s32 c __asm__("$20");
+    s32 d;
+
+    sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x2C), 1, 0);
+    a = M2C_FIELD(arg0, s32 *, 0x20);
+    b = M2C_FIELD(arg0, s32 *, 0x24);
+    c = M2C_FIELD(arg0, s32 *, 0x28);
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    d = M2C_FIELD(arg0, u8 *, 0x18) ^ 1;
+    sceKernelSignalSema(M2C_FIELD(arg0, s32 *, 0x2C), 1);
+    if (arg1 != NULL) {
+        arg1(a, b, c, d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000108FC);
 
+#endif
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010998);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010A38);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010A6C);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00010AA0(void *arg0) {
+    register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8");
+    s32 var_v0;
+
+    temp_a4 = M2C_FIELD(arg0, M2C_UNK (**)(s32, s32, s32, u8, M2C_UNK), 0);
+    var_v0 = 1;
+    if (__builtin_expect(temp_a4 != NULL, 0)) {
+        temp_a4(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, u8 *, 0x10), temp_a4);
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010AA0);
 
+#endif
 #if FW_VERSION == 100
 struct N_00010AE0 { N_00010AE0 *a; N_00010AE0 *b; };
 struct H_00010AE0 { N_00010AE0 *a; N_00010AE0 *b; };
@@ -6368,7 +6403,23 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035448);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035640);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00035708(void *arg0) {
+    void *p = M2C_FIELD(arg0, void **, 0xC);
+    if (__builtin_expect(p != NULL, 0)) {
+        s32 fd;
+        sce_paf_private_free(p);
+        fd = M2C_FIELD(arg0, s32 *, 4);
+        if (fd != -1) {
+            sceIoClose(fd);
+        }
+        sce_paf_private_free(arg0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035708);
+#endif
 #endif
 
 #if FW_VERSION < 282
