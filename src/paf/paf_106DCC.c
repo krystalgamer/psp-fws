@@ -916,7 +916,23 @@ INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019CCE4);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113BC8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00113D00(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 v;
+    switch (arg2) {
+    case 0x19: v = *(s32 *) (arg0 + 0x84); break;
+    case 0x1C: v = *(s32 *) (arg0 + 0x154); break;
+    case 0x1D: v = *(s32 *) (arg0 + 0x3B4); break;
+    case 0x1E: v = *(s32 *) (arg0 + 0x234); break;
+    case 0x1F: v = *(s32 *) (arg0 + 0x2F4); break;
+    default: return -1;
+    }
+    func_0000C8BC(arg1, v);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00113D00);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 d113D7C(void *arg0, void *arg1, s32 arg2) __asm__("func_00113D7C");
