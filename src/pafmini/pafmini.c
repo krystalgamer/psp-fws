@@ -1552,7 +1552,38 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000023F0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct N24F0 { N24F0 *p; N24F0 *l; N24F0 *r; };
+extern "C" void fr24f0(void *) __asm__("sce_paf_private_free2");
+extern "C" N24F0 *a24f0(void *) __asm__("func_00002678");
+extern "C" void d24f0(void *) __asm__("func_000021EC");
+extern "C" void f24f0(N24F0 **t) __asm__("func_000024F0");
+extern "C" void f24f0(N24F0 **t) {
+    N24F0 *n = a24f0(t);
+    while (n) {
+        if (n->l) {
+            n = n->l;
+        } else if (n->r) {
+            n = n->r;
+        } else {
+            N24F0 *p = n->p;
+            if (p) {
+                if (p->l == n) p->l = 0;
+                else p->r = 0;
+            }
+            char *q = (char *)n + 0xC;
+            d24f0((char *)n + 0x20);
+            d24f0(q);
+            fr24f0(n);
+            n = p;
+        }
+    }
+    t[0] = 0;
+    t[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000024F0);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002AB8);
 
@@ -3164,7 +3195,28 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000ADF0);
 
 #endif
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void *m2b94(int) __asm__("sce_paf_private_malloc2");
+extern "C" void *c2b94(void *, const void *, int) __asm__("sce_paf_private_memcpy");
+extern "C" void fr2b94(void *) __asm__("sce_paf_private_free2");
+struct S2B94 { char *d; int n; };
+extern "C" S2B94 *f2b94(S2B94 *t, const char *s, int n) __asm__("func_00002B94");
+extern "C" S2B94 *f2b94(S2B94 *t, const char *s, int n) {
+    if (t->d != (char *)&D_000E6030) fr2b94(t->d);
+    if (s && *s) {
+        t->d = (char *)m2b94(n + 1);
+        t->n = n;
+        c2b94(t->d, s, n);
+        t->d[n] = 0;
+    } else {
+        t->d = (char *)&D_000E6030;
+        t->n = 0;
+    }
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -3568,7 +3620,34 @@ extern "C" void tclr_C6C4(TTree_C63C *t) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C6C4);
 #endif
 
+#if FW_VERSION == 100
+struct NC74C { NC74C *p; NC74C *l; NC74C *r; int a; PSJSValueImpl *v; };
+extern "C" NC74C *aC74C(void *) __asm__("func_0000D1B0");
+extern "C" void fC74C(NC74C **t) __asm__("func_0000C74C");
+extern "C" void fC74C(NC74C **t) {
+    NC74C *n = aC74C(t);
+    while (n) {
+        if (n->l) {
+            n = n->l;
+        } else if (n->r) {
+            n = n->r;
+        } else {
+            NC74C *p = n->p;
+            if (p) {
+                if (p->l == n) p->l = 0;
+                else p->r = 0;
+            }
+            if (n->v) n->v->DecRef();
+            PSJSHeap::private_free(n);
+            n = p;
+        }
+    }
+    t[0] = 0;
+    t[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C74C);
+#endif
 #endif
 
 #if FW_VERSION == 250
