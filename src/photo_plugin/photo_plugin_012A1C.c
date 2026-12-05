@@ -192,9 +192,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE38);
 #if FW_VERSION >= 280
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE68);
 
-__asm__(".globl _ZTV16Class_0002FE68_2\n_ZTV16Class_0002FE68_2 = D_0002FE68 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002FE68\n_ZTV14Class_0002FE68 = D_0002FE68 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_00030740);
 #endif
@@ -204,9 +202,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE50);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE68);
 
-__asm__(".globl _ZTV16Class_0002FE68_2\n_ZTV16Class_0002FE68_2 = D_0002FE68 - 8\n");
 
-__asm__(".globl _ZTV14Class_0002FE68\n_ZTV14Class_0002FE68 = D_0002FE68 - 8\n");
 #endif
 
 #if FW_VERSION >= 201
