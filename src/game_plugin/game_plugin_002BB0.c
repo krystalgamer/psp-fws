@@ -475,8 +475,6 @@ public:
     void *buf;              /* +0x08 */
     void *heap;             /* +0x0C */
 };
-__asm__(".globl _ZTV14Class_00011AC8\n_ZTV14Class_00011AC8 = D_00011AC8 - 8\n");
-__asm__(".globl _ZTV14Class_00010BE8\n_ZTV14Class_00010BE8 = D_00010BE8 - 8\n");
 
 Class_00011AC8::~Class_00011AC8()
 {
@@ -610,27 +608,22 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00010BE8);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AC8);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-__asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AC8 - 8\n");
 #endif
 
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00019308);
 
-__asm__(".globl _ZTV14Class_00019308\n_ZTV14Class_00019308 = D_00019308 - 8\n");
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AD8);
 
-__asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AD8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AE8);
 
 #if FW_VERSION >= 250
-__asm__(".globl _ZTV16Class_00011AE8_2\n_ZTV16Class_00011AE8_2 = D_00011AE8 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_00011AE8\n_ZTV14Class_00011AE8 = D_00011AE8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011AF0);

@@ -250,18 +250,14 @@ __asm__(".section .rodata\n.space 8\n.previous");  /* _ZTV14Class_00011860: offs
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011860);
 
-__asm__(".globl _ZTV14Class_00011860\n_ZTV14Class_00011860 = D_00011860 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011870);
 
-__asm__(".globl _ZTV14Class_00011870\n_ZTV14Class_00011870 = D_00011870 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011880);
 
-__asm__(".globl _ZTV14Class_00011880\n_ZTV14Class_00011880 = D_00011880 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
 
-__asm__(".globl _ZTV14Class_00011890\n_ZTV14Class_00011890 = D_00011890 - 8\n");
 
 #endif

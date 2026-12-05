@@ -82,7 +82,6 @@ void func_000076CC(void) {
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0075DC", D_00011F38);
 
-__asm__(".globl _ZTV14Class_00011F38\n_ZTV14Class_00011F38 = D_00011F38 - 8\n");
 
 #if FW_VERSION == 100
 s32 func_00006790(paf::PhWidget *w, s32 err, void (*cb)(void), void *arg, s32 a4)

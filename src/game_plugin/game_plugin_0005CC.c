@@ -400,7 +400,6 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_000113BC);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011860);
 
-__asm__(".globl _ZTV14Class_00011860\n_ZTV14Class_00011860 = D_00011860 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011870);
 
@@ -408,7 +407,6 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011880);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011890);
 
-__asm__(".globl _ZTV14Class_00011890\n_ZTV14Class_00011890 = D_00011890 - 8\n");
 #endif
 
 #if FW_VERSION == 102
@@ -540,7 +538,6 @@ void func_00000868(s32 arg0) {
    (func_00000C20, called by _GLOBAL__I/_D func_00000CCC/func_00000CEC from .ctors/.dtors); the page
    manager's destructor is inline here */
 inline Class_00012158::~Class_00012158() {}
-__asm__(".globl _ZTV14Class_00012158\n_ZTV14Class_00012158 = D_00012158 - 8\n");
 __asm__("_ZTV11PageManager = 0\n");
 
 Class_00012158 D_0001157C(8);
@@ -696,7 +693,6 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011860);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 271)
-__asm__(".globl _ZTV14Class_00011860\n_ZTV14Class_00011860 = D_00011860 - 8\n");
 #endif
 
 #if FW_VERSION == 102 || FW_VERSION >= 150
@@ -708,7 +704,6 @@ INCLUDE_RODATA("nonmatchings/game_plugin_0005CC", D_00011890);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
-__asm__(".globl _ZTV14Class_00011890\n_ZTV14Class_00011890 = D_00011890 - 8\n");
 #endif
 
 #if FW_VERSION >= 310

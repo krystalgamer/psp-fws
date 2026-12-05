@@ -35,7 +35,6 @@ s32 func_000085FC(void *p) {
 
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012158);
 
-__asm__(".globl _ZTV14Class_00012158\n_ZTV14Class_00012158 = D_00012158 - 8\n");
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00007FD4);
