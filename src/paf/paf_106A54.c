@@ -2,7 +2,17 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+void a_CE9D0(void *, s32, s32) __asm__("func_000CE9D0");
+void h106A54(char *self, s32 a1) __asm__("func_00106A54");
+void h106A54(char *self, s32 a1) {
+    void *o = *(void **)(self + 0x1C);
+    if (__builtin_expect(o != 0, 0))
+        a_CE9D0(o, 0x12, a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106A54", func_00106A54);
+#endif
 
 void func_00106A8C(struct Unk_func_00106A8C_0 *arg0, float farg0) {
     s32 temp_v0;

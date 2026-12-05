@@ -269,7 +269,15 @@ float func_00118D54(void *arg0, void *arg1) {
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
 
+#if FW_VERSION == 100
+float a_sqrtf(float) __asm__("sce_paf_private_sqrtf");
+float h118DDC(float *v) __asm__("func_00118DDC");
+float h118DDC(float *v) {
+    return a_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118E14);
 
@@ -573,7 +581,16 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011B0F8);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011B2A8);
 
+#if FW_VERSION == 100
+void a_B350(void *, float, float, float, float) __asm__("func_0011B350");
+void *h11B318(void *self, float *v) __asm__("func_0011B318");
+void *h11B318(void *self, float *v) {
+    a_B350(self, v[0], v[1], v[2], v[3]);
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011B318);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011B350);
 

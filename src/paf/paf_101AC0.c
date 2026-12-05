@@ -829,7 +829,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001042C8);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001043F0);
 
+#if FW_VERSION == 100
+void a_7A94(void *) __asm__("func_000A7A94");
+s32 h104520(char *self, s32 type, s32 v) __asm__("func_00104520");
+s32 h104520(char *self, s32 type, s32 v) {
+    if (type == 0xE) {
+        *(s32 *)(self + 0xB64) = v;
+        a_7A94(self);
+        return 0;
+    }
+    return (*(s32 (**)(char *, s32, s32))(*(char **)self + 0x10))(self, type, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104520);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
@@ -971,7 +984,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010553C);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010577C);
 
+#if FW_VERSION == 100
+void a_901C(void *) __asm__("func_000A901C");
+s32 h1059C4(char *self, s32 type, s32 v) __asm__("func_001059C4");
+s32 h1059C4(char *self, s32 type, s32 v) {
+    if (type == 0xE) {
+        *(s32 *)(self + 0xE68) = v;
+        a_901C(self);
+        return 0;
+    }
+    return (*(s32 (**)(char *, s32, s32))(*(char **)self + 0x10))(self, type, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001059C4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C100);
 

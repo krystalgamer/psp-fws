@@ -108,7 +108,16 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
 
+#if FW_VERSION == 100
+ extern "C" s32 aSIN(void *, s32) __asm__("_ZN3paf8PhXmList10SetItemNumEi");
+s32 h0F3100(char *self, s32 i, s32 n) __asm__("func_000F3100");
+s32 h0F3100(char *self, s32 i, s32 n) {
+    s32 off = i << 2;
+    return aSIN(*(void **)(*(s32 *)(self + 0x360) + off), n);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3100);
+#endif
 
 int paf::PhXmBar::GetFocusedItemIndex(int i) {
     paf::PhXmList *list;
@@ -484,7 +493,17 @@ extern "C" void gr_000F4DE4(V_000F4DE4 *a, int n) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4DE4);
 #endif
 
+#if FW_VERSION == 100
+s32 h0F4EA4(char *self, s32 a1, s32 a2) __asm__("func_000F4EA4");
+s32 h0F4EA4(char *self, s32 a1, s32 a2) {
+    s32 idx = *(s32 *)(self + 0x338);
+    s32 off = idx << 2;
+    char *o = *(char **)(*(s32 *)(self + 0x360) + off);
+    return (*(s32 (**)(char *, s32, s32))(*(char **)o + 0xB8))(o, a1, a2 & 0xFF);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4EA4);
+#endif
 
 s32 func_000F4EDC(s32 arg0, s32 arg1) {
     s32 var_v0;
