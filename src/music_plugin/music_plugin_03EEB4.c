@@ -58,15 +58,16 @@ Class_0005F848::Class_0005F848() : unk4(0xFF) {
 Class_0005F848::~Class_0005F848() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003F1E8);
+INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F838C2Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003F230);
+INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F838C1Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003F278);
-
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003F2D0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003F328);
+Class_0005F838::~Class_0005F838() {
+    if (unk28) {
+        delete unk28;
+        unk28 = 0;
+    }
+}
 
 Class_0005F860::Class_0005F860(s32 arg1) {
     s32 temp_v0;
