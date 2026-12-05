@@ -258,7 +258,26 @@ void func_000DB370(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void m1_DB3C8(void *, void *) __asm__("func_000EF07C");
+extern "C" void m2_DB3C8(void *) __asm__("func_000DBB18");
+extern "C" void m3_DB3C8(void *) __asm__("func_000DBAA0");
+extern "C" void m4_DB3C8(void *) __asm__("func_000DADE8");
+extern "C" void m5_DB3C8(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void m6_DB3C8(char *t) __asm__("func_000DB3C8");
+extern "C" void m6_DB3C8(char *t) {
+    void *o = *(void **)(t + 0x1D0);
+    *(void **)t = &D_00199E70;
+    m1_DB3C8(o, t);
+    m2_DB3C8(t + 0x470);
+    m3_DB3C8(t + 0x460);
+    m4_DB3C8(t + 0x420);
+    m5_DB3C8(t);
+    _ZdlPv(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB3C8);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhCamera16SetVirtualScreenEfff);

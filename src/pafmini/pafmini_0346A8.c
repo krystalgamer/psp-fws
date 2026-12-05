@@ -1741,9 +1741,35 @@ extern "C" void func_0004003C_s92(int *r) { int t[2]; g_0004003C(r, 0); r[0] = (
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004003C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void j1_40088(void *) __asm__("func_000408E0");
+extern "C" void j2_40088(void *) __asm__("func_00042D04");
+extern "C" void j3_40088(char *t) __asm__("func_00040088");
+extern "C" void j3_40088(char *t) {
+    *(void **)t = &D_000D75E8;
+    s32 ***o = *(s32 ****)(t + 0x1C8);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
+    j1_40088(t + 0x1B4);
+    j2_40088(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040088);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void j1_400E8(void *) __asm__("func_000408E0");
+extern "C" void j2_400E8(void *) __asm__("func_00042D04");
+extern "C" void j3_400E8(char *t) __asm__("func_000400E8");
+extern "C" void j3_400E8(char *t) {
+    *(void **)t = &D_000D75E8;
+    s32 ***o = *(s32 ****)(t + 0x1C8);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
+    j1_400E8(t + 0x1B4);
+    j2_400E8(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000400E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040148);
 
@@ -6610,7 +6636,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056BD8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C30);
 
+#if FW_VERSION == 100
+extern "C" void m1_56C88(void *, void *) __asm__("func_00067120");
+extern "C" void m2_56C88(void *) __asm__("func_000573D8");
+extern "C" void m3_56C88(void *) __asm__("func_00057360");
+extern "C" void m4_56C88(void *) __asm__("func_000566A8");
+extern "C" void m5_56C88(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
+extern "C" void m6_56C88(char *t) __asm__("func_00056C88");
+extern "C" void m6_56C88(char *t) {
+    void *o = *(void **)(t + 0x1D0);
+    *(void **)t = &D_000D82D0;
+    m1_56C88(o, t);
+    m2_56C88(t + 0x470);
+    m3_56C88(t + 0x460);
+    m4_56C88(t + 0x420);
+    m5_56C88(t);
+    _ZdlPv(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00056C88);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf8PhCamera16SetVirtualScreenEfff);

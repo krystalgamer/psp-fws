@@ -699,9 +699,33 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_000470D8);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void n1_3D118(void *) __asm__("func_00001DB4");
+extern "C" void n2_3D118(char *t) __asm__("func_0003D118");
+extern "C" void n2_3D118(char *t) {
+    *(void **)t = &D_001270D8;
+    s32 ***o = *(s32 ****)(t + 0x18);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
+    n1_3D118(t + 4);
+    *(void **)t = &D_00126EC8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D118);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void n1_3D17C(void *) __asm__("func_00001DB4");
+extern "C" void n2_3D17C(char *t) __asm__("func_0003D17C");
+extern "C" void n2_3D17C(char *t) {
+    *(void **)t = &D_001270D8;
+    s32 ***o = *(s32 ****)(t + 0x18);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
+    n1_3D17C(t + 4);
+    *(void **)t = &D_00126EC8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D17C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003D1E0);
 #endif
@@ -2060,9 +2084,37 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_00040E20);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052628);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void k1_40F00(void *, s32) __asm__("func_000523A0");
+extern "C" void k2_40F00(void *, s32) __asm__("func_00052A6C");
+extern "C" void k3_40F00(char *t, s32 a) __asm__("func_00040F00");
+extern "C" void k3_40F00(char *t, s32 a) {
+    s32 *p = (s32 *)(t + 0x14);
+    p[2] = 0;
+    *(s32 *)(t + 0x14) = 0;
+    p[1] = 0;
+    k1_40F00(t, a);
+    if (*(u8 *)t == 0) k2_40F00(t, a);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00040F00);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void k1_40F60(void *, s32) __asm__("func_000523A0");
+extern "C" void k2_40F60(void *, s32) __asm__("func_00052A6C");
+extern "C" void k3_40F60(char *t, s32 a) __asm__("func_00040F60");
+extern "C" void k3_40F60(char *t, s32 a) {
+    s32 *p = (s32 *)(t + 0x14);
+    p[2] = 0;
+    *(s32 *)(t + 0x14) = 0;
+    p[1] = 0;
+    k1_40F60(t, a);
+    if (*(u8 *)t == 0) k2_40F60(t, a);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00040F60);
+#endif
 
 void func_00040FC0(struct Unk_func_000527D4_0 *arg0) {
     s32 temp_v0;

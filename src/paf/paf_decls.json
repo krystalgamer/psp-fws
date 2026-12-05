@@ -4755,6 +4755,7 @@
   "D_0013BA1C": "extern void *D_0013BA1C;",
   "D_001D7790": "extern s32 (*D_001D7790)(char *);",
   "D_0016E6F4": "extern char D_0016E6F4[];",
-  "D_001A5B48": "extern s32 D_001A5B48;"
+  "D_001A5B48": "extern s32 D_001A5B48;",
+  "D_00199E70": "extern M2C_UNK D_00199E70;"
  }
 }
