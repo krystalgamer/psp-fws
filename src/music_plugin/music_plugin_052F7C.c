@@ -97,23 +97,18 @@ extern "C" s32 func_000534E0(s32 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060CE8);
 
-__asm__(".globl _ZTV16Class_00060CE8_2\n_ZTV16Class_00060CE8_2 = D_00060CE8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060D20);
 
-__asm__(".globl _ZTV14Class_00060D20\n_ZTV14Class_00060D20 = D_00060D20 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060D58);
 
-__asm__(".globl _ZTV14Class_00060D58\n_ZTV14Class_00060D58 = D_00060D58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060D70);
 
-__asm__(".globl _ZTV14Class_00060D70\n_ZTV14Class_00060D70 = D_00060D70 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060D88);
 
-__asm__(".globl _ZTV14Class_00060D88\n_ZTV14Class_00060D88 = D_00060D88 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_052F7C", D_00060DB0);
 

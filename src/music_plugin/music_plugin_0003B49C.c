@@ -59,7 +59,5 @@ extern "C" void func_0003B498(void *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F588);
 
-__asm__(".globl _ZTV14Class_0005F588\n_ZTV14Class_0005F588 = D_0005F588 - 8\n");
 
-__asm__(".globl _ZTV14Class_0005F588\n_ZTV14Class_0005F588 = D_0005F588 - 8\n");
 #endif

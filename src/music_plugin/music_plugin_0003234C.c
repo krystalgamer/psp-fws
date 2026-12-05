@@ -16,7 +16,6 @@ Class_0005E548::~Class_0005E548() {
     }
 }
 
-__asm__(".globl _ZTV14Class_0005E548\n_ZTV14Class_0005E548 = D_0005E548 - 8\n");
 __asm__(".globl func_000323A4\nfunc_000323A4 = _ZN14Class_0005E548D1Ev\n");
 
 __asm__(".globl func_000323FC\nfunc_000323FC = _ZN14Class_0005E548D0Ev\n");

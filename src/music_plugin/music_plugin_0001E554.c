@@ -56,7 +56,6 @@ void func_0001E680(void) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E554", D_0005D138);
 
-__asm__(".globl _ZTV16Class_0005D138_2\n_ZTV16Class_0005D138_2 = D_0005D138 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E554", func_0001E6FC);
 #endif

@@ -70,7 +70,7 @@ $(BUILD)/%.c.o: %.c $$(wildcard $$(dir $$*)*.h)
 	$(PYTHON) tools/fix_old_gas.py --text-align $$(grep -oP "text-align: \K[0-9]+" $< || echo 4) --data-align 4 $$(python3 tools/cc_of.py $< $(VERSION) --cst) $@
 
 $(ELF): $(O_FILES) $(LD_SCRIPT)
-	$(LD) -EL -T $(LD_SCRIPT) -T $(BUILD)/undefined_syms_auto.$(MODULE).txt -T $(BUILD)/undefined_funcs_auto.$(MODULE).txt -T $(BUILD)/abs_syms.$(MODULE).txt -Map $(BUILD)/$(MODULE).map -o $@
+	$(LD) -EL -T $(LD_SCRIPT) -T $(BUILD)/undefined_syms_auto.$(MODULE).txt -T $(BUILD)/undefined_funcs_auto.$(MODULE).txt -T $(BUILD)/abs_syms.$(MODULE).txt $(addprefix -T ,$(wildcard config/$(VERSION)/vtables.$(MODULE).ld)) -Map $(BUILD)/$(MODULE).map -o $@
 
 $(TARGET): $(ELF)
 	$(OBJCOPY) -O binary $< $@

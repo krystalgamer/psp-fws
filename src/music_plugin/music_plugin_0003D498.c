@@ -14,5 +14,4 @@ Class_0005F6E8::~Class_0005F6E8() {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003D498", D_0005F658);
 
-__asm__(".globl _ZTV14Class_0005F658\n_ZTV14Class_0005F658 = D_0005F658 - 8\n");
 #endif
