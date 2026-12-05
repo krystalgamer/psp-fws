@@ -1249,11 +1249,37 @@ extern "C" void f_1E1F4(S08_0001E1F4 *o, int x, int y) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E1F4);
 #endif
 
+#if FW_VERSION == 100
+struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void g1_1E264(S08_0001E264 *, int) __asm__("func_0001E0BC");
+extern "C" void g2_1E264(S08_0001E264 *, int, int) __asm__("func_0001E64C");
+extern "C" void f_1E264(S08_0001E264 *o, int x, int y) __asm__("func_0001E264");
+extern "C" void f_1E264(S08_0001E264 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    g1_1E264(o, x);
+    if (__builtin_expect(!o->b, 0)) g2_1E264(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E264);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003EB28_h);
 
+#if FW_VERSION == 100
+struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void g1_1E344(S08_0001E344 *, int) __asm__("func_0001E0BC");
+extern "C" void g2_1E344(S08_0001E344 *, int, int) __asm__("func_0001E694");
+extern "C" void f_1E344(S08_0001E344 *o, int x, int y) __asm__("func_0001E344");
+extern "C" void f_1E344(S08_0001E344 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    g1_1E344(o, x);
+    if (__builtin_expect(!o->b, 0)) g2_1E344(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E344);
+#endif
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100

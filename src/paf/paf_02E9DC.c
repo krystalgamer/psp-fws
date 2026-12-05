@@ -725,7 +725,17 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F0C);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F3C);
 
+#if FW_VERSION == 100
+extern "C" u8 *f_31FA4(u16 *s) __asm__("func_00031FA4");
+extern "C" u8 *f_31FA4(u16 *s) {
+    s32 n = func_00031DB0(s) + 1;
+    u8 *buf = (u8 *) PSJS_Malloc(n);
+    for (s32 i = 0; i < n; i++) buf[i] = (u8) s[i];
+    return buf;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031FA4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170850);
 
@@ -2811,7 +2821,17 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00040718);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000408BC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" u32 func_00040B2C(char *s, u32 m) {
+    s32 n = sce_paf_private_strlen(s);
+    u32 h = 0;
+    if (m == 0) return 0;
+    for (s32 i = 0; i < n; i++) h += s[i];
+    return h % m;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00040B2C);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00034C08);

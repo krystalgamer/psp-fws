@@ -433,7 +433,23 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011264);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010C00);
 
+#if FW_VERSION == 100
+extern "C" void fr_ayD1Ev(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
+struct N10C8C { N10C8C *next; N10C8C *prev; };
+struct L10C8C { N10C8C *head; s32 count; };
+extern "C" void func_00010C8C(L10C8C *l) {
+    if (l->count != 0) {
+        N10C8C *n = l->head->next;
+        N10C8C *prev = n->prev;
+        prev->next = n->next;
+        n->next->prev = n->prev;
+        fr_ayD1Ev(n);
+        l->count--;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010C8C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1022,7 +1038,21 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011C90);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00011D10(s32 node) {
+    s32 n = 0;
+    s32 c;
+    PAF_Resource_DOMGetNodeFirstChild(node, (s32) &c);
+    while (c != 0) {
+        n++;
+        n += func_00011D10(c);
+        PAF_Resource_DOMGetNodeNext(c, &c);
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011D10);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5748,7 +5778,16 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002F194);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002FC04);
 
+#if FW_VERSION == 100
+extern "C" u8 *func_0002F22C(u16 *s) {
+    s32 n = func_0002F038(s) + 1;
+    u8 *buf = (u8 *) PSJS_Malloc(n);
+    for (s32 i = 0; i < n; i++) buf[i] = (u8) s[i];
+    return buf;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002F22C);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6611,7 +6650,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001012C);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000102D0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" u32 func_00010540(char *s, u32 m) {
+    s32 n = sce_paf_private_strlen(s);
+    u32 h = 0;
+    if (m == 0) return 0;
+    for (s32 i = 0; i < n; i++) h += s[i];
+    return h % m;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010540);
+#endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00034580);
