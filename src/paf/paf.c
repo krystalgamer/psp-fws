@@ -3873,9 +3873,35 @@ INCLUDE_ASM("nonmatchings/paf", func_00011590);
 #endif
 INCLUDE_ASM("nonmatchings/paf", func_0001162C);
 
+#if FW_VERSION == 100
+struct SP000116CC { int a, b, c, d; unsigned char e, f; };
+extern "C" void sP000116CC(SP000116CC *dst, const SP000116CC *src) __asm__("func_000116CC");
+extern "C" void sP000116CC(SP000116CC *dst, const SP000116CC *src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->d = src->d;
+    dst->e = src->e;
+    dst->f = src->f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000116CC);
+#endif
 
+#if FW_VERSION == 100
+struct SP00011708 { int a, b, c, d; unsigned char e, f; };
+extern "C" void sP00011708(SP00011708 *dst, const SP00011708 *src) __asm__("func_00011708");
+extern "C" void sP00011708(SP00011708 *dst, const SP00011708 *src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->d = src->d;
+    dst->e = src->e;
+    dst->f = src->f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011708);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00011744(void *arg0) {
@@ -5055,7 +5081,28 @@ M2C_UNK *func_00014A6C(void) {
     return &D_0016F328;
 }
 
+#if FW_VERSION == 100
+struct A13C38 { char pad[0x1C]; float len; float t; char pad2[0x10]; int state; };
+extern "C" int func_00014A78(A13C38 *o, float dt) {
+    int r;
+    int s = o->state;
+    if (s == 0) {
+        r = 1;
+        o->t += dt;
+        if (o->t >= o->len) {
+            o->t -= o->len;
+            return r;
+        }
+    } else if (s == 1) {
+        o->state = 2;
+        r = 2;
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014A78);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00014AD0);
 
