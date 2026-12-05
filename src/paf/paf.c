@@ -363,16 +363,44 @@ void func_00001DE4(struct Unk_func_00001DE4_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+struct V1DF4 { void **d; int n; int cap; };
+extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
+void d1DF4(V1DF4 *a) __asm__("func_00001DF4");
+void d1DF4(V1DF4 *a) {
+    typedef void *T;
+    T *d = a->d;
+    if (d) {
+        for (int i = a->n - 1; i >= 0; i--) d[i].~T();
+        hfree2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00001DF4);
 
+#endif
 void func_00001E34(struct Unk_func_00001E34_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+struct V1E44 { void **d; int n; int cap; };
+extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
+void d1E44(V1E44 *a) __asm__("func_00001E44");
+void d1E44(V1E44 *a) {
+    typedef void *T;
+    T *d = a->d;
+    if (d) {
+        for (int i = a->n - 1; i >= 0; i--) d[i].~T();
+        hfree2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00001E44);
 
+#endif
 #if FW_VERSION == 100
 struct V_1E84 { void **d; int n; int cap; };
 struct It_1E84 { void **p; It_1E84(void **q) : p(q) {} It_1E84(const It_1E84 &o) : p(o.p) {}
