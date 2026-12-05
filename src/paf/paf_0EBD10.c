@@ -232,4 +232,28 @@ INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin15SetVisibleDigitEi);
 INCLUDE_ASM("nonmatchings/paf_0EBD10", _ZN3paf9PhNumSpin15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_ED864a[1] __asm__("D_0012F158") = {0x3F000000};
+extern const u32 d_ED864b[3] __asm__("D_0012F15C") = {0x3F800000, 0, 0};
+extern const float k_ED864a __asm__("D_0012F158");
+extern const float k_ED864b __asm__("D_0012F15C");
+struct V4_ED864 { float x, y, z, w; };
+struct VT_ED864 { char pad[0x74]; void (*f)(void *, s32, V4_ED864 *); };
+struct O_ED864 { VT_ED864 *vt; };
+extern "C" void dED864(char *p) __asm__("func_000ED864");
+extern "C" void dED864(char *p) {
+    float v = 0.0f;
+    u32 fl = *(u32 *)(p + 0x350);
+    if (fl & 1) {
+        v = *(float *)(p + 0x354) * k_ED864a;
+    } else if (fl & 2) {
+        v = -*(float *)(p + 0x354) * k_ED864a;
+    }
+    V4_ED864 t;
+    t.x = v; t.y = 0; t.z = 0; t.w = k_ED864b;
+    O_ED864 *o = *(O_ED864 **)(p + 0x670);
+    o->vt->f(o, 16, &t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EBD10", func_000ED864);
+#endif
