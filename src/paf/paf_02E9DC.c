@@ -1351,7 +1351,22 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue7ToFloatEv);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_0016666C);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00170940[];
+int sn_34394(char *, int, const char *, int) __asm__("sce_paf_private_snprintf");
+int sl_34394(const char *) __asm__("sce_paf_private_strlen");
+psjsstring *func_00034394_s(psjsstring *out, int v) __asm__("func_00034394");
+psjsstring *func_00034394_s(psjsstring *out, int v) {
+    unsigned char b[0x30];
+    unsigned short w[0x28];
+    sn_34394((char *)b, 0x21, D_00170940, v);
+    int n = sl_34394((char *)b) + 1;
+    for (int i = 0; i < n; i++) w[i] = b[i];
+    return new (out) psjsstring(w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00034394);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00037924);
