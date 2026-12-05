@@ -265,7 +265,19 @@ void func_00029D74(s32 arg0) {
     func_0002ACEC(temp_s1);
 }
 
+#if FW_VERSION == 100
+s32 func_00029DDC(s32 arg0) {
+    s32 **arr = (s32 **) (arg0 + 0x10);
+    s32 i;
+    for (i = (s32) arr[1] - 1; i >= 0; i--) {
+        operator delete(func_00025E5C(arr, i));
+        func_0002ACFC(arr, i);
+    }
+    func_0002ACEC(arr);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029DDC);
+#endif
 
 s32 func_00029E44(s32 arg0, s32 *arg1) {
     *arg1 = sce_paf_private_atoi((char *)(arg0 + 0x4C));
