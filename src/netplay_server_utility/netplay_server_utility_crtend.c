@@ -17,5 +17,4 @@ INCLUDE_ASM("nonmatchings/netplay_server_utility_crtend", func_00003A58);
 
 INCLUDE_RODATA("nonmatchings/netplay_server_utility_crtend", D_00004490);
 
-__asm__(".globl _ZTV16Class_00004490_2\n_ZTV16Class_00004490_2 = D_00004490 - 8\n");
 
