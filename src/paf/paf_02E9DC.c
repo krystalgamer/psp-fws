@@ -2418,7 +2418,24 @@ s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) {
     return -0x67;
 }
 #else
+#if FW_VERSION == 100
+extern "C" s32 dFCp(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
+extern "C" s32 dFCp(u8 *p, s32 *out) {
+    u32 b1 = p[0xD];
+    u32 b3 = p[0xF];
+    u32 b0 = p[0xC];
+    u32 b2 = p[0xE];
+    u32 v = (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+    if (v != 0) {
+        *out = (s32) (p + v);
+        return 0;
+    }
+    *out = 0;
+    return -0x67;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeFirstChild);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -2437,7 +2454,24 @@ s32 PAF_Resource_DOMGetNodeNext(u8 *p, u8 **out) {
     return -0x68;
 }
 #else
+#if FW_VERSION == 100
+extern "C" s32 dNXp(u8 *p, s32 *out) __asm__("PAF_Resource_DOMGetNodeNext");
+extern "C" s32 dNXp(u8 *p, s32 *out) {
+    u32 b1 = p[0x15];
+    u32 b3 = p[0x17];
+    u32 b0 = p[0x14];
+    u32 b2 = p[0x16];
+    u32 v = (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+    if (v != 0) {
+        *out = (s32) (p + v);
+        return 0;
+    }
+    *out = 0;
+    return -0x68;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeNext);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeChildByID);

@@ -202,7 +202,18 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C964);
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3A88);
 #endif
 
+#if FW_VERSION == 100
+struct O3F408 { void **vt; };
+extern "C" void dC3B04(void) __asm__("func_000C3B04");
+extern "C" void dC3B04(void) {
+    O3F408 *o;
+    sceDisplayWaitVblankStart();
+    o = (O3F408 *) D_001A542C;
+    if (__builtin_expect(o != 0, 0)) ((void (*)(O3F408 *)) o->vt[3])(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B04);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3B54);
 
