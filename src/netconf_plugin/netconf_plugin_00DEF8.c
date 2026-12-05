@@ -67,7 +67,30 @@ void VStrArray::PushBack(const VStr &s) {
     this->count++;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00DEF8", func_0000E0BC);
+void VStrArray::Reserve(s32 n) {
+    if (data == 0) {
+        data = (VStr *) sce_paf_private_malloc2(n * sizeof(VStr));
+        capacity = n;
+        return;
+    }
+    Str_000032BC *nd = (Str_000032BC *) sce_paf_private_malloc2(n * sizeof(Str_000032BC));
+    for (s32 i = 0; i < count; i++) {
+        Str_000032BC *src = (Str_000032BC *) &data[i];
+        Str_000032BC *p = &nd[i];
+        if (p != 0) {
+            new (p) Str_000032BC(*src);
+        }
+    }
+    for (s32 i = 0; i < count; i++) {
+        ((Str_000032BC *) &data[i])->~Str_000032BC();
+    }
+    {
+        VStr *old = data;
+        sce_paf_private_free2(old);
+    }
+    data = (VStr *) nd;
+    capacity = n;
+}
 
 void func_0000E1E0(s32 arg0) {
 
