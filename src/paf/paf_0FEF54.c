@@ -71,7 +71,26 @@ s32 func_000FF924(struct Unk_func_000FF924_0 *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 a_func_001024B4(...) __asm__("func_001024B4");
+s32 h0FF94C(void *arg0, s32 *arg1) __asm__("func_000FF94C");
+s32 h0FF94C(void *arg0, s32 *arg1) {
+    s32 temp_s1;
+    void *temp_v0;
+
+    temp_s1 = arg0 + 0x48;
+    a_func_001024B4(temp_s1, *arg1);
+    temp_v0 = M2C_FIELD(arg0, void **, 0x48);
+    if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, s32 *, 8) == 0)) {
+        a_func_001024B4(temp_s1, 0);
+    }
+    func_00100A88(M2C_FIELD(arg0, s32 *, 0x1C));
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF94C);
+#endif
 
 #if FW_VERSION == 100
 s32 f24b4_(s32, s32) __asm__("func_001024B4");
@@ -81,7 +100,26 @@ s32 func_000FF9BC(u8 *p, s32 a) { f24b4_(a, *(s32 *) (p + 0x48)); return 0; }
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9BC);
 #endif
 
+#if FW_VERSION == 100
+s32 a_func_00102510(...) __asm__("func_00102510");
+s32 h0FF9E4(void *arg0, s32 *arg1) __asm__("func_000FF9E4");
+s32 h0FF9E4(void *arg0, s32 *arg1) {
+    s32 temp_s1;
+    void *temp_v0;
+
+    temp_s1 = arg0 + 0x4C;
+    a_func_00102510(temp_s1, *arg1);
+    temp_v0 = M2C_FIELD(arg0, void **, 0x4C);
+    if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, s32 *, 8) == 0)) {
+        a_func_00102510(temp_s1, 0);
+    }
+    func_001017B4(M2C_FIELD(arg0, s32 *, 0x20));
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF9E4);
+#endif
 
 #if FW_VERSION == 100
 s32 f2510_(s32, s32) __asm__("func_00102510");

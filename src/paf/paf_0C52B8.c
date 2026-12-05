@@ -2300,7 +2300,26 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CF368);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFA94);
 
+#if FW_VERSION == 100
+s32 a_func_000D0CD4(...) __asm__("func_000D0CD4");
+void h0CFB7C(void *arg0, float fparg0) __asm__("func_000CFB7C");
+void h0CFB7C(void *arg0, float fparg0) {
+    float var_f12;
+
+    var_f12 = fparg0;
+    if (var_f12 < 0.0f) {
+        var_f12 = 0.0f;
+    }
+    if (M2C_FIELD(arg0, float *, 0x14C) == var_f12) {
+
+    } else {
+        M2C_FIELD(arg0, float *, 0x14C) = var_f12;
+        a_func_000D0CD4((s32) arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFB7C);
+#endif
 
 #if FW_VERSION < 200
 int paf::PhSText::SetColumnOffset(float off) {
