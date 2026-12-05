@@ -3664,7 +3664,23 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B88C);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" void xD50E0x(S_677D0 *self, s32 a1) __asm__("func_000D50E0");
+extern "C" void xD50E0x(S_677D0 *self, s32 a1) {
+    char t[16];
+    c_A4810(self, a1, 0x1000, 0);
+    self->vt = (char *)&D_00199A10;
+    c_50EC8(self->f8, t);
+    c_50EC8(self->f14, t);
+    self->f20 = 0;
+    self->f24 = c_Sema(D_001999F0, 0x100, 1, 1, 0);
+    s32 *sp_ = &self->f24;
+    c_A46F8(self->f28, sp_, D_001999FC);
+    self->f30 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D50E0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void hBF480(char *) __asm__("func_000BF480");
