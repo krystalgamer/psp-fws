@@ -2757,18 +2757,95 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C1BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C260);
 
+#if FW_VERSION == 100
+struct M_8C304 { float m[16]; };
+extern "C" void rx_8C304(M_8C304 *, float) __asm__("func_0008C118");
+extern "C" void ry_8C304(M_8C304 *, float) __asm__("func_0008C1BC");
+extern "C" void rz_8C304(M_8C304 *, float) __asm__("func_0008C260");
+extern "C" void mul_8C304(M_8C304 *, M_8C304 *, M_8C304 *) __asm__("func_0008AFB0");
+extern "C" M_8C304 *func_0008C304(M_8C304 *out, float *e) {
+    M_8C304 t, a, b, c;
+    rx_8C304(&a, e[0]);
+    ry_8C304(&b, e[1]);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, e[2]);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C304);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0008C394(M_8C304 *out, float *e) {
+    M_8C304 t, a, b, c;
+    ry_8C304(&a, e[1]);
+    rx_8C304(&b, e[0]);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, e[2]);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C394);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0008C424(M_8C304 *out, float *e) {
+    M_8C304 t, a, b, c;
+    rz_8C304(&a, e[2]);
+    ry_8C304(&b, e[1]);
+    mul_8C304(&t, &a, &b);
+    rx_8C304(&c, e[0]);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C424);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0008C4B4(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t, a, b, c;
+    rx_8C304(&a, x);
+    ry_8C304(&b, y);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, z);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C4B4);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0008C54C(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t, a, b, c;
+    ry_8C304(&a, y);
+    rx_8C304(&b, x);
+    mul_8C304(&t, &a, &b);
+    rz_8C304(&c, z);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C54C);
 
+#endif
+#if FW_VERSION == 100
+extern "C" M_8C304 *func_0008C5E8(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t, a, b, c;
+    rz_8C304(&a, z);
+    ry_8C304(&b, y);
+    mul_8C304(&t, &a, &b);
+    rx_8C304(&c, x);
+    mul_8C304(out, &t, &c);
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008C5E8);
 
+#endif
 #if FW_VERSION == 100
 struct V_0008C684 { float x, y, z; };
 extern "C" void c_0008C684(float, float, float) __asm__("func_0008C6B8");
