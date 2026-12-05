@@ -1979,7 +1979,23 @@ void func_00016418(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void v_a(s32 *, s32) __asm__("func_00004D64");
+extern "C" void func_00016460(char *a0) {
+    char *p;
+    v_a((s32 *)&p, 0);
+    (*(void (**)(char *, char **, s32))(*(char **)a0 + 0xA8))(a0, &p, 0);
+    if (p) {
+        s32 c = *(s32 *)(p + 4) - 1;
+        *(s32 *)(p + 4) = c;
+        if (c <= 0) {
+            (*(void (**)(char *))(*(char **)p + 4))(p);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016460);
+#endif
 
 void func_000164DC(s32 arg0, void *arg1, M2C_UNK arg2) {
     if ((((u32) M2C_FIELD(arg1, u32 *, 8) >> 8) & 0x80) || (D_00045B40 == 0)) {

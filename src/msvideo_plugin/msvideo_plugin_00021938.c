@@ -117,7 +117,27 @@ s32 func_00021DA8(volatile s32 *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" const s32 D_00064B1C[3];
+extern "C" s32 func_00021DC0(s32 b0, s32 b1) {
+    char *a0 = (char *)b0; u32 a1 = b1;
+    s32 t[3];
+    s32 r = 0;
+    t[0] = D_00064B1C[0]; t[1] = D_00064B1C[1]; t[2] = D_00064B1C[2];
+    if (a1 < 3) {
+        s32 v = (t[a1] << 15) >> 4;
+        volatile s32 *w = (volatile s32 *)a0;
+        w[0x1C] = v;
+        w[0x1D] = w[0x1C];
+        w[0x1E] = w[0x1D];
+    } else {
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021DC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021E2C);
 

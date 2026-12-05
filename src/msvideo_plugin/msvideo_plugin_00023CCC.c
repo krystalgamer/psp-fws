@@ -80,7 +80,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024350);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024508);
 
+#if FW_VERSION == 100
+extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
+extern "C" s32 func_00024810(char *a0, s32 *a1) {
+    s32 r = 0;
+    s32 out = 0;
+    if (*(u8 *)(a0 + 0x4C)) {
+        s32 h = *(s32 *)(a0 + 0xE0);
+        if (__builtin_expect(h != 0, 1)) {
+            r = sceMpegAvcDecodeStop(h, 0, 0, &out);
+            if (r) r = 0x302;
+        }
+        if (a1) *a1 = out;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024810);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_0002487C);
 #endif

@@ -63,7 +63,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028A28);
 
 s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d) { if (c == 1) func_00028F68(a, d); else if (c == 2) func_00028FA4(a, d); }
 
+#if FW_VERSION == 100
+extern "C" s32 q_a(s32) __asm__("func_00027E9C");
+extern "C" s32 q_b(s32) __asm__("func_00027168");
+extern "C" s32 func_00028C2C(s32 b0) {
+    char *a0 = (char *)b0;
+    s32 r;
+    ((CMutex *)(a0 + 0x48))->Lock();
+    *(u8 *)(a0 + 0x50) = 1;
+    r = q_a(*(s32 *)(a0 + 0x40));
+    if (r == 0) {
+        r = q_b(*(s32 *)(a0 + 0x44));
+    }
+    ((CMutex *)(a0 + 0x48))->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00028C2C);
+#endif
 
 // symbol: func_00028C9C
 
