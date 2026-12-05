@@ -1107,7 +1107,27 @@ void paf::View::PageInactivate(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 *hB84C(s32, s32 *) __asm__("func_0000BF30");
+extern "C" void hCB00(s32 *, s32, s32, s32) __asm__("func_0000EA6C");
+extern "C" void hCBA8(s32 *) __asm__("func_0000EB14");
+extern "C" void d5AF8(s32 a0, s32 a1, s32 a2) __asm__("func_00005AF8");
+extern "C" void d5AF8(s32 a0, s32 a1, s32 a2) {
+    s32 sp0;
+    s32 *o;
+    s32 *r;
+    sp0 = a1;
+    func_0000519C(a0, a1);
+    o = (s32 *) operator new(0x18);
+    hCB00(o, a0, sp0, a2);
+    r = hB84C(a0 + 0x44, &sp0);
+    *r = (s32) o;
+    _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(sp0, 0x100004, (s32) func_00005B88, a0);
+    hCBA8(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00005AF8);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf", func_00005B88);
@@ -2553,7 +2573,36 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CC44);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" void hFree2(void *) __asm__("sce_paf_private_free2");
+extern "C" s32 hD108(s32 *) __asm__("func_0000D7EC");
+extern "C" void h21EC(s32 *) __asm__("func_00001DB4");
+extern "C" void dCC88(s32 *a0) __asm__("func_0000CC88");
+extern "C" void dCC88(s32 *a0) {
+    s32 *n = (s32 *) hD108(a0);
+    s32 *p;
+    while (n != 0) {
+        if (n[1] != 0) {
+            n = (s32 *) n[1];
+        } else if (n[2] != 0) {
+            n = (s32 *) n[2];
+        } else {
+            p = (s32 *) n[0];
+            if (p != 0) {
+                if (p[1] == (s32) n) p[1] = 0;
+                else p[2] = 0;
+            }
+            h21EC(n + 3);
+            hFree2(n);
+            n = p;
+        }
+    }
+    a0[0] = 0;
+    a0[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CC88);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void free1_t(void *) __asm__("sce_paf_private_free2");
@@ -3420,7 +3469,34 @@ INCLUDE_ASM("nonmatchings/paf", func_000106AC);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" s32 hD108b(s32 *) __asm__("func_00010364");
+extern "C" void d102CC(s32 *a0) __asm__("func_000102CC");
+extern "C" void d102CC(s32 *a0) {
+    s32 *n = (s32 *) hD108b(a0);
+    s32 *p;
+    while (n != 0) {
+        if (n[1] != 0) {
+            n = (s32 *) n[1];
+        } else if (n[2] != 0) {
+            n = (s32 *) n[2];
+        } else {
+            p = (s32 *) n[0];
+            if (p != 0) {
+                if (p[1] == (s32) n) p[1] = 0;
+                else p[2] = 0;
+            }
+            h21EC(n + 3);
+            hFree2(n);
+            n = p;
+        }
+    }
+    a0[0] = 0;
+    a0[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000102CC);
+#endif
 
 void *func_00010364(void **arg0) {
     void *temp_v0;
