@@ -35,7 +35,22 @@ INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016418);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_000164F0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016580);
+s32 func_00016580(s32 arg0, s32 *arg1) {
+    s32 n, i;
+    s32 *p;
+    if (arg1 == 0) {
+        return -1;
+    }
+    i = 0;
+    for (p = (s32 *)arg1[3]; p != 0 && p != arg1; p = (s32 *)p[3]) {
+        i++;
+    }
+    n = i;
+    if (func_000163DC(arg0, arg1) != 0 && n == 3) {
+        n = 2;
+    }
+    return n;
+}
 
 extern "C" s32 func_00016CEC_r(s32 *, s32 *) __asm__("func_00016CEC");
 extern "C" s32 *func_00016418_p(s32 *) __asm__("func_00016418");

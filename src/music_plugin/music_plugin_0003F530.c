@@ -12,5 +12,15 @@ Class_0005F860::~Class_0005F860() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003F530", func_00041CBC);
+extern "C" void func_0003FA6C(s32, s32);
+extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
+    if (arg0->unk4) {
+        delete (Class_0005D078 *) arg0->unk4;
+        arg0->unk4 = 0;
+    }
+    s32 t = (s32)operator new(0x4184);
+    func_0003FA6C(t, arg1->unk4);
+    arg0->unk4 = t;
+    return arg0;
+}
 #endif
