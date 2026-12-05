@@ -811,7 +811,21 @@ extern "C" s32 func_0003EDB8(s32 a0, s32 a1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
 
+#if FW_VERSION == 100
+extern "C" s32 sceMpegRingbufferQueryMemSize(s32);
+extern "C" s32 sceMpegRingbufferConstruct(void *, s32, s32, s32, void *, void *);
+extern "C" s32 func_00009920(s32);
+extern "C" s32 func_0003EC28(void);
+extern "C" void f_0003EED8(char *a0) __asm__("func_0003EED8");
+extern "C" void f_0003EED8(char *a0) {
+    s32 sz = sceMpegRingbufferQueryMemSize(0x400);
+    *(void **)(a0 + 0x54) = operator new(0x2C);
+    *(s32 *)(a0 + 0x58) = func_00009920(sz);
+    sceMpegRingbufferConstruct(*(void **)(a0 + 0x54), 0x400, *(s32 *)(a0 + 0x58), sz, (void *)func_0003EC28, a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EED8);
+#endif
 
 Class_00045238::Class_00045238() {
     func_0002C948((s32*) ((u8 *) this + 4));
