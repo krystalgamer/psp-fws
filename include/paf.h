@@ -227,6 +227,8 @@ public:
     int ForEachPage(bool (*)(paf::View*, void*, void*), void*);
     s32 PageRoot(void*) const;
     void SetDrawPriority(int);
+    s32 GetPage(char const*) const;
+    Argument GetArg(char const*) const;
 
     /* layout checked for 1.00-1.52 only */
     u8 unk0[0x10];
@@ -300,6 +302,7 @@ public:
     int SetStyle(int, vec4 const&);
     int GetStyle(int, int&) const;
     int SetStyle(int, int);
+    void Render(PhWidget const*, vec4 const&);
 };
 
 class PhSText {
