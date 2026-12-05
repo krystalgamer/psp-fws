@@ -711,7 +711,17 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170818);
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170848);
 
+#if FW_VERSION == 100
+extern const u32 d_31F0C[1] __asm__("D_0017084C") = {0x46FFFE00};
+extern const float k_31F0C __asm__("D_0017084C");
+extern "C" s32 h_31F0C() __asm__("sce_paf_private_rand");
+extern "C" float d31F0C() __asm__("func_00031F0C");
+extern "C" float d31F0C() {
+    return (float)h_31F0C() / k_31F0C;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F3C);
 
