@@ -246,26 +246,26 @@ void func_0013BBCC(void) {
     D_00176156 = 0, func_000FA4F4();
 }
 
-extern void func_001454D0_w122(void) __asm__("func_001454D0");
+extern void func_001454D0(void);
 struct W122 { u8 p[0xA]; union { s16 f; u16 uf; }; };
-extern struct W122 D_00177CD0_w122 __asm__("D_00177CD0");
+extern struct W122 D_00177CD0;
 extern s16 D_0017810A;
-void func_000EA4EC_d(void) __asm__("func_000EA4EC");
-void func_000EA4EC_d(void) {
+void func_000EA4EC(void);
+void func_000EA4EC(void) {
     u16 sp0;
 
     D_0017616C = 1;
     if (D_0017613C < D_0017613A) {
         D_0017613C = (u16) D_0017613C + 1;
-        if ((D_0017613C == D_0017613A) && (((struct W122 *)((u8 *)&D_00177CD0_w122 + D_0017613E * 2))->f == *(s16 *)&D_0017810E) && (((struct W122 *)((u8 *)&D_00177CD0_w122 + D_0017613E * 2))->uf & 4) && (D_0017810A == 0) && (D_0017613E != D_00177EA6)) {
-            func_001454D0_w122();
+        if ((D_0017613C == D_0017613A) && (((struct W122 *)((u8 *)&D_00177CD0 + D_0017613E * 2))->f == *(s16 *)&D_0017810E) && (((struct W122 *)((u8 *)&D_00177CD0 + D_0017613E * 2))->uf & 4) && (D_0017810A == 0) && (D_0017613E != D_00177EA6)) {
+            func_001454D0();
             func_000F0F10();
             D_0017613E = func_000F1064((s16) (sp0 = D_0017613E)); func_000F0628();
             D_0017613E = sp0;
             D_0017613C = 0;
         }
     } else if (D_00177EA6 > D_0017613E) {
-        func_001454D0_w122();
+        func_001454D0();
         func_000F0F10();
         D_0017613E = func_000F1064(D_0017613E);
         if (!(D_0017810E & 4) && (D_0017613E != D_00177EA6)) {

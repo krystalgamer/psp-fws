@@ -309,12 +309,12 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
 
 #if FW_VERSION == 100
-s32 aStartThread(s32, s32, void *) __asm__("sceKernelStartThread");
-void h100A50(s32 *p) __asm__("func_00100A50");
-void h100A50(s32 *p) {
+extern "C" s32 sceKernelStartThread(s32, s32, void *);
+extern "C" void func_00100A50(s32 *p);
+void func_00100A50(s32 *p) {
     if (p != 0 && p[1] > 0) {
         s32 a = (s32)p;
-        aStartThread(p[1], 4, &a);
+        sceKernelStartThread(p[1], 4, &a);
     }
 }
 #else
@@ -416,12 +416,12 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-s32 a_4058(void *, float) __asm__("func_000A4058");
+extern "C" s32 func_000A4058(void *, float);
 void h100CC0(char *self, float a, float b) __asm__("func_00100CC0");
 void h100CC0(char *self, float a, float b) {
     if (self != 0) {
-        *(s32 *)(self + 0xA8) = a_4058(self, a) / 2048;
-        *(s32 *)(self + 0xAC) = a_4058(self, b) / 2048;
+        *(s32 *)(self + 0xA8) = func_000A4058(self, a) / 2048;
+        *(s32 *)(self + 0xAC) = func_000A4058(self, b) / 2048;
     }
 }
 #else
@@ -525,15 +525,15 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
 extern "C" void h20E4(void *) __asm__("func_001020E4");
 extern "C" void hAtrac(s32) __asm__("sceAtracReleaseAtracID");
 extern "C" void hFree(void *) __asm__("sce_paf_private_free");
-extern u8 vA5C85 __asm__("D_001A5C85");
-void dA4978(char *p) __asm__("func_000A4978");
-void dA4978(char *p) {
+extern u8 D_001A5C85;
+extern "C" void func_000A4978(char *p);
+void func_000A4978(char *p) {
     h20E4(*(void **)(p + 0x18));
     hAtrac(*(s32 *)(p + 8));
     hFree(*(void **)(p + 0xC));
     hFree(*(void **)(p + 0x10));
     paf::MiconPointee *m = *(paf::MiconPointee **)(p + 0x1C);
-    vA5C85 = 0;
+    D_001A5C85 = 0;
     if (__builtin_expect(m != 0, 0)) m->Release();
 }
 #else
@@ -560,12 +560,12 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);
 #endif
 
 #if FW_VERSION == 100
-s32 aStartThread(s32, s32, void *) __asm__("sceKernelStartThread");
-void h10177C(s32 *p) __asm__("func_0010177C");
-void h10177C(s32 *p) {
+extern "C" s32 sceKernelStartThread(s32, s32, void *);
+extern "C" void func_0010177C(s32 *p);
+void func_0010177C(s32 *p) {
     if (p != 0 && p[1] > 0) {
         s32 a = (s32)p;
-        aStartThread(p[1], 4, &a);
+        sceKernelStartThread(p[1], 4, &a);
     }
 }
 #else

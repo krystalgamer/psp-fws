@@ -15,8 +15,8 @@ void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern "C" void *bsearch_d(const void *key, const void *base, int n, int size, int (*cmp)(const void *, const void *)) __asm__("sce_paf_private_bsearch");
-extern "C" void *bsearch_d(const void *key, const void *base, int n, int size, int (*cmp)(const void *, const void *)) {
+extern "C" void *sce_paf_private_bsearch(const void *key, const void *base, int n, int size, int (*cmp)(const void *, const void *));
+extern "C" void *sce_paf_private_bsearch(const void *key, const void *base, int n, int size, int (*cmp)(const void *, const void *)) {
     const char *p;
     int lo, hi, mid, r;
     if (base == 0 || cmp == 0) {
@@ -84,8 +84,8 @@ extern "C" int strcmp_d(const char *a, const char *b) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strcasecmp);
 
-extern "C" char *strcpy_d(char *d, const char *s) __asm__("sce_paf_private_strcpy");
-extern "C" char *strcpy_d(char *d, const char *s) {
+extern "C" char *sce_paf_private_strcpy(char *d, const char *s);
+extern "C" char *sce_paf_private_strcpy(char *d, const char *s) {
     char *p = d;
     if (d == 0 || s == 0) return 0;
     while ((*p++ = *s++) != 0) ;
@@ -132,8 +132,8 @@ extern "C" int strlen_d(const char *s) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strncat);
 
-extern "C" int strncmp_d(const char *a, const char *b, int n) __asm__("sce_paf_private_strncmp");
-extern "C" int strncmp_d(const char *a, const char *b, int n) {
+extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n);
+extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
@@ -211,8 +211,8 @@ INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014FD1C);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C3D4);
 
-extern "C" unsigned short *wcschr_d(const unsigned short *s, unsigned short c) __asm__("sce_paf_private_wcschr");
-extern "C" unsigned short *wcschr_d(const unsigned short *s, unsigned short c) {
+extern "C" unsigned short *sce_paf_private_wcschr(const unsigned short *s, unsigned short c);
+extern "C" unsigned short *sce_paf_private_wcschr(const unsigned short *s, unsigned short c) {
     if (s == 0) return 0;
     do {
         if (*s == c) return (unsigned short *)s;
@@ -220,8 +220,8 @@ extern "C" unsigned short *wcschr_d(const unsigned short *s, unsigned short c) {
     return 0;
 }
 
-extern "C" int wcscmp_d(const unsigned short *a, const unsigned short *b) __asm__("sce_paf_private_wcscmp");
-extern "C" int wcscmp_d(const unsigned short *a, const unsigned short *b) {
+extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned short *b);
+extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned short *b) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
@@ -236,8 +236,8 @@ extern "C" int wcscmp_d(const unsigned short *a, const unsigned short *b) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C52C);
 
-extern "C" unsigned short *wcscpy_d(unsigned short *d, const unsigned short *s) __asm__("sce_paf_private_wcscpy");
-extern "C" unsigned short *wcscpy_d(unsigned short *d, const unsigned short *s) {
+extern "C" unsigned short *sce_paf_private_wcscpy(unsigned short *d, const unsigned short *s);
+extern "C" unsigned short *sce_paf_private_wcscpy(unsigned short *d, const unsigned short *s) {
     unsigned short *p = d;
     if (d == 0 || s == 0) return 0;
     while ((*p++ = *s++) != 0) ;
@@ -246,8 +246,8 @@ extern "C" unsigned short *wcscpy_d(unsigned short *d, const unsigned short *s) 
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014FF8C);
 
-extern "C" int wcslen_d(const unsigned short *s) __asm__("sce_paf_private_wcslen");
-extern "C" int wcslen_d(const unsigned short *s) {
+extern "C" int sce_paf_private_wcslen(const unsigned short *s);
+extern "C" int sce_paf_private_wcslen(const unsigned short *s) {
     int n = 0;
     if (s == 0) return 0;
     while (*s++) n++;
@@ -256,8 +256,8 @@ extern "C" int wcslen_d(const unsigned short *s) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00150030);
 
-extern "C" int wcsncmp_d(const unsigned short *a, const unsigned short *b, int n) __asm__("sce_paf_private_wcsncmp");
-extern "C" int wcsncmp_d(const unsigned short *a, const unsigned short *b, int n) {
+extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned short *b, int n);
+extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned short *b, int n) {
     int na = a == 0;
     int nb = b == 0;
     if (na | nb) {
@@ -272,8 +272,8 @@ extern "C" int wcsncmp_d(const unsigned short *a, const unsigned short *b, int n
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C7B0);
 
-extern "C" unsigned short *wcsncpy_d(unsigned short *d, const unsigned short *s, int n) __asm__("sce_paf_private_wcsncpy");
-extern "C" unsigned short *wcsncpy_d(unsigned short *d, const unsigned short *s, int n) {
+extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsigned short *s, int n);
+extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsigned short *s, int n) {
     unsigned short *p = d;
     int i;
     if (d == 0 || s == 0) return 0;

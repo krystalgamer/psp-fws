@@ -41,8 +41,8 @@ extern "C" s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4)
 
 #if FW_VERSION == 100
 s32 a_702C(s32, s32, s32, s32, s32 *) __asm__("func_0010702C");
-s32 h1070E8(s32 a0) __asm__("func_001070E8");
-s32 h1070E8(s32 a0) {
+extern "C" s32 func_001070E8(s32 a0);
+s32 func_001070E8(s32 a0) {
     s32 out;
     s32 r = 0;
     if (a_702C(a0, 0, 0, 0, &out) != 0) {

@@ -120,11 +120,11 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5AF8);
 #endif
 
 #if 0
-extern float Dc_ __asm__("D_001A47A0");
-extern float Dd_ __asm__("D_001A47A4");
-extern float De_ __asm__("D_001A47A8");
+extern float D_001A47A0;
+extern float D_001A47A4;
+extern float D_001A47A8;
 void func_000D5CB0(float f) __asm__("func_000D5CB0");
-void func_000D5CB0(float f) { f = f * 0.001f; Dc_ = f; De_ = f; Dd_ = 1.0f / f; }
+void func_000D5CB0(float f) { f = f * 0.001f; D_001A47A0 = f; D_001A47A8 = f; D_001A47A4 = 1.0f / f; }
 #else
 #if FW_VERSION == 100
 extern const u32 d_k_h4a[1] __asm__("D_00199A24") = {0x3A83126F};
@@ -291,10 +291,10 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
 
 #if FW_VERSION == 100
 extern const float k_p1 __asm__("D_0012DFC8");
-extern "C" void pH1h(float) __asm__("func_000D5FD4");
-extern "C" void pH1(void *o, s32 f) __asm__("func_000D5F18");
-extern "C" void pH1(void *o, s32 f) {
-    if (__builtin_expect(f != 0, 1)) pH1h(k_p1);
+extern "C" void func_000D5FD4(float);
+extern "C" void func_000D5F18(void *o, s32 f);
+extern "C" void func_000D5F18(void *o, s32 f) {
+    if (__builtin_expect(f != 0, 1)) func_000D5FD4(k_p1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
@@ -373,8 +373,8 @@ struct Q5F3C {
     void m3(float, float) __asm__("func_000D6260");
     void m4(float, float) __asm__("func_000D62D4");
 };
-extern "C" void x5F3C(Q5F3C *p, s32 sel) __asm__("func_000D5F3C");
-extern "C" void x5F3C(Q5F3C *p, s32 sel) {
+extern "C" void func_000D5F3C(Q5F3C *p, s32 sel);
+extern "C" void func_000D5F3C(Q5F3C *p, s32 sel) {
     float u;
     switch (sel) {
     case 1:
@@ -403,19 +403,19 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F3C);
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);
 
 #if FW_VERSION == 100
-extern float Dk_ __asm__("D_00199A80");
+extern float D_00199A80;
 float func_000D61B0(float f) __asm__("func_000D61B0");
-float func_000D61B0(float f) { if (f >= Dk_) return Dk_; if (f <= 0.0f) return 0.0f; return f; }
+float func_000D61B0(float f) { if (f >= D_00199A80) return D_00199A80; if (f <= 0.0f) return 0.0f; return f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 #endif
 
 #if FW_VERSION == 100
-extern const float k_e3 __asm__("D_00199A84");
+extern const float D_00199A84;
 extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
 extern "C" float pE3(float x) __asm__("func_000D61E8");
 extern "C" float pE3(float x) {
-    if (x >= k_e3) return k_e3;
+    if (x >= D_00199A84) return D_00199A84;
     if (x <= 0.0f) return 0.0f;
     return hE3(x);
 }
@@ -424,23 +424,23 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61E8);
 #endif
 
 #if FW_VERSION == 100
-extern float Dk2_ __asm__("D_00199A88");
+extern float D_00199A88;
 float func_000D6228(float f) __asm__("func_000D6228");
-float func_000D6228(float f) { if (f >= Dk2_) return Dk2_; if (f <= 0.0f) return 0.0f; return f * f; }
+float func_000D6228(float f) { if (f >= D_00199A88) return D_00199A88; if (f <= 0.0f) return 0.0f; return f * f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 #endif
 
 #if FW_VERSION == 100
-extern const float k1_xD6260x __asm__("D_00199A8C");
-extern const float kh_xD6260x __asm__("D_00199A90");
-extern const float kp_xD6260x __asm__("D_00199A94");
+extern const float D_00199A8C;
+extern const float D_00199A90;
+extern const float D_00199A94;
 extern "C" float sn_xD6260x(float) __asm__("sce_paf_private_sinf");
 extern "C" float xD6260x(float x) __asm__("func_000D6260");
 extern "C" float xD6260x(float x) {
-    if (x >= k1_xD6260x) return k1_xD6260x;
+    if (x >= D_00199A8C) return D_00199A8C;
     if (x <= 0.0f) return 0.0f;
-    return (sn_xD6260x((x - kh_xD6260x) * kp_xD6260x) + k1_xD6260x) * kh_xD6260x;
+    return (sn_xD6260x((x - D_00199A90) * D_00199A94) + D_00199A8C) * D_00199A90;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
@@ -448,12 +448,12 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
 
 #if FW_VERSION == 100
 extern "C" float r1_D62D4(void *, float, float) __asm__("func_000D5D08");
-extern "C" float r2_D62D4(void *, float, float) __asm__("func_000D6338");
+extern "C" float func_000D6338(void *, float, float);
 extern "C" float r3_D62D4(char *t, float a, float b) __asm__("func_000D62D4");
 extern "C" float r3_D62D4(char *t, float a, float b) {
     s32 n = (s32)r1_D62D4(t, a, b);
     float x = *(float *)(t + 0x10);
-    for (; n > 0; n--) x = r2_D62D4(t, x, b);
+    for (; n > 0; n--) x = func_000D6338(t, x, b);
     return x;
 }
 #else
