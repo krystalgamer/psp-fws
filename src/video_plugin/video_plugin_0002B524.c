@@ -1325,7 +1325,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00030378);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003049C);
 
+#if FW_VERSION == 100
+extern "C" void func_0003050C(s32 *a0) {
+    paf::PhHandler *h = (paf::PhHandler *)a0[1];
+    if (h) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        h->DoCallBack(0x80003, &ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003050C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003057C);
 
@@ -2070,7 +2080,19 @@ void func_00034E9C(void) {
     ((Str_00001A30 *) (&sp0))->~Str_00001A30();
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00034EE8(s32 a0, s32 *a1) {
+    if (__builtin_expect(a0 == 0, 1)) {
+        ((volatile s32 *)a1)[10] = 0;
+        func_000350D0(a1);
+    } else {
+        a1[10] = 1;
+        func_000350D0(a1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034EE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034F20);
 

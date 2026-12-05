@@ -148,7 +148,24 @@ extern "C" s32 func_000365E0(s32 b0, s32 b1) {
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000365E0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 q_35950(void *) __asm__("func_00035950");
+extern "C" s32 q_3664C(u8 *) __asm__("func_0003664C");
+s32 q_3664C(u8 *a) {
+    ((CMutex *)(a + 0x44))->Lock();
+    q_35950(*(void **)(a + 0x40));
+    *(s32 *)(a + 0x84) = (s32)(a + 0x80);
+    *(s32 *)(a + 0x64) = 2;
+    *(s32 *)(a + 0x6C) = -1;
+    *(s32 *)(a + 0x80) = 0;
+    *(s32 *)(a + 0x7C) = 0;
+    *(s32 *)(a + 0x60) = 0;
+    ((CMutex *)(a + 0x44))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003664C);
+#endif
 
 // symbol: func_000366B8
 

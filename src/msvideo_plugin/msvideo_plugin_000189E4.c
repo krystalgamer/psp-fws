@@ -414,7 +414,17 @@ s32 func_0001C340_v100(s32 a0, s32 *a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C340);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001C384(s32 *a0) {
+    paf::PhHandler *h = (paf::PhHandler *)a0[1];
+    if (h) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        h->DoCallBack(0x80003, &ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C384);
+#endif
 
 void func_0001C3F4(s32 arg0) {
     paf::PhApplication::FinishDispList();
