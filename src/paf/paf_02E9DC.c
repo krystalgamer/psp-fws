@@ -3193,7 +3193,24 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000371BC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 xa36460(s32 *, s32, s32 *) __asm__("func_0003FA44");
+extern "C" s32 xb36460(s32 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_0003651C");
+extern "C" s32 xc36460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) __asm__("func_00036460");
+extern "C" s32 xc36460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
+    s32 loc;
+    s32 r = -0x78;
+    if (self[0] == 1) {
+        r = xa36460(self, p1, &loc);
+        if (r == 0) {
+            r = xb36460(self, loc, p2, p3, p4, p5, p6, p7);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00036460);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -3209,7 +3226,24 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003754C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 xa3678C(s32 *, s32, s32 *) __asm__("func_0003F8BC");
+extern "C" s32 xb3678C(s32 *, s32, s32, s32, s32, s32) __asm__("func_00036828");
+extern "C" s32 xc3678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) __asm__("func_0003678C");
+extern "C" s32 xc3678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+    s32 loc;
+    s32 r = -0x78;
+    if (self[0] == 1) {
+        r = xa3678C(self, p1, &loc);
+        if (r == 0) {
+            r = xb3678C(self, loc, p2, p3, p4, p5);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003678C);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
