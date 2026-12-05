@@ -447,7 +447,23 @@ extern "C" void func_00010AE0_s92(H_00010AE0 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010AE0);
 #endif
 
+#if FW_VERSION == 100
+struct N10B1C { N10B1C *prev; N10B1C *next; };
+struct L10B1C { N10B1C *head; };
+extern "C" void func_00010B1C(L10B1C *l) {
+    N10B1C *h = l->head;
+    N10B1C *n = h->next;
+    while (n != h) {
+        N10B1C *nx = n->next;
+        PSJSHeap::private_free(n);
+        h = l->head;
+        n = nx;
+    }
+    PSJSHeap::private_free(h);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010B1C);
+#endif
 
 #if FW_VERSION == 100
 struct N10B74 { N10B74 *next; N10B74 *prev; };
@@ -1958,7 +1974,22 @@ extern "C" int func_00013C38(A13C38 *o, float dt) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013C38);
 #endif
 
+#if FW_VERSION == 100
+struct RV13C90 { PSJSValueImpl *impl; };
+extern "C" void x13C90(char *o, int, int, bool b) __asm__("func_00013C90");
+extern "C" void x13C90(char *o, int, int, bool b) {
+    if (b && *(int *) (o + 0x34) == 0) {
+        RV13C90 out;
+        out.impl = 0;
+        PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+        PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), *(PSJSValue *) (o + 0x28), *(int *) (o + 0x2C), *(PSJSValue **) (o + 0x30), (PSJSValue *) &out);
+        register PSJSValueImpl *p __asm__("$3") = out.impl;
+        if (p) p->DecRef();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013C90);
+#endif
 
 #if FW_VERSION == 100
 struct N_00013CF4 { N_00013CF4 *a; N_00013CF4 *b; };
@@ -3392,7 +3423,18 @@ void func_00020EC4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct A20ED4 { void *p; int n; };
+extern "C" void func_00020ED4(A20ED4 *a) {
+    void *p = a->p;
+    if (p) {
+        for (int i = a->n - 1; i >= 0; i--) {}
+        PSJSHeap::private_free(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020ED4);
+#endif
 
 void func_00020F14(void *arg0) {
     func_00021570(arg0);

@@ -258,7 +258,23 @@ void func_0003A1B4(void) {
 Class_000FF5D8_2::~Class_000FF5D8_2() {
 }
 
+#if FW_VERSION == 100
+struct S1A9C8 { int a; int b; };
+struct C1A9C8 { const void *vt; int pad; int a; int b; int n; };
+extern "C" void b1A9C8(void *) __asm__("func_00013B68");
+extern "C" void x1A9C8(C1A9C8 *t, const S1A9C8 *s0, int n0) __asm__("func_0001A9C8");
+extern "C" void x1A9C8(C1A9C8 *t, const S1A9C8 *s0, int n0) {
+    register const S1A9C8 *s __asm__("$17") = s0;
+    register int n __asm__("$18") = n0;
+    b1A9C8(t);
+    t->a = s->a;
+    t->n = n;
+    t->vt = (const void *) &D_000D1EB0;
+    t->b = s->b;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A9C8);
+#endif
 #else
 void func_0001A9C8(M2C_UNK **arg0) {
     func_00013B68((Unk_func_00013B68_0*) arg0);
@@ -267,7 +283,23 @@ void func_0001A9C8(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct S1A9F8 { int a; int b; };
+struct C1A9F8 { const void *vt; int pad; int a; int b; int n; };
+extern "C" void b1A9F8(void *) __asm__("func_00013B68");
+extern "C" void x1A9F8(C1A9F8 *t, const S1A9F8 *s0, int n0) __asm__("func_0001A9F8");
+extern "C" void x1A9F8(C1A9F8 *t, const S1A9F8 *s0, int n0) {
+    register const S1A9F8 *s __asm__("$17") = s0;
+    register int n __asm__("$18") = n0;
+    b1A9F8(t);
+    t->a = s->a;
+    t->n = n;
+    t->vt = (const void *) &D_000D1EB0;
+    t->b = s->b;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001A9F8);
+#endif
 #else
 void func_0001A9F8(M2C_UNK **arg0) {
     func_00013B68((Unk_func_00013B68_0*) arg0);
@@ -1417,7 +1449,17 @@ void func_0001E4F0(struct Unk_func_0001E4F0_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E56C);
 
+#if FW_VERSION == 100
+extern "C" s32 f1E5F8(void *, s32, s32, void *) __asm__("sce_paf_private_fread");
+extern "C" void e1E5F8(void *, const char *) __asm__("png_error");
+extern const char D_000D1FF8[];
+extern "C" void x1E5F8(char *png, void *data, s32 len) __asm__("func_0001E5F8");
+extern "C" void x1E5F8(char *png, void *data, s32 len) {
+    void *fp = *(void **) (png + 0x414); s32 r = f1E5F8(data, 1, len, fp); if (r != len) e1E5F8(png, D_000D1FF8);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E5F8);
+#endif
 
 #if FW_VERSION == 100
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };

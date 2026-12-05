@@ -2775,7 +2775,18 @@ void func_0000A6D0(struct Unk_func_0000A6D0_0 *arg0) {
     }
 }
 #else
+#if FW_VERSION == 100
+extern "C" int s2464(const char *) __asm__("sce_paf_private_strlen");
+extern "C" void c2464(void *, const char *, int) __asm__("func_00002B94");
+extern "C" void x2464(void *t, const char *s) __asm__("func_00002464");
+extern "C" void x2464(void *t, const char *s) {
+    int n = 0;
+    if (s) n = s2464(s);
+    c2464(t, s, n);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002464);
+#endif
 #endif
 
 void func_0000A708(void *arg0, PafLess arg1) {
