@@ -6473,7 +6473,24 @@ u8 func_000125EC(void *arg0) {
     return M2C_FIELD(arg0, u8 *, (0x814 + LAYOUT_103_P56));
 }
 
+#if FW_VERSION == 100
+struct Blob34 {
+    s32 w[13];
+};
+s32 func_000125F4(s32 arg0, s32 arg1) {
+    s32 r = 1;
+    if (arg1 != 0) {
+        r = 0x401;
+        if (*(u8 *) (arg0 + 0x814) != 0) {
+            *(struct Blob34 *) arg1 = *(struct Blob34 *) (arg0 + 0x7E4);
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000125F4);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
