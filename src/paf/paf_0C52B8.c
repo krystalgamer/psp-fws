@@ -1918,7 +1918,19 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD2B0);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073E44);
 
+#if FW_VERSION == 100
+extern "C" void func_000CD8B8(s32, s32);
+extern "C" s32 func_000CD388(s32 a, s32 b) {
+    s32 r = 0;
+    if (__builtin_expect(b != 0, 1)) {
+        func_000CD8B8(a + 4, b);
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD388);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD3B8);
 

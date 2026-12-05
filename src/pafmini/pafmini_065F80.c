@@ -984,7 +984,17 @@ void paf::PhText::GetFirstLine() const {
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText15SetColumnOffsetEf);
 #else
+#if FW_VERSION == 100
+extern "C" void a78450(s32) __asm__("func_00078450");
+extern "C" void func_0008189C(s32 *self) {
+    s32 p = self[0x1E8 / 4];
+    if (p != 0) {
+        a78450(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0008189C);
+#endif
 #endif
 
 s32 paf::PhText::GetTextLength() const {

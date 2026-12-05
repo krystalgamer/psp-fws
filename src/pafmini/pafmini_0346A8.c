@@ -1719,7 +1719,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000403DC);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040514);
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00058918(s32 *self, s32 idx) {
+    if (idx < self[0x1B8 / 4]) {
+        s32 off = idx << 2;
+        s32 base = self[0x1B4 / 4];
+        return *(s32 *) (base + off);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058918);
+#endif
 #endif
 
 s32 func_00040774(struct Unk_func_00040774_0 *arg0) {
@@ -3724,7 +3735,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B70);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005FD88);
 
+#if FW_VERSION == 100
+extern "C" void func_00049178(s32, s32);
+extern "C" s32 func_00048C48(s32 a, s32 b) {
+    s32 r = 0;
+    if (__builtin_expect(b != 0, 1)) {
+        func_00049178(a + 4, b);
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C48);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048C78);
 
