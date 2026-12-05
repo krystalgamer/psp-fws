@@ -4748,3 +4748,4 @@ png_decompress_msg = 0x00137D78; // size:0x20
 onebppswaptable = 0x00137D98; // size:0x100
 twobppswaptable = 0x00137E98; // size:0x100
 fourbppswaptable = 0x00137F98; // size:0x100
+p_bbox = 0x0016B440;

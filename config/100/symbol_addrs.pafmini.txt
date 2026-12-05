@@ -3243,3 +3243,4 @@ twobppswaptable = 0x0010E368; // size:0x100
 fourbppswaptable = 0x0010E468; // size:0x100
 png_gamma_shift = 0x0010E228; // size:0x20
 png_decompress_msg = 0x0010E248; // size:0x20
+p_bbox = 0x0012B3C8;

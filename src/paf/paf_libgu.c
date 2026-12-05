@@ -587,11 +587,18 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A204);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A2D8);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A3B0);
+void func_0011A3B0(int mode)
+{
+	D_0016B418 = mode;
+}
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A3BC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A438);
+extern int D_0016B3F8[];
+void func_0011A438(int mode)
+{
+	sceGeBreak(mode, D_0016B3F8);
+}
 
 void func_0015E5D8(void)
 {
@@ -602,7 +609,10 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A474);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A504);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A570_h);
+int func_0011A570_h(void)
+{
+	return (int)D_0016B408->current - (int)D_0016B408->start;
+}
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A588);
 
@@ -803,7 +813,16 @@ INCLUDE_ASM("nonmatchings/paf_libgu", func_0015F644);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011B12C);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011B234);
+void func_0011B234(void)
+{
+	unsigned int *current = D_0016B408->current;
+	D_0016B408->current = p_bbox[D_0016B4C0 - 1];
+	func_00119930(16, ((unsigned int)current >> 8) & 0xf0000);
+	func_00119930(9, (unsigned int)current & 0xffffff);
+	D_0016B408->current = current;
+	sceGeListUpdateStallAddr(D_0016B3B8[0], current);
+	D_0016B4C0--;
+}
 
 void sceGuDrawSprite(int x, int y, int z, int u, int v, int flip, int rotate)
 {
@@ -1119,7 +1138,11 @@ void func_0011C18C(int components)
 
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuMaterial);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C260);
+void func_0011C260(unsigned int c)
+{
+	func_00119930(85, c & 0xffffff);
+	func_00119930(88, c >> 24);
+}
 
 void func_0011C2A4(unsigned int emissive, unsigned int ambient, unsigned int diffuse, unsigned int specular)
 {
@@ -1351,9 +1374,25 @@ void sceGuPixelMask(unsigned int mask)
 	func_00119930(233, mask >> 24);
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011CCB0);
+void func_0011CCB0(int x, int y, int w, int h)
+{
+	GuContext *context = &D_0016B2A4[D_0016B40C];
+	int ex = x + w;
+	int ey = y + h;
+	context->scissor_start[0] = x;
+	context->scissor_start[1] = y;
+	context->scissor_end[0] = ex - 1;
+	context->scissor_end[1] = ey - 1;
+	if (context->scissor_enable) {
+		func_00119930(212, (y << 10) | x);
+		func_00119930(213, ((ey - 1) << 10) | (ex - 1));
+	}
+}
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011CD50);
+void func_0011CD50(int a, int b, int c)
+{
+	func_00119930(220, ((c & 0xff) << 16) | ((b & 0xff) << 8) | a);
+}
 
 void func_0011CD88(int op)
 {
