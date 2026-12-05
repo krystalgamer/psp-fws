@@ -323,7 +323,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D980);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D9F8);
 
+#if FW_VERSION == 100
+extern "C" void func_0000AC14(s32, s32);
+extern "C" void func_0000DAD0(char *self, s32 code) {
+    s32 r = 0;
+    switch (code) {
+    case 0x10: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_1", -1); break;
+    case 0x11: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_2", -1); break;
+    case 0x12: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastforward_3", -1); break;
+    case 0x20: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_1", -1); break;
+    case 0x21: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_2", -1); break;
+    case 0x22: r = scePaf_BB3CBD19(*(s32 *)(self + 4), (s32) "msgvideo_ctrlpnl_fastreverse_3", -1); break;
+    default: break;
+    }
+    s32 h = *(s32 *)(self + 0x14);
+    if (h != 0 && r != 0) func_0000AC14(h, 6);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DAD0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DBAC);
 
