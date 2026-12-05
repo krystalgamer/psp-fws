@@ -149,7 +149,17 @@ void func_00023FA4(void *arg0, void *arg1) {
     func_00023870(sceIoRename(arg0, arg1));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00023430", func_00023FC8);
+extern "C" s32 func_00023FC8(const char *arg0, u8 arg1) {
+    S27Stat st;
+    s32 r = sceIoGetstat(arg0, &st);
+    if (r == 0) {
+        s32 a = func_00023A24(st.attr);
+        if (a & 0x10) arg1 |= 0x10; else arg1 &= 0xEF;
+        st.attr = func_00023A1C(arg1);
+        r = sceIoChstat(arg0, &st, 2);
+    }
+    return func_00023870(r);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00023430", func_00024044);
 
