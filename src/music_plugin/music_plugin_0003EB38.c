@@ -20,7 +20,17 @@ Class_0005F7C8::Class_0005F7C8() {
 Class_0005F7C8::~Class_0005F7C8() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003EB38", func_0003EC30);
+extern "C" s32 func_0003EE08(s32 *);
+extern "C" s32 func_0003EC30(s32 *arg0) {
+    register s32 r __asm__("$3") = func_0003EE08(arg0);
+    if (r >= 0) {
+        arg0[0xB] = func_00035CCC(arg0, 0x34C);
+        arg0[0xC] = func_00035CCC(arg0, 0x34D);
+        arg0[0xD] = func_00035CCC(arg0, 0x36D);
+        r = 0;
+    }
+    return r;
+}
 
 void func_0003EC98(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x28)(arg0, 0x20, arg1, arg2);
