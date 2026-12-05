@@ -3362,7 +3362,29 @@ void *paf::Module::GetInterface(int id) const {
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf6Module12GetInterfaceEi);
 #endif
 
+#if FW_VERSION == 100
+extern char x0000FBD4o[] __asm__("D_001A4E20");
+extern s32 x0000FBD4s __asm__("D_001A4E2C");
+extern const char x0000FBD4k[] __asm__("D_001253D4") = "ScePafMutex";
+extern "C" void x0000FBD4a(void *, void *) __asm__("func_00010700");
+extern "C" void x0000FBD4b(void *) __asm__("func_00010774");
+extern "C" s32 x0000FBD4c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" s32 x0000FBD4d(s32) __asm__("sceKernelDeleteSema");
+extern "C" void x0000FBD4x(u32 a, u32 b) __asm__("func_0000FBD4");
+extern "C" void x0000FBD4x(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        x0000FBD4a(x0000FBD4o, t);
+        x0000FBD4s = x0000FBD4c(x0000FBD4k, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        x0000FBD4d(x0000FBD4s);
+        x0000FBD4b(x0000FBD4o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000FBD4);
+#endif
 
 void func_0000FC80(void) {
     func_0000FBD4(1, 0xFFFF);

@@ -430,7 +430,29 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EEFC);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern char x0011EF90o[] __asm__("D_001A7D98");
+extern s32 x0011EF90s __asm__("D_001A7DA4");
+extern char x0011EF90k[] __asm__("D_0019D3A4");
+extern "C" void x0011EF90a(void *, void *) __asm__("func_0011F1F0");
+extern "C" void x0011EF90b(void *) __asm__("func_0011F22C");
+extern "C" s32 x0011EF90c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" s32 x0011EF90d(s32) __asm__("sceKernelDeleteSema");
+extern "C" void x0011EF90x(u32 a, u32 b) __asm__("func_0011EF90");
+extern "C" void x0011EF90x(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        x0011EF90a(x0011EF90o, t);
+        x0011EF90s = x0011EF90c(x0011EF90k, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        x0011EF90d(x0011EF90s);
+        x0011EF90b(x0011EF90o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011EF90);
+#endif
 
 void func_0011F03C(void) {
     func_0011EF90(1, 0xFFFF);

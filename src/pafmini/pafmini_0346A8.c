@@ -2666,7 +2666,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041E8C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00041F6C);
 #endif
 
+#if FW_VERSION == 100
+extern char x42054o[] __asm__("D_000E1EC0");
+extern s32 x42054s __asm__("D_000E1ED0");
+extern char x42054k[] __asm__("D_000D7634");
+extern "C" void x42054a(void *, void *) __asm__("func_00042A08");
+extern "C" void x42054b(void *) __asm__("func_00042A7C");
+extern "C" s32 x42054c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" s32 x42054d(s32) __asm__("sceKernelDeleteSema");
+extern "C" void x42054x(u32 a, u32 b) __asm__("func_00042054");
+extern "C" void x42054x(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        x42054a(x42054o, t);
+        x42054s = x42054c(x42054k, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        x42054d(x42054s);
+        x42054b(x42054o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00042054);
+#endif
 
 void func_00042100(void) {
     func_00042054(1, 0xFFFF);

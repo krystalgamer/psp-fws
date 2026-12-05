@@ -514,7 +514,29 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C658C);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C666C);
 #endif
 
+#if FW_VERSION == 100
+extern char x000C6754o[] __asm__("D_001A5B38");
+extern s32 x000C6754s __asm__("D_001A5B48");
+extern char x000C6754k[] __asm__("D_001991D4");
+extern "C" void x000C6754a(void *, void *) __asm__("func_000C7108");
+extern "C" void x000C6754b(void *) __asm__("func_000C717C");
+extern "C" s32 x000C6754c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" s32 x000C6754d(s32) __asm__("sceKernelDeleteSema");
+extern "C" void x000C6754x(u32 a, u32 b) __asm__("func_000C6754");
+extern "C" void x000C6754x(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        x000C6754a(x000C6754o, t);
+        x000C6754s = x000C6754c(x000C6754k, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        x000C6754d(x000C6754s);
+        x000C6754b(x000C6754o);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6754);
+#endif
 
 void func_000C6800(void) {
     func_000C6754(1, 0xFFFF);
