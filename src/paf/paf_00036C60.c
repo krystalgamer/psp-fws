@@ -54,9 +54,53 @@ void func_000422EC_s(char *p) {
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_000422EC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void p42360_1895C(void *, int) __asm__("func_000494E4");
+extern "C" void p42360_19278(void *) __asm__("func_00049E00");
+extern "C" void p42360_12F68(void *, int, int *, void *) __asm__("func_00043554");
+extern "C" void func_00042360(int *t, int x) {
+    char al[16];
+    int tmp;
+    t[0] = 0;
+    p42360_1895C(t + 1, x);
+    p42360_1895C(t + 6, x);
+    p42360_19278(t + 0xB);
+    t[0x20] = 0;
+    t[0x21] = 0;
+    t[0x22] = 0;
+    t[0x23] = 0;
+    tmp = 0;
+    p42360_12F68(t + 0x24, 0, &tmp, al);
+    t[0x28] = 0;
+    t[0x29] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042360);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void p423DC_1895C(void *, int) __asm__("func_000494E4");
+extern "C" void p423DC_19278(void *) __asm__("func_00049E00");
+extern "C" void p423DC_12F68(void *, int, int *, void *) __asm__("func_00043554");
+extern "C" void func_000423DC(int *t, int x) {
+    char al[16];
+    int tmp;
+    t[0] = 0;
+    p423DC_1895C(t + 1, x);
+    p423DC_1895C(t + 6, x);
+    p423DC_19278(t + 0xB);
+    t[0x20] = 0;
+    t[0x21] = 0;
+    t[0x22] = 0;
+    t[0x23] = 0;
+    tmp = 0;
+    p423DC_12F68(t + 0x24, 0, &tmp, al);
+    t[0x28] = 0;
+    t[0x29] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_000423DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042458);
 

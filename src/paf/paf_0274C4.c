@@ -291,7 +291,25 @@ extern "C" void func_0002257C(int *p, int *n) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002257C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void a1_225E0(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void b1_225E0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void *n1_225E0(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern "C" int func_000225E0(char *t, int i, char *out) {
+    if (i >= 0 && i < *(int *) (t + 0x24)) {
+        if (out) {
+            a1_225E0(out, *(char **) (t + 0x20) + i * 4);
+        }
+        return 1;
+    }
+    if (out) {
+        b1_225E0(out, n1_225E0(*(char **) (t + 0x18)));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000225E0);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
@@ -488,7 +506,25 @@ void func_00022B90(char *p, s32 *n) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022B90);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void a1_22BCC(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void b1_22BCC(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void *n1_22BCC(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern "C" int func_00022BCC(char *t, int i, char *out) {
+    if (i >= 0 && i < *(int *) (t + 0x20)) {
+        if (out) {
+            a1_22BCC(out, *(char **) (t + 0x1C) + i * 4);
+        }
+        return 1;
+    }
+    if (out) {
+        b1_22BCC(out, n1_22BCC(*(char **) (t + 0x18)));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022BCC);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 270
