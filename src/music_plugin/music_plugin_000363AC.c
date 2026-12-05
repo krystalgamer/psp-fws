@@ -1,15 +1,67 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7984LoadEv);
+s32 Class_0005E798::Load() {
+    s32 r = Class_0005E718::Read(0x4000);
+    if (r >= 0) {
+        r = 0x8000FFFF;
+        if (unkC != 0 && unk10 == 0x4000) {
+            unk18 = GetU16(0x10);
+            unk1C = GetU16(0x12);
+            unk20 = GetU16(0x14);
+            unk24 = GetU16(0x18);
+            r = 0;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7989FindEntryEi);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", _ZN14Class_0005E7989GetStringEiPci);
+s32 Class_0005E798::GetString(s32 which, char *buf, s32 len) {
+    char *base = (char *)unkC;
+    if (base == 0) {
+        return 0x8000FFFF;
+    }
+    if (unk10 < 0x4000) {
+        return 0x8000FFFF;
+    }
+    if (buf == 0) {
+        return 0x80070057;
+    }
+    if (len < 0) {
+        return 0x80070057;
+    }
+    if (len == 0) {
+        return 0;
+    }
+    switch (which) {
+    case 0x20: {
+        s32 n = len < 0x100 ? len : 0x100;
+        sce_paf_private_memcpy(buf, base + 0x20, n);
+        buf[n - 1] = 0;
+        break;
+    }
+    case 0x120: {
+        if (len < 2) {
+            return 0x80070057;
+        }
+        s32 n = len < 0x200 ? len : 0x200;
+        sce_paf_private_memcpy(buf, base + 0x120, n);
+        buf[n - 2] = 0;
+        buf[n - 1] = 0;
+        break;
+    }
+    default:
+        return 0x80070057;
+    }
+    return 0;
+}
 #elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000363AC);
 

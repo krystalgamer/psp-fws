@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -15,7 +15,42 @@ void Class_0005F800::StartEx(s32 type, s32 *outOff) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F8009FindEntryEihPi);
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F8009GetStringEiPci);
+s32 Class_0005F800::GetString(s32 which, char *buf, s32 len) {
+    char *base = (char *)unkC;
+    if (base == 0) {
+        return 0x8000FFFF;
+    }
+    if (unk10 < 0x4000) {
+        return 0x8000FFFF;
+    }
+    if (buf == 0) {
+        return 0x80070057;
+    }
+    if (len < 0) {
+        return 0x80070057;
+    }
+    if (len == 0) {
+        return 0;
+    }
+    switch (which) {
+    case 0x20: {
+        s32 n = len < 0x100 ? len : 0x100;
+        sce_paf_private_memcpy(buf, base + 0x20, n);
+        buf[n - 1] = 0;
+        break;
+    }
+    case 0x120: {
+        s32 n = len < 0x200 ? len : 0x200;
+        sce_paf_private_memcpy(buf, base + 0x120, n);
+        buf[n - 2] = 0;
+        buf[n - 1] = 0;
+        break;
+    }
+    default:
+        return 0x80070057;
+    }
+    return 0;
+}
 
 Class_0005F848::Class_0005F848() : unk4(0xFF) {
 }

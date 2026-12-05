@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -37,5 +37,23 @@ Class_0005F7B8::~Class_0005F7B8() {
     Clear();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003E500", func_0003EA34);
+s32 Class_0005F7B8::Init(const void *src, s32 len) {
+    Clear();
+    if (len < 0) {
+        return 0x80070057;
+    }
+    unk14 = new char[len + 2];
+    if (unk14 == 0) {
+        return 0x8007000E;
+    }
+    if (src != 0) {
+        sce_paf_private_memcpy(unk14, src, len);
+        unk18 = len;
+        unk14[len] = 0;
+        unk14[len + 1] = 0;
+    } else {
+        sce_paf_private_memset(unk14, 0, len + 2);
+    }
+    return 0;
+}
 #endif
