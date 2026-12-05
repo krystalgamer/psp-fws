@@ -2284,7 +2284,20 @@ void func_000527D4(struct Unk_func_000527D4_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00171938[];
+struct PngIo { char *base; int pos; int size; };
+extern "C" void x52850(char *png, void *data, int len) __asm__("func_00052850");
+extern "C" void x52850(char *png, void *data, int len) {
+    PngIo *io = *(PngIo **)(png + 0x414);
+    if (io->size - io->pos < len) png_error((int) png, (int) D_00171938);
+    sce_paf_private_memcpy(data, io->base, len);
+    io->base = io->base + len;
+    io->pos = io->pos + len;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_00052850);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_000528DC);
 

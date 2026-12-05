@@ -74,7 +74,30 @@ void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct V211 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void func_00027740(V211 *v) {
+    PSJSValueImpl **d = v->d;
+    if (d) {
+        int i = 0;
+        for (; i < v->n; ) {
+            PSJSValueImpl **e = d + i;
+            PSJSValueImpl *p = e[0];
+            i++;
+            if (__builtin_expect(p != 0, 0)) {
+                p->DecRef();
+                d = v->d;
+            }
+        }
+        PSJSHeap::private_free(d);
+        v->d = 0;
+        v->n = 0;
+        v->cap = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027740);
+#endif
 
 #if FW_VERSION == 100
 struct R_77C8 { int rc; };
@@ -94,7 +117,22 @@ extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000277C8);
 #endif
 
+#if FW_VERSION == 100
+struct V212 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void g27854(void *, int) __asm__("func_00027E50");
+extern "C" void func_00027854(void *vv) {
+    V212 *v = (V212 *) vv;
+    PSJSValueImpl **d = v->d; int n = v->n; PSJSValueImpl **e = d + n; PSJSValueImpl *r = e[-1];
+    if (__builtin_expect(r != 0, 0)) {
+        r->DecRef();
+    }
+    int m = v->n - 1;
+    v->n = m;
+    if (m < v->cap - 0x14) g27854(v, v->cap - 0xA);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027854);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000278D0);
 
@@ -213,7 +251,25 @@ M2C_UNK *func_0002244C(void) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" int g21D74(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
+extern "C" void *n21D74(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
+extern "C" void a21D74(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void b21D74(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" int func_00022458(int *p, int *n, void *out) {
+    register int *ctx __asm__("$9") = (int *)p[6];
+    register int key __asm__("$8") = n[0];
+    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) {
+        if (__builtin_expect(key != ((int **)ctx)[0][0xB8 / 4], 0)) return g21D74(p, n, out);
+        if (out) b21D74(out, p + 7);
+        return 1;
+    }
+    if (out) a21D74(out, n21D74(ctx, p[9]));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022458);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000224E8);
 
@@ -1194,7 +1250,19 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029E44);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000283DC);
 #else
+#if FW_VERSION == 100
+extern "C" void func_00027B24(void) {
+    if (D_00138F4C == 0) {
+        D_001A4E3C = sce_paf_private_malloc(D_001A4E38);
+        D_001A4E44 = Heap_Create(0, D_001A4E38, D_001A4E3C);
+        D_001A4E48 = 0;
+        D_00138F5C = Heap_Alloc(D_001A4E44, 0, 0x2800);
+    }
+    D_00138F4C = D_00138F4C + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027B24);
+#endif
 #endif
 
 #if FW_VERSION >= 200
@@ -1202,7 +1270,19 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeapC1Ev);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002D56C_h);
 #else
+#if FW_VERSION == 100
+extern "C" void func_00027BB0(void) {
+    if (D_00138F4C == 0) {
+        D_001A4E3C = sce_paf_private_malloc(D_001A4E38);
+        D_001A4E44 = Heap_Create(0, D_001A4E38, D_001A4E3C);
+        D_001A4E48 = 0;
+        D_00138F5C = Heap_Alloc(D_001A4E44, 0, 0x2800);
+    }
+    D_00138F4C = D_00138F4C + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027BB0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -1309,7 +1389,20 @@ s32 func_0002A248(s32 *arg0, s32 *arg1) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap14private_mallocEj);
 #else
+#if FW_VERSION == 100
+extern "C" void *x27D60(unsigned int n) __asm__("func_00027D60");
+extern "C" void *x27D60(unsigned int n) {
+    void *p = (void *) Heap_Alloc(D_001A4E44, 0, n);
+    if (p == 0 && D_001A4E48 == 0) {
+        D_001A4E48 = 1;
+        Heap_Free(D_001A4E44, 0, D_00138F5C);
+        p = (void *) Heap_Alloc(D_001A4E44, 0, n);
+    }
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027D60);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap12private_freeEPv);

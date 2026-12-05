@@ -5189,9 +5189,45 @@ PSJSValueList::~PSJSValueList() {
     PSJSHeap::private_free(head);
 }
 
+#if FW_VERSION == 100
+extern "C" void c14DE0(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void *n14DE0(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern "C" void a14DE0(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void b14DE0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void f_14DE0(int *, char *, int) __asm__("func_00014DE0");
+extern "C" void f_14DE0(int *t, char *c, int d) {
+    c14DE0(t, c + 0xE8);
+    t[0] = (int) &D_0016F6B8;
+    t[8] = (int) c;
+    t[7] = d;
+    int *q = t + 9;
+    *q = 0;
+    a14DE0(t + 5, c + 0xF8);
+    b14DE0(q, n14DE0(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014DE0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void c14E68(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void *n14E68(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
+extern "C" void a14E68(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void b14E68(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void f_14E68(int *, char *, int) __asm__("func_00014E68");
+extern "C" void f_14E68(int *t, char *c, int d) {
+    c14E68(t, c + 0xE8);
+    t[0] = (int) &D_0016F6B8;
+    t[8] = (int) c;
+    t[7] = d;
+    int *q = t + 9;
+    *q = 0;
+    a14E68(t + 5, c + 0xF8);
+    b14E68(q, n14E68(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014E68);
+#endif
 
 s32 func_00014EF0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F3E8;
