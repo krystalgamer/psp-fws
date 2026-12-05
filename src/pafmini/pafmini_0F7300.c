@@ -144,7 +144,13 @@ static void __checkUpdate(void)
 
 INCLUDE_ASM("nonmatchings/pafmini_0F7300", func_000F7738);
 
+#if FW_VERSION == 100
+void func_000F78F0(void) {
+    __setMatrix(cur_matrix);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0F7300", func_000F78F0);
+#endif
 
 void sceGumUpdateMatrix(void)
 {

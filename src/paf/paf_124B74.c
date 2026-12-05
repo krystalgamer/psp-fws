@@ -212,7 +212,20 @@ s32 func_00124DA0(struct Unk_func_00124DA0_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00124DD0);
 
+#if FW_VERSION == 100
+struct I_124EB8 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_124EB8 { char pad[0xDB4]; I_124EB8 *p; };
+extern "C" s32 func_00124EB8(void *p, char *dst, s32 max) {
+    O_124EB8 *t = (O_124EB8 *)p;
+    I_124EB8 *i = t->p;
+    s32 n = __builtin_allegrex_min(max - 1, i->len);
+    sce_paf_private_memcpy(dst, i->buf, n);
+    dst[n] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00124EB8);
+#endif
 
 s32 func_00124F0C(void) {
     return 0;

@@ -13,7 +13,31 @@ SceGmoChunk *sceGmoModelGetChunk( const void *buf, int size, int index );
 
 INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00159390);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00115B60);
+#if FW_VERSION == 100
+s32 func_00115B60(s32 arg0) {
+    s32 var_v1;
 
+    var_v1 = 0;
+    if (__builtin_expect(arg0 != 0, 1)) {
+        var_v1 = func_00159454(arg0 + 0x10, 3);
+    }
+    return var_v1;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00115B60);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0015941C(s32 arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (__builtin_expect(arg0 != 0, 1)) {
+        var_v1 = func_001594B8(arg0 + 0x10, 3);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_format", func_0015941C);
+#endif
 #endif

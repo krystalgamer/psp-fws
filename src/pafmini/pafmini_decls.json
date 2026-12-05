@@ -1572,7 +1572,7 @@
   "func_00074AC8": "void func_00074AC8(struct Unk_func_00074AC8_0 *arg0);",
   "func_00074B10": "void func_00074B10(void *arg0, s32 arg1);",
   "func_00074B34": "void func_00074B34(struct Unk_func_00074B34_0 *arg0);",
-  "func_00074B60": "#ifdef __cplusplus\nM2C_UNK func_00074B60(...);\n#endif",
+  "func_00074B60": "#ifdef __cplusplus\ns32 func_00074B60(void);\n#endif",
   "func_00074BEC": "s32 func_00074BEC(s32, s32);",
   "func_00074E64": "void func_00074E64(void);",
   "func_00074E6C": "s32 func_00074E6C(void);",
@@ -1935,7 +1935,7 @@
   "func_00095E08": "s32 func_00095E08(void **arg0);",
   "func_00095E5C": "s32 func_00095E5C(void);",
   "func_00095E64": "s32 func_00095E64(void);",
-  "func_00095F78": "M2C_UNK func_00095F78(s32);",
+  "func_00095F78": "s32 func_00095F78(void *p);",
   "func_00095FC4": "s32 func_00095FC4(void);",
   "func_00095FCC": "s32 func_00095FCC(void);",
   "func_00096160": "s32 func_00096160(s32 arg0);",
@@ -2861,7 +2861,19 @@
   "strcpy": "char *strcpy(char *, const char *);",
   "strlen": "void strlen(void);",
   "strncpy": "void strncpy(void);",
-  "zlibCompileFlags": "s32 zlibCompileFlags(void);"
+  "zlibCompileFlags": "s32 zlibCompileFlags(void);",
+  "func_000CCCF0": "void func_000CCCF0(s32, s32, void *);",
+  "func_000A41B4": "s32 func_000A41B4(s32 a);",
+  "func_000F78F0": "void func_000F78F0(void);",
+  "func_0008BF8C": "void func_0008BF8C(s32, void *);",
+  "func_0008C0D4": "s32 func_0008C0D4(s32 a, float u, float x, float y, float z);",
+  "func_00096834": "s32 func_00096834(void *p, char *dst, s32 max);",
+  "func_0008D820": "void func_0008D820(void *p);",
+  "func_0008D878": "void func_0008D878(void *p);",
+  "func_0004CDAC": "void func_0004CDAC(void *);",
+  "func_0004C884": "void func_0004C884(void *);",
+  "func_0004132C": "void func_0004132C(void *);",
+  "func_000608A8": "void func_000608A8(void *p);"
  },
  "types": {
   "0_cxx_a_psjs": "#ifdef __cplusplus\nclass PSJSValueImpl;\n/* name -> value tree; name guessed (see paf) */\nclass PSJSAttrMap {\npublic:\n    void *root;\n    s32 unk4;\n    s32 unk8;\n    ~PSJSAttrMap();\n};\nstruct PSJSValueListNode {\n    PSJSValueListNode *prev;\n    PSJSValueListNode *next;\n    PSJSValueImpl *value;\n};\n/* circular list of PSJSValueImpl references; name guessed */\nclass PSJSValueList {\npublic:\n    PSJSValueListNode *head;\n    ~PSJSValueList();\n};\n/* array of PSJSValueImpl references; name guessed */\nclass PSJSValueArray {\npublic:\n    PSJSValueImpl **data;\n    s32 count;\n    ~PSJSValueArray();\n};\n#endif",
@@ -3723,6 +3735,7 @@
   "intrCode": "extern s32 intrCode;",
   "pList": "extern void *pList;",
   "queid": "extern s32 queid;",
-  "vram_top": "extern void *vram_top;"
+  "vram_top": "extern void *vram_top;",
+  "cur_matrix": "extern s32 cur_matrix;"
  }
 }

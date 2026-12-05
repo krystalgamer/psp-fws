@@ -170,7 +170,15 @@ INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156A94);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156AE4);
 
+#if FW_VERSION == 100
+void func_0011347C(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_0015A1E8();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_0011347C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156D54);
 

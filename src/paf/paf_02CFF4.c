@@ -74,6 +74,7 @@ M2C_UNK *func_0002D56C(void) {
     return &D_001702B8;
 }
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D578);
 
 INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D5E0);
@@ -121,3 +122,4 @@ INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_00170380);
 INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001703B0);
 
 INCLUDE_RODATA("nonmatchings/paf_02CFF4", D_001703C0);
+#endif

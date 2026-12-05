@@ -10211,7 +10211,7 @@ M2C_UNK func_0012446C(s32);
 s32 func_0012448C(void **arg0);
 s32 func_001244E0(void);
 s32 func_001244E8(void);
-M2C_UNK func_001245FC(s32);
+s32 func_001245FC(void *p);
 s32 func_00124648(void);
 s32 func_00124650(void);
 s32 func_001247E4(s32 arg0);
@@ -10967,6 +10967,16 @@ void func_00096D6C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0010E36C(s32 arg0, s32 arg1);
 void func_0010E3D8(void);
 void func_0010E3F8(void);
+void func_00001CF0(s32);
+void func_0000BAC8(void);
+s32 func_00124EB8(void *p, char *dst, s32 max);
+void func_0011BEA4(void *p);
+void func_0011BEFC(void *p);
+void func_000D14EC(void *);
+void func_000D0FC4(void *);
+void func_000C5A2C(void *);
+void func_00074964(void *p);
+void func_000CDFD8(void *p);
 #ifdef __cplusplus
 }
 #endif

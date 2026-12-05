@@ -217,11 +217,34 @@ SceGmoMesh *func_00155B34( SceGmoChunk *chunk )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155BC0);
 
+#if FW_VERSION == 100
+void *func_00112324(void *arg0) {
+    void *var_v1;
+
+    var_v1 = NULL;
+    if (arg0 != NULL) {
+        var_v1 = arg0;
+        *(s32 *)((char *)arg0 + 4) = (s32) (*(s32 *)((char *)arg0 + 4) + 1);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00112324);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155C2C);
 
+#if FW_VERSION == 100
+void func_00155D04(void *arg0) {
+    if (arg0 != NULL) {
+        *(s32 *)((char *)arg0 + 0) = 0;
+        *(s32 *)((char *)arg0 + 0x10) = 0;
+        *(s32 *)((char *)arg0 + 0x14) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155D04);
+#endif
 
 void func_00155D20( SceGmoMesh *mesh, SceGmoModel *model, SceGmoBone *bone, SceGmoPart *part )
 {

@@ -1406,7 +1406,13 @@ void paf::View::PlaySound(char const* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000BAC8(void) {
+    func_00001CF0((s32)D_001A4E1C);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BAC8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
 
@@ -3178,7 +3184,25 @@ INCLUDE_ASM("nonmatchings/paf", func_00011708);
 
 INCLUDE_ASM("nonmatchings/paf", func_00011744);
 
+#if FW_VERSION == 100
+struct LN11784 {
+    LN11784 *next;
+    LN11784 *prev;
+};
+struct LH11784 {
+    LN11784 *head;
+    s32 count;
+};
+void h11784(LH11784 *arg0) __asm__("func_00011784");
+void h11784(LH11784 *arg0) {
+    arg0->count = 0;
+    arg0->head = (LN11784 *) func_00027D60(0x1C);
+    arg0->head->next = arg0->head;
+    arg0->head->prev = arg0->head;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011784);
+#endif
 
 void func_000117C0(void **arg0) {
     void *temp_s0;
@@ -3292,9 +3316,31 @@ s32 func_00012140(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0000C4D0(s32 *, s32 *);
+extern "C" void pc_q3(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void pa_q3(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern M2C_UNK D_0016F250;
+extern "C" void func_00012148(char *t, char *c, int a) {
+    pc_q3(t, c + 0xE8);
+    *(char **) t = (char *) &D_0016F250;
+    func_0000C4D0((s32 *) (t + 0x1C), (s32 *) a);
+    pa_q3(t + 0x14, c + 0x110);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012148);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000121B4(char *t, char *c, int a) {
+    pc_q3(t, c + 0xE8);
+    *(char **) t = (char *) &D_0016F250;
+    func_0000C4D0((s32 *) (t + 0x1C), (s32 *) a);
+    pa_q3(t + 0x14, c + 0x110);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000121B4);
+#endif
 
 s32 func_00012220(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F010;
@@ -4059,7 +4105,17 @@ INCLUDE_ASM("nonmatchings/paf", func_00014A78);
 
 INCLUDE_ASM("nonmatchings/paf", func_00014AD0);
 
+#if FW_VERSION == 100
+void h14B34(LH11784 *arg0) __asm__("func_00014B34");
+void h14B34(LH11784 *arg0) {
+    arg0->count = 0;
+    arg0->head = (LN11784 *) func_00027D60(0xC);
+    arg0->head->next = arg0->head;
+    arg0->head->prev = arg0->head;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014B34);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00014B70);
 
@@ -4286,10 +4342,25 @@ INCLUDE_ASM("nonmatchings/paf", func_00015EA4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf", func_00015694);
+extern "C" void p_00014DE0(char *t, char *c, int a) __asm__("func_00014DE0");
+extern "C" void pa_00015694(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern M2C_UNK D_0016F648;
+extern "C" void func_00015694(char *t, char *c, int a) {
+    p_00014DE0(t, c, a);
+    *(char **) t = (char *) &D_0016F648;
+    pa_00015694(t + 0x14, c + 0xF8);
+}
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00015E70(char *t, char *c, int a) {
+    p_00014DE0(t, c, a);
+    *(char **) t = (char *) &D_0016F648;
+    pa_00015694(t + 0x14, c + 0xF8);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00015E70);
+#endif
 
 s32 func_00015EC0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F404;
