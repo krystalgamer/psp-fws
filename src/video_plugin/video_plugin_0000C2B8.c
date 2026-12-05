@@ -3134,7 +3134,17 @@ s32 func_0001F6B8(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Blk28 { s32 w[10]; };
+extern "C" void func_00028D60(void *, s32);
+extern "C" void func_0001F6C0(void *a0, Blk28 b) {
+    if (b.w[8] != -1) func_00028D60((char *)a0 + 0x178, b.w[8] != 0);
+    register void **vt __asm__("$3") = *(void ***)a0;
+    ((void (*)(void *, s32, s32, s32, s32, Blk28 *))vt[26])(a0, -1, b.w[9], 0, 2, &b);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001F6C0);
+#endif
 
 s32 func_0001F764(s32 arg0) {
     __asm__ volatile("");
