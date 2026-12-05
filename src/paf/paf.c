@@ -3246,7 +3246,26 @@ extern "C" s32 func_00011744(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_00011744);
 
 #endif
+
+#if FW_VERSION == 100
+struct LN11784 {
+    LN11784 *next;
+    LN11784 *prev;
+};
+struct LH11784 {
+    LN11784 *head;
+    s32 count;
+};
+void h11784(LH11784 *arg0) __asm__("func_00011784");
+void h11784(LH11784 *arg0) {
+    arg0->count = 0;
+    arg0->head = (LN11784 *) func_00027D60(0x1C);
+    arg0->head->next = arg0->head;
+    arg0->head->prev = arg0->head;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011784);
+#endif
 
 void func_000117C0(void **arg0) {
     void *temp_s0;
@@ -4149,7 +4168,17 @@ INCLUDE_ASM("nonmatchings/paf", func_00014A78);
 
 INCLUDE_ASM("nonmatchings/paf", func_00014AD0);
 
+#if FW_VERSION == 100
+void h14B34(LH11784 *arg0) __asm__("func_00014B34");
+void h14B34(LH11784 *arg0) {
+    arg0->count = 0;
+    arg0->head = (LN11784 *) func_00027D60(0xC);
+    arg0->head->next = arg0->head;
+    arg0->head->prev = arg0->head;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014B34);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_00014B70);
 

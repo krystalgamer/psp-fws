@@ -613,7 +613,25 @@ void func_0003F9E8(struct Unk_func_0003F9E8_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+void func_0003FA1C(s32 *arg0) {
+    s32 *next;
+    s32 a;
+    if (arg0 != 0) {
+        do {
+            a = arg0[7];
+            next = (s32 *) arg0[8];
+            if (a != 0) {
+                func_0005DADC(a);
+            }
+            func_00041C08(arg0);
+            arg0 = next;
+        } while (arg0 != 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FA1C);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -625,7 +643,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000288D8);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_0003FB3C(s32 *arg0) {
+    u32 i;
+    arg0[0] = 8;
+    if (arg0[2] != 0) {
+        arg0[2] = 0x10;
+        arg0[0] = 0x18;
+    }
+    for (i = 0; i < (u32) arg0[6]; i++) {
+        s32 *e = (s32 *) arg0[7 + i];
+        if (e != 0) {
+            *e = 0x20;
+            arg0[0] += 0x20;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FB3C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FBA8);
 #endif
@@ -786,7 +822,42 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040898);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040B3C);
 
+#if FW_VERSION == 100
+s32 func_00040B88(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+    s32 e = *(s32 *) (arg0 + 0xEC);
+    u32 i = 1;
+    u32 n;
+    s32 r;
+    if (e != 0 && *(s32 *) (e + 0x220) != arg1) {
+        n = *(u32 *) (arg0 + 0xE8);
+        if (n != 0) {
+            e = *(s32 *) (e + 0x218);
+            while (1) {
+                i++;
+                if (e == 0) {
+                    break;
+                }
+                if (*(s32 *) (e + 0x220) == arg1) {
+                    break;
+                }
+                if (n < i) {
+                    break;
+                }
+                e = *(s32 *) (e + 0x218);
+            }
+        }
+    }
+    *arg2 = e;
+    r = 0x2002;
+    if (e != 0) {
+        r = 0;
+        *arg3 = *(s32 *) (e + 0x228);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040B88);
+#endif
 #endif
 
 #if FW_VERSION < 201

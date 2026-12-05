@@ -5,7 +5,17 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A0E4);
 
+#if FW_VERSION == 100
+void h15A118(s32 arg0) __asm__("func_0015A118");
+void h15A118(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_0015A228(arg0 + 4);
+        func_0015A2A0(arg0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A118);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A150);
 

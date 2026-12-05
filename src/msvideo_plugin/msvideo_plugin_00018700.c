@@ -87,7 +87,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000187E8);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 sceIoClose(s32 fd);
+extern "C" s32 func_00018954_v100(s32 a0) __asm__("func_00018954");
+s32 func_00018954_v100(s32 a0) {
+    s32 *sp = 0;
+    if (__builtin_expect(func_000138E0(a0, (s32)&sp) == 0, 0)) {
+        if (sceIoClose(sp[3]) != 0) {
+            return 1;
+        }
+        sp[1] = 0;
+        sp[2] = 0;
+        sp[3] = 0;
+        sp[4] = 0;
+        sp[5] = 0;
+        sp[6] = 0;
+        sce_paf_private_memset((void *)sp[0], 0, 0x4000);
+        return 0;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018954);
+#endif
 #endif
 
 #if FW_VERSION == 100

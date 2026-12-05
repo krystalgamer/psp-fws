@@ -8212,6 +8212,13 @@ extern s32 cur_matrix;
 void func_000F78F0(void);
 void func_0008BF8C(s32, void *);
 s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
+s32 func_00096834(void *p, char *dst, s32 max);
+void func_0008D820(void *p);
+void func_0008D878(void *p);
+void func_0004CDAC(void *);
+void func_0004C884(void *);
+void func_0004132C(void *);
+void func_000608A8(void *p);
 #ifdef __cplusplus
 }
 #endif

@@ -10969,6 +10969,14 @@ void func_0010E3D8(void);
 void func_0010E3F8(void);
 void func_00001CF0(s32);
 void func_0000BAC8(void);
+s32 func_00124EB8(void *p, char *dst, s32 max);
+void func_0011BEA4(void *p);
+void func_0011BEFC(void *p);
+void func_000D14EC(void *);
+void func_000D0FC4(void *);
+void func_000C5A2C(void *);
+void func_00074964(void *p);
+void func_000CDFD8(void *p);
 #ifdef __cplusplus
 }
 #endif

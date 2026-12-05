@@ -1838,7 +1838,26 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014D64);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014E68);
 
+#if FW_VERSION == 100
+void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
+    s32 a;
+    s32 p;
+    s32 v;
+    if (arg2 != 0 && *(u8 *) (arg2 + 0x8C) != 0) {
+        a = *(s32 *) (arg2 + 0x20);
+        if (a != 0) {
+            v = 0;
+            p = *(s32 *) (arg2 + 0x4C);
+            if (p != 0) {
+                v = func_0000EC50(a, *(s32 *) (p + 0x344));
+            }
+            func_0001518C(arg2, v);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015014);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015078);
 

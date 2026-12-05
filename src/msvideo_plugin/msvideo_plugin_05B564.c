@@ -6146,7 +6146,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CFDC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D064);
 
+#if FW_VERSION == 100
+s32 *func_0005D0EC(s32 *arg0, u32 *arg1) {
+    s32 *n = arg0;
+    if (n == 0) {
+        return 0;
+    }
+    while ((u32) n[0] < *arg1 + 1) {
+        s32 *c = (s32 *) n[3];
+        if (c == 0) {
+            return 0;
+        }
+        *arg1 -= n[0];
+        n = c;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D0EC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6207,7 +6225,25 @@ void func_00043680_v100(s32 a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00043680);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0005DE98_a(void *) __asm__("func_0005DE98");
+extern "C" void func_0005D68C_v100(s32 a0) __asm__("func_0005D68C");
+void func_0005D68C_v100(s32 a0) {
+    func_00043808(a0 + 0x98);
+    func_00043734(a0 + 0x7C);
+    s32 p = *(s32 *)(a0 + 0x28C);
+    if (__builtin_expect(p != 0, 0)) {
+        func_0005D648((void *)p);
+    }
+    p = *(s32 *)(a0 + 0x288);
+    if (__builtin_expect(p != 0, 0)) {
+        func_0005DE98_a((void *)p);
+    }
+    func_00041C08((void *)a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D68C);
+#endif
 
 void func_00043734(s32 arg0) {
     func_00043750(arg0 + 8);
@@ -6312,7 +6348,22 @@ void func_0005D7D0(s32 arg0) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+void func_0005D7EC(s32 arg0) {
+    s32 *v;
+    func_00043888(arg0 + 0x2C);
+    v = *(s32 **) (arg0 + 0x158);
+    if (v != (s32 *) (arg0 + 0x4C)) {
+        if (__builtin_expect(v != 0, 0)) {
+            func_0005D964(v);
+        }
+    }
+    *(s32 *) (arg0 + 0x158) = 0;
+    func_00043978(arg0 + 0x4C);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D7EC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6841,7 +6892,21 @@ void func_0005EA5C(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EAAC);
 
+#if FW_VERSION == 100
+extern "C" void func_0005EB40_v100(s32 *a0) __asm__("func_0005EB40");
+void func_0005EB40_v100(s32 *a0) {
+    if (*(u8 *)((s32)a0 + 0xB) == 0 && a0[1] == 0x75726C20) {
+        a0[0] = 0xC;
+        if (a0[3] != 0) {
+            a0[0] += sce_paf_private_strlen((const char *)a0[3]) + 1;
+        }
+    } else {
+        a0[0] = 0xC;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EB40);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EBB0);
 

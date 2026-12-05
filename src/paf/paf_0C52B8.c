@@ -1966,7 +1966,24 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000746CC);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00074818);
 
+#if FW_VERSION == 100
+void fn_A8F8_74964(void *) __asm__("func_0000C450");
+extern char k1_74964[] __asm__("D_001997D8");
+extern char k2_74964[] __asm__("D_00199128");
+extern "C" void func_00074964(void *p) {
+    char *t = (char *)p;
+    *(void **)t = k1_74964;
+    func_000D0C18((s32)t);
+    sceKernelDeleteSema(*(s32 *)(t + 0x18C));
+    func_000D14EC(t + 0x178);
+    func_000D0FC4(t + 0x16C);
+    func_000C5A2C(t + 0x40);
+    fn_A8F8_74964(t + 0x34);
+    *(void **)t = k2_74964;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00074964);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1977,7 +1994,24 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDE04);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDF74);
 #endif
 
+#if FW_VERSION == 100
+void fn_A8F8_CDFD8(void *) __asm__("func_0000C450");
+extern char k1_CDFD8[] __asm__("D_001997D8");
+extern char k2_CDFD8[] __asm__("D_00199128");
+extern "C" void func_000CDFD8(void *p) {
+    char *t = (char *)p;
+    *(void **)t = k1_CDFD8;
+    func_000D0C18((s32)t);
+    sceKernelDeleteSema(*(s32 *)(t + 0x18C));
+    func_000D14EC(t + 0x178);
+    func_000D0FC4(t + 0x16C);
+    func_000C5A2C(t + 0x40);
+    fn_A8F8_CDFD8(t + 0x34);
+    *(void **)t = k2_CDFD8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDFD8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CE03C);
 
