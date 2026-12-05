@@ -1302,7 +1302,22 @@ s32 func_00116BD8(struct Unk_func_00116BD8_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116BF4);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00116CE8(s32 *arg0, s32 *arg1, s32 *arg2) {
+    s32 r = -1;
+    if (arg0 != NULL) {
+        if (arg1 != NULL) {
+            if (arg2 != NULL) {
+                s32 n, a, b, c;
+                a = arg2[0]; n = arg0[0x10] + 1; r = 0; arg1[1] = a; b = arg2[1]; arg0[0x10] = n; arg1[2] = b; c = arg2[2]; arg1[0] = n; arg1[3] = c; arg1[4] = arg2[3];
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116CE8);
+#endif
 
 #if FW_VERSION == 100
 struct S_886C0 {

@@ -488,7 +488,22 @@ s32 paf::PhMenuList::SetItemNum(int cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000EAAE4(u8 *arg0, s32 arg1) {
+    s32 r = -1;
+    if (arg0[0x330] != 0) {
+        if (arg1 >= -1) {
+            if (arg1 < *(s32 *)(arg0 + 0x33C)) {
+                *(s32 *)(arg0 + 0x6CC) = arg1;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000EAAE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList11SetSelectedEi);
 
