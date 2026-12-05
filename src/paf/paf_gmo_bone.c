@@ -186,7 +186,15 @@ void func_001541D4( SceGmoBone *bone, SceGmoModel *model, const int *indices, in
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_0015432C);
 
+#if FW_VERSION == 100
+void func_00110C60(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        func_0015A1E8();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110C60);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154584);
 
