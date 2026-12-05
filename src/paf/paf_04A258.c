@@ -1589,8 +1589,19 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003EB5C);
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F0F0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h43E98(void *) __asm__("func_00043E98");
+extern "C" void hfclose(void *) __asm__("sce_paf_private_fclose");
+s32 d4F234(char *p, void *f) __asm__("func_0004F234");
+s32 d4F234(char *p, void *f) {
+    h43E98(p + 4);
+    if (f) hfclose(f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F234);
 
+#endif
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F270);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004F4A0);

@@ -402,8 +402,20 @@ extern "C" It_1E84 er_1E84(V_1E84 *a, const It_1E84 &first, const It_1E84 &last)
 INCLUDE_ASM("nonmatchings/paf", func_00001E84);
 #endif
 
+#if FW_VERSION == 100
+struct V1F70 { void **d; int n; int cap; };
+extern "C" void hgr1F70(V1F70 *, int) __asm__("func_000025C0");
+void d1F70(V1F70 *a, void **x) __asm__("func_00001F70");
+void d1F70(V1F70 *a, void **x) {
+    if (a->cap < a->n + 1) hgr1F70(a, a->cap + 10);
+    void **p = &a->d[a->n];
+    if (p) *p = *x;
+    a->n++;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00001F70);
 
+#endif
 void func_00001FE4(s32 arg0) {
     func_00002000();
 }
@@ -1209,8 +1221,20 @@ INCLUDE_ASM("nonmatchings/paf", func_00008C68);
 
 INCLUDE_ASM("nonmatchings/paf", func_00008D44);
 
+#if FW_VERSION == 100
+extern "C" s32 hB5AC(void *, s32) __asm__("func_0000B5AC");
+extern "C" void h34880(s32, s32, s32 *) __asm__("func_00034880");
+void d8E00(char *p, paf::PhModel *m, s32 a2) __asm__("func_00008E00");
+void d8E00(char *p, paf::PhModel *m, s32 a2) {
+    s32 buf;
+    h34880(*(s32 *)(p + 0x50), a2, &buf);
+    if (__builtin_expect(buf != 0, 0)) {
+        m->SetModel((void *)hB5AC(p, buf), 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00008E00);
-
+#endif
 INCLUDE_ASM("nonmatchings/paf", func_00008E6C);
 
 #if FW_VERSION == 100
@@ -1558,7 +1582,15 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BEC8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void hF36A40(s32, s32, void *, void *) __asm__("func_00036A40");
+extern "C" void func_0000BC3C(char *p) {
+    s32 buf[2];
+    if (__builtin_expect(*(s32 *)(p + 0x1E0) == 0, 0)) hF36A40(*(s32 *)(p + 0x50), 0x400, p + 0x54, buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BC3C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1592,7 +1624,14 @@ void func_0000C0A0(struct Unk_func_0000C0A0_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void func_0000BCAC(char *p) {
+    s32 buf[2];
+    if (__builtin_expect(*(s32 *)(p + 0x1E0) == 0, 0)) hF36A40(*(s32 *)(p + 0x50), 0x500, p + 0x58, buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BCAC);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1626,7 +1665,14 @@ void func_0000C174(struct Unk_func_0000C174_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void func_0000BD1C(char *p) {
+    s32 buf[2];
+    if (__builtin_expect(*(s32 *)(p + 0x1E0) == 0, 0)) hF36A40(*(s32 *)(p + 0x50), 0x600, p + 0x5C, buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BD1C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -3436,20 +3482,77 @@ M2C_UNK *func_00011D68(void) {
 
 INCLUDE_ASM("nonmatchings/paf", func_00011D74);
 
+#if FW_VERSION == 100
+void d11E00(PSJSObject *self, psjsname const *n, PSJSValue const *v) __asm__("func_00011E00");
+void d11E00(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
+    char *c = *(char **)((char *)self + 0x1C);
+    s32 id = *(s32 *)n;
+    if (id != *(s32 *)(c + 0x170) && id != *(s32 *)(c + 0x174) && id != *(s32 *)(c + 0x178)) {
+        if (__builtin_expect(id != *(s32 *)(c + 0x17C), 0)) {
+            self->PSJSObject::SetAttr(*n, *v);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011E00);
 
+#endif
+#if FW_VERSION == 100
+void d11E60(PSJSObject *self, psjsname const *n) __asm__("func_00011E60");
+void d11E60(PSJSObject *self, psjsname const *n) {
+    char *c = *(char **)((char *)self + 0x1C);
+    s32 id = *(s32 *)n;
+    if (id != *(s32 *)(c + 0x170) && id != *(s32 *)(c + 0x174) && id != *(s32 *)(c + 0x178)) {
+        if (__builtin_expect(id != *(s32 *)(c + 0x17C), 0)) {
+            self->PSJSObject::DelAttr(*n);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011E60);
-
+#endif
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00011F54);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v00011854[] __asm__("D_0016F288");
+void d00011854(char *p, char *ctx, s32 x) __asm__("func_00011854");
+void d00011854(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v00011854;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x10C);
+    hDOM(*(s32 *)(p + 0x20), 0x400, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011854);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v00011F34[] __asm__("D_0016F288");
+void d00011F34(char *p, char *ctx, s32 x) __asm__("func_00011F34");
+void d00011F34(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v00011F34;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x10C);
+    hDOM(*(s32 *)(p + 0x20), 0x400, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011F34);
 
+#endif
 s32 func_00011FA8(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016EFF4;
 }
@@ -3530,10 +3633,42 @@ M2C_UNK *func_00012268(void) {
     return &D_0016F010;
 }
 
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v00012274[] __asm__("D_0016F218");
+void d00012274(char *p, char *ctx, s32 x) __asm__("func_00012274");
+void d00012274(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v00012274;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x114);
+    hDOM(*(s32 *)(p + 0x20), 0x800, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012274);
 
+#endif
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v000122E8[] __asm__("D_0016F218");
+void d000122E8(char *p, char *ctx, s32 x) __asm__("func_000122E8");
+void d000122E8(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v000122E8;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x114);
+    hDOM(*(s32 *)(p + 0x20), 0x800, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000122E8);
 
+#endif
 s32 func_0001235C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F020;
 }
@@ -3618,10 +3753,26 @@ M2C_UNK *func_000126BC(void) {
 
 INCLUDE_ASM("nonmatchings/paf", func_000126C8);
 
+#if FW_VERSION == 100
+extern "C" void func_00012784(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(*(char **)((char *)self + 0x1C) + 0x184), 0)) {
+        self->PSJSObject::SetAttr(*n, *v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012784);
 
+#endif
+#if FW_VERSION == 100
+extern "C" void func_000127C0(PSJSObject *self, psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(*(char **)((char *)self + 0x1C) + 0x184), 0)) {
+        self->PSJSObject::DelAttr(*n);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000127C0);
 
+#endif
 #if FW_VERSION == 100
 int PSJSPage::IsOpen() const {
     PafDispatchLock lock;
@@ -3692,11 +3843,43 @@ INCLUDE_ASM("nonmatchings/paf", func_00012B80);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v00012454[] __asm__("D_0016F1A8");
+void d00012454(char *p, char *ctx, s32 x) __asm__("func_00012454");
+void d00012454(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v00012454;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x11C);
+    hDOM(*(s32 *)(p + 0x20), 0x900, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012454);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v00012B68[] __asm__("D_0016F1A8");
+void d00012B68(char *p, char *ctx, s32 x) __asm__("func_00012B68");
+void d00012B68(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v00012B68;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x11C);
+    hDOM(*(s32 *)(p + 0x20), 0x900, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012B68);
 
+#endif
 s32 func_00012BDC(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F090;
 }
@@ -3796,11 +3979,43 @@ INCLUDE_ASM("nonmatchings/paf", func_00013030);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v000128FC[] __asm__("D_0016F138");
+void d000128FC(char *p, char *ctx, s32 x) __asm__("func_000128FC");
+void d000128FC(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v000128FC;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x124);
+    hDOM(*(s32 *)(p + 0x20), 0x600, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000128FC);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
+extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" void hDOM(s32, s32, void *) __asm__("PAF_Resource_DOMGetNodeTable");
+extern char v00013018[] __asm__("D_0016F138");
+void d00013018(char *p, char *ctx, s32 x) __asm__("func_00013018");
+void d00013018(char *p, char *ctx, s32 x) {
+    hObjCtor(p, ctx + 0xE8);
+    *(void **)p = v00013018;
+    *(s32 *)(p + 0x20) = x;
+    *(void **)(p + 0x1C) = ctx;
+    hVAssign(p + 0x14, ctx + 0x124);
+    hDOM(*(s32 *)(p + 0x20), 0x600, p + 0x24);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00013018);
 
+#endif
 s32 func_0001308C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F0BC;
 }

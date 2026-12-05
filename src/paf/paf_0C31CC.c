@@ -445,7 +445,15 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4AD8);
 
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4C10);
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+s32 func_0006C994(char *p, s32 i) __asm__("func_0006C994");
+s32 func_0006C994(char *p, s32 i) {
+    if (i < *(s32 *) (p + 0x1B8)) {
+        return (*(PafArray<s32> const *) (p + 0x1B4))[i];
+    }
+    return 0;
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_0006C994);
 #endif
 

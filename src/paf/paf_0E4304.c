@@ -188,7 +188,15 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE188);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void hA2128(void *) __asm__("func_000A2128");
+void d8A928(char *p) __asm__("func_0008A928");
+void d8A928(char *p) {
+    hA2128(*(void **)(p + 0x1E8));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
+#endif
 #endif
 
 #if FW_VERSION == 280
