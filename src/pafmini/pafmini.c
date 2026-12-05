@@ -2141,6 +2141,21 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16PlayAnimSequenceEPNS_8PhWidget
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View16StopAnimSequenceEPNS_8PhWidgetE);
+#elif FW_VERSION == 100
+extern "C" void f50EC(s32 a0, s32 a1) __asm__("func_000050EC");
+extern "C" void f50EC(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    func_0000A870(sp0, a0 + 0x44, (s32) &a1);
+    sp10[0] = 0;
+    if (sp0[0] != 0) {
+        _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(a1, 0x100004, 0, 0);
+        func_0000CBDC((struct Unk_func_0000CBDC_0 *) *(s32 *) (sp0[0] + 0x10));
+        sp20[0] = sp0[0];
+        func_0000A8A8(a0 + 0x44, sp20);
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_000050EC);
 #endif
@@ -2380,7 +2395,28 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void a8E10(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" s32 f8E10(char *self, s32 key, void *out) __asm__("func_00008E10");
+extern "C" s32 f8E10(char *self, s32 key, void *out) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 r;
+    sp0[0] = 0;
+    func_0000BBC0(sp10, (s32) (self + 0x1A4), (s32) &key);
+    r = 0;
+    s32 t = sp10[0];
+    sp10[0] = 0;
+    sp0[0] = t;
+    if (t) {
+        if (out) a8E10(out, (void *) (t + 0x10));
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00008E10);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
