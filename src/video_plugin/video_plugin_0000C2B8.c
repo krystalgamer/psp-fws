@@ -59,7 +59,11 @@ s32 func_0000C6DC(void *arg0, s32 *arg1) {
 
 void func_0000C780(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = arg1;
+#if FW_VERSION == 100
+    func_00012BF4(M2C_FIELD(arg0, s32 *, 0x18), arg1);
+#else
     func_00012BF4(M2C_FIELD(arg0, s32 *, 0x18));
+#endif
 }
 
 s32 func_0000C7A0(void *arg0) {
@@ -780,7 +784,7 @@ extern "C" s32 func_0000FB88(s32 a0, s32 a1) {
     return r;
 }
 
-s32 func_0000FBE0(s32 *arg0) {
+s32 func_0000FBE0(s32 *arg0, void *arg1) {
     s32 r = 0;
     s32 p = arg0[2];
     if (p) {
@@ -1553,7 +1557,23 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B54);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B90);
 
+#if FW_VERSION == 100
+void func_00012BF4(s32 obj, s32 arg1) {
+    void *p = *(void **) (obj + 0x20);
+    if (p != 0) {
+        switch (arg1) {
+        case 0:
+            func_00033BAC(p, arg1);
+            break;
+        case 1:
+            func_00033BAC(p, arg1);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012BF4);
+#endif
 
 void func_00012C38(s32 arg0, u8 arg1) {
     s32 p = *(s32 *)(arg0 + 0x20);
