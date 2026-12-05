@@ -135,5 +135,27 @@ void h15A2D8(void **arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A2D8);
 #endif
 
+#if FW_VERSION == 100
+void h15A330(void **list, void **node) __asm__("func_0015A330");
+void h15A330(void **list, void **node) {
+    if ((list == 0) | (node == 0))
+        return;
+    void **cur = *list;
+    void **prev = 0;
+    while (cur != 0) {
+        if (cur == node) {
+            if (prev != 0)
+                *prev = *cur;
+            else
+                *list = *cur;
+            node[1] = 0;
+            return;
+        }
+        prev = cur;
+        cur = (void **)*cur;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A330);
+#endif
 #endif

@@ -468,7 +468,24 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B9EC);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5428);
 #endif
 
+#if FW_VERSION == 100
+void hE8714(paf::PhWidget *) __asm__("func_000E8714");
+void hE8898(paf::PhWidget *) __asm__("func_000E8898");
+int hE54F4(paf::PhWidget *self, int id, float v) __asm__("func_000E54F4");
+int hE54F4(paf::PhWidget *self, int id, float v) {
+    if (id != 0x30)
+        return self->SetStyle(id, v);
+    int r = 0;
+    if (v > 0.0f) {
+        *(float *)((char *)self + 0x334) = v;
+        hE8714(self);
+        hE8898(self);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E54F4);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E528C);

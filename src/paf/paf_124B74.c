@@ -376,7 +376,21 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CDF5C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 h0C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) __asm__("func_000C961C");
+s32 h0C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
+    char *s = *(char **)(arg0 + 0xDB4);
+    *arg3 = 0;
+    *arg2 = 0;
+    *(s8 **)(s + 0x2C) = arg2;
+    if (func_0012592C((s32)s, 0x109, 0x10D, arg1, (s32)(*(s8 **)(arg0 + 0xDB4) + 0x3C4)) == 0 && *(s8 **)(s + 0x2C) != 0) {
+        *arg3 = *(s16 *)(s + 0x28);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000C961C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000C9694);
 #endif
@@ -527,7 +541,25 @@ s32 func_00125B30(void *arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 sceKernelPowerLock(s32);
+extern "C" s32 sceKernelPowerUnlock(s32);
+s32 hC9FC0(char *path, char *buf, s32 len) __asm__("func_000C9FC0");
+s32 hC9FC0(char *path, char *buf, s32 len) {
+    s32 w;
+    sceKernelPowerLock(0);
+    s32 fd = sceIoOpen(path, 0x602, 0x180);
+    w = 0;
+    if (fd >= 0) {
+        w = sceIoWrite(fd, buf, len);
+        sceIoClose(fd);
+    }
+    sceKernelPowerUnlock(0);
+    s32 c = w < len;
+    __asm__("" : "+r"(c));
+    return -c;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000C9FC0);
 #endif
 
