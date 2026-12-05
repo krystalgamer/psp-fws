@@ -429,6 +429,7 @@ public:
     s32 unk84;
     s32 unk88;
     s32 unk8C;
+    Class_0005F588();
     virtual ~Class_0005F588();
 };
 #endif

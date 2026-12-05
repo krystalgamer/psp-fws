@@ -15,7 +15,20 @@ void func_00039980(s32 arg0, s32 *arg1, s32 *arg2) {
     *arg2 = 1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039980", _ZN14Class_0005F588C2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039980", _ZN14Class_0005F588C1Ev);
+Class_0005F588::Class_0005F588() {
+    unk5C = -1;
+    unk60 = 0;
+    unk64 = 0;
+    unk68 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk74 = 0;
+    unk78 = 0;
+    unk7C = -1;
+    unk80 = -1;
+    unk84 = -1;
+    unk88 = 0xAC44;
+    unk8C = 0;
+    unk58 = 2;
+}
 #endif
