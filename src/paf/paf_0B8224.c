@@ -105,8 +105,8 @@ s32 func_000B87D0(void) {
 
 #if FW_VERSION == 100
 extern u8 vB8804[] __asm__("D_001A52C4");
-s32 dB8804(s32 *a, s32 *b) __asm__("func_000B8804");
-s32 dB8804(s32 *a, s32 *b) {
+extern "C" s32 func_000B8804(s32 *a, s32 *b);
+s32 func_000B8804(s32 *a, s32 *b) {
     *a = vB8804[8] - 0x80;
     *b = vB8804[9] - 0x80;
     return 1;
