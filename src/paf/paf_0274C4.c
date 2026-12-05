@@ -245,7 +245,19 @@ void func_00022654(void *arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+struct S2200C { char p[0x18]; PSJSContext const *ctx; char *arr; s32 n; };
+extern "C" void d2200C(S2200C *o, s32 i) __asm__("func_000226F0");
+extern "C" void d2200C(S2200C *o, s32 i) {
+    PSJSContext const &c = *o->ctx;
+    if (i >= 0 && i < *(s32 *) ((char *) o + 0x24)) {
+        PSJSValue *v = (PSJSValue *) (*(char **) ((char *) o + 0x20) + i * 4);
+        *v = PSJSValueImpl::NewFromPool(c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000226F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022748);
 
@@ -407,7 +419,19 @@ void func_00022C40(void *arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION == 100
+struct S225F8 { char p[0x18]; PSJSContext const *ctx; char *arr; s32 n; };
+extern "C" void d225F8(S225F8 *o, s32 i) __asm__("func_00022CDC");
+extern "C" void d225F8(S225F8 *o, s32 i) {
+    PSJSContext const &c = *o->ctx;
+    if (i >= 0 && i < *(s32 *) ((char *) o + 0x20)) {
+        PSJSValue *v = (PSJSValue *) (*(char **) ((char *) o + 0x1C) + i * 4);
+        *v = PSJSValueImpl::NewFromPool(c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022CDC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022D34);
 
