@@ -4014,11 +4014,9 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00010920);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-__asm__(".globl _ZTV16Class_00010920_2\n_ZTV16Class_00010920_2 = D_00010920 - 8\n");
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-__asm__(".globl _ZTV14Class_00010920\n_ZTV14Class_00010920 = D_00010920 - 8\n");
 #endif
 
 #if FW_VERSION >= 282
@@ -4032,7 +4030,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012214);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012220);
 
-__asm__(".globl _ZTV14Class_00012220\n_ZTV14Class_00012220 = D_00012220 - 8\n");
 #endif
 
 #if FW_VERSION >= 102
