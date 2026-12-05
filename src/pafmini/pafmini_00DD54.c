@@ -3542,7 +3542,30 @@ void func_00021194(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct V211 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void func_000211C8(V211 *v) {
+    PSJSValueImpl **d = v->d;
+    if (d) {
+        int i = 0;
+        for (; i < v->n; ) {
+            PSJSValueImpl **e = d + i;
+            PSJSValueImpl *p = e[0];
+            i++;
+            if (__builtin_expect(p != 0, 0)) {
+                p->DecRef();
+                d = v->d;
+            }
+        }
+        PSJSHeap::private_free(d);
+        v->d = 0;
+        v->n = 0;
+        v->cap = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000211C8);
+#endif
 
 #if FW_VERSION == 100
 struct R_1250 { int rc; };
@@ -3562,7 +3585,21 @@ extern "C" void f__1250(V_1250 *v, R_1250 **xp) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021250);
 #endif
 
+#if FW_VERSION == 100
+struct V212 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void g212DC(void *, int) __asm__("func_000218DC");
+extern "C" void func_000212DC(V212 *v) {
+    PSJSValueImpl **d = v->d; int n = v->n; PSJSValueImpl **e = d + n; PSJSValueImpl *r = e[-1];
+    if (__builtin_expect(r != 0, 0)) {
+        r->DecRef();
+    }
+    int m = v->n - 1;
+    v->n = m;
+    if (m < v->cap - 0x14) g212DC(v, v->cap - 0xA);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000212DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021358);
 
@@ -3654,7 +3691,25 @@ M2C_UNK *func_00021D68(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" int g21D74(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
+extern "C" void *n21D74(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
+extern "C" void a21D74(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" void b21D74(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
+extern "C" int func_00021D74(int *p, int *n, void *out) {
+    register int *ctx __asm__("$9") = (int *)p[6];
+    register int key __asm__("$8") = n[0];
+    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) {
+        if (__builtin_expect(key != ((int **)ctx)[0][0xB8 / 4], 0)) return g21D74(p, n, out);
+        if (out) b21D74(out, p + 7);
+        return 1;
+    }
+    if (out) a21D74(out, n21D74(ctx, p[9]));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021D74);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021E04);
 
@@ -4547,11 +4602,35 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027CF8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void func_00027440(void) {
+    if (D_0010F1BC == 0) {
+        D_0010F1C0 = sce_paf_private_malloc(D_0010DDEC);
+        D_0010F1C4 = Heap_Create(0, D_0010DDEC, D_0010F1C0);
+        D_0010F1C8 = 0;
+        D_0010F1CC = Heap_Alloc(D_0010F1C4, 0, 0x2800);
+    }
+    D_0010F1BC = D_0010F1BC + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027440);
+#endif
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_000274CC(void) {
+    if (D_0010F1BC == 0) {
+        D_0010F1C0 = sce_paf_private_malloc(D_0010DDEC);
+        D_0010F1C4 = Heap_Create(0, D_0010DDEC, D_0010F1C0);
+        D_0010F1C8 = 0;
+        D_0010F1CC = Heap_Alloc(D_0010F1C4, 0, 0x2800);
+    }
+    D_0010F1BC = D_0010F1BC + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000274CC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4640,7 +4719,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSHeap14private_mallocEj);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void *func_0002767C(unsigned int n) {
+    void *p = (void *) Heap_Alloc(D_0010F1C4, 0, n);
+    if (p == 0 && D_0010F1C8 == 0) {
+        D_0010F1C8 = 1;
+        Heap_Free(D_0010F1C4, 0, D_0010F1CC);
+        p = (void *) Heap_Alloc(D_0010F1C4, 0, n);
+    }
+    return p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002767C);
+#endif
 #endif
 
 #if FW_VERSION < 201
