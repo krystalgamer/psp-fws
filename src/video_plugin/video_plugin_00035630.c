@@ -30,8 +30,8 @@ s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
 INCLUDE_ASM("nonmatchings/video_plugin_00035630", func_00035888);
 
 #if FW_VERSION == 100
-extern "C" s32 q_35950(u8 *) __asm__("func_00035950");
-s32 q_35950(u8 *a) {
+extern "C" s32 func_00035950(u8 *);
+s32 func_00035950(u8 *a) {
     ((CMutex *)(a + 0x44))->Lock();
     volatile s32 *q = (volatile s32 *)(a + 0x108);
     *(s32 *)(a + 0x64) = (s32)(a + 0x60);

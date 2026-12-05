@@ -90,8 +90,8 @@ s32 func_00036384(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_000363C8_v100(s32 a0) __asm__("func_000363C8");
-s32 func_000363C8_v100(s32 a0) {
+extern "C" s32 func_000363C8(s32 a0);
+s32 func_000363C8(s32 a0) {
     s32 o = a0 + 0x44;
     func_0002C600_a(o);
     *(s32 *)(a0 + 0x64) = 1;
@@ -149,11 +149,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000365E0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 q_35950(void *) __asm__("func_00035950");
-extern "C" s32 q_3664C(u8 *) __asm__("func_0003664C");
-s32 q_3664C(u8 *a) {
+extern "C" s32 func_00035950(void *);
+extern "C" s32 func_0003664C(u8 *);
+s32 func_0003664C(u8 *a) {
     ((CMutex *)(a + 0x44))->Lock();
-    q_35950(*(void **)(a + 0x40));
+    func_00035950(*(void **)(a + 0x40));
     *(s32 *)(a + 0x84) = (s32)(a + 0x80);
     *(s32 *)(a + 0x64) = 2;
     *(s32 *)(a + 0x6C) = -1;
@@ -223,8 +223,8 @@ void func_00036994(s32 arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 vshVaudioChReserve(s32, s32, s32);
-extern "C" s32 v_r(s32, s32) __asm__("func_000369B0");
-extern "C" s32 v_r(s32 b0, s32 b1) {
+extern "C" s32 func_000369B0(s32, s32);
+extern "C" s32 func_000369B0(s32 b0, s32 b1) {
     char *a0 = (char *)b0;
     s32 r = 0;
     ((CMutex *)(a0 + 0x44))->Lock();
