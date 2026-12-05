@@ -29,7 +29,5 @@ INCLUDE_RODATA("nonmatchings/opening_plugin_crtend", D_00001638);
 
 INCLUDE_RODATA("nonmatchings/opening_plugin_crtend", D_00001648);
 
-__asm__(".globl _ZTVN3paf13MovieResourceE\n_ZTVN3paf13MovieResourceE = D_00001638 - 8\n");
-__asm__(".globl _ZTVN3paf12MiconPointeeE\n_ZTVN3paf12MiconPointeeE = D_00001648 - 8\n");
 #endif
 #endif
