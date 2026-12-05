@@ -93,6 +93,4 @@ s32 func_0001B9C4(void) {
 void func_0001B9E4(s32 arg0) {
     func_0001BA00(arg0, arg0 + 4);
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001BA00);
 #endif
