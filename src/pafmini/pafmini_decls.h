@@ -9271,6 +9271,52 @@ int sce_paf_private_fread(void *b, int sz, int n, void *fp);
 #if (FW_VERSION == 100)
 void func_000F3954(const char *b, int n);
 #endif
+extern u8 D_0010FA6C[];
+extern u8 D_001360DC[];
+extern u8 D_001360DE[];
+extern u8 D_001360E2[];
+extern u8 D_001360BE[];
+extern u8 D_00136AF6[];
+extern u8 D_0013628C[];
+extern u8 D_001360EC[];
+extern u8 D_001360E8[];
+extern u8 D_00137E1C[];
+extern u8 D_001365C8[];
+extern u8 D_001347FC[];
+extern u8 D_001362A4[];
+extern u8 D_001362A8[];
+extern u8 D_00138160[];
+extern u8 D_001348E0[];
+extern u8 D_00137FAE[];
+extern u8 D_00106A98[];
+extern u8 D_001348D6[];
+extern u8 D_00137F90[];
+extern u8 D_00137BF0[];
+extern u8 D_00135946[];
+extern u8 D_00135948[];
+extern u8 D_00135940[];
+extern u8 D_00134B5C[];
+extern u8 D_00135930[];
+extern u8 D_00136F36[];
+extern u8 D_00135950[];
+extern u8 D_00137F94[];
+extern u8 D_00134AEC[];
+extern u8 D_0013595E[];
+extern u8 D_00134A96[];
+extern u8 D_00134A94[];
+extern u8 D_00134A55[];
+extern u8 D_001349DB[];
+extern u8 D_00134961[];
+extern u8 D_00134AF8[];
+extern u8 D_001359D0[];
+extern u8 D_00134B00[];
+extern u8 D_001358EA[];
+extern u8 D_00135DA4[];
+extern u8 D_001359A0[];
+extern u8 D_001360D6[];
+extern u8 D_0013610C[];
+extern u8 D_001360F4[];
+extern u8 D_0013ABBC[];
 #ifdef __cplusplus
 }
 #endif

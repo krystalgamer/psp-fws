@@ -70,7 +70,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003316C);
 
 #if FW_VERSION == 100
 extern char *x33320p __asm__("D_000E15C4");
-extern s32 x33320n __asm__("D_000E15C8");
 extern "C" void *x33320m(u32) __asm__("sce_paf_private_malloc");
 extern "C" void x33320i(void *) __asm__("func_00033A7C");
 extern "C" s32 x33320c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
@@ -84,8 +83,8 @@ extern "C" s32 func_00033320(s32 n) {
         return 0;
     }
     x33320p = (char *)m;
-    x33320n = n;
-    for (s32 i = 0; i < x33320n; i++) {
+    D_000E15C8 = n;
+    for (s32 i = 0; i < D_000E15C8; i++) {
         x33320i(x33320p + (i << 3));
     }
     s32 s = x33320c(D_000D6B8C, 0x100, 1, 1, 0);
@@ -110,7 +109,7 @@ extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" s32 func_000333D8(void) {
     s32 i;
     void *p;
-    for (i = 0; i < x33320n; i++) {
+    for (i = 0; i < D_000E15C8; i++) {
         p = x335a(x33320p + i * 8, 0);
         if (p != 0) do {
             u8 *e = (u8 *)x335b(p);
@@ -155,7 +154,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003350C);
 #if FW_VERSION == 100
 extern "C" s32 func_000335A0(void) {
     s32 i;
-    for (i = 0; i < x33320n; i++) {
+    for (i = 0; i < D_000E15C8; i++) {
         u8 *e = (u8 *)x335b(x335a(x33320p + i * 8, 0));
         if (e) {
             switch (*(u32 *)((u8 *)e + 0x18)) {

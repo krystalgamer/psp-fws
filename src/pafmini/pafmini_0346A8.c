@@ -19,13 +19,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", InputDevice_PspPad_DisableAnalog);
 
 #if FW_VERSION == 100
 struct I4E { s32 a, b; };
-extern s32 g_i4 __asm__("D_000E1648");
 extern I4E t_i4[13] __asm__("D_000E06C0");
 extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f);
 
 extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f) {
     s32 p = 0x2000, q = 0x4000;
-    g_i4 = f;
+    D_000E1648 = f;
     if (f) {
         p = 0x4000;
         q = 0x2000;
@@ -124,15 +123,13 @@ s32 func_00034834(void) {
 #if FW_VERSION == 100
 extern "C" void hI3(void (*)(void)) __asm__("InputDevice_PspHprm_SetDigitalHandler");
 extern "C" void fI3(void) __asm__("func_00034834");
-extern s32 g_i3a __asm__("D_000E1664");
-extern s32 g_i3d __asm__("D_000E1684");
 extern "C" s32 dI3(void) __asm__("func_0003483C");
 
 extern "C" s32 dI3(void) {
-    g_i3a = 0;
+    D_000E1664 = 0;
     D_000E1668 = 0;
     for (u32 i = 0; i < 6; i++) D_000E166C[i] = 0;
-    g_i3d = 0;
+    D_000E1684 = 0;
     hI3(fI3);
     return 1;
 }
@@ -1364,7 +1361,6 @@ extern "C" void *nw__0003E954(unsigned) __asm__("_Znwj");
 extern "C" void *rc__0003E954(void *, void *) __asm__("func_0000AC60");
 extern "C" int sceDisplaySetMode(int, int, int);
 extern "C" void e__0003E954(void *) __asm__("func_0003EA60");
-extern char Dq_E17B4_0003E954[] __asm__("D_000E17B4");
 extern char Dq_75B0_0003E954[] __asm__("D_000D75B0");
 extern "C" void func_0003E954(char **t);
 
@@ -1372,7 +1368,7 @@ extern "C" void func_0003E954(char **t) {
     *t = Dq_75B0_0003E954;
     void *p = nw__0003E954(0x7C);
     func_000A80E4(p, 0x1E0, 0x110, 3, 2, 0x64, 0);
-    rc__0003E954(Dq_E17B4_0003E954, p);
+    rc__0003E954(((char*)&D_000E17B4), p);
     sceDisplaySetMode(0, 0x1E0, 0x110);
     e__0003E954(t);
 }
@@ -4372,11 +4368,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004922C);
 extern "C" void c49358a(void) __asm__("func_00067028");
 extern "C" void c49358b(void *, void *) __asm__("func_000509A0");
 extern "C" void c49358c(void *) __asm__("func_00050A30");
-extern void *x49358h __asm__("D_0010FA6C");
 extern "C" s32 func_00049358(void *a, void *b);
 
 extern "C" s32 func_00049358(void *a, void *b) {
-    x49358h = a;
+    (*(void **)D_0010FA6C) = a;
     c49358a();
     void *g = D_0010FA50;
     if (__builtin_expect(!g, 1)) {
@@ -4393,7 +4388,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049358);
 #endif
 
 #if FW_VERSION == 100
-extern s32 x493D4e __asm__("D_0010FA6C");
 extern "C" void x493D4a(void *) __asm__("func_0006793C");
 extern "C" s32 func_000493D4(void);
 
@@ -4404,7 +4398,7 @@ extern "C" s32 func_000493D4(void) {
     }
     D_0010FA50 = 0;
     func_00067078();
-    x493D4e = 0;
+    (*(s32*)D_0010FA6C) = 0;
     func_0005913C();
     return 0;
 }
