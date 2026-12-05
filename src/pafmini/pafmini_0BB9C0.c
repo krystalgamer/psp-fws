@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -619,7 +620,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF0D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_atan2f);
 
+#if FW_VERSION == 100
+extern "C" float dBF1EC(float x) __asm__("func_000BF1EC");
+extern "C" float dBF1EC(float x) {
+    float x2 = x * x;
+    float x3 = x2 * x;
+    float x5 = x3 * x * x;
+    float x7 = x5 * x * x;
+    float x9 = x7 * x * x;
+    float x11 = x9 * x * x;
+    return x - x3 * 0.1666666716f + x5 * 0.008333333768f - x7 * 0.0001984127011f + x9 * 2.755731884e-06f - x11 * 2.505210794e-08f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF1EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sinf);
 
