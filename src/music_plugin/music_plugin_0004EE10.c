@@ -22,7 +22,16 @@ s32 func_0004EE18(void *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EE10", func_0004EE64);
+extern "C" s32 func_000302B0(s32);
+extern "C" s32 func_0004EE64(void *arg0) {
+    s32 t = func_000302B0(M2C_FIELD(arg0, s32 *, 0x28));
+    register s32 r __asm__("$5");
+    if (t == 0 || (r = 4, t != 0x0A1FAFFD) && (r = -1, t == 0x0A1FAFFF)) {
+        D_00063134 = (s32)arg0;
+        r = 0;
+    }
+    return r;
+}
 
 s32 func_0004EEC0(void *arg0) {
     s32 temp_v0;

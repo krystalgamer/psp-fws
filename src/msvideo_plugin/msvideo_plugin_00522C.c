@@ -6461,7 +6461,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016DBC);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016E78);
 
+#if FW_VERSION == 100
+extern "C" s32 q_f(char *a0, s32 *a1) __asm__("func_00016F20");
+extern "C" s32 q_f(char *a0, s32 *a1) {
+    register s32 *s __asm__("$6") = a1;
+    register s32 t0 __asm__("$5") = s[0];
+    *(s32 *)(a0 + 0x950) = t0;
+    *(s32 *)(a0 + 0x954) = s[1];
+    *(s32 *)(a0 + 0x958) = s[2];
+    register char *vt __asm__("$7") = **(char ***)(a0 + 0x76C);
+    (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + 0x76C));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x76C) + 0x48))(*(char **)(a0 + 0x76C), *(s32 *)(a0 + 0x954));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x76C) + 0x4C))(*(char **)(a0 + 0x76C), *(s32 *)(a0 + 0x958));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016F20);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
