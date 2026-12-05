@@ -83,7 +83,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8660);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_001057D8);
 
-__asm__(".globl _ZTV14Class_001057D8\n_ZTV14Class_001057D8 = D_001057D8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D874C);
 
@@ -431,7 +430,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8970);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8990);
 
-__asm__(".globl _ZTV14Class_000D8990\n_ZTV14Class_000D8990 = D_000D8990 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8A74);
 
@@ -564,7 +562,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8BE8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8BF8);
 
-__asm__(".globl _ZTV14Class_000D8BF8\n_ZTV14Class_000D8BF8 = D_000D8BF8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105D50);
 

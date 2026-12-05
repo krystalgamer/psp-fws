@@ -1221,8 +1221,6 @@ s32 paf::PhWidget::WidgetType() {
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7F58);
 
-__asm__(".globl _ZTV14Class_000D7F58\n_ZTV14Class_000D7F58 = D_000D7F58 - 8\n");
-__asm__(".globl _ZTVN3paf7PhTimerE\n_ZTVN3paf7PhTimerE = D_000D7F58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D7F68);
 
@@ -2064,7 +2062,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D8174);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D8188);
 
-__asm__(".globl _ZTV14Class_000D8188\n_ZTV14Class_000D8188 = D_000D8188 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D8258);
 
@@ -2842,7 +2839,6 @@ extern "C" void func_0005B1F0(char *self) {
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D8450);
 
-__asm__(".globl _ZTV14Class_000D8450\n_ZTV14Class_000D8450 = D_000D8450 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D8520);
 
@@ -3083,13 +3079,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00076094);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00105610);
 
-__asm__(".globl _ZTV14Class_00105610\n_ZTV14Class_00105610 = D_00105610 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_001056E0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_000D8678);
 
-__asm__(".globl _ZTV14Class_000D8678\n_ZTV14Class_000D8678 = D_000D8678 - 8\n");
 
 void func_0007610C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
