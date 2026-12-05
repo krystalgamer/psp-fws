@@ -275,9 +275,39 @@ void func_00102494(s32 *arg0, s32 arg1) {
     func_0010259C();
 }
 
+#if FW_VERSION == 100
+void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
+void a_256C(void *) __asm__("func_0010256C");
+void *h1024B4(void **self, void *v) __asm__("func_001024B4");
+void *h1024B4(void **self, void *v) {
+    if (*self != v) {
+        if (*self != 0)
+            a_Rel(*self);
+        *self = v;
+        a_256C(self);
+    }
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001024B4);
+#endif
 
+#if FW_VERSION == 100
+void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
+void a_259C(void *) __asm__("func_0010259C");
+void *h102510(void **self, void *v) __asm__("func_00102510");
+void *h102510(void **self, void *v) {
+    if (*self != v) {
+        if (*self != 0)
+            a_Rel(*self);
+        *self = v;
+        a_259C(self);
+    }
+    return self;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102510);
+#endif
 
 #if FW_VERSION == 100
 void h10256C(paf::MiconPointee **p) __asm__("func_0010256C");
@@ -411,7 +441,17 @@ s32 func_00103094(s32 arg0) {
     return func_00153090(M2C_FIELD(arg0, Unk_func_00153090_0 **, 0x1C));
 }
 
+#if FW_VERSION == 100
+s32 a_3164(void *) __asm__("func_00153164");
+void a_2E8C(void *, void *, float) __asm__("func_00152E8C");
+void h1030B0(char *self, void *b, float x) __asm__("func_001030B0");
+void h1030B0(char *self, void *b, float x) {
+    *(s32 *)(self + 0x20) = a_3164(*(void **)(self + 0x1C));
+    a_2E8C(*(void **)(self + 0x1C), b, x);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001030B0);
+#endif
 
 s32 func_00103104(s32 arg0) {
     return func_00152EC0(M2C_FIELD(arg0, Unk_func_00152EC0_0 **, 0x1C));
