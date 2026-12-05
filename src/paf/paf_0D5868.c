@@ -249,7 +249,18 @@ float func_000D61B0(float f) { if (f >= Dk_) return Dk_; if (f <= 0.0f) return 0
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 #endif
 
+#if FW_VERSION == 100
+extern const float k_e3 __asm__("D_00199A84");
+extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
+extern "C" float pE3(float x) __asm__("func_000D61E8");
+extern "C" float pE3(float x) {
+    if (x >= k_e3) return k_e3;
+    if (x <= 0.0f) return 0.0f;
+    return hE3(x);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61E8);
+#endif
 
 #if FW_VERSION == 100
 extern float Dk2_ __asm__("D_00199A88");

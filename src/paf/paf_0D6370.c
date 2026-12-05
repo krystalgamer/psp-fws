@@ -301,7 +301,18 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9368);
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9404);
 
+#if FW_VERSION == 100
+extern const u32 d_k_f2[1] __asm__("D_0012E0D0") = {0x3F800000};
+extern const float k_f2 __asm__("D_0012E0D0");
+extern "C" void pF2(char **o, float *p, s32 unused, float *v) __asm__("func_000D9498");
+extern "C" void pF2(char **o, float *p, s32 unused, float *v) {
+    float t = p[4];
+    typedef void (*Fn)(void *, float, s32);
+    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (k_f2 - t) + v[4] * t, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9498);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D94E0);
 

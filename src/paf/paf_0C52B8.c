@@ -186,9 +186,35 @@ void func_0006D25C(u32 a, u32 b, u32 c, u32 d) { D_001397A0_x[0] = a; D_001397A0
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006D25C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 pH3b(s32) __asm__("func_0006DAD8");
+extern "C" void pB3b(u32 *d, u32 *s) __asm__("func_0006D290");
+extern "C" void pB3b(u32 *d, u32 *s) {
+    d[2] = s[2];
+    d[0] = 0;
+    d[3] = s[3];
+    d[1] = 0;
+    d[4] = s[4];
+    pH3b((s32)d);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006D290);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 pH3(s32) __asm__("func_0006DAD8");
+extern "C" void pB3(u32 *d, u32 *s) __asm__("func_0006D2C8");
+extern "C" void pB3(u32 *d, u32 *s) {
+    d[2] = s[2];
+    d[0] = 0;
+    d[3] = s[3];
+    d[1] = 0;
+    d[4] = s[4];
+    pH3((s32)d);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006D2C8);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1306,7 +1332,21 @@ void func_000C99E0(struct Unk_func_000C99E0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" float pA1(char *p) __asm__("func_000C9A10");
+extern "C" float pA1(char *p) {
+    float v[8];
+    float f = 0.0f;
+    if (*(s32 *)(p + 0x98)) {
+        f = *(float *)(*(char **)(p + 0xEC) + 0x54);
+        v[1] = f;
+    }
+    __asm__ volatile("" : : "r"(v));
+    return f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9A10);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C9A34);
 

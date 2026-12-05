@@ -309,7 +309,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00016734);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern const u32 d_k_c3[1] __asm__("D_000FF5F4") = {0x3F800000};
+extern const float k_c3 __asm__("D_000FF5F4");
+extern "C" float dC3(float x) __asm__("func_0003A538");
+extern "C" float dC3(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < k_c3) r = k_c3 - x;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A538);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A56C);
 

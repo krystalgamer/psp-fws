@@ -86,9 +86,37 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BBAAC);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BBB38);
 
+#if FW_VERSION == 100
+extern const u32 d_k_c4b[1] __asm__("D_001316CC") = {0x3C638E39};
+extern const float k_c4b __asm__("D_001316CC");
+extern "C" float pC4b(char *p, s32 *err, float f) __asm__("func_000BBBC4");
+extern "C" float pC4b(char *p, s32 *err, float f) {
+    *err = 0;
+    if (p == 0) {
+        *err = 0x80460002;
+        return 0.0f;
+    }
+    return f * *(float *)(p + 0x38) * k_c4b;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BBBC4);
+#endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_c4[1] __asm__("D_001316D0") = {0x3C638E39};
+extern const float k_c4 __asm__("D_001316D0");
+extern "C" float pC4(char *p, s32 *err, float f) __asm__("func_000BBBF8");
+extern "C" float pC4(char *p, s32 *err, float f) {
+    *err = 0;
+    if (p == 0) {
+        *err = 0x80460002;
+        return 0.0f;
+    }
+    return f * *(float *)(p + 0x3C) * k_c4;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BBBF8);
+#endif
 
 #if FW_VERSION == 100
 s32 func_000BAF50(u8 *p, u16 v) __asm__("func_000BAF50");

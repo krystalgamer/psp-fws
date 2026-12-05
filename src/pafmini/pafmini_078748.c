@@ -1649,7 +1649,21 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000373B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0003743C);
 
+#if FW_VERSION == 100
+extern const u32 d_k_c4[1] __asm__("D_00107FF4") = {0x3C638E39};
+extern const float k_c4 __asm__("D_00107FF4");
+extern "C" float dC4(char *p, s32 *err, float f) __asm__("func_000374C8");
+extern "C" float dC4(char *p, s32 *err, float f) {
+    *err = 0;
+    if (p == 0) {
+        *err = 0x80460002;
+        return 0.0f;
+    }
+    return f * *(float *)(p + 0x38) * k_c4;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374FC);
 
