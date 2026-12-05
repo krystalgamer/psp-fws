@@ -3377,7 +3377,26 @@ s32 func_000205D4_v100(s32 a0, S34 *a1) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000205D4);
 #endif
 
+#if FW_VERSION == 100
+struct Blk34 { s32 w[13]; };
+extern "C" s32 q_20634(u8 *, Blk34 *) __asm__("func_00020634");
+extern "C" s32 q_20634(u8 *a, Blk34 *b) {
+    s32 r = 1;
+    if (b != 0) {
+        *(Blk34 *)(a + 0x7A0) = *b;
+        void **o = *(void ***)(a + 0x768);
+        u32 v = ((u32 (*)(void *))((void **)*o)[2])(o);
+        r = 0;
+        if (v < (u32)b->w[0]) {
+            a[0x7D0] = 0;
+            r = 1;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020634);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 q_g(char *a0, s32 *a1) __asm__("func_000206DC");
