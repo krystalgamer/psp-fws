@@ -4,7 +4,7 @@
 
 #if FW_VERSION == 100
 extern s32 D_001A53FC;
-extern const char D_00199138[0x18] __asm__("D_00199138") = "phi_manager";
+extern const char D_00199138[0x18] = "phi_manager";
 
 extern "C" void func_000C315C(void) {
     s32 temp_v0;

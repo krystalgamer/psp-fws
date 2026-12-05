@@ -38,19 +38,19 @@ extern "C" int g_CE4E4(unsigned char *p, int k, int *out) {
     return 0;
 }
 
-extern "C" float g_C64A0(float) __asm__("func_000C64A0");
-extern "C" float g_C64D0(float) __asm__("func_000C64D0");
+extern "C" float func_000C64A0(float);
+extern "C" float func_000C64D0(float);
 extern "C" int g_CE548(unsigned char *p, int k, float *out) __asm__("func_000CE548");
 extern "C" int g_CE548(unsigned char *p, int k, float *out) {
     float v;
     switch (k) {
     case 20: v = *(float *)(p + 0x10); break;
     case 27: v = *(float *)(p + 0x50); break;
-    case 28: v = g_C64A0(*(float *)(p + 0x68)); break;
-    case 29: v = g_C64A0(*(float *)(p + 0x6C)); break;
-    case 30: v = g_C64A0(*(float *)(p + 0x70)); break;
-    case 31: v = g_C64A0(*(float *)(p + 0x74)); break;
-    case 32: v = g_C64D0(*(float *)(p + 0x78)); break;
+    case 28: v = func_000C64A0(*(float *)(p + 0x68)); break;
+    case 29: v = func_000C64A0(*(float *)(p + 0x6C)); break;
+    case 30: v = func_000C64A0(*(float *)(p + 0x70)); break;
+    case 31: v = func_000C64A0(*(float *)(p + 0x74)); break;
+    case 32: v = func_000C64D0(*(float *)(p + 0x78)); break;
     default: return -1;
     }
     *out = v;
@@ -75,8 +75,8 @@ extern "C" int g_CE5EC(unsigned char *p, int k, V4 *out) {
 }
 
 extern "C" void g_CDBF8(unsigned char *, int) __asm__("func_000CDBF8");
-extern "C" int g_CE728(unsigned char *p, int k, unsigned char v) __asm__("func_000CE728");
-extern "C" int g_CE728(unsigned char *p, int k, unsigned char v) {
+extern "C" int func_000CE728(unsigned char *p, int k, unsigned char v);
+extern "C" int func_000CE728(unsigned char *p, int k, unsigned char v) {
     switch (k) {
     case 13: p[0xC] = v; break;
     case 33:
@@ -119,8 +119,8 @@ extern "C" int g_CE7E4(unsigned char *p, int k, int v) {
 extern "C" void g_C5E5C(unsigned char *, float) __asm__("func_000C5E5C");
 extern "C" float g_C6480(unsigned char *) __asm__("func_000C6480");
 extern "C" void g_D0CD4(unsigned char *) __asm__("func_000D0CD4");
-extern "C" float g_C6500(float) __asm__("func_000C6500");
-extern "C" float g_C6530(float) __asm__("func_000C6530");
+extern "C" float func_000C6500(float);
+extern "C" float func_000C6530(float);
 extern "C" int g_CE8C4(unsigned char *p, int k, float v) __asm__("func_000CE8C4");
 extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
     switch (k) {
@@ -135,19 +135,19 @@ extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
         }
         break;
     }
-    case 28: *(float *)(p + 0x68) = g_C6500(v); g_CDBF8(p, 0); break;
-    case 29: *(float *)(p + 0x6C) = g_C6500(v); g_CDBF8(p, 0); break;
-    case 30: *(float *)(p + 0x70) = g_C6500(v); g_CDBF8(p, 0); break;
-    case 31: *(float *)(p + 0x74) = g_C6500(v); g_CDBF8(p, 0); break;
-    case 32: *(float *)(p + 0x78) = g_C6530(v); g_D0CD4(p); g_CDBF8(p, 2); break;
+    case 28: *(float *)(p + 0x68) = func_000C6500(v); g_CDBF8(p, 0); break;
+    case 29: *(float *)(p + 0x6C) = func_000C6500(v); g_CDBF8(p, 0); break;
+    case 30: *(float *)(p + 0x70) = func_000C6500(v); g_CDBF8(p, 0); break;
+    case 31: *(float *)(p + 0x74) = func_000C6500(v); g_CDBF8(p, 0); break;
+    case 32: *(float *)(p + 0x78) = func_000C6530(v); g_D0CD4(p); g_CDBF8(p, 2); break;
     default: return -1;
     }
     return 0;
 }
 
 vec4 clamp4(const vec4 &, float, float);
-extern const float k_CE9D0a __asm__("D_0012DCD0");
-extern const float k_CE9D0b __asm__("D_0012DCD4");
+extern const float D_0012DCD0;
+extern const float D_0012DCD4;
 extern "C" int g_CE9D0(unsigned char *p, int k, vec4 *in) __asm__("func_000CE9D0");
 extern "C" int g_CE9D0(unsigned char *p, int k, vec4 *in) {
     switch (k) {
@@ -158,21 +158,21 @@ extern "C" int g_CE9D0(unsigned char *p, int k, vec4 *in) {
         g_D0CD4(p);
         break;
     }
-    case 37: *(vec4 *)(p + 0x90) = clamp4(*in, 0.0f, k_CE9D0a); break;
-    case 38: *(vec4 *)(p + 0xA0) = clamp4(*in, 0.0f, k_CE9D0a); break;
-    case 40: *(vec4 *)(p + 0xC0) = clamp4(*in, 0.0f, k_CE9D0a); break;
-    case 41: *(vec4 *)(p + 0xD0) = clamp4(*in, 0.0f, k_CE9D0a); break;
+    case 37: *(vec4 *)(p + 0x90) = clamp4(*in, 0.0f, D_0012DCD0); break;
+    case 38: *(vec4 *)(p + 0xA0) = clamp4(*in, 0.0f, D_0012DCD0); break;
+    case 40: *(vec4 *)(p + 0xC0) = clamp4(*in, 0.0f, D_0012DCD0); break;
+    case 41: *(vec4 *)(p + 0xD0) = clamp4(*in, 0.0f, D_0012DCD0); break;
     case 42: {
-        vec4 t = clamp4(*in, 0.0f, k_CE9D0a);
-        unsigned r = (int)(t.x * k_CE9D0b);
-        r |= (int)(t.y * k_CE9D0b) << 8;
-        r |= (int)(t.z * k_CE9D0b) << 16;
-        r |= (int)(t.w * k_CE9D0b) << 24;
+        vec4 t = clamp4(*in, 0.0f, D_0012DCD0);
+        unsigned r = (int)(t.x * D_0012DCD4);
+        r |= (int)(t.y * D_0012DCD4) << 8;
+        r |= (int)(t.z * D_0012DCD4) << 16;
+        r |= (int)(t.w * D_0012DCD4) << 24;
         *(unsigned *)(p + 0x164) = r;
         break;
     }
     case 44: *(V4 *)(p + 0xF0) = *(V4 *)in; break;
-    case 45: *(vec4 *)(p + 0x100) = clamp4(*in, 0.0f, k_CE9D0a); break;
+    case 45: *(vec4 *)(p + 0x100) = clamp4(*in, 0.0f, D_0012DCD0); break;
     default: return -1;
     }
     return 0;
@@ -261,11 +261,11 @@ block_3:
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CFCB0);
 
-extern s32 y4B5D0a __asm__("D_001397E8");
+extern s32 D_001397E8;
 extern "C" void y4B5D0b(char *) __asm__("func_000D0D3C");
-extern "C" s32 y4B5D0c(char *self, u32 n) __asm__("func_000CFD10");
+extern "C" s32 func_000CFD10(char *self, u32 n);
 
-extern "C" s32 y4B5D0c(char *self, u32 n) {
+extern "C" s32 func_000CFD10(char *self, u32 n) {
     if (*(u32 *)(self + 0x184) & 0x20) return -2;
     if (n == 0) return 0;
     u32 cur = *(u32 *)(self + 0x158);
@@ -273,15 +273,15 @@ extern "C" s32 y4B5D0c(char *self, u32 n) {
     if (lim < cur + n) n = lim - cur;
     *(u32 *)(self + 0x158) = cur + n;
     y4B5D0b(self);
-    y4B5D0a = 0;
+    D_001397E8 = 0;
     return n;
 }
 
 s32 a_func_000D0D3C(...) __asm__("func_000D0D3C");
 
-u32 h0CFD84(void *arg0, u32 arg1) __asm__("func_000CFD84");
+extern "C" u32 func_000CFD84(void *arg0, u32 arg1);
 
-u32 h0CFD84(void *arg0, u32 arg1) {
+u32 func_000CFD84(void *arg0, u32 arg1) {
     u32 temp_v1;
     u32 var_s0;
 
@@ -379,7 +379,7 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_00077998);
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D1390);
 
 void *m000D14B0_(u32) __asm__("sce_paf_private_malloc2");
-void func_000D14B0(void **a) __asm__("func_000D14B0");
+extern "C" void func_000D14B0(void **a);
 void func_000D14B0(void **a) { a[1] = 0; void **n = (void **)m000D14B0_(12); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
 
 extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
@@ -420,7 +420,7 @@ void ***func_000D1798(void ***arg0, struct Unk_func_000D1798_1 *arg1, void **arg
 }
 
 extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
-void func_000D1800(Hd *p, s32 *q) __asm__("func_000D1800");
+extern "C" void func_000D1800(Hd *p, s32 *q);
 
 void func_000D1800(Hd *p, s32 *q) {
     Nd *n = (Nd *)hmalloc2(0xC);
@@ -454,9 +454,9 @@ extern "C" LIter_D1880 *func_000D1880(LIter_D1880 *ret, LList_D1880 *list, LIter
 }
 
 s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
-void h0D1910(void *arg0) __asm__("func_000D1910");
+extern "C" void func_000D1910(void *arg0);
 
-void h0D1910(void *arg0) {
+void func_000D1910(void *arg0) {
     M2C_UNK *temp_v0;
     M2C_UNK *var_v1;
     void *temp_s0;
@@ -600,9 +600,9 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007A028);
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007A2F8);
 
 extern "C" void q1_D3CB4(void *, s32) __asm__("func_000D49D0");
-extern "C" s32 q2_D3CB4(u32 *t, u32 x, s32 unused, u32 y) __asm__("func_000D3CB4");
+extern "C" s32 func_000D3CB4(u32 *t, u32 x, s32 unused, u32 y);
 
-extern "C" s32 q2_D3CB4(u32 *t, u32 x, s32 unused, u32 y) {
+extern "C" s32 func_000D3CB4(u32 *t, u32 x, s32 unused, u32 y) {
     s32 r = t[7] < x;
     if (x < t[8]) t[8] += y;
     if (x < t[7]) t[7] += y;
@@ -679,14 +679,14 @@ void func_0007B0E4(void) {
     }
 }
 
-extern void *g7B134 __asm__("D_00139804");
-extern "C" void h781BC(void *) __asm__("func_000781BC");
-void func_0007B134() __asm__("func_0007B134");
+extern void *D_00139804;
+extern "C" void func_000781BC(void *);
+extern "C" void func_0007B134();
 
 void func_0007B134() {
-    void *s = g7B134;
-    if (__builtin_expect(s != 0, 0)) { h781BC(s); ::operator delete(s); }
-    g7B134 = 0;
+    void *s = D_00139804;
+    if (__builtin_expect(s != 0, 0)) { func_000781BC(s); ::operator delete(s); }
+    D_00139804 = 0;
 }
 
 void func_0007B184(void) {
@@ -753,7 +753,7 @@ void func_0007B43C(void *arg0) {
 }
 
 void fr0007B44C_(void *) __asm__("sce_paf_private_free2");
-void func_0007B44C(s32 *p) __asm__("func_0007B44C");
+extern "C" void func_0007B44C(s32 *p);
 void func_0007B44C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr0007B44C_(q); } }
 
 void free2_1(void *) __asm__("sce_paf_private_free2");
@@ -777,9 +777,9 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007B4E0);
 
 struct V7B5D8 { void **d; int n; int cap; };
 extern "C" void hgr7B5D8(V7B5D8 *, int) __asm__("func_000D4F84");
-void d7B5D8(V7B5D8 *a, void **x) __asm__("func_0007B5D8");
+extern "C" void func_0007B5D8(V7B5D8 *a, void **x);
 
-void d7B5D8(V7B5D8 *a, void **x) {
+void func_0007B5D8(V7B5D8 *a, void **x) {
     if (a->cap < a->n + 1) hgr7B5D8(a, a->cap + 10);
     void **p = &a->d[a->n];
     if (p) *p = *x;
@@ -821,10 +821,10 @@ extern "C" void gr_000D4F84(V_000D4F84 *a, int n) {
     a->cap = n;
 }
 
-extern "C" void c_A4810(void *, s32, s32, s32) __asm__("func_000BF2C4");
+extern "C" void func_000BF2C4(void *, s32, s32, s32);
 extern "C" void c_50EC8(void *, void *) __asm__("func_000D5608");
 extern "C" s32 c_Sema(char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
-extern "C" void c_A46F8(void *, void *, void *) __asm__("func_000BF1AC");
+extern "C" void func_000BF1AC(void *, void *, void *);
 extern "C" char D_001999F0[], D_001999FC[];
 struct S_677D0 {
     char *vt;
@@ -838,38 +838,38 @@ struct S_677D0 {
 
 extern "C" void func_0007B88C(S_677D0 *self, s32 a1) {
     char t[16];
-    c_A4810(self, a1, 0x1000, 0);
+    func_000BF2C4(self, a1, 0x1000, 0);
     self->vt = (char *)&D_00199A10;
     c_50EC8(self->f8, t);
     c_50EC8(self->f14, t);
     self->f20 = 0;
     self->f24 = c_Sema(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
-    c_A46F8(self->f28, sp_, D_001999FC);
+    func_000BF1AC(self->f28, sp_, D_001999FC);
     self->f30 = 0;
 }
 
-extern "C" void xD50E0x(S_677D0 *self, s32 a1) __asm__("func_000D50E0");
+extern "C" void func_000D50E0(S_677D0 *self, s32 a1);
 
-extern "C" void xD50E0x(S_677D0 *self, s32 a1) {
+extern "C" void func_000D50E0(S_677D0 *self, s32 a1) {
     char t[16];
-    c_A4810(self, a1, 0x1000, 0);
+    func_000BF2C4(self, a1, 0x1000, 0);
     self->vt = (char *)&D_00199A10;
     c_50EC8(self->f8, t);
     c_50EC8(self->f14, t);
     self->f20 = 0;
     self->f24 = c_Sema(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
-    c_A46F8(self->f28, sp_, D_001999FC);
+    func_000BF1AC(self->f28, sp_, D_001999FC);
     self->f30 = 0;
 }
 
-extern "C" void hBF480(char *) __asm__("func_000BF480");
-s32 func_000D5170(char *p) __asm__("func_000D5170");
+extern "C" void func_000BF480(char *);
+extern "C" s32 func_000D5170(char *p);
 
 s32 func_000D5170(char *p) {
     PafSemaLock l((s32 *)(p + 0x24));
-    hBF480(p);
+    func_000BF480(p);
     return 1;
 }
 
@@ -903,7 +903,7 @@ void h0D5608(void *p) {
 }
 
 extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
-void func_000D5644(s32 *p) __asm__("func_000D5644");
+extern "C" void func_000D5644(s32 *p);
 
 void func_000D5644(s32 *p) {
     if (__builtin_expect(p[1] != 0, 0)) {
@@ -919,7 +919,7 @@ void func_000D5644(s32 *p) {
 }
 
 extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
-void func_000D56A0(Hd *p, s32 *q) __asm__("func_000D56A0");
+extern "C" void func_000D56A0(Hd *p, s32 *q);
 
 void func_000D56A0(Hd *p, s32 *q) {
     Nd *n = (Nd *)hmalloc2(0xC);

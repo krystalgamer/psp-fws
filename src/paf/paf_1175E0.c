@@ -89,8 +89,8 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE408);
 #if FW_VERSION == 100
 extern const u32 d_BE488[1] __asm__("D_001316D8") = {0x3F7FBE77};
 extern const float k_BE488 __asm__("D_001316D8");
-extern "C" s32 dBE488(float a, float b) __asm__("func_000BE488");
-extern "C" s32 dBE488(float a, float b) {
+extern "C" s32 func_000BE488(float a, float b);
+extern "C" s32 func_000BE488(float a, float b) {
     register float r __asm__("$f0");
     if (a < b) r = a / b; else r = b / a;
     return r > k_BE488;
@@ -280,11 +280,11 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_00110004);
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BEB2C);
 
 #if FW_VERSION == 100
-void f67500(void *, s32, u8 *) __asm__("func_00167500");
-u32 func_000BEC68(void *a) __asm__("func_000BEC68");
+extern "C" void func_00167500(void *, s32, u8 *);
+extern "C" u32 func_000BEC68(void *a);
 u32 func_000BEC68(void *a) {
     u8 b[32];
-    f67500(a, 0x10, b);
+    func_00167500(a, 0x10, b);
     return b[0] << 24 | b[2] << 16 | b[4] << 8 | b[6];
 }
 #else

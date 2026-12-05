@@ -313,8 +313,8 @@ extern "C" void y556C4d(s32) __asm__("sceGuEnable");
 extern "C" void y556C4e(s32) __asm__("sceGuDisable");
 extern "C" void y556C4a(void) __asm__("func_00069608");
 extern "C" s32 y556C4b(void *, float, float, float, float) __asm__("func_0011D2A8");
-extern "C" s32 y556C4c(char *self, void **o, float *v) __asm__("func_00069740");
-extern "C" s32 y556C4c(char *self, void **o, float *v) {
+extern "C" s32 func_00069740(char *self, void **o, float *v);
+extern "C" s32 func_00069740(char *self, void **o, float *v) {
     y556C4a();
     if (*o) {
         if (y556C4b(*o, v[0], v[1], v[2], v[3]) == 0) {
@@ -345,8 +345,8 @@ void p_3D330(int) __asm__("func_00069608");
 int q_3D330(void *, float, float, float, float) __asm__("func_0011D2A8");
 void ge_3D330(int) __asm__("sceGuEnable");
 void gd_3D330(int) __asm__("sceGuDisable");
-int func_000C1A2C_s(int a, void **p) __asm__("func_000C1A2C");
-int func_000C1A2C_s(int a, void **p) {
+extern "C" int func_000C1A2C(int a, void **p);
+int func_000C1A2C(int a, void **p) {
     p_3D330(a);
     void *o = *p;
     if (o && !q_3D330(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
@@ -388,13 +388,13 @@ struct R000C2410 { float a, b, c, d[3], pad[2]; };
 struct O000C2410 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C2410 r[3][8]; };
 extern const u32 dk000C2410[1] __asm__("D_0012D640") = {0x3F800000};
 extern const float kk000C2410 __asm__("D_0012D640");
-extern "C" void xa000C2410(void *) __asm__("func_00069820");
-extern "C" void xb000C2410(void *) __asm__("func_000C2B64");
-extern char xv000C2410[] __asm__("D_001990A8");
-extern "C" void xc000C2410(O000C2410 *o) __asm__("func_000C2410");
-extern "C" void xc000C2410(O000C2410 *o) {
-    xa000C2410(o);
-    o->vt = xv000C2410;
+extern "C" void func_00069820(void *);
+extern "C" void func_000C2B64(void *);
+extern char D_001990A8[];
+extern "C" void func_000C2410(O000C2410 *o);
+extern "C" void func_000C2410(O000C2410 *o) {
+    func_00069820(o);
+    o->vt = D_001990A8;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
         for (s32 j = 0; j < 3; j++) {
@@ -414,7 +414,7 @@ extern "C" void xc000C2410(O000C2410 *o) {
         o->r[1][i].c = kk000C2410;
         o->r[0][i].c = kk000C2410;
     }
-    xb000C2410(o);
+    func_000C2B64(o);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
@@ -425,13 +425,13 @@ struct R000C24C8 { float a, b, c, d[3], pad[2]; };
 struct O000C24C8 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C24C8 r[3][8]; };
 extern const u32 dk000C24C8[1] __asm__("D_0012D644") = {0x3F800000};
 extern const float kk000C24C8 __asm__("D_0012D644");
-extern "C" void xa000C24C8(void *) __asm__("func_00069820");
-extern "C" void xb000C24C8(void *) __asm__("func_000C2B64");
-extern char xv000C24C8[] __asm__("D_001990A8");
-extern "C" void xc000C24C8(O000C24C8 *o) __asm__("func_000C24C8");
-extern "C" void xc000C24C8(O000C24C8 *o) {
-    xa000C24C8(o);
-    o->vt = xv000C24C8;
+extern "C" void func_00069820(void *);
+extern "C" void func_000C2B64(void *);
+extern char D_001990A8[];
+extern "C" void func_000C24C8(O000C24C8 *o);
+extern "C" void func_000C24C8(O000C24C8 *o) {
+    func_00069820(o);
+    o->vt = D_001990A8;
     o->n68 = 3;
     for (s32 i = 0; i < 8; i++) {
         for (s32 j = 0; j < 3; j++) {
@@ -451,7 +451,7 @@ extern "C" void xc000C24C8(O000C24C8 *o) {
         o->r[1][i].c = kk000C24C8;
         o->r[0][i].c = kk000C24C8;
     }
-    xb000C24C8(o);
+    func_000C2B64(o);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C24C8);

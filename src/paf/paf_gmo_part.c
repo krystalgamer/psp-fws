@@ -217,14 +217,14 @@ SceGmoMesh *func_00155B34( SceGmoChunk *chunk )
 
 #if FW_VERSION == 100
 void a_5D04(void) __asm__("func_00155D04");
-void a_1E1C(void *) __asm__("func_00151E1C");
+void func_00151E1C(void *);
 void func_00155BC0(SceGmoMesh *mesh) {
     s32 *p = (s32 *)mesh;
     if (p != 0) {
         p[1] = p[1] - 1;
         if (p[1] == 0) {
             a_5D04();
-            a_1E1C(p);
+            func_00151E1C(p);
         }
     }
 }

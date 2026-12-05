@@ -18,7 +18,7 @@ void func_000B8194(struct Unk_func_000B8194_0 *arg0, M2C_UNK *arg1) {
 }
 
 #if FW_VERSION == 100
-s32 func_000B81AC(u8 *p) __asm__("func_000B81AC");
+extern "C" s32 func_000B81AC(u8 *p);
 s32 func_000B81AC(u8 *p) {
     s32 n = 0;
     u8 *q = *(u8 **) p;

@@ -7,9 +7,9 @@
 void a_36C60(void *, int) __asm__("func_000494E4");
 void b_36C60(void *) __asm__("func_00049E00");
 void c_36C60(void *, int, void *, void *) __asm__("func_00043554");
-void func_00036C60_s(char *p) __asm__("func_00036C60");
+extern "C" void func_00036C60(char *p);
 
-void func_00036C60_s(char *p) {
+void func_00036C60(char *p) {
     int y[4];
     int x;
     *(int *)p = 0;
@@ -29,9 +29,9 @@ void func_00036C60_s(char *p) {
 void a_422EC(void *, int) __asm__("func_000494E4");
 void b_422EC(void *) __asm__("func_00049E00");
 void c_422EC(void *, int, void *, void *) __asm__("func_00043554");
-void func_000422EC_s(char *p) __asm__("func_000422EC");
+extern "C" void func_000422EC(char *p);
 
-void func_000422EC_s(char *p) {
+void func_000422EC(char *p) {
     int y[4];
     int x;
     *(int *)p = 0;
