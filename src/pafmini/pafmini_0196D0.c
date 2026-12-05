@@ -686,7 +686,20 @@ extern "C" void n2_3CA98(char *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CA98);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void n1_3CAFC(void *) __asm__("func_000021EC");
+extern "C" void n2_3CAFC(char *t) __asm__("func_0003CAFC");
+extern "C" void n2_3CAFC(char *t) {
+    *(void **)t = &D_000FF7E8;
+    s32 ***o = *(s32 ****)(t + 0x18);
+    if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
+    n1_3CAFC(t + 4);
+    *(void **)t = &D_000FF5D8;
+    _ZdlPv(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CAFC);
+#endif
 
 s32 func_0003CB68(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 temp_v0;

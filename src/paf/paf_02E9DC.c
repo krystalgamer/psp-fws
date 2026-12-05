@@ -1300,7 +1300,23 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00037BC8);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void u1_31C84(u8 *, s32) __asm__("func_0002F9B4");
+extern "C" s32 u3_31C84(u8 *) __asm__("sce_paf_private_strlen");
+extern "C" void u4_31C84(void *, u16 *) __asm__("_ZN10psjsstringC1EPKt");
+extern "C" void *u2_31C84(void *t) __asm__("func_00031C84");
+extern "C" void *u2_31C84(void *t) {
+    u8 buf[64];
+    u16 w[64];
+    u1_31C84(buf, 0x3F);
+    s32 n = u3_31C84(buf) + 1;
+    for (s32 i = 0; i < n; i++) w[i] = buf[i];
+    u4_31C84(t, w);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031C84);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031CF4);
 

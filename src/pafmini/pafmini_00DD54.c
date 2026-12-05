@@ -6150,7 +6150,23 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue7ToFloatEv);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031524);
 
+#if FW_VERSION == 100
+extern "C" void u1_315A0(u8 *, s32) __asm__("func_0002F2D0");
+extern "C" s32 u3_315A0(u8 *) __asm__("sce_paf_private_strlen");
+extern "C" void u4_315A0(void *, u16 *) __asm__("_ZN10psjsstringC1EPKt");
+extern "C" void *u2_315A0(void *t) __asm__("func_000315A0");
+extern "C" void *u2_315A0(void *t) {
+    u8 buf[64];
+    u16 w[64];
+    u1_315A0(buf, 0x3F);
+    s32 n = u3_315A0(buf) + 1;
+    for (s32 i = 0; i < n; i++) w[i] = buf[i];
+    u4_315A0(t, w);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000315A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031610);
 

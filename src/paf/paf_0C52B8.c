@@ -793,11 +793,63 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C72AC);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7358);
 
+#if FW_VERSION == 100
+extern "C" void s1_C7404(void *) __asm__("func_000C8C9C");
+extern "C" void s2_C7404(void *) __asm__("func_000C8C20");
+extern "C" void s3_C7404(void *) __asm__("func_00001DB4");
+extern "C" void s4_C7404(char *t) __asm__("func_000C7404");
+extern "C" void s4_C7404(char *t) {
+    *(void **)t = &D_00199230;
+    s1_C7404(t + 0x1A0);
+    s2_C7404(t + 0x190);
+    s2_C7404(t + 0x180);
+    s2_C7404(t + 0x170);
+    s2_C7404(t + 0x160);
+    s2_C7404(t + 0x150);
+    s3_C7404(t + 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7404);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void s1_C7470(void *) __asm__("func_000C8C9C");
+extern "C" void s2_C7470(void *) __asm__("func_000C8C20");
+extern "C" void s3_C7470(void *) __asm__("func_00001DB4");
+extern "C" void s4_C7470(char *t) __asm__("func_000C7470");
+extern "C" void s4_C7470(char *t) {
+    *(void **)t = &D_00199230;
+    s1_C7470(t + 0x1A0);
+    s2_C7470(t + 0x190);
+    s2_C7470(t + 0x180);
+    s2_C7470(t + 0x170);
+    s2_C7470(t + 0x160);
+    s2_C7470(t + 0x150);
+    s3_C7470(t + 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7470);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void s1_C74DC(void *) __asm__("func_000C8C9C");
+extern "C" void s2_C74DC(void *) __asm__("func_000C8C20");
+extern "C" void s3_C74DC(void *) __asm__("func_00001DB4");
+extern "C" void s4_C74DC(char *t) __asm__("func_000C74DC");
+extern "C" void s4_C74DC(char *t) {
+    *(void **)t = &D_00199230;
+    s1_C74DC(t + 0x1A0);
+    s2_C74DC(t + 0x190);
+    s2_C74DC(t + 0x180);
+    s2_C74DC(t + 0x170);
+    s2_C74DC(t + 0x160);
+    s2_C74DC(t + 0x150);
+    s3_C74DC(t + 4);
+    _ZdlPv(t);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C74DC);
+#endif
 
 #if FW_VERSION < 282
 void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
