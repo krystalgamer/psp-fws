@@ -53,7 +53,36 @@ s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     return temp_s0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 q_250D4(s32) __asm__("func_0002C600");
+extern "C" s32 q_250F0(s32) __asm__("func_0002C61C");
+extern "C" void q_21BA8(s32, s32) __asm__("func_000363C8");
+extern "C" s32 func_000375EC(u8 *a0) {
+    s32 p44;
+    q_250D4((s32)(a0 + 0x58));
+    register s32 one __asm__("$5") = 1;
+    s32 s = *(s32 *)(a0 + 0x60);
+    if (s == one) goto L50;
+    if (s < 2) {
+        if (s == 0) {
+            *(volatile s32 *)(a0 + 0x60) = 2;
+            p44 = *(s32 *)(a0 + 0x44);
+            a0[0x80] = 0;
+            *(volatile s32 *)(a0 + 0x7C) = one;
+            q_21BA8(p44, one);
+            *(s32 *)(a0 + 0x70) = 0;
+            *(s32 *)(a0 + 0xC8) = 0;
+L50:
+            *(volatile s32 *)(a0 + 0x60) = 2;
+            if (((volatile u8 *)a0)[0x80] != 0) a0[0x80] = 0;
+        }
+    }
+    q_250F0((s32)(a0 + 0x58));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000375EC);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037684);
 
