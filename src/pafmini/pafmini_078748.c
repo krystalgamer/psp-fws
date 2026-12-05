@@ -3063,7 +3063,23 @@ extern "C" Q_D330 *fn_D330(Q_D330 *r, float const *e) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D330);
 #endif
 
+#if FW_VERSION == 100
+extern "C" float cs_D440(float) __asm__("sce_paf_private_cosf");
+extern "C" float sn_D440(float) __asm__("sce_paf_private_sinf");
+struct Q_D440 { float x, y, z, w; };
+extern "C" void ax_D440(Q_D440 *) __asm__("func_0008A790");
+extern "C" Q_D440 *ml_D440(Q_D440 *, const Q_D440 *, float) __asm__("_ZmlRK4vec4f");
+extern "C" Q_D440 *func_0008D440(Q_D440 *r, float ang) {
+    Q_D440 v;
+    float h = ang * 0.5f;
+    ax_D440(&v);
+    ml_D440(r, &v, sn_D440(h));
+    r->w = cs_D440(h);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D440);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D4A4);
 
@@ -4079,9 +4095,51 @@ extern "C" void sceCccSetCTable_s203(s32 a, s32 b) { g_15939BB8(); g_8D736C8F(b)
 INCLUDE_ASM("nonmatchings/pafmini_078748", sceCccSetCTable);
 #endif
 
+#if FW_VERSION == 100
+extern u16 *D_000E2128;
+extern u16 *D_000E212C;
+extern u16 *D_000E2130;
+extern s32 D_000E2134;
+extern "C" void scePaf_15939BB8(u16 *p) {
+    D_000E2128 = p;
+    if (p != 0) {
+        u32 n = p[2];
+        u16 *q = p + 3;
+        D_000E212C = q;
+        D_000E2130 = q + n * 3;
+        D_000E2134 = n;
+    } else {
+        D_000E212C = 0;
+        D_000E2130 = 0;
+        D_000E2134 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", scePaf_15939BB8);
+#endif
 
+#if FW_VERSION == 100
+extern u16 *D_000E2138;
+extern u16 *D_000E213C;
+extern u16 *D_000E2140;
+extern s32 D_000E2144;
+extern "C" void scePaf_8D736C8F(u16 *p) {
+    D_000E2138 = p;
+    if (p != 0) {
+        u32 n = p[2];
+        u16 *q = p + 3;
+        D_000E213C = q;
+        D_000E2140 = q + n * 3;
+        D_000E2144 = n;
+    } else {
+        D_000E213C = 0;
+        D_000E2140 = 0;
+        D_000E2144 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", scePaf_8D736C8F);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", sceCccStrlenSJIS);

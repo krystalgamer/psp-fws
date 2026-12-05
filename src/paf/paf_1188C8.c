@@ -638,7 +638,23 @@ extern "C" Q_D330 *fn_D330(Q_D330 *r, float const *e) {
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011B9B4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" float cs_BAC4(float) __asm__("sce_paf_private_cosf");
+extern "C" float sn_BAC4(float) __asm__("sce_paf_private_sinf");
+struct Q_BAC4 { float x, y, z, w; };
+extern "C" void ax_BAC4(Q_BAC4 *) __asm__("func_00118E14");
+extern "C" Q_BAC4 *ml_BAC4(Q_BAC4 *, const Q_BAC4 *, float) __asm__("_ZmlRK4vec4f");
+extern "C" Q_BAC4 *func_0011BAC4(Q_BAC4 *r, float ang) {
+    Q_BAC4 v;
+    float h = ang * 0.5f;
+    ax_BAC4(&v);
+    ml_BAC4(r, &v, sn_BAC4(h));
+    r->w = cs_BAC4(h);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BAC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011BB28);
 

@@ -1140,7 +1140,27 @@ s32 h124830(char *arg0, char *arg1) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124830);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_001248A0(s32 *self, s32 *out) {
+    s32 cnt = self[0x182];
+    s32 r = 3;
+    if (cnt != 0) {
+        s32 head = self[0x181];
+        s32 cap = self[0x183];
+        r = 0;
+        s32 *d = (s32 *)(head * 12 + (s32)self);
+        out[0] = d[0];
+        out[1] = d[1];
+        out[2] = d[2];
+        s32 m = (head + 1) % cap;
+        self[0x182] = cnt - 1;
+        self[0x181] = m;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD5E0);
