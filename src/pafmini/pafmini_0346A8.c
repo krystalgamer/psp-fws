@@ -3686,7 +3686,17 @@ void func_000488EC(float arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048908);
 
+#if FW_VERSION == 100
+extern "C" void ph489(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
+extern "C" void a3EDF4(void *) __asm__("func_0003EDF4");
+extern "C" void func_000489A4(u32 type, s32 a, s32 b, s32 c) {
+    u32 ev[8];
+    ph489(ev, type, 0x100000, 0, a, b, c, 0);
+    a3EDF4(ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000489A4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void xEvC1_PS(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
