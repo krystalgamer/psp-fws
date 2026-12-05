@@ -67,7 +67,28 @@ s32 func_0004352C(struct Unk_func_0004352C_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct V43554 { int *d; int n; int cap; };
+extern "C" void *mal43554(int) __asm__("sce_paf_private_malloc2");
+extern "C" void func_00043554(V43554 *v, int n, int *val) {
+    int *p = (int *) mal43554(n * 4);
+    v->cap = n;
+    v->d = p;
+    v->n = n;
+    if (n > 0) {
+        int *q = p;
+        int c = n;
+        do {
+            if (q)
+                *q = *val;
+            c--;
+            q++;
+        } while (c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043554);
+#endif
 
 #if FW_VERSION == 100
 void fr000435C8_(void *) __asm__("sce_paf_private_free2");
