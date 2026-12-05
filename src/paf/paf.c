@@ -3933,7 +3933,24 @@ void func_000117C0(void **arg0) {
     _ZN8PSJSHeap12private_freeEPv(var_a0);
 }
 
+#if FW_VERSION == 100
+struct N10B74 { N10B74 *next; N10B74 *prev; };
+struct L10B74 { N10B74 *head; s32 count; };
+extern "C" void *m10B74(u32) __asm__("func_00027D60");
+extern "C" void v10B74(void *, void *) __asm__("func_00011708");
+extern "C" void func_00011818(L10B74 *l, void *val) {
+    N10B74 *n = (N10B74 *) m10B74(0x1C);
+    char *p = (char *) n + 8;
+    if (p) v10B74(p, val);
+    n->next = l->head;
+    l->count++;
+    n->prev = l->head->prev;
+    l->head->prev->next = n;
+    l->head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011818);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_00011948);
@@ -3943,7 +3960,24 @@ INCLUDE_ASM("nonmatchings/paf", func_00011948);
 INCLUDE_ASM("nonmatchings/paf", func_000118A4);
 #endif
 
+#if FW_VERSION == 100
+struct N10C00 { N10C00 *next; N10C00 *prev; };
+struct L10C00 { N10C00 *head; s32 count; };
+extern "C" void *m10C00(u32) __asm__("func_00027D60");
+extern "C" void v10C00(void *, void *) __asm__("func_00011708");
+extern "C" void func_00011940(L10C00 *l, void *val) {
+    N10C00 *n = (N10C00 *) m10C00(0x1C);
+    char *p = (char *) n + 8;
+    if (p) v10C00(p, val);
+    n->next = l->head->next;
+    l->count++;
+    n->prev = l->head;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00011940);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void f2_119CC(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");

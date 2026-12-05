@@ -501,9 +501,36 @@ void func_00031784(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031784);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002F188(s32 *t, void *src, s32 n) {
+    t[0] = 0;
+    t[1] = n;
+    char *buf = (char *) PSJS_Malloc(n * 2 + 2);
+    t[2] = (s32) buf;
+    if (__builtin_expect(buf != 0, 0)) {
+        sce_paf_private_memcpy(buf, src, t[1] * 2);
+        ((u16 *) t[2])[t[1]] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F188);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00031878(void *tt, unsigned short const *src, s32 n) {
+    s32 *t = (s32 *) tt;
+    t[0] = 0;
+    t[1] = n;
+    char *buf = (char *) PSJS_Malloc(n * 2 + 2);
+    t[2] = (s32) buf;
+    if (__builtin_expect(buf != 0, 0)) {
+        sce_paf_private_memcpy(buf, src, t[1] * 2);
+        ((u16 *) t[2])[t[1]] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031878);
+#endif
 
 void func_0002F270(struct Unk_func_0003191C_0 *arg0) {
     s32 temp_v0;
