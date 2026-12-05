@@ -2086,9 +2086,61 @@ extern "C" int fn_7315C(O_7315C *t, unsigned sel, int a, int b) {
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD57C);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD630);
+#if FW_VERSION == 100
+s32 a_func_000FDB34(...) __asm__("func_000FDB34");
 
+void h0FD630(void *arg0, s32 arg1) __asm__("func_000FD630");
+void h0FD630(void *arg0, s32 arg1) {
+    extern M2C_UNK D_0016EE58;
+    extern M2C_UNK D_0019BB70;
+    s32 *arg0w = (s32 *)arg0;
+
+    s32 *q = (s32 *)((char *)arg0 + 8);
+    q[0] = (s32)&D_0016EE58;
+    arg0w[1] = arg1;
+    q[0] = (s32)&D_0016EE58;
+    q[3] = 0x01110140;
+    q[1] = 1;
+    q[4] = 0;
+    q[2] = 1;
+    arg0w[0] = (s32)&D_0019BB70;
+    arg0w[7] = 0;
+    arg0w[8] = 0;
+    arg0w[9] = 0;
+    a_func_000FDB34((s32) arg0, 0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD630);
+#endif
+
+#if FW_VERSION == 100
+s32 a_func_000FDB34(...) __asm__("func_000FDB34");
+
+void h0FD6A8(void *arg0, s32 arg1) __asm__("func_000FD6A8");
+void h0FD6A8(void *arg0, s32 arg1) {
+    extern M2C_UNK D_0016EE58;
+    extern M2C_UNK D_0019BB70;
+    s32 *arg0w = (s32 *)arg0;
+
+    s32 *q = (s32 *)((char *)arg0 + 8);
+    q[0] = (s32)&D_0016EE58;
+    arg0w[1] = arg1;
+    q[0] = (s32)&D_0016EE58;
+    q[3] = 0x01110140;
+    q[1] = 1;
+    q[4] = 0;
+    q[2] = 1;
+    arg0w[0] = (s32)&D_0019BB70;
+    arg0w[7] = 0;
+    arg0w[8] = 0;
+    arg0w[9] = 0;
+    a_func_000FDB34((s32) arg0, 0);
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s8 *, 0xC) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD6A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FD720);
 
