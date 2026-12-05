@@ -1415,7 +1415,6 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D010);
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D014);
 
 #if FW_VERSION < 282
-__asm__(".globl _ZTV14Class_0005D014\n_ZTV14Class_0005D014 = D_0005D014 - 8\n");
 #else
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D020);
 
@@ -1487,7 +1486,6 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D164);
 #endif
 
 #if FW_VERSION < 270
-__asm__(".globl _ZTV14Class_0005D164\n_ZTV14Class_0005D164 = D_0005D164 - 8\n");
 #endif
 
 #if FW_VERSION >= 282
@@ -1499,7 +1497,6 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000463E4);
 #if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D2D0);
 
-__asm__(".globl _ZTV16Class_0005D2D0_2\n_ZTV16Class_0005D2D0_2 = D_0005D2D0 - 8\n");
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
@@ -1603,11 +1600,9 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D2D0);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-__asm__(".globl _ZTV16Class_0005D2D0_2\n_ZTV16Class_0005D2D0_2 = D_0005D2D0 - 8\n");
 #endif
 
 #if FW_VERSION < 282
-__asm__(".globl _ZTV14Class_0005D2D0\n_ZTV14Class_0005D2D0 = D_0005D2D0 - 8\n");
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION >= 282
@@ -1615,15 +1610,12 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D2F0);
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 350
-__asm__(".globl _ZTV16Class_0005D2F0_3\n_ZTV16Class_0005D2F0_3 = D_0005D2F0 - 8\n");
 #endif
 
 #if (FW_VERSION >= 282 && FW_VERSION < 330) || FW_VERSION >= 350
-__asm__(".globl _ZTV16Class_0005D2F0_2\n_ZTV16Class_0005D2F0_2 = D_0005D2F0 - 8\n");
 #endif
 
 #if FW_VERSION < 270
-__asm__(".globl _ZTV14Class_0005D2F0\n_ZTV14Class_0005D2F0 = D_0005D2F0 - 8\n");
 #endif
 
 #if (FW_VERSION >= 282 && FW_VERSION < 330) || FW_VERSION >= 350
@@ -1952,18 +1944,14 @@ void func_0003B664(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D3B0);
 
 #if FW_VERSION >= 350
-__asm__(".globl _ZTV16Class_0005D3B0_2\n_ZTV16Class_0005D3B0_2 = D_0005D3B0 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_0005D3B0\n_ZTV14Class_0005D3B0 = D_0005D3B0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D450);
 
-__asm__(".globl _ZTV14Class_0005D450\n_ZTV14Class_0005D450 = D_0005D450 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D4E8);
 
-__asm__(".globl _ZTV14Class_0005D4E8\n_ZTV14Class_0005D4E8 = D_0005D4E8 - 8\n");
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_00046590);
@@ -2512,7 +2500,6 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004B3AC);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5C8);
 
-__asm__(".globl _ZTV14Class_0005D5C8\n_ZTV14Class_0005D5C8 = D_0005D5C8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D5E8);
 
@@ -2568,11 +2555,9 @@ Class_0005D700::~Class_0005D700() {
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D698);
 
-__asm__(".globl _ZTV14Class_0005D698\n_ZTV14Class_0005D698 = D_0005D698 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6C8);
 
-__asm__(".globl _ZTV14Class_0005D6C8\n_ZTV14Class_0005D6C8 = D_0005D6C8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6E0);
 
@@ -2706,17 +2691,14 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D6F4);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D700);
 
-__asm__(".globl _ZTV14Class_0005D700\n_ZTV14Class_0005D700 = D_0005D700 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D738);
 
-__asm__(".globl _ZTV14Class_0005D738\n_ZTV14Class_0005D738 = D_0005D738 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D758);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D778);
 
-__asm__(".globl _ZTV14Class_0005D778\n_ZTV14Class_0005D778 = D_0005D778 - 8\n");
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004DF28);
 
@@ -3035,23 +3017,19 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7A4);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7B0);
 
-__asm__(".globl _ZTV14Class_0005D7B0\n_ZTV14Class_0005D7B0 = D_0005D7B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7C8);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D7E0);
 
-__asm__(".globl _ZTV14Class_0005D7E0\n_ZTV14Class_0005D7E0 = D_0005D7E0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D800);
 
-__asm__(".globl _ZTV14Class_0005D800\n_ZTV14Class_0005D800 = D_0005D800 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D820);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D840);
 
-__asm__(".globl _ZTV14Class_0005D840\n_ZTV14Class_0005D840 = D_0005D840 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D860);
 
@@ -3059,15 +3037,12 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D868);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D878);
 
-__asm__(".globl _ZTV14Class_0005D878\n_ZTV14Class_0005D878 = D_0005D878 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D8A0);
 
-__asm__(".globl _ZTV14Class_0005D8A0\n_ZTV14Class_0005D8A0 = D_0005D8A0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D8C0);
 
-__asm__(".globl _ZTV14Class_0005D8C0\n_ZTV14Class_0005D8C0 = D_0005D8C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D8E8);
 
@@ -3075,11 +3050,9 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D908);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D918);
 
-__asm__(".globl _ZTV14Class_0005D918\n_ZTV14Class_0005D918 = D_0005D918 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D948);
 
-__asm__(".globl _ZTV14Class_0005D948\n_ZTV14Class_0005D948 = D_0005D948 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_03F278", D_0005D968);
 

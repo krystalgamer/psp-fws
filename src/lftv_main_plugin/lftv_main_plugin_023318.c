@@ -74,7 +74,6 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_0005A718);
 #endif
 
 #if FW_VERSION < 270
-__asm__(".globl _ZTV14Class_0005A718\n_ZTV14Class_0005A718 = D_0005A718 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000237A0);
@@ -163,7 +162,6 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_000241C8);
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_00043D80);
 
-__asm__(".globl _ZTV16Class_00043D80_2\n_ZTV16Class_00043D80_2 = D_00043D80 - 8\n");
 #endif
 
 #if FW_VERSION == 260
@@ -177,7 +175,6 @@ INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_00043CC8);
 #if FW_VERSION < 270
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_00043CD8);
 
-__asm__(".globl _ZTV14Class_00043CD8\n_ZTV14Class_00043CD8 = D_00043CD8 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_00024294);
@@ -288,7 +285,6 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0002242C);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_0005A850);
 
-__asm__(".globl _ZTV16Class_0005A850_2\n_ZTV16Class_0005A850_2 = D_0005A850 - 8\n");
 #endif
 
 #if FW_VERSION == 260
@@ -302,7 +298,6 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0001F0CC);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_00043D80);
 
-__asm__(".globl _ZTV14Class_00043D80\n_ZTV14Class_00043D80 = D_00043D80 - 8\n");
 #endif
 
 #if FW_VERSION < 270
@@ -339,7 +334,6 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0002012C_v260);
 
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_00043D80);
 
-__asm__(".globl _ZTV14Class_00043D80\n_ZTV14Class_00043D80 = D_00043D80 - 8\n");
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_023318", func_0001F354);
 #endif
@@ -367,5 +361,4 @@ Class_0005A850_2::~Class_0005A850_2() {
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/lftv_main_plugin_023318", D_0005A850);
 
-__asm__(".globl _ZTV16Class_0005A850_2\n_ZTV16Class_0005A850_2 = D_0005A850 - 8\n");
 #endif
