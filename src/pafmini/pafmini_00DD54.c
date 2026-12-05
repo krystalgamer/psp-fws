@@ -5695,7 +5695,23 @@ extern "C" PSJSValue *d2CF08(PSJSValue *o, S2CF08 *x) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002CF08);
 #endif
 
+#if FW_VERSION == 100
+extern "C" int g2CF54(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
+extern "C" void *n2CF54(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
+extern "C" void a2CF54(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
+extern "C" int func_0002CF54(int *p, int *n, void *out) {
+    int *ctx = (int *)p[6];
+    int key = n[0];
+    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return g2CF54(p, n, out);
+    if (out) {
+        int *q = (int *)p[7];
+        a2CF54(out, n2CF54(ctx, q ? q[1] : 0));
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002CF54);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void g_0002CFCC(void *, void *, void *) __asm__("_ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue");
