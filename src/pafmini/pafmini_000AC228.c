@@ -1051,7 +1051,85 @@ s32 func_00095FCC(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct X95FD4Ev { u16 type; u16 s; s32 a; s32 b; };
+extern "C" s32 x95fd4pop(void *, X95FD4Ev *) __asm__("func_0009621C");
+extern "C" s32 x95fd4(u8 *self) __asm__("func_00095FD4");
+extern "C" s32 x95fd4(u8 *self) {
+    s32 i, r;
+    X95FD4Ev raw, ev;
+    for (i = 0; i < 100; i++) {
+        r = x95fd4pop(self + 0x100, &raw);
+        if (r != 0) break;
+        ev = raw;
+        switch (ev.type) {
+        case 0:
+            break;
+        case 1:
+            (*(void (**)(u8 *))(self + 0xD40))(self);
+            break;
+        case 2:
+            (*(void (**)(u8 *))(self + 0xD44))(self);
+            break;
+        case 3:
+            (*(void (**)(u8 *, u32))(self + 0xD4C))(self, ev.s);
+            break;
+        case 4:
+            (*(void (**)(u8 *, s32))(self + 0xD50))(self, ev.b);
+            (*(void (**)(u8 *, s32))(self + 0xD0))(0, ev.b);
+            ev.b = 0;
+            break;
+        case 5:
+            (*(void (**)(u8 *))(self + 0xD54))(self);
+            break;
+        case 6:
+            (*(void (**)(u8 *))(self + 0xD58))(self);
+            break;
+        case 7:
+            break;
+        case 8:
+            (*(void (**)(u8 *))(self + 0xD64))(self);
+            break;
+        case 9:
+            (*(void (**)(u8 *))(self + 0xD68))(self);
+            break;
+        case 10:
+            (*(void (**)(u8 *))(self + 0xD94))(self);
+            break;
+        case 11:
+            (*(void (**)(u8 *))(self + 0xD98))(self);
+            break;
+        case 12:
+            (*(void (**)(u8 *))(self + 0xD6C))(self);
+            break;
+        case 13:
+            (*(void (**)(u8 *))(self + 0xD70))(self);
+            break;
+        case 14:
+            (*(void (**)(u8 *))(self + 0xD5C))(self);
+            break;
+        case 15:
+            break;
+        case 16:
+            (*(void (**)(u8 *))(self + 0xD7C))(self);
+            break;
+        case 17:
+            (*(void (**)(u8 *))(self + 0xD80))(self);
+            break;
+        case 18:
+            (*(void (**)(u8 *))(self + 0xD74))(self);
+            break;
+        case 19:
+            (*(void (**)(u8 *))(self + 0xD78))(self);
+            break;
+        }
+    }
+    (*(void (**)(u8 *))(self + 0xD48))(self);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095FD4);
+#endif
 
 s32 func_00096160(s32 arg0, s32 arg1) {
     func_000961AC((s32 *) (arg0 + 0x100), (s32 *) arg1);
