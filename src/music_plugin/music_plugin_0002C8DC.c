@@ -55,6 +55,4 @@ void func_0002CB28(s32 arg0) {
 void func_0002CB44(s32 arg0) {
     func_0002CBBC(arg0);
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002C8DC", func_0002CB60);
 #endif
