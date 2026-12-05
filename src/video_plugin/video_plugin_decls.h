@@ -269,6 +269,13 @@ public:
     Class_00042AE0();
     Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     virtual ~Class_00042AE0();
+    paf::View *view;
+    const char *name;
+    s32 page;
+    bool opened;
+    s32 unk14;
+    u8 flag;
+    s32 slot;
 };
 #endif
 
@@ -308,7 +315,6 @@ public:
 /* vtable _ZTV14Class_00040F88 is data (vptr = label - 8 + 8) */
 class Class_00040F88 : public Class_00042AE0 {
 public:
-    u8 pad4[0x20 - 4];
     s32 unk20;
     VWStr m24;
     Class_00040F88(s32 arg1);
@@ -340,7 +346,7 @@ public:
 class Class_00041910 : public Class_00042AE0 {
 public:
 #if FW_VERSION == 100
-    u8 pad4[0x8C - 4];
+    u8 pad20[0x8C - 0x20];
     RcPtr_paf m8C[14];
     RcPtr_paf mC4[14];
 #endif
@@ -392,7 +398,6 @@ public:
 /* vtable _ZTV14Class_00042AC0 is data (vptr = label - 8 + 8) */
 class Class_00042AC0 : public Class_00042AE0 {
 public:
-    u8 pad4[0x1C];
     s32 unk20;
     s32 unk24;
     s32 unk28;
@@ -870,7 +875,6 @@ public:
 /* vtable _ZTV16Class_00044DF0_2 is data (vptr = label - 8 + 8) */
 class Class_00044DF0_2 : public Class_00042AE0 {
 public:
-    u8 pad4[0x1C];
     s32 unk20;
     Class_00044DF0_2(s32 arg1);
     virtual ~Class_00044DF0_2();
@@ -897,7 +901,6 @@ public:
 /* vtable _ZTV14Class_00044E58 is data (vptr = label - 8 + 8) */
 class Class_00044E58 : public Class_00042AE0 {
 public:
-    u8 pad4[0x1C];
     s32 unk20;
     s32 unk24;
     s32 unk28;
