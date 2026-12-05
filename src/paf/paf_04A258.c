@@ -378,7 +378,23 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC50);
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ACB8);
 
+#if FW_VERSION == 100
+extern const u32 d_pi_3A65C[1] __asm__("D_00126F08") = {0x40490FDB};
+extern const float k_pi_3A65C __asm__("D_00126F08");
+extern const u32 d_one_3A65C[1] __asm__("D_00126F0C") = {0x3F800000};
+extern const float k_one_3A65C __asm__("D_00126F0C");
+float sn_3A65C(float) __asm__("sce_paf_private_sinf");
+float func_0003AD40_s(float x) __asm__("func_0003AD40");
+float func_0003AD40_s(float x) {
+    register float p __asm__("$f0") = k_pi_3A65C;
+    float y = x * p;
+    register float z __asm__("$f0") = 0.0f;
+    if (__builtin_expect(y == z, 0)) return k_one_3A65C;
+    return sn_3A65C(y) / y;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD40);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD94);
 

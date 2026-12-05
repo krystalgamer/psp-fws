@@ -1377,7 +1377,20 @@ void paf::PhApplication::FinishDispList() {
 }
 #endif
 
+#if FW_VERSION == 100
+void g1_0003EC3C(void *, int) __asm__("func_0000AC60");
+int func_0003EC3C_s(int *a) __asm__("func_0003EC3C");
+int func_0003EC3C_s(int *a) {
+    int v = *a;
+    if (__builtin_expect(*(int *)&D_000E17B0 != v, 0)) {
+        g1_0003EC3C(&D_000E17B0, v);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EC3C);
+#endif
 
 M2C_UNK *func_00056F9C(void) {
     return &D_000E17B0;
@@ -1528,7 +1541,19 @@ s32 func_0003F624(s32 arg0) {
     return temp_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003F634(s32 a, u8 f) {
+    if (D_000E1788 == 0) return 0;
+    if (a == 0 || a == D_000E1788) {
+        D_000E1788 = 0;
+        if (f) D_000E178C = 0;
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F634);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000578E4);
