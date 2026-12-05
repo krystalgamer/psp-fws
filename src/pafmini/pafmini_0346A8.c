@@ -1135,7 +1135,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E294);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E468);
 
+#if FW_VERSION == 100
+struct O_3E584 { const void *vt; u32 a; u32 b; u32 c; u32 d; };
+extern O_3E584 x3E584o __asm__("D_000E1750");
+extern char x3E584k[] __asm__("D_000D1930");
+extern "C" void x3E584x(u32 a, u32 b) __asm__("func_0003E584");
+extern "C" void x3E584x(u32 a, u32 b) {
+    if (b == 0xFFFF && a == 1) {
+        x3E584o.vt = x3E584k;
+        x3E584o.a = 1;
+        x3E584o.b = 1;
+        x3E584o.c = 0x1110140;
+        x3E584o.d = 0;
+    }
+    if (b == 0xFFFF && a == 0) {
+        x3E584o.vt = x3E584k;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E584);
+#endif
 
 void func_0003E5F0(void) {
     func_0003E584(1, 0xFFFF);
@@ -3196,7 +3215,25 @@ extern "C" void func_00044560_s92(H_00044560 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044560);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void x4459Ca(void *) __asm__("sce_paf_private_free2");
+extern "C" const u32 x4459Cv __asm__("D_000D7F58");
+extern "C" void x4459Cx(char **self) __asm__("func_0004459C");
+extern "C" void x4459Cx(char **self) {
+    char *head = self[0];
+    char *n = *(char **)(head + 4);
+    while (n != head) {
+        *(const u32 **)(n + 0xC) = &x4459Cv;
+        char *next = *(char **)(n + 4);
+        x4459Ca(n);
+        n = next;
+        head = self[0];
+    }
+    x4459Ca(head);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004459C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D4A0);

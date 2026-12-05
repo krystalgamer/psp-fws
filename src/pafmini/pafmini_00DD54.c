@@ -7475,7 +7475,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00036AD8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 xa35D7C(s32 *, s32, s32 *) __asm__("func_0000F458");
+extern "C" s32 xb35D7C(s32 *, s32, s32, s32, s32, s32, s32, s32) __asm__("func_00035E38");
+extern "C" s32 xc35D7C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) __asm__("func_00035D7C");
+extern "C" s32 xc35D7C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
+    s32 loc;
+    s32 r = -0x78;
+    if (self[0] == 1) {
+        r = xa35D7C(self, p1, &loc);
+        if (r == 0) {
+            r = xb35D7C(self, loc, p2, p3, p4, p5, p6, p7);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035D7C);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -7491,7 +7508,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00036E68);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 xa360A8(s32 *, s32, s32 *) __asm__("func_0000F2D0");
+extern "C" s32 xb360A8(s32 *, s32, s32, s32, s32, s32) __asm__("func_00036144");
+extern "C" s32 xc360A8(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) __asm__("func_000360A8");
+extern "C" s32 xc360A8(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+    s32 loc;
+    s32 r = -0x78;
+    if (self[0] == 1) {
+        r = xa360A8(self, p1, &loc);
+        if (r == 0) {
+            r = xb360A8(self, loc, p2, p3, p4, p5);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000360A8);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282

@@ -5,7 +5,32 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_00052D18);
 
+#if FW_VERSION == 100
+extern char x32E48k[] __asm__("D_000D6B88");
+extern "C" s32 x32E48o(s32, const char *) __asm__("sce_paf_private_fopen");
+extern "C" s32 x32E48f(s32, s32, s32) __asm__("sce_paf_private_fseek");
+extern "C" s32 x32E48t(s32) __asm__("sce_paf_private_ftell");
+extern "C" s32 x32E48c(s32) __asm__("sce_paf_private_fclose");
+extern "C" s32 x32E48x(s32 path, s32 *out) __asm__("func_00032E48");
+extern "C" s32 x32E48x(s32 path, s32 *out) {
+    if (path == 0 || out == 0) {
+        return 0;
+    }
+    s32 f = x32E48o(path, x32E48k);
+    if (f == 0) {
+        return 0;
+    }
+    if (x32E48f(f, 0, 2) != 0) {
+        x32E48c(f);
+        return 0;
+    }
+    *out = x32E48t(f);
+    x32E48c(f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_00032E48);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_00052E8C);
 
@@ -21,11 +46,60 @@ s32 func_000330B8(s32 arg0) {
     return var_a1;
 }
 
+#if FW_VERSION == 100
+struct T_330E0 { s32 (*fn)(void *, void *); void *arg; s32 p8, pc, res, p14, state; };
+extern s32 x330E0s __asm__("D_000E15C0");
+extern "C" s32 sceKernelSignalSema(s32, s32);
+extern "C" s32 sceKernelExitDeleteThread(s32);
+extern "C" s32 x330E0x(s32 argc, T_330E0 **argv) __asm__("func_000330E0");
+extern "C" s32 x330E0x(s32 argc, T_330E0 **argv) {
+    T_330E0 *t = argv[0];
+    t->res = t->fn(t->arg, t);
+    sceKernelWaitSema(x330E0s, 1, 0);
+    if (t->state == 1) {
+        t->state = 2;
+    } else if (t->state == 3) {
+        t->state = 4;
+    }
+    sceKernelSignalSema(x330E0s, 1);
+    sceKernelExitDeleteThread(1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_000330E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003316C);
 
+#if FW_VERSION == 100
+extern char *x33320p __asm__("D_000E15C4");
+extern s32 x33320n __asm__("D_000E15C8");
+extern s32 x33320s __asm__("D_000E15C0");
+extern char x33320k[] __asm__("D_000D6B8C");
+extern "C" void *x33320m(u32) __asm__("sce_paf_private_malloc");
+extern "C" void x33320i(void *) __asm__("func_00033A7C");
+extern "C" s32 x33320c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
+extern "C" s32 x33320x(s32 n) __asm__("func_00033320");
+extern "C" s32 x33320x(s32 n) {
+    if (n < 0) {
+        return 0;
+    }
+    void *m = x33320m(n << 3);
+    if (m == 0) {
+        return 0;
+    }
+    x33320p = (char *)m;
+    x33320n = n;
+    for (s32 i = 0; i < x33320n; i++) {
+        x33320i(x33320p + (i << 3));
+    }
+    s32 s = x33320c(x33320k, 0x100, 1, 1, 0);
+    x33320s = s;
+    return s > 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_00033320);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_52D18", D_000D6B88);
 
