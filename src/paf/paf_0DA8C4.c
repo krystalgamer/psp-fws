@@ -310,7 +310,31 @@ void h0DBA64(void *p) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBA64);
 #endif
 
+#if FW_VERSION == 100
+s32 a_func_000DBB18(...) __asm__("func_000DBB18");
+s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
+void h0DBAA0(void **arg0) __asm__("func_000DBAA0");
+void h0DBAA0(void **arg0) {
+    void *temp_s0;
+    void *var_a0;
+    void *var_s1;
+
+    var_a0 = *arg0;
+    var_s1 = M2C_FIELD(var_a0, void **, 4);
+    if (var_s1 != var_a0) {
+        do {
+            temp_s0 = M2C_FIELD(var_s1, void **, 4);
+            a_func_000DBB18(var_s1 + 8);
+            a_sce_paf_private_free2(var_s1);
+            var_a0 = *arg0;
+            var_s1 = temp_s0;
+        } while (temp_s0 != var_a0);
+    }
+    a_sce_paf_private_free2(var_a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBAA0);
+#endif
 
 void func_000DBB08(struct Unk_func_000DBB08_0 *arg0) {
     arg0->unk0 = 0;
@@ -320,7 +344,35 @@ void func_000DBB08(struct Unk_func_000DBB08_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB18);
 
+#if FW_VERSION == 100
+s32 a_func_000DBB18(...) __asm__("func_000DBB18");
+s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
+void h0DBB58(void *arg0) __asm__("func_000DBB58");
+void h0DBB58(void *arg0) {
+    M2C_UNK *temp_v0;
+    M2C_UNK *var_v0;
+    void *temp_s0;
+    void *var_s1;
+
+    var_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    var_s1 = M2C_FIELD(var_v0, void **, 4);
+    if (var_s1 != var_v0) {
+        do {
+            temp_s0 = M2C_FIELD(var_s1, void **, 4);
+            a_func_000DBB18(var_s1 + 8);
+            a_sce_paf_private_free2(var_s1);
+            var_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+            var_s1 = temp_s0;
+        } while (temp_s0 != var_v0);
+    }
+    M2C_FIELD(var_v0, M2C_UNK **, 4) = var_v0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    *temp_v0 = temp_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB58);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBBC4);
 

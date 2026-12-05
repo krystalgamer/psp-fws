@@ -103,7 +103,26 @@ void func_0011C40C(struct Unk_func_0011C40C_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 282
+#if FW_VERSION == 100
+s32 a_sceGuSwapBuffers(...) __asm__("sceGuSwapBuffers");
+s32 a_sceDmacMemcpy(...) __asm__("sceDmacMemcpy");
+s32 a_func_000C45FC(...) __asm__("func_000C45FC");
+void h11C490(void *arg0) __asm__("func_0011C490");
+void h11C490(void *arg0) {
+    a_func_000C45FC();
+    if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x60) == 0) {
+
+        } else {
+            a_sceGuSwapBuffers(arg0);
+        }
+    } else {
+        a_sceDmacMemcpy(M2C_FIELD(arg0, s32 *, 0x78), func_0011DE74(arg0, M2C_FIELD(arg0, s32 *, 0x4C)), M2C_FIELD(arg0, s32 *, 0x40));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C490);
+#endif
 #endif
 
 #if FW_VERSION == 282

@@ -195,9 +195,46 @@ void func_00092A18(char *p) {
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092A18);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
+#if FW_VERSION == 100
+s32 a_func_000C3C00(...) __asm__("func_000C3C00");
+s32 a_func_000EF260(...) __asm__("func_000EF260");
+s32 a_func_000C3E50(...) __asm__("func_000C3E50");
 
+void h0EED10(void *arg0) __asm__("func_000EED10");
+void h0EED10(void *arg0) {
+    extern M2C_UNK D_0019AF58;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019AF58;
+    a_func_000C3E50(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x1CC) != 0) {
+        a_func_000C3C00(arg0);
+    }
+    a_func_000EF260((s32) (arg0 + 0x550));
+    _ZN3paf8PhWidgetD2Ev(arg0);
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
+#endif
+
+#if FW_VERSION == 100
+s32 a_func_000C3C00(...) __asm__("func_000C3C00");
+s32 a_func_000EF260(...) __asm__("func_000EF260");
+s32 a_func_000C3E50(...) __asm__("func_000C3E50");
+
+void h0EED6C(void *arg0) __asm__("func_000EED6C");
+void h0EED6C(void *arg0) {
+    extern M2C_UNK D_0019AF58;
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019AF58;
+    a_func_000C3E50(arg0);
+    if (M2C_FIELD(arg0, s32 *, 0x1CC) != 0) {
+        a_func_000C3C00(arg0);
+    }
+    a_func_000EF260((s32) (arg0 + 0x550));
+    _ZN3paf8PhWidgetD2Ev(arg0);
+    _ZdlPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED6C);
+#endif
 
 #if FW_VERSION < 250
 void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0) {
