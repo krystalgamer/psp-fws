@@ -5564,7 +5564,7 @@ void func_0000B024(void *arg0);
 s32 func_0000B050(M2C_UNK, M2C_UNK);
 s32 func_0000B0CC(s32 arg0, s32 arg1);
 #ifdef __cplusplus
-int func_0000B0EC(...);
+s32 func_0000B0EC(s32 arg0, s32 *arg1);
 #endif
 s32 func_0000B298(M2C_UNK, M2C_UNK);
 void func_0000B2F0(s32 arg0, s32 arg1);
@@ -8226,6 +8226,14 @@ s32 func_0008DD44(s32 *arg0);
 s32 func_00088664(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_00062F70(u8 *arg0, s32 arg1);
 void func_000AA988(s32 *arg0, s32 arg1);
+void func_00013208(s32 arg0);
+extern char D_000D1410[];
+char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
+int sce_paf_private_strcmp(const char *a, const char *b);
+s32 func_0001ED90(s32 arg0);
+void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
+s32 *func_0000C560(s32 *arg0, s32 arg1, s32 *arg2);
+s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
 #ifdef __cplusplus
 }
 #endif

@@ -67,8 +67,14 @@ void acosf(void) {
     sce_paf_private_acosf();
 }
 
+#if FW_VERSION == 100
+extern "C" s32 printf(const char *fmt, ...) {
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", printf);
 
+#endif
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", fwrite);
 #endif
@@ -678,7 +684,29 @@ INCLUDE_ASM("nonmatchings/paf", func_00002820);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void func_00002714(s32 *t) {
+    PafLess cmp;
+    s32 *vt = (s32 *)&D_001ABCF0;
+    t[0] = (s32)vt;
+    t[0xC / 4] = (s32)vt;
+    t[0x24 / 4] = (s32)vt;
+    t[0x34 / 4] = 0x64;
+    t[1] = 0;
+    t[0x10 / 4] = 0;
+    t[0x18 / 4] = 0;
+    t[0x1C / 4] = 0;
+    t[0x20 / 4] = 0;
+    t[0x28 / 4] = 0;
+    t[0x30 / 4] = 0;
+    t[0x38 / 4] = 0;
+    t[0x3C / 4] = 0;
+    func_0000C280((void *)((s32)t + 0x40), cmp);
+    t[0x4C / 4] = 0xC;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00002714);
+#endif
 #endif
 
 #if FW_VERSION < 200
@@ -801,8 +829,20 @@ INCLUDE_ASM("nonmatchings/paf", func_0000518C);
 
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View6GetArgEPKc);
 
+#if FW_VERSION == 100
+extern "C" void func_00005290(s32 arg0, s32 arg1, s32 arg2) {
+    s32 *p = (s32*)*func_0003F340(arg2);
+    if (__builtin_expect(p == 0, 0)) {
+        sce_paf_private_printf(D_0016E6F4, 0, 0);
+    } else {
+        s32 *vt = (s32*)p[0];
+        ((void (*)(s32 *))vt[0xB8 / 4])(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00005290);
 
+#endif
 void func_000052E8(s32 arg0, s32 arg1, s32 arg2) {
     func_0000B914(*func_0003F340(arg2), arg2);
 }
@@ -813,8 +853,22 @@ void func_0000531C(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf", func_00005360);
 
+#if FW_VERSION == 100
+extern "C" s32 View_GetPage(s32 *v, s32 name) __asm__("_ZNK3paf4View7GetPageEPKc");
+extern "C" s32 View_GetPage(s32 *v, s32 name) {
+    s32 sp;
+    s32 res = v[0x50 / 4];
+    s32 r = 0;
+    if (__builtin_expect(res != 0, 1)) {
+        if (PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0) return r;
+        r = sp;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View7GetPageEPKc);
 
+#endif
 INCLUDE_RODATA("nonmatchings/paf", D_0016E660);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016E664);
@@ -1055,10 +1109,34 @@ s32 paf::View::PageRoot(void* cxxp1) const {
     return *func_0003F340(arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 View_PageRootN(s32 *v, s32 name) __asm__("_ZNK3paf4View8PageRootEPKc");
+extern "C" s32 View_PageRootN(s32 *v, s32 name) {
+    s32 sp;
+    s32 res = v[0x50 / 4];
+    s32 r = 0;
+    if (__builtin_expect(res != 0, 1)) {
+        if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0, 0)) return r;
+        r = _ZNK3paf4View8PageRootEPv((s32)v, sp);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8PageRootEPKc);
 
+#endif
+#if FW_VERSION == 100
+extern "C" void *PhScene_GetCamera(void *, s32) __asm__("_ZNK3paf7PhScene9GetCameraEi");
+void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
+    void *scene = (void *)*func_0003F340((s32)node);
+    s32 k = 500;
+    void *cam = PhScene_GetCamera(scene, 0);
+    _ZN3paf8PhCamera16SetVirtualScreenEfff(cam, (float)w, (float)h, (float)k);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View20SetVirtualScreenSizeEPvii);
 
+#endif
 #if FW_VERSION < 200
 void paf::View::SetVirtualScreenSize(char const *name, int w, int h) {
     s32 node;
@@ -1523,8 +1601,17 @@ s32 func_0000B7B0(s32 arg0, s32 arg1) {
     return *func_0003F340(arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000B7D0(s32 arg0, s32 *obj) {
+    char *id = PAF_Resource_DOMGetNodeID(obj[0], arg0);
+    if (sce_paf_private_strcmp((s32)id, obj[1]) != 0) return 1;
+    obj[2] = *func_0003F340(arg0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000B7D0);
 
+#endif
 void *paf::View::FindWidget(char const *name) const {
     s32 table;
     PafFindWidgetCtx *ctx;
@@ -1792,7 +1879,29 @@ s32 *func_0000C380(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 }
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" s32 func_0000BF30(s32 arg0, s32 *key) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_0000C3E8(sp0, arg0, (s32)key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0x10;
+    if (t == 0) {
+        sp20[0] = key[0];
+        func_0000C8B8(sp30, arg0, sp20);
+        t = sp30[0];
+        r = t + 0x10;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BF30);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000C3B8);
 #endif
@@ -1938,8 +2047,31 @@ s32 *func_0000CA14(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" void **func_0000CA4C(void *a0, int *key) {
+    s32 arg0 = (s32)a0;
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[4];
+    s32 sp30[4];
+    register s32 r __asm__("$3");
+    s32 t;
+    func_0000CC0C(sp0, arg0, (s32)key);
+    sp10[0] = 0;
+    t = sp0[0];
+    r = t + 0x10;
+    if (t == 0) {
+        sp20[0] = key[0];
+        func_0000CC44(sp30, arg0, sp20);
+        t = sp30[0];
+        r = t + 0x10;
+    }
+    return (void **)r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CA4C);
 
+#endif
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000275C);
 #endif
