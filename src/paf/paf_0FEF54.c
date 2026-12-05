@@ -383,7 +383,18 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 a_4058(void *, float) __asm__("func_000A4058");
+void h100CC0(char *self, float a, float b) __asm__("func_00100CC0");
+void h100CC0(char *self, float a, float b) {
+    if (self != 0) {
+        *(s32 *)(self + 0xA8) = a_4058(self, a) / 2048;
+        *(s32 *)(self + 0xAC) = a_4058(self, b) / 2048;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100CC0);
+#endif
 
 #if FW_VERSION < 270
 s32 func_00100D2C(struct Unk_func_00100D2C_0 *arg0) {
