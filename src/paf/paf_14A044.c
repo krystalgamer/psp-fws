@@ -640,7 +640,22 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D5DC);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_acosf);
 
+#if FW_VERSION == 100
+extern const u32 d_00135F74[1] __asm__("D_00135F74") = {0x3F800000};
+extern const float D_00135F74;
+extern "C" float func_0014D6FC(float x) {
+    float xx = x * x;
+    float t = 0.0f;
+    int i;
+    for (i = 10; i > 0; i--) {
+        t = (float)(i * i) * xx / ((float)i + (float)i + D_00135F74 + t);
+    }
+    t = x / (t + D_00135F74);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D6FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D754);
 
