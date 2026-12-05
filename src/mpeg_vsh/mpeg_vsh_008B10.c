@@ -532,7 +532,39 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006DA4);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION < 201
+char *func_00006E10(char *s, char *t)
+{
+    char *p;
+    register char *q __asm__("$3");
+    char c;
+    char d;
+
+    if (*t == 0) {
+        return s;
+    }
+    for (; *s != 0; s++) {
+        p = s;
+        q = t;
+        for (;;) {
+            c = *q++;
+            if (c == 0) {
+                return s;
+            }
+            d = *p++;
+            if (d == 0) {
+                return 0;
+            }
+            if (d != c) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00006E10);
+#endif
 #endif
 
 #if FW_VERSION < 201
