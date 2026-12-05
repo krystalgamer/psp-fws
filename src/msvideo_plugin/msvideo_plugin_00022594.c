@@ -51,7 +51,24 @@ void func_00022760_v100(MsvQueOwner_18700 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_00022760);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 q_a(s32) __asm__("func_00024184");
+extern "C" s32 q_b(s32) __asm__("func_000250DC");
+extern "C" s32 func_000227AC(s32 b0) {
+    char *a0 = (char *)b0;
+    s32 r;
+    ((CMutex *)(a0 + 0x48))->Lock();
+    *(u8 *)(a0 + 0x50) = 1;
+    r = q_a(*(s32 *)(a0 + 0x40));
+    if (r == 0) {
+        r = q_b(*(s32 *)(a0 + 0x44));
+    }
+    ((CMutex *)(a0 + 0x48))->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00022594", func_000227AC);
+#endif
 
 // symbol: func_0002281C
 

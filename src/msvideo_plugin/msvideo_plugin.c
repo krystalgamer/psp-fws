@@ -828,7 +828,23 @@ void func_00000EC8(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void q_a(s32 *, s32) __asm__("func_00002868");
+extern "C" void func_00000F10(char *a0) {
+    char *p;
+    q_a((s32 *)&p, 0);
+    (*(void (**)(char *, char **, s32))(*(char **)a0 + 0xA8))(a0, &p, 0);
+    if (p) {
+        s32 c = *(s32 *)(p + 4) - 1;
+        *(s32 *)(p + 4) = c;
+        if (c <= 0) {
+            (*(void (**)(char *))(*(char **)p + 4))(p);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000F10);
+#endif
 #endif
 
 #if FW_VERSION < 201
