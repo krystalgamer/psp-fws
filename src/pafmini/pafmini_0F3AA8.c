@@ -550,13 +550,7 @@ void func_000F4130(void)
 
 INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_000E0340);
 
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D510);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D524);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D57C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D5D4);
+extern const float k_gu1 __asm__("D_0010D5F0");
 
 void sceGuStart(int type, void *list, int size)
 {
@@ -579,8 +573,10 @@ void sceGuStart(int type, void *list, int size)
 		sceGuSetDither(dither_matrix.m);
 		sceGuPatchDivide(16, 16);
 		sceGuColorMaterial(7);
-		sceGuSpecular(1.0f);
-		sceGuTexScale(1.0f, 1.0f);
+		float one = k_gu1;
+
+		sceGuSpecular(one);
+		sceGuTexScale(one, one);
 		gu_init = 1;
 	}
 	if (!__aw_list_mode) {
@@ -652,11 +648,25 @@ int func_000F4794(void)
 	return (int)pList->current - (int)pList->start;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F47AC);
+int func_000F47AC(int mode, int syncType)
+{
+	switch (mode) {
+	case 0: return sceGeDrawSync(syncType);
+	case 1:
+	case 2: break;
+	case 3: return sceGeListSync(queid[0], syncType);
+	case 4: return sceGeListSync(queid[1], syncType);
+	}
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F47F4);
+INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D524);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F480C);
+INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D57C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D5D4);
+
+extern const unsigned d_gu1[1] __asm__("D_0010D5F0") = {0x3F800000};
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4818);
 

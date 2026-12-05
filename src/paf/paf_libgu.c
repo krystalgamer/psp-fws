@@ -578,14 +578,6 @@ void func_00119F0C(void)
 
 INCLUDE_RODATA("nonmatchings/paf_libgu", D_001A29C8);
 
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_001A2A08);
-
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_00136FAC);
-
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137004);
-
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_0013705C);
-
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuStart);
 
 void func_0011A0B8(const int *matrix)
@@ -633,11 +625,25 @@ int func_0011A570_h(void)
 	return (int)D_0016B408->current - (int)D_0016B408->start;
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A588);
+int func_0011A588(int mode, int syncType)
+{
+	switch (mode) {
+	case 0: return sceGeDrawSync(syncType);
+	case 3: return sceGeListSync(D_0016B3B8[0], syncType);
+	case 4: return sceGeListSync(D_0016B3B8[1], syncType);
+	case 1:
+	case 2: break;
+	}
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A5D0);
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_00136FAC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A5E8);
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137004);
+
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_0013705C);
+
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137078);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A5F4);
 
