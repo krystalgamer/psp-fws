@@ -177,7 +177,18 @@ float func_000FFC50(u8 *p) { return *(float *) (p + 0x30); }
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC50);
 #endif
 
+#if FW_VERSION == 100
+void a100CC0(void *) __asm__("func_00100CC0");
+void h0FFC58(char *self, float a, float b) __asm__("func_000FFC58");
+void h0FFC58(char *self, float a, float b) {
+    *(float *)(self + 0x34) = a;
+    *(float *)(self + 0x38) = b;
+    if (__builtin_expect(*(void **)(self + 0x1C) != 0, 1))
+        a100CC0(*(void **)(self + 0x1C));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFC58);
+#endif
 
 #if FW_VERSION == 100
 void *h0FFC8C(char *p) __asm__("func_000FFC8C");
@@ -235,7 +246,18 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A3AC8);
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100918);
 
+#if FW_VERSION == 100
+s32 aStartThread(s32, s32, void *) __asm__("sceKernelStartThread");
+void h100A50(s32 *p) __asm__("func_00100A50");
+void h100A50(s32 *p) {
+    if (p != 0 && p[1] > 0) {
+        s32 a = (s32)p;
+        aStartThread(p[1], 4, &a);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100A50);
+#endif
 
 #if FW_VERSION < 282
 void func_00100A88(struct Unk_func_00100A88_0 *arg0) {
@@ -430,7 +452,18 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 #endif
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);
 
+#if FW_VERSION == 100
+s32 aStartThread(s32, s32, void *) __asm__("sceKernelStartThread");
+void h10177C(s32 *p) __asm__("func_0010177C");
+void h10177C(s32 *p) {
+    if (p != 0 && p[1] > 0) {
+        s32 a = (s32)p;
+        aStartThread(p[1], 4, &a);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010177C);
+#endif
 
 void func_001017B4(struct Unk_func_001017B4_0 *arg0) {
     if (arg0 != NULL) {

@@ -1339,7 +1339,16 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA1D0);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA494);
 
+#if FW_VERSION == 100
+ extern "C" s32 aSTO(void *, s32, float, void *, void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+s32 h0CA50C(char *self, s32 a1, s32 a2, char *obj) __asm__("func_000CA50C");
+s32 h0CA50C(char *self, s32 a1, s32 a2, char *obj) {
+    obj[0xF0] = 1;
+    return aSTO(self, 2, 0.0f, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA50C);
+#endif
 
 void func_000CA53C(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg2, s32 *, 0x90) = 0;

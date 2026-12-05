@@ -417,7 +417,17 @@ s32 func_00121CC0(struct Unk_func_00121CC0_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 h121CEC(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) __asm__("func_00121CEC");
+s32 h121CEC(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+    char *o = *(char **)(self + 0x78);
+    char *r = *(char **)o;
+    (*(void (**)(char *, s32, s32, s32, s32, s32, s32, s32, s32))(r + 0xD8C))(r, a1, a2, a3, a4, a5, a6, a7, a8);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121CEC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {

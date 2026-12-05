@@ -215,7 +215,22 @@ SceGmoMesh *func_00155B34( SceGmoChunk *chunk )
  return mesh ;
 }
 
+#if FW_VERSION == 100
+void a_5D04(void) __asm__("func_00155D04");
+void a_1E1C(void *) __asm__("func_00151E1C");
+void func_00155BC0(SceGmoMesh *mesh) {
+    s32 *p = (s32 *)mesh;
+    if (p != 0) {
+        p[1] = p[1] - 1;
+        if (p[1] == 0) {
+            a_5D04();
+            a_1E1C(p);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155BC0);
+#endif
 
 #if FW_VERSION == 100
 void *func_00112324(void *arg0) {
