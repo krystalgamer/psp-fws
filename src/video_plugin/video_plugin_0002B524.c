@@ -836,7 +836,28 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D9B0);
 
 s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }
 
+#if FW_VERSION == 100
+extern "C" s32 q_2DA5C(s32 *out) __asm__("func_0002DA5C");
+extern "C" s32 q_2DA5C(s32 *out) {
+    s32 i = 0;
+    s32 tid = q2D0C0_tid();
+    s32 n = D_00045BA8.count;
+    *out = 0;
+    if (n > 0) {
+        do {
+            s32 *e = func_0002DD18_b(&D_00045BA8, i);
+            i++;
+            if (e[0x34 / 4] == tid) {
+                *out = e[0x30 / 4];
+                break;
+            }
+        } while (i < n);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DA5C);
+#endif
 
 s32 func_0002DAF4(s32 arg0) {
     sceKernelDelayThread(arg0 * 0xA);
@@ -1325,7 +1346,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00030378);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003049C);
 
+#if FW_VERSION == 100
+extern "C" void func_0003050C(s32 *a0) {
+    paf::PhHandler *h = (paf::PhHandler *)a0[1];
+    if (h) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        h->DoCallBack(0x80003, &ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003050C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003057C);
 
@@ -2070,7 +2101,19 @@ void func_00034E9C(void) {
     ((Str_00001A30 *) (&sp0))->~Str_00001A30();
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00034EE8(s32 a0, s32 *a1) {
+    if (__builtin_expect(a0 == 0, 1)) {
+        ((volatile s32 *)a1)[10] = 0;
+        func_000350D0(a1);
+    } else {
+        a1[10] = 1;
+        func_000350D0(a1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034EE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00034F20);
 

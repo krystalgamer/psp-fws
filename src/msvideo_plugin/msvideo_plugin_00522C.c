@@ -5881,7 +5881,18 @@ s32 func_00015E20(s32 arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Blk28 { s32 w[10]; };
+extern "C" void func_000228E0(void *, s32);
+extern "C" void q_15E28(void *a0, Blk28 b) __asm__("func_00015E28");
+extern "C" void q_15E28(void *a0, Blk28 b) {
+    if (b.w[8] != -1) func_000228E0((char *)a0 + 0x178, b.w[8] != 0);
+    register void **vt __asm__("$3") = *(void ***)a0;
+    ((void (*)(void *, s32, s32, s32, s32, Blk28 *))vt[26])(a0, -1, b.w[9], 0, 2, &b);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00015E28);
+#endif
 #endif
 
 #if FW_VERSION < 201

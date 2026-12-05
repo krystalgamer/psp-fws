@@ -535,7 +535,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001EBDC);
 
 s32 func_0001EC68(void) { sceKernelDelayThread(1); return 0; }
 
+#if FW_VERSION == 100
+extern s32 D_000CD70C[];
+extern "C" s32 q_265A8(void *, s32) __asm__("func_000265A8");
+extern "C" s32 q_GetTid(void) __asm__("sceKernelGetThreadId");
+extern "C" s32 q_262EC(s32 *out) __asm__("func_000262EC");
+extern "C" s32 q_262EC(s32 *out) {
+    s32 i = 0;
+    s32 tid = q_GetTid();
+    s32 n = D_000CD70C[1];
+    *out = 0;
+    if (n > 0) {
+        do {
+            s32 *e = (s32 *)q_265A8(D_000CD70C, i);
+            i++;
+            if (e[0x34 / 4] == tid) {
+                *out = e[0x30 / 4];
+                break;
+            }
+        } while (i < n);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000262EC);
+#endif
 
 s32 func_00026384(s32 arg0) {
     sceKernelDelayThread(arg0 * 0xA);
