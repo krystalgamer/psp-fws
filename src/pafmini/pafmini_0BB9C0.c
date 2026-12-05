@@ -598,7 +598,22 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BEF58);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_acosf);
 
+#if FW_VERSION == 100
+extern const u32 d_BF078[1] __asm__("D_0010C874") = {0x3F800000};
+extern const float k_BF078 __asm__("D_0010C874");
+extern "C" float dBF078(float x) __asm__("func_000BF078");
+extern "C" float dBF078(float x) {
+    float x2 = x * x;
+    float t = 0.0f;
+    for (s32 i = 10; i > 0; i--) {
+        t = (float)(i * i) * x2 / ((float)i + (float)i + k_BF078 + t);
+    }
+    t = x / (t + k_BF078);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF078);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF0D0);
 
