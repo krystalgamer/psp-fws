@@ -331,7 +331,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000188A0);
 #if FW_VERSION == 271
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00025388);
 
-__asm__(".globl _ZTV14Class_00025388\n_ZTV14Class_00025388 = D_00025388 - 8\n");
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -377,11 +376,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000124E0);
 #if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000252E0);
 
-__asm__(".globl _ZTV14Class_00025320\n_ZTV14Class_00025320 = D_000252E0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00025300);
 
-__asm__(".globl _ZTV14Class_0001FC80\n_ZTV14Class_0001FC80 = D_00025300 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00017430);
 
@@ -416,7 +413,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00018AC0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000279C8);
 
-__asm__(".globl _ZTV14Class_000279C8\n_ZTV14Class_000279C8 = D_000279C8 - 8\n");
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -502,25 +498,20 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_00025348);
 #endif
 
 #if FW_VERSION >= 282
-__asm__(".globl _ZTV16Class_00025348_3\n_ZTV16Class_00025348_3 = D_00025348 - 8\n");
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-__asm__(".globl _ZTV14Class_00025348\n_ZTV14Class_00025348 = D_00025348 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FC80);
 
-__asm__(".globl _ZTV14Class_0001FC80\n_ZTV14Class_0001FC80 = D_0001FC80 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FC98);
 
-__asm__(".globl _ZTV14Class_0001FC98\n_ZTV14Class_0001FC98 = D_0001FC98 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FCF0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_0001FD00);
 
-__asm__(".globl _ZTV14Class_0001FD00\n_ZTV14Class_0001FD00 = D_0001FD00 - 8\n");
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00010A8C);
 
