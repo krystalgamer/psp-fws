@@ -28,7 +28,14 @@ void func_00024BC4(s32 arg0) {
     func_00024BE0(arg0, 0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024BE0);
+__asm__(".globl __divdi3\n__divdi3 = func_00058090\n");
+
+s32 func_00024BE0(s32 t, s32 flag) {
+    s64 m = (flag == 0);
+    m = -m & 0x400; m += 0x400;
+    if (t < 0) return 0;
+    return (s32)(((s64)t * m * 1000) / 44100);
+}
 
 void func_00024C84(s32 arg0) {
     func_00024CBC(arg0, 1);

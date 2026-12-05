@@ -32,7 +32,19 @@ __asm__(".globl _ZTV14Class_00060EF0\n_ZTV14Class_00060EF0 = D_00060EF0 - 8\n");
 
 __asm__(".globl _ZTV14Class_00060EF0\n_ZTV14Class_00060EF0 = D_00060EF0 - 8\n");
 
+#if FW_VERSION == 100
+extern const char k_60F80[0x38] __asm__("D_00060F80") = "T_MagicGateA   \0T_SDMI         \0T_SDMI_PD      ";
+
+extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        if (sce_paf_private_memcmp(arg1, (s32)k_60F80 + i * 16, 15) == 0) return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000553B4);
+#endif
 #endif
 
 #if FW_VERSION == 103
