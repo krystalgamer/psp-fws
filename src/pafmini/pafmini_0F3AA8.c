@@ -616,7 +616,21 @@ void func_000F45D4(int mode)
 	call_mode = mode;
 }
 
+#if FW_VERSION == 100
+void func_000F45E0(s32 arg0, s32 arg1) {
+    send_commandi(0xE, (arg1 & 0xFFFF) | ((arg0 & 0xFF) << 0x10));
+    send_commandi(0xC, 0);
+    if (arg0 != 3) {
+
+    } else {
+        send_commandi(0xF, 0);
+        send_commandi(0xC, 0);
+    }
+    send_commandi_stall(0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F45E0);
+#endif
 
 extern int D_0012B380[];
 void func_000F465C(int mode)
