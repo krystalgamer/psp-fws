@@ -1665,7 +1665,21 @@ extern "C" float dC4(char *p, s32 *err, float f) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_FC[1] __asm__("D_00107FF8") = {0x3C638E39};
+extern const float k_FC __asm__("D_00107FF8");
+float dFC(char *p, s32 *err, float f) __asm__("func_000374FC");
+float dFC(char *p, s32 *err, float f) {
+    *err = 0;
+    if (p == 0) {
+        *err = 0x80460002;
+        return 0.0f;
+    }
+    return f * *(float *)(p + 0x3C) * k_FC;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374FC);
+#endif
 
 #if FW_VERSION == 100
 struct P_000A049C { char pad[0x48]; u16 v; };

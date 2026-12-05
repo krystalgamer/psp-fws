@@ -121,7 +121,20 @@ void paf::PhApplication::FinishDispList() {
 }
 #endif
 
+#if FW_VERSION == 100
+void g1_C3338(void *, int) __asm__("func_0000C8BC");
+int func_000C3338_s(int *a) __asm__("func_000C3338");
+int func_000C3338_s(int *a) {
+    int v = *a;
+    if (__builtin_expect(*(int *)&D_001A5428 != v, 0)) {
+        g1_C3338(&D_001A5428, v);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3338);
+#endif
 
 M2C_UNK *func_0006B018(void) {
     return &D_001A5428;

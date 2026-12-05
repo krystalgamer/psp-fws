@@ -1120,14 +1120,78 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00036744);
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030A94);
 
+#if FW_VERSION == 100
+struct N_30474 { int a; int b; int c; int d; N_30474 *next; };
+struct P_30474 { int tag; N_30474 n[100]; };
+void func_00030B58_s(P_30474 *p, int a5, int a6, N_30474 **a7) __asm__("func_00030B58");
+void func_00030B58_s(P_30474 *p, int a5, int a6, N_30474 **a7) {
+    N_30474 *n;
+    int i;
+    p->tag = a6;
+    n = p->n;
+    i = 99;
+    do {
+        i--;
+        n->a = 0;
+        n->b = 0;
+        n->d = 0;
+        n->next = 0;
+        n++;
+    } while (i != -1);
+    __asm__("" : "+r"(p));
+    N_30474 *head = *a7;
+    n = &p->n[99];
+    i = 99;
+    do {
+        i--;
+        n->next = head;
+        head = n;
+        n->d = a5;
+        n--;
+    } while (i >= 0);
+    *a7 = p->n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030B58);
+#endif
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033230);
 #endif
 
+#if FW_VERSION == 100
+void func_00033348_s(P_30474 *p, int a5, int a6, N_30474 **a7) __asm__("func_00033348");
+void func_00033348_s(P_30474 *p, int a5, int a6, N_30474 **a7) {
+    N_30474 *n;
+    int i;
+    p->tag = a6;
+    n = p->n;
+    i = 99;
+    do {
+        i--;
+        n->a = 0;
+        n->b = 0;
+        n->d = 0;
+        n->next = 0;
+        n++;
+    } while (i != -1);
+    __asm__("" : "+r"(p));
+    N_30474 *head = *a7;
+    n = &p->n[99];
+    i = 99;
+    do {
+        i--;
+        n->next = head;
+        head = n;
+        n->d = a5;
+        n--;
+    } while (i >= 0);
+    *a7 = p->n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00033348);
+#endif
 
 void PSJSValue::operator=(PSJSValue const &o) {
     if (impl != o.impl) {
@@ -1421,7 +1485,21 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue7IsClassEPKt);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue10IsSubClassEPKt);
 #else
+#if FW_VERSION == 100
+struct VT_31DD0 { int pad[3]; int (*fn)(void *, const unsigned short *); };
+struct O_31DD0 { VT_31DD0 *vt; };
+struct I_31DD0 { int a; int type; O_31DD0 *obj; };
+int func_000324B4_s(I_31DD0 **p, const unsigned short *cls) __asm__("func_000324B4");
+int func_000324B4_s(I_31DD0 **p, const unsigned short *cls) {
+    I_31DD0 *v = *p;
+    if (v != 0 && v->type == 9) {
+        return v->obj->vt->fn(v->obj, cls);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000324B4);
+#endif
 
 int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *out) const {
     PSJSValueImpl *v = impl;
