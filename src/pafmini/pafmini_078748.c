@@ -3547,7 +3547,23 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA6D0);
 
+#if FW_VERSION == 100
+extern "C" void sceGuDrawBuffer(s32, s32, s32);
+extern "C" s32 hab700(s32 *) __asm__("func_000AB700");
+extern "C" s32 haa814(s32 *self) __asm__("func_000AA814");
+s32 haa814(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] >= 4U) return 0x65;
+    s32 addr = p + self[0x10] * pitch - 0x4000000;
+    sceGuDrawBuffer(hab700(self), addr, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA814);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void sceGuDepthBuffer(s32, s32);
