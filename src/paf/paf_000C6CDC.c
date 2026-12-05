@@ -1095,8 +1095,8 @@ s32 func_00124650(void) {
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124658);
 
-s32 func_001247E4(s32 arg0) {
-    func_00124830(arg0 + 0x100);
+s32 func_001247E4(s32 arg0, s32 arg1) {
+    func_00124830((s32 *) (arg0 + 0x100), (s32 *) arg1);
     return 0;
 }
 
@@ -1116,7 +1116,27 @@ s32 func_00124828(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00124830(s32 *self, s32 *src) {
+    s32 cnt = self[0x182];
+    s32 cap = self[0x183];
+    s32 r = 2;
+    if (cnt != cap) {
+        s32 head = self[0x180];
+        s32 *d = (s32 *)(head * 12 + (s32)self);
+        r = 0;
+        d[0] = src[0];
+        d[1] = src[1];
+        d[2] = src[2];
+        s32 m = (head + 1) % cap;
+        self[0x182] = cnt + 1;
+        self[0x180] = m;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124830);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
 
