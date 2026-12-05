@@ -596,7 +596,19 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 xRF_DDA10(void *, s32) __asm__("_ZN3paf8PhWidget12ReleaseFocusEb");
+extern "C" void xDDFC8_DDA10(void *, s32) __asm__("func_000DDFC8");
+s32 hDDA10(char *o, u8 b) __asm__("func_000DDA10");
+s32 hDDA10(char *o, u8 b) {
+    if (*(s32 *)(o + 0x35C) != 0) {
+        xDDFC8_DDA10(o, -1);
+    }
+    return xRF_DDA10(o, b);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000841B0);
@@ -728,7 +740,17 @@ void func_000DE418(s32 arg0, void *arg1, s32 arg2) {
     func_000DE1C0(arg2, M2C_FIELD(arg1, s32 *, 0xC));
 }
 
+#if FW_VERSION == 100
+extern "C" void xEvC1_DE438(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
+void hDE438(s32, s32, s32, paf::PhHandler *h) __asm__("func_000DE438");
+void hDE438(s32, s32, s32, paf::PhHandler *h) {
+    char ev[0x20];
+    xEvC1_DE438(ev, 0x200, 0x100000, 0, 0, 0, 0, 0);
+    h->DoCallBack(0x80003, (paf::PhEvent *)ev);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE438);
+#endif
 
 void func_000DE490(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) (arg1));
