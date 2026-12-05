@@ -130,7 +130,30 @@ INCLUDE_ASM("nonmatchings/paf", func_0000033C);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void func_000002CC(s32 *t) {
+    t[0x44 / 4] = 0x10;
+    t[0] = 1;
+    t[1] = 0x10000;
+    t[2] = 0x400000;
+    t[3] = 0x80000;
+    t[0x14 / 4] = 0x32;
+    t[0x18 / 4] = 0x4000000;
+    t[0x1C / 4] = 0x200000;
+    t[0x30 / 4] = 0x40000;
+    t[0x38 / 4] = 2;
+    t[0x3C / 4] = 0x4000;
+    t[0x40 / 4] = 0x42;
+    t[0x20 / 4] = 0;
+    t[0x24 / 4] = 0;
+    t[0x28 / 4] = 0;
+    t[0x2C / 4] = 0;
+    t[0x34 / 4] = 0;
+    t[0x10 / 4] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000002CC);
+#endif
 #endif
 
 #if FW_VERSION == 282
