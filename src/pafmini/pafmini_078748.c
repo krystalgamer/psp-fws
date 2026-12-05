@@ -2770,7 +2770,27 @@ void *func_000A4D30(void *arg0, float fparg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const u32 d_k_8A678[1] __asm__("D_00108034") = {0x3F800000};
+extern const float k_8A678 __asm__("D_00108034");
+extern "C" float *d8A678(float *v, float s) __asm__("func_0008A678");
+extern "C" float *d8A678(float *v, float s) {
+    if (s != 0.0f) {
+        float x = v[0];
+        float y = v[1];
+        float z = v[2];
+        float w = v[3];
+        s = k_8A678 / s;
+        v[3] = w * s;
+        v[1] = y * s;
+        v[2] = z * s;
+        v[0] = x * s;
+    }
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A678);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A6D0);

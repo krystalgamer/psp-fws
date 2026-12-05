@@ -139,7 +139,25 @@ void paf::PhProgress::SetShadowRender(paf::PhSRender* cxxp1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern const float D_0019AE34;
+extern "C" void dEE8DC(void *arg0, void *arg1) __asm__("func_000EE8DC");
+extern "C" void dEE8DC(void *arg0, void *arg1) {
+    float t = *(float *) ((u8 *) arg1 + 0x10);
+    float v;
+    if (t < D_0019AE34) {
+        float a = *(float *) ((u8 *) arg0 + 0x338);
+        v = (*(float *) ((u8 *) arg0 + 0x33C) - a) * t + a;
+    } else {
+        v = *(float *) ((u8 *) arg0 + 0x33C);
+    }
+    *(float *) ((u8 *) arg0 + 0x330) = v;
+    __asm__ volatile("" ::: "memory");
+    func_00104C54(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE8DC);
+#endif
 
 s32 func_000EE950(s32 arg0, s32 arg1) {
     s32 var_v0;
