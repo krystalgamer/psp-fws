@@ -4136,7 +4136,17 @@ void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void d117E0(paf::View *v, s32 a, s32 b, u8 f) __asm__("func_00012530");
+extern "C" void d117E0(paf::View *v, s32 a, s32 b, u8 f) {
+    if (f != 0) {
+        PafDispatchLock lk;
+        v->PageCloseAll();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00012530);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00012620);

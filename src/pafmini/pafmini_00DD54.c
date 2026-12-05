@@ -703,7 +703,17 @@ void func_000117A4(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
 
+#if FW_VERSION == 100
+extern "C" void d117E0(paf::View *v, s32 a, s32 b, u8 f) __asm__("func_000117E0");
+extern "C" void d117E0(paf::View *v, s32 a, s32 b, u8 f) {
+    if (f != 0) {
+        PafDispatchLock lk;
+        v->PageCloseAll();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000117E0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4390,7 +4400,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A07C);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" float c2F194(PSJSContext const *) __asm__("func_0002F194");
+extern "C" s32 d2963C(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out) __asm__("func_0002963C_v100");
+extern "C" s32 d2963C(PSJSContext const *c, s32 a, s32 b, s32 d, s32 e, PSJSValue *out) {
+    float f = c2F194(c);
+    *out = PSJSValueImpl::NewFromPool(*c, f);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002963C_v100);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -5182,7 +5202,19 @@ M2C_UNK *func_0002CEFC(void) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct S2CF08 { char p[0x18]; PSJSContext const *ctx; psjsstring s; };
+extern "C" PSJSValue *d2CF08(PSJSValue *o, S2CF08 *x) __asm__("func_0002CF08");
+extern "C" PSJSValue *d2CF08(PSJSValue *o, S2CF08 *x) {
+    PSJSContext const &c = *x->ctx;
+    PSJSValueImpl *v = PSJSValueImpl::NewFromPool(c, x->s);
+    o->impl = v;
+    if (v != 0) (*(s32 *) v)++;
+    return o;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002CF08);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002CF54);
 
@@ -6637,7 +6669,17 @@ extern "C" s32 func_00011C1C_s92(void *p) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011C1C);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_000FF4C8[0x20] __asm__("D_000FF4C8") = "sceGzipDecompress returns 0x%x\n";
+extern "C" s32 g11C40(s32, s32, s32, s32) __asm__("func_000EC45C");
+extern "C" s32 func_00011C40(s32 a, s32 b, s32 c) {
+    s32 r = g11C40(a, b, c, 0);
+    if (r < 0) sce_paf_private_printf(D_000FF4C8, r);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011C40);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003657C);
 
