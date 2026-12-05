@@ -56,7 +56,25 @@ s32 func_00121AD8(void *arg0, void *arg1) {
     return var_s1;
 }
 
+#if FW_VERSION == 100
+s32 h00121B48(char *self, s32 *out) __asm__("func_00121B48");
+s32 h00121B48(char *self, s32 *out) {
+    u8 *p = *(u8 **)(self + 0x20);
+    s32 r = 0;
+    s32 v = func_0012172C(p[0], p[1]);
+    __asm__("" : "+r"(p));
+    p += 0xC;
+    if (v == 1) {
+        out[0] = p[2];
+        out[1] = p[3];
+    } else {
+        r = 0x80615100;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_16990C", func_00121B48);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_16990C", func_00169970);
