@@ -203,7 +203,6 @@ INCLUDE_RODATA("nonmatchings/lftv_middleware_039E64", D_00056660);
 
 INCLUDE_RODATA("nonmatchings/lftv_middleware_039E64", D_00056690);
 
-__asm__(".globl _ZTV14Class_00056690\n_ZTV14Class_00056690 = D_00056690 - 8\n");
 
 void func_000577E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0xC) = arg3;
