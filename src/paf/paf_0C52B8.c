@@ -2135,7 +2135,26 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD96C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDA98);
 
+#if FW_VERSION == 100
+extern void *y493D4d __asm__("D_001397E4");
+extern s32 y493D4e __asm__("D_00139800");
+extern "C" void y493D4a(void *) __asm__("func_0007B9F8");
+extern "C" void y493D4c(void) __asm__("func_0007B134");
+extern "C" s32 y493D4b(void) __asm__("func_000CDB14");
+extern "C" s32 y493D4b(void) {
+    y493D4a(y493D4d);
+    if (y493D4d) {
+        (*(void (**)(void *))(*(char **)y493D4d + 4))(y493D4d);
+    }
+    y493D4d = 0;
+    y493D4c();
+    y493D4e = 0;
+    func_0006D1B8();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDB14);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CDB84);
 
@@ -2551,7 +2570,24 @@ block_3:
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFCB0);
 
+#if FW_VERSION == 100
+extern s32 y4B5D0a __asm__("D_001397E8");
+extern "C" void y4B5D0b(char *) __asm__("func_000D0D3C");
+extern "C" s32 y4B5D0c(char *self, u32 n) __asm__("func_000CFD10");
+extern "C" s32 y4B5D0c(char *self, u32 n) {
+    if (*(u32 *)(self + 0x184) & 0x20) return -2;
+    if (n == 0) return 0;
+    u32 cur = *(u32 *)(self + 0x158);
+    u32 lim = *(u32 *)(self + 0x38);
+    if (lim < cur + n) n = lim - cur;
+    *(u32 *)(self + 0x158) = cur + n;
+    y4B5D0b(self);
+    y4B5D0a = 0;
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFD10);
+#endif
 
 #if FW_VERSION == 100
 s32 a_func_000D0D3C(...) __asm__("func_000D0D3C");
@@ -2651,7 +2687,24 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0A50);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0C18);
 
+#if FW_VERSION == 100
+extern "C" float y4C594a(float) __asm__("sce_paf_private_floorf");
+extern "C" void y4C594b(char *self) __asm__("func_000D0CD4");
+extern "C" void y4C594b(char *self) {
+    float fl = y4C594a(*(float *)(self + 0x14C));
+    float fr = *(float *)(self + 0x14C) - fl;
+    float w = *(float *)(self + 0x154);
+    float t = w * fr;
+    if (0.0f < w) {
+        float k = *(float *)(self + 0x78);
+        *(float *)(self + 0x150) = (*(float *)(self + 0x124) + k + t) / (w + k);
+    } else {
+        *(float *)(self + 0x150) = 0.0f;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0CD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0D3C);
 

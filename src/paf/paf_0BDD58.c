@@ -291,7 +291,26 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" void y556C4d(s32) __asm__("sceGuEnable");
+extern "C" void y556C4e(s32) __asm__("sceGuDisable");
+extern "C" void y556C4a(void) __asm__("func_00069608");
+extern "C" s32 y556C4b(void *, float, float, float, float) __asm__("func_0011D2A8");
+extern "C" s32 y556C4c(char *self, void **o, float *v) __asm__("func_00069740");
+extern "C" s32 y556C4c(char *self, void **o, float *v) {
+    y556C4a();
+    if (*o) {
+        if (y556C4b(*o, v[0], v[1], v[2], v[3]) == 0) {
+            y556C4d(9);
+            return 1;
+        }
+    }
+    y556C4e(9);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069740);
+#endif
 #endif
 
 #if FW_VERSION == 282
