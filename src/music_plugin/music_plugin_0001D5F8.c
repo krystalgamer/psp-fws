@@ -99,22 +99,4 @@ void func_0001E368(void *arg0) {
     func_0002DC98(temp_s1);
     func_0002DDA8(M2C_FIELD(arg0, s32 *, 8), arg0 + 0x1C, arg0 + 0x24, arg0 + 0x2C);
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", func_0001E3D0);
-
-void func_0001E42C(void *arg0) {
-    s32 temp_s1;
-
-    temp_s1 = arg0 + 0x14;
-    func_0002DC5C(temp_s1);
-    M2C_FIELD(arg0, s8 *, 4) = 0;
-    func_0002DA7C(arg0 + 0xC, 1U);
-    func_0002DC98(temp_s1);
-}
-
-u8 func_0001E47C(void *arg0) {
-    return *(volatile u8 *) ((u8 *) arg0 + 4);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", func_0001E488);
 #endif
