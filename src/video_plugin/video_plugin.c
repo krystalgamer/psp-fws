@@ -206,7 +206,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000003A8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000004A8(s32 *arg0, s32 arg1);
+extern "C" void _ZN14Class_00040F88C1Ei(s32 *arg0, s32 arg1);
 extern "C" void *func_000003EC(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -214,7 +214,7 @@ extern "C" void *func_000003EC(s32 arg0) {
     var_v0 = D_00045A44;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x30)));
-        func_000004A8((s32 *) temp_v0, arg0);
+        _ZN14Class_00040F88C1Ei((s32 *) temp_v0, arg0);
         D_00045A44 = temp_v0;
         var_v0 = temp_v0;
     }
@@ -226,17 +226,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000003EC);
 #endif
 
 #if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/video_plugin", func_00000450);
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88C2Ei);
 #endif
 
 #if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_000004A8);
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88C1Ei);
 #endif
 
 #if FW_VERSION < 250
 Class_00040F88::~Class_00040F88() {
     D_00045A44 = 0;
-    ((Str_00001A30 *) ((s32) ((u8 *) this + 0x24)))->~Str_00001A30();
 }
 #endif
 
@@ -248,8 +247,19 @@ INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88D1Ev);
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88D0Ev);
 #endif
 
-#if FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin", func_000005D4);
+#if FW_VERSION == 100
+void Class_00040F88::UpdateName() {
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        VWStr *s = &m24;
+        ViSysIface *i = (ViSysIface *) v->GetInterface(1);
+        if (i != 0) {
+            *s = i->unk28();
+        }
+    }
+}
+#elif FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F8810UpdateNameEv);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
@@ -2178,8 +2188,8 @@ void func_0000194C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000199C);
 #endif
 
-Str_00001A30::~Str_00001A30() {
-    if (this->buf != &PRX_ZERO) {
+VWStr::~VWStr() {
+    if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
     }
 }

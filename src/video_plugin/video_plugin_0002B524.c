@@ -1943,7 +1943,7 @@ s32 func_00033FB4(void) {
 }
 
 Class_00044AA8::~Class_00044AA8() {
-    ((Str_00001A30 *) ((s32) ((u8 *) this + 0x334)))->~Str_00001A30();
+    ((VWStr *) ((s32) ((u8 *) this + 0x334)))->~VWStr();
 }
 
 extern "C" int func_00034040(paf::PhButton *arg0, const char *arg1) {
@@ -2247,9 +2247,9 @@ Class_00044E58::Class_00044E58(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00044E3
 void func_00034E9C(void) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
-    ((Str_00001A30 *) (&sp0))->~Str_00001A30();
+    ((VWStr *) (&sp0))->~VWStr();
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1))))));
-    ((Str_00001A30 *) (&sp0))->~Str_00001A30();
+    ((VWStr *) (&sp0))->~VWStr();
 }
 
 #if FW_VERSION == 100

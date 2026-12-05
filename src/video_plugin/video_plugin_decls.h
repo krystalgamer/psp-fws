@@ -281,9 +281,31 @@ public:
 #endif
 
 #ifdef __cplusplus
+extern "C" char PRX_ZERO;
+#endif
+
+#ifdef __cplusplus
+/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
+class VWStr {
+public:
+    u16 *buf;
+    s32 len;
+    VWStr() : buf((u16 *) &PRX_ZERO), len(0) {}
+    ~VWStr();
+    VWStr &operator=(const VWStr &o);
+    VWStr &Assign(const u16 *s, s32 n);
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00040F88 is data (vptr = label - 8 + 8) */
 class Class_00040F88 : public Class_00042AE0 {
 public:
+    u8 pad4[0x20 - 4];
+    s32 unk20;
+    VWStr m24;
+    Class_00040F88(s32 arg1);
+    void UpdateName();
     virtual ~Class_00040F88();
 };
 #endif
@@ -1301,15 +1323,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
-class Str_00001A30 {
-public:
-    char *buf;
-    ~Str_00001A30();
-};
-#endif
-
 struct Unk_func_00000550_temp_v0_2 {
     u8 pad0[0x8];
     M2C_UNK (*unk8)(M2C_UNK);
@@ -1456,22 +1469,12 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
-class VWStr {
-public:
-    u16 *buf;
-    s32 len;
-    VWStr &operator=(const VWStr &o);
-    VWStr &Assign(const u16 *s, s32 n);
-};
-#endif
-
 /* the system_plugin's interface 1 as seen by the player */
 typedef struct ViSysIface {
     void *unk0[6];
     void (*unk18)(s32 event);
-    void *unk1C[4];
+    void *unk1C[3];
+    VWStr (*unk28)(void);
     void (*unk2C)(s32 a, float t);
     void *unk30;
     void (*unk34)(s32 a, float t);
@@ -1882,7 +1885,6 @@ typedef struct PhScene PhScene;
 typedef struct Rc_0000504C Rc_0000504C;
 typedef struct Rc_00005294 Rc_00005294;
 typedef struct Str_00001834 Str_00001834;
-typedef struct Str_00001A30 Str_00001A30;
 typedef struct VMap VMap;
 typedef struct VMapStr VMapStr;
 typedef struct VStr VStr;
@@ -2249,9 +2251,6 @@ struct Rc_00005294 {
     void *vptr;
 };
 struct Str_00001834 {
-    void *vptr;
-};
-struct Str_00001A30 {
     void *vptr;
 };
 struct VMap {
