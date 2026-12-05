@@ -475,7 +475,12 @@ s32 func_00015560(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1D4);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015568);
+vec4 clamp4(const vec4 &, float, float) __asm__("_Z6clamp4RK4vec4ff");
+extern const float D_0005CD94[];
+__asm__(".pushsection .rodata\n.align 2\n.globl D_0005CD94\nD_0005CD94:\n.float 1.0\n.float 0\n.float 0\n.popsection\n");
+extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
+    *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_0005CD94[0]);
+}
 
 s32 func_000155BC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
