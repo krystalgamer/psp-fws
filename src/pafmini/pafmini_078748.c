@@ -2478,7 +2478,20 @@ vec4 operator*(vec4 const &a, vec4 const &b) {
     return vec4(a.x * b.x, a.y * b.y, a.z * b.z, a.w * b.w);
 }
 #else
+#if FW_VERSION == 100
+struct V4_A4B28 { float x, y, z, w; };
+V4_A4B28 fn_A4B28(const V4_A4B28 &b, const V4_A4B28 &c) __asm__("func_000A4B28");
+V4_A4B28 fn_A4B28(const V4_A4B28 &b, const V4_A4B28 &c) {
+    V4_A4B28 r;
+    r.x = b.x * c.x;
+    r.y = b.y * c.y;
+    r.z = b.z * c.z;
+    r.w = b.w * c.w;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4B28);
+#endif
 #endif
 
 vec4 operator*(vec4 const &v, float f) {
@@ -2583,7 +2596,20 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A758);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A790);
 
+#if FW_VERSION == 100
+struct V4_8A854 { float x, y, z, w; };
+V4_8A854 fn_0008A854(const V4_8A854 &a, const V4_8A854 &b, float t) __asm__("func_0008A854");
+V4_8A854 fn_0008A854(const V4_8A854 &a, const V4_8A854 &b, float t) {
+    V4_8A854 r;
+    r.x = (b.x - a.x) * t + a.x;
+    r.y = (b.y - a.y) * t + a.y;
+    r.z = (b.z - a.z) * t + a.z;
+    r.w = a.w;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A854);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A8AC);
 
@@ -2601,7 +2627,20 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A994);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A9D8);
 
+#if FW_VERSION == 100
+struct V4_8AAAC { float x, y, z, w; };
+V4_8AAAC fn_0008AAAC(const V4_8AAAC &a, const V4_8AAAC &b, float t) __asm__("func_0008AAAC");
+V4_8AAAC fn_0008AAAC(const V4_8AAAC &a, const V4_8AAAC &b, float t) {
+    V4_8AAAC r;
+    r.x = (b.x - a.x) * t + a.x;
+    r.y = (b.y - a.y) * t + a.y;
+    r.z = (b.z - a.z) * t + a.z;
+    r.w = (b.w - a.w) * t + a.w;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AAAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _Z6clamp4RK4vec4ff);
 
