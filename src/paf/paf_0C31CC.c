@@ -93,7 +93,35 @@ void func_000C31F4(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern s32 xC3250a __asm__("D_0013907C");
+extern s32 xC3250b __asm__("D_00139080");
+extern s32 xC3250f __asm__("D_0013885C");
+extern char xC3250k[] __asm__("D_0013908C");
+extern "C" void xC3250i(void) __asm__("sceGuInit");
+extern "C" void xC3250d(s32) __asm__("sceGuDisplay");
+extern "C" void xC3250n(void *, s32, s32, s32, s32) __asm__("sceGumSetMatrixStack");
+extern "C" s32 xC3250x(s32 a, s32 b, u8 c) __asm__("func_000C3250");
+extern "C" s32 xC3250x(s32 a, s32 b, u8 c) {
+    if (a == 0 || b == 0) {
+        return -1;
+    }
+    xC3250a = a;
+    xC3250b = b;
+    if (c) {
+        xC3250f |= 0x12;
+    } else {
+        xC3250i();
+        xC3250d(1);
+        xC3250n(xC3250k, 6, 6, 0xC, 4);
+        xC3250f &= ~0x10;
+        xC3250f &= ~2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3250);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf13PhApplication13StartDispListEv);
