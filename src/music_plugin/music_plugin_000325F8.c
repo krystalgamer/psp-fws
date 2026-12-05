@@ -139,20 +139,20 @@ Class_0005E718::Class_0005E718() : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0)
 }
 
 Class_0005E718::~Class_0005E718() {
-    func_00035B00((s32) this);
-    func_00035C84((s32) this);
+    Close();
+    Free();
 }
 
-extern "C" s32 func_00035A8C(u8 *arg0, const char *arg1) {
+s32 Class_0005E718::Open(const char *path) {
     s32 r = 0x80070057;
-    if (arg1 != 0) {
+    if (path != 0) {
         r = 0x8000FFFF;
-        if (arg0[4] == 0) {
-            s32 fd = sceIoOpen(arg1, 1, 0);
-            *(s32 *)(arg0 + 8) = fd;
+        if (unk4 == 0) {
+            s32 fd = sceIoOpen(path, 1, 0);
+            unk8 = fd;
             r = 0x80070005;
             if (fd >= 0) {
-                arg0[4] = 1;
+                unk4 = 1;
                 r = 0;
             }
         }
@@ -160,92 +160,81 @@ extern "C" s32 func_00035A8C(u8 *arg0, const char *arg1) {
     return r;
 }
 
-extern "C" s32 func_00035B00(s32 arg0) {
+s32 Class_0005E718::Close() {
     s32 ret = 0x8000FFFF;
-    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
-        sceIoClose(M2C_FIELD(arg0, s32 *, 8));
-        M2C_FIELD(arg0, u8 *, 4) = 0;
-        M2C_FIELD(arg0, s32 *, 8) = 0;
+    if (unk4 != 0) {
+        sceIoClose(unk8);
+        unk4 = 0;
+        unk8 = 0;
         ret = 0;
     }
     return ret;
 }
 
-s32 func_00035B4C(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x8000FFFF;
-    if ((M2C_FIELD(arg0, u8 *, 4) != 0) && ((M2C_FIELD(arg0, s32 *, 0x10) >= arg1) || (func_00035C84((s32) arg0), temp_v0 = func_00035C14((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
-        M2C_FIELD(arg0, s32 *, 0x14) = sceIoRead(M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, void **, 0xC), (u32) arg1);
-        var_v1 = 0;
-    }
-    return var_v1;
-}
-
-extern "C" s32 func_00035BD0(s32 arg0, s32 off, s32 whence) {
-    s64 r = sceIoLseek(((s32 *)arg0)[2], off, whence);
-    return r < 0 ? -0x7FFFBFFB : 0;
-}
-
-extern "C" void *sce_paf_private_memalign(s32, s32);
-extern "C" s32 func_00035C14(s32 arg0, s32 arg1) {
-    s32 *self = (s32 *)arg0;
-    void *p;
-    s32 r;
-    func_00035C84(arg0);
-    p = sce_paf_private_memalign(0x40, arg1);
-    self[3] = (s32)p;
-    r = 0x8007000E;
-    if (__builtin_expect(p != 0, 0)) {
-        sce_paf_private_memset(p, 0, arg1);
-        self[4] = arg1;
+s32 Class_0005E718::Read(s32 size) {
+    s32 r = 0x8000FFFF;
+    if (unk4 != 0 && (unk10 >= size || (Free(), r = Alloc(size), r >= 0))) {
+        unk14 = sceIoRead(unk8, (void *)unkC, (u32)size);
         r = 0;
     }
     return r;
 }
 
-extern "C" s32 func_00035C84(s32 arg0) {
-    s32 p = M2C_FIELD(arg0, s32 *, 0xC);
-    if (__builtin_expect(p != 0, 0)) {
-        sce_paf_private_free((void *)p);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    }
-    return 0;
+s32 Class_0005E718::Seek(s32 off, s32 whence) {
+    s64 r = sceIoLseek(unk8, off, whence);
+    return r < 0 ? -0x7FFFBFFB : 0;
 }
 
-u8 func_00035CCC(s32 *arg0, s32 arg1) {
-    u8 r = 0;
-    if (arg1 >= 0 && arg0[5] >= arg1 + 1) {
-        r = ((u8 *) arg0[3])[arg1];
+s32 Class_0005E718::Alloc(s32 size) {
+    void *p;
+    s32 r;
+    Free();
+    p = sce_paf_private_memalign(0x40, size);
+    unkC = (s32)p;
+    r = 0x8007000E;
+    if (__builtin_expect(p != 0, 0)) {
+        sce_paf_private_memset(p, 0, size);
+        unk10 = size;
+        r = 0;
     }
     return r;
 }
 
-s32 func_00035CFC(void *arg0, s32 arg1) {
-    s32 var_v1;
-    void *temp_v0;
-
-    var_v1 = 0;
-    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 0x14) >= (arg1 + 2))) {
-        temp_v0 = M2C_FIELD(arg0, s32 *, 0xC) + arg1;
-        var_v1 = (M2C_FIELD(temp_v0, u8 *, 0) << 8) | M2C_FIELD(temp_v0, u8 *, 1);
+s32 Class_0005E718::Free() {
+    s32 p = unkC;
+    if (__builtin_expect(p != 0, 0)) {
+        sce_paf_private_free((void *)p);
+        unkC = 0;
+        unk10 = 0;
+        unk14 = 0;
     }
-    return var_v1;
+    return 0;
 }
 
-s32 func_00035D38(void *arg0, s32 arg1) {
-    s32 var_a2;
-    void *temp_v1;
-
-    var_a2 = 0;
-    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 0x14) >= (arg1 + 4))) {
-        temp_v1 = M2C_FIELD(arg0, s32 *, 0xC) + arg1;
-        var_a2 = (M2C_FIELD(temp_v1, u8 *, 0) << 0x18) | (M2C_FIELD(temp_v1, u8 *, 1) << 0x10) | (M2C_FIELD(temp_v1, u8 *, 2) << 8) | M2C_FIELD(temp_v1, u8 *, 3);
+u8 Class_0005E718::GetU8(s32 off) {
+    u8 r = 0;
+    if (off >= 0 && unk14 >= off + 1) {
+        r = ((u8 *)unkC)[off];
     }
-    return var_a2;
+    return r;
+}
+
+s32 Class_0005E718::GetU16(s32 off) {
+    s32 v = 0;
+    if (off >= 0 && unk14 >= off + 2) {
+        u8 *p = (u8 *)unkC + off;
+        v = (p[0] << 8) | p[1];
+    }
+    return v;
+}
+
+s32 Class_0005E718::GetU32(s32 off) {
+    s32 v = 0;
+    if (off >= 0 && unk14 >= off + 4) {
+        u8 *p = (u8 *)unkC + off;
+        v = (p[0] << 0x18) | (p[1] << 0x10) | (p[2] << 8) | p[3];
+    }
+    return v;
 }
 
 s32 func_00035D8C(const char *arg0) {
@@ -257,19 +246,18 @@ s32 func_00035D8C(const char *arg0) {
     return buf[2];
 }
 
-Class_0005E738::Class_0005E738() {
-    M2C_FIELD(this, s32 *, 0x28) = 0;
+Class_0005E738::Class_0005E738() : unk28(0) {
 }
 
 Class_0005E738::~Class_0005E738() {
 }
 
-extern "C" s32 func_00035EA8(void *arg0) {
+s32 Class_0005E738::Load() {
     s32 r;
-    if ((r = func_000363AC(arg0)) < 0) {
+    if ((r = Class_0005E798::Load()) < 0) {
         return r;
     }
-    ((s32 *)arg0)[10] = func_00035CFC(arg0, 0x16);
+    unk28 = GetU16(0x16);
     return 0;
 }
 
@@ -289,12 +277,12 @@ void Arr_00035FC8::Clear() {
     }
 }
 
-void func_0003601C(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x24)(arg0, 0x20, arg1, arg2);
+void Class_0005E798::GetTitle(char *buf, s32 len) {
+    GetString(0x20, buf, len);
 }
 
-void func_00036048(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_FIELD(*arg0, s32 (**)(void *, s32, s32, s32), 0x24)(arg0, 0x120, arg1, arg2);
+void Class_0005E798::GetDescription(char *buf, s32 len) {
+    GetString(0x120, buf, len);
 }
 
 Class_0005E768::Class_0005E768() : unk28(0), unk2C(0x190) {
@@ -303,12 +291,12 @@ Class_0005E768::Class_0005E768() : unk28(0), unk2C(0x190) {
 Class_0005E768::~Class_0005E768() {
 }
 
-extern "C" s32 func_00036174(void *arg0) {
+s32 Class_0005E768::Load() {
     s32 r;
-    if ((r = func_000363AC(arg0)) < 0) {
+    if ((r = Class_0005E798::Load()) < 0) {
         return r;
     }
-    ((s32 *)arg0)[10] = func_00035CFC(arg0, 0x16);
+    unk28 = GetU16(0x16);
     return 0;
 }
 

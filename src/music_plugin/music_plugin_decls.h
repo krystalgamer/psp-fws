@@ -323,7 +323,7 @@ public:
 /* vtable _ZTV14Class_0005E718 is data (vptr = label - 8 + 8) */
 class Class_0005E718 {
 public:
-    s8 unk4;
+    u8 unk4;
     u8 pad5[0x3];
     s32 unk8;
     s32 unkC;
@@ -331,11 +331,21 @@ public:
     s32 unk14;
     Class_0005E718();
     virtual ~Class_0005E718();
+    virtual s32 Open(const char *path);
+    virtual s32 Close();
+    virtual s32 Read(s32 size);
+    s32 Seek(s32 off, s32 whence);
+    s32 Alloc(s32 size);
+    s32 Free();
+    u8 GetU8(s32 off);
+    s32 GetU16(s32 off);
+    s32 GetU32(s32 off);
 };
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005E798 is data (vptr = label - 8 + 8) */
+class Class_0005F7B8;
 class Class_0005E798 : public Class_0005E718 {
 public:
     s32 unk18;
@@ -344,6 +354,11 @@ public:
     s32 unk24;
     Class_0005E798();
     virtual ~Class_0005E798();
+    virtual s32 Load();
+    virtual Class_0005F7B8 *FindEntry(s32 type);
+    virtual void GetTitle(char *buf, s32 len);
+    virtual void GetDescription(char *buf, s32 len);
+    virtual s32 GetString(s32 which, char *buf, s32 len);
 };
 #endif
 
@@ -351,8 +366,10 @@ public:
 /* vtable _ZTV14Class_0005E738 is data (vptr = label - 8 + 8) */
 class Class_0005E738 : public Class_0005E798 {
 public:
+    s32 unk28;
     Class_0005E738();
     virtual ~Class_0005E738();
+    virtual s32 Load();
 };
 #endif
 
@@ -364,6 +381,7 @@ public:
     s32 unk2C;
     Class_0005E768();
     virtual ~Class_0005E768();
+    virtual s32 Load();
 };
 #endif
 
@@ -371,8 +389,10 @@ public:
 /* vtable _ZTV14Class_0005E7C8 is data (vptr = label - 8 + 8) */
 class Class_0005E7C8 : public Class_0005E798 {
 public:
+    s32 unk28;
     Class_0005E7C8();
     virtual ~Class_0005E7C8();
+    virtual s32 Load();
 };
 #endif
 
@@ -485,6 +505,13 @@ public:
     s32 unk28;
     Class_0005F800();
     virtual ~Class_0005F800();
+    virtual s32 Load();
+    virtual void Start(s32 type);
+    virtual void StartEx(s32 type, s32 *outOff);
+    virtual void GetTitle(char *buf, s32 len);
+    virtual void GetDescription(char *buf, s32 len);
+    virtual s32 GetString(s32 which, char *buf, s32 len);
+    virtual Class_0005F7B8 *FindEntry(s32 type, u8 flag, s32 *outOff);
 };
 #endif
 
@@ -492,8 +519,12 @@ public:
 /* vtable _ZTV14Class_0005F7C8 is data (vptr = label - 8 + 8) */
 class Class_0005F7C8 : public Class_0005F800 {
 public:
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
     Class_0005F7C8();
     virtual ~Class_0005F7C8();
+    virtual s32 Load();
 };
 #endif
 
@@ -6561,6 +6592,7 @@ s32 sceKernelWaitSema(s32, s32, u32 *);
 s32 sceKernelWakeupThread(s32);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
+void *sce_paf_private_memalign(s32, s32);
 void sce_paf_private_free(void *p);
 M2C_UNK sce_paf_private_free2(void *);
 void sce_paf_private_srand(s32);

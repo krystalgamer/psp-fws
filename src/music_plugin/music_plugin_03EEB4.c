@@ -5,17 +5,17 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_0003EEB4(void **arg0, s32 arg1) {
-    M2C_FIELD(*arg0, void (**)(void **, s32, s32, s32), 0x2C)(arg0, arg1, 0, 0);
+void Class_0005F800::Start(s32 type) {
+    FindEntry(type, 0, 0);
 }
 
-void func_0003EEDC(void **arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(*arg0, void (**)(void **, s32, s32, s32), 0x2C)(arg0, arg1, 1, arg2);
+void Class_0005F800::StartEx(s32 type, s32 *outOff) {
+    FindEntry(type, 1, outOff);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003EF04);
+INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F8009FindEntryEihPi);
 
-INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", func_0003F098);
+INCLUDE_ASM("nonmatchings/music_plugin_03EEB4", _ZN14Class_0005F8009GetStringEiPci);
 
 Class_0005F848::Class_0005F848() : unk4(0xFF) {
 }
