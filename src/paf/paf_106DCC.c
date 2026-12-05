@@ -1139,7 +1139,21 @@ s32 func_001167F4(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h1169d8(s32 *, s32) __asm__("func_001169D8");
+extern "C" s32 h1167fc(s32 *self, s32 flag) __asm__("func_001167FC");
+s32 h1167fc(s32 *self, s32 flag) {
+    if (flag == 0) {
+        if (self[0x12] != 0) return -1;
+        self[0x12] = 1;
+    }
+    h1169d8(self, flag);
+    if (flag == 0) self[0x12] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001167FC);
+#endif
 
 #if FW_VERSION == 100
 void f1169D8(void *) __asm__("func_001169D8");
@@ -1155,7 +1169,19 @@ void func_00116858(char *p) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116858);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void h116904(s32 *, s32) __asm__("func_00116904");
+extern "C" void h11689c(s32 *self) __asm__("func_0011689C");
+void h11689c(s32 *self) {
+    if (self != 0) {
+        if (self[0x13] != 0) {
+            for (s32 i = 0; i < self[0x11]; i++) h116904(self, i);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011689C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116904);
 
