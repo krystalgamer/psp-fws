@@ -70,5 +70,4 @@ void func_00041B00(s32 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0416E0", D_0005F880);
 
-__asm__(".globl _ZTV14Class_0005F880\n_ZTV14Class_0005F880 = D_0005F880 - 8\n");
 #endif

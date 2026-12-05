@@ -184,25 +184,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_0004A9E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FD60);
 
-__asm__(".globl _ZTV14Class_0005FD60\n_ZTV14Class_0005FD60 = D_0005FD60 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FD70);
 
-__asm__(".globl _ZTV14Class_0005FD70\n_ZTV14Class_0005FD70 = D_0005FD70 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FDD0);
 
-__asm__(".globl _ZTV14Class_0005FDD0\n_ZTV14Class_0005FDD0 = D_0005FDD0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FDE0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FDF0);
 
-__asm__(".globl _ZTV14Class_0005FDF0\n_ZTV14Class_0005FDF0 = D_0005FDF0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FE00);
 
-__asm__(".globl _ZTV14Class_0005FE00\n_ZTV14Class_0005FE00 = D_0005FE00 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0005FE08);
 
@@ -462,11 +457,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_0006032C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_00060530);
 
-__asm__(".globl _ZTV14Class_00060530\n_ZTV14Class_00060530 = D_00060530 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_00060540);
 
-__asm__(".globl _ZTV16Class_00060540_2\n_ZTV16Class_00060540_2 = D_00060540 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_00060548);
 
@@ -480,11 +473,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_00060568);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_00060578);
 
-__asm__(".globl _ZTV14Class_00060578\n_ZTV14Class_00060578 = D_00060578 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00048A6C", D_00060588);
 
-__asm__(".globl _ZTV14Class_00060588\n_ZTV14Class_00060588 = D_00060588 - 8\n");
 
 s32 func_0004AD0C(s32 arg0) {
     s32 var_v1;

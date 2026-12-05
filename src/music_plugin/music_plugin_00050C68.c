@@ -49,7 +49,6 @@ extern "C" void func_00050D8C(Obj50D8C *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_000609C0);
 
-__asm__(".globl _ZTV16Class_000609C0_2\n_ZTV16Class_000609C0_2 = D_000609C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060A38);
 
@@ -63,19 +62,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060AD0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B08);
 
-__asm__(".globl _ZTV14Class_00060B08\n_ZTV14Class_00060B08 = D_00060B08 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B30);
 
-__asm__(".globl _ZTV14Class_00060B30\n_ZTV14Class_00060B30 = D_00060B30 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060B50);
 
-__asm__(".globl _ZTV14Class_00060B50\n_ZTV14Class_00060B50 = D_00060B50 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060BC0);
 
-__asm__(".globl _ZTV14Class_00060BC0\n_ZTV14Class_00060BC0 = D_00060BC0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C08);
 

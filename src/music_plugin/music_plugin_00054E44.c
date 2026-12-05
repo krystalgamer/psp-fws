@@ -14,7 +14,6 @@ extern "C" s32 func_00054E44(u8 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
 
-__asm__(".globl _ZTV14Class_00060EB8\n_ZTV14Class_00060EB8 = D_00060EB8 - 8\n");
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054E44", func_00054E84);
 #endif

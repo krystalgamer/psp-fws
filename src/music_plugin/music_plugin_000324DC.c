@@ -20,7 +20,6 @@ Class_00062E20::~Class_00062E20() {
     }
 }
 
-__asm__(".globl _ZTV14Class_00062E20\n_ZTV14Class_00062E20 = D_0005E558 - 8\n");
 
 __asm__(".globl func_00032538\nfunc_00032538 = _ZN14Class_00062E20D1Ev\n");
 
