@@ -2084,7 +2084,6 @@ void paf::View::PageInactivate(char const* cxxp1) {
 #if FW_VERSION == 100
 extern "C" s32 *hB84C(s32, s32 *) __asm__("func_0000B84C");
 extern "C" void hCB00(s32 *, s32, s32, s32) __asm__("func_0000CB00");
-extern "C" void hCBA8(s32 *) __asm__("func_0000CBA8");
 extern "C" void d5D80(s32 a0, s32 a1, s32 a2) __asm__("func_00005D80");
 extern "C" void d5D80(s32 a0, s32 a1, s32 a2) {
     s32 sp0;
@@ -2097,7 +2096,7 @@ extern "C" void d5D80(s32 a0, s32 a1, s32 a2) {
     r = hB84C(a0 + 0x44, &sp0);
     *r = (s32) o;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(sp0, 0x100004, (s32) func_00005E10, a0);
-    hCBA8(o);
+    ((void(*)(s32 *))func_0000CBA8)(o);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00005D80);
@@ -3478,9 +3477,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C2F0);
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" void *g_0000B38C(void *, const char *) __asm__("func_0000B334");
-extern "C" void c_0000B38C(void *, void *) __asm__("func_0000CC38");
 extern "C" void func_0000B38C_s92(void *t, const char *s) __asm__("func_0000B38C");
-extern "C" void func_0000B38C_s92(void *t, const char *s) { void *r = g_0000B38C(t, s); if (r) c_0000B38C(t, r); }
+extern "C" void func_0000B38C_s92(void *t, const char *s) { void *r = g_0000B38C(t, s); if (r) ((void(*)(void *,void *))func_0000CC38)(t, r); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B38C);
 #endif

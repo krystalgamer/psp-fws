@@ -1987,10 +1987,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00013CF4);
 struct N13D30 { N13D30 *next; N13D30 *prev; };
 struct L13D30 { N13D30 *head; s32 count; };
 struct V13D30 { s32 rc; };
-extern "C" void *pn13D30(u32, void *) __asm__("func_00032DF8");
 extern "C" void func_00013D30(L13D30 *l, V13D30 **val) {
     N13D30 *n = (N13D30 *) ((void *(*)(u32))func_0002767C)(0xC);
-    V13D30 **pl = (V13D30 **) pn13D30(4, (char *) n + 8);
+    V13D30 **pl = (V13D30 **) ((void *(*)(u32,void *))func_00032DF8)(4, (char *) n + 8);
     V13D30 *v = *val;
     *pl = v;
     if (v) v->rc++;
@@ -3206,9 +3205,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001EE9C);
 
 #if FW_VERSION < 151
 #if FW_VERSION == 100
-extern "C" int c_0001F1E0(int, int, void *) __asm__("sceKernelWaitSema");
 extern "C" void func_0001F1E0(void);
-extern "C" void func_0001F1E0(void) { c_0001F1E0(*D_0010F1B8, 1, 0); }
+extern "C" void func_0001F1E0(void) { ((int(*)(int,int,void *))sceKernelWaitSema)(*D_0010F1B8, 1, 0); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001F1E0);
 #endif
@@ -3552,11 +3550,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000211C8);
 #if FW_VERSION == 100
 struct R_1250 { int rc; };
 struct V_1250 { R_1250 **d; int n; int cap; };
-extern "C" R_1250 **pl_1250(int, void *) __asm__("func_00032DF8");
 extern "C" void f__1250(V_1250 *v, R_1250 **xp) __asm__("func_00021250");
 extern "C" void f__1250(V_1250 *v, R_1250 **xp) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_1250 *,int))func_000218DC)(v, v->cap + 10);
-    R_1250 **p = pl_1250(4, v->d + v->n);
+    R_1250 **p = ((R_1250 **(*)(int,void *))func_00032DF8)(4, v->d + v->n);
     R_1250 *x = *xp;
     *p = x;
     if (x) x->rc = x->rc + 1;
@@ -3828,13 +3825,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00022240);
 extern char D_000FE880[];
 extern "C" void ctor_000222C8(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void asg_000222C8(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern "C" void cp_000222C8(void *, void *) __asm__("func_00020EB4");
 extern "C" void func_000222C8_s209(int *r, char *c) __asm__("func_000222C8");
 extern "C" void func_000222C8_s209(int *r, char *c) {
     int tmp[3];
     ctor_000222C8(r, c);
     r[0] = (int)D_000FE880;
-    cp_000222C8(r + 7, tmp);
+    ((void(*)(void *,void *))func_00020EB4)(r + 7, tmp);
     asg_000222C8(r + 5, *(char **)c + 0xEC);
 }
 #else
@@ -3844,13 +3840,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000222C8);
 #if FW_VERSION == 100
 extern "C" void ctor_00022324(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void asg_00022324(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern "C" void cp_00022324(void *, void *) __asm__("func_00020EB4");
 extern "C" void func_00022324_s238(int *r, char *c) __asm__("func_00022324");
 extern "C" void func_00022324_s238(int *r, char *c) {
     int tmp[3];
     ctor_00022324(r, c);
     r[0] = (int)&D_000FE880;
-    cp_00022324(r + 7, tmp);
+    ((void(*)(void *,void *))func_00020EB4)(r + 7, tmp);
     asg_00022324(r + 5, *(char **)c + 0xEC);
 }
 #else
@@ -5117,9 +5112,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A224);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A298);
 
 #if FW_VERSION == 100
-extern "C" void *g_0002A35C(void *, const char *) __asm__("func_0002A298");
 extern "C" void func_0002A35C_s92(void *t, const char *s) __asm__("func_0002A35C");
-extern "C" void func_0002A35C_s92(void *t, const char *s) { void *r = g_0002A35C(t, s); if (r) func_0002A3D8(t, r); }
+extern "C" void func_0002A35C_s92(void *t, const char *s) { void *r = ((void *(*)(void *,const char *))func_0002A298)(t, s); if (r) func_0002A3D8(t, r); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A35C);
 #endif
@@ -6897,13 +6891,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue7ToFloatEv);
 
 #if FW_VERSION == 100
 extern const char D_000FF27C[];
-int sn_31524(char *, int, const char *, int) __asm__("sce_paf_private_snprintf");
 int sl_31524(const char *) __asm__("sce_paf_private_strlen");
 psjsstring *func_00031524_s(psjsstring *out, int v) __asm__("func_00031524");
 psjsstring *func_00031524_s(psjsstring *out, int v) {
     unsigned char b[0x30];
     unsigned short w[0x28];
-    sn_31524((char *)b, 0x21, D_000FF27C, v);
+    ((int(*)(char *,int,const char *,int))sce_paf_private_snprintf)((char *)b, 0x21, D_000FF27C, v);
     int n = sl_31524((char *)b) + 1;
     for (int i = 0; i < n; i++) w[i] = b[i];
     return new (out) psjsstring(w);

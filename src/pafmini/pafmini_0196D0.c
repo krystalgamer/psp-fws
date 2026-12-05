@@ -811,13 +811,12 @@ void func_0003C9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #if FW_VERSION == 100
-extern "C" void n1_3CA34(void *) __asm__("func_000021EC");
 extern "C" void func_0003CA34(char *t);
 extern "C" void func_0003CA34(char *t) {
     *(void **)t = &D_000FF7E8;
     s32 ***o = *(s32 ****)(t + 0x18);
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
-    n1_3CA34(t + 4);
+    ((void(*)(void *))func_000021EC)(t + 4);
     *(void **)t = &D_000FF5D8;
 }
 #else
@@ -825,13 +824,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CA34);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void n1_3CA98(void *) __asm__("func_000021EC");
 extern "C" void func_0003CA98(char *t);
 extern "C" void func_0003CA98(char *t) {
     *(void **)t = &D_000FF7E8;
     s32 ***o = *(s32 ****)(t + 0x18);
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
-    n1_3CA98(t + 4);
+    ((void(*)(void *))func_000021EC)(t + 4);
     *(void **)t = &D_000FF5D8;
 }
 #else
@@ -839,13 +837,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CA98);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void n1_3CAFC(void *) __asm__("func_000021EC");
 extern "C" void func_0003CAFC(char *t);
 extern "C" void func_0003CAFC(char *t) {
     *(void **)t = &D_000FF7E8;
     s32 ***o = *(s32 ****)(t + 0x18);
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[3])(o);
-    n1_3CAFC(t + 4);
+    ((void(*)(void *))func_000021EC)(t + 4);
     *(void **)t = &D_000FF5D8;
     _ZdlPv(t);
 }
@@ -1560,11 +1557,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E56C);
 
 #if FW_VERSION == 100
 extern "C" s32 f1E5F8(void *, s32, s32, void *) __asm__("sce_paf_private_fread");
-extern "C" void e1E5F8(void *, const char *) __asm__("png_error");
 extern const char D_000D1FF8[];
 extern "C" void x1E5F8(char *png, void *data, s32 len) __asm__("func_0001E5F8");
 extern "C" void x1E5F8(char *png, void *data, s32 len) {
-    void *fp = *(void **) (png + 0x414); s32 r = f1E5F8(data, 1, len, fp); if (r != len) e1E5F8(png, D_000D1FF8);
+    void *fp = *(void **) (png + 0x414); s32 r = f1E5F8(data, 1, len, fp); if (r != len) ((void(*)(void *,const char *))png_error)(png, D_000D1FF8);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001E5F8);

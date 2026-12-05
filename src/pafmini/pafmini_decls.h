@@ -9343,6 +9343,13 @@ extern u8 func_000D0310[];
 extern void func_000DBACC(void);
 extern void func_000DCE84(void);
 extern void func_000EA2F4(void);
+extern void func_000A49CC(void);
+extern void func_0008B328(void);
+extern void sce_paf_private_snprintf(void);
+extern void func_000509A0(void);
+extern void func_00050A30(void);
+extern void func_0004B5D0(void);
+extern void func_000C1D84(void);
 #ifdef __cplusplus
 }
 #endif
