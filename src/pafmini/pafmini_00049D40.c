@@ -6,9 +6,35 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104640);
+extern "C" int g_49D40(unsigned char *p, int k, unsigned char *out) __asm__("func_00049D40");
+extern "C" int g_49D40(unsigned char *p, int k, unsigned char *out) {
+    register unsigned char v asm("$2");
+    switch (k) {
+    case 13: v = p[0xC]; break;
+    case 33: v = p[0x7C]; break;
+    case 35: v = p[0x7E]; break;
+    case 39: v = p[0xB0]; break;
+    case 43: v = p[0xE0]; break;
+    default: return -1;
+    }
+    *out = v;
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_001046BC);
+extern "C" int g_49DA4(unsigned char *p, int k, int *out) __asm__("func_00049DA4");
+extern "C" int g_49DA4(unsigned char *p, int k, int *out) {
+    register int v asm("$2");
+    switch (k) {
+    case 14: v = *(unsigned short *)(p + 0x140); break;
+    case 15: v = p[0x142]; break;
+    case 34: v = p[0x7D]; break;
+    case 36: v = *(int *)(p + 0x80); break;
+    case 46: v = *(int *)(p + 0x110); break;
+    default: return -1;
+    }
+    *out = v;
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104740);
 
@@ -35,10 +61,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A04);
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A08);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00049D40", D_00104A0C);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00049D40);
-
-INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00049DA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_00049E08);
 
