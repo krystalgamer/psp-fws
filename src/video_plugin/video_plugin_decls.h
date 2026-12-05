@@ -285,6 +285,13 @@ extern "C" char PRX_ZERO;
 #endif
 
 #ifdef __cplusplus
+/* a 0x28-byte event/message passed by value (real name unknown) */
+struct Msg28 {
+    s32 w[10];
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-like buffer (16-bit chars; empty = the PRX_ZERO sentinel), real name unknown */
 class VWStr {
 public:
@@ -2857,7 +2864,7 @@ s32 func_0000E84C(s32);
 s32 func_0000E8E8(s32 arg0);
 s32 func_0000E92C(void *arg0);
 s32 func_0000E9D0(s32, s32);
-s32 func_0000EA48(s32, s32);
+void func_0000EA48(s32, s32);
 u8 func_0000EAAC(void *arg0);
 extern "C" void func_0000EB68(u8 *a);
 s32 func_0000EC0C(s32 arg0);
@@ -3033,7 +3040,12 @@ s32 func_00017BD0(s32 *arg0, s32 arg1);
 s32 func_00017C0C(s32 *arg0, s32 arg1);
 s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2);
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 func_00017C80(s32, Msg28);
+extern "C" s32 func_0000D030(s32, Msg28);
+#else
 void func_00017C80(s32, void *);
+#endif
 #endif
 s32 func_00017CFC(s32 *arg0, s32 arg1);
 u8 func_00017DEC(s32);
