@@ -1049,7 +1049,21 @@ s32 func_000C8AD0(void) {
 
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001244F0);
 
+#if FW_VERSION == 100
+struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad1[0xD3C - 0xD4]; void (*fD3C)(); };
+void fn_124828_1245FC(void *) __asm__("func_00124828");
+extern "C" s32 func_001245FC(void *p) {
+    O_1245FC *t = (O_1245FC *)p;
+    t->fD3C();
+    fn_124828_1245FC((char *)t + 0x100);
+    fn_124828_1245FC((char *)t + 0x710);
+    register void (*f)(O_1245FC *, O_1245FC *) __asm__("$3") = t->fD0;
+    f(t, t);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001245FC);
+#endif
 
 s32 func_00124648(void) {
     return 0;

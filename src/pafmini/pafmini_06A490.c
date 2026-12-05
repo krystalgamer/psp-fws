@@ -2428,7 +2428,19 @@ void paf::MiconPointee::AddRef() {
 void paf::MiconPointee::Release() {
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00074B60(void) {
+    return 0;
+}
+#else
+#if FW_VERSION == 100
+extern "C" s32 func_00074B60(void) {
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074B60);
+#endif
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074B68);
 

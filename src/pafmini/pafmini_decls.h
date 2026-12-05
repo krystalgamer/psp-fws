@@ -6748,7 +6748,7 @@ void func_00074AC8(struct Unk_func_00074AC8_0 *arg0);
 void func_00074B10(void *arg0, s32 arg1);
 void func_00074B34(struct Unk_func_00074B34_0 *arg0);
 #ifdef __cplusplus
-M2C_UNK func_00074B60(...);
+s32 func_00074B60(void);
 #endif
 s32 func_00074BEC(s32, s32);
 void func_00074E64(void);
@@ -7170,7 +7170,7 @@ M2C_UNK func_00095DE8(s32);
 s32 func_00095E08(void **arg0);
 s32 func_00095E5C(void);
 s32 func_00095E64(void);
-M2C_UNK func_00095F78(s32);
+s32 func_00095F78(void *p);
 s32 func_00095FC4(void);
 s32 func_00095FCC(void);
 s32 func_00096160(s32 arg0);
@@ -8206,6 +8206,12 @@ void strlen(void);
 void strncpy(void);
 s32 zlibCompileFlags(void);
 
+void func_000CCCF0(s32, s32, void *);
+s32 func_000A41B4(s32 a);
+extern s32 cur_matrix;
+void func_000F78F0(void);
+void func_0008BF8C(s32, void *);
+s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
 #ifdef __cplusplus
 }
 #endif
