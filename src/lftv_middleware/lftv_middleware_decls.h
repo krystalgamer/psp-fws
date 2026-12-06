@@ -80,6 +80,20 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00055628 is data (vptr = label - 8 + 8) */
+class Class_00055628 {
+public:
+    s32 unk4;
+    s32 unk8;
+    s8 unkC;
+    u8 padD[0x3];
+    s32 unk10;
+    Class_00055628(s32 arg1, s32 arg2);
+    virtual ~Class_00055628();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00055668 is data (vptr = label - 8 + 8) */
 class Class_00055668 : public Class_000555E0 {
 public:
@@ -1611,6 +1625,7 @@ typedef struct Class_00055240 Class_00055240;
 typedef struct Class_00055590 Class_00055590;
 typedef struct Class_000555C0 Class_000555C0;
 typedef struct Class_000555E0 Class_000555E0;
+typedef struct Class_00055628 Class_00055628;
 typedef struct Class_00055668 Class_00055668;
 typedef struct Class_000556B8 Class_000556B8;
 typedef struct Class_000556E8 Class_000556E8;
@@ -1728,6 +1743,14 @@ struct Class_000555C0 {
 };
 struct Class_000555E0 {
     void *vptr;
+};
+struct Class_00055628 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s8 unkC;
+    u8 padD[0x3];
+    s32 unk10;
 };
 struct Class_00055668 {
     void *vptr;
@@ -2542,8 +2565,6 @@ s32 func_00023138(s32, s32);
 s32 func_0002329C(s32 *arg0);
 s32 func_000232BC(s32 arg0, s32 arg1);
 s32 func_000233FC(s32 arg0, s32 arg1);
-void func_000234A4(struct Unk_func_000234A4_0 *arg0, s32 arg1, s32 arg2);
-void func_000234C8(struct Unk_func_000234C8_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00023798(struct Unk_func_00023798_0 *arg0);
 s32 func_000237BC(struct Unk_func_000237BC_0 *arg0);
 void func_00023864(struct Unk_func_00023864_0 *arg0, s32 arg1);
