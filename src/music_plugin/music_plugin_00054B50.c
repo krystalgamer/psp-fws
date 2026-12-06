@@ -40,7 +40,16 @@ void func_00054BFC(char *arg0) {
     *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054C50);
+extern "C" void func_00054C50(char *arg0);
+
+void func_00054C50(char *arg0) {
+    func_00057D84(arg0);
+    *(char **)arg0 = D_00060EF0;
+    *(char **)(arg0 + 4) = D_00060EF0 + 0x34;
+    *(char **)(arg0 + 8) = D_00060EF0 + 0x4C;
+    *(s8 *)(arg0 + 0x4132) = 0;
+    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
+}
 
 Class_00060EF0::~Class_00060EF0() {
     if (unk44 != 0) {

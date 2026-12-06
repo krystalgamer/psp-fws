@@ -210,7 +210,33 @@ extern "C" void func_00019C18(PushArr *arr, const s32 *v) {
     arr->count = n + 1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019C8C);
+extern "C" void func_00019C8C(void *arg, s32 n) {
+    PushArr *a = (PushArr *) arg;
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
 
 Class_0005CF08::Class_0005CF08() {
     unk4 = 1;
