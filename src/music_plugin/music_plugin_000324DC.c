@@ -21,7 +21,5 @@ Class_00062E20::~Class_00062E20() {
 }
 
 
-__asm__(".globl func_00032538\nfunc_00032538 = _ZN14Class_00062E20D1Ev\n");
 
-__asm__(".globl func_00032594\nfunc_00032594 = _ZN14Class_00062E20D0Ev\n");
 #endif

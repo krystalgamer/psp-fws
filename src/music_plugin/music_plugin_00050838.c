@@ -32,6 +32,4 @@ s32 func_00050964(s32 arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00050838", func_000509B4);
-__asm__(".globl func_00050C30\nfunc_00050C30 = _ZThn4_N14Class_00060BC0D1Ev\n");
-__asm__(".globl func_00050C4C\nfunc_00050C4C = _ZThn4_N14Class_00060BC0D0Ev\n");
 #endif

@@ -28,7 +28,6 @@ void func_00024BC4(s32 arg0) {
     func_00024BE0(arg0, 0);
 }
 
-__asm__(".globl __divdi3\n__divdi3 = func_00058090\n");
 
 s32 func_00024BE0(s32 t, s32 flag) {
     s64 m = (flag == 0);
