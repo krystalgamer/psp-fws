@@ -3203,16 +3203,9 @@ void func_000517D4(M2C_UNK **arg0) {
     operator delete((void *) (arg0));
 }
 
-void func_0005180C(struct Unk_func_0005180C_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_0005DAC0;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
-}
-
-void func_00051824(struct Unk_func_00051824_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_0005DAC0;
-    arg0->unk8 = arg1;
-    arg0->unk4 = 0;
+Class_0005DAC0::Class_0005DAC0(s32 arg1) {
+    this->unk8 = arg1;
+    this->unk4 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0005183C);
@@ -3225,7 +3218,7 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_000519A4);
 
 void func_00051ADC(struct Unk_func_00051ADC_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_0005DAA0;
-    func_00051824((Unk_func_00051824_0*) (((u8 *)arg0 + 4)), arg2);
+    _ZN14Class_0005DAC0C1Ei((Unk_func_00051824_0*) (((u8 *)arg0 + 4)), arg2);
     _ZN14Class_0005D9E8C2Eiiii((Unk_func_00050CDC_0*) &arg0->unk14, arg1, arg2, 0x10, 0);
     arg0->unk14 = &D_0005DAD0;
     _ZN14Class_0005D9E8C2Eiii((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
@@ -3234,7 +3227,7 @@ void func_00051ADC(struct Unk_func_00051ADC_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_00051B68(struct Unk_func_00051B68_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk0 = &D_0005DAA0;
-    func_00051824((Unk_func_00051824_0*) (((u8 *)arg0 + 4)), arg2);
+    _ZN14Class_0005DAC0C1Ei((Unk_func_00051824_0*) (((u8 *)arg0 + 4)), arg2);
     _ZN14Class_0005D9E8C2Eiiii((Unk_func_00050CDC_0*) &arg0->unk14, arg1, arg2, 0x10, 0);
     arg0->unk14 = &D_0005DAD0;
     _ZN14Class_0005D9E8C2Eiii((Unk_func_00050BD4_0*) &arg0->unk2C, arg2, 0x10, 0);
