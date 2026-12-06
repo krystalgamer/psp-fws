@@ -6339,7 +6339,7 @@ s32 func_00041A98(s32);
 M2C_UNK func_00041BE0(...);
 #endif
 void func_00041D80(void *arg0);
-void func_00041E00(float arg0);
+float func_00041E00(float arg0);
 s32 func_00041E6C(s32 arg0);
 s32 func_00041E8C(s32);
 s32 func_00042048(void *arg0);
@@ -8264,7 +8264,7 @@ s32 scePaf_C2E4423A(Class_000D8898 *arg0);
 void scePaf_C8E7B03F(s32 arg0);
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus
-M2C_UNK scePaf_DB230BE1(...);
+s32 scePaf_DB230BE1(void *);
 #endif
 void scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);

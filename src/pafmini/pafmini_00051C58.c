@@ -664,7 +664,19 @@ int paf::PhWidget::GetTexture(paf::SurfaceRCPtr<paf::Surface>& cxxp1, int cxxp2)
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 scePaf_DB230BE1(void *w) {
+    s32 r = 0;
+    void *o = *(void **) ((u8 *) w + 0x1E8);
+    if (__builtin_expect(o != 0, 0)) {
+        r = M2C_FIELD(*(void **) o, s32 (**)(void *), 0x78)(o);
+        func_00052F88(w);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", scePaf_DB230BE1);
+#endif
 
 s32 scePaf_C2E4423A(Class_000D8898 *arg0) {
     s32 var_v0;

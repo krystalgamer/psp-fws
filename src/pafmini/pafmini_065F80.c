@@ -1240,7 +1240,7 @@ void func_0006A140(struct Unk_func_0006A140_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_0006A168(struct Unk_func_0006A168_0 *arg0) {
     arg0->unk334 = 1;
-    scePaf_DB230BE1();
+    scePaf_DB230BE1(arg0);
 }
 
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {

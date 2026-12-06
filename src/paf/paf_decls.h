@@ -7629,7 +7629,7 @@ s32 _ZdlPv(void *arg0);
 void _Znaj(void);
 s32 _Znwj(s32 arg0);
 void __cxa_pure_virtual(void);
-void acosf(void);
+float acosf(float);
 s32 add_huff_table(s32, s32, s32, s32);
 void cosf(void);
 s32 crc32(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -10905,7 +10905,7 @@ s32 scePaf_C2E4423A(struct Unk_scePaf_C2E4423A_0 *arg0);
 void scePaf_C8E7B03F(s32 arg0);
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus
-M2C_UNK scePaf_DB230BE1(...);
+s32 scePaf_DB230BE1(void *);
 #endif
 int scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
@@ -10929,7 +10929,7 @@ void sceRegSetKeyValue(void);
 int sceRtcGetCurrentClockLocalTime(void *);
 s32 sce_paf_private_abs(s32 arg0);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_acosf(...);
+float sce_paf_private_acosf(float);
 #endif
 void sce_paf_private_atoi(s32 arg0);
 void sce_paf_private_atol(s32 arg0);
