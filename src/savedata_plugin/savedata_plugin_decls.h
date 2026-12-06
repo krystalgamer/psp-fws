@@ -3284,4 +3284,22 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
+extern "C" s32 func_0000CCD4(void *self, s32 b, s32 x, s32 c);
+
+/* a key -> value table (16-byte entries; real type unknown) */
+typedef struct SuKeyEntry {
+    s32 key;
+    s32 value;
+    s32 unk8;
+    s32 unkC;
+} SuKeyEntry;
+typedef struct SuKeyTable {
+    s32 unk0;
+    SuKeyEntry *items;
+    s32 count;
+} SuKeyTable;
+
+extern "C" void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+
 #endif
+extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
