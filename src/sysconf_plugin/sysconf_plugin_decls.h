@@ -78,9 +78,11 @@ class PhNumSpin : public PhSpin {
 public:
     static const char *WidgetType();
 
-    const char *unk4;       /* +0x04 the widget name */
+#if FW_VERSION != 100
+    const char *name;       /* +0x04 the widget name */
     u8 unk8[0x1D0 - 0x8];
-    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
+#endif
 };
 class PhList : public PhWidget {
 public:
@@ -93,9 +95,13 @@ public:
     static const char *WidgetType();
     int SetSelected(int index);
 
+#if FW_VERSION != 100
     u8 unk004[0x1D0 - 4];
-    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
     u8 unk1D4[0x6D0 - 0x1D4];
+#else
+    u8 unk330[0x6D0 - sizeof(PhList)];
+#endif
     s32 unk6D0;             /* +0x6D0 (1.00): the selected item */
 };
 class PhText : public PhWidget {
@@ -122,7 +128,7 @@ public:
     int SetDateFormat(int fmt);
     int GetTime(datetime_t &t);
 
-    u8 unk004[0x400 - 4];   /* sizeof 0x400 (1.00: sysconf new) */
+    u8 unk004[0x400 - sizeof(paf::PhWidget)];   /* sizeof 0x400 (1.00: sysconf new) */
 };
 class PhXmList : public PhWidget {
 public:
@@ -137,9 +143,11 @@ public:
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
-    u8 unk004[0x1D0 - 4];
-    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
+#if FW_VERSION != 100
+    u8 unk004[0x1D0 - sizeof(paf::PhWidget)];
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
     u8 unk1D4[0x330 - 0x1D4];
+#endif
     s32 unk330;             /* +0x330 item count? */
     u8 unk334[0x33C - 0x334];
     s32 unk33C;             /* +0x33C focused item */
@@ -822,10 +830,14 @@ struct VMap {
 
 #ifdef __cplusplus
 /* a list's page widget: +0x04 is its resource page id (1.00) */
+#if FW_VERSION == 100
+typedef paf::PhWidget SysconfPageWidget;
+#else
 class SysconfPageWidget : public paf::PhWidget {
 public:
     s32 pageId;
 };
+#endif
 #endif
 #ifdef __cplusplus
 /* a plugin's interface table (Module::GetInterface(1)) */

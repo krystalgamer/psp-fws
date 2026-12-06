@@ -501,7 +501,7 @@ class PhMenuList : public PhList {
 public:
     static const char *WidgetType();
 
-    u8 unk4[0x6D0 - 4];
+    u8 unk4[0x6D0 - sizeof(PhList)];
     s32 unk6D0; /* 0x6D0 (1.00) */
 };
 /* checked downcast of a widget (NULL if it is not a T) */

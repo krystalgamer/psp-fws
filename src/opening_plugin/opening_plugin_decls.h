@@ -116,7 +116,7 @@ public:
     int SetMovie(MiconRCPtr<MovieResource> const &movie);
     int Play();
 
-    u8 unk4[0x330 - 4];
+    u8 unk4[0x330 - sizeof(paf::PhWidget)];
 };
 }
 }

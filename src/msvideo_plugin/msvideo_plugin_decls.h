@@ -3940,7 +3940,7 @@ public:
 /* vtable _ZTV14Class_00063FA0 is data (vptr = label - 8 + 8) */
 class Class_00063FA0 : public paf::PhWidget {
 public:
-    u8 pad4[0x32C];
+    u8 pad4[0x330 - sizeof(paf::PhWidget)];
     Arr_000208C0 unk330;
     virtual ~Class_00063FA0();
 };

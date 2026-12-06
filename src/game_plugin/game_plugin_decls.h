@@ -593,8 +593,10 @@ class PhMenuList : public PhWidget {
 public:
     static const char *WidgetType();
 
-    u8 unk004[0x1D0 - 4];
-    paf::PhWidget *unk1D0;  /* +0x1D0 (1.00) */
+#if FW_VERSION != 100
+    u8 unk004[0x1D0 - sizeof(paf::PhWidget)];
+    paf::PhWidget *unk1D0;  /* +0x1D0 */
+#endif
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
@@ -667,7 +669,7 @@ public:
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
 
-    u8 unk004[0x330 - 4];
+    u8 unk004[0x330 - sizeof(paf::PhWidget)];
     s32 unk330;             /* +0x330 item count? */
     s32 unk334;             /* +0x334 visible items */
     s32 unk338;             /* +0x338 focus row within the view */
