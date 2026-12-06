@@ -431,12 +431,12 @@ s32 func_0003957C(s32 arg0) {
 
 #if FW_VERSION < 280
 #if FW_VERSION == 100
-extern "C" s32 func_0003B094(s32, s32);
-extern "C" s32 func_000395A8(s32 *a0, s32 a1) {
-    register s32 r __asm__("$7") = 4; /* stand-in */
+extern "C" s32 func_0003B094(s32, s32, s32);
+extern "C" s32 func_000395A8(s32 *a0, s32 a1, s32 a2) {
+    s32 r = 4;
     if ((s32)a0 != 0 || a1 != 0) {
         if (a0 == 0 || *a0 != 0) {
-            r = func_0003B094((s32)a0, a1);
+            r = func_0003B094((s32)a0, a1, a2);
         }
     }
     return r;
