@@ -1758,8 +1758,22 @@ void func_0003F928(void *arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F988);
-
+#if FW_VERSION == 100
+struct B3FA20 { s32 size; s32 type; u8 pad8; u8 b9; u8 bA; u8 bB; s32 data; };
+extern M2C_UNK D_000657B8;
+extern "C" void func_0003FA20(B3FA20 *a, s32 arg1) {
+    func_0003F09C((s32)&D_000657B8, (s32)a, arg1);
+    u32 ver = (a->b9 << 16) | (a->bA << 8) | a->bB;
+    if (ver == 0) {
+        if (a->type == 0x75726C20) {
+            s32 n = a->size;
+            if (n != 0xC) func_00059450((void *)a->data, n - 0xC, arg1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003FA20);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
