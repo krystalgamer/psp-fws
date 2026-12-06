@@ -1369,6 +1369,7 @@ public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+    s32 unkC;
     ~Arr_00017468();
 };
 #endif
@@ -3021,7 +3022,7 @@ s32 func_000169C0(s32, s32);
 void func_00016A78(void);
 M2C_UNK func_00016A98(M2C_UNK);
 s32 func_00016ADC(void);
-M2C_UNK func_00016B8C(...);
+void func_00016B8C(void);
 M2C_UNK func_00016C04(...);
 s32 func_00016DBC(s32, s32, s32, s32, s32);
 s32 func_00016F3C(s32);

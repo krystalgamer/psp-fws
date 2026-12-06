@@ -7554,4 +7554,18 @@ extern "C" s32 func_00013FA8_a(s32, s32) __asm__("func_00013FA8");
 
 extern "C" s32 func_0003E62C_a(s32, s32 *) __asm__("func_0003E62C");
 
+#ifdef __cplusplus
+extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
+
+/* holds a semaphore for its scope */
+class SemaLock {
+public:
+    s32 *sema;
+    SemaLock(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock() { sceKernelSignalSema(*sema, 1); }
+};
+#endif
+
+
 #endif

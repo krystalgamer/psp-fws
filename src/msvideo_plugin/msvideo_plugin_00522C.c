@@ -1839,9 +1839,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000095DC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000096A8);
 
+#if FW_VERSION == 100
+struct Mbox_func_00009724 { s32 unk0; s32 count; u8 pad8[0x24]; s32 val; bool flag; u8 pad[0xB]; s32 sema; };
+extern "C" s32 func_00009724(Mbox_func_00009724 *arg0, s32 arg1) {
+    SemaLock lock(&arg0->sema);
+    arg0->val = arg1;
+    arg0->flag = 1;
+    return arg0->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009724);
+#endif
 
+#if FW_VERSION == 100
+struct Mbox_func_00009798 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool flag; u8 pad[0x3]; s32 sema; };
+extern "C" s32 func_00009798(Mbox_func_00009798 *arg0, s32 arg1) {
+    SemaLock lock(&arg0->sema);
+    arg0->val = arg1;
+    arg0->flag = 1;
+    return arg0->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009798);
+#endif
 
 extern "C" s32 q_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
@@ -1853,13 +1873,61 @@ extern "C" s32 func_0000980C(void *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct MboxBuf { s32 w[6]; };
+struct Mbox_func_00009870 { s32 unk0; s32 count; MboxBuf buf; bool flag; u8 pad21[0x1B]; s32 sema; };
+extern "C" bool func_00009870(Mbox_func_00009870 *arg0, MboxBuf *arg1) {
+    SemaLock lock(&arg0->sema);
+    bool f = arg0->flag;
+    arg0->flag = 0;
+    *arg1 = arg0->buf;
+    return f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009870);
+#endif
 
+#if FW_VERSION == 100
+struct Mbox_func_00009908 { s32 unk0; s32 count; u8 pad8[0x1C]; s32 val; bool flag; u8 pad[0x13]; s32 sema; };
+extern "C" bool func_00009908(Mbox_func_00009908 *arg0, s32 *arg1) {
+    SemaLock lock(&arg0->sema);
+    s32 v = arg0->val;
+    bool f = arg0->flag;
+    arg0->flag = 0;
+    *arg1 = v;
+    return f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009908);
+#endif
 
+#if FW_VERSION == 100
+struct Mbox_func_00009978 { s32 unk0; s32 count; u8 pad8[0x24]; s32 val; bool flag; u8 pad[0xB]; s32 sema; };
+extern "C" bool func_00009978(Mbox_func_00009978 *arg0, s32 *arg1) {
+    SemaLock lock(&arg0->sema);
+    s32 v = arg0->val;
+    bool f = arg0->flag;
+    arg0->flag = 0;
+    *arg1 = v;
+    return f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00009978);
+#endif
 
+#if FW_VERSION == 100
+struct Mbox_func_000099E8 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool flag; u8 pad[0x3]; s32 sema; };
+extern "C" bool func_000099E8(Mbox_func_000099E8 *arg0, s32 *arg1) {
+    SemaLock lock(&arg0->sema);
+    s32 v = arg0->val;
+    bool f = arg0->flag;
+    arg0->flag = 0;
+    *arg1 = v;
+    return f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000099E8);
+#endif
 
 Class_000621A8::~Class_000621A8() {
 }
