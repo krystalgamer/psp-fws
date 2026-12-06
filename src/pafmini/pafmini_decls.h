@@ -5552,9 +5552,12 @@ s32 func_000026BC(s32, s32, s32);
 s32 func_00002F1C(s32, s32);
 s32 func_00002F4C(s32, s32);
 s32 func_000030C8(void);
+#ifdef __cplusplus
+void func_00001C84(struct Unk_D_000E15A8 *, paf::PhWidget *);
+#endif
 s32 func_0000355C(s32, s32);
 M2C_UNK func_00003AEC(s32, s32);
-s32 func_00004EC0(s32, s32);
+void func_00004EC0(s32, s32);
 s32 func_000050EC(s32, s32);
 s32 func_000053E4(s32);
 void func_00005570(s32 arg0, s32 arg1, s32 arg2);

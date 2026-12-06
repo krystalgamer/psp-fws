@@ -83,6 +83,7 @@ class View;
 
 class PhWidget {
 public:
+    PhWidget(PhWidget *parent, PhAppear *appear);
     /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
        paf/pafmini define PhWidget::IsInherit, which would make it the key function there */
     virtual int vIsInherit(char const*) const;
@@ -216,17 +217,18 @@ public:
     s32 GetModel(char const*) const;
     int GetSound(char const*);
     void * FindWidget(char const*) const;
-    int PageActivate(void*);
-    int PageClose(void*);
+    void PageActivate(void*);
+    void PageClose(void*);
     int PageOpen(void*, int, int);
     int PageRoot(char const*) const;
     static int Find(char const*);
     static void PsjsCompleteSuspend(void*, void*, void*, bool);
+    static void PsjsCompleteResume(void*, void*, void*, bool);
     void * GetInterface(int) const;
     void PageCloseAll();
     int GetString(char const*) const;
     int GetWidget(void*) const;
-    int PageInactivate(void*);
+    void PageInactivate(void*);
     void SetEventHandler(paf::EventFunctionEntry const*);
     void SetInterface(int, void*);
     int GetTopPage() const;
@@ -260,6 +262,9 @@ public:
     u8 unk1B8[0x1C8 - 0x1B8];
     void *unk1C8;                   /* 0x1C8 (1.00): the page handle activated on return (update_plugin) */
     s32 drawPriority;               /* 0x1CC (1.00), 0x1D0 (1.50) */
+    u8 unk1D0[0x1D8 - 0x1D0];
+    void (*pageActivated)(View *, void *);  /* 0x1D8 (1.00): called after PageActivate */
+    void (*pageClosed)(View *, void *);     /* 0x1DC (1.00): called after PageClose */
     static void Unload(paf::View*, void (*)(char const*));
     void PlayAnimSequence(paf::PhWidget*, char const*);
     void SetVirtualScreenSize(void*, int, int);
