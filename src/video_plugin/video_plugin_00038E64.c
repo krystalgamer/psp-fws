@@ -791,7 +791,26 @@ s32 func_0003ECCC(void *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003ED1C(u8 *th, s32 a1, s32 a2, s32 a3) {
+    CMsg m;
+    s32 r = 0;
+    ((CMutex *)(th + 0x3C))->Lock();
+    if (*(s32 *)(th + 0x70) == 0) {
+        m.type = 1;
+        m.arg0 = a1;
+        m.arg1 = a2;
+        m.arg2 = a3;
+        ((CMsgQue *)(th + 0x14))->Push(&m);
+    } else {
+        r = -1;
+    }
+    ((CMutex *)(th + 0x3C))->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ED1C);
+#endif
 
 extern "C" s32 func_0003EDB8(s32 a0, s32 a1) {
     CMsg msg;
