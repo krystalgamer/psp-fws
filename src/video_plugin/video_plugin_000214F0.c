@@ -2027,7 +2027,20 @@ void func_00021DD8(void *arg0) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct Loc21 { u8 b[0x34]; Loc21() { func_00025FC8((s32)this); } ~Loc21() { func_00024F10((s32)this + 0x34); } };
+extern "C" s32 func_00021E00(s32 t, s32 n) {
+    Loc21 o;
+    n--;
+    s32 r = func_00024EC0(*(s32 *)(t + 8) + 0x118, n);
+    s32 q = func_00026070((s32)&o, n, r);
+    *(s32 *)(t + 4) = q;
+    if (q != 0) return -1;
+    return func_00026194((s32)&o);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021E00);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
