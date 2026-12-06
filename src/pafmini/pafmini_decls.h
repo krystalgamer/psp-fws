@@ -3532,9 +3532,20 @@ public:
     s32 SetItemNum(int);
 };
 }
+extern "C++" {
+namespace paf {
+template <class T> class MiconRCPtr;
+class MovieResource;
+class MusicResource;
+}
+}
 namespace paf {
 class PhMicon {
 public:
+    void SetMovie(MiconRCPtr<MovieResource> const&);
+    void GetMovie(MiconRCPtr<MovieResource>&) const;
+    void SetMusic(MiconRCPtr<MusicResource> const&);
+    void GetMusic(MiconRCPtr<MusicResource>&) const;
     void GetBGColor() const;
     void GetChannels() const;
     void GetRepeat() const;
