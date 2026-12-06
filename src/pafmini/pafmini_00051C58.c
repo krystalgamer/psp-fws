@@ -896,9 +896,31 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056A48);
 
+#if FW_VERSION == 100
+void func_00056BD8(char *self) {
+    void *a = *(void **)(self + 0x1D0);
+    *(void **)self = &D_000D82D0;
+    func_00067120(a, self);
+    func_000573D8(self + 0x470);
+    func_00057360(self + 0x460);
+    ((void(*)(void *))func_000566A8)(self + 0x420);
+    _ZN3paf8PhWidgetD2Ev((s32)self);
+}
+
+void func_00056C30(char *self) {
+    void *a = *(void **)(self + 0x1D0);
+    *(void **)self = &D_000D82D0;
+    func_00067120(a, self);
+    func_000573D8(self + 0x470);
+    func_00057360(self + 0x460);
+    ((void(*)(void *))func_000566A8)(self + 0x420);
+    _ZN3paf8PhWidgetD2Ev((s32)self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056BD8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C30);
+#endif
 
 extern "C" void m2_56C88(void *) __asm__("func_000573D8");
 extern "C" void m3_56C88(void *) __asm__("func_00057360");
