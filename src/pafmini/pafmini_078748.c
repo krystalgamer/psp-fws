@@ -3615,22 +3615,64 @@ extern "C" float *func_0008AC5C(float *out, float *v, float s) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AC5C);
 #endif
 
+#if FW_VERSION == 100
+struct Mat4Ops {
+    vec4 r0, r1, r2, r3;
+    Mat4Ops(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {}
+};
+extern "C" Mat4Ops func_0008ACD0(const Mat4Ops &a, const Mat4Ops &b) {
+    return Mat4Ops(a.r0 + b.r0, a.r1 + b.r1, a.r2 + b.r2, a.r3 + b.r3);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ACD0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_0008ADCC(const Mat4Ops &a, const Mat4Ops &b) {
+    return Mat4Ops(a.r0 - b.r0, a.r1 - b.r1, a.r2 - b.r2, a.r3 - b.r3);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008ADCC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_0008AEC8(const Mat4Ops &a) {
+    return Mat4Ops(func_0008A400(a.r0), func_0008A400(a.r1), func_0008A400(a.r2), func_0008A400(a.r3));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AEC8);
+#endif
 
 s32 func_0008AFB0(s32 arg0) {
     func_0008B720();
     return arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_0008AFD8(const Mat4Ops &a, float f) {
+    return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AFD8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_0008B0D8(const Mat4Ops &a, float f) {
+    return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B0D8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_0008B1D8(const Mat4Ops &a, float f) {
+    if (f == 0.0f) return a;
+    f = 1.0f / f;
+    return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008B1D8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_0008B328_s92(void *o) __asm__("func_0008B328");
