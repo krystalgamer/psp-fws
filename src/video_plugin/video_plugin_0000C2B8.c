@@ -1580,7 +1580,25 @@ void func_00012B54(s32 a0, s32 *a1) {
     }
 }
 
+#if FW_VERSION == 100
+struct O12B90 { u8 p[0x20]; void *w20; s32 w24; };
+void func_00012B90(s32 a0, s32 a1) {
+    O12B90 *o = (O12B90 *)a0;
+    u32 t = func_0000FB88(o->w24, a1);
+    if (o->w20 != 0) {
+        s32 x;
+        switch (t) {
+        case 0: x = 0; break;
+        case 1: x = 1; break;
+        case 2: x = 2; break;
+        default: x = 0; break;
+        }
+        func_00033B80(o->w20, x);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B90);
+#endif
 
 void func_00012BF4(s32 obj, s32 arg1) {
     void *p = *(void **) (obj + 0x20);
