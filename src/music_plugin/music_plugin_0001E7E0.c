@@ -1647,6 +1647,8 @@ s32 func_00020FE4(s32 fpl, void *p) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002105C);
 #endif
