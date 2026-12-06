@@ -5471,6 +5471,9 @@ s32 func_00025EB0(void);
 s32 func_00025EBC(s32 arg0);
 s32 func_000261F8(s32, s32);
 s32 func_000262A0(s32);
+#if FW_VERSION == 100
+s32 func_000263EC(s32);
+#endif
 s32 func_00026400(s32);
 s32 func_00026410(s32, s32);
 s32 func_00026428(s32);
