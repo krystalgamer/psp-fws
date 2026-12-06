@@ -61,7 +61,17 @@ void func_00018290(s32 arg0) {
     func_0001871C();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000181A8", func_000182AC);
+extern "C" MusicListIter *func_000182AC(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last) {
+    MusicListIter it(*first);
+    if (it != *last) {
+        do {
+            MusicListIter nxt = func_00018574(list, it);
+            it = nxt;
+        } while (it != *last);
+    }
+    *ret = *last;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000181A8", func_00018340);
 
