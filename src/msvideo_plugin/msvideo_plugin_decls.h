@@ -5425,7 +5425,7 @@ void func_0000019C(int a, int b);
 void func_000001DC(u32 arg0);
 void func_00000234(void);
 void func_00000268(void);
-void func_000002A4(...);
+void func_000002A4(void);
 void func_00000480(void);
 s32 func_000004F8(void);
 M2C_UNK func_000009D0(s32, M2C_UNK, M2C_UNK);
