@@ -6,7 +6,7 @@
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_00052D18);
 
 #if FW_VERSION == 100
-extern char x32E48k[] __asm__("D_000D6B88");
+extern char D_000D6B88[];
 extern "C" s32 x32E48o(s32, const char *) __asm__("sce_paf_private_fopen");
 extern "C" s32 x32E48c(s32) __asm__("sce_paf_private_fclose");
 extern "C" s32 func_00032E48(s32 path, s32 *out);
@@ -14,7 +14,7 @@ extern "C" s32 func_00032E48(s32 path, s32 *out) {
     if (path == 0 || out == 0) {
         return 0;
     }
-    s32 f = x32E48o(path, x32E48k);
+    s32 f = x32E48o(path, D_000D6B88);
     if (f == 0) {
         return 0;
     }
@@ -69,7 +69,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_000330E0);
 INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003316C);
 
 #if FW_VERSION == 100
-extern char *x33320p __asm__("D_000E15C4");
+extern char *D_000E15C4;
 extern "C" void *x33320m(u32) __asm__("sce_paf_private_malloc");
 extern "C" s32 x33320c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 func_00033320(s32 n);
@@ -81,10 +81,10 @@ extern "C" s32 func_00033320(s32 n) {
     if (m == 0) {
         return 0;
     }
-    x33320p = (char *)m;
+    D_000E15C4 = (char *)m;
     D_000E15C8 = n;
     for (s32 i = 0; i < D_000E15C8; i++) {
-        ((void(*)(void *))func_00033A7C)(x33320p + (i << 3));
+        ((void(*)(void *))func_00033A7C)(D_000E15C4 + (i << 3));
     }
     s32 s = x33320c(D_000D6B8C, 0x100, 1, 1, 0);
     D_000E15C0 = s;
@@ -107,7 +107,7 @@ extern "C" s32 func_000333D8(void) {
     s32 i;
     void *p;
     for (i = 0; i < D_000E15C8; i++) {
-        p = x335a(x33320p + i * 8, 0);
+        p = x335a(D_000E15C4 + i * 8, 0);
         if (p != 0) do {
             u8 *e = (u8 *)((void *(*)(void *))func_00033AC8)(p);
             s32 a;
@@ -133,12 +133,12 @@ extern "C" s32 func_000333D8(void) {
             s32 q = *(s32 *)(e + 0x10);
             s32 w = *(s32 *)(e + 4);
             (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
-            x335f(((void *(*)(void *,s32))func_00033B18)(x33320p + i * 8, 0));
-            p = x335a(x33320p + i * 8, 0);
+            x335f(((void *(*)(void *,s32))func_00033B18)(D_000E15C4 + i * 8, 0));
+            p = x335a(D_000E15C4 + i * 8, 0);
         } while (p != 0);
     }
-    x335f(x33320p);
-    x33320p = 0;
+    x335f(D_000E15C4);
+    D_000E15C4 = 0;
     sceKernelDeleteSema(D_000E15C0);
     return 1;
 }
@@ -152,7 +152,7 @@ INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003350C);
 extern "C" s32 func_000335A0(void) {
     s32 i;
     for (i = 0; i < D_000E15C8; i++) {
-        u8 *e = (u8 *)((void *(*)(void *))func_00033AC8)(x335a(x33320p + i * 8, 0));
+        u8 *e = (u8 *)((void *(*)(void *))func_00033AC8)(x335a(D_000E15C4 + i * 8, 0));
         if (e) {
             switch (*(u32 *)((u8 *)e + 0x18)) {
             case 0:
@@ -161,7 +161,7 @@ extern "C" s32 func_000335A0(void) {
                 break;
             case 2:
                 (*(void (**)(s32, s32, void *, s32))(e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
-                x335f(((void *(*)(void *,s32))func_00033B18)(x33320p + i * 8, 0));
+                x335f(((void *(*)(void *,s32))func_00033B18)(D_000E15C4 + i * 8, 0));
                 if (!func_0003316C(i)) return 0;
                 break;
             case 4:

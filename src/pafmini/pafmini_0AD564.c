@@ -3,9 +3,9 @@
 #include "pafmini_decls.h"
 
 typedef struct Q88S1 Q88S1; struct Q88S1 { u8 p[0x34]; s16 h34; s16 h36; };
-extern Q88S1 *Q88_B8z __asm__("D_001362B8");
+extern Q88S1 *D_001362B8;
 typedef struct Q88R Q88R; struct Q88R { u8 p[10]; u8 b; u8 q[9]; s16 h14; };
-extern u8 Q88_CDE[] __asm__("D_00136CDE");
+extern u8 D_00136CDE[];
 extern void func_000D1508(void);
 extern void func_000D16AC_v100(s16) __asm__("func_000D16AC");
 
@@ -33,7 +33,7 @@ extern void func_000D1E2C_h(s32) __asm__("func_000D1E2C");
 extern void func_000D1904_v100(s16) __asm__("func_000D1904");
 
 typedef struct Q88U Q88U; struct Q88U { s16 p[5]; s16 a; };
-extern s16 Q88_808C[] __asm__("D_0013808C");
+extern s16 D_0013808C[];
 extern void func_000D1E2C_v100(u16) __asm__("func_000D1E2C");
 
 extern s16 Q88_C4 __asm__("D_001360C4");
@@ -438,7 +438,7 @@ void func_000D16AC_v100(s16 a) {
         D_001360D2 = 3;
         goto end;
     }
-    Q88_B8z->h34 = (*(u16*)&D_00136108);
+    D_001362B8->h34 = (*(u16*)&D_00136108);
     if (D_001360D2 == 3) D_00136106 = -1;
     if (a != 0) {
         if (D_00136106 == 0) {
@@ -463,9 +463,9 @@ void func_000D16AC_v100(s16 a) {
         D_001360D2 = 2;
         goto end;
     }
-    Q88_B8z->h36 = (*(u16*)&D_00136106);
+    D_001362B8->h36 = (*(u16*)&D_00136106);
     D_00136288 = ((Q88R *)(D_00136106 * 12 + (s32)D_001374CC))->b;
-    ((void(*)(s32,void *,void *))func_000AF820)(D_00136288, (void *)(((Q88R *)(D_00136106 * 12 + (s32)D_001374CC))->h14 + (s32)Q88_CDE), D_00136324);
+    ((void(*)(s32,void *,void *))func_000AF820)(D_00136288, (void *)(((Q88R *)(D_00136106 * 12 + (s32)D_001374CC))->h14 + (s32)D_00136CDE), D_00136324);
     D_001360D2 = 7;
 end:
     func_000B36C8();
@@ -558,7 +558,7 @@ void func_000D1E2C_v100(u16 a) {
     s16 i;
     i = a;
     while (i < 30) {
-        ((Q88U *)(i * 2 + (s32)Q88_808C))->a = 0;
+        ((Q88U *)(i * 2 + (s32)D_0013808C))->a = 0;
         i++;
     }
 }

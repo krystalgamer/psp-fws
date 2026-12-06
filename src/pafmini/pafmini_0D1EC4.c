@@ -3,15 +3,15 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-extern u8 D_00138082_w69 __asm__("D_00138082");
-extern s16 D_00138080_w69 __asm__("D_00138080");
+extern u8 D_00138082;
+extern s16 D_00138080;
 extern s16 func_000D1EC4_v100() __asm__("func_000D1EC4");
 s16 func_000D1EC4_v100() {
-    D_00138080_w69 = ((s32(*)(s32))func_000D1F5C)(D_00138082_w69), ((void(*)(void))func_000B6348)();
-    if (D_00138082_w69 == 1) {
+    D_00138080 = ((s32(*)(s32))func_000D1F5C)(D_00138082), ((void(*)(void))func_000B6348)();
+    if (D_00138082 == 1) {
         ((void(*)(void))func_000DFA40)();
     }
-    return D_00138080_w69;
+    return D_00138080;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000B6348);
@@ -282,7 +282,7 @@ extern u16 g136CD6 __asm__("D_00136CD6");
 extern u16 g1360BE __asm__("D_001360BE");
 extern u16 g1360BC __asm__("D_001360BC");
 extern u16 g137E22 __asm__("D_00137E22");
-extern u16 g137D24 __asm__("D_00137D24");
+extern u16 D_00137D24;
 extern u8 g135E2A[] __asm__("D_00135E2A");
 extern u8 g137BE2[] __asm__("D_00137BE2");
 extern u8 g137BEA[] __asm__("D_00137BEA");
@@ -314,7 +314,7 @@ void func_000D4BD0_v100() {
         g137BEA[i] = g137BE2[i] = g135E2A[i] = 0;
     }
     func_000D1E2C(0);
-    g137D24 = 0;
+    D_00137D24 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D4D08);
@@ -437,37 +437,37 @@ s16 func_000D65B0_v100(s16 a) {
 }
 
 typedef struct W86P W86P; struct W86P { u16 pad[5]; u16 f; };
-extern u8 w86_g1364F8[] __asm__("D_001364F8");
-extern u8 w86_g1360C0 __asm__("D_001360C0");
-extern u8 w86_g135E8A __asm__("D_00135E8A");
-extern u8 w86_g135E57 __asm__("D_00135E57");
+extern u8 D_001364F8[];
+extern u8 D_001360C0;
+extern u8 D_00135E8A;
+extern u8 D_00135E57;
 extern u16 w86_g137C56 __asm__("D_00137C56");
-extern u16 w86_g135EBE __asm__("D_00135EBE");
-extern s16 w86_g1360F0 __asm__("D_001360F0");
+extern u16 D_00135EBE;
+extern s16 D_001360F0;
 extern s16 w86_g137E22 __asm__("D_00137E22");
 extern s32 w86_g13E7EC __asm__("D_0013E7EC");
-extern s16 w86_g137D22 __asm__("D_00137D22");
+extern s16 D_00137D22;
 extern void w86_fE209C(s32, u8 *, s32) __asm__("func_000E209C");
 extern void w86_fDB564(u8 *, s32, s32, u8 *, s32, s32, s32) __asm__("func_000DB564");
 extern void func_000D666C_v100(s16 n) __asm__("func_000D666C");
 void func_000D666C_v100(s16 n) {
     ((void(*)(s32,u8 *,u8 *))func_000AF820)(n < 0x3D ? n : 0x3C, D_00137BF0, D_00136361);
     D_001360C2 = n;
-    w86_g135E8A = D_001360C2 < 0x3D ? (*(u8*)&D_001360C2) : 0x3C;
-    w86_g135EBE = w86_g137C56;
-    ((void(*)(s32,s32,s32,u8 *,u8 *))func_000AFD50)(0, 0, n, w86_g1364F8, &w86_g1360C0);
-    w86_g135E57 = w86_g1360C0;
-    w86_g1360F0 = 1;
+    D_00135E8A = D_001360C2 < 0x3D ? (*(u8*)&D_001360C2) : 0x3C;
+    D_00135EBE = w86_g137C56;
+    ((void(*)(s32,s32,s32,u8 *,u8 *))func_000AFD50)(0, 0, n, D_001364F8, &D_001360C0);
+    D_00135E57 = D_001360C0;
+    D_001360F0 = 1;
     w86_fE209C(w86_g13E7EC, D_00137BF0, w86_g137E22);
-    w86_fDB564(D_00137BF0, w86_g135E8A, w86_g135E8A, w86_g1364F8, w86_g135E57, w86_g135E57, 0);
+    w86_fDB564(D_00137BF0, D_00135E8A, D_00135E8A, D_001364F8, D_00135E57, D_00135E57, 0);
     (*(u16*)D_001360F4) = ((W86P *)(n * 2 + (s32)((u16*)D_00137E1C)))->f;
     if (D_001360D2 == 8) D_0013AC46 = D_001360BA;
     func_000D9D0C(n);
     (*(u16*)&D_0013AC48) = (*(u16*)D_001360F4);
     func_000DA0C4();
-    w86_g137D22 = 0;
+    D_00137D22 = 0;
     if (D_001360C2 < 0x15) {
-        w86_g137D22 = 2;
+        D_00137D22 = 2;
         D_00137D2E = (*(u8*)&D_001360C2);
         ((void(*)(s32,u8 *,u8 *))func_000AF820)(D_001360C2, D_00136361, D_00137D2F);
         ((void(*)(s32,u8 *,u8 *))func_000AF820)(D_001360C2 * 2, D_001363C6, D_00137D44);
@@ -490,7 +490,7 @@ s32 func_000D7D4C(s16 a, u8 *b) {
 }
 
 extern s16 D_00137E22_w69c __asm__("D_00137E22");
-extern s16 D_00138090_w69 __asm__("D_00138090");
+extern s16 D_00138090;
 extern void w69_4BD0() __asm__("func_000D4BD0");
 extern void func_000D7DE8();
 void func_000D7DE8() {
@@ -498,7 +498,7 @@ void func_000D7DE8() {
         w69_4BD0();
         D_001360D2 = 0;
     }
-    D_00138090_w69 = 5;
+    D_00138090 = 5;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D7E48);
@@ -569,16 +569,16 @@ void func_000D9294(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000D93F8);
 
-extern u8 w74_kCDE[] __asm__("D_00136CDE");
-extern u8 w74_k4D6[] __asm__("D_001374D6");
+extern u8 D_00136CDE[];
+extern u8 D_001374D6[];
 extern void func_000D9804();
 void func_000D9804() {
     if (D_001360D2 == 2) {
         D_001360DA = D_00136BF4;
         ((void(*)(s16,u8 *,u8 *))func_000AF820)((s16)(*(volatile u16 *)&D_001360DA + 0), D_00136560, D_00136C26);
     }
-    ((void(*)(s16,u8 *,u8 *))func_000AF820)(D_00137BDE = D_001360DA, D_00136C26, w74_kCDE);
-    ((void(*)(s16,u8 *,u8 *))func_000AF820)(12, D_001365C8, w74_k4D6);
+    ((void(*)(s16,u8 *,u8 *))func_000AF820)(D_00137BDE = D_001360DA, D_00136C26, D_00136CDE);
+    ((void(*)(s16,u8 *,u8 *))func_000AF820)(12, D_001365C8, D_001374D6);
     D_001374E0 = 0;
 }
 
@@ -1143,11 +1143,11 @@ void func_000DE7E0() {
 INCLUDE_ASM("nonmatchings/pafmini_0D1EC4", func_000DE860);
 
 extern u8 D_00137FA8_w69[] __asm__("D_00137FA8");
-extern u8 D_00137FAC_w69[] __asm__("D_00137FAC");
+extern u8 D_00137FAC[];
 extern void func_000DEA0C();
 void func_000DEA0C() {
     ((void(*)(s32,u8 *,u8 *))func_000AF820)(4, D_000DEBE4 + D_00137F9E * 6 - 6, D_00137FA8_w69);
-    ((void(*)(s32,u8 *,u8 *))func_000AF820)(2, D_0010BD1A + D_00137F9E * 6, D_00137FAC_w69);
+    ((void(*)(s32,u8 *,u8 *))func_000AF820)(2, D_0010BD1A + D_00137F9E * 6, D_00137FAC);
 }
 
 extern s16 w70_0ACC(s32, s32, s32) __asm__("func_000E0ACC");

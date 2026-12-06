@@ -14,7 +14,7 @@ extern s32 func_000D04F8(u8, u8, u8, u8 *);
 
 typedef struct Q88Y Q88Y; struct Q88Y { u8 p[4]; s16 h4; u8 q[0x22]; u16 h28; u8 r[2]; u8 *p2C; };
 extern Q88Y *Q88_B8y __asm__("D_001362B8");
-extern u16 Q88_8090 __asm__("D_00138090");
+extern u16 D_00138090;
 extern s16 Q88_627E __asm__("D_0013627E");
 extern void func_000CFF6C(void);
 extern void func_000D0364_v100(void) __asm__("func_000D0364");
@@ -26,7 +26,7 @@ extern void func_000CF3BC(s16);
 extern void func_000D11CC_v100(void) __asm__("func_000D11CC");
 
 extern s16 Q88_8As __asm__("D_0013808A");
-extern s16 Q88_8086 __asm__("D_00138086");
+extern s16 D_00138086;
 extern s32 func_000D5B74_h2(void) __asm__("func_000D5B74");
 extern void func_000CFC04_v100(void) __asm__("func_000CFC04");
 
@@ -37,7 +37,7 @@ extern s16 Q88_9A __asm__("D_0013629A");
 extern void func_000CE960(void);
 
 typedef struct Q88W Q88W; struct Q88W { s16 a; s16 b; };
-extern s16 Q88_6CD6 __asm__("D_00136CD6");
+extern s16 D_00136CD6;
 extern Q88W Q88_5E2A[] __asm__("D_00135E2A");
 extern u8 Q88_7BEA[] __asm__("D_00137BEA");
 extern void func_000CF014(void);
@@ -268,7 +268,7 @@ void func_000CF014(void) {
     if (D_0013808D == 0) {
         if (D_001360E6 != 0) {
             D_00136CD8 = D_00136BC0[D_001360BC];
-            Q88_6CD6 = (*(u16*)&D_00136CD8);
+            D_00136CD6 = (*(u16*)&D_00136CD8);
             D_001360E6 = 0;
             ((void(*)(s32))func_000C67B8)(0);
             i = (*(u16*)&D_001360BC);
@@ -345,7 +345,7 @@ void func_000CF3BC(s16 a) {
     D_001360C6 = 0;
     Q88_C4 = 0;
     (*(s16*)&D_001360BA) = D_00136BC0[D_001360BC];
-    Q88_6CD6 = D_00136CD8 = (*(s16*)&D_00137E22) = D_001360BA;
+    D_00136CD6 = D_00136CD8 = (*(s16*)&D_00137E22) = D_001360BA;
     D_00137E24 = ((Q88V *)((*(s16*)&D_00137E22) * 2 + (s32)((s16*)D_00137E1C)))->a;
     ((void(*)(s32))func_000C67B8)(0);
     D_001360D2 = 2;
@@ -658,7 +658,7 @@ void func_000CFA38_v100(void) {
     if (D_001360B8 < D_001360B6) {
         D_001360B8 = (*(u16*)&D_001360B8) + 1;
         if (D_001360B8 == D_001360B6 && ((Q88V2 *)((*(s16*)&D_001360BA) * 2 + (s32)D_00137C4C))->a == Q88_8As
-            && (((Q88V *)((*(s16*)&D_001360BA) * 2 + (s32)D_00137C4C))->a & 4) && Q88_8086 == 0 && (*(s16*)&D_001360BA) != (*(s16*)&D_00137E22)) {
+            && (((Q88V *)((*(s16*)&D_001360BA) * 2 + (s32)D_00137C4C))->a & 4) && D_00138086 == 0 && (*(s16*)&D_001360BA) != (*(s16*)&D_00137E22)) {
             ((void(*)(void))func_000B6E4C)();
             func_000D645C();
             (*(s16*)&D_001360BA) = ((s16(*)(s32))func_000D65B0)((s16)(t = D_001360BA)), func_000D5B74_h();
@@ -686,7 +686,7 @@ void func_000CFC04_v100(void) {
         D_001360B8 = (*(u16*)&D_001360B8) - 1;
     } else if ((*(s16*)&D_001360BA) > 0) {
         func_000D645C();
-        if (c == Q88_8As && Q88_8086 == 0 && (c & 4) && func_000D5B74_h2()) {
+        if (c == Q88_8As && D_00138086 == 0 && (c & 4) && func_000D5B74_h2()) {
             D_001360B8 = (*(u16*)&D_001360B8) - 1;
         } else {
             (*(s16*)&D_001360BA) = ((s16(*)(s32))func_000D6518)((*(s16*)&D_001360BA));
@@ -771,7 +771,7 @@ void func_000D0364_v100(void) {
     if (p != 0) {
         if (len == 0) return;
         D_00136115 = 1, func_000CFF6C();
-        sv = Q88_8090;
+        sv = D_00138090;
         i = 0;
         k = 0;
         do {
@@ -785,7 +785,7 @@ void func_000D0364_v100(void) {
             }
             ((void(*)(s32,s32))func_000CFFD8)(ch, fl);
         } while ((s16)(k = k + 1) < Q88_627E);
-        Q88_8090 = sv;
+        D_00138090 = sv;
         D_00136115 = 0, ((void(*)(void))func_000DFA40)();
     }
 }
