@@ -4195,7 +4195,28 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" int func_0008DF90(int x) {
+    int m = x & (x - 1);
+    int r = 1;
+    if (x > 0) {
+        int n, t, u, k;
+        r = x;
+        n = (x - 0x100) >> 16;
+        n &= 8;
+        x <<= n;
+        t = ((x - 0x1000) >> 16) & 4; x <<= t; n += t;
+        t = ((x - 0x4000) >> 16) & 2; x <<= t; n += t;
+        u = ~(x >> 15);
+        x >>= 14;
+        k = (x & u) - n;
+        if (m) r = 1 << (k + 14);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DF90);
+#endif
 
 #if FW_VERSION == 282
 void _ZN3paf7SurfacenwEj(void) {
