@@ -105,7 +105,7 @@ void func_00043948(void *arg0) {
 }
 
 void func_00043978(s32 arg0) {
-    func_00049388();
+    func_00049388((void *)arg0);
     func_00043BC4(arg0 + 8);
     func_0005D9EC(arg0 + 0x24);
     func_0005DA1C(arg0 + 0x48);
@@ -119,7 +119,7 @@ struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
 
 extern "C" void func_0005D964(s32 *a) {
     O5D964 *o = (O5D964 *)a;
-    func_00049388(o);
+    func_00049388((void *)o);
     u32 n = o->n;
     u32 i = 0;
     if (n != 0) {
