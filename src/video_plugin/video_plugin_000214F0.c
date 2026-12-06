@@ -8031,7 +8031,11 @@ s32 func_00034BB8(s32 arg0) {
     var_v0 = D_00046378;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
+        #if FW_VERSION < 201
+        _ZN14Class_00044E20C1Ei(temp_v0, arg0);
+#else
         func_00034C5C((s32 *) temp_v0, arg0);
+#endif
         D_00046378 = temp_v0;
         var_v0 = temp_v0;
     }
@@ -8042,19 +8046,11 @@ s32 func_00034BB8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034BB8);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00034C1C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00044E08, 0x1, 0x4);
-    a[0] = (s32)&D_00044E20;
+Class_00044E20::Class_00044E20(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00044E08, 1, 4) {
 }
 #endif
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034C1C);
-#endif
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00034C5C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00044E08, 0x1, 0x4);
-    a[0] = (s32)&D_00044E20;
-}
 #endif
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00034C5C);
