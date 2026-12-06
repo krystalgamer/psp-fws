@@ -2498,7 +2498,26 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE33C);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE438);
 
+#if FW_VERSION == 100
+struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
+struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
+extern "C" int func_000FDD50(StyleHost *);
+extern "C" void func_000CE728(s32, s32, u8);
+extern "C" int func_000FE530(StyleHost *self, int id, bool v) {
+    if (id < 12)
+        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+    if (id < 25) {
+        self->o->SetBool(id, v);
+        s32 w = self->w;
+        if (w != 0) func_000CE728(w, id, v);
+        return 0;
+    }
+    if (func_000FDD50(self) >= 0) func_000CE728(self->w, id, v);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE530);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE5F0);
 
@@ -3038,7 +3057,6 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FEDBC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000CE728(s32, s32, u8);
 extern "C" void func_000FEE04(char *p, s32 a, u8 b);
 void func_000FEE04(char *p, s32 a, u8 b) { func_000CE728(*(s32 *)(p + 0x1C), a, b); }
 #else
