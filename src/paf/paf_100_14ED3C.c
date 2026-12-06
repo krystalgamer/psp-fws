@@ -207,7 +207,12 @@ INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C228);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C25C);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014FD1C);
+extern "C" u16 func_0014FD1C(u16 c) {
+    if (c < 0x80) {
+        return sce_paf_private_tolower((s8) c);
+    }
+    return c;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C3D4);
 

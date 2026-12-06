@@ -207,7 +207,12 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1778);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F17AC);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C154C);
+extern "C" u16 func_000C154C(u16 c) {
+    if (c < 0x80) {
+        return sce_paf_private_tolower((s8) c);
+    }
+    return c;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1924);
 
@@ -389,9 +394,23 @@ void func_000F3928(s32 *arg0) {
     *arg0 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F3954);
+extern s32 D_0012B224;
+extern "C" void func_000F3954(const char *buf, s32 n) {
+    if (D_0012B224 != 0) {
+        sceIoWrite(D_0012B224, (void *) buf, n);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F3994);
+extern "C" s32 func_000F3994(void) {
+    char c;
+    s32 r = -1;
+    if (__builtin_expect(D_0012B224 != 0, 1)) {
+        sceIoRead(D_0012B224, &c, 1);
+        if (c == 0xD) c = 0xA;
+        r = c;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F39EC);
 
