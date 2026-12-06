@@ -195,13 +195,13 @@ struct UFatNode {
 typedef struct LFlashSegment LFlashSegment;
 /* lflash segment, 0x1C bytes */
 struct LFlashSegment {
-    u8 pad0[0x4];
+    u32 segno; /* 0x0 */
     u16 firstLbn; /* 0x4 */
-    u8 pad6[0x2];
+    u16 firstPbn; /* 0x6 */
     u16 maxLbn; /* 0x8 */
-    u8 padA[0x2];
+    u16 maxPbn; /* 0xA */
     u16 *lpTable; /* 0xC */
-    u8 pad10[0xC];
+    u32 unk10[3];
 };
 
 typedef struct LFlashDev LFlashDev;
@@ -449,8 +449,9 @@ extern void *D_00015474;
 extern void **D_00015478;
 extern void *D_0001547C;
 extern u32 D_00015494;
+extern u16 D_0002CD1C[];
 extern u8 D_00016598[];
-extern u8 D_000165C0[];
+extern s32 D_000165C0[10]; /* SceIoIob head: boot-fs file */
 extern s32 D_000165D0;
 extern LFlashFreeBlock *D_000165E8;
 extern s32 D_000165EC;
@@ -556,13 +557,13 @@ s32 func_00006230(void);
 s32 func_00006290(s32 a0, s32 a1);
 s32 func_00006968(const u8 *a, const char *b);
 M2C_UNK func_000069D4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_00006E34(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_00006E34(s32 *iob, const char *path, s32 flags, s32 mode);
 s32 func_0000724C(s32 arg0);
 s32 func_00007428();
 s32 func_00007D00();
 s32 func_00007E4C(void);
 s32 func_00007E54(void);
-void func_00007E5C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
+void func_00007E5C(s32 *iob, const char *path, s32 flags, s32 mode);
 s32 func_00007EB8(s32 arg0);
 void func_00007EF0(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00007F40(s32 arg0, s32 arg1, s32 arg2);
@@ -599,6 +600,8 @@ s32 func_0000C9F8(void *arg);
 s32 func_0000CA8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000CE0C(s32 arg0);
 s32 func_0000CE50(void);
+s32 func_0000F23C(LFlashSegment *seg, u32 idx);
+s32 func_0000D728(LFlashDev *dev);
 s32 func_0000CE94(void);
 s32 func_0000CEB4(void);
 void func_0000CEE4(void);

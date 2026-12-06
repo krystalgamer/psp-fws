@@ -835,7 +835,16 @@ void func_000117A4(void) {
 
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000117E0(paf::View *v, s32 a, s32 b, u8 f);
+extern "C" int func_0000FD3C(int *p, int a, int b, int c, int d, unsigned char u);
+
+void PSJSPageTable::PageCloseAll(paf::View *v) {
+    func_0000FD3C((int *) ((u8 *) this + 0xF0), (int) func_000117E0, (int) this, 0, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
+#endif
 #endif
 
 #if FW_VERSION == 100

@@ -319,7 +319,18 @@ void func_00066E74(struct Unk_vt_func_00066E74_arg0 **arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00066EB4);
 
+#if FW_VERSION == 100
+void *paf::PhScene::GetCamera(int i) const {
+    if (i < *(s32 *) ((u8 *) this + 0x554)) {
+        if (i >= 0) {
+            return (*(PafArray<void *> const *) ((u8 *) this + 0x550))[i];
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZNK3paf7PhScene9GetCameraEi);
+#endif
 
 s32 func_000670A0(struct Unk_func_000670A0_0 *arg0) {
     return arg0->unk554;

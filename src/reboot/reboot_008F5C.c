@@ -41,7 +41,32 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00015528);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006FA4);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000070A4);
+s32 func_000070A4(const char *path) {
+    s32 ret;
+
+    if (!(D_00017364 & 2)) {
+        return -1;
+    }
+    if (D_00017364 & 4) {
+        return -1;
+    }
+    D_00018490[1] = 0;
+    D_00018490[2] = 0;
+    D_00018490[3] = 0;
+    D_00018490[4] = 0;
+    D_00018490[5] = 0;
+    D_00018490[6] = 0;
+    D_00018490[7] = 0;
+    D_00018490[8] = 0;
+    D_00018490[9] = 0;
+    D_00018490[0] = 1;
+    ret = func_00007E50(D_00018490, path, 1, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    D_00017364 |= 4;
+    return 0;
+}
 
 s32 func_00007140(void) {
     return 0;
@@ -377,9 +402,9 @@ s32 func_00008E70(void) {
     return 0;
 }
 
-void func_00008E78(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void func_00008E78(s32 *iob, const char *path, s32 flags, s32 mode) {
     func_0000E028();
-    func_00007E50(arg0, arg1, arg2, arg3);
+    func_00007E50(iob, path, flags, mode);
 }
 
 s32 func_00008ED4(s32 arg0) {
@@ -652,7 +677,29 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A2AC);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A3B4);
 
+#if FW_VERSION == 100
+s32 func_0000A52C(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen) {
+    if (cmd == 0x55465404) {
+        if (outlen < 0x14) {
+            return 0x80010016;
+        }
+        return func_0000CBD4(iob, cmd, arg);
+    }
+    switch (cmd) {
+    case 0x8003:
+        return 0;
+    case 0x55465400:
+    case 0x55465401:
+    case 0x55465402:
+    case 0x55465403:
+    case 0x55465404:
+        return func_0000CBD4(iob, cmd, arg);
+    }
+    return 0x80010016;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A52C);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A654);
 
@@ -1384,7 +1431,45 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000EE88);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F0FC);
 
+#if FW_VERSION == 100
+s32 func_0000F2F0(LFlashDev *dev) {
+    u32 i;
+    LFlashSegment *seg;
+
+    func_0000E924(dev);
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+        if (dev->unk1B4 != 0) {
+            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
+            return 0;
+        }
+    }
+    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            seg->lpTable = NULL;
+        }
+    }
+    seg = dev->segments;
+    if (dev->unk1C4 != NULL) {
+        dev->unk1C4 = NULL;
+    }
+    if (dev->unk1C0 != NULL) {
+        dev->unk1C0 = NULL;
+    }
+    if (dev->unk1BC != NULL) {
+        dev->unk1BC = NULL;
+    }
+    if (dev->blockBuf != NULL) {
+        dev->blockBuf = NULL;
+    }
+    if (seg != NULL) {
+        dev->segments = NULL;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F2F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F3D8);
 
@@ -1392,7 +1477,34 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", df_open_locked);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F990);
 
+#if FW_VERSION == 100
+s64 func_0000FAE0(void *iob, SceOff off, s32 whence) {
+    SceIoIob *io = iob;
+    static const char fn[12] = "df_lseek";
+    static const char fmt[36] = "lflash.c:%s:whence:INVALID Value\n";
+
+    switch (whence) {
+    case 0:
+        io->i_fpos = off;
+        break;
+    case 1:
+        io->i_fpos += off;
+        break;
+    case 2:
+        Kprintf(D_00015B34, D_00015B54, fn, 0xDBE);
+        for (;;)
+            ;
+    default:
+        Kprintf(fmt, fn);
+        Kprintf(D_00015B34, D_00015B54, fn, 0xDC2);
+        for (;;)
+            ;
+    }
+    return off;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAE0);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000142F0);
@@ -1469,7 +1581,37 @@ void func_00010328(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0001034C);
 
+#if FW_VERSION == 100
+s32 func_00010468(LFlashSegment *seg, u32 idx) {
+    u16 i;
+    u16 *p;
+
+    seg->segno = idx;
+    seg->firstLbn = idx * 0x1E0;
+    seg->firstPbn = idx * 0x1F0;
+    seg->maxLbn = idx * 0x1E0 + 0x1E0;
+    seg->maxPbn = idx * 0x1F0 + 0x1F0;
+    if (seg->lpTable == NULL) {
+        seg->lpTable = &D_0002C79C[idx * 0x1E0];
+        if (seg->lpTable == NULL) {
+            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
+            Kprintf(D_00015B34, D_00015B54, "SegmentInit", 0x6CA);
+            for (;;)
+                ;
+        }
+    }
+    p = seg->lpTable;
+    for (i = 0; i < 0x1E0; i++) {
+        *p++ = 0xFFFF;
+    }
+    seg->unk10[0] = 0;
+    seg->unk10[1] = 0;
+    seg->unk10[2] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010468);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010550);
 

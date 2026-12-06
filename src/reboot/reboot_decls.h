@@ -109,13 +109,13 @@ struct UFatUnit {
 typedef struct LFlashSegment LFlashSegment;
 /* lflash segment, 0x1C bytes */
 struct LFlashSegment {
-    u8 pad0[0x4];
+    u32 segno; /* 0x0 */
     u16 firstLbn; /* 0x4 */
-    u8 pad6[0x2];
+    u16 firstPbn; /* 0x6 */
     u16 maxLbn; /* 0x8 */
-    u8 padA[0x2];
+    u16 maxPbn; /* 0xA */
     u16 *lpTable; /* 0xC */
-    u8 pad10[0xC];
+    u32 unk10[3];
 };
 
 typedef struct LFlashDev LFlashDev;
@@ -449,6 +449,7 @@ extern void *D_00014D00;
 extern s32 (*D_00014EE4)(s32, u32);
 extern const SceRebootFsDesc D_00015528;
 extern const SceRebootFsDesc D_00015558;
+extern u16 D_0002C79C[];
 extern char D_00015B34[];
 extern char D_00015B54[];
 extern char D_00015C64[];
@@ -479,7 +480,7 @@ extern void **D_00017348;
 extern void *D_0001734C;
 extern u32 D_00017364;
 extern u8 D_00018468[];
-extern u8 D_00018490[];
+extern s32 D_00018490[10]; /* SceIoIob head: boot-fs file */
 extern s32 D_000184A0;
 extern LFlashFreeBlock *D_000184B8;
 extern s32 D_000184BC;
@@ -619,13 +620,13 @@ s32 func_000071F8(void);
 s32 func_0000725C(void);
 s32 func_00007978(const u8 *a, const char *b);
 M2C_UNK func_000079E4(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_00007E50(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_00007E50(s32 *iob, const char *path, s32 flags, s32 mode);
 s32 func_00008268(s32 arg0);
 s32 func_00008444();
 s32 func_00008D1C();
 s32 func_00008E68(void);
 s32 func_00008E70(void);
-void func_00008E78(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
+void func_00008E78(s32 *iob, const char *path, s32 flags, s32 mode);
 s32 func_00008ED4(s32 arg0);
 void func_00008F0C(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00008F5C(s32 arg0, s32 arg1, s32 arg2);
@@ -657,6 +658,8 @@ void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2);
 s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000E020(void);
 s32 func_0000E028(void);
+s32 func_00010468(LFlashSegment *seg, u32 idx);
+s32 func_0000E924(LFlashDev *dev);
 s32 func_0000E098(void);
 s32 func_0000E0B8(void);
 void func_0000E0E8(void);

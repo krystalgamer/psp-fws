@@ -1114,7 +1114,7 @@ namespace paf {
 class PhScene {
 public:
     s32 WidgetType();
-    int GetCamera(int) const;
+    void *GetCamera(int) const;
 };
 }
 namespace paf {

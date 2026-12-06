@@ -31,3 +31,5 @@ func_00003CA8  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned
 func_00003ABC  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
 func_00003D8C  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
 func_00003BC4  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
+func_00002FDC  # word memcpy, unrolled x4 with unfilled branch delay slots, twin of sysclib func_00001DC0
+wmemset  # unrolled word fill with unfilled delay slots, same as sysclib wmemset

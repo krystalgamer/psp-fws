@@ -194,15 +194,80 @@ s32 func_00036B8C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00036BB4(s32 *a, s32 b, void **out, s32 c) {
+    s32 r;
+    *out = 0;
+    r = func_00038CA8(a[1], a[0], a[4]);
+    if (r == 0) {
+        if (D_00063070.unk0 > 0) {
+            if (D_00063070.unk20 == 3 || D_00063070.unk20 == 5) {
+                D_00063070.unk4 = D_00063070.unk0;
+            } else {
+                D_00063070.unk4 = 1;
+            }
+        } else {
+            D_00063070.unk4 = 0;
+        }
+        D_00063070.unk8 = 0;
+    }
+    D_00063070.unk20 = 0;
+    func_00038F5C(c, r);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036BB4);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00038CD4(s32, s32, s32);
+extern "C" s32 func_00036C60(s32 *a, s32 b, void **out, s32 c) {
+    s32 r;
+    *out = 0;
+    r = func_00038CA8(a[1], a[0], a[4]);
+    if (r == 0) {
+        D_00063070.unk44 = 1;
+        D_00063070.unk48 = 1;
+        D_00063070.unk4C = 0;
+        D_00063070.unk4 = 1;
+    }
+    func_00038F5C(c, r);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036C60);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036CD8);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00036D80(s32 *a, s32 b, void **out, s32 c) {
+    s32 r;
+    *out = 0;
+    r = func_00038CD4(a[1], a[0], a[2]);
+    D_00063070.unk4 = 1;
+    D_00063070.unk3C = 0;
+    func_00038F5C(c, r);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036D80);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00036DE8(s32 *a, s32 b, void **out, s32 c) {
+    s32 r;
+    *out = 0;
+    r = func_00038CD4(a[1], a[0], a[2]);
+    if (r == 0) {
+        D_00063070.unk3C = 0;
+    }
+    func_00038F5C(c, r);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036DE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00036E4C);
 

@@ -9,6 +9,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_000248FC);
 INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024970);
 
 extern "C" s32 sce_paf_private_toupper(s32);
+
 extern "C" s32 func_000249E4(const char *arg0, const char *arg1) {
     s32 a, b;
     do {
@@ -27,7 +28,6 @@ void func_00024BA8(s32 arg0) {
 void func_00024BC4(s32 arg0) {
     func_00024BE0(arg0, 0);
 }
-
 
 s32 func_00024BE0(s32 t, s32 flag) {
     s64 m = (flag == 0);
@@ -81,44 +81,4 @@ const char *func_00024EF4(void) {
 const char *func_00024F00(void) {
     return "/HIFI";
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024F0C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024F5C);
-
-s32 func_00024FAC(void) {
-    char buf[128];
-    func_00024F0C(buf);
-    return sceIoDopen(buf);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024FD0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_000250E4);
-
-void func_00025180(s32 arg0) {
-    sceIoDclose(arg0);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_0002519C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_0002525C);
-
-s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
-    char buf[128];
-    func_00024F5C(buf, arg0);
-    return func_0002519C(buf, arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00025348);
-
-s32 func_000253BC(s32 arg0, s32 arg1, s32 arg2) {
-    char buf[128];
-    func_00024F5C(buf, arg0);
-    return func_00025348(buf, arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00025404);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00025518);
 #endif

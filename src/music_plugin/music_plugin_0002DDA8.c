@@ -258,9 +258,31 @@ extern "C" s32 func_0002E584(void) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002E5D8(void) {
+    s32 r = 0x8300;
+    if (D_00062D7C != 0) {
+        r = func_000302B0(D_00062D78);
+        if (r == 0 || r == 0xA1FAFFF) r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E5D8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002E638(void) {
+    s32 r = 0x8300;
+    if (D_00062D7C != 0) {
+        r = func_00030354(D_00062D78);
+        if (r == 0 || r == 0xA1FAFFF) r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E638);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E698);
 
@@ -597,7 +619,32 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030020);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000301C4);
 
+#if FW_VERSION == 100
+extern s32 D_0006303C;
+extern s32 D_00063044[];
+extern "C" s32 func_00030DE4(s32);
+extern "C" s32 func_000302B0(s32 arg0) {
+    SceKernelEventFlagInfo info;
+    s32 ret = 0xA1FAFFC;
+    s32 e;
+    if ((D_00063044[0] != 1) | (arg0 != 1)) goto out;
+    info.size = sizeof(info);
+    e = sceKernelReferEventFlagStatus(D_0006303C, &info);
+    if (e != 0) {
+        ret = func_00030DE4(e);
+        goto out;
+    }
+    ret = 0xA1FAFFF;
+    if (info.currPattern & 0x1000) goto out;
+    e = sceKernelSetEventFlag(D_0006303C, 0x1000);
+    ret = 0;
+    if (e != 0) ret = func_00030DE4(e);
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000302B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030354);
 
