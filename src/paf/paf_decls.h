@@ -7180,7 +7180,11 @@ s32 Heap_Alloc(s32, s32, s32);
 s32 Heap_CheckMemoryBounds(void);
 s32 Heap_Create(s32, s32, s32);
 s32 Heap_Destroy(s32);
+#if FW_VERSION == 100
+void Heap_Free(s32, s32, s32);
+#else
 s32 Heap_Free(s32, s32, s32);
+#endif
 s32 InputDevice_PspHprm_Get(void);
 void InputDevice_PspHprm_Lock(void);
 void InputDevice_PspHprm_SetDigitalHandler(s32 arg0);
@@ -10782,7 +10786,11 @@ s32 sceGuMaterial(s32, s32);
 void sceGuPatchFrontFace(s32 arg0);
 void sceGuPixelMask(u32 arg0);
 s32 sceGuSetCallback(s32 arg0, s32 arg1);
+#if FW_VERSION == 100
+void sceGuStart(s32, void *, s32);
+#else
 s32 sceGuStart(s32, void *, s32);
+#endif
 M2C_UNK sceGuSync(M2C_UNK, M2C_UNK);
 s32 sceGuTerm(void);
 void sceGumDrawArray(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4);

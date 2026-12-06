@@ -1417,7 +1417,13 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027D60);
 #endif
 #endif
 
+#if FW_VERSION == 100
+void PSJSHeap::private_free(void *p) {
+    Heap_Free(D_001A4E44, 0, (s32) p);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN8PSJSHeap12private_freeEPv);
+#endif
 
 void func_0002A318(s32 arg0, s32 arg1) {
     func_0014BB0C(D_001A4E44, arg0, arg1);
