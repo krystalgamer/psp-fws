@@ -1,0 +1,113 @@
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "video_plugin_decls.h"
+
+/* the module's instance of the paf smart pointer for Rc_00005294 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
+
+/* the module's instance of the paf smart pointer for Rc_0000504C (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef();
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001F784);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001F890);
+
+extern "C" const s32 D_0004320C[4];
+extern "C" s32 f_0001FA40(void **a0, s32 a1) __asm__("func_0001FA40");
+
+extern "C" s32 f_0001FA40(void **a0, s32 a1) {
+    s32 v[4];
+    v[0] = D_0004320C[0]; v[1] = D_0004320C[1]; v[2] = D_0004320C[2]; v[3] = D_0004320C[3];
+    return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001FA94);
+
+s32 func_0001FB38(s32 arg0) {
+    func_0002C600(arg0 + 0x76C);
+    return 0;
+}
+
+s32 func_0001FB58(s32 arg0) {
+    func_0002C61C(arg0 + 0x76C);
+    return 0;
+}
+
+s32 func_0001FB78(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+    s32 var_a0;
+    void *temp_v0;
+
+    temp_v0 = (arg1 * 0xC) + arg0;
+    var_a0 = 1;
+    if (arg1 < 3U) {
+        var_a0 = 0;
+        M2C_FIELD(temp_v0, u32 *, (0x93C + LAYOUT_150_P132 + LAYOUT_260_P612)) = arg1;
+        M2C_FIELD(temp_v0, s32 *, (0x938 + LAYOUT_150_P132 + LAYOUT_260_P612)) = arg2;
+        M2C_FIELD(temp_v0, s32 *, (0x940 + LAYOUT_150_P132 + LAYOUT_260_P612)) = arg3;
+    }
+    return var_a0;
+}
+
+s32 func_0001FBAC(s32 arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x934) = arg1;
+    func_00038470(arg0 + 0x40, arg1);
+    return 0;
+}
+
+void func_0001FBD0(s32 arg0, s32 arg1) {
+    func_00037A98(arg0 + 0x40, arg1);
+}
+
+void func_0001FBEC(s32 arg0) {
+    func_00038384(arg0 + (PAF_BASE_SIZE + 0x8));
+}
+
+void func_0001FC08(s32 arg0) {
+    func_000369B0(arg0 + 0x200, 0x800);
+}
+
+void func_0001FC28(s32 arg0) {
+    func_000369B0(arg0 + 0x200, 0x800);
+}
+
+void func_0001FC48(s32 arg0) {
+    func_00036A38(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8));
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001FC64);
+
+s32 func_0001FD1C(s32 arg0, s32 arg1) {
+    s32 r = 1;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        r = func_0003790C(arg0 + 0x40, arg1);
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001FD4C);
+
+extern "C" s32 func_0001FE68_v100(s32 a0, s32 *a1) __asm__("func_0001FE68");
+
+s32 func_0001FE68_v100(s32 a0, s32 *a1) {
+    s32 r = 1;
+    if (a1 != 0) {
+        r = func_0003797C((void *)(a0 + 0x40), a1);
+        if (*a1 == 0) r = 6;
+    }
+    return r;
+}
+
+extern "C" s32 func_0001FEB0_v100(s32 a0, s32 *a1) __asm__("func_0001FEB0");
+
+s32 func_0001FEB0_v100(s32 a0, s32 *a1) {
+    s32 r = 1;
+    if (a1 != 0) {
+        r = func_00037A34((void *)(a0 + 0x40), a1);
+        if (*a1 == 0) r = 6;
+    }
+    return r;
+}
+#endif

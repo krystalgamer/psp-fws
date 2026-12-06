@@ -267,17 +267,31 @@ void func_00029C38(s32 arg0) {
 
 
 
+#if FW_VERSION == 100
+extern "C" s32 *func_00029CE8(s32 t, s32 name);
+extern "C" s32 *func_0002A194(s32 a, s32 b);
+extern "C" s32 func_0002AC68(PsLL *l, s32 v);
+extern "C" s32 *func_00029C78(s32 a0, s32 a1) {
+    s32 *r = func_00029CE8(a0, a1);
+    if (r != 0) return r;
+    r = func_0002A194(a1, a0 + 4);
+    if (r == 0) return 0;
+    func_0002AC68((PsLL *)(a0 + 0x124), (s32)r);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029C78);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
-extern "C" s32 func_00029CE8(s32 t, s32 name) {
+extern "C" s32 *func_00029CE8(s32 t, s32 name) {
     PsLL *arr = (PsLL *)(t + 0x124);
     s32 i;
-    s32 r;
+    s32 *r;
     for (i = 0; i < arr->count; i++) {
-        r = ((s32 (*)(PsLL *, s32))func_0002AA78)(arr, i);
-        if (sce_paf_private_memcmp((void *)(r + 0x2C), (void *)name, 5) == 0) return r;
+        r = (s32 *)((s32 (*)(PsLL *, s32))func_0002AA78)(arr, i);
+        if (sce_paf_private_memcmp((char *)r + 0x2C, (void *)name, 5) == 0) return r;
     }
     return 0;
 }
