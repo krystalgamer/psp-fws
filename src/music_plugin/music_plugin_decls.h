@@ -4288,6 +4288,8 @@ extern s32 D_00061FCC;
 extern s32 D_00061FD0;
 extern s32 D_00061FD4;
 extern u8 D_00061FD9;
+extern u8 D_00061FDA;
+extern s32 D_00061FE8;
 extern s32 D_00061FEC;
 extern s32 D_00061FF0;
 extern s32 D_00062058;

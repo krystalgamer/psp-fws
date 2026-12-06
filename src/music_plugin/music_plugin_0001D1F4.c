@@ -10,8 +10,4 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_0001D1F4", func_0001D1F4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001D1F4", func_0001D31C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001D1F4", func_0001D378);
 #endif
