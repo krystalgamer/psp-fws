@@ -99,7 +99,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007754);
 void func_000078B8(struct Unk_func_00000B08_0 *arg0, s32 arg1) {
     if (func_00010828() >= 2) {
 
-    } else if ((func_00011100(arg0->unk14) != 0) && (func_00000BCC(arg1, func_00000B08(arg0)), (func_00016CE0(arg0->unk10) != 0))) {
+    } else if ((func_00011100(arg0->unk14) != 0) && (func_00000BCC(arg1, func_00000B08(arg0)), (func_00016CE0((Class_00024FA8 *) arg0->unk10) != 0))) {
         func_00000CC8(arg0);
     }
 }
