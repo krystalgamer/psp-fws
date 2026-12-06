@@ -2429,7 +2429,6 @@ extern "C" void *n9268(u32) __asm__("_ZN10PSJSObjectnwEj");
 extern "C" s32 *v9268(char *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject");
 extern "C" s32 *l9268(s32 *, char *, s32 *) __asm__("func_0000ABA0");
 extern "C" s32 *p9268(char *, s32 *) __asm__("func_0000BBF8");
-extern "C" void a9268(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" s32 **func_00009268(s32 **out, char *self, s32 key);
 extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
     s32 sp0[4];
@@ -2447,7 +2446,7 @@ extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
         void *o = n9268(0x2C);
         func_000118A0(o, self, *(s32 *)(self + 0x50), key);
         s32 *v = v9268(self + 0xE8, o);
-        a9268(p9268(self + 0x198, &key), v);
+        ((PSJSValue *)(p9268(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
         if (v) v[0]++;
     }
