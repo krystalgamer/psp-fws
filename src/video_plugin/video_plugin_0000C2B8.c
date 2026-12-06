@@ -3691,39 +3691,55 @@ s32 func_0001FF48(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FF50);
-
 #if FW_VERSION == 100
-struct VObj20004 {
-    virtual s32 v0();
-    virtual s32 v1();
-    virtual s32 v2();
-    virtual s32 v3();
-    virtual s32 v4();
-    virtual s32 v5();
-    virtual s32 v6();
-    virtual s32 v7();
-    virtual s32 v8();
-    virtual s32 v9();
-    virtual s32 v10();
-    virtual s32 v11();
-    virtual s32 v12();
-    virtual s32 v13();
-    virtual s32 v14();
-    virtual s32 v15();
-    virtual s32 v16();
-    virtual s32 v17();
-    virtual s32 v18();
-    virtual s32 v19();
-    virtual s32 v20();
-    virtual s32 v21();
-    virtual s32 v22();
+struct VObj1FF50 {
+    virtual s32 v0(s32, s32);
+    virtual s32 v1(s32, s32);
+    virtual s32 v2(s32, s32);
+    virtual s32 v3(s32, s32);
+    virtual s32 v4(s32, s32);
+    virtual s32 v5(s32, s32);
+    virtual s32 v6(s32, s32);
+    virtual s32 v7(s32, s32);
+    virtual s32 v8(s32, s32);
+    virtual s32 v9(s32, s32);
+    virtual s32 v10(s32, s32);
+    virtual s32 v11(s32, s32);
+    virtual s32 v12(s32, s32);
+    virtual s32 v13(s32, s32);
+    virtual u32 v14();
+    virtual s32 v15(s32, s32);
+    virtual s32 v16(s32, s32);
+    virtual s32 v17(s32, s32);
+    virtual s32 v18(s32, s32);
+    virtual s32 v19(s32, s32);
+    virtual s32 v20(s32, s32);
+    virtual s32 v21(s32, s32);
+    virtual s32 v22(s32, s32);
     virtual s32 v23();
     virtual s32 v24();
 };
-struct Q20004 { u8 pad0[0x768]; VObj20004 *obj; };
+struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; };
+extern "C" s32 func_0001FF50(s32 a0, s32 a1, s32 a2) {
+    Q1FF50 *self = (Q1FF50 *)a0;
+    s32 r = 0;
+    if (a2 && a1) {
+        self->obj->v23();
+        s32 t = self->obj->v8(a2, a1);
+        self->obj->v24();
+        if (t) r = 1;
+    } else {
+        r = 1;
+    }
+    return r;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FF50);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00020004(s32 a0, s32 a1, s32 a2) {
-    Q20004 *self = (Q20004 *)a0;
+    Q1FF50 *self = (Q1FF50 *)a0;
     s32 r = 1;
     if (a2 && a1) {
         self->obj->v23();
@@ -3785,7 +3801,20 @@ s32 func_00020118(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00020120(s32 a0, s32 a1, s32 a2) {
+    Q1FF50 *self = (Q1FF50 *)a0;
+    s32 r = 1;
+    if (__builtin_expect(a2 != 0, 1)) {
+        self->obj->v23();
+        if (self->obj->v14() >= (u32)a1) r = self->obj->v12(a1, a2);
+        self->obj->v24();
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020120);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000201DC);
 
