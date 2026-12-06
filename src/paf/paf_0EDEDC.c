@@ -26,11 +26,10 @@ INCLUDE_ASM("nonmatchings/paf_0EDEDC", _ZN3paf7PhPlaneC1EPNS_8PhWidgetEPNS_8PhAp
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern char v000921EC[] __asm__("D_0019AD38");
 extern "C" void hWD2_000921EC(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_000921EC(char *p);
 void func_000921EC(char *p) {
-    *(void **)p = v000921EC;
+    *(void **)p = D_0019AD38;
     hWD2_000921EC(p);
 }
 #else

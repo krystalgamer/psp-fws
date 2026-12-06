@@ -849,7 +849,6 @@ s32 func_000C72A0(void) {
 
 #if FW_VERSION == 100
 extern "C" void xb000C72AC(void *, void *) __asm__("func_000C8C60");
-extern char xv000C72AC[] __asm__("D_00199230");
 extern char xw000C72AC[] __asm__("D_001ABCF0");
 extern "C" void func_000C72AC(char *self, s32 a1);
 
@@ -857,7 +856,7 @@ extern "C" void func_000C72AC(char *self, s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
-    *(const void **)self = xv000C72AC;
+    *(const void **)self = D_00199230;
     *(const void **)(self + 4) = xw000C72AC;
     *(s32 *)(self + 0x14) = a1;
     *(s32 *)(self + 8) = 0;
@@ -877,7 +876,6 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C72AC);
 
 #if FW_VERSION == 100
 extern "C" void xb000C7358(void *, void *) __asm__("func_000C8C60");
-extern char xv000C7358[] __asm__("D_00199230");
 extern char xw000C7358[] __asm__("D_001ABCF0");
 extern "C" void func_000C7358(char *self, s32 a1);
 
@@ -885,7 +883,7 @@ extern "C" void func_000C7358(char *self, s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
-    *(const void **)self = xv000C7358;
+    *(const void **)self = D_00199230;
     *(const void **)(self + 4) = xw000C7358;
     *(s32 *)(self + 0x14) = a1;
     *(s32 *)(self + 8) = 0;
