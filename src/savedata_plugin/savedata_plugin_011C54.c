@@ -223,7 +223,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001209C);
 
 #if FW_VERSION == 100
 extern "C" void func_0000E554(void *, s32, s32);
-extern "C" void func_0000FC20(void);
 extern "C" void func_0000FCFC(void);
 extern "C" s32 func_00012170(void *self, SuTable10 *t)
 {
@@ -245,7 +244,45 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012170);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+class SuJobWnd {
+public:
+    virtual ~SuJobWnd();
+    virtual void v8();
+    virtual s32 vC();
+    u8 pad[0xA20 - 4];
+    s32 unkA20;
+    s32 unkA24;
+    s32 unkA28;
+};
+extern "C" s32 func_0000D894(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
+s32 func_0000FC20(void *o, s32 job) {
+    Class_000212C0 *self = (Class_000212C0 *) o;
+    s32 r;
+    if (Job_isCanceled(job) != 0) {
+        return -2;
+    }
+    func_0000C9A4(self, 4);
+    if (self->unk1C == 0) {
+        return -1;
+    }
+    r = ((SuJobWnd *) self->unk1C)->vC();
+    if (r != 0) {
+        return r;
+    }
+    if (__builtin_expect(func_000119F0(self->unk1C) == 0, 0)) {
+        func_00005A64(&self->tex, 0);
+        return 0;
+    }
+    if (func_0000D894(M2C_FIELD(self, void **, 4), &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
+        func_00005A64(&self->tex, 0);
+    }
+    func_0000F644(self->unk1C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FC20);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FCFC);
 #endif
