@@ -603,7 +603,61 @@ s32 func_000CB448(u8 arg0) {
     return D_00131BA8[arg0];
 }
 
+#if FW_VERSION == 100
+s32 func_000EE910(u16);
+s32 func_000CB4BC(u8 *src, s16 n, u8 *dst, s16 max, s16 mode) {
+    s16 i;
+    s16 j;
+    s16 t;
+    u8 c;
+    u8 d;
+    D_0017E84C = 0;
+    j = 0;
+    for (i = 0; i <= n && j < max; i++) {
+        c = src[i];
+        if (c == 0) {
+            dst[j] = c; goto done;
+        }
+        t = c;
+        t = (u16)t << 8;
+        if (func_000F5210(t)) {
+            i++;
+            c = src[i];
+            t = t + c;
+            t = ((s32(*)(u16))func_000F5548)(t);
+            t = func_000EE910(t);
+            if (t == -1) {
+                if (mode == 0) return -1;
+                if (mode == 1) break;
+                if (j > n - 2) break;
+                dst[j] = *(src + i - 1);
+                j++;
+                dst[j] = src[i];
+                j++; goto cont;
+            }
+            c = t;
+            d = ((u16)t & 0xFF00) >> 8;
+            if (d != 0x20) {
+                dst[j] = c;
+                j++;
+                c = d;
+            }
+        }
+        (*(u16*)&D_0017E84C)++;
+        if (c < 0x20) {
+            if (mode == 0) return -1;
+            break;
+        }
+        dst[j] = c;
+        j++;
+    cont:;
+    }
+done:
+    return j;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CB4BC);
+#endif
 
 s32 func_000CB778(s32 arg0) {
     if (arg0 == 0) {
