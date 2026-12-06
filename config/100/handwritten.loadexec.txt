@@ -1,0 +1,2 @@
+# 1.00 loadexec: cp0 instructions gcc cannot emit
+func_00000EB0  # mfc0/mtc0 handwritten
