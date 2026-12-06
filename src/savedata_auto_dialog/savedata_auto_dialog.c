@@ -1276,9 +1276,49 @@ u32 func_00000CE4(s32 arg0, void *arg1, u32 arg2) {
     return var_a3;
 }
 
+#if FW_VERSION == 100
+s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out) {
+    s32 tmp = 0;
+    s32 r = func_00012000((const char *) a, type, &tmp);
+    s32 n;
+    *out = 0;
+    if (r >= 0) {
+        return 1;
+    }
+    if (r == 0x80000202 || r == 0x80010002) {
+        n = func_00000CE4(a, b, d);
+        *out = n;
+        return n < 1 ? 2 : 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000D2C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_00000DE0(s32 a, void *b, s32 type, u32 d, s32 *out) {
+    s32 tmp = 0;
+    u32 q = 0;
+    s32 r;
+    if (M2C_FIELD(b, s32 *, 0) != 0 && M2C_FIELD(b, s32 *, 8) != 0) {
+        if (func_00012000((const char *) a, type, &tmp) < 0) {
+            *out = 0;
+        }
+    }
+    if (tmp != 0) {
+        q = (tmp + d - 1) / d;
+    }
+    r = func_00000CE4(a, b, d);
+    if (r == 0) {
+        return -1;
+    }
+    *out = r - q;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DE0);
+#endif
 #endif
 
 #if FW_VERSION < 150

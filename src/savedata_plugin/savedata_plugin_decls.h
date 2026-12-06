@@ -3284,4 +3284,6 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
+extern "C" s32 func_0000CCD4(void *self, s32 b, s32 x, s32 c);
+
 #endif

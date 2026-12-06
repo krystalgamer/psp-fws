@@ -2644,4 +2644,10 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
+extern "C" s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out);
+
+extern "C" s32 func_0000C088(void *self, s32 b, s32 x, s32 c);
+
+extern "C" s32 func_00000DE0(s32 a, void *b, s32 type, u32 d, s32 *out);
+
 #endif

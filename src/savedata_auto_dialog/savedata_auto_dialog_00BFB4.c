@@ -18,7 +18,27 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000BFB4);
 
+#if FW_VERSION == 100
+s32 func_0000C088(void *self, s32 b, s32 x, s32 c) {
+    s32 r;
+    func_0000BD58(self, 4);
+    s32 *t = M2C_FIELD(M2C_FIELD(self, void **, 4), s32 **, 0x24);
+    M2C_FIELD(self, s32 *, 0x18) = 0;
+    r = func_0001212C(x, 0, 0, t[6] * t[3], 1);
+    if (r < 0) {
+        func_0000BD58(self, 0x10);
+        return -1;
+    }
+    sce_paf_private_printf("DIRSIZE : %d\n", r);
+    M2C_FIELD(self, s32 *, 0x18) = r;
+    func_0000BD58(self, 8);
+    return 0;
+}
+
+extern const u32 D_0001FE84[3] = {0, 0, 0};
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C088);
+#endif
 
 s32 func_0000C130(void *o, s32 job) {
     void *p;
