@@ -2786,7 +2786,7 @@ s32 func_00005A38(void);
 s32 func_00006128(s32, s32, s32);
 void func_00006BA8(void);
 void func_00006BB0(void);
-M2C_UNK func_00007B24(s32, s32, s32);
+void func_00007B24(s32, s32, s32);
 u8 func_00007BDC(void *arg0);
 void func_00007EDC(void);
 extern "C" void func_00007EFC(void);
