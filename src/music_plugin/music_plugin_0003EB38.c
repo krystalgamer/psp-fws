@@ -5,13 +5,6 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void func_0003EB38(void *arg0) {
-    ((void (*)(void *))_ZN14Class_0005F800C2Ev)(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005F7C8;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-}
-
 Class_0005F7C8::Class_0005F7C8() : unk2C(0), unk30(0) {
 }
 
