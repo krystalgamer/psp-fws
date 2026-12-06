@@ -4017,8 +4017,28 @@ extern "C" s32 func_00025CF4(s32 a0, s32 a1) {
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025CF4);
 #endif
-
+#if FW_VERSION == 100
+extern "C" s32 func_00025D94(s32 a0, s32 a1, s32 a2, s32 a3_) {
+    s32 *a3 = (s32 *)a3_;
+    s32 n = 0;
+    s32 ok = 0;
+    for (s32 idx = 0; idx < func_00025CE4(a0); idx++) {
+        s32 *p = (s32 *)func_00025E5C((s32 **)(*(s32 *)(*(s32 *)(a0 + 8) + 0x1C) + 0x10), idx);
+        if (p[1] == a1) {
+            if (n == a2) {
+                *a3 = p[0];
+                ok = 1;
+                break;
+            }
+            n++;
+        }
+    }
+    if (!ok) return 6;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025D94);
+#endif
 
 s32 func_00025E54(s32 *arg0) {
     return *arg0;
