@@ -925,7 +925,7 @@ extern "C" void f5338(char *t) {
         if (!PAF_Resource_DOMGetNodeTable(*(s32 *)(t + 0x50), 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
                 _ZN3paf4View8PageOpenEPvii((s32)t, sp[1], 0, 0);
-                register u32 g __asm__("$2") = *(u32 *)(t + 0x1C4);
+                register u32 g __asm__("$2") = *(u32 *)(t + 0x1C4); /* stand-in */
                 if (g & 2) _ZN3paf4View12PageActivateEPv((s32)t, sp[1]);
             }
         }
@@ -988,7 +988,7 @@ extern "C" s32 func_00005360(s32 a) {
     if (p != 0) {
         ph55(ev, 0x103, (s32) p);
         func_000C33A0(ev);
-        register void *vt __asm__("$3") = &D_0016EE68;
+        register void *vt __asm__("$3") = &D_0016EE68; /* stand-in */
         *(void **) ev = vt;
     }
     return 1;
@@ -2215,7 +2215,7 @@ extern "C" s32 func_0000BF30(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_0000C3E8(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -2328,7 +2328,7 @@ extern "C" s32 dC2DC(s32 a0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_0000C374(sp0, a0, (s32) key);
     sp10[0] = 0;
@@ -2405,7 +2405,7 @@ extern "C" s32 func_0000C524(s32 a0, s32 a1) {
     s32 sp10[4];
     s32 sp20[8];
     s32 sp40[4];
-    register s32 q __asm__("$16");
+    s32 q;
     s32 t;
     ((s32(*)(s32 *,s32,s32))func_0000CB40)(sp0, a0, a1);
     sp10[0] = 0;
@@ -2416,7 +2416,8 @@ extern "C" s32 func_0000C524(s32 a0, s32 a1) {
         sp20[1] = 0;
         h2AE4(sp20, a1);
         hCB78(sp40, a0, sp20);
-        q = sp40[0] + 0x18;
+        q = sp40[0];
+        q += 0x18;
         ((void(*)(s32 *))func_00001DB4)(sp20);
     }
     return q;
@@ -2440,7 +2441,7 @@ extern "C" void **func_0000CA4C(void *a0, int *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_0000CC0C(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -2608,7 +2609,7 @@ extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -2623,7 +2624,6 @@ extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -2672,7 +2672,7 @@ extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -2687,7 +2687,6 @@ extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -2835,7 +2834,7 @@ extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     s32 key;
     s32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(s32 *) arg1;
@@ -2850,7 +2849,6 @@ extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -3668,7 +3666,7 @@ extern "C" s32 func_0000F8E8(s32 a0, s32 a1) {
     s32 sp10[4];
     s32 sp20[8];
     s32 sp40[4];
-    register s32 q __asm__("$16");
+    s32 q;
     s32 t;
     hFCC0(sp0, a0, a1);
     sp10[0] = 0;
@@ -3679,7 +3677,8 @@ extern "C" s32 func_0000F8E8(s32 a0, s32 a1) {
         sp20[1] = 0;
         h2AE4b(sp20, a1);
         hFA90(sp40, a0, sp20);
-        q = sp40[0] + 0x18;
+        q = sp40[0];
+        q += 0x18;
         ((void(*)(s32 *))func_00001DB4)(sp20);
     }
     return q;
@@ -4129,9 +4128,9 @@ INCLUDE_ASM("nonmatchings/paf", func_000114CC);
 
 #if FW_VERSION == 100
 extern "C" void func_00011590(void *arg0, M2C_UNK (*arg1)(s32, s32, s32, s32)) {
-    register s32 a __asm__("$18");
-    register s32 b __asm__("$19");
-    register s32 c __asm__("$20");
+    register s32 a __asm__("$18"); /* stand-in */
+    register s32 b __asm__("$19"); /* stand-in */
+    register s32 c __asm__("$20"); /* stand-in */
     s32 d;
 
     sceKernelWaitSema(M2C_FIELD(arg0, s32 *, 0x2C), 1, 0);
@@ -4183,7 +4182,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00011708);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00011744(void *arg0) {
-    register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8");
+    register M2C_UNK (*temp_a4)(s32, s32, s32, u8, M2C_UNK) __asm__("$8"); /* stand-in */
     s32 var_v0;
 
     temp_a4 = M2C_FIELD(arg0, M2C_UNK (**)(s32, s32, s32, u8, M2C_UNK), 0);
@@ -5561,7 +5560,7 @@ extern "C" void fn_15644(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -5688,7 +5687,7 @@ extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -5713,7 +5712,7 @@ extern "C" void fn_15D28(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;

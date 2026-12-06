@@ -197,7 +197,7 @@ extern const float k_F339C __asm__("D_0019B504");
 extern "C" void h_F339C(void *, s32, float) __asm__("_ZN3paf8PhXmList10DeleteItemEif");
 extern "C" void dF339C(char *p, s32 i, s32 n) __asm__("func_000F339C");
 extern "C" void dF339C(char *p, s32 i, s32 n) {
-    register void **q __asm__("$2") = *(void ***)(p + 0x360) + i;
+    register void **q __asm__("$2") = *(void ***)(p + 0x360) + i; /* stand-in */
     h_F339C(*q, n, k_F339C);
 }
 #else
@@ -589,7 +589,7 @@ void func_000F4D70(VP000F4D70 *v, s32 *x) {
         vg000F4D70(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -895,7 +895,7 @@ extern const float k_F5FF4 __asm__("D_0012FB50");
 struct VF5FF4 { float x, y, z, w; };
 extern "C" void dF5FF4(void ***self, float a, float b) __asm__("func_000F5FF4");
 extern "C" void dF5FF4(void ***self, float a, float b) {
-    register void **vt __asm__("$8") = *self;
+    register void **vt __asm__("$8") = *self; /* stand-in */
     float one = k_F5FF4;
     VF5FF4 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF5FF4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
@@ -909,7 +909,7 @@ extern const float D_0019B68C;
 struct VF6050 { float x, y, z, w; };
 extern "C" void dF6050(void ***self, float a, float b) __asm__("func_000F6050");
 extern "C" void dF6050(void ***self, float a, float b) {
-    register void **vt __asm__("$8") = *self;
+    register void **vt __asm__("$8") = *self; /* stand-in */
     float one = D_0019B68C;
     VF6050 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF6050 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);
@@ -2952,8 +2952,8 @@ void hEC50(void **arg0) {
     if (*(u8 *)((char *)arg0 + 0x20) != 0) {
         func_000CE0A8((s32)arg0[7]);
     }
-    register void *a __asm__("$2") = &D_0016EE58;
-    register void *b __asm__("$3") = &D_00199C78;
+    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
+    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
     arg0[0] = b;
     arg0[2] = a;
 }

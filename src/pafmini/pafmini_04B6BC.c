@@ -173,7 +173,7 @@ extern "C" void x4D1D0a(void *) __asm__("sce_paf_private_free2");
 extern "C" char **func_0004D1D0(char **self);
 
 extern "C" char **func_0004D1D0(char **self) {
-    register char *head __asm__("$3") = self[0];
+    register char *head __asm__("$3") = self[0]; /* stand-in */
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
@@ -181,11 +181,11 @@ extern "C" char **func_0004D1D0(char **self) {
         head = self[0];
         n = next;
     }
-    __asm__("" : "+r"(head));
+    __asm__("" : "+r"(head)); /* stand-in */
     *(char **)(head + 4) = head;
     self[1] = 0;
-    __asm__ volatile("" ::: "memory");
-    register char **r __asm__("$2") = (char **)self[0];
+    __asm__ volatile("" ::: "memory"); /* stand-in */
+    register char **r __asm__("$2") = (char **)self[0]; /* stand-in */
     *r = (char *)r;
     return r;
 }
@@ -1506,7 +1506,7 @@ extern "C" s32 func_00055C04(V_00055C04 *self, s32 a, s32 b, s32 c) {
 extern "C" s32 func_00055C44(char **o, s32 a, s32 b);
 
 extern "C" s32 func_00055C44(char **o, s32 a, s32 b) {
-    register s32 r __asm__("$6") = -1;
+    register s32 r __asm__("$6") = -1; /* stand-in */
     if (__builtin_expect(a == 0, 1)) r = ((s32 (*)(void *, s32, s32))*(void **)(*o + 0x14))(o, b, -1);
     return r;
 }
@@ -1767,7 +1767,7 @@ extern "C" void d6D418(void *arg0) {
         temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
         M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
         if (temp_v0 <= 0) {
-            register void **vt __asm__("$2") = *(void ***) temp_v1;
+            register void **vt __asm__("$2") = *(void ***) temp_v1; /* stand-in */
             ((void (*)(void *)) vt[1])(temp_v1);
         }
     }
@@ -1910,7 +1910,7 @@ extern "C" void x57418a(void *) __asm__("func_000573D8");
 extern "C" char **func_00057418(char **self);
 
 extern "C" char **func_00057418(char **self) {
-    register char *head __asm__("$2") = self[0];
+    register char *head __asm__("$2") = self[0]; /* stand-in */
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
@@ -1919,11 +1919,11 @@ extern "C" char **func_00057418(char **self) {
         head = self[0];
         n = next;
     }
-    __asm__("" : "+r"(head));
+    __asm__("" : "+r"(head)); /* stand-in */
     *(char **)(head + 4) = head;
     self[1] = 0;
-    __asm__ volatile("" ::: "memory");
-    register char **r __asm__("$2") = (char **)self[0];
+    __asm__ volatile("" ::: "memory"); /* stand-in */
+    register char **r __asm__("$2") = (char **)self[0]; /* stand-in */
     *r = (char *)r;
     return r;
 }
@@ -2755,7 +2755,7 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0007527C);
 extern "C" s32 func_000756E4(void **arg0, s32 arg1, s32 arg2);
 
 extern "C" s32 func_000756E4(void **arg0, s32 arg1, s32 arg2) {
-    register s32 m __asm__("$3");
+    register s32 m __asm__("$3"); /* stand-in */
     s32 temp_s0;
     func_00068F38();
     m = ~0xF0;

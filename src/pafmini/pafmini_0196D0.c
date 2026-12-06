@@ -275,8 +275,8 @@ extern "C" void b1A9C8(void *) __asm__("func_00013B68");
 extern "C" void x1A9C8(C1A9C8 *t, const S1A9C8 *s0, int n0) __asm__("func_0001A9C8");
 
 extern "C" void x1A9C8(C1A9C8 *t, const S1A9C8 *s0, int n0) {
-    register const S1A9C8 *s __asm__("$17") = s0;
-    register int n __asm__("$18") = n0;
+    register const S1A9C8 *s __asm__("$17") = s0; /* stand-in */
+    register int n __asm__("$18") = n0; /* stand-in */
     b1A9C8(t);
     t->a = s->a;
     t->n = n;
@@ -303,8 +303,8 @@ extern "C" void b1A9F8(void *) __asm__("func_00013B68");
 extern "C" void x1A9F8(C1A9F8 *t, const S1A9F8 *s0, int n0) __asm__("func_0001A9F8");
 
 extern "C" void x1A9F8(C1A9F8 *t, const S1A9F8 *s0, int n0) {
-    register const S1A9F8 *s __asm__("$17") = s0;
-    register int n __asm__("$18") = n0;
+    register const S1A9F8 *s __asm__("$17") = s0; /* stand-in */
+    register int n __asm__("$18") = n0; /* stand-in */
     b1A9F8(t);
     t->a = s->a;
     t->n = n;
@@ -434,9 +434,9 @@ float sn_3A65C(float) __asm__("sce_paf_private_sinf");
 float func_0003A65C_s(float x) __asm__("func_0003A65C");
 
 float func_0003A65C_s(float x) {
-    register float p __asm__("$f0") = k_pi_3A65C;
+    register float p __asm__("$f0") = k_pi_3A65C; /* stand-in */
     float y = x * p;
-    register float z __asm__("$f0") = 0.0f;
+    register float z __asm__("$f0") = 0.0f; /* stand-in */
     if (__builtin_expect(y == z, 0)) return k_one_3A65C;
     return sn_3A65C(y) / y;
 }
@@ -518,7 +518,7 @@ extern "C" void h3F5(void) __asm__("func_0003A6B0");
 int h3B378(char *a0) __asm__("func_0003B378");
 
 int h3B378(char *a0) {
-    register char *self __asm__("$11") = a0;
+    register char *self __asm__("$11") = a0; /* stand-in */
     void (*p)(void);
     float f;
     switch (*(u32 *) (self + 0x10)) {
@@ -530,8 +530,8 @@ int h3B378(char *a0) {
     case 6: f = D_000FF660; p = func_0003A720; break;
     default: return 0;
     }
-    register void (*fn)(void) __asm__("$10") = p;
-    __asm__ volatile("" :: "r"(fn));
+    register void (*fn)(void) __asm__("$10") = p; /* stand-in */
+    __asm__ volatile("" :: "r"(fn)); /* stand-in */
     return func_0003A7E0(self, f);
 }
 #endif

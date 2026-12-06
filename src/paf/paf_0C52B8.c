@@ -569,7 +569,7 @@ extern "C" s32 func_0006DE6C(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_000C6840(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -640,7 +640,7 @@ extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -655,7 +655,6 @@ extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #endif
@@ -870,7 +869,6 @@ extern "C" void func_000C72AC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
     xb000C72AC(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -899,7 +897,6 @@ extern "C" void func_000C7358(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
     xb000C7358(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -1586,14 +1583,14 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA1D0);
 #if FW_VERSION == 100
 struct T_xCA494; struct W_xCA494;
 extern "C" void sfCA494x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
-extern "C" void stCA494x(void *, int, float, void (*)(W_xCA494 *, T_xCA494 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+extern "C" int stCA494x(void *, int, float, void (*)(W_xCA494 *, T_xCA494 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void cbCA494x(W_xCA494 *, T_xCA494 *, int, void *) __asm__("func_000CA50C");
 extern "C" void func_000CA494(void *w, int, int, char *o);
 
 extern "C" void func_000CA494(void *w, int, int, char *o) {
     sfCA494x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     stCA494x(w, 1, 0.0f, 0, 0);
-    register char *q __asm__("$3") = *(char **)(o + 0xEC);
+    char *q = *(char **)(o + 0xEC);
     stCA494x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cbCA494x, o);
 }
 #else
@@ -1923,7 +1920,7 @@ void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
         vg000CC7C8(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -1943,7 +1940,7 @@ void func_000CC83C(VP000CC83C *v, s32 *x) {
         vg000CC83C(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -2533,7 +2530,7 @@ void func_000CE03C(void *arg0) {
     func_000D0FC4(arg0 + 0x16C);
     func_000C5A2C(arg0 + 0x40);
     ((s32(*)(...))func_0000C450)(arg0 + 0x34);
-    register void *a __asm__("$2") = &D_00199128;
+    register void *a __asm__("$2") = &D_00199128; /* stand-in */
     M2C_FIELD(arg0, void **, 0) = a;
     _ZdlPv(arg0);
 }

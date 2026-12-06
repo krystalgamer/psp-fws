@@ -1938,7 +1938,7 @@ extern "C" void d88354(void *arg0) {
             s32 i = 0;
             s32 off = 0;
             if (M2C_FIELD(arg0, s32 *, 0x44) > 0) {
-                register s32 n __asm__("$2");
+                register s32 n __asm__("$2"); /* stand-in */
                 do {
                     func_0008841C(arg0, a1 + off);
                     i++;
@@ -2748,7 +2748,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3954);
 
 #if FW_VERSION == 100
 extern "C" s32 func_000A39D4(float a, float b) {
-    register float r __asm__("$f0");
+    register float r __asm__("$f0"); /* stand-in */
     if (a < b) r = a / b;
     else r = b / a;
     return r > 0.999f;

@@ -11,7 +11,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018C78);
 #if FW_VERSION == 100
 struct O18CF4 { s32 p; s32 q; s32 w; s32 h; };
 extern "C" s32 func_00018CF4(O18CF4 *o, s32 idx, s32 val) {
-    register s32 r __asm__("$8") = 0;
+    register s32 r __asm__("$8") = 0; /* stand-in */
     if (idx >= 0 && idx < o->w * o->h) {
         s32 *e = (s32 *) func_00018D50((Unk_func_00018D50_0 *) o, idx);
         e[1] = val;

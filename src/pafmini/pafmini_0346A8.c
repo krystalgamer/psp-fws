@@ -984,7 +984,7 @@ extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) __asm__("func_0005537C");
 
 extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) {
     if (k < 13) return gs5537C(*(void **)(o + 8), k, out);
-    register s32 v __asm__("$2");
+    register s32 v __asm__("$2"); /* stand-in */
     switch (k) {
     case 14: v = *(u16 *)(o + 0x60); break;
     case 15: v = *(u8 *)(o + 0x62); break;
@@ -2724,7 +2724,7 @@ extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -2739,7 +2739,6 @@ extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -2940,7 +2939,7 @@ extern "C" void xc00042BAC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
     xb00042BAC(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
+    __asm__("" : : "r"(pad)); /* stand-in */
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -2967,7 +2966,6 @@ extern "C" void func_00042C58(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
     xb00042C58(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -3635,14 +3633,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 #if FW_VERSION == 100
 struct T_x45D94; struct W_x45D94;
 extern "C" void sf45D94x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
-extern "C" void st45D94x(void *, int, float, void (*)(W_x45D94 *, T_x45D94 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+extern "C" int st45D94x(void *, int, float, void (*)(W_x45D94 *, T_x45D94 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void cb45D94x(W_x45D94 *, T_x45D94 *, int, void *) __asm__("func_00045E0C");
 extern "C" void func_00045D94(void *w, int, int, char *o);
 
 extern "C" void func_00045D94(void *w, int, int, char *o) {
     sf45D94x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     st45D94x(w, 1, 0.0f, 0, 0);
-    register char *q __asm__("$3") = *(char **)(o + 0xEC);
+    char *q = *(char **)(o + 0xEC);
     st45D94x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cb45D94x, o);
 }
 #else

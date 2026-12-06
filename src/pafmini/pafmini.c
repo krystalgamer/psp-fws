@@ -1794,7 +1794,7 @@ extern "C" void f5338(char *t) {
         if (!PAF_Resource_DOMGetNodeTable(*(s32 *)(t + 0x50), 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
                 _ZN3paf4View8PageOpenEPvii((s32)t, sp[1], 0, 0);
-                register u32 g __asm__("$2") = *(u32 *)(t + 0x1C4);
+                register u32 g __asm__("$2") = *(u32 *)(t + 0x1C4); /* stand-in */
                 if (g & 2) _ZN3paf4View12PageActivateEPv((s32)t, sp[1]);
             }
         }
@@ -1856,7 +1856,7 @@ extern "C" s32 func_000055E8(s32 a) {
     if (p != 0) {
         ph55(ev, 0x103, (s32) p);
         func_0003ECA4(ev);
-        register void *vt __asm__("$3") = &D_000D1940;
+        register void *vt __asm__("$3") = &D_000D1940; /* stand-in */
         *(void **) ev = vt;
     }
     return 1;
@@ -3017,7 +3017,7 @@ extern "C" s32 func_0000B84C(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_0000A870(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -3138,7 +3138,7 @@ extern "C" s32 dBBF8(s32 a0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_0000ABA0(sp0, a0, (s32) key);
     sp10[0] = 0;
@@ -3205,7 +3205,7 @@ extern "C" s32 func_0000BE40(s32 a0, s32 a1) {
     s32 sp10[4];
     s32 sp20[8];
     s32 sp40[4];
-    register s32 q __asm__("$16");
+    register s32 q __asm__("$16"); /* stand-in */
     s32 t;
     ((s32(*)(s32 *,s32,s32))func_0000C45C)(sp0, a0, a1);
     sp10[0] = 0;
@@ -3240,7 +3240,7 @@ extern "C" void **func_0000ADF0(void *a0, int *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_0000C528(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -3403,7 +3403,7 @@ extern "C" s32 func_0000B298(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -3418,7 +3418,6 @@ extern "C" s32 func_0000B298(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -3450,7 +3449,7 @@ extern "C" s32 func_0000B334(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -3465,7 +3464,6 @@ extern "C" s32 func_0000B334(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -3551,7 +3549,7 @@ extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     s32 key;
     s32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(s32 *) arg1;
@@ -3566,7 +3564,6 @@ extern "C" s32 func_0000B6B8(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
