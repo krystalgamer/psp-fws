@@ -1995,11 +1995,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000160E0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001629C);
 
-extern "C" void h3_a(s32) __asm__("func_00005884");
 
 extern "C" void func_00016348(void) {
     func_00011CA8();
-    if (D_00045B60 != 0) h3_a(D_00045B60);
+    if (D_00045B60 != 0) func_00005884(D_00045B60);
 }
 
 void func_00016384(void *arg0, s32 arg1, void *arg2) {
@@ -2150,10 +2149,9 @@ extern "C" void func_00016958(void) {
     if (D_00045B40 != 0) func_00014948(D_00045B40);
 }
 
-extern "C" void h2_a(s32) __asm__("func_00005884");
 
 extern "C" void func_0001698C(void) {
-    if (D_00045B40 != 0) h2_a(D_00045B40);
+    if (D_00045B40 != 0) func_00005884(D_00045B40);
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000169C0);
