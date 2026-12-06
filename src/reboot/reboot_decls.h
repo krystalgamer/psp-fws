@@ -109,13 +109,13 @@ struct UFatUnit {
 typedef struct LFlashSegment LFlashSegment;
 /* lflash segment, 0x1C bytes */
 struct LFlashSegment {
-    u8 pad0[0x4];
+    u32 segno; /* 0x0 */
     u16 firstLbn; /* 0x4 */
-    u8 pad6[0x2];
+    u16 firstPbn; /* 0x6 */
     u16 maxLbn; /* 0x8 */
-    u8 padA[0x2];
+    u16 maxPbn; /* 0xA */
     u16 *lpTable; /* 0xC */
-    u8 pad10[0xC];
+    u32 unk10[3];
 };
 
 typedef struct LFlashDev LFlashDev;
@@ -449,6 +449,7 @@ extern void *D_00014D00;
 extern s32 (*D_00014EE4)(s32, u32);
 extern const SceRebootFsDesc D_00015528;
 extern const SceRebootFsDesc D_00015558;
+extern u16 D_0002C79C[];
 extern char D_00015B34[];
 extern char D_00015B54[];
 extern char D_00015C64[];
@@ -657,6 +658,7 @@ void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2);
 s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000E020(void);
 s32 func_0000E028(void);
+s32 func_00010468(LFlashSegment *seg, u32 idx);
 s32 func_0000E924(LFlashDev *dev);
 s32 func_0000E098(void);
 s32 func_0000E0B8(void);

@@ -1386,7 +1386,33 @@ void func_0000F0FC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F120);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F23C);
+s32 func_0000F23C(LFlashSegment *seg, u32 idx) {
+    u16 i;
+    u16 *p;
+
+    seg->segno = idx;
+    seg->firstLbn = idx * 0x1E0;
+    seg->firstPbn = idx * 0x1F0;
+    seg->maxLbn = idx * 0x1E0 + 0x1E0;
+    seg->maxPbn = idx * 0x1F0 + 0x1F0;
+    if (seg->lpTable == NULL) {
+        seg->lpTable = &D_0002CD1C[idx * 0x1E0];
+        if (seg->lpTable == NULL) {
+            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
+            Kprintf(D_00013E68, D_00013E88, "SegmentInit", 0x6CA);
+            for (;;)
+                ;
+        }
+    }
+    p = seg->lpTable;
+    for (i = 0; i < 0x1E0; i++) {
+        *p++ = 0xFFFF;
+    }
+    seg->unk10[0] = 0;
+    seg->unk10[1] = 0;
+    seg->unk10[2] = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F324);
 
