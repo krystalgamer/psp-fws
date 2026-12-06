@@ -5000,6 +5000,7 @@ extern s32 D_0010ED30;
 extern s8 D_0010ED38;
 extern M2C_UNK D_0010ED3C;
 extern M2C_UNK D_0010ED48;
+extern const u16 D_0010EE54[];
 extern s32 D_0010EF10;
 extern s32 D_0010EF18;
 extern s32 D_0010EF24;

@@ -403,7 +403,44 @@ s32 func_0014BE68(s32 arg0) {
     return temp_v1;
 }
 
+#if FW_VERSION == 100
+struct Chunk102 { u32 prev_foot; u32 head; Chunk102 *fd; Chunk102 *bk; };
+struct MState102 {
+    u32 w0;
+    u32 flags;
+    u8 pad8[0x28];
+    void *bins_ptr;
+    u32 w34;
+    u32 smallbins[0xBF];
+    u8 pad[0x14];
+    u32 w348;
+    u32 w34C;
+    u32 w350;
+    u32 w354;
+    u32 w358;
+    u32 w35C;
+    u32 w360;
+    u32 w364;
+};
+extern "C" void func_0014BEB0(MState102 *m) {
+    s32 i;
+    for (i = 0; i <= 0x5E; i++) {
+        Chunk102 *b = (Chunk102 *) &m->smallbins[i * 2];
+        b->bk = b;
+        b->fd = b;
+    }
+    m->w358 = 0;
+    m->w360 = 0x400;
+    m->w350 = 0x40000;
+    m->w348 = 0x40000;
+    m->w364 &= ~1;
+    m->flags = (m->flags & 3) | 0x48;
+    m->bins_ptr = &m->smallbins[0];
+    m->w34C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BEB0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BF14);
 

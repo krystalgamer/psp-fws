@@ -227,7 +227,18 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D7C20);
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Col102 { u8 pad[0x210]; float r; float g; float b; float a; };
+extern "C" u32 func_0007E404(Col102 *c) {
+    u32 r = (s32) (c->r * 255.0f);
+    r |= (s32) (c->g * 255.0f) << 8;
+    r |= (s32) (c->b * 255.0f) << 16;
+    r |= (s32) (c->a * 255.0f) << 24;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_0007E404);
+#endif
 #endif
 
 void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {

@@ -637,7 +637,22 @@ s32 func_000936C8(struct Unk_func_000936C8_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" void scePaf_60CBB63F(const u16 *src, u16 *dst) {
+    u32 c;
+    if (src == 0 || dst == 0) return;
+    while ((c = *src++) != 0) {
+        if ((u16) (c - 0x21) < 0x5E) {
+            *dst++ = c - 0x120;
+        } else {
+            *dst++ = c;
+        }
+    }
+    *dst = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_60CBB63F);
+#endif
 
 void func_000ADA78(u8 *s, u16 *d) {
     if (s == 0 || d == 0) return;

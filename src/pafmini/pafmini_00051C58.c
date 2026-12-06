@@ -147,7 +147,18 @@ void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000534E0);
 
+#if FW_VERSION == 100
+struct Col102 { u8 pad[0x210]; float r; float g; float b; float a; };
+extern "C" u32 func_0006A348(Col102 *c) {
+    u32 r = (s32) (c->r * 255.0f);
+    r |= (s32) (c->g * 255.0f) << 8;
+    r |= (s32) (c->b * 255.0f) << 16;
+    r |= (s32) (c->a * 255.0f) << 24;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006A348);
+#endif
 
 void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
     if (rel != 0) {

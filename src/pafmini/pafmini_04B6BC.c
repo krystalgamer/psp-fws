@@ -221,7 +221,20 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0006416C);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00064310);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0004D364(u8 *obj, u16 c) {
+    const u16 *p;
+    if (obj[0x3C] != 0) {
+        if (obj[0x3E] == 0) return 1;
+        for (p = D_0010EE54; *p != 0; p++) {
+            if (*p == c) return 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004D364);
+#endif
 
 void func_0004D3B4(struct Unk_func_0004D3B4_0 *arg0, s32 arg1) {
     arg0->unk0 = arg1;

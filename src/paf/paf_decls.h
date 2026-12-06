@@ -1360,6 +1360,7 @@ class psjsstring;
 extern "C" {
 void func_00034394(psjsstring *, int);
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
+extern const u16 D_00138984[];
 extern unsigned short D_00170848[];
 }
 /* reference-counted string / property name handles (inline destructors release) */
