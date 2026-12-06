@@ -3237,7 +3237,66 @@ s16 func_000DF11C(void) {
     return m;
 }
 
+#if FW_VERSION == 100
+struct Q47_A { u8 p0[0x12]; s16 h12; u8 p14[0x64]; };
+struct Q47_B { u8 p0[4]; s16 h4; u8 p6[0x72]; };
+struct Q47_C { s32 w0; s16 h4; s16 h6; u8 p[0x70]; };
+struct Q47_D { s32 w0; u8 p[0x74]; };
+extern u8 D_001749A0[];
+extern u8 D_001749E5[];
+extern u8 D_00174A5F[];
+extern u8 D_00174AD9[];
+extern u8 D_00174B18[];
+extern u8 D_00174B1A[];
+extern u8 D_001749A4[];
+extern s16 D_001759E6;
+extern s16 D_00178056;
+extern struct Q47_A D_001781F0[];
+extern struct Q47_B D_00178200[];
+extern struct Q47_C D_00178220[];
+extern struct Q47_D D_00178258[];
+void func_000DF234(s16 f) {
+    s16 i;
+    if (f == 0) {
+        (*(s16*)D_00174B1A) = -1;
+        (*(s16*)D_00174B18) = -1;
+        D_00174B16 = -1;
+        (*(u8*)D_00174AD9) = 0;
+        (*(u8*)D_00174A5F) = 0;
+        (*(u8*)D_001749E5) = 0;
+        func_000CA290((s32)D_00174BE8, 0xD80);
+        func_000CA290((s32)D_0017499C, 4);
+        func_000CA290((s32)D_001749A0, 4);
+        func_000CA290((s32)D_001749A4, 4);
+        D_001759DC = -1;
+        D_001759DA = -1;
+    }
+    D_001759CC = 0;
+    D_001759CA = 0;
+    D_00175972 = 0;
+    D_001759B0 = 0;
+    D_001759C6 = 0;
+    D_001759C4 = 0;
+    D_0017596A = 0;
+    D_001759E6 = 0;
+    D_001759E4 = 0;
+    (*(s16*)D_001759E2) = -2;
+    D_00178056 = -2;
+    D_0017AC5A = -2;
+    D_0017AC5C = 0;
+    for (i = 0; i < D_001781DC; i++) {
+        ((struct Q47_A *)(i * 120 + (s32)D_001781F0))->h12 = 0;
+        ((struct Q47_B *)(i * 120 + (s32)D_00178200))->h4 = 0;
+        D_00178220[i].w0 = 0;
+        D_00178220[i].h4 = 0;
+        D_00178220[i].h6 = -1;
+        D_00178258[i].w0 = 0;
+    }
+    D_001781DE = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000DF234);
+#endif
 
 void func_000DF48C(void) {
     if (D_00176D5A == 0 && D_00176D5C == 0 && D_00175A42 == D_00175A47) {
@@ -3427,7 +3486,6 @@ extern s32 D_00175A14;
 extern s16 D_0017596E, D_00175E28;
 extern u8 D_00174B84, D_00174BF6, D_00174BE9;
 extern u8 D_00174BE8_b __asm__("D_00174BE8");
-extern void func_000DF234(s32);
 void func_000E126C_d(s16 arg0) __asm__("func_000E126C");
 void func_000E126C_d(s16 arg0) {
     switch (arg0 + 0) {
