@@ -4125,7 +4125,7 @@ extern "C" s32 func_00011748_v100(s32, u8);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
+extern "C" s32 func_00050864(u32, s32 *);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" void func_00008828(s32 *, s32, s32);
@@ -4148,7 +4148,6 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
@@ -4171,7 +4170,6 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
@@ -4180,7 +4178,6 @@ extern "C" s32 func_0004008C(s32, s32);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 #ifdef __cplusplus
@@ -4192,7 +4189,6 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
@@ -4207,7 +4203,6 @@ extern "C" s32 func_0004BBA8(s32, s32, s32);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_0004BE54(s32, s32, s32);
@@ -7022,7 +7017,7 @@ s32 func_00034184(s32 arg0, s32 arg1);
 void func_000341C0(struct Unk_func_000341C0_0 *arg0);
 void func_000341DC(s32 arg0);
 void func_000341F8(s32 arg0);
-void func_0003420C(void);
+void func_0003420C(u32, s32 *);
 void func_00034214(s32 arg0);
 void func_00034230(s32 arg0);
 void func_0003424C(s32 arg0);
