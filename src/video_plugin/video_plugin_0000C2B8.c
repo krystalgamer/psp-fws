@@ -1073,7 +1073,53 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010DC4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041F08);
 
+#if FW_VERSION == 100
+struct K10E4C { float v; float pad[3]; };
+extern "C" const K10E4C D_00041F20 = {500.0f, {0, 0, 0}};
+struct KO10E4C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    u32 flags;
+    paf::PhWidget *w;
+};
+extern "C" void func_00010DC4(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" s32 func_00010E4C(KO10E4C *self, paf::PhEvent *ev) {
+    s32 r = 1;
+    s32 ret = 0;
+    u32 k = ev->unk8;
+    if (!((k >> 8) & 0x80)) {
+        u32 f = self->flags;
+        ret = 1;
+        if (!(f & 0xF)) {
+            switch (k & 0xFF) {
+            case 0x50:
+                self->v2();
+                break;
+            case 0x51:
+                self->v3();
+                break;
+            case 0x52:
+                self->flags = f | 1;
+                if (self->w != 0) self->w->SetTimeout(0x3000008, D_00041F20.v, func_00010DC4, self);
+                break;
+            case 0x53:
+                self->flags = f | 4;
+                if (self->w != 0) self->w->SetTimeout(0x3000009, D_00041F20.v, func_00010DC4, self);
+                break;
+            default:
+                r = 0;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010E4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010F58);
 
