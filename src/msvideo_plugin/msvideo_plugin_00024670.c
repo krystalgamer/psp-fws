@@ -165,15 +165,8 @@ void func_00024E98(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void _ZN14Class_000644C0C2Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025184((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-void _ZN14Class_000644C0C1Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025184((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_000644C0::Class_000644C0() {
+    func_00025184((s32) this + 0xC);
+    M2C_FIELD(this, s32 *, 4) = 0;
 }
 #endif
