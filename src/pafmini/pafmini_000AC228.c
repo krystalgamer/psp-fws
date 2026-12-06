@@ -1013,8 +1013,8 @@ struct O_95F78 { char pad0[0xD0]; void (*fD0)(O_95F78 *, O_95F78 *); char pad1[0
 extern "C" s32 func_00095F78(void *p) {
     O_95F78 *t = (O_95F78 *)p;
     t->fD3C();
-    ((void(*)(void *))func_000961A4)((char *)t + 0x100);
-    ((void(*)(void *))func_000961A4)((char *)t + 0x710);
+    ((s32(*)(void *))func_000961A4)((char *)t + 0x100);
+    ((s32(*)(void *))func_000961A4)((char *)t + 0x710);
     register void (*f)(O_95F78 *, O_95F78 *) __asm__("$3") = t->fD0;
     f(t, t);
     return 0;

@@ -3634,14 +3634,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 #if FW_VERSION == 100
 struct T_x45D94; struct W_x45D94;
 extern "C" void sf45D94x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
-extern "C" void st45D94x(void *, int, float, void (*)(W_x45D94 *, T_x45D94 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
+extern "C" int st45D94x(void *, int, float, void (*)(W_x45D94 *, T_x45D94 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void cb45D94x(W_x45D94 *, T_x45D94 *, int, void *) __asm__("func_00045E0C");
 extern "C" void func_00045D94(void *w, int, int, char *o);
 
 extern "C" void func_00045D94(void *w, int, int, char *o) {
     sf45D94x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     st45D94x(w, 1, 0.0f, 0, 0);
-    register char *q __asm__("$3") = *(char **)(o + 0xEC);
+    char *q = *(char **)(o + 0xEC);
     st45D94x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cb45D94x, o);
 }
 #else
