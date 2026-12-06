@@ -3264,7 +3264,7 @@ public:
     void ToBool() const;
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
     int IsClass(unsigned short const*) const;
-    void ToFloat() const;
+    float ToFloat() const;
     void ToInt32() const;
     void ToUint32() const;
     void Assign(PSJSContext const&, PSJSValueImpl*);
