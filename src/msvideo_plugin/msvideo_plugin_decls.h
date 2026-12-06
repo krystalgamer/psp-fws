@@ -6692,7 +6692,11 @@ s32 func_00025240(s32 *arg0);
 void func_00025280(void *arg0);
 s32 func_0002528C(s32 *arg0, M2C_UNK arg1);
 s32 func_000252D4(s32 arg0);
+#if FW_VERSION == 100
+s32 func_000252FC(s32 arg0, s32 arg1);
+#else
 s32 func_000252FC(s32 arg0);
+#endif
 s32 func_00025324(s32 arg0, s32 arg1);
 void func_00025478(s32 arg0);
 void func_00025494(s32 arg0);

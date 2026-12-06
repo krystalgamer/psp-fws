@@ -83,7 +83,7 @@ s32 func_000252D4(s32 arg0) {
     return var_v1;
 }
 
-s32 func_000252FC(s32 arg0) {
+s32 func_000252FC(s32 arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0;
