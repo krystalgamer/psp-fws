@@ -166,7 +166,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019E38);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EB0);
 
-__asm__(".globl _ZTV14Class_00063EB0\n_ZTV14Class_00063EB0 = D_00063EB0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EE0);
 
@@ -176,7 +175,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EF4);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063F38);
 
-__asm__(".globl _ZTV14Class_00063F38\n_ZTV14Class_00063F38 = D_00063F38 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001F9F8);
 
@@ -300,7 +298,6 @@ extern "C" void *func_0001A300(const char *arg0, s32 w, s32 h) {
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
 
-__asm__(".globl _ZTV14Class_000481D0\n_ZTV14Class_000481D0 = D_000481D0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A384);
 
@@ -422,7 +419,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048218);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063FA0);
 
-__asm__(".globl _ZTV14Class_00063FA0\n_ZTV14Class_00063FA0 = D_00063FA0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B7A4);
 
@@ -708,15 +704,12 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063F88);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048360);
 
-__asm__(".globl _ZTV14Class_00048360\n_ZTV14Class_00048360 = D_00048360 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00064118);
 
-__asm__(".globl _ZTV14Class_00064118\n_ZTV14Class_00064118 = D_00064118 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000641B0);
 
-__asm__(".globl _ZTV14Class_000641B0\n_ZTV14Class_000641B0 = D_000641B0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00064080);
 

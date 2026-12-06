@@ -61,7 +61,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05AE90", _ZN14Class_00063EB0D0Ev);
 #endif
 
 #if FW_VERSION >= 201
-__asm__(".globl _ZTV14Class_000658B0\n_ZTV14Class_000658B0 = D_000658B0 - 8\n");
 #endif
 
 #if FW_VERSION == 201

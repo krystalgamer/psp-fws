@@ -20,7 +20,6 @@ void func_00024EFC(void) {
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00048C70);
 
-__asm__(".globl _ZTV14Class_00048C70\n_ZTV14Class_00048C70 = D_00048C70 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00048CA0);
 
@@ -32,7 +31,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00064BA0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00064BB8);
 
-__asm__(".globl _ZTV14Class_00064BB8\n_ZTV14Class_00064BB8 = D_00064BB8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00064C88);
 
@@ -46,7 +44,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00048D5C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00064CE0);
 
-__asm__(".globl _ZTV14Class_00064CE0\n_ZTV14Class_00064CE0 = D_00064CE0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024EF0", D_00064D20);
 

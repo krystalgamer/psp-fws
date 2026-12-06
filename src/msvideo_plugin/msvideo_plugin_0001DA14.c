@@ -72,7 +72,6 @@ void func_0001DB9C(void) {
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000644C0);
 
-__asm__(".globl _ZTV14Class_000644C0\n_ZTV14Class_000644C0 = D_000644C0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000644E8);
 
@@ -504,7 +503,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025D5C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_00064670);
 
-__asm__(".globl _ZTV14Class_00064670\n_ZTV14Class_00064670 = D_00064670 - 8\n");
 
 s32 func_00025DEC(s32 arg0, void **arg1) {
     static const char str1[] = "int osw_task_entry(unsigned int, void*)";
@@ -829,7 +827,6 @@ Class_00064930::~Class_00064930() {
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_00064930);
 
-__asm__(".globl _ZTV14Class_00064930\n_ZTV14Class_00064930 = D_00064930 - 8\n");
 
 extern "C" void func_000262EC(s32 *);
 extern "C" void func_0005C07C(const char *, s32 *, s32, s32, s32, s32, s32);

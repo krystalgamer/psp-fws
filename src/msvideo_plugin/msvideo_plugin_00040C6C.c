@@ -13,7 +13,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_00040C6C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049058);
 
-__asm__(".globl _ZTV14Class_00049058\n_ZTV14Class_00049058 = D_00049058 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00040C6C", D_00049100);
 
