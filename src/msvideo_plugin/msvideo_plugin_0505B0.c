@@ -5,11 +5,66 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct Ent50678 { u16 a; u16 pad; s32 b; u16 c; u16 d; u8 data[0x20]; };
+struct Ob50678 { s32 w0; s32 w4; u16 n; u16 pad; s32 pad2; Ent50678 *arr; };
+struct C505B0 { u8 pad[8]; s32 err; };
+struct O505B0 { s32 f0; s32 f4; s32 arr[4]; s32 f18; u8 pad[0x10]; s32 f2C; };
+extern "C" s32 func_00050678(Ob50678 *, s32);
+struct Ent5076C { u16 a; u16 pad; s32 b; u16 c; u16 d; void *p; };
+struct Ob5076C { s32 w0; s32 w4; u16 n; u16 pad; s32 pad2; Ent5076C *arr; };
+extern "C" s32 func_0005076C(Ob5076C *, s32);
+extern "C" s32 func_000505B0(O505B0 *o, C505B0 *c) {
+    func_00059318(o->f0, (s32)c);
+    func_00059318(o->f4, (s32)c);
+    for (u32 i = 0; i < 4; i++) func_00059318(o->arr[i], (s32)c);
+    if (o->f18 != 0) {
+        func_00050678((Ob50678 *)&o->f18, (s32)c);
+        if (c->err != 0) return 0x5001;
+    }
+    if (o->f2C != 0) {
+        func_0005076C((Ob5076C *)&o->f2C, (s32)c);
+        if (c->err != 0) return 0x5001;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0505B0", func_000505B0);
-
+#endif
+#if FW_VERSION == 100
+extern "C" s32 func_00050678(Ob50678 *o, s32 c) {
+    func_00059318(o->w0, c);
+    func_00059318(o->w4, c);
+    func_000593B0(o->n, c);
+    for (u32 i = 0; i < o->n; i++) {
+        func_000593B0(o->arr[i].a, c);
+        func_00059318(o->arr[i].b, c);
+        func_000593B0(o->arr[i].c, c);
+        func_000593B0(o->arr[i].d, c);
+        func_00059450((s32)o->arr[i].data, o->arr[i].a - 10, c);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0505B0", func_00050678);
-
+#endif
+#if FW_VERSION == 100
+extern "C" s32 func_0005076C(Ob5076C *o, s32 c) {
+    func_00059318(o->w0, c);
+    func_00059318(o->w4, c);
+    func_000593B0(o->n, c);
+    for (u32 i = 0; i < o->n; i++) {
+        func_000593B0(o->arr[i].a, c);
+        func_00059318(o->arr[i].b, c);
+        func_000593B0(o->arr[i].c, c);
+        func_000593B0(o->arr[i].d, c);
+        func_00059450(o->arr[i].p, o->arr[i].a - 10, c);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0505B0", func_0005076C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0505B0", func_00050864);
 
