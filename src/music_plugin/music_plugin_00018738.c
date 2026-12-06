@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 extern "C" void func_00018738(s32 arg0, s32 *arg1) {
     s32 v = *arg1;
     if (v != 0) {
-        ((void (*)(s32, s32))func_000186D8)(arg0, v + 0xC);
+        func_000186D8(arg0, v + 0xC);
     }
 }
 #endif
