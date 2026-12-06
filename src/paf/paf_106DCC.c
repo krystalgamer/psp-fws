@@ -1993,7 +1993,7 @@ extern "C" void d1169D8(void *arg0) {
             s32 i = 0;
             s32 off = 0;
             if (M2C_FIELD(arg0, s32 *, 0x44) > 0) {
-                register s32 n __asm__("$2"); /* stand-in */
+                register s32 n __asm__("$2");
                 do {
                     func_00116AA0(arg0, a1 + off);
                     i++;

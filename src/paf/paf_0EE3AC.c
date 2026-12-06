@@ -152,7 +152,7 @@ extern "C" void dEE8DC(void *arg0, void *arg1) {
         v = *(float *) ((u8 *) arg0 + 0x33C);
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory"); /* stand-in */
+    __asm__ volatile("" ::: "memory");
     func_00104C54(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
@@ -362,7 +362,7 @@ void vp000EF38C(VP000EF38C *v, s32 *x) {
         vg000EF38C(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
+    __asm__("" : "+r"(n));
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;

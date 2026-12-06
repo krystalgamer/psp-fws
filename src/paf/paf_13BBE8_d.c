@@ -46,7 +46,7 @@ s32 func_001070E8(s32 a0) {
     s32 out;
     s32 r = 0;
     if (a_702C(a0, 0, 0, 0, &out) != 0) {
-        __asm__ volatile("" ::: "memory"); /* stand-in */
+        __asm__ volatile("" ::: "memory");
         r = out;
     }
     return r;

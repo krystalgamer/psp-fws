@@ -249,8 +249,8 @@ extern "C" void *n21D74(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK
 extern "C" void a21D74(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void b21D74(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" int func_00022458(int *p, int *n, void *out) {
-    register int *ctx __asm__("$9") = (int *)p[6]; /* stand-in */
-    register int key __asm__("$8") = n[0]; /* stand-in */
+    register int *ctx __asm__("$9") = (int *)p[6];
+    register int key __asm__("$8") = n[0];
     if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) {
         if (__builtin_expect(key != ((int **)ctx)[0][0xB8 / 4], 0)) return g21D74(p, n, out);
         if (out) b21D74(out, p + 7);
@@ -354,7 +354,7 @@ extern "C" void func_00022748(S22064 *t) {
             i++;
             PSJSValueImpl *p = *e;
             if (__builtin_expect(p != 0, 0)) p->DecRef();
-            else __asm__ volatile("" ::: "memory"); /* stand-in */
+            else __asm__ volatile("" ::: "memory");
             *e = 0;
         } while (i < (unsigned) vv->n);
     }
@@ -1839,7 +1839,7 @@ extern "C" s32 func_0002CF00(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3"); /* stand-in */
+    register s32 r __asm__("$3");
     s32 t;
     func_0002CE98(sp0, arg0, (s32)key);
     sp10[0] = 0;

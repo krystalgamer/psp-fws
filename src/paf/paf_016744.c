@@ -78,7 +78,7 @@ extern "C" void fn_173DC(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -103,7 +103,7 @@ extern "C" void fn_174D4(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -128,7 +128,7 @@ extern "C" void fn_175CC(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -153,7 +153,7 @@ extern "C" void fn_176C4(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -178,7 +178,7 @@ extern "C" void fn_177BC(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -203,7 +203,7 @@ extern "C" void fn_178B4(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -228,7 +228,7 @@ extern "C" void fn_179AC(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
+            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
             s32 o = 0;
             if (p != 0 && p->type == 9) {
                 o = (s32) p->obj;
@@ -385,8 +385,8 @@ extern "C" s32 func_00018E88(PSJSContext const *ctx, PSJSValue *self, int ct, in
             v[1] = a;
             v[2] = d;
             v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p; /* stand-in */
-            register void *fp __asm__("$2") = vt[0xC4 / 4]; /* stand-in */
+            register void **vt __asm__("$3") = *(void ***) p;
+            register void *fp __asm__("$2") = vt[0xC4 / 4];
             ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000001, 0, b, 0.0f, v);
         }
     }
@@ -433,8 +433,8 @@ extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, in
             v[1] = a;
             v[2] = d;
             v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p; /* stand-in */
-            register void *fp __asm__("$2") = vt[0xC4 / 4]; /* stand-in */
+            register void **vt __asm__("$3") = *(void ***) p;
+            register void *fp __asm__("$2") = vt[0xC4 / 4];
             ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000005, 0, b, 0.0f, v);
         }
     }
@@ -483,8 +483,8 @@ extern "C" s32 func_000192A0(PSJSContext const *ctx, PSJSValue *self, int ct, in
             v[1] = a;
             v[2] = d;
             v[3] = 1.0f;
-            register void **vt __asm__("$3") = *(void ***) p; /* stand-in */
-            register void *fp __asm__("$2") = vt[0xC4 / 4]; /* stand-in */
+            register void **vt __asm__("$3") = *(void ***) p;
+            register void *fp __asm__("$2") = vt[0xC4 / 4];
             ((void (*)(void *, int, int, float, float, float *)) fp)(p, 0x1000006, 0, b, 0.0f, v);
         }
     }

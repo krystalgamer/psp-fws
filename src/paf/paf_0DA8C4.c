@@ -205,7 +205,7 @@ extern "C" void func_000814D4(void *arg0) {
         temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
         M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
         if (temp_v0 <= 0) {
-            register void **vt __asm__("$2") = *(void ***) temp_v1; /* stand-in */
+            register void **vt __asm__("$2") = *(void ***) temp_v1;
             ((void (*)(void *)) vt[1])(temp_v1);
         }
     }
@@ -1398,7 +1398,7 @@ void func_000E1C54(void **arg0) {
         p += 1;
     } while (i >= 0);
     func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
+    register void *a __asm__("$2") = &D_0016EE58;
     arg0[0x348 / 4] = a;
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
@@ -1419,7 +1419,7 @@ void func_000E1CF0(void **arg0) {
         p += 1;
     } while (i >= 0);
     func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
+    register void *a __asm__("$2") = &D_0016EE58;
     arg0[0x348 / 4] = a;
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
@@ -1440,7 +1440,7 @@ void func_000E1D8C(void **arg0) {
         p += 1;
     } while (i >= 0);
     func_000CE0A8(*(s32 *)((char *)arg0 + 0x384));
-    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
+    register void *a __asm__("$2") = &D_0016EE58;
     arg0[0x348 / 4] = a;
     _ZN3paf8PhWidgetD2Ev(arg0);
     _ZdlPv(arg0);

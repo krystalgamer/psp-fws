@@ -262,7 +262,7 @@ extern "C" s32 gs693F8(void *, s32, s32 *) __asm__("_ZNK3paf9PhSRender8GetStyleE
 extern "C" s32 x693F8x(char *o, s32 k, s32 *out) __asm__("func_000693F8");
 extern "C" s32 x693F8x(char *o, s32 k, s32 *out) {
     if (k < 13) return gs693F8(*(void **)(o + 8), k, out);
-    register s32 v __asm__("$2"); /* stand-in */
+    register s32 v __asm__("$2");
     switch (k) {
     case 14: v = *(u16 *)(o + 0x60); break;
     case 15: v = *(u8 *)(o + 0x62); break;
@@ -510,7 +510,7 @@ extern "C" void func_000C2D2C(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p; /* stand-in */
+            register void **vt __asm__("$2") = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -531,7 +531,7 @@ extern "C" void func_000C2D98(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p; /* stand-in */
+            register void **vt __asm__("$2") = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -553,7 +553,7 @@ extern "C" void func_000C2E0C(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p; /* stand-in */
+            register void **vt __asm__("$2") = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -574,7 +574,7 @@ extern "C" void func_000C2E78(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p; /* stand-in */
+            register void **vt __asm__("$2") = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }

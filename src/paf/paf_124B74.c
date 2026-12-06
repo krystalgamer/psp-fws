@@ -575,7 +575,7 @@ s32 hC9FC0(char *path, char *buf, s32 len) {
     }
     sceKernelPowerUnlock(0);
     s32 c = w < len;
-    __asm__("" : "+r"(c)); /* stand-in */
+    __asm__("" : "+r"(c));
     return -c;
 }
 #elif FW_VERSION < 282

@@ -569,7 +569,7 @@ extern "C" s32 func_0006DE6C(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3"); /* stand-in */
+    register s32 r __asm__("$3");
     s32 t;
     func_000C6840(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -655,7 +655,7 @@ extern "C" s32 func_000C68EC(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad)); /* stand-in */
+    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #endif
@@ -870,7 +870,7 @@ extern "C" void func_000C72AC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
     xb000C72AC(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad)); /* stand-in */
+    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -899,7 +899,7 @@ extern "C" void func_000C7358(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
     xb000C7358(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad)); /* stand-in */
+    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -1547,7 +1547,7 @@ extern "C" float func_000C9A10(char *p) {
         f = *(float *)(*(char **)(p + 0xEC) + 0x54);
         v[1] = f;
     }
-    __asm__ volatile("" : : "r"(v)); /* stand-in */
+    __asm__ volatile("" : : "r"(v));
     return f;
 }
 #else
@@ -1594,7 +1594,7 @@ extern "C" void func_000CA494(void *w, int, int, char *o);
 extern "C" void func_000CA494(void *w, int, int, char *o) {
     sfCA494x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     stCA494x(w, 1, 0.0f, 0, 0);
-    register char *q __asm__("$3") = *(char **)(o + 0xEC); /* stand-in */
+    register char *q __asm__("$3") = *(char **)(o + 0xEC);
     stCA494x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cbCA494x, o);
 }
 #else
@@ -1924,7 +1924,7 @@ void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
         vg000CC7C8(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
+    __asm__("" : "+r"(n));
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -1944,7 +1944,7 @@ void func_000CC83C(VP000CC83C *v, s32 *x) {
         vg000CC83C(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n)); /* stand-in */
+    __asm__("" : "+r"(n));
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -2534,7 +2534,7 @@ void func_000CE03C(void *arg0) {
     func_000D0FC4(arg0 + 0x16C);
     func_000C5A2C(arg0 + 0x40);
     ((s32(*)(...))func_0000C450)(arg0 + 0x34);
-    register void *a __asm__("$2") = &D_00199128; /* stand-in */
+    register void *a __asm__("$2") = &D_00199128;
     M2C_FIELD(arg0, void **, 0) = a;
     _ZdlPv(arg0);
 }

@@ -28,7 +28,7 @@ extern "C" void func_00043480(St *self, const char *path) {
     self->f10 = fp;
     if (fp == 0) {
         func_00037D88(5);
-        register s32 one __asm__("$3") = 1; /* stand-in */
+        register s32 one __asm__("$3") = 1;
         self->a = one;
     }
     self->f18 = 0;
@@ -45,7 +45,7 @@ extern "C" void func_00043504(St *self, const char *path) {
     self->f10 = fp;
     if (fp == 0) {
         func_00037D88(5);
-        register s32 one __asm__("$3") = 1; /* stand-in */
+        register s32 one __asm__("$3") = 1;
         self->a = one;
     }
     self->f18 = 0;
