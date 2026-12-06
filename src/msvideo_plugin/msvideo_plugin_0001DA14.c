@@ -228,8 +228,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000254FC);
 #if FW_VERSION == 100
 extern "C" s32 sceKernelCreateSema(s32, s32, s32, s32, s32);
 extern "C" void v_ad3(s32, s32 *) __asm__("func_00025B70");
-extern "C" s32 v_cmx3(s32 *) __asm__("func_0002558C");
-extern "C" s32 v_cmx3(s32 *out) {
+
+extern "C" s32 func_0002558C(s32 *out) {
     s32 *o = (s32 *) operator new(12);
     s32 s, e;
     if (o == 0) return -5;
@@ -561,8 +561,8 @@ extern "C" s32 func_00026140(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" s32 sceKernelResumeThread(s32);
 extern "C" s32 sceKernelStartThread(s32, s32, s32 *);
-extern "C" s32 q_261A4(s32) __asm__("func_000261A4");
-extern "C" s32 q_261A4(s32 arg0) {
+
+extern "C" s32 func_000261A4(s32 arg0) {
     s32 x;
     s32 obj = func_00025D5C(arg0, (s32) &x);
     s32 r;

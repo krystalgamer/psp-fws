@@ -58,9 +58,7 @@ void func_0005D648(void *arg0) {
     func_00041C08(arg0);
 }
 
-extern "C" void func_0005D78C_v100(void *arg0) __asm__("func_0005D78C");
-
-void func_0005D78C_v100(void *arg0) {
+void func_0005D78C(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
@@ -253,9 +251,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DF48);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005DFFC);
 
-s32 func_0005E090_d(s32 *, s32) __asm__("func_0005E090");
-
-s32 func_0005E090_d(s32 *a0, s32 a1) {
+s32 func_0005E090(s32 *a0, s32 a1) {
     s32 r = 1;
     if (func_0005CD48((s32)(a0 + 5), 1, (s32)&a1, 1000) == 0) {
         r = 0;
@@ -297,9 +293,7 @@ s32 func_0005E184(struct Unk_func_0005E184_0 *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0005E1D4_d(s32 *, s32) __asm__("func_0005E1D4");
-
-s32 func_0005E1D4_d(s32 *a0, s32 a1) {
+s32 func_0005E1D4(s32 *a0, s32 a1) {
     s32 r = 1;
     if (func_0005CD48((s32)(a0 + 5), 1, (s32)&a1, 1000) == 0) {
         r = 0;

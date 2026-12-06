@@ -566,9 +566,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004878C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000590D0_v100(s32 *arg0) __asm__("func_000590D0");
 
-s32 func_000590D0_v100(s32 *arg0) {
+s32 func_000590D0(s32 *arg0) {
     s32 sp0;
 
     sp0 = 0;
@@ -636,9 +635,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003AAEC);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00018BB0(s32, s32, s32);
-extern "C" s32 func_00059210_v100(s32 arg0, s32 arg1, s32 *arg2) __asm__("func_00059210");
 
-s32 func_00059210_v100(s32 arg0, s32 arg1, s32 *arg2) {
+s32 func_00059210(s32 arg0, s32 arg1, s32 *arg2) {
     s32 temp_v0;
 
     temp_v0 = func_00018BB0(arg0, arg1, *arg2);
