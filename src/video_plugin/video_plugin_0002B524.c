@@ -167,21 +167,17 @@ extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043F98);
 
-__asm__(".globl _ZTV14Class_00043F98\n_ZTV14Class_00043F98 = D_00043F98 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FA8);
 
-__asm__(".globl _ZTV14Class_00043FA8\n_ZTV14Class_00043FA8 = D_00043FA8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FB0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FD0);
 
-__asm__(".globl _ZTV14Class_00043FD0\n_ZTV14Class_00043FD0 = D_00043FD0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FF0);
 
-__asm__(".globl _ZTV14Class_00043FF0\n_ZTV14Class_00043FF0 = D_00043FF0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BC78);
 
@@ -341,11 +337,9 @@ void func_0002C764(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044140);
 
-__asm__(".globl _ZTV14Class_00044140\n_ZTV14Class_00044140 = D_00044140 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044158);
 
-__asm__(".globl _ZTV14Class_00044158\n_ZTV14Class_00044158 = D_00044158 - 8\n");
 
 extern "C" void func_0002DA5C(s32 *);
 extern "C" void func_0002C87C(const char *, s32 *, s32 *, s32 *, s32, s32 *, s32);
@@ -845,7 +839,6 @@ extern "C" s32 func_0002D4DC(s32 obj, s32 outp) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442F0);
 
-__asm__(".globl _ZTV14Class_000442F0\n_ZTV14Class_000442F0 = D_000442F0 - 8\n");
 
 extern s32 D_0004432C[];
 extern const char D_000442F8[0x28] = "int osw_task_entry(unsigned int, void*)";
@@ -1157,7 +1150,6 @@ Class_00044588::~Class_00044588() {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044588);
 
-__asm__(".globl _ZTV14Class_00044588\n_ZTV14Class_00044588 = D_00044588 - 8\n");
 
 #if FW_VERSION == 100
 extern "C" s32 *g_0002F30C(s32) __asm__("func_0002F30C");
@@ -1768,19 +1760,15 @@ void func_00032388(void) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000446E8);
 
-__asm__(".globl _ZTV14Class_000446E8\n_ZTV14Class_000446E8 = D_000446E8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044780);
 
-__asm__(".globl _ZTV14Class_00044780\n_ZTV14Class_00044780 = D_00044780 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044818);
 
-__asm__(".globl _ZTV14Class_00044818\n_ZTV14Class_00044818 = D_00044818 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044830);
 
-__asm__(".globl _ZTV14Class_00044830\n_ZTV14Class_00044830 = D_00044830 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044838);
 
@@ -1900,7 +1888,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00033114);
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00033178);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_00041668 - 8\n");
 extern "C" void func_0003349C(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
     if (arg1->unk1C == 2) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
@@ -2090,11 +2077,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000449C8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000449D8);
 
-__asm__(".globl _ZTV14Class_000449D8\n_ZTV14Class_000449D8 = D_000449D8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044AA8);
 
-__asm__(".globl _ZTV14Class_00044AA8\n_ZTV14Class_00044AA8 = D_00044AA8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044B78);
 
@@ -2214,7 +2199,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00044DF0D0Ev);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044D80);
 
-__asm__(".globl _ZTV14Class_00044D80\n_ZTV14Class_00044D80 = D_00044D80 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044D98);
 

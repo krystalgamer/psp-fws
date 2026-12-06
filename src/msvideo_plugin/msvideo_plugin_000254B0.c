@@ -16,7 +16,6 @@ void func_000254B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00064D88);
 
-__asm__(".globl _ZTV14Class_00064D88\n_ZTV14Class_00064D88 = D_00064D88 - 8\n");
 
 #if FW_VERSION == 100
 extern "C" void png_error(s32, s32);

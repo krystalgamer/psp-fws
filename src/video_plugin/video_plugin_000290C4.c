@@ -124,7 +124,6 @@ void func_00029280(void) {
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B98);
 
 
-__asm__(".globl _ZTV14Class_00043B98\n_ZTV14Class_00043B98 = D_00043B98 - 8\n");
 
 extern const char D_00043BC8[0xC] = "IN_time: ";
 extern const char D_00043BD4[0xC] = "OUT_Time:";
@@ -1058,23 +1057,18 @@ Class_00043F20::~Class_00043F20() {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F20);
 
-__asm__(".globl _ZTV14Class_00043F20\n_ZTV14Class_00043F20 = D_00043F20 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F30);
 
-__asm__(".globl _ZTV14Class_00043F30\n_ZTV14Class_00043F30 = D_00043F30 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F40);
 
-__asm__(".globl _ZTV14Class_00043F40\n_ZTV14Class_00043F40 = D_00043F40 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F50);
 
-__asm__(".globl _ZTV14Class_00043F50\n_ZTV14Class_00043F50 = D_00043F50 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F60);
 
-__asm__(".globl _ZTV14Class_00043F60\n_ZTV14Class_00043F60 = D_00043F60 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F70);
 

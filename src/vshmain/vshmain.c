@@ -13098,7 +13098,6 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002B920);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002B928);
 
-__asm__(".globl _ZTV11PageManager\n_ZTV11PageManager = D_0002B928 - 8\n");
 #endif
 
 #if FW_VERSION >= 330

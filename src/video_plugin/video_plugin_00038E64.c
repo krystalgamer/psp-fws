@@ -246,7 +246,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044F58);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044F70);
 
-__asm__(".globl _ZTV14Class_00044F70\n_ZTV14Class_00044F70 = D_00044F70 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044FA0);
 
@@ -258,7 +257,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044FCC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044FE8);
 
-__asm__(".globl _ZTV14Class_00044FE8\n_ZTV14Class_00044FE8 = D_00044FE8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00045018);
 

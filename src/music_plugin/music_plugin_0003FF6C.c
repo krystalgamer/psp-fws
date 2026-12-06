@@ -23,6 +23,4 @@ Class_0005F880::~Class_0005F880() {
     ((Class_00060948 *) (b + 8))->Class_00060948::~Class_00060948();
 }
 
-__asm__(".globl func_00041384\nfunc_00041384 = _ZThn4_N14Class_0005F880D1Ev\n");
-__asm__(".globl func_000413A0\nfunc_000413A0 = _ZThn4_N14Class_0005F880D0Ev\n");
 #endif

@@ -806,7 +806,6 @@ s32 func_000040F0(s32 arg0) {
 #if FW_VERSION >= 271 && FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_001F84", D_00061910);
 
-__asm__(".globl _ZTV14Class_00061910\n_ZTV14Class_00061910 = D_00061910 - 8\n");
 #endif
 
 #if FW_VERSION < 201
