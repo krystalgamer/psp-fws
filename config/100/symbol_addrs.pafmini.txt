@@ -635,6 +635,7 @@ sce_paf_private_wcscpy = 0x000F1B24; // type:func
 sce_paf_private_wcslen = 0x000F1BCC; // type:func
 sce_paf_private_wcsncmp = 0x000F1C68; // type:func
 sce_paf_private_wcsncpy = 0x000F1DC4; // type:func
+sce_paf_private_wcsrchr = 0x000F1E98; // type:func
 sce_paf_private_swprintf = 0x000F20CC; // type:func
 sce_paf_private_setjmp = 0x000F2154; // type:func
 sce_paf_private_longjmp = 0x000F22A0; // type:func
