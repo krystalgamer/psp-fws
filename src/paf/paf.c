@@ -1949,7 +1949,21 @@ INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12SetLocaleAllE6Locale);
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View9GetStringEPKc);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" s32 func_00033D50(s32 res, s32 id, const char *name, s32 *a, s32 *b, s32 *c);
+extern char D_0016ECA8[];
+extern char D_0016ECC8[];
+extern "C" const char *scePaf_BB3CBD19(paf::View *self, const char *name, s32 id) {
+    s32 a, b, c;
+    if (id < 0)
+        id = ((s32 *) D_001A4E1C)[0x90 / 4];
+    if (func_00033D50(self->resource, id, name, &a, &b, &c) != 0) {
+        sce_paf_private_printf(D_0016ECA8, name);
+        return D_0016ECC8;
+    }
+    return (const char *) b;
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", scePaf_BB3CBD19);
 #endif
 
@@ -2023,7 +2037,23 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTextureEPv);
 INCLUDE_ASM("nonmatchings/paf", func_0000AA2C);
 #endif
 
+#if FW_VERSION == 100
+extern char D_0016ED0C[];
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+paf::SurfaceRCPtr<paf::Surface> paf::View::GetTexture(const char *name) const {
+    s32 h;
+    s32 res = *(s32 *) ((char *) this + 0x50);
+    if (res == 0)
+        return paf::SurfaceRCPtr<paf::Surface>(0);
+    if (__builtin_expect(func_0003F7CC(res, (s32) name, (s32) &h) != 0, 0)) {
+        sce_paf_private_printf(D_0016ED0C, name);
+        return paf::SurfaceRCPtr<paf::Surface>(0);
+    }
+    return func_0000AA2C(this, h);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTextureEPKc);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000B5AC);
 
