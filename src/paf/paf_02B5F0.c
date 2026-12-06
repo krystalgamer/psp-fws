@@ -4,13 +4,12 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void h2DB58a(void *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
 extern "C" void h2DB58b(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
 extern "C" void func_0002DB58(char *p);
 extern "C" void func_0002DB58(char *p) {
     *(s32 *)p = (s32)&D_001704C0;
     char *v = *(char **)(p + 0x14);
-    if (__builtin_expect(v != 0, 0)) h2DB58a(v);
+    if (__builtin_expect(v != 0, 0)) ((PSJSValueImpl *)(v))->DecRef();
     h2DB58b(p + 8);
 }
 #else
@@ -23,7 +22,7 @@ extern "C" void func_0002DBA8(char *p);
 extern "C" void func_0002DBA8(char *p) {
     *(s32 *)p = (s32)&D_001704C0;
     char *v = *(char **)(p + 0x14);
-    if (__builtin_expect(v != 0, 0)) h2DB58a(v);
+    if (__builtin_expect(v != 0, 0)) ((PSJSValueImpl *)(v))->DecRef();
     h2DB58b(p + 8);
     h2DBA8c(p);
 }
