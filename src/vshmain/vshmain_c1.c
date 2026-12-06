@@ -1050,6 +1050,5 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00018114);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A540);
 
-__asm__(".globl _ZTV14Class_0002A540\n_ZTV14Class_0002A540 = D_0002A540 - 8\n");
 
 #endif

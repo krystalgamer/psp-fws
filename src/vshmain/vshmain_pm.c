@@ -323,5 +323,4 @@ INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B920);
 
 INCLUDE_RODATA("nonmatchings/vshmain_pm", D_0002B928);
 
-__asm__(".globl _ZTV11PageManager\n_ZTV11PageManager = D_0002B928 - 8\n");
 #endif

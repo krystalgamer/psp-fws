@@ -301,7 +301,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABE0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
 
-__asm__(".globl _ZTV14Class_0002ABF0\n_ZTV14Class_0002ABF0 = D_0002ABF0 - 8\n");
 
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001DB84);
 
