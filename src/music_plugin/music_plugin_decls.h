@@ -240,6 +240,7 @@ public:
 class Class_0005E078 {
 public:
     virtual ~Class_0005E078();
+    u8 pad4[0x84];
 };
 #endif
 
