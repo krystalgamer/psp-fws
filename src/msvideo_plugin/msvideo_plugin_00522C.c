@@ -3126,7 +3126,7 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     void ItemScale(int, vec4 const &, float, float);
-    u8 pad[0x330 - 0x4];
+    u8 pad[0x330 - sizeof(PhWidget)];
     s32 unk330;
     u8 pad2[8];
     s32 unk33C;
