@@ -7692,4 +7692,35 @@ struct I11F58 { u8 p[0x24]; u8 x24[1]; };
 extern "C" s32 sceIoRead(s32, void *, s32);
 extern "C" s64 sceIoLseek(s32, s64, s32);
 
+#if FW_VERSION == 100
+struct VObj1FF50 {
+    virtual s32 v0(s32, s32);
+    virtual s32 v1(s32, s32);
+    virtual s32 v2(s32, s32);
+    virtual s32 v3(s32, s32);
+    virtual s32 v4(s32, s32);
+    virtual s32 v5(s32, s32);
+    virtual s32 v6(s32, s32);
+    virtual s32 v7(s32, s32);
+    virtual s32 v8(s32, s32);
+    virtual s32 v9(s32, s32);
+    virtual s32 v10(s32, s32);
+    virtual s32 v11(s32, s32);
+    virtual s32 v12(s32, s32);
+    virtual s32 v13(s32, s32);
+    virtual u32 v14();
+    virtual s32 v15(s32, s32);
+    virtual s32 v16(s32, s32);
+    virtual s32 v17(s32, s32);
+    virtual s32 v18(s32, s32);
+    virtual s32 v19(s32, s32);
+    virtual s32 v20(s32, s32);
+    virtual s32 v21(s32, s32);
+    virtual s32 v22(s32, s32);
+    virtual s32 v23();
+    virtual s32 v24();
+};
+struct Q1FF50 { u8 pad0[0x7AC]; VObj1FF50 *obj; };
+#endif
+
 #endif
