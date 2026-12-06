@@ -302,7 +302,19 @@ extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsi
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00150278);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C948);
+extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c);
+extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c) {
+    const unsigned short *p = s;
+    const unsigned short *q;
+    if (s == 0) return 0;
+    while (*p++ != 0) ;
+    p--;
+    do {
+        q = p--;
+        if (*q == c) return (unsigned short *)q;
+    } while (s < q);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00150318);
 
