@@ -1093,4 +1093,21 @@ void threadReturnStub(void);
 void timerUpdate(void);
 void wakeFirstWaitThread(SceSysmemUidCB *cb, s32 waitRet, s32 isIntr, s32 intr);
 
+void func_000022E4(SceThread *thread);
+s32 func_0000E524(SceThread *thread);
+void func_00010CFC(u32 *ctx);
+void func_000102C8(u32 *ctx);
+void func_000110A0(void);
+s32 deleteUIDDeferred(SceUID uid);
+s32 sceKernelAllocateKTLS(s32 size, void (*destructor)(void *block, void *arg), void *arg);
+s32 sceKernelFreeKTLS(s32 id);
+s32 sceKernelTerminateThread(SceUID thid);
+s32 sceKernelTerminateDeleteThread(SceUID thid);
+s32 sceKernelGetThreadStackFreeSize(SceUID thid);
+s32 sceKernelGetThreadKernelStackFreeSize(SceUID thid);
+s32 sceKernelReferThreadDebugStatus(SceUID thid, SceSize *info);
+s32 sceKernelGetThreadmanIdType(SceUID uid_);
+s32 sceKernelCheckThreadStack(void);
+void *sceKernelReferGlobalProfiler(void);
+
 #endif
