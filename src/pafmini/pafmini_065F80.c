@@ -1142,7 +1142,27 @@ s32 paf::PhText::WidgetType() {
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069D5C);
 
+#if FW_VERSION == 100
+extern "C" void func_00077E5C(void *, s32);
+static inline paf::PhAppear *DefaultTextAppear(paf::PhAppear *a, paf::PhText *owner) {
+    if (a == 0) {
+        void *p = operator new(0x20);
+        func_00077E5C(p, (s32) owner);
+        a = (paf::PhAppear *) p;
+    }
+    return a;
+}
+
+paf::PhText::PhText(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, DefaultTextAppear(appear, this)) {
+    unk330 = 0;
+    unk334 = 0;
+    unk335 = 0;
+    flags |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhTextC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069E74);
 

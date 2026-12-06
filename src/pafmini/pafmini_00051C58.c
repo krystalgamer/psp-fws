@@ -876,9 +876,32 @@ s32 paf::PhButton::WidgetType() {
     return D_000E1224;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButtonC2EPNS_8PhWidgetEPNS_8PhAppearE);
+#if FW_VERSION == 100
+extern "C" void func_00073288(void *, s32);
+static inline paf::PhAppear *DefaultAppear(paf::PhAppear *a, paf::PhButton *owner) {
+    if (a == 0) {
+        void *p = operator new(0x28);
+        func_00073288(p, (s32) owner);
+        a = (paf::PhAppear *) p;
+    }
+    return a;
+}
 
+paf::PhButton::PhButton(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, DefaultAppear(appear, this)) {
+    *(u8 *) ((u8 *) this + 0x330) = 0;
+    if (this->appear != 0) {
+        (*(void (***)(paf::PhAppear *, paf::PhButton *)) this->appear)[2](this->appear, this);
+    }
+    flags |= 0x590;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButtonC2EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
+
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006CDC0);
+#endif
 
 Class_000D8188::~Class_000D8188() {
 }
