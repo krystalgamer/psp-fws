@@ -1466,7 +1466,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1D8C);
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A170);
 
 #if FW_VERSION < 200
-__asm__(".globl _ZTV14Class_0019A170\n_ZTV14Class_0019A170 = D_0019A170 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A240);

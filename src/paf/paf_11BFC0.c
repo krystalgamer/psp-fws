@@ -237,7 +237,6 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D310);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D328);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0019D328\n_ZTV14Class_0019D328 = D_0019D328 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_001317F0);
 
@@ -317,7 +316,6 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_001318C0);
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
 
-__asm__(".globl _ZTV14Class_0019D390\n_ZTV14Class_0019D390 = D_0019D390 - 8\n");
 #endif
 
 #if FW_VERSION < 270
@@ -571,7 +569,6 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D380);
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
 
-__asm__(".globl _ZTV14Class_0019D390\n_ZTV14Class_0019D390 = D_0019D390 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E784);

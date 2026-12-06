@@ -33,7 +33,6 @@ s32 paf::PhWidget::WidgetType() {
 
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199AF8);
 
-__asm__(".globl _ZTVN3paf7PhTimerE\n_ZTVN3paf7PhTimerE = D_00199AF8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199B08);
 
