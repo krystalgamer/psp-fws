@@ -82,7 +82,19 @@ void Arr_00019454::Clear() {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000194A8);
 
+#if FW_VERSION == 100
+struct E_195C8 { int a[3]; };
+struct V_195C8 { E_195C8 *d; int n; int cap; };
+extern "C" void func_0001965C(V_195C8 *, int);
+extern "C" void func_000195C8(V_195C8 *v, E_195C8 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0001965C(v, v->cap + 10);
+    E_195C8 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000195C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001965C);
 
@@ -353,7 +365,19 @@ void func_0001AA28(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct E_205D0 { void *a[2]; };
+struct V_205D0 { E_205D0 *d; int n; int cap; };
+extern "C" void func_00020740(V_205D0 *, int);
+extern "C" void func_000205D0(V_205D0 *v, E_205D0 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_00020740(v, v->cap + 10);
+    E_205D0 *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000205D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002064C);
 
@@ -613,16 +637,65 @@ void func_0001C8EC(void) {
 
 }
 
+#if FW_VERSION == 100
+struct PrimHolder1C8F4 { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
+ void draw(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        vec4 v = *(vec4 *)((char *)w + 0x210);
+        v.w *= *(float *)((char *)w + 0x208);
+        prim.Render(w, v);
+    }
+ }
+};
+extern "C" void func_0001C8F4(PrimHolder1C8F4 *self) { self->draw(self->w); }
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C8F4);
+#endif
 
 s32 func_0001C95C(s32 arg0, s32 *arg1) {
     func_0000E7B0(arg0 + 0x84, *arg1);
     return 0;
 }
 
+#if FW_VERSION == 100
+extern s32 D_00064080;
+struct RC_20DC8 { void (**vt)(RC_20DC8 *); int cnt; };
+struct O_20DC8 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_20DC8 *p84; };
+extern "C" void func_00020DC8(O_20DC8 *t) {
+    void **b = &t->vt20;
+    t->vt0 = &D_00064080;
+    RC_20DC8 *r = t->p84;
+    *b = (char *)&PRX_ZERO + 8;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = &D_000641B0;
+    t->vt0 = &D_00064118;
+    t->vt8 = &D_00062A70;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020DC8);
+#endif
 
+#if FW_VERSION == 100
+struct RC_1CA1C { void (**vt)(RC_1CA1C *); int cnt; };
+struct O_1CA1C { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_1CA1C *p84; };
+extern "C" void func_0001CA1C(O_1CA1C *t) {
+    void **b = &t->vt20;
+    t->vt0 = &D_00064080;
+    RC_1CA1C *r = t->p84;
+    *b = (char *)&PRX_ZERO + 8;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = &D_000641B0;
+    t->vt0 = &D_00064118;
+    t->vt8 = &D_00062A70;
+    ::operator delete((void *)(t));
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001CA1C);
+#endif
 
 void func_0001CAC0(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg1, s32 *, 0);

@@ -4159,7 +4159,23 @@ Class_000628C0::~Class_000628C0() {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Q10734 { u8 pad0[0x410]; s32 tab[0xE]; };
+extern "C" void func_000110C8(void *, s32, void *);
+extern "C" void func_00010734(s32 key, void *obj, Q10734 *t) {
+    if (((M2C_FIELD(obj, u32 *, 8) >> 8) & 0x80) == 0) {
+        if (t != 0) {
+            s32 idx = -1;
+            for (s32 i = 0; i < 0xE; i++) {
+                if (key == t->tab[i]) { idx = i; break; }
+            }
+            if (idx >= 0) func_000110C8(t, idx, obj);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010734);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000107A0);
 
