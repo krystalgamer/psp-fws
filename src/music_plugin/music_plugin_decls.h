@@ -6615,6 +6615,7 @@ s32 sceAsfGetExtContentDescription(s32);
 s32 sceAsfParser_F4502CB5(s32);
 M2C_UNK sceAsfSeekTime(s32);
 s32 sceCccUTF16toSJIS(void *, s32, void *);
+s32 sceCccDecodeUTF16(const u16 **);
 s32 sceIoClose(s32);
 s32 sceIoDclose(s32);
 s32 sceIoIoctl(s32, s32, void *, u32, void *, u32);
