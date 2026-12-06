@@ -19,7 +19,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", InputDevice_PspPad_DisableAnalog);
 
 #if FW_VERSION == 100
 struct I4E { s32 a, b; };
-extern I4E t_i4[13] __asm__("D_000E06C0");
+extern I4E D_000E06C0[13];
 extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f);
 
 extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f) {
@@ -30,9 +30,9 @@ extern "C" void InputDevice_PspPad_SetKeyAssign(s32 f) {
         q = 0x2000;
     }
     for (u32 i = 0; i < 13; i++) {
-        s32 v = t_i4[i].b;
-        if (v == p) t_i4[i].a = 0x1A;
-        else if (v == q) t_i4[i].a = 0x1B;
+        s32 v = D_000E06C0[i].b;
+        if (v == p) D_000E06C0[i].a = 0x1A;
+        else if (v == q) D_000E06C0[i].a = 0x1B;
     }
 }
 #else

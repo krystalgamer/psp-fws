@@ -2100,7 +2100,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B0AC);
 #if FW_VERSION == 100
 struct RC_B11C { void (**vt)(RC_B11C *); int cnt; };
 struct O_B11C { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_B11C *p84; };
-extern char k2_B11C[] __asm__("D_000D7548");
+extern char D_000D7548[];
 extern char k3_B11C[] __asm__("D_000D7588");
 extern char k4_B11C[] __asm__("D_000D1930");
 extern char k5_B11C[] __asm__("D_000D80D8");
@@ -2109,7 +2109,7 @@ extern "C" void func_0008B11C(O_B11C *t) {
     void **b = &t->vt20;
     t->vt0 = D_00106B70;
     RC_B11C *r = t->p84;
-    *b = k2_B11C;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -2124,7 +2124,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B11C);
 #if FW_VERSION == 100
 struct RC_8B1B8 { void (**vt)(RC_8B1B8 *); int cnt; };
 struct O_8B1B8 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_8B1B8 *p84; };
-extern char k2_8B1B8[] __asm__("D_000D7548");
 extern char k3_8B1B8[] __asm__("D_000D7588");
 extern char k4_8B1B8[] __asm__("D_000D1930");
 extern char k5_8B1B8[] __asm__("D_000D80D8");
@@ -2133,7 +2132,7 @@ extern "C" void func_0008B1B8(O_8B1B8 *t) {
     void **b = &t->vt20;
     t->vt0 = D_00106B70;
     RC_8B1B8 *r = t->p84;
-    *b = k2_8B1B8;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -2280,7 +2279,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B3C0);
 #if FW_VERSION == 100
 struct RC_B430 { void (**vt)(RC_B430 *); int cnt; };
 struct O_B430 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_B430 *p84; };
-extern char k2_B430[] __asm__("D_000D7548");
 extern char k3_B430[] __asm__("D_000D7588");
 extern char k4_B430[] __asm__("D_000D1930");
 extern char k5_B430[] __asm__("D_000D80D8");
@@ -2289,7 +2287,7 @@ extern "C" void func_0008B430(O_B430 *t) {
     void **b = &t->vt20;
     t->vt0 = D_00106C08;
     RC_B430 *r = t->p84;
-    *b = k2_B430;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -2304,7 +2302,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B430);
 #if FW_VERSION == 100
 struct RC_8B4CC { void (**vt)(RC_8B4CC *); int cnt; };
 struct O_8B4CC { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_8B4CC *p84; };
-extern char k2_8B4CC[] __asm__("D_000D7548");
 extern char k3_8B4CC[] __asm__("D_000D7588");
 extern char k4_8B4CC[] __asm__("D_000D1930");
 extern char k5_8B4CC[] __asm__("D_000D80D8");
@@ -2313,7 +2310,7 @@ extern "C" void func_0008B4CC(O_8B4CC *t) {
     void **b = &t->vt20;
     t->vt0 = D_00106C08;
     RC_8B4CC *r = t->p84;
-    *b = k2_8B4CC;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -2834,7 +2831,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075168);
 #if FW_VERSION == 100
 struct RC_519C { void (**vt)(RC_519C *); int cnt; };
 struct O_519C { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_519C *p84; };
-extern char k2_519C[] __asm__("D_000D7548");
 extern char k3_519C[] __asm__("D_000D7588");
 extern char k4_519C[] __asm__("D_000D1930");
 extern char k5_519C[] __asm__("D_000D80D8");
@@ -2843,7 +2839,7 @@ extern "C" void func_0007519C(O_519C *t) {
     void **b = &t->vt20;
     t->vt0 = D_000D9C98;
     RC_519C *r = t->p84;
-    *b = k2_519C;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -2858,7 +2854,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0007519C);
 #if FW_VERSION == 100
 struct RC_75238 { void (**vt)(RC_75238 *); int cnt; };
 struct O_75238 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_75238 *p84; };
-extern char k2_75238[] __asm__("D_000D7548");
 extern char k3_75238[] __asm__("D_000D7588");
 extern char k4_75238[] __asm__("D_000D1930");
 extern char k5_75238[] __asm__("D_000D80D8");
@@ -2867,7 +2862,7 @@ extern "C" void func_00075238(O_75238 *t) {
     void **b = &t->vt20;
     t->vt0 = D_000D9C98;
     RC_75238 *r = t->p84;
-    *b = k2_75238;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -2976,7 +2971,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000754F0);
 #if FW_VERSION == 100
 struct RC_5524 { void (**vt)(RC_5524 *); int cnt; };
 struct O_5524 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_5524 *p84; };
-extern char k2_5524[] __asm__("D_000D7548");
 extern char k3_5524[] __asm__("D_000D7588");
 extern char k4_5524[] __asm__("D_000D1930");
 extern char k5_5524[] __asm__("D_000D80D8");
@@ -2985,7 +2979,7 @@ extern "C" void func_00075524(O_5524 *t) {
     void **b = &t->vt20;
     t->vt0 = D_000D9D38;
     RC_5524 *r = t->p84;
-    *b = k2_5524;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
@@ -3000,7 +2994,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075524);
 #if FW_VERSION == 100
 struct RC_755C0 { void (**vt)(RC_755C0 *); int cnt; };
 struct O_755C0 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_755C0 *p84; };
-extern char k2_755C0[] __asm__("D_000D7548");
 extern char k3_755C0[] __asm__("D_000D7588");
 extern char k4_755C0[] __asm__("D_000D1930");
 extern char k5_755C0[] __asm__("D_000D80D8");
@@ -3009,7 +3002,7 @@ extern "C" void func_000755C0(O_755C0 *t) {
     void **b = &t->vt20;
     t->vt0 = D_000D9D38;
     RC_755C0 *r = t->p84;
-    *b = k2_755C0;
+    *b = D_000D7548;
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
