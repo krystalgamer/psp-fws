@@ -38,22 +38,10 @@ extern "C" s32 func_0010702C(u8 *arg0, u8 *arg1, u8 *arg2, u32 *arg3, u8 **arg4)
     }
     return ret;
 }
-
-#if FW_VERSION == 100
-s32 a_702C(s32, s32, s32, s32, s32 *) __asm__("func_0010702C");
-extern "C" s32 func_001070E8(s32 a0);
-s32 func_001070E8(s32 a0) {
-    s32 out;
-    s32 r = 0;
-    if (a_702C(a0, 0, 0, 0, &out) != 0) {
-        __asm__ volatile("" ::: "memory"); /* stand-in */
-        r = out;
-    }
-    return r;
-}
-#else
-INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_001070E8);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_001070E8);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_d", func_00107120);
 

@@ -2941,7 +2941,7 @@
   "func_0003EDF4": "#if (FW_VERSION == 100)\nvoid func_0003EDF4(void *);\n#endif",
   "func_00067078": "#if (FW_VERSION == 100)\nvoid func_00067078(void);\n#endif",
   "func_0004B570": "#if (FW_VERSION == 100)\ns32 func_0004B570(void *);\n#endif",
-  "func_0004B644": "#if (FW_VERSION == 100)\ns32 func_0004B644(void *);\n#endif",
+  "func_0004B644": "#if (FW_VERSION == 100)\nu32 func_0004B644(void *, u32);\n#endif",
   "func_0004B6BC": "#if (FW_VERSION == 100)\nint func_0004B6BC(void *);\n#endif",
   "func_0004C148": "#if (FW_VERSION == 100)\nint func_0004C148(void *);\n#endif",
   "func_0004C310": "#if (FW_VERSION == 100)\nint func_0004C310(void *);\n#endif",

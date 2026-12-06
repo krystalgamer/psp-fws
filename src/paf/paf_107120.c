@@ -1,0 +1,19 @@
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_107120", func_00107120);
+
+INCLUDE_ASM("nonmatchings/paf_107120", func_001073F0);
+
+INCLUDE_ASM("nonmatchings/paf_107120", func_0010740C);
+
+INCLUDE_ASM("nonmatchings/paf_107120", func_00107498);
+
+INCLUDE_ASM("nonmatchings/paf_107120", func_00107524);
+
+INCLUDE_ASM("nonmatchings/paf_107120", func_00107528);
+
+INCLUDE_ASM("nonmatchings/paf_107120", func_00107640);
+#endif

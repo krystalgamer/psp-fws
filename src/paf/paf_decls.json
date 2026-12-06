@@ -3124,7 +3124,7 @@
   "jpeg_set_linear_quality": "void jpeg_set_linear_quality(s32 arg0, s32 arg1, s32 arg2);",
   "jpeg_set_quality": "M2C_UNK jpeg_set_quality(s32, M2C_UNK, M2C_UNK);",
   "malloc": "void malloc(void);",
-  "memcmp": "void memcmp(s32 arg0);",
+  "memcmp": "s32 memcmp(const void *a, const void *b, u32 n);",
   "memcpy": "void memcpy(void);",
   "memset": "void memset(void);",
   "module_start": "s32 module_start(void);",
