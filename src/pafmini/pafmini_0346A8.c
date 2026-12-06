@@ -1040,14 +1040,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003D130);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf9PhSRender12SetupTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEERK4vec4);
 #else
-extern const u32 d_k_3D330[1] __asm__("D_00104350") = {0x3F800000};
-extern const float k_3D330 __asm__("D_00104350");
+extern const u32 D_00104350[1] = {0x3F800000};
 int func_0003D330_s(int a, void **p) __asm__("func_0003D330");
 
 int func_0003D330_s(int a, void **p) {
     ((void(*)(int))func_0005558C)(a);
     void *o = *p;
-    if (o && !((int(*)(void *,float,float,float,float))func_0008EC24)(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
+    if (o && !((int(*)(void *,float,float,float,float))func_0008EC24)(o, 0.0f, 0.0f, (*(const float*)D_00104350), (*(const float*)D_00104350))) {
         ((void(*)(int))sceGuEnable)(9);
         return 1;
     }
@@ -1405,11 +1404,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E8D0);
 #if FW_VERSION == 100
 extern "C" int sceDisplaySetMode(int, int, int);
 extern "C" void e__0003E954(void *) __asm__("func_0003EA60");
-extern char Dq_75B0_0003E954[] __asm__("D_000D75B0");
 extern "C" void func_0003E954(char **t);
 
 extern "C" void func_0003E954(char **t) {
-    *t = Dq_75B0_0003E954;
+    *t = ((char*)&D_000D75B0);
     void *p = (void *)(::operator new((unsigned int)(0x7C)));
     func_000A80E4(p, 0x1E0, 0x110, 3, 2, 0x64, 0);
     func_0000AC60(((char*)&D_000E17B4), p);

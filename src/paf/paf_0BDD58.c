@@ -335,13 +335,12 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender12SetupTextureERKNS_12S
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_3D330[1] __asm__("D_0012D614") = {0x3F800000};
-extern const float k_3D330 __asm__("D_0012D614");
+extern const u32 D_0012D614[1] = {0x3F800000};
 extern "C" int func_000C1A2C(int a, void **p);
 int func_000C1A2C(int a, void **p) {
     ((void(*)(int))func_00069608)(a);
     void *o = *p;
-    if (o && !((int(*)(void *,float,float,float,float))func_0011D2A8)(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
+    if (o && !((int(*)(void *,float,float,float,float))func_0011D2A8)(o, 0.0f, 0.0f, (*(const float*)D_0012D614), (*(const float*)D_0012D614))) {
         ((void(*)(int))sceGuEnable)(9);
         return 1;
     }

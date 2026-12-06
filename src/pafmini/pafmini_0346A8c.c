@@ -220,7 +220,6 @@ extern "C" float func_00041E30(void) {
     return r;
 }
 
-extern char x42054o[] __asm__("D_000E1EC0");
 extern "C" s32 x42054c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 x42054d(s32) __asm__("sceKernelDeleteSema");
 extern "C" void x42054x(u32 a, u32 b) __asm__("func_00042054");
@@ -228,12 +227,12 @@ extern "C" void x42054x(u32 a, u32 b) __asm__("func_00042054");
 extern "C" void x42054x(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
-        ((void(*)(void *,void *))func_00042A08)(x42054o, t);
+        ((void(*)(void *,void *))func_00042A08)(((char*)&D_000E1EC0), t);
         D_000E1ED0 = x42054c(D_000D7634, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
         x42054d(D_000E1ED0);
-        ((void(*)(void *))func_00042A7C)(x42054o);
+        ((void(*)(void *))func_00042A7C)(((char*)&D_000E1EC0));
     }
 }
 

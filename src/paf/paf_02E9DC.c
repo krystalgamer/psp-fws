@@ -342,14 +342,13 @@ Class_00170570::~Class_00170570() {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
 #else
-extern char vt_0002D4B8[] __asm__("D_00170818");
 void h02D4B8(char *p, char **ctx, s32 **v) __asm__("func_0002D4B8");
 
 void h02D4B8(char *p, char **ctx, s32 **v) {
     s32 *r;
     ::new ((void *)(p)) PSJSObject(*(PSJSContext const *)(ctx));
     r = *v;
-    *(void **)p = vt_0002D4B8;
+    *(void **)p = ((char*)&D_00170818);
     *(s32 **)(p + 0x1C) = r;
     if (r) {
         *r = *r + 1;
@@ -923,12 +922,11 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170818);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170848);
 
 #if FW_VERSION == 100
-extern const u32 d_31F0C[1] __asm__("D_0017084C") = {0x46FFFE00};
-extern const float k_31F0C __asm__("D_0017084C");
+extern const u32 D_0017084C[1] = {0x46FFFE00};
 extern "C" float func_00031F0C();
 
 extern "C" float func_00031F0C() {
-    return (float)sce_paf_private_rand() / k_31F0C;
+    return (float)sce_paf_private_rand() / (*(const float*)D_0017084C);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F0C);

@@ -281,12 +281,11 @@ void func_00102234(struct Unk_func_00102234_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-extern const u32 d_102278[1] __asm__("D_001302A8") = {0x47000000};
-extern const float k_102278 __asm__("D_001302A8");
+extern const u32 D_001302A8[1] = {0x47000000};
 extern "C" void d102278(char *p, float f) __asm__("func_00102278");
 extern "C" void d102278(char *p, float f) {
     if (p != 0) {
-        *(s32 *)(p + 0x24) = (s32)(f * k_102278);
+        *(s32 *)(p + 0x24) = (s32)(f * (*(const float*)D_001302A8));
     }
 }
 #else
@@ -665,7 +664,6 @@ extern char D_0019BEE8[];
 extern char D_001990E8[];
 extern char k3_3820[] __asm__("D_00199128");
 extern char k4_3820[] __asm__("D_0016EE58");
-extern char k5_3820[] __asm__("D_00199C78");
 extern "C" void func_00103820(O_3820 *t);
 extern "C" void func_00103820(O_3820 *t) {
     void **b = &t->vt20;
@@ -676,7 +674,7 @@ extern "C" void func_00103820(O_3820 *t) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
     *b = k3_3820;
-    t->vt0 = k5_3820;
+    t->vt0 = ((char*)&D_00199C78);
     t->vt8 = k4_3820;
 }
 #else
@@ -690,7 +688,6 @@ extern char D_0019BEE8[];
 extern char D_001990E8[];
 extern char k3_75238[] __asm__("D_00199128");
 extern char k4_75238[] __asm__("D_0016EE58");
-extern char k5_75238[] __asm__("D_00199C78");
 extern "C" void func_001038BC(O_75238 *t);
 extern "C" void func_001038BC(O_75238 *t) {
     void **b = &t->vt20;
@@ -701,7 +698,7 @@ extern "C" void func_001038BC(O_75238 *t) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
     *b = k3_75238;
-    t->vt0 = k5_75238;
+    t->vt0 = ((char*)&D_00199C78);
     t->vt8 = k4_75238;
     ::operator delete((void *)(t));
 }
@@ -812,7 +809,6 @@ extern char D_0019BF88[];
 extern char D_001990E8[];
 extern char k3_3BA8[] __asm__("D_00199128");
 extern char k4_3BA8[] __asm__("D_0016EE58");
-extern char k5_3BA8[] __asm__("D_00199C78");
 extern "C" void func_00103BA8(O_3BA8 *t);
 extern "C" void func_00103BA8(O_3BA8 *t) {
     void **b = &t->vt20;
@@ -823,7 +819,7 @@ extern "C" void func_00103BA8(O_3BA8 *t) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
     *b = k3_3BA8;
-    t->vt0 = k5_3BA8;
+    t->vt0 = ((char*)&D_00199C78);
     t->vt8 = k4_3BA8;
 }
 #else
@@ -837,7 +833,6 @@ extern char D_0019BF88[];
 extern char D_001990E8[];
 extern char k3_755C0[] __asm__("D_00199128");
 extern char k4_755C0[] __asm__("D_0016EE58");
-extern char k5_755C0[] __asm__("D_00199C78");
 extern "C" void func_00103C44(O_755C0 *t);
 extern "C" void func_00103C44(O_755C0 *t) {
     void **b = &t->vt20;
@@ -848,7 +843,7 @@ extern "C" void func_00103C44(O_755C0 *t) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
     *b = k3_755C0;
-    t->vt0 = k5_755C0;
+    t->vt0 = ((char*)&D_00199C78);
     t->vt8 = k4_755C0;
     ::operator delete((void *)(t));
 }

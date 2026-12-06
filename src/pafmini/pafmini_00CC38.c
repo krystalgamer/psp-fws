@@ -49,7 +49,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
 
 
 #if FW_VERSION == 100
-extern const char d_CCDC[40] __asm__("D_000FD9F8") = "unknown animation function type. - %d\n";
+extern const char D_000FD9F8[40] = "unknown animation function type. - %d\n";
 
 extern "C" s32 func_0000CCDC(u32 arg0) {
     switch (arg0) {
@@ -59,7 +59,7 @@ extern "C" s32 func_0000CCDC(u32 arg0) {
     case 3: return 3;
     case 4: return 4;
     }
-    sce_paf_private_printf(d_CCDC, arg0);
+    sce_paf_private_printf(D_000FD9F8, arg0);
     return 0;
 }
 #else
@@ -67,14 +67,14 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
 #endif
 
 #if FW_VERSION == 100
-extern const char k0CD50[44] __asm__("D_000FDA34") = "animation tartget widget doesn't exist.\n";
+extern const char D_000FDA34[44] = "animation tartget widget doesn't exist.\n";
 extern "C" int func_0000CD50(int *t, int a1) {
     int w;
     func_0003419C(*(int *)(*t + 0x50), a1, &w);
     if (w == 0) return t[1];
     int r = ((int(*)(int,int))func_0000B0CC)(*t, w);
     if (r) return r;
-    sce_paf_private_printf(k0CD50);
+    sce_paf_private_printf(D_000FDA34);
     return 0;
 }
 #else

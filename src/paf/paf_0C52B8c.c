@@ -206,7 +206,6 @@ float func_000C6530(void) {
     return r;
 }
 
-extern char x000C6754o[] __asm__("D_001A5B38");
 extern s32 D_001A5B48;
 extern char D_001991D4[];
 extern "C" s32 sceKernelDeleteSema(s32);
@@ -215,12 +214,12 @@ extern "C" void func_000C6754(u32 a, u32 b);
 extern "C" void func_000C6754(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
-        ((void(*)(void *,void *))func_000C7108)(x000C6754o, t);
+        ((void(*)(void *,void *))func_000C7108)(((char*)&D_001A5B38), t);
         D_001A5B48 = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001991D4, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
         sceKernelDeleteSema(D_001A5B48);
-        ((void(*)(void *))func_000C717C)(x000C6754o);
+        ((void(*)(void *))func_000C717C)(((char*)&D_001A5B38));
     }
 }
 
