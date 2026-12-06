@@ -34,11 +34,5 @@ extern "C" int sce_paf_private_wprintf(const char *fmt, ...) {
 extern "C" int sce_paf_private_fgetc(void *fp);
 extern "C" int sce_paf_private_fgetc(void *fp) { char c; int r = -1; if (((int(*)(void *,int,int,void *))sce_paf_private_fread)(&c, 1, 1, fp) == 1) { r = c; } return r; }
 
-INCLUDE_ASM("nonmatchings/paf_100_stdio", func_0014EB5C);
-
-extern "C" int fwrite_g(const void *b, int sz, int n, void *fp) __asm__("sce_paf_private_fwrite");
-extern "C" int sce_paf_private_fputc(int ch, void *fp);
-extern "C" int sce_paf_private_fputc(int ch, void *fp) { char c[2]; c[0] = ch; int r = -1; if (fwrite_g(c, 1, 1, fp) == 1) { r = c[1]; } return r; }
-
-INCLUDE_ASM("nonmatchings/paf_100_stdio", sce_paf_private_ftell);
+extern "C" s32 func_0014EB5C(s32 a, s32 *p);
 #endif

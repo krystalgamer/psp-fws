@@ -3061,7 +3061,18 @@ void func_0000A8F8(void **arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_wcslen(const u16 *s);
+extern "C" void func_0000A928(s32 a, const u16 *s, s32 n);
+extern "C" s32 func_000340C4(s32 a, s32 str) {
+    const u16 *s = (const u16 *) str;
+    s32 n = 0;
+    if (s != 0) n = sce_paf_private_wcslen(s);
+    func_0000A928(a, s, n);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000340C4);
+#endif
 #endif
 
 #if FW_VERSION == 100

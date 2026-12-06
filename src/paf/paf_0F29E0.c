@@ -440,14 +440,13 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000983B8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void hEvC1(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
 extern "C" int func_00098404(paf::PhHandler *h, int i, s32 a, s32 b);
 int func_00098404(paf::PhHandler *h, int i, s32 a, s32 b) {
-    s32 ev[8];
-    hEvC1(ev, 0x200, 0x100000, 0, 0, 0, 0, 0);
-    ev[3] = a;
-    ev[4] = b;
-    h->DoCallBack(i, (paf::PhEvent *)ev);
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ev->unkC = a;
+    ev->unk10 = b;
+    h->DoCallBack(i, ev);
     return 0;
 }
 #else

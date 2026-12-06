@@ -2258,7 +2258,18 @@ void func_0000C450(void **arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_wcslen(const u16 *s);
+extern "C" void func_0000C4F0(s32 a, const u16 *s, s32 n);
+extern "C" s32 func_0000C480(s32 a, s32 str) {
+    const u16 *s = (const u16 *) str;
+    s32 n = 0;
+    if (s != 0) n = sce_paf_private_wcslen(s);
+    func_0000C4F0(a, s, n);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C480);
+#endif
 
 #if FW_VERSION == 100
 void func_0000CC60(s32 **) __asm__("func_0000CC60");

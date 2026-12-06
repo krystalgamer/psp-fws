@@ -288,7 +288,16 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF118);
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF13C);
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00092E9C(s32 arg0) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *e = new (buf) paf::PhEvent(0x101, 0x100000, 0, 0, 0, 0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80003, e);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092E9C);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF18C);
