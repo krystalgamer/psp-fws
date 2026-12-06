@@ -1373,7 +1373,56 @@ s32 func_0003EB78(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct Ob3EB88 {
+    s32 total; u8 p4[0x20]; s32 s24; u8 p28[0xC]; s32 n34; u8 p38[0x10]; s32 s48; u8 p4C[0xC]; s32 n58;
+    u8 p5C[0x10]; s32 s6C; u8 p70[0xC]; s32 n7C; u8 p80[0x10]; s32 s90; u8 p94[8]; s32 w9C; s32 nA0;
+    u8 pA4[0x10]; s32 sB4; u8 pB8[0xC]; s32 nC4; u8 pC8[0x10]; s32 sD8; u8 pDC[0xC]; s32 nE8;
+};
+extern "C" s32 func_0003EB88(void *a0) {
+    Ob3EB88 *o = (Ob3EB88 *)a0;
+    s32 t;
+    o->total = 8;
+    if (o->sD8 != 0) {
+        t = o->nE8 * 8;
+        o->sD8 = t + 0x10;
+        o->total = t + 0x18;
+    }
+    if (o->s24 != 0) {
+        t = o->n34 * 8 + 0x10;
+        o->total += t;
+        o->s24 = t;
+    }
+    if (o->s6C != 0) {
+        t = o->n7C * 0xC + 0x10;
+        o->total += t;
+        o->s6C = t;
+    }
+    if (o->s48 != 0) {
+        t = o->n58 * 4 + 0x10;
+        o->total += t;
+        o->s48 = t;
+    }
+    if (o->s90 != 0) {
+        if (o->w9C != 0) {
+            o->s90 = 0x14;
+            o->total += 0x14;
+        } else {
+            t = o->nA0 * 4 + 0x14;
+            o->total += t;
+            o->s90 = t;
+        }
+    }
+    if (o->sB4 != 0) {
+        t = o->nC4 * 4 + 0x10;
+        o->sB4 = t;
+        o->total += t;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003EB88);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280

@@ -774,8 +774,20 @@ void func_0003FC30(Unk_func_0003FC30_0 *arg0) {
         } while (var_s1 < (u32) arg0->unk34);
     }
 }
-
+#if FW_VERSION == 100
+struct Ob326E4 { s32 w0; u8 p4[7]; u8 kind; };
+extern "C" void func_000326E4(s32 *a) {
+    Ob326E4 *o = (Ob326E4 *)a;
+    o->w0 = 0x10;
+    if (func_00043614(o->kind, 0) != 0) o->w0 += 8;
+    if (func_00043614(o->kind, 1) != 0) o->w0 += 4;
+    if (func_00043614(o->kind, 3) != 0) o->w0 += 4;
+    if (func_00043614(o->kind, 4) != 0 || func_00043614(o->kind, 7) != 0) o->w0 += 4;
+    if (func_00043614(o->kind, 5) != 0) o->w0 += 4;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000326E4);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -820,7 +832,24 @@ void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Ob3FDAC { s32 w0; u8 p4[6]; u8 kA; u8 kB; s32 wC; u8 p10[0xC]; s32 w1C; };
+extern "C" void func_0003FDAC(s32 *a) {
+    Ob3FDAC *o = (Ob3FDAC *)a;
+    s32 n = 0;
+    o->w0 = 0x10;
+    if (func_00043614(o->kB, 0) != 0) o->w0 += 4;
+    if (func_00043614(o->kB, 2) != 0) o->w0 += 4;
+    if (func_00043614(o->kB, 7) != 0) o->w0 += 4;
+    if (func_00043614(o->kA, 0) != 0) n = 4;
+    if (func_00043614(o->kA, 1) != 0) n += 4;
+    if (func_00043614(o->kA, 2) != 0) n += 4;
+    if (func_00043614(o->kA, 3) != 0) n += 4;
+    if (o->w1C != 0) o->w0 += n * o->wC;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FDAC);
+#endif
 #endif
 
 #if FW_VERSION < 201
