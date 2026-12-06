@@ -121,9 +121,23 @@ Class_0005E538_b2::Class_0005E538_b2(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
 Class_0005E538_b2::~Class_0005E538_b2() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", _ZN14Class_0005E548C2Eiii);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", _ZN14Class_0005E548C1Eiii);
+Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = 2;
+    M2C_FIELD(this, s32 *, 0x14) = 0;
+    M2C_FIELD(this, char **, 0xC) = 0;
+    M2C_FIELD(this, s32 *, 0x10) = 0;
+    M2C_FIELD(this, s32 *, 0x18) = 0;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        M2C_FIELD(this, char **, 0xC) = new char[arg2 + 3];
+        if (M2C_FIELD(this, char **, 0xC)) {
+            sce_paf_private_memset(M2C_FIELD(this, char **, 0xC), 0, arg2 + 3);
+            sce_paf_private_memcpy(M2C_FIELD(this, char **, 0xC), (void *)arg1, arg2);
+            M2C_FIELD(this, s32 *, 0x10) = arg2;
+            M2C_FIELD(this, s32 *, 0x18) = arg2 + 3;
+        }
+    }
+    M2C_FIELD(this, s32 *, 0x14) = arg3;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_0003221C);
 

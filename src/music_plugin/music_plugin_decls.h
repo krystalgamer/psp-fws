@@ -429,6 +429,7 @@ public:
     s32 unk84;
     s32 unk88;
     s32 unk8C;
+    Class_0005F588();
     virtual ~Class_0005F588();
 };
 #endif
@@ -5155,9 +5156,9 @@ s32 func_0001AA9C(s32);
 void *func_0001AB94(void **arg0);
 s32 func_0001AC18(s32);
 s32 func_0001AD94(s32 *arg0, s32 arg1);
-void func_0001ADB4(void *arg0);
+void func_0001ADB4(void *arg0, void *arg1);
 s32 func_0001ADC4(s32);
-void func_0001AE04(void *arg0);
+void func_0001AE04(void *arg0, void *arg1);
 s32 func_0001AE14(s32);
 void func_0001B4A4(void *arg0, s32 arg1);
 void func_0001B518(void *arg0, s32 arg1);
