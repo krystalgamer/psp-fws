@@ -197,13 +197,21 @@ u32 func_000C0FDC(const char *s, const char *set) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strstr);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F14F8);
+extern "C" char *sce_paf_private_strtok_r(char *, const char *, char **);
+extern char *D_0012B220;
+extern "C" char *func_000F14F8(char *s, const char *delim) {
+    return sce_paf_private_strtok_r(s, delim, &D_0012B220);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strtok_r);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strtol);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1778);
+extern "C" char *func_000F1778(char *s, s32 *out) {
+    char *e;
+    *out = sce_paf_private_strtol((s32) s, (s32) &e, 10);
+    return e;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F17AC);
 
@@ -302,7 +310,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1F50);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C1C1C);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C1CF0);
+struct WBuf { s32 cap; s32 len; u16 *p; };
+extern "C" void func_000C1CF0(WBuf *o, s32 c) {
+    if (c <= 0xFFFF && o->len < o->cap) {
+        o->len++;
+        *o->p++ = c;
+        return;
+    }
+    *o->p = 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_swprintf);
 
