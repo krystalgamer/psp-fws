@@ -1017,6 +1017,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005D758 {
 public:
+    Class_0005D778 *unk4;
+    s32 unk8;
     Class_0005D758();
     Class_0005D758(s32 arg1, s32 arg2);
     virtual ~Class_0005D758();
@@ -1052,6 +1054,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005D820 {
 public:
+    Class_0005D840 *unk4;
+    s32 unk8;
     Class_0005D820();
     Class_0005D820(s32 arg1, s32 arg2);
     virtual ~Class_0005D820();
@@ -3182,9 +3186,13 @@ struct Class_0005D700 {
 };
 struct Class_0005D738 {
     void *vptr;
+    Class_0005D778 *unk4;
+    s32 unk8;
 };
 struct Class_0005D758 {
     void *vptr;
+    Class_0005D778 *unk4;
+    s32 unk8;
 };
 struct Class_0005D778 {
     void *vptr;
@@ -3199,12 +3207,18 @@ struct Class_0005D7C8 {
 };
 struct Class_0005D7E0 {
     void *vptr;
+    Class_0005D840 *unk4;
+    s32 unk8;
 };
 struct Class_0005D800 {
     void *vptr;
+    Class_0005D840 *unk4;
+    s32 unk8;
 };
 struct Class_0005D820 {
     void *vptr;
+    Class_0005D840 *unk4;
+    s32 unk8;
 };
 struct Class_0005D840 {
     void *vptr;

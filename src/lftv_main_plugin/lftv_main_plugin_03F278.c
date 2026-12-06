@@ -2617,20 +2617,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004D4E8);
 #endif
 
 #if FW_VERSION >= 282
-void _ZN14Class_0005D758C2Eii(struct Unk_func_0004D77C_0 *arg0, s32 arg1, s32 arg2) {
-    void **temp_v0;
-
-    arg0->unk0 = &D_0005D758;
-    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D778((int) (arg1), (int) (arg2));
-    arg0->unk8 = 0;
-}
-
-void _ZN14Class_0005D758C1Eii(struct Unk_func_0004D7F8_0 *arg0, s32 arg1, s32 arg2) {
-    void **temp_v0;
-
-    arg0->unk0 = &D_0005D758;
-    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D778((int) (arg1), (int) (arg2));
-    arg0->unk8 = 0;
+Class_0005D758::Class_0005D758(s32 arg1, s32 arg2) {
+    this->unk4 = new Class_0005D778(arg1, arg2);
+    this->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D758D2Ev);
@@ -2773,20 +2762,9 @@ INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", func_0004EAC0);
 Class_0005D7B0::~Class_0005D7B0() {
 }
 
-void _ZN14Class_0005D820C2Eii(struct Unk_func_0004EC2C_0 *arg0, s32 arg1, s32 arg2) {
-    void **temp_v0;
-
-    arg0->unk0 = &D_0005D820;
-    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D840((int) (arg1), (int) (arg2));
-    arg0->unk8 = 0;
-}
-
-void _ZN14Class_0005D820C1Eii(struct Unk_func_0004ECA8_0 *arg0, s32 arg1, s32 arg2) {
-    void **temp_v0;
-
-    arg0->unk0 = &D_0005D820;
-    arg0->unk4 = (__typeof__(arg0->unk4)) new Class_0005D840((int) (arg1), (int) (arg2));
-    arg0->unk8 = 0;
+Class_0005D820::Class_0005D820(s32 arg1, s32 arg2) {
+    this->unk4 = new Class_0005D840(arg1, arg2);
+    this->unk8 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_main_plugin_03F278", _ZN14Class_0005D820D2Ev);
