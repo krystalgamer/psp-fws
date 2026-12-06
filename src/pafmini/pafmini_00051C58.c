@@ -570,26 +570,23 @@ void func_00055B44(struct Unk_func_00055B44_0 *arg0, s32 arg1) {
     arg0->unk4 = arg1;
 }
 
-extern "C" s32 SetStyle_b(void *, int, bool) __asm__("_ZN3paf9PhSRender8SetStyleEib");
 
 void func_00055B4C(void *arg0, int arg1, bool arg2) {
-    SetStyle_b((char *) arg0 + 8, arg1, arg2);
+    ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, (bool)(arg2));
 }
 
 void func_00055B6C(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::SetStyle((int) (arg1), (int) (arg2));
 }
 
-extern "C" s32 SetStyle_f(void *, int, float) __asm__("_ZN3paf9PhSRender8SetStyleEif");
 
 void func_00055B88(void *arg0, int arg1, float arg2) {
-    SetStyle_f((char *) arg0 + 8, arg1, arg2);
+    ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, (float)(arg2));
 }
 
-extern "C" s32 SetStyle_v(void *, int, void *) __asm__("_ZN3paf9PhSRender8SetStyleEiRK4vec4");
 
 void func_00055BA4(void *arg0, int arg1, void *arg2) {
-    SetStyle_v((char *) arg0 + 8, arg1, arg2);
+    ((paf::PhSRender *)((char *) arg0 + 8))->SetStyle(arg1, *(vec4 const *)(arg2));
 }
 
 extern "C" int func_00055BC0(int *self, int a, int b, unsigned char c);
@@ -655,26 +652,23 @@ void func_00055DBC(struct Unk_vt_func_00055DBC_arg0 **arg0) {
     (*arg0)->unk28();
 }
 
-extern "C" s32 GetStyle_b(void *, int, void *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRb");
 
 void func_00055DE0(void *arg0, int arg1, void *arg2) {
-    GetStyle_b((char *) arg0 + 8, arg1, arg2);
+    ((paf::PhSRender const *)((char *) arg0 + 8))->GetStyle(arg1, *(bool *)(arg2));
 }
 
 void func_00055DFC(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhSRender *) (arg0 + 8))->paf::PhSRender::GetStyle((int) (arg1), *(int *) (arg2));
 }
 
-extern "C" s32 GetStyle_f(void *, int, void *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRf");
 
 void func_00055E18(void *arg0, int arg1, void *arg2) {
-    GetStyle_f((char *) arg0 + 8, arg1, arg2);
+    ((paf::PhSRender const *)((char *) arg0 + 8))->GetStyle(arg1, *(float *)(arg2));
 }
 
 struct V_00055E34;
-extern "C" int g_00055E34(char *, int, V_00055E34 *) __asm__("_ZNK3paf9PhSRender8GetStyleEiR4vec4");
 extern "C" int func_00055E34(char *o, int a, V_00055E34 *v);
-extern "C" int func_00055E34(char *o, int a, V_00055E34 *v) { return g_00055E34(o + 8, a, v); }
+extern "C" int func_00055E34(char *o, int a, V_00055E34 *v) { return ((paf::PhSRender const *)(o + 8))->GetStyle(a, *(vec4 *)(v)); }
 
 struct V_00055E50 { void **vt; };
 extern "C" s32 func_00055E50(V_00055E50 *self, s32 a, s32 b, s32 c);

@@ -957,15 +957,14 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_000AF110);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 xAF268a(u8 *, s32, s32 *) __asm__("_ZN3paf7PhSPrim8SetStyleEiRK4vec4");
 extern "C" s32 xAF268b(s32, s32, s32 *) __asm__("func_000CE9D0");
 extern "C" s32 func_000AF268(u8 *arg0, s32 sel, s32 v, s32 *w) {
     switch (sel) {
-    case 0: xAF268a(arg0 + 0x20, v, w); break;
+    case 0: ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w)); break;
     case 1:
         if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xE0) + 0x18))(*(s32 *) (arg0 + 0xE0), v, w);
         break;
-    case 2: xAF268a(arg0 + 0xF0, v, w); break;
+    case 2: ((paf::PhSPrim *)(arg0 + 0xF0))->SetStyle(v, *(vec4 const *)(w)); break;
     case 3:
         if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0x1B0) + 0x18))(*(s32 *) (arg0 + 0x1B0), v, w);
         break;
@@ -978,19 +977,19 @@ extern "C" s32 func_000AF268(u8 *arg0, s32 sel, s32 v, s32 *w) {
     case 6:
         if (*(s32 *) (arg0 + 0x288) != 0) xAF268b(*(s32 *) (arg0 + 0x288), v, w);
         break;
-    case 7: xAF268a(arg0 + 0x8D0, v, w); break;
-    case 8: xAF268a(arg0 + 0x1C0, v, w); break;
-    case 9: xAF268a(arg0 + 0x750, v, w); break;
-    case 10: xAF268a(arg0 + 0xC90, v, w); break;
-    case 11: xAF268a(arg0 + 0x810, v, w); break;
+    case 7: ((paf::PhSPrim *)(arg0 + 0x8D0))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 8: ((paf::PhSPrim *)(arg0 + 0x1C0))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 9: ((paf::PhSPrim *)(arg0 + 0x750))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 10: ((paf::PhSPrim *)(arg0 + 0xC90))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 11: ((paf::PhSPrim *)(arg0 + 0x810))->SetStyle(v, *(vec4 const *)(w)); break;
     case 12:
         if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD50) + 0x18))(*(s32 *) (arg0 + 0xD50), v, w);
         break;
     case 13:
         if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0xD54) + 0x18))(*(s32 *) (arg0 + 0xD54), v, w);
         break;
-    case 14: xAF268a(arg0 + 0x2C0, v, w); break;
-    case 15: xAF268a(arg0 + 0x680, v, w); break;
+    case 14: ((paf::PhSPrim *)(arg0 + 0x2C0))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 15: ((paf::PhSPrim *)(arg0 + 0x680))->SetStyle(v, *(vec4 const *)(w)); break;
     case 16:
         if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32 *)) (**(u8 ***) (arg0 + 0x740) + 0x18))(*(s32 *) (arg0 + 0x740), v, w);
         break;
@@ -1702,18 +1701,17 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_001145E8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 x1468Ca(u8 *, s32, s32) __asm__("_ZN3paf7PhSPrim8SetStyleEiRK4vec4");
 extern "C" s32 x1468Cb(s32, s32, s32) __asm__("func_000CE9D0");
 extern "C" s32 func_0011468C(u8 *arg0, s32 sel, s32 v, s32 w) {
     switch (sel) {
-    case 0x19: x1468Ca(arg0 + 0x20, v, w); break;
+    case 0x19: ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w)); break;
     case 0x1A:
         if (*(s32 *) (arg0 + 0xE0) != 0) x1468Cb(*(s32 *) (arg0 + 0xE0), v, w);
         break;
-    case 0x1C: x1468Ca(arg0 + 0xF0, v, w); break;
-    case 0x1D: x1468Ca(arg0 + 0x350, v, w); break;
-    case 0x1E: x1468Ca(arg0 + 0x1D0, v, w); break;
-    case 0x1F: x1468Ca(arg0 + 0x290, v, w); break;
+    case 0x1C: ((paf::PhSPrim *)(arg0 + 0xF0))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x1D: ((paf::PhSPrim *)(arg0 + 0x350))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x1E: ((paf::PhSPrim *)(arg0 + 0x1D0))->SetStyle(v, *(vec4 const *)(w)); break;
+    case 0x1F: ((paf::PhSPrim *)(arg0 + 0x290))->SetStyle(v, *(vec4 const *)(w)); break;
     default: return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
     }
     return 0;

@@ -694,9 +694,8 @@ void func_000DA284(struct Unk_func_000DA284_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-void ss2(u8 *, s32, u8) __asm__("_ZN3paf9PhSRender8SetStyleEib");
-extern "C" void func_000DA28C(u8 *p, s32 a, u8 b);
-void func_000DA28C(u8 *p, s32 a, u8 b) { ss2(p + 8, a, b); }
+extern "C" s32 func_000DA28C(u8 *p, s32 a, bool b);
+s32 func_000DA28C(u8 *p, s32 a, bool b) { return ((paf::PhSRender *)(p + 8))->SetStyle(a, b); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA28C);
 #endif
@@ -706,9 +705,8 @@ void func_000DA2AC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-void ss(u8 *, s32, float) __asm__("_ZN3paf9PhSRender8SetStyleEif");
-extern "C" void func_000DA2C8(u8 *p, s32 a, float b);
-void func_000DA2C8(u8 *p, s32 a, float b) { ss(p + 8, a, b); }
+extern "C" s32 func_000DA2C8(u8 *p, s32 a, float b);
+s32 func_000DA2C8(u8 *p, s32 a, float b) { return ((paf::PhSRender *)(p + 8))->SetStyle(a, (float)(b)); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA2C8);
 #endif

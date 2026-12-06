@@ -979,11 +979,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRf);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiR4vec4);
 #else
-extern "C" s32 gs5537C(void *, s32, s32 *) __asm__("_ZNK3paf9PhSRender8GetStyleEiRi");
 extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) __asm__("func_0005537C");
 
 extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) {
-    if (k < 13) return gs5537C(*(void **)(o + 8), k, out);
+    if (k < 13) return ((paf::PhSRender const *)(*(void **)(o + 8)))->GetStyle(k, *(int *)(out));
     register s32 v __asm__("$2"); /* stand-in */
     switch (k) {
     case 14: v = *(u16 *)(o + 0x60); break;

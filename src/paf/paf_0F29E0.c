@@ -2602,7 +2602,6 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000FE884);
 #if FW_VERSION < 200
 #if FW_VERSION == 100
 struct V220 { float x, y, z, w; };
-extern "C" void hA693Cr(void *, void *, V220 *) __asm__("_ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4");
 extern "C" void func_000A1A3C(char *p);
 extern "C" void func_000A1A3C(char *p) {
     if (*(s32 *)(p + 0x84)) {
@@ -2611,7 +2610,7 @@ extern "C" void func_000A1A3C(char *p) {
         if (__builtin_expect(w != 0, 0)) {
             c = *(V220 *)(w + 0x210);
             c.w *= *(float *)(w + 0x208);
-            hA693Cr(p + 0x20, w, &c);
+            ((paf::PhSPrim *)(p + 0x20))->Render((paf::PhWidget const *)(w), *(vec4 const *)(&c));
         }
     }
 }
