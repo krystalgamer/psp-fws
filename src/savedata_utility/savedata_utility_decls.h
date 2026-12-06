@@ -2773,7 +2773,11 @@ void func_00002AF4(s32 arg0);
 s32 func_00002B10(void *arg0, s32 arg1);
 s32 func_00002B34(void *self, s32 a, s32 b);
 s32 func_00002C84(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+void func_00002CD0(s32 a, void *o, s32 job, s32 result);
+#else
 void func_00002CD0(void *arg0, s32 arg1);
+#endif
 void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2);
 void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2);
 void func_00002DA8(s32 arg0);
@@ -2792,7 +2796,7 @@ void func_00003724(void *arg0);
 void func_000038C8(s32 a0, void *arg1);
 void func_000038E8(M2C_UNK **arg0, s32 arg1);
 void func_0000391C(M2C_UNK **arg0, s32 arg1);
-s32 func_000039A8(s32);
+void func_000039A8(s32);
 void func_00003AA0(void *arg0);
 void func_00003B24(void *g, u32 a);
 s32 func_00003C60(s32);
@@ -2814,6 +2818,8 @@ s32 func_00004418(void *o, u8 flag);
 void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00004528(void *w, void *o);
+void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_00004E20(paf::PhWidget *w, void *o);
 void func_00004974(s32 a, s32 b, s32 c);
 void func_00004A10(s32 arg0, s32 arg1);
 s32 func_00005168(s32, s32, s32);
@@ -3072,7 +3078,7 @@ void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0);
 s32 func_0000CF6C(s32);
 s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0);
 void ***func_0000CFF0(void ***arg0, void *arg1, void **arg2);
-void func_0000D154(s32 page, void *arg0, s32 a2);
+void func_0000D154(s32 page, void *arg0, u8 a2);
 void func_0000D1C8(s32 *arg0, s32 *arg1);
 void func_0000D1E8(VList *l, void *const *v);
 void func_0000D268(VList *l, void *const *v);

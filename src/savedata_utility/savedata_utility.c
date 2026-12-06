@@ -2647,7 +2647,52 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00003E04);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern const float D_0001F5D4;
+extern const float D_0001F5D8;
+struct Sd39A8 {
+    u8 pad[0x14];
+    void *unk14;
+    u8 pad18[8];
+    u8 *unk20;
+    u8 pad24[4];
+    void *unk28;
+    u8 *unk2C;
+    u8 pad30[8];
+    XmL2738 *unk38;
+    u8 pad3C[0x1C];
+    s32 unk58;
+};
+
+void func_000039A8(s32 a) {
+    Sd39A8 *o = (Sd39A8 *) a;
+    func_0000C860(o->unk2C);
+    if (func_00008F10(o->unk28) == 0) {
+        func_000142C4(1, 0);
+        void *h = o->unk14;
+        o->unk58 = 7;
+        func_0000A190(h, 0x80102101, (s32) func_00001438);
+        return;
+    }
+    float f = D_0001F5D4;
+    float g = D_0001F5D8;
+    o->unk38->ShowFade(f, 1, 0);
+    ((paf::PhXmList *) o->unk38)->SetOtherItemAlpha(g, f, 0.0f);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    u8 *w5 = o->unk20;
+    o->unk2C[0x10] = 1;
+    M2C_FIELD(w5, s32 *, 0x54) = -1;
+    func_00008210(w5);
+    o->unk58 = 4;
+}
+
+extern const float D_0001F5D4 = 200.0f;
+extern const float D_0001F5D8 = 1.0f;
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000039A8);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3466,7 +3511,35 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000217AC);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004528);
 
+#if FW_VERSION == 100
+void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    s32 r;
+    void *c;
+
+    if (M2C_FIELD(o, u8 *, 0x51) != 0 || func_0000ABD8(M2C_FIELD(o, void **, 0x18)) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 2);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 3);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    func_00004974((s32) w, (s32) o, 1);
+    w->KillTimerCB(0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004898);
+#endif
 #endif
 
 #if FW_VERSION >= 282
