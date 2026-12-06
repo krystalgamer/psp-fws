@@ -12,7 +12,26 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #include "paf.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BBD4);
+void func_0000BBD4(void *self, void *p, void *q, s32 idx) {
+    func_00013458(self, idx, 1);
+    if (func_0000BA4C(self) != 0) {
+        sce_paf_private_printf("ignore job.\n");
+        return;
+    }
+    if (p == 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        M2C_FIELD(self, void **, 4) = p;
+        M2C_FIELD(self, void **, 0x1C) = q;
+        func_0000B978(self, 2);
+        w = (void *) M2C_FIELD(p, s32 *, 0x18);
+        M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000BD50, self, -1, -1, (M2C_UNK *) func_0000BDD0);
+        func_000126C0(w, M2C_FIELD(self, s32 *, 0xC));
+        func_00012714((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    }
+}
 
 s32 func_0000BCA8(void *self, s32 b, s32 x, s32 c) {
     s32 r;
