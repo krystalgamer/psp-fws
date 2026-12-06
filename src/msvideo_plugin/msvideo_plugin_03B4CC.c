@@ -1047,7 +1047,30 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040B88);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct P33634 { u8 p[0x58]; long w58; };
+struct O33634 { u8 p[0x18]; u32 w18; P33634 *tab[0x1F]; u8 q[0x224 - 0x1C - 0x1F * 4]; s32 w224; };
+extern "C" s32 func_00033634(O33634 *o, s32 a) {
+    P33634 *p = 0;
+    if (func_00030BF0((u8 *)o, a, (void **)&p) != 0) return 0x2002;
+    p->w58 = 1;
+    u32 n = o->w18;
+    u32 i = 0;
+    if (n != 0) {
+        P33634 **q = o->tab;
+        do {
+            p = *q;
+            if (p != 0 && p->w58 == 0) return 0;
+            i++;
+            q++;
+        } while (i < n);
+    }
+    o->w224 = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033634);
+#endif
 
 s32 func_000336C0(void *arg0, u32 arg1, s32 *arg2) {
     s32 var_a3;
