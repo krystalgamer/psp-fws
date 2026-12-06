@@ -5718,10 +5718,17 @@ s32 _ZN14Class_0009E218C2Ev(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_0009E218C2Ev);
+Class_0009E218::Class_0009E218() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+}
+
+Class_0009E218::~Class_0009E218() {
+    func_00049F98();
+}
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION == 260
 void _ZN14Class_0009E218C1Ev(struct Unk_func_00049EF8_0 *arg0) {
     arg0->unk0 = &D_0009E218;
     arg0->unk4 = 0;
@@ -5740,7 +5747,9 @@ void _ZN14Class_0009E218D0Ev(M2C_UNK **arg0) {
     func_00049F98();
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION < 330
 void func_00049F98(void) {
     func_00049FB4();
 }
