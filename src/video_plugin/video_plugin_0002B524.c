@@ -2317,7 +2317,7 @@ s32 func_00034D98(s32 arg0) {
     var_v0 = D_0004637C;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x2C)));
-        _ZN14Class_00044E58C1Ei(temp_v0, arg0);
+        new ((void *) (temp_v0)) Class_00044E58((s32) (arg0));
         D_0004637C = temp_v0;
         var_v0 = temp_v0;
     }

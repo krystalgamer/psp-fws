@@ -702,7 +702,7 @@ extern "C" void func_0003E6DC(char *p) {
     ctor_45238v_a(q, D_000451F4);
     func_0002C688_a(p + 0x5C, D_00045204);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    _ZN14Class_000440B8C1Ev(p + 0x64);
+    new ((void *) (p + 0x64)) Class_000440B8();
     *(u8 *) (p + 0x74) = 0;
     *(u8 *) (p + 0x75) = 0;
     *(s32 *) (p + 0x70) = 0;
@@ -719,7 +719,7 @@ extern "C" void func_0003E79C(char *p) {
     ctor_45238v_a(q, D_000451F4);
     func_0002C688_a(p + 0x5C, D_00045204);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
-    _ZN14Class_000440B8C1Ev(p + 0x64);
+    new ((void *) (p + 0x64)) Class_000440B8();
     *(u8 *) (p + 0x74) = 0;
     *(u8 *) (p + 0x75) = 0;
     *(s32 *) (p + 0x70) = 0;

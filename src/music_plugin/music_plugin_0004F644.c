@@ -48,11 +48,11 @@ extern "C" void func_0004F7FC(char *arg0, s32 arg1) {
     _ZN14Class_00060B30C2Ev((s32 **)arg0);
     *(const void **)arg0 = D_00060B08;
     *(s32 *)(arg0 + 4) = 0;
-    _ZN14Class_0005E088C1EPv(arg0 + 8, D_00060A38);
+    new ((void *) (arg0 + 8)) Class_0005E088((void *) (D_00060A38));
     new (arg0 + 0x10) Class_0005E098(D_00060A5C);
     *(s32 *)(arg0 + 0x18) = -1;
     *(s32 *)(arg0 + 0x1C) = 2;
-    _ZN14Class_0005E088C1EPv(arg0 + 0x20, D_00060A80);
+    new ((void *) (arg0 + 0x20)) Class_0005E088((void *) (D_00060A80));
     new (arg0 + 0x28) Class_0005E098(D_00060AA8);
     *(s8 *)(arg0 + 0x30) = 0;
     char *self = arg0;
@@ -63,11 +63,11 @@ extern "C" void func_0004F8BC(char *arg0, s32 arg1) {
     _ZN14Class_00060B30C2Ev((s32 **)arg0);
     *(const void **)arg0 = D_00060B08;
     *(s32 *)(arg0 + 4) = 0;
-    _ZN14Class_0005E088C1EPv(arg0 + 8, D_00060A38);
+    new ((void *) (arg0 + 8)) Class_0005E088((void *) (D_00060A38));
     new (arg0 + 0x10) Class_0005E098(D_00060A5C);
     *(s32 *)(arg0 + 0x18) = -1;
     *(s32 *)(arg0 + 0x1C) = 2;
-    _ZN14Class_0005E088C1EPv(arg0 + 0x20, D_00060A80);
+    new ((void *) (arg0 + 0x20)) Class_0005E088((void *) (D_00060A80));
     new (arg0 + 0x28) Class_0005E098(D_00060AA8);
     *(s8 *)(arg0 + 0x30) = 0;
     char *self = arg0;

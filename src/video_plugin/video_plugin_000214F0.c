@@ -4761,12 +4761,12 @@ void func_00028B90(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028BAC);
 
 Class_00043A98::~Class_00043A98() {
-    _ZN14Class_000440B8D1Ev((u8 *) (u8 *) this + 8);
+    (((Class_000440B8 *) ((u8 *) (u8 *) this + 8)))->Class_000440B8::~Class_000440B8();
 }
 
 void func_0002759C(M2C_UNK **arg0) {
     *arg0 = &D_00043A98;
-    _ZN14Class_000440B8D1Ev((u8 *) arg0 + 8);
+    (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
 
@@ -4832,12 +4832,12 @@ void func_00029408(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029424);
 
 Class_00043A98::~Class_00043A98() {
-    _ZN14Class_000440B8D1Ev((u8 *) (u8 *) this + 8);
+    (((Class_000440B8 *) ((u8 *) (u8 *) this + 8)))->Class_000440B8::~Class_000440B8();
 }
 
 void func_0002759C(M2C_UNK **arg0) {
     *arg0 = &D_00043A98;
-    _ZN14Class_000440B8D1Ev((u8 *) arg0 + 8);
+    (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
 
@@ -7977,7 +7977,7 @@ s32 func_00034BB8(s32 arg0) {
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
         #if FW_VERSION < 201
-        _ZN14Class_00044E20C1Ei(temp_v0, arg0);
+        new ((void *) (temp_v0)) Class_00044E20((s32) (arg0));
 #else
         func_00034C5C((s32 *) temp_v0, arg0);
 #endif
@@ -8079,7 +8079,7 @@ s32 func_00034D98(s32 arg0) {
     var_v0 = D_0004637C;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x2C)));
-        _ZN14Class_00044E58C1Ei(temp_v0, arg0);
+        new ((void *) (temp_v0)) Class_00044E58((s32) (arg0));
         D_0004637C = temp_v0;
         var_v0 = temp_v0;
     }

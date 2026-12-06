@@ -60,18 +60,18 @@ extern "C" void func_0004D2A0(char *arg0) {
     *(char **)arg0 = D_00060968;
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CD9C(V(0x14));
-    _ZN14Class_0005FDF0C1Ei(V(0x4078), I(0x14));
+    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     func_000498C4(V(0x4084), I(0x14));
     func_0004BF4C(S(0x40B0), I(0x14));
-    _ZN14Class_000608F0C1Eiii(V(0x40B4), I(0x14), I(0x4084), I(0x40B0));
-    _ZN14Class_00061188C1Ei(V(0x40D4), I(0x40B0));
-    _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
-    _ZN14Class_00060938C1Eii(S(0x40E8), I(0x14), I(0x40B4));
-    _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
-    _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
+    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
+    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
+    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
-    _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
+    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
 
@@ -81,18 +81,18 @@ extern "C" void func_0004D408(char *arg0) {
     *(char **)arg0 = D_00060968;
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CD9C(V(0x14));
-    _ZN14Class_0005FDF0C1Ei(V(0x4078), I(0x14));
+    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     func_000498C4(V(0x4084), I(0x14));
     func_0004BF4C(S(0x40B0), I(0x14));
-    _ZN14Class_000608F0C1Eiii(V(0x40B4), I(0x14), I(0x4084), I(0x40B0));
-    _ZN14Class_00061188C1Ei(V(0x40D4), I(0x40B0));
-    _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
-    _ZN14Class_00060938C1Eii(S(0x40E8), I(0x14), I(0x40B4));
-    _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
-    _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
+    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
+    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
+    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
-    _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
+    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
 
@@ -110,18 +110,18 @@ extern "C" void func_0004D570(char *arg0, s32 arg1) {
     *(char **)arg0 = D_00060968;
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CE58(V(0x14), arg1);
-    _ZN14Class_0005FDF0C1Ei(V(0x4078), I(0x14));
+    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     func_000498C4(V(0x4084), I(0x14));
     func_0004BF4C(S(0x40B0), I(0x14));
-    _ZN14Class_000608F0C1Eiii(V(0x40B4), I(0x14), I(0x4084), I(0x40B0));
-    _ZN14Class_00061188C1Ei(V(0x40D4), I(0x40B0));
-    _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
-    _ZN14Class_00060938C1Eii(S(0x40E8), I(0x14), I(0x40B4));
-    _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
-    _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
+    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
+    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
+    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
-    _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
+    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
 
@@ -131,18 +131,18 @@ extern "C" void func_0004D6E0(char *arg0, s32 arg1) {
     *(char **)arg0 = D_00060968;
     *(char **)(arg0 + 4) = D_00060968 + 0x20;
     func_0004CE58(V(0x14), arg1);
-    _ZN14Class_0005FDF0C1Ei(V(0x4078), I(0x14));
+    new ((void *) (V(0x4078))) Class_0005FDF0((s32) (I(0x14)));
     func_000498C4(V(0x4084), I(0x14));
     func_0004BF4C(S(0x40B0), I(0x14));
-    _ZN14Class_000608F0C1Eiii(V(0x40B4), I(0x14), I(0x4084), I(0x40B0));
-    _ZN14Class_00061188C1Ei(V(0x40D4), I(0x40B0));
-    _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
-    _ZN14Class_00060938C1Eii(S(0x40E8), I(0x14), I(0x40B4));
-    _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
-    _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
+    new ((void *) (V(0x40B4))) Class_000608F0((s32) (I(0x14)), (s32) (I(0x4084)), (s32) (I(0x40B0)));
+    new ((void *) (V(0x40D4))) Class_00061188((s32) (I(0x40B0)));
+    new ((void *) (V(0x40DC))) Class_00061108((s32) (I(0x40B4)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x40E8))) Class_00060938((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4120))) Class_00061148((s32) (I(0x40B4)), (s32) (I(0x40E8)), (s32) (I(0x40B0)));
+    new ((void *) (S(0x4130))) Class_00060928((s32) (I(0x14)), (s32) (I(0x40B4)));
+    new ((void *) (V(0x4168))) Class_00061128((s32) (I(0x40B4)), (s32) (I(0x4130)), (s32) (I(0x40B0)));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
-    _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
+    new ((void *) (V(0x4184))) Class_00061158((s32) (I(0x14)));
     *(s32 *)(arg0 + 0x418C) = -1;
 }
 #endif
