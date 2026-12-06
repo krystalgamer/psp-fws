@@ -3474,6 +3474,7 @@ class PhButton : public PhWidget {
 public:
     PhButton(PhWidget *parent, PhAppear *appear);
     virtual ~PhButton();
+    int HandleKeycodeEvent(PhEvent *);
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);

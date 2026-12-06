@@ -90,7 +90,33 @@ void func_000DA8C4(M2C_UNK **arg0) {
     operator delete((void *) (arg0));
 }
 
+#if FW_VERSION == 100
+int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
+    ((paf::PhHandler *) this)->paf::PhHandler::HandleKeycodeEvent(e);
+    if ((u16) e->type == 0x11) {
+        u32 k = e->unk8;
+        switch (k & 0xFF) {
+        case 0x1A:
+            if (((k >> 8) & 0x80) == 0) {
+                ((paf::PhHandler *) this)->DoCallBack(0x80003, e);
+            }
+            ((paf::PhHandler *) this)->DoCallBack(0x80001, e);
+            break;
+        case 0x1B:
+            if (((k >> 8) & 0x80) == 0) {
+                ((paf::PhHandler *) this)->DoCallBack(0x80004, e);
+            }
+            break;
+        case 0x1C:
+            ((paf::PhHandler *) this)->DoCallBack(0x80002, e);
+            break;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
+#endif
 
 s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
     u8 dir = *((u8 *) e + 8);
