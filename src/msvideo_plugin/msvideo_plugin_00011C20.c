@@ -247,9 +247,7 @@ s32 func_00016724_d(s32 a0, s32 *a1) {
     return r;
 }
 
-extern "C" s32 func_00012134_v100(s32 a0, s32 *a1) __asm__("func_00012134");
-
-s32 func_00012134_v100(s32 a0, s32 *a1) {
+s32 func_00012134(s32 a0, s32 *a1) {
     s32 r = 1;
     if (a1 != 0) {
         r = func_0002011C((void *)(a0 + 0x40), a1);

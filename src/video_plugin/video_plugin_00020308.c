@@ -30,9 +30,8 @@ s32 func_00020534(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern "C" void *sce_paf_private_memcpy(void *, const void *, u32);
-extern "C" s32 func_00020578_v100(s32 a0, void *a1, s32 *a2) __asm__("func_00020578");
 
-s32 func_00020578_v100(s32 a0, void *a1, s32 *a2) {
+s32 func_00020578(s32 a0, void *a1, s32 *a2) {
     if (a2 != 0 && a1 != 0) {
         *a2 = *(s32 *)(a0 + 0x808);
         sce_paf_private_memcpy(a1, (void *)(a0 + 0x80C), *(s32 *)(a0 + 0x808) << 2);
@@ -77,9 +76,7 @@ extern "C" s32 q_20634(u8 *a, Blk34 *b) {
     return r;
 }
 
-extern "C" s32 q_g(char *a0, s32 *a1) __asm__("func_000206DC");
-
-extern "C" s32 q_g(char *a0, s32 *a1) {
+extern "C" s32 func_000206DC(char *a0, s32 *a1) {
     s32 *s = a1;
     register s32 t0 __asm__("$5") = s[0]; /* stand-in */
     *(s32 *)(a0 + 0x90C) = t0;

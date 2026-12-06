@@ -3546,8 +3546,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000251F0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00025248_v100(s32 a0, s32 a1, s32 *a2) __asm__("func_00025248");
-s32 func_00025248_v100(s32 a0, s32 a1, s32 *a2) {
+
+s32 func_00025248(s32 a0, s32 a1, s32 *a2) {
     register s32 r __asm__("$7") = 6; /* stand-in */
     if (a1 >= 0 && a1 < *(s32 *)(a0 + 4)) {
         *a2 = (s32)func_00025404((s32 **)a0, a1);
@@ -3830,8 +3830,8 @@ s32 func_00025764(s32 *arg0, s32 *arg1, s32 *arg2) {
 #if FW_VERSION == 100
 extern "C" s32 func_000257E4_2(s32, s32) __asm__("func_000257E4");
 extern "C" s32 func_0002549C_b(s32, s32) __asm__("func_0002549C");
-extern "C" s32 func_00025788_v100(s32 a0, s32 a1, s32 a2) __asm__("func_00025788");
-s32 func_00025788_v100(s32 a0, s32 a1, s32 a2) {
+
+s32 func_00025788(s32 a0, s32 a1, s32 a2) {
     func_0002549C_b(a1, a2);
     return func_000257E4_2(a0, func_0002549C(a1, a2));
 }

@@ -556,9 +556,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E934);
 
 typedef s32 (*VFAC_E9D0)(void *);
 typedef void (*VFB0_E9D0)(void *);
-extern "C" void func_0000E9D0_v100(s32 a0, s32 a1) __asm__("func_0000E9D0");
 
-void func_0000E9D0_v100(s32 a0, s32 a1) {
+void func_0000E9D0(s32 a0, s32 a1) {
     void **o = *(void ***)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
         if (((VFAC_E9D0)(*(void ***)o)[0xAC / 4])(o) == 0) {
@@ -1627,9 +1626,7 @@ void func_00012C6C(s32 arg0, u8 arg1) {
     }
 }
 
-extern "C" void func_00012CA0_v100(s32 a0, void *a1) __asm__("func_00012CA0");
-
-void func_00012CA0_v100(s32 a0, void *a1) {
+void func_00012CA0(s32 a0, void *a1) {
     if (a1 != 0) func_00012B54((s32)a1, (s32 *)a0);
 }
 
