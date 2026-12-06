@@ -398,12 +398,11 @@ M2C_UNK *func_0002FC88(void) {
 }
 
 #if FW_VERSION == 100
-void *f31F10(void *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextRK10psjsstring");
 extern "C" void *func_0002FC94(void **t, char *s);
 
 void *func_0002FC94(void **t, char *s) {
     void *q = *(void **)(s + 0x18);
-    s32 *x = (s32 *)f31F10(q, s + 0x1C);
+    s32 *x = (s32 *)PSJSValueImpl::NewFromPool(*(PSJSContext const *)q, *(psjsstring const *)(s + 0x1C));
     *t = x;
     if (x) *x = *x + 1;
     return t;

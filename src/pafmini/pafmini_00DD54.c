@@ -5018,10 +5018,8 @@ void func_00029F58(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void dNM(s32 a0, s32 *a1, s32 a2, s32 a3) __asm__("_ZN8psjsnameC1ERK11PSJSContextPKti");
-
-extern "C" void dNM(s32 a0, s32 *a1, s32 a2, s32 a3) {
-    func_0002A0C0(a0, *a1 + 0x64, a2, a3);
+psjsname::psjsname(PSJSContext const &ctx, unsigned short const *s, int n) {
+    func_0002A0C0((s32) this, *(s32 *) &ctx + 0x64, (s32) s, n);
 }
 #endif
 
@@ -5455,8 +5453,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002B5FC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void tp2B6D4(PSJSValue *, void *, int) __asm__("_ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint");
-
 extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, void *out) {
     int *impl = v[0];
     void *o = (impl && impl[1] == 9) ? (void *) impl[2] : 0;
@@ -5464,8 +5460,7 @@ extern "C" int func_0002B6D4(void *c, int **v, int a2, int a3, int a4, void *out
         ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
         return 1;
     }
-    PSJSValue r;
-    tp2B6D4(&r, o, 1);
+    PSJSValue r = ((PSJSObject *)o)->PSJSObject::ToPrimitive((ToPrimitiveHint)1);
     ((PSJSValue *)(out))->operator=(*(PSJSValue *)(&r));
     return 1;
 }
@@ -5476,8 +5471,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002B6D4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void tp2B774(PSJSValue *, void *, int) __asm__("_ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint");
-
 extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, void *out) {
     int *impl = v[0];
     void *o = (impl && impl[1] == 9) ? (void *) impl[2] : 0;
@@ -5485,8 +5478,7 @@ extern "C" int func_0002B774(void *c, int **v, int a2, int a3, int a4, void *out
         ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
         return 1;
     }
-    PSJSValue r;
-    tp2B774(&r, o, 0);
+    PSJSValue r = ((PSJSObject *)o)->PSJSObject::ToPrimitive((ToPrimitiveHint)0);
     ((PSJSValue *)(out))->operator=(*(PSJSValue *)(&r));
     return 1;
 }

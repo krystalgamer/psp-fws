@@ -3301,7 +3301,11 @@ public:
     virtual int IsClass(unsigned short const*) const;           /* func_0002B094 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;
     PAF_VSLOT(10);                                              /* func_0002B0BC in 1.00 */
+#if FW_VERSION == 100
+    virtual PSJSValue ToPrimitive(ToPrimitiveHint) const;
+#else
     virtual int ToPrimitive(ToPrimitiveHint) const;
+#endif
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
     virtual void SetAttr(psjsname const&, PSJSValue const&);
     virtual int DelAttr(psjsname const&);
@@ -3859,6 +3863,7 @@ class psjsname {
 public:
     psjsname() {}
     psjsname(PSJSContext const *ctx, unsigned short const *s) { func_00029E58((s32) this, (s32 *) ctx, (s32) s); }
+    psjsname(PSJSContext const &, unsigned short const *, int);
     ~psjsname() { if (impl) impl->DecRef(); }
     psjsname_impl *impl;
 };

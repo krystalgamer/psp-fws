@@ -548,16 +548,10 @@ extern "C" Q_D330 *func_0011B9B4(Q_D330 *r, float const *e) {
     return r;
 }
 
-extern "C" float cs_BAC4(float) __asm__("sce_paf_private_cosf");
-extern "C" float sn_BAC4(float) __asm__("sce_paf_private_sinf");
-struct Q_BAC4 { float x, y, z, w; };
-extern "C" Q_BAC4 *ml_BAC4(Q_BAC4 *, const Q_BAC4 *, float) __asm__("_ZmlRK4vec4f");
-
-extern "C" Q_BAC4 *func_0011BAC4(Q_BAC4 *r, vec4 const &axis, float ang) {
+extern "C" vec4 func_0011BAC4(vec4 const &axis, float ang) {
     float h = ang * 0.5f;
-    vec4 v = func_00118E14(axis);
-    ml_BAC4(r, (const Q_BAC4 *) &v, sn_BAC4(h));
-    r->w = cs_BAC4(h);
+    vec4 r = func_00118E14(axis) * sce_paf_private_sinf(h);
+    r.w = sce_paf_private_cosf(h);
     return r;
 }
 
