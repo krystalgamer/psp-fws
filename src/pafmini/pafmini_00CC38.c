@@ -215,7 +215,22 @@ void *paf::Module::GetInterface(int id) const {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", _ZNK3paf6Module12GetInterfaceEi);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+void func_0000DC68(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        func_0000FB88(&D_000E15AC, t);
+        D_000E15B8 = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        sceKernelDeleteSema(D_000E15B8);
+        func_0000FBB0(&D_000E15AC);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000DC68);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000FDAF0);

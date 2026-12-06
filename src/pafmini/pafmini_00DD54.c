@@ -150,7 +150,7 @@ void func_0000FB48(M2C_UNK **arg0, M2C_UNK *arg1) {
     M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
 }
 
-void func_0000FB88(void *arg0) {
+void func_0000FB88(void *arg0, void *arg1) {
     func_0000FBA4(arg0);
 }
 
@@ -159,7 +159,7 @@ void func_0000FBA4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
-void func_0000FBB0(void) {
+void func_0000FBB0(void *arg0) {
     func_0000FBCC();
 }
 #endif
@@ -7497,8 +7497,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000EF70);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", PAF_Resource_GetWString);
 
-void func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
-    func_0000FF30(arg0, arg1, 0x400, arg2, 0);
+s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
+    return func_0000FF30(arg0, arg1, 0x400, arg2, 0);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F204);
@@ -7790,7 +7790,21 @@ s32 func_00011374(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0001137C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+    s32 loc;
+    s32 r = -0x78;
+    if (self[0] == 1) {
+        r = func_0000F1E0((s32)self, p1, (s32)&loc);
+        if (r == 0) {
+            r = func_00011418(self, loc, p2, p3, p4, p5);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001137C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011418);
 
