@@ -54,7 +54,15 @@ extern "C" void func_00044CA8(s32 p) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044DA8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044E60);
+extern "C" void func_00044E60(void *arg0, s32 arg1, s32 arg2) {
+    if (D_00063108 != 0) {
+        func_0002DC5C(arg0 + 0xC);
+        M2C_FIELD(arg0, void **, 0x1C) = arg2;
+        M2C_FIELD(arg0, void **, 0x20) = arg1;
+        func_0002DA7C(arg0 + 4, D_00061C90);
+        func_0002DC98(arg0 + 0xC);
+    }
+}
 
 extern void (*D_0006310C)(void);
 

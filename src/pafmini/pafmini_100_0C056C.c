@@ -440,7 +440,14 @@ extern "C" s32 func_000F3994(void) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F39EC);
+extern "C" s32 func_000F39EC(s32 arg0, s32 arg1) {
+    if (arg1 == 0xFFFF && arg0 == 1) {
+        func_000F38C4(&D_0012B224);
+    }
+    if (arg1 == 0xFFFF && arg0 == 0) {
+        func_000F3928(&D_0012B224);
+    }
+}
 
 void func_000F3A68(void) {
     func_000F39EC(1, 0xFFFF);

@@ -4125,7 +4125,7 @@ extern "C" s32 func_00011748_v100(s32, u8);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
+extern "C" s32 func_00050864(u32, s32 *);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" void func_00008828(s32 *, s32, s32);
@@ -4148,7 +4148,6 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
@@ -4171,7 +4170,6 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
@@ -4180,7 +4178,6 @@ extern "C" s32 func_0004008C(s32, s32);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 #ifdef __cplusplus
@@ -4192,7 +4189,6 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
@@ -4207,7 +4203,6 @@ extern "C" s32 func_0004BBA8(s32, s32, s32);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_00050864(void);
 extern "C" void func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_0004BE54(s32, s32, s32);
@@ -7022,7 +7017,7 @@ s32 func_00034184(s32 arg0, s32 arg1);
 void func_000341C0(struct Unk_func_000341C0_0 *arg0);
 void func_000341DC(s32 arg0);
 void func_000341F8(s32 arg0);
-void func_0003420C(void);
+void func_0003420C(u32, s32 *);
 void func_00034214(s32 arg0);
 void func_00034230(s32 arg0);
 void func_0003424C(s32 arg0);
@@ -7696,5 +7691,36 @@ struct I11F58 { u8 p[0x24]; u8 x24[1]; };
 
 extern "C" s32 sceIoRead(s32, void *, s32);
 extern "C" s64 sceIoLseek(s32, s64, s32);
+
+#if FW_VERSION == 100
+struct VObj1FF50 {
+    virtual s32 v0(s32, s32);
+    virtual s32 v1(s32, s32);
+    virtual s32 v2(s32, s32);
+    virtual s32 v3(s32, s32);
+    virtual s32 v4(s32, s32);
+    virtual s32 v5(s32, s32);
+    virtual s32 v6(s32, s32);
+    virtual s32 v7(s32, s32);
+    virtual s32 v8(s32, s32);
+    virtual s32 v9(s32, s32);
+    virtual s32 v10(s32, s32);
+    virtual s32 v11(s32, s32);
+    virtual s32 v12(s32, s32);
+    virtual s32 v13(s32, s32);
+    virtual u32 v14();
+    virtual s32 v15(s32, s32);
+    virtual s32 v16(s32, s32);
+    virtual s32 v17(s32, s32);
+    virtual s32 v18(s32, s32);
+    virtual s32 v19(s32, s32);
+    virtual s32 v20(s32, s32);
+    virtual s32 v21(s32, s32);
+    virtual s32 v22(s32, s32);
+    virtual s32 v23();
+    virtual s32 v24();
+};
+struct Q1FF50 { u8 pad0[0x7AC]; VObj1FF50 *obj; };
+#endif
 
 #endif
