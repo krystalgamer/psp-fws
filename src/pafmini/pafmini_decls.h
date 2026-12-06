@@ -225,6 +225,7 @@ public:
 class Class_000FF5D8 {
 public:
     s32 unk4;
+    Class_000FF5D8();
     virtual ~Class_000FF5D8();
 };
 #endif
@@ -242,6 +243,7 @@ public:
 /* vtable _ZTV14Class_000D1E30 is data (vptr = label - 8 + 8) */
 class Class_000D1E30 : public Class_000FF5D8 {
 public:
+    Class_000D1E30();
     virtual ~Class_000D1E30();
 };
 #endif
