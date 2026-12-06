@@ -1204,7 +1204,9 @@ s32 sceKernelRegisterUserSpaceIntrStack(s32 arg0, s32 arg1) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/interruptman", sceKernelGetCpuClockCounter);
+u32 sceKernelGetCpuClockCounter(void) {
+    return getCop0Count();
+}
 
 u64 sceKernelGetCpuClockCounterWide(void) {
     s32 oldIntr = sceKernelCpuSuspendIntr();
