@@ -3282,6 +3282,7 @@ public:
 class PSJSObject {
 public:
     /* vtable _ZTV10PSJSObject is data (D_000FEF30 - 8 in 1.00); destructor inline */
+    PSJSObject(PSJSContext const&);
     virtual ~PSJSObject() {}
     virtual int IsClass(unsigned short const*) const;           /* func_0002B094 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;

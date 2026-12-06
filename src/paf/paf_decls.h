@@ -1448,6 +1448,7 @@ public:
    emitted where the vtable is, and inlined in every derived destructor) */
 class PSJSObject {
 public:
+    PSJSObject(PSJSContext const&);
     virtual ~PSJSObject() {}
     virtual int IsClass(unsigned short const*) const;           /* func_0002DCE0 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;

@@ -405,11 +405,10 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022924);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void ctor_func_000229AC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void func_000229AC(int *r, char *c);
 extern "C" void func_000229AC(int *r, char *c) {
     int tmp[3];
-    ctor_func_000229AC(r, c);
+    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
     r[0] = (int)&D_00126170;
     ((void(*)(void *,void *))func_0002742C)(r + 7, tmp);
     ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*(char **)c + 0xEC));
@@ -421,11 +420,10 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000229AC);
 
 #if FW_VERSION < 270
 #if FW_VERSION == 100
-extern "C" void ctor_func_0003B844(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void func_0003B844_s209(int *r, char *c) __asm__("func_0003B844");
 extern "C" void func_0003B844_s209(int *r, char *c) {
     int tmp[3];
-    ctor_func_0003B844(r, c);
+    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
     r[0] = (int)&D_00126170;
     ((void(*)(void *,void *))func_0002742C)(r + 7, tmp);
     ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*(char **)c + 0xEC));
@@ -666,10 +664,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025B8C);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void ctor_00025BF8(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern int D_00126230;
 extern "C" void func_00025BF8(int *self, int *ctx, u8 flag) {
-    ctor_00025BF8(self, ctx);
+    ::new ((void *)(self)) PSJSObject(*(PSJSContext const *)(ctx));
     int c = *ctx;
     self[0] = (int)&D_00126230;
     *(u8 *)(self + 7) = flag;
@@ -682,10 +679,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025BF8);
 
 #if FW_VERSION < 270
 #if FW_VERSION == 100
-extern "C" void ctor_00025C54(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern int D_00126230;
 extern "C" void func_00025C54(int *self, int *ctx, u8 flag) {
-    ctor_00025C54(self, ctx);
+    ::new ((void *)(self)) PSJSObject(*(PSJSContext const *)(ctx));
     int c = *ctx;
     self[0] = (int)&D_00126230;
     *(u8 *)(self + 7) = flag;
@@ -846,9 +842,8 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000260B4);
 #if FW_VERSION < 200
 #if FW_VERSION == 100
 extern char D_0016FCD0[];
-extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void func_0002610C(char *p, void *ctx) {
-    hObjCtor(p, ctx);
+    ::new ((void *)(p)) PSJSObject(*(PSJSContext const *)(ctx));
     *(char **)p = D_0016FCD0;
 }
 #else
@@ -867,7 +862,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", _ZN9PSJSErrorC2ERK11PSJSContext);
 #if FW_VERSION < 201 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void func_00028160(char *p, void *ctx) {
-    hObjCtor(p, ctx);
+    ::new ((void *)(p)) PSJSObject(*(PSJSContext const *)(ctx));
     *(char **)p = D_0016FCD0;
 }
 #else
@@ -1100,10 +1095,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000289CC);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void pc_q2(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern M2C_UNK D_0016FE50;
 extern "C" void func_000266AC(char *t, char *c, int a, float f) {
-    pc_q2(t, c);
+    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
     char *b = *(char **) c;
     *(char **) t = (char *) &D_0016FE50;
     *(int *) (t + 0x1C) = a;
@@ -1117,7 +1111,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000266AC);
 
 #if FW_VERSION == 100
 extern "C" void func_00028A90(char *t, char *c, int a, float f) {
-    pc_q2(t, c);
+    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
     char *b = *(char **) c;
     *(char **) t = (char *) &D_0016FE50;
     *(int *) (t + 0x1C) = a;
@@ -1199,10 +1193,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000293EC);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void pc_q1(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern M2C_UNK D_0016FFC0;
 extern "C" void func_000270CC(char *t, char *c, int a) {
-    pc_q1(t, c);
+    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
     char *b = *(char **) c;
     *(char **) t = (char *) &D_0016FFC0;
     *(int *) (t + 0x1C) = a;
@@ -1215,7 +1208,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000270CC);
 
 #if FW_VERSION == 100
 extern "C" void func_000294A0(char *t, char *c, int a) {
-    pc_q1(t, c);
+    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
     char *b = *(char **) c;
     *(char **) t = (char *) &D_0016FFC0;
     *(int *) (t + 0x1C) = a;
