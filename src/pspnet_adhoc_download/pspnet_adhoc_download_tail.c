@@ -1,0 +1,108 @@
+/* cflags: -O2 -frename-registers */
+/* compiler[271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "pspnet_adhoc_download_decls.h"
+
+#if FW_VERSION == 100
+s32 sceNetAdhocDownloadStopServer(void)
+{
+    if (D_00002390 == 0)
+        return 0x80410C01;
+    if (D_00002394 == NULL)
+        return 0x80410C05;
+    if (D_00002394->state != 5 && D_00002394->state != 1)
+        return 0x80410C07;
+    sceNetAdhocMatchingStop(D_00002394->matchingId);
+    D_00002394->state = 0;
+    D_00002394->unk20 = 0;
+    D_00002394->unk24 = 0;
+    return 0;
+}
+
+s32 sceNetAdhocDownloadDeleteServer(void)
+{
+    s32 ret;
+
+    ret = 0x80410C01;
+    if (D_00002390 == 0)
+        goto end;
+    ret = 0x80410C05;
+    if (D_00002394 == NULL)
+        goto end;
+    ret = 0x80410C07;
+    if (D_00002394->state != 0)
+        goto end;
+    sceNetAdhocMatchingDelete(D_00002394->matchingId);
+    func_000021C4(D_00002394->buf);
+    D_00002394 = NULL;
+    ret = 0;
+end:
+    return ret;
+}
+
+s32 sceNetAdhocDownloadTermServer(void)
+{
+    s32 ret;
+
+    ret = 0;
+    if (D_00002390 == 0)
+        goto end;
+    ret = 0x80410C04;
+    if (D_00002394 != 0)
+        goto end;
+    func_00002118();
+    D_00002390 = 0;
+    ret = 0;
+end:
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadCreateClient);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadGetServerList);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRequestSession);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRecv);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadStopClient);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001950);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_0000158C);
+
+void *func_00001CC8(const u8 *mac)
+{
+    u8 *node;
+
+    for (node = D_00003D64; node != NULL; node = *(u8 **)node) {
+        if (func_00001DD4(node + 0xC, mac, 6) == 0)
+            break;
+    }
+    return node;
+}
+
+typedef struct DlNode {
+    struct DlNode *next;
+} DlNode;
+
+void func_00001D24(DlNode *n) {
+    DlNode *p;
+
+    if (D_00003D64 == NULL) {
+        D_00003D64 = n;
+    } else {
+        for (p = D_00003D64; p->next != NULL; p = p->next)
+            ;
+        p->next = n;
+    }
+    n->next = NULL;
+}
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001D68);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadInitClient);
+
+INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadStartClient);
+#endif
