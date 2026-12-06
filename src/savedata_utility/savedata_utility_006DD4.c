@@ -696,7 +696,26 @@ s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000064D0);
 #endif
 
+#if FW_VERSION == 100
+s32 func_000065A0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
+    u32 v = 0;
+    u32 c = 0;
+    s32 r = func_00017DD0(a0, a1, (s32)&v);
+    if (r < 0) {
+        *out = 0;
+        if (r != 0x80000202) {
+            return r;
+        }
+    }
+    if (v != 0) {
+        c = (v + n - 1) / n;
+    }
+    *out = (m + n - 1) / n - c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000065A0);
+#endif
 
 s32 func_00006650(void *a, s32 *b, s32 c) {
     s32 r = 0x80103008;
