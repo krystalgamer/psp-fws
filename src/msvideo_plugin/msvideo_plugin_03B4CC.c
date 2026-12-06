@@ -96,7 +96,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B6DC);
 extern "C" void q_3A288(void *, void *, u32) __asm__("func_0003A288");
 extern "C" s32 q_2E820(u8 *a0, void *a1) __asm__("func_0002E820");
 extern "C" s32 q_2E820(u8 *a0, void *a1) {
-    register s32 r __asm__("$7") = 0x2003;
+    s32 r = 0x2003;
     u8 *o = *(u8 **)(a0 + 0x24);
     if (o != 0) {
         u32 n = *(u32 *)o;

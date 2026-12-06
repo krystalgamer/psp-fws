@@ -460,7 +460,7 @@ void func_0001C500(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_00020A08(void ***a0, s32 a1, s32 a2, u8 a3) {
-    register s32 r __asm__("$7") = -1;
+    s32 r = -1;
     if (__builtin_expect(a1 == 0, 1)) {
         r = ((s32 (*)(void *, s32, s32))(*a0)[3])(a0, a2, a3);
     }

@@ -114,7 +114,7 @@ s32 func_0003848C(void **arg0) {
 #if FW_VERSION < 250
 #if FW_VERSION == 100
 extern "C" s32 func_000384CC(s32 **a0, s32 *a1) {
-    register s32 r __asm__("$7") = 0x80610103;
+    s32 r = 0x80610103;
     s32 *out = a1;
     if (a0 == 0 || a1 == 0) {
     } else {

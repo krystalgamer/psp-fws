@@ -38,7 +38,7 @@ extern char D_000450B0[], D_00045158[];
 
 s32 func_0003984C(s32 arg0) {
     char *p = (char *) arg0;
-    register char *vt __asm__("$2") = D_000450B0;
+    char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;
     *(char **) p = vt;
@@ -146,7 +146,7 @@ s32 func_0003984C(s32 arg0) {
 
 s32 func_00039AE4(s32 arg0) {
     char *p = (char *) arg0;
-    register char *vt __asm__("$2") = D_000450B0;
+    char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;
     *(char **) p = vt;
