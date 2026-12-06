@@ -281,7 +281,23 @@ int paf::PhWidget::HandleFocusInEvent(paf::PhEvent *e) {
     return SetFocus(e, false);
 }
 
+#if FW_VERSION == 100
+extern "C" int func_000403DC(paf::PhWidget *obj, paf::PhWidget *self);
+static inline paf::PhWidget *wcast(paf::PhWidget *self, paf::PhWidget *p) {
+    return (p != 0 && p->vIsInherit((const char *) self->WidgetType())) ? p : 0;
+}
+int paf::PhWidget::SetDispatch() {
+    paf::PhWidget *o = wcast(this, ((paf::PhWidget *(*)(paf::PhWidget *)) (*(void ***) this)[0x40 / 4])(this));
+    if (o != 0) {
+        if (!func_000403DC(o, this))
+            return 0;
+        return o->SetDispatch();
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11SetDispatchEv);
+#endif
 
 extern "C" s32 func_00040514(paf::PhWidget *w, s32 a, s32 b, s32 c);
 extern "C" int func_0004316C(paf::PhWidget *w, paf::PhEvent *e);
