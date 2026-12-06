@@ -172,18 +172,18 @@ s32 func_00035B14(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003E6F4(void *);
-extern "C" s32 func_00035B88(u8 *a0, s32 *a1);
+extern "C" s32 func_0003E6F4(void *, s32 *, s32);
+extern "C" s32 func_00035B88(u8 *a0, s32 *a1, s32 a2);
 
-extern "C" s32 func_00035B88(u8 *a0, s32 *a1) {
-    register s32 r __asm__("$7") = 0x2003; /* stand-in */
+extern "C" s32 func_00035B88(u8 *a0, s32 *a1, s32 a2) {
+    s32 r = 0x2003;
     if (*(s32 *)(a0 + 0xA0) != 0) {
         u8 *o = *(u8 **)(a0 + 0x294);
         if (o != 0 && *(s32 *)(o + 0x84) == 0) {
             r = 0;
             *a1 = *(s32 *)(a0 + 0xB8);
         } else {
-            r = func_0003E6F4(a0 + 0x178);
+            r = func_0003E6F4(a0 + 0x178, a1, a2);
         }
     }
     return r;
@@ -1259,16 +1259,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D278);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 m_c(char *, u32, s32) __asm__("func_0004B4B0");
+extern "C" s32 m_c(char *, u32) __asm__("func_0004B4B0");
 
 extern "C" s32 func_0004D2A4(char *a0, u32 a1, s32 *a2) {
-    register s32 r __asm__("$6") = 7; /* stand-in */
+    s32 r = 7;
     char *o = *(char **)(a0 + 0x108);
     if (o) {
         u32 t = *(u32 *)o;
         r = 0x2002;
         if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xA0)) {
-            *a2 = m_c(a0 + 0x90, a1 - t, r);
+            *a2 = m_c(a0 + 0x90, a1 - t);
             r = 0;
         }
     }
@@ -1281,16 +1281,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D2A4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 m_d(char *, u32, s32) __asm__("func_0004B4FC");
+extern "C" s32 m_d(char *, u32) __asm__("func_0004B4FC");
 
 extern "C" s32 func_0004D318(char *a0, u32 a1, s32 *a2) {
-    register s32 r __asm__("$6") = 7; /* stand-in */
+    s32 r = 7;
     char *o = *(char **)(a0 + 0x108);
     if (o) {
         u32 t = *(u32 *)(o + 4);
         r = 0x2002;
         if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xC4)) {
-            *a2 = m_d(a0 + 0xB4, a1 - t, r);
+            *a2 = m_d(a0 + 0xB4, a1 - t);
             r = 0;
         }
     }
