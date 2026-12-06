@@ -3789,8 +3789,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DF90);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf7SurfacenwEj(void) {
-    sce_paf_private_malloc2();
+void *paf::Surface::operator new(unsigned int) {
+    return (void *) sce_paf_private_malloc2();
 }
 
 void func_0008E024(void *arg0, void *arg1) {
@@ -3885,8 +3885,9 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
 #endif
 
 #if FW_VERSION == 282
-s16 _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(struct Unk_scePaf_0598FFD6_0 *arg0, s32 arg1) {
-    if (arg1 != 1) {
+s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
+    struct Unk_scePaf_0598FFD6_0 *arg0 = (struct Unk_scePaf_0598FFD6_0 *) this;
+    if (mode != 1) {
         return arg0->unk42;
     }
     return arg0->unk44;
@@ -4049,8 +4050,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A9FDC);
 #endif
 
 #if FW_VERSION == 282
-void _ZN3paf11SurfaceCLUTnwEj(void) {
-    sce_paf_private_malloc2();
+void *paf::SurfaceCLUT::operator new(unsigned int) {
+    return (void *) sce_paf_private_malloc2();
 }
 
 void func_0008FC24(void *arg0, void *arg1) {
@@ -4141,7 +4142,11 @@ void func_000AECC0(void *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AA988);
 
-s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+int paf::Surface::GetPageSize(int cxxp1, int cxxp2, ImageMode cxxp3, ImageOrder cxxp4) {
+    s32 arg0 = cxxp1;
+    s32 arg1 = cxxp2;
+    s32 arg2 = (s32) cxxp3;
+    s32 arg3 = (s32) cxxp4;
     s32 temp_s0;
     s32 var_s2;
 

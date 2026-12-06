@@ -8,6 +8,8 @@
 
 #ifdef __cplusplus
 namespace paf { enum PhTextAttrType {}; }
+enum ImageMode {};
+enum ImageOrder {};
 /* a class returned by value (hidden pointer) whose real type is not known yet: non-POD, so
    it is returned in memory; `new (&local) RetByValue(f())` constructs it in place */
 struct RetByValue {
@@ -55,6 +57,8 @@ public:
     int Unlock();
     enum PageMode {};
     s32 GetActivePage(paf::Surface::PageMode) const;
+    static int GetPageSize(int, int, ImageMode, ImageOrder);
+    static void *operator new(unsigned int);
     int AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const&);
     int Lock();
 };

@@ -2407,8 +2407,7 @@ void func_00022548(void *arg0, s32 arg1) {
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-typedef s32 (*Fn2EBD0b)(void *, s32 *);
-extern "C" s32 func_0002EBD0(void *, void *, s32);
+extern "C" s32 func_0002EBD0(void *, void *);
 extern "C" s32 func_00025A74(void *, s32, s32, s32);
 extern "C" s32 func_00022570(u8 *a, s32 b, s32 c) {
     s32 tmp[4];
@@ -2416,7 +2415,7 @@ extern "C" s32 func_00022570(u8 *a, s32 b, s32 c) {
     s32 r;
     args[0] = b;
     func_000267F4((s32)tmp);
-    r = ((Fn2EBD0b)func_0002EBD0)(&args[0], &args[1]);
+    r = func_0002EBD0(&args[0], &args[1]);
     *(s32 *)(a + 4) = r;
     if (r) return r;
     if (args[1] != 0x1B) return 6;
@@ -2479,7 +2478,7 @@ extern "C" s32 func_000228D8(u8 *a, s32 b, s32 c) {
     s32 r;
     args[0] = b;
     func_000269E0((s32)tmp);
-    r = ((Fn2EBD0b)func_0002EBD0)(&args[0], &args[1]);
+    r = func_0002EBD0(&args[0], &args[1]);
     *(s32 *)(a + 4) = r;
     if (r) return r;
     if (args[1] != 0xB1) return 6;
@@ -3846,16 +3845,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000257E4);
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_0002EBD0(void *, void *, s32);
+extern "C" s32 func_0002EBD0(void *, void *);
 extern "C" s32 func_00025A74(void *, s32, s32, s32);
 
 extern "C" s32 func_000258E8(void *a, s32 b, s32 c) {
     s32 args[2];
-    register s32 r __asm__("$6"); /* stand-in */
+    s32 r;
     args[0] = c;
     r = 0xB;
     if (__builtin_expect(*(s32 *)((u8 *)a + 8) != 0, 1)) {
-        r = func_0002EBD0(&args[0], &args[1], 0xB);
+        r = func_0002EBD0(&args[0], &args[1]);
         if (__builtin_expect(r == 0, 1)) {
             r = 6;
             if (__builtin_expect(args[1] == 0x1B, 1)) r = func_00025A74(a, b, args[0], 0x1B);
@@ -3874,11 +3873,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025968);
 #if FW_VERSION == 100
 extern "C" s32 func_000259F4(void *a, s32 b, s32 c) {
     s32 args[2];
-    register s32 r __asm__("$6"); /* stand-in */
+    s32 r;
     args[0] = c;
     r = 0xB;
     if (__builtin_expect(*(s32 *)((u8 *)a + 8) != 0, 1)) {
-        r = func_0002EBD0(&args[0], &args[1], 0xB);
+        r = func_0002EBD0(&args[0], &args[1]);
         if (__builtin_expect(r == 0, 1)) {
             r = 6;
             if (__builtin_expect(args[1] == 0xB1, 1)) r = func_00025A74(a, b, args[0], 0xB1);
@@ -4001,7 +4000,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025CE4);
 
 #if FW_VERSION < 271
 #if FW_VERSION == 100
-typedef s32 (*Fn2EBD0)(void *, s32 *);
 extern "C" s32 func_00025CF4(s32 a0, s32 a1) {
     s32 n = 0;
     s32 i = 0;
@@ -4009,7 +4007,7 @@ extern "C" s32 func_00025CF4(s32 a0, s32 a1) {
         s32 idx = i++;
         s32 v;
         void *p = func_00025E5C((s32 **)(*(s32 *)(*(s32 *)(a0 + 8) + 0x1C) + 0x10), idx);
-        if (((Fn2EBD0)func_0002EBD0)(p, &v) != 0) return -1;
+        if (func_0002EBD0(p, &v) != 0) return -1;
         n += v == a1;
     }
     return n;
@@ -4573,11 +4571,11 @@ s32 func_00026800(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_0002EBD0(void *, void *, s32);
+extern "C" s32 func_0002EBD0(void *, void *);
 #define PS_PARSE_TAG(NAME, TAG) \
 extern "C" s32 NAME(s32 *t, s32 a1, s32 a2) { \
     s32 w; \
-    s32 r = func_0002EBD0(&a1, &w, a2); \
+    s32 r = func_0002EBD0(&a1, &w); \
     if (r != 0) return r; \
     if (w != TAG) return 2; \
     t[1] = a2; \
@@ -4640,7 +4638,7 @@ s32 func_000268D8(s32 arg0) {
 struct O268E8 { s32 w0; long w4; };
 extern "C" s32 func_000268E8(O268E8 *o, s32 a, s32 b) {
     s32 s4;
-    s32 r = func_0002EBD0(&a, &s4, b);
+    s32 r = func_0002EBD0(&a, &s4);
     if (r != 0) return r;
     if (s4 != 0x10 && s4 != 0xA0) return 2;
     o->w0 = a;

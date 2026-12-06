@@ -1404,7 +1404,18 @@ s32 func_0002F224(void *arg0, s32 arg1) {
     return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0xA);
 }
 
+#if FW_VERSION == 100
+struct R2F23C {
+    volatile s32 lo;
+    s32 hi;
+    R2F23C(s32 a0) : lo(0), hi(func_0002F2E0(a0 + 2)) {}
+};
+extern "C" R2F23C func_0002F23C(s32 a0) {
+    return R2F23C(a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002F23C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002F268(u8 *a0, u32 *a1);

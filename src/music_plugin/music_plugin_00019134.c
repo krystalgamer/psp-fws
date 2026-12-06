@@ -191,7 +191,30 @@ Arr_00019AEC::~Arr_00019AEC() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019B2C);
+extern "C" void func_00019C8C(void *, s32);
+struct V_19B2C { void **d; int n; int cap; };
+struct It_19B2C { void **p; It_19B2C(void **q) : p(q) {} It_19B2C(const It_19B2C &o) : p(o.p) {}
+    int operator-(const It_19B2C &o) const { return p - o.p; }
+    It_19B2C operator+(int n) const { return It_19B2C(p + n); } };
+extern "C" It_19B2C func_00019B2C(V_19B2C *a, const It_19B2C &first, const It_19B2C &last);
+extern "C" It_19B2C func_00019B2C(V_19B2C *a, const It_19B2C &first, const It_19B2C &last) {
+    typedef void *T;
+    It_19B2C b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_00019C8C(a, a->cap - 10);
+    }
+    return It_19B2C(a->d) + f;
+}
 
 extern "C" void func_00019C8C(void *, s32);
 
