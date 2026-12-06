@@ -15,7 +15,7 @@ Class_000643C8::~Class_000643C8() {
     if (M2C_FIELD(this, char **, 0x10)) {
         delete[] M2C_FIELD(this, char **, 0x10);
     }
-    _ZN14Class_000644E8D1Ev((s32) this + 0x1C);
+    (((Class_000644E8 *) ((s32) this + 0x1C)))->Class_000644E8::~Class_000644E8();
     s32 a = M2C_FIELD(this, s32 *, 0xC);
     M2C_FIELD(this, void **, 8) = (void *) &D_000643D8;
     func_000252D4(a);

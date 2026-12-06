@@ -15,6 +15,6 @@ Class_000644C0::~Class_000644C0() {
     if (M2C_FIELD(this, s32 *, 4)) {
         func_00024B68((s32) this);
     }
-    _ZN14Class_000644E8D1Ev((s32) this + 0xC);
+    (((Class_000644E8 *) ((s32) this + 0xC)))->Class_000644E8::~Class_000644E8();
 }
 #endif
