@@ -1966,79 +1966,118 @@ INCLUDE_RODATA("nonmatchings/pafmini_0D1F5C", D_000DEDD0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0D1F5C", D_000DEDDC);
 
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6B98);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0D1F5C", D_0010C14C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6BD8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6BE0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6BEC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6BF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C04);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C10);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C1C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C28);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C34);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C40);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C4C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C58);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C64);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C70);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C7C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C88);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6C94);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CA0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CAC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CB8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CC4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CD0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CDC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CE4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CF0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6CFC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D08);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D14);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D20);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D2C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D38);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D44);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D50);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D5C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0D1F5C", func_000E6D68);
+u16 func_000E6B98(s32 arg0) {
+    u16 r;
+    switch (arg0) {
+    case 0:
+    default:
+        r = 0;
+        break;
+    case 1:
+        r = 2;
+        break;
+    case 2:
+        r = 18;
+        break;
+    case 3:
+        r = 16;
+        break;
+    case 4:
+        r = 15;
+        break;
+    case 5:
+        r = 13;
+        break;
+    case 6:
+        r = 28;
+        break;
+    case 7:
+        r = 37;
+        break;
+    case 8:
+        r = 38;
+        break;
+    case 9:
+        r = 55;
+        break;
+    case 10:
+        r = 2;
+        break;
+    case 11:
+        r = 51;
+        break;
+    case 12:
+        r = 53;
+        break;
+    case 13:
+        r = 54;
+        break;
+    case 14:
+        r = 58;
+        break;
+    case 15:
+        r = 71;
+        break;
+    case 16:
+        r = 40;
+        break;
+    case 17:
+        r = 91;
+        break;
+    case 18:
+        r = 93;
+        break;
+    case 19:
+        r = 94;
+        break;
+    case 20:
+        r = 95;
+        break;
+    case 21:
+        r = 97;
+        break;
+    case 22:
+        r = 0;
+        break;
+    case 23:
+        r = 98;
+        break;
+    case 24:
+        r = 99;
+        break;
+    case 25:
+        r = 100;
+        break;
+    case 26:
+        r = 90;
+        break;
+    case 27:
+        r = 103;
+        break;
+    case 28:
+        r = 110;
+        break;
+    case 29:
+        r = 114;
+        break;
+    case 30:
+        r = 115;
+        break;
+    case 31:
+        r = 128;
+        break;
+    case 32:
+        r = 135;
+        break;
+    case 33:
+        r = 47;
+        break;
+    case 200:
+        r = 391;
+        break;
+    }
+    return r;
+}
 
 extern u16 func_000E6D84(u8 *, u8);
 
