@@ -661,6 +661,8 @@ public:
 /* vtable _ZTV14Class_00044158 is data (vptr = label - 8 + 8) */
 class Class_00044158 {
 public:
+    Class_00044158();
+    Class_00044158(const char *);
     virtual ~Class_00044158();
 };
 #endif
