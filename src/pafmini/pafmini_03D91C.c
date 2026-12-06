@@ -117,9 +117,41 @@ INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1F40);
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E114);
 
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E3BC);
+struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
+struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
+extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
+extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
+extern "C" s32 func_0003E114(void *, void *, void *, s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E458);
+extern "C" s32 func_0003E3BC(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    S08_0001E264 g;
+    func_0001E264(&g, a1, a2);
+    if (g.b != 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    if (func_0003E114(&g, self + 8, self + 4, a3, a4, a5) == 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+    return 1;
+}
+
+extern "C" s32 func_0003E458(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    S08_0001E344 g;
+    func_0001E344(&g, a1, a2);
+    if (g.b != 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    if (func_0003E114(&g, self + 8, self + 4, a4, a5, a6) == 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001D5BC);
 
@@ -164,7 +196,6 @@ extern "C" void func_0001E1F4(S08_0001E1F4 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) g2_1E1F4(o, x, y);
 }
 
-struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void g2_1E264(S08_0001E264 *, int, int) __asm__("func_0001E64C");
 extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
 
@@ -188,7 +219,6 @@ extern "C" void func_0003EB28_h(S08_0003EB28 *o, int x, int y) {
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003EB28_h);
 #endif
 
-struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void g2_1E344(S08_0001E344 *, int, int) __asm__("func_0001E694");
 extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
 
