@@ -819,8 +819,12 @@ namespace paf { class SurfacePool; }
 namespace paf { class PhSRender; }
 namespace paf { class PhEvent; }
 namespace paf { class PhFontStyle; }
+class PSJSValueImpl;
 class PSJSContext {
 public:
+#if FW_VERSION == 100
+    int RegistGlobal(char const*, PSJSValueImpl*);
+#endif
     s32 GetUserData() const;
     s32 SetUserData(void*);
     void SetHeapIsEmptyCallback(void (*)(void*), void*);

@@ -754,7 +754,27 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_0001B34C);
 INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContext4LoadEPK8PSJSFile);
 #endif
 
+#if FW_VERSION == 100
+struct GEntry { char const *name; PSJSValue v; };
+int PSJSContext::RegistGlobal(char const *name, PSJSValueImpl *val) {
+    s32 *c = *(s32 **) this;
+    if (c != 0) {
+        PafArray<GEntry> &arr = *(PafArray<GEntry> *) ((u8 *) c + 0x34);
+        PafPtrIter<GEntry> it(0);
+        for (it = PafPtrIter<GEntry>(arr.data); it != PafPtrIter<GEntry>(arr.data + arr.count); it++) {
+            if (sce_paf_private_strcmp((*it).name, name) == 0) {
+                (*it).v = val;
+                return 1;
+            }
+        }
+    }
+    val->refCount++;
+    val->DecRef();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_016744", _ZN11PSJSContext12RegistGlobalEPKci);

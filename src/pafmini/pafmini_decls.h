@@ -3235,7 +3235,11 @@ class PSJSContext {
 public:
     void operator=(PSJSContext const &);
     void *SetUserData(void*);
+#if FW_VERSION == 100
+    int RegistGlobal(char const*, PSJSValueImpl*);
+#else
     void RegistGlobal(char const*, PSJSValueImpl*);
+#endif
     void *GetUserData() const;
     void Load(PSJSFile const*);
     void RegistStandard();
