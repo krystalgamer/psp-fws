@@ -343,6 +343,16 @@ public:
 /* vtable _ZTV16Class_0005E500_2 is data (vptr = label - 8 + 8) */
 class Class_0005E500_2 : public Class_0005E670 {
 public:
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+    Class_0005E500_2();
     virtual ~Class_0005E500_2();
 };
 #endif
