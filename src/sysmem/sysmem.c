@@ -1692,6 +1692,34 @@ s32 sceKernelFreePartitionMemory(SceUID id) {
     resumeIntr(oldIntr);
     return ret;
 }
+#elif FW_VERSION == 100
+/* the 1.00 export is the permission-checking variant (1.50's func_000038C0) */
+s32 sceKernelFreePartitionMemory(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    s32 res;
+    u32 oldK1 = shiftK1Noreorder();
+    s32 oldIntr = suspendIntr();
+    s32 ret = sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid);
+
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        res = ret;
+        goto out;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        resumeIntr(oldIntr);
+        res = 0x800200D1;
+        goto out;
+    }
+    ret = sceKernelDeleteUID(id);
+    resumeIntr(oldIntr);
+    res = ret;
+out:
+    setK1(oldK1);
+    return res;
+}
 #else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelFreePartitionMemory);
 #endif
