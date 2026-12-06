@@ -63,8 +63,8 @@ void floorf(void) {
     sce_paf_private_floorf();
 }
 
-void acosf(void) {
-    sce_paf_private_acosf();
+float acosf(float x) {
+    return sce_paf_private_acosf(x);
 }
 
 #if FW_VERSION == 100
