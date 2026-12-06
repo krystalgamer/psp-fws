@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags: -Os */
+/* cflags[100]: -O2 -freorder-blocks */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -28,7 +29,20 @@ s32 func_00041D30(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00050974(void *, s32);
+struct O41D5C { u8 pad[0x98]; s32 f98; };
+extern "C" s32 func_00041D5C(O41D5C *o, s32 x) {
+    s32 r = 0;
+    if (o->f98 != 0) {
+        func_0005EBB0(&o->f98);
+        r = func_00050974(&o->f98, x);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041D5C);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -45,6 +59,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041DD4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041F88);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042044);
+#endif
 
 #if FW_VERSION == 100
 struct LNode {
@@ -57,6 +72,7 @@ struct LList {
     u8 pad0C[0x74];
     LNode *head;
 };
+
 extern "C" s32 func_00042278(s32 a, s32 n0) {
     u32 n = n0;
     LList *l = (LList *)a;
@@ -76,9 +92,10 @@ extern "C" s32 func_00042278(s32 a, s32 n0) {
     }
     return (s32)r;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042278);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042278);
 #endif
 
 #if FW_VERSION < 201
@@ -115,7 +132,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042330);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00034834);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_00042410(struct Unk_func_00042410_0 *arg0, u32 arg1, u32 arg2, s32 arg3) {
     s32 var_v1;
 

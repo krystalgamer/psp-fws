@@ -168,7 +168,22 @@ void func_00030B34(s32 arg0) {
     func_0003111C_a(*(s32 *) (arg0 + 4));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00034D10(s32);
+struct O30B50 { u8 pad[4]; s32 f4; s32 f8; };
+extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
+    s32 a = func_00034D10(x);
+    s32 b = ((s32 (*)(s32, s32))func_00031128)(o->f4, a);
+    s32 r = 4;
+    if (b == 0) {
+        r = 0;
+        if (a == 0) o->f8 = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030B50);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030BAC);
 #endif

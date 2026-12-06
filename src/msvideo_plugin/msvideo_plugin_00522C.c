@@ -3527,7 +3527,34 @@ void PArr_0000F20C::PushBack(const s32 &v) {
     this->count = n + 1;
 }
 
+#if FW_VERSION == 100
+struct V_F280 { void **d; int n; int cap; };
+struct It_F280 { void **p; It_F280(void **q) : p(q) {} It_F280(const It_F280 &o) : p(o.p) {}
+    int operator-(const It_F280 &o) const { return p - o.p; }
+    It_F280 operator+(int n) const { return It_F280(p + n); } };
+extern "C" void func_0000F36C(V_F280 *, int);
+extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last);
+extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last) {
+    typedef void *T;
+    It_F280 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0000F36C(a, a->cap - 10);
+    }
+    return It_F280(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F280);
+#endif
 
 #if FW_VERSION == 100
 void PArr_0000F20C::Reserve(s32 n) {
@@ -3946,7 +3973,26 @@ Class_00047050::~Class_00047050() {
     ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0000D6E0(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
+    if (arg1->unk1C == 2) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        switch (arg2) {
+        case 0x1000009:
+            ev.unk8 = 4;
+            break;
+        case 0x100000A:
+            ev.unk8 = 3;
+            break;
+        default:
+            return;
+        }
+        arg0->DoCallBack(0x80001, &ev);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D6E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D79C);
 
@@ -4140,7 +4186,23 @@ Class_000628C0::~Class_000628C0() {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Q10734 { u8 pad0[0x410]; s32 tab[0xE]; };
+extern "C" void func_000110C8(void *, s32, void *);
+extern "C" void func_00010734(s32 key, void *obj, Q10734 *t) {
+    if (((M2C_FIELD(obj, u32 *, 8) >> 8) & 0x80) == 0) {
+        if (t != 0) {
+            s32 idx = -1;
+            for (s32 i = 0; i < 0xE; i++) {
+                if (key == t->tab[i]) { idx = i; break; }
+            }
+            if (idx >= 0) func_000110C8(t, idx, obj);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010734);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000107A0);
 
@@ -6479,7 +6541,51 @@ s32 func_000167BC(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct VObj1FF50 {
+    virtual s32 v0(s32, s32);
+    virtual s32 v1(s32, s32);
+    virtual s32 v2(s32, s32);
+    virtual s32 v3(s32, s32);
+    virtual s32 v4(s32, s32);
+    virtual s32 v5(s32, s32);
+    virtual s32 v6(s32, s32);
+    virtual s32 v7(s32, s32);
+    virtual s32 v8(s32, s32);
+    virtual s32 v9(s32, s32);
+    virtual s32 v10(s32, s32);
+    virtual s32 v11(s32, s32);
+    virtual s32 v12(s32, s32);
+    virtual s32 v13(s32, s32);
+    virtual u32 v14();
+    virtual s32 v15(s32, s32);
+    virtual s32 v16(s32, s32);
+    virtual s32 v17(s32, s32);
+    virtual s32 v18(s32, s32);
+    virtual s32 v19(s32, s32);
+    virtual s32 v20(s32, s32);
+    virtual s32 v21(s32, s32);
+    virtual s32 v22(s32, s32);
+    virtual s32 v23();
+    virtual s32 v24();
+};
+struct Q1FF50 { u8 pad0[0x7AC]; VObj1FF50 *obj; };
+extern "C" s32 func_000167C4(s32 a0, s32 a1, s32 a2) {
+    Q1FF50 *self = (Q1FF50 *)a0;
+    s32 r = 0;
+    if (a2 && a1) {
+        self->obj->v23();
+        s32 t = self->obj->v8(a2, a1);
+        self->obj->v24();
+        if (t) r = 1;
+    } else {
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000167C4);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6505,7 +6611,49 @@ s32 func_00016878(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct VObj200A4 {
+    virtual s32 v0();
+    virtual s32 v1();
+    virtual s32 v2();
+    virtual s32 v3();
+    virtual s32 v4();
+    virtual s32 v5();
+    virtual s32 v6();
+    virtual s32 v7();
+    virtual s32 v8();
+    virtual s32 v9();
+    virtual s32 v10();
+    virtual s32 v11();
+    virtual s32 v12();
+    virtual s32 v13();
+    virtual s32 v14();
+    virtual s32 v15();
+    virtual s32 v16();
+    virtual s32 v17();
+    virtual s32 v18();
+    virtual s32 v19();
+    virtual s32 v20();
+    virtual s32 v21();
+    virtual s32 v22();
+    virtual s32 v23();
+    virtual s32 v24();
+};
+struct Q200A4 { u8 pad0[0x7AC]; VObj200A4 *obj; };
+extern "C" s32 func_00016880(s32 a0, s32 a1) {
+    Q200A4 *self = (Q200A4 *)a0;
+    s32 *out = (s32 *)a1;
+    if (__builtin_expect(out != 0, 1)) {
+        self->obj->v23();
+        s32 r = self->obj->v14();
+        *out = r;
+        self->obj->v24();
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016880);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -6522,7 +6670,20 @@ s32 func_000168F4(void) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_000168FC(s32 a0, s32 a1, s32 a2) {
+    Q1FF50 *self = (Q1FF50 *)a0;
+    s32 r = 1;
+    if (__builtin_expect(a2 != 0, 1)) {
+        self->obj->v23();
+        if (self->obj->v14() >= (u32)a1) r = self->obj->v12(a1, a2);
+        self->obj->v24();
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000168FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000169B8);
 #endif
@@ -7311,23 +7472,41 @@ void func_00013394(s32 a) { func_000121C4(a - 0x38); }
 
 void func_000133B0(s32 a) { func_000121CC(a - 0x38); }
 
+#if FW_VERSION == 100
+void func_000133CC(s32 arg0, s32 arg1, s32 arg2) {
+    func_000167C4(arg0 - 0x38, arg1, arg2);
+}
+#else
 void func_000133CC(s32 arg0) {
     func_000167C4(arg0 - 0x38);
 }
+#endif
 
 void func_000133E8(s32 arg0, s32 arg1, s32 arg2) {
     func_00012288(arg0 - 0x38, arg1, arg2);
 }
 
+#if FW_VERSION == 100
+void func_00013404(s32 arg0, s32 arg1) {
+    func_00016880(arg0 - 0x38, arg1);
+}
+#else
 void func_00013404(s32 arg0) {
     func_00016880(arg0 - 0x38);
 }
+#endif
 
 void func_00013420(s32 a) { func_0001234C(a - 0x38); }
 
+#if FW_VERSION == 100
+void func_0001343C(s32 arg0, s32 arg1, s32 arg2) {
+    func_000168FC(arg0 - 0x38, arg1, arg2);
+}
+#else
 void func_0001343C(s32 arg0) {
     func_000168FC(arg0 - 0x38);
 }
+#endif
 
 void func_00013458(s32 arg0) {
     func_000169B8(arg0 - 0x38);
