@@ -3812,8 +3812,8 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000AC14);
 #if FW_VERSION == 100
 extern "C" void UpdCam_AF6C(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 extern "C" void KillT_AF6C(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
-extern "C" void q_AF6C(char *) __asm__("func_0000AF6C");
-extern "C" void q_AF6C(char *a) {
+
+extern "C" void func_0000AF6C(char *a) {
     char *o = *(char **)(a + 0x24);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;

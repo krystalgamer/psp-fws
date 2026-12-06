@@ -241,8 +241,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000369B0);
 
 #if FW_VERSION == 100
 extern "C" s32 vshVaudioChRelease(void);
-extern "C" s32 q_36A38(u8 *) __asm__("func_00036A38");
-s32 q_36A38(u8 *a) {
+
+s32 func_00036A38(u8 *a) {
     s32 r = 0;
     ((CMutex *)(a + 0x44))->Lock();
     if (a[0x5C] != 0) {

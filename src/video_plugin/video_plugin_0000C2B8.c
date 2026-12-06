@@ -354,7 +354,6 @@ extern "C" void func_0000DAD0(char *self, s32 code) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DBAC);
 
-extern "C" void func_DDF8_a(s32, s32) __asm__("func_0000DDF8");
 typedef s32 (*VFAC_DD80)(void *);
 typedef void (*VFB0_DD80)(void *);
 extern "C" void func_0000DD80(s32 a0, s32 a1);
@@ -363,7 +362,7 @@ void func_0000DD80(s32 a0, s32 a1) {
     void **o = *(void ***)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
         if (((VFAC_DD80)(*(void ***)o)[0xAC / 4])(o) == 0) {
-            func_DDF8_a(a0, a1);
+            func_0000DDF8(a0, a1);
             void **q = *(void ***)(a0 + 8);
             register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_DD80)vt[0xB0 / 4])(q);
@@ -1997,10 +1996,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000160E0);
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001629C);
 
 extern "C" void h3_a(s32) __asm__("func_00005884");
-extern "C" void h3_b(void) __asm__("func_00011CA8");
 
 extern "C" void func_00016348(void) {
-    h3_b();
+    func_00011CA8();
     if (D_00045B60 != 0) h3_a(D_00045B60);
 }
 
