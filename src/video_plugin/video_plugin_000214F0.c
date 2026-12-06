@@ -809,7 +809,9 @@ s32 func_00021670(s32 arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021670);
+s32 func_00021670(s32 a) {
+    return *(volatile s32 *)(a + 0x918);
+}
 #endif
 
 #if FW_VERSION == 103
