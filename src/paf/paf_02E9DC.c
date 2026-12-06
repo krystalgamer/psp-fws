@@ -409,11 +409,10 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FC94);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int g2CF54(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
 extern "C" int func_0002FCE0(int *p, int *n, void *out) {
     int *ctx = (int *)p[6];
     int key = n[0];
-    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return g2CF54(p, n, out);
+    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return (int)(((PSJSObject *)(p))->PSJSObject::GetAttr(*(psjsname const *)(n), (PSJSValue *)(out)));
     if (out) {
         int *q = (int *)p[7];
         ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(ctx), (int)(q ? q[1] : 0)))));
@@ -1151,7 +1150,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030598);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void ds3068C(void *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 extern "C" void func_0003068C(int *);
 extern "C" void func_0003068C(int *v) {
     int t = v[1];
@@ -1159,7 +1157,7 @@ extern "C" void func_0003068C(int *v) {
         int *s = (int *) v[2];
         if (s) {
             register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
-            if (im) ds3068C(im);
+            if (im) ((psjsstring_impl *)(im))->DecRef();
             func_00031D4C((void *) s);
         }
     } else if (t == 9) {
@@ -1281,7 +1279,6 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00126B44);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern "C" void ds30728(void *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 extern "C" void x30728(int *) __asm__("func_00030728");
 extern "C" void x30728(int *v) {
     int t = v[1];
@@ -1289,7 +1286,7 @@ extern "C" void x30728(int *v) {
         int *s = (int *) v[2];
         if (s) {
             register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
-            if (im) ds30728(im);
+            if (im) ((psjsstring_impl *)(im))->DecRef();
             func_00031D4C((void *) s);
         }
     } else if (t == 9) {

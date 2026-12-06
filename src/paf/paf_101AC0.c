@@ -693,7 +693,6 @@ extern char D_001990E8[];
 extern char k3_75238[] __asm__("D_00199128");
 extern char k4_75238[] __asm__("D_0016EE58");
 extern char k5_75238[] __asm__("D_00199C78");
-extern "C" void dl_75238(void *) __asm__("_ZdlPv");
 extern "C" void func_001038BC(O_75238 *t);
 extern "C" void func_001038BC(O_75238 *t) {
     void **b = &t->vt20;
@@ -706,7 +705,7 @@ extern "C" void func_001038BC(O_75238 *t) {
     *b = k3_75238;
     t->vt0 = k5_75238;
     t->vt8 = k4_75238;
-    dl_75238(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001038BC);
@@ -842,7 +841,6 @@ extern char D_001990E8[];
 extern char k3_755C0[] __asm__("D_00199128");
 extern char k4_755C0[] __asm__("D_0016EE58");
 extern char k5_755C0[] __asm__("D_00199C78");
-extern "C" void dl_755C0(void *) __asm__("_ZdlPv");
 extern "C" void func_00103C44(O_755C0 *t);
 extern "C" void func_00103C44(O_755C0 *t) {
     void **b = &t->vt20;
@@ -855,7 +853,7 @@ extern "C" void func_00103C44(O_755C0 *t) {
     *b = k3_755C0;
     t->vt0 = k5_755C0;
     t->vt8 = k4_755C0;
-    dl_755C0(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103C44);

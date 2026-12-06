@@ -2530,7 +2530,6 @@ extern "C" void func_0005B154(char *self) {
     x5B154d(self);
 }
 
-extern "C" void x5B1F0f(void *) __asm__("_ZdlPv");
 extern char x5B1F0b[] __asm__("D_000D1930");
 extern "C" void x5B1F0d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B1F0(char *self);
@@ -2545,7 +2544,7 @@ extern "C" void func_0005B1F0(char *self) {
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
     *(char **)(self + 0x348) = x5B1F0b;
     x5B1F0d(self);
-    x5B1F0f(self);
+    ::operator delete((void *)(self));
 }
 
 INCLUDE_RODATA("nonmatchings/pafmini_04B6BC", D_000D8450);

@@ -16,9 +16,8 @@ void func_0002743C(struct Unk_func_0002743C_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-void fr0002744C_(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 extern "C" void func_0002744C(s32 *p);
-void func_0002744C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } fr0002744C_(q); } }
+void func_0002744C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] - 1; i >= 0; i--) { } PSJSHeap::private_free((void *)(q)); } }
 #else
 INCLUDE_ASM("nonmatchings/paf_02742C", func_0002744C);
 #endif

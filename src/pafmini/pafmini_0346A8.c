@@ -1348,7 +1348,6 @@ Class_000D7588::~Class_000D7588() {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E8D0);
 
 #if FW_VERSION == 100
-extern "C" void *nw__0003E954(unsigned) __asm__("_Znwj");
 extern "C" void *rc__0003E954(void *, void *) __asm__("func_0000AC60");
 extern "C" int sceDisplaySetMode(int, int, int);
 extern "C" void e__0003E954(void *) __asm__("func_0003EA60");
@@ -1357,7 +1356,7 @@ extern "C" void func_0003E954(char **t);
 
 extern "C" void func_0003E954(char **t) {
     *t = Dq_75B0_0003E954;
-    void *p = nw__0003E954(0x7C);
+    void *p = (void *)(::operator new((unsigned int)(0x7C)));
     func_000A80E4(p, 0x1E0, 0x110, 3, 2, 0x64, 0);
     rc__0003E954(((char*)&D_000E17B4), p);
     sceDisplaySetMode(0, 0x1E0, 0x110);

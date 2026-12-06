@@ -204,7 +204,6 @@ INCLUDE_RODATA("nonmatchings/paf_01C97C", D_00126064);
 
 #if FW_VERSION == 100
 struct SI_ayD1Ev;
-extern "C" void fr_ayD1Ev(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 struct Arr_ayD1Ev { SI_ayD1Ev **p; s32 n; };
 extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) __asm__("_ZN14PSJSValueArrayD1Ev");
 extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) {
@@ -220,7 +219,7 @@ extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) {
                 o = i * 4;
             } while (i >= 0);
         }
-        fr_ayD1Ev(p);
+        PSJSHeap::private_free((void *)(p));
     }
 }
 #else
@@ -235,8 +234,6 @@ void func_000272A0(struct Unk_func_000272A0_0 *arg0) {
 
 #if FW_VERSION == 100
 struct SI_020D38;
-extern "C" void dec_020D38(SI_020D38 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
-extern "C" void fr_020D38(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 struct Arr_020D38 { SI_020D38 **p; s32 n; };
 extern "C" void func_000272B0(Arr_020D38 *a);
 extern "C" void func_000272B0(Arr_020D38 *a) {
@@ -248,11 +245,11 @@ extern "C" void func_000272B0(Arr_020D38 *a) {
             do {
                 SI_020D38 *s = *(SI_020D38 **)((u8 *)p + o);
                 i--;
-                if (__builtin_expect(s != 0, 0)) { dec_020D38(s); p = a->p; }
+                if (__builtin_expect(s != 0, 0)) { ((psjsstring_impl *)(s))->DecRef(); p = a->p; }
                 o = i * 4;
             } while (i >= 0);
         }
-        fr_020D38(p);
+        PSJSHeap::private_free((void *)(p));
     }
 }
 #else
@@ -268,7 +265,6 @@ void func_00027324(struct Unk_func_00027324_0 *arg0) {
 #if FW_VERSION == 100
 struct SI_020DBC;
 extern "C" void dec_020DBC(SI_020DBC *) __asm__("_ZN13psjsname_impl6DecRefEv");
-extern "C" void fr_020DBC(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 struct Arr_020DBC { SI_020DBC **p; s32 n; };
 extern "C" void func_00027334(Arr_020DBC *a);
 extern "C" void func_00027334(Arr_020DBC *a) {
@@ -284,7 +280,7 @@ extern "C" void func_00027334(Arr_020DBC *a) {
                 o = i * 4;
             } while (i >= 0);
         }
-        fr_020DBC(p);
+        PSJSHeap::private_free((void *)(p));
     }
 }
 #else
@@ -299,7 +295,6 @@ void func_000273A8(struct Unk_func_000273A8_0 *arg0) {
 
 #if FW_VERSION == 100
 struct SI_020E40;
-extern "C" void fr_020E40(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 struct E_020E40 { s32 a; SI_020E40 *s; }; struct Arr_020E40 { E_020E40 *p; s32 n; };
 extern "C" void fn_020E40(Arr_020E40 *a) __asm__("func_000273B8");
 extern "C" void fn_020E40(Arr_020E40 *a) {
@@ -315,7 +310,7 @@ extern "C" void fn_020E40(Arr_020E40 *a) {
                 o = i * 8;
             } while (i >= 0);
         }
-        fr_020E40(p);
+        PSJSHeap::private_free((void *)(p));
     }
 }
 #else

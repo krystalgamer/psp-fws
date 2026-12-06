@@ -2085,7 +2085,6 @@ extern char k2_8B1B8[] __asm__("D_000D7548");
 extern char k3_8B1B8[] __asm__("D_000D7588");
 extern char k4_8B1B8[] __asm__("D_000D1930");
 extern char k5_8B1B8[] __asm__("D_000D80D8");
-extern "C" void dl_8B1B8(void *) __asm__("_ZdlPv");
 extern "C" void func_0008B1B8(O_8B1B8 *t);
 extern "C" void func_0008B1B8(O_8B1B8 *t) {
     void **b = &t->vt20;
@@ -2098,7 +2097,7 @@ extern "C" void func_0008B1B8(O_8B1B8 *t) {
     *b = k3_8B1B8;
     t->vt0 = k5_8B1B8;
     t->vt8 = k4_8B1B8;
-    dl_8B1B8(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B1B8);
@@ -2266,7 +2265,6 @@ extern char k2_8B4CC[] __asm__("D_000D7548");
 extern char k3_8B4CC[] __asm__("D_000D7588");
 extern char k4_8B4CC[] __asm__("D_000D1930");
 extern char k5_8B4CC[] __asm__("D_000D80D8");
-extern "C" void dl_8B4CC(void *) __asm__("_ZdlPv");
 extern "C" void func_0008B4CC(O_8B4CC *t);
 extern "C" void func_0008B4CC(O_8B4CC *t) {
     void **b = &t->vt20;
@@ -2279,7 +2277,7 @@ extern "C" void func_0008B4CC(O_8B4CC *t) {
     *b = k3_8B4CC;
     t->vt0 = k5_8B4CC;
     t->vt8 = k4_8B4CC;
-    dl_8B4CC(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B4CC);
@@ -2824,7 +2822,6 @@ extern char k2_75238[] __asm__("D_000D7548");
 extern char k3_75238[] __asm__("D_000D7588");
 extern char k4_75238[] __asm__("D_000D1930");
 extern char k5_75238[] __asm__("D_000D80D8");
-extern "C" void dl_75238(void *) __asm__("_ZdlPv");
 extern "C" void func_00075238(O_75238 *t);
 extern "C" void func_00075238(O_75238 *t) {
     void **b = &t->vt20;
@@ -2837,7 +2834,7 @@ extern "C" void func_00075238(O_75238 *t) {
     *b = k3_75238;
     t->vt0 = k5_75238;
     t->vt8 = k4_75238;
-    dl_75238(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00075238);
@@ -2967,7 +2964,6 @@ extern char k2_755C0[] __asm__("D_000D7548");
 extern char k3_755C0[] __asm__("D_000D7588");
 extern char k4_755C0[] __asm__("D_000D1930");
 extern char k5_755C0[] __asm__("D_000D80D8");
-extern "C" void dl_755C0(void *) __asm__("_ZdlPv");
 extern "C" void func_000755C0(O_755C0 *t);
 extern "C" void func_000755C0(O_755C0 *t) {
     void **b = &t->vt20;
@@ -2980,7 +2976,7 @@ extern "C" void func_000755C0(O_755C0 *t) {
     *b = k3_755C0;
     t->vt0 = k5_755C0;
     t->vt8 = k4_755C0;
-    dl_755C0(t);
+    ::operator delete((void *)(t));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000755C0);
