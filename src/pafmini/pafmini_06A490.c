@@ -725,7 +725,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 
 #if FW_VERSION == 100
-extern "C" int hKey6C5C8(void *, void *) __asm__("_ZN3paf9PhHandler18HandleKeycodeEventEPNS_7PhEventE");
 extern "C" void hSU6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE");
 extern "C" void hSD6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE");
 int h6C5C8(char *self, char *ev) __asm__("func_0006C5C8");
@@ -777,7 +776,7 @@ int h6C5C8(char *self, char *ev) {
             break;
         }
     }
-    hKey6C5C8(self, ev);
+    ((paf::PhHandler *)(self))->HandleKeycodeEvent((paf::PhEvent *)(ev));
     return 1;
 }
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9744);
