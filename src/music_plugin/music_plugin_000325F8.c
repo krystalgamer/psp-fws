@@ -7,9 +7,23 @@
 extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_000325F8);
-
 extern "C" s32 D_0005E618;
+void func_000325F8(void *a0) {
+    char *arg0 = (char *)a0;
+    s32 *p;
+    s32 v;
+    func_0003245C(arg0);
+    *(char **)arg0 = (char *)&D_0005E618;
+    *(s32 *)(arg0 + 0x80) = 1;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema((char *)&D_0005E5A8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x84) = p;
+}
+
+
 void func_0003266C(void *a0) {
     char *arg0 = (char *)a0;
     s32 *p;
@@ -79,9 +93,53 @@ INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00032CF8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033488);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033648);
+struct V_33734 { void **d; int n; int cap; };
+struct It_33734 { void **p; It_33734(void **q) : p(q) {} It_33734(const It_33734 &o) : p(o.p) {}
+    int operator-(const It_33734 &o) const { return p - o.p; }
+    It_33734 operator+(int n) const { return It_33734(p + n); } };
+extern "C" void func_0001B324(void *, s32);
+extern "C" It_33734 func_00033648(V_33734 *a, const It_33734 &first, const It_33734 &last);
+extern "C" It_33734 func_00033648(V_33734 *a, const It_33734 &first, const It_33734 &last) {
+    typedef void *T;
+    It_33734 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0001B324(a, a->cap - 10);
+    }
+    return It_33734(a->d) + f;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033734);
+
+extern "C" void func_0001B3E4(void *, s32);
+extern "C" void func_0001B3E4(void *, s32);
+extern "C" It_33734 func_00033734(V_33734 *a, const It_33734 &first, const It_33734 &last);
+extern "C" It_33734 func_00033734(V_33734 *a, const It_33734 &first, const It_33734 &last) {
+    typedef void *T;
+    It_33734 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0001B3E4(a, a->cap - 10);
+    }
+    return It_33734(a->d) + f;
+}
 
 Class_0005E670::Class_0005E670() {
     this->unk58 = 0;
