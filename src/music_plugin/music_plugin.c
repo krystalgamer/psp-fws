@@ -101,7 +101,7 @@ void func_00000318(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0005AF74)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) 0);
     }
 }
 
@@ -356,7 +356,7 @@ void func_00000318(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0000206C)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, func_00000F04);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) func_00000F04);
     }
 }
 #endif
@@ -367,7 +367,7 @@ void func_00000318(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0000206C)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) 0);
     }
 }
 #endif
@@ -476,7 +476,7 @@ void func_00000F04(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, NULL);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) NULL);
     }
 }
 #endif
@@ -487,7 +487,7 @@ void func_00000F04(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, 0);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) 0);
     }
 }
 
@@ -500,7 +500,7 @@ void func_00001000(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, func_00000F20);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) func_00000F20);
     }
 }
 #endif
@@ -525,7 +525,7 @@ void func_00001074(void) {
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
     if (temp_v0 != 0) {
-        _ZN3paf4View6UnloadEPS0_PFvPKcE(temp_v0, func_00001140);
+        paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) func_00001140);
     }
 }
 #endif
