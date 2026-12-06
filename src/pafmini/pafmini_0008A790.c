@@ -116,8 +116,9 @@ extern "C" Mat4Ops func_0008B1D8(const Mat4Ops &a, float f) {
     return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
 }
 
+extern "C" vec4 func_0008B54C(const Mat4Ops &m, const float *v, float w);
 extern "C" void *func_0008B328_s92(void *o) __asm__("func_0008B328");
-extern "C" void *func_0008B328_s92(void *o) { func_0008B54C(1.0f); return o; }
+extern "C" void *func_0008B328_s92(void *o) { ((void(*)(float))func_0008B54C)(1.0f); return o; }
 
 extern "C" void g_0008B358(char *, char *) __asm__("func_0008A568");
 extern "C" char *func_0008B358(char *d, char *s);
@@ -156,13 +157,23 @@ extern "C" void *func_0008B4D4(void *self, float f) {
     return self;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B54C);
+extern "C" vec4 func_0008B54C(const Mat4Ops &m, const float *v, float w) {
+    return m.r0 * v[0] + m.r1 * v[1] + m.r2 * v[2] + m.r3 * w;
+}
 
 extern "C" void *func_0008B630(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_0008B54C)(r, b, v, ((float *) v)[3]); return r; }
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B65C);
+extern "C" vec4 func_0008B65C(const Mat4Ops &m, const float *v, float w) {
+    vec4 t = func_0008B54C(m, v, w);
+    float tw = t.w;
+    if (tw != 0.0f) {
+        tw = 1.0f / tw;
+        return vec4(t.x * tw, t.y * tw, t.z * tw, tw);
+    }
+    return t;
+}
 
-extern "C" void *func_0008B6F4(void *r, s32 b, void *v) { func_0008B65C(r, b, v, ((float *) v)[3]); return r; }
+extern "C" void *func_0008B6F4(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_0008B65C)(r, b, v, ((float *) v)[3]); return r; }
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B720);
 
@@ -307,11 +318,25 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C718);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C7A8);
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C880);
+struct Mat4Persp {
+    vec4 r0, r1, r2, r3;
+    Mat4Persp(float t, float aspect, float a, float b) : r0(1.0f / t / aspect, 0.0f, 0.0f, 0.0f), r1(0.0f, 1.0f / t, 0.0f, 0.0f), r2(0.0f, 0.0f, (b + a) / (a - b), -1.0f), r3(0.0f, 0.0f, (b + b) * a / (a - b), 0.0f) {}
+};
+
+extern "C" Mat4Persp func_0008C880(float t, float aspect, float a, float b) {
+    return Mat4Persp(t, aspect, a, b);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C908);
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C9C4);
+struct Mat4Ortho {
+    vec4 r0, r1, r2, r3;
+    Mat4Ortho(float l, float r, float b, float t, float n, float f) : r0(1.0f / (r - l) * 2.0f, 0.0f, 0.0f, 0.0f), r1(0.0f, 1.0f / (t - b) * 2.0f, 0.0f, 0.0f), r2(0.0f, 0.0f, 1.0f / (f - n) * -2.0f, 0.0f), r3(-(r + l) * (1.0f / (r - l)), -(t + b) * (1.0f / (t - b)), -(f + n) * (1.0f / (f - n)), 1.0f) {}
+};
+
+extern "C" Mat4Ortho func_0008C9C4(float l, float r, float b, float t, float n, float f) {
+    return Mat4Ortho(l, r, b, t, n, f);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CA74);
 

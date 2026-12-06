@@ -11025,7 +11025,6 @@ extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);
 extern void func_00153164(void);
 extern void func_00152E8C(void);
-extern void func_00119BD0(void);
 s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
 
 extern char D_00199230[];
