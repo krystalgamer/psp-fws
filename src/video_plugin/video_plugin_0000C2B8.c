@@ -3346,9 +3346,27 @@ void func_0001DB4C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DB58);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001DC44(Class_00043250 *t, s32 a, s32 b, s32 c, s32 d, S40 e) {
+    t->v46();
+    s32 r = t->v26(a, b, c, d, e);
+    t->v47();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DC44);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001DD24(Class_00043250 *t, s32 a, s32 b, s32 c, s32 d, S40 e) {
+    t->v46();
+    s32 r = t->v27(a, b, c, d, e);
+    t->v47();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DD24);
+#endif
 
 s32 func_0001DE04(s32 arg0) {
     s32 temp_s1;
@@ -3429,7 +3447,16 @@ s32 func_0001E12C(s32 arg0) {
     return temp_s1;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001E188(Class_00043250 *t, S40 a) {
+    t->v46();
+    s32 r = t->v37(a);
+    t->v47();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001E188);
+#endif
 
 s32 func_0001E234(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;

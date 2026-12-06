@@ -758,11 +758,102 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8) */
-class Class_00043250 : public Class_00044158 {
-public:
-    virtual ~Class_00043250();
+struct S40 { s32 w[10]; };
+
+/* the sub-object at Class_00043250::m40 (a state machine driven by func_000375EC etc.) */
+struct Class_00043250_Sub {
+    u8 pad00[0xE8];
+    s32 mE8;
+    u8 padEC[0x20];
+    s32 m10C;
+    u8 pad110[0x724 - 0x110];
 };
+
+/* the object at Class_00043250::m764 */
+class Class_00043250_Hdl {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual s32 v7(s32, s32);
+};
+
+/* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8); a second vtable (this - 0x38) holds the thunks */
+class Class_00043250 {
+public:
+    u8 pad04[0x3C];
+    Class_00043250_Sub m40;
+    Class_00043250_Hdl *m764;
+    u8 pad768[0xC];
+    s32 m774;
+    u8 pad778[0x58];
+    u8 m7D0;
+    u8 pad7D1[0x14F];
+    s32 m920;
+    virtual void v0();
+    virtual ~Class_00043250();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 v6(s32, s32, s32, s32, S40);
+    virtual s32 v7(s32, s32, s32, s32, S40);
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual s32 v26(s32, s32, s32, s32, S40);
+    virtual s32 v27(s32, s32, s32, s32, S40);
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual s32 v37(S40);
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+};
+extern "C" s32 func_0001DC44(Class_00043250 *, s32, s32, s32, s32, S40);
+extern "C" s32 func_00037684(Class_00043250_Sub *);
+extern "C" s32 func_0003772C(Class_00043250_Sub *);
+extern "C" s32 func_0001E188(Class_00043250 *, S40);
+extern "C" const S40 D_0004321C;
+extern "C" void func_00020774(Class_00043250 *, s32);
+extern "C" s32 func_0001F1F8(Class_00043250 *, s32);
+extern "C" s32 func_000375EC(u8 *);
+extern "C" void func_0002091C(Class_00043250 *);
+extern "C" s32 func_0001DD24(Class_00043250 *, s32, s32, s32, s32, S40);
+extern "C" void func_0001F088(Class_00043250 *, u8);
+extern "C" void func_0001F2E8(Class_00043250 *, u8);
 #endif
 
 #ifdef __cplusplus
@@ -1623,106 +1714,65 @@ extern "C" void func_000350D0(s32);
 
 extern "C" s32 func_0001CF80(void);
 
-struct S40 { s32 w[10]; };
-extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
 
-extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
-extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
 
-extern "C" void func_0001DC44(s32, s32, s32, s32, s32, S40);
-extern "C" void func_0001DD24(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E584(s32, s32, s32, s32, s32, S40);
 extern "C" void func_0001E9DC(s32, s32, s32, s32, s32, S40);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" s32 func_0001DEBC(s32, u8);
 extern "C" s32 func_0001DFE0(s32, u8);
-extern "C" s32 func_0001F088(s32, u8);
-extern "C" s32 func_0001F2E8(s32, u8);
 
 extern "C" int sce_paf_private_atoi(const char *);
 
@@ -3176,7 +3226,6 @@ void func_0001F0F4(s32 **arg0);
 s32 func_0001F0FC(s32, s32);
 void func_0001F12C(s32 **arg0);
 void func_0001F164(void **arg0);
-s32 func_0001F1F8(s32, s32);
 s32 func_0001F364(s32, s32, s32);
 s32 func_0001F590(s32, s32, s32);
 s32 func_0001F6B8(s32 arg0);
