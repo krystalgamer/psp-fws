@@ -160,7 +160,32 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024670", D_00064400);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024670", D_00064420);
 
 
+#if FW_VERSION == 100
+struct TaskParam24A8C { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
+extern "C" s32 func_00025E50(TaskParam24A8C *);
+
+bool CThread::Start(const char *name, int stack) {
+    mutex.Lock();
+    if (task == 0) {
+        TaskParam24A8C p;
+        p.w0 = (s32) this;
+        p.name = (s32) name;
+        p.entry = (s32) func_00024A58;
+        p.prio = 0x10;
+        p.stack = stack;
+        p.out = &task;
+        if (func_00025E50(&p) != 0) {
+            func_000267E4((s32) __PRETTY_FUNCTION__, (s32) "../video_plugin/VideoCore/Shell/System/CThread.cpp", 0x32, (s32) "task start error!\n");
+        }
+        func_000261A4(task);
+    }
+    func_00024C48((s32) this, 0);
+    mutex.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024A8C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000260B8(s32);

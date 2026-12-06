@@ -169,6 +169,17 @@ public:
     u8 unk0[0x20];
 };
 
+#if FW_VERSION == 100
+class CThread {
+public:
+    bool Start(const char *name, int stack);
+    s32 vptr_pad;
+    s32 task;
+    s32 unk8;
+    CMutex mutex;
+};
+#endif
+
 /* owners of a CMsgQue: post-a-message methods (classes not identified yet) */
 class VidQueOwner_14 {
 public:

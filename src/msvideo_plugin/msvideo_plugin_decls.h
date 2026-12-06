@@ -6654,7 +6654,18 @@ void func_000249F4(s32 arg0);
 void func_00024A10(s32 arg0);
 void func_00024A2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00024A84(void);
+#if FW_VERSION == 100
+class CThread {
+public:
+    bool Start(const char *name, int stack);
+    s32 vptr_pad;
+    s32 task;
+    s32 unk8;
+    CMutex mutex;
+};
+#else
 s32 func_00024A8C(s32, s32, s32);
+#endif
 s32 func_00024B68(s32 *a0);
 s32 func_00024C20(struct Unk_func_00024C20_0 *arg0);
 s32 func_00024C40(void);

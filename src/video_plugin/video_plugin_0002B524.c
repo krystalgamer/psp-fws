@@ -234,7 +234,32 @@ void func_0002C22C(void) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440B8);
 
+#if FW_VERSION == 100
+struct TaskParam2C234 { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
+extern "C" s32 func_0002D5D0(TaskParam2C234 *);
+
+bool CThread::Start(const char *name, int stack) {
+    mutex.Lock();
+    if (task == 0) {
+        TaskParam2C234 p;
+        p.w0 = (s32) this;
+        p.name = (s32) name;
+        p.entry = (s32) func_0002C200;
+        p.prio = 0x10;
+        p.stack = stack;
+        p.out = &task;
+        if (func_0002D5D0(&p) != 0) {
+            func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) "VideoCore/Shell/System/CThread.cpp", 0x32, (M2C_UNK *) "task start error!\n");
+        }
+        func_0002D914(task);
+    }
+    func_0002C3F0((s32) this, 0);
+    mutex.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C234);
+#endif
 
 s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { ((void (*)(s32))func_0002D828)(o); a[1] = 0; r = 1; } return r; }
 
