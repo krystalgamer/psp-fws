@@ -350,7 +350,30 @@ INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A51C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A5C4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_0001A66C);
+extern "C" void func_0001AEFC(void *arr, const s32 *v);
+extern "C" void func_0001AF70(void *arr, const s32 *v);
+extern "C" s32 func_0001A66C(u8 *arg0, s32 *arg1) {
+    s32 tmp;
+    s32 tmp2;
+    if (arg1 == 0) {
+        return 0x80070057;
+    }
+    switch (arg1[1]) {
+    case 1:
+        tmp = (s32)arg1;
+        func_0001AEFC(arg0 + 0x5C, &tmp);
+        break;
+    case 2:
+        tmp2 = (s32)arg1;
+        func_0001AF70(arg0 + 0x6C, &tmp2);
+        break;
+    case 0:
+    default:
+        return 0x8000FFFF;
+    }
+    func_0001A1FC(arg1, arg0);
+    return 0;
+}
 
 u32 func_0001A708(void) {
     return 0x80004001;
