@@ -172,7 +172,20 @@ extern "C" s32 func_00005F3C(void *arg0, s32 arg1) {
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005FCC);
+extern "C" void func_00004670(void *, void *, s32);
+extern const float D_00020C98;
+extern "C" void func_00004670(void *, void *, s32);
+extern "C" void func_00005FCC(s32 a0, s32 a1) {
+    void *arg0 = (void *) a0;
+    paf::PhWidget *w = (paf::PhWidget *) a1;
+    void *t = M2C_FIELD(w, void **, 0x1CC);
+    func_00004670(t, M2C_FIELD(arg0, void **, 0x38), 1);
+    w->KillTimerCB(0x64);
+    w->KillTimerCB(0x6E);
+    M2C_FIELD(arg0, s32 *, 0x54) = -1;
+    w->SetTimeout(0x6E, D_00020C98, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000060B4, arg0);
+}
+extern const float D_00020C98 = 400.0f;
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 
