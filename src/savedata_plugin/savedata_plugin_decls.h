@@ -3308,5 +3308,7 @@ extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
 extern "C" s32 func_00009B3C(void *o);
 
+extern "C" s32 func_0000A324(void *self, s32 a, s32 b);
+
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);

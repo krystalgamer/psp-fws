@@ -794,7 +794,35 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000A324(void *self, s32 a, s32 b) {
+    u8 buf[0x30];
+    s32 r;
+    r = func_00014D5C(a, b, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    if (M2C_FIELD(self, u8 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, u8 **, 0xC);
+    }
+    M2C_FIELD(self, u8 **, 0xC) = new u8[0x34];
+    if (M2C_FIELD(self, u8 **, 0xC) == 0) {
+        return -100;
+    }
+    sce_paf_private_memcpy(M2C_FIELD(self, u8 **, 0xC), buf, 0x20);
+    sce_paf_private_memset(M2C_FIELD(self, u8 **, 0xC) + 0x20, 0, 0x10);
+    M2C_FIELD(self, s32 *, 8) = 1;
+    M2C_FIELD(self, u8 **, 0x10) = M2C_FIELD(self, u8 **, 0xC);
+    if (func_0000AA28((s32) buf) == 0) {
+        return 0x80102101;
+    }
+    func_00014358((const char *) buf, M2C_FIELD(self, u8 **, 0xC) + 0x20);
+    M2C_FIELD(self, u8 *, 5) = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A324);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

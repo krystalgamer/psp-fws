@@ -2113,7 +2113,35 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F71C);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002A98);
 
+#if FW_VERSION == 100
+void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    s32 r;
+    void *c;
+
+    if (M2C_FIELD(o, u8 *, 0x51) != 0 || func_0000AFB8(M2C_FIELD(o, void **, 0x18)) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    r = func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 2);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    r = func_0000C5D0(M2C_FIELD(o, SuKeyTable **, 0x30), 3);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    func_00002EE4((s32) w, (s32) o, 1);
+    w->KillTimerCB(0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002E08);
+#endif
 #endif
 
 #if FW_VERSION < 103
@@ -3952,7 +3980,36 @@ s32 func_000095B4(const char *a0, const char *b0)
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00009668(s32 self_, s32 a, s32 b, M2C_UNK c) {
+    void *self = (void *) self_;
+    u8 buf[0x30];
+    s32 r;
+    r = func_000147F4(a, b, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    if (M2C_FIELD(self, u8 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, u8 **, 0xC);
+    }
+    M2C_FIELD(self, u8 **, 0xC) = new u8[0x34];
+    if (M2C_FIELD(self, u8 **, 0xC) == 0) {
+        return -100;
+    }
+    sce_paf_private_memcpy(M2C_FIELD(self, u8 **, 0xC), buf, 0x20);
+    sce_paf_private_memset(M2C_FIELD(self, u8 **, 0xC) + 0x20, 0, 0x10);
+    M2C_FIELD(self, s32 *, 8) = 1;
+    M2C_FIELD(self, u8 **, 0x10) = M2C_FIELD(self, u8 **, 0xC);
+    if (func_00009D6C((s32) buf) == 0) {
+        return 0x80102101;
+    }
+    func_00011E08((const char *) buf, M2C_FIELD(self, u8 **, 0xC) + 0x20);
+    M2C_FIELD(self, u8 *, 5) = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00009668);
+#endif
 
 s32 func_0000974C(void *arg0, s32 arg1) {
     s32 temp_v1;

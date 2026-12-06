@@ -2674,6 +2674,9 @@ extern const char D_0001AF90[];
 extern const char *const D_000209AC[];
 extern "C" s32 func_000162D8(const char *name, s32 *b, s32 slot);
 
+extern "C" void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+
 #endif
 extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
+extern "C" void func_00002EE4(s32 a, s32 b, s32 c);
