@@ -5718,10 +5718,17 @@ s32 _ZN14Class_0009E218C2Ev(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 271 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_0009E218C2Ev);
+Class_0009E218::Class_0009E218() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+}
+
+Class_0009E218::~Class_0009E218() {
+    func_00049F98();
+}
 #endif
 
-#if FW_VERSION < 330
+#if FW_VERSION == 260
 void _ZN14Class_0009E218C1Ev(struct Unk_func_00049EF8_0 *arg0) {
     arg0->unk0 = &D_0009E218;
     arg0->unk4 = 0;
@@ -5740,7 +5747,9 @@ void _ZN14Class_0009E218D0Ev(M2C_UNK **arg0) {
     func_00049F98();
     operator delete((void *) (arg0));
 }
+#endif
 
+#if FW_VERSION < 330
 void func_00049F98(void) {
     func_00049FB4();
 }
@@ -6275,31 +6284,10 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004D5C4);
 INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", func_0004D5E8);
 #endif
 
-#if FW_VERSION >= 300
+#if FW_VERSION >= 282
 Class_0009E538_2::~Class_0009E538_2() {
     func_0004D730((s32) this);
     func_0004D8AC(this);
-}
-#endif
-
-#if FW_VERSION == 282
-void _ZN16Class_0009E538_2D2Ev(M2C_UNK **arg0) {
-    *arg0 = &D_0009E538;
-    func_0004D730((s32) arg0);
-    func_0004D8AC(arg0);
-}
-
-void _ZN16Class_0009E538_2D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_0009E538;
-    func_0004D730((s32) arg0);
-    func_0004D8AC(arg0);
-}
-
-void _ZN16Class_0009E538_2D0Ev(M2C_UNK **arg0) {
-    *arg0 = &D_0009E538;
-    func_0004D730((s32) arg0);
-    func_0004D8AC(arg0);
-    operator delete((void *) (arg0));
 }
 #endif
 
@@ -6467,17 +6455,7 @@ Class_000A08B8_2::~Class_000A08B8_2() {
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/music_main_plugin_02EE90", _ZN14Class_000A08B8D2Ev);
-
-void _ZN14Class_000A08B8D1Ev(s32 **arg0) {
-    *arg0 = &D_0009E5B8;
-    _ZN16Class_0009E538_2D2Ev(arg0);
-}
-
-void _ZN14Class_000A08B8D0Ev(s32 **arg0) {
-    *arg0 = &D_0009E5B8;
-    _ZN16Class_0009E538_2D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_000A08B8::~Class_000A08B8() {
 }
 #endif
 
