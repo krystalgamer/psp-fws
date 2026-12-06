@@ -1639,7 +1639,7 @@ public:
 
 #ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
-class Class_000A08B8 {
+class Class_000A08B8 : public Class_0009E538_2 {
 public:
     Class_000A08B8();
     virtual ~Class_000A08B8();
