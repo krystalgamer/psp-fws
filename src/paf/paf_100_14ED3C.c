@@ -197,17 +197,30 @@ u32 func_0014F7AC(const char *s, const char *set) {
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strstr);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010BFA8);
+extern "C" char *sce_paf_private_strtok_r(char *, const char *, char **);
+extern char *D_0016B150;
+extern "C" char *func_0010BFA8(char *s, const char *delim) {
+    return sce_paf_private_strtok_r(s, delim, &D_0016B150);
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strtok_r);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_strtol);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C228);
+extern "C" char *func_0010C228(char *s, s32 *out) {
+    char *e;
+    *out = sce_paf_private_strtol((s32) s, (s32) &e, 10);
+    return e;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C25C);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0014FD1C);
+extern "C" u16 func_0014FD1C(u16 c) {
+    if (c < 0x80) {
+        return sce_paf_private_tolower((s8) c);
+    }
+    return c;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010C3D4);
 
@@ -297,7 +310,15 @@ INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010CA00);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_001503EC);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_001504C0);
+struct WBuf { s32 cap; s32 len; u16 *p; };
+extern "C" void func_001504C0(WBuf *o, s32 c) {
+    if (c <= 0xFFFF && o->len < o->cap) {
+        o->len++;
+        *o->p++ = c;
+        return;
+    }
+    *o->p = 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", sce_paf_private_swprintf);
 
@@ -335,7 +356,20 @@ INCLUDE_RODATA("nonmatchings/paf_100_14ED3C", D_001A1C4C);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_001512CC);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00151B54);
+extern "C" u16 *func_00151B54(u16 *s, u16 c, s32 n) {
+    u16 *r = 0;
+    if (s != 0) {
+        if (n > 0) {
+            do {
+                r = s;
+                if (*s == c) return r;
+                s++;
+            } while (--n > 0);
+            r = 0;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010E1A8);
 

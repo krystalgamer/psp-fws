@@ -9319,7 +9319,8 @@ u8 func_000EA138(s32 *, s32, s32);
 void func_000C2AFC(void *, void *);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C1CF0(void);
+struct WBuf;
+void func_000C1CF0(struct WBuf *, s32);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 s32 sce_paf_private_fseek(s32, s32, s32);

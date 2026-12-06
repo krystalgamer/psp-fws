@@ -197,17 +197,30 @@ u32 func_000C0FDC(const char *s, const char *set) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strstr);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F14F8);
+extern "C" char *sce_paf_private_strtok_r(char *, const char *, char **);
+extern char *D_0012B220;
+extern "C" char *func_000F14F8(char *s, const char *delim) {
+    return sce_paf_private_strtok_r(s, delim, &D_0012B220);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strtok_r);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_strtol);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1778);
+extern "C" char *func_000F1778(char *s, s32 *out) {
+    char *e;
+    *out = sce_paf_private_strtol((s32) s, (s32) &e, 10);
+    return e;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F17AC);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C154C);
+extern "C" u16 func_000C154C(u16 c) {
+    if (c < 0x80) {
+        return sce_paf_private_tolower((s8) c);
+    }
+    return c;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1924);
 
@@ -297,7 +310,15 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F1F50);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C1C1C);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C1CF0);
+struct WBuf { s32 cap; s32 len; u16 *p; };
+extern "C" void func_000C1CF0(WBuf *o, s32 c) {
+    if (c <= 0xFFFF && o->len < o->cap) {
+        o->len++;
+        *o->p++ = c;
+        return;
+    }
+    *o->p = 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", sce_paf_private_swprintf);
 
@@ -348,7 +369,20 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C2AFC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_0C056C", D_0010CD84);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C3384);
+extern "C" u16 *func_000C3384(u16 *s, u16 c, s32 n) {
+    u16 *r = 0;
+    if (s != 0) {
+        if (n > 0) {
+            do {
+                r = s;
+                if (*s == c) return r;
+                s++;
+            } while (--n > 0);
+            r = 0;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F36F8);
 
@@ -376,9 +410,23 @@ void func_000F3928(s32 *arg0) {
     *arg0 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F3954);
+extern s32 D_0012B224;
+extern "C" void func_000F3954(const char *buf, s32 n) {
+    if (D_0012B224 != 0) {
+        sceIoWrite(D_0012B224, (void *) buf, n);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F3994);
+extern "C" s32 func_000F3994(void) {
+    char c;
+    s32 r = -1;
+    if (__builtin_expect(D_0012B224 != 0, 1)) {
+        sceIoRead(D_0012B224, &c, 1);
+        if (c == 0xD) c = 0xA;
+        r = c;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F39EC);
 
