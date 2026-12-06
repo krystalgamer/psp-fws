@@ -340,7 +340,16 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000671BC);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000671E0);
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_0007E9F8(s32 arg0) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *e = new (buf) paf::PhEvent(0x101, 0x100000, 0, 0, 0, 0, 0);
+    ((paf::PhHandler *) (arg0))->paf::PhHandler::DoCallBack(0x80003, e);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007E9F8);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067230);
