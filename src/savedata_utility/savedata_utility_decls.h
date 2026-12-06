@@ -3172,7 +3172,11 @@ void func_00011968(M2C_UNK **arg0);
 void func_00011978(M2C_UNK **arg0);
 s32 func_000119A0_v250(s32, s32, s32, s32, s32);
 s32 func_00011B44(s32, s32, s32, s32, s32);
+#if FW_VERSION == 100
+void func_00011BDC(void *self, paf::PhWidget *w, s32 a3);
+#else
 M2C_UNK func_00011BDC(s32);
+#endif
 void func_00011CB0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
