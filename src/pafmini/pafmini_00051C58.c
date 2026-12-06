@@ -364,7 +364,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054DA0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054E40);
 
+#if FW_VERSION == 100
+struct PafFade { float s; float p[3]; float e; float q[2]; bool flag; };
+
+int paf::PhWidget::ShowFade(float t, bool b, int n) {
+    *((u8 *) this + 0x1FE) = 1;
+    if (b) {
+        *((u8 *) this + 0x1FF) = 1;
+    }
+    UpdateCameras();
+    PafFade *f = (PafFade *) ((u8 *) this + 0x90);
+    f->s = *(float *) ((u8 *) this + 0x208);
+    f->flag = b;
+    f->e = 1.0f;
+    scePaf_DDA68BE8(this, 0x1000003, t, 0.0f, n, (void *) func_00054D58, f);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget8ShowFadeEfbi);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget8HideFadeEfbi);
 
