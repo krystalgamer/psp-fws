@@ -7581,7 +7581,11 @@ void func_000B6274(s32 arg0);
 #ifdef __cplusplus
 M2C_UNK func_000B62A0(...);
 #endif
+#if FW_VERSION == 100
+void func_000B6348(void);
+#else
 void func_000B6348(struct Unk_func_000B6348_0 *arg0);
+#endif
 void func_000B66EC(u8 arg0);
 void func_000B67F8(u8 arg0);
 void func_000B6E30(void);
