@@ -1044,7 +1044,35 @@ s32 func_0000CA8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CADC);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CBD8);
+s32 func_0000CBD8(const char *path, s32 flags, s32 mode) {
+    u8 buf[16];
+    s32 ret;
+
+    if (D_000165F0 & 2) {
+        return 0x80010010;
+    }
+    if (!(D_000165F0 & 1)) {
+        func_0000EA00();
+        func_0000C9F8(buf);
+        D_000165F0 |= 1;
+    }
+    D_000165F8[1] = 0;
+    D_000165F8[2] = 0;
+    D_000165F8[3] = 0;
+    D_000165F8[4] = 0;
+    D_000165F8[5] = 0;
+    D_000165F8[6] = 0;
+    D_000165F8[7] = 0;
+    D_000165F8[8] = 0;
+    D_000165F8[9] = 0;
+    D_000165F8[0] = flags;
+    ret = func_0000CA8C(D_000165F8, strchr(path, ':') + 1, flags, mode);
+    if (ret != 0) {
+        return ret;
+    }
+    D_000165F0 |= 2;
+    return 0;
+}
 
 void func_0000CCCC(void)
 {

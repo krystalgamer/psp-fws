@@ -1181,7 +1181,39 @@ s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DC9C);
 
+#if FW_VERSION == 100
+s32 func_0000DDA8(const char *path, s32 flags, s32 mode) {
+    u8 buf[16];
+    s32 ret;
+
+    if (D_000184C0 & 2) {
+        return 0x80010010;
+    }
+    if (!(D_000184C0 & 1)) {
+        func_0000FC60();
+        func_0000DBB8(buf);
+        D_000184C0 |= 1;
+    }
+    D_000184C8[1] = 0;
+    D_000184C8[2] = 0;
+    D_000184C8[3] = 0;
+    D_000184C8[4] = 0;
+    D_000184C8[5] = 0;
+    D_000184C8[6] = 0;
+    D_000184C8[7] = 0;
+    D_000184C8[8] = 0;
+    D_000184C8[9] = 0;
+    D_000184C8[0] = flags;
+    ret = func_0000DC4C(D_000184C8, strchr(path, ':') + 1, flags, mode);
+    if (ret != 0) {
+        return ret;
+    }
+    D_000184C0 |= 2;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DDA8);
+#endif
 
 void func_0000CA70(void)
 {

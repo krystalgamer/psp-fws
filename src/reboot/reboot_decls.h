@@ -489,7 +489,7 @@ extern s32 D_000184A0;
 extern LFlashFreeBlock *D_000184B8;
 extern s32 D_000184BC;
 extern u32 D_000184C0;
-extern u8 D_000184C8[];
+extern s32 D_000184C8[10]; /* SceIoIob head: lflash file */
 extern u32 D_00018580[7];
 extern u8 D_000185A4[0x200];
 extern SceNandSpareExtra D_000187A4;

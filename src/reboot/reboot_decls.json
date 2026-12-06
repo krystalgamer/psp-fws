@@ -319,7 +319,7 @@
   "D_000184B8": "extern LFlashFreeBlock *D_000184B8;",
   "D_000184BC": "extern s32 D_000184BC;",
   "D_000184C0": "extern u32 D_000184C0;",
-  "D_000184C8": "extern u8 D_000184C8[];",
+  "D_000184C8": "extern s32 D_000184C8[10]; /* SceIoIob head: lflash file */",
   "D_00018580": "extern u32 D_00018580[7];",
   "D_000185A4": "extern u8 D_000185A4[0x200];",
   "D_000187A4": "extern SceNandSpareExtra D_000187A4;",
