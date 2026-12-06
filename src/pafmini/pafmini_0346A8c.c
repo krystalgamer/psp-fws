@@ -1292,20 +1292,17 @@ void func_000488EC(float arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00048908);
 
-extern "C" void ph489(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
-
 extern "C" void func_000489A4(u32 type, s32 a, s32 b, s32 c) {
-    u32 ev[8];
-    ph489(ev, type, 0x100000, 0, a, b, c, 0);
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(type, 0x100000, 0, a, b, c, 0);
     func_0003EDF4(ev);
 }
 
-extern "C" void xEvC1_PS(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
 extern "C" void PhiPostSystemEvent(u32 a, s32 b, s32 c);
 
 extern "C" void PhiPostSystemEvent(u32 a, s32 b, s32 c) {
-    char ev[0x20];
-    xEvC1_PS(ev, a, 0x200000, 0, b, c, 0, 0);
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(a, 0x200000, 0, b, c, 0, 0);
     func_0003EDF4(ev);
 }
 

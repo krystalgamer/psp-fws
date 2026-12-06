@@ -1309,23 +1309,21 @@ void func_000CD02C(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_000CD048);
 
-extern "C" void xEvC1_CD0E4(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
 extern "C" void func_000C34F0(void *);
 extern "C" void func_000CD0E4(u32 a, s32 b, s32 c, s32 d);
 
 void func_000CD0E4(u32 a, s32 b, s32 c, s32 d) {
-    char ev[0x20];
-    xEvC1_CD0E4(ev, a, 0x100000, 0, b, c, d, 0);
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(a, 0x100000, 0, b, c, d, 0);
     func_000C34F0(ev);
 }
 
-extern "C" void xEvC1_PSp(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
 extern "C" void func_000C34F0(void *);
 extern "C" void PhiPostSystemEvent(u32 a, s32 b, s32 c);
 
 extern "C" void PhiPostSystemEvent(u32 a, s32 b, s32 c) {
-    char ev[0x20];
-    xEvC1_PSp(ev, a, 0x200000, 0, b, c, 0, 0);
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(a, 0x200000, 0, b, c, 0, 0);
     func_000C34F0(ev);
 }
 

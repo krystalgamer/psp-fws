@@ -1575,11 +1575,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00058298);
 
 #if FW_VERSION == 100
 extern char D_000E1790[];
-extern "C" void ph3EF(void *) __asm__("_ZN3paf7PhEventC1Ev");
 
 extern "C" s32 func_0003EFA4() {
-    u32 ev[8];
-    ph3EF(ev);
+    char ev[sizeof(paf::PhEvent)];
+    new (ev) paf::PhEvent();
     while (func_00048B70(&D_000E1790, ev) != 0) {
         func_0003ECA4(ev);
     }
