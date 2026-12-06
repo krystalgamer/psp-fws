@@ -62,7 +62,37 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadCreate
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadGetServerList);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRequestSession);
+s32 sceNetAdhocDownloadRequestSession(u8 *mac)
+{
+    u32 bits;
+    s32 res;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 1)
+        return 0x80410C07;
+    res = sceKernelCreateEventFlag("SceNetAdhocDownloadRequestSession", 0, 0, NULL);
+    if (res < 0)
+        return res;
+    D_000023C4->unk18 = res;
+    __builtin_memcpy(&D_000023C4->unk20, mac, 6);
+    D_000023C4->state = 2;
+    res = sceNetAdhocMatchingSelectTarget(D_000023C4->matchingId, mac, D_000023C4->unk4, D_000023C4->buf);
+    if (res < 0) {
+        if (res == 0x8041080D)
+            res = 0x80410C09;
+        D_000023C4->state = 4;
+        sceKernelDeleteEventFlag(D_000023C4->unk18);
+        return res;
+    }
+    sceKernelWaitEventFlag(D_000023C4->unk18, 3, 0x11, &bits, NULL);
+    sceKernelDeleteEventFlag(D_000023C4->unk18);
+    if (bits & 2)
+        return 0x80410C0A;
+    return (D_000023C4->state == 3) ? 0 : 0x80410C09;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRecv);
 

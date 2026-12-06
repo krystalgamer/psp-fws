@@ -70,6 +70,10 @@ s32 module_stop(void);
 #if FW_VERSION == 100
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 #endif
+s32 sceKernelCreateEventFlag(const char *name, u32 attr, u32 bits, void *opt);
+s32 sceNetAdhocMatchingSelectTarget(s32 id, u8 *mac, s32 optlen, void *opt);
+s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, void *timeout);
+s32 sceKernelDeleteEventFlag(s32 id);
 s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
 s32 sceKernelDeleteSema(s32 id);
 s32 sceKernelDeleteVpl(s32);
