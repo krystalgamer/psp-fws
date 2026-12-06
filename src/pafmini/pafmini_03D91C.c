@@ -276,7 +276,7 @@ INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
 
 extern const char D_000D2004[];
 extern "C" void *fo1E788(const char *, const char *) __asm__("sce_paf_private_fopen");
-extern "C" void er1E788(s32) __asm__("func_000376A4");
+extern "C" s32 er1E788(s32) __asm__("func_000376A4");
 extern "C" void rf1E788(void *, void *, void *) __asm__("png_set_read_fn");
 extern "C" void rd1E788(void *, void *, void *) __asm__("func_0001E5F8");
 
@@ -286,7 +286,7 @@ extern "C" void func_0001E788(char *o, const char **path) {
     *(void **) (o + 0x20) = fp;
     if (fp == 0) {
         er1E788(5);
-        register s32 one __asm__("$3") = 1;
+        s32 one = 1;
         *(u8 *) o = one;
         png_destroy_read_struct(o + 4, o + 8, o + 0xC);
         return;
