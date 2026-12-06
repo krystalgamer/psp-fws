@@ -19,21 +19,6 @@ extern "C" s32 func_00022EC0(s32 arg0, s32 *arg1) {
     return func_000248FC(r);
 }
 
-struct FileEnt22F24 {
-    u8 pad0[0x108];
-    s32 fd;
-    u8 pad1[4];
-    u8 flags;
-    u8 pad2[7];
-    s64 pos;
-    s8 c0;
-    s8 c1;
-    u8 pad3[2];
-    s32 buf;
-    s64 size;
-    s32 sema;
-    u8 pad4[4];
-};
 extern "C" s32 func_00023DE4(s32, void *);
 extern "C" s32 func_00022F24(s32 arg0, u32 arg1, s32 arg2, u8 arg3) {
     s8 idx;
