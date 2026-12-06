@@ -1338,7 +1338,21 @@ void func_00011A9C(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011AB4);
 
+#if FW_VERSION == 100
+struct Q11B78 { u8 pad0[0x10]; u8 b10; u8 pad11[0x17]; u8 b28; u8 pad29[3]; void (*cb)(); };
+extern "C" void func_00011B78(Q11B78 *o) {
+    if (o->b10) {
+        ((void (*)(s32))func_00005884)((s32)o);
+        if (o->b28) {
+            if (o->cb) o->cb();
+        }
+        o->cb = 0;
+        o->b28 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011B78);
+#endif
 
 void func_00011BDC(s32 arg0) {
     if (*(u8 *) (arg0 + 0x28) == 0) {
