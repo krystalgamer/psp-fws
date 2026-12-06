@@ -1239,10 +1239,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 
 #if FW_VERSION == 100
 // symbol: func_0001B2F8
-PhSizeC func_0001B2F8x(void *obj) __asm__("func_0001B2F8");
+extern "C" PhSizeC func_0001B2F8(void *obj);
 /* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
 
-PhSizeC func_0001B2F8x(void *obj) {
+extern "C" PhSizeC func_0001B2F8(void *obj) {
     if ((*(s32 *) ((u8 *) obj + 0x14) & 1) == 0)
         return PhSizeC(0x1E0, 0x110);
     return PhSizeC(0x110, 0x1E0);
@@ -2088,7 +2088,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F444);
 #if FW_VERSION == 100
 // symbol: func_0001FBB0
 
-void PhStopAndWait(paf::PhWidget *w) {
+extern "C" void func_0001FBB0(paf::PhWidget *w) {
     char buf[0x20];
     paf::PhWidget *c;
 
@@ -2514,7 +2514,7 @@ void PhBrowseOpenFirst(PhBrowse *b) {
     }
     if (i < b->list->Count()) {
         b->cur = b->list->At(i);
-        b->view = PhNewList((s32) b->cur, 0x26, 0x1D, 0, (void *) func_0000BAA4, b, 1);
+        b->view = func_00027600((s32) b->cur, 0x26, 0x1D, 0, (void *) func_0000BAA4, b, 1);
     }
 }
 #endif
@@ -2859,7 +2859,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D1D4);
 #if FW_VERSION == 100
 // symbol: func_0000D2F4
 
-void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) {
+extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip) {
     PhItem *it = o->items->GetItem(ip->item);
 
     if (__builtin_expect(it->owned == 0, 0)) {
@@ -3419,9 +3419,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000107EC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000108FC);
 
 // symbol: func_00010A38
-paf::PhWidget *PhSetCamera(const char *name, bool on) __asm__("func_00010A38");
+extern "C" paf::PhWidget *func_00010A38(const char *name, bool on);
 
-paf::PhWidget *PhSetCamera(const char *name, bool on) {
+extern "C" paf::PhWidget *func_00010A38(const char *name, bool on) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
 
     if (w != NULL) {
@@ -5711,9 +5711,9 @@ fail:
 }
 
 // symbol: func_00010A38
-paf::PhWidget *PhSetCamera(const char *name, bool on) __asm__("func_00010A38");
+extern "C" paf::PhWidget *func_00010A38(const char *name, bool on);
 
-paf::PhWidget *PhSetCamera(const char *name, bool on) {
+extern "C" paf::PhWidget *func_00010A38(const char *name, bool on) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(name);
 
     if (w != NULL) {

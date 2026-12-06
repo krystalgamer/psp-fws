@@ -49,7 +49,7 @@ u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
         s32 count = func_00020738(p, 4, big);
         p += 4;
         PhMapVal *v = new PhMapVal(type, count, p, base, big);
-        PhMapIndex(m, tag) = v;
+        func_000177B4(m, tag) = v;
         p += 4;
     }
     return func_00020738(p, 2, big);

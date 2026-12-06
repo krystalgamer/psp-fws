@@ -35,7 +35,7 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 // symbol: func_0001CF54
-s32 PhCloseChildrenJob(PhNodeList **job) {
+extern "C" s32 func_0001CF54(PhNodeList **job) {
     u32 i = 0;
 
     while (i < (*job)->Count()) {

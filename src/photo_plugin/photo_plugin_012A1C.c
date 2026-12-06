@@ -158,7 +158,7 @@ Class_0002FE68_2::Class_0002FE68_2() {
 Class_0002FE68_2::~Class_0002FE68_2() {
 }
 
-void func_0001359C(M2C_UNK **arg0) {
+extern "C" void func_0001359C(M2C_UNK **arg0) {
     *arg0 = &D_0002FE68;
 }
 #endif

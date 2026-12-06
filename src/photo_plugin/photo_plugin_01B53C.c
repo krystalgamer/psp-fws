@@ -36,9 +36,9 @@ VStrC func_0001BA0C(PhStrObj *o) {
 
 // symbol: func_0001BA7C
 Str_0000389C PhBaseName(Class_00024FE0 *o) __asm__("func_0001C328");
-Class_00024FE0 *PhLoadChild(Class_00023FE0_v100 *self) __asm__("func_0001BA7C");
+extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self);
 /* the image object of a file entry, created on first use by the file's extension */
-Class_00024FE0 *PhLoadChild(Class_00023FE0_v100 *self) {
+extern "C" Class_00024FE0 *func_0001BA7C(Class_00023FE0_v100 *self) {
     if (self->child == NULL) {
         Str_0000389C *path = &self->name;
         Str_0000389C ext = PhSub(path, path->len - 3, -1);
