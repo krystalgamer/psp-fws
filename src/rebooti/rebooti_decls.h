@@ -599,6 +599,7 @@ s32 func_0000C9F8(void *arg);
 s32 func_0000CA8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000CE0C(s32 arg0);
 s32 func_0000CE50(void);
+s32 func_0000D728(LFlashDev *dev);
 s32 func_0000CE94(void);
 s32 func_0000CEB4(void);
 void func_0000CEE4(void);

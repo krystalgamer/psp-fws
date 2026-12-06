@@ -1273,7 +1273,41 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000DC64);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000DED8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E0CC);
+s32 func_0000E0CC(LFlashDev *dev) {
+    u32 i;
+    LFlashSegment *seg;
+
+    func_0000D728(dev);
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+        if (dev->unk1B4 != 0) {
+            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
+            return 0;
+        }
+    }
+    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            seg->lpTable = NULL;
+        }
+    }
+    seg = dev->segments;
+    if (dev->unk1C4 != NULL) {
+        dev->unk1C4 = NULL;
+    }
+    if (dev->unk1C0 != NULL) {
+        dev->unk1C0 = NULL;
+    }
+    if (dev->unk1BC != NULL) {
+        dev->unk1BC = NULL;
+    }
+    if (dev->blockBuf != NULL) {
+        dev->blockBuf = NULL;
+    }
+    if (seg != NULL) {
+        dev->segments = NULL;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E190);
 

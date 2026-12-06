@@ -1431,7 +1431,45 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000EE88);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F0FC);
 
+#if FW_VERSION == 100
+s32 func_0000F2F0(LFlashDev *dev) {
+    u32 i;
+    LFlashSegment *seg;
+
+    func_0000E924(dev);
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+        if (dev->unk1B4 != 0) {
+            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
+            return 0;
+        }
+    }
+    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            seg->lpTable = NULL;
+        }
+    }
+    seg = dev->segments;
+    if (dev->unk1C4 != NULL) {
+        dev->unk1C4 = NULL;
+    }
+    if (dev->unk1C0 != NULL) {
+        dev->unk1C0 = NULL;
+    }
+    if (dev->unk1BC != NULL) {
+        dev->unk1BC = NULL;
+    }
+    if (dev->blockBuf != NULL) {
+        dev->blockBuf = NULL;
+    }
+    if (seg != NULL) {
+        dev->segments = NULL;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F2F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F3D8);
 
