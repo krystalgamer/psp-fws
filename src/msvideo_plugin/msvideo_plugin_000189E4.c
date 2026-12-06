@@ -329,7 +329,17 @@ extern "C" void func_000202D8(Class_00063FA0 *self, s32 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000202D8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002031C(Class_00063FA0 *self, s32 a1, s32 a2) {
+    s32 tmp;
+    func_ctor_base(self, a1, a2);
+    *(s32 **)self = &D_00063FA0;
+    func_1AA28_2(&self->unk330, &tmp);
+    *(s32 *)((char *)self + 0x340) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002031C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020360);
 
