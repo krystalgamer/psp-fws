@@ -250,7 +250,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00060D24);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00079EC8);
 
+#if FW_VERSION == 100
+extern const float D_000D8884;
+extern "C" void func_000610A4(char *self, float *p) {
+    float t = p[4];
+    float v;
+    if (t < D_000D8884) {
+        float a = *(float *)(self + 0x358);
+        v = (*(float *)(self + 0x35C) - a) * t + a;
+    } else {
+        v = *(float *)(self + 0x35C);
+    }
+    *(float *)(self + 0x354) = v;
+    func_00060BA0(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_000610A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00079FE0);
 
