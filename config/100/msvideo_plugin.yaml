@@ -111,6 +111,7 @@ segments:
       - [0x34230, c, msvideo_plugin_041CE8]
       - [0x34900, c, msvideo_plugin_042410]
       - [0x34954, c, msvideo_plugin_042460]
+      - [0x3FE58, c, msvideo_plugin_03FDD8]
       - [0x409C8, c, msvideo_plugin_0567A0]
       - [0x40BF4, c, msvideo_plugin_00040B80]
       - [0x40CEC, c, msvideo_plugin_00040C6C]
