@@ -246,9 +246,41 @@ INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171880);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004040C);
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000406B4);
+struct S08_00052548 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
+struct S08_00052628 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
+extern "C" void func_00052548(S08_00052548 *o, int x, int y);
+extern "C" void func_00052628(S08_00052628 *o, int x, int y);
+extern "C" s32 func_0004040C(void *, void *, void *, s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00040750);
+extern "C" s32 func_000406B4(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    S08_00052548 g;
+    func_00052548(&g, a1, a2);
+    if (g.b != 0) {
+        func_000527D4((struct Unk_func_000527D4_0 *)&g);
+        return 0;
+    }
+    if (func_0004040C(&g, self + 8, self + 4, a3, a4, a5) == 0) {
+        func_000527D4((struct Unk_func_000527D4_0 *)&g);
+        return 0;
+    }
+    func_000527D4((struct Unk_func_000527D4_0 *)&g);
+    return 1;
+}
+
+extern "C" s32 func_00040750(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    S08_00052628 g;
+    func_00052628(&g, a1, a2);
+    if (g.b != 0) {
+        func_000527D4((struct Unk_func_000527D4_0 *)&g);
+        return 0;
+    }
+    if (func_0004040C(&g, self + 8, self + 4, a4, a5, a6) == 0) {
+        func_000527D4((struct Unk_func_000527D4_0 *)&g);
+        return 0;
+    }
+    func_000527D4((struct Unk_func_000527D4_0 *)&g);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000518A0);
 
@@ -297,7 +329,6 @@ extern "C" void func_000524D8(S08_000524D8 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) g2_524D8(o, x, y);
 }
 
-struct S08_00052548 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void g2_52548(S08_00052548 *, int, int) __asm__("func_00052930");
 extern "C" void func_00052548(S08_00052548 *o, int x, int y);
 
@@ -318,8 +349,6 @@ extern "C" void func_00040E20(S08_00040E20 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) ((void(*)(S08_00040E20 *,int,int))func_00052978)(o, x, y);
 }
 
-struct S08_00052628 { unsigned char b; char p[0x13]; int a; int c; int d; };
-extern "C" void func_00052628(S08_00052628 *o, int x, int y);
 
 extern "C" void func_00052628(S08_00052628 *o, int x, int y) {
     int *q = &o->a;
@@ -450,7 +479,38 @@ extern "C" s32 func_00052C40(s32 *o, s32 p, s32 q) {
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052CB4);
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052DB4);
+extern "C" s32 func_000AC698(void *);
+extern "C" void func_0009F6F0(void *, void *, s32);
+extern "C" void png_read_end(void *, void *);
+extern "C" s32 func_00037D88(s32);
+struct PngCtx_52DB4 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
+extern "C" s32 func_00052DB4(PngCtx_52DB4 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
+    if (sce_paf_private_setjmp((s32) ctx->png) != 0)
+        return 0;
+    s32 passes = func_000AC698(ctx->png);
+    s32 pass = 0;
+    png_start_read_image((struct Unk_scePaf_DB1549DF_0 *)ctx->png);
+    if (passes > 0) {
+        do {
+            u8 *row = buf;
+            s32 y = 0;
+            if (ctx->height > 0) {
+                do {
+                    if (cb != 0 && cb(arg) != 0) {
+                        func_00037D88(7);
+                        return 0;
+                    }
+                    func_0009F6F0(ctx->png, row, 0);
+                    row += stride;
+                    y++;
+                } while (y < ctx->height);
+            }
+            pass++;
+        } while (pass < passes);
+    }
+    png_read_end(ctx->png, ctx->info);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052ED8);
 

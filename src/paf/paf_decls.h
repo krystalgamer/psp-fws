@@ -8073,8 +8073,8 @@ s32 func_0003F334(s32, s32);
 s32 *func_0003F340(...);
 #endif
 s32 func_0003F424(s32);
-void func_0003F7CC(s32 arg0, s32 arg1, s32 arg2);
-void func_0003F8BC(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0003F7CC(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0003FA44(s32 arg0, const char *name, s32 *out);
 s32 func_0004051C(s32, s32, s32, s32, s32);
 s32 func_00040864(void *arg0);
