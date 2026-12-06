@@ -111,7 +111,6 @@ s32 func_0003848C(void **arg0) {
 }
 #endif
 
-#if FW_VERSION < 250
 #if FW_VERSION == 100
 extern "C" s32 func_000384CC(s32 **a0, s32 *a1) {
     s32 r = 0x80610103;
@@ -129,9 +128,10 @@ extern "C" s32 func_000384CC(s32 **a0, s32 *a1) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000384CC);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000384CC);
 #endif
 
 #if FW_VERSION < 152
@@ -202,10 +202,6 @@ s32 func_0002BA14(s32 arg0, void *arg1) {
     }
     return var_s1;
 }
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_0002BA14);
 #endif
 
 #if FW_VERSION == 201

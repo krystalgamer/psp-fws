@@ -94,6 +94,7 @@ segments:
       - [0x285D4, c, msvideo_plugin_032F68]
       - [0x28D30, c, msvideo_plugin_0331B4]
       - [0x2B408, c, msvideo_plugin_037A18]
+      - [0x2BA94, c, msvideo_plugin_0002BA14]
       - [0x2BAE0, c, msvideo_plugin_038890]
       - [0x2BB60, c, msvideo_plugin_02BAE0]
       - [0x2BB8C, c, msvideo_plugin_02BB0C]
