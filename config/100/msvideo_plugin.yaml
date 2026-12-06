@@ -103,6 +103,8 @@ segments:
       - [0x2DFAC, c, msvideo_plugin_02DF2C]
       - [0x2DFD8, c, msvideo_plugin_03AE64]
       - [0x2E13C, c, msvideo_plugin_03AF58]
+      - [0x2E20C, c, msvideo_plugin_03B094]
+      - [0x2E2B4, c, msvideo_plugin_03B13C]
       - [0x2E6B4, c, msvideo_plugin_03B4CC]
       - [0x34230, c, msvideo_plugin_041CE8]
       - [0x34954, c, msvideo_plugin_042460]
