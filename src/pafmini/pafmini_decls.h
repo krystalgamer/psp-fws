@@ -3492,6 +3492,7 @@ public:
     int HandleKeycodeEvent(paf::PhEvent*);
     int HandleSystemEvent(paf::PhEvent*);
     int KillTimerCB(int);
+    int IsTimerCB(int);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     void SetDeleteCB(void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     int HandleFocusOutEvent(paf::PhEvent*);
