@@ -217,7 +217,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);
 #if FW_VERSION < 200
 #if FW_VERSION == 100
 void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_00170570[];
 extern "C" void func_0002CDDC(char *p, char **ctx, s32 v, u8 f, u16 h);
 void func_0002CDDC(char *p, char **ctx, s32 v, u8 f, u16 h) {
@@ -226,7 +225,7 @@ void func_0002CDDC(char *p, char **ctx, s32 v, u8 f, u16 h) {
     *(void **)p = D_00170570;
     *(s32 *)(p + 0x1C) = v;
     *(u16 *)(p + 0x22) = h;
-    sjA(p + 0x14, *ctx + 0xD4);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(*ctx + 0xD4));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002CDDC);
@@ -235,7 +234,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002CDDC);
 
 #if FW_VERSION == 100
 void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_00170570[];
 extern "C" void func_0002F508(char *p, char **ctx, s32 v, u8 f, u16 h);
 void func_0002F508(char *p, char **ctx, s32 v, u8 f, u16 h) {
@@ -244,7 +242,7 @@ void func_0002F508(char *p, char **ctx, s32 v, u8 f, u16 h) {
     *(void **)p = D_00170570;
     *(s32 *)(p + 0x1C) = v;
     *(u16 *)(p + 0x22) = h;
-    sjA(p + 0x14, *ctx + 0xD4);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(*ctx + 0xD4));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F508);
@@ -346,7 +344,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FB08);
 #if FW_VERSION < 200
 #if FW_VERSION == 100
 void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char vt_0002D4B8[] __asm__("D_00170818");
 void h02D4B8(char *p, char **ctx, s32 **v) __asm__("func_0002D4B8");
 void h02D4B8(char *p, char **ctx, s32 **v) {
@@ -358,7 +355,7 @@ void h02D4B8(char *p, char **ctx, s32 **v) {
     if (r) {
         *r = *r + 1;
     }
-    sjA(p + 0x14, *ctx + 0xE4);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(*ctx + 0xE4));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002D4B8);

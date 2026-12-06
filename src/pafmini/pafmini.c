@@ -2385,7 +2385,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void a8E10(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" s32 f8E10(char *self, s32 key, void *out) __asm__("func_00008E10");
 extern "C" s32 f8E10(char *self, s32 key, void *out) {
     s32 sp0[4];
@@ -2398,7 +2397,7 @@ extern "C" s32 f8E10(char *self, s32 key, void *out) {
     sp10[0] = 0;
     sp0[0] = t;
     if (t) {
-        if (out) a8E10(out, (void *) (t + 0x10));
+        if (out) ((PSJSValue *)(out))->operator=(*(PSJSValue *)((void *) (t + 0x10)));
         r = 1;
     }
     return r;
