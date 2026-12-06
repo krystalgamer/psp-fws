@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -659,7 +660,19 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D754);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_atan2f);
 
+#if FW_VERSION == 100
+extern "C" float func_0014D870(float x) {
+    float x2 = x * x;
+    float x3 = x2 * x;
+    float x5 = x3 * x * x;
+    float x7 = x5 * x * x;
+    float x9 = x7 * x * x;
+    float x11 = x9 * x * x;
+    return x - x3 * 0.1666666716f + x5 * 0.008333333768f - x7 * 0.0001984127011f + x9 * 2.755731884e-06f - x11 * 2.505210794e-08f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D870);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_sinf);
 

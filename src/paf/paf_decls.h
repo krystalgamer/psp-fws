@@ -6824,9 +6824,9 @@ extern M2C_UNK D_00177C6E;
 extern s16 D_00177C72;
 #endif
 extern u16 D_00177CDA;
-extern u16 D_00177DA6;
+extern s16 D_00177DA6;
 #if FW_VERSION == 100
-extern u16 D_00177DA8;
+extern s16 D_00177DA8;
 #endif
 extern u8 D_00177DB2;
 extern M2C_UNK D_00177DB3;
@@ -6834,7 +6834,7 @@ extern M2C_UNK D_00177DC8;
 extern u8 D_00177E32[];
 extern u8 D_00177E52[];
 extern u16 D_00177E96;
-extern u16 D_00177E9E;
+extern s16 D_00177E9E;
 #if FW_VERSION == 100
 extern s16 D_00177EA6;
 #endif
