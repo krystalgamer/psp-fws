@@ -5762,7 +5762,9 @@ void func_00011EE0(s32 arg0);
 s32 func_00011EFC(s32 a);
 s32 func_00011F1C(s32 a);
 void func_00011F3C(s32 arg0);
-s32 func_00011F58(s32, s32);
+struct O11F58;
+struct I11F58;
+s32 func_00011F58(O11F58 *, I11F58 *);
 s32 func_00012000(s32, s32);
 M2C_UNK func_00012128(M2C_UNK, M2C_UNK);
 s32 func_00012134(s32, s32);
@@ -7658,5 +7660,9 @@ extern s32 D_0004E4D0;
 extern s32 D_0004E4D4;
 
 struct Obj2A8E4 { u8 p0[0xC]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x20]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
+
+struct B28 { s32 w[10]; };
+struct O11F58 { u8 p0[0x40]; u8 x40[0x77C]; B28 x7BC; };
+struct I11F58 { u8 p[0x24]; u8 x24[1]; };
 
 #endif

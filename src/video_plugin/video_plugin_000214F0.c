@@ -2718,7 +2718,27 @@ void func_00023000(void *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+class O2304C {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual s32 v9(s32, s32 *, s32 *);
+    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual s32 v13(s32, s32 *, s32 *);
+    s32 w4;
+};
+extern "C" s32 func_000231D0(void *, s32, s32, s32, s32);
+extern "C" s32 func_0002304C(O2304C *o, s32 a, s32 b, s32 c) {
+    s32 x, y;
+    s32 r = o->v9(a, &x, &y);
+    o->w4 = r;
+    if (r != 0) return r;
+    return func_000231D0(o, x, y, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002304C);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2782,7 +2802,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000234C0);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" s32 func_00023548(O2304C *o, s32 a, s32 b, s32 c) {
+    s32 x, y;
+    s32 r = o->v13(a, &x, &y);
+    o->w4 = r;
+    if (r != 0) return r;
+    return func_000231D0(o, x, y, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023548);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -4569,7 +4599,20 @@ s32 func_000268D8(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct O268E8 { s32 w0; long w4; };
+extern "C" s32 func_000268E8(O268E8 *o, s32 a, s32 b) {
+    s32 s4;
+    s32 r = func_0002EBD0(&a, &s4, b);
+    if (r != 0) return r;
+    if (s4 != 0x10 && s4 != 0xA0) return 2;
+    o->w0 = a;
+    o->w4 = b;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000268E8);
+#endif
 #endif
 
 #if FW_VERSION == 103
