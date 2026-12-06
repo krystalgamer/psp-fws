@@ -40,7 +40,7 @@ void func_000E8CFC(void);
 struct SH2 { u8 p[2]; u16 h2; };
 void func_00138908(void);
 extern u8 D_00178031;
-extern u8 D_0017802C_b __asm__("D_0017802C");
+extern u8 D_0017802C;
 void func_000D0320(void);
 void func_000EA290(s32);
 void func_00139724(void);
@@ -1046,7 +1046,7 @@ void func_000D0320(void) {
     D_0017802F = 0;
     D_0017802E = 0;
     D_0017802D = 0;
-    D_0017802C_b = 0;
+    D_0017802C = 0;
     D_00178031 = 0;
     D_00178030[0] = 0;
 }
@@ -1232,7 +1232,7 @@ void func_000D1EE8(void) {
     for (i = 0xB1; i < 0xDD; i++) {
         D_00178032 = i;
         if (func_000F7E40(2, (s32)&D_00178032) == 1) {
-            func_000D095C(&D_0017802C_b, D_001E09E8 + 0x23C + i * 4);
+            func_000D095C(&D_0017802C, D_001E09E8 + 0x23C + i * 4);
         }
         for (j = 0; j < D_001781DC; j++) {
             func_000D095C(D_00178208[j].p0 + i * 4 - 0x2C4, D_001E09E8 + 0x23C + i * 4);

@@ -5540,7 +5540,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000157C8_h);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
-extern char vt_00014FD0[] __asm__("D_0016F680");
+extern char D_0016F680[];
 
 extern "C" void func_00014FD0(char *p, char *ctx);
 void func_00014FD0(char *p, char *ctx) {
@@ -5548,7 +5548,7 @@ void func_00014FD0(char *p, char *ctx) {
     s32 *b = (s32 *)(p + 0x2C);
     char *c = ctx + 0xE8;
     a_14fd0_base(p, ctx);
-    *(void **)p = vt_00014FD0;
+    *(void **)p = D_0016F680;
     *a = 0;
     *b = 0;
     ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0xFC));
@@ -5562,7 +5562,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00014FD0);
 
 #if FW_VERSION == 100
 void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
-extern char vt_000157C8[] __asm__("D_0016F680");
 
 extern "C" void func_000157C8(char *p, char *ctx);
 void func_000157C8(char *p, char *ctx) {
@@ -5570,7 +5569,7 @@ void func_000157C8(char *p, char *ctx) {
     s32 *b = (s32 *)(p + 0x2C);
     char *c = ctx + 0xE8;
     a_14fd0_base(p, ctx);
-    *(void **)p = vt_000157C8;
+    *(void **)p = D_0016F680;
     *a = 0;
     *b = 0;
     ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0xFC));

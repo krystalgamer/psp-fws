@@ -6595,7 +6595,7 @@ extern M2C_UNK D_0016F5D8;
 #endif
 extern M2C_UNK D_0016F610;
 #if FW_VERSION == 100
-extern M2C_UNK D_0016F680;
+extern char D_0016F680[];
 #endif
 #if FW_VERSION == 100
 extern M2C_UNK D_0016F6B8;
@@ -6816,7 +6816,7 @@ extern M2C_UNK D_00177F74;
 extern s16 D_00178022;
 #endif
 #if FW_VERSION == 100
-extern M2C_UNK D_0017802C;
+extern u8 D_0017802C;
 #endif
 #if FW_VERSION == 100
 extern s8 D_0017802E;
