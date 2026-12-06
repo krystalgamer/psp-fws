@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
-/* cflags[100,103]: -Os */
+/* cflags[103]: -Os */
+/* cflags[100]: -Os -freorder-blocks */
 
 #if FW_VERSION >= 350
 void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
@@ -21,7 +22,28 @@ s32 func_00030DB8(s32 *arg0, s32 arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct S30DC4 { s32 a, b, c, d; };
+struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
+extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
+    S30DC4 *p = o->slots;
+    S30DC4 *end = p + 8;
+    for (; p < end; p++) {
+        if (p->d == 0) {
+            p->b = b;
+            p->c = c;
+            p->d = d;
+            p->a = a;
+            o->st = 2;
+            return 0;
+        }
+    }
+    o->st = 1;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030D84", func_00030DC4);
+#endif
 
 s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
     *arg1 = arg0->unk8;
