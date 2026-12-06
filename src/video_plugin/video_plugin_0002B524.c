@@ -1904,7 +1904,25 @@ void func_00033AA0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     func_00033DA4((s32) arg0);
 }
 
+#if FW_VERSION == 100
+struct VObj33B38 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void Set(s32 id, float v);
+};
+struct Q33B38 { u8 pad[0x4AC]; VObj33B38 *obj; };
+extern "C" void func_00033B38(Q33B38 *self, float f) {
+    VObj33B38 *o = self->obj;
+    if (__builtin_expect(o != 0, 0)) o->Set(0x1B, f * 0.585f);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00033B38);
+#endif
 
 void func_00033B80(void *arg0, u32 arg1) {
     if (arg1 >= 3U) {
