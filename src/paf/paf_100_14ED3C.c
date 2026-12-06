@@ -335,7 +335,20 @@ INCLUDE_RODATA("nonmatchings/paf_100_14ED3C", D_001A1C4C);
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_001512CC);
 
-INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_00151B54);
+extern "C" u16 *func_00151B54(u16 *s, u16 c, s32 n) {
+    u16 *r = 0;
+    if (s != 0) {
+        if (n > 0) {
+            do {
+                r = s;
+                if (*s == c) return r;
+                s++;
+            } while (--n > 0);
+            r = 0;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_14ED3C", func_0010E1A8);
 

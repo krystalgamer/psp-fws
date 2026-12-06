@@ -348,7 +348,20 @@ INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C2AFC);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_0C056C", D_0010CD84);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000C3384);
+extern "C" u16 *func_000C3384(u16 *s, u16 c, s32 n) {
+    u16 *r = 0;
+    if (s != 0) {
+        if (n > 0) {
+            do {
+                r = s;
+                if (*s == c) return r;
+                s++;
+            } while (--n > 0);
+            r = 0;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C056C", func_000F36F8);
 
