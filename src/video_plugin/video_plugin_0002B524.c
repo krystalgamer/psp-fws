@@ -217,7 +217,31 @@ s32 func_0002C0E8(s32 self, s32 a, s32 v) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C0E8);
 #endif
 
+#if FW_VERSION == 100
+extern "C" ObsRec2BF9C func_0002BC78(void *list, s32 i);
+extern "C" s32 func_0002C144(s32 self, s32 key) {
+    u8 *a0 = (u8 *)self;
+    void *list = a0 + 8;
+    s32 r = 0;
+    s32 n;
+    s32 i;
+    ((CMutex *)a0)->Lock();
+    n = *(s32 *)((u8 *)list + 4);
+    for (i = 0; i < n; i++) {
+        ObsRec2BF9C e;
+        e = func_0002BD90(list, i);
+        if ((s32)e.obs == key) {
+            func_0002BC78(list, i);
+            r = 1;
+            break;
+        }
+    }
+    ((CMutex *)a0)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C144);
+#endif
 
 void func_0002C200(s32 arg0) {
     ((void (*)(s32))(*(s32 **)arg0)[0])(arg0);
@@ -862,7 +886,32 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D6D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044388);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelGetThreadId(void);
+extern "C" s32 sceKernelExitThread(s32);
+extern "C" void func_0002D768(void) {
+    s32 i = 0;
+    s32 tid = sceKernelGetThreadId();
+    s32 n = D_00045BA8.count;
+    s32 *e = 0;
+    if (n > 0) {
+        do {
+            e = func_0002DD18_b(&D_00045BA8, i);
+            i++;
+            if (e[13] == tid) goto found;
+        } while (__builtin_expect(i < n, 0));
+        e = 0;
+    }
+found:
+    if (e != 0) {
+        if (sceKernelExitThread(0) == 0) *(u8 *)(e + 14) = 0;
+    } else {
+        func_0002C76C((s32 *) "OSW_VOID osw_task_exit()", D_0004432C, 0xAD, D_00044388);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D768);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelTerminateDeleteThread(s32);

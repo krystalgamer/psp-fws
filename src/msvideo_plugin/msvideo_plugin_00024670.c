@@ -109,7 +109,31 @@ s32 func_00024940(s32 self, s32 a, s32 v) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024940);
 #endif
 
+#if FW_VERSION == 100
+extern "C" ObsRec2BF9C func_0005BCB0(void *list, s32 i);
+extern "C" M2C_UNK func_0002499C(s32 self, s32 key) {
+    u8 *a0 = (u8 *)self;
+    void *list = a0 + 8;
+    s32 r = 0;
+    s32 n;
+    s32 i;
+    ((CMutex *)a0)->Lock();
+    n = *(s32 *)((u8 *)list + 4);
+    for (i = 0; i < n; i++) {
+        ObsRec2BF9C e;
+        e = func_0005BDC8(list, i);
+        if ((s32)e.obs == key) {
+            func_0005BCB0(list, i);
+            r = 1;
+            break;
+        }
+    }
+    ((CMutex *)a0)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_0002499C);
+#endif
 
 extern "C" void func_00025FF0(void);
 

@@ -516,7 +516,32 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025F58);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_0006471C);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelGetThreadId(void);
+extern "C" s32 sceKernelExitThread(s32);
+extern "C" void func_00025FF0(void) {
+    s32 i = 0;
+    s32 tid = sceKernelGetThreadId();
+    s32 n = D_000CD70C[1];
+    s32 *e = 0;
+    if (n > 0) {
+        do {
+            e = (s32 *)CItemList_Get((s32) D_000CD70C, i);
+            i++;
+            if (e[0x34 / 4] == tid) goto found;
+        } while (__builtin_expect(i < n, 0));
+        e = 0;
+    }
+found:
+    if (e != 0) {
+        if (sceKernelExitThread(0) == 0) *(u8 *)(e + 0x38 / 4) = 0;
+    } else {
+        func_000267E4((s32) "OSW_VOID osw_task_exit()", (s32) &D_000646AC, 0xAD, (s32) D_0006471C);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025FF0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
