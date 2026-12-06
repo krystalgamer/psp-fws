@@ -748,10 +748,34 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F55E0);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem11PlayerStartEffRK4vec4);
 #else
+#if FW_VERSION == 100
+void paf::PhXmItem::PlayerStart(float a, float b) {
+    vec4 v(-90.0f, 0.0f, 0.0f, 1.0f);
+    SetAnim(0x1000017, a, b, 4, v);
+    v.x = 1.0f;
+    v.y = 1.0f;
+    v.z = 1.0f;
+    v.w = 1.0f;
+    SetAnim(0x1000014, a, b, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem11PlayerStartEff);
 #endif
+#endif
 
+#if FW_VERSION == 100
+void paf::PhXmItem::PlayerEnd(float a, float b) {
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+    SetAnim(0x1000017, a, b, 4, v);
+    v.x = 1.0f;
+    v.y = 1.0f;
+    v.z = 1.0f;
+    v.w = 1.0f;
+    SetAnim(0x1000015, a, b, 4, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem9PlayerEndEff);
+#endif
 
 #if FW_VERSION == 100 || FW_VERSION == 282
 #if FW_VERSION == 100
