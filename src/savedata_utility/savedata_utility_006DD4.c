@@ -1483,7 +1483,7 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         idx = M2C_FIELD(l, s32 *, 0x33C);
     }
     SuEntry34 *e = func_000098BC(M2C_FIELD(s, SuTable10 **, 0x28), idx);
-    func_0000BBD4(M2C_FIELD(arg, void **, 0x50), (void *) s, (void *) e, idx);
+    func_0000BBD4(M2C_FIELD(arg, void **, 0x50), s, e, idx);
     float f = D_0001F924;
     w->SetInterval(0x65, f, func_0000BF98, M2C_FIELD(arg, void **, 0x50));
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) M2C_FIELD(s, void **, 0x1C))[9])(M2C_FIELD(s, void **, 0x1C));
