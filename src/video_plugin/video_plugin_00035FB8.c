@@ -10,7 +10,4 @@ Class_00044F70::~Class_00044F70() {
     func_00036A38((s32) this);
 }
 
-__asm__(".globl _ZN11Cx_000440B8D1Ev\n_ZN11Cx_000440B8D1Ev = _ZN14Class_000440B8D2Ev\n");
-__asm__(".globl func_00036AAC\nfunc_00036AAC = _ZThn56_N14Class_00044F70D1Ev\n");
-__asm__(".globl func_00036AC8\nfunc_00036AC8 = _ZThn56_N14Class_00044F70D0Ev\n");
 #endif

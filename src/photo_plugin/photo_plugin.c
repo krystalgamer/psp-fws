@@ -278,7 +278,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000001BC);
 
 #if FW_VERSION == 100
 // symbol: func_00000300
-__asm__(".globl _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_\n_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98\n");
 extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
                      const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
 /* -1.0f (a literal placed with the later functions' rodata) */
@@ -827,7 +826,6 @@ void func_00000EBC(s32 arg0) {
 
 #if FW_VERSION == 100
 /* the wide string's dtor (VWStrC is Str_000038CC without the allocator argument) */
-__asm__("_ZN6VWStrCD1Ev = _ZN12Str_000038CCD1Ev\n");
 
 // symbol: func_00000EE8
 void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) {

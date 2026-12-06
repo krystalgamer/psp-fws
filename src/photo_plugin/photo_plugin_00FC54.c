@@ -172,7 +172,6 @@ s32 func_00012230(void *arg0, s32 arg1) {
     return temp_v0 == 0;
 }
 
-__asm__("_ZN8PhJobBufD1Ev = func_000127FC\n");
 
 // symbol: func_00010C18
 

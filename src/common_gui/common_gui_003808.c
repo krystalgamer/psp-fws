@@ -18,7 +18,6 @@ void func_00000888(paf::SurfaceRCPtr<paf::Surface> *r, const paf::SurfaceRCPtr<p
     r->ptr = o->ptr;
     r->AddRef();
 }
-__asm__(".globl _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_\n_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00000888\n");
 
 void func_00003878(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg4;

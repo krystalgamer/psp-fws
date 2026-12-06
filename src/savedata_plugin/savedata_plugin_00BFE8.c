@@ -18,7 +18,6 @@ struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
-__asm__(".globl _ZN10ListElem12D1Ev\n_ZN10ListElem12D1Ev = func_0000E9F4\n");
 
 Arr_0000E7B0::~Arr_0000E7B0() {
     if (this->data != 0) {

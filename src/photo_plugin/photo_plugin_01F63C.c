@@ -18,7 +18,6 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
     return ret;
 }
 
-__asm__(".globl _ZN12Arr_0001F8C4C1ERK17Arr_0001F8C4Alloc\n_ZN12Arr_0001F8C4C1ERK17Arr_0001F8C4Alloc = func_000219D0\n");
 
 /* the base dtor is out of line in another TU and inline here */
 

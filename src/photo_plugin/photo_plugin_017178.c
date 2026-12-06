@@ -2165,7 +2165,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
 
 #if FW_VERSION == 100
 /* SurfaceRCPtr<Surface>(T *) is the out-of-line instance func_00020E98 */
-__asm__(".globl _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_\n_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98\n");
 
 // symbol: func_0001FF2C
 

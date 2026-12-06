@@ -1,0 +1,1 @@
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00000888;

@@ -52,7 +52,6 @@ void *func_00012B74(void **arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012BAC);
 
-__asm__("_ZN8PhJobBufD1Ev = func_000127FC\n");
 
 // symbol: func_00012C1C
 void PhBufTreeClear(PhBufTree *t) {

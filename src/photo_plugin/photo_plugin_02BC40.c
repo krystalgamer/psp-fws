@@ -2471,7 +2471,6 @@ Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
     func_0001A384(this);
 }
 
-__asm__(".globl _ZN12Arr_0000970CD1Ev\n_ZN12Arr_0000970CD1Ev = func_00009658\n");
 
 Class_00024F70::~Class_00024F70() {
     u32 i;

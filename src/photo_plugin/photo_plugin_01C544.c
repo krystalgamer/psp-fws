@@ -356,7 +356,6 @@ u16 PhOrientItem2::GetOrient2() {
 }
 
 // symbol: func_0001D9C8
-__asm__("_ZN12Arr_0001F8C4C1ERKS_ = func_0001F834\n");
 
 s32 PhEntryTotal(PhEntryUser *u) {
     s32 total = PhCountName(u, &((PhNamed *) u->entry->child)->GetName());
