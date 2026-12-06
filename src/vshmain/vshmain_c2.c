@@ -389,7 +389,7 @@ struct PhEv2 { void *vptr; u8 pad[0x1C]; };
 extern "C" void func_0000BEB0(void);
 void evinit(PhEv2 *) __asm__("_ZN3paf7PhEventC1Ev");
 namespace paf { class PhXmBar2 : public PhXmBar { public: void IconSize(int, int, const vec4 &, float, float) __asm__("_ZN3paf7PhXmBar8IconSizeEiiRK4vec4ff"); }; }
-s32 g0D60C(void) __asm__("func_0000D60C");
+extern "C" s32 func_0000D60C(void);
 void gFE40(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0000FE40");
 void gEA7C(paf::PhWidget *, PhEv2 *, s32) __asm__("func_0001EA7C");
 extern "C" void func_0000B860(void);
@@ -452,7 +452,7 @@ void func_0000BCA8(Unk_D_0003089C *m) {
     if (m->unk11E == 0) {
         return;
     }
-    if (g0D60C() == 0) {
+    if (func_0000D60C() == 0) {
         *(u8 *) &m->unk74 = 1;
         return;
     }
