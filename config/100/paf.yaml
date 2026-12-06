@@ -214,6 +214,7 @@ segments:
       - [0x11E82C, c, paf_11E7AC]
       - [0x120624, c, paf_16730C]
       - [0x121050, c, paf_168290]
+      - [0x12129C, c, paf_1687AC]
       - [0x121368, c, paf_16888C]
       - [0x121484, c, paf_168918]
       - [0x1214C8, c, paf_168A04]
@@ -349,6 +350,8 @@ segments:
       - [0x137104, .rodata, paf_libgum]
       - [0x137140, .rodata, paf_11E7AC]
       - [0x13714C, .rodata, paf_168290]
+      - [0x1371A8, .rodata, paf_1687AC_d]
+      - [0x1371B0, .rodata, paf_1687AC]
       - [0x1371C8, .rodata, paf__fpcmp_parts_df]
       - { start: 0x137270, type: prxpad, order: .rodata }
   - name: paf_seg1
