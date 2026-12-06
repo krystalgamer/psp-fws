@@ -4955,7 +4955,18 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_0004C6E4);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025828);
 
+#if FW_VERSION == 100
+
+
+extern "C" void func_00025874(char *self) {
+    func_00022C60(self);
+    *(s32 *)self = (s32)&D_00048EB0;
+    *(s32 *)(self + 0x38) = (s32)&D_00048EB0 + 0x28;
+    sce_paf_private_memset(&D_0004ED40, 0, 0x4000);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025874);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", _ZN14Class_0004B7F8D2Ev);
 

@@ -591,5 +591,23 @@ void func_0000F644(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+
+
+void func_00011AE4(void *arg0, void *buf) {
+    u8 *self = (u8 *) arg0;
+    char *b = (char *) buf;
+    if ((M2C_FIELD(self, s32 *, 0x114) = func_0000F7C0(b, sce_paf_private_strlen((s32) b), (u16 *) (self + 0x14), 0x80)) <= 0) {
+        M2C_FIELD(self, u16 *, 0x14) = 0;
+    }
+    if ((M2C_FIELD(self, s32 *, 0x918) = func_0000F7C0(b + 0x100, sce_paf_private_strlen((s32) (b + 0x100)), (u16 *) (self + 0x118), 0x400)) <= 0) {
+        M2C_FIELD(self, u16 *, 0x118) = 0;
+    }
+    if ((M2C_FIELD(self, s32 *, 0xA1C) = func_0000F7C0(b + 0x80, sce_paf_private_strlen((s32) (b + 0x80)), (u16 *) (self + 0x91C), 0x80)) <= 0) {
+        M2C_FIELD(self, u16 *, 0x91C) = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00011AE4);
+#endif
 #endif

@@ -1886,7 +1886,38 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016D20);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION == 100
+
+s32 func_000180FC(const char *path, s32 buf, s32 size);
+s32 func_000180FC(const char *path, s32 buf, s32 size) {
+    s32 sz;
+    s32 r;
+    s32 fd;
+    r = func_000143D4(path, &sz);
+    if (r < 0) {
+        return r;
+    }
+    if (sz == 0) {
+        return 0x80082009;
+    }
+    if (__builtin_expect((u32) size < (u32) sz, 1)) {
+        return 0x8008400D;
+    }
+    fd = sceIoOpen((void *) path, 1, 0x124);
+    if (fd < 0) {
+        return fd;
+    }
+    r = sceIoRead(fd, (void *) buf, sz);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000180FC);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

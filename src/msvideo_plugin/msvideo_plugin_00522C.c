@@ -4175,7 +4175,15 @@ extern "C" const float D_00047040[4] = {1.0f, 0.0f, 0.0f, 0.0f};
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 100
+
+
+extern "C" void func_0000DA88(u8 *arg0, const vec4 &arg1) {
+    *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_00047040[0]);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DA88);
+#endif
 #endif
 
 #if FW_VERSION < 201
