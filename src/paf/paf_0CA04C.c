@@ -84,7 +84,7 @@ void func_001449CC(void);
 extern u8 D_0017617C;
 extern u16 D_00176304;
 extern u8 D_00178108;
-extern s32 func_000E66C8(s32);
+extern s32 func_000E66C8(u16);
 void func_000E6A2C(void);
 void func_001448F8(void);
 extern u16 D_001A0B10[];
@@ -220,7 +220,7 @@ extern u8 D_001762FA;
 void func_000E71F8(void);
 s32 func_000E77A8(void);
 s32 func_000E6EF8(s16 arg0);
-struct S_AA284 { u16 a; union { u16 b; s16 h2; }; union { u16 c; s16 cs; u8 c8; }; u16 d; u16 e; u16 f[3]; u16 g; u8 _x[6]; u16 h18; u8 _1a[6]; u16 h20; u8 _22[0xE]; s16 h30; s16 h32; u16 h34; u16 h36; u16 h38; u16 h3A; u16 h3C; u16 h3E; };
+struct S_AA284 { u16 a; union { u16 b; s16 h2; }; union { u16 c; s16 cs; u8 c8; }; u16 d; s16 e; u16 f[1]; s32 wC; u16 g; u8 _12[2]; s32 w14; u16 h18; u8 _1a[2]; s32 w1C; u16 h20; u8 _22[2]; s32 w24; u8 _28[8]; s16 h30; s16 h32; u16 h34; u16 h36; u16 h38; u16 h3A; u16 h3C; u16 h3E; };
 extern u8 *D_00175E58;
 extern u8 D_0017AF2C[];
 extern s32 D_0017494C;
@@ -273,7 +273,7 @@ s16 func_000DCB8C(s32 arg0, s16 arg1);
 s16 func_000CAC50(s16 a, u8 *src, s16 n, s32 unused, u8 *dst);
 void func_000CB86C(void);
 s32 func_000CBC50(s32 arg0);
-extern u16 D_0017619C;
+extern s16 D_0017619C;
 extern struct S_AA284 *D_0017633C;
 void func_000CBA78(void);
 void func_000E6630(void);
@@ -706,7 +706,33 @@ void func_000CBA28(s32 arg0) {
     func_000CBA78();
 }
 
+#if FW_VERSION == 100
+extern u8 D_00176328[];
+extern u8 D_0017632C[];
+void func_000CBA78(void) {
+    s16 v;
+    if ((D_0017633C->h3E & 0x100) && (v = D_0017633C->h18) != 0) {
+        func_000CA2D4(v, (*(s32*)D_00176328), D_0017633C->w1C);
+    }
+    if (D_0017619C == 0x109 && (D_0017633C->e == 2 || D_0017633C->e == 1)) {
+        if ((v = D_0017633C->f[0]) != 0) {
+            func_000CA2D4(v, D_00176320, D_0017633C->wC);
+        }
+        if ((v = D_0017633C->g) != 0) {
+            func_000CA2D4(v, D_00176324, D_0017633C->w14);
+        }
+    }
+    if (D_0017619C == 0x109 && (u32)(D_0017633C->h2 - 0x104) < 2) {
+        if (D_0017633C->e == -1) goto fin;
+        if ((v = D_0017633C->h20) != 0) {
+            func_000CA2D4(v, (*(s32*)D_0017632C), D_0017633C->w24);
+        }
+    }
+fin:;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000CBA78);
+#endif
 
 s32 func_000CBC50(s32 arg0) {
     func_000CBD74(arg0);
@@ -4173,7 +4199,7 @@ end:
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000E66C8);
 
 #if FW_VERSION == 100
-extern u16 D_0017619C;
+extern s16 D_0017619C;
 extern u16 D_00176176;
 extern u16 D_00176306;
 extern u16 D_00176308;

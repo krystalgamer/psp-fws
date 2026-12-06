@@ -127,6 +127,7 @@ public:
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
+    void SetMetaAlpha_ontimer(float, bool);
     /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
        module decls declare their own paf::PhHandler) */
     int KillTimerCB(int id) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
