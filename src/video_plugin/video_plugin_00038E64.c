@@ -762,7 +762,24 @@ void func_0003EA2C(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
 
+#if FW_VERSION == 100
+extern "C" s32 sceIoRead(s32, void *, s32);
+extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, u8 *s) {
+    s32 n = blocks << 11;
+    ((CMutex *)(s + 0x3C))->Lock();
+    while (n > 0) {
+        s32 r = sceIoRead(*(s32 *)(s + 0x78), buf, n);
+        if (r <= 0) break;
+        buf += r;
+        n -= r;
+    }
+    s32 res = blocks - n / 2048;
+    ((CMutex *)(s + 0x3C))->Unlock();
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EC28);
+#endif
 
 s32 func_0003ECCC(void *arg0, s32 arg1) {
     s32 temp_s2;
@@ -797,7 +814,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
 extern "C" s32 sceMpegRingbufferQueryMemSize(s32);
 extern "C" s32 sceMpegRingbufferConstruct(void *, s32, s32, s32, void *, void *);
 extern "C" s32 func_00009920(s32);
+#if FW_VERSION != 100
 extern "C" s32 func_0003EC28(void);
+#endif
 extern "C" void func_0003EED8(char *a0);
 extern "C" void func_0003EED8(char *a0) {
     s32 sz = sceMpegRingbufferQueryMemSize(0x400);
