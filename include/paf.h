@@ -199,6 +199,7 @@ public:
             s32 i;
             float f;
         } value;
+        u8 str[0x18];               /* the string form (a string object at +8) */
     };
     class InitParam;    /* defined in the module decls */
     static void Load(const InitParam &param, void (*cb)(View *));

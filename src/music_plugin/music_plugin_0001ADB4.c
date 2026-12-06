@@ -11,7 +11,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-void func_0001ADB4(void *arg0) {
+void func_0001ADB4(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -28,7 +28,7 @@ void Arr_0001ADC4::Destroy() {
     }
 }
 
-void func_0001AE04(void *arg0) {
+void func_0001AE04(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;

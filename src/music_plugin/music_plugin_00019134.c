@@ -290,9 +290,15 @@ s32 func_0001A234(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", _ZN14Class_0005CF48C2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", _ZN14Class_0005CF48C1Ev);
+Class_0005CF48::Class_0005CF48() {
+    char tmp0[16];
+    char tmp1[16];
+    M2C_FIELD(this, s32 *, 0x58) = 0;
+    func_0001ADB4((u8 *)this + 0x5C, tmp0);
+    func_0001AE04((u8 *)this + 0x6C, tmp1);
+    M2C_FIELD(this, s32 *, 4) = 1;
+    M2C_FIELD(this, s32 *, 0x7C) = 0;
+}
 
 Class_0005CF48::~Class_0005CF48() {
     func_0001A3CC((s32) this);
