@@ -1484,10 +1484,10 @@ s32 func_0003413C(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003413C);
 #endif
 
-s32 func_00034184(s32 arg0) {
+s32 func_00034184(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 0x5001;
     }
-    return func_0004008C(arg0);
+    return func_0004008C(arg0, arg1);
 }
 #endif
