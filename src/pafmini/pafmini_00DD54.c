@@ -2141,20 +2141,18 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014ABC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00014C50);
 
-extern "C" void rg_00014D28(void *, void *, void *, void *, void *, int) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void fn_00014D28(void) __asm__("func_00014DC0");
 extern "C" void func_00014D28(int *a, int *b, char *c);
 
 extern "C" void func_00014D28(int *a, int *b, char *c) {
-    if (!(((unsigned)b[2] >> 8) & 0x80)) rg_00014D28(c + 0xF0, (void *)fn_00014D28, c, (void *)a[7], 0, 0);
+    if (!(((unsigned)b[2] >> 8) & 0x80)) ((PSJSExec *)(c + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))((void *)fn_00014D28), c, (void *)a[7], 0, 0);
 }
 
-extern "C" void rg_00014D74(void *, void *, void *, void *, void *, int) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void fn_00014D74(void) __asm__("func_00014EB8");
 extern "C" void func_00014D74(int *a, int *b, char *c);
 
 extern "C" void func_00014D74(int *a, int *b, char *c) {
-    if (!(((unsigned)b[2] >> 8) & 0x80)) rg_00014D74(c + 0xF0, (void *)fn_00014D74, c, (void *)a[7], 0, 0);
+    if (!(((unsigned)b[2] >> 8) & 0x80)) ((PSJSExec *)(c + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))((void *)fn_00014D74), c, (void *)a[7], 0, 0);
 }
 
 extern "C" void fn_14DC0(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_00014DC0");
@@ -2301,12 +2299,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015AE8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000160BC);
 
-extern "C" void rg_000163A4(void *, void *, void *, void *, void *, int) __asm__("_ZN8PSJSExec10RegistExecEPFvPvS0_S0_bES0_S0_S0_b");
 extern "C" void fn_000163A4(void) __asm__("func_00016510");
 extern "C" void func_000163A4(int *a, int *b, char *c);
 
 extern "C" void func_000163A4(int *a, int *b, char *c) {
-    if (!(((unsigned)b[2] >> 8) & 0x80)) rg_000163A4(c + 0xF0, (void *)fn_000163A4, c, (void *)a[7], 0, 0);
+    if (!(((unsigned)b[2] >> 8) & 0x80)) ((PSJSExec *)(c + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool))((void *)fn_000163A4), c, (void *)a[7], 0, 0);
 }
 
 void func_000163F0(void *arg0, s32 arg1, s32 arg2) {

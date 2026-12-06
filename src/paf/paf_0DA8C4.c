@@ -767,13 +767,12 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 xRF_DDA10(void *, s32) __asm__("_ZN3paf8PhWidget12ReleaseFocusEb");
-extern "C" s32 func_000DDA10(char *o, u8 b);
-s32 func_000DDA10(char *o, u8 b) {
+extern "C" s32 func_000DDA10(char *o, bool b);
+s32 func_000DDA10(char *o, bool b) {
     if (*(s32 *)(o + 0x35C) != 0) {
         ((void(*)(void *,s32))func_000DDFC8)(o, -1);
     }
-    return xRF_DDA10(o, b);
+    return (s32)(((paf::PhWidget *)(o))->paf::PhWidget::ReleaseFocus(b));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
@@ -993,14 +992,13 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE780);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE7CC);
 
 #if FW_VERSION == 100
-extern "C" void h1_DE91C(void *, void *) __asm__("_ZN3paf8PhWidget11RemoveChildEPKS0_");
 extern "C" void func_000DE91C(char *t, s32 ***c);
 extern "C" void func_000DE91C(char *t, s32 ***c) {
     s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x35C) = 0;
     }
-    h1_DE91C(t, c);
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE91C);

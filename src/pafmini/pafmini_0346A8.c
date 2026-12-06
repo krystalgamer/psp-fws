@@ -3606,9 +3606,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004540C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045560);
 
 #if FW_VERSION == 100
-extern "C" s32 c_0005D0C4(void *) __asm__("_ZNK3paf6PhText12GetLineCountEv");
 extern "C" s32 func_0005D0C4(char *p);
-extern "C" s32 func_0005D0C4(char *p) { return (u32) c_0005D0C4(*(void **)(p + 0x8C)) < 2; }
+extern "C" s32 func_0005D0C4(char *p) { return (u32) (s32)(((paf::PhText *)(*(void **)(p + 0x8C)))->GetLineCount()) < 2; }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3629,12 +3628,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 
 #if FW_VERSION == 100
 struct T_x45D94; struct W_x45D94;
-extern "C" void sf45D94x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
 extern "C" void cb45D94x(W_x45D94 *, T_x45D94 *, int, void *) __asm__("func_00045E0C");
 extern "C" void func_00045D94(void *w, int, int, char *o);
 
 extern "C" void func_00045D94(void *w, int, int, char *o) {
-    sf45D94x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
+    ((paf::PhWidget *)(*(void **)(o + 0x84)))->ShowFade(*(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     ((paf::PhWidget *)(w))->SetTimeout(1, 0.0f, 0, 0);
     char *q = *(char **)(o + 0xEC);
     ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cb45D94x), (void *)(o));

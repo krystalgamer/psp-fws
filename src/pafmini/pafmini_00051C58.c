@@ -1329,7 +1329,6 @@ Class_000D8450::~Class_000D8450() {
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057C30);
 
-extern "C" void h1_57D80(void *, void *) __asm__("_ZN3paf8PhWidget11RemoveChildEPKS0_");
 extern "C" void func_00057D80(char *t, s32 ***c);
 
 extern "C" void func_00057D80(char *t, s32 ***c) {
@@ -1337,7 +1336,7 @@ extern "C" void func_00057D80(char *t, s32 ***c) {
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x35C) = 0;
     }
-    h1_57D80(t, c);
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007101C);

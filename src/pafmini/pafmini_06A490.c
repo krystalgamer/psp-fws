@@ -725,8 +725,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 
 #if FW_VERSION == 100
-extern "C" void hSU6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE");
-extern "C" void hSD6C5C8(void *, float, void *) __asm__("_ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE");
 int h6C5C8(char *self, char *ev) __asm__("func_0006C5C8");
 int h6C5C8(char *self, char *ev) {
     if (*(u16 *) (ev + 4) == 0x11) {
@@ -749,13 +747,13 @@ int h6C5C8(char *self, char *ev) {
             if (*(s32 *) (self + 0x33C) > 0) {
                 ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80007, 0, ev);
             }
-            hSU6C5C8(self, D_001067F8, ev);
+            ((paf::PhXmList *)(self))->ScrollUp(D_001067F8, (paf::PhEvent *)(ev));
             break;
         case 2:
             if (*(s32 *) (self + 0x33C) < *(s32 *) (self + 0x330) - 1) {
                 ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80007, 0, ev);
             }
-            hSD6C5C8(self, D_001067F8, ev);
+            ((paf::PhXmList *)(self))->ScrollDown(D_001067F8, (paf::PhEvent *)(ev));
             break;
         case 27:
             if (*(s32 *) (self + 0x330) > 0) {
@@ -801,7 +799,6 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C5C8);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" s32 hfs839(s32, s32) __asm__("_ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE");
 extern "C" s32 func_000839C4(s32 *self, u8 *ev) {
     u8 t = ev[8];
     if (t != 0) {
@@ -812,7 +809,7 @@ extern "C" s32 func_000839C4(s32 *self, u8 *ev) {
             *(s32 *) (ev + 0xC) = v;
         }
     }
-    return hfs839((s32) self, (s32) ev);
+    return (s32)(((paf::PhWidget *)((s32) self))->HandleFocusSwitchEvent((paf::PhEvent *)((s32) ev)));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000839C4);
@@ -2698,20 +2695,18 @@ void func_00074F80(s32 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void ar_00074FA0(void *) __asm__("_ZN3paf12MiconPointee6AddRefEv");
 extern "C" void func_00074FA0_s92(void **p) __asm__("func_00074FA0");
 extern "C" void func_00074FA0_s92(void **p) {
-    if (__builtin_expect(*p != 0, 1)) ar_00074FA0(*p);
+    if (__builtin_expect(*p != 0, 1)) ((paf::MiconPointee *)*p)->AddRef();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074FA0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void ar_00074FC8(void *) __asm__("_ZN3paf12MiconPointee6AddRefEv");
 extern "C" void func_00074FC8_s92(void **p) __asm__("func_00074FC8");
 extern "C" void func_00074FC8_s92(void **p) {
-    if (__builtin_expect(*p != 0, 1)) ar_00074FC8(*p);
+    if (__builtin_expect(*p != 0, 1)) ((paf::MiconPointee *)*p)->AddRef();
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074FC8);

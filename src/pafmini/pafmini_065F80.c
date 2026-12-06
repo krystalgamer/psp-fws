@@ -687,11 +687,10 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F88);
 #endif
 
 #if FW_VERSION == 100
-extern "C" int g_00068FD4(int *, int, int *) __asm__("_ZN3paf8PhWidget8GetStyleEiRi");
 extern "C" int func_00068FD4_s92(int *p, int a, int *b) __asm__("func_00068FD4");
 extern "C" int func_00068FD4_s92(int *p, int a, int *b) {
     if (a == 0xE) { *b = p[0x350 / 4]; return 0; }
-    return g_00068FD4(p, a, b);
+    return (int)(((paf::PhWidget *)(p))->GetStyle(a, *(int *)(b)));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068FD4);

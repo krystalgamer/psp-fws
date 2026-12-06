@@ -434,14 +434,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
 
 #if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
-extern "C" void h1_E50D4(void *, void *) __asm__("_ZN3paf8PhWidget11RemoveChildEPKS0_");
 extern "C" void func_000E50D4(char *t, s32 ***c);
 extern "C" void func_000E50D4(char *t, s32 ***c) {
     s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
         *(s32 *)(t + 0x6B4) = 0;
     }
-    h1_E50D4(t, c);
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E50D4);

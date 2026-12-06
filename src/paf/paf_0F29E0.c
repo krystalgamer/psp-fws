@@ -99,8 +99,6 @@ Class_0019B548::~Class_0019B548() {
 }
 
 #if FW_VERSION == 100
-extern "C" void hSL2D88(void *, float, void *) __asm__("_ZN3paf7PhXmBar10ScrollLeftEfPNS_7PhEventE");
-extern "C" void hSR2D88(void *, float, void *) __asm__("_ZN3paf7PhXmBar11ScrollRightEfPNS_7PhEventE");
 extern const float D_0012F9D4;
 extern "C" int func_000F2D88(char *self, char *ev);
 int func_000F2D88(char *self, char *ev) {
@@ -110,13 +108,13 @@ int func_000F2D88(char *self, char *ev) {
             if (*(s32 *) (self + 0x338) > 0) {
                 ((paf::PhHandler *)(self))->DoCallBack(0x80007, (paf::PhEvent *)(ev));
             }
-            hSL2D88(self, D_0012F9D4, 0);
+            ((paf::PhXmBar *)(self))->ScrollLeft(D_0012F9D4, (paf::PhEvent *)(0));
             break;
         case 4:
             if (*(s32 *) (self + 0x338) < *(s32 *) (self + 0x334) - 1) {
                 ((paf::PhHandler *)(self))->DoCallBack(0x80007, (paf::PhEvent *)(ev));
             }
-            hSR2D88(self, D_0012F9D4, 0);
+            ((paf::PhXmBar *)(self))->ScrollRight(D_0012F9D4, (paf::PhEvent *)(0));
             break;
         case 0: case 1: case 2: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12: case 13:
         case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
@@ -140,11 +138,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F2D88);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar10SetListNumEi);
 
 #if FW_VERSION == 100
- extern "C" s32 aSIN(void *, s32) __asm__("_ZN3paf8PhXmList10SetItemNumEi");
 extern "C" s32 func_000F3100(char *self, s32 i, s32 n);
 s32 func_000F3100(char *self, s32 i, s32 n) {
     s32 off = i << 2;
-    return aSIN(*(void **)(*(s32 *)(self + 0x360) + off), n);
+    return (s32)(((paf::PhXmList *)(*(void **)(*(s32 *)(self + 0x360) + off)))->SetItemNum(n));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F3100);
@@ -191,11 +188,10 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00096D6C);
 #if FW_VERSION == 100
 extern const u32 d_F339C[1] __asm__("D_0019B504") = {0x43480000};
 extern const float k_F339C __asm__("D_0019B504");
-extern "C" void h_F339C(void *, s32, float) __asm__("_ZN3paf8PhXmList10DeleteItemEif");
 extern "C" void dF339C(char *p, s32 i, s32 n) __asm__("func_000F339C");
 extern "C" void dF339C(char *p, s32 i, s32 n) {
     register void **q __asm__("$2") = *(void ***)(p + 0x360) + i; /* stand-in */
-    h_F339C(*q, n, k_F339C);
+    ((paf::PhXmList *)(*q))->DeleteItem(n, k_F339C);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
@@ -435,10 +431,9 @@ void paf::PhXmBar::AnimIconStop(int i, int j) {
 }
 
 #if FW_VERSION == 100
-extern "C" void hPLS(void *, s32, float, float, float) __asm__("_ZN3paf8PhXmList15ProgressLineSetEifff");
 extern "C" void func_000983B8(char *p, s32 i, s32 v, float a, float b, float c);
 void func_000983B8(char *p, s32 i, s32 v, float a, float b, float c) {
-    if (i >= 0 && i <= *(s32 *)(p + 0x334) - 1) { char *arr = *(char **)(p + 0x360); hPLS(*(void **)(arr + (i << 2)), v, a, b, c); }
+    if (i >= 0 && i <= *(s32 *)(p + 0x334) - 1) { char *arr = *(char **)(p + 0x360); ((paf::PhXmList *)(*(void **)(arr + (i << 2))))->ProgressLineSet(v, a, b, c); }
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000983B8);
@@ -1240,8 +1235,6 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F67B8);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F68CC);
 
 #if FW_VERSION == 100
-extern "C" void hSU69E8(void *, float, void *) __asm__("_ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE");
-extern "C" void hSD69E8(void *, float, void *) __asm__("_ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE");
 extern const float D_0012FD38;
 extern "C" int func_000F69E8(char *self, char *ev);
 int func_000F69E8(char *self, char *ev) {
@@ -1265,13 +1258,13 @@ int func_000F69E8(char *self, char *ev) {
             if (*(s32 *) (self + 0x33C) > 0) {
                 ((void(*)(void *,int,int,void *))func_000FBE1C)(self, 0x80007, 0, ev);
             }
-            hSU69E8(self, D_0012FD38, ev);
+            ((paf::PhXmList *)(self))->ScrollUp(D_0012FD38, (paf::PhEvent *)(ev));
             break;
         case 2:
             if (*(s32 *) (self + 0x33C) < *(s32 *) (self + 0x330) - 1) {
                 ((void(*)(void *,int,int,void *))func_000FBE1C)(self, 0x80007, 0, ev);
             }
-            hSD69E8(self, D_0012FD38, ev);
+            ((paf::PhXmList *)(self))->ScrollDown(D_0012FD38, (paf::PhEvent *)(ev));
             break;
         case 27:
             if (*(s32 *) (self + 0x330) > 0) {
@@ -1319,7 +1312,6 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F69E8);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6BBC);
 #else
 #if FW_VERSION == 100
-extern "C" s32 hfs839(s32, s32) __asm__("_ZN3paf8PhWidget22HandleFocusSwitchEventEPNS_7PhEventE");
 extern "C" s32 func_0009A354(s32 *self, u8 *ev) {
     u8 t = ev[8];
     if (t != 0) {
@@ -1330,7 +1322,7 @@ extern "C" s32 func_0009A354(s32 *self, u8 *ev) {
             *(s32 *) (ev + 0xC) = v;
         }
     }
-    return hfs839((s32) self, (s32) ev);
+    return (s32)(((paf::PhWidget *)((s32) self))->HandleFocusSwitchEvent((paf::PhEvent *)((s32) ev)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009A354);

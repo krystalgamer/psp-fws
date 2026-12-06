@@ -3728,6 +3728,8 @@ class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
     s32 SetItemNum(int);
+    void ScrollUp(float, paf::PhEvent*);
+    void ScrollDown(float, paf::PhEvent*);
     s32 SetKeyMask(int);
     int FocusIn(float);
     int Redraw(int);
