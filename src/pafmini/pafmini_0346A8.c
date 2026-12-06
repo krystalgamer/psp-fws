@@ -3739,12 +3739,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00046D58);
 
 void func_00047124(s32 arg0) {
     func_000481B0(arg0 + 0xAC);
-    func_0004540C(arg0);
+    func_0004540C((void *) arg0);
 }
 
 #if FW_VERSION == 100
 struct V_6741 { float x, y; s32 z; float w; char b; };
-extern "C" void c_4540C_6741(void *) __asm__("func_0004540C");
 
 extern "C" void scePaf_6741C662(V_6741 *self, float x, float y) {
     self->x = x;
@@ -3752,7 +3751,7 @@ extern "C" void scePaf_6741C662(V_6741 *self, float x, float y) {
     self->z = 0;
     self->w = 1.0f;
     self->b = 0;
-    c_4540C_6741(self);
+    func_0004540C(self);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_6741C662);
@@ -3777,14 +3776,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf10MessageBox8SetColorEffff);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005E584);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0004722C(char *p, float a, float b) {
+    float *q = (float *)(p + 0x60);
+    *q = a;
+    q[3] = 1.0f;
+    q[1] = b;
+    *(u8 *)(p + 0x70) = 0;
+    *(s32 *)(q + 2) = 0;
+    func_0004540C(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004722C);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_09AC6844);
 #else
 void scePaf_09AC6844(void *arg0, float fparg0) {
     M2C_FIELD(arg0, float *, 0xE8) = fparg0;
-    func_0004540C((s32) arg0);
+    func_0004540C(arg0);
 }
 #endif
 

@@ -701,7 +701,20 @@ s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068EE0);
 
+#if FW_VERSION == 100
+extern "C" void func_0006998C(void *);
+extern "C" s32 func_00068F38(u8 *self, s32 id, s32 v) {
+    if (id != 0xE) {
+        return ((paf::PhWidget *) self)->SetStyle(id, v);
+    }
+    *(s32 *)(self + 0x350) = v;
+    func_0006998C(self);
+    (*(void (***)(void *)) self)[0xC8 / 4](self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F38);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out0) {
