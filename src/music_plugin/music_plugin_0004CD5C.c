@@ -49,6 +49,7 @@ extern "C" char D_00060968[];
 extern "C" void func_0004CE58(void *, s32);
 extern "C" void func_0004CD9C(void *);
 extern "C" void func_000498C4(void *, s32);
+extern "C" void _ZN14Class_00060928C1Eii(s32 *, s32, s32);
 #define I(o) ((s32)(arg0 + (o)))
 #define S(o) ((s32 *)(arg0 + (o)))
 #define V(o) ((void *)(arg0 + (o)))
@@ -66,7 +67,7 @@ extern "C" void func_0004D2A0(char *arg0) {
     _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
     func_0004C824(S(0x40E8), I(0x14), I(0x40B4));
     _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    func_0004C260(S(0x4130), I(0x14), I(0x40B4));
+    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
     _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
     _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
@@ -87,7 +88,7 @@ extern "C" void func_0004D408(char *arg0) {
     _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
     func_0004C824(S(0x40E8), I(0x14), I(0x40B4));
     _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    func_0004C260(S(0x4130), I(0x14), I(0x40B4));
+    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
     _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
     _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
@@ -97,6 +98,7 @@ extern "C" void func_0004D408(char *arg0) {
 extern "C" char D_00060968[];
 extern "C" void func_0004CE58(void *, s32);
 extern "C" void func_000498C4(void *, s32);
+extern "C" void _ZN14Class_00060928C1Eii(s32 *, s32, s32);
 #define I(o) ((s32)(arg0 + (o)))
 #define S(o) ((s32 *)(arg0 + (o)))
 #define V(o) ((void *)(arg0 + (o)))
@@ -114,7 +116,7 @@ extern "C" void func_0004D570(char *arg0, s32 arg1) {
     _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
     func_0004C824(S(0x40E8), I(0x14), I(0x40B4));
     _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    func_0004C260(S(0x4130), I(0x14), I(0x40B4));
+    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
     _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
     _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
@@ -135,7 +137,7 @@ extern "C" void func_0004D6E0(char *arg0, s32 arg1) {
     _ZN14Class_00061108C1Eii(V(0x40DC), I(0x40B4), I(0x40B0));
     func_0004C824(S(0x40E8), I(0x14), I(0x40B4));
     _ZN14Class_00061148C1Eiii(V(0x4120), I(0x40B4), I(0x40E8), I(0x40B0));
-    func_0004C260(S(0x4130), I(0x14), I(0x40B4));
+    _ZN14Class_00060928C1Eii(S(0x4130), I(0x14), I(0x40B4));
     _ZN14Class_00061128C1Eiii(V(0x4168), I(0x40B4), I(0x4130), I(0x40B0));
     func_00056BCC(V(0x4178), I(0x40DC), I(0x4120), I(0x4168));
     _ZN14Class_00061158C1Ei(V(0x4184), I(0x14));
