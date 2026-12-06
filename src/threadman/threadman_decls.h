@@ -584,7 +584,7 @@ typedef struct SceThreadmanInfo {
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
     u32 unk430; /* 0x430: system time low word at last update */
     u32 unk434; /* 0x434: system time high word */
-    u32 unk438; /* 0x438: next timer event (low word) */
+    volatile u32 unk438; /* 0x438: next timer event (low word) */
     u32 unk43C; /* 0x43C: next timer event (high word) */
     SceUID unk440; /* 0x440: the alarm whose handler is running */
     SceKTLSSlot ktls[16]; /* 0x444 */

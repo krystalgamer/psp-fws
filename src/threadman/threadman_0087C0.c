@@ -576,7 +576,16 @@ s32 func_0000A968(void) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000A9F4);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000AA0C);
+s32 func_0000AA0C(void) {
+    s32 diff;
+    D_00015510 = *(volatile u32 *)0xBC600000;
+    sceKernelDisableIntr(g_threadmanInfo.unk6E8);
+    diff = g_threadmanInfo.unk438 - D_00015510;
+    if (diff == 0 || (u32)diff > 0xF0000000) {
+        D_00015510 = g_threadmanInfo.unk438 - 1;
+    }
+    return 0;
+}
 
 s32 func_0000AA80(void) {
     *(volatile u32 *)0xBC60000C = 1;
