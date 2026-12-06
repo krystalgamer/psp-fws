@@ -217,7 +217,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00016098);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct F13F04 { void *buf; s32 p4; s32 p8; s32 fd; u32 w10; s32 p14; s32 w18; };
+extern "C" s32 func_00013F04(F13F04 *f) {
+    s32 r = sceIoRead(f->fd, f->buf, 0x4000);
+    bool a = r != (s32)0x80020323; bool b = r >= 0; if (a & b) {
+        f->w18 = r;
+        sceIoLseek(f->fd, (u64)f->w10, 0);
+    } else {
+        r = -1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013F04);
+#endif
 #endif
 
 #if FW_VERSION < 201

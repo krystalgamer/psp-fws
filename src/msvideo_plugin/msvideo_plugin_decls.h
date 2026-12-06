@@ -7665,4 +7665,7 @@ struct B28 { s32 w[10]; };
 struct O11F58 { u8 p0[0x40]; u8 x40[0x77C]; B28 x7BC; };
 struct I11F58 { u8 p[0x24]; u8 x24[1]; };
 
+extern "C" s32 sceIoRead(s32, void *, s32);
+extern "C" s64 sceIoLseek(s32, s64, s32);
+
 #endif
