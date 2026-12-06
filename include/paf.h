@@ -125,7 +125,7 @@ public:
     virtual int SetDispatch();
     virtual int SetAnim(int, float, float, int, vec4 const&);           /* +0xC4 (1.00) */
     s32 IsInherit(char const*) const;
-    s32 WidgetType();
+    static s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
     void SetMetaAlpha_ontimer(float, bool);
     /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
