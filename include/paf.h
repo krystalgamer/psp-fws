@@ -125,7 +125,7 @@ public:
     virtual int SetDispatch();
     virtual int SetAnim(int, float, float, int, vec4 const&);           /* +0xC4 (1.00) */
     s32 IsInherit(char const*) const;
-    s32 WidgetType();
+    static s32 WidgetType();
     void SetScale_ontimer(vec4 const&);
     void SetMetaAlpha_ontimer(float, bool);
     /* paf::PhHandler::KillTimerCB (PhHandler is PhWidget's base at offset 0; not declared here because
@@ -195,6 +195,13 @@ public:
     void RemoveChild(const PhWidget*);
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
+#if FW_VERSION == 100 && defined(PAF_WIDGET_DATA)   /* opt-in: derived classes declare their members after 0x330 */
+    u8 handlerData[0x10];       /* 0x04: PhHandler members */
+    u32 flags;                  /* 0x14 */
+    u8 unk18[0x1E8 - 0x18];
+    PhAppear *appear;           /* 0x1E8 */
+    u8 unk1EC[0x330 - 0x1EC];
+#endif
 };
 
 class View {

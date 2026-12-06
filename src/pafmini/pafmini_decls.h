@@ -5,6 +5,7 @@
 #include "m2c_macros.h"
 
 #ifdef __cplusplus
+#define PAF_WIDGET_DATA 1
 #include "paf.h"
 #include "vsh.h"
 #pragma interface
@@ -3469,8 +3470,10 @@ public:
 };
 }
 namespace paf {
-class PhButton {
+class PhButton : public PhWidget {
 public:
+    PhButton(PhWidget *parent, PhAppear *appear);
+    virtual ~PhButton();
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
@@ -3671,8 +3674,15 @@ public:
 }
 namespace paf { class PhFontStyle; }
 namespace paf {
-class PhText {
+class PhText : public PhWidget {
 public:
+    PhText(PhWidget *parent, PhAppear *appear);
+    virtual ~PhText();
+#if FW_VERSION == 100
+    s32 unk330;
+    u8 unk334;
+    u8 unk335;
+#endif
     void ShowCaret(bool);
     s32 WidgetType();
     void GetFirstLine() const;
@@ -3797,7 +3807,9 @@ public:
     void BlinkStart(float);
     void FocusGlobal(float);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
+#if FW_VERSION != 100
     u8 unk4[0x330 - 4];
+#endif
     s32 unk330;
     s32 itemCount;                              /* 0x334 */
     s32 focusIndex;                             /* 0x338 */
