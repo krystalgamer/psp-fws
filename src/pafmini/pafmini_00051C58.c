@@ -1148,7 +1148,28 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf7PhClock7GetTimeERNS0_10date
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F70C);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0006F7E0(u8 *arg0, s32 arg1, s32 *arg2) {
+    if (*(s32 *) (arg0 + 0x330) == 0) {
+        return -1;
+    }
+    if ((u32) arg1 >= 7) {
+        return -1;
+    }
+    switch (arg1) {
+    case 0: *arg2 = *(u16 *) (arg0 + 0x37C); break;
+    case 1: *arg2 = *(u8 *) (arg0 + 0x37E); break;
+    case 2: *arg2 = *(u8 *) (arg0 + 0x37F); break;
+    case 3: *arg2 = *(u8 *) (arg0 + 0x380); break;
+    case 4: *arg2 = *(u8 *) (arg0 + 0x381); break;
+    case 5: *arg2 = *(u8 *) (arg0 + 0x382); break;
+    case 6: *arg2 = *(s32 *) (*(s32 *) (arg0 + 0x3F4) + 0x344); break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006F7E0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_001051FC);
 
@@ -1187,7 +1208,16 @@ void func_00070054(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0007009C(char *o, bool b) {
+    if (*(s32 *)(o + 0x35C) != 0) {
+        ((void(*)(void *,s32))func_000706E4)(o, -1);
+    }
+    return (s32)(((paf::PhWidget *)(o))->paf::PhWidget::ReleaseFocus(b));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007009C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000700F4);
 
@@ -1517,7 +1547,27 @@ extern "C" void func_0005AA8C(V_AA8C *v, E_AA8C *x) {
     v->n = v->n + 1;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0005AB20(s32 **arg0, s32 arg1, s32 *arg2) {
+    s32 *p = (s32 *)sce_paf_private_malloc2(arg1 * 4);
+    arg0[0] = p;
+    arg0[2] = (s32 *)arg1;
+    arg0[1] = (s32 *)arg1;
+    if (arg1 > 0) {
+        s32 *q = p;
+        s32 n = arg1;
+        do {
+            n -= 1;
+            if (q != 0) {
+                *q = *arg2;
+            }
+            q += 1;
+        } while (n != 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AB20);
+#endif
 
 struct S_0005AB94 { void *p; s32 n; };
 extern "C" void fr_0005AB94(void *) __asm__("sce_paf_private_free2");

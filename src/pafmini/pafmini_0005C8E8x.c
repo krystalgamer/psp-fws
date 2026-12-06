@@ -122,7 +122,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00077374);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_000774F4);
 
+#if FW_VERSION == 100
+extern "C" void func_0005D560(char *t, s32 ***c) {
+    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    if (((s32 (*)(void *, s32))(**c))(c, ty)) {
+        *(s32 *)(t + 0x6B4) = 0;
+    }
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0005D560);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_000776C8);
 
