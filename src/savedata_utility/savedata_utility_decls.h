@@ -2442,6 +2442,7 @@ extern u8 D_00020468[];
 #if FW_VERSION == 100
 extern const paf::EventFunctionEntry D_00020478[];
 #endif
+extern s32 D_00020510[];
 extern const char *D_00020530[];  /* SFO key names */
 extern const char *const D_00020560[];  /* file names */
 extern s32 D_000205AC;
@@ -2503,6 +2504,7 @@ extern const char D_000254A4[];  /* "PARAM.SFO" */
 extern const char D_000254C4[];  /* "pDirName != NULL" */
 extern const char D_000254E4[];  /* "%s/%s" */
 extern const char D_000254EC[];
+extern const char D_00020120[];  /* "libsavedata_rw.c" */
 extern const char D_00025560[];  /* "%s/%s/%s" */
 extern const char D_0002556C[];  /* "ms0:/PSP/SAVEDATA" */
 extern const char D_00025580[];  /* "sceSdReadExternalFile" */
