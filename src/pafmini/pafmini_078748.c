@@ -2450,9 +2450,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 
 #if FW_VERSION == 100
 extern const u32 D_00107FF8[1] = {0x3C638E39};
-float dFC(char *p, s32 *err, float f) __asm__("func_000374FC");
 
-float dFC(char *p, s32 *err, float f) {
+extern "C" float func_000374FC(char *p, s32 *err, float f) {
     *err = 0;
     if (p == 0) {
         *err = 0x80460002;

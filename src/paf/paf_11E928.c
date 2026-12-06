@@ -501,8 +501,7 @@ void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg
 }
 
 #if FW_VERSION == 100
-void h11F1F0(void *p) __asm__("func_0011F1F0");
-void h11F1F0(void *p) {
+extern "C" void func_0011F1F0(void *p) {
     struct LN { LN *next; LN *prev; };
     struct LH { LN *node; s32 n; };
     LH *l = (LH *)p;
@@ -517,8 +516,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F1F0);
 
 #if FW_VERSION == 100
 s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
-void h11F22C(void **arg0) __asm__("func_0011F22C");
-void h11F22C(void **arg0) {
+extern "C" void func_0011F22C(void **arg0) {
     void *temp_s0;
     void *var_a0;
     void *var_v0;

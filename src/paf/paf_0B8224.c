@@ -297,8 +297,7 @@ s32 InputDevice_PspPad_Get(void) {
 #if FW_VERSION == 100
 extern "C" s32 sceHprmReadLatch(u32 *);
 extern u32 D_001A52D8;
-u32 func_000B8EF0() __asm__("func_000B8EF0");
-u32 func_000B8EF0() {
+extern "C" u32 func_000B8EF0() {
     u32 b[4];
     if (sceHprmReadLatch(b) == 0) return D_001A52D8;
     D_001A52D8 = b[2] & ~b[1];

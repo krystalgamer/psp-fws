@@ -6974,9 +6974,8 @@ void func_00030474(P_30474 *p, int a5, int a6, N_30474 **a7) {
     *a7 = p->n;
 }
 
-void func_000304D0_s(P_30474 *p, int a5, int a6, N_30474 **a7) __asm__("func_000304D0");
 
-void func_000304D0_s(P_30474 *p, int a5, int a6, N_30474 **a7) {
+extern "C" void func_000304D0(P_30474 *p, int a5, int a6, N_30474 **a7) {
     N_30474 *n;
     int i;
     p->tag = a6;
@@ -7205,9 +7204,8 @@ int PSJSValue::IsClass(unsigned short const *cls) const {
 struct VT_31DD0 { int pad[3]; int (*fn)(void *, const unsigned short *); };
 struct O_31DD0 { VT_31DD0 *vt; };
 struct I_31DD0 { int a; int type; O_31DD0 *obj; };
-int func_00031DD0_s(I_31DD0 **p, const unsigned short *cls) __asm__("func_00031DD0");
 
-int func_00031DD0_s(I_31DD0 **p, const unsigned short *cls) {
+extern "C" int func_00031DD0(I_31DD0 **p, const unsigned short *cls) {
     I_31DD0 *v = *p;
     if (v != 0 && v->type == 9) {
         return v->obj->vt->fn(v->obj, cls);
@@ -7242,9 +7240,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031EE4);
 struct VT_31F28 { int pad[9]; int (*fn)(void *, int, void *); };
 struct O_31F28 { VT_31F28 *vt; };
 struct I_31F28 { int a; int type; O_31F28 *obj; };
-int func_00031F28_s(I_31F28 **p, const void *ctx, int idx, void *out) __asm__("func_00031F28");
 
-int func_00031F28_s(I_31F28 **p, const void *ctx, int idx, void *out) {
+extern "C" int func_00031F28(I_31F28 **p, const void *ctx, int idx, void *out) {
     I_31F28 *v = *p;
     if (v != 0 && v->type == 9) {
         return v->obj->vt->fn(v->obj, idx, out);

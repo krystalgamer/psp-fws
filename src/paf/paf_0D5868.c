@@ -129,8 +129,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5AF8);
 extern float D_001A47A0;
 extern float D_001A47A4;
 extern float D_001A47A8;
-void func_000D5CB0(float f) __asm__("func_000D5CB0");
-void func_000D5CB0(float f) { f = f * 0.001f; D_001A47A0 = f; D_001A47A8 = f; D_001A47A4 = 1.0f / f; }
+extern "C" void func_000D5CB0(float f) { f = f * 0.001f; D_001A47A0 = f; D_001A47A8 = f; D_001A47A4 = 1.0f / f; }
 #else
 #if FW_VERSION == 100
 extern const u32 D_00199A24[1] = {0x3A83126F};
@@ -389,8 +388,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);
 
 #if FW_VERSION == 100
 extern float D_00199A80;
-float func_000D61B0(float f) __asm__("func_000D61B0");
-float func_000D61B0(float f) { if (f >= D_00199A80) return D_00199A80; if (f <= 0.0f) return 0.0f; return f; }
+extern "C" float func_000D61B0(float f) { if (f >= D_00199A80) return D_00199A80; if (f <= 0.0f) return 0.0f; return f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 #endif
@@ -410,8 +408,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61E8);
 
 #if FW_VERSION == 100
 extern float D_00199A88;
-float func_000D6228(float f) __asm__("func_000D6228");
-float func_000D6228(float f) { if (f >= D_00199A88) return D_00199A88; if (f <= 0.0f) return 0.0f; return f * f; }
+extern "C" float func_000D6228(float f) { if (f >= D_00199A88) return D_00199A88; if (f <= 0.0f) return 0.0f; return f * f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 #endif

@@ -427,9 +427,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ACB8);
 extern const u32 D_00126F08[1] = {0x40490FDB};
 extern const u32 D_00126F0C[1] = {0x3F800000};
 float sn_3A65C(float) __asm__("sce_paf_private_sinf");
-float func_0003AD40_s(float x) __asm__("func_0003AD40");
 
-float func_0003AD40_s(float x) {
+extern "C" float func_0003AD40(float x) {
     register float p __asm__("$f0") = (*(const float*)D_00126F08); /* stand-in */
     float y = x * p;
     register float z __asm__("$f0") = 0.0f; /* stand-in */
@@ -445,9 +444,8 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD40);
 #if FW_VERSION == 100
 extern "C" const Kf D_00126F10 = {3.0f};
 float sc_3A6B0(float) __asm__("func_0003AD40");
-float func_0003AD94_s(float x) __asm__("func_0003AD94");
 
-float func_0003AD94_s(float x) {
+extern "C" float func_0003AD94(float x) {
     if (x < 0.0f) x = -x;
     if (x < D_00126F10.v) {
         float a = sc_3A6B0(x);

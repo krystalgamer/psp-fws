@@ -721,14 +721,12 @@ extern "C" void func_000C8C20(PafPtrArray *a) {
 }
 
 void *m000C8C60_(u32) __asm__("sce_paf_private_malloc2");
-void func_000C8C60(void **a) __asm__("func_000C8C60");
-void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)m000C8C60_(56); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
+extern "C" void func_000C8C60(void **a) { a[1] = 0; void **n = (void **)m000C8C60_(56); a[0] = n; n[0] = n; void **t = (void **)a[0]; t[1] = t; }
 
 s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
 
-void h0C8C9C(void **arg0) __asm__("func_000C8C9C");
 
-void h0C8C9C(void **arg0) {
+extern "C" void func_000C8C9C(void **arg0) {
     void *temp_s0;
     void *var_a0;
     void *var_v1;
@@ -841,7 +839,6 @@ void func_000C9810(char *p) {
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_000C9898);
 
-void func_000CAC40(paf::PhWidget *, paf::PhTimer *, int, void *) __asm__("func_000CAC40");
 extern "C" int func_000C98D8(void *, void *);
 
 int func_000C98D8(void *p, void *q) {
@@ -894,9 +891,8 @@ extern "C" void func_000CA494(void *w, int, int, char *o) {
     ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cbCA494x), (void *)(o));
 }
 
-s32 h0CA50C(char *self, s32 a1, s32 a2, char *obj) __asm__("func_000CA50C");
 
-s32 h0CA50C(char *self, s32 a1, s32 a2, char *obj) {
+extern "C" s32 func_000CA50C(char *self, s32 a1, s32 a2, char *obj) {
     obj[0xF0] = 1;
     return ((paf::PhWidget *)(self))->SetTimeout(2, 0.0f, 0, 0);
 }
@@ -923,7 +919,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_000CAAE4);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_000CAB8C);
 
-void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+extern "C" void func_000CAC40(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg3, s32 *, 0x80);

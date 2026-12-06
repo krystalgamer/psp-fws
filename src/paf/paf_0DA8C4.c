@@ -178,8 +178,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAD94);
 
 #if FW_VERSION == 100
 extern char vDAD94[] __asm__("D_00199E60");
-void func_000DADE8(char *p) __asm__("func_000DADE8");
-void func_000DADE8(char *p) {
+extern "C" void func_000DADE8(char *p) {
     *(void **)p = vDAD94;
     s32 *q = *(s32 **)(p + 0x34);
     if (q) {

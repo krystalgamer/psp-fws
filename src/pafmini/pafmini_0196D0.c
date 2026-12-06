@@ -424,9 +424,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A5D4);
 extern const u32 D_000FF618[1] = {0x40490FDB};
 extern const u32 D_000FF61C[1] = {0x3F800000};
 float sn_3A65C(float) __asm__("sce_paf_private_sinf");
-float func_0003A65C_s(float x) __asm__("func_0003A65C");
 
-float func_0003A65C_s(float x) {
+extern "C" float func_0003A65C(float x) {
     register float p __asm__("$f0") = (*(const float*)D_000FF618); /* stand-in */
     float y = x * p;
     register float z __asm__("$f0") = 0.0f; /* stand-in */
@@ -442,9 +441,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A65C);
 #if FW_VERSION == 100
 extern "C" const Kf D_000FF620 = {3.0f};
 float sc_3A6B0(float) __asm__("func_0003A65C");
-float func_0003A6B0_s(float x) __asm__("func_0003A6B0");
 
-float func_0003A6B0_s(float x) {
+extern "C" float func_0003A6B0(float x) {
     if (x < 0.0f) x = -x;
     if (x < D_000FF620.v) {
         float a = sc_3A6B0(x);
@@ -504,9 +502,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF670);
 
 #if FW_VERSION == 100
 extern "C" void h3F5(void) __asm__("func_0003A6B0");
-int h3B378(char *a0) __asm__("func_0003B378");
 
-int h3B378(char *a0) {
+extern "C" int func_0003B378(char *a0) {
     register char *self __asm__("$11") = a0; /* stand-in */
     void (*p)(void);
     float f;

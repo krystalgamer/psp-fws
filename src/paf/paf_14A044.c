@@ -325,7 +325,6 @@ s32 sce_paf_private_check_leak2(void) {
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Create);
 
 #if FW_VERSION == 100
-void func_0014BCD8(void *) __asm__("func_0014BCD8");
 s32 Heap_Destroy(void *p) __asm__("Heap_Destroy");
 s32 Heap_Destroy(void *p) {
     if (p) func_0014BCD8(p);
@@ -383,7 +382,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BBD0);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BC14);
 
-void func_0014BCD8(s8 *arg0) {
+extern "C" void func_0014BCD8(s8 *arg0) {
     *arg0 = 0;
 }
 

@@ -1041,9 +1041,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003D130);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf9PhSRender12SetupTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEERK4vec4);
 #else
 extern const u32 D_00104350[1] = {0x3F800000};
-int func_0003D330_s(int a, void **p) __asm__("func_0003D330");
 
-int func_0003D330_s(int a, void **p) {
+extern "C" int func_0003D330(int a, void **p) {
     ((void(*)(int))func_0005558C)(a);
     void *o = *p;
     if (o && !((int(*)(void *,float,float,float,float))func_0008EC24)(o, 0.0f, 0.0f, (*(const float*)D_00104350), (*(const float*)D_00104350))) {
@@ -1544,9 +1543,8 @@ void paf::PhApplication::FinishDispList() {
 
 #if FW_VERSION == 100
 void g1_0003EC3C(void *, int) __asm__("func_0000AC60");
-int func_0003EC3C_s(int *a) __asm__("func_0003EC3C");
 
-int func_0003EC3C_s(int *a) {
+extern "C" int func_0003EC3C(int *a) {
     int v = *a;
     if (__builtin_expect(*(int *)&D_000E17B0 != v, 0)) {
         g1_0003EC3C(&D_000E17B0, v);

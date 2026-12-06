@@ -411,8 +411,7 @@ void func_00100CA0(struct Unk_func_00100CA0_0 *arg0) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_000A4058(void *, float);
-void h100CC0(char *self, float a, float b) __asm__("func_00100CC0");
-void h100CC0(char *self, float a, float b) {
+extern "C" void func_00100CC0(char *self, float a, float b) {
     if (self != 0) {
         *(s32 *)(self + 0xA8) = func_000A4058(self, a) / 2048;
         *(s32 *)(self + 0xAC) = func_000A4058(self, b) / 2048;

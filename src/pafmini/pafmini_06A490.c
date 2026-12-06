@@ -786,8 +786,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
 #endif
 
 #if FW_VERSION == 100
-int h6C5C8(char *self, char *ev) __asm__("func_0006C5C8");
-int h6C5C8(char *self, char *ev) {
+extern "C" int func_0006C5C8(char *self, char *ev) {
     if (*(u16 *) (ev + 4) == 0x11) {
         u32 fl = *(u32 *) (ev + 8);
         s32 n;
