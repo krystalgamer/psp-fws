@@ -4036,7 +4036,17 @@ s32 func_0000DA80(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x1D4);
 }
 
+#if FW_VERSION == 100
+extern "C++" { vec4 clamp4(vec4 const &, float, float); }
+
+extern "C" const float D_00047040[4];
+extern "C" void func_0000DA88(void *arg0, vec4 const &v) {
+    *(vec4 *)((u8 *)arg0 + 0x210) = clamp4(v, 0.0f, D_00047040[0]);
+}
+extern "C" const float D_00047040[4] = {1.0f, 0.0f, 0.0f, 0.0f};
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DA88);
+#endif
 
 s32 func_0000DADC(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1EC) = arg1;
