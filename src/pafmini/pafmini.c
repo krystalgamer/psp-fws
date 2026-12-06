@@ -690,7 +690,7 @@ void *PSJSValue::operator new[](unsigned int) {
 void * PSJS_Malloc(unsigned int cxxp1) {
 }
 
-void _ZN9PSJSValuenwEjPv(void) {
+void *PSJSValue::operator new(unsigned int, void *) {
 }
 
 void PSJS_Free(void* cxxp1) {
@@ -780,10 +780,10 @@ void _ZN8psjsnameC1ERK11PSJSContextPKti(void) {
 void PSJSValue::SetAttr(psjsname const& cxxp1, PSJSValue const& cxxp2) {
 }
 
-void _ZN9PSJSValueaSEP13PSJSValueImpl(void) {
+void PSJSValue::operator=(PSJSValueImpl *) {
 }
 
-void _ZN9PSJSValueaSERKS_(void) {
+void PSJSValue::operator=(PSJSValue const &) {
 }
 
 int PSJSObject::IsSubClass(unsigned short const* cxxp1) const {
@@ -891,7 +891,7 @@ void _ZN11PSJSContextD1Ev(void) {
 void _ZN11PSJSContextC1Ev(void) {
 }
 
-void _ZN11PSJSContextaSERKS_(void) {
+void PSJSContext::operator=(PSJSContext const &) {
 }
 
 void PSJS_BuildValueImpl_NativeFunc(PSJSContext const& cxxp1, bool (*cxxp2)(PSJSContext const&, PSJSValue&, PSJSCallType, int, PSJSValue*, PSJSValue*), unsigned char cxxp3) {

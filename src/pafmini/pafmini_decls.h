@@ -3229,6 +3229,7 @@ class PSJSContext;
 class PSJSAPIEntry;
 class PSJSContext {
 public:
+    void operator=(PSJSContext const &);
     void *SetUserData(void*);
     void RegistGlobal(char const*, PSJSValueImpl*);
     void *GetUserData() const;
@@ -3265,6 +3266,7 @@ public:
 class PSJSValue {
 public:
     PSJSValueImpl *impl;
+    static void *operator new(unsigned int, void *);
     static void *operator new[](unsigned int);
     static void operator delete[](void *);
     ~PSJSValue();
