@@ -1450,45 +1450,14 @@ s32 func_00011DE8(s32 arg0) {
     var_v0 = D_00045B04;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
-        func_00011EB4(temp_v0, arg0);
+        _ZN14Class_000426E8C1Ei(temp_v0, arg0);
         D_00045B04 = temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
 }
 
-extern "C" void func_00011E4C(s32 arg, s32 a) {
-    char *p = (char *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
-    register void *vt __asm__("$2") = &D_000426E8; /* stand-in */
-    register s32 m __asm__("$3") = -1; /* stand-in */
-    *(void **)p = vt;
-    *(s32 *)(p + 0x30) = m;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s32 *)(p + 0x2C) = 0;
-    *(u8 *)(p + 0x34) = 0;
-    *(u8 *)(p + 0x35) = 0;
-    *(u8 *)(p + 0x36) = 0;
-    *(s32 *)(p + 0x38) = 0;
-}
-
-extern "C" void func_00011EB4(s32 arg, s32 a) {
-    char *p = (char *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
-    register void *vt __asm__("$2") = &D_000426E8; /* stand-in */
-    register s32 m __asm__("$3") = -1; /* stand-in */
-    *(void **)p = vt;
-    *(s32 *)(p + 0x30) = m;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s32 *)(p + 0x2C) = 0;
-    *(u8 *)(p + 0x34) = 0;
-    *(u8 *)(p + 0x35) = 0;
-    *(u8 *)(p + 0x36) = 0;
-    *(s32 *)(p + 0x38) = 0;
+Class_000426E8::Class_000426E8(s32 arg1) : Class_00042AE0(arg1, (s32) &D_000421A0, 1, 2), unk20(0), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(0), unk35(0), unk36(0), unk38(0) {
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000421A0);
