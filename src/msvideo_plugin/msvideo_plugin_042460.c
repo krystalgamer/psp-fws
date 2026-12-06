@@ -966,7 +966,23 @@ s32 func_0004B7A0(struct Unk_func_0004B7A0_0 *arg0, u32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct O4B7F4 { u8 p0[0x10]; u32 w10; u8 x14[1]; };
+extern "C" s32 func_0004B7F4(O4B7F4 *o, u32 a, u32 idx, s32 val) {
+    s32 arr[3];
+    if (o == 0) return 0x500F;
+    if (a >= o->w10) {
+        arr[0] = 0;
+        arr[1] = 0;
+        arr[2] = 0;
+        arr[idx] = val;
+        return func_0005E0E4((Unk_func_0005E0E4_0 *)o, (M2C_UNK)arr);
+    }
+    return func_0005CF38((s32)o->x14, a, 3, idx, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B7F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B860);
 #endif
@@ -1004,7 +1020,22 @@ s32 func_0004B8C8(struct Unk_func_0004B8C8_0 *arg0, u32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0004B91C(O4B7F4 *o, u32 a, u32 idx, s32 val) {
+    s32 arr[3];
+    if (o == 0) return 0x500F;
+    if (a >= o->w10) {
+        arr[0] = 0;
+        arr[1] = 0;
+        arr[2] = 0;
+        arr[idx] = val;
+        return func_0005E184((Unk_func_0005E184_0 *)o, (s32)arr);
+    }
+    return func_0005CF38((s32)o->x14, a, 2, idx, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B91C);
+#endif
 #endif
 
 #if FW_VERSION < 201

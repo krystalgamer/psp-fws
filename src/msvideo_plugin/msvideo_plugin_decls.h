@@ -6298,7 +6298,11 @@ s32 func_00018CC4(u32 *, s32);
 M2C_UNK func_00018CC4(...);
 #endif
 void func_00018D38(void);
+#if FW_VERSION == 100
+s32 func_00018D54(u16 *, s32);
+#else
 M2C_UNK func_00018D54(...);
+#endif
 void func_00018DB0(void);
 s32 func_00018ECC(void);
 s32 func_00018ED4(void);
