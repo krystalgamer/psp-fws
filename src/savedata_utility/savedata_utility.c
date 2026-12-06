@@ -3466,7 +3466,35 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000217AC);
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004528);
 
+#if FW_VERSION == 100
+void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    s32 r;
+    void *c;
+
+    if (M2C_FIELD(o, u8 *, 0x51) != 0 || func_0000ABD8(M2C_FIELD(o, void **, 0x18)) != 0) {
+        w->KillTimerCB(0xC8);
+        return;
+    }
+    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 2);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 3);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    func_00004974((s32) w, (s32) o, 1);
+    w->KillTimerCB(0xC8);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004898);
+#endif
 #endif
 
 #if FW_VERSION >= 282

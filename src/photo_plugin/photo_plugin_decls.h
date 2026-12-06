@@ -1007,6 +1007,15 @@ public:
 };
 #endif
 
+#if defined(__cplusplus) && FW_VERSION == 100
+extern "C++" {
+namespace paf {
+Str_000038CC FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
+}
+}
+#endif
+
 struct Unk_D_00031B40 {
     u8 pad0[0x4];
     s32 unk4;
@@ -4049,7 +4058,7 @@ void func_0000B6DC(void *arg0);
 s32 func_0000B720(void *arg0);
 s32 func_0000B73C(s32, s32);
 M2C_UNK func_0000B8A4(...);
-s32 func_0000BB6C(s32, s32);
+void func_0000BB6C(s32, s32);
 s32 func_0000BB98(s32, s32, s32, s32, s32, s32);
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
