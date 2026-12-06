@@ -7895,7 +7895,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5ImageD1Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj);
 
-void _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::ImageFormat cxxp4) {
+    s32 arg0 = (s32) cxxp1;
+    s32 arg1 = (s32) cxxp2;
+    s32 arg2 = (s32) cxxp3;
+    s32 arg3 = (s32) cxxp4;
     void *temp_v0;
 
 #if FW_VERSION < 200

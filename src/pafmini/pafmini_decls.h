@@ -3076,6 +3076,7 @@ namespace paf {
 class SurfaceCLUT {
 public:
     virtual ~SurfaceCLUT();
+    static void *operator new(unsigned int);
     s32 refCount;       /* 0x04 */
     u8 unk8[4];
     int Copy(void*);
@@ -3399,6 +3400,7 @@ public:
 namespace paf {
 class Image {
 public:
+    static void Open(void*, unsigned int, void*, paf::ImageFormat);
     s32 Convert32();
     s32 Copy();
     s32 GetErrorType();
@@ -3630,6 +3632,7 @@ namespace paf { class PhFontStyle; }
 namespace paf {
 class PhText {
 public:
+    void ShowCaret(bool);
     s32 WidgetType();
     void GetFirstLine() const;
     s32 GetTextLength() const;
@@ -5235,7 +5238,6 @@ void _ZN3paf10PhProgress15SetShadowRenderEPNS_9PhSRenderE(struct Unk_scePaf_2A5D
 void _ZN3paf11PhLabelText14ReleaseSurfaceEv(struct Unk_scePaf_6E1B5B50_0 *arg0);
 void _ZN3paf11PhLabelText15SetColumnOffsetEf(struct Unk_scePaf_BFFAEE83_0 *arg0);
 void _ZN3paf11PhLabelText21SetPrivateSurfacePoolEPNS_11SurfacePoolE(struct Unk_scePaf_7116224C_0 *arg0, s32 arg1);
-void _ZN3paf11SurfaceCLUTnwEj(void);
 void _ZN3paf12MiconPointee6AddRefEv(void);
 void _ZN3paf12MiconPointee7ReleaseEv(void);
 void _ZN3paf13PhApplication13StartDispListEv(void);
@@ -5267,7 +5269,6 @@ s32 _ZN3paf5Image12CopyWithEdgeEv(s32 arg0);
 s32 _ZN3paf5Image12GetErrorTypeEv(void);
 s32 _ZN3paf5Image13SetCancelFuncEPFbPvES1_(struct Unk_scePaf_87E5F9C7_0 *arg0, s32 arg1, s32 arg2);
 s32 _ZN3paf5Image4CopyEv(s32 arg0);
-void _ZN3paf5Image4OpenEPvjS1_NS_11ImageFormatE(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 _ZN3paf5Image6MirrorEv(s32 arg0);
 void _ZN3paf5Image7OpenGIMEPvj(s32 arg0, s32 arg1);
 s32 _ZN3paf5Image9Convert32Ev(s32 arg0);
@@ -5292,7 +5293,6 @@ s32 _ZN3paf6PhText8CharLeftEj(struct Unk_scePaf_B6F52424_0 *arg0);
 s32 _ZN3paf6PhText8LineDownEj(struct Unk_scePaf_ABCBC1C5_0 *arg0);
 s32 _ZN3paf6PhText9CharRightEj(struct Unk_scePaf_BA6B8B02_0 *arg0);
 s32 _ZN3paf6PhText9EraseTextEi(struct Unk_scePaf_B9BE69FD_0 *arg0, s32 arg1);
-void _ZN3paf6PhText9ShowCaretEb(struct Unk_scePaf_905CF2A7_0 *arg0, s32 arg1);
 void _ZN3paf6Thread4JoinEv(struct Unk_scePaf_5775283A_0 *arg0);
 s32 _ZN3paf6ThreadD2Ev(s32);
 void _ZN3paf7PhClock10WidgetTypeEv(void);
@@ -5352,8 +5352,6 @@ void _ZN3paf7PhXmBar8ShowFadeEff(void);
 void _ZN3paf7PhXmBar9HideLabelEiff(void);
 void _ZN3paf7PhXmBar9SelectOutEf(void);
 void _ZN3paf7PhXmBar9ShowLabelEiff(void);
-s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void _ZN3paf7SurfacenwEj(void);
 void _ZN3paf8DateTime13SetDateFormatEPKw(s32 arg0);
 void _ZN3paf8DateTime13SetTimeFormatEPKw(s32 arg0);
 void _ZN3paf8DateTime17SetDateTimeFormatEPKw(s32 arg0);
@@ -5483,7 +5481,6 @@ M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRb(void *self, s32, bool *);
 #endif
 M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRf(void *self, s32, float *);
 M2C_UNK _ZNK3paf7PhSPrim8GetStyleEiRi(s32);
-s16 _ZNK3paf7Surface13GetActivePageENS0_8PageModeE(struct Unk_scePaf_0598FFD6_0 *arg0, s32 arg1);
 s32 _ZNK3paf8PhButton9IsInheritEPKc(s32 arg0, s32 arg1);
 s32 _ZNK3paf8PhWidget10GetTextureERNS_12SurfaceRCPtrINS_7SurfaceEEEi(Class_000D8898 *arg0);
 s32 _ZNK3paf9PhSRender8GetStyleEiR4vec4(void);
