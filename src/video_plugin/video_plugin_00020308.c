@@ -158,7 +158,7 @@ void func_00020AC4(s32 arg0) {
 }
 
 void func_00020AE0(s32 arg0, s32 arg1) {
-    func_0001DB58(arg0 - 0x38, arg1);
+    func_0001DB58((Class_00043250 *)(arg0 - 0x38), arg1);
 }
 
 void func_00020AFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
@@ -248,17 +248,17 @@ void func_00020EA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
 }
 
 void func_00020F1C(s32 arg0) {
-    func_0001EDBC(arg0 - 0x38);
+    func_0001EDBC((Class_00043250 *)(arg0 - 0x38));
 }
 
 void func_00020F38(s32 arg0) {
-    func_0001EF3C(arg0 - 0x38);
+    func_0001EF3C((Class_00043250 *)(arg0 - 0x38));
 }
 
 void func_00020F54(s32 a, u8 b) { func_0001F088((Class_00043250 *)(a - 0x38), b); }
 
 void func_00020F74(s32 arg0, s32 arg1) {
-    func_0001F0FC(arg0 - 0x38, arg1);
+    func_0001F0FC((Class_00043250 *)(arg0 - 0x38), arg1);
 }
 
 void func_00020F90(s32 arg0, s32 arg1) {
@@ -268,11 +268,11 @@ void func_00020F90(s32 arg0, s32 arg1) {
 void func_00020FAC(s32 a, u8 b) { func_0001F2E8((Class_00043250 *)(a - 0x38), b); }
 
 void func_00020FCC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0001F364(arg0 - 0x38, arg1, arg2);
+    func_0001F364((Class_00043250 *)(arg0 - 0x38), arg1, arg2);
 }
 
 void func_00020FE8(s32 arg0, s32 arg1, s32 arg2) {
-    func_0001F590(arg0 - 0x38, arg1, arg2);
+    func_0001F590((Class_00043250 *)(arg0 - 0x38), (s32 *)arg1, (s32 *)arg2);
 }
 
 void func_00021004(s32 a) { func_0001F6B8(a - 0x38); }

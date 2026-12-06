@@ -58,6 +58,8 @@ segments:
       - [0xB41C, c, savedata_auto_dialog_00B39C]
       - [0xC008, c, savedata_auto_dialog_00BF88]
       - [0xC034, c, savedata_auto_dialog_00BFB4]
+      - [0xC650, c, savedata_auto_dialog_00C5D0]
+      - [0xC73C, c, savedata_auto_dialog_00C6BC]
       - [0x10234, c, savedata_auto_dialog_0101B4]
       - [0x10278, c, savedata_auto_dialog_0101F8]
       - [0x10418, c, savedata_auto_dialog_010398]
@@ -97,6 +99,7 @@ segments:
       - { start: 0x1F62C, type: prxpad, order: .rodata }
       - [0x1F630, .rodata, savedata_auto_dialog]
       - [0x1FEE4, .rodata, savedata_auto_dialog_00BFB4]
+      - [0x1FF10, .rodata, savedata_auto_dialog_00C6BC]
       - [0x20118, .rodata, savedata_auto_dialog_0103E0]
       - [0x201E8, .rodata, savedata_auto_dialog_011118]
       - [0x20248, .rodata, savedata_auto_dialog_0114E8]

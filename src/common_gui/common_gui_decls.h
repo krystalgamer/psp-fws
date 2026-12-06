@@ -49,7 +49,7 @@ public:
     int BlinkEnd(float t);
     int IconSize(const vec4 &size, float t1, float t2);
 
-    u8 unk4[0x340 - 4];
+    u8 unk4[0x340 - sizeof(paf::PhWidget)];
 };
 class PhMicon : public PhWidget {
 public:
@@ -65,7 +65,7 @@ public:
     void SetRepeat(int n);
     void SetVolume(float v);
 
-    u8 unk4[0x330 - 4];
+    u8 unk4[0x330 - sizeof(paf::PhWidget)];
 };
 #if FW_VERSION == 100
 /* this module's template instances (common_gui_00164C) */
@@ -87,7 +87,7 @@ public:
     PhPlane(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
 
-    u8 unk4[0x330 - 4];
+    u8 unk4[0x330 - sizeof(paf::PhWidget)];
 };
 class PhMenuList : public PhWidget {
 public:
@@ -104,7 +104,7 @@ public:
     int SetFrameRate(float rate);
     int SetFrame(float frame);
 
-    u8 unk4[0x340 - 4];
+    u8 unk4[0x340 - sizeof(paf::PhWidget)];
 };
 }
 }

@@ -19,7 +19,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_00BA30", D_00011CC8);
 
 void func_00014240(paf::PhNumSpin *spin)
 {
-    Str_0000077CLocal name(spin->unk4);
+    Str_0000077CLocal name(spin->name);
     s32 i = name.str[name.str.len - 1] - '0';
     char pin[5];
     s32 err;
@@ -109,7 +109,7 @@ void func_000144FC(paf::PhNumSpin *w)
 
 void func_0001467C(paf::PhNumSpin *spin, s32 v)
 {
-    Str_0000077CLocal name(spin->unk4);
+    Str_0000077CLocal name(spin->name);
     s32 i = name.str[name.str.len - 1] - '0';
 
     D_0001F84C[i] = v;

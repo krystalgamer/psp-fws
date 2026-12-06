@@ -2085,7 +2085,48 @@ void func_00014C70(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014C78);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00014D64(Class_00042AC0 *o) {
+    if (o->unk88 != 0)
+        ((paf::PhHandler *)o->unk88)->KillTimerCB(0x01000003);
+    if (o->unk84 != 0)
+        ((paf::PhHandler *)o->unk84)->KillTimerCB(0x01000003);
+    if (o->unk94 != 0) {
+        func_000159E0((s32)o);
+        func_00014948((s32)o);
+        return 0;
+    }
+    func_0000019C((s32)&func_00016890, (s32)o);
+    o->unk24 = 0;
+    o->unk28 = 0;
+    o->unk2C = 0;
+    o->unk30 = 0;
+    o->unk34 = 0;
+    o->unk38 = 0;
+    o->unk3C = 0;
+    o->unk40 = 0;
+    o->unk44 = 0;
+    o->unk48 = 0;
+    o->unk4C = 0;
+    o->unk50 = 0;
+    o->unk54 = 0;
+    o->unk58 = 0;
+    o->unk5C = 0;
+    o->unk60 = 0;
+    o->unk64 = 0;
+    o->unk68 = 0;
+    o->unk6C = 0;
+    o->unk70 = 0;
+    o->unk74 = 0;
+    o->unk78 = 0;
+    o->unk7C = 0;
+    o->unk80 = 0;
+    o->unkB4 = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014D64);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014E68);
 
@@ -2146,7 +2187,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015B90);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015D6C);
 
-extern u8 D_00045B20;
 struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88; };
 
 extern "C" void func_00015E88(s32 a0, s32 b, M2C_UNK c, M2C_UNK d) {
@@ -3344,7 +3384,26 @@ void func_0001DB4C(s32 arg0) {
     D_00045B88 = arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0001DB58(Class_00043250 *t, u32 flags) {
+    if (flags & 1)
+        func_00036F68((s32)&t->m40);
+    if (flags & 2)
+        func_00028A20((s32)t + 0x178);
+    if (flags & 4)
+        func_00036164((s32)t + 0x200);
+    if (flags & 8)
+        func_000279F0((s32)t + 0x29C);
+    if (flags & 0x10)
+        func_0003563C((s32)t + 0x410);
+    if (flags & 0x20)
+        func_00026F88((s32)t + 0x550);
+    if (flags & 0x40)
+        func_0003A028((s32)t->m764);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DB58);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001DC44(Class_00043250 *t, s32 a, s32 b, s32 c, s32 d, S40 e) {

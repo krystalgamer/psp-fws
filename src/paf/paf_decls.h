@@ -5,7 +5,6 @@
 #include "m2c_macros.h"
 
 #ifdef __cplusplus
-#define PAF_WIDGET_DATA 1
 #include "paf.h"
 #include "vsh.h"
 #pragma interface

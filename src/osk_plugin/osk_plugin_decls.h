@@ -201,6 +201,7 @@ typedef char chk_OskStrList[(sizeof(OskStrList) == 0x18) ? 1 : -1];
 /* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
 class OskWidget : public paf::PhWidget {
 public:
+#if FW_VERSION != 100
     const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
     u8 unk008[0x1D0 - 8];
     paf::PhWidget *unk1D0;  /* +0x1D0 */
@@ -209,7 +210,8 @@ public:
     u8 unk1FF;              /* +0x1FF */
     u8 unk200[0x320 - 0x200];
     vec4 unk320;            /* +0x320: the key widgets' base colour? */
-    const vec4 &GetUnk320() const { return unk320; }
+#endif
+    const vec4 &GetUnk320() const { return *(const vec4 *) &unk320; }
 };
 #endif
 

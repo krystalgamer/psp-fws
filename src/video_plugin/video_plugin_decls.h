@@ -443,7 +443,7 @@ public:
     s8 unk8C;
     s8 unk8D;
     u8 pad8E[0x6];
-    s8 unk94;
+    u8 unk94;
     s8 unk95;
     s8 unk96;
     u8 pad97[0x19];
@@ -762,11 +762,15 @@ struct S40 { s32 w[10]; };
 
 /* the sub-object at Class_00043250::m40 (a state machine driven by func_000375EC etc.) */
 struct Class_00043250_Sub {
-    u8 pad00[0xE8];
+    u8 pad00[0x60];
+    s32 m60;
+    u8 pad64[0xE8 - 0x64];
     s32 mE8;
     u8 padEC[0x20];
     s32 m10C;
-    u8 pad110[0x724 - 0x110];
+    u8 pad110[0x190 - 0x110];
+    u8 m190;
+    u8 pad191[0x724 - 0x191];
 };
 
 /* the object at Class_00043250::m764 */
@@ -780,6 +784,39 @@ public:
     virtual void v5();
     virtual void v6();
     virtual s32 v7(s32, s32);
+    virtual void v8(s32 *, s32 *);
+    virtual s32 v9(s32 *);
+};
+
+/* the object at Class_00043250::m768 */
+class Class_00043250_Hdl2 {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual s32 v12(s32, s32 *);
+    virtual void v13();
+    virtual u32 v14();
+};
+
+struct Class_00043250_Evt { s32 kind; s32 b; s32 c; s32 d; s32 e; s32 f; };
+
+/* the object at Class_00043250::m934 */
+class Class_00043250_Obs {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(Class_00043250_Evt *);
 };
 
 /* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8); a second vtable (this - 0x38) holds the thunks */
@@ -788,12 +825,15 @@ public:
     u8 pad04[0x3C];
     Class_00043250_Sub m40;
     Class_00043250_Hdl *m764;
-    u8 pad768[0xC];
+    Class_00043250_Hdl2 *m768;
+    u8 pad76C[8];
     s32 m774;
     u8 pad778[0x58];
     u8 m7D0;
     u8 pad7D1[0x14F];
     s32 m920;
+    u8 pad924[0x10];
+    Class_00043250_Obs *m934;
     virtual void v0();
     virtual ~Class_00043250();
     virtual void v3();
@@ -842,6 +882,8 @@ public:
     virtual void v46();
     virtual void v47();
 };
+extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
+extern "C" void func_0001DB58(Class_00043250 *, u32);
 extern "C" s32 func_0001DC44(Class_00043250 *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00037684(Class_00043250_Sub *);
 extern "C" s32 func_0003772C(Class_00043250_Sub *);
@@ -849,11 +891,22 @@ extern "C" s32 func_0001E188(Class_00043250 *, S40);
 extern "C" const S40 D_0004321C;
 extern "C" void func_00020774(Class_00043250 *, s32);
 extern "C" s32 func_0001F1F8(Class_00043250 *, s32);
+extern "C" void func_000159E0(s32);
+extern vec4 D_00045B20;
+extern "C" void func_00016890(s32, void *);
+struct Tbl4 { s32 w[4]; };
+extern "C" const Tbl4 D_000431E0;
+extern "C" s32 func_0001F590(Class_00043250 *, s32 *, s32 *);
+extern "C" s32 func_0001EF3C(Class_00043250 *);
+extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
+extern "C" s32 func_000377DC(Class_00043250_Sub *, s32);
+extern "C" s32 func_0001EDBC(Class_00043250 *);
+extern "C" s32 func_0003790C(void *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
 extern "C" void func_0002091C(Class_00043250 *);
 extern "C" s32 func_0001DD24(Class_00043250 *, s32, s32, s32, s32, S40);
-extern "C" void func_0001F088(Class_00043250 *, u8);
-extern "C" void func_0001F2E8(Class_00043250 *, u8);
+extern "C" s32 func_0001F088(Class_00043250 *, u8);
+extern "C" s32 func_0001F2E8(Class_00043250 *, u8);
 #endif
 
 #ifdef __cplusplus
@@ -1490,7 +1543,7 @@ public:
 /* vtable _ZTV14Class_00040EB8 is data (vptr = label - 8 + 8) */
 class Class_00040EB8 : public paf::PhWidget {
 public:
-    u8 pad4[0x32C];
+    u8 pad4[0x330 - sizeof(paf::PhWidget)];
     Arr_00005A44 unk330;
     u8 pad33C[0x4];
     Arr_00005A44 unk340;
@@ -3197,7 +3250,6 @@ const char *func_0001CF60(void);
 s32 func_0001D18C(s32);
 s32 func_0001D264(s32);
 void func_0001DB4C(s32 arg0);
-s32 func_0001DB58(s32, s32);
 s32 func_0001DE04(s32 arg0);
 s32 func_0001DE60(s32 arg0);
 s32 func_0001DF20(s32 arg0, s32 arg1);
@@ -3215,19 +3267,14 @@ s32 func_0001E4BC(s32 arg0, s32 arg1);
 s32 func_0001E520(s32 arg0, s32 arg1);
 void func_0001EA1C(M2C_UNK **arg0);
 void func_0001EA54(void **arg0);
-s32 func_0001EDBC(s32);
-s32 func_0001EF3C(s32);
 void func_0001EFDC(s32 **arg0);
 void func_0001F014(s32 **arg0);
 void func_0001F04C(s32 **arg0);
 void func_0001F084(s32 **arg0);
 void func_0001F0BC(s32 **arg0);
 void func_0001F0F4(s32 **arg0);
-s32 func_0001F0FC(s32, s32);
 void func_0001F12C(s32 **arg0);
 void func_0001F164(void **arg0);
-s32 func_0001F364(s32, s32, s32);
-s32 func_0001F590(s32, s32, s32);
 s32 func_0001F6B8(s32 arg0);
 s32 func_0001F764(s32 arg0);
 s32 func_0001F76C(s32 arg0);
@@ -4134,7 +4181,6 @@ s32 func_000371C8(s32, s32, s32);
 s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3);
 s32 func_000378D4(void *arg0);
 s32 func_000378F0(void *arg0);
-s32 func_0003790C(s32, s32);
 s32 func_00037A34(void *arg0, s32 *arg1);
 s32 func_00037A4C(u8 *a);
 s32 func_00037A98(s32, s32);
@@ -4162,6 +4208,7 @@ s32 func_00039C00(s32);
 void func_00039CB0(void *arg0);
 s32 func_00039D7C(s32);
 void func_0003A01C(s32 arg0);
+void func_0003A028(s32 arg0);
 s32 func_0003A110(s32, s32, s32, s32);
 s32 func_0003A400(s32);
 s32 func_0003A8C4(s32 arg0);
@@ -4303,6 +4350,8 @@ M2C_UNK sce_paf_private_fseek(s32);
 M2C_UNK sce_paf_private_ftell(s32);
 M2C_UNK sce_paf_private_malloc(...);
 void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memalign(unsigned int align, unsigned int size);
+int sceMpegQueryAtracEsSize(int mpeg, int *outSize1, int *outSize2);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
 s32 sceVshCommonUtil_53CF01CA(s32 h, s32 a, s32 b, s32 c, void *out);

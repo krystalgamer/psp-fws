@@ -123,7 +123,7 @@ class PhNumSpin : public PhWidget {
 public:
     PhNumSpin(PhWidget *parent, PhAppear *appear);
 
-    u8 unk4[0x344 - 4];
+    u8 unk4[0x344 - sizeof(paf::PhWidget)];
     s32 value; /* 0x344 (1.00) */
     u8 unk348[0x710 - 0x348];
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
@@ -132,14 +132,16 @@ class PhLabelText : public PhWidget {
 public:
     PhLabelText(PhWidget *parent, PhAppear *appear);
 
-    u8 unk4[0x330 - 4];
+    u8 unk4[0x330 - sizeof(paf::PhWidget)];
 };
 class PhScene : public PhWidget {
 public:
     static const char *WidgetType();
 
-    u8 unk4[0x1D0 - 4];
-    s32 unk1D0; /* 0x1D0 (1.00): handed to the dialog */
+#if FW_VERSION != 100
+    u8 unk4[0x1D0 - sizeof(paf::PhWidget)];
+    s32 unk1D0; /* 0x1D0: handed to the dialog */
+#endif
 };
 /* checked downcast of a widget (NULL if it is not a T) */
 template <class T> inline T *WidgetCast(PhWidget *w) {
