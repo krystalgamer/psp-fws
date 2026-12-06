@@ -69,7 +69,27 @@ extern "C" void func_000057D4(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005854);
+extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
+    switch (code) {
+    case 0x80101010:
+    case 0x80101011:
+    case 0x80101012:
+    case 0x80101013:
+    case 0x80101014:
+    case 0x80101015:
+    case 0x80102103:
+    case 0x80105002:
+    case 0x80105005:
+    case 0x80105008:
+    case 0x80105009:
+    case 0x80107005:
+    case 0x80107008:
+    case 0x80107009:
+        *out = 8;
+        return;
+    }
+    *out = 2;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000058E4);
 
