@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
 
 vec4 operator+(vec4 const &a, vec4 const &b);
@@ -351,7 +352,33 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget18HandleFocusInEventEPNS_
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11SetDispatchEv);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C4C10(paf::PhWidget *w, s32 a, s32 b, s32 c);
+extern "C" int func_000C786C(paf::PhWidget *w, paf::PhEvent *e);
+
+int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
+    if ((M2C_FIELD(this, u32 *, 0x14) & 0x80) == 0) {
+        return 0;
+    }
+    if (!force && func_000C4C10(this, 0, 0, 0) != 0 && (e == 0 || (*(u16 *) ((u8 *) e + 6) & 1))) {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        return M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x10)(this, &ev);
+    }
+    if (SetDispatch() == 0) {
+        return 0;
+    }
+    if (e != 0) {
+        func_000C786C(this, e);
+    } else {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        func_000C786C(this, &ev);
+    }
+    func_0006B960(*(s32 *) ((u8 *) this + 0x1D0));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8SetFocusEPNS_7PhEventEb);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget12ReleaseFocusEb);
 
