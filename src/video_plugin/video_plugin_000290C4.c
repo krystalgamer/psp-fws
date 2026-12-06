@@ -190,7 +190,20 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029768);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029910);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002AAC8(PsLL *, s32);
+extern "C" s32 func_00029AB8(s32 t) {
+    PsLL *arr = (PsLL *)(t + 0x124);
+    s32 i = arr->count - 1;
+    for (; i >= 0; i--) {
+        void *p = (void *)((s32 (*)(PsLL *, s32))func_0002AA78)(arr, i);
+        if (p != 0) { func_0002A108((s32)p); operator delete(p); }
+        func_0002AAC8(arr, i);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029AB8);
+#endif
 
 s32 func_00029B38(s32 arg0) {
     s32 temp_a1;

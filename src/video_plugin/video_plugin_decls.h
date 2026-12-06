@@ -2834,7 +2834,7 @@ void func_0000C780(void *arg0, s32 arg1);
 s32 func_0000C7A0(void *arg0);
 s32 func_0000CA70(s32, s32);
 s32 func_0000CE60(s32, M2C_UNK);
-s32 func_0000CFB0(s32, s32);
+s32 func_0000CFB0(s32, u8);
 s32 func_0000D0B4(s32, s32);
 s32 func_0000D1FC(s32, s32, s32, s32, s32);
 s32 func_0000D30C(s32 *arg0);
