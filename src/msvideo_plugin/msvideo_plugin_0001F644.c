@@ -198,11 +198,113 @@ L50:
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FCD4);
 #endif
 
+#if FW_VERSION == 100
+struct Obj1FD6C {
+    u8 pad00[0x44];
+    s32 m44;
+    u8 pad48[0x10];
+    u8 mtx58[8];
+    volatile s32 m60;
+    u8 pad64[0xC];
+    volatile s32 m70;
+    u8 pad74[4];
+    u8 m78;
+    u8 pad79[3];
+    volatile s32 m7C;
+    volatile u8 m80;
+    u8 pad81[0x47];
+    volatile s32 mC8;
+    u8 padCC[0xD8 - 0xCC];
+    volatile s32 mD8;
+    u8 padDC[0xE5 - 0xDC];
+    volatile u8 mE5;
+};
+extern "C" s32 func_0001FD6C(Obj1FD6C *o) {
+    s32 r = 0;
+    ((CMutex *)o->mtx58)->Lock();
+    if (o->mE5 != 0) {
+        r = 2;
+    } else {
+        if ((u32)(o->m60 - 1) < 2) {
+            if (o->m80 != 0)
+                o->m80 = 0;
+        } else {
+            o->m80 = 0;
+            o->m7C = 1;
+            func_00021BA8(o->m44);
+            o->m70 = 0;
+            o->mC8 = 0;
+        }
+        o->m60 = 2;
+    }
+    ((CMutex *)o->mtx58)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FD6C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FE14(Obj1FD6C *o) {
+    s32 r = 0;
+    ((CMutex *)o->mtx58)->Lock();
+    if (o->mE5 != 0) {
+        r = 2;
+    } else {
+        switch (o->m60) {
+        case 1:
+            break;
+        case 2:
+            o->m60 = 1;
+        z:
+            o->mD8 = 0;
+            break;
+        case 0:
+            o->m60 = 1;
+            o->m80 = 0;
+            o->m7C = 1;
+            func_00021BA8(o->m44);
+            o->m70 = 0;
+            o->mC8 = 0;
+            goto z;
+        }
+    }
+    ((CMutex *)o->mtx58)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FE14);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FEC4(Obj1FD6C *o, u8 flag) {
+    s32 r = 0;
+    ((CMutex *)o->mtx58)->Lock();
+    if (o->mE5 != 0 && flag == 0) {
+        r = 2;
+    } else if (o->mE5 != 0 && flag != 0) {
+        if (o->m60 == 2)
+            o->m60 = 0;
+    } else {
+        switch (o->m60) {
+        case 0:
+            break;
+        case 1:
+            o->m78 = 1;
+            o->m60 = 0;
+            break;
+        case 2:
+            o->m78 = 1;
+            o->m60 = 0;
+            break;
+        }
+    }
+    ((CMutex *)o->mtx58)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FEC4);
+#endif
 
 extern "C" s32 func_0001FF88(s32 arg0) {
     s32 p = arg0 + 0x58;

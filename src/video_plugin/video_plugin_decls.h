@@ -816,7 +816,7 @@ struct Class_00043250_Sub {
     u8 padCC[0xD8 - 0xCC];
     volatile s32 mD8;
     u8 padDC[0xE5 - 0xDC];
-    u8 mE5;
+    volatile u8 mE5;
     u8 padE6[2];
     s32 mE8;
     u8 padEC[0x20];
@@ -952,7 +952,7 @@ extern "C" const Tbl4 D_000431E0;
 extern "C" s32 func_0001F590(Class_00043250 *, s32 *, s32 *);
 extern "C" s32 func_0001EF3C(Class_00043250 *);
 extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
-extern "C" s32 func_000377DC(Class_00043250_Sub *, s32);
+extern "C" s32 func_000377DC(Class_00043250_Sub *, u8);
 extern "C" s32 func_0001EDBC(Class_00043250 *);
 extern "C" s32 func_0003790C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_0003797C(Class_00043250_Sub *, s32 *);
