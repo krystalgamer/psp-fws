@@ -390,7 +390,18 @@ void func_00067028(void) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00067078(void) {
+    void *s = D_0010FA70;
+    if (__builtin_expect(s != 0, 0)) {
+        func_00064100(s);
+        ::operator delete(s);
+    }
+    D_0010FA70 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00067078);
+#endif
 
 void func_000670C8(void) {
     if (D_0010FA70 != NULL) {
