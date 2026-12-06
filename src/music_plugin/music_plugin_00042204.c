@@ -25,19 +25,11 @@ s32 func_00042288(s32 arg0, s32 *arg1) {
     return 1;
 }
 
-struct Worker422C8 {
-    s32 unk0;
-    s32 unk4[2];
-    s32 unkC[3];
-    volatile u8 unk18;
-    s32 unk1C;
-    volatile s32 unk20;
-};
 extern void (*D_000630D8)(s32, s32);
 extern s32 D_00061C68;
 extern "C" void func_0002D9D0(void *, void *, s32, s32);
 extern "C" void func_000422C8(s32 p) {
-    Worker422C8 *arg0 = (Worker422C8 *)p;
+    MusicWorkerLoop *arg0 = (MusicWorkerLoop *)p;
     func_0002DC5C(arg0->unkC);
     for (;;) {
         if (arg0->unk18 != 0)
