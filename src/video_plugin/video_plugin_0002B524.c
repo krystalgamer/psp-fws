@@ -1497,7 +1497,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00030294);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00030378);
 
+#if FW_VERSION == 100
+struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0]; paf::PhSPrim prim; };
+extern "C" void func_0003050C(s32 *a0);
+extern "C" void func_0003049C(C3049C *a) {
+    a->prim.SetStyle(0x12, a->color);
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+    a->prim.Render(a->w, v);
+    func_0003050C((s32 *)a);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0003049C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0003050C(s32 *a0) {

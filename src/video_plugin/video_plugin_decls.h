@@ -63,6 +63,7 @@ public:
 class PSJSExec {
 public:
     int FinalizeExecSync();
+    void Suspend(void (*)(void *, void *, void *, bool), void *, void *, void *);
 };
 class PSJSHeap {
 public:
@@ -1507,7 +1508,9 @@ typedef void (*func_ptr)(void);
 extern "C" s32 func_00010F58(s32, s32);
 
 extern "C" void func_000350D0(s32);
-class PSJSObject { public: int IsSubClass(const unsigned short *) const; };
+class psjsname;
+class PSJSValue;
+class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; };
 
 extern "C" s32 func_000096DC(void);
 

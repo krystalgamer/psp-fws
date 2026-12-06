@@ -219,6 +219,7 @@ public:
     int PageOpen(void*, int, int);
     int PageRoot(char const*) const;
     static int Find(char const*);
+    static void PsjsCompleteSuspend(void*, void*, void*, bool);
     void * GetInterface(int) const;
     void PageCloseAll();
     int GetString(char const*) const;

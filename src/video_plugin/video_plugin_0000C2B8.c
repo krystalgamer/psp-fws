@@ -2849,13 +2849,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00019494);
 
 #if FW_VERSION == 100
 class PSJSContext;
-class PSJSValueImpl { public: int DecRef(); s32 refCount; };
+class psjsname { public: s32 impl; };
+class PSJSValueImpl { public: int DecRef(); static PSJSValueImpl *NewFromPool(PSJSContext const &, int); s32 refCount; };
 class PSJSValue {
 public:
     PSJSValueImpl *impl;
     ~PSJSValue() { if (impl) impl->DecRef(); }
     PSJSValue() {}
+    PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
     PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+    void SetAttr(psjsname const &, PSJSValue const &);
 };
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &);
 void PSJS_ExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
@@ -3051,7 +3054,17 @@ void func_0001A520(s32 *arg0, s32 *arg1) {
     *arg0 = *arg1;
 }
 
+#if FW_VERSION == 100
+struct N1A52C { u8 pad0[0x30]; psjsname name; };
+extern "C" void func_0001A52C(s32 *p, PSJSContext const &ctx, N1A52C *n, PSJSValue *obj) {
+    psjsname const &nm = n->name;
+    s32 k = *p;
+    PSJSValue v(PSJSValueImpl::NewFromPool(ctx, k));
+    obj->SetAttr(nm, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001A52C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001A5B0);
 
