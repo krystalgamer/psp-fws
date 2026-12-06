@@ -1921,7 +1921,17 @@ int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZNK9PSJSValue7GetAttrERK11PSJSContextRK8psjsnamePS_);
 #endif
 
+#if FW_VERSION == 100
+int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
+    PSJSValueImpl *v = impl;
+
+    if (v != 0 && v->type == 9) {
+        v->obj->SetAttr(name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000325C8);

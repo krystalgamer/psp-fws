@@ -3235,7 +3235,11 @@ class PSJSContext {
 public:
     void operator=(PSJSContext const &);
     void *SetUserData(void*);
+#if FW_VERSION == 100
+    int RegistGlobal(char const*, PSJSValueImpl*);
+#else
     void RegistGlobal(char const*, PSJSValueImpl*);
+#endif
     void *GetUserData() const;
     void Load(PSJSFile const*);
     void RegistStandard();
@@ -3274,7 +3278,11 @@ public:
     static void *operator new[](unsigned int);
     static void operator delete[](void *);
     ~PSJSValue();
+#if FW_VERSION == 100
+    int SetAttr(psjsname const&, PSJSValue const&);
+#else
     void SetAttr(psjsname const&, PSJSValue const&);
+#endif
     void ToBool() const;
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
     int IsClass(unsigned short const*) const;

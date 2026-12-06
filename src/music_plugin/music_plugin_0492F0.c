@@ -144,20 +144,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_0004A9E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FD60);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FD70);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FDD0);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FDE0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FDF0);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FE00);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0005FE08);
 
@@ -417,9 +412,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_0006032C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060530);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060540);
-
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060548);
 
@@ -433,9 +426,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060568);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060578);
 
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0492F0", D_00060588);
-
 
 s32 func_0004AD0C(s32 arg0) {
     s32 var_v1;
@@ -464,36 +455,4 @@ void func_0004AD8C(s32 arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_0004ADA8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_0004AF78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_0004AFCC);
-
-void func_0004B03C(s32 arg0) {
-    func_0001E000(arg0);
-}
-
-void func_0004B058(s32 arg0) {
-    func_0001E064(arg0);
-}
-
-s32 func_0004B074(u32 arg0) {
-    return (arg0 >> 6) & 1;
-}
-
-u32 func_0004B080(s8 arg0) {
-    return (u32) arg0 >> 0x1F;
-}
-
-s32 func_0004B08C(u32 arg0) {
-    return (arg0 >> 5) & 1;
-}
-
-u32 func_0004B098(s32 arg0) {
-    return (u32) (arg0 & 0xFF00) >> 8;
-}
-
-s32 func_0004B0A4(s32 arg0) {
-    return arg0 & 0xFF;
-}
 #endif
