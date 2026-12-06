@@ -2851,7 +2851,42 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003EE94);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003EEE4);
 #endif
 
+#if FW_VERSION == 100
+static inline u32 mk4(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+}
+
+int PAF_Resource_DOMGetNodeTable(s32 res, s32 k, s32 *out) {
+    u8 *b = *(u8 **)(res + 0xC);
+    u8 *t = b + 0x10;
+    u32 v;
+    int r;
+    switch (k) {
+    case 0x201: v = mk4(t[4], t[5], t[6], t[7]); break;
+    case 0x300: v = mk4(t[8], t[9], t[10], t[11]); break;
+    case 0x400: v = mk4(t[20], t[21], t[22], t[23]); break;
+    case 0x500: v = mk4(t[16], t[17], t[18], t[19]); break;
+    case 0x600: v = mk4(t[12], t[13], t[14], t[15]); break;
+    case 0x800: v = mk4(t[32], t[33], t[34], t[35]); break;
+    case 0x900: v = mk4(t[36], t[37], t[38], t[39]); break;
+    case 0x1000: v = mk4(t[24], t[25], t[26], t[27]); break;
+    default:
+        r = -0x65;
+        goto fail;
+    }
+    if (v == 0xFFFFFFFF) {
+        r = -0x66;
+        goto fail;
+    }
+    *out = (s32)(b + v);
+    return 0;
+fail:
+    *out = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeTable);
+#endif
 
 #if FW_VERSION == 100
 s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
