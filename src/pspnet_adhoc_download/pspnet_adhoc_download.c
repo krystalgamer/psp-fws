@@ -170,7 +170,9 @@ s32 sceNetAdhocDownloadInitServer(s32 poolsize)
 end:
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartServer);
 
 s32 sceNetAdhocDownloadAbortReplySession(void)
@@ -202,7 +204,9 @@ end:
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortReplySession);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortSend(void)
 {
     s32 ret;

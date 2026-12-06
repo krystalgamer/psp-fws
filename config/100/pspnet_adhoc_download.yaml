@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_adhoc_download]
+      - [0x7F4, c, pspnet_adhoc_download_srv]
+      - [0x894, c, pspnet_adhoc_download_srv2]
       - [0x9A8, c, pspnet_adhoc_download_tail]
       - [0x19B8, c, pspnet_adhoc_download_tail2]
       - [0x1B9C, c, pspnet_adhoc_download_tag]

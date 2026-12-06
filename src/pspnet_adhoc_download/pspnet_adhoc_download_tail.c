@@ -104,5 +104,29 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001D68);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadInitClient);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadStartClient);
+s32 sceNetAdhocDownloadStartClient(s32 a0, s32 a1, s32 a2, s32 a3)
+{
+    s32 ret;
+    s32 err;
+
+    ret = 0x80410C01;
+    if (D_000023C0 == 0)
+        goto end;
+    ret = 0x80410C05;
+    if (D_000023C4 == NULL)
+        goto end;
+    ret = 0x80410C07;
+    if (D_000023C4->state != 0)
+        goto end;
+    D_000023C4->state = 1;
+    err = sceNetAdhocMatchingStart(D_000023C4->matchingId, a0, a1, a2, a3, 0, 0);
+    if (err < 0) {
+        ret = err;
+        D_000023C4->state = 0;
+        goto end;
+    }
+    ret = 0;
+end:
+    return ret;
+}
 #endif

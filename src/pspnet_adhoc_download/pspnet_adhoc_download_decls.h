@@ -75,6 +75,7 @@ s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);
 s32 sceNetAdhocDownloadInitServer(s32 arg0);
 s32 sceNetAdhocMatchingDelete(s32 id);
+s32 sceNetAdhocMatchingStart(s32 id, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 sceNetAdhocMatchingStop(s32 id);
 s32 sceNetAdhocSetSocketAlert(s32 id, s32 flag);
 
