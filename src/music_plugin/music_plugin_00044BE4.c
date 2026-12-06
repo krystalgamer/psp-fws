@@ -26,7 +26,31 @@ s32 func_00044C68(s32 arg0, s32 *arg1) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044CA8);
+extern void (*D_00063108)(s32, s32);
+extern s32 D_00061C90;
+extern "C" void func_0002D9D0(void *, void *, s32, s32);
+extern "C" void func_00044CA8(s32 p) {
+    MusicWorkerLoop *arg0 = (MusicWorkerLoop *)p;
+    func_0002DC5C(arg0->unkC);
+    for (;;) {
+        if (arg0->unk18 != 0)
+            break;
+        if (arg0->unk20 >= 0) {
+            if (D_00063108 != 0) {
+                s32 code = 0;
+                switch (arg0->unk1C) {
+                case 2: code = 0x961C; break;
+                case 3: code = 0x960D; break;
+                case 4: code = 0x960B; break;
+                }
+                D_00063108(code, arg0->unk20);
+            }
+            arg0->unk20 = -1;
+        }
+        func_0002D9D0(arg0->unk4, arg0->unkC, D_00061C90, 0);
+    }
+    func_0002DC98((s32)arg0->unkC);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044DA8);
 
