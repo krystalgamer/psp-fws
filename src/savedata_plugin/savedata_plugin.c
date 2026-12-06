@@ -1346,7 +1346,20 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000200D0);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000200E4);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_000209C0[12];
+extern "C" void func_00002EB0(void *arg0, s32 arg1) {
+    void **temp_a0;
+    if (arg0 == NULL) return;
+    temp_a0 = M2C_FIELD(arg0, void ***, 0x1C);
+    if (((paf::View *) (M2C_FIELD(*temp_a0, void *(**)(void **), 0x24)(temp_a0)))->PageRoot(D_000209C0) == 0) return;
+    if (arg1 == 0x80101001) { func_00002D74((s32) arg0); return; }
+    if (arg1 == 0x80101003) { func_00002D74((s32) arg0); return; }
+}
+extern const char D_000209C0[12] = "page_info";
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002EB0);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020100);
