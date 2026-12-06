@@ -2561,7 +2561,7 @@ void func_00005A44(s32 *arg0, s32 arg1);
 extern "C" M2C_UNK func_00005A64(void *a0, M2C_UNK a1);
 void func_00005AA8(void *arg0);
 M2C_UNK func_00005ADC(void *, M2C_UNK);
-s32 func_00005AEC(s32, s32);
+void func_00005AEC(s32, s32);
 M2C_UNK func_00005B38(void *, M2C_UNK);
 M2C_UNK func_00005B94(...);
 void func_00005BB0(void *arg0, s32 arg1, s32 arg2);

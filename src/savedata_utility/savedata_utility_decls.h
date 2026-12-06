@@ -2919,7 +2919,7 @@ void func_000075A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 M2C_UNK func_000075F4(s32);
 s32 func_00007758(s32);
 void func_000078B8(struct Unk_func_00000B08_0 *arg0, s32 arg1);
-void func_00007A34(void);
+s32 func_00007A34(void *);
 s32 func_00007A68(s32);
 void func_00007B20(void);
 void func_00007C50(M2C_UNK **arg0);
