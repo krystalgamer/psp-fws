@@ -1169,7 +1169,26 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C7C);
 #endif
 
+#if FW_VERSION == 100
+struct K4D9C { float v; };
+struct K4D9Cb { float v, pad[3]; };
+extern "C" const K4D9C D_001305FC = {0.5f};
+extern "C" const K4D9Cb D_00130600 = {1.0f, {0.0f, 0.0f, 0.0f}};
+extern "C" s32 func_00104D9C(s32 s) {
+    char *self = (char *) s;
+    vec4 v;
+    ((int (*)(void *, int, void *)) func_000694FC)(self + 0x20, 0x12, &v);
+    vec4 a(v.x * (*(float *) (self + 0xB60) * D_001305FC.v - D_001305FC.v), 0.0f, 0.0f, D_00130600.v);
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x10, &a);
+    a.x = v.x * *(float *) (self + 0xB60);
+    a.y = v.y;
+    a.z = v.z;
+    a.w = D_00130600.v;
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x12, &a);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104D9C);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C050);
 
