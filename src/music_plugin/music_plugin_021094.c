@@ -10,7 +10,7 @@ s32 func_00021094(s32 *arg0, s32 arg1) {
     s32 var_v0;
 
     temp_a1 = ((s32) (arg1 + 7) >> 3) * 8;
-    temp_v0 = _Znaj(temp_a1, temp_a1);
+    temp_v0 = (s32) operator new[](temp_a1);
     var_v0 = 0x80020190;
     if (temp_v0 != 0) {
         *arg0 = temp_v0;
