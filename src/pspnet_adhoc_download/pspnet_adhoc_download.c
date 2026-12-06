@@ -170,7 +170,9 @@ s32 sceNetAdhocDownloadInitServer(s32 poolsize)
 end:
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartServer);
 
 s32 sceNetAdhocDownloadAbortReplySession(void)
@@ -202,7 +204,9 @@ end:
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortReplySession);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortSend(void)
 {
     s32 ret;
@@ -229,9 +233,11 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortSend);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStopServer);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadDeleteServer(void)
 {
     s32 ret;
@@ -252,11 +258,13 @@ s32 sceNetAdhocDownloadDeleteServer(void)
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadDeleteServer);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadTermServer(void)
 {
     s32 ret;
@@ -273,35 +281,45 @@ s32 sceNetAdhocDownloadTermServer(void)
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadTermServer);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadInitClient);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadCreateClient);
+#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadGetServerList);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000E40);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00000FC4);
-#else
+#endif
+
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadRequestSession);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadRecv);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStopClient);
 #endif
 
+#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001950);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001BD8);
@@ -311,7 +329,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001BD8);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001918);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_0000158C);
 #endif
 
@@ -319,7 +337,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_0000158C);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001BD4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void *func_00001CC8(const u8 *mac)
 {
     u8 *node;
@@ -330,10 +348,13 @@ void *func_00001CC8(const u8 *mac)
     }
     return node;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001CC8);
 #endif
 
+#if FW_VERSION >= 102
 typedef struct DlNode {
     struct DlNode *next;
 } DlNode;
@@ -352,16 +373,17 @@ void func_00001D24(DlNode *n) {
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001D68);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", func_00001818);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadInitClient);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStartClient);
 
 s32 sceNetAdhocDownloadAbortRequestSession(void)
@@ -389,11 +411,13 @@ s32 sceNetAdhocDownloadAbortRequestSession(void)
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRequestSession);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadAbortRecv(void)
 {
     s32 ret;
@@ -414,7 +438,9 @@ s32 sceNetAdhocDownloadAbortRecv(void)
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRecv);
 #endif
 
@@ -422,7 +448,7 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadAbortRecv);
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadStopClient);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadDeleteClient(void)
 {
     s32 ret;
@@ -442,11 +468,13 @@ s32 sceNetAdhocDownloadDeleteClient(void)
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadDeleteClient);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetAdhocDownloadTermClient(void)
 {
     s32 ret;
@@ -465,7 +493,9 @@ s32 sceNetAdhocDownloadTermClient(void)
 end:
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download", sceNetAdhocDownloadTermClient);
 #endif
 
