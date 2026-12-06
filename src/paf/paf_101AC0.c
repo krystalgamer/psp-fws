@@ -618,7 +618,6 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BEE8);
 #if FW_VERSION < 200
 #if FW_VERSION == 100
 struct V220 { float x, y, z, w; };
-extern "C" void hA693Cr(void *, void *, V220 *) __asm__("_ZN3paf7PhSPrim6RenderEPKNS_8PhWidgetERK4vec4");
 extern "C" void func_000A693C(char *p);
 extern "C" void func_000A693C(char *p) {
     char *w = *(char **)(p + 4);
@@ -626,7 +625,7 @@ extern "C" void func_000A693C(char *p) {
     if (__builtin_expect(w != 0, 0)) {
         c = *(V220 *)(w + 0x210);
         c.w *= *(float *)(w + 0x208);
-        hA693Cr(p + 0x20, w, &c);
+        ((paf::PhSPrim *)(p + 0x20))->Render((paf::PhWidget const *)(w), *(vec4 const *)(&c));
     }
 }
 #else
@@ -716,11 +715,10 @@ void func_00103960(s32 arg0, M2C_UNK arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void hSS(char *, s32, s32) __asm__("_ZN3paf9PhSRender8SetStyleEib");
-extern "C" void func_00103984(char *p, s32 id, u8 v);
-void func_00103984(char *p, s32 id, u8 v) {
+extern "C" void func_00103984(char *p, s32 id, bool v);
+void func_00103984(char *p, s32 id, bool v) {
     if ((u32)(id - 0xD) < 0xD) ((void(*)(char *,s32,s32))func_00069234)(p + 0x20, id, v);
-    else hSS(p + 8, id, v);
+    else ((paf::PhSRender *)(p + 8))->SetStyle(id, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103984);
@@ -864,11 +862,10 @@ void func_00103CE8(s32 arg0, M2C_UNK arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" void hSS(char *, s32, s32) __asm__("_ZN3paf9PhSRender8SetStyleEib");
-extern "C" void func_00103D0C(char *p, s32 id, u8 v);
-void func_00103D0C(char *p, s32 id, u8 v) {
+extern "C" void func_00103D0C(char *p, s32 id, bool v);
+void func_00103D0C(char *p, s32 id, bool v) {
     if ((u32)(id - 0xD) < 0xD) ((void(*)(char *,s32,s32))func_00069234)(p + 0x20, id, v);
-    else hSS(p + 8, id, v);
+    else ((paf::PhSRender *)(p + 8))->SetStyle(id, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D0C);
@@ -1220,23 +1217,22 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00105C2C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 x05D30a(u8 *, s32, s32 *) __asm__("_ZN3paf7PhSPrim8SetStyleEiRK4vec4");
 extern "C" s32 func_00105D30(u8 *arg0, s32 sel, s32 v, s32 *w) {
     s32 r;
     switch (sel) {
-    case 1: return x05D30a(arg0 + 0x20, v, w);
-    case 2: return x05D30a(arg0 + 0x3E0, v, w);
-    case 3: return x05D30a(arg0 + 0x7A0, v, w);
+    case 1: return ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)(w));
+    case 2: return ((paf::PhSPrim *)(arg0 + 0x3E0))->SetStyle(v, *(vec4 const *)(w));
+    case 3: return ((paf::PhSPrim *)(arg0 + 0x7A0))->SetStyle(v, *(vec4 const *)(w));
     case 4:
-        r = x05D30a(arg0 + 0xB60, v, w);
-        return r | x05D30a(arg0 + 0xCE0, v, w);
+        r = ((paf::PhSPrim *)(arg0 + 0xB60))->SetStyle(v, *(vec4 const *)(w));
+        return r | ((paf::PhSPrim *)(arg0 + 0xCE0))->SetStyle(v, *(vec4 const *)(w));
     case 5:
-        r = x05D30a(arg0 + 0xC20, v, w);
-        return r | x05D30a(arg0 + 0xDA0, v, w);
-    case 6: return x05D30a(arg0 + 0xB60, v, w);
-    case 7: return x05D30a(arg0 + 0xC20, v, w);
-    case 8: return x05D30a(arg0 + 0xCE0, v, w);
-    case 9: return x05D30a(arg0 + 0xDA0, v, w);
+        r = ((paf::PhSPrim *)(arg0 + 0xC20))->SetStyle(v, *(vec4 const *)(w));
+        return r | ((paf::PhSPrim *)(arg0 + 0xDA0))->SetStyle(v, *(vec4 const *)(w));
+    case 6: return ((paf::PhSPrim *)(arg0 + 0xB60))->SetStyle(v, *(vec4 const *)(w));
+    case 7: return ((paf::PhSPrim *)(arg0 + 0xC20))->SetStyle(v, *(vec4 const *)(w));
+    case 8: return ((paf::PhSPrim *)(arg0 + 0xCE0))->SetStyle(v, *(vec4 const *)(w));
+    case 9: return ((paf::PhSPrim *)(arg0 + 0xDA0))->SetStyle(v, *(vec4 const *)(w));
     }
     return (*(s32 (**)(u8 *, s32, s32, s32 *)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
 }
