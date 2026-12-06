@@ -181,6 +181,8 @@ segments:
       - [0x1018B8, c, paf_13BBE8_c]
       - [0x106B00, c, paf_13BBE8_e]
       - [0x106F90, c, paf_13BBE8_d]
+      - [0x107168, c, paf_1070E8]
+      - [0x1071A0, c, paf_107120]
       - [0x1077E0, c, paf_14A044]
       - [0x10A9F4, c, paf_100_libc2]
       - [0x10AFCC, c, paf_100_stdio]
