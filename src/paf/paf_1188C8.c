@@ -286,7 +286,13 @@ float func_00118D54(void *arg0, void *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" vec4 func_00118D84(vec4 const &a, vec4 const &b) {
+    return vec4(a.y * b.z - b.y * a.z, a.z * b.x - b.z * a.x, a.x * b.y - b.x * a.y, a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118D84);
+#endif
 
 #if FW_VERSION == 100
 float a_sqrtf(float) __asm__("sce_paf_private_sqrtf");
@@ -300,7 +306,13 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118DDC);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118E14);
 
+#if FW_VERSION == 100
+extern "C" vec4 func_00118ED8(vec4 const &a, vec4 const &b, float t) {
+    return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118ED8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118F30);
 
@@ -320,7 +332,13 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119018);
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011905C);
 
+#if FW_VERSION == 100
+extern "C" vec4 func_00119130(vec4 const &a, vec4 const &b, float t) {
+    return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, (b.w - a.w) * t + a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119130);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_1188C8", _Z6clamp4RK4vec4ff);
 
