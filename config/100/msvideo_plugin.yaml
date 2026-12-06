@@ -117,6 +117,8 @@ segments:
       - [0x40BF4, c, msvideo_plugin_00040B80]
       - [0x40CEC, c, msvideo_plugin_00040C6C]
       - [0x419D4, c, msvideo_plugin_05B564]
+      - [0x4367C, c, msvideo_plugin_05D5C4]
+      - [0x43700, c, msvideo_plugin_043680]
       - [0x44BA0, c, msvideo_plugin_crtend]
       - { start: 0x44BF8, type: asm, name: fini, linker_section: .fini }
       - { start: 0x44C14, type: asm, name: sceStub, linker_section: .sceStub.text }
