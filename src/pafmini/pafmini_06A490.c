@@ -73,14 +73,15 @@ s32 scePaf_8D7FC7DB(struct Unk_scePaf_8D7FC7DB_0 *arg0, s32 arg1, s32 arg2, s32 
     return var_a4;
 }
 
-void _ZN3paf6PhText9ShowCaretEb(struct Unk_scePaf_905CF2A7_0 *arg0, s32 arg1) {
+void paf::PhText::ShowCaret(bool cxxp1) {
+    struct Unk_scePaf_905CF2A7_0 *arg0 = (struct Unk_scePaf_905CF2A7_0 *) this;
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
     if (temp_v0 == 0) {
 
     } else {
-        func_00078748(temp_v0, arg1 & 0xFF);
+        func_00078748(temp_v0, cxxp1);
     }
 }
 

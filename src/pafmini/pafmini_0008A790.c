@@ -806,7 +806,11 @@ extern "C" void func_000AA988(s32 *arg0, s32 arg1) {
     arg0[0x10] = (arg0[0x11] * sz + (1 << sh) - 1) & (-1 << sh);
 }
 
-s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+int paf::Surface::GetPageSize(int cxxp1, int cxxp2, ImageMode cxxp3, ImageOrder cxxp4) {
+    s32 arg0 = cxxp1;
+    s32 arg1 = cxxp2;
+    s32 arg2 = (s32) cxxp3;
+    s32 arg3 = (s32) cxxp4;
     s32 temp_s0;
     s32 var_s2;
 
