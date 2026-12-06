@@ -10922,7 +10922,7 @@ M2C_UNK sce_paf_private_sinf(...);
 #endif
 int sce_paf_private_sprintf(char *, const char *, ...);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_sqrtf(...);
+float sce_paf_private_sqrtf(float);
 #endif
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
