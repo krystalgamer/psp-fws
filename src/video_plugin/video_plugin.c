@@ -1023,7 +1023,22 @@ void func_00002084(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002188);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000022CC);
+extern "C" void func_00016CD8(void);
+extern const char D_00040A4C[];
+extern u8 D_00045A28;
+extern s32 D_00045A2C;
+extern "C" void func_000022CC(u8 flag) {
+    if (flag && D_00045A38 != 0) {
+        func_0000D8CC(D_00045A38);
+        func_0000D7FC((s32)D_00045A38);
+    }
+    paf::View *v = (paf::View *)paf::View::Find(D_00040A4C);
+    if (v) ((PSJSExec *)((char *)v + 0xF0))->Suspend(paf::View::PsjsCompleteSuspend, v, 0, 0);
+    func_00016CD8();
+    D_00045A28 = 1;
+    D_00045A2C = 2;
+    func_0000A3B0();
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1713,7 +1728,20 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00004320);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_000036BC);
+class PSJSPageTable { public: static void PageCloseAll(paf::View *); };
+extern const char D_00040A4C[];
+extern "C" void func_000036BC(void) {
+    paf::View *v = (paf::View *)paf::View::Find(D_00040A4C);
+    if (v) {
+        PSJSPageTable::PageCloseAll(v);
+        if (D_00045A34 != 0) {
+            if (func_000183E0((void *)D_00045A34, 3) != 0) func_00018454((void *)D_00045A34, 3, 0);
+            func_00018398((void *)D_00045A34);
+        }
+        paf::View::Unload(v, (void (*)(char const *))func_00003F9C);
+        D_00045A1C = 2;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2869,9 +2897,36 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00008854);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin", func_00007C74);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00007D94);
+class PSJSContext { public: s32 GetUserData() const; };
+class PSJSPage { public: int IsOpen() const; };
+class psjsname { public: s32 impl; };
+class PSJSValueImpl { public: int DecRef(); s32 refCount; s32 type; PSJSPage *obj; };
+class PSJSValue {
+public:
+    PSJSValueImpl *impl;
+    ~PSJSValue() { if (impl) impl->DecRef(); }
+    PSJSValue() {}
+    PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+    void operator=(PSJSValue const &);
+};
+struct PSJSUserData { u8 pad0[4]; PSJSValue cb4; PSJSValue cb8; };
+int PSJS_InternalExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00007E38);
+extern "C" s32 func_00007D94(PSJSContext const &ctx, PSJSValue &fn, PSJSValue &unused, int n, PSJSValue *args, PSJSValue *ret) {
+    PSJSUserData *u = (PSJSUserData *)ctx.GetUserData();
+    PSJSPage *page = 0;
+    if (fn.impl && fn.impl->type == 9) page = fn.impl->obj;
+    page->IsOpen();
+    return PSJS_InternalExecFunc(ctx, u->cb4, fn, n, args, ret) == 0;
+}
+
+extern "C" s32 func_00007E38(PSJSContext const &ctx, PSJSValue &fn, PSJSValue &unused, int n, PSJSValue *args, PSJSValue *ret) {
+    PSJSUserData *u = (PSJSUserData *)ctx.GetUserData();
+    PSJSPage *page = 0;
+    if (fn.impl && fn.impl->type == 9) page = fn.impl->obj;
+    page->IsOpen();
+    return PSJS_InternalExecFunc(ctx, u->cb8, fn, n, args, ret) == 0;
+}
 #endif
 
 #if FW_VERSION < 271
@@ -3058,7 +3113,15 @@ void func_00007EDC(void) {
 
 extern "C" void func_00007EFC(void) { s32 o = D_00045A50; if (o) { ((void (*)(s32))(*(s32 **)o)[4 / 4])(o); D_00045A50 = 0; } D_00045A54 = 0; }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00007F48);
+extern "C" s32 func_00009920(s32);
+extern "C" s32 func_00007F48(void) {
+    s32 o = D_00045A50;
+    if (o) {
+        ((void (*)(s32))(*(s32 **)o)[4 / 4])(o);
+        D_00045A50 = 0;
+    }
+    if (D_00045A54 == 0) D_00045A54 = func_00009920(0x300000); if (D_00045A54 != 0) { void *m = operator new(0x1C); D_00045A50 = (s32) new (m) paf::SurfacePool((void *)D_00045A54, 0x300000, 0); } return D_00045A50;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00007FE4);
 
@@ -3129,15 +3192,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000896C);
 #endif
 
 #if FW_VERSION == 100
-class PSJSContext;
-class PSJSValueImpl { public: int DecRef(); s32 refCount; };
-class PSJSValue {
-public:
-    PSJSValueImpl *impl;
-    ~PSJSValue() { if (impl) impl->DecRef(); }
-    PSJSValue() {}
-    PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
-};
 PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &);
 void PSJS_ExecFunc(PSJSContext const &, PSJSValue const &, PSJSValue &, int, PSJSValue *, PSJSValue *);
 void PSJS_RecycleValue_TemporaryObject(PSJSContext const &, PSJSValue &);
@@ -3204,12 +3258,12 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000094DC);
 INCLUDE_ASM("nonmatchings/video_plugin", func_000095BC);
 
 void func_000096A4(s32 arg0) {
-    func_000096C0();
+    func_000096C0((void *)arg0);
 }
 #endif
 
 #if FW_VERSION < 260
-s32 func_000096C0(void) { func_000096DC(); }
+void func_000096C0(void *a) { func_000096DC(a); }
 #endif
 
 #if FW_VERSION == 260
@@ -3219,7 +3273,36 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B360);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+class psjsname_impl { public: void DecRef(); };
+struct PAN96DC { PAN96DC *parent, *left, *right; psjsname_impl *name; PSJSValueImpl *val; };
+struct PAM96DC { PAN96DC *root; s32 count; };
+extern "C" void func_000096DC(void *mm) {
+    PAM96DC *m = (PAM96DC *)mm;
+    PAN96DC *n = (PAN96DC *)func_000097A4((void **)m);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            PAN96DC *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            if (n->val) n->val->DecRef();
+            if (n->name) n->name->DecRef();
+            PSJSHeap::private_free(n);
+            n = p;
+        }
+    }
+    m->root = 0;
+    m->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000096DC);
+#endif
 
 void *func_000097A4(void **arg0) {
     void *temp_v0;
