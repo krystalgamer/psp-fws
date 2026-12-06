@@ -425,7 +425,7 @@ extern "C" void func_000BE738(int a, int b, int c);
 extern "C" void func_000BE738(int a, int b, int c) {
     int t[4];
     t[0] = b;
-    ((void(*)(int,int *,int,int))func_000BE784)(a, t, 3, c);
+    func_000BE784(a, t, 3, c);
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE738);

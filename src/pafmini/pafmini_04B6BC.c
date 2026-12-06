@@ -579,7 +579,7 @@ extern "C" s32 dF6(char *p) __asm__("func_00050A30");
 extern "C" s32 dF6(char *p) {
     s32 *volatile sem = (s32 *)(p + 0x24);
     ((s32(*)(s32,s32,s32))sceKernelWaitSema)(*(s32 *)(p + 0x24), 1, 0);
-    ((void(*)(char *))func_000A49CC)(p);
+    func_000A49CC(p);
     sceKernelSignalSema(*sem, 1);
     return 1;
 }
