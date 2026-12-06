@@ -643,7 +643,58 @@ int paf::PhHandler::IsCallBack(int id) {
     return 0;
 }
 
+struct H_4604 { int a, b, c; };
+struct E_4604 { int a, b, c; unsigned char d; };
+struct V_4604 { E_4604 *d; int n; int cap; };
+extern "C" void gr_4604(V_4604 *, int) __asm__("func_000448F4");
+extern "C" void func_00044604(V_4604 *v, E_4604 *x);
+
+#if FW_VERSION == 100
+int paf::PhHandler::SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {
+    PafCallBackIter first;
+    PafCallBackIter last;
+
+    first.p = 0;
+    last.p = 0;
+    if (func_00043550(this, id, &first, &last) < 0) {
+        return -1;
+    }
+    int found = 0;
+    for (; first != last; first++) {
+        if (first.p->id == id && (*(u8 *) &first.p->unkC) == 0) {
+            *(u8 *) &first.p->unkC = 1; found = 1;
+            break;
+        }
+    }
+    if (cb == 0) {
+        return 0;
+    }
+    V_4604 *list;
+    if (*(u8 *) ((u8 *) this + 0x18) != 0) {
+        list = (V_4604 *) ((u8 *) this + 0x190);
+    } else if (id & 0x10000) {
+        list = (V_4604 *) ((u8 *) this + 0x150);
+    } else if (id & 0x20000) {
+        list = (V_4604 *) ((u8 *) this + 0x160);
+    } else if (id & 0x80000) {
+        list = (V_4604 *) ((u8 *) this + 0x170);
+    } else {
+        if (!(id & 0x100000)) {
+            return -1;
+        }
+        list = (V_4604 *) ((u8 *) this + 0x180);
+    }
+    E_4604 e;
+    e.a = id;
+    e.b = (int) cb;
+    e.c = (int) arg;
+    e.d = 0;
+    func_00044604(list, &e);
+    return found != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE);
 
@@ -736,12 +787,6 @@ extern "C" void func_0004459C(char **self) {
     }
     sce_paf_private_free2(head);
 }
-
-struct H_4604 { int a, b, c; };
-struct E_4604 { int a, b, c; unsigned char d; };
-struct V_4604 { E_4604 *d; int n; int cap; };
-extern "C" void gr_4604(V_4604 *, int) __asm__("func_000448F4");
-extern "C" void func_00044604(V_4604 *v, E_4604 *x);
 
 extern "C" void func_00044604(V_4604 *v, E_4604 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) gr_4604(v, v->cap + 10);

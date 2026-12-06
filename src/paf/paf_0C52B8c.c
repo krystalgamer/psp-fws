@@ -653,7 +653,59 @@ int paf::PhHandler::IsCallBack(int id) {
     return 0;
 }
 
+struct V12_C8D04 { s32 a, b, c; };
+struct V16_C8D04 { V12_C8D04 v; u8 d; u8 pad[3]; };
+struct Vec16_C8D04 { V16_C8D04 *data; s32 size; s32 cap; };
+extern "C" void func_000C8FF4(Vec16_C8D04 *, s32);
+
+extern "C" void func_000C8D04(Vec16_C8D04 *v, V16_C8D04 *e);
+
+#if FW_VERSION == 100
+int paf::PhHandler::SetCallBack(int id, void (*cb)(paf::PhWidget *, paf::PhEvent *, void *), void *arg) {
+    PafCallBackIter first;
+    PafCallBackIter last;
+
+    first.p = 0;
+    last.p = 0;
+    if (func_000C7C50(this, id, &first, &last) < 0) {
+        return -1;
+    }
+    int found = 0;
+    for (; first != last; first++) {
+        if (first.p->id == id && (*(u8 *) &first.p->unkC) == 0) {
+            *(u8 *) &first.p->unkC = 1; found = 1;
+            break;
+        }
+    }
+    if (cb == 0) {
+        return 0;
+    }
+    Vec16_C8D04 *list;
+    if (*(u8 *) ((u8 *) this + 0x18) != 0) {
+        list = (Vec16_C8D04 *) ((u8 *) this + 0x190);
+    } else if (id & 0x10000) {
+        list = (Vec16_C8D04 *) ((u8 *) this + 0x150);
+    } else if (id & 0x20000) {
+        list = (Vec16_C8D04 *) ((u8 *) this + 0x160);
+    } else if (id & 0x80000) {
+        list = (Vec16_C8D04 *) ((u8 *) this + 0x170);
+    } else {
+        if (!(id & 0x100000)) {
+            return -1;
+        }
+        list = (Vec16_C8D04 *) ((u8 *) this + 0x180);
+    }
+    V16_C8D04 e;
+    e.v.a = id;
+    e.v.b = (int) cb;
+    e.v.c = (int) arg;
+    e.d = 0;
+    func_000C8D04(list, &e);
+    return found != 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", _ZN3paf9PhHandler10DoCallBackEiPNS_7PhEventE);
 
@@ -746,11 +798,6 @@ void h0C8C9C(void **arg0) {
     }
     a_sce_paf_private_free2(var_a0);
 }
-
-struct V12_C8D04 { s32 a, b, c; };
-struct V16_C8D04 { V12_C8D04 v; u8 d; u8 pad[3]; };
-struct Vec16_C8D04 { V16_C8D04 *data; s32 size; s32 cap; };
-extern "C" void func_000C8FF4(Vec16_C8D04 *, s32);
 
 extern "C" void func_000C8D04(Vec16_C8D04 *v, V16_C8D04 *e) {
     if (v->cap < v->size + 1) {
