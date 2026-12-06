@@ -977,7 +977,7 @@ void cosf(void) {
 }
 
 void sqrtf(void) {
-    sce_paf_private_sqrtf();
+    ((void (*)(void)) sce_paf_private_sqrtf)();
 }
 
 void malloc(void) {
