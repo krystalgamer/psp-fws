@@ -905,9 +905,45 @@ s32 func_0003F1E0(s32 arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct RC_3F204 { void (**vt)(RC_3F204 *); int cnt; };
+struct O_3F204 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3F204 *p84; };
+extern s32 D_00045248;
+extern "C" void func_0003F204(O_3F204 *t) {
+    void **b = &t->vt20;
+    t->vt0 = &D_00045248;
+    RC_3F204 *r = t->p84;
+    *b = (char *)&PRX_ZERO + 8;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = &D_00044818;
+    t->vt0 = &D_00044780;
+    t->vt8 = &D_00044830;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F204);
+#endif
 
+#if FW_VERSION == 100
+struct RC_3F2A0 { void (**vt)(RC_3F2A0 *); int cnt; };
+struct O_3F2A0 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3F2A0 *p84; };
+extern "C" void func_0003F2A0(O_3F2A0 *t) {
+    void **b = &t->vt20;
+    t->vt0 = &D_00045248;
+    RC_3F2A0 *r = t->p84;
+    *b = (char *)&PRX_ZERO + 8;
+    if (r) {
+        if (--r->cnt <= 0) r->vt[1](r);
+    }
+    *b = &D_00044818;
+    t->vt0 = &D_00044780;
+    t->vt8 = &D_00044830;
+    ::operator delete((void *)t);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F2A0);
+#endif
 
 void func_0003F344(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg1, s32 *, 0);
