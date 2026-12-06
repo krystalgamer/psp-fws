@@ -148,15 +148,7 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D07C);
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0011D0A0);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F680);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F6A4);
-
-INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F6C8);
-#endif
-
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F6EC);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F710);
@@ -277,9 +269,37 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0EE4);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F30);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F0F6C(u8 *self, s32 id, s32 v, bool b) {
+    s32 r;
+    switch ((u16) id) {
+    case 2:
+        r = func_00069234((s32) (self + 0x370), v, b);
+        return r | func_00069234((s32) (self + 0x4f0), v, b);
+    case 3:
+        r = func_00069234((s32) (self + 0x430), v, b);
+        return r | func_00069234((s32) (self + 0x5b0), v, b);
+    case 4:
+        return func_00069234((s32) (self + 0x370), v, b);
+    case 5:
+        return func_00069234((s32) (self + 0x430), v, b);
+    case 6:
+        return func_00069234((s32) (self + 0x4f0), v, b);
+    case 7:
+        return func_00069234((s32) (self + 0x5b0), v, b);
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32, s32)) o)[0x68 / 4](o, v, b);
+    }
+    default:
+        return _ZN3paf8PhWidget8SetStyleEiib(self, id, v, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0F6C);
+#endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094CEC);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D08);
@@ -293,9 +313,37 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D30);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094D38);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F1080(u8 *self, s32 id, s32 v, s32 w) {
+    s32 r;
+    switch ((u16) id) {
+    case 2:
+        r = ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x370, v, w);
+        return r | ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x4f0, v, w);
+    case 3:
+        r = ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x430, v, w);
+        return r | ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x5b0, v, w);
+    case 4:
+        return ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x370, v, w);
+    case 5:
+        return ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x430, v, w);
+    case 6:
+        return ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x4f0, v, w);
+    case 7:
+        return ((s32 (*)(u8 *, s32, s32)) func_00069170)(self + 0x5b0, v, w);
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32, s32)) o)[0x6c / 4](o, v, w);
+    }
+    default:
+        return _ZN3paf8PhWidget8SetStyleEiii(self, id, v, w);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1080);
+#endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E00);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E1C);
@@ -309,9 +357,37 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E44);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094E4C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F1194(u8 *self, s32 id, s32 v, float f) {
+    s32 r;
+    switch ((u16) id) {
+    case 2:
+        r = ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x370, v, f);
+        return r | ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x4f0, v, f);
+    case 3:
+        r = ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x430, v, f);
+        return r | ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x5b0, v, f);
+    case 4:
+        return ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x370, v, f);
+    case 5:
+        return ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x430, v, f);
+    case 6:
+        return ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x4f0, v, f);
+    case 7:
+        return ((s32 (*)(u8 *, s32, float)) func_00069280)(self + 0x5b0, v, f);
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32, float)) o)[0x70 / 4](o, v, f);
+    }
+    default:
+        return _ZN3paf8PhWidget8SetStyleEiif(self, id, v, f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F1194);
+#endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F10);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F28);
@@ -325,9 +401,37 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F50);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00094F58);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000F129C(u8 *self, s32 id, s32 v, void *vec) {
+    s32 r;
+    switch ((u16) id) {
+    case 2:
+        r = _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x370, v, vec);
+        return r | _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x4f0, v, vec);
+    case 3:
+        r = _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x430, v, vec);
+        return r | _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x5b0, v, vec);
+    case 4:
+        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x370, v, vec);
+    case 5:
+        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x430, v, vec);
+    case 6:
+        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x4f0, v, vec);
+    case 7:
+        return _ZN3paf7PhSPrim8SetStyleEiRK4vec4(self + 0x5b0, v, vec);
+    case 8: {
+        void *o = *(void **) (self + 0x670);
+        return (*(s32 (***)(void *, s32, void *)) o)[0x74 / 4](o, v, vec);
+    }
+    default:
+        return _ZN3paf8PhWidget8SetStyleEiiRK4vec4(self, id, v, vec);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F129C);
+#endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_0009501C);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095038);
@@ -339,6 +443,32 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095058);
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095060);
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_00095068);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F710);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F734);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F738);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F73C);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F740);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F744);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F748);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F74C);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F750);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F754);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F758);
+
+INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0012F75C);
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F13B0);

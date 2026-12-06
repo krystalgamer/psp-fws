@@ -4777,6 +4777,7 @@
   "D_00178012": "extern u8 D_00178012[];",
   "D_001759D4": "extern u8 D_001759D4[];",
   "D_001781CC": "extern u8 D_001781CC[];",
-  "D_00174BE0": "extern u8 D_00174BE0[];"
+  "D_00174BE0": "extern u8 D_00174BE0[];",
+  "_ZN3paf8PhWidget8SetStyleEiib": "s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);"
  }
 }
