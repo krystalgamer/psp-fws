@@ -3276,7 +3276,23 @@ void func_0008CFC0(void *arg0, float fparg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_0008CFE0(char *self) {
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xB64);
+    if (fl & 1) *(float *) (self + 0xB70) = sz.x * 0.5f;
+    else if (fl & 2) *(float *) (self + 0xB70) = -sz.x * 0.5f;
+    if (fl & 0x20) *(float *) (self + 0xB74) = sz.y * 0.5f;
+    else if (fl & 0x10) *(float *) (self + 0xB74) = -sz.y * 0.5f;
+    if (fl & 0x200) *(float *) (self + 0xB78) = sz.z * 0.5f;
+    else if (fl & 0x100) *(float *) (self + 0xB78) = -sz.z * 0.5f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008D0B8);
 
