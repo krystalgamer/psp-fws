@@ -162,16 +162,14 @@ s32 func_000FFAA0(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-s32 a_ffaa8_a(s32, s32) __asm__("func_00100C44");
-s32 a_ffaa8_b(s32, s32) __asm__("func_00101818");
 
 s32 h0FFAA8(char *self, s32 n) __asm__("func_000FFAA8");
 s32 h0FFAA8(char *self, s32 n) {
     if (n) {
-        if (a_ffaa8_a(*(s32 *)(self + 0x1C), n)) {
+        if (((s32(*)(s32,s32))func_00100C44)(*(s32 *)(self + 0x1C), n)) {
             return 1;
         }
-        return a_ffaa8_b(*(s32 *)(self + 0x20), n) != 0;
+        return ((s32(*)(s32,s32))func_00101818)(*(s32 *)(self + 0x20), n) != 0;
     }
     return ((u8 *)self)[0x24];
 }
@@ -195,17 +193,15 @@ s32 func_000FFB88(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-void a_C90(void *) __asm__("func_00100C90");
-void a_1850(void *, s32) __asm__("func_00101850");
 void h0FFB90(char *self, s32 v) __asm__("func_000FFB90");
 void h0FFB90(char *self, s32 v) {
     void *o = *(void **)(self + 0x1C);
     *(s32 *)(self + 0x2C) = v;
     if (o != 0)
-        a_C90(o);
+        ((void(*)(void *))func_00100C90)(o);
     void *p = *(void **)(self + 0x20);
     if (p != 0)
-        a_1850(p, v);
+        ((void(*)(void *,s32))func_00101850)(p, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB90);
@@ -216,17 +212,15 @@ s32 func_000FFBEC(s32 arg0) {
 }
 
 #if FW_VERSION == 100
-void a_CA0(void *) __asm__("func_00100CA0");
-void a_187C(void *, float) __asm__("func_0010187C");
 void h0FFBF4(char *self, float v) __asm__("func_000FFBF4");
 void h0FFBF4(char *self, float v) {
     void *o = *(void **)(self + 0x1C);
     *(float *)(self + 0x30) = v;
     if (o != 0)
-        a_CA0(o);
+        ((void(*)(void *))func_00100CA0)(o);
     void *p = *(void **)(self + 0x20);
     if (p != 0)
-        a_187C(p, v);
+        ((void(*)(void *,float))func_0010187C)(p, v);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFBF4);
@@ -522,14 +516,12 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
 
 #if FW_VERSION == 100
-extern "C" void h20E4(void *) __asm__("func_001020E4");
-extern "C" void hAtrac(s32) __asm__("sceAtracReleaseAtracID");
 extern "C" void hFree(void *) __asm__("sce_paf_private_free");
 extern u8 D_001A5C85;
 extern "C" void func_000A4978(char *p);
 void func_000A4978(char *p) {
-    h20E4(*(void **)(p + 0x18));
-    hAtrac(*(s32 *)(p + 8));
+    ((void(*)(void *))func_001020E4)(*(void **)(p + 0x18));
+    ((void(*)(s32))sceAtracReleaseAtracID)(*(s32 *)(p + 8));
     hFree(*(void **)(p + 0xC));
     hFree(*(void **)(p + 0x10));
     paf::MiconPointee *m = *(paf::MiconPointee **)(p + 0x1C);
@@ -541,13 +533,11 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
 #endif
 #if FW_VERSION == 100
-void a_20E4(s32) __asm__("func_001020E4");
-s32 a_Atrac(s32) __asm__("sceAtracReleaseAtracID");
 void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
 void h101718(char *self) __asm__("func_00101718");
 void h101718(char *self) {
-    a_20E4(*(s32 *)(self + 0x18));
-    a_Atrac(*(s32 *)(self + 8));
+    ((void(*)(s32))func_001020E4)(*(s32 *)(self + 0x18));
+    ((s32(*)(s32))sceAtracReleaseAtracID)(*(s32 *)(self + 8));
     sce_paf_private_free(*(void **)(self + 0xC));
     sce_paf_private_free(*(void **)(self + 0x10));
     void *o = *(void **)(self + 0x1C);

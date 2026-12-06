@@ -95,11 +95,10 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern char v0008A810[] __asm__("D_0012EA98");
 extern "C" void hWD2_0008A810(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0008A810(char *p);
 void func_0008A810(char *p) {
-    *(void **)p = v0008A810;
+    *(void **)p = ((char*)&D_0012EA98);
     hWD2_0008A810(p);
 }
 #else
@@ -189,10 +188,9 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE188);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void hA2128(void *) __asm__("func_000A2128");
 void d8A928(char *p) __asm__("func_0008A928");
 void d8A928(char *p) {
-    hA2128(*(void **)(p + 0x1E8));
+    ((void(*)(void *))func_000A2128)(*(void **)(p + 0x1E8));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
@@ -251,9 +249,7 @@ s32 func_0008A97C(void) {
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A3B8);
 
 #if FW_VERSION >= 270
-__asm__(".globl _ZTV16Class_0019A3B8_2\n_ZTV16Class_0019A3B8_2 = D_0019A3B8 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_0019A3B8\n_ZTV14Class_0019A3B8 = D_0019A3B8 - 8\n");
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
@@ -261,7 +257,6 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A488);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A4A0);
 
-__asm__(".globl _ZTV14Class_0019A4A0\n_ZTV14Class_0019A4A0 = D_0019A4A0 - 8\n");
 #endif
 
 #if FW_VERSION < 282
@@ -269,7 +264,6 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA84);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA98);
 
-__asm__(".globl _ZTV14Class_0012EA98\n_ZTV14Class_0012EA98 = D_0012EA98 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A574);

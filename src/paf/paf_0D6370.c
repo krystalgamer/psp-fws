@@ -33,7 +33,6 @@ s32 paf::PhWidget::WidgetType() {
 
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199AF8);
 
-__asm__(".globl _ZTVN3paf7PhTimerE\n_ZTVN3paf7PhTimerE = D_00199AF8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0D6370", D_00199B08);
 
@@ -297,14 +296,13 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9270);
 
 #if FW_VERSION == 100
 extern "C" void func_0011B4E0(s32 *, s32 *, float, s32 *);
-extern "C" void d2_D930C(s32 *, s32 *) __asm__("func_0011B410");
 extern "C" void func_000D8138(s32 *, s32 *, s32);
 extern "C" void func_000D930C(s32 *a, float *b, s32 c, s32 *d);
 extern "C" void func_000D930C(s32 *a, float *b, s32 c, s32 *d) {
     s32 t1[4];
     s32 t2[4];
     func_0011B4E0(t2, d, b[4], d + 4);
-    d2_D930C(t1, t2);
+    ((void(*)(s32 *,s32 *))func_0011B410)(t1, t2);
     func_000D8138(a, t1, 0);
 }
 #else

@@ -74,22 +74,21 @@ extern "C" int g_CE5EC(unsigned char *p, int k, V4 *out) {
     return 0;
 }
 
-extern "C" void g_CDBF8(unsigned char *, int) __asm__("func_000CDBF8");
 extern "C" int func_000CE728(unsigned char *p, int k, unsigned char v);
 extern "C" int func_000CE728(unsigned char *p, int k, unsigned char v) {
     switch (k) {
     case 13: p[0xC] = v; break;
     case 33:
-        if (p[0x7C] != v) { p[0x7C] = v; g_CDBF8(p, 0); }
+        if (p[0x7C] != v) { p[0x7C] = v; ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); }
         break;
     case 35:
-        if (p[0x7E] != v) { p[0x7E] = v; g_CDBF8(p, 0); }
+        if (p[0x7E] != v) { p[0x7E] = v; ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); }
         break;
     case 39:
         if (p[0xB0] != v) p[0xB0] = v;
         break;
     case 43:
-        if (p[0xE0] != v) { p[0xE0] = v; g_CDBF8(p, 1); }
+        if (p[0xE0] != v) { p[0xE0] = v; ((void(*)(unsigned char *,int))func_000CDBF8)(p, 1); }
         break;
     default: return -1;
     }
@@ -100,16 +99,16 @@ extern "C" int g_CE7E4(unsigned char *p, int k, int v) __asm__("func_000CE7E4");
 extern "C" int g_CE7E4(unsigned char *p, int k, int v) {
     switch (k) {
     case 14: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFFFF0000) | v; break;
-    case 15: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFF00FFFF) | (v << 16); g_CDBF8(p, 0); break;
+    case 15: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFF00FFFF) | (v << 16); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
     case 34:
-        if (p[0x7D] != v) { p[0x7D] = v != 0; g_CDBF8(p, 1); }
+        if (p[0x7D] != v) { p[0x7D] = v != 0; ((void(*)(unsigned char *,int))func_000CDBF8)(p, 1); }
         break;
     case 36:
         if ((unsigned)v > 2) return -1;
-        if (*(int *)(p + 0x80) != v) { *(int *)(p + 0x80) = v; g_CDBF8(p, 0); }
+        if (*(int *)(p + 0x80) != v) { *(int *)(p + 0x80) = v; ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); }
         break;
     case 46:
-        if (*(int *)(p + 0x110) != v) { *(int *)(p + 0x110) = v; g_CDBF8(p, 0); }
+        if (*(int *)(p + 0x110) != v) { *(int *)(p + 0x110) = v; ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); }
         break;
     default: return -1;
     }
@@ -131,15 +130,15 @@ extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
             g_C5E5C(s, v);
             *(float *)(p + 0x154) = g_C6480(s);
             g_D0CD4(p);
-            g_CDBF8(p, 0);
+            ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0);
         }
         break;
     }
-    case 28: *(float *)(p + 0x68) = func_000C6500(v); g_CDBF8(p, 0); break;
-    case 29: *(float *)(p + 0x6C) = func_000C6500(v); g_CDBF8(p, 0); break;
-    case 30: *(float *)(p + 0x70) = func_000C6500(v); g_CDBF8(p, 0); break;
-    case 31: *(float *)(p + 0x74) = func_000C6500(v); g_CDBF8(p, 0); break;
-    case 32: *(float *)(p + 0x78) = func_000C6530(v); g_D0CD4(p); g_CDBF8(p, 2); break;
+    case 28: *(float *)(p + 0x68) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
+    case 29: *(float *)(p + 0x6C) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
+    case 30: *(float *)(p + 0x70) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
+    case 31: *(float *)(p + 0x74) = func_000C6500(v); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0); break;
+    case 32: *(float *)(p + 0x78) = func_000C6530(v); g_D0CD4(p); ((void(*)(unsigned char *,int))func_000CDBF8)(p, 2); break;
     default: return -1;
     }
     return 0;
@@ -153,7 +152,7 @@ extern "C" int g_CE9D0(unsigned char *p, int k, vec4 *in) {
     switch (k) {
     case 16: *(V4 *)(p + 0x20) = *(V4 *)in; break;
     case 18: {
-        if (*(float *)(p + 0x120) != in->x || *(float *)(p + 0x124) != in->y) g_CDBF8(p, 0);
+        if (*(float *)(p + 0x120) != in->x || *(float *)(p + 0x124) != in->y) ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0);
         *(V4 *)(p + 0x120) = *(V4 *)in;
         g_D0CD4(p);
         break;
@@ -186,18 +185,16 @@ INCLUDE_RODATA("nonmatchings/paf_000CE480", D_0012DCD0);
 
 INCLUDE_RODATA("nonmatchings/paf_000CE480", D_0012DCD4);
 
-extern "C" void xCEC8C_a(char *) __asm__("func_000C5E7C");
 extern "C" float xCEC8C_b(char *) __asm__("func_000C6480");
 extern "C" void xCEC8C_c(char *) __asm__("func_000D0CD4");
-extern "C" void xCEC8C_d(char *, s32) __asm__("func_000CDBF8");
 s32 hCEC8C(char *o) __asm__("func_000CEC8C");
 
 s32 hCEC8C(char *o) {
     char *p = o + 0x40;
-    xCEC8C_a(p);
+    ((void(*)(char *))func_000C5E7C)(p);
     *(float *)(o + 0x154) = xCEC8C_b(p);
     xCEC8C_c(o);
-    xCEC8C_d(o, 0);
+    ((void(*)(char *,s32))func_000CDBF8)(o, 0);
     return 0;
 }
 
@@ -599,14 +596,13 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007A028);
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007A2F8);
 
-extern "C" void q1_D3CB4(void *, s32) __asm__("func_000D49D0");
 extern "C" s32 func_000D3CB4(u32 *t, u32 x, s32 unused, u32 y);
 
 extern "C" s32 func_000D3CB4(u32 *t, u32 x, s32 unused, u32 y) {
     s32 r = t[7] < x;
     if (x < t[8]) t[8] += y;
     if (x < t[7]) t[7] += y;
-    q1_D3CB4(t, 0);
+    ((void(*)(void *,s32))func_000D49D0)(t, 0);
     return r;
 }
 
@@ -823,7 +819,6 @@ extern "C" void gr_000D4F84(V_000D4F84 *a, int n) {
 
 extern "C" void func_000BF2C4(void *, s32, s32, s32);
 extern "C" void c_50EC8(void *, void *) __asm__("func_000D5608");
-extern "C" s32 c_Sema(char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" void func_000BF1AC(void *, void *, void *);
 extern "C" char D_001999F0[], D_001999FC[];
 struct S_677D0 {
@@ -843,7 +838,7 @@ extern "C" void func_0007B88C(S_677D0 *self, s32 a1) {
     c_50EC8(self->f8, t);
     c_50EC8(self->f14, t);
     self->f20 = 0;
-    self->f24 = c_Sema(D_001999F0, 0x100, 1, 1, 0);
+    self->f24 = ((s32(*)(char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
     func_000BF1AC(self->f28, sp_, D_001999FC);
     self->f30 = 0;
@@ -858,7 +853,7 @@ extern "C" void func_000D50E0(S_677D0 *self, s32 a1) {
     c_50EC8(self->f8, t);
     c_50EC8(self->f14, t);
     self->f20 = 0;
-    self->f24 = c_Sema(D_001999F0, 0x100, 1, 1, 0);
+    self->f24 = ((s32(*)(char *,s32,s32,s32,s32))sceKernelCreateSema)(D_001999F0, 0x100, 1, 1, 0);
     s32 *sp_ = &self->f24;
     func_000BF1AC(self->f28, sp_, D_001999FC);
     self->f30 = 0;

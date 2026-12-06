@@ -436,14 +436,13 @@ extern s32 D_001A7DA4;
 extern char D_0019D3A4[];
 extern "C" void x0011EF90a(void *, void *) __asm__("func_0011F1F0");
 extern "C" void x0011EF90b(void *) __asm__("func_0011F22C");
-extern "C" s32 x0011EF90c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" void func_0011EF90(u32 a, u32 b);
 extern "C" void func_0011EF90(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
         x0011EF90a(D_001A7D98, t);
-        D_001A7DA4 = x0011EF90c(D_0019D3A4, 0x100, 1, 1, 0);
+        D_001A7DA4 = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_0019D3A4, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
         sceKernelDeleteSema(D_001A7DA4);

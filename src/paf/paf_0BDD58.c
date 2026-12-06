@@ -309,20 +309,16 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" void y556C4d(s32) __asm__("sceGuEnable");
-extern "C" void y556C4e(s32) __asm__("sceGuDisable");
-extern "C" void y556C4a(void) __asm__("func_00069608");
-extern "C" s32 y556C4b(void *, float, float, float, float) __asm__("func_0011D2A8");
 extern "C" s32 func_00069740(char *self, void **o, float *v);
 extern "C" s32 func_00069740(char *self, void **o, float *v) {
-    y556C4a();
+    ((void(*)(void))func_00069608)();
     if (*o) {
-        if (y556C4b(*o, v[0], v[1], v[2], v[3]) == 0) {
-            y556C4d(9);
+        if (((s32(*)(void *,float,float,float,float))func_0011D2A8)(*o, v[0], v[1], v[2], v[3]) == 0) {
+            ((void(*)(s32))sceGuEnable)(9);
             return 1;
         }
     }
-    y556C4e(9);
+    sceGuDisable(9);
     return 0;
 }
 #else
@@ -341,19 +337,15 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender12SetupTextureERKNS_12S
 #if FW_VERSION == 100
 extern const u32 d_k_3D330[1] __asm__("D_0012D614") = {0x3F800000};
 extern const float k_3D330 __asm__("D_0012D614");
-void p_3D330(int) __asm__("func_00069608");
-int q_3D330(void *, float, float, float, float) __asm__("func_0011D2A8");
-void ge_3D330(int) __asm__("sceGuEnable");
-void gd_3D330(int) __asm__("sceGuDisable");
 extern "C" int func_000C1A2C(int a, void **p);
 int func_000C1A2C(int a, void **p) {
-    p_3D330(a);
+    ((void(*)(int))func_00069608)(a);
     void *o = *p;
-    if (o && !q_3D330(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
-        ge_3D330(9);
+    if (o && !((int(*)(void *,float,float,float,float))func_0011D2A8)(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
+        ((void(*)(int))sceGuEnable)(9);
         return 1;
     }
-    gd_3D330(9);
+    ((void(*)(int))sceGuDisable)(9);
     return 0;
 }
 #else

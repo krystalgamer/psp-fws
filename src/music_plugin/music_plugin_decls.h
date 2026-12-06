@@ -4317,6 +4317,15 @@ extern M2C_UNK D_00062F20;
 #if FW_VERSION == 100
 extern void *D_0006306C;
 #endif
+/* control block of the music worker thread loops (func_000422C8, func_00044CA8) */
+struct MusicWorkerLoop {
+    s32 unk0;
+    s32 unk4[2];
+    s32 unkC[3];
+    volatile u8 unk18;
+    s32 unk1C;
+    volatile s32 unk20;
+};
 extern MusicEngineState D_00063070;
 extern s32 D_000630C8;
 extern s32 D_000630D0;

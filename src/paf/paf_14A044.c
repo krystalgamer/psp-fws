@@ -473,14 +473,12 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_000F4C54);
 
 #if FW_VERSION < 151
 #if FW_VERSION == 100
-extern char *D_ABD00_ __asm__("D_001ABD00");
-extern "C" void x14C808_9A14(char *) __asm__("func_0014C808");
 extern "C" void func_0014CB80(s32, s32);
 extern "C" void func_00109A14(s32 a);
 void func_00109A14(s32 a) {
-    char *p = D_ABD00_;
+    char *p = (*(char **)&D_001ABD00);
     if (*(s32 *)(p + 4) == 0) {
-        x14C808_9A14(p);
+        ((void(*)(char *))func_0014C808)(p);
     }
     func_0014CB80(*(s32 *)(p + 0x360), a);
 }

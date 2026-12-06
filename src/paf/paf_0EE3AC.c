@@ -182,7 +182,6 @@ INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AE34);
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AE48);
 
 #if FW_VERSION == 282
-__asm__(".globl _ZTV16Class_0019AE48_2\n_ZTV16Class_0019AE48_2 = D_0019AE48 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0EE3AC", D_0019AF18);
@@ -198,15 +197,13 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", _ZN3paf7PhSceneC1EPNS_8PhWidgetEPNS_8PhAp
 #if FW_VERSION == 100
 extern char D_0019AF58[];
 extern "C" s32 hC3E50(char *) __asm__("func_000C3E50");
-extern "C" void hC3C00(char *) __asm__("func_000C3C00");
-extern "C" void hEF260(char *) __asm__("func_000EF260");
 extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_00092A18(char *p);
 void func_00092A18(char *p) {
     *(void **)p = D_0019AF58;
     hC3E50(p);
-    if (__builtin_expect(*(s32 *)(p + 0x1CC) != 0, 0)) hC3C00(p);
-    hEF260(p + 0x550);
+    if (__builtin_expect(*(s32 *)(p + 0x1CC) != 0, 0)) ((void(*)(char *))func_000C3C00)(p);
+    ((void(*)(char *))func_000EF260)(p + 0x550);
     hWD2(p);
 }
 #else
@@ -214,8 +211,6 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_00092A18);
 #endif
 
 #if FW_VERSION == 100
-s32 a_func_000C3C00(...) __asm__("func_000C3C00");
-s32 a_func_000EF260(...) __asm__("func_000EF260");
 s32 a_func_000C3E50(...) __asm__("func_000C3E50");
 
 extern "C" void func_000EED10(void *arg0);
@@ -224,9 +219,9 @@ void func_000EED10(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019AF58;
     a_func_000C3E50(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x1CC) != 0) {
-        a_func_000C3C00(arg0);
+        ((s32(*)(...))func_000C3C00)(arg0);
     }
-    a_func_000EF260((s32) (arg0 + 0x550));
+    ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
     _ZN3paf8PhWidgetD2Ev(arg0);
 }
 #else
@@ -234,8 +229,6 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EED10);
 #endif
 
 #if FW_VERSION == 100
-s32 a_func_000C3C00(...) __asm__("func_000C3C00");
-s32 a_func_000EF260(...) __asm__("func_000EF260");
 s32 a_func_000C3E50(...) __asm__("func_000C3E50");
 
 extern "C" void func_000EED6C(void *arg0);
@@ -244,9 +237,9 @@ void func_000EED6C(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0019AF58;
     a_func_000C3E50(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x1CC) != 0) {
-        a_func_000C3C00(arg0);
+        ((s32(*)(...))func_000C3C00)(arg0);
     }
-    a_func_000EF260((s32) (arg0 + 0x550));
+    ((s32(*)(...))func_000EF260)((s32) (arg0 + 0x550));
     _ZN3paf8PhWidgetD2Ev(arg0);
     _ZdlPv(arg0);
 }

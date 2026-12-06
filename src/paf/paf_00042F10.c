@@ -91,14 +91,13 @@ s32 paf::Image::Copy() {
 
 void *nw_375A0(unsigned int) __asm__("_Znwj");
 void ct_375A0(void *, int, int) __asm__("func_0004B580");
-int rg_375A0(void *, void *) __asm__("func_00042C70");
 extern "C" int func_00037C84(void *self, int a, int b);
 
 int func_00037C84(void *self, int a, int b) {
     void *o = nw_375A0(0x14);
     ct_375A0(o, a, b);
     if (o) {
-        return rg_375A0(self, o);
+        return ((int(*)(void *,void *))func_00042C70)(self, o);
     }
     return 0;
 }

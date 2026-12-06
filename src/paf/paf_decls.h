@@ -11018,6 +11018,27 @@ s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
 void func_0000CE30(void);
+extern void func_0001C3F8(void);
+extern void func_00052978(void);
+extern void sceGuEnable(void);
+extern void func_00069608(void);
+extern void func_0011D2A8(void);
+extern u8 D_00139800[];
+extern u8 D_00178014[];
+extern u8 D_00178012[];
+extern u8 D_001759D4[];
+extern u8 D_001781CC[];
+extern u8 D_00174BE0[];
+extern void func_000DBB18(void);
+extern void func_000DBF58(void);
+extern void func_000C3C00(void);
+extern void func_000EF260(void);
+extern void sceAtracReleaseAtracID(void);
+extern void func_00153164(void);
+extern void func_00152E8C(void);
+extern void func_00119BD0(void);
+s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
+
 #ifdef __cplusplus
 }
 #endif

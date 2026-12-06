@@ -268,13 +268,11 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_000447F8);
 
 INCLUDE_RODATA("nonmatchings/paf_043468", D_00171338);
 
-__asm__(".globl _ZTV14Class_00171640\n_ZTV14Class_00171640 = D_00171338 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_043468", D_0017135C);
 
 INCLUDE_RODATA("nonmatchings/paf_043468", D_00171380);
 
-__asm__(".globl _ZTV14Class_00126EC8\n_ZTV14Class_00126EC8 = D_00171380 - 8\n");
 
 INCLUDE_ASM("nonmatchings/paf_043468", func_00044974);
 

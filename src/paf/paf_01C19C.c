@@ -119,31 +119,26 @@ PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValu
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F5D8);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F5D8\n_ZTV14Class_0016F5D8 = D_0016F5D8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F610);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F610\n_ZTV14Class_0016F610 = D_0016F610 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F648);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F648\n_ZTV14Class_0016F648 = D_0016F648 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F680);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F680\n_ZTV14Class_0016F680 = D_0016F680 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F6B8);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F6B8\n_ZTV14Class_0016F6B8 = D_0016F6B8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F6E8);

@@ -327,7 +327,6 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704B8);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704C0);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV10PSJSObject\n_ZTV10PSJSObject = D_001704C0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704F0);
@@ -471,7 +470,6 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170538);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170570);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_00170570\n_ZTV14Class_00170570 = D_00170570 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001705A0);
@@ -1115,7 +1113,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" s32 xA30598(s32) __asm__("func_000331AC");
-extern "C" s32 *xB30598(s32) __asm__("func_00031D30");
 extern "C" s32 x30598(s32 **ctx, s32 *src) __asm__("func_00030598");
 extern "C" s32 x30598(s32 **ctx, s32 *src) {
     s32 *dst = 0;
@@ -1134,7 +1131,7 @@ extern "C" s32 x30598(s32 **ctx, s32 *src) {
             *(float *)(dst + 2) = *(float *)(src + 2);
             break;
         case 8: {
-            s32 *t = xB30598(4);
+            s32 *t = ((s32 *(*)(s32))func_00031D30)(4);
             s32 *p = **(s32 ***)(src + 2);
             *(s32 **)t = p;
             if (p != 0) ++*p;
@@ -2851,7 +2848,42 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003EE94);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003EEE4);
 #endif
 
+#if FW_VERSION == 100
+static inline u32 mk4(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+}
+
+int PAF_Resource_DOMGetNodeTable(s32 res, s32 k, s32 *out) {
+    u8 *b = *(u8 **)(res + 0xC);
+    u8 *t = b + 0x10;
+    u32 v;
+    int r;
+    switch (k) {
+    case 0x201: v = mk4(t[4], t[5], t[6], t[7]); break;
+    case 0x300: v = mk4(t[8], t[9], t[10], t[11]); break;
+    case 0x400: v = mk4(t[20], t[21], t[22], t[23]); break;
+    case 0x500: v = mk4(t[16], t[17], t[18], t[19]); break;
+    case 0x600: v = mk4(t[12], t[13], t[14], t[15]); break;
+    case 0x800: v = mk4(t[32], t[33], t[34], t[35]); break;
+    case 0x900: v = mk4(t[36], t[37], t[38], t[39]); break;
+    case 0x1000: v = mk4(t[24], t[25], t[26], t[27]); break;
+    default:
+        r = -0x65;
+        goto fail;
+    }
+    if (v == 0xFFFFFFFF) {
+        r = -0x66;
+        goto fail;
+    }
+    *out = (s32)(b + v);
+    return 0;
+fail:
+    *out = 0;
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeTable);
+#endif
 
 #if FW_VERSION == 100
 s32 PAF_Resource_DOMGetNodeFirstChild(u8 *p, u8 **out) __asm__("PAF_Resource_DOMGetNodeFirstChild");
@@ -3399,14 +3431,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000371BC);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" s32 xa36460(s32 *, s32, s32 *) __asm__("func_0003FA44");
 extern "C" s32 func_0003651C(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
 extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = xa36460(self, p1, &loc);
+        r = ((s32(*)(s32 *,s32,s32 *))func_0003FA44)(self, p1, &loc);
         if (r == 0) {
             r = func_0003651C(self, loc, p2, p3, p4, p5, p6, p7);
         }
@@ -3432,14 +3463,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003754C);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" s32 xa3678C(s32 *, s32, s32 *) __asm__("func_0003F8BC");
 extern "C" s32 func_00036828(s32 *, s32, s32, s32, s32, s32);
 extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = xa3678C(self, p1, &loc);
+        r = ((s32(*)(s32 *,s32,s32 *))func_0003F8BC)(self, p1, &loc);
         if (r == 0) {
             r = func_00036828(self, loc, p2, p3, p4, p5);
         }

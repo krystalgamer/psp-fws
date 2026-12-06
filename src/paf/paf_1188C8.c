@@ -204,7 +204,6 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118B3C);
 INCLUDE_RODATA("nonmatchings/paf_1188C8", D_0019D238);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0019D238\n_ZTV14Class_0019D238 = D_0019D238 - 8\n");
 #endif
 
 vec4 operator/(vec4 const &v, float f) {
@@ -385,9 +384,8 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011975C);
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_0011985C);
 
 #if FW_VERSION == 100
-void func_00119BD0(float) __asm__("func_00119BD0");
 extern "C" void *func_001199AC(void *p);
-void *func_001199AC(void *p) { func_00119BD0(1.0f); return p; }
+void *func_001199AC(void *p) { ((void(*)(float))func_00119BD0)(1.0f); return p; }
 #else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_001199AC);
 #endif
@@ -450,8 +448,7 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119B58);
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119BD0);
 
 #if FW_VERSION == 100
-extern "C" void g_00119BD0_4(void *, s32, void *, float) __asm__("func_00119BD0");
-extern "C" void *func_00119CB4(void *r, s32 b, void *v) { g_00119BD0_4(r, b, v, ((float *) v)[3]); return r; }
+extern "C" void *func_00119CB4(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_00119BD0)(r, b, v, ((float *) v)[3]); return r; }
 #else
 INCLUDE_ASM("nonmatchings/paf_1188C8", func_00119CB4);
 #endif
@@ -517,14 +514,13 @@ struct M_8C304 { float m[16]; };
 extern "C" void func_0011A79C(M_8C304 *, float);
 extern "C" void func_0011A840(M_8C304 *, float);
 extern "C" void func_0011A8E4(M_8C304 *, float);
-extern "C" void mul_8C304(M_8C304 *, M_8C304 *, M_8C304 *) __asm__("func_00119634");
 extern "C" M_8C304 *func_0011A988(M_8C304 *out, float *e) {
     M_8C304 t, a, b, c;
     func_0011A79C(&a, e[0]);
     func_0011A840(&b, e[1]);
-    mul_8C304(&t, &a, &b);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(&t, &a, &b);
     func_0011A8E4(&c, e[2]);
-    mul_8C304(out, &t, &c);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(out, &t, &c);
     return out;
 }
 #else
@@ -536,9 +532,9 @@ extern "C" M_8C304 *func_0011AA18(M_8C304 *out, float *e) {
     M_8C304 t, a, b, c;
     func_0011A840(&a, e[1]);
     func_0011A79C(&b, e[0]);
-    mul_8C304(&t, &a, &b);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(&t, &a, &b);
     func_0011A8E4(&c, e[2]);
-    mul_8C304(out, &t, &c);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(out, &t, &c);
     return out;
 }
 #else
@@ -550,9 +546,9 @@ extern "C" M_8C304 *func_0011AAA8(M_8C304 *out, float *e) {
     M_8C304 t, a, b, c;
     func_0011A8E4(&a, e[2]);
     func_0011A840(&b, e[1]);
-    mul_8C304(&t, &a, &b);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(&t, &a, &b);
     func_0011A79C(&c, e[0]);
-    mul_8C304(out, &t, &c);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(out, &t, &c);
     return out;
 }
 #else
@@ -564,9 +560,9 @@ extern "C" M_8C304 *func_0011AB38(M_8C304 *out, float x, float y, float z) {
     M_8C304 t, a, b, c;
     func_0011A79C(&a, x);
     func_0011A840(&b, y);
-    mul_8C304(&t, &a, &b);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(&t, &a, &b);
     func_0011A8E4(&c, z);
-    mul_8C304(out, &t, &c);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(out, &t, &c);
     return out;
 }
 #else
@@ -578,9 +574,9 @@ extern "C" M_8C304 *func_0011ABD0(M_8C304 *out, float x, float y, float z) {
     M_8C304 t, a, b, c;
     func_0011A840(&a, y);
     func_0011A79C(&b, x);
-    mul_8C304(&t, &a, &b);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(&t, &a, &b);
     func_0011A8E4(&c, z);
-    mul_8C304(out, &t, &c);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(out, &t, &c);
     return out;
 }
 #else
@@ -592,9 +588,9 @@ extern "C" M_8C304 *func_0011AC6C(M_8C304 *out, float x, float y, float z) {
     M_8C304 t, a, b, c;
     func_0011A8E4(&a, z);
     func_0011A840(&b, y);
-    mul_8C304(&t, &a, &b);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(&t, &a, &b);
     func_0011A79C(&c, x);
-    mul_8C304(out, &t, &c);
+    ((void(*)(M_8C304 *,M_8C304 *,M_8C304 *))func_00119634)(out, &t, &c);
     return out;
 }
 #else

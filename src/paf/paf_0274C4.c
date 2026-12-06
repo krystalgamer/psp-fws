@@ -15,12 +15,10 @@ void func_000274C4(struct Unk_func_000274C4_0 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 struct R_74F8 { int rc; };
 struct V_74F8 { R_74F8 **d; int n; int cap; };
-extern "C" void gr_74F8(V_74F8 *, int) __asm__("func_00027B10");
-extern "C" R_74F8 **pl_74F8(int, void *) __asm__("func_00031DA0");
 extern "C" void func_000274F8(V_74F8 *v, R_74F8 **xp);
 extern "C" void func_000274F8(V_74F8 *v, R_74F8 **xp) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_74F8(v, v->cap + 10);
-    R_74F8 **p = pl_74F8(4, v->d + v->n);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_74F8 *,int))func_00027B10)(v, v->cap + 10);
+    R_74F8 **p = ((R_74F8 **(*)(int,void *))func_00031DA0)(4, v->d + v->n);
     R_74F8 *x = *xp;
     *p = x;
     if (x) x->rc = x->rc + 1;
@@ -41,12 +39,10 @@ void func_00027584(struct Unk_func_00027584_0 *arg0, s32 arg1) {
 #if FW_VERSION == 100
 struct R_75B8 { int rc; };
 struct V_75B8 { R_75B8 **d; int n; int cap; };
-extern "C" void gr_75B8(V_75B8 *, int) __asm__("func_00027C28");
-extern "C" R_75B8 **pl_75B8(int, void *) __asm__("func_0002CD8C");
 extern "C" void func_000275B8(V_75B8 *v, R_75B8 **xp);
 extern "C" void func_000275B8(V_75B8 *v, R_75B8 **xp) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_75B8(v, v->cap + 10);
-    R_75B8 **p = pl_75B8(4, v->d + v->n);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_75B8 *,int))func_00027C28)(v, v->cap + 10);
+    R_75B8 **p = ((R_75B8 **(*)(int,void *))func_0002CD8C)(4, v->d + v->n);
     R_75B8 *x = *xp;
     *p = x;
     if (x) x->rc = x->rc + 1;
@@ -102,12 +98,10 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027740);
 #if FW_VERSION == 100
 struct R_77C8 { int rc; };
 struct V_77C8 { R_77C8 **d; int n; int cap; };
-extern "C" void gr_77C8(V_77C8 *, int) __asm__("func_00027E50");
-extern "C" R_77C8 **pl_77C8(int, void *) __asm__("func_000334DC");
 extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) __asm__("func_000277C8");
 extern "C" void f__77C8(V_77C8 *v, R_77C8 **xp) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_77C8(v, v->cap + 10);
-    R_77C8 **p = pl_77C8(4, v->d + v->n);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_77C8 *,int))func_00027E50)(v, v->cap + 10);
+    R_77C8 **p = ((R_77C8 **(*)(int,void *))func_000334DC)(4, v->d + v->n);
     R_77C8 *x = *xp;
     *p = x;
     if (x) x->rc = x->rc + 1;
@@ -119,7 +113,6 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000277C8);
 
 #if FW_VERSION == 100
 struct V212 { PSJSValueImpl **d; int n; int cap; };
-extern "C" void g27854(void *, int) __asm__("func_00027E50");
 extern "C" void func_00027854(void *vv) {
     V212 *v = (V212 *) vv;
     PSJSValueImpl **d = v->d; int n = v->n; PSJSValueImpl **e = d + n; PSJSValueImpl *r = e[-1];
@@ -128,7 +121,7 @@ extern "C" void func_00027854(void *vv) {
     }
     int m = v->n - 1;
     v->n = m;
-    if (m < v->cap - 0x14) g27854(v, v->cap - 0xA);
+    if (m < v->cap - 0x14) ((void(*)(void *,int))func_00027E50)(v, v->cap - 0xA);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027854);
@@ -153,10 +146,9 @@ void func_00027A24(struct Unk_func_00027A24_0 *arg0) {
 #if FW_VERSION == 100
 struct E_7A68 { int a[1]; };
 struct V_7A68 { E_7A68 *d; int n; int cap; };
-extern "C" void gr_7A68(V_7A68 *, int) __asm__("func_00027F68");
 extern "C" void func_00027A68(V_7A68 *v, E_7A68 *x);
 extern "C" void func_00027A68(V_7A68 *v, E_7A68 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7A68(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_7A68 *,int))func_00027F68)(v, v->cap + 10);
     E_7A68 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -420,13 +412,12 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022924);
 #if FW_VERSION == 100
 extern "C" void ctor_func_000229AC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void asg_func_000229AC(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern "C" void cp_func_000229AC(void *, void *) __asm__("func_0002742C");
 extern "C" void func_000229AC(int *r, char *c);
 extern "C" void func_000229AC(int *r, char *c) {
     int tmp[3];
     ctor_func_000229AC(r, c);
     r[0] = (int)&D_00126170;
-    cp_func_000229AC(r + 7, tmp);
+    ((void(*)(void *,void *))func_0002742C)(r + 7, tmp);
     asg_func_000229AC(r + 5, *(char **)c + 0xEC);
 }
 #else
@@ -438,13 +429,12 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000229AC);
 #if FW_VERSION == 100
 extern "C" void ctor_func_0003B844(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void asg_func_0003B844(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern "C" void cp_func_0003B844(void *, void *) __asm__("func_0002742C");
 extern "C" void func_0003B844_s209(int *r, char *c) __asm__("func_0003B844");
 extern "C" void func_0003B844_s209(int *r, char *c) {
     int tmp[3];
     ctor_func_0003B844(r, c);
     r[0] = (int)&D_00126170;
-    cp_func_0003B844(r + 7, tmp);
+    ((void(*)(void *,void *))func_0002742C)(r + 7, tmp);
     asg_func_0003B844(r + 5, *(char **)c + 0xEC);
 }
 #else
@@ -640,7 +630,6 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126158);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126170);
 
-__asm__(".globl _ZTV14Class_00126170\n_ZTV14Class_00126170 = D_00126170 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_001261A0);
 
@@ -966,7 +955,6 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000281E4);
 #if FW_VERSION == 100
 extern "C" void ts28538(psjsstring *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
 extern "C" void *er28538(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
-extern "C" void *f28538(void *, int, void *) __asm__("func_0001C3F8");
 extern "C" void as28538(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" int func_00028538(void *, int, int, int, void *, void *);
 extern "C" int func_00028538(void *c, int a1, int a2, int argc, void *argv, void *out) {
@@ -977,7 +965,7 @@ extern "C" int func_00028538(void *c, int a1, int a2, int argc, void *argv, void
     {
         psjsstring s;
         ts28538(&s, argv);
-        as28538(out, f28538(c, 0, &s));
+        as28538(out, ((void *(*)(void *,int,void *))func_0001C3F8)(c, 0, &s));
     }
     return 1;
 }
@@ -990,7 +978,6 @@ struct SI_85D4;
 extern "C" void dec_85D4(SI_85D4 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 struct Str_85D4 { SI_85D4 *p; ~Str_85D4() { if (p) dec_85D4(p); } };
 extern "C" void ts_85D4(Str_85D4 *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
-extern "C" void *mk_85D4(void *, int, Str_85D4 *) __asm__("func_0001C3F8");
 extern "C" void as_85D4(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void *er_85D4(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
 extern "C" int func_000285D4(void *ctx, int, int, int argc, void *a, void *ret);
@@ -1000,7 +987,7 @@ extern "C" int func_000285D4(void *ctx, int, int, int argc, void *a, void *ret) 
     } else {
         Str_85D4 s;
         ts_85D4(&s, a);
-        as_85D4(ret, mk_85D4(ctx, 1, &s));
+        as_85D4(ret, ((void *(*)(void *,int,Str_85D4 *))func_0001C3F8)(ctx, 1, &s));
     }
     return 1;
 }
@@ -1013,7 +1000,6 @@ struct SI_8670;
 extern "C" void dec_8670(SI_8670 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 struct Str_8670 { SI_8670 *p; ~Str_8670() { if (p) dec_8670(p); } };
 extern "C" void ts_8670(Str_8670 *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
-extern "C" void *mk_8670(void *, int, Str_8670 *) __asm__("func_0001C3F8");
 extern "C" void as_8670(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void *er_8670(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
 extern "C" int func_00028670(void *ctx, int, int, int argc, void *a, void *ret);
@@ -1023,7 +1009,7 @@ extern "C" int func_00028670(void *ctx, int, int, int argc, void *a, void *ret) 
     } else {
         Str_8670 s;
         ts_8670(&s, a);
-        as_8670(ret, mk_8670(ctx, 2, &s));
+        as_8670(ret, ((void *(*)(void *,int,Str_8670 *))func_0001C3F8)(ctx, 2, &s));
     }
     return 1;
 }
@@ -1036,7 +1022,6 @@ struct SI_870C;
 extern "C" void dec_870C(SI_870C *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 struct Str_870C { SI_870C *p; ~Str_870C() { if (p) dec_870C(p); } };
 extern "C" void ts_870C(Str_870C *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
-extern "C" void *mk_870C(void *, int, Str_870C *) __asm__("func_0001C3F8");
 extern "C" void as_870C(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void *er_870C(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
 extern "C" int func_0002870C(void *ctx, int, int, int argc, void *a, void *ret);
@@ -1046,7 +1031,7 @@ extern "C" int func_0002870C(void *ctx, int, int, int argc, void *a, void *ret) 
     } else {
         Str_870C s;
         ts_870C(&s, a);
-        as_870C(ret, mk_870C(ctx, 3, &s));
+        as_870C(ret, ((void *(*)(void *,int,Str_870C *))func_0001C3F8)(ctx, 3, &s));
     }
     return 1;
 }
@@ -1059,7 +1044,6 @@ struct SI_87A8;
 extern "C" void dec_87A8(SI_87A8 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 struct Str_87A8 { SI_87A8 *p; ~Str_87A8() { if (p) dec_87A8(p); } };
 extern "C" void ts_87A8(Str_87A8 *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
-extern "C" void *mk_87A8(void *, int, Str_87A8 *) __asm__("func_0001C3F8");
 extern "C" void as_87A8(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void *er_87A8(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
 extern "C" int func_000287A8(void *ctx, int, int, int argc, void *a, void *ret);
@@ -1069,7 +1053,7 @@ extern "C" int func_000287A8(void *ctx, int, int, int argc, void *a, void *ret) 
     } else {
         Str_87A8 s;
         ts_87A8(&s, a);
-        as_87A8(ret, mk_87A8(ctx, 4, &s));
+        as_87A8(ret, ((void *(*)(void *,int,Str_87A8 *))func_0001C3F8)(ctx, 4, &s));
     }
     return 1;
 }
@@ -1082,7 +1066,6 @@ struct SI_8844;
 extern "C" void dec_8844(SI_8844 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 struct Str_8844 { SI_8844 *p; ~Str_8844() { if (p) dec_8844(p); } };
 extern "C" void ts_8844(Str_8844 *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
-extern "C" void *mk_8844(void *, int, Str_8844 *) __asm__("func_0001C3F8");
 extern "C" void as_8844(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void *er_8844(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
 extern "C" int func_00028844(void *ctx, int, int, int argc, void *a, void *ret);
@@ -1092,7 +1075,7 @@ extern "C" int func_00028844(void *ctx, int, int, int argc, void *a, void *ret) 
     } else {
         Str_8844 s;
         ts_8844(&s, a);
-        as_8844(ret, mk_8844(ctx, 5, &s));
+        as_8844(ret, ((void *(*)(void *,int,Str_8844 *))func_0001C3F8)(ctx, 5, &s));
     }
     return 1;
 }
@@ -1105,7 +1088,6 @@ struct SI_88E0;
 extern "C" void dec_88E0(SI_88E0 *) __asm__("_ZN15psjsstring_impl6DecRefEv");
 struct Str_88E0 { SI_88E0 *p; ~Str_88E0() { if (p) dec_88E0(p); } };
 extern "C" void ts_88E0(Str_88E0 *, void *) __asm__("_ZNK9PSJSValue8ToStringEv");
-extern "C" void *mk_88E0(void *, int, Str_88E0 *) __asm__("func_0001C3F8");
 extern "C" void as_88E0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void *er_88E0(void *, int, const char *) __asm__("_Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc");
 extern "C" int func_000288E0(void *ctx, int, int, int argc, void *a, void *ret);
@@ -1115,7 +1097,7 @@ extern "C" int func_000288E0(void *ctx, int, int, int argc, void *a, void *ret) 
     } else {
         Str_88E0 s;
         ts_88E0(&s, a);
-        as_88E0(ret, mk_88E0(ctx, 6, &s));
+        as_88E0(ret, ((void *(*)(void *,int,Str_88E0 *))func_0001C3F8)(ctx, 6, &s));
     }
     return 1;
 }
@@ -1196,7 +1178,6 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00126230);
 #endif
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_00126230\n_ZTV14Class_00126230 = D_00126230 - 8\n");
 #endif
 
 #if FW_VERSION < 200
@@ -1206,7 +1187,6 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FC7C);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FCD0);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016FCD0\n_ZTV14Class_0016FCD0 = D_0016FCD0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FD08);
@@ -1306,7 +1286,6 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FE08);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FE50);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016FE50\n_ZTV14Class_0016FE50 = D_0016FE50 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FE80);
@@ -1515,7 +1494,6 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FF78);
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0016FFC0);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016FFC0\n_ZTV14Class_0016FFC0 = D_0016FFC0 - 8\n");
 #endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A344);
@@ -1684,7 +1662,6 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C93C);
 
 #if FW_VERSION == 100
 extern "C" void *gB2A3BC(void *, int, void *) __asm__("func_0002CE98");
-extern "C" void hB2A3BC(int, void *) __asm__("func_0002CED0");
 extern "C" void func_0002A3BC(void *o0) {
     char *o = (char *)o0;
     int out[4];
@@ -1697,7 +1674,7 @@ extern "C" void func_0002A3BC(void *o0) {
         tmp[0] = 0;
         if (out[0]) {
             s[0] = out[0];
-            hB2A3BC(*(int *)(o + 0xC), s);
+            ((void(*)(int,void *))func_0002CED0)(*(int *)(o + 0xC), s);
         }
         PSJS_Free(*(void **)(o + 8));
     }
@@ -1708,7 +1685,6 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002A3BC);
 
 #if FW_VERSION == 100
 extern "C" void *gB2CA24(void *, int, void *) __asm__("func_0002CE98");
-extern "C" void hB2CA24(int, void *) __asm__("func_0002CED0");
 extern "C" void func_0002CA24(void *o0) {
     char *o = (char *)o0;
     int out[4];
@@ -1721,7 +1697,7 @@ extern "C" void func_0002CA24(void *o0) {
         tmp[0] = 0;
         if (out[0]) {
             s[0] = out[0];
-            hB2CA24(*(int *)(o + 0xC), s);
+            ((void(*)(int,void *))func_0002CED0)(*(int *)(o + 0xC), s);
         }
         PSJS_Free(*(void **)(o + 8));
     }
