@@ -57,6 +57,10 @@ class PhPlane : public PhWidget {
 public:
     static const char *WidgetType();
 };
+class PhProgress : public PhWidget {
+public:
+    static const char *WidgetType();
+};
 class PhXmList : public PhWidget {
 public:
     void AnimIconStop(int);

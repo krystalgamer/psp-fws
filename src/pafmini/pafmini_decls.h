@@ -6340,7 +6340,7 @@ s32 func_00041A98(s32);
 M2C_UNK func_00041BE0(...);
 #endif
 void func_00041D80(void *arg0);
-void func_00041E00(float arg0);
+float func_00041E00(float arg0);
 s32 func_00041E6C(s32 arg0);
 s32 func_00041E8C(s32);
 s32 func_00042048(void *arg0);

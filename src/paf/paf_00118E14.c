@@ -483,7 +483,7 @@ extern "C" vec4 *func_0011B4E0(vec4 *out, const vec4 *a, float t, const vec4 *b)
         c = -c;
         neg = true;
     }
-    float ang = ((float (*)(float)) sce_paf_private_acosf)(c);
+    float ang = sce_paf_private_acosf(c);
     float s = sce_paf_private_sinf(ang);
     if (s == 0.0f) {
         *out = *b;

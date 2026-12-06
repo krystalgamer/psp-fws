@@ -82,16 +82,16 @@ extern "C" int g_49FE8(unsigned char *p, int k, unsigned char v) {
     switch (k) {
     case 13: p[0xC] = v; break;
     case 33:
-        if (p[0x7C] != v) { p[0x7C] = v; ((void(*)(unsigned char *,int))func_000494B8)(p, 0); }
+        if (p[0x7C] != v) { p[0x7C] = v; func_000494B8(p, 0); }
         break;
     case 35:
-        if (p[0x7E] != v) { p[0x7E] = v; ((void(*)(unsigned char *,int))func_000494B8)(p, 0); }
+        if (p[0x7E] != v) { p[0x7E] = v; func_000494B8(p, 0); }
         break;
     case 39:
         if (p[0xB0] != v) p[0xB0] = v;
         break;
     case 43:
-        if (p[0xE0] != v) { p[0xE0] = v; ((void(*)(unsigned char *,int))func_000494B8)(p, 1); }
+        if (p[0xE0] != v) { p[0xE0] = v; func_000494B8(p, 1); }
         break;
     default: return -1;
     }
@@ -103,16 +103,16 @@ extern "C" int g_4A0A4(unsigned char *p, int k, int v) __asm__("func_0004A0A4");
 extern "C" int g_4A0A4(unsigned char *p, int k, int v) {
     switch (k) {
     case 14: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFFFF0000) | v; break;
-    case 15: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFF00FFFF) | (v << 16); ((void(*)(unsigned char *,int))func_000494B8)(p, 0); break;
+    case 15: *(unsigned *)(p + 0x140) = (*(unsigned *)(p + 0x140) & 0xFF00FFFF) | (v << 16); func_000494B8(p, 0); break;
     case 34:
-        if (p[0x7D] != v) { p[0x7D] = v != 0; ((void(*)(unsigned char *,int))func_000494B8)(p, 1); }
+        if (p[0x7D] != v) { p[0x7D] = v != 0; func_000494B8(p, 1); }
         break;
     case 36:
         if ((unsigned)v > 2) return -1;
-        if (*(int *)(p + 0x80) != v) { *(int *)(p + 0x80) = v; ((void(*)(unsigned char *,int))func_000494B8)(p, 0); }
+        if (*(int *)(p + 0x80) != v) { *(int *)(p + 0x80) = v; func_000494B8(p, 0); }
         break;
     case 46:
-        if (*(int *)(p + 0x110) != v) { *(int *)(p + 0x110) = v; ((void(*)(unsigned char *,int))func_000494B8)(p, 0); }
+        if (*(int *)(p + 0x110) != v) { *(int *)(p + 0x110) = v; func_000494B8(p, 0); }
         break;
     default: return -1;
     }
@@ -132,15 +132,15 @@ extern "C" int g_4A184(unsigned char *p, int k, float v) {
             func_0004175C(s, v);
             *(float *)(p + 0x154) = ((float(*)(unsigned char *))func_00041D80)(s);
             g_4C594(p);
-            ((void(*)(unsigned char *,int))func_000494B8)(p, 0);
+            func_000494B8(p, 0);
         }
         break;
     }
-    case 28: *(float *)(p + 0x68) = ((float(*)(float))func_00041E00)(v); ((void(*)(unsigned char *,int))func_000494B8)(p, 0); break;
-    case 29: *(float *)(p + 0x6C) = ((float(*)(float))func_00041E00)(v); ((void(*)(unsigned char *,int))func_000494B8)(p, 0); break;
-    case 30: *(float *)(p + 0x70) = ((float(*)(float))func_00041E00)(v); ((void(*)(unsigned char *,int))func_000494B8)(p, 0); break;
-    case 31: *(float *)(p + 0x74) = ((float(*)(float))func_00041E00)(v); ((void(*)(unsigned char *,int))func_000494B8)(p, 0); break;
-    case 32: *(float *)(p + 0x78) = g_41E30(v); g_4C594(p); ((void(*)(unsigned char *,int))func_000494B8)(p, 2); break;
+    case 28: *(float *)(p + 0x68) = func_00041E00(v); func_000494B8(p, 0); break;
+    case 29: *(float *)(p + 0x6C) = func_00041E00(v); func_000494B8(p, 0); break;
+    case 30: *(float *)(p + 0x70) = func_00041E00(v); func_000494B8(p, 0); break;
+    case 31: *(float *)(p + 0x74) = func_00041E00(v); func_000494B8(p, 0); break;
+    case 32: *(float *)(p + 0x78) = g_41E30(v); g_4C594(p); func_000494B8(p, 2); break;
     default: return -1;
     }
     return 0;
@@ -153,7 +153,7 @@ extern "C" int g_4A290(unsigned char *p, int k, vec4 *in) {
     switch (k) {
     case 16: *(V4 *)(p + 0x20) = *(V4 *)in; break;
     case 18: {
-        if (*(float *)(p + 0x120) != in->x || *(float *)(p + 0x124) != in->y) ((void(*)(unsigned char *,int))func_000494B8)(p, 0);
+        if (*(float *)(p + 0x120) != in->x || *(float *)(p + 0x124) != in->y) func_000494B8(p, 0);
         *(V4 *)(p + 0x120) = *(V4 *)in;
         g_4C594(p);
         break;
@@ -203,7 +203,7 @@ extern "C" s32 dI7(char *p) {
     ((void(*)(char *))func_0004177C)(p + 0x40);
     *(float *)(p + 0x154) = ((float(*)(char *))func_00041D80)(p + 0x40);
     hI7c(p);
-    ((void(*)(char *,s32))func_000494B8)(p, 0);
+    func_000494B8(p, 0);
     return 0;
 }
 
