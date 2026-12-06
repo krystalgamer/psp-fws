@@ -239,7 +239,20 @@ s32 func_000378F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (0x98 + LAYOUT_103_P16 + LAYOUT_260_P8));
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
+    if (o->m88 != 0) {
+        o->m4C->v10(o->m88->m18, o->m88->m1C, out);
+    } else if (o->mA8 != 0) {
+        o->m4C->v10(o->mA8, o->mAC, out);
+    } else {
+        *out = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003790C);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
 

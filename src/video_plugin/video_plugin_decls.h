@@ -761,10 +761,32 @@ public:
 struct S40 { s32 w[10]; };
 
 /* the sub-object at Class_00043250::m40 (a state machine driven by func_000375EC etc.) */
+struct Class_00043250_SubSrc { u8 p[0x18]; s32 m18; s32 m1C; };
+class Class_00043250_SubVt {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual s32 v10(s32, s32, s32 *);
+};
 struct Class_00043250_Sub {
-    u8 pad00[0x60];
+    u8 pad00[0x4C];
+    Class_00043250_SubVt *m4C;
+    u8 pad50[0x60 - 0x50];
     s32 m60;
-    u8 pad64[0xE8 - 0x64];
+    u8 pad64[0x88 - 0x64];
+    Class_00043250_SubSrc *m88;
+    u8 pad8C[0xA8 - 0x8C];
+    s32 mA8;
+    s32 mAC;
+    u8 padB0[0xE8 - 0xB0];
     s32 mE8;
     u8 padEC[0x20];
     s32 m10C;
@@ -901,7 +923,7 @@ extern "C" s32 func_0001EF3C(Class_00043250 *);
 extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
 extern "C" s32 func_000377DC(Class_00043250_Sub *, s32);
 extern "C" s32 func_0001EDBC(Class_00043250 *);
-extern "C" s32 func_0003790C(void *, s32 *);
+extern "C" s32 func_0003790C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
 extern "C" void func_0002091C(Class_00043250 *);
 extern "C" s32 func_0001DD24(Class_00043250 *, s32, s32, s32, s32, S40);
