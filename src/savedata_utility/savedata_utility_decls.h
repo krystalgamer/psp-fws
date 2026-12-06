@@ -2819,6 +2819,7 @@ void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00004528(void *w, void *o);
 void func_00004898(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_00004E20(paf::PhWidget *w, void *o);
 void func_00004974(s32 a, s32 b, s32 c);
 void func_00004A10(s32 arg0, s32 arg1);
 s32 func_00005168(s32, s32, s32);
