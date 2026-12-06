@@ -1016,6 +1016,7 @@ public:
 }
 extern "C++" {
 namespace paf {
+void SetFormatStringCallback(wchar_t const *(*)(wchar_t));
 template <class T> class MiconRCPtr;
 class MovieResource;
 class MusicResource;

@@ -180,8 +180,8 @@ s32 InputDevice_PspHprm_Get(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_);
 
-void _ZN3paf23SetFormatStringCallbackEPFPKwwE(s32 arg0) {
-    D_000E1688 = arg0;
+void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
+    D_000E1688 = (s32) arg0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_8D3B3587);
