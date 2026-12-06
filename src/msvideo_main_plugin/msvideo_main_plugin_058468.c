@@ -522,35 +522,9 @@ void func_000602BC(s32 arg0, M2C_UNK arg1) {
 Class_000B40A0::~Class_000B40A0() {
 }
 
-void func_00060328(struct Unk_func_00060328_0 *arg0) {
-    arg0->unk0 = &D_000B40B8;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-void func_00060340(struct Unk_func_00060340_0 *arg0) {
-    arg0->unk0 = &D_000B40B8;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-void func_00060358(struct Unk_func_00060358_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_00060358_var_v0 *var_v0;
-
-    arg0->unk0 = &D_000B40B8;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    operator delete((void *) ((s32) var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
+Class_000B40B8_2::Class_000B40B8_2() {
+    this->unk4 = 0;
+    this->unk8 = 0;
 }
 
 Class_000B40B8_2::~Class_000B40B8_2() {
@@ -785,25 +759,17 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0005FA9C);
 #endif
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
-void func_00060328(struct Unk_func_00060328_0 *arg0) {
-    arg0->unk0 = &D_000B40B8;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Class_000B40B8_2::Class_000B40B8_2() {
+    this->unk4 = 0;
+    this->unk8 = 0;
 }
 
-void func_00060340(struct Unk_func_00060340_0 *arg0) {
-    arg0->unk0 = &D_000B40B8;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-void func_00060358(struct Unk_func_00060358_0 *arg0) {
+Class_000B40B8_2::~Class_000B40B8_2() {
     void *temp_s0;
-    struct Unk_func_00060358_var_v0 *var_v0;
+    struct Unk_func_000603B0_var_v0 *var_v0;
 
-    arg0->unk0 = &D_000B40B8;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
+    if (this->unk4 != 0) {
+        var_v0 = this->unk8;
         if (var_v0 != NULL) {
             do {
                 temp_s0 = var_v0->unk8;
@@ -815,10 +781,6 @@ void func_00060358(struct Unk_func_00060358_0 *arg0) {
         }
     }
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", _ZN16Class_000B40B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060408);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_00060474);
 
@@ -1189,28 +1151,20 @@ void func_0005F644(s32 arg0, s32 arg1) {
 Class_000B40A0::~Class_000B40A0() {
 }
 
-void func_0005F6B0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_000B40B8_2::Class_000B40B8_2() {
+    this->unk4 = 0;
+    this->unk8 = 0;
 }
 
-void func_00060340(struct Unk_func_00060340_0 *arg0) {
-    arg0->unk0 = &D_000B40B8;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-void func_0005F6E0(void *arg0) {
+Class_000B40B8_2::~Class_000B40B8_2() {
     void *temp_s0;
-    void *var_v0;
+    struct Unk_func_000603B0_var_v0 *var_v0;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
+    if (this->unk4 != 0) {
+        var_v0 = this->unk8;
         if (var_v0 != NULL) {
             do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                temp_s0 = var_v0->unk8;
                 if (var_v0 != NULL) {
                     operator delete((void *) ((s32) var_v0));
                 }
@@ -1218,28 +1172,6 @@ void func_0005F6E0(void *arg0) {
             } while (temp_s0 != NULL);
         }
     }
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", _ZN16Class_000B40B8_2D2Ev);
-
-void func_0005F790(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000B40B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) ((s32) var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    operator delete((void *) ((s32) arg0));
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_058468", func_0005F7FC);

@@ -702,6 +702,7 @@ class Class_000B40B8_2 {
 public:
     s32 unk4;
     struct Unk_func_000603B0_var_v0 *unk8;
+    Class_000B40B8_2();
     virtual ~Class_000B40B8_2();
 };
 #endif
@@ -6303,9 +6304,6 @@ void func_0005F320(void *arg0);
 void func_0005F35C(void);
 void func_0005F614(void);
 void func_0005F644(s32 arg0, s32 arg1);
-void func_0005F6B0(void *arg0);
-void func_0005F6E0(void *arg0);
-void func_0005F790(void *arg0);
 s32 func_0005F7A4(void);
 s32 func_0005F830(void);
 s32 func_0005F838(s32 arg0, s32 arg1, s32 *arg2);
@@ -6337,12 +6335,8 @@ void func_000602DC(void *arg0, s32 arg1);
 void func_000602E0(M2C_UNK **arg0);
 void func_000602F0(M2C_UNK **arg0);
 void func_00060300(M2C_UNK **arg0);
-void func_00060328(struct Unk_func_00060328_0 *arg0);
-void func_00060340(struct Unk_func_00060340_0 *arg0);
-void func_00060358(struct Unk_func_00060358_0 *arg0);
 void func_0006035C(void *arg0);
 void func_000603B0(struct Unk_func_000603B0_0 *arg0);
-void func_00060408(struct Unk_func_00060408_0 *arg0);
 s32 func_00060540(s32);
 void func_0006065C(void);
 M2C_UNK func_0006094C(M2C_UNK, s32, s32);
