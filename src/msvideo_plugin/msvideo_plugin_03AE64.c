@@ -5,7 +5,22 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" s32 func_00039FE8(s32, s32);
+struct T3AE64 { u8 pad[0xC]; s32 f0C; u8 pad2[8]; s32 f18; s32 f1C; };
+struct O3AE64 { T3AE64 *t; };
+extern "C" s32 func_0003AE64(s32 self, s32 a1, s32 a2) {
+    O3AE64 *o = (O3AE64 *)self;
+    T3AE64 *t = o->t;
+    if (t->f0C == 0) return 0x2003;
+    func_00039FE8(t->f18, a1);
+    t = o->t;
+    func_00039FE8(t->f1C, a2);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AE64", func_0003AE64);
+#endif
 
 s32 func_0002DFB4(void **arg0, s32 *arg1) {
     s32 var_v1;

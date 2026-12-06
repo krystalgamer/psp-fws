@@ -3527,7 +3527,34 @@ void PArr_0000F20C::PushBack(const s32 &v) {
     this->count = n + 1;
 }
 
+#if FW_VERSION == 100
+struct V_F280 { void **d; int n; int cap; };
+struct It_F280 { void **p; It_F280(void **q) : p(q) {} It_F280(const It_F280 &o) : p(o.p) {}
+    int operator-(const It_F280 &o) const { return p - o.p; }
+    It_F280 operator+(int n) const { return It_F280(p + n); } };
+extern "C" void func_0000F36C(V_F280 *, int);
+extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last);
+extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last) {
+    typedef void *T;
+    It_F280 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0000F36C(a, a->cap - 10);
+    }
+    return It_F280(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000F280);
+#endif
 
 #if FW_VERSION == 100
 void PArr_0000F20C::Reserve(s32 n) {
