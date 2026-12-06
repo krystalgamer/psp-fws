@@ -6719,7 +6719,6 @@ extern s16 D_0017618C;
 extern s16 D_0017618E;
 extern u16 D_00176190;
 extern u16 D_00176194;
-extern M2C_UNK D_001761DB;
 extern M2C_UNK D_001761FA;
 #if FW_VERSION == 100
 extern u16 D_001762FC;
@@ -6743,7 +6742,6 @@ extern u8 D_0017631C;
 extern M2C_UNK D_001763E5;
 extern M2C_UNK D_0017644A;
 extern M2C_UNK D_00176514;
-extern M2C_UNK D_0017657C;
 extern M2C_UNK D_001765E3;
 extern M2C_UNK D_001765E4;
 extern u8 D_00176640;
@@ -6788,12 +6786,10 @@ extern s16 D_00177564;
 #if FW_VERSION == 100
 extern s16 D_00177C62;
 #endif
-extern M2C_UNK D_00177C66;
 extern M2C_UNK D_00177C6E;
 #if FW_VERSION == 100
 extern s16 D_00177C72;
 #endif
-extern M2C_UNK D_00177C74;
 extern u16 D_00177CDA;
 extern u16 D_00177DA6;
 #if FW_VERSION == 100
@@ -6806,7 +6802,6 @@ extern u8 D_00177E32[];
 extern u8 D_00177E52[];
 extern u16 D_00177E96;
 extern u16 D_00177E9E;
-extern M2C_UNK D_00177EA0;
 #if FW_VERSION == 100
 extern s16 D_00177EA6;
 #endif
@@ -6821,7 +6816,6 @@ extern M2C_UNK D_0017802C;
 #if FW_VERSION == 100
 extern s8 D_0017802E;
 #endif
-extern M2C_UNK D_00178030;
 extern u8 D_0017809E;
 extern u8 D_001780E2;
 #if FW_VERSION == 100
@@ -6957,16 +6951,11 @@ extern M2C_UNK D_00199C78;
 extern M2C_UNK D_00199D28;
 extern M2C_UNK D_0019A170;
 extern s32 D_0019A3B8;
-extern M2C_UNK D_0019A4A0;
 extern M2C_UNK D_0019A7B8;
 extern M2C_UNK D_0019A890;
 extern M2C_UNK D_0019AA20;
 extern M2C_UNK D_0019AB08;
-extern M2C_UNK D_0019AD38;
-extern M2C_UNK D_0019AE48;
-extern M2C_UNK D_0019B058;
 extern M2C_UNK D_0019B398;
-extern M2C_UNK D_0019B548;
 extern M2C_UNK D_0019B7DC;
 extern M2C_UNK D_0019B930;
 extern s32 D_0019B934;
@@ -11010,8 +10999,6 @@ s32 func_000EAAE4(u8 *arg0, s32 arg1);
 void func_000C543C(s32 *arg0, s32 arg1);
 extern char D_0016E6F4[];
 extern s32 D_001A5B48;
-extern M2C_UNK D_00199E70;
-extern M2C_UNK D_00199230;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, s32 arg1);
 s32 *func_0000C8B8(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
@@ -11039,6 +11026,19 @@ extern void func_00152E8C(void);
 extern void func_00119BD0(void);
 s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
 
+extern char D_00199230[];
+extern u8 D_0017657C[];
+extern u8 D_00177C74[];
+extern u8 D_00178030[];
+extern u8 D_001761DB[];
+extern s16 D_00177EA0;
+extern u8 D_00177C66;
+extern char D_00199E70[];
+extern char D_0019A4A0[];
+extern char D_0019AD38[];
+extern char D_0019AE48[];
+extern char D_0019B058[];
+extern char D_0019B548[];
 #ifdef __cplusplus
 }
 #endif

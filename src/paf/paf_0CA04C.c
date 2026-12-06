@@ -82,9 +82,7 @@ extern u16 D_00176146_u __asm__("D_00176146");
 extern s16 D_00176174;
 extern u8 *D_00176320;
 extern u8 *D_00176324;
-extern u8 D_0017657C_b[] __asm__("D_0017657C");
 void func_000E8CC4(s16 arg0);
-extern u8 D_0017657C_b[] __asm__("D_0017657C");
 extern s16 D_0017630A;
 void func_000E6CD4(void);
 void func_001449CC(void);
@@ -133,16 +131,13 @@ void func_000D63E0(s32 arg0);
 extern u8 D_00177C73_b[] __asm__("D_00177C73");
 extern u8 D_00178110_b __asm__("D_00178110");
 extern u8 D_0019DC10[];
-extern u8 D_00177C74_b[] __asm__("D_00177C74");
 s16 func_000D6178(void);
 extern s16 D_0017596C;
 s16 func_000D6084(void);
 s32 func_000D35C8_r(s32, s32) __asm__("func_000D35C8");
 extern s32 D_0019D608[];
-extern u8 D_00177C74_b[] __asm__("D_00177C74");
 void func_000D59C0(void);
 extern u8 D_0019DC24[];
-extern u8 D_00178030_b[] __asm__("D_00178030");
 extern s32 (*D_0017AE34)(s32);
 void func_000D5E88(s16 arg0);
 extern u16 D_00178054;
@@ -1056,7 +1051,7 @@ void func_000D0320(void) {
     D_0017802D = 0;
     D_0017802C_b = 0;
     D_00178031 = 0;
-    D_00178030_b[0] = 0;
+    D_00178030[0] = 0;
 }
 
 s16 func_000D036C(u16 arg0, s16 arg1) {
@@ -1195,7 +1190,7 @@ void func_000D11A0(u8 arg0) {
 
 void func_000D12AC(u8 arg0) {
     u8 i = arg0 & 0xF;
-    D_00178030_b[D_0019DC24[i * 2]] |= D_001321E5[i * 2];
+    D_00178030[D_0019DC24[i * 2]] |= D_001321E5[i * 2];
 }
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D1340);
@@ -1669,7 +1664,7 @@ s16 func_000D5190(s16 arg0) {
         func_000CA290((s32)&D_0017802C, 4);
         D_0017802E_u = 8;
         D_0017802F = 8;
-        D_0017809C_s = func_000CAE34(1, (s32)&D_00177C74_b[(*(s16*)D_00178012)], (s16)((*(u16*)D_00178014) - (*(u16*)D_00178012) + 1), (s32)&D_00178058);
+        D_0017809C_s = func_000CAE34(1, (s32)&D_00177C74[(*(s16*)D_00178012)], (s16)((*(u16*)D_00178014) - (*(u16*)D_00178012) + 1), (s32)&D_00178058);
         r = ((&D_00178058)[D_0017809C_s] = 0, func_000D59C0_d());
     }
     return r;
@@ -1683,7 +1678,7 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D5C5C);
 
 void func_000D5E88(s16 arg0) {
     func_000CA3D0((s32)&D_0019D608[arg0], (s32)&D_0017802C);
-    D_0017809C_s = func_000CAE34(1, (s32)&D_00177C74_b[(*(s16*)D_00178012)], 1, (s32)&D_00178058);
+    D_0017809C_s = func_000CAE34(1, (s32)&D_00177C74[(*(s16*)D_00178012)], 1, (s32)&D_00178058);
     (&D_00178058)[D_0017809C_s] = 0, func_000D59C0();
 }
 
@@ -1744,7 +1739,7 @@ s16 func_000D6178(void) {
     s16 res;
     u8 buf[0x20];
     n = (*(u16*)D_00178014) - (*(u16*)D_00178012) + 1;
-    func_000CA2D4_d(n, &D_00177C74_b[(*(s16*)D_00178012)], buf);
+    func_000CA2D4_d(n, &D_00177C74[(*(s16*)D_00178012)], buf);
     buf[n] = 0;
     res = -1;
     for (n = 0; n < 9; n++) {
@@ -1875,7 +1870,7 @@ s16 func_000D6870(s16 arg0) {
     u8 c;
     r = 0;
     if (arg0 < D_00176D5E_s) {
-        c = D_00177C74_b[arg0];
+        c = D_00177C74[arg0];
         if (c != 0xAF) {
             for (i = 0; i < 11; i++) {
                 if (c <= D_0019DC10[i]) {
@@ -1960,7 +1955,7 @@ void func_000D6E4C(void) {
     spA = sp0->fF;
     if (sp0->f1 == 0x30) {
         (*(s16*)D_00178012) -= 1;
-        if (D_00177C74_b[(*(s16*)D_00178012)] == 0xDE) {
+        if (D_00177C74[(*(s16*)D_00178012)] == 0xDE) {
             (*(s16*)D_00178012) -= 1;
         }
     }
@@ -2394,7 +2389,6 @@ u8 func_000DE950(u8 *arg0, s32 arg1) {
     return sum;
 }
 
-extern u8 D_001761DB_a[] __asm__("D_001761DB");
 extern u8 D_0017619E[];
 s16 func_000DE9C0(u8 *arg0, s16 arg1, s16 arg2, u8 *arg3) {
     s16 r;
@@ -2404,13 +2398,13 @@ s16 func_000DE9C0(u8 *arg0, s16 arg1, s16 arg2, u8 *arg3) {
     func_000CA2D4(arg1, arg0, arg3);
     arg3[arg1] = 0;
     if (arg2 != 0) {
-        if (D_001761DB_a[arg2] == 0) {
-            r = func_000CAE34(1, (s32)(D_00177C74_b + sum + arg2), (s16)((u16)D_00176D5E - (u16)arg2), 0);
-            D_001761DB_a[arg2] = D_001761DB_a[0] - (u8)r;
+        if (D_001761DB[arg2] == 0) {
+            r = func_000CAE34(1, (s32)(D_00177C74 + sum + arg2), (s16)((u16)D_00176D5E - (u16)arg2), 0);
+            D_001761DB[arg2] = D_001761DB[0] - (u8)r;
         }
         arg3[arg1] = 0;
-        if (arg1 + (D_001761DB_a[0] - D_001761DB_a[arg2]) < 0x3D) {
-            func_000CA734(arg3, D_0017619E + D_001761DB_a[arg2]);
+        if (arg1 + (D_001761DB[0] - D_001761DB[arg2]) < 0x3D) {
+            func_000CA734(arg3, D_0017619E + D_001761DB[arg2]);
         }
     }
     return func_000CA04C(arg3);
@@ -2442,7 +2436,7 @@ s32 func_000DEF48_d(s16 arg0) {
             sp4->f4 = D_00178098;
             sp4->f6 = D_0017802E_b;
             sp4->f7 = D_0017802F;
-            sp4->f8 = D_00178030_b[0];
+            sp4->f8 = D_00178030[0];
             sp4->f9 = D_00178031;
             if (D_0017802E_b & 8) {
                 sp4->f9 = D_0017802D;
@@ -2739,7 +2733,6 @@ void func_000E1954(s16 arg0) {
 }
 
 extern u8 D_00175A21, D_00175A20;
-extern s16 D_00177EA0_w __asm__("D_00177EA0");
 extern u16 D_00176D5A_w __asm__("D_00176D5A");
 extern void func_000E1B60(void);
 s16 func_000E1A00(void) {
@@ -2749,12 +2742,12 @@ s16 func_000E1A00(void) {
         D_00175E2C = D_00175E2A;
     }
     D_00177E9E = D_00175E2A - D_00175A21 - D_00175A20;
-    D_00177EA0_w = D_00175E2C - D_00175A21 - D_00175A20;
+    D_00177EA0 = D_00175E2C - D_00175A21 - D_00175A20;
     if ((*(s16*)&D_00177E9E) < 0) {
         D_00177E9E = 0;
     }
-    if (D_00177EA0_w < 0) {
-        D_00177EA0_w = 0;
+    if (D_00177EA0 < 0) {
+        D_00177EA0 = 0;
     }
     D_00175E28 = D_00177DA4;
     D_00177DA4 = D_00176D5A_w;
@@ -2783,24 +2776,22 @@ extern u8 D_00175A2A;
 extern u8 D_00175A29;
 extern u8 D_00175A1E;
 extern u8 D_00175A22;
-extern u8 D_00177C66_k __asm__("D_00177C66");
 extern u8 D_0017ACB4;
 extern u8 D_0017ACB7;
 extern s16 D_00177DA4_k __asm__("D_00177DA4");
-extern u8 D_00177C74_k[] __asm__("D_00177C74");
 extern u16 D_00176D58_k __asm__("D_00176D58");
 void func_000E1B60(void) {
     D_00177C6C = D_00175DD8;
     D_00176D58 = func_000CA04C(((u8*)&D_00175DDA));
     D_00177C6A = D_00176D58;
     func_000CA0A8((s32)D_00176D1A, (s32)((u8*)&D_00175DDA));
-    func_000CA2D4(4, (s32)&D_00175A24, (s32)&D_00177C66_k);
+    func_000CA2D4(4, (s32)&D_00175A24, (s32)&D_00177C66);
     func_000CA2D4(4, (s32)&D_00175A2A, (s32)&D_0017ACB4);
     if (D_00175A2A & 8) {
         D_0017ACB7 = D_00175A29;
     }
     if (D_00177C6B = D_00175A1E - D_00175A22) {
-        D_00176D58 = func_000CAE34(1, (s32)(D_00177DA4_k + D_00175A22 - D_00175A21 - D_00175A20 + D_00177C74_k), D_00177C6B, (s32)(D_00176D58 + D_00176D1A)) + D_00176D58_k;
+        D_00176D58 = func_000CAE34(1, (s32)(D_00177DA4_k + D_00175A22 - D_00175A21 - D_00175A20 + D_00177C74), D_00177C6B, (s32)(D_00176D58 + D_00176D1A)) + D_00176D58_k;
     }
     D_00176D1A[D_00176D58] = 0;
     if (D_00177C6A == 0) {
@@ -3602,11 +3593,11 @@ void func_000E7D8C(void) {
     D_00176304 = D_00176304 & -0x101;
     D_0017633C->f[0] = (*(u16*)&D_00176144);
     if ((*(s16*)&D_00176144) != 0) {
-        c = D_0017657C_b[(*(s16*)&D_00176144)];
-        D_0017657C_b[(*(s16*)&D_00176144)] = 0;
-        func_000FB080((s32)D_0017657C_b);
-        D_0017657C_b[(*(s16*)&D_00176144)] = c;
-        p = D_0017657C_b;
+        c = D_0017657C[(*(s16*)&D_00176144)];
+        D_0017657C[(*(s16*)&D_00176144)] = 0;
+        func_000FB080((s32)D_0017657C);
+        D_0017657C[(*(s16*)&D_00176144)] = c;
+        p = D_0017657C;
         D_0017633C->d = *p;
     }
     if (p != 0) {
@@ -3624,7 +3615,7 @@ void func_000E7EAC(void) {
     b = 0;
     while (b < (*(s16*)&D_00176144)) {
         a++;
-        if (func_000F5210((s16)(D_0017657C_b[b++] << 8))) {
+        if (func_000F5210((s16)(D_0017657C[b++] << 8))) {
             b++;
         }
     }
@@ -3747,8 +3738,8 @@ void func_000E8784(u16 arg0) {
 
 void func_000E8800_d(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) __asm__("func_000E8800");
 void func_000E8800_d(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
-    D_0017657C_b[arg2++] = arg0;
-    D_0017657C_b[arg2] = arg1;
+    D_0017657C[arg2++] = arg0;
+    D_0017657C[arg2] = arg1;
     (*(u16*)&D_00176144) = arg3;
     D_00176146_u = arg4;
     D_00176174 = arg4;
