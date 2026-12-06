@@ -246,19 +246,19 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
     func_0001B518(&b, (s32)(arg0 + 0xC));
     char *p = func_0001B66C(&b, arg1);
     if (p == 0) {
-        _ZN14Class_0005CFA0D1Ev(&b);
+        (((Class_0005CFA0 *) (&b)))->Class_0005CFA0::~Class_0005CFA0();
         return 0x8000FFFF;
     }
     fd = sceIoDopen(p);
     if (fd < 0) {
-        _ZN14Class_0005CFA0D1Ev(&b);
+        (((Class_0005CFA0 *) (&b)))->Class_0005CFA0::~Class_0005CFA0();
         return 0x80070005;
     }
     b.priv = 0;
     while (sceIoDread(fd, b.dirent) > 0) {
     }
     sceIoDclose(fd);
-    _ZN14Class_0005CFA0D1Ev(&b);
+    (((Class_0005CFA0 *) (&b)))->Class_0005CFA0::~Class_0005CFA0();
     return 0;
 }
 
