@@ -185,7 +185,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B988);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008BC6C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008BE14);
+struct Mat4Inv {
+    vec4 r0, r1, r2, r3;
+    Mat4Inv(float a, float b, float c, float d, float e, float f, float g, float h, float i, float x, float y, float z) : r0(a, d, g, 0.0f), r1(b, e, h, 0.0f), r2(c, f, i, 0.0f), r3(x, y, z, 1.0f) {}
+};
+
+extern "C" Mat4Inv func_0008BE14(const Mat4Ops &m) {
+    float tx = -m.r3.x, ty = -m.r3.y, tz = -m.r3.z;
+    float d = m.r1.x;
+    float g = m.r2.x;
+    float b = m.r0.y;
+    float h = m.r2.y;
+    float a = m.r0.x;
+    float e = m.r1.y;
+    float f = m.r1.z;
+    float c = m.r0.z;
+    float i = m.r2.z;
+    return Mat4Inv(a, b, c, d, e, f, g, h, i, a * tx + b * ty + c * tz, d * tx + e * ty + f * tz, g * tx + h * ty + i * tz);
+}
 
 M2C_UNK *func_0008BEEC(void) {
     return &D_000E2050;
@@ -314,7 +331,20 @@ Mat4Scale func_0008C6B8(float x, float y, float z) {
     return Mat4Scale(x, y, z);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C718);
+struct Mat4Vp {
+    vec4 r0, r1, r2, r3;
+    Mat4Vp(float A, float B, float C, float X, float Y, float D) : r0(A, 0.0f, 0.0f, 0.0f), r1(0.0f, B, 0.0f, 0.0f), r2(0.0f, 0.0f, C, 0.0f), r3(X, Y, D, 1.0f) {}
+};
+
+extern "C" Mat4Vp func_0008C718(float x, float y, float w, float h, float n, float f) {
+    float A = w * 0.5f;
+    float B = h * -0.5f;
+    float C = (f - n) * 0.5f;
+    float D = (f + n) * 0.5f;
+    float X = x + A;
+    float Y = y - B;
+    return Mat4Vp(A, B, C, X, Y, D);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C7A8);
 
