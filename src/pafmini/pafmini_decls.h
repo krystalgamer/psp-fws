@@ -7056,7 +7056,6 @@ void func_0008B308(s32 arg0, s32 arg1, float*arg2);
 void func_0008B324(s32 arg0, s32 arg1, void *arg2);
 s32 func_0008B374(void *arg0, s32 arg1);
 void func_0008B39C(s32 arg0, s32 arg1);
-void func_0008B54C(float arg0);
 #ifdef __cplusplus
 void func_0008B570(void *arg0, s32 arg1, bool arg2);
 #endif
@@ -8610,9 +8609,6 @@ s32 func_0009EE28(u8 *, s32 *);
 #endif
 #if (!(FW_VERSION >= 150)) && (FW_VERSION == 100)
 int sceKernelStartThread(int, int, void *);
-#endif
-#if (FW_VERSION == 100)
-void func_0008B65C(void *, s32, void *, float);
 #endif
 #if (FW_VERSION == 100)
 void func_0008CCCC(void *, float, float, float, float);

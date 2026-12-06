@@ -4,6 +4,9 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+vec4 operator+(vec4 const &a, vec4 const &b);
+vec4 operator*(vec4 const &v, float f);
+
 #if FW_VERSION == 100
 void func_00051C58(void) {
 }
@@ -207,9 +210,17 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget12ReleaseFocusEb);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054964);
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000549FC);
+extern "C" void func_000549FC(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    w->SetPos_ontimer(*v * (1.0f - t) + *v1 * t, 0);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054A94);
+extern "C" void func_00054A94(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    w->vfunc50(*v * (1.0f - t) + *v1 * t);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054B30);
 
@@ -223,9 +234,17 @@ extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d) {
     func_000539F8(a, t1, 0);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054C28);
+extern "C" void func_00054C28(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    w->vfunc58(*v * (1.0f - t) + *v1 * t);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054CC4);
+extern "C" void func_00054CC4(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    w->SetScale_ontimer(*v * (1.0f - t) + *v1 * t);
+}
 
 extern const u32 d_k_f2[1] __asm__("D_00104E10") = {0x3F800000};
 extern const float k_f2 __asm__("D_00104E10");
