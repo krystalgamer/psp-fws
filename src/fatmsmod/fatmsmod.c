@@ -2074,7 +2074,36 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00002874);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 df_umount(SceIoIob *iob) {
+    s32 intr;
+
+    if (check_reload_status(0, NULL) < 0) {
+        Kprintf(STR_DRIVER_DELETED, "df_umount");
+        return 0x80010013;
+    }
+    if (iob->i_unit != 0) {
+        return 0x80010013;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00019500 == 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    D_00019500--;
+    if (D_00019500 > 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    func_00003A34(0, 0x1022);
+    memset(&g_mountInfo, 0, sizeof(g_mountInfo));
+    g_mountInfo.unit = -1;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/fatmsmod", df_umount);
+#endif
 
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000022B8);
 #endif

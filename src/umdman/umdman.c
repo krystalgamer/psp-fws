@@ -1338,7 +1338,34 @@ INCLUDE_ASM("nonmatchings/umdman", func_00002884);
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00004B24);
+s32 func_00004B24(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x55:
+        ret = func_00002358(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0xB6:
+        ret = func_000028D8(drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    case 0xF5:
+    case 0xFB:
+    case 0xFD:
+        ret = sceUmdManLPNCreateCmd(cmd, drive, param);
+        if (ret != 0) {
+            return ret;
+        }
+        return 0;
+    default:
+        return 0x8021101D;
+    }
+}
 
 s32 func_00004BB4(s32 cmd, SceUmdDrive *drive, void *param) {
     s32 ret;
