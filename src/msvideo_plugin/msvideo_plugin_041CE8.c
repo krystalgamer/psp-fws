@@ -46,7 +46,39 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041F88);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042044);
 
+#if FW_VERSION == 100
+struct LNode {
+    u8 pad0[8];
+    LNode *next;
+};
+struct LList {
+    u8 pad0[8];
+    u32 count;
+    u8 pad0C[0x74];
+    LNode *head;
+};
+extern "C" s32 func_00042278(s32 a, s32 n0) {
+    u32 n = n0;
+    LList *l = (LList *)a;
+    LNode *r = 0;
+    if (n < l->count) {
+        LNode *p = l->head;
+        if (n != 0) {
+            do {
+                LNode *nx = p->next;
+                n--;
+                r = 0;
+                if (nx == 0) return (s32)r;
+                p = nx;
+            } while (n != 0);
+        }
+        r = p;
+    }
+    return (s32)r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00042278);
+#endif
 #endif
 
 #if FW_VERSION < 201

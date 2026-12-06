@@ -55,7 +55,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_000247F4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_000248A0);
 
+#if FW_VERSION == 100
+struct Pair8 {
+    s32 a;
+    u16 b;
+};
+extern "C" void func_0005BBD8(s32, Pair8 *);
+
+s32 func_00024940(s32 self, s32 a, s32 v) {
+    u16 t = v;
+    ((CMutex *)self)->Lock();
+    Pair8 p = { a, t };
+    func_0005BBD8(self + 8, &p);
+    ((CMutex *)self)->Unlock();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024940);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_0002499C);
 
