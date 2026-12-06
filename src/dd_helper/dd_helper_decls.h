@@ -284,7 +284,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002C870 is data (vptr = label - 8 + 8) */
-class Class_0002C870 {
+class Class_0002C870 : public Class_0002BA30 {
 public:
     virtual ~Class_0002C870();
 };
@@ -300,7 +300,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002CAA0 is data (vptr = label - 8 + 8) */
-class Class_0002CAA0 {
+class Class_0002CAA0 : public Class_0002BA30 {
 public:
     virtual ~Class_0002CAA0();
 };
@@ -316,7 +316,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002CBA0 is data (vptr = label - 8 + 8) */
-class Class_0002CBA0 {
+class Class_0002CBA0 : public Class_0002BA30 {
 public:
     virtual ~Class_0002CBA0();
 };
@@ -332,7 +332,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002CBF0 is data (vptr = label - 8 + 8) */
-class Class_0002CBF0 {
+class Class_0002CBF0 : public Class_0002BA30 {
 public:
     virtual ~Class_0002CBF0();
 };
@@ -348,7 +348,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002CCA0 is data (vptr = label - 8 + 8) */
-class Class_0002CCA0 {
+class Class_0002CCA0 : public Class_0002BA30 {
 public:
     virtual ~Class_0002CCA0();
 };
@@ -364,7 +364,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002CD10 is data (vptr = label - 8 + 8) */
-class Class_0002CD10 {
+class Class_0002CD10 : public Class_0002BA30 {
 public:
     virtual ~Class_0002CD10();
 };
@@ -380,7 +380,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0002CEA0 is data (vptr = label - 8 + 8) */
-class Class_0002CEA0 {
+class Class_0002CEA0 : public Class_0002BA30 {
 public:
     virtual ~Class_0002CEA0();
 };
@@ -1318,25 +1318,18 @@ s32 func_000230D8(s8 *arg0, s8 *arg1);
 s32 func_00023154(void);
 s32 func_0002395C(s32);
 void func_00023BE8(void *arg0, s32 *arg1, s32 *arg2);
-void func_00023CC4(M2C_UNK **arg0);
 void func_00023CEC(M2C_UNK **arg0);
 void func_00023D14(M2C_UNK **arg0);
-void func_00023EF8(M2C_UNK **arg0);
 void func_00023F20(M2C_UNK **arg0);
 void func_00023F48(M2C_UNK **arg0);
-void func_0002423C(M2C_UNK **arg0);
 void func_00024264(M2C_UNK **arg0);
 void func_0002428C(M2C_UNK **arg0);
-void func_0002452C(M2C_UNK **arg0);
 void func_00024554(M2C_UNK **arg0);
 void func_0002457C(M2C_UNK **arg0);
-void func_0002469C(M2C_UNK **arg0);
 void func_000246C4(M2C_UNK **arg0);
 void func_000246EC(M2C_UNK **arg0);
-void func_000248D0(M2C_UNK **arg0);
 void func_000248F8(M2C_UNK **arg0);
 void func_00024920(M2C_UNK **arg0);
-void func_00024BF4(M2C_UNK **arg0);
 void func_00024C1C(M2C_UNK **arg0);
 void func_00024C44(M2C_UNK **arg0);
 void func_00024CD0(void *arg0);

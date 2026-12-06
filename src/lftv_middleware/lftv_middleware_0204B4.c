@@ -1,36 +1,19 @@
 /* lang: c++ */
 /* cflags: -O2 -frename-registers */
+#if FW_VERSION == 352
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
 #include "common.h"
 #include "lftv_middleware_decls.h"
 
-void func_000204B4(struct Unk_func_000204B4_0 *arg0) {
-    arg0->unk0 = &D_00055228;
-    arg0->unk4 = 1;
-    arg0->unk8 = 0;
+Class_00055228::Class_00055228() {
+    this->unk4 = 1;
+    this->unk8 = 0;
 }
 
-void func_000204D0(struct Unk_func_000204D0_0 *arg0) {
-    arg0->unk0 = &D_00055228;
-    arg0->unk4 = 1;
-    arg0->unk8 = 0;
+Class_00055228::~Class_00055228() {
+    func_00020738((s32) this);
 }
-
-INCLUDE_ASM("nonmatchings/lftv_middleware_0204B4", _ZN14Class_00055228D2Ev);
-
-void _ZN14Class_00055228D1Ev(M2C_UNK **arg0) {
-    *arg0 = &D_00055228;
-    func_00020738((s32) arg0);
-}
-
-#if FW_VERSION == 352
-INCLUDE_ASM("nonmatchings/lftv_middleware_0204B4", _ZN14Class_00055228D0Ev);
-#else
-void _ZN14Class_00055228D0Ev(s32 **arg0) {
-    *arg0 = &D_00055228;
-    func_00020738((s32) arg0);
-    operator delete((void *) (arg0));
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0204B4", func_00020574);
 

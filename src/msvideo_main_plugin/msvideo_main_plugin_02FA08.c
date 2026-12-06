@@ -2603,22 +2603,14 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_000415CC);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_02FA08", func_0004166C);
 
-void func_0004175C(struct Unk_func_0004175C_0 *arg0) {
-    arg0->unk0 = &D_000B2F00;
-    func_000418D0((s32) arg0);
-    arg0->unk4 = 0;
+Class_000B2F00::Class_000B2F00() {
+    func_000418D0((s32) this);
+    this->unk4 = 0;
 }
 
-void func_00041790(struct Unk_func_00041790_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_000B2F00;
-    func_000418D0((s32) arg0);
-    arg0->unk4 = arg1;
-}
-
-void func_000417D0(struct Unk_func_000417D0_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_000B2F00;
-    func_000418D0((s32) arg0);
-    arg0->unk4 = arg1;
+Class_000B2F00::Class_000B2F00(s32 arg1) {
+    func_000418D0((s32) this);
+    this->unk4 = arg1;
 }
 
 Class_000B2F00::~Class_000B2F00() {

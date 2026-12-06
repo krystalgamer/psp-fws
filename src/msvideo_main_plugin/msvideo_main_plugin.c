@@ -905,7 +905,7 @@ INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003F80);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_00003FF8);
 
-INCLUDE_ASM("nonmatchings/msvideo_main_plugin", func_000041F4);
+INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AE948C2Eiiii);
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin", _ZN14Class_000AE948D2Ev);
 

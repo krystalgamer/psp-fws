@@ -5,7 +5,6 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void _ZdaPv(s32);
 
 extern "C" void func_0003B498(void *arg0) {
     s32 temp_a0;
@@ -16,27 +15,27 @@ extern "C" void func_0003B498(void *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0x5C);
     if (temp_a0 != 0) {
-        _ZdaPv(temp_a0);
+        operator delete[]((void *) temp_a0);
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     }
     temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x68);
     if (temp_a0_2 != 0) {
-        _ZdaPv(temp_a0_2);
+        operator delete[]((void *) temp_a0_2);
         M2C_FIELD(arg0, s32 *, 0x68) = 0;
     }
     temp_a0_3 = M2C_FIELD(arg0, s32 *, 0x74);
     if (temp_a0_3 != 0) {
-        _ZdaPv(temp_a0_3);
+        operator delete[]((void *) temp_a0_3);
         M2C_FIELD(arg0, s32 *, 0x74) = 0;
     }
     temp_a0_4 = M2C_FIELD(arg0, s32 *, 0x80);
     if (temp_a0_4 != 0) {
-        _ZdaPv(temp_a0_4);
+        operator delete[]((void *) temp_a0_4);
         M2C_FIELD(arg0, s32 *, 0x80) = 0;
     }
     temp_a0_5 = M2C_FIELD(arg0, s32 *, 0x8C);
     if (temp_a0_5 != 0) {
-        _ZdaPv(temp_a0_5);
+        operator delete[]((void *) temp_a0_5);
         M2C_FIELD(arg0, s32 *, 0x8C) = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x60) = -1;

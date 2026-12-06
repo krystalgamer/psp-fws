@@ -28,14 +28,8 @@ Class_0005E088::~Class_0005E088() {
     sceKernelDeleteEventFlag(M2C_FIELD(this, s32 *, 4));
 }
 
-void func_0002D98C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005E088;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
-}
-
-void func_0002D9A4(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005E088;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
+    M2C_FIELD(this, s32 *, 4) = M2C_FIELD(&o, s32 *, 4);
 }
 
 s32 func_0002D9BC(s32 arg0) {

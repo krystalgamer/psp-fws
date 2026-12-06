@@ -1398,7 +1398,26 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DE0);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000EB0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
+    u32 v = 0;
+    u32 c = 0;
+    s32 r = func_00008724(a0, a1, (s32)&v);
+    if (r < 0) {
+        *out = 0;
+        if (r != 0x80000202) {
+            return r;
+        }
+    }
+    if (v != 0) {
+        c = (v + n - 1) / n;
+    }
+    *out = (m + n - 1) / n - c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000EB0);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2663,7 +2682,35 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000501C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005148);
 
+#if FW_VERSION == 100
+extern "C" void func_0000501C(void *, void *, s32);
+extern "C" void func_00008ADC(s32, s32);
+extern "C" s32 func_00005208(void *a0) {
+    void *q = M2C_FIELD(a0, void **, 0x38);
+    s32 idx = -1;
+    Class_00020098Ex *l = M2C_FIELD(q, Class_00020098Ex **, 0x20);
+    if (M2C_FIELD(M2C_FIELD(q, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(q, void **, 0x38), s32 *, 0x33C);
+    }
+    void *r = func_0000FC80(l, idx);
+    if (r == 0) {
+        return -1;
+    }
+    void *u = M2C_FIELD(r, void **, 0x1C);
+    func_00007824(u, 3);
+    func_0000BD58(r, 4);
+    SuTable10 *tb = M2C_FIELD(q, SuTable10 **, 0x28);
+    void *w = M2C_FIELD(r, void **, 0x1C);
+    ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
+    func_0000501C(q, r, M2C_FIELD(q, s32 *, 0x54) + 0x584);
+    func_00000974(u, (void *) (M2C_FIELD(q, s32 *, 0x54) + 0x80));
+    func_0000BD58(r, 8);
+    func_00008ADC(M2C_FIELD(a0, s32 *, 0x50), M2C_FIELD(q, s32 *, 0x54));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005208);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000052F4);
 
@@ -4664,7 +4711,38 @@ void func_0000A84C(void *arr, const s32 *v) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A8C8);
 
+#if FW_VERSION == 100
+struct M67E { s32 v; ~M67E() {} };
+struct M67A { M67E *data; s32 count; s32 capacity; };
+extern "C" void func_0000A9C0(void *arg0, s32 n) {
+    M67A *a = (M67A *) arg0;
+    if (a->data == 0) {
+        a->data = (M67E *) sce_paf_private_malloc2(n * 4);
+        a->capacity = n;
+        return;
+    }
+    M67E *nd = (M67E *) sce_paf_private_malloc2(n * 4);
+    s32 i = 0;
+    if (a->count > 0)
+    do {
+        M67E *s = &a->data[i];
+        M67E *p = &nd[i];
+        if (p != 0) {
+            *p = *s;
+        }
+        i++;
+    } while (i < a->count);
+    M67E *old = a->data;
+    for (s32 i = 0; i < a->count; i++) {
+        old[i].~M67E();
+    }
+    sce_paf_private_free2(old);
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A9C0);
+#endif
 #endif
 
 #if FW_VERSION == 100

@@ -597,12 +597,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000680C);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000068D4);
 
 #if FW_VERSION == 100
-struct Fw178 { u8 pad[0x90]; s32 unk90; };
+namespace paf {
+class Framework {
+public:
+    static Framework *Instance();
+    u8 unk0[0x90];
+    s32 unk90;
+};
+}
 extern "C" {
 s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeData(s32);
 s32 PAF_Resource_ResolveRefWString(s32, s32, s32, void *, s32 *, s32 *);
-Fw178 *_ZN3paf9Framework8InstanceEv(void);
 }
 struct VsRes178 { s32 pad[0x50 / 4]; s32 resource; };
 struct Tmp178 { Str_000012C0 s; s32 len; s32 pad[6]; };
@@ -617,7 +623,7 @@ extern "C" void func_0000717C(paf::PhWidget *list, s32 *item, s32 node) {
     s32 pos = item[3];
     PAF_Resource_DOMGetNodeChildByPos(res, node, pos, &child);
     s32 data = PAF_Resource_DOMGetNodeData(child);
-    s32 lang = _ZN3paf9Framework8InstanceEv()->unk90;
+    s32 lang = paf::Framework::Instance()->unk90;
     PAF_Resource_ResolveRefWString(res, data, lang, work, &str, &len);
     ((s32 *) &t)[0] = (s32) &PRX_ZERO;
     ((s32 *) &t)[1] = 0;
@@ -896,7 +902,7 @@ extern "C" void func_0000B29C(paf::PhWidget *arg0) {
 }
 
 void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    _ZN3paf4View9PageCloseEPv(D_00061DFC, arg3);
+    ((paf::View *) D_00061DFC)->paf::View::PageClose((void *) arg3);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B304);

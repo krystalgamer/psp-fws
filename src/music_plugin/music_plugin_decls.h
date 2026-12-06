@@ -236,6 +236,7 @@ public:
 class Class_0005E088 {
 public:
     Class_0005E088(void *arg1);
+    Class_0005E088(const Class_0005E088 &o);
     virtual ~Class_0005E088();
 };
 #endif
@@ -342,6 +343,16 @@ public:
 /* vtable _ZTV16Class_0005E500_2 is data (vptr = label - 8 + 8) */
 class Class_0005E500_2 : public Class_0005E670 {
 public:
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+    Class_0005E500_2();
     virtual ~Class_0005E500_2();
 };
 #endif
@@ -788,9 +799,18 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00060928 is data (vptr = label - 8 + 8) */
 class Class_00060928 {
 public:
+    s32 unk4;
+    u8 pad8[0x1C];
+    s32 unk24;
+    s32 unk28;
+    void *unk2C;
+    s32 unk30;
+    s32 unk34;
+    Class_00060928();
+    Class_00060928(s32 arg1, s32 arg2);
     virtual ~Class_00060928();
 };
 #endif
@@ -822,6 +842,17 @@ public:
 /* vtable _ZTV14Class_00060938 is data (vptr = label - 8 + 8) */
 class Class_00060938 {
 public:
+    s32 unk4;
+    u8 pad8[0x14];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    Class_00060938();
+    Class_00060938(s32 arg1, s32 arg2);
     virtual ~Class_00060938();
 };
 #endif

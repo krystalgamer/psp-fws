@@ -63,20 +63,11 @@ INCLUDE_ASM("nonmatchings/lftv_middleware_0230EC", func_00023404);
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0230EC", func_00023480);
 
-void func_000234A4(struct Unk_func_000234A4_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk0 = &D_00055628;
-    arg0->unk4 = arg1;
-    arg0->unk8 = arg2;
-    arg0->unkC = 1;
-    arg0->unk10 = 0;
-}
-
-void func_000234C8(struct Unk_func_000234C8_0 *arg0, s32 arg1, s32 arg2) {
-    arg0->unk0 = &D_00055628;
-    arg0->unk4 = arg1;
-    arg0->unk8 = arg2;
-    arg0->unkC = 1;
-    arg0->unk10 = 0;
+Class_00055628::Class_00055628(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+    this->unkC = 1;
+    this->unk10 = 0;
 }
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0230EC", func_000234EC);
