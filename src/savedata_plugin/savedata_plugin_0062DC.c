@@ -4,6 +4,11 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
+namespace paf {
+Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
+}
+
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000062DC);
 
@@ -143,15 +148,13 @@ void func_00007900(s32 arg0, void *arg1) {
 }
 
 void func_00007984(void *arg0, void *arg1) {
-    s32 sp10;
     void **temp_a0;
 
     func_00010104(3, 1);
     func_000065FC(3);
     temp_a0 = M2C_FIELD(arg1, void ***, 0x1C);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
-    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008DC4);
@@ -218,23 +221,19 @@ void func_000081E4(void *arg0, s32 arg1) {
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 extern "C" void func_000097D4(s32 arg0, VWStr *arg1, s32 arg2) {
     u16 sp10[8];
-    s32 sp20[4];
     sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(sp20, arg0, sp10, 0, 0, 0, 0, 0, 0, 0, 0);
-    *arg1 = *(VWStr *) sp20;
-    ((Str_000020C4 *) sp20)->~Str_000020C4();
+    Str_000020C4 sp20 = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, 0, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = *(VWStr *) &sp20;
 }
 
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3) {
     u16 sp10[8];
     u16 sp20[8];
-    s32 sp30[4];
     sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
     sce_paf_private_swprintf(sp20, 4, D_00022348, arg3);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(sp30, arg0, sp10, sp20, 0, 0, 0, 0, 0, 0, 0);
-    *arg1 = *(VWStr *) sp30;
-    ((Str_000020C4 *) sp30)->~Str_000020C4();
+    Str_000020C4 sp30 = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, (const wchar_t *) sp20, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = *(VWStr *) &sp30;
 }
 
 Str_00011150::~Str_00011150() {
