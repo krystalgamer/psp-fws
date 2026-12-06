@@ -1478,7 +1478,11 @@ extern "C" s32 func_0003EB54(s32 a, s32 b, u8 c) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EB54);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+void paf::PhApplication::StartDispList() {
+    sceGuStart(0, (void *) D_0010F2E8, D_0010F2EC);
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf13PhApplication13StartDispListEv);
 #else
 void paf::PhApplication::StartDispList() {

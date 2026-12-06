@@ -2000,7 +2000,25 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00073F1C);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074018);
 
+#if FW_VERSION == 100
+struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
+struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
+extern "C" int func_00073930(StyleHost *);
+extern "C" int func_00074110(StyleHost *self, int id, bool v) {
+    if (id < 12)
+        return ((paf::PhSRender *) self->r)->SetStyle(id, v);
+    if (id < 25) {
+        self->o->SetBool(id, v);
+        s32 w = self->w;
+        if (w != 0) func_00049FE8(w, id, v);
+        return 0;
+    }
+    if (func_00073930(self) >= 0) func_00049FE8(self->w, id, v);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074110);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000741D0);
 

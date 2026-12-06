@@ -527,6 +527,11 @@ INCLUDE_RODATA("nonmatchings/paf_124B74", D_00131A7C);
 s32 func_001259CC(s32 arg0) {
     return (D_001A7EE0->unkE0(D_001A7EE0, arg0) == 0) ? 0 : -1;
 }
+#elif FW_VERSION == 100
+s32 func_001259CC(s32 arg0) {
+    bool b = D_001A7EE0->unkE0(D_001A7EE0, arg0) != 0;
+    return -(s32) b;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_001259CC);
 #endif
