@@ -1782,7 +1782,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AFB0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005B034);
 
-extern char x5B0B8b[] __asm__("D_000D1930");
 extern "C" void x5B0B8d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B0B8(char *self);
 
@@ -1794,11 +1793,10 @@ extern "C" void func_0005B0B8(char *self) {
         p++;
     }
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = x5B0B8b;
+    *(char **)(self + 0x348) = ((char*)&D_000D1930);
     x5B0B8d(self);
 }
 
-extern char x5B154b[] __asm__("D_000D1930");
 extern "C" void x5B154d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B154(char *self);
 
@@ -1810,11 +1808,10 @@ extern "C" void func_0005B154(char *self) {
         p++;
     }
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = x5B154b;
+    *(char **)(self + 0x348) = ((char*)&D_000D1930);
     x5B154d(self);
 }
 
-extern char x5B1F0b[] __asm__("D_000D1930");
 extern "C" void x5B1F0d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B1F0(char *self);
 
@@ -1826,7 +1823,7 @@ extern "C" void func_0005B1F0(char *self) {
         p++;
     }
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = x5B1F0b;
+    *(char **)(self + 0x348) = ((char*)&D_000D1930);
     x5B1F0d(self);
     ::operator delete((void *)(self));
 }

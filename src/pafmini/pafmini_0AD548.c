@@ -15,26 +15,18 @@ extern u16 D_00138090;
 extern s16 D_0013627E;
 extern void func_000CFF6C(void);
 
-extern s16 Q88_C4 __asm__("D_001360C4");
-extern u16 Q88_C4u __asm__("D_001360C4");
 extern void func_000CF3BC(s16);
 
 
-extern s16 Q88_8As __asm__("D_0013808A");
 extern s16 D_00138086;
 
-extern u16 Q88_9Au __asm__("D_0013629A");
-extern s16 Q88_9A __asm__("D_0013629A");
 extern void func_000CE960(void);
 
 typedef struct Q88W Q88W; struct Q88W { s16 a; s16 b; };
 extern s16 D_00136CD6;
-extern Q88W Q88_5E2A[] __asm__("D_00135E2A");
-extern u8 Q88_7BEA[] __asm__("D_00137BEA");
 extern void func_000CF014(void);
 
 
-extern u16 Q88_8A __asm__("D_0013808A");
 extern s16 func_000CEEE8(void);
 
 extern void func_000CF254(s16);

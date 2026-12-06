@@ -974,11 +974,10 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
 }
 
 #if FW_VERSION == 100
-extern char v0008E3F8[] __asm__("D_0019A7B8");
 extern "C" void hWD2_0008E3F8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0008E3F8(char *p);
 void func_0008E3F8(char *p) {
-    *(void **)p = v0008E3F8;
+    *(void **)p = ((char*)&D_0019A7B8);
     hWD2_0008E3F8(p);
 }
 #else

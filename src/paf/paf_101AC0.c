@@ -380,7 +380,6 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_0010259C);
 
 #if FW_VERSION == 100
 extern char D_0019BE48[];
-extern char vtB[] __asm__("D_0016EE58");
 struct C26Sub {
     char *vt;
     s32 f4;
@@ -393,7 +392,7 @@ void func_000A5880(s32 arg0, void *a1) {
     char *p = (char *) arg0;
     C26Sub *sub = (C26Sub *) (p + 8);
     s32 i;
-    sub->vt = vtB;
+    sub->vt = ((char*)&D_0016EE58);
     *(void **)(p + 4) = a1;
     sub->f4 = 1;
     sub->f8 = 1;
@@ -426,7 +425,7 @@ void h1026B4(s32 arg0, void *a1) {
     char *p = (char *) arg0;
     C26Sub *sub = (C26Sub *) (p + 8);
     s32 i;
-    sub->vt = vtB;
+    sub->vt = ((char*)&D_0016EE58);
     *(void **)(p + 4) = a1;
     sub->f4 = 1;
     sub->f8 = 1;
@@ -662,8 +661,6 @@ struct RC_3820 { void (**vt)(RC_3820 *); int cnt; };
 struct O_3820 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3820 *p84; };
 extern char D_0019BEE8[];
 extern char D_001990E8[];
-extern char k3_3820[] __asm__("D_00199128");
-extern char k4_3820[] __asm__("D_0016EE58");
 extern "C" void func_00103820(O_3820 *t);
 extern "C" void func_00103820(O_3820 *t) {
     void **b = &t->vt20;
@@ -673,9 +670,9 @@ extern "C" void func_00103820(O_3820 *t) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
-    *b = k3_3820;
+    *b = ((char*)&D_00199128);
     t->vt0 = ((char*)&D_00199C78);
-    t->vt8 = k4_3820;
+    t->vt8 = ((char*)&D_0016EE58);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103820);
@@ -686,8 +683,6 @@ struct RC_75238 { void (**vt)(RC_75238 *); int cnt; };
 struct O_75238 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_75238 *p84; };
 extern char D_0019BEE8[];
 extern char D_001990E8[];
-extern char k3_75238[] __asm__("D_00199128");
-extern char k4_75238[] __asm__("D_0016EE58");
 extern "C" void func_001038BC(O_75238 *t);
 extern "C" void func_001038BC(O_75238 *t) {
     void **b = &t->vt20;
@@ -697,9 +692,9 @@ extern "C" void func_001038BC(O_75238 *t) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
-    *b = k3_75238;
+    *b = ((char*)&D_00199128);
     t->vt0 = ((char*)&D_00199C78);
-    t->vt8 = k4_75238;
+    t->vt8 = ((char*)&D_0016EE58);
     ::operator delete((void *)(t));
 }
 #else
@@ -807,8 +802,6 @@ struct RC_3BA8 { void (**vt)(RC_3BA8 *); int cnt; };
 struct O_3BA8 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_3BA8 *p84; };
 extern char D_0019BF88[];
 extern char D_001990E8[];
-extern char k3_3BA8[] __asm__("D_00199128");
-extern char k4_3BA8[] __asm__("D_0016EE58");
 extern "C" void func_00103BA8(O_3BA8 *t);
 extern "C" void func_00103BA8(O_3BA8 *t) {
     void **b = &t->vt20;
@@ -818,9 +811,9 @@ extern "C" void func_00103BA8(O_3BA8 *t) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
-    *b = k3_3BA8;
+    *b = ((char*)&D_00199128);
     t->vt0 = ((char*)&D_00199C78);
-    t->vt8 = k4_3BA8;
+    t->vt8 = ((char*)&D_0016EE58);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103BA8);
@@ -831,8 +824,6 @@ struct RC_755C0 { void (**vt)(RC_755C0 *); int cnt; };
 struct O_755C0 { void *vt0; int p4; void *vt8; char pad[0x14]; void *vt20; char pad2[0x60]; RC_755C0 *p84; };
 extern char D_0019BF88[];
 extern char D_001990E8[];
-extern char k3_755C0[] __asm__("D_00199128");
-extern char k4_755C0[] __asm__("D_0016EE58");
 extern "C" void func_00103C44(O_755C0 *t);
 extern "C" void func_00103C44(O_755C0 *t) {
     void **b = &t->vt20;
@@ -842,9 +833,9 @@ extern "C" void func_00103C44(O_755C0 *t) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
     }
-    *b = k3_755C0;
+    *b = ((char*)&D_00199128);
     t->vt0 = ((char*)&D_00199C78);
-    t->vt8 = k4_755C0;
+    t->vt8 = ((char*)&D_0016EE58);
     ::operator delete((void *)(t));
 }
 #else

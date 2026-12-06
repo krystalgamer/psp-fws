@@ -492,21 +492,19 @@ void func_0008D800(void) {
     func_0008D76C(1, 0xFFFF);
 }
 
-extern char k_8D820[] __asm__("D_000DB0D8");
 
 extern "C" void func_0008D820(void *p) {
     void **t = (void **)p;
     func_0008E13C(t, 0, 0, -1, 1, 1, 1, 0, 0);
-    t[0] = k_8D820;
+    t[0] = ((char*)&D_000DB0D8);
     t[0x78 / 4] = 0;
 }
 
-extern char k_8D878[] __asm__("D_000DB0D8");
 
 extern "C" void func_0008D878(void *p) {
     void **t = (void **)p;
     func_0008E13C(t, 0, 0, -1, 1, 1, 1, 0, 0);
-    t[0] = k_8D878;
+    t[0] = ((char*)&D_000DB0D8);
     t[0x78 / 4] = 0;
 }
 

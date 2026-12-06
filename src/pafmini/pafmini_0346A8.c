@@ -1214,20 +1214,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003E468);
 
 #if FW_VERSION == 100
 struct O_3E584 { const void *vt; u32 a; u32 b; u32 c; u32 d; };
-extern O_3E584 x3E584o __asm__("D_000E1750");
-extern char x3E584k[] __asm__("D_000D1930");
 extern "C" void x3E584x(u32 a, u32 b) __asm__("func_0003E584");
 
 extern "C" void x3E584x(u32 a, u32 b) {
     if (b == 0xFFFF && a == 1) {
-        x3E584o.vt = x3E584k;
-        x3E584o.a = 1;
-        x3E584o.b = 1;
-        x3E584o.c = 0x1110140;
-        x3E584o.d = 0;
+        (*(O_3E584*)&D_000E1750).vt = ((char*)&D_000D1930);
+        (*(O_3E584*)&D_000E1750).a = 1;
+        (*(O_3E584*)&D_000E1750).b = 1;
+        (*(O_3E584*)&D_000E1750).c = 0x1110140;
+        (*(O_3E584*)&D_000E1750).d = 0;
     }
     if (b == 0xFFFF && a == 0) {
-        x3E584o.vt = x3E584k;
+        (*(O_3E584*)&D_000E1750).vt = ((char*)&D_000D1930);
     }
 }
 #else
