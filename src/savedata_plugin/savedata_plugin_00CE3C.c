@@ -396,7 +396,41 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A9D4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+namespace paf { void Sleep(int); }
+extern "C" s32 sceKernelSysClock2USec(void *clock, u32 *sec, u32 *usec);
+s32 func_00009B3C(void *o) {
+    u32 t0[2];
+    u32 t1[2];
+    u32 s0, u0, s1, u1;
+    s32 r;
+    if (sceKernelGetSystemTime(t0) != 0) {
+        r = -1;
+        goto end;
+    }
+    sceKernelSysClock2USec(t0, &s0, &u0);
+    for (;;) {
+        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+            break;
+        }
+        if (sceKernelGetSystemTime(t1) != 0) {
+            r = 0x80101081;
+            goto end;
+        }
+        sceKernelSysClock2USec(t1, &s1, &u1);
+        if ((s32) (s1 - s0) >= 0x3D) {
+            r = 0x8010108A;
+            goto end;
+        }
+        paf::Sleep(1000);
+    }
+    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+end:
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009B3C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -760,7 +794,35 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000A324(void *self, s32 a, s32 b) {
+    u8 buf[0x30];
+    s32 r;
+    r = func_00014D5C(a, b, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    if (M2C_FIELD(self, u8 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, u8 **, 0xC);
+    }
+    M2C_FIELD(self, u8 **, 0xC) = new u8[0x34];
+    if (M2C_FIELD(self, u8 **, 0xC) == 0) {
+        return -100;
+    }
+    sce_paf_private_memcpy(M2C_FIELD(self, u8 **, 0xC), buf, 0x20);
+    sce_paf_private_memset(M2C_FIELD(self, u8 **, 0xC) + 0x20, 0, 0x10);
+    M2C_FIELD(self, s32 *, 8) = 1;
+    M2C_FIELD(self, u8 **, 0x10) = M2C_FIELD(self, u8 **, 0xC);
+    if (func_0000AA28((s32) buf) == 0) {
+        return 0x80102101;
+    }
+    func_00014358((const char *) buf, M2C_FIELD(self, u8 **, 0xC) + 0x20);
+    M2C_FIELD(self, u8 *, 5) = 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A324);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1539,7 +1601,42 @@ void func_0000CB34(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_0000BDF0(void *o, void (*fn)(void *, void *), void *a, void *b) {
+    Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
+    s32 last = M2C_FIELD(o, s32 *, 0xC) - 1;
+    s32 n = v->count - 1;
+
+    if (func_0000BC04(o) != 0) {
+        return;
+    }
+    if (M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) == 0) {
+        M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) = 1;
+    }
+    InputDevice_PspPad_Lock();
+    if (last < 0) {
+        if (fn != 0) {
+            fn(a, b);
+        }
+        return;
+    }
+    if (n < last) {
+        SuCb12 e;
+        e.fn = fn;
+        e.a = a;
+        e.b = b;
+        func_0000EDB8(v, &e);
+    } else if (last == n) {
+        SuCb12 *p = (SuCb12 *) &v->data[n];
+        p->fn = fn;
+        p->a = a;
+        p->b = b;
+    }
+    M2C_FIELD(o, s32 *, 0x38) = Job_Start(0, (s32 *) func_0000B9D8, o, -1, -1, (s32 *) &func_0000BB78);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BDF0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021038);
 

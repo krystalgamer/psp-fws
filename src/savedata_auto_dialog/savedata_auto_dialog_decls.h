@@ -2072,7 +2072,7 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000B134(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000B168(s32, s32, s32, s32);
 s32 func_0000B19C(struct Unk_func_0000B19C_0 *arg0);
-s32 func_0000B1A4(s32, s32, s32, s32);
+void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b);
 void func_0000B228(void);
 s32 func_0000B270(void);
 s32 func_0000B288(s32, s32, s32);
@@ -2132,7 +2132,7 @@ void func_0000BF1C(s32 **arg0);
 void func_0000BF44(s32 **arg0);
 void func_0000BF7C(void *arg0);
 s32 func_0000BF88(s32 job);
-void func_0000BFB4(s32 obj, s32 owner, s32 b, s32 c);
+void func_0000BFB4(void *self, void *p, void *q, s32 idx);
 s32 func_0000C130(void *o, s32 job);
 void func_0000C2A0(void *arg0, s32 arg1);
 void func_0000C378(s32 arg0, s32 arg1, s32 arg2, void *arg3);
@@ -2669,6 +2669,22 @@ typedef struct SuKeyTable {
 
 extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 
+extern const char D_0001AF84[];
+extern const char D_0001AF90[];
+extern const char *const D_000209AC[];
+extern "C" s32 func_000162D8(const char *name, s32 *b, s32 slot);
+
+extern "C" void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+
+extern "C" s32 func_000045EC(void *o);
+
+extern "C" s32 func_0000F198(void *o);
+
 #endif
 extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
+extern "C" void func_00002EE4(s32 a, s32 b, s32 c);
+extern "C" void func_0000C1B0(void);
+extern "C" void func_0000B084(void *w, s32 job, s32 n);
+extern "C" void InputDevice_PspPad_Lock(void);
+extern "C" s32 func_0000AD8C(void);

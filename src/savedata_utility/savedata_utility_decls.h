@@ -3576,4 +3576,8 @@ s32 sce_paf_private_wcslen(s32);
 }
 #endif
 
+extern "C" s32 func_0000EDB8(void *o);
+
+extern "C" s32 func_00006E18(void *o);
+
 #endif
