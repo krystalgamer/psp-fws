@@ -688,7 +688,34 @@ s32 func_0000EFD4(void *o, s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EFD4);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F0B0);
+extern "C" void func_0000F0B0(s32 a0, s32 a1, s32 a2, s32 a3) {
+    void *self = (void *)a1;
+    void *w;
+    s32 lo, hi, idx;
+    void (*cb)(void *, void *);
+    func_0000B084(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), a2, 3);
+    if (M2C_FIELD(self, s32 *, 0x14) != -1) goto bad;
+    if (a0 != 0) goto bad;
+    if (a3 == 0) {
+        func_0000BD58(self, 8);
+    } else if (a3 == -2) {
+        goto bad;
+    } else {
+        func_0000BD58(self, 0x10);
+    }
+    if (M2C_FIELD(self, void (**)(void *, void *), 0x28) == 0) return;
+    cb = M2C_FIELD(self, void (**)(void *, void *), 0x28);
+    w = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x38);
+    idx = M2C_FIELD(self, s32 *, 0x10);
+    hi = M2C_FIELD(w, s32 *, 0x33C);
+    lo = M2C_FIELD(w, s32 *, 0x338);
+    if (idx < hi - lo) return;
+    if (hi + (M2C_FIELD(w, s32 *, 0x334) - lo) - 1 < idx) return;
+    cb(M2C_FIELD(self, void **, 4), self);
+    return;
+bad:
+    func_0000BD58(self, 0x10);
+}
 
 #if FW_VERSION == 100
 s32 func_0000F198(void *o) {
