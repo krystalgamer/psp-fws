@@ -7624,9 +7624,45 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00033D54);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F548);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00034E18(s32 res, u16 id);
+extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *);
+extern "C" s32 func_0000F610(s32 res, const u8 *node, s32 *outPtr, u32 *outLen) {
+    *outPtr = 0;
+    s32 base = func_00034E18(res, 0xF004);
+    const u8 *d = (const u8 *) PAF_Resource_DOMGetNodeData(node);
+    s32 r = -0x66;
+    if (d != 0) {
+        u32 len = mk4(d[4], d[5], d[6], d[7]);
+        r = 0;
+        *outLen = len;
+        if (len != 0)
+            *outPtr = base + mk4(d[8], d[9], d[10], d[11]);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F610);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000F69C(s32 res, const u8 *node, s32 *outPtr, u32 *outLen) {
+    *outPtr = 0;
+    s32 base = func_00034E18(res, 0xF006);
+    const u8 *d = (const u8 *) PAF_Resource_DOMGetNodeData(node);
+    s32 r = -0x66;
+    if (d != 0) {
+        u32 len = mk4(d[4], d[5], d[6], d[7]);
+        r = 0;
+        *outLen = len;
+        if (len != 0)
+            *outPtr = base + mk4(d[8], d[9], d[10], d[11]);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F69C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F728);
 
