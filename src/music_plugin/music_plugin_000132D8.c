@@ -172,7 +172,34 @@ extern "C" VStr178 *Assign000015C0(VStr178 *self, const char *s, s32 n) {
     return self;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013794);
+struct VArrE13794 { s32 v; ~VArrE13794() {} };
+struct VArr13794 { VArrE13794 *data; s32 count; s32 capacity; };
+void func_00013794(void *arg0, s32 n) {
+    VArr13794 *a = (VArr13794 *) arg0;
+    if (a->data == 0) {
+        a->data = (VArrE13794 *) sce_paf_private_malloc2(n * 4);
+        a->capacity = n;
+        return;
+    }
+    VArrE13794 *nd = (VArrE13794 *) sce_paf_private_malloc2(n * 4);
+    s32 i = 0;
+    if (a->count > 0)
+    do {
+        VArrE13794 *s = &a->data[i];
+        VArrE13794 *p = &nd[i];
+        if (p != 0) {
+            *p = *s;
+        }
+        i++;
+    } while (i < a->count);
+    VArrE13794 *old = a->data;
+    for (s32 i = 0; i < a->count; i++) {
+        old[i].~VArrE13794();
+    }
+    sce_paf_private_free2(old);
+    a->data = nd;
+    a->capacity = n;
+}
 
 struct ListNodeC {
     char pad[0xC];

@@ -95,7 +95,30 @@ INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033488);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033648);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000325F8", func_00033734);
+extern "C" void func_0001B3E4(void *, s32);
+struct V_33734 { void **d; int n; int cap; };
+struct It_33734 { void **p; It_33734(void **q) : p(q) {} It_33734(const It_33734 &o) : p(o.p) {}
+    int operator-(const It_33734 &o) const { return p - o.p; }
+    It_33734 operator+(int n) const { return It_33734(p + n); } };
+extern "C" It_33734 func_00033734(V_33734 *a, const It_33734 &first, const It_33734 &last);
+extern "C" It_33734 func_00033734(V_33734 *a, const It_33734 &first, const It_33734 &last) {
+    typedef void *T;
+    It_33734 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0001B3E4(a, a->cap - 10);
+    }
+    return It_33734(a->d) + f;
+}
 
 Class_0005E670::Class_0005E670() {
     this->unk58 = 0;
