@@ -7229,7 +7229,7 @@ M2C_UNK func_0003FA1C(s32);
 #if FW_VERSION == 100
 void func_0003FB3C(s32 *);
 #endif
-void func_0003FBA8(...);
+void func_0003FBA8(void *);
 void func_0003FC30(Unk_func_0003FC30_0 *arg0);
 void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0);
 M2C_UNK func_0003FDAC(s32 *);
