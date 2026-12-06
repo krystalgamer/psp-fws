@@ -1360,7 +1360,24 @@ void func_00006EA8(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00006F04(void *arg0, f32 time) {
+    u8 *self = (u8 *) arg0;
+    u8 *p;
+    self[0x1D] = 1;
+    func_00007BF0(self);
+    p = (u8 *) D_00031DE0;
+    if (p == 0) {
+        func_00004B2C(self, D_00030200);
+        return;
+    }
+    if (func_000120D0((s32) p) != 0) {
+        func_000183B8((struct Unk_D_00031B40 *) self, D_0003055C, p[0x18], 1, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00006F04);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
