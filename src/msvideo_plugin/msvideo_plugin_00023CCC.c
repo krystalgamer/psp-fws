@@ -99,5 +99,149 @@ extern "C" s32 func_00024810(char *a0, s32 *a1) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_00024810);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00023CCC", func_0002487C);
+struct MsvItem {
+    u8 p0;
+    bool b1;
+    u8 pad2[0xA];
+    s32 mC;
+    s32 m10;
+    u8 pad14[0x14];
+    s32 m28;
+    union {
+        u32 flags;
+        u8 done;
+    };
+    u8 pad30[4];
+    MsvItem *next;
+    bool NotDone() const { return !(done & 1); }
+};
+
+struct MsvQueue {
+    s32 *data;
+    u8 pad4[4];
+    volatile u32 count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    CMutex mtx;
+    void Remove(s32 val) {
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                s32 v = data[i];
+                u32 n = count;
+                count--;
+                u32 c = count;
+                data[i] = data[n - 1];
+                data[c] = v;
+                break;
+            }
+        }
+    }
+    bool Full() const { return count >= cap; }
+};
+
+class MsvSink {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void Put(MsvItem *it);
+};
+
+class MsvPlayer {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 Accept(MsvItem *it);
+    virtual s32 Next();
+    virtual void Start(s32 *out);
+    u8 pad4[0x3C];
+    MsvSink *sink;
+    u8 m44[0xC];
+    s32 m50;
+    u8 pad54[0xC];
+    u32 m60;
+    u8 b64;
+    u8 pad64b[3];
+    s32 m68;
+    s32 m6C;
+    s32 m70;
+    u8 pad74[4];
+    u32 m78;
+    u8 pad7C;
+    u8 b7D;
+    u8 pad7E[0xE];
+    s32 m8C;
+    u8 pad90[0x50];
+    s32 mE0;
+    u8 padE4[0xC];
+    s32 mF0;
+    s32 mF4;
+    MsvItem *mF8;
+    s32 mFC;
+    MsvItem *head;
+    MsvItem **tail;
+    u8 pad108[0x38];
+    MsvQueue q;
+};
+
+extern "C" void func_000247F4(void *, s32);
+
+extern "C" s32 func_0002487C(MsvPlayer *self, s32 arg) {
+    MsvItem *item = (MsvItem *)arg;
+    s32 ret = 1;
+    if (self->b64) {
+        if (self->m60 < self->m78) {
+            item->mC = self->m8C;
+            item->p0 = 1;
+            self->m60 = 0;
+            self->b64 = 0;
+        } else {
+            MsvQueue *q = &self->q;
+            q->mtx.Lock();
+            q->Remove(arg);
+            q->mtx.Unlock();
+            self->m60 -= self->m78;
+            ret = 0;
+        }
+    }
+    if (self->b64) return ret;
+    if (self->m68 != 0) {
+        if (self->m68 <= self->m78) {
+            self->m50 = 0;
+            self->m68 = 0;
+            self->sink->v20();
+            self->head = 0;
+            item->b1 = 1;
+            self->tail = &self->head;
+        } else {
+            self->m68 -= self->m78;
+        }
+    }
+    func_000247F4((u8 *)self + 0x160, arg);
+    return ret;
+}
 #endif
