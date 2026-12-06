@@ -271,22 +271,12 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
     return 0;
 }
 
-void _ZN14Class_0005CF20C2Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005CF20;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    sce_paf_private_memset(arg0 + 0x14, 0, 0x41);
-}
-
-void _ZN14Class_0005CF20C1Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005CF20;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    sce_paf_private_memset(arg0 + 0x14, 0, 0x41);
+Class_0005CF20::Class_0005CF20() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
+    M2C_FIELD(this, s32 *, 0xC) = 0;
+    M2C_FIELD(this, s32 *, 0x10) = 0;
+    sce_paf_private_memset((u8 *) this + 0x14, 0, 0x41);
 }
 
 Class_0005CF20::~Class_0005CF20() {
