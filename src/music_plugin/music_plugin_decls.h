@@ -252,6 +252,7 @@ class Class_0005E098 {
 public:
 #if FW_VERSION == 100
     Class_0005E098(const char *name);
+    Class_0005E098(const Class_0005E098 &o);
 #endif
 
     virtual ~Class_0005E098();
@@ -640,6 +641,7 @@ public:
     s32 unk4;
     Class_0005F860();
     Class_0005F860(s32 arg1);
+    Class_0005F860(const Class_0005F860 &o);
     virtual ~Class_0005F860();
 };
 #endif
