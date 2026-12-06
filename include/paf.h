@@ -27,6 +27,8 @@ public:
     vec4(float x_, float y_, float z_, float w_) : x(x_), y(y_), z(z_), w(w_) {}
     float x, y, z, w;
 };
+vec4 operator*(vec4 const &, float);
+vec4 operator+(vec4 const &, vec4 const &);
 
 /* fields that moved by 4 bytes in 1.50 (View, PhSText) */
 #if FW_VERSION >= 150

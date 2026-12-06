@@ -24,9 +24,6 @@ s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
 void func_0000E2A8_w(s32 v, u16 *out, s32 size) __asm__("func_0000E2A8");
 s32 func_00000D08_0(void) __asm__("func_00000D08");
 
-#ifdef __cplusplus
-vec4 operator*(const vec4 &v, float f) __asm__("_ZmlRK4vec4f");
-#endif
 
 struct D_000207F0_s {
     u8 pad0[0x1C];

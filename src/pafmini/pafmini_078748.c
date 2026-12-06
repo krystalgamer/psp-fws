@@ -1189,21 +1189,15 @@ void func_00082D88(void *arg0, void *arg1, s32 arg2, void *arg3) {
 #endif
 
 #if FW_VERSION == 100
-struct V4_2DD8 { float x, y, z, w; };
-struct B_2DD8 { char pad[0x4a0]; V4_2DD8 c0, c1; };
-struct W_2DD8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_2DD8 *); };
+struct B_2DD8 { char pad[0x4a0]; vec4 c0, c1; };
+struct W_2DD8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_2DD8 { char pad[0x1E8]; W_2DD8 *w; };
-extern "C" V4_2DD8 *ml_2DD8(V4_2DD8 *, const V4_2DD8 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_2DD8 *pl_2DD8(V4_2DD8 *, const V4_2DD8 *, const V4_2DD8 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_00082DD8(Oo_2DD8 *o, float *a, int, B_2DD8 *b);
 extern "C" void func_00082DD8(Oo_2DD8 *o, float *a, int, B_2DD8 *b) {
-    V4_2DD8 r0, r1, r2;
-    V4_2DD8 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_2DD8 *w = o->w;
     float t = a[4];
-    ml_2DD8(&r1, &b->c0, D_000DA380 - t);
-    ml_2DD8(&r2, c1, t);
-    pl_2DD8(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DA380 - t) + *c1 * t;
     w->v14(0x36, &r0);
 }
 #else
@@ -1232,21 +1226,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083560);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083754);
 
 #if FW_VERSION == 100
-struct V4_3948 { float x, y, z, w; };
-struct B_3948 { char pad[0x620]; V4_3948 c0, c1; };
-struct W_3948 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_3948 *); };
+struct B_3948 { char pad[0x620]; vec4 c0, c1; };
+struct W_3948 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_3948 { char pad[0x1E8]; W_3948 *w; };
-extern "C" V4_3948 *ml_3948(V4_3948 *, const V4_3948 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_3948 *pl_3948(V4_3948 *, const V4_3948 *, const V4_3948 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_00083948(Oo_3948 *o, float *a, int, B_3948 *b);
 extern "C" void func_00083948(Oo_3948 *o, float *a, int, B_3948 *b) {
-    V4_3948 r0, r1, r2;
-    V4_3948 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_3948 *w = o->w;
     float t = a[4];
-    ml_3948(&r1, &b->c0, D_000DA3C4 - t);
-    ml_3948(&r2, c1, t);
-    pl_3948(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DA3C4 - t) + *c1 * t;
     w->v14(0x32, &r0);
 }
 #else
@@ -1254,21 +1242,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083948);
 #endif
 
 #if FW_VERSION == 100
-struct V4_39E8 { float x, y, z, w; };
-struct B_39E8 { char pad[0x640]; V4_39E8 c0, c1; };
-struct W_39E8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_39E8 *); };
+struct B_39E8 { char pad[0x640]; vec4 c0, c1; };
+struct W_39E8 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_39E8 { char pad[0x1E8]; W_39E8 *w; };
-extern "C" V4_39E8 *ml_39E8(V4_39E8 *, const V4_39E8 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_39E8 *pl_39E8(V4_39E8 *, const V4_39E8 *, const V4_39E8 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_000839E8(Oo_39E8 *o, float *a, int, B_39E8 *b);
 extern "C" void func_000839E8(Oo_39E8 *o, float *a, int, B_39E8 *b) {
-    V4_39E8 r0, r1, r2;
-    V4_39E8 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_39E8 *w = o->w;
     float t = a[4];
-    ml_39E8(&r1, &b->c0, D_000DA3C8 - t);
-    ml_39E8(&r2, c1, t);
-    pl_39E8(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DA3C8 - t) + *c1 * t;
     w->v14(0x33, &r0);
 }
 #else
@@ -1276,21 +1258,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000839E8);
 #endif
 
 #if FW_VERSION == 100
-struct V4_3A88 { float x, y, z, w; };
-struct B_3A88 { char pad[0x660]; V4_3A88 c0, c1; };
-struct W_3A88 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_3A88 *); };
+struct B_3A88 { char pad[0x660]; vec4 c0, c1; };
+struct W_3A88 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_3A88 { char pad[0x1E8]; W_3A88 *w; };
-extern "C" V4_3A88 *ml_3A88(V4_3A88 *, const V4_3A88 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_3A88 *pl_3A88(V4_3A88 *, const V4_3A88 *, const V4_3A88 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_00083A88(Oo_3A88 *o, float *a, int, B_3A88 *b);
 extern "C" void func_00083A88(Oo_3A88 *o, float *a, int, B_3A88 *b) {
-    V4_3A88 r0, r1, r2;
-    V4_3A88 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_3A88 *w = o->w;
     float t = a[4];
-    ml_3A88(&r1, &b->c0, D_000DA3CC - t);
-    ml_3A88(&r2, c1, t);
-    pl_3A88(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DA3CC - t) + *c1 * t;
     w->v14(0x34, &r0);
 }
 #else
@@ -1298,21 +1274,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083A88);
 #endif
 
 #if FW_VERSION == 100
-struct V4_3B28 { float x, y, z, w; };
-struct B_3B28 { char pad[0x680]; V4_3B28 c0, c1; };
-struct W_3B28 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_3B28 *); };
+struct B_3B28 { char pad[0x680]; vec4 c0, c1; };
+struct W_3B28 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_3B28 { char pad[0x1E8]; W_3B28 *w; };
-extern "C" V4_3B28 *ml_3B28(V4_3B28 *, const V4_3B28 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_3B28 *pl_3B28(V4_3B28 *, const V4_3B28 *, const V4_3B28 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_00083B28(Oo_3B28 *o, float *a, int, B_3B28 *b);
 extern "C" void func_00083B28(Oo_3B28 *o, float *a, int, B_3B28 *b) {
-    V4_3B28 r0, r1, r2;
-    V4_3B28 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_3B28 *w = o->w;
     float t = a[4];
-    ml_3B28(&r1, &b->c0, D_000DA3D0 - t);
-    ml_3B28(&r2, c1, t);
-    pl_3B28(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DA3D0 - t) + *c1 * t;
     w->v14(0x35, &r0);
 }
 #else
@@ -1748,21 +1718,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087494);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087574);
 
 #if FW_VERSION == 100
-struct V4_7740 { float x, y, z, w; };
-struct B_7740 { char pad[0x360]; V4_7740 c0, c1; };
-struct W_7740 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_7740 *); };
+struct B_7740 { char pad[0x360]; vec4 c0, c1; };
+struct W_7740 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_7740 { char pad[0x1E8]; W_7740 *w; };
-extern "C" V4_7740 *ml_7740(V4_7740 *, const V4_7740 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_7740 *pl_7740(V4_7740 *, const V4_7740 *, const V4_7740 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_00087740(Oo_7740 *o, float *a, int, B_7740 *b);
 extern "C" void func_00087740(Oo_7740 *o, float *a, int, B_7740 *b) {
-    V4_7740 r0, r1, r2;
-    V4_7740 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_7740 *w = o->w;
     float t = a[4];
-    ml_7740(&r1, &b->c0, D_000DAA88 - t);
-    ml_7740(&r2, c1, t);
-    pl_7740(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DAA88 - t) + *c1 * t;
     w->v14(0x46, &r0);
 }
 #else
@@ -1770,21 +1734,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087740);
 #endif
 
 #if FW_VERSION == 100
-struct V4_77E0 { float x, y, z, w; };
-struct B_77E0 { char pad[0x380]; V4_77E0 c0, c1; };
-struct W_77E0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_77E0 *); };
+struct B_77E0 { char pad[0x380]; vec4 c0, c1; };
+struct W_77E0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_77E0 { char pad[0x1E8]; W_77E0 *w; };
-extern "C" V4_77E0 *ml_77E0(V4_77E0 *, const V4_77E0 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_77E0 *pl_77E0(V4_77E0 *, const V4_77E0 *, const V4_77E0 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_000877E0(Oo_77E0 *o, float *a, int, B_77E0 *b);
 extern "C" void func_000877E0(Oo_77E0 *o, float *a, int, B_77E0 *b) {
-    V4_77E0 r0, r1, r2;
-    V4_77E0 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_77E0 *w = o->w;
     float t = a[4];
-    ml_77E0(&r1, &b->c0, D_000DAA8C - t);
-    ml_77E0(&r2, c1, t);
-    pl_77E0(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DAA8C - t) + *c1 * t;
     w->v14(0x47, &r0);
 }
 #else
@@ -1792,21 +1750,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000877E0);
 #endif
 
 #if FW_VERSION == 100
-struct V4_7880 { float x, y, z, w; };
-struct B_7880 { char pad[0x340]; V4_7880 c0, c1; };
-struct W_7880 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, V4_7880 *); };
+struct B_7880 { char pad[0x340]; vec4 c0, c1; };
+struct W_7880 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(int, vec4 *); };
 struct Oo_7880 { char pad[0x1E8]; W_7880 *w; };
-extern "C" V4_7880 *ml_7880(V4_7880 *, const V4_7880 *, float) __asm__("_ZmlRK4vec4f");
-extern "C" V4_7880 *pl_7880(V4_7880 *, const V4_7880 *, const V4_7880 *) __asm__("_ZplRK4vec4S1_");
 extern "C" void func_00087880(Oo_7880 *o, float *a, int, B_7880 *b);
 extern "C" void func_00087880(Oo_7880 *o, float *a, int, B_7880 *b) {
-    V4_7880 r0, r1, r2;
-    V4_7880 *c1 = &b->c1;
+        vec4 *c1 = &b->c1;
     W_7880 *w = o->w;
     float t = a[4];
-    ml_7880(&r1, &b->c0, D_000DAA90 - t);
-    ml_7880(&r2, c1, t);
-    pl_7880(&r0, &r1, &r2);
+    vec4 r0 = b->c0 * (D_000DAA90 - t) + *c1 * t;
     w->v14(0x48, &r0);
 }
 #else
