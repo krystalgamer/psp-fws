@@ -103,6 +103,7 @@ s32 func_00027044(s32 arg0) {
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011848);
 
 // symbol: func_000118C0
+
 s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
     return PhAddItemEx(a, b, c, q, 0, cb, x, f);
 }
@@ -110,6 +111,7 @@ s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
 
 // symbol: func_0001036C
+
 s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
     return PhAddItemCb(a, b, c, q, (void *) PhItemCb124CC, x, f);
 }
@@ -126,6 +128,7 @@ static inline Quad ZeroQuad() {
     return q;
 }
 s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) __asm__("func_00011C94");
+
 s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) {
     if (o == NULL) {
         return 0;
@@ -149,6 +152,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
 
 // symbol: func_00012168
 paf::ImageExtent PhFitExtent(paf::ImageExtent src, paf::ImageExtent dst, bool fit) __asm__("func_00012168");
+
 paf::ImageExtent PhFitExtent(paf::ImageExtent src, paf::ImageExtent dst, bool fit) {
     bool wide = src.h * dst.w < src.w * dst.h;
 
@@ -171,6 +175,7 @@ s32 func_00012230(void *arg0, s32 arg1) {
 __asm__("_ZN8PhJobBufD1Ev = func_000127FC\n");
 
 // symbol: func_00010C18
+
 void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) {
     PhJobForget(job);
     if (r == 0 && q->cb != 0) {
@@ -185,8 +190,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024520);
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024538);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024550);
-
-
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_00024568);
 
@@ -204,7 +207,6 @@ __asm__(".globl _ZTV11PhItemTask1\n_ZTV11PhItemTask1 = D_00024588 - 8\n"
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245B8);
 
-
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245C0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00FC54", D_000245D0);
@@ -216,6 +218,7 @@ s32 func_00012680(void) {
 }
 
 /* the C2/C1 pair */
+
 PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), unk18(o.unk18), unk1C(o.unk1C) {
     name = new char[sce_paf_private_strlen((s32) o.name) + 1];
     PhotoStrcpy(name, o.name);
@@ -242,16 +245,4 @@ void func_000127FC(s32 *arg0) {
         operator delete[]((void *) (temp_v0));
     }
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012838);
-
-/* this TU's globals; the static initialization (func_00012978, called by _GLOBAL__I/_D
-   func_00012A48/func_00012A68 from .ctors/.dtors) constructs the string and the two containers (the tree's
-   ctor/dtor are C-named functions) */
-__asm__(".globl _ZN6PhTreeC1ERK11PhTreeAlloc\n_ZN6PhTreeC1ERK11PhTreeAlloc = func_0001366C\n"
-        ".globl _ZN6PhTreeD1Ev\n_ZN6PhTreeD1Ev = func_00013694\n");
-Str_0000389C D_00025540(D_000245D0);
-PhTree D_0002554C;
-Arr_0001362C D_00025558;
-void *D_00024738;
 #endif

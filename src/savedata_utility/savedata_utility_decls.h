@@ -3347,7 +3347,7 @@ void func_00016A44(s32 arg0, s32 arg1);
 s32 func_00016A78(Class_00025348 *o, s32 id);
 s32 func_00016AD8(s32 fd, SfFile **out);
 void *func_00016C7C(Class_00025348 *o, s32 idx);
-s32 func_00016CE0(s32);
+void *func_00016CE0(Class_00024FA8 *o);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
 void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg);

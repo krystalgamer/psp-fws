@@ -58,6 +58,8 @@ segments:
       - [0x34DC, c, photo_plugin_00345C]
       - [0x4178, c, photo_plugin_017178]
       - [0xFCD4, c, photo_plugin_00FC54]
+      - [0x11084, c, photo_plugin_012838]
+      - [0x111C4, c, photo_plugin_012978]
       - [0x112D4, c, photo_plugin_011254]
       - [0x16B34, c, photo_plugin_016AB4]
       - [0x16E34, c, photo_plugin_016DB4]
@@ -87,7 +89,7 @@ segments:
       - { start: 0x21CF8, type: rodata, name: ctors, linker_section: .ctors }
       - { start: 0x21CFC, type: .rodata, name: photo_plugin, linker_section: .ctors }
       - { start: 0x21D00, type: .rodata, name: photo_plugin_017178, linker_section: .ctors }
-      - { start: 0x21D04, type: .rodata, name: photo_plugin_00FC54, linker_section: .ctors }
+      - { start: 0x21D04, type: .rodata, name: photo_plugin_012978, linker_section: .ctors }
       - { start: 0x21D08, type: rodata, name: ctors_21D08, linker_section: .ctors }
       - { start: 0x21D0C, type: .rodata, name: photo_plugin_01B53C, linker_section: .ctors }
       - { start: 0x21D10, type: .rodata, name: photo_plugin_01C544, linker_section: .ctors }
@@ -96,7 +98,7 @@ segments:
       - { start: 0x21D1C, type: rodata, name: dtors, linker_section: .dtors }
       - { start: 0x21D20, type: .rodata, name: photo_plugin, linker_section: .dtors }
       - { start: 0x21D24, type: .rodata, name: photo_plugin_017178, linker_section: .dtors }
-      - { start: 0x21D28, type: .rodata, name: photo_plugin_00FC54, linker_section: .dtors }
+      - { start: 0x21D28, type: .rodata, name: photo_plugin_012978, linker_section: .dtors }
       - { start: 0x21D2C, type: rodata, name: dtors_21D2C, linker_section: .dtors }
       - { start: 0x21D30, type: .rodata, name: photo_plugin_01B53C, linker_section: .dtors }
       - { start: 0x21D34, type: .rodata, name: photo_plugin_01C544, linker_section: .dtors }
@@ -129,7 +131,7 @@ segments:
       - { start: 0x246F0, type: bss, vram: 0x24670, name: bss_24670 }
       - { start: 0x246F0, type: .bss, vram: 0x2468C, name: photo_plugin }
       - { start: 0x246F0, type: .bss, vram: 0x246A4, name: photo_plugin_017178 }
-      - { start: 0x246F0, type: .bss, vram: 0x24710, name: photo_plugin_00FC54 }
+      - { start: 0x246F0, type: .bss, vram: 0x24710, name: photo_plugin_012978 }
       - { start: 0x246F0, type: bss, vram: 0x2473C, name: bss_2473C }
       - { start: 0x246F0, type: .bss, vram: 0x248D0, name: photo_plugin_01B53C }
       - { start: 0x246F0, type: bss, vram: 0x248E8, name: bss_248E8 }

@@ -223,7 +223,32 @@ INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001B948);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_000154EC);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001BA70);
+s32 func_0001BA70(const char *path, s32 buf, s32 size) {
+    s32 sz;
+    s32 r;
+    s32 fd;
+    r = func_00017D48(path, &sz);
+    if (r < 0) {
+        return r;
+    }
+    if (sz == 0) {
+        return 0x80082009;
+    }
+    if (__builtin_expect((u32) size < (u32) sz, 1)) {
+        return 0x8008400D;
+    }
+    fd = sceIoOpen((void *) path, 1, 0x124);
+    if (fd < 0) {
+        return fd;
+    }
+    r = sceIoRead(fd, (void *) buf, sz);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    sceIoClose(fd);
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015654);
 
