@@ -84,7 +84,22 @@ s32 func_0001B920(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001B96C);
+extern "C" s32 func_0001B96C(char *arg0) {
+    s32 r;
+    if (func_0001BA54(arg0) != 0) {
+        sce_paf_private_strcpy(*(char **)(arg0 + 0x408), arg0 + 4);
+        s8 *t = sce_paf_private_strrchr(*(s32 *)(arg0 + 0x408), 0x2F);
+        if (t != 0) {
+            *t = 0;
+            r = *(s32 *)(arg0 + 0x408);
+        } else {
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 s32 func_0001B9C4(void) {
     return func_0001B800() != 0;
