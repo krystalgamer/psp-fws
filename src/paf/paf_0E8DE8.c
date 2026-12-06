@@ -33,7 +33,6 @@ void func_000E8E40(void) {
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E8E98);
 
-
 void func_000E92F8(void) {
     if (D_0017633C->f04 == 0) {
         D_00176156 = 3;
@@ -65,6 +64,7 @@ extern s16 D_00176302;
 extern u16 D_0017631E;
 extern u16 D_0017810E;
 extern u8 D_00178112;
+
 void func_000E9414(void) {
     D_0017631E = D_00176302;
     if (D_0017810E & 8) {
@@ -118,6 +118,7 @@ extern s16 D_0017613A;
 extern s16 D_0017616E;
 extern s16 D_00177EA6;
 extern u16 D_0017810E;
+
 s16 func_000E999C(void) {
     s16 sp0;
 
@@ -150,6 +151,7 @@ block_10:
 }
 
 extern u8 D_00178111;
+
 void func_000E9AC8(void) {
     s16 sp0;
     s16 sp2;
@@ -189,8 +191,45 @@ s32 func_000E9E30(s16 a) {
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9E70);
 
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000E9FF4);
-
+void func_000E9FF4(s16 mode, u8 *s, s16 n, s16 m) {
+    s16 i;
+    s16 len;
+    u8 ch;
+    s16 cnt;
+    s16 kind;
+    s16 delta;
+    len = n;
+    cnt = 0;
+    for (i = 0;; i++) {
+        if (i >= len) break;
+        ch = s[i];
+        kind = 0;
+        if (!func_000FB2DC_kr(ch)) {
+            delta = 0x20;
+            if (ch >= 0x61 && ch <= 0x7A) kind = 1;
+            else if (ch >= 0x41 && ch <= 0x5A) kind = 2;
+            if (kind) cnt++;
+        } else {
+            i++;
+            delta = 0x21;
+            if (ch == 0x82) {
+                ch = s[i];
+                if (ch >= 0x81 && ch <= 0x9A) kind = 1;
+                else if (ch >= 0x60 && ch <= 0x79) kind = 2;
+                if (kind) cnt++;
+            } else {
+                continue;
+            }
+        }
+        if (mode == 2 || (mode == 3 && cnt != 1)) {
+            if (kind == 2) ch += delta;
+            s[i] = ch;
+        } else if (mode == 1 || (mode == 3 && cnt == 1)) {
+            if (kind == 1) ch -= delta;
+            s[i] = ch;
+        }
+    }
+}
 
 void func_000EA290(s16 arg0) {
     s16 sp2;
@@ -213,7 +252,6 @@ void func_000EA290(s16 arg0) {
     D_00176156 = 1; func_000FA4F4();
 }
 
-
 s32 func_000EA3B0(s16 arg0) {
     s32 sp4;
 
@@ -231,7 +269,6 @@ s32 func_000EA3B0(s16 arg0) {
     }
     return sp4;
 }
-
 
 void func_000EA454(void) {
     if (func_000EA3B0(D_0017633C->f04) == -1) {
@@ -251,6 +288,7 @@ struct W122 { u8 p[0xA]; union { s16 f; u16 uf; }; };
 extern struct W122 D_00177CD0;
 extern s16 D_0017810A;
 void func_000EA4EC(void);
+
 void func_000EA4EC(void) {
     u16 sp0;
 
@@ -280,7 +318,6 @@ INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA6B8);
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA80C);
 
-
 void func_000EAA20(void) {
     s16 sp0;
 
@@ -305,80 +342,4 @@ void func_000EADC4(void) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EAE18);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EAFAC);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EB148);
-
-INCLUDE_RODATA("nonmatchings/paf_0E8DE8", D_0019EE58);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EB1C8);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EB2CC);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EB370);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EB4C4);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EB698);
-
-
-void func_000EBC80(void) {
-    u16 sp0;
-    u16 sp2;
-
-    sp0 = D_0017613E;
-    if ((s16) D_0017613E != 0) {
-        D_0017616C = 1;
-    }
-    if (!(D_0017810E & 4) && ((s16) D_0017613E == D_00177EA6)) {
-
-    } else {
-        func_000F0628();
-    }
-    if ((s16) D_0017613E != 0) {
-        sp2 = D_0017613C;
-        D_0017613C = D_0017613A; D_0017613E = func_000F0FCC((s16) D_0017613E); func_000F0008();
-        D_0017613C = sp2;
-    }
-    if ((s16) D_0017613E != 0) {
-        D_0017616C = 1;
-    }
-    if (((s16) D_0017613A == 0) && ((s16) D_0017613E == D_00177EA6)) {
-        func_000F0628();
-    }
-    if ((s16) sp0 != (s16) D_0017613E) {
-        func_000EF4D8((s16) D_0017613E);
-    }
-    if ((D_00177EA6 == 0) && ((s16) D_0017613A == 0)) {
-        D_00176156 = 0; func_000EF684_v100();
-    }
-    func_000FA4F4();
-}
-
-
-void func_000EBE00_d(s32 arg0) __asm__("func_000EBE00");
-void func_000EBE00_d(s32 arg0) {
-
-    if ((D_0017613E == D_00177EA6) && (D_0017613C == D_0017613A)) {
-        return;
-    }
-    if (*(s16 *)&D_0017616C != 0) {
-        func_000EF4D8(D_0017613E);
-    }
-    func_000F0628();
-    func_000F0008();
-    if (arg0 != 0) {
-        while (D_0017613E < D_00177EA6) {
-            func_000F0008();
-        }
-    }
-    if ((D_0017613A == 0) && (D_0017613E == D_00177EA6)) {
-        func_000F0628();
-    }
-    if ((D_00177EA6 == 0) && (D_0017613A == 0)) {
-        D_00176156 = 0;
-    }
-    func_000FA4F4();
-}
 #endif

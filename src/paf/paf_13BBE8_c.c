@@ -686,11 +686,83 @@ s32 func_00105DE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105E60);
+typedef struct W86W W86W; struct W86W { u8 p[7]; u8 n; u8 d[0x34]; u8 *f; };
+typedef struct W86A W86A; struct W86A { W86W ec[2]; u8 pad; u8 n; };
+
+extern "C" s32 func_00105E60(W86A *a, u8 *b, u32 c) {
+    W86W *p;
+    u8 *q;
+    u32 i;
+    u32 off;
+    u8 len;
+    s32 r;
+    off = 0;
+    for (i = 0; i < a->n; i++) {
+        p = &a->ec[i];
+        q = p->f;
+        if (q == 0) break;
+        if (*q & 0x10) {
+            if (c - off < p->n) {
+                r = 0;
+                goto end;
+            }
+            if (((s32(*)(u8 *,u8 *,u32))func_00105748)(b + off, p->d, p->n) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + p->n;
+        } else {
+            len = p->n;
+            if (c - off < len) {
+                r = 0;
+                goto end;
+            }
+            if (((s32(*)(u8 *,u8 *,u32))func_00105748)(b + off, (u8 *)((*q & 0xF) + (s32)q + 1), len) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + len;
+        }
+    }
+    r = off == c;
+end:
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106024);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001066C4);
+typedef struct W74G W74G; struct W74G { u8 h[4]; u8 p[3]; u8 d[0x35]; u8 *f; };
+typedef struct W74H W74H; struct W74H { W74G e[2]; u8 pad; u8 n; };
+
+extern "C" s32 func_001066C4(W74H *a, u8 *buf) {
+    u32 i;
+    u32 j;
+    s32 pos = 0;
+    W74G *e;
+    s32 len;
+    u8 *s;
+
+    for (i = 0; i < a->n; i++) {
+        e = &a->e[i];
+        for (j = 0;; j++) {
+            if (!(j < 3)) break;
+            if (e->p[j] == 0) break;
+            if (buf) buf[pos] = e->p[j];
+            pos++;
+        }
+        if (j >= 3) {
+            s = e->f;
+            if (s == 0) return -1;
+            len = *s & 0xF;
+            if (len != 0) {
+                if (buf) func_001056C4(buf + pos, s + 1, len);
+                pos += len;
+            }
+        }
+    }
+    if (buf) buf[pos] = 0;
+    return pos;
+}
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00106878);
 #endif
