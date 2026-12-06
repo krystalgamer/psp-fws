@@ -359,6 +359,7 @@ public:
 /* vtable _ZTV14Class_00041F08 is data (vptr = label - 8 + 8) */
 class Class_00041F08 : public Class_00042AE0 {
 public:
+    Class_00041F08(s32 arg1);
     virtual ~Class_00041F08();
 };
 #endif
@@ -2546,6 +2547,7 @@ void _ZN14Class_00042760D0Ev(s32 **arg0);
 void _ZN14Class_00042760D1Ev(s32 **arg0);
 void _ZN14Class_00042AC0C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_000426E8C1Ei(s32 arg0, s32 arg1);
+void _ZN14Class_00041F08C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00042AC0D0Ev(s32 **arg0);
 void _ZN14Class_00042AC0D1Ev(s32 **arg0);
 void _ZN14Class_00042AC0D2Ev(s32 **arg0);

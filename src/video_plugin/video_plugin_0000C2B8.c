@@ -923,21 +923,14 @@ s32 func_0000FE78(s32 arg0) {
     var_v0 = D_00045A90;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000FF1C((s32 *) temp_v0, arg0);
+        _ZN14Class_00041F08C1Ei(temp_v0, arg0);
         D_00045A90 = temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
 }
 
-void func_0000FEDC(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00041E30, 0x1, 0x1);
-    a[0] = (s32)&D_00041F08;
-}
-
-void func_0000FF1C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00041E30, 0x1, 0x1);
-    a[0] = (s32)&D_00041F08;
+Class_00041F08::Class_00041F08(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00041E30, 1, 1) {
 }
 
 void func_0000FF5C(void **a) { void **p = (void **)*a; M2C_FIELD(a, s32 *, 0x14) = 0; typedef void (*F)(void *); F f = (F)p[2]; f(a); }
