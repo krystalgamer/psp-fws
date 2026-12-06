@@ -3769,7 +3769,23 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025B74);
 
 s32 func_00025C0C(void *a) { void *p = M2C_FIELD(a, void **, 4); s32 r = 0; if (p) { r = M2C_FIELD(p, s32 *, 0x34); } return r; }
 
+#if FW_VERSION == 100
+struct E25 { s32 key; };
+struct L25 { s32 p0; s32 count; };
+struct A25 { u8 pad[8]; u8 *m8; };
+static inline L25 *lst25(A25 *a) { return (L25 *)(a->m8 + 0x20); }
+extern "C" void **func_00025C24(A25 *a, s32 key) {
+    s32 i;
+    for (i = 0; i < lst25(a)->count; ) {
+        void **p = func_00025EAC(lst25(a), i);
+        i++;
+        if (((E25 *)*p)->key == key) return p;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025C24);
+#endif
 
 s32 func_00025CAC(s32 arg0) {
     return M2C_FIELD(arg0, s32 *, 8) + 0x2C;

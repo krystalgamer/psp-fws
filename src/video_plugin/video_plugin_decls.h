@@ -2995,7 +2995,7 @@ void func_00015B74(s32 arg0);
 void func_00015B74_a(s32, s32, s32, s32) __asm__("func_00015B74");
 M2C_UNK func_00015B90(s32, s32, M2C_UNK, M2C_UNK);
 M2C_UNK func_00015D6C(s32, s32, M2C_UNK, M2C_UNK);
-M2C_UNK func_00015E88(s32, s32, M2C_UNK, M2C_UNK);
+void func_00015E88(s32, s32, M2C_UNK, M2C_UNK);
 s32 func_00015F14(s32);
 s32 func_00015FE8(s32);
 void func_00016384(void *arg0, s32 arg1, void *arg2);
