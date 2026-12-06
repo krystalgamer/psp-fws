@@ -565,78 +565,11 @@ void func_0002423C(s32 arg0, M2C_UNK arg1) {
 Class_000535A0::~Class_000535A0() {
 }
 
-void func_000242A8(struct Unk_func_000242A8_0 *arg0) {
-    arg0->unk0 = &D_00053668;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
+Class_00053668_2::Class_00053668_2() {
+    this->unk4 = 0;
+    this->unk8 = 0;
 }
 
-void func_000242C0(struct Unk_func_000242C0_0 *arg0) {
-    arg0->unk0 = &D_00053668;
-    arg0->unk4 = 0;
-    arg0->unk8 = 0;
-}
-
-#if FW_VERSION >= 350
-void func_000242D8(struct Unk_func_000242D8_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_000242D8_var_v0 *var_v0;
-
-    arg0->unk0 = &D_00053668;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    scePaf_6261C0A5((s32) var_v0);
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-#else
-void func_000242D8(struct Unk_func_000242D8_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_000242D8_var_v0 *var_v0;
-
-    arg0->unk0 = &D_00053668;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    operator delete((void *) ((s32) var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION >= 350
-void func_00024330(struct Unk_func_00024330_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_00024330_var_v0 *var_v0;
-
-    arg0->unk0 = &D_00053668;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    scePaf_6261C0A5((s32) var_v0);
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-#else
 Class_00053668_2::~Class_00053668_2() {
     void *temp_s0;
     struct Unk_func_00024330_var_v0 *var_v0;
@@ -654,29 +587,6 @@ Class_00053668_2::~Class_00053668_2() {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 350
-void func_00024388(struct Unk_func_00024388_0 *arg0) {
-    void *temp_s0;
-    struct Unk_func_00024388_var_v0 *var_v0;
-
-    arg0->unk0 = &D_00053668;
-    if (arg0->unk4 != 0) {
-        var_v0 = arg0->unk8;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->unk8;
-                if (var_v0 != NULL) {
-                    scePaf_6261C0A5((s32) var_v0);
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    scePaf_6261C0A5((s32) arg0);
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/video_main_plugin_021A6C", func_000243F4);
 
