@@ -33,6 +33,7 @@ public:
     int HandleKeycodeEvent(paf::PhEvent*);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     int DoCallBack(int, paf::PhEvent*);
+    int IsCallBack(int);
 };
 }
 namespace paf {
@@ -2441,6 +2442,7 @@ extern s32 D_00045A90;
 extern s32 D_00045A94;
 extern s32 D_00045A98;
 extern s32 D_00045AA4;
+extern s32 D_00045AA8;
 extern s32 D_00045AAC;
 extern void *D_00045AB0;
 extern s32 D_00045AB4;
@@ -2953,7 +2955,7 @@ void func_0001121C(void *arg0);
 void func_000112A8(void *arg0);
 void func_000112DC(void *arg0);
 void func_00011524(void);
-s32 func_0001159C(s32, M2C_UNK, M2C_UNK);
+s32 func_0001159C(s32, u8, s32);
 void func_000116B4(void);
 void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00011774(s32, s32, s32);
@@ -3055,7 +3057,7 @@ M2C_UNK func_00016C04(...);
 s32 func_00016DBC(s32, s32, s32, s32, s32);
 s32 func_00016F3C(s32);
 s32 func_000171C8(s32);
-s32 func_0001735C(s32, s32);
+void func_0001735C(s32, s32);
 void func_000174A8(void *arg0);
 s32 func_000176D8(void);
 void func_000176E0(void);
@@ -4362,5 +4364,24 @@ struct VObj1FF50 {
 };
 struct Q1FF50 { u8 pad0[0x768]; VObj1FF50 *obj; };
 #endif
+
+/* a view-page controller: lazily opens its page (view/page) and activates it */
+struct PageCtl {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    paf::View *view;
+    s32 w8;
+    void *page;
+    bool opened;
+    u8 p11[3];
+    s32 w14;
+    bool b18;
+    u8 p19[7];
+    s32 w20;
+};
 
 #endif

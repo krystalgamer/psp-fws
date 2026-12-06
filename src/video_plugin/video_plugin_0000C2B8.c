@@ -947,7 +947,37 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010160);
 
 extern "C" void func_00010390(s32 a, s32 b) { void *r = (void *)func_00010DB8(a); if (r) func_00010F58((s32)r, b); }
 
+#if FW_VERSION == 100
+typedef void (*PhCB)(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_00010160(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_000103C8(paf::View *view, void *name) {
+    if (D_00045A94 == 0) {
+        PageCtl *o = (PageCtl *)D_00045A80;
+        if (o != 0) {
+            if (!o->opened) {
+                if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+                o->opened = 1;
+                o->v3();
+            }
+            if (o->b18) {
+                if (func_000171C8((s32)o) == 0) {
+                    o->v5();
+                    if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+                }
+            }
+        }
+    }
+    D_00045A94++;
+    paf::PhHandler *h = (paf::PhHandler *)view->PageRoot(name);
+    if (h != 0) {
+        if (h->IsCallBack(0x80001) == 0) h->SetCallBack(0x80001, (PhCB)func_00010128, 0);
+        h->SetCallBack(0x10001, func_00010160, 0);
+        h->SetCallBack(0x10002, (PhCB)func_00010390, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000103C8);
+#endif
 
 void func_00010550(void) {
     s32 temp_s0;
@@ -1158,9 +1188,55 @@ void func_000112DC(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011350);
+#if FW_VERSION == 100
+struct Q11B78;
+extern "C" void func_00011B78(Q11B78 *);
+extern "C" s32 func_00011AB4(void *, s32, s32, s32);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00011350(void) {
+    PageCtl *o = (PageCtl *)D_00045AA8;
+    if (o != 0) {
+        if (!o->opened) {
+            if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+            o->opened = 1;
+            o->v3();
+        }
+        if (o->b18) {
+            if (func_000171C8((s32)o) == 0) {
+                o->v5();
+                if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+            }
+        }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011350);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_000349AC(s32);
+extern "C" void func_00011418(void) {
+    PageCtl *o = (PageCtl *)D_00045AB4;
+    if (o != 0) {
+        if (!o->opened) {
+            if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+            o->opened = 1;
+            o->v3();
+        }
+        if (o->b18) {
+            if (func_000171C8((s32)o) == 0) {
+                o->v5();
+                if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+            }
+        }
+        func_000349AC(D_00045AB4);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011418);
+#endif
 
 void func_000114F0(void) {
     int p = (int)D_00045AB4;
@@ -1185,7 +1261,30 @@ extern "C" void func_00011558(s32 a0) {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_0001159C(s32 a0, u8 a1, s32 a2) {
+    s32 r = (s32)D_00045AAC;
+    if (r != 0) {
+        func_00011B78((Q11B78 *)r);
+        PageCtl *o = (PageCtl *)D_00045AAC;
+        if (!o->opened) {
+            if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+            o->opened = 1;
+            o->v3();
+        }
+        if (o->b18) {
+            if (func_000171C8((s32)o) == 0) {
+                o->v5();
+                if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+            }
+        }
+        r = func_00011AB4((void *)D_00045AAC, a0, a1, a2);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001159C);
+#endif
 
 void func_000116B4(void) {
     int p = (int)D_00045AAC;
@@ -1213,7 +1312,31 @@ void func_0001172C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00034F20(void *, s32, s32, s32);
+s32 func_00011774(s32 a0, s32 a1, s32 a2) {
+    s32 r = (s32)D_00045AB0;
+    if (r != 0) {
+        func_000350A0((u8 *)r);
+        PageCtl *o = (PageCtl *)D_00045AB0;
+        if (!o->opened) {
+            if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+            o->opened = 1;
+            o->v3();
+        }
+        if (o->b18) {
+            if (func_000171C8((s32)o) == 0) {
+                o->v5();
+                if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+            }
+        }
+        r = func_00034F20((void *)D_00045AB0, a0, a1, a2);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011774);
+#endif
 
 s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = M2C_FIELD(D_00045AB0, s32 *, 0x28); } return r; }
 
@@ -1370,7 +1493,26 @@ s32 func_00011C64(void *arg0) {
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00011CA8(void) {
+    PageCtl *o = (PageCtl *)D_00045AA4;
+    if (o != 0) {
+        if (!o->opened) {
+            if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+            o->opened = 1;
+            o->v3();
+        }
+        if (o->b18) {
+            if (func_000171C8((s32)o) == 0) {
+                o->v5();
+                if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011CA8);
+#endif
 
 void func_00011D70(void) {
     int p = (int)D_00045AA4;
@@ -1841,11 +1983,55 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000144B8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014684);
 
+#if FW_VERSION == 100
+struct PageCtl94 : PageCtl {
+    u8 p24[0x94 - 0x24];
+    u8 b94;
+};
+extern "C" void func_00014A1C(PageCtl *);
+extern "C" void func_00014948(s32 a0) {
+    PageCtl94 *o = (PageCtl94 *)a0;
+    o->b94 = 0;
+    func_0001735C((s32)o, 0);
+    if (!o->opened) {
+        if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+        o->opened = 1;
+        o->v3();
+    }
+    if (o->b18) {
+        if (func_000171C8((s32)o) == 0) {
+            o->v5();
+            if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+        }
+    }
+    func_00014A1C(o);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014948);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014A1C);
 
+#if FW_VERSION == 100
+extern "C" void func_00014BA4(s32 a0) {
+    PageCtl94 *o = (PageCtl94 *)a0;
+    o->b94 = o->opened;
+    func_0001735C((s32)o, 1);
+    if (!o->opened) {
+        if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+        o->opened = 1;
+        o->v3();
+    }
+    if (o->b18) {
+        if (func_000171C8((s32)o) == 0) {
+            o->v5();
+            if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00014BA4);
+#endif
 
 void func_00014C70(void) {
 
@@ -2821,9 +3007,67 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001A690);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001A770);
 
+#if FW_VERSION == 100
+struct DevInfoA { s32 w0, w4, w8, wC; };
+struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
+struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+struct DevInfoDev;
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+struct DevInfoDev { DevInfoVt *vt; };
+extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
+    DevInfoA a;
+    DevInfoB b;
+    d->vt->f0AC(d);
+    d->vt->f0F8(d, &a);
+    d->vt->f0F0(d, &b);
+    d->vt->f0B0(d);
+    out->w0 = a.w8;
+    out->w4 = a.wC;
+    out->w8 = ((b.w0 << 8) & 0xFF00) | b.b4;
+    out->wC = ((b.w8 << 8) & 0xFF00) | b.bC;
+    out->w10 = 0;
+    if (b.w10 == 1) {
+        switch (b.w14) {
+        case 0: out->w10 = 2; break;
+        case 1: out->w10 = 3; break;
+        case 2: out->w10 = b.w10; break;
+        }
+    }
+    out->w14 = ((b.w18 << 8) & 0xFF00) | b.b1C;
+    out->w18 = 0;
+    if (b.w20 == 1) out->w18 = b.w20;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001A99C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
+    DevInfoA a;
+    DevInfoB b;
+    d->vt->f0AC(d);
+    d->vt->f0F8(d, &a);
+    d->vt->f0F0(d, &b);
+    d->vt->f0B0(d);
+    out->w0 = a.w8;
+    out->w4 = a.wC;
+    out->w8 = ((b.w0 << 8) & 0xFF00) | b.b4;
+    out->wC = ((b.w8 << 8) & 0xFF00) | b.bC;
+    out->w10 = 0;
+    if (b.w10 == 1) {
+        switch (b.w14) {
+        case 0: out->w10 = 2; break;
+        case 1: out->w10 = 3; break;
+        case 2: out->w10 = b.w10; break;
+        }
+    }
+    out->w14 = ((b.w18 << 8) & 0xFF00) | b.b1C;
+    out->w18 = 0;
+    if (b.w20 == 1) out->w18 = b.w20;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001AAC8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001ABF4);
 

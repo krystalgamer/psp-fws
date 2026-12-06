@@ -551,7 +551,25 @@ void func_00000848(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = 1;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00000854(s32 a0) {
+    PageCtl *o = (PageCtl *)a0;
+    o->w20 = 0;
+    if (!o->opened) {
+        if (o->view != 0 && o->page != 0) o->view->PageOpen(o->page, 0, 0);
+        o->opened = 1;
+        o->v3();
+    }
+    if (o->b18) {
+        if (func_000171C8((s32)o) == 0) {
+            o->v5();
+            if (o->view != 0 && o->page != 0) o->view->PageActivate(o->page);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000854);
+#endif
 #endif
 
 #if FW_VERSION == 100
