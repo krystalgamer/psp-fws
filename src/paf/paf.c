@@ -2609,7 +2609,7 @@ extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -2624,7 +2624,6 @@ extern "C" s32 func_0000CEF4(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -2673,7 +2672,7 @@ extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     u32 key;
     u32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(u32 *) arg1;
@@ -2688,7 +2687,6 @@ extern "C" s32 func_0000CF90(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
@@ -2836,7 +2834,7 @@ extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
     s32 key;
     s32 k;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         key = *(s32 *) arg1;
@@ -2851,7 +2849,6 @@ extern "C" s32 func_0000D4EC(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else

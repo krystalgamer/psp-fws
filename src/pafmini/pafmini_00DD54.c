@@ -5554,7 +5554,7 @@ static inline bool lt2BDD8(const s32 &a, const s32 &b) {
 }
 extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
     void *n = *arg0;
-    s32 pad;
+    s32 pad[2];
 
     if (n != 0) {
         do {
@@ -5567,7 +5567,6 @@ extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
     return 0;
 }
 #else
