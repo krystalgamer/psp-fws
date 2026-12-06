@@ -114,13 +114,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV16Class_0005D138_2 is data (vptr = label - 8 + 8) */
-class Class_0005D138_2 {
-public:
-    virtual ~Class_0005D138_2();
-};
-#endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
@@ -251,7 +244,36 @@ public:
 /* vtable _ZTV14Class_0005E098 is data (vptr = label - 8 + 8) */
 class Class_0005E098 {
 public:
+#if FW_VERSION == 100
+    Class_0005E098(const char *name);
+#endif
+
     virtual ~Class_0005E098();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_0005D138_2 is data (vptr = label - 8 + 8) */
+class Class_0005D138_2 {
+public:
+#if FW_VERSION == 100
+    Class_0005D138_2();
+    virtual ~Class_0005D138_2();
+    u8 unk4;
+    u8 unk5;
+    u8 pad6[6];
+    Class_0005E088 evfA;
+    s32 evfAId;
+    Class_0005E098 semaA;
+    s32 semaAId;
+    Class_0005E088 evfB;
+    s32 evfBId;
+    Class_0005E098 semaB;
+    s32 semaBId;
+    u8 unk2C;
+#else
+    virtual ~Class_0005D138_2();
+#endif
 };
 #endif
 
@@ -6314,8 +6336,10 @@ void func_00026E30(s32 *arg0);
 void func_00051580(s32 *arg0);
 void func_00050708(void *arg0);
 void func_000515B8(s32 *arg0);
+#if FW_VERSION != 100
 s32 func_0002DAEC(s32 *arg0, const char *arg1);
 s32 func_0002DB38(s32 *arg0, const char *arg1);
+#endif
 void func_0002DB84(s32 *arg0, s32 *arg1);
 void func_0002DBA0(s32 *arg0, s32 *arg1);
 extern char D_00060EF0[];

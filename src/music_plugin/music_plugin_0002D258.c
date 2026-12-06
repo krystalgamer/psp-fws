@@ -70,16 +70,10 @@ s32 func_0002DAB0(s32 *arg0) {
     return r;
 }
 
-s32 func_0002DAEC(s32 *arg0, const char *arg1) {
-    arg0[0] = (s32) &D_0005E098;
-    arg0[1] = sceKernelCreateSema(arg1, 0x100, 1, 1, 0);
-    return *(volatile s32 *) &arg0[1];
-}
-
-s32 func_0002DB38(s32 *arg0, const char *arg1) {
-    arg0[0] = (s32) &D_0005E098;
-    arg0[1] = sceKernelCreateSema(arg1, 0x100, 1, 1, 0);
-    return *(volatile s32 *) &arg0[1];
+Class_0005E098::Class_0005E098(const char *name) {
+    volatile s32 *sema = (volatile s32 *) ((char *) this + 4);
+    *sema = sceKernelCreateSema(name, 0x100, 1, 1, 0);
+    (void) *sema;
 }
 
 void func_0002DB84(s32 *arg0, s32 *arg1) {
