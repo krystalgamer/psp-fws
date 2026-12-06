@@ -483,7 +483,31 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006AC4);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00005DAC(s32 x, s32 y) {
+    s32 fd = func_00013F5C((const char *) x, 0);
+    s32 neg = fd < 0;
+    s32 z = fd == 0;
+    s32 r;
+    if (z | neg) {
+        return fd;
+    }
+    r = func_000008EC(y, 0);
+    if (r < 0) {
+        func_00019DE0(fd);
+        return r;
+    }
+    r = func_00005E90(y, fd, x, 0, 0);
+    if (r < 0) {
+        func_00019DE0(fd);
+        return r;
+    }
+    func_00019DE0(fd);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005DAC);
+#endif
 
 void func_00005E74(void *arg0, s32 arg1) {
     func_00005DAC(M2C_FIELD(arg0, s32 *, 4), arg1);
@@ -558,9 +582,61 @@ err:
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000618C(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_0000641C(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_0000641C(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_0000641C(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_0000641C(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000618C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_000064D0(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_000064D0(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_000064D0(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_000064D0(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000062B0);
+#endif
 
 u32 func_000063D4(s32 arg0, void *arg1, u32 arg2) {
     s32 temp_v1;
@@ -576,9 +652,49 @@ u32 func_000063D4(s32 arg0, void *arg1, u32 arg2) {
     return var_a3;
 }
 
+#if FW_VERSION == 100
+s32 func_0000641C(s32 a, void *b, s32 type, u32 d, s32 *out) {
+    s32 tmp = 0;
+    s32 r = func_0001137C((const char *) a, type, &tmp);
+    s32 n;
+    *out = 0;
+    if (r >= 0) {
+        return 1;
+    }
+    if (r == 0x80000202 || r == 0x80010002) {
+        n = func_000063D4(a, b, d);
+        *out = n;
+        return n < 1 ? 2 : 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000641C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000064D0(s32 a, void *b, s32 type, u32 d, s32 *out) {
+    s32 tmp = 0;
+    u32 q = 0;
+    s32 r;
+    if (M2C_FIELD(b, s32 *, 0) != 0 && M2C_FIELD(b, s32 *, 8) != 0) {
+        if (func_0001137C((const char *) a, type, &tmp) < 0) {
+            *out = 0;
+        }
+    }
+    if (tmp != 0) {
+        q = (tmp + d - 1) / d;
+    }
+    r = func_000063D4(a, b, d);
+    if (r == 0) {
+        return -1;
+    }
+    *out = r - q;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000064D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000065A0);
 
@@ -1033,7 +1149,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007848);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000C370(void *o, u8 flag) {
+    void *q = M2C_FIELD(o, void **, 0x38);
+    void *p = M2C_FIELD(q, void **, 0x38);
+    Class_00025348 *c = M2C_FIELD(q, Class_00025348 **, 0x20);
+    s32 idx;
+    void *obj;
+    s32 job;
+    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    obj = func_00016C7C(c, idx);
+    if (obj == 0) {
+        return 0;
+    }
+    func_0000B978(obj, 2);
+    job = flag ? Job_Start(0, (M2C_UNK *) func_00007B20, o, -1, -1, (M2C_UNK *) func_00007E0C) : Job_Start(0, (M2C_UNK *) func_00007A34, o, -1, -1, (M2C_UNK *) func_00007E0C);
+    func_000126C0(M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x18), job);
+    M2C_FIELD(obj, s32 *, 0xC) = job;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C370);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C9EC);
@@ -1070,7 +1207,39 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C640);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00007E0C(s32 a, void *self, s32 job, s32 flag) {
+    void *q;
+    void *p;
+    s32 idx;
+    void *obj;
+    Class_00025348 *c;
+    func_00012714(M2C_FIELD(M2C_FIELD(self, void **, 0x38), void **, 0x18), job, 3);
+    q = M2C_FIELD(self, void **, 0x38);
+    if (M2C_FIELD(q, u8 *, 0x51) != 0) {
+        return;
+    }
+    if (a != 0) {
+        return;
+    }
+    c = M2C_FIELD(q, Class_00025348 **, 0x20);
+    p = M2C_FIELD(q, void **, 0x38);
+    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    obj = func_00016C7C(c, idx);
+    if (obj == 0) {
+        func_0000B978(0, 0x10);
+        return;
+    }
+    if (flag == 0) {
+        func_0000B978(obj, 8);
+    } else {
+        func_0000B978(obj, 0x10);
+    }
+    func_00004318(M2C_FIELD(self, void **, 0x38), (s32) obj);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

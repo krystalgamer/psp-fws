@@ -125,7 +125,7 @@ void func_0001732C(void *arg0, M2C_UNK arg1) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00011BDC(temp_v0);
+        ((void (*)(s32)) func_00011BDC)(temp_v0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
 
