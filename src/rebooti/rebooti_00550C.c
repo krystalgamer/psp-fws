@@ -1042,7 +1042,45 @@ s32 func_0000CA8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000CADC);
+s32 func_0000CADC(SceIoIob *iob) {
+    LFlashDev *dev = &D_0001B9B8;
+    LFlashPart *part;
+    s32 ret;
+    static const char fmtPart[28] = "lflash.c:%s:part is NULL\n";
+    static const char fmtDev[36] = "lflash.c:%s:SCE_LFLASH_ERROR_NODEV\n";
+    static const char fn[12] = "df_close";
+
+    if (iob == NULL) {
+        ret = func_0000E0CC(dev);
+        if (ret >= 0) {
+            return 0;
+        }
+        Kprintf(D_00013F98, fn, ret);
+        return ret;
+    }
+    part = iob->i_private;
+    if (part == NULL) {
+        Kprintf(fmtPart, fn);
+        return 0x80010013;
+    }
+    if (part->unk0 == 0 || !(dev->state & 1)) {
+        Kprintf(fmtDev, fn);
+        return 0x80010013;
+    }
+    if (--dev->refCount <= 0) {
+        dev->state &= ~0x1B;
+        ret = func_0000E0CC(dev);
+        if (ret < 0) {
+            Kprintf(D_00013F98, fn, ret);
+            return ret;
+        }
+    }
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+    }
+    func_0000D728(dev);
+    return 0;
+}
 
 s32 func_0000CBD8(const char *path, s32 flags, s32 mode) {
     u8 buf[16];

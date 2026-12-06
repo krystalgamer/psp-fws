@@ -123,6 +123,7 @@
   "func_0000CA8C": "s32 func_0000CA8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);",
   "func_0000CE0C": "s32 func_0000CE0C(s32 arg0);",
   "func_0000CE50": "s32 func_0000CE50(void);",
+  "func_0000E0CC": "s32 func_0000E0CC(LFlashDev *dev);",
   "func_0000F23C": "s32 func_0000F23C(LFlashSegment *seg, u32 idx);",
   "func_0000D728": "s32 func_0000D728(LFlashDev *dev);",
   "func_0000CE94": "s32 func_0000CE94(void);",

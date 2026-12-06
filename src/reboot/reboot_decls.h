@@ -131,7 +131,8 @@ typedef struct LFlashDev LFlashDev;
 /* lflash device state (D_0000EED0), reboot 1.00: at least 0x1D4 bytes (lfatfs 1.00: 0x1C8) */
 struct LFlashDev {
     u32 state; /* 0x0: bit 0 = mounted, 1 = busy, 3 = error */
-    u8 pad4[0x188];
+    u8 pad4[0x184];
+    s32 refCount; /* 0x188 */
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */
@@ -662,6 +663,7 @@ void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2);
 s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000E020(void);
 s32 func_0000E028(void);
+s32 func_0000F2F0(LFlashDev *dev);
 s32 func_00010468(LFlashSegment *seg, u32 idx);
 s32 func_0000E924(LFlashDev *dev);
 s32 func_0000E098(void);

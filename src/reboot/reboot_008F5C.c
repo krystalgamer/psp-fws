@@ -1179,7 +1179,49 @@ s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000DC9C(SceIoIob *iob) {
+    LFlashDev *dev = &D_0001D890;
+    LFlashPart *part;
+    s32 ret;
+    static const char fmtPart[28] = "lflash.c:%s:part is NULL\n";
+    static const char fmtDev[36] = "lflash.c:%s:SCE_LFLASH_ERROR_NODEV\n";
+    static const char fn[12] = "df_close";
+
+    if (iob == NULL) {
+        ret = func_0000F2F0(dev);
+        if (ret >= 0) {
+            return 0;
+        }
+        Kprintf(D_00015C64, fn, ret);
+        return ret;
+    }
+    part = iob->i_private;
+    if (part == NULL) {
+        Kprintf(fmtPart, fn);
+        return 0x80010013;
+    }
+    if (part->unk0 == 0 || !(dev->state & 1)) {
+        Kprintf(fmtDev, fn);
+        return 0x80010013;
+    }
+    if (--dev->refCount <= 0) {
+        dev->state &= ~0x1B;
+        ret = func_0000F2F0(dev);
+        if (ret < 0) {
+            Kprintf(D_00015C64, fn, ret);
+            return ret;
+        }
+    }
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+    }
+    func_0000E924(dev);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000DC9C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000DDA8(const char *path, s32 flags, s32 mode) {
