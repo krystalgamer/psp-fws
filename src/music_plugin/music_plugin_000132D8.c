@@ -349,7 +349,52 @@ extern "C" s32 func_00013BB0(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013D08);
+extern "C" s32 func_00013D08(s32 arg0, s32 arg1) {
+    s32 r;
+    switch (arg0) {
+    case -1:
+        r = 0x14;
+        break;
+    default:
+        r = 0x14;
+        break;
+    case 0:
+        switch (arg1) {
+        case 0x80E8: r = 0; break;
+        case 0xB798: r = 1; break;
+        case 0x101D0: r = 2; break;
+        case 0x16F30: r = 3; break;
+        case 0x19A28: r = 4; break;
+        case 0x203A0: r = 5; break;
+        case 0x23A50: r = 6; break;
+        case 0x2AF80: r = 7; break;
+        default: r = 0x14; break;
+        }
+        break;
+    case 1:
+        switch (arg1) {
+        case 0x7D00: r = 8; break;
+        case 0xBB80: r = 9; break;
+        case 0xFA00: r = 0xA; break;
+        case 0x2EE00: r = 0xB; break;
+        case 0x3E800: r = 0xC; break;
+        case 0x55F00: r = 0xD; break;
+        case 0x9C400: r = 0xE; break;
+        case 0xBB800: r = 0xF; break;
+        default: r = 0x14; break;
+        }
+        break;
+    case 2:
+        switch (arg1) {
+        case 0x1587B8: r = 0x10; break;
+        case 0x2EE000: r = 0x11; break;
+        case 0x465000: r = 0x12; break;
+        default: r = 0x14; break;
+        }
+        break;
+    }
+    return r;
+}
 
 extern "C" s32 func_00013EA0(s32 arg0) {
     s32 r;
