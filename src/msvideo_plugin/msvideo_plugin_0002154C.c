@@ -10,8 +10,8 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 #if FW_VERSION == 100
-void func_0002154C(s32 arg0) {
-    func_0002701C(arg0 - PAF_BASE_SIZE);
+void func_0002154C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    func_0002701C(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
 
 Class_00064AD8::~Class_00064AD8() {

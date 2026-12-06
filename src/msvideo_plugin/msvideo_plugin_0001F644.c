@@ -20,7 +20,21 @@ void func_0001F650(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00026E08);
 
+#if FW_VERSION == 100
+struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
+extern "C" void func_0001FA70(s32, s32, s32, s32, s32, s32);
+extern "C" void func_0001FB50(s32, s32, s32, s32, s32);
+void func_0002701C(s32 a, s32 b, s32 mode, void *arg) {
+    P2701C *p = (P2701C *)arg;
+    if (mode == 1) {
+        func_0001FB50(a, p->w0, p->w8, p->wC, p->b11 ^ 1);
+    } else if (mode < 2) {
+        if (mode == 0) func_0001FA70(a, p->w0, p->w4, p->w8, p->wC, p->b10);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0002701C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00027090);
 
@@ -115,7 +129,37 @@ s32 func_0001FFD8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, (PAF_BASE_SIZE + 0x60));
 }
 
+#if FW_VERSION == 100
+struct V1FFF4 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual s32 v10(s32 a, s32 b, s32 *out);
+};
+struct A1FFF4 { u8 p[0x18]; s32 w18; s32 w1C; };
+struct O1FFF4 { u8 p[0x4C]; V1FFF4 *w4C; u8 q[0x38]; A1FFF4 *w88; u8 r[0x1C]; s32 wA8; s32 wAC; };
+s32 func_0001FFF4(s32 arg0, s32 arg1) {
+    O1FFF4 *o = (O1FFF4 *)arg0;
+    s32 *out = (s32 *)arg1;
+    if (o->w88 != 0) {
+        o->w4C->v10(o->w88->w18, o->w88->w1C, out);
+    } else if (o->wA8 != 0) {
+        o->w4C->v10(o->wA8, o->wAC, out);
+    } else {
+        *out = 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FFF4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00020064);
 
