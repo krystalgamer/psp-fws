@@ -3540,7 +3540,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000254FC);
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025518);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002F268(u8 *a0, u32 *a1);
+s32 func_000255B0(s32 a0, s32 a1, s32 a2) {
+    if ((u32)a1 >= (u32)func_000254FC(a0)) {
+        *(s32 *)a2 = 0;
+        return -1;
+    }
+    s32 p = func_0002F224((void *)**(s32 **)a0, a1);
+    return func_0002F268((u8 *)p, (u32 *)a2) + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000255B0);
+#endif
 #endif
 
 #if FW_VERSION < 201
