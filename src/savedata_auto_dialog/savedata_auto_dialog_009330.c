@@ -1,0 +1,113 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_auto_dialog_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
+
+template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+
+/* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
+
+/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+
+#if FW_VERSION == 100
+s32 func_00009330(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
+
+s32 func_00012C78(const char *path, u32 size) {
+    u8 stat[0x58];
+
+    if (sceIoGetstat(path, stat) < 0) {
+        return 0;
+    }
+    if (M2C_FIELD(stat, s64 *, 8) == size) {
+        return 1;
+    }
+    return -1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00012CCC);
+
+s32 func_0000935C(const char *a, const char *b, s32 len) {
+    char buf[0xE0];
+    if (len < 0xE0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(buf, "%s/", a);
+    return func_000094B4(buf, D_000202BC, b);
+}
+
+void func_000093C0(const char *dir, char *out)
+{
+    s32 len = sce_paf_private_strlen(dir);
+
+    if (dir[len - 1] != '/') {
+        sce_paf_private_memcpy(out, dir, len);
+        out[len] = '/';
+        out[len + 1] = 0;
+    } else {
+        sce_paf_private_memcpy(out, dir, len);
+        out[len] = 0;
+    }
+}
+
+s32 func_00009448(const char *path) {
+    s32 len = sce_paf_private_strlen(path);
+    s32 n = 0;
+    s32 i;
+
+    for (i = 0; i < len; i++) {
+        if (path[i] == '/') {
+            n++;
+        }
+    }
+    if (n >= 2) {
+        return -1;
+    }
+    return 0;
+}
+
+s32 func_000094B4(const char *a, const char *b, char *out) {
+    char buf[0x100];
+    s32 nb = sce_paf_private_strlen(b);
+    s32 n;
+
+    func_000093C0(a, buf);
+    n = sce_paf_private_strlen(buf);
+    sce_paf_private_memcpy(out, buf, n);
+    sce_paf_private_memcpy(out + n, b, nb);
+    out[n + nb] = 0;
+    return n + nb;
+}
+
+s32 func_00009548(const char *s, s32 n) {
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        if (s[i] == 0) {
+            return i + 1;
+        }
+    }
+    return -1;
+}
+
+s32 func_00012FC0(void) {
+    return 0x1330;
+}
+
+void func_00012FC8(s32 arg0, s32 arg1) {
+    func_00008724(arg0, (s32) &D_000202BC, arg1);
+}
+#endif
