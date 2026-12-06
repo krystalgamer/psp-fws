@@ -175,7 +175,18 @@ extern "C" void func_0001E264(S08_0001E264 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) g2_1E264(o, x, y);
 }
 
+#if FW_VERSION == 100
+struct S08_0003EB28 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void func_0001E694(S08_0003EB28 *, int, int);
+extern "C" void func_0003EB28_h(S08_0003EB28 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    ((void(*)(S08_0003EB28 *,int))func_0001E0BC)(o, x);
+    if (__builtin_expect(!o->b, 0)) func_0001E694(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003EB28_h);
+#endif
 
 struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void g2_1E344(S08_0001E344 *, int, int) __asm__("func_0001E694");
