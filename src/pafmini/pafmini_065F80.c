@@ -1152,7 +1152,20 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D93A0);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D9470);
 #endif
 
+#if FW_VERSION == 100
+void paf::PhText::SetSize(float x, float y, float z) {
+    vec4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = 1.0f;
+    ((paf::PhWidget *) this)->SetSize(v);
+    *(bool *) ((u8 *) this + 0x334) = true;
+    *(bool *) ((u8 *) this + 0x335) = true;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf6PhText7SetSizeEfff);
+#endif
 
 #if FW_VERSION == 100
 void paf::PhText::SetSize(const vec4 &v) {
