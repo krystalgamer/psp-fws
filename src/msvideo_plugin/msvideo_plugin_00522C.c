@@ -3117,7 +3117,28 @@ void func_0000D7B8(void *arg0, f32 fparg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D7B8);
 #endif
 
+#if FW_VERSION == 100
+namespace paf {
+class PhXmList : public PhWidget {
+public:
+    void ItemScale(int, vec4 const &, float, float);
+    u8 pad[0x330 - 0x4];
+    s32 unk330;
+    u8 pad2[8];
+    s32 unk33C;
+    s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
+};
+}
+struct O0D820 { u8 p[0x28]; paf::PhXmList *w28; };
+extern "C" void func_0000D820(O0D820 *o, float f) {
+    if (o->w28 != 0) {
+        s32 i = o->w28->GetFocus();
+        if (i >= 0) o->w28->ItemScale(i, vec4(f, f, f, 1.0f), 200.0f, 0.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D820);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D888);
 #endif
@@ -4214,7 +4235,26 @@ extern "C" void func_00010734(s32 key, void *obj, Q10734 *t) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010734);
 #endif
 
+#if FW_VERSION == 100
+struct O107A0 { u8 p[0x410]; s32 tab[14]; };
+struct E107A0 { u8 p[8]; u8 b8; };
+extern "C" void func_00011254(O107A0 *, s32, E107A0 *);
+extern "C" void func_000107A0(s32 key, E107A0 *e, O107A0 *o) {
+    if (e->b8 == 0x1A) {
+        s32 idx = -1;
+        if (o != 0) {
+            s32 i = 0;
+            do {
+                if (key == o->tab[i]) { idx = i; break; }
+                i++;
+            } while (i < 14);
+            if (idx >= 0) func_00011254(o, idx, e);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000107A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010814);
 
