@@ -2446,7 +2446,32 @@ void PArr_000174B8::PushBack(const s32 &v) {
     this->count = n + 1;
 }
 
+#if FW_VERSION == 100
+typedef PArr_000174B8 V_F280;
+struct It_F280 { void **p; It_F280(void **q) : p(q) {} It_F280(const It_F280 &o) : p(o.p) {}
+    int operator-(const It_F280 &o) const { return p - o.p; }
+    It_F280 operator+(int n) const { return It_F280(p + n); } };
+extern "C" It_F280 func_0001752C(V_F280 *a, const It_F280 &first, const It_F280 &last) {
+    typedef void *T;
+    It_F280 b((void **)a->data);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->count; i++) {
+        ((void **)a->data)[f + (i - l)] = ((void **)a->data)[i];
+    }
+    for (int i = a->count - n; i < a->count; i++) {
+        ((void **)a->data)[i].~T();
+    }
+    a->count -= n;
+    if (a->count < a->capacity - 20) {
+        a->Reserve(a->capacity - 10);
+    }
+    return It_F280((void **)a->data) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001752C);
+#endif
 
 #if FW_VERSION == 100
 void PArr_000174B8::Reserve(s32 n) {
