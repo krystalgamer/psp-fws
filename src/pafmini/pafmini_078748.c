@@ -3539,7 +3539,13 @@ float func_0008A6D0(void *arg0, void *arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0008A700(vec4 const &a, vec4 const &b) {
+    return vec4(a.y * b.z - b.y * a.z, a.z * b.x - b.z * a.x, a.x * b.y - b.x * a.y, a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A700);
+#endif
 
 #if FW_VERSION == 100
 extern "C" float sq_0008A758(float) __asm__("sce_paf_private_sqrtf");
@@ -3551,7 +3557,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A758);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A790);
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0008A854(vec4 const &a, vec4 const &b, float t) {
+    return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A854);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A8AC);
 
@@ -3569,7 +3581,13 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A994);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008A9D8);
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0008AAAC(vec4 const &a, vec4 const &b, float t) {
+    return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, (b.w - a.w) * t + a.w);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008AAAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", _Z6clamp4RK4vec4ff);
 
@@ -4177,7 +4195,28 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" int func_0008DF90(int x) {
+    int m = x & (x - 1);
+    int r = 1;
+    if (x > 0) {
+        int n, t, u, k;
+        r = x;
+        n = (x - 0x100) >> 16;
+        n &= 8;
+        x <<= n;
+        t = ((x - 0x1000) >> 16) & 4; x <<= t; n += t;
+        t = ((x - 0x4000) >> 16) & 2; x <<= t; n += t;
+        u = ~(x >> 15);
+        x >>= 14;
+        k = (x & u) - n;
+        if (m) r = 1 << (k + 14);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DF90);
+#endif
 
 #if FW_VERSION == 282
 void _ZN3paf7SurfacenwEj(void) {
