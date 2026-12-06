@@ -2825,7 +2825,7 @@
   "sce_paf_private_floorf": "#ifdef __cplusplus\nM2C_UNK sce_paf_private_floorf(...);\n#endif",
   "sce_paf_private_fopen": "M2C_UNK sce_paf_private_fopen(s32);",
   "sce_paf_private_free": "#ifdef __cplusplus\nM2C_UNK sce_paf_private_free(...);\n#endif",
-  "sce_paf_private_free2": "M2C_UNK sce_paf_private_free2(void *, void *);",
+  "sce_paf_private_free2": "void sce_paf_private_free2(void *, ...);",
   "sce_paf_private_fwrite": "#ifdef __cplusplus\nM2C_UNK sce_paf_private_fwrite(...);\n#endif",
   "sce_paf_private_getheaparea1": "M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);",
   "sce_paf_private_getheaparea2": "M2C_UNK sce_paf_private_getheaparea2(void *, s32 *);",

@@ -321,7 +321,17 @@ void func_000EF250(struct Unk_func_000EF250_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000EF260(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF260);
+#endif
 
 #if FW_VERSION == 100
 struct V_F2A0 { void **d; int n; int cap; };

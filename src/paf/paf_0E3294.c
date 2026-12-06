@@ -4,7 +4,7 @@
 
 #if FW_VERSION < 270
 Class_0019A3B8::~Class_0019A3B8() {
-    func_000E1730((s32) ((u8 *) this + 0x678));
+    func_000E1730((PafPtrArray *) ((u8 *) this + 0x678));
 }
 #endif
 

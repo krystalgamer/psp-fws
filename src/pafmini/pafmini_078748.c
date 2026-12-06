@@ -2435,7 +2435,16 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1614);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" int func_0009F5BC(void *a, void *b, int *out) {
+    *out = 0;
+    if (!a) *out = 0x80460002;
+    else if (!b) *out = 0x80460003;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
 #endif

@@ -8185,7 +8185,7 @@ M2C_UNK sce_paf_private_fopen(s32);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_free(...);
 #endif
-M2C_UNK sce_paf_private_free2(void *, void *);
+void sce_paf_private_free2(void *, ...);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_fwrite(...);
 #endif

@@ -395,7 +395,17 @@ void func_000DBB08(struct Unk_func_000DBB08_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000DBB18(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBB18);
+#endif
 
 #if FW_VERSION == 100
 s32 a_sce_paf_private_free2(...) __asm__("sce_paf_private_free2");
@@ -1311,7 +1321,17 @@ void func_000E16BC(s32 **arg0, s32 arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E16BC);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000E1730(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1730);
+#endif
 
 #if FW_VERSION == 100
 struct E_1770 { int a[4]; };
@@ -1334,7 +1354,7 @@ void func_000E1880(struct Unk_func_000E1880_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_000E1730((arg0->unk0 + (arg0->unk4 * 0x10)) - 0x10);
+    func_000E1730((PafPtrArray *) ((arg0->unk0 + (arg0->unk4 * 0x10)) - 0x10));
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;
