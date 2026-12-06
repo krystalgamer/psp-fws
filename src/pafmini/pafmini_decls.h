@@ -3784,6 +3784,7 @@ public:
     int Redraw(int);
     int SetArrowAlpha(float, float, float);
     int ArrowMove(vec4 const&, float, float);
+    void UpdateItems();
     void ShowItems(float, float);
     void HideItems(float, float);
     void FocusLocal(float);

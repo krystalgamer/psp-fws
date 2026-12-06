@@ -1100,7 +1100,23 @@ void paf::PhXmList::UpdateItem(int i) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10UpdateItemEi);
 #endif
 
+#if FW_VERSION == 100
+void paf::PhXmList::UpdateItems() {
+    int first = *(int *) ((u8 *) this + 0x338);
+    int count = *(int *) ((u8 *) this + 0x334);
+    int cur = *(int *) ((u8 *) this + 0x33C);
+    int last = *(int *) ((u8 *) this + 0x330) - 1;
+    int lo = cur - first;
+    int hi = cur + (count - first) - 1;
+    lo = __builtin_allegrex_max(lo, 0);
+    hi = __builtin_allegrex_min(hi, last);
+    for (; lo <= hi; lo++) {
+        UpdateItem(lo);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList11UpdateItemsEv);
+#endif
 
 paf::PhXmItem *paf::PhXmList::GetItemWidget(int i) {
     PafListNode<paf::PhXmItem *> *it;
