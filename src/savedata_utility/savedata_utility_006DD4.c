@@ -702,7 +702,7 @@ s32 func_00006650(void *a, s32 *b, s32 c) {
     s32 r = 0x80103008;
     if (b) {
         if (b[0] && b[1]) {
-            r = ((s32 (*)(void *, void *, s32)) func_00015654)(a, b, c);
+            r = func_00015654((const char *) a, b, c);
             if (r >= 0) {
                 goto zero;
             }
@@ -1268,7 +1268,45 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C930);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CA08);
 #endif
 
+#if FW_VERSION == 100
+static inline void ListPushFront(VList *l, void *v) {
+    func_0000D1E8(l, &v);
+}
+
+static inline void ListPushBack(VList *l, void *v) {
+    func_0000D268(l, &v);
+}
+
+s32 func_0000CBFC(Class_00025348 *o, s32 pos)
+{
+    VList *l = &o->list;
+    if (l->count < o->unk3C) {
+        Class_0001F908 *a = new Class_0001F908();
+        if (a == 0) {
+            return 0;
+        }
+        Class_00025160 *p = new Class_00024FC8(o->owner, (s32) func_00004318);
+        if (p == 0) {
+            return 0;
+        }
+        func_00013458(p, pos, 1);
+        func_0000EB30(p, a);
+        s32 idx = -1;
+        if (M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x330) != 0) {
+            idx = M2C_FIELD(M2C_FIELD(o->owner, void **, 0x38), s32 *, 0x33C);
+        }
+        if (pos < idx) {
+            ListPushFront(l, p);
+        } else {
+            ListPushBack(l, p);
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CBFC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000084B0);

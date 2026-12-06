@@ -583,7 +583,42 @@ void func_00012ED4(void *arg0) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_0000ADC4(void *o, void (*fn)(void *, void *), void *a, void *b) {
+    Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
+    s32 last = M2C_FIELD(o, s32 *, 0xC) - 1;
+    s32 n = v->count - 1;
+
+    if (func_0000ABD8(o) != 0) {
+        return;
+    }
+    if (M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) == 0) {
+        M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) = 1;
+    }
+    InputDevice_PspPad_Lock();
+    if (last < 0) {
+        if (fn != 0) {
+            fn(a, b);
+        }
+        return;
+    }
+    if (n < last) {
+        SuCb12 e;
+        e.fn = fn;
+        e.a = a;
+        e.b = b;
+        func_00012F78(v, &e);
+    } else if (last == n) {
+        SuCb12 *p = (SuCb12 *) &v->data[n];
+        p->fn = fn;
+        p->a = a;
+        p->b = b;
+    }
+    M2C_FIELD(o, s32 *, 0x38) = Job_Start(0, (s32 *) func_0000A9AC, o, -1, -1, (s32 *) &func_0000AB4C);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000ADC4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_0001F9F8);
 

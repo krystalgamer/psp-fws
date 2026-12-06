@@ -250,7 +250,39 @@ s32 func_0001BA70(const char *path, s32 buf, s32 size) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015654);
+s32 func_00015654(const char *name, s32 *b, s32 slot) {
+    char path[0x100];
+    s32 fd;
+    s32 r;
+
+    if (b == NULL) {
+        return 0x80084002;
+    }
+    if (b[1] == 0x2000000 || b[2] == 0x2000000) {
+        return 0x8008400D;
+    }
+    if ((u32) b[1] < (u32) b[2]) {
+        return 0x8008400D;
+    }
+    if (b[0] == 0 || b[1] == 0) {
+        return 0x8008400D;
+    }
+    sce_paf_private_sprintf(path, D_00025560, D_0002556C, name, D_00020560[slot]);
+    fd = sceIoOpen(path, 0x202, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    r = sceIoWrite(fd, (void *) b[0], b[2]);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    r = sceIoClose(fd);
+    if (r > 0) {
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00015758);
 
