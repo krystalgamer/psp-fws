@@ -96,7 +96,36 @@ s32 sceNetAdhocDownloadRequestSession(u8 *mac)
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadRecv);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadStopClient);
+typedef struct DlBuf {
+    struct DlBuf *next;
+    s32 unk4;
+    void *buf;
+} DlBuf;
+
+s32 sceNetAdhocDownloadStopClient(void)
+{
+    DlBuf *node;
+    DlBuf *next;
+
+    if (D_000023C0 == 0)
+        return 0x80410C01;
+    if (D_000023C4 == NULL)
+        return 0x80410C05;
+    if (D_000023C4->state != 4 && D_000023C4->state != 1)
+        return 0x80410C07;
+    sceNetAdhocMatchingStop(D_000023C4->matchingId);
+    D_000023C4->state = 0;
+    __builtin_memset(&D_000023C4->unk20, 0, 6);
+    sceKernelWaitSema(D_000023C8, 1, 0);
+    for (node = D_00003D64; node != NULL; node = next) {
+        next = node->next;
+        func_000021C4(node->buf);
+        func_000021C4(node);
+    }
+    D_00003D64 = NULL;
+    sceKernelSignalSema(D_000023C8, 1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001950);
 
