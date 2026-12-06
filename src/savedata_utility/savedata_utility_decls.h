@@ -218,6 +218,8 @@ namespace paf {
 class PhXmList {
 public:
     int SetItemNum(int);
+    void SetOtherItemAlpha(float, float, float);
+    void BlinkEnd(float);
 };
 }
 namespace paf {
@@ -2737,6 +2739,8 @@ s32 func_00001B48(s32);
 s32 func_00001C40(s32);
 s32 func_00001CA4(u32 err, s32 a);
 void func_00001D3C(s32 arg0);
+void func_00003DF0(s32 arg0);
+void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00001DE8(void *arg0);
 void func_00001DF0(struct Unk_func_00001DF0_0 *arg0, s32 arg1, s8 arg2, s8 arg3);
 void func_00001E0C(struct Unk_func_00001E0C_0 *arg0, s32 arg1, s8 arg2, s8 arg3);
@@ -2790,7 +2794,7 @@ void func_000038E8(M2C_UNK **arg0, s32 arg1);
 void func_0000391C(M2C_UNK **arg0, s32 arg1);
 s32 func_000039A8(s32);
 void func_00003AA0(void *arg0);
-s32 func_00003B24(void *g, s32 a);
+void func_00003B24(void *g, u32 a);
 s32 func_00003C60(s32);
 void func_00003EEC(s32 arg0);
 void func_00003F08(s32 arg0);
@@ -2920,7 +2924,9 @@ void func_00007ED4(void *o);
 void func_00008134(s32 **arg0);
 s32 func_0000819C(s32 a0, s32 a1);
 void func_00008210(void *o);
-s32 func_0000827C(s32, s32, s32, s32);
+void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000D338(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern const float D_0001F924;
 s32 func_000082A4(s32 arg0);
 s32 func_000082C4(void *arg0, s32 arg1);
 s32 func_000084B0(s32, s32);
@@ -3047,7 +3053,7 @@ void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
 void func_0000BEC0(void *a, s32 b, s32 c, void *d);
 void ***func_0000BEFC(void ***arg0, void *arg1, void **arg2);
-void func_0000BF98(s32 arg0, s32 arg1, s32 arg2, void *arg3);
+void func_0000BF98(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg3);
 s32 func_0000C0F8(void *, M2C_UNK, s32);
 void func_0000C258(void *arg0, s32 arg1);
 void func_0000C294(M2C_UNK **arg0);

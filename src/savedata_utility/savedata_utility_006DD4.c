@@ -1428,7 +1428,7 @@ s32 func_0000819C(s32 a0, s32 a1) {
     func_00004974(x, M2C_FIELD(arg0, s32 *, 0x38), 0);
     ((paf::PhWidget *) arg1)->KillTimerCB(0xCC);
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
-    ((paf::PhWidget *) arg1)->SetTimeout(0x6E, D_0001F920, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000827C, arg0);
+    ((paf::PhWidget *) arg1)->SetTimeout(0x6E, D_0001F920, func_0000827C, arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000819C);
@@ -1446,7 +1446,7 @@ void func_00008210(void *arg0) {
 
     } else {
         func_00005168(temp_v0, (s32) M2C_FIELD(arg0, void **, 0x38), 0);
-        func_0000827C(temp_v0, 0, 0, (s32) arg0);
+        func_0000827C((paf::PhWidget *) temp_v0, 0, 0, (void *) arg0);
     }
 }
 #endif
@@ -1461,13 +1461,43 @@ void func_00008210(void *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_0000827C(temp_v0, 0, 0, (s32) arg0);
+        func_0000827C((paf::PhWidget *) temp_v0, 0, 0, (void *) arg0);
     }
 }
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    void *s = M2C_FIELD(arg, void **, 0x38);
+    if (M2C_FIELD(s, u8 *, 0x51) != 0) {
+        return;
+    }
+    s32 idx;
+    if (func_0000ABD8(M2C_FIELD(s, void **, 0x18)) != 0) {
+        return;
+    }
+    idx = -1;
+    void *l = M2C_FIELD(s, void **, 0x38);
+    if (M2C_FIELD(l, s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(l, s32 *, 0x33C);
+    }
+    SuEntry34 *e = func_000098BC(M2C_FIELD(s, SuTable10 **, 0x28), idx);
+    func_0000BBD4(M2C_FIELD(arg, void **, 0x50), (s32) s, (s32) e, idx);
+    float f = D_0001F924;
+    w->SetInterval(0x65, f, func_0000BF98, M2C_FIELD(arg, void **, 0x50));
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) M2C_FIELD(s, void **, 0x1C))[9])(M2C_FIELD(s, void **, 0x1C));
+    paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F958);
+    if (pg != 0) {
+        pg->KillTimerCB(0xDC);
+        pg->SetInterval(0xDC, f, func_00004498, s);
+        pg->KillTimerCB(0xCC);
+        pg->SetInterval(0xCC, f, func_0000D338, s);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000827C);
+#endif
 #endif
 
 #if FW_VERSION == 103
