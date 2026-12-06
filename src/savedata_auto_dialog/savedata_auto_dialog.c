@@ -4683,7 +4683,38 @@ void func_0000A84C(void *arr, const s32 *v) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A8C8);
 
+#if FW_VERSION == 100
+struct M67E { s32 v; ~M67E() {} };
+struct M67A { M67E *data; s32 count; s32 capacity; };
+extern "C" void func_0000A9C0(void *arg0, s32 n) {
+    M67A *a = (M67A *) arg0;
+    if (a->data == 0) {
+        a->data = (M67E *) sce_paf_private_malloc2(n * 4);
+        a->capacity = n;
+        return;
+    }
+    M67E *nd = (M67E *) sce_paf_private_malloc2(n * 4);
+    s32 i = 0;
+    if (a->count > 0)
+    do {
+        M67E *s = &a->data[i];
+        M67E *p = &nd[i];
+        if (p != 0) {
+            *p = *s;
+        }
+        i++;
+    } while (i < a->count);
+    M67E *old = a->data;
+    for (s32 i = 0; i < a->count; i++) {
+        old[i].~M67E();
+    }
+    sce_paf_private_free2(old);
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A9C0);
+#endif
 #endif
 
 #if FW_VERSION == 100
