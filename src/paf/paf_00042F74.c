@@ -83,12 +83,11 @@ s32 paf::Image::Copy() {
     return var_v0;
 }
 
-void *nw_375A0(unsigned int) __asm__("_Znwj");
 void ct_375A0(void *, int, int) __asm__("func_0004B580");
 extern "C" int func_00037C84(void *self, int a, int b);
 
 int func_00037C84(void *self, int a, int b) {
-    void *o = nw_375A0(0x14);
+    void *o = (void *)(::operator new((unsigned int)(0x14)));
     ct_375A0(o, a, b);
     if (o) {
         return ((int(*)(void *,void *))func_00042C70)(self, o);

@@ -62,7 +62,7 @@ public:
 };
 }
 /* paf's vec4 scale (the old g++ mangles it as _Zml) */
-vec4 operator*(const vec4 &v, float f) __asm__("_ZmlRK4vec4f");
+vec4 operator*(const vec4 &v, float f);
 }
 #endif
 

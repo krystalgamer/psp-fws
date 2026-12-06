@@ -4277,7 +4277,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00011940);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void f2_119CC(void *) __asm__("_ZN8PSJSHeap12private_freeEPv");
 extern "C" void func_000119CC(s32 *t);
 extern "C" void func_000119CC(s32 *t) {
     if (t[1] != 0) {
@@ -4286,7 +4285,7 @@ extern "C" void func_000119CC(s32 *t) {
         s32 **prev = (s32 **)node[1];
         prev[0] = node[0];
         ((s32 **)node[0])[1] = (s32 *)prev;
-        f2_119CC(node);
+        PSJSHeap::private_free((void *)(node));
         t[1]--;
     }
 }

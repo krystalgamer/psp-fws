@@ -17,12 +17,11 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE370);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void hDL_000EE3AC(void *) __asm__("_ZdlPv");
 void func_000EE3AC(char *p) __asm__("func_000EE3AC");
 void func_000EE3AC(char *p) {
     *(void **)p = D_0019AE48;
     hWD2_000EE370(p);
-    hDL_000EE3AC(p);
+    ::operator delete((void *)(p));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EE3AC);
