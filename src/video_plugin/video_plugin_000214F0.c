@@ -3111,7 +3111,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023E24);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023F00);
 
+#if FW_VERSION == 100
+struct VObj24064 { virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3(s32); };
+typedef s32 (*Fn21D00)(VObj24064 *, s32 *);
+extern "C" s32 func_00024064(VObj24064 *o) {
+    s32 a, b, c;
+    s32 i;
+    for (i = 1; i <= o->v2(); i++) {
+        o->v3(i);
+        ((Fn21D00)func_00021D00)(o, &a);
+        func_00021C6C((s32)o, i, (u8 *)&a);
+        func_00021D38((s32)o, i, &b);
+        func_00021D88((s32 *)o, (u32 *)&c);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024064);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024104);
 
