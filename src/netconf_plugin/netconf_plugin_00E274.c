@@ -14,7 +14,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E274);
 
-void func_0000E2A8_w(s32 v, u16 *out, s32 size) {
+void func_0000E2A8(s32 v, u16 *out, s32 size) {
     char buf[16];
 
     sce_paf_private_sprintf(buf, "%ld", v);

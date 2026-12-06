@@ -21,7 +21,7 @@ s32 func_0000CB30_0(void) __asm__("func_0000CB30");
 /* func_0000ED7C (1.00) formats the MAC address; its callers pass a buffer size it ignores */
 s32 func_0000ED7C_n(char *buf, s32 size) __asm__("func_0000ED7C");
 /* func_0000E2A8 (1.00): format an integer as a wide string */
-void func_0000E2A8_w(s32 v, u16 *out, s32 size) __asm__("func_0000E2A8");
+extern "C" void func_0000E2A8(s32 v, u16 *out, s32 size);
 s32 func_00000D08_0(void) __asm__("func_00000D08");
 
 
