@@ -4,23 +4,6 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-struct Seek28A78 {
-    s32 unk0;
-    s32 pad4;
-    s32 unk8;
-    s32 unkC;
-    u8 pad10[0x104];
-    s32 unk114;
-    s32 unk118;
-    s32 unk11C;
-    u8 pad120[0x10];
-    s32 unk130;
-    u8 pad134[8];
-    s32 unk13C;
-    s32 unk140;
-    s32 unk144;
-    u8 unk148[1];
-};
 extern "C" void func_00027554(s32, s32, s32);
 extern "C" void func_00028BEC(Seek28A78 *, u8 *);
 extern "C" void func_00028A78(Seek28A78 *arg0, u32 arg1) {
