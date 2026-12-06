@@ -386,7 +386,7 @@ extern void **D_00065FB0_o __asm__("D_00065FB0");
 extern "C" void func_00005DEC(s32 a0) {
     void **o = D_00065FB0_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -6373,7 +6373,7 @@ extern "C" s32 func_00020064(s32, s32);
 s32 func_00016724_d(s32, s32 *) __asm__("func_00016724");
 s32 func_00016724_d(s32 a0, s32 *a1) {
     a0 += 0x40;
-    register s32 r __asm__("$3") = 1;
+    s32 r = 1;
     if (a1 != 0) {
         r = func_00020064(a0, (s32)a1);
         if (*a1 == 0) r = 6;
@@ -6663,7 +6663,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00016E78);
 #if FW_VERSION == 100
 extern "C" s32 q_f(char *a0, s32 *a1) __asm__("func_00016F20");
 extern "C" s32 q_f(char *a0, s32 *a1) {
-    register s32 *s __asm__("$6") = a1;
+    s32 *s = a1;
     register s32 t0 __asm__("$5") = s[0];
     *(s32 *)(a0 + 0x950) = t0;
     *(s32 *)(a0 + 0x954) = s[1];

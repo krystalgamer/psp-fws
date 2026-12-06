@@ -305,13 +305,13 @@ void func_0000D8D4(void *arg0) {
 extern "C" void func_0000D9F8(void *, s32);
 extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
     u8 b = a1;
-    register void **o __asm__("$3") = (void **)a0[2];
+    void **o = (void **)a0[2];
     if (__builtin_expect(o != 0, 0)) {
         void **v = o;
-        register void **vt __asm__("$3") = (void **)*v;
+        void **vt = (void **)*v;
         if (((s32 (*)(void *))vt[0xAC / 4])(v) == 0) {
             func_0000D9F8(a0, b);
-            register void **o2 __asm__("$4") = (void **)a0[2];
+            void **o2 = (void **)a0[2];
             register void **vt2 __asm__("$3") = (void **)*o2;
             ((void (*)(void *))vt2[0xB0 / 4])(o2);
         }
@@ -623,7 +623,7 @@ extern "C" void func_0000EB0C(s32 a0) {
     s32 v = func_0000EC0C(a0);
     void **o = *(void ***)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         if (((VFA0_EB0C)vt[0xA0 / 4])(o, &v) != 0) return;
     }
     *(u8 *)(a0 + 0x20) = 0;
@@ -1182,7 +1182,7 @@ void func_00011524(void) {
 extern "C" void func_00011558(s32 a0) {
     s32 *o = (s32 *)D_00045AB8;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -1200,7 +1200,7 @@ void func_000116B4(void) {
 extern "C" void func_000116E8(s32 a0) {
     s32 *o = (s32 *)D_00045AAC;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -1223,7 +1223,7 @@ s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = M2C_FIELD(D_000
 extern "C" void func_000118A8(s32 a0) {
     s32 *o = (s32 *)D_00045AB0;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -1382,7 +1382,7 @@ void func_00011D70(void) {
 extern "C" void func_00011DA4(s32 a0) {
     s32 *o = (s32 *)D_00045AA4;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -2112,7 +2112,7 @@ void func_00016384(void *arg0, s32 arg1, void *arg2) {
 extern "C" void func_000163D4(s32 a0) {
     s32 *o = (s32 *)D_00045B40;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -3652,7 +3652,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020634);
 #if FW_VERSION == 100
 extern "C" s32 q_g(char *a0, s32 *a1) __asm__("func_000206DC");
 extern "C" s32 q_g(char *a0, s32 *a1) {
-    register s32 *s __asm__("$6") = a1;
+    s32 *s = a1;
     register s32 t0 __asm__("$5") = s[0];
     *(s32 *)(a0 + 0x90C) = t0;
     *(s32 *)(a0 + 0x910) = s[1];

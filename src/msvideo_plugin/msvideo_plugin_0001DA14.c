@@ -427,7 +427,7 @@ struct PsLL { s32 p0; s32 count; PsLN *head; };
 extern "C" void func_00025B70(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
-    register PsLN *n __asm__("$5") = m;
+    PsLN *n = m;
     __asm__("" : "+r"(n));
     register PsLN *h __asm__("$2") = l->head;
     n->v = v;
@@ -442,7 +442,7 @@ extern "C" void func_00025B70(PsLL *l, s32 v) {
     } else {
         l->head = n;
     }
-    register s32 q __asm__("$2") = l->count;
+    s32 q = l->count;
     register s32 k __asm__("$3") = q + 1;
     __asm__("" : "+r"(q), "+r"(k));
     l->count = k;
@@ -596,7 +596,7 @@ extern "C" s32 q_261A4(s32) __asm__("func_000261A4");
 extern "C" s32 q_261A4(s32 arg0) {
     s32 x;
     s32 obj = func_00025D5C(arg0, (s32) &x);
-    register s32 r __asm__("$3");
+    s32 r;
     if (obj != 0) {
                 if (*(u8 *) (obj + 0x38) != 0) {
             s32 t = sceKernelResumeThread(*(s32 *) (obj + 0x34));
@@ -721,7 +721,7 @@ extern "C" s32 func_0001EE10(s32 arg0, s32 *arg1) {
     s32 x;
     s32 st[28];
     s32 obj = func_00025D5C(arg0, (s32) &x);
-    register s32 r __asm__("$3");
+    s32 r;
     if (obj != 0) {
         s32 t = sceKernelReferThreadStatus(*(s32 *) (obj + 0x34), st);
         r = -5;
@@ -779,7 +779,7 @@ s32 func_000265A8(void) {
 extern "C" void func_000265F8(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
-    register PsLN *n __asm__("$5") = m;
+    PsLN *n = m;
     __asm__("" : "+r"(n));
     register PsLN *h __asm__("$2") = l->head;
     n->v = v;
@@ -794,7 +794,7 @@ extern "C" void func_000265F8(PsLL *l, s32 v) {
     } else {
         l->head = n;
     }
-    register s32 q __asm__("$2") = l->count;
+    s32 q = l->count;
     register s32 k __asm__("$3") = q + 1;
     __asm__("" : "+r"(q), "+r"(k));
     l->count = k;

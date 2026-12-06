@@ -729,7 +729,7 @@ s32 func_0002D2A0(void) {
 extern "C" void func_0002D2F0(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
-    register PsLN *n __asm__("$5") = m;
+    PsLN *n = m;
     __asm__("" : "+r"(n));
     register PsLN *h __asm__("$2") = l->head;
     n->v = v;
@@ -744,7 +744,7 @@ extern "C" void func_0002D2F0(PsLL *l, s32 v) {
     } else {
         l->head = n;
     }
-    register s32 q __asm__("$2") = l->count;
+    s32 q = l->count;
     register s32 k __asm__("$3") = q + 1;
     __asm__("" : "+r"(q), "+r"(k));
     l->count = k;
@@ -765,7 +765,7 @@ extern "C" s32 func_0002D374_a(PsLL *, s32) __asm__("func_0002D374");
 extern "C" s32 func_0002D374_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
-    register s32 r __asm__("$3");
+    s32 r;
     if (i < 0 || i >= l->count) {
         func_0002C76C((s32 *) D_000442B0, (s32 *) s_0002D374b, 0x53, (s32 *) s_0002D374c);
         r = 0;
@@ -927,7 +927,7 @@ extern "C" s32 func_0002D914(s32);
 extern "C" s32 func_0002D914(s32 arg0) {
     s32 x;
     s32 obj = func_0002D4DC(arg0, (s32) &x);
-    register s32 r __asm__("$3");
+    s32 r;
     if (obj != 0) {
                 if (*(u8 *) (obj + 0x38) != 0) {
             s32 t = sceKernelResumeThread(*(s32 *) (obj + 0x34));
@@ -1054,7 +1054,7 @@ s32 func_0002DD18(void) {
 extern "C" void func_0002DD68(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
-    register PsLN *n __asm__("$5") = m;
+    PsLN *n = m;
     __asm__("" : "+r"(n));
     register PsLN *h __asm__("$2") = l->head;
     n->v = v;
@@ -1069,7 +1069,7 @@ extern "C" void func_0002DD68(PsLL *l, s32 v) {
     } else {
         l->head = n;
     }
-    register s32 q __asm__("$2") = l->count;
+    s32 q = l->count;
     register s32 k __asm__("$3") = q + 1;
     __asm__("" : "+r"(q), "+r"(k));
     l->count = k;
@@ -1090,7 +1090,7 @@ extern "C" s32 func_0002DDEC_a(PsLL *, s32) __asm__("func_0002DDEC");
 extern "C" s32 func_0002DDEC_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
-    register s32 r __asm__("$3");
+    s32 r;
     if (i < 0 || i >= l->count) {
         func_0002C76C((s32 *) D_00044540, (s32 *) s_0002DDECb, 0x53, (s32 *) s_0002DDECc);
         r = 0;
@@ -2073,7 +2073,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_000344FC);
 extern "C" void func_00034560(s32 a0) {
     s32 *o = (s32 *)D_00046370;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -2160,7 +2160,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_000349AC);
 extern "C" void func_00034B74(s32 a0) {
     s32 *o = (s32 *)D_00046374;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *(void ***)o;
+        void **vt = *(void ***)o;
         o[5] = a0;
         ((void (*)(void *))vt[2])(o);
     }
@@ -2209,7 +2209,7 @@ extern void **D_00046378_o __asm__("D_00046378");
 extern "C" void func_00034CE0(s32 a0) {
     void **o = D_00046378_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[2])(o, b);

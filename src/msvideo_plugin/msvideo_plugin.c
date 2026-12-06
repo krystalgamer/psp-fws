@@ -401,8 +401,8 @@ extern void **D_00065DEC;
 extern "C" void func_0000043C(s32 a0) {
     void **o = D_00065DEC;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
-        register s32 b __asm__("$5") = a0;
+        void **vt = (void **)*o;
+        s32 b = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
     }
@@ -577,7 +577,7 @@ extern void **D_00065DF0_o __asm__("D_00065DF0");
 extern "C" void func_000004B4(s32 a0) {
     void **o = D_00065DF0_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -616,7 +616,7 @@ void Obj4F8_Update() {
     }
     if (p->f10 == 0) {
         p->v2();
-        register s32 *vt __asm__("$5") = *(s32 **) p;
+        s32 *vt = *(s32 **) p;
         __asm__ volatile("" ::: "memory");
         p->f10 = 1;
         ((void (*)(Obj4F8 *)) vt[8])(p);
@@ -641,7 +641,7 @@ extern void **D_00065DF4_o __asm__("D_00065DF4");
 extern "C" void func_00000680(s32 a0) {
     void **o = D_00065DF4_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -667,7 +667,7 @@ void func_00000718() {
     }
     if (p->f10 == 0) {
         p->v2();
-        register s32 *vt __asm__("$5") = *(s32 **) p;
+        s32 *vt = *(s32 **) p;
         __asm__ volatile("" ::: "memory");
         p->f10 = 1;
         ((void (*)(Obj4F8 *)) vt[8])(p);
@@ -706,7 +706,7 @@ extern void **D_00065DF8_o __asm__("D_00065DF8");
 extern "C" void func_0000098C(s32 a0) {
     void **o = D_00065DF8_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -731,7 +731,7 @@ extern void **D_00065E00_o __asm__("D_00065E00");
 extern "C" void func_00000BAC(s32 a0) {
     void **o = D_00065E00_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -794,7 +794,7 @@ extern void **D_00065E04_o __asm__("D_00065E04");
 extern "C" void func_00000E40(s32 a0) {
     void **o = D_00065E04_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -811,7 +811,7 @@ extern void **D_00065DFC_o __asm__("D_00065DFC");
 extern "C" void func_00000E84(s32 a0) {
     void **o = D_00065DFC_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -1278,7 +1278,7 @@ extern void **D_000496A4_o __asm__("D_000496A4");
 extern "C" void func_00001400(s32 a0) {
     void **o = D_000496A4_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -1388,7 +1388,7 @@ extern void **D_00065DE4_o __asm__("D_00065DE4");
 extern "C" void func_00001A2C(s32 a0) {
     void **o = D_00065DE4_o;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -1842,7 +1842,7 @@ extern void **D_00065E08;
 extern "C" void func_00001AA4(s32 a0) {
     void **o = D_00065E08;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);
@@ -2762,7 +2762,7 @@ extern void **D_00065E0C;
 extern "C" void func_00001AE8(s32 a0) {
     void **o = D_00065E0C;
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        void **vt = (void **)*o;
         register s32 b __asm__("$5") = a0;
         ((s32 *)o)[5] = b;
         ((void (*)(void *, s32))vt[7])(o, b);

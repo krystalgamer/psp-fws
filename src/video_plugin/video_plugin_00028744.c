@@ -24,7 +24,7 @@ extern "C" void func_0002C688_a(...) __asm__("func_0002C688");
 extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[], D_00043B98[];
 extern "C" void func_00028760(char *p) {
     ctor_43FD0_a(p, D_00043B48, D_00043B38);
-    register char *vt __asm__("$2") = D_00043B98;
+    char *vt = D_00043B98;
     *(char **) (p + 0x38) = vt + 0x20;
     *(char **) p = vt;
     func_0002C6B0_a(p + 0x48, D_00043B58);
@@ -44,7 +44,7 @@ extern "C" void func_00028760(char *p) {
 
 extern "C" void func_00028808(char *p) {
     ctor_43FD0_a(p, D_00043B48, D_00043B38);
-    register char *vt __asm__("$2") = D_00043B98;
+    char *vt = D_00043B98;
     *(char **) (p + 0x38) = vt + 0x20;
     *(char **) p = vt;
     func_0002C6B0_a(p + 0x48, D_00043B58);

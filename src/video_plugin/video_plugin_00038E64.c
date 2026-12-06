@@ -24,7 +24,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00038E8C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003936C);
 
-extern "C" void sceMpegUnRegistStream(...);
+extern "C" s32 sceMpegUnRegistStream(...);
 extern "C" void sceMpegAvcDecodeStop(...);
 extern "C" void sceMpegDelete(...);
 extern "C" void _ZdaPv(...);
@@ -38,51 +38,42 @@ extern char D_000450B0[], D_00045158[];
 
 s32 func_0003984C(s32 arg0) {
     char *p = (char *) arg0;
-    register char *vt __asm__("$2") = D_000450B0;
+    char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;
     *(char **) p = vt;
     {
         s32 i = 0;
         char **q = (char **) (p + 0x958);
-        register s32 t __asm__("$3");
         do {
             char *v = *q;
             i++;
             q++;
             if (!v) break;
             sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-            t = i < 9;
-            __asm__("" : "+r"(t));
-        } while (t);
+        } while (i < 9);
     }
     {
         s32 i = 0;
         char **q = (char **) (p + 0x97C);
-        register s32 t __asm__("$3");
         do {
             char *v = *q;
             i++;
             q++;
             if (!v) break;
             sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-            t = i < 8;
-            __asm__("" : "+r"(t));
-        } while (t);
+        } while (i < 8);
     }
     {
         s32 i = 0;
         char **q = (char **) (p + 0x99C);
-        register s32 t __asm__("$3");
         do {
             char *v = *q;
             i++;
             q++;
             if (!v) break;
             sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-            t = i < 32;
-            __asm__("" : "+r"(t));
-        } while (t);
+        } while (i < 32);
     }
     char stk[4];
     sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
@@ -146,51 +137,42 @@ s32 func_0003984C(s32 arg0) {
 
 s32 func_00039AE4(s32 arg0) {
     char *p = (char *) arg0;
-    register char *vt __asm__("$2") = D_000450B0;
+    char *vt = D_000450B0;
     *(char **) (p + 0x54) = vt + 0x78;
     *(char **) (p + 0x8C) = vt + 0x94;
     *(char **) p = vt;
     {
         s32 i = 0;
         char **q = (char **) (p + 0x958);
-        register s32 t __asm__("$3");
         do {
             char *v = *q;
             i++;
             q++;
             if (!v) break;
             sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-            t = i < 9;
-            __asm__("" : "+r"(t));
-        } while (t);
+        } while (i < 9);
     }
     {
         s32 i = 0;
         char **q = (char **) (p + 0x97C);
-        register s32 t __asm__("$3");
         do {
             char *v = *q;
             i++;
             q++;
             if (!v) break;
             sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-            t = i < 8;
-            __asm__("" : "+r"(t));
-        } while (t);
+        } while (i < 8);
     }
     {
         s32 i = 0;
         char **q = (char **) (p + 0x99C);
-        register s32 t __asm__("$3");
         do {
             char *v = *q;
             i++;
             q++;
             if (!v) break;
             sceMpegUnRegistStream(*(s32 *) (p + 0x940), v);
-            t = i < 32;
-            __asm__("" : "+r"(t));
-        } while (t);
+        } while (i < 32);
     }
     char stk[4];
     sceMpegAvcDecodeStop(*(s32 *) (p + 0x940), 0, 0, stk);
