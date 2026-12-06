@@ -16,6 +16,7 @@ extern "C" {
 class Class_00126EC8 {
 public:
     s32 unk4;
+    Class_00126EC8();
     virtual ~Class_00126EC8();
 };
 #endif
@@ -89,6 +90,7 @@ public:
 /* vtable _ZTV14Class_00171640 is data (vptr = label - 8 + 8) */
 class Class_00171640 : public Class_00126EC8 {
 public:
+    Class_00171640();
     virtual ~Class_00171640();
 };
 #endif
@@ -97,6 +99,7 @@ public:
 /* vtable _ZTV14Class_00171684 is data (vptr = label - 8 + 8) */
 class Class_00171684 : public Class_00126EC8 {
 public:
+    Class_00171684();
     virtual ~Class_00171684();
 };
 #endif
@@ -1011,9 +1014,21 @@ public:
     s32 SetItemNum(int);
 };
 }
+extern "C++" {
+namespace paf {
+void SetFormatStringCallback(wchar_t const *(*)(wchar_t));
+template <class T> class MiconRCPtr;
+class MovieResource;
+class MusicResource;
+}
+}
 namespace paf {
 class PhMicon {
 public:
+    void SetMovie(MiconRCPtr<MovieResource> const&);
+    void GetMovie(MiconRCPtr<MovieResource>&) const;
+    void SetMusic(MiconRCPtr<MusicResource> const&);
+    void GetMusic(MiconRCPtr<MusicResource>&) const;
     void GetBGColor() const;
     void Play();
     void Stop();
@@ -1494,6 +1509,11 @@ unsigned short const *PSJS_ClassType_Array();
 unsigned short const *PSJS_ClassType_NativeFunc();
 unsigned short const *PSJS_ClassType_ScriptFunc();
 }
+extern "C++" { namespace paf { class View; } }
+class PSJSPageTable {
+public:
+    void PageCloseAll(paf::View *);
+};
 class PSJSExec {
 public:
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);

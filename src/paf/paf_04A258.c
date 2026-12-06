@@ -47,6 +47,10 @@ s32 func_0004414C(void) {
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION <= 260
+Class_00171684::Class_00171684() {
+}
+#else
 void func_0004AEA4(M2C_UNK **arg0) {
     func_00044154((Unk_func_00044154_0*) arg0);
     *arg0 = &D_00171684;
@@ -56,6 +60,7 @@ void func_0004AED4(M2C_UNK **arg0) {
     func_00044154((Unk_func_00044154_0*) arg0);
     *arg0 = &D_00171684;
 }
+#endif
 #endif
 
 #if FW_VERSION < 270

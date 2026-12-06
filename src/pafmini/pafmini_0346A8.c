@@ -180,8 +180,8 @@ s32 InputDevice_PspHprm_Get(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_);
 
-void _ZN3paf23SetFormatStringCallbackEPFPKwwE(s32 arg0) {
-    D_000E1688 = arg0;
+void paf::SetFormatStringCallback(wchar_t const *(*arg0)(wchar_t)) {
+    D_000E1688 = (s32) arg0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_8D3B3587);
@@ -7135,20 +7135,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0007A33C);
 Class_000D8990::~Class_000D8990() {
 }
 
-void _ZN3paf7PhMicon8SetMovieERKNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_95708BC0_0 *arg0) {
-    func_00074E7C(arg0->unk1E8);
+void paf::PhMicon::SetMovie(paf::MiconRCPtr<paf::MovieResource> const &) {
+    func_00074E7C(((struct Unk_scePaf_95708BC0_0 *) this)->unk1E8);
 }
 
-void _ZNK3paf7PhMicon8GetMovieERNS_10MiconRCPtrINS_13MovieResourceEEE(struct Unk_scePaf_DEF9EBE7_0 *arg0) {
-    func_00074E84(arg0->unk1E8);
+void paf::PhMicon::GetMovie(paf::MiconRCPtr<paf::MovieResource> &) const {
+    func_00074E84(((struct Unk_scePaf_DEF9EBE7_0 *) this)->unk1E8);
 }
 
-void _ZN3paf7PhMicon8SetMusicERKNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_C85155C9_0 *arg0) {
-    func_00074E8C(arg0->unk1E8);
+void paf::PhMicon::SetMusic(paf::MiconRCPtr<paf::MusicResource> const &) {
+    func_00074E8C(((struct Unk_scePaf_C85155C9_0 *) this)->unk1E8);
 }
 
-void _ZNK3paf7PhMicon8GetMusicERNS_10MiconRCPtrINS_13MusicResourceEEE(struct Unk_scePaf_F23F3226_0 *arg0) {
-    func_00074E94(arg0->unk1E8);
+void paf::PhMicon::GetMusic(paf::MiconRCPtr<paf::MusicResource> &) const {
+    func_00074E94(((struct Unk_scePaf_F23F3226_0 *) this)->unk1E8);
 }
 
 void paf::PhMicon::SetBGColor(vec4 const &c) {

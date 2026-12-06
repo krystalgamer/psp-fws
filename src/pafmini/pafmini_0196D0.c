@@ -40,6 +40,10 @@ s32 func_00013B60(void) {
 }
 #endif
 
+#if FW_VERSION < 282
+Class_000D1E74::Class_000D1E74() {
+}
+#else
 void func_0001A31C(M2C_UNK **arg0) {
     func_00013B68((Unk_func_00013B68_0*) arg0);
     *arg0 = &D_000D1E74;
@@ -49,6 +53,7 @@ void func_0001A34C(M2C_UNK **arg0) {
     func_00013B68((Unk_func_00013B68_0*) arg0);
     *arg0 = &D_000D1E74;
 }
+#endif
 
 #if FW_VERSION < 282
 Class_000D1E74::~Class_000D1E74() {

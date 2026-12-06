@@ -4880,14 +4880,14 @@ INCLUDE_ASM("nonmatchings/paf", _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE);
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 200) || FW_VERSION == 282
-void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
-    ((PSJSExec *) (arg0 + (0xF4 + LAYOUT_282_P4)))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (arg0), (void*) (0), (void*) (0), (bool) 0);
+void PSJSPageTable::PageCloseAll(paf::View *) {
+    ((PSJSExec *) ((s32) this + (0xF4 + LAYOUT_282_P4)))->PSJSExec::RegistExecTopPriority((void (*)(void*, void*, void*, bool)) ((s32) &func_00012530), (void*) (this), (void*) (0), (void*) (0), (bool) 0);
 }
 #endif
 
 #if FW_VERSION == 100
-void _ZN13PSJSPageTable12PageCloseAllEPN3paf4ViewE(s32 arg0) {
-    func_00010420(arg0 + 0xF0, (s32) &func_00012530, arg0, 0, 0, 0);
+void PSJSPageTable::PageCloseAll(paf::View *) {
+    func_00010420((s32) this + 0xF0, (s32) &func_00012530, (s32) this, 0, 0, 0);
 }
 #endif
 

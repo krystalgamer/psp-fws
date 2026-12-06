@@ -225,6 +225,7 @@ public:
 class Class_000FF5D8 {
 public:
     s32 unk4;
+    Class_000FF5D8();
     virtual ~Class_000FF5D8();
 };
 #endif
@@ -242,6 +243,7 @@ public:
 /* vtable _ZTV14Class_000D1E30 is data (vptr = label - 8 + 8) */
 class Class_000D1E30 : public Class_000FF5D8 {
 public:
+    Class_000D1E30();
     virtual ~Class_000D1E30();
 };
 #endif
@@ -250,6 +252,7 @@ public:
 /* vtable _ZTV14Class_000D1E74 is data (vptr = label - 8 + 8) */
 class Class_000D1E74 : public Class_000FF5D8 {
 public:
+    Class_000D1E74();
     virtual ~Class_000D1E74();
 };
 #endif
@@ -3461,7 +3464,8 @@ class PhClock {
 public:
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
-    int GetTime(datetime_t &);
+    void GetTime(datetime_t &);
+    void SetTime(datetime_t const &);
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
 };
@@ -3529,9 +3533,21 @@ public:
     s32 SetItemNum(int);
 };
 }
+extern "C++" {
+namespace paf {
+void SetFormatStringCallback(wchar_t const *(*)(wchar_t));
+template <class T> class MiconRCPtr;
+class MovieResource;
+class MusicResource;
+}
+}
 namespace paf {
 class PhMicon {
 public:
+    void SetMovie(MiconRCPtr<MovieResource> const&);
+    void GetMovie(MiconRCPtr<MovieResource>&) const;
+    void SetMusic(MiconRCPtr<MusicResource> const&);
+    void GetMusic(MiconRCPtr<MusicResource>&) const;
     void GetBGColor() const;
     void GetChannels() const;
     void GetRepeat() const;
