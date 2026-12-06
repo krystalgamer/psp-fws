@@ -89,20 +89,11 @@ Class_0005F860::Class_0005F860(s32 arg1) {
 
 }
 
-extern "C" void func_0003F440(u8 *arg0, u8 *arg1) {
-    *(void **)arg0 = &D_0005F860;
+Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
     s32 t = (s32)operator new(0x4184);
-    s32 v = ((s32 (*)(s32))func_000405EC)(*(s32 *)(arg1 + 4));
+    s32 v = ((s32 (*)(s32))func_000405EC)(M2C_FIELD(&o, s32 *, 4));
     func_000402E0(t, v);
-    *(s32 *)(arg0 + 4) = t;
-}
-
-extern "C" void func_0003F4A4(u8 *arg0, u8 *arg1) {
-    *(void **)arg0 = &D_0005F860;
-    s32 t = (s32)operator new(0x4184);
-    s32 v = ((s32 (*)(s32))func_000405EC)(*(s32 *)(arg1 + 4));
-    func_000402E0(t, v);
-    *(s32 *)(arg0 + 4) = t;
+    M2C_FIELD(this, s32 *, 4) = t;
 }
 
 Class_0005F860::Class_0005F860() : unk4(0) {

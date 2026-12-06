@@ -641,6 +641,7 @@ public:
     s32 unk4;
     Class_0005F860();
     Class_0005F860(s32 arg1);
+    Class_0005F860(const Class_0005F860 &o);
     virtual ~Class_0005F860();
 };
 #endif
