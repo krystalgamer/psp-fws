@@ -670,6 +670,10 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000644E8 {
 public:
+#if FW_VERSION == 100
+    Class_000644E8();
+    Class_000644E8(const char *);
+#endif
     virtual ~Class_000644E8();
 };
 #endif
@@ -733,6 +737,7 @@ public:
 #if defined(__cplusplus) && FW_VERSION == 100
 class Cx_000418FC {
 public:
+    Cx_000418FC();
     ~Cx_000418FC();
 };
 
@@ -740,6 +745,7 @@ class Cx_00064AD8 : public Class_000644E8 {
 public:
     s32 pad4;
     Cx_000418FC x8;
+    Cx_00064AD8(const char *s) : Class_000644E8(s) {}
     virtual ~Cx_00064AD8() {}
     virtual void key();
 };
@@ -783,13 +789,24 @@ public:
 };
 
 void free_a(void *) __asm__("sce_paf_private_free");
+extern "C" s32 *sce_paf_private_malloc(M2C_UNK);
 
 class Cp_paf {
 public:
     void *p;
-    s32 pad4[5];
+    char *base;
+    s32 e8, eC, e10, e14;
     Class_000644E8 m18;
     s32 pad1C;
+    Cp_paf() {}
+    Cp_paf(char *b) : base(b) {
+        char **arr = (char **) sce_paf_private_malloc(8);
+        p = arr;
+        for (u32 i = 0; i < 2; i++) { arr[i] = b; b += 0xC4; }
+        e8 = 0;
+        eC = 2;
+        e14 = 0xC4;
+    }
     ~Cp_paf() { free_a(p); }
 };
 #endif
@@ -932,13 +949,19 @@ public:
     struct W8 {
         Class_000644E8 b;
         s32 p;
+        W8() {}
+        W8(const char *s) : b(s) {}
     };
     W8 m44;
-    u8 pad4C[0x1E0 - 0x4C];
+    u8 f4C;
+    s32 f50;
+    s32 *f54;
+    u8 m58[0x188];
     Cp_paf m1E0;
     Cx_00064AD8 m200;
     virtual void vf5();
 #endif
+    Class_00064D88();
     virtual ~Class_00064D88();
 };
 #endif
@@ -7506,6 +7529,7 @@ M2C_UNK sce_paf_private_free(void *);
 M2C_UNK sce_paf_private_free2(void *);
 s32 *sce_paf_private_malloc(M2C_UNK);
 void *sce_paf_private_malloc2(unsigned int size);
+void *sce_paf_private_memalign(unsigned int align, unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_printf(M2C_UNK *, s32);
