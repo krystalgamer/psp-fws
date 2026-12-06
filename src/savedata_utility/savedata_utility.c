@@ -366,7 +366,35 @@ s32 func_000008A4(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000748);
+extern const char D_0001F254[0x14] = "dialog";
+
+s32 func_00000748(void *self, s32 arg1, s32 arg2) {
+    void *o;
+    if (func_00010654(self, arg1, arg2) == 0) {
+        return 0;
+    }
+    ((VStr *) ((u8 *) self + 4))->Assign(D_0001F254);
+    M2C_FIELD(self, s32 *, 0x54) = arg2;
+    o = new Class_000250F0((s32) self, true, true);
+    M2C_FIELD(self, void **, 0x24) = o;
+    if (o == 0) {
+        return 0;
+    }
+    o = new Class_00024FA8((s32) self, 0);
+    M2C_FIELD(self, void **, 0x20) = o;
+    if (o == 0) {
+        return 0;
+    }
+    o = new Class_0001F6D0((s32) self);
+    M2C_FIELD(self, void **, 0x2C) = o;
+    if (o == 0) {
+        return 0;
+    }
+    func_0000C69C(0);
+    o = new Class_00024F10((s32) self, M2C_FIELD(self, s32 *, 0x18));
+    M2C_FIELD(self, void **, 0x14) = o;
+    return o != 0;
+}
 
 #if FW_VERSION == 100
 s32 func_00000850(void *arg0) {

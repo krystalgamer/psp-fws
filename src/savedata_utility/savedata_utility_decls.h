@@ -658,8 +658,13 @@ public:
 /* vtable _ZTV14Class_0001F6D0 is data (vptr = label - 8 + 8) */
 class Class_0001F6D0 : public Class_00025288 {
 public:
+#if FW_VERSION < 103
+    u8 pad8[8];
+    s8 unk10;
+#else
     u8 pad8[0x10];
     s8 unk18;
+#endif
     Class_0001F6D0(s32 arg1);
     virtual ~Class_0001F6D0();
 };
@@ -2677,6 +2682,7 @@ void func_00000404(void);
 void func_00000440(s32 arg0);
 void func_00000494(void *arg0);
 void func_000004D8(void *arg0);
+s32 func_00000748(void *self, s32 arg1, s32 arg2);
 s32 func_00000850(void *arg0);
 s32 func_000008A4(void *arg0);
 s32 func_000008C0(void *arg0);
@@ -3039,7 +3045,8 @@ void func_0000C2A4(M2C_UNK **arg0);
 s32 func_0000C370(void *o, u8 flag);
 s32 func_0000C620(void *arg0);
 s32 func_0000C698(void);
-void func_0000C69C(void);
+void func_0000C69C(s32 arg0);
+s32 func_00010654(void *self, s32 arg1, s32 arg2);
 void func_0000C784(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_0000C824(s32 arg0);
 void func_0000C860(void *arg0);

@@ -1206,7 +1206,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001474C);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
-void func_0000C69C(void) {
+void func_0000C69C(s32 arg0) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter()))));
     ((Str_000015CC *) (&sp0))->~Str_000015CC();
@@ -1218,7 +1218,7 @@ void func_0000C69C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
-void func_0000C69C(void) {
+void func_0000C69C(s32 arg0) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
     ((Str_000015CC *) (&sp0))->~Str_000015CC();
