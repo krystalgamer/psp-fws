@@ -3239,7 +3239,32 @@ extern "C" int func_0008CCBC(char *o, int sel, int s, int v) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CCBC);
 #endif
 
+#if FW_VERSION == 100
+
+
+extern "C" void func_0008CD2C(char *arg0, s32 arg1, s32 arg2, float arg3) {
+    char *p;
+    register float f __asm__("$f0") = arg3; /* stand-in */
+    switch (arg1) {
+    case 1:
+        p = arg0 + 0x20;
+        break;
+    case 2:
+        p = arg0 + 0x3E0;
+        break;
+    case 3:
+        p = arg0 + 0x7A0;
+        break;
+    default:
+        char *vt = *(char **)arg0;
+        (*(void (**)(char *, s32, float))(vt + 0x24))(arg0, arg1, f);
+        return;
+    }
+    func_00055204((s32) p, arg2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CD2C);
+#endif
 
 #if FW_VERSION == 100
 struct B_0008CD9C { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual int f(int, int, int); };
@@ -3556,7 +3581,21 @@ extern "C" void func_00077F34(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077F34);
 #endif
 
+#if FW_VERSION == 100
+
+
+extern "C" void func_00077F80(void **p) {
+    p[0] = &D_000DA040;
+    func_00049968((s32)p[7]);
+    register void *a __asm__("$2") = &D_000D80D8; /* stand-in */
+    p[0] = a;
+    a = &D_000D1930;
+    p[2] = a;
+    _ZdlPv(p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077F80);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 h77(s32, s32, s32) __asm__("func_00049FE8");
