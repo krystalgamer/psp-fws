@@ -1868,80 +1868,7 @@ extern "C" void func_000138B4(W4 *s) {
     }
 }
 
-extern "C" void func_00013934(s32 arg, s32 a) {
-    Class_00042AC0 *p = (Class_00042AC0 *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
-    register void *vt __asm__("$2") = &D_00042AC0; /* stand-in */
-    *(void **)p = vt;
-    p->unk20 = 0;
-    p->unk24 = 0;
-    p->unk28 = 0;
-    p->unk2C = 0;
-    p->unk30 = 0;
-    p->unk34 = 0;
-    p->unk38 = 0;
-    p->unk3C = 0;
-    p->unk40 = 0;
-    p->unk44 = 0;
-    p->unk48 = 0;
-    p->unk4C = 0;
-    p->unk50 = 0;
-    p->unk54 = 0;
-    p->unk58 = 0;
-    p->unk5C = 0;
-    p->unk60 = 0;
-    p->unk64 = 0;
-    p->unk68 = 0;
-    p->unk6C = 0;
-    p->unk70 = 0;
-    p->unk74 = 0;
-    p->unk78 = 0;
-    p->unk7C = 0;
-    p->unk80 = 0;
-    p->unk84 = 0;
-    p->unk88 = 0;
-    p->unk8C = 0;
-    p->unk94 = 0;
-    p->unkB0 = 0;
-    p->unkB4 = 0;
-}
-
-extern "C" void func_000139F0(s32 arg, s32 a) {
-    Class_00042AC0 *p = (Class_00042AC0 *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
-    register void *vt __asm__("$2") = &D_00042AC0; /* stand-in */
-    *(void **)p = vt;
-    p->unk20 = 0;
-    p->unk24 = 0;
-    p->unk28 = 0;
-    p->unk2C = 0;
-    p->unk30 = 0;
-    p->unk34 = 0;
-    p->unk38 = 0;
-    p->unk3C = 0;
-    p->unk40 = 0;
-    p->unk44 = 0;
-    p->unk48 = 0;
-    p->unk4C = 0;
-    p->unk50 = 0;
-    p->unk54 = 0;
-    p->unk58 = 0;
-    p->unk5C = 0;
-    p->unk60 = 0;
-    p->unk64 = 0;
-    p->unk68 = 0;
-    p->unk6C = 0;
-    p->unk70 = 0;
-    p->unk74 = 0;
-    p->unk78 = 0;
-    p->unk7C = 0;
-    p->unk80 = 0;
-    p->unk84 = 0;
-    p->unk88 = 0;
-    p->unk8C = 0;
-    p->unk94 = 0;
-    p->unkB0 = 0;
-    p->unkB4 = 0;
+Class_00042AC0::Class_00042AC0(s32 arg1) : Class_00042AE0(arg1, (s32) &D_000427C0, 1, 3), unk20(0), unk24(0), unk28(0), unk2C(0), unk30(0), unk34(0), unk38(0), unk3C(0), unk40(0), unk44(0), unk48(0), unk4C(0), unk50(0), unk54(0), unk58(0), unk5C(0), unk60(0), unk64(0), unk68(0), unk6C(0), unk70(0), unk74(0), unk78(0), unk7C(0), unk80(0), unk84(0), unk88(0), unk8C(0), unk94(0), unkB0(0), unkB4(0) {
 }
 
 Class_00042AC0::~Class_00042AC0() {
@@ -1955,7 +1882,7 @@ s32 func_00013B44(s32 arg0) {
     var_v0 = D_00045B60;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0xC0)));
-        func_000139F0(temp_v0, arg0);
+        _ZN14Class_00042AC0C1Ei(temp_v0, arg0);
         D_00045B60 = temp_v0;
         var_v0 = temp_v0;
     }
