@@ -3113,7 +3113,15 @@ void func_00007EDC(void) {
 
 extern "C" void func_00007EFC(void) { s32 o = D_00045A50; if (o) { ((void (*)(s32))(*(s32 **)o)[4 / 4])(o); D_00045A50 = 0; } D_00045A54 = 0; }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00007F48);
+extern "C" s32 func_00009920(s32);
+extern "C" s32 func_00007F48(void) {
+    s32 o = D_00045A50;
+    if (o) {
+        ((void (*)(s32))(*(s32 **)o)[4 / 4])(o);
+        D_00045A50 = 0;
+    }
+    if (D_00045A54 == 0) D_00045A54 = func_00009920(0x300000); if (D_00045A54 != 0) { void *m = operator new(0x1C); D_00045A50 = (s32) new (m) paf::SurfacePool((void *)D_00045A54, 0x300000, 0); } return D_00045A50;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00007FE4);
 
@@ -3250,12 +3258,12 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000094DC);
 INCLUDE_ASM("nonmatchings/video_plugin", func_000095BC);
 
 void func_000096A4(s32 arg0) {
-    func_000096C0();
+    func_000096C0((void *)arg0);
 }
 #endif
 
 #if FW_VERSION < 260
-s32 func_000096C0(void) { func_000096DC(); }
+void func_000096C0(void *a) { func_000096DC(a); }
 #endif
 
 #if FW_VERSION == 260
@@ -3265,7 +3273,36 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B360);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+class psjsname_impl { public: void DecRef(); };
+struct PAN96DC { PAN96DC *parent, *left, *right; psjsname_impl *name; PSJSValueImpl *val; };
+struct PAM96DC { PAN96DC *root; s32 count; };
+extern "C" void func_000096DC(void *mm) {
+    PAM96DC *m = (PAM96DC *)mm;
+    PAN96DC *n = (PAN96DC *)func_000097A4((void **)m);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            PAN96DC *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            if (n->val) n->val->DecRef();
+            if (n->name) n->name->DecRef();
+            PSJSHeap::private_free(n);
+            n = p;
+        }
+    }
+    m->root = 0;
+    m->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000096DC);
+#endif
 
 void *func_000097A4(void **arg0) {
     void *temp_v0;

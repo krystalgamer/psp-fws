@@ -1512,7 +1512,7 @@ class psjsname;
 class PSJSValue;
 class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; };
 
-extern "C" s32 func_000096DC(void);
+extern "C" void func_000096DC(void *);
 
 extern "C" { void InputDevice_PspPad_Unlock(void); void InputDevice_PspHprm_Unlock(void); }
 
@@ -2795,7 +2795,7 @@ extern "C" int func_000084F4(PSJSObject *arg0, const unsigned short *arg1);
 s32 *func_00008528(void);
 s32 func_00008D34(void *arg0, s32 arg1);
 void func_000096A4(s32 arg0);
-s32 func_000096C0(void);
+void func_000096C0(void *);
 void *func_000097A4(void **arg0);
 void func_000098C8(void);
 void func_00009C0C(s32 **arg0);
