@@ -64,14 +64,28 @@ typedef struct {
 
 #if FW_VERSION < 150
 typedef struct {
-    u8 unk0[0x14];
+    u8 unk0[4];
+    s32 modeAttribute;
+    u32 apiType;
+    u8 unkC[8];
     SceSize maxAllocSize;
     SceUID decompressionMemId;
-    u8 unk1C[0x14];
+    void *fileBase;
+    s32 elfType;
+    u32 topAddr;
+    u8 unk28[8];
     SceSize modCodeSize;
-    u8 unk34[0x20];
+    u8 unk34[0xC];
+    SceUID partitionId;
+    s32 modType;
+    u8 unk48[0xC];
     u32 isCompressed;
-    u8 unk58[0x68];
+    u8 unk58[2];
+    u16 execAttribute;
+    SceSize decSize;
+    u8 unk60[0x48];
+    SceUID memBlockId;
+    u8 unkAC[0x14];
 } SceLoadCoreExecFileInfo;
 #else
 typedef struct SceLoadCoreExecFileInfo SceLoadCoreExecFileInfo;
@@ -277,7 +291,7 @@ s32 func_00000220(SceModule *mod);
 s32 func_00000268(SceModule *mod);
 SceModule *func_000002B0(SceUID modId);
 SceModule *func_000002F8(SceUID modId);
-void func_00000340(void);
+s32 func_00000340();
 void func_0000035C(void);
 void func_00000378(void);
 s32 func_00000394(void *libEntry);
@@ -385,7 +399,7 @@ SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, 
 s32 sceKernelLockMutex(s32, s32, void *);
 void *sceKernelMemset(void *buf, s32 c, SceSize size);
 void *sceKernelMemset32(void *buf, s32 c, SceSize size);
-SceUID sceKernelModuleAssign(const char *name, u32 attr, u32 initPattern, void *option);
+SceUID sceKernelModuleAssign();
 s32 sceKernelModuleCount(void);
 SceModule *sceKernelModuleFromUID(SceUID modId);
 s32 sceKernelModuleMgrMode(void);

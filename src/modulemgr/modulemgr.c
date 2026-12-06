@@ -531,15 +531,15 @@ SceModule *func_000002F8(SceUID modId) {
     return ret;
 }
 
-void func_00000340(void) {
-    sceKernelCheckExecFile();
+s32 func_00000340() {
+    return sceKernelCheckExecFile();
 }
 
 void func_0000035C(void) {
     sceKernelProbeExecutableObject();
 }
 
-void func_00000378(void) {
+void func_00000378() {
     sceKernelLoadExecutableObject();
 }
 
@@ -1779,7 +1779,97 @@ s32 ReadFile(SceUID fd, void *buf, SceSize size) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_000013F4);
 
+#if FW_VERSION == 100
+void sceKernelIcacheInvalidateAll(void);
+s32 func_00000718();
+
+s32 func_00001994(SceModuleMgrParam *param) {
+    SceLoadCoreExecFileInfo *exec = param->pExecInfo;
+    SceModule *mod = param->pMod;
+    s32 ret;
+    s32 blk;
+    SceSize size;
+    SceSize decSize;
+    void *base;
+
+    exec->apiType = param->apiType;
+    if ((u32)(exec->elfType + 1) < 2) {
+        exec->modeAttribute = 1;
+        base = param->fileBase;
+        exec->fileBase = base;
+        ret = func_00000340(base, exec);
+
+        if (exec->modType == 1) {
+            if (param->mpIdText == 0) {
+                exec->partitionId = 2;
+            } else {
+                if (IsUserModulePartition(param->mpIdText) < 0) {
+                    return 0x80020132;
+                }
+                exec->partitionId = param->mpIdText;
+            }
+        } else {
+            if (param->mpIdText != 0) {
+                if (IsKernelOnlyModulePartition(param->mpIdText) != 0) {
+                    return 0x80020132;
+                }
+                exec->partitionId = param->mpIdText;
+            } else {
+                exec->partitionId = 1;
+            }
+        }
+
+        if (exec->execAttribute & 1) {
+            decSize = exec->decSize;
+            if (decSize < exec->modCodeSize) {
+                decSize = exec->modCodeSize;
+            }
+            size = (decSize + 0xFF) >> 8 << 8;
+            exec->maxAllocSize = size;
+            if (exec->elfType == 1) {
+                blk = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrModuleBody", (s8)param->position, size, 0);
+                if (blk < 0) {
+                    Kprintf(D_00006E3C, "RelocateModule", blk);
+                    return blk;
+                }
+                exec->topAddr = (u32)sceKernelGetBlockHeadAddr(blk);
+                mod->memId = blk;
+                mod->mpIdText = exec->partitionId;
+                mod->mpIdData = exec->partitionId;
+                exec->isCompressed = 1;
+                exec->decompressionMemId = blk;
+            }
+        }
+        exec->modeAttribute = 0;
+        func_00000340(exec->fileBase, exec);
+    }
+
+    ret = func_00000718(param);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:allocate_module_block failed: 0x%08x\n", "RelocateModule", ret);
+        return ret;
+    }
+    ret = sceKernelLoadExecutableObject(exec->fileBase, exec);
+    if (exec->isCompressed == 0) {
+        sceKernelFreePartitionMemory(exec->decompressionMemId);
+        if (exec->memBlockId > 0) {
+            mod->memId = exec->memBlockId;
+        }
+        exec->decompressionMemId = mod->memId;
+    }
+    shrink_file_block(exec);
+    ret = sceKernelModuleAssign(mod, exec);
+    sceKernelDcacheWritebackAll();
+    sceKernelIcacheInvalidateAll();
+    mod->status = (mod->status & 0xFFF0) | 3;
+    if (ret < 0) {
+        Kprintf(D_0000515C, "RelocateModule", ret);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001994);
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -3902,7 +3992,57 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000021F0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelQueryModuleInfo);
+s32 sceKernelQueryModuleInfo(SceUID modId, SceKernelModuleInfo *info) {
+    u32 oldK1;
+    SceModule *mod;
+    s32 i;
+
+    if (info == NULL) {
+        Kprintf("modulemgr.c:%s:pInfo is NULL\n", "sceKernelQueryModuleInfo");
+        return 0x800200D3;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)info | ((u32)info + sizeof(*info))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    mod = sceKernelFindModuleByUID(modId);
+    if (mod == NULL) {
+        Kprintf("modulemgr.c:%s:Unknown module [uid 0x%08x]\n", "sceKernelQueryModuleInfo");
+        setK1(oldK1);
+        return 0x8002012E;
+    }
+    if ((mod->status & 0x100) == 0) {
+        setK1(oldK1);
+        return 0x8002014A;
+    }
+    if ((mod->attribute & 0x800) != 0) {
+        setK1(oldK1);
+        return 0x8002014A;
+    }
+    if ((mod->status & 0xF) != 3) {
+        Kprintf("modulemgr.c:%s:status mismatch\n", "sceKernelQueryModuleInfo");
+        setK1(oldK1);
+        return 0x8002014A;
+    }
+    info->nsegment = mod->nSegment;
+    for (i = 0; i < 4; i++) {
+        info->segmentaddr[i] = mod->segmentAddr[i];
+        info->segmentsize[i] = mod->segmentSize[i];
+    }
+    info->entry_addr = mod->entryAddr;
+    info->gp_value = mod->gpValue;
+    info->text_addr = mod->textAddr;
+    info->text_size = mod->textSize;
+    info->data_size = mod->dataSize;
+    info->bss_size = mod->bssSize;
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
