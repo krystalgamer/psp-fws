@@ -404,7 +404,25 @@ void Arr_00011180::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_000111F8);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_00011274);
+struct Ent16 { long id; VStr s; };
+struct EntArr { Ent16 *data; s32 count; s32 capacity; };
+extern "C" void func_00011554(EntArr *, s32);
+extern "C" void func_00011274(EntArr *a, Ent16 *e) {
+    Ent16 *p;
+    VStr *q;
+    if (a->capacity < a->count + 1) {
+        func_00011554(a, a->capacity + 10);
+    }
+    p = &a->data[a->count];
+    q = &p->s;
+    if (p != NULL) {
+        p->id = e->id;
+        q->buf = &PRX_ZERO;
+        q->len = 0;
+        *q = e->s;
+    }
+    a->count++;
+}
 
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p) : ptr(p) {
     AddRef();

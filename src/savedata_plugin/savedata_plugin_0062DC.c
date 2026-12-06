@@ -80,7 +80,27 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B8C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006CD4);
+extern "C" s32 func_00006CD4(void *self, s32 job) {
+    s32 idx;
+    Class_000227B8Ex *l;
+    void *r;
+    if (self == NULL) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return 0;
+    }
+    if (M2C_FIELD(M2C_FIELD(self, u8 **, 0x24), u8 *, 0x1C) & 1) {
+        return 0x80105005;
+    }
+    idx = -1;
+    l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
+    if (M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x33C);
+    }
+    r = func_00012CB4(l, idx);
+    return func_000096D8(M2C_FIELD(r, void **, 0x1C));
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D58);
 
