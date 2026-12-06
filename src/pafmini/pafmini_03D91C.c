@@ -117,9 +117,41 @@ INCLUDE_RODATA("nonmatchings/pafmini_03D91C", D_000D1F40);
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E114);
 
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E3BC);
+struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
+struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; char more[0x14]; };
+extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
+extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
+extern "C" s32 func_0003E114(void *, void *, void *, s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003E458);
+extern "C" s32 func_0003E3BC(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+    S08_0001E264 g;
+    func_0001E264(&g, a1, a2);
+    if (g.b != 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    if (func_0003E114(&g, self + 8, self + 4, a3, a4, a5) == 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+    return 1;
+}
+
+extern "C" s32 func_0003E458(char *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    S08_0001E344 g;
+    func_0001E344(&g, a1, a2);
+    if (g.b != 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    if (func_0003E114(&g, self + 8, self + 4, a4, a5, a6) == 0) {
+        func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+        return 0;
+    }
+    func_0001E4F0((struct Unk_func_0001E4F0_0 *)&g);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001D5BC);
 
@@ -164,7 +196,6 @@ extern "C" void func_0001E1F4(S08_0001E1F4 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) g2_1E1F4(o, x, y);
 }
 
-struct S08_0001E264 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void g2_1E264(S08_0001E264 *, int, int) __asm__("func_0001E64C");
 extern "C" void func_0001E264(S08_0001E264 *o, int x, int y);
 
@@ -175,9 +206,19 @@ extern "C" void func_0001E264(S08_0001E264 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) g2_1E264(o, x, y);
 }
 
+#if FW_VERSION == 100
+struct S08_0003EB28 { unsigned char b; char p[0x13]; int a; int c; int d; };
+extern "C" void func_0001E694(S08_0003EB28 *, int, int);
+extern "C" void func_0003EB28_h(S08_0003EB28 *o, int x, int y) {
+    int *q = &o->a;
+    q[2] = 0; o->a = 0; q[1] = 0;
+    ((void(*)(S08_0003EB28 *,int))func_0001E0BC)(o, x);
+    if (__builtin_expect(!o->b, 0)) func_0001E694(o, x, y);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003EB28_h);
+#endif
 
-struct S08_0001E344 { unsigned char b; char p[0x13]; int a; int c; int d; };
 extern "C" void g2_1E344(S08_0001E344 *, int, int) __asm__("func_0001E694");
 extern "C" void func_0001E344(S08_0001E344 *o, int x, int y);
 
@@ -334,7 +375,39 @@ extern "C" s32 func_0001E95C(s32 *o, s32 p, s32 q) {
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E9D0);
 
+#if FW_VERSION == 100
+extern "C" void func_000376A4(s32);
+struct PngCtx_1EAD0 { u8 _0[4]; void *png; u8 _8[4]; void *info; u8 _10[0x18]; s32 height; };
+extern "C" s32 func_0001EAD0(PngCtx_1EAD0 *ctx, u8 *buf, s32 stride, s32 (*cb)(void *), void *arg) {
+    if (sce_paf_private_setjmp(ctx->png) != 0)
+        return 0;
+    s32 passes = func_0002EB90(ctx->png);
+    s32 pass = 0;
+    png_start_read_image((struct Unk_scePaf_DB1549DF_0 *)ctx->png);
+    if (passes > 0) {
+        do {
+            u8 *row = buf;
+            s32 y = 0;
+            if (ctx->height > 0) {
+                do {
+                    if (cb != 0 && cb(arg) != 0) {
+                        func_000376A4(7);
+                        return 0;
+                    }
+                    func_00021BE8(ctx->png, row, 0);
+                    row += stride;
+                    y++;
+                } while (y < ctx->height);
+            }
+            pass++;
+        } while (pass < passes);
+    }
+    png_read_end(ctx->png, ctx->info);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001EAD0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001EBF4);
 
