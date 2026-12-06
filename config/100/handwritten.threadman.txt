@@ -15,3 +15,4 @@ func_00000C98  # VFPU sync: mtc0 status + vsync/vflush/vnop .words
 func_0000A9F4  # reads systimer then eret
 func_0000EE28  # idle loop: mfc0 + cache + sleep .word, endless j
 sysClockDivMod  # gas `divu` macro expansion (bnez/break 7 before mflo), not cc1 output
+func_0000F1EC  # bitrev + clz (no cc1 output at 1.00)
