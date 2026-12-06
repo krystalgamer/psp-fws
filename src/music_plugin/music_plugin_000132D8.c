@@ -560,13 +560,45 @@ Class_0005CDA0::~Class_0005CDA0() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014D7C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015004);
+int Class_0005CDA0::SetStyle(int id, int style, bool value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc68(style, value);
+    case 2:
+        return unk33C->vfunc68(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015070);
+int Class_0005CDA0::SetStyle(int id, int style, int value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc6C(style, value);
+    case 2:
+        return unk33C->vfunc6C(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000150D8);
+int Class_0005CDA0::SetStyle(int id, int style, float value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc70(style, value);
+    case 2:
+        return unk33C->vfunc70(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015134);
+int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc74(style, value);
+    case 2:
+        return unk33C->vfunc74(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);
 

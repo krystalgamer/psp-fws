@@ -69,6 +69,13 @@ public:
 class Class_0005CDA0 : public paf::PhWidget {
 public:
     virtual ~Class_0005CDA0();
+    virtual int SetStyle(int id, int style, bool value);
+    virtual int SetStyle(int id, int style, int value);
+    virtual int SetStyle(int id, int style, float value);
+    virtual int SetStyle(int id, int style, vec4 const &value);
+    u8 pad[0x338 - sizeof(paf::PhWidget)];
+    paf::PhWidget *unk338;
+    paf::PhWidget *unk33C;
 };
 #endif
 
