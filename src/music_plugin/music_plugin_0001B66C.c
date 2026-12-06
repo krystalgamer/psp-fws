@@ -9,11 +9,9 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001B61C_h);
+INCLUDE_ASM("nonmatchings/music_plugin_0001B66C", func_0001B66C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001B66C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001B61C", func_0001B780);
+INCLUDE_ASM("nonmatchings/music_plugin_0001B66C", func_0001B780);
 
 s32 func_0001B800(void) {
     s32 s;

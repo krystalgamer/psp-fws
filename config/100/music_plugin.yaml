@@ -85,7 +85,7 @@ segments:
       - [0x1AE34, c, music_plugin_0001ADB4]
       - [0x1B524, c, music_plugin_0001B4A4]
       - [0x1B60C, c, music_plugin_0001B58C]
-      - [0x1B69C, c, music_plugin_0001B61C]
+      - [0x1B6EC, c, music_plugin_0001B66C]
       - [0x1BA80, c, music_plugin_0001BA00]
       - [0x1BAD4, c, music_plugin_0001BA54]
       - [0x1BB38, c, music_plugin_0001BAB8]

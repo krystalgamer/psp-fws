@@ -680,6 +680,16 @@ public:
 };
 #endif
 
+#if FW_VERSION == 100 && defined(__cplusplus)
+/* vtable _ZTV14Class_0005CFA0: path buffer with a heap pointer at 0x408 */
+class Class_0005CFA0 {
+public:
+    u8 buf[0x404];
+    char *unk408;
+    virtual ~Class_0005CFA0();
+};
+#endif
+
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005F658 is data (vptr = label - 8 + 8) */
 class Class_0005F658 : public Class_0005FD70 {
