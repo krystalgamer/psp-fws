@@ -112,7 +112,37 @@ s32 func_000008B4(u32 *buf, s32 type) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/audiocodec_b", func_00000970);
+s32 func_00000A58(s32 a, s32 b);
+s32 func_00000AAC(s32 a, s32 b);
+
+s32 func_00000970(s32 a, s32 b, s32 c, s32 d, s32 *out) {
+    s32 x;
+    u32 v;
+    u32 w;
+
+    x = func_00000A58(a, c);
+    v = func_00000AAC(a, d);
+    if ((x == 0) | (v != 0)) {
+        w = 0x6C1;
+        goto end;
+    }
+    if (a == 1) {
+        if ((u32)(b - 1) < 2)
+            w = x * 144 / v + 1;
+        else
+            w = 0x6C1;
+    } else {
+        if (b == 1)
+            w = x * 72 / v + 1;
+        else
+            w = 0x6C1;
+    }
+    if (w - 1 >= 0x6C1)
+        w = 0x6C1;
+    *out = w;
+end:
+    return w;
+}
 
 s32 func_00000A58(s32 a, s32 b) {
     s32 ret = 0;
