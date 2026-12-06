@@ -10866,7 +10866,7 @@ void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1);
 s32 sce_paf_private_check_leak(void);
 s32 sce_paf_private_check_leak2(void);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_cosf(...);
+float sce_paf_private_cosf(float);
 #endif
 float sce_paf_private_fabsf(float fparg0);
 M2C_UNK sce_paf_private_fclose(s32);
@@ -10920,7 +10920,7 @@ M2C_UNK sce_paf_private_realloc(...);
 #endif
 s32 sce_paf_private_setjmp(s32);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_sinf(...);
+float sce_paf_private_sinf(float);
 #endif
 int sce_paf_private_sprintf(char *, const char *, ...);
 #ifdef __cplusplus
