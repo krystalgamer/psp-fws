@@ -947,6 +947,7 @@ class PhButton : public PhWidget {
 public:
     PhButton(PhWidget *parent, PhAppear *appear);
     virtual ~PhButton();
+    int HandleKeycodeEvent(PhEvent *);
     s32 IsInherit(char const*) const;
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
@@ -989,6 +990,7 @@ class PhIPAddr {
 public:
     s32 WidgetType();
     int GetValue(unsigned char*, int);
+    int SetValue(unsigned char *);
 };
 }
 namespace paf {

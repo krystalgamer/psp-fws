@@ -90,7 +90,33 @@ void func_000DA8C4(M2C_UNK **arg0) {
     operator delete((void *) (arg0));
 }
 
+#if FW_VERSION == 100
+int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
+    ((paf::PhHandler *) this)->paf::PhHandler::HandleKeycodeEvent(e);
+    if ((u16) e->type == 0x11) {
+        u32 k = e->unk8;
+        switch (k & 0xFF) {
+        case 0x1A:
+            if (((k >> 8) & 0x80) == 0) {
+                ((paf::PhHandler *) this)->DoCallBack(0x80003, e);
+            }
+            ((paf::PhHandler *) this)->DoCallBack(0x80001, e);
+            break;
+        case 0x1B:
+            if (((k >> 8) & 0x80) == 0) {
+                ((paf::PhHandler *) this)->DoCallBack(0x80004, e);
+            }
+            break;
+        case 0x1C:
+            ((paf::PhHandler *) this)->DoCallBack(0x80002, e);
+            break;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton18HandleKeycodeEventEPNS_7PhEventE);
+#endif
 
 s32 paf::PhButton::HandleFocusSwitchEvent(paf::PhEvent *e) {
     u8 dir = *((u8 *) e + 8);
@@ -1599,7 +1625,47 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A24C);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1E30);
 #endif
 
+#if FW_VERSION == 100
+int paf::PhIPAddr::SetValue(unsigned char *s) {
+    s32 *slot = (s32 *) ((u8 *) this + 0x338);
+    s32 *last = (s32 *) ((u8 *) this + 0x344);
+    u8 c = *s;
+    int n;
+    int d;
+
+    for (;;) {
+        n = 0;
+        while (sce_paf_private_look_ctype_table(c) & 4) {
+            d = c - 0x30;
+            n = n * 10 + d;
+            s++;
+            c = *s;
+        }
+        if (c != '.') {
+            break;
+        }
+        if (!(slot < last)) {
+            return 0;
+        }
+        *slot = n;
+        s++;
+        slot++;
+        c = *s;
+    }
+    *slot = n;
+    if (c == 0 || (sce_paf_private_look_ctype_table(c) & 8)) {
+        n = (((u8 *) slot - (u8 *) this) - 0x338 >> 2) + 1;
+        if (n != 4) {
+            return 0;
+        }
+        func_000E2878(this);
+        return 4;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhIPAddr8SetValueEPh);
+#endif
 
 #if FW_VERSION < 270
 int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
