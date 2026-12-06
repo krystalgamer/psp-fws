@@ -30,6 +30,7 @@ namespace paf {
 class PhHandler {
 public:
     int KillTimerCB(int);
+    int HandleKeycodeEvent(paf::PhEvent*);
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
     int DoCallBack(int, paf::PhEvent*);
 };

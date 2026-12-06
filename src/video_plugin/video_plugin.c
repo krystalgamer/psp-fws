@@ -511,7 +511,41 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000063C);
 
 extern "C" void func_000006E0(s32 a, s32 *b) { if (b[7] == 2) { s32 o = D_00045A44; if (o) { func_00005884(o); *(s32 *)(D_00045A44 + 0x20) = 1; } } }
 
+#if FW_VERSION == 100
+struct VO730 { void **vt; paf::View *v4; s32 w8; void *wC; bool b10; u8 p11[7]; u8 b18; u8 p19[7]; s32 w20; };
+extern "C" void func_00000730(void *arg) {
+    VO730 *o = (VO730 *)arg;
+    s32 s = o->w20;
+    if (s == 0) {
+        s = 2;
+        o->w20 = 2;
+        if (*(s32 *)((u8 *)o + 0x14) != 0) {
+            ((paf::PhHandler *)(*(s32 *)((u8 *)o + 0x14)))->KillTimerCB(0x03000007);
+            s = o->w20;
+        }
+    }
+    s32 n = s + 1;
+    o->w20 = n;
+    if (n < 3) {
+        if (n != 2) return;
+        if (o->b10 == 0) {
+            if (o->v4 != 0 && o->wC != 0) o->v4->PageOpen(o->wC, 0, 0);
+            void **vt = o->vt;
+            o->b10 = 1;
+            ((void (*)(VO730 *))vt[3])(o);
+        }
+        if (o->b18 == 0) return;
+        if (func_000171C8((s32)o) != 0) return;
+        ((void (*)(VO730 *))o->vt[5])(o);
+        if (o->v4 != 0 && o->wC != 0) o->v4->PageActivate(o->wC);
+    } else {
+        func_00005884((s32)o);
+        o->w20 = 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000730);
+#endif
 
 void func_00000848(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = 1;
@@ -3578,7 +3612,27 @@ extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2
 INCLUDE_ASM("nonmatchings/video_plugin", func_00009CB4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00009D70(paf::PhWidget *self, paf::PhEvent *ev) {
+    ((paf::PhHandler *)self)->HandleKeycodeEvent(ev);
+    u32 t = (u16)ev->type;
+    if (t == 0x11) {
+        u32 k = ev->unk8;
+        if ((k & 0xFF) == 3) {
+            if (!((k >> 8) & 0x80)) self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
+        } else if ((k & 0xFF) == 4) {
+            if (!((k >> 8) & 0x80)) self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009CB4, 0);
+        }
+    } else if (t == 0x12) {
+        u32 k = ev->unk8 & 0xFF;
+        if (k == 3) ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
+        else if (k == 4) ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00009D70);
+#endif
 
 void func_00009E84(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x330) = arg1;

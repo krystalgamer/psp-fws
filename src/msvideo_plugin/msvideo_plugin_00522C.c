@@ -4067,7 +4067,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D6E0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_0000D79C(paf::PhWidget *self, paf::PhEvent *ev) {
+    ((paf::PhHandler *)self)->HandleKeycodeEvent(ev);
+    u32 t = (u16)ev->type;
+    if (t == 0x11) {
+        u32 k = ev->unk8;
+        if ((k & 0xFF) == 3) {
+            if (!((k >> 8) & 0x80)) self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
+        } else if ((k & 0xFF) == 4) {
+            if (!((k >> 8) & 0x80)) self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000D6E0, 0);
+        }
+    } else if (t == 0x12) {
+        u32 k = ev->unk8 & 0xFF;
+        if (k == 3) ((paf::PhHandler *)self)->KillTimerCB(0x100000A);
+        else if (k == 4) ((paf::PhHandler *)self)->KillTimerCB(0x1000009);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D79C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D8B0);
 #endif
