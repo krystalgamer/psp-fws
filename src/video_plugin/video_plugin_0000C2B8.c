@@ -736,7 +736,18 @@ s32 func_0000EC94(s32 arg0, s32 arg1) {
     return x;
 }
 
+#if FW_VERSION == 100
+extern const float D_00041E00;
+extern const float D_00041E04;
+extern "C" float func_0000ECD8(s32 a) {
+    return (float)(u32)func_0000EC0C(a) * D_00041E00 / D_00041E04;
+}
+extern const float D_00041E00 = 30.0f;
+extern const float D_00041E04 = 90000.0f;
+extern const u32 D_00041E08[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000ECD8);
+#endif
 
 s32 func_0000ED38(s32 arg0) {
     s32 o = *(s32 *) (arg0 + 0x8);
