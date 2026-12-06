@@ -1834,7 +1834,32 @@ void func_0004FBB8(struct Unk_func_0004FBB8_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct C505B0 { u8 pad[8]; s32 err; };
+struct O4FC6C { s32 f0; s32 f4; s32 f8; u8 pad[0x18]; s32 f24; u8 pad2[0x20]; s32 f48; u8 pad3[0x20]; s32 f6C; u8 pad4[0x20]; s32 f90; u8 pad5[0x20]; s32 fB4; u8 pad6[0x20]; s32 fD8; };
+extern "C" void func_0003FBE8(void *, C505B0 *);
+extern "C" void func_0005024C(void *, C505B0 *);
+extern "C" void func_00050330(void *, C505B0 *);
+extern "C" void func_0004FC6C(O4FC6C *o, C505B0 *c) {
+    func_00059318(o->f0, (s32)c);
+    func_00059318(o->f4, (s32)c);
+    if (o->f8 != 0) func_0003FBE8(&o->f8, c);
+    if (c->err != 0) return;
+    if (o->f24 != 0) func_0005024C(&o->f24, c);
+    if (c->err != 0) return;
+    if (o->fD8 != 0) func_0005024C(&o->fD8, c);
+    if (c->err != 0) return;
+    if (o->f6C != 0) func_0005024C(&o->f6C, c);
+    if (c->err != 0) return;
+    if (o->f90 != 0) func_00050330(&o->f90, c);
+    if (c->err != 0) return;
+    if (o->fB4 != 0) func_0005024C(&o->fB4, c);
+    if (c->err != 0) return;
+    if (o->f48 != 0) func_0005024C(&o->f48, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004FC6C);
+#endif
 #endif
 
 #if FW_VERSION < 201
