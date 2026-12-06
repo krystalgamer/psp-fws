@@ -7626,10 +7626,13 @@ void *func_00002578(void **arg0);
 s32 func_000025BC(s32, s32, s32);
 s32 func_00002AE4(s32, s32);
 s32 func_00002C90(void);
+#ifdef __cplusplus
+void func_0000184C(struct Unk_D_001A4E1C *, paf::PhWidget *);
+#endif
 s32 func_00002EBC(s32, s32);
 s32 func_000031F4(s32, s32);
 M2C_UNK func_00003724(s32, s32);
-s32 func_00004F70(s32, s32);
+void func_00004F70(s32, s32);
 s32 func_0000515C(s32);
 s32 func_0000519C(s32, s32);
 void func_000052E8(s32 arg0, s32 arg1, s32 arg2);
