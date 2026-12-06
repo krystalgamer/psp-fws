@@ -533,7 +533,6 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4978);
 
 #endif
 #if FW_VERSION == 100
-void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
 void h101718(char *self) __asm__("func_00101718");
 void h101718(char *self) {
     ((void(*)(s32))func_001020E4)(*(s32 *)(self + 0x18));
@@ -543,7 +542,7 @@ void h101718(char *self) {
     void *o = *(void **)(self + 0x1C);
     D_001A5C85 = 0;
     if (__builtin_expect(o != 0, 0))
-        a_Rel(o);
+        ((paf::MiconPointee *)o)->Release();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101718);

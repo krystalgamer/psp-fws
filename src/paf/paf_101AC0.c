@@ -329,13 +329,12 @@ void func_00102494(s32 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
 void a_256C(void *) __asm__("func_0010256C");
 extern "C" void *func_001024B4(void **self, void *v);
 void *func_001024B4(void **self, void *v) {
     if (*self != v) {
         if (*self != 0)
-            a_Rel(*self);
+            ((paf::MiconPointee *)*self)->Release();
         *self = v;
         a_256C(self);
     }
@@ -346,13 +345,12 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001024B4);
 #endif
 
 #if FW_VERSION == 100
-void a_Rel(void *) __asm__("_ZN3paf12MiconPointee7ReleaseEv");
 void a_259C(void *) __asm__("func_0010259C");
 extern "C" void *func_00102510(void **self, void *v);
 void *func_00102510(void **self, void *v) {
     if (*self != v) {
         if (*self != 0)
-            a_Rel(*self);
+            ((paf::MiconPointee *)*self)->Release();
         *self = v;
         a_259C(self);
     }

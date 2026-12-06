@@ -223,7 +223,6 @@ INCLUDE_ASM("nonmatchings/paf_0EF6AC", func_000F0E3C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 xSetI_F0E94(void *, s32, s32) __asm__("_ZN3paf8PhWidget8SetStyleEii");
 extern "C" void func_000F18E8(void *);
 s32 hF0E94(char *o, s32 id, s32 v) __asm__("func_000F0E94");
 s32 hF0E94(char *o, s32 id, s32 v) {
@@ -233,7 +232,7 @@ s32 hF0E94(char *o, s32 id, s32 v) {
         (*(void (**)(char *))(*(char **)o + 0xC8))(o);
         return 0;
     }
-    return xSetI_F0E94(o, id, v);
+    return (s32)(((paf::PhWidget *)(o))->SetStyle(id, v));
 }
 
 extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out0);
@@ -250,14 +249,13 @@ extern "C" s32 func_000F0EE4(u8 *self, s32 id, bool *out0) {
     return r;
 }
 
-extern "C" s32 xGetI_F0F30(void *, s32, s32 *) __asm__("_ZN3paf8PhWidget8GetStyleEiRi");
 s32 hF0F30(char *o, s32 id, s32 *out) __asm__("func_000F0F30");
 s32 hF0F30(char *o, s32 id, s32 *out) {
     s32 r = 0;
     if (id == 0xE) {
         *out = *(s32 *)(o + 0x350);
     } else {
-        r = xGetI_F0F30(o, id, out);
+        r = (s32)(((paf::PhWidget *)(o))->GetStyle(id, *(int *)(out)));
     }
     return r;
 }

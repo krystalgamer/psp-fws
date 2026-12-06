@@ -186,6 +186,7 @@ public:
     void StartAnim(bool);
     int HideFade(float, bool, int);
     int RemoveChild(int);
+    void RemoveChild(const PhWidget*);
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
 };

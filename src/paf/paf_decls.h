@@ -1161,6 +1161,8 @@ public:
     void InsertItem(int, int);
     void ScrollUp(float, paf::PhEvent*);
     void ScrollDown(float, paf::PhEvent*);
+    void ScrollLeft(float, paf::PhEvent*);
+    void ScrollRight(float, paf::PhEvent*);
     void CloseOff(int, int, float, float);
     void ShowFade(float, float);
     void HideFade(float, float);

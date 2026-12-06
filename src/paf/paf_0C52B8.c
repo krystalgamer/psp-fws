@@ -1590,12 +1590,11 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA1D0);
 
 #if FW_VERSION == 100
 struct T_xCA494; struct W_xCA494;
-extern "C" void sfCA494x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
 extern "C" void cbCA494x(W_xCA494 *, T_xCA494 *, int, void *) __asm__("func_000CA50C");
 extern "C" void func_000CA494(void *w, int, int, char *o);
 
 extern "C" void func_000CA494(void *w, int, int, char *o) {
-    sfCA494x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
+    ((paf::PhWidget *)(*(void **)(o + 0x84)))->ShowFade(*(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
     ((paf::PhWidget *)(w))->SetTimeout(1, 0.0f, 0, 0);
     char *q = *(char **)(o + 0xEC);
     ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cbCA494x), (void *)(o));
