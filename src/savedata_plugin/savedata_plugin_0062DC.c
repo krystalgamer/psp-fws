@@ -31,7 +31,28 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
 
+#if FW_VERSION == 100
+s32 func_00007CB4(void *self, s32 job) {
+    s32 idx;
+    Class_000227B8Ex *l;
+    void *r;
+    if (self == NULL) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return 0;
+    }
+    idx = -1;
+    l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
+    if (M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x33C);
+    }
+    r = func_00012CB4(l, idx);
+    return func_00009680(M2C_FIELD(r, void **, 0x1C));
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
 

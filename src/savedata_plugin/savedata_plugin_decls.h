@@ -2462,7 +2462,11 @@ void func_00000924(struct Unk_func_00000924_0 *arg0);
 void func_00000940(void);
 s32 func_0000094C(void *arg0);
 s32 func_00000960(...);
+#if FW_VERSION == 100
+s32 func_000009C8(s32, s32, s32);
+#else
 s32 func_000009C8(s32, s32);
+#endif
 s32 func_00000A58(struct Unk_func_00000A58_0 *arg0);
 #if FW_VERSION == 100
 void func_00000A60(s32 arg0);
@@ -3315,6 +3319,10 @@ extern "C" s32 func_0000FDE4(void *o);
 extern "C" s32 func_0000FC20(void *o, s32 job);
 
 extern "C" s32 func_00012E90(void *self, u8 *buf);
+
+extern "C" s32 func_00007CB4(void *self, s32 job);
+
+extern "C" s32 func_00001C2C(s32 a, s32 b, s32 c);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
