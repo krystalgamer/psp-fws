@@ -3261,6 +3261,8 @@ public:
 class PSJSValue {
 public:
     PSJSValueImpl *impl;
+    static void *operator new[](unsigned int);
+    static void operator delete[](void *);
     ~PSJSValue();
     void SetAttr(psjsname const&, PSJSValue const&);
     void ToBool() const;
@@ -5105,8 +5107,6 @@ void _ZN10PSJSObject7DelAttrEi(void);
 void _ZN10PSJSObject7SetAttrERK8psjsnameRK9PSJSValue(void);
 void _ZN10PSJSObject7SetAttrEiRK9PSJSValue(void);
 void _ZN10PSJSObjectC2ERK11PSJSContext(void);
-void _ZN10PSJSObjectdlEPv(s32 arg0);
-void _ZN10PSJSObjectnwEj(s32 arg0);
 void _ZN10psjsstringC1EPKt(void);
 void _ZN10psjsvector13element_shiftE(void);
 void _ZN10psjsvectorC1EjPf(void);
@@ -5220,9 +5220,6 @@ void _ZN16Class_000FF78C_2D2Ev(s32 **arg0);
 void _ZN16Class_000FF78C_3D0Ev(s32 **arg0);
 void _ZN16Class_000FF78C_3D1Ev(s32 **arg0);
 void _ZN16Class_000FF78C_3D2Ev(s32 **arg0);
-void _ZN3paf10MessageBox25SetMessageBoxSoundHandlerEPFvNS0_9SoundTypeEE(s32 arg0);
-void _ZN3paf10MessageBox25SetQueryButtonInfoHandlerEPFbNS0_10ButtonTypeEPNS0_10ButtonInfoEE(s32 arg0);
-void _ZN3paf10MessageBox30SetQueryProgressBarInfoHandlerEPFvPNS0_15ProgressBarInfoEE(s32 arg0);
 s32 _ZN3paf10PhInfoList10WidgetTypeEv(void);
 void _ZN3paf10PhItemSpin10WidgetTypeEv(void);
 s32 _ZN3paf10PhMenuList10SetItemNumEi(s32 arg0, s32 arg1);
@@ -5442,8 +5439,6 @@ void _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(void);
 void _ZN9PSJSValue7SetAttrERK8psjsnameRKS_(void);
 void _ZN9PSJSValueaSEP13PSJSValueImpl(void);
 void _ZN9PSJSValueaSERKS_(void);
-void _ZN9PSJSValuedaEPv(s32 arg0);
-void _ZN9PSJSValuenaEj(s32 arg0);
 void _ZN9PSJSValuenwEjPv(void);
 void _ZNK10PSJSObject10IsSubClassEPKt(void);
 void _ZNK10PSJSObject11ToPrimitiveE15ToPrimitiveHint(void);

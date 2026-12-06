@@ -681,10 +681,10 @@ void scePaf_4EC4EEC6(void) {
 void scePaf_02A6AA18(void) {
 }
 
-void _ZN10PSJSObjectnwEj(s32 arg0) {
+void *PSJSObject::operator new(unsigned int) {
 }
 
-void _ZN9PSJSValuenaEj(s32 arg0) {
+void *PSJSValue::operator new[](unsigned int) {
 }
 
 void * PSJS_Malloc(unsigned int cxxp1) {
@@ -831,7 +831,7 @@ void psjsstring_impl::DecRef() {
 void psjsstring_impl::compare(psjsstring_impl const* cxxp1) const {
 }
 
-void _ZN10PSJSObjectdlEPv(s32 arg0) {
+void PSJSObject::operator delete(void *) {
 }
 
 void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
@@ -855,7 +855,7 @@ int PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, voi
 void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {
 }
 
-void _ZN9PSJSValuedaEPv(s32 arg0) {
+void PSJSValue::operator delete[](void *) {
 }
 
 int PSJSPage::IsOpen() const {

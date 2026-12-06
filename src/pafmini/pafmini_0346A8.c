@@ -3317,20 +3317,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005ED00);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_F1546D14);
 
-void _ZN3paf10MessageBox25SetQueryButtonInfoHandlerEPFbNS0_10ButtonTypeEPNS0_10ButtonInfoEE(s32 arg0) {
-    D_000E1100 = arg0;
+void paf::MessageBox::SetQueryButtonInfoHandler(bool (*cb)(paf::MessageBox::ButtonType, paf::MessageBox::ButtonInfo *)) {
+    D_000E1100 = (s32) cb;
 }
 
 void func_00047BB4(s32 arg0) {
     D_000E1F28 = arg0;
 }
 
-void _ZN3paf10MessageBox30SetQueryProgressBarInfoHandlerEPFvPNS0_15ProgressBarInfoEE(s32 arg0) {
-    D_000E1F2C = arg0;
+void paf::MessageBox::SetQueryProgressBarInfoHandler(void (*cb)(paf::MessageBox::ProgressBarInfo *)) {
+    D_000E1F2C = (s32) cb;
 }
 
-void _ZN3paf10MessageBox25SetMessageBoxSoundHandlerEPFvNS0_9SoundTypeEE(s32 arg0) {
-    D_000E1F30 = arg0;
+void paf::MessageBox::SetMessageBoxSoundHandler(void (*cb)(paf::MessageBox::SoundType)) {
+    D_000E1F30 = (s32) cb;
 }
 
 void func_00047BD8(struct Unk_func_00047BD8_0 *arg0, M2C_UNK *arg1) {

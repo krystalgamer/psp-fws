@@ -5405,7 +5405,7 @@ void func_00013728(void *arg0) {
         _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
     }
     _ZN11PSJSAttrMapD1Ev(arg0 + 8);
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00013728);

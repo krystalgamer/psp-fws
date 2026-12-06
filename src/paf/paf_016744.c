@@ -533,7 +533,7 @@ void func_000195DC(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 

@@ -213,7 +213,7 @@ extern "C" void func_0002F434(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 
@@ -638,7 +638,7 @@ void func_00031784(void *arg0) {
         _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
     }
     _ZN11PSJSAttrMapD1Ev(arg0 + 8);
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031784);
@@ -1985,12 +1985,12 @@ void func_00036050(void* arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void _ZN9PSJSValuenaEj(u32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *PSJSValue::operator new[](unsigned int size) {
+    return (void *) ::PSJS_Malloc(size);
 }
 
-void _ZN9PSJSValuedaEPv(void* arg0) {
-    ::PSJS_Free((void*) (arg0));
+void PSJSValue::operator delete[](void *p) {
+    ::PSJS_Free(p);
 }
 
 #if FW_VERSION >= 200

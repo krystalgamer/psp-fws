@@ -1492,7 +1492,7 @@ extern "C" void func_00012904(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 
@@ -2743,7 +2743,7 @@ void func_00018690(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 
@@ -3785,7 +3785,7 @@ extern "C" void func_00022240(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 
@@ -5467,12 +5467,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002B814);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002BB3C);
 
-void _ZN10PSJSObjectnwEj(s32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *PSJSObject::operator new(unsigned int size) {
+    return ::PSJS_Malloc(size);
 }
 
-void _ZN10PSJSObjectdlEPv(s32 arg0) {
-    ::PSJS_Free((void*) (arg0));
+void PSJSObject::operator delete(void *p) {
+    ::PSJS_Free(p);
 }
 
 void func_0002BC40(s32 arg0) {
@@ -5693,7 +5693,7 @@ extern "C" void func_0002C6A0(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 
@@ -6283,7 +6283,7 @@ extern "C" void func_0002EA24(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #endif
 
@@ -7280,12 +7280,12 @@ void func_00032DA4(s32 arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void _ZN9PSJSValuenaEj(s32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *PSJSValue::operator new[](unsigned int size) {
+    return ::PSJS_Malloc(size);
 }
 
-void _ZN9PSJSValuedaEPv(s32 arg0) {
-    ::PSJS_Free((void*) (arg0));
+void PSJSValue::operator delete[](void *p) {
+    ::PSJS_Free(p);
 }
 
 s32 func_00032DF8(s32 arg0, s32 arg1) {

@@ -1407,6 +1407,8 @@ public:
 class PSJSValue {
 public:
     PSJSValueImpl *impl;
+    static void *operator new[](unsigned int);
+    static void operator delete[](void *);
     int Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
     void SetAttr(psjsname const&, PSJSValue const&);
@@ -7233,8 +7235,6 @@ M2C_UNK _Z9PSJS_FreePv(void *arg0);
 #if FW_VERSION == 100
 s32 _ZN10PSJSObjectC2ERK11PSJSContext(s32, s32);
 #endif
-void _ZN10PSJSObjectdlEPv(void* arg0);
-void _ZN10PSJSObjectnwEj(u32 arg0);
 s32 _ZN11PSJSContext11SetUserDataEPv(void **arg0, s32 arg1);
 void _ZN11PSJSContext17SetStdErrCallbackEPFvPKtiPvES2_(void **arg0, s32 arg1, s32 arg2);
 void _ZN11PSJSContext17SetStdOutCallbackEPFvPKtiPvES2_(void **arg0, s32 arg1, s32 arg2);
@@ -7342,9 +7342,6 @@ void _ZN16Class_0019A3B8_2D1Ev(s32 **arg0);
 void _ZN16Class_0019A3B8_2D2Ev(s32 **arg0);
 void _ZN16Class_0019AE48_2D0Ev(struct Unk_func_000EE3AC_0 *arg0);
 void _ZN16Class_0019AE48_2D1Ev(struct Unk_func_000EE370_0 *arg0);
-void _ZN3paf10MessageBox25SetMessageBoxSoundHandlerEPFvNS0_9SoundTypeEE(s32 arg0);
-void _ZN3paf10MessageBox25SetQueryButtonInfoHandlerEPFbNS0_10ButtonTypeEPNS0_10ButtonInfoEE(s32 arg0);
-void _ZN3paf10MessageBox30SetQueryProgressBarInfoHandlerEPFvPNS0_15ProgressBarInfoEE(s32 arg0);
 s32 _ZN3paf10PhInfoList10WidgetTypeEv(void);
 s32 _ZN3paf10PhItemSpin10WidgetTypeEv(void);
 s32 _ZN3paf10PhMenuList10SetItemNumEi(s32 arg0, s32 arg1);
@@ -7526,8 +7523,6 @@ void _ZN8PSJSHeapD1Ev(void);
 void _ZN8psjsnameC1ERK11PSJSContextPKti(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
 M2C_UNK _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl(s32, s32, s32);
 s32 _ZN9PSJSValueaSERKS_(s32, s32);
-void _ZN9PSJSValuedaEPv(void* arg0);
-void _ZN9PSJSValuenaEj(u32 arg0);
 s32 _ZNK11PSJSContext11GetUserDataEv(void **arg0);
 #if FW_VERSION == 100
 float _ZNK3paf11PhLabelText12GetTextWidthEv(void *arg0);

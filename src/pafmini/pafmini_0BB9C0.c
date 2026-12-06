@@ -111,19 +111,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BC654);
 void __cxa_pure_virtual(void) {
 }
 
-s32 _Znwj(M2C_UNK arg0) {
-    return sce_paf_private_malloc();
+void *operator new(unsigned int) {
+    return (void *) sce_paf_private_malloc();
 }
 
-void _Znaj(void) {
-    sce_paf_private_malloc();
+void *operator new[](unsigned int) {
+    return (void *) sce_paf_private_malloc();
 }
 
-M2C_UNK _ZdlPv(void *arg0) {
-    return sce_paf_private_free();
+void operator delete(void *) {
+    sce_paf_private_free();
 }
 
-void _ZdaPv(void) {
+void operator delete[](void *) {
     sce_paf_private_free();
 }
 
