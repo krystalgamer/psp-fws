@@ -118,6 +118,8 @@ segments:
       - [0xD1F44, c, pafmini_0D1EC4]
       - [0xD1FA8, c, pafmini_0B6348]
       - [0xD1FDC, c, pafmini_0D1F5C]
+      - [0xEC5B0, c, pafmini_0EC530]
+      - [0xEC6F0, c, pafmini_0EC670]
       - [0xECD30, c, pafmini_0BB9C0]
       - [0xEFF44, c, pafmini_100_libc2]
       - [0xF051C, c, pafmini_100_stdio]
