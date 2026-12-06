@@ -768,7 +768,7 @@ void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2) {
 
 void func_000F20C4(struct Unk_func_000F20C4_0 *arg0) {
     arg0->unk334 = 1;
-    scePaf_DB230BE1();
+    scePaf_DB230BE1(arg0);
 }
 
 s32 scePaf_D1EE972C(struct Unk_scePaf_D1EE972C_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
