@@ -985,7 +985,47 @@ INCLUDE_ASM("nonmatchings/paf", func_0000515C);
 INCLUDE_ASM("nonmatchings/paf", func_0000518C);
 #endif
 
+#if FW_VERSION == 100
+struct PafMapTmp_9178 {
+    s32 *node;
+    PafMapTmp_9178() {}
+    ~PafMapTmp_9178() { node = 0; }
+};
+paf::View::Argument paf::View::GetArg(const char *name) const {
+    Argument r;
+    PafMapRef it(0);
+    {
+    PafMapTmp_9178 tmp;
+    s32 key[8];
+
+    key[0] = (s32) &D_001ABCF0;
+    key[1] = 0;
+    func_0000202C((s32) key, (s32) name);
+    func_0000C380((s32 *) &tmp, (s32) this + 0x1B8, (s32) key);
+    it.node = tmp.node;
+    ((void (*)(s32 *)) func_00001DB4)(key);
+    }
+    s32 *str = (s32 *) r.str;
+    if (it.node != 0) {
+        s32 v7 = it.node[7];
+        s32 v6 = it.node[6];
+        str[0] = (s32) &D_001ABCF0;
+        r.value.i = v7;
+        r.type = v6;
+        str[1] = 0;
+        func_00002AE4((s32) str, (s32) (it.node + 8));
+    } else {
+        s32 *w = (s32 *) &r;
+        w[2] = (s32) &D_001ABCF0;
+        w[0] = 0;
+        w[1] = 0;
+        w[3] = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View6GetArgEPKc);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00005290(s32 arg0, s32 arg1, s32 arg2) {
@@ -1599,9 +1639,47 @@ INCLUDE_ASM("nonmatchings/paf", func_00008658);
 INCLUDE_ASM("nonmatchings/paf", func_00008A5C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00034880(s32, s32, s32 *);
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
+extern "C" void func_00008C68(paf::View *self, paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
+    int h;
+    func_00034880(self->resource, name, &h);
+    if (h != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = func_0000AA2C(self, h);
+        w->SetTexture(tex, id);
+    } else {
+        w->SetTexture(*deflt, id);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00008C68);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 *func_0000C4F0(s32 *, const u16 *, s32);
+extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *, u32 *);
+extern "C" void func_00008D44(paf::View *self, paf::PhWidget *w, s32 a, s32 name) {
+    u16 type;
+    s32 t[2];
+    s32 pad[4];
+    s32 str;
+    u32 len;
+    s32 k = ((s32 *) D_001A4E1C)[0x90 / 4];
+    PAF_Resource_ResolveRefString((s32) self->resource, name, k, &type, &str, &len);
+    if (str != 0 && type != 0) {
+        if (type == 1)
+            len >>= 1;
+        t[0] = (s32) &D_001ABCF4;
+        t[1] = 0;
+        func_0000C4F0(t, (const u16 *) str, len - 1);
+        w->vfuncB0(t, a);
+        ((void (*)(void *)) func_0000C450)(t);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00008D44);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000B5AC(void *, s32);
@@ -1794,7 +1872,30 @@ extern "C" int f90cc(void *self, void *node, int (*cb)(void *, void *), void *ar
 INCLUDE_ASM("nonmatchings/paf", func_0000A950);
 #endif
 
+#if FW_VERSION == 100
+extern char D_0016EC80[];
+extern "C" s32 func_0000A9FC(paf::View *self, const char *name) {
+    PafMapRef it(0);
+    {
+    PafMapTmp_9178 tmp;
+    s32 key[8];
+
+    key[0] = (s32) &D_001ABCF0;
+    key[1] = 0;
+    func_0000202C((s32) key, (s32) name);
+    func_0000C864((s32 *) &tmp, (s32) self + 0x2C, (s32) key);
+    it.node = tmp.node;
+    ((void (*)(s32 *)) func_00001DB4)(key);
+    }
+    if (it.node == 0) {
+        sce_paf_private_printf(D_0016EC80, name);
+        return 0;
+    }
+    return *(s32 *) (*(char **) ((char *) self + 0x28) + it.node[6] * 12 + 4);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000A9FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000AAB8);
 
