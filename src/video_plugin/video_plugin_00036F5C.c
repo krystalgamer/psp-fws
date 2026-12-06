@@ -25,7 +25,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00036F70);
 #if FW_VERSION == 100
 struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
 extern "C" s32 func_00037388(s32, s32, s32, s32, s32, s32);
-extern "C" void func_00037468(s32, s32, s32, s32, s32);
+extern "C" s32 func_00037468(s32, s32, s32, s32, s32);
 extern "C" void func_000371C8(s32 a0, s32 a1, s32 mode, s32 p) {
     Args371C8 *a = (Args371C8 *)p;
     switch (mode) {
@@ -134,7 +134,25 @@ extern "C" s32 func_00037388(s32 self, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037388);
 #endif
 
+#if FW_VERSION == 100
+struct Obj37468 { u8 pad0[0x58]; CMutex mtx; };
+extern "C" s32 func_00037468(s32 self, s32 a1, s32 a2, s32 a3, s32 fl) {
+    u8 *o = (u8 *)self;
+    u8 flag = fl;
+    if (flag) ((CMutex *)(o + 0x58))->Lock();
+    *(volatile s32 *)(o + 0x70) = a1;
+    *(s32 *)(o + 0x74) = a2;
+    *(volatile s32 *)(o + 0x7C) |= 2;
+    if (*(volatile s32 *)(o + 0x60) == 0 && *(u8 *)(o + 0x78) == 0) {
+        *(u8 *)(o + 0x83) = 1;
+        *(s32 *)(o + 0x84) = a3;
+    }
+    if (flag) ((CMutex *)(o + 0x58))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037468);
+#endif
 
 s32 func_00037524(void *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 temp_s0;
