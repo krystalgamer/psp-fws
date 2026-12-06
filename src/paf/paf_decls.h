@@ -10071,7 +10071,7 @@ float func_00118D54(void *arg0, void *arg1);
 #if FW_VERSION == 100
 float func_00118FD8(void *arg0, void *arg1);
 #endif
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0011905C(...);
 #endif
 s32 func_00119634(s32 arg0);
@@ -10079,7 +10079,7 @@ s32 func_00119930(s32, s32);
 s32 func_001199B4(void);
 void func_00119D60(void);
 void func_00119D7C(s32 arg0, s32 arg1);
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_00119DA4(...);
 #endif
 void func_00119F0C(void);
@@ -10869,6 +10869,7 @@ s32 sce_paf_private_check_leak(void);
 s32 sce_paf_private_check_leak2(void);
 #ifdef __cplusplus
 float sce_paf_private_cosf(float);
+float sce_paf_private_tanf(float);
 #endif
 float sce_paf_private_fabsf(float fparg0);
 M2C_UNK sce_paf_private_fclose(s32);

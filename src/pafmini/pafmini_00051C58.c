@@ -222,7 +222,11 @@ extern "C" void func_00054A94(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     w->vfunc50(*v * (1.0f - t) + *v1 * t);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054B30);
+extern "C" void func_00054B30(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    w->SetRot_ontimer(*v * (1.0f - t) + *v1 * t, 0, 0);
+}
 
 extern "C" void func_00054BCC(s32 *a, float *b, s32 c, s32 *d);
 

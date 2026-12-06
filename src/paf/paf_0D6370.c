@@ -311,7 +311,15 @@ extern "C" void func_000D91D4(paf::PhWidget *w, float *p, int unused, vec4 *v) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D91D4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000D9270(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    w->SetRot_ontimer(*v * (1.0f - t) + *v1 * t, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9270);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0011B4E0(s32 *, s32 *, float, s32 *);
