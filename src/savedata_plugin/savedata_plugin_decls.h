@@ -2736,7 +2736,7 @@ s32 func_0000B9D8(void);
 s32 func_0000BB94(s32);
 s32 func_0000BC04(void *arg0);
 void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_0000BDF0(s32, s32, s32, s32);
+void func_0000BDF0(void *o, void (*fn)(void *, void *), void *a, void *b);
 s32 func_0000BF1C(s32, s32);
 s32 func_0000BF70(s32, s32);
 void func_0000BFA8(void);
@@ -2780,7 +2780,7 @@ s32 func_0000CB48(s32);
 s32 func_0000CB80(void);
 s32 func_0000CB90_v150(void);
 s32 func_0000CBB8(void);
-void func_0000CC00(void *obj, s32 owner, s32 b, s32 c);
+void func_0000CC00(void *self, void *p, void *q, s32 idx);
 void func_0000CCA4(void *arg0, s32 arg1);
 s32 func_0000CD7C(void *o, s32 job);
 s32 func_0000CD88(struct Unk_func_0000CD88_0 *arg0, u32 arg1);
@@ -3314,3 +3314,6 @@ extern "C" s32 func_0000FDE4(void *o);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
+extern "C" void func_0000CDFC(void);
+extern "C" void func_0000E554(void *w, s32 job, s32 n);
+extern "C" void InputDevice_PspPad_Lock(void);

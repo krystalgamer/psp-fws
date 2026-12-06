@@ -11,7 +11,30 @@ template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef();
 template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_0000CC00(void *self, void *p, void *q, s32 idx) {
+    func_0000F298(self, idx, 1);
+    if (func_0000CA78(self) != 0) {
+        sce_paf_private_printf("ignore job.\n");
+        return;
+    }
+    if (p == 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        M2C_FIELD(self, void **, 4) = p;
+        M2C_FIELD(self, void **, 0x1C) = q;
+        func_0000C9A4(self, 2);
+        w = (void *) M2C_FIELD(p, s32 *, 0x18);
+        M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
+        func_0000E500(w, M2C_FIELD(self, s32 *, 0xC));
+        func_0000E554((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CC00);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000CCD4(void *self, s32 b, s32 x, s32 c) {

@@ -4608,7 +4608,42 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B084);
 
+#if FW_VERSION == 100
+void func_0000B1A4(void *o, void (*fn)(void *, void *), void *a, void *b) {
+    Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
+    s32 last = M2C_FIELD(o, s32 *, 0xC) - 1;
+    s32 n = v->count - 1;
+
+    if (func_0000AFB8(o) != 0) {
+        return;
+    }
+    if (M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) == 0) {
+        M2C_FIELD(M2C_FIELD(o, u8 **, 4), u8 *, 0x51) = 1;
+    }
+    InputDevice_PspPad_Lock();
+    if (last < 0) {
+        if (fn != 0) {
+            fn(a, b);
+        }
+        return;
+    }
+    if (n < last) {
+        SuCb12 e;
+        e.fn = fn;
+        e.a = a;
+        e.b = b;
+        func_0000B888(v, &e);
+    } else if (last == n) {
+        SuCb12 *p = (SuCb12 *) &v->data[n];
+        p->fn = fn;
+        p->a = a;
+        p->b = b;
+    }
+    M2C_FIELD(o, s32 *, 0x38) = Job_Start(0, (void (*)()) func_0000AD8C, (s32) o, -1, -1, (s32 (*)(s32)) func_0000AF2C);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000B1A4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FE30);
 #endif

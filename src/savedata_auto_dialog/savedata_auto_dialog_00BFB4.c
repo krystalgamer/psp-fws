@@ -16,7 +16,30 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+void func_0000BFB4(void *self, void *p, void *q, s32 idx) {
+    func_0000BD60(self, idx, 1);
+    if (func_0000BE2C(self) != 0) {
+        sce_paf_private_printf("ignore job.\n");
+        return;
+    }
+    if (p == 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        M2C_FIELD(self, void **, 4) = p;
+        M2C_FIELD(self, void **, 0x1C) = q;
+        func_0000BD58(self, 2);
+        w = (void *) M2C_FIELD(p, s32 *, 0x18);
+        M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
+        func_0000AFC4(w, M2C_FIELD(self, s32 *, 0xC));
+        func_0000B084((void *) M2C_FIELD(M2C_FIELD(self, void **, 4), s32 *, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000BFB4);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0000C088(void *self, s32 b, s32 x, s32 c) {
