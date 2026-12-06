@@ -1309,7 +1309,7 @@ s32 func_0001C3E0(void **arg0) {
     s32 temp_s0;
 
     M2C_FIELD(*arg0, M2C_UNK (**)(void *, void **), 8)(&sp0, arg0);
-    temp_s0 = _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj(sp0, 0, 0, 0, 0);
+    temp_s0 = (s32) paf::Image::Open((const char *) sp0, 0, (paf::ImageFormat) 0, 0, 0);
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
