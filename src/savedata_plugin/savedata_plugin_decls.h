@@ -443,9 +443,15 @@ class Class_000212C0_2 : public Class_00022578 {
 public:
     u8 pad18[0x4];
     s32 unk1C;
-    u8 pad20[0x4];
+#if FW_VERSION >= 271
+    paf::SurfaceRCPtr<paf::Surface> tex;
     s32 unk24;
     s32 unk28;
+#else
+    u8 pad20[0x4];
+    paf::SurfaceRCPtr<paf::Surface> tex;
+    s32 unk28;
+#endif
     Class_000212C0_2(s32 arg1, s32 arg2);
     virtual ~Class_000212C0_2();
 };
