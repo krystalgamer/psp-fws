@@ -493,7 +493,23 @@ void func_0003F1F0(struct Unk_func_0003F1F0_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" void func_0003F378(void *, s32);
+extern "C" void func_0003F238(s32 *o, s32 c) {
+    u32 i;
+    if (o[0] == 0) return;
+    func_00059318(o[0], c);
+    func_00059318(o[1], c);
+    if (o[2] != 0) func_0003F2F8((Unk_func_0003F2F8_0 *)(o + 2), c);
+
+    for (i = 0; i < (u32)o[6]; i++) {
+        s32 q = o[7 + i];
+        if (q != 0) func_0003F378((void *)q, c);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003F238);
+#endif
 #endif
 
 #if FW_VERSION < 201
