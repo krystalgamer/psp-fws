@@ -5,7 +5,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
 #if FW_VERSION >= 350
-void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+extern "C" void operator delete(void *) scePaf_6261C0A5();
 #endif
 
 #include "common.h"
@@ -3215,7 +3215,7 @@ void func_0000D72C(void) {
 #if FW_VERSION == 100
 extern "C" void func_0000AC7C(void *a);
 extern "C" s32 func_00005730(s32 a, s32 b);
-extern "C" void q_2DE0(s32 a) __asm__("func_00002DE0");
+extern "C" void func_00002DE0(s32 a);
 extern "C" void func_0000B950(void *arg0, s32 x) {
     s32 a2 = M2C_FIELD(arg0, s32 *, 0x30);
     s32 a3;
@@ -3226,7 +3226,7 @@ extern "C" void func_0000B950(void *arg0, s32 x) {
     }
     s32 o = M2C_FIELD(arg0, s32 *, 0x20);
     if (o) {
-        if (func_00005730(o, x)) q_2DE0(M2C_FIELD(arg0, s32 *, 0x20));
+        if (func_00005730(o, x)) func_00002DE0(M2C_FIELD(arg0, s32 *, 0x20));
     }
 }
 #else
