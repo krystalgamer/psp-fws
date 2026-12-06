@@ -115,7 +115,6 @@ extern "C" int g_CE7E4(unsigned char *p, int k, int v) {
     return 0;
 }
 
-extern "C" void g_C5E5C(unsigned char *, float) __asm__("func_000C5E5C");
 extern "C" float g_C6480(unsigned char *) __asm__("func_000C6480");
 extern "C" void g_D0CD4(unsigned char *) __asm__("func_000D0CD4");
 extern "C" float func_000C6500(float);
@@ -127,7 +126,7 @@ extern "C" int g_CE8C4(unsigned char *p, int k, float v) {
     case 27: {
         unsigned char *s = p + 0x40;
         if (*(float *)(s + 0x10) != v) {
-            g_C5E5C(s, v);
+            func_000C5E5C(s, v);
             *(float *)(p + 0x154) = g_C6480(s);
             g_D0CD4(p);
             ((void(*)(unsigned char *,int))func_000CDBF8)(p, 0);
@@ -334,9 +333,8 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D0A50);
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D0C18);
 
 extern "C" float y4C594a(float) __asm__("sce_paf_private_floorf");
-extern "C" void y4C594b(char *self) __asm__("func_000D0CD4");
 
-extern "C" void y4C594b(char *self) {
+extern "C" void func_000D0CD4(char *self) {
     float fl = y4C594a(*(float *)(self + 0x14C));
     float fr = *(float *)(self + 0x14C) - fl;
     float w = *(float *)(self + 0x154);
@@ -797,18 +795,15 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007B64C);
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_0007B6E8);
 
 struct V_000D4F84 { void **d; int n; int cap; };
-extern "C" void *ma_000D4F84(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_000D4F84(void *) __asm__("sce_paf_private_free2");
-extern "C" void gr_000D4F84(V_000D4F84 *, int) __asm__("func_000D4F84");
 
-extern "C" void gr_000D4F84(V_000D4F84 *a, int n) {
+extern "C" void func_000D4F84(V_000D4F84 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_000D4F84(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_000D4F84(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -821,7 +816,7 @@ extern "C" void gr_000D4F84(V_000D4F84 *a, int n) {
     }
     {
         T *old = a->d;
-        fr_000D4F84(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;

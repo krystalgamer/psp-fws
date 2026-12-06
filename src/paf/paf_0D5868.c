@@ -59,7 +59,6 @@ void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
 struct N88 { N88 *a; N88 *b; };
 void func_000D58C4(N88 **p) __asm__("func_000D58C4");
 
@@ -68,11 +67,11 @@ void func_000D58C4(N88 **p) {
     N88 *n = h->b;
     while (n != h) {
         N88 *nx = n->b;
-        hfree2(n);
+        sce_paf_private_free2(n);
         n = nx;
         h = *p;
     }
-    hfree2(h);
+    sce_paf_private_free2(h);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D58C4);
@@ -139,8 +138,7 @@ extern const u32 d_k_h4b[1] __asm__("D_00199A28") = {0x3F800000};
 extern const float k_h4a __asm__("D_00199A24");
 extern const float k_h4b __asm__("D_00199A28");
 extern float D_001A47A0, D_001A47A4, D_001A47A8;
-extern "C" void pH4(float x) __asm__("func_000D5CB0");
-extern "C" void pH4(float x) {
+extern "C" void func_000D5CB0(float x) {
     x *= k_h4a;
     D_001A47A8 = x;
     D_001A47A0 = x;
@@ -420,13 +418,12 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 
 #if FW_VERSION == 100
 extern const float D_00199A84;
-extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
 extern "C" float func_000D61E8(float x);
 
 extern "C" float func_000D61E8(float x) {
     if (x >= D_00199A84) return D_00199A84;
     if (x <= 0.0f) return 0.0f;
-    return hE3(x);
+    return sce_paf_private_sqrtf(x);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61E8);
@@ -444,13 +441,12 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 extern const float D_00199A8C;
 extern const float D_00199A90;
 extern const float D_00199A94;
-extern "C" float sn_xD6260x(float) __asm__("sce_paf_private_sinf");
 extern "C" float func_000D6260(float x);
 
 extern "C" float func_000D6260(float x) {
     if (x >= D_00199A8C) return D_00199A8C;
     if (x <= 0.0f) return 0.0f;
-    return (sn_xD6260x((x - D_00199A90) * D_00199A94) + D_00199A8C) * D_00199A90;
+    return (sce_paf_private_sinf((x - D_00199A90) * D_00199A94) + D_00199A8C) * D_00199A90;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);

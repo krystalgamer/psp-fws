@@ -148,12 +148,11 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004EFA0);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003EB5C);
 
-extern "C" void hfclose(void *) __asm__("sce_paf_private_fclose");
 extern "C" s32 func_0004F234(char *p, void *f);
 
 s32 func_0004F234(char *p, void *f) {
     ((void(*)(void *))func_00043E98)(p + 4);
-    if (f) hfclose(f);
+    if (f) sce_paf_private_fclose(f);
     return 1;
 }
 

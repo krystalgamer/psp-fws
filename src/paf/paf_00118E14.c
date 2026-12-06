@@ -504,8 +504,6 @@ INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B4E0);
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B674);
 
-extern "C" float cs_D21C(float) __asm__("sce_paf_private_cosf");
-extern "C" float sn_D21C(float) __asm__("sce_paf_private_sinf");
 struct Q_D21C { float x, y, z, w; };
 extern "C" Q_D21C *func_0011B8A0(Q_D21C *r, float const *e);
 
@@ -513,12 +511,12 @@ extern "C" Q_D21C *func_0011B8A0(Q_D21C *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
     float c = e[2] * 0.5f;
-    float cx = cs_D21C(a);
-    float sx = sn_D21C(a);
-    float cy = cs_D21C(b);
-    float sy = sn_D21C(b);
-    float cz = cs_D21C(c);
-    float sz = sn_D21C(c);
+    float cx = sce_paf_private_cosf(a);
+    float sx = sce_paf_private_sinf(a);
+    float cy = sce_paf_private_cosf(b);
+    float sy = sce_paf_private_sinf(b);
+    float cz = sce_paf_private_cosf(c);
+    float sz = sce_paf_private_sinf(c);
     r->x = cz * cy * sx - cx * sz * sy;
     r->y = cx * cz * sy + cy * sz * sx;
     r->z = cx * cy * sz - cz * sy * sx;
@@ -526,8 +524,6 @@ extern "C" Q_D21C *func_0011B8A0(Q_D21C *r, float const *e) {
     return r;
 }
 
-extern "C" float cs_D330(float) __asm__("sce_paf_private_cosf");
-extern "C" float sn_D330(float) __asm__("sce_paf_private_sinf");
 struct Q_D330 { float x, y, z, w; };
 extern "C" Q_D330 *func_0011B9B4(Q_D330 *r, float const *e);
 
@@ -535,12 +531,12 @@ extern "C" Q_D330 *func_0011B9B4(Q_D330 *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
     float c = e[2] * 0.5f;
-    float cx = cs_D330(a);
-    float sx = sn_D330(a);
-    float cy = cs_D330(b);
-    float sy = sn_D330(b);
-    float cz = cs_D330(c);
-    float sz = sn_D330(c);
+    float cx = sce_paf_private_cosf(a);
+    float sx = sce_paf_private_sinf(a);
+    float cy = sce_paf_private_cosf(b);
+    float sy = sce_paf_private_sinf(b);
+    float cz = sce_paf_private_cosf(c);
+    float sz = sce_paf_private_sinf(c);
     r->x = cy * cz * sx + sy * cx * sz;
     r->y = sy * cx * cz - cy * sx * sz;
     r->z = cy * cx * sz - sy * cz * sx;

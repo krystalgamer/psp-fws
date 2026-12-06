@@ -75,13 +75,12 @@ extern char *D_001A523C;
 extern s32 D_001A5240;
 extern s32 D_001A5238;
 extern char D_0019872C[];
-extern "C" void *xB7A2Cm(u32) __asm__("sce_paf_private_malloc");
 extern "C" s32 func_000B7A2C(s32 n);
 extern "C" s32 func_000B7A2C(s32 n) {
     if (n < 0) {
         return 0;
     }
-    void *m = xB7A2Cm(n << 3);
+    void *m = sce_paf_private_malloc(n << 3);
     if (m == 0) {
         return 0;
     }

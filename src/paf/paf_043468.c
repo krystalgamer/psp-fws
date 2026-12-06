@@ -69,9 +69,8 @@ s32 func_0004352C(struct Unk_func_0004352C_0 *arg0) {
 
 #if FW_VERSION == 100
 struct V43554 { int *d; int n; int cap; };
-extern "C" void *mal43554(int) __asm__("sce_paf_private_malloc2");
 extern "C" void func_00043554(V43554 *v, int n, int *val) {
-    int *p = (int *) mal43554(n * 4);
+    int *p = (int *) sce_paf_private_malloc2(n * 4);
     v->cap = n;
     v->d = p;
     v->n = n;
@@ -131,17 +130,14 @@ INCLUDE_ASM("nonmatchings/paf_043468", func_000436F8);
 
 #if FW_VERSION == 100
 struct V_000437E4 { void **d; int n; int cap; };
-extern "C" void *ma_000437E4(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_000437E4(void *) __asm__("sce_paf_private_free2");
-extern "C" void gr_000437E4(V_000437E4 *, int) __asm__("func_000437E4");
-extern "C" void gr_000437E4(V_000437E4 *a, int n) {
+extern "C" void func_000437E4(V_000437E4 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_000437E4(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_000437E4(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -154,7 +150,7 @@ extern "C" void gr_000437E4(V_000437E4 *a, int n) {
     }
     {
         T *old = a->d;
-        fr_000437E4(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;

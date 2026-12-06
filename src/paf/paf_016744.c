@@ -351,7 +351,6 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018CF4);
 
 #if FW_VERSION == 100
 struct Lk18E88 { s32 state; Lk18E88(s32 s) { state = s; } ~Lk18E88() { sceKernelResumeDispatchThread(state); } };
-extern "C" void *ed_18E88(int) __asm__("func_0003F340");
 extern "C" s32 func_00018E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
 extern "C" s32 func_00018E88(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
@@ -376,7 +375,7 @@ extern "C" s32 func_00018E88(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         Lk18E88 lock(t0);
-        void **r = (void **) ed_18E88(k);
+        void **r = (void **) func_0003F340(k);
         void *p = *r;
         if (p) {
             float v[4];
@@ -398,7 +397,6 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018E88);
 
 #if FW_VERSION == 100
 struct Lk18FDC { s32 state; Lk18FDC(s32 s) { state = s; } ~Lk18FDC() { sceKernelResumeDispatchThread(state); } };
-extern "C" void *ed_18FDC(int) __asm__("func_0003F340");
 extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
 extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
@@ -423,7 +421,7 @@ extern "C" s32 func_00018FDC(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         Lk18FDC lock(t0);
-        void **r = (void **) ed_18FDC(k);
+        void **r = (void **) func_0003F340(k);
         void *p = *r;
         if (p) {
             float v[4];
@@ -447,7 +445,6 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00019130);
 
 #if FW_VERSION == 100
 struct Lk192A0 { s32 state; Lk192A0(s32 s) { state = s; } ~Lk192A0() { sceKernelResumeDispatchThread(state); } };
-extern "C" void *ed_192A0(int) __asm__("func_0003F340");
 extern "C" s32 func_000192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
 extern "C" s32 func_000192A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
@@ -472,7 +469,7 @@ extern "C" s32 func_000192A0(PSJSContext const *ctx, PSJSValue *self, int ct, in
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         Lk192A0 lock(t0);
-        void **r = (void **) ed_192A0(k);
+        void **r = (void **) func_0003F340(k);
         void *p = *r;
         if (p) {
             float v[4];

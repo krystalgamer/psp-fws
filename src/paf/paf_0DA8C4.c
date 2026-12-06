@@ -239,7 +239,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB188);
 
 #if FW_VERSION == 100
 extern "C" void func_000EF07C(void *, void *);
-extern "C" void hBAA0(char *) __asm__("func_000DBAA0");
+extern "C" void func_000DBAA0(char *) __asm__("func_000DBAA0");
 extern "C" void hADE8(char *) __asm__("func_000DADE8");
 extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_000DB318(char *p);
@@ -248,7 +248,7 @@ void func_000DB318(char *p) {
     *(void **)p = D_00199E70;
     func_000EF07C(a, p);
     ((void(*)(char *))func_000DBB18)(p + 0x470);
-    hBAA0(p + 0x460);
+    func_000DBAA0(p + 0x460);
     hADE8(p + 0x420);
     hWD2(p);
 }
@@ -258,7 +258,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB318);
 
 #if FW_VERSION == 100
 extern "C" void func_000EF07C(void *, void *);
-extern "C" void hBAA0(char *) __asm__("func_000DBAA0");
 extern "C" void hADE8(char *) __asm__("func_000DADE8");
 extern "C" void hWD2(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_000DB370(char *p);
@@ -267,7 +266,7 @@ void func_000DB370(char *p) {
     *(void **)p = D_00199E70;
     func_000EF07C(a, p);
     ((void(*)(char *))func_000DBB18)(p + 0x470);
-    hBAA0(p + 0x460);
+    func_000DBAA0(p + 0x460);
     hADE8(p + 0x420);
     hWD2(p);
 }
@@ -277,8 +276,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB370);
 
 #if FW_VERSION == 100
 extern "C" void func_000EF07C(void *, void *);
-extern "C" void m3_DB3C8(void *) __asm__("func_000DBAA0");
-extern "C" void m4_DB3C8(void *) __asm__("func_000DADE8");
 extern "C" void m5_DB3C8(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_000DB3C8(char *t);
 extern "C" void func_000DB3C8(char *t) {
@@ -286,8 +283,8 @@ extern "C" void func_000DB3C8(char *t) {
     *(void **)t = &D_00199E70;
     func_000EF07C(o, t);
     ((void(*)(void *))func_000DBB18)(t + 0x470);
-    m3_DB3C8(t + 0x460);
-    m4_DB3C8(t + 0x420);
+    func_000DBAA0(t + 0x460);
+    func_000DADE8(t + 0x420);
     m5_DB3C8(t);
     _ZdlPv(t);
 }
@@ -460,8 +457,7 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBBC4);
 struct E_BC50 { float a[2]; };
 struct V_BC50 { E_BC50 *d; int n; int cap; };
 extern "C" void func_000DBFF0(V_BC50 *, int);
-extern "C" void fp_BC50(V_BC50 *v, E_BC50 *x) __asm__("func_000DBC50");
-extern "C" void fp_BC50(V_BC50 *v, E_BC50 *x) {
+extern "C" void func_000DBC50(V_BC50 *v, E_BC50 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) func_000DBFF0(v, v->cap + 10);
     E_BC50 *p = v->d + v->n;
     if (p) *p = *x;
@@ -495,11 +491,10 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBCCC);
 struct Nd_BD58 { Nd_BD58 *prev; Nd_BD58 *next; char v[12]; };
 struct It_BD58 { Nd_BD58 *n; };
 struct Ls_BD58 { Nd_BD58 *head; int cnt; };
-extern "C" void *mn_BD58(unsigned) __asm__("sce_paf_private_malloc2");
 extern "C" It_BD58 *func_000DBD58(It_BD58 *out, Ls_BD58 *l, It_BD58 *pos, void *x);
 extern "C" It_BD58 *func_000DBD58(It_BD58 *out, Ls_BD58 *l, It_BD58 *pos, void *x) {
     Nd_BD58 *at = pos->n;
-    Nd_BD58 *n = (Nd_BD58 *)mn_BD58(0x18);
+    Nd_BD58 *n = (Nd_BD58 *)sce_paf_private_malloc2(0x18);
     void *p = n->v;
     if (p) ((void(*)(void *,void *))func_000DBF58)(p, x);
     n->prev = at->prev;

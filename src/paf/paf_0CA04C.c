@@ -1975,7 +1975,6 @@ extern u8 D_00174BE8_w122[] __asm__("D_00174BE8");
 extern u8 D_001759EE[];
 extern u8 D_001759CE[];
 extern u8 D_001759D1[];
-extern s16 func_000D6B7C_x(s16) __asm__("func_000D6B7C");
 extern void func_000DB494(s16);
 void func_000D6E4C(void) {
     struct W127f *sp0;
@@ -1994,7 +1993,7 @@ void func_000D6E4C(void) {
             (*(s16*)D_00178012) -= 1;
         }
     }
-    sp6 = func_000D6B7C_x(0);
+    sp6 = func_000D6B7C(0);
     if (sp6 > 0) {
         for (sp4 = 0; sp4 < sp6; sp4 = (u16) sp4 + 1) {
             func_000CA3D0(D_001759EE + sp4 * 4, D_001759CE);

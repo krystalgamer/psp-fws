@@ -460,17 +460,14 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C43B8);
 
 #if FW_VERSION == 100
 struct V_000C44C8 { void **d; int n; int cap; };
-extern "C" void *ma_000C44C8(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_000C44C8(void *) __asm__("sce_paf_private_free2");
-extern "C" void gr_000C44C8(V_000C44C8 *, int) __asm__("func_000C44C8");
-extern "C" void gr_000C44C8(V_000C44C8 *a, int n) {
+extern "C" void func_000C44C8(V_000C44C8 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_000C44C8(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_000C44C8(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -483,7 +480,7 @@ extern "C" void gr_000C44C8(V_000C44C8 *a, int n) {
     }
     {
         T *old = a->d;
-        fr_000C44C8(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;
@@ -678,7 +675,6 @@ struct V_501C { void **d; int n; int cap; };
 struct It_501C { void **p; It_501C(void **q) : p(q) {} It_501C(const It_501C &o) : p(o.p) {}
     int operator-(const It_501C &o) const { return p - o.p; }
     It_501C operator+(int n) const { return It_501C(p + n); } };
-extern "C" void gr_501C(V_501C *, int) __asm__("func_000C517C");
 extern "C" It_501C func_000C501C(V_501C *a, const It_501C &first, const It_501C &last);
 extern "C" It_501C func_000C501C(V_501C *a, const It_501C &first, const It_501C &last) {
     typedef void *T;
@@ -694,7 +690,7 @@ extern "C" It_501C func_000C501C(V_501C *a, const It_501C &first, const It_501C 
     }
     a->n -= n;
     if (a->n < a->cap - 20) {
-        gr_501C(a, a->cap - 10);
+        func_000C517C(a, a->cap - 10);
     }
     return It_501C(a->d) + f;
 }
@@ -704,12 +700,11 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C501C);
 
 #if FW_VERSION == 100
 struct VP000C5108 { s32 *data; s32 n; s32 cap; };
-extern "C" void vg000C5108(VP000C5108 *, int) __asm__("func_000C517C");
 void vp000C5108(VP000C5108 *, s32 *) __asm__("func_000C5108");
 void vp000C5108(VP000C5108 *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
-        vg000C5108(v, v->cap + 10);
+        func_000C517C(v, v->cap + 10);
         n = v->n;
     }
     __asm__("" : "+r"(n)); /* stand-in */
@@ -723,17 +718,15 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C5108);
 
 #if FW_VERSION == 100
 struct V_000C517C { void **d; int n; int cap; };
-extern "C" void *ma_000C517C(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_000C517C(void *) __asm__("sce_paf_private_free2");
 extern "C" void gr_000C517C(V_000C517C *, int) __asm__("func_000C517C");
 extern "C" void gr_000C517C(V_000C517C *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_000C517C(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_000C517C(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -746,7 +739,7 @@ extern "C" void gr_000C517C(V_000C517C *a, int n) {
     }
     {
         T *old = a->d;
-        fr_000C517C(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;
