@@ -240,6 +240,7 @@ public:
 class Class_0005E078 {
 public:
     virtual ~Class_0005E078();
+    u8 pad4[0x84];
 };
 #endif
 
@@ -5663,9 +5664,9 @@ u8 func_00029CDC(void);
 s32 func_00029ED4(s32 arg0);
 s32 func_00029EDC(void);
 s32 func_00029F74(s32);
-s32 func_00029FF4(s32);
-s32 func_0002A0D8(s32);
-s32 func_0002A1D0(s32);
+s32 func_00029FF4(u32);
+s32 func_0002A0D8(u32);
+s32 func_0002A1D0(u32);
 s32 func_0002A070(u32 arg0);
 s32 func_0002A160(u32 arg0);
 s32 func_0002A25C(u32 arg0);
