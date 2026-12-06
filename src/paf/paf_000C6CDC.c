@@ -1085,9 +1085,9 @@ struct O_1245FC { char pad0[0xD0]; void (*fD0)(O_1245FC *, O_1245FC *); char pad
 extern "C" s32 func_001245FC(void *p) {
     O_1245FC *t = (O_1245FC *)p;
     t->fD3C();
-    ((void(*)(void *))func_00124828)((char *)t + 0x100);
-    ((void(*)(void *))func_00124828)((char *)t + 0x710);
-    register void (*f)(O_1245FC *, O_1245FC *) __asm__("$3") = t->fD0;
+    func_00124828((s32) t + 0x100);
+    func_00124828((s32) t + 0x710);
+    void (*f)(O_1245FC *, O_1245FC *) = t->fD0;
     f(t, t);
     return 0;
 }

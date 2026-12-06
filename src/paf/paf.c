@@ -2405,7 +2405,7 @@ extern "C" s32 func_0000C524(s32 a0, s32 a1) {
     s32 sp10[4];
     s32 sp20[8];
     s32 sp40[4];
-    register s32 q __asm__("$16");
+    s32 q;
     s32 t;
     ((s32(*)(s32 *,s32,s32))func_0000CB40)(sp0, a0, a1);
     sp10[0] = 0;
@@ -2416,7 +2416,8 @@ extern "C" s32 func_0000C524(s32 a0, s32 a1) {
         sp20[1] = 0;
         h2AE4(sp20, a1);
         hCB78(sp40, a0, sp20);
-        q = sp40[0] + 0x18;
+        q = sp40[0];
+        q += 0x18;
         ((void(*)(s32 *))func_00001DB4)(sp20);
     }
     return q;
@@ -3668,7 +3669,7 @@ extern "C" s32 func_0000F8E8(s32 a0, s32 a1) {
     s32 sp10[4];
     s32 sp20[8];
     s32 sp40[4];
-    register s32 q __asm__("$16");
+    s32 q;
     s32 t;
     hFCC0(sp0, a0, a1);
     sp10[0] = 0;
@@ -3679,7 +3680,8 @@ extern "C" s32 func_0000F8E8(s32 a0, s32 a1) {
         sp20[1] = 0;
         h2AE4b(sp20, a1);
         hFA90(sp40, a0, sp20);
-        q = sp40[0] + 0x18;
+        q = sp40[0];
+        q += 0x18;
         ((void(*)(s32 *))func_00001DB4)(sp20);
     }
     return q;
