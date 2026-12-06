@@ -87,13 +87,12 @@ void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE408);
 
 #if FW_VERSION == 100
-extern const u32 d_BE488[1] __asm__("D_001316D8") = {0x3F7FBE77};
-extern const float k_BE488 __asm__("D_001316D8");
+extern const u32 D_001316D8[1] = {0x3F7FBE77};
 extern "C" s32 func_000BE488(float a, float b);
 extern "C" s32 func_000BE488(float a, float b) {
     register float r __asm__("$f0"); /* stand-in */
     if (a < b) r = a / b; else r = b / a;
-    return r > k_BE488;
+    return r > (*(const float*)D_001316D8);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE488);

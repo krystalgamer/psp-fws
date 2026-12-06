@@ -470,13 +470,12 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9404);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_f2[1] __asm__("D_0012E0D0") = {0x3F800000};
-extern const float k_f2 __asm__("D_0012E0D0");
+extern const u32 D_0012E0D0[1] = {0x3F800000};
 extern "C" void pF2(char **o, float *p, s32 unused, float *v) __asm__("func_000D9498");
 extern "C" void pF2(char **o, float *p, s32 unused, float *v) {
     float t = p[4];
     typedef void (*Fn)(void *, float, s32);
-    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (k_f2 - t) + v[4] * t, 1);
+    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * ((*(const float*)D_0012E0D0) - t) + v[4] * t, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9498);
@@ -783,12 +782,11 @@ s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-extern const u32 d_xDA1D4[3] __asm__("D_00199B94") = {0x3F800000, 0, 0};
-extern const float k_xDA1D4 __asm__("D_00199B94");
+extern const u32 D_00199B94[3] = {0x3F800000, 0, 0};
 vec4 clamp4(const vec4 &, float, float);
 extern "C" void func_000DA1D4(char *self, const vec4 *v);
 extern "C" void func_000DA1D4(char *self, const vec4 *v) {
-    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, k_xDA1D4);
+    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, (*(const float*)D_00199B94));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA1D4);

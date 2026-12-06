@@ -310,7 +310,7 @@ extern "C" s32 func_00011C1C_s92(void *p) {
     return 0;
 }
 
-extern const char D_000FF4C8[0x20] __asm__("D_000FF4C8") = "sceGzipDecompress returns 0x%x\n";
+extern const char D_000FF4C8[0x20] = "sceGzipDecompress returns 0x%x\n";
 
 extern "C" s32 func_00011C40(s32 a, s32 b, s32 c) {
     s32 r = func_000EC45C(a, b, c, 0);

@@ -220,7 +220,6 @@ extern "C" float func_00041E30(void) {
     return r;
 }
 
-extern char x42054o[] __asm__("D_000E1EC0");
 extern "C" s32 x42054c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 x42054d(s32) __asm__("sceKernelDeleteSema");
 extern "C" void x42054x(u32 a, u32 b) __asm__("func_00042054");
@@ -228,12 +227,12 @@ extern "C" void x42054x(u32 a, u32 b) __asm__("func_00042054");
 extern "C" void x42054x(u32 a, u32 b) {
     char t[16];
     if (b == 0xFFFF && a == 1) {
-        ((void(*)(void *,void *))func_00042A08)(x42054o, t);
+        ((void(*)(void *,void *))func_00042A08)(((char*)&D_000E1EC0), t);
         D_000E1ED0 = x42054c(D_000D7634, 0x100, 1, 1, 0);
     }
     if (b == 0xFFFF && a == 0) {
         x42054d(D_000E1ED0);
-        ((void(*)(void *))func_00042A7C)(x42054o);
+        ((void(*)(void *))func_00042A7C)(((char*)&D_000E1EC0));
     }
 }
 
@@ -1009,11 +1008,10 @@ void scePaf_86C87E62(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     func_00047588(arg0, arg1, arg2, arg3, arg4, (s32) &D_000E1094, arg5);
 }
 
-extern const char k_x47588x __asm__("D_000E1094");
 extern "C" s32 func_00047588(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 
 extern "C" s32 func_00047588(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    return scePaf_6840D208(a, b, c, d, e, (s32)&k_x47588x, 0, 0, 0.0f, g);
+    return scePaf_6840D208(a, b, c, d, e, (s32)&(*(const char*)&D_000E1094), 0, 0, 0.0f, g);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", scePaf_6840D208);
@@ -1326,13 +1324,11 @@ extern "C" void PhiPostSystemEvent(u32 a, s32 b, s32 c) {
     func_0003EDF4(ev);
 }
 
-extern char D_75C0_00048A68[] __asm__("D_000D75C0");
 extern "C" void func_00048A68(int *r, void *a);
-extern "C" void func_00048A68(int *r, void *a) { int t[2]; r[0] = (int)D_75C0_00048A68; ((void(*)(int *,void *))func_00048DE8)(r + 1, t); ((void(*)(int *,void *))func_00048DF8)(r + 1, a); }
+extern "C" void func_00048A68(int *r, void *a) { int t[2]; r[0] = (int)((char*)&D_000D75C0); ((void(*)(int *,void *))func_00048DE8)(r + 1, t); ((void(*)(int *,void *))func_00048DF8)(r + 1, a); }
 
-extern char D_75C0_00048AB8[] __asm__("D_000D75C0");
 extern "C" void func_00048AB8(int *r, void *a);
-extern "C" void func_00048AB8(int *r, void *a) { int t[2]; r[0] = (int)D_75C0_00048AB8; ((void(*)(int *,void *))func_00048DE8)(r + 1, t); ((void(*)(int *,void *))func_00048DF8)(r + 1, a); }
+extern "C" void func_00048AB8(int *r, void *a) { int t[2]; r[0] = (int)((char*)&D_000D75C0); ((void(*)(int *,void *))func_00048DE8)(r + 1, t); ((void(*)(int *,void *))func_00048DF8)(r + 1, a); }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00048B08);
 
@@ -1420,7 +1416,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00060610);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0006075C);
 
-extern char k2_608A8[] __asm__("D_000D7588");
 
 extern "C" void func_000608A8(void *p) {
     char *t = (char *)p;
@@ -1431,7 +1426,7 @@ extern "C" void func_000608A8(void *p) {
     func_0004C884(t + 0x16C);
     func_0004132C(t + 0x40);
     ((void(*)(void *))func_0000A8F8)(t + 0x34);
-    *(void **)t = k2_608A8;
+    *(void **)t = ((char*)&D_000D7588);
 }
 
 extern "C" void func_00049898(char *t);

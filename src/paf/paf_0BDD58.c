@@ -335,13 +335,12 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf9PhSRender12SetupTextureERKNS_12S
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_3D330[1] __asm__("D_0012D614") = {0x3F800000};
-extern const float k_3D330 __asm__("D_0012D614");
+extern const u32 D_0012D614[1] = {0x3F800000};
 extern "C" int func_000C1A2C(int a, void **p);
 int func_000C1A2C(int a, void **p) {
     ((void(*)(int))func_00069608)(a);
     void *o = *p;
-    if (o && !((int(*)(void *,float,float,float,float))func_0011D2A8)(o, 0.0f, 0.0f, k_3D330, k_3D330)) {
+    if (o && !((int(*)(void *,float,float,float,float))func_0011D2A8)(o, 0.0f, 0.0f, (*(const float*)D_0012D614), (*(const float*)D_0012D614))) {
         ((void(*)(int))sceGuEnable)(9);
         return 1;
     }
@@ -514,19 +513,17 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2B64);
 
 #if FW_VERSION == 100
 struct O_C2C80 { const void *vt; u32 a; u32 b; u32 c; u32 d; };
-extern O_C2C80 xC2C80o __asm__("D_001A53C8");
-extern char xC2C80k[] __asm__("D_0016EE58");
 extern "C" void func_000C2C80(u32 a, u32 b);
 extern "C" void func_000C2C80(u32 a, u32 b) {
     if (b == 0xFFFF && a == 1) {
-        xC2C80o.vt = xC2C80k;
-        xC2C80o.a = 1;
-        xC2C80o.b = 1;
-        xC2C80o.c = 0x1110140;
-        xC2C80o.d = 0;
+        (*(O_C2C80*)&D_001A53C8).vt = ((char*)&D_0016EE58);
+        (*(O_C2C80*)&D_001A53C8).a = 1;
+        (*(O_C2C80*)&D_001A53C8).b = 1;
+        (*(O_C2C80*)&D_001A53C8).c = 0x1110140;
+        (*(O_C2C80*)&D_001A53C8).d = 0;
     }
     if (b == 0xFFFF && a == 0) {
-        xC2C80o.vt = xC2C80k;
+        (*(O_C2C80*)&D_001A53C8).vt = ((char*)&D_0016EE58);
     }
 }
 #else
