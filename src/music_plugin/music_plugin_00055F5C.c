@@ -29,6 +29,5 @@ Class_000610E0::~Class_000610E0() {
     arg.w18 = 0;
     vshIoDevctl(&D_00061090, 0x01E180D6, &arg, 0x1C, 0, 0);
     func_00056128((s32) this);
-    ((MuBuf_00001290 *) ((char *) this + 0x800C))->MuBuf_00001290::~MuBuf_00001290();
 }
 #endif

@@ -3,7 +3,15 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C2Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C1Ev);
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C2ERK4VStr);
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C1ERK4VStr);
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004733C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000473C0);
@@ -21,7 +29,6 @@ Class_0005FD60::~Class_0005FD60() {
 
 #if FW_VERSION == 100
 Class_0005FD60::~Class_0005FD60() {
-    ((Class_000610E0 *) ((s32) ((u8 *) this + 4)))->Class_000610E0::~Class_000610E0();
 }
 #endif
 
