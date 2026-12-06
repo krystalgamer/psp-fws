@@ -9386,6 +9386,10 @@ extern void func_00050A30(void);
 extern void func_0004B5D0(void);
 extern void func_000C1D84(void);
 extern u8 D_00138148[];
+s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
+
+s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *self, s32 *tex, s32 id);
+
 #ifdef __cplusplus
 }
 #endif
