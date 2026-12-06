@@ -3186,11 +3186,62 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C52C);
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C6A4);
 
+#if FW_VERSION == 100
+extern char D_00106F38[];
+extern M2C_UNK D_000D80D8;
+struct SpM { void *vt; u8 pad[0x60]; s32 *surf; u8 rest[0x3C0 - 0x68]; };
+struct Dm_8CAB4 { void *vt; s32 id; void *vt8; u8 pad[0x20 - 0xC]; SpM a; SpM b; SpM c; };
+static inline void dtor_8CAB4(SpM *m, s32 **pp) {
+    m->vt = &D_000D7548;
+    s32 *p = *pp;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            void **vt = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    m->vt = &D_000D7588;
+}
+extern "C" void func_0008C81C(Dm_8CAB4 *self) {
+    self->vt = D_00106F38;
+    dtor_8CAB4(&self->c, &self->c.surf);
+    dtor_8CAB4(&self->b, &self->b.surf);
+    dtor_8CAB4(&self->a, &self->a.surf);
+    self->vt = &D_000D80D8;
+    self->vt8 = &D_000D1930;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C81C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0008C968(Dm_8CAB4 *self) {
+    self->vt = D_00106F38;
+    dtor_8CAB4(&self->c, &self->c.surf);
+    dtor_8CAB4(&self->b, &self->b.surf);
+    dtor_8CAB4(&self->a, &self->a.surf);
+    self->vt = &D_000D80D8;
+    self->vt8 = &D_000D1930;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008C968);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0008CAB4(Dm_8CAB4 *self) {
+    self->vt = D_00106F38;
+    dtor_8CAB4(&self->c, &self->c.surf);
+    dtor_8CAB4(&self->b, &self->b.surf);
+    dtor_8CAB4(&self->a, &self->a.surf);
+    self->vt = &D_000D80D8;
+    self->vt8 = &D_000D1930;
+    _ZdlPv((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CAB4);
+#endif
 
 #if FW_VERSION == 100
 struct V_0008CC08 { void **vt; char pad[0xB64 - 4]; s32 x; };
