@@ -1509,6 +1509,11 @@ unsigned short const *PSJS_ClassType_Array();
 unsigned short const *PSJS_ClassType_NativeFunc();
 unsigned short const *PSJS_ClassType_ScriptFunc();
 }
+extern "C++" { namespace paf { class View; } }
+class PSJSPageTable {
+public:
+    void PageCloseAll(paf::View *);
+};
 class PSJSExec {
 public:
     int RegistExec(void (*)(void*, void*, void*, bool), void*, void*, void*, bool);
