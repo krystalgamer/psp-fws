@@ -776,6 +776,7 @@ public:
 class Class_00060540_2 {
 public:
     Class_00060540_2();
+    Class_00060540_2(s32 arg1);
     virtual ~Class_00060540_2();
 };
 #endif
