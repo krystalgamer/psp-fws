@@ -3274,7 +3274,11 @@ public:
     static void *operator new[](unsigned int);
     static void operator delete[](void *);
     ~PSJSValue();
+#if FW_VERSION == 100
+    int SetAttr(psjsname const&, PSJSValue const&);
+#else
     void SetAttr(psjsname const&, PSJSValue const&);
+#endif
     void ToBool() const;
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
     int IsClass(unsigned short const*) const;

@@ -1437,7 +1437,11 @@ public:
     static void operator delete[](void *);
     int Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
+#if FW_VERSION == 100
+    int SetAttr(psjsname const&, PSJSValue const&);
+#else
     void SetAttr(psjsname const&, PSJSValue const&);
+#endif
     ~PSJSValue() { if (impl) impl->DecRef(); }
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);

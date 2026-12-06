@@ -7255,7 +7255,17 @@ int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *
     return 0;
 }
 
+#if FW_VERSION == 100
+int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
+    PSJSValueImpl *v = impl;
+
+    if (v != 0 && v->type == 9) {
+        v->obj->SetAttr(name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031EE4);
 #endif
