@@ -91,6 +91,8 @@ segments:
       - [0x1C834, c, music_plugin_0001C7B4]
       - [0x1C938, c, music_plugin_0001C8B8]
       - [0x1C998, c, music_plugin_0001C918]
+      - [0x1D154, c, music_plugin_0001D0D4]
+      - [0x1D1C4, c, music_plugin_0001D144]
       - [0x1D230, c, music_plugin_0001D1B0]
       - [0x1D274, c, music_plugin_0001D1F4]
       - [0x1D5EC, c, music_plugin_0001D56C]

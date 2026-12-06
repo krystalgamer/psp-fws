@@ -69,11 +69,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CE3C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CEF0);
 
-extern "C" s32 g16660(s32, s32) __asm__("func_00016660");
+extern "C" s32 func_00016660(s32, s32);
+
 extern "C" s32 func_0001CFA0(s32 arg0, s32 arg1) {
     s32 i = 0;
     s32 a = func_0001689C(M2C_FIELD(arg0, s32 *, 4), arg1);
-    s32 n = g16660(M2C_FIELD(arg0, s32 *, 4), a);
+    s32 n = func_00016660(M2C_FIELD(arg0, s32 *, 4), a);
     if (n > 0) {
         do {
             if (arg1 == func_00016728(M2C_FIELD(arg0, s32 *, 4), a, i)) return i;
@@ -88,20 +89,4 @@ void func_0001D038(void *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001D07C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001D0D4);
-
-extern "C" s32 func_0001D07C(s32 *);
-extern "C" s32 func_000165FC(s32, s32);
-extern "C" s32 func_0001CE3C(s32 *, s32);
-extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
-    s32 r = func_0001D07C(arg0);
-    while (r != arg1) {
-        if (func_000165FC(arg0[1], r) > 0) {
-            break;
-        }
-        r = func_0001CE3C(arg0, r);
-    }
-    return r;
-}
 #endif
