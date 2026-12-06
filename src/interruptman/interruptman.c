@@ -363,7 +363,21 @@ void *QueryInterruptManCB(void) {
 #endif
 
 #if FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/interruptman", func_000001E0);
+s32 func_000001E0(void)
+{
+    u32 count, compare;
+    union { u64 v; s32 w[2]; } state;
+
+    __asm__ __volatile__("mfc0 %0, $9" : "=r"(count));
+    __asm__ __volatile__("mfc0 %0, $11" : "=r"(compare));
+    g_intrInfo.count = count;
+    g_intrInfo.compare = compare;
+    state.v = func_00003970();
+    g_intrInfo.intcState[0] = state.w[0];
+    g_intrInfo.intcState[1] = state.w[1];
+    func_00003980(0);
+    return 0;
+}
 
 s32 func_00000230(void)
 {
@@ -832,7 +846,39 @@ s32 sceKernelGetUserIntrStack(void) {
     return *(s32 *)(v + 0x74);
 }
 
+#if FW_VERSION == 100
+s32 func_00003150(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 sp);
+
+s32 sceKernelCallUserIntrHandler(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u32 sp) {
+    s32 oldIntr;
+    s32 ret;
+    volatile u32 savedC15;
+    volatile u32 savedC14;
+    u8 frame[0x120];
+
+    oldIntr = sceKernelCpuSuspendIntr();
+    __asm__ __volatile__("cfc0 %0, $15" : "=r"(savedC15));
+    __asm__ __volatile__("cfc0 %0, $14" : "=r"(savedC14));
+    __asm__ __volatile__("ctc0 %0, $14" : : "r"(frame));
+    sp -= 0x20;
+    if (sp < g_intrInfo.userIntrStack + 0x240) {
+        for (;;) {
+            __asm__ __volatile__("break 3, 0x3ff");
+            __asm__ __volatile__("break 3, 0x3ff");
+            __asm__ __volatile__("break 3, 0x3ff");
+        }
+    }
+    g_intrInfo.unk1B4++;
+    ret = func_00003150(a0, a1, a2, a3, a4, sp);
+    g_intrInfo.unk1B4--;
+    __asm__ __volatile__("ctc0 %0, $15" : : "r"(savedC15));
+    __asm__ __volatile__("ctc0 %0, $14" : : "r"(savedC14));
+    sceKernelCpuResumeIntr(oldIntr);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallUserIntrHandler);
+#endif
 
 INCLUDE_ASM("nonmatchings/interruptman", sceKernelRegisterSubIntrHandler);
 
