@@ -22,7 +22,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00026E08);
 
 #if FW_VERSION == 100
 struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
-extern "C" void func_0001FA70(s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_0001FA70(s32, s32, s32, s32, s32, s32);
 extern "C" s32 func_0001FB50(s32, s32, s32, s32, s32);
 void func_0002701C(s32 a, s32 b, s32 mode, void *arg) {
     P2701C *p = (P2701C *)arg;
@@ -36,13 +36,115 @@ void func_0002701C(s32 a, s32 b, s32 mode, void *arg) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0002701C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00027090(u8 *th, s32 a1) {
+    CMsg m;
+    ((CMutex *)(th + 0x58))->Lock();
+    *(s32 *)(th + 0x60) = a1;
+    sce_paf_private_memset(th + 0x88, 0, 8);
+    *(s32 *)(th + 0xE0) = 0x7FFFFFFF;
+    *(volatile u8 *)(th + 0x78) = 1;
+    *(volatile s32 *)(th + 0xDC) = -1;
+    *(volatile u8 *)(th + 0xE5) = 0;
+    if (a1 == 2) *(volatile u8 *)(th + 0x80) = 0;
+    *(volatile s32 *)(th + 0x7C) = 0;
+    ((CMutex *)(th + 0x58))->Unlock();
+    m.type = 1;
+    m.arg0 = 0;
+    m.arg1 = 0;
+    m.arg2 = 0;
+    ((CMsgQue *)(th + 0x14))->Push(&m);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00027090);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00021E2C(u8 *);
+struct Obj2715C {
+    u8 pad0[0x40];
+    s32 p40;
+    s32 p44;
+    u8 pad48[0x10];
+    u8 mtx58[8];
+    volatile s32 st60;
+    u8 pad64[0x14];
+    volatile u8 b78;
+    u8 pad79[3];
+    s32 w7C;
+    u8 pad80[2];
+    u8 b82;
+    u8 pad83[5];
+    u8 z88[8];
+    u8 z90[0x38];
+    volatile s32 wC8;
+};
+extern "C" s32 func_0002715C(Obj2715C *o, u8 flag) {
+    ((CMutex *)o->mtx58)->Lock();
+    o->st60 = 3;
+    o->b82 = flag;
+    o->b78 = 0;
+    o->w7C = 0;
+    o->wC8 = 0;
+    func_00021E2C((u8 *)o->p44);
+    ((MsvQueOwner_18700 *)o->p40)->Post_0002281C();
+    sce_paf_private_memset(o->z88, 0, 8);
+    sce_paf_private_memset(o->z90, 0, 0x38);
+    ((CMutex *)o->mtx58)->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0002715C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FA70(s32 self, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) {
+    u8 *o = (u8 *)self;
+    u8 flag = fl;
+    ((CMutex *)(o + 0x58))->Lock();
+    *(s32 *)(o + 0x68) = a1;
+    *(s32 *)(o + 0x6C) = a2;
+    if (sel == 0) {
+        if (*(u8 *)(o + 0x78) != 0) {
+            if (flag != 0) {
+                *(volatile s32 *)(o + 0x7C) |= 1;
+            }
+        } else {
+            *(volatile s32 *)(o + 0x7C) |= 1;
+        }
+        if (*(volatile u8 *)(o + 0x83) != 0 && *(s32 *)(o + 0x84) == a3) {
+            *(u8 *)(o + 0x78) = 1;
+            *(volatile u8 *)(o + 0x83) = 0;
+        }
+    } else {
+        *(volatile s32 *)(o + 0x7C) &= ~1;
+    }
+    ((CMutex *)(o + 0x58))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FA70);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FB50(s32 self, s32 a1, s32 a2, s32 a3, s32 fl) {
+    u8 *o = (u8 *)self;
+    u8 flag = fl;
+    if (flag) ((CMutex *)(o + 0x58))->Lock();
+    *(volatile s32 *)(o + 0x70) = a1;
+    *(s32 *)(o + 0x74) = a2;
+    *(volatile s32 *)(o + 0x7C) |= 2;
+    if (*(volatile s32 *)(o + 0x60) == 0 && *(u8 *)(o + 0x78) == 0) {
+        *(u8 *)(o + 0x83) = 1;
+        *(s32 *)(o + 0x84) = a3;
+    }
+    if (flag) ((CMutex *)(o + 0x58))->Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FB50);
+#endif
 
 s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
@@ -96,11 +198,113 @@ L50:
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FCD4);
 #endif
 
+#if FW_VERSION == 100
+struct Obj1FD6C {
+    u8 pad00[0x44];
+    s32 m44;
+    u8 pad48[0x10];
+    u8 mtx58[8];
+    volatile s32 m60;
+    u8 pad64[0xC];
+    volatile s32 m70;
+    u8 pad74[4];
+    u8 m78;
+    u8 pad79[3];
+    volatile s32 m7C;
+    volatile u8 m80;
+    u8 pad81[0x47];
+    volatile s32 mC8;
+    u8 padCC[0xD8 - 0xCC];
+    volatile s32 mD8;
+    u8 padDC[0xE5 - 0xDC];
+    volatile u8 mE5;
+};
+extern "C" s32 func_0001FD6C(Obj1FD6C *o) {
+    s32 r = 0;
+    ((CMutex *)o->mtx58)->Lock();
+    if (o->mE5 != 0) {
+        r = 2;
+    } else {
+        if ((u32)(o->m60 - 1) < 2) {
+            if (o->m80 != 0)
+                o->m80 = 0;
+        } else {
+            o->m80 = 0;
+            o->m7C = 1;
+            func_00021BA8(o->m44);
+            o->m70 = 0;
+            o->mC8 = 0;
+        }
+        o->m60 = 2;
+    }
+    ((CMutex *)o->mtx58)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FD6C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FE14(Obj1FD6C *o) {
+    s32 r = 0;
+    ((CMutex *)o->mtx58)->Lock();
+    if (o->mE5 != 0) {
+        r = 2;
+    } else {
+        switch (o->m60) {
+        case 1:
+            break;
+        case 2:
+            o->m60 = 1;
+        z:
+            o->mD8 = 0;
+            break;
+        case 0:
+            o->m60 = 1;
+            o->m80 = 0;
+            o->m7C = 1;
+            func_00021BA8(o->m44);
+            o->m70 = 0;
+            o->mC8 = 0;
+            goto z;
+        }
+    }
+    ((CMutex *)o->mtx58)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FE14);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0001FEC4(Obj1FD6C *o, u8 flag) {
+    s32 r = 0;
+    ((CMutex *)o->mtx58)->Lock();
+    if (o->mE5 != 0 && flag == 0) {
+        r = 2;
+    } else if (o->mE5 != 0 && flag != 0) {
+        if (o->m60 == 2)
+            o->m60 = 0;
+    } else {
+        switch (o->m60) {
+        case 0:
+            break;
+        case 1:
+            o->m78 = 1;
+            o->m60 = 0;
+            break;
+        case 2:
+            o->m78 = 1;
+            o->m60 = 0;
+            break;
+        }
+    }
+    ((CMutex *)o->mtx58)->Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_0001FEC4);
+#endif
 
 extern "C" s32 func_0001FF88(s32 arg0) {
     s32 p = arg0 + 0x58;

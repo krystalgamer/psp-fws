@@ -220,25 +220,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041CF8);
 void func_00041DBC(s32 *a) {
     a[0] = (s32)&D_000493E0;
     func_0001DBA4(a + 1);
-    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+    func_000252FC(a[1], 0);
 }
 
 void func_00041DFC(s32 *a) {
     a[0] = (s32)&D_000493E0;
     func_0001DBA4(a + 1);
-    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+    func_000252FC(a[1], 0);
 }
 
 void func_00041E3C(s32 *a) {
     a[0] = (s32)&D_000493E0;
     ((s32 (*)(s32 *))func_0001DBF4)(a + 1);
-    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+    func_000252FC(a[1], 0);
 }
 
 void func_00041E7C(s32 *a) {
     a[0] = (s32)&D_000493E0;
     ((s32 (*)(s32 *))func_0001DBF4)(a + 1);
-    ((void (*)(s32, s32))func_000252FC)(a[1], 0);
+    func_000252FC(a[1], 0);
 }
 
 Class_000493E0::~Class_000493E0() {
@@ -248,7 +248,7 @@ Class_000493E0::~Class_000493E0() {
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
 
 extern "C" s32 func_00041F88_h(s32 *p) {
-    return (u32) func_000252FC(p[1]) < 1;
+    return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
 }
 
 s32 func_00041FA8(void *arg0, s32 arg1) {

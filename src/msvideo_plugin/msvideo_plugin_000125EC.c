@@ -220,11 +220,11 @@ void func_00012B48(s32 arg0, s32 arg1) {
 }
 
 void func_00012B64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00013994(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+    func_00013994((Class_00047548_Obj *)(arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012BD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00013A74(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+    func_00013A74((Class_00047548_Obj *)(arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012C4C(s32 arg0) {
@@ -259,13 +259,11 @@ void func_00012D34(s32 arg0) {
     func_0001058C(arg0 - 0x38);
 }
 
-struct S_00012D50 { s32 w[10]; };
-extern "C" void func_00013EE0(s32, s32);
-extern "C" void func_00012D50(s32 a, S_00012D50 *p);
+extern "C" void func_00012D50(s32 a, S40 *p);
 
-extern "C" void func_00012D50(s32 a, S_00012D50 *p) {
-    S_00012D50 t = *p;
-    func_00013EE0(a - 0x38, (s32)&t);
+extern "C" void func_00012D50(s32 a, S40 *p) {
+    S40 t = *p;
+    func_00013EE0((Class_00047548_Obj *)(a - 0x38), t);
 }
 
 void func_00012DBC(s32 arg0, s32 arg1, s32 arg2) {

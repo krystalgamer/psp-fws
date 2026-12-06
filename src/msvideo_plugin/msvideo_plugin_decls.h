@@ -4009,13 +4009,67 @@ extern "C" {
 #endif
 
 struct S40 { s32 w[10]; };
-extern "C" void func_00013994(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00013A74(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013EE0(class Class_00047548_Obj *, S40);
+
+/* the 48-slot vtable of Class_00047548 (the object the - 0x38 thunks adjust to) */
+class Class_00047548_Obj {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 v6(s32, s32, s32, s32, S40);
+    virtual s32 v7(s32, s32, s32, s32, S40);
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual s32 v26(s32, s32, s32, s32, S40);
+    virtual s32 v27(s32, s32, s32, s32, S40);
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual s32 v37(S40);
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+};
+extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
 extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
 
-extern "C" void func_00013994(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00013A74(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
 extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
 
@@ -4029,13 +4083,13 @@ extern "C" s32 func_00013D38(s32, u8);
 extern "C" s32 func_000114E8(s32, u8);
 extern "C" s32 func_00011748_v100(s32, u8);
 
-extern "C" void func_00013994(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00013A74(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
 extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
 
-extern "C" void func_00013994(s32, s32, s32, s32, s32, S40);
-extern "C" void func_00013A74(s32, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013994(Class_00047548_Obj *, s32, s32, s32, s32, S40);
+extern "C" s32 func_00013A74(Class_00047548_Obj *, s32, s32, s32, s32, S40);
 extern "C" void func_000109E4(s32, s32, s32, s32, s32, S40);
 extern "C" void func_00010E3C(s32, s32, s32, s32, s32, S40);
 
@@ -5705,7 +5759,7 @@ void func_0000FB04(s32 arg0, void *arg1);
 s32 func_0000FBDC(s32, s32);
 void func_0000FDD4(void);
 void func_0000FFE4(s32 arg0);
-s32 func_0000FFF0(s32, s32);
+void func_0000FFF0(s32, u32);
 s32 func_00010264(void **arg0);
 s32 func_000102C0(void **arg0);
 s32 func_00010380(void **arg0, s32 arg1);
@@ -6638,7 +6692,11 @@ s32 func_00025240(s32 *arg0);
 void func_00025280(void *arg0);
 s32 func_0002528C(s32 *arg0, M2C_UNK arg1);
 s32 func_000252D4(s32 arg0);
+#if FW_VERSION == 100
+s32 func_000252FC(s32 arg0, s32 arg1);
+#else
 s32 func_000252FC(s32 arg0);
+#endif
 s32 func_00025324(s32 arg0, s32 arg1);
 void func_00025478(s32 arg0);
 void func_00025494(s32 arg0);
