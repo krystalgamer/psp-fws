@@ -273,7 +273,56 @@ end:
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_start);
 #endif
 
+#if FW_VERSION < 152
+int _sce_pspnet_adhoc_prp_stop(void)
+{
+	int ret = 0;
+	unsigned int oldk1;
+	int s;
+	int s2;
+	enum AuthMsgType { AUTH_MSG_STOP = 6 };
+	struct { int hdr[2]; enum AuthMsgType type; int peer; } msg;
+	struct mbuf *m;
+
+	K1_SAVE(oldk1);
+	if (D_00003FF0 <= 0) {
+		ret = 0x80410681;
+		goto end;
+	}
+	if (D_00004614 == 0) {
+		ret = 0x80410682;
+		goto end;
+	}
+	s = sceKernelCpuSuspendIntr();
+	if (D_00004614->alarm > 0) {
+		sceKernelCancelAlarm(D_00004614->alarm);
+		D_00004614->alarm = 0;
+	}
+	sceKernelCpuResumeIntr(s);
+	msg.hdr[0] = 0;
+	msg.hdr[1] = 0;
+	msg.peer = 0;
+	msg.type = 6;
+	sceKernelSendMbx(D_00004614->mbx, &msg);
+	sceKernelWaitThreadEnd(D_00004614->thid, 0);
+	sceKernelTerminateThread(D_00004614->thid);
+	sceKernelDeleteThread(D_00004614->thid);
+	sceKernelDeleteMbx(D_00004614->mbx);
+	func_00003F80();
+	s2 = sceKernelCpuSuspendIntr();
+	while (D_00004798.ifq_head != 0) {
+		IF_DEQUEUE(&D_00004798, m);
+		sceNetMFreem(m);
+	}
+	D_00004614 = 0;
+	sceKernelCpuResumeIntr(s2);
+end:
+	K1_RESTORE(oldk1);
+	return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", _sce_pspnet_adhoc_prp_stop);
+#endif
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", sceNetAdhocAuth_driver_6CE209A3);
 
