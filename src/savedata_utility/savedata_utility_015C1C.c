@@ -188,8 +188,47 @@ s32 func_00016138(void *self, SuTable10 *t)
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00016138);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+class SuJobWnd {
+public:
+    virtual ~SuJobWnd();
+    virtual void v8();
+    virtual s32 vC();
+    u8 pad[0xA20 - 4];
+    s32 unkA20;
+    s32 unkA24;
+    s32 unkA28;
+};
+extern "C" s32 func_0000C868(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
+s32 func_0000EBF4(void *o, s32 job) {
+    Class_0001FC80 *self = (Class_0001FC80 *) o;
+    s32 r;
+    if (Job_isCanceled(job) != 0) {
+        return -2;
+    }
+    func_0000B978(self, 4);
+    if (self->unk1C == 0) {
+        return -1;
+    }
+    r = ((SuJobWnd *) self->unk1C)->vC();
+    if (r != 0) {
+        return r;
+    }
+    if (__builtin_expect(func_000159B8(self->unk1C) == 0, 0)) {
+        self->tex = 0;
+        return 0;
+    }
+    if (func_0000C868(M2C_FIELD(self, void **, 4), &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
+        self->tex = 0;
+    }
+    func_0000E618(self->unk1C);
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EBF4);
+#endif
+
+#if FW_VERSION < 250
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000ECD0);
 #endif
