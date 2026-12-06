@@ -788,9 +788,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV14Class_00060928 is data (vptr = label - 8 + 8) */
 class Class_00060928 {
 public:
+    u8 pad4[0x28];
+    void *unk2C;
     virtual ~Class_00060928();
 };
 #endif
