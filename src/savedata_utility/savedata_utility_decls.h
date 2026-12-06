@@ -2796,7 +2796,7 @@ void func_00003724(void *arg0);
 void func_000038C8(s32 a0, void *arg1);
 void func_000038E8(M2C_UNK **arg0, s32 arg1);
 void func_0000391C(M2C_UNK **arg0, s32 arg1);
-s32 func_000039A8(s32);
+void func_000039A8(s32);
 void func_00003AA0(void *arg0);
 void func_00003B24(void *g, u32 a);
 s32 func_00003C60(s32);
