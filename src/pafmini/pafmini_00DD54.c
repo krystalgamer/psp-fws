@@ -7532,7 +7532,46 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010540);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00034580);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION == 100
+static inline u32 mk4(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
+}
+
+extern "C" void func_00035060(u8 **o, u32 k, u8 **out2, u32 *out1) {
+    u8 *b = o[3];
+    u8 *t = b + 0x10;
+    u32 lo = mk4(t[0x60], t[0x61], t[0x62], t[0x63]);
+    *out1 = mk4(t[0x64], t[0x65], t[0x66], t[0x67]);
+    switch (k) {
+    case 0x300:
+        lo = mk4(t[64], t[65], t[66], t[67]);
+        *out1 = mk4(t[68], t[69], t[70], t[71]);
+        break;
+    case 0x400:
+        lo = mk4(t[72], t[73], t[74], t[75]);
+        *out1 = mk4(t[76], t[77], t[78], t[79]);
+        break;
+    case 0x500:
+        lo = mk4(t[80], t[81], t[82], t[83]);
+        *out1 = mk4(t[84], t[85], t[86], t[87]);
+        break;
+    case 0x600:
+        lo = mk4(t[88], t[89], t[90], t[91]);
+        *out1 = mk4(t[92], t[93], t[94], t[95]);
+        break;
+    case 0x800:
+        lo = mk4(t[96], t[97], t[98], t[99]);
+        *out1 = mk4(t[100], t[101], t[102], t[103]);
+        break;
+    case 0x900:
+        lo = mk4(t[104], t[105], t[106], t[107]);
+        *out1 = mk4(t[108], t[109], t[110], t[111]);
+        break;
+    }
+    *out2 = b + lo;
+    *out1 >>= 2;
+}
+#elif FW_VERSION < 151
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00035060);
 #endif
 
