@@ -7038,7 +7038,7 @@ float func_0008A6D0(void *arg0, void *arg1);
 #if FW_VERSION == 100
 float func_0008A954(void *arg0, void *arg1);
 #endif
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0008A9D8(...);
 #endif
 s32 func_0008AFB0(s32 arg0);
@@ -7065,11 +7065,13 @@ void func_0008B5C8(s32 arg0, s32 arg1, void* arg2);
 void func_0008B5E4(s32 arg0, s32 arg1, void *arg2);
 void func_0008B600(s32 arg0);
 void func_0008B61C(s32 arg0, s32 arg1);
+#if FW_VERSION != 100
 void *func_0008B630(void *arg0, s32 arg1, void *arg2);
+#endif
 void func_0008B638(s32 arg0, s32 arg1);
 s32 func_0008B688(void *arg0, s32 arg1);
 void func_0008B6B0(s32 arg0, s32 arg1);
-#ifdef __cplusplus
+#if defined(__cplusplus) && FW_VERSION != 100
 M2C_UNK func_0008B720(...);
 #endif
 void func_0008B798(void *arg0, s32 arg1);
@@ -8170,6 +8172,7 @@ s32 sce_paf_private_check_leak(void);
 s32 sce_paf_private_check_leak2(void);
 #ifdef __cplusplus
 float sce_paf_private_cosf(float);
+float sce_paf_private_tanf(float);
 #endif
 #if FW_VERSION == 100
 float sce_paf_private_fabsf(float fparg0);
@@ -8249,8 +8252,12 @@ void func_000CCCF0(s32, s32, void *);
 s32 func_000A41B4(s32 a);
 extern s32 cur_matrix;
 void func_000F78F0(void);
+#if FW_VERSION != 100
 void func_0008BF8C(s32, void *);
+#endif
+#if FW_VERSION != 100
 s32 func_0008C0D4(s32 a, float u, float x, float y, float z);
+#endif
 s32 func_00096834(void *p, char *dst, s32 max);
 void func_0008D820(void *p);
 void func_0008D878(void *p);
@@ -8609,9 +8616,6 @@ s32 func_0009EE28(u8 *, s32 *);
 #endif
 #if (!(FW_VERSION >= 150)) && (FW_VERSION == 100)
 int sceKernelStartThread(int, int, void *);
-#endif
-#if (FW_VERSION == 100)
-void func_0008CCCC(void *, float, float, float, float);
 #endif
 #if (FW_VERSION == 100)
 void func_0008E13C(void *, s32, s32, s32, s32, s32, s32, s32, s32);

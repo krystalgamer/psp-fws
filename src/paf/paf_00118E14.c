@@ -23,7 +23,17 @@ extern "C" vec4 func_00118ED8(vec4 const &a, vec4 const &b, float t) {
     return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, a.w);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_00118F30(float lo, vec4 const &v, float hi) {
+    float x = v.x < lo ? lo : (hi < v.x ? hi : v.x);
+    float y = v.y < lo ? lo : (hi < v.y ? hi : v.y);
+    float z = v.z < lo ? lo : (hi < v.z ? hi : v.z);
+    float w = v.w;
+    return vec4(x, y, z, w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_00118F30);
+#endif
 
 float func_00118FD8(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
@@ -36,13 +46,32 @@ float func_00119018(float *v) {
     return sqf108(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]);
 }
 
+#if FW_VERSION == 100
+extern "C" vec4 func_0011905C(vec4 const &v) {
+    float len = sce_paf_private_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w);
+    if (len == 0.0f) return v;
+    len = 1.0f / len;
+    return vec4(v.x * len, v.y * len, v.z * len, v.w * len);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011905C);
+#endif
 
 extern "C" vec4 func_00119130(vec4 const &a, vec4 const &b, float t) {
     return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, (b.w - a.w) * t + a.w);
 }
 
+#if FW_VERSION == 100
+vec4 clamp4(vec4 const &v, float lo, float hi) {
+    float x = v.x < lo ? lo : (hi < v.x ? hi : v.x);
+    float y = v.y < lo ? lo : (hi < v.y ? hi : v.y);
+    float z = v.z < lo ? lo : (hi < v.z ? hi : v.z);
+    float w = v.w < lo ? lo : (hi < v.w ? hi : v.w);
+    return vec4(x, y, z, w);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", _Z6clamp4RK4vec4ff);
+#endif
 
 extern "C" float *func_0011926C(float *out, float *v, float s) {
     float a, b, c, t;
@@ -98,8 +127,10 @@ extern "C" Mat4Ops func_0011954C(const Mat4Ops &a) {
     return Mat4Ops(func_00118A84(a.r0), func_00118A84(a.r1), func_00118A84(a.r2), func_00118A84(a.r3));
 }
 
+extern "C" Mat4Ops func_00119DA4(const Mat4Ops &a, const Mat4Ops &b);
+
 s32 func_00119634(s32 arg0) {
-    func_00119DA4();
+    ((void (*)(void)) func_00119DA4)();
     return arg0;
 }
 
@@ -142,12 +173,10 @@ void *func_00119A38(char *dst, char *src) {
     return dst;
 }
 
-struct M4 { float m[16]; };
-extern "C" M4 h119da4(M4 *, s32) __asm__("func_00119DA4");
-extern "C" M4 *func_00119A94(M4 *self, s32 x);
+extern "C" Mat4Ops *func_00119A94(Mat4Ops *self, const Mat4Ops *x);
 
-M4 *func_00119A94(M4 *self, s32 x) {
-    *self = h119da4(self, x);
+Mat4Ops *func_00119A94(Mat4Ops *self, const Mat4Ops *x) {
+    *self = func_00119DA4(*self, *x);
     return self;
 }
 
@@ -175,7 +204,7 @@ extern "C" vec4 func_00119BD0(const Mat4Ops &m, const float *v, float w) {
     return m.r0 * v[0] + m.r1 * v[1] + m.r2 * v[2] + m.r3 * w;
 }
 
-extern "C" void *func_00119CB4(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_00119BD0)(r, b, v, ((float *) v)[3]); return r; }
+extern "C" vec4 func_00119CB4(const Mat4Ops &m, vec4 const &v) { return func_00119BD0(m, &v.x, v.w); }
 
 extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w) {
     vec4 t = func_00119BD0(m, v, w);
@@ -189,11 +218,34 @@ extern "C" vec4 func_00119CE0(const Mat4Ops &m, const float *v, float w) {
 
 extern "C" void *func_00119D78(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_00119CE0)(r, b, v, ((float *) v)[3]); return r; }
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_00119DA4(const Mat4Ops &a, const Mat4Ops &b) {
+    vec4 r0 = func_00119CB4(a, b.r0);
+    vec4 r1 = func_00119CB4(a, b.r1);
+    vec4 r2 = func_00119CB4(a, b.r2);
+    vec4 r3 = func_00119CB4(a, b.r3);
+    return Mat4Ops(r0, r1, r2, r3);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_00119DA4);
+#endif
 
+#if FW_VERSION == 100
+extern vec4 D_001A7D50;
+extern "C" Mat4Ops func_00119E9C(const Mat4Ops &m) {
+    return Mat4Ops(func_00118E14(m.r0), func_00118E14(m.r1), func_00118E14(m.r2), D_001A7D50);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_00119E9C);
+#endif
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_00119F78);
+struct Mat4T {
+    vec4 r0, r1, r2, r3;
+    Mat4T(float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float m, float n, float o, float p) : r0(a, b, c, d), r1(e, f, g, h), r2(i, j, k, l), r3(m, n, o, p) {}
+};
+extern "C" Mat4T func_00119F78(const Mat4Ops &m) {
+    return Mat4T(m.r0.x, m.r1.x, m.r2.x, m.r3.x, m.r0.y, m.r1.y, m.r2.y, m.r3.y, m.r0.z, m.r1.z, m.r2.z, m.r3.z, m.r0.w, m.r1.w, m.r2.w, m.r3.w);
+}
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A00C);
 
@@ -230,16 +282,22 @@ Mat4Ops func_0011A5B0(float x, float y, float z) {
     return Mat4Ops(x, y, z);
 }
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011A610);
+struct Mat4Q : Mat4T {
+    Mat4Q(float x, float y, float z, float w) : Mat4T(1.0f - (y + y) * y - (z + z) * z, (x + x) * y + (w + w) * z, (z + z) * x - (w + w) * y, 0.0f, (x + x) * y - (w + w) * z, 1.0f - (x + x) * x - (z + z) * z, (y + y) * z + (w + w) * x, 0.0f, (z + z) * x + (w + w) * y, (y + y) * z - (w + w) * x, 1.0f - (x + x) * x - (y + y) * y, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f) {}
+};
 
-extern "C" void func_0011A610(void *, float *);
-extern "C" void *func_0011A758(void *p, float z, float a, float b, float c);
+extern "C" Mat4Q func_0011A610(float angle, vec4 const &axis) {
+    float h = angle * 0.5f;
+    vec4 q = func_00118E14(axis) * sce_paf_private_sinf(h);
+    float y = q.y;
+    float z = q.z;
+    float x = q.x;
+    float c = sce_paf_private_cosf(h);
+    return Mat4Q(x, y, z, c);
+}
 
-void *func_0011A758(void *p, float z, float a, float b, float c) {
-    float v[4];
-    v[0] = a; v[1] = b; v[2] = c; v[3] = 1.0f;
-    func_0011A610(p, v);
-    return p;
+extern "C" Mat4Q func_0011A758(float angle, float a, float b, float c) {
+    return func_0011A610(angle, vec4(a, b, c, 1.0f));
 }
 
 struct Mat4Rx {
@@ -362,16 +420,20 @@ extern "C" Mat4Vp func_0011AD9C(float x, float y, float w, float h, float n, flo
     return Mat4Vp(A, B, C, X, Y, D);
 }
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AE2C);
 
 struct Mat4Persp {
     vec4 r0, r1, r2, r3;
     Mat4Persp(float t, float aspect, float a, float b) : r0(1.0f / t / aspect, 0.0f, 0.0f, 0.0f), r1(0.0f, 1.0f / t, 0.0f, 0.0f), r2(0.0f, 0.0f, (b + a) / (a - b), -1.0f), r3(0.0f, 0.0f, (b + b) * a / (a - b), 0.0f) {}
 };
 
+extern "C" Mat4Persp func_0011AE2C(float fov, float aspect, float a, float b) {
+    return Mat4Persp(sce_paf_private_tanf(fov * 0.5f), aspect, a, b);
+}
+
 extern "C" Mat4Persp func_0011AF04(float t, float aspect, float a, float b) {
     return Mat4Persp(t, aspect, a, b);
 }
+
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011AF8C);
 
@@ -386,20 +448,28 @@ extern "C" Mat4Ortho func_0011B048(float l, float r, float b, float t, float n, 
 
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B0F8);
 
+#if FW_VERSION == 100
+extern "C" Mat4Ops func_0011B0F8(vec4 const &eye, vec4 const &at, vec4 const &up);
+extern "C" Mat4Ops func_0011B2A8(float ex, float ey, float ez, float cx, float cy, float cz, float ux, float uy, float uz) {
+    return func_0011B0F8(vec4(ex, ey, ez, 1.0f), vec4(cx, cy, cz, 1.0f), vec4(ux, uy, uz, 1.0f));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B2A8);
+#endif
 
-extern "C" void func_0011B350(void *, float, float, float, float);
-extern "C" void *func_0011B318(void *self, float *v);
+extern "C" Mat4Q func_0011B350(float x, float y, float z, float w);
+extern "C" Mat4Q func_0011B318(float *v);
 
-void *func_0011B318(void *self, float *v) {
-    func_0011B350(self, v[0], v[1], v[2], v[3]);
-    return self;
+Mat4Q func_0011B318(float *v) {
+    return func_0011B350(v[0], v[1], v[2], v[3]);
 }
 
-INCLUDE_ASM("nonmatchings/paf_00118E14", func_0011B350);
+extern "C" Mat4Q func_0011B350(float x, float y, float z, float w) {
+    return Mat4Q(x, y, z, w);
+}
 
 s32 func_0011B410(s32 arg0) {
-    func_0011905C();
+    ((void (*)(void)) func_0011905C)();
     return arg0;
 }
 
