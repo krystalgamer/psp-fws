@@ -242,7 +242,34 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00019134", D_0005CE98);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019E44);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019F0C);
+extern "C" char *func_0001B66C(void *, s32);
+extern "C" void func_0001B5D4(void *);
+struct DirBuf34 {
+    u8 path[0x410];
+    u8 dirent[0x158];
+    s32 priv;
+};
+extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
+    DirBuf34 b;
+    s32 fd;
+    func_0001B518(&b, (s32)(arg0 + 0xC));
+    char *p = func_0001B66C(&b, arg1);
+    if (p == 0) {
+        func_0001B5D4(&b);
+        return 0x8000FFFF;
+    }
+    fd = sceIoDopen(p);
+    if (fd < 0) {
+        func_0001B5D4(&b);
+        return 0x80070005;
+    }
+    b.priv = 0;
+    while (sceIoDread(fd, b.dirent) > 0) {
+    }
+    sceIoDclose(fd);
+    func_0001B5D4(&b);
+    return 0;
+}
 
 void _ZN14Class_0005CF20C2Ev(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005CF20;
