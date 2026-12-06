@@ -11018,6 +11018,8 @@ s32 *func_0000CC44(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2);
 s32 *func_0002AA78(s32 *arg0, s32 arg1, s32 *arg2);
 void func_0000CE30(void);
+s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
+
 #ifdef __cplusplus
 }
 #endif
