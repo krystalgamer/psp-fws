@@ -2,9 +2,9 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 282
 #if FW_VERSION == 100
 void h0D5814(void *arg0) __asm__("func_000D5814");
+
 void h0D5814(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199A10;
     func_000BF204(arg0 + 0x28);
@@ -13,12 +13,15 @@ void h0D5814(void *arg0) {
     func_000D58C4(arg0 + 8);
     _ZN14Class_0019D238D2Ev(arg0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5814);
 #endif
 
 #if FW_VERSION == 100
 void h0D5868(void *arg0) __asm__("func_000D5868");
+
 void h0D5868(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00199A10;
     func_000BF204(arg0 + 0x28);
@@ -28,10 +31,13 @@ void h0D5868(void *arg0) {
     _ZN14Class_0019D238D2Ev(arg0);
     _ZdlPv(arg0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5868);
 #endif
-#else
+
+#if FW_VERSION == 282
 void func_000D5814(struct Unk_func_000D5814_0 *arg0) {
     arg0->unk0 = &D_00199A10;
     ((paf::Cond *) ((Unk_scePaf_1B043852_0* ) ((u8 *)arg0 + 0x28)))->paf::Cond::~Cond();
@@ -56,6 +62,7 @@ void func_000D5868(struct Unk_func_000D5868_0 *arg0) {
 extern "C" void hfree2(void *) __asm__("sce_paf_private_free2");
 struct N88 { N88 *a; N88 *b; };
 void func_000D58C4(N88 **p) __asm__("func_000D58C4");
+
 void func_000D58C4(N88 **p) {
     N88 *h = *p;
     N88 *n = h->b;
@@ -146,9 +153,9 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CB0);
 
 #if FW_VERSION == 100
 extern float D_001A47A8;
-#endif
-#if FW_VERSION == 100
+
 void func_000D5CE4(float arg0) __asm__("func_000D5CE4");
+
 void func_000D5CE4(float arg0) {
     D_001A47A8 = arg0;
 }
@@ -162,25 +169,23 @@ float func_000D5CF0(void) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CF0);
-#endif
 
-#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CFC);
-#else
-void func_000D5CFC(float fparg0) {
-    D_001A47AC = fparg0;
-}
-#endif
-
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D08);
-#else
-float func_000D5D08(void) {
-    return D_001A47AC;
-}
 #endif
 
 #if FW_VERSION == 100
+void func_000D5CFC(float fparg0) {
+    D_001A47AC = fparg0;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D08);
+#endif
+
+#if FW_VERSION == 100
+float func_000D5D08(void) {
+    return D_001A47AC;
+}
+
 extern const u32 dp_0012DF7C[1] __asm__("D_0012DF7C") = {0x3A83126F};
 extern const u32 dp_0012DF80[1] __asm__("D_0012DF80") = {0x3F7FFFEF};
 extern const u32 dp_0012DF84[1] __asm__("D_0012DF84") = {0x3F800000};
@@ -201,6 +206,7 @@ extern const u32 dp_0012DFBC[1] __asm__("D_0012DFBC") = {0x3E8FD1FA};
 extern const u32 dp_0012DFC0[1] __asm__("D_0012DFC0") = {0x4071999A};
 extern const u32 dp_0012DFC4[1] __asm__("D_0012DFC4") = {0x3E91EB85};
 extern const u32 d_k_p1[1] __asm__("D_0012DFC8") = {0x3F800000};
+
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
 
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A80);
@@ -218,6 +224,7 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A94);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A98);
 
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A9C);
+
 extern const float K7C __asm__("D_0012DF7C");
 extern const float K80 __asm__("D_0012DF80");
 extern const float K84 __asm__("D_0012DF84");
@@ -240,6 +247,7 @@ extern const float KC4 __asm__("D_0012DFC4");
 extern float D_001A47A0, D_001A47A4;
 struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
 extern "C" void pT_D5D14(PT *t, int mode, float a, float b) __asm__("func_000D5D14");
+
 extern "C" void pT_D5D14(PT *t, int mode, float a, float b) {
     float f;
     int n;
@@ -293,14 +301,13 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
 extern const float k_p1 __asm__("D_0012DFC8");
 extern "C" void func_000D5FD4(float);
 extern "C" void func_000D5F18(void *o, s32 f);
+
 extern "C" void func_000D5F18(void *o, s32 f) {
     if (__builtin_expect(f != 0, 1)) func_000D5FD4(k_p1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F18);
-#endif
 
-#if FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A7C);
 
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199A80);
@@ -360,7 +367,6 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00119AE0);
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_0011B960);
 #endif
 
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199AA0);
 #endif
@@ -374,6 +380,7 @@ struct Q5F3C {
     void m4(float, float) __asm__("func_000D62D4");
 };
 extern "C" void func_000D5F3C(Q5F3C *p, s32 sel);
+
 extern "C" void func_000D5F3C(Q5F3C *p, s32 sel) {
     float u;
     switch (sel) {
@@ -395,6 +402,7 @@ extern "C" void func_000D5F3C(Q5F3C *p, s32 sel) {
         break;
     }
 }
+
 __asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5F3C);
@@ -414,6 +422,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 extern const float D_00199A84;
 extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
 extern "C" float func_000D61E8(float x);
+
 extern "C" float func_000D61E8(float x) {
     if (x >= D_00199A84) return D_00199A84;
     if (x <= 0.0f) return 0.0f;
@@ -437,6 +446,7 @@ extern const float D_00199A90;
 extern const float D_00199A94;
 extern "C" float sn_xD6260x(float) __asm__("sce_paf_private_sinf");
 extern "C" float func_000D6260(float x);
+
 extern "C" float func_000D6260(float x) {
     if (x >= D_00199A8C) return D_00199A8C;
     if (x <= 0.0f) return 0.0f;
@@ -450,6 +460,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
 extern "C" float r1_D62D4(void *, float, float) __asm__("func_000D5D08");
 extern "C" float func_000D6338(void *, float, float);
 extern "C" float func_000D62D4(char *t, float a, float b);
+
 extern "C" float func_000D62D4(char *t, float a, float b) {
     s32 n = (s32)r1_D62D4(t, a, b);
     float x = *(float *)(t + 0x10);
@@ -458,6 +469,6 @@ extern "C" float func_000D62D4(char *t, float a, float b) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D62D4);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6338);
+#endif
