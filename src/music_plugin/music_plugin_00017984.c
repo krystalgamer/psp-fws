@@ -33,7 +33,15 @@ extern "C" s32 func_00017A80(s32 arg0, s32 arg1, s32 arg2) {
     return t;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00017984", func_00017AEC);
+extern "C" s32 func_00017AEC(s32 arg0, s32 arg1) {
+    s32 sp;
+    s32 r = 0;
+    if (func_00016CEC(arg0, arg1) == 0) {
+        sp = arg1;
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &sp) + 0x30);
+    }
+    return r;
+}
 
 extern "C" s32 func_00017B44(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp = arg1;
