@@ -1059,7 +1059,18 @@ void func_000F6234(struct Unk_func_000F6234_0 *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" int func_000F6264(void *self) {
+    paf::PhWidget *w = 0;
+    if (__builtin_expect(*(paf::PhWidget **) ((u8 *) self + 0x33C) == 0, 1)) {
+        w = new (operator new(0x330)) paf::PhWidget((paf::PhWidget *) self, 0);
+        *(paf::PhWidget **) ((u8 *) self + 0x33C) = w;
+    }
+    return (int) w;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F6264);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0009CE84(void *arg0) {
