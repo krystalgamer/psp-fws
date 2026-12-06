@@ -202,7 +202,38 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008DEC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00009020);
 
+#if FW_VERSION == 100
+extern s32 D_0002095C[];
+extern s32 D_00020968;
+extern "C" s32 func_0001BC10(SfFile *f, const char *key, void **out);
+extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size);
+s32 func_00012928(void *self, u8 *buf) {
+    u8 *p = buf;
+    SfEntryRef *ref;
+    s32 i;
+    s32 n;
+    for (i = 0; i < 3; i++) {
+        if (func_0001BC10(M2C_FIELD(self, SfFile **, 8), D_0002097C[i], (void **) &ref) != 0) {
+            continue;
+        }
+        {
+            n = func_00009548((const char *) p, D_0002095C[i]);
+            if (n > 0 && n < D_0002095C[i]) {
+                if (func_00018B90(M2C_FIELD(self, SfFile **, 8), ref, p, n) != 0) {
+                    continue;
+                }
+            }
+            p += D_0002095C[i];
+        }
+    }
+    if (buf[0x500] < 12) {
+        func_00018B90(M2C_FIELD(self, SfFile **, 8), ref, buf + 0x500, D_00020968);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012928);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00012A34);
 

@@ -3319,10 +3319,40 @@ s32 func_00007034(void *self)
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern const float D_0001FC24;
+extern const float D_0001FC28;
+s32 func_000070E4(void *self, s32 a, s32 b) {
+    Sd2738 *o = (Sd2738 *) self;
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    XmL2738 *l = o->unk38;
+    s32 n = func_000092F0(o->unk28);
+    l->SetItemNum(n);
+    XmL2738 *w2 = o->unk38;
+    w2->ShowFade(D_0001FC24, 1, 0);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) o->unk1C)[9])(o->unk1C);
+    paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001ACB8);
+    if (__builtin_expect(pg != 0, 0)) {
+        pg->KillTimerCB(0x32);
+        pg->SetInterval(0x32, D_0001FC28, func_00007224, o);
+    }
+    func_0000CAE4(3, 1);
+    o->unk58 = 4;
+    return 0;
+}
+
+extern const float D_0001FC24 = 200.0f;
+extern const float D_0001FC28 = 16.0f;
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000070E4);
+#endif
 
 #if FW_VERSION == 100
-void func_00007224(paf::PhWidget *h, s32 a, s32 b, void *o) {
+void func_00007224(paf::PhWidget *h, paf::PhTimer *a, int b, void *o) {
     void *p = M2C_FIELD(o, void **, 0x20);
     if (func_0000BDF0(M2C_FIELD(p, void **, 0x58))) {
         if (func_0000BDF0(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x5C)) && h) {
@@ -3399,7 +3429,40 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000072E4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern const float D_0001FC2C;
+extern "C" s32 func_000074A4(s32);
+s32 func_00007308(void *self, s32 a, s32 b) {
+    Sd2738 *o = (Sd2738 *) self;
+    s32 n = func_000092F0(o->unk28);
+    s32 m = M2C_FIELD(o->unk38, s32 *, 0x334);
+    if (n < m) {
+        void *t = o->unk20;
+        func_0000F76C(t, func_000092F0(o->unk28));
+    } else {
+        func_0000F76C(o->unk20, m);
+    }
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    XmL2738 *l = o->unk38;
+    s32 cnt = func_000092F0(o->unk28);
+    l->SetItemNum(cnt);
+    XmL2738 *w2 = o->unk38;
+    w2->ShowFade(D_0001FC2C, 1, 0);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    void *w = M2C_FIELD(o, void **, 0x18);
+    s32 job = (s32) Job_Start(0, (void (*)()) func_00007458, (s32) o, -1, -1, (s32 (*)(s32)) func_000074A4);
+    func_0000AFC4(w, job);
+    func_0000B084(M2C_FIELD(o, void **, 0x18), job, 2);
+    return 0;
+}
+
+extern const float D_0001FC2C = 200.0f;
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00007308);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -3314,6 +3314,8 @@ extern "C" s32 func_0000FDE4(void *o);
 
 extern "C" s32 func_0000FC20(void *o, s32 job);
 
+extern "C" s32 func_00012E90(void *self, u8 *buf);
+
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
 extern "C" void func_0000CDFC(void);
