@@ -302,7 +302,30 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025708);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_000257A0);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelGetThreadId(void);
+extern "C" s32 func_0001E23C(s32 arg0) {
+    s32 x;
+    s32 r = 0;
+    s32 *o = (s32 *) FindItem_254FC(arg0, &x);
+    if (o == 0) return -5;
+    if (sceKernelWaitSema(o[0], 1, 0) == 0) {
+        if (o[2] == -1) {
+            o[2] = sceKernelGetThreadId();
+            sceKernelClearEventFlag(o[1], 1);
+            sceKernelSignalSema(o[0], 1);
+            sce_paf_private_printf((M2C_UNK *) "#Unlock ThreadID:0x%08x\n", sceKernelGetThreadId());
+        } else {
+            r = -0x32;
+        }
+    } else {
+        r = -5;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0001E23C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);

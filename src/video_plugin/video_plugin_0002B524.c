@@ -619,7 +619,31 @@ extern "C" s32 func_0002CE88(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CF20);
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
+extern "C" s32 sceKernelGetThreadId(void);
+extern "C" s32 func_0002D010(s32 arg0) {
+    s32 x;
+    s32 r = 0;
+    s32 *o = (s32 *) func_0002CC7C(arg0, &x);
+    if (o == 0) return -5;
+    if (sceKernelWaitSema(o[0], 1, 0) == 0) {
+        if (o[2] == -1) {
+            o[2] = sceKernelGetThreadId();
+            sceKernelClearEventFlag(o[1], 1);
+            sceKernelSignalSema(o[0], 1);
+            sce_paf_private_printf("#Unlock ThreadID:0x%08x\n", sceKernelGetThreadId());
+        } else {
+            r = -0x32;
+        }
+    } else {
+        r = -5;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D010);
+#endif
 
 extern "C" s32 q2D0C0_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
