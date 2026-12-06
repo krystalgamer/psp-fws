@@ -789,7 +789,7 @@ struct V4 { float x, y, z, w; };
 
 extern "C" void func_00103B0C(char *self);
 void func_00103B0C(char *self) {
-    register char *o __asm__("$7") = *(char **)(self + 4);
+    register char *o __asm__("$7") = *(char **)(self + 4); /* stand-in */
     V4 v;
     if (__builtin_expect(o != 0, 0)) {
         v = *(V4 *)(o + 0x210);
@@ -977,7 +977,7 @@ extern "C" void func_00104560(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
         p = arg0 + 0x7A0;
         break;
     default:
-        register char *vt __asm__("$3") = *(char **)arg0;
+        register char *vt __asm__("$3") = *(char **)arg0; /* stand-in */
         (*(void (**)(char *, s32, s32, s32))(vt + 0x1C))(arg0, arg1, arg2, arg3);
         return;
     }
@@ -1002,7 +1002,7 @@ extern "C" void func_00104680(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p = arg0 + 0x7A0;
         break;
     default:
-        register char *vt __asm__("$3") = *(char **)arg0;
+        register char *vt __asm__("$3") = *(char **)arg0; /* stand-in */
         (*(void (**)(char *, s32, s32, s32))(vt + 0x20))(arg0, arg1, arg2, arg3);
         return;
     }
@@ -1015,7 +1015,7 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104680);
 #if FW_VERSION == 100
 extern "C" void func_001047A0(char *arg0, s32 arg1, s32 arg2, float arg3) {
     char *p;
-    register float f __asm__("$f0") = arg3;
+    register float f __asm__("$f0") = arg3; /* stand-in */
     switch (arg1) {
     case 1:
         p = arg0 + 0x20;
@@ -1027,7 +1027,7 @@ extern "C" void func_001047A0(char *arg0, s32 arg1, s32 arg2, float arg3) {
         p = arg0 + 0x7A0;
         break;
     default:
-        register char *vt __asm__("$3") = *(char **)arg0;
+        register char *vt __asm__("$3") = *(char **)arg0; /* stand-in */
         (*(void (**)(char *, s32, float))(vt + 0x24))(arg0, arg1, f);
         return;
     }
@@ -1294,8 +1294,8 @@ extern "C" void func_0010656C(void **p);
 void func_0010656C(void **p) {
     p[0] = &D_0019C290;
     func_000CE0A8((s32)p[7]);
-    register void *a __asm__("$2") = &D_0016EE58;
-    register void *b __asm__("$3") = &D_00199C78;
+    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
+    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
     p[0] = b;
     p[2] = a;
 }
@@ -1308,8 +1308,8 @@ extern "C" void func_001065B8(void **p);
 void func_001065B8(void **p) {
     p[0] = &D_0019C290;
     func_000CE0A8((s32)p[7]);
-    register void *a __asm__("$2") = &D_0016EE58;
-    register void *b __asm__("$3") = &D_00199C78;
+    register void *a __asm__("$2") = &D_0016EE58; /* stand-in */
+    register void *b __asm__("$3") = &D_00199C78; /* stand-in */
     p[0] = b;
     p[2] = a;
 }
@@ -1322,7 +1322,7 @@ extern "C" void func_00106604(void **p);
 void func_00106604(void **p) {
     p[0] = &D_0019C290;
     func_000CE0A8((s32)p[7]);
-    register void *a __asm__("$2") = &D_00199C78;
+    register void *a __asm__("$2") = &D_00199C78; /* stand-in */
     p[0] = a;
     a = &D_0016EE58;
     p[2] = a;

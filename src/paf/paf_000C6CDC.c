@@ -1087,7 +1087,7 @@ extern "C" s32 func_001245FC(void *p) {
     t->fD3C();
     ((void(*)(void *))func_00124828)((char *)t + 0x100);
     ((void(*)(void *))func_00124828)((char *)t + 0x710);
-    register void (*f)(O_1245FC *, O_1245FC *) __asm__("$3") = t->fD0;
+    register void (*f)(O_1245FC *, O_1245FC *) __asm__("$3") = t->fD0; /* stand-in */
     f(t, t);
     return 0;
 }

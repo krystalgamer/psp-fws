@@ -53,7 +53,7 @@ extern "C" s32 func_0002EB64(s32 arg0, s32 arg1) {
             }
         } while (n != 0);
     }
-    __asm__ volatile("" : "=m"(pad));
+    __asm__ volatile("" : "=m"(pad)); /* stand-in */
     return 0;
 }
 #else
@@ -1167,17 +1167,17 @@ extern "C" void func_0003068C(int *v) {
     if (t == 8) {
         int *s = (int *) v[2];
         if (s) {
-            register int *im __asm__("$4") = (int *) s[0];
+            register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
             if (im) ds3068C(im);
             func_00031D4C((void *) s);
         }
     } else if (t == 9) {
-        register int *o __asm__("$4") = (int *) v[2];
+        register int *o __asm__("$4") = (int *) v[2]; /* stand-in */
         if (o) {
             int c = o[1] - 1;
             o[1] = c;
             if (c <= 0) {
-                register int *vt __asm__("$3") = (int *) o[0];
+                register int *vt __asm__("$3") = (int *) o[0]; /* stand-in */
                 ((void (*)(void *)) vt[1])(o);
             }
         }
@@ -1297,17 +1297,17 @@ extern "C" void x30728(int *v) {
     if (t == 8) {
         int *s = (int *) v[2];
         if (s) {
-            register int *im __asm__("$4") = (int *) s[0];
+            register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
             if (im) ds30728(im);
             func_00031D4C((void *) s);
         }
     } else if (t == 9) {
-        register int *o __asm__("$4") = (int *) v[2];
+        register int *o __asm__("$4") = (int *) v[2]; /* stand-in */
         if (o) {
             int c = o[1] - 1;
             o[1] = c;
             if (c <= 0) {
-                register int *vt __asm__("$3") = (int *) o[0];
+                register int *vt __asm__("$3") = (int *) o[0]; /* stand-in */
                 ((void (*)(void *)) vt[1])(o);
             }
         }
@@ -1372,7 +1372,7 @@ void func_00030B58(P_30474 *p, int a5, int a6, N_30474 **a7) {
         n->next = 0;
         n++;
     } while (i != -1);
-    __asm__("" : "+r"(p));
+    __asm__("" : "+r"(p)); /* stand-in */
     N_30474 *head = *a7;
     n = &p->n[99];
     i = 99;
@@ -1410,7 +1410,7 @@ void func_00033348(P_30474 *p, int a5, int a6, N_30474 **a7) {
         n->next = 0;
         n++;
     } while (i != -1);
-    __asm__("" : "+r"(p));
+    __asm__("" : "+r"(p)); /* stand-in */
     N_30474 *head = *a7;
     n = &p->n[99];
     i = 99;
@@ -1733,7 +1733,7 @@ s32 func_00031F38(void) {
 extern "C" int func_00031F40(void *a0, int ***a1);
 extern "C" int func_00031F40(void *a0, int ***a1) {
     int *q = **(int ***) ((char *) a1 + 8);
-    register int r __asm__("$4") = 0;
+    register int r __asm__("$4") = 0; /* stand-in */
     if (q == 0 || q[1] == 0) r = 1;
     return r ^ 1;
 }

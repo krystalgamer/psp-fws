@@ -437,9 +437,9 @@ extern const float k_one_3A65C __asm__("D_00126F0C");
 float sn_3A65C(float) __asm__("sce_paf_private_sinf");
 float func_0003AD40_s(float x) __asm__("func_0003AD40");
 float func_0003AD40_s(float x) {
-    register float p __asm__("$f0") = k_pi_3A65C;
+    register float p __asm__("$f0") = k_pi_3A65C; /* stand-in */
     float y = x * p;
-    register float z __asm__("$f0") = 0.0f;
+    register float z __asm__("$f0") = 0.0f; /* stand-in */
     if (__builtin_expect(y == z, 0)) return k_one_3A65C;
     return sn_3A65C(y) / y;
 }
@@ -515,7 +515,7 @@ extern const float D_00126F50;
 extern const float D_00126F54;
 extern "C" int func_0003BA5C(char *self);
 int func_0003BA5C(char *a0) {
-    register char *self __asm__("$11") = a0;
+    register char *self __asm__("$11") = a0; /* stand-in */
     void (*p)(void);
     float f;
     switch (*(u32 *) (self + 0x10)) {
@@ -527,8 +527,8 @@ int func_0003BA5C(char *a0) {
     case 6: f = D_00126F50; p = func_0003AE04; break;
     default: return 0;
     }
-    register void (*fn)(void) __asm__("$10") = p;
-    __asm__ volatile("" :: "r"(fn));
+    register void (*fn)(void) __asm__("$10") = p; /* stand-in */
+    __asm__ volatile("" :: "r"(fn)); /* stand-in */
     return func_0003AEC4(self, f);
 }
 #endif
@@ -959,7 +959,7 @@ extern "C" void func_0003D870(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_001270BC;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        register void **vt __asm__("$2") = (void **) *p; /* stand-in */
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_00126EC8;
@@ -1021,7 +1021,7 @@ extern "C" void func_0003DAA0(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_001270A0;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        register void **vt __asm__("$2") = (void **) *p; /* stand-in */
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_00126EC8;

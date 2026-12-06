@@ -91,7 +91,7 @@ extern const u32 d_BE488[1] __asm__("D_001316D8") = {0x3F7FBE77};
 extern const float k_BE488 __asm__("D_001316D8");
 extern "C" s32 func_000BE488(float a, float b);
 extern "C" s32 func_000BE488(float a, float b) {
-    register float r __asm__("$f0");
+    register float r __asm__("$f0"); /* stand-in */
     if (a < b) r = a / b; else r = b / a;
     return r > k_BE488;
 }

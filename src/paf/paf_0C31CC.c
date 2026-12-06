@@ -444,7 +444,7 @@ void func_000C4344(V4344 *v, s32 *x) {
         g4344(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -689,7 +689,7 @@ void vp000C5108(VP000C5108 *v, s32 *x) {
         vg000C5108(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
