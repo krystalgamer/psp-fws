@@ -405,7 +405,23 @@ s32 func_0002A138(s32 arg0) {
 }
 
 
+#if FW_VERSION == 100
+extern "C" void func_0002A43C(void *, void *, void *);
+extern "C" s32 *func_0002A194(s32 a, s32 b) {
+    s32 *t = (s32 *)operator new(0x54);
+    func_0002A43C(t, (void *)a, (void *)b);
+    s32 *o = t;
+    if (o == 0) return 0;
+    if (*o != 0) {
+        func_0002A108((s32)o);
+        operator delete(o);
+        o = 0;
+    }
+    return o;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A194);
+#endif
 
 s32 func_0002A20C(void *arg0, u32 arg1) {
     M2C_FIELD(arg0, u32 *, 0x18) = (u32) (arg1 >> 0xB);
