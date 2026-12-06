@@ -245,7 +245,6 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007C3C);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
     u8 seq = ent[0];
     s32 idx = seq & 0x3F;
@@ -282,9 +281,6 @@ s32 func_00006AB4(UFatUnit *unit, u8 *dst, u8 *ent, s32 chk) {
     }
     return chk;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00006AB4);
-#endif
 #else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00007D24);
 #endif
@@ -1415,6 +1411,7 @@ s32 func_0000E7B0(void) {
     }
 }
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E830);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E924);
@@ -1431,45 +1428,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000EE88);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F0FC);
 
-#if FW_VERSION == 100
-s32 func_0000F2F0(LFlashDev *dev) {
-    u32 i;
-    LFlashSegment *seg;
-
-    func_0000E924(dev);
-    if (dev->unk1B4 != 0) {
-        dev->unk1B4--;
-        if (dev->unk1B4 != 0) {
-            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
-            return 0;
-        }
-    }
-    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
-        if (seg->lpTable != NULL) {
-            seg->lpTable = NULL;
-        }
-    }
-    seg = dev->segments;
-    if (dev->unk1C4 != NULL) {
-        dev->unk1C4 = NULL;
-    }
-    if (dev->unk1C0 != NULL) {
-        dev->unk1C0 = NULL;
-    }
-    if (dev->unk1BC != NULL) {
-        dev->unk1BC = NULL;
-    }
-    if (dev->blockBuf != NULL) {
-        dev->blockBuf = NULL;
-    }
-    if (seg != NULL) {
-        dev->segments = NULL;
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F2F0);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F3D8);
 
@@ -1477,38 +1436,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", df_open_locked);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F990);
 
-#if FW_VERSION == 100
-s64 func_0000FAE0(void *iob, SceOff off, s32 whence) {
-    SceIoIob *io = iob;
-    static const char fn[12] = "df_lseek";
-    static const char fmt[36] = "lflash.c:%s:whence:INVALID Value\n";
-
-    switch (whence) {
-    case 0:
-        io->i_fpos = off;
-        break;
-    case 1:
-        io->i_fpos += off;
-        break;
-    case 2:
-        Kprintf(D_00015B34, D_00015B54, fn, 0xDBE);
-        for (;;)
-            ;
-    default:
-        Kprintf(fmt, fn);
-        Kprintf(D_00015B34, D_00015B54, fn, 0xDC2);
-        for (;;)
-            ;
-    }
-    return off;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAE0);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000142F0);
-#endif
 
 s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen)
 {
@@ -1561,11 +1489,7 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FFF8);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000167A4);
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000ED28);
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000101D4);
-#endif
 
 void func_00010328(s32 arg0) {
     s32 var_a1;
@@ -1581,37 +1505,7 @@ void func_00010328(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0001034C);
 
-#if FW_VERSION == 100
-s32 func_00010468(LFlashSegment *seg, u32 idx) {
-    u16 i;
-    u16 *p;
-
-    seg->segno = idx;
-    seg->firstLbn = idx * 0x1E0;
-    seg->firstPbn = idx * 0x1F0;
-    seg->maxLbn = idx * 0x1E0 + 0x1E0;
-    seg->maxPbn = idx * 0x1F0 + 0x1F0;
-    if (seg->lpTable == NULL) {
-        seg->lpTable = &D_0002C79C[idx * 0x1E0];
-        if (seg->lpTable == NULL) {
-            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
-            Kprintf(D_00015B34, D_00015B54, "SegmentInit", 0x6CA);
-            for (;;)
-                ;
-        }
-    }
-    p = seg->lpTable;
-    for (i = 0; i < 0x1E0; i++) {
-        *p++ = 0xFFFF;
-    }
-    seg->nFree = 0;
-    seg->freeHead = NULL;
-    seg->freeTail = NULL;
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010468);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010550);
 
@@ -1619,34 +1513,6 @@ s32 func_00010960(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
-s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
-    const char *p;
-    s32 ret;
-
-    *single = 0;
-    *part = 0;
-    *unit = 0;
-    p = func_0000FC60_v100(s, unit);
-    if (*p == '\0') {
-        return 0;
-    }
-    if (*p != ',') {
-        return -1;
-    }
-    p++;
-    if (func_00001F84("single", p) == 0) {
-        *single = 1;
-        return 0;
-    }
-    p = func_0000FC60_v100(p, part);
-    ret = -1;
-    if (*p == '\0') {
-        ret = 0;
-    }
-    return ret;
-}
-#else
 s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
     const char *p;
     s32 ret;
@@ -1673,7 +1539,6 @@ s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single) {
     }
     return ret;
 }
-#endif
 
 s32 func_00010A14(SceIoIob *iob, u32 *page)
 {
@@ -1818,17 +1683,11 @@ s32 func_00010EC8(void) {
     }
 }
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAC4);
-
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FC60_v100);
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010F48);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011160);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandSetWriteProtect);
-#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_000112F8);
 
@@ -1856,69 +1715,17 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011788);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011864);
 
-#if FW_VERSION == 100
-s32 func_00011944(void)
-{
-    D_00018580[1] = 0;
-    D_00018580[2] = 0;
-    D_00018580[3] = 0;
-    D_00018580[4] = 0;
-    D_00018580[5] = 0;
-    D_00018580[6] = 0;
-    D_00018580[0] = 0;
-    func_000134BC();
-    func_000135F0();
-    *(volatile u32 *)0xBD101038 = 0x303;
-    *(volatile u32 *)0xBD101004 &= ~0x80;
-    if (*(volatile u32 *)0xBD101004 & 1) {
-        func_000112F8(0);
-        sceNandDetectChip();
-    }
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00011944);
 
 s32 func_00011924(void) {
     return 0;
 }
-#endif
-
-#if FW_VERSION == 100
-s32 func_0001048C(void) {
-    return 0;
-}
-#endif
 
 s32 func_000119F0(void) {
     return 0;
 }
 
-#if FW_VERSION == 100
-s32 sceNandResume(void) {
-    func_000134BC();
-    func_000135F0();
-    *(volatile u32 *)0xBD101038 = 0x303;
-    *(volatile u32 *)0xBD101004 |= 0x80;
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", sceNandResume);
-#endif
-
-#if FW_VERSION == 100
-s32 sceNandSetWriteProtect(s32 protect) {
-    u32 v = *(volatile u32 *)0xBD101004;
-    s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
-    if (protect) {
-        v &= ~0x80;
-    } else {
-        v |= 0x80;
-    }
-    *(volatile u32 *)0xBD101004 = v;
-    return old;
-}
-#endif
 
 s32 sceNandReadStatus(void) {
     u32 v;
@@ -1928,16 +1735,6 @@ s32 sceNandReadStatus(void) {
     return v & 0xFF;
 }
 
-#if FW_VERSION == 100
-s32 func_00011A80(s32 a0) {
-    if (a0) {
-        *(volatile u32 *)0xBD101004 |= 0x80;
-    } else {
-        *(volatile u32 *)0xBD101004 &= ~0x80;
-    }
-    return 0;
-}
-#else
 s32 func_00011A80(s32 a0) {
     if (a0)
         sceNandSetWriteProtect(0);
@@ -1945,7 +1742,6 @@ s32 func_00011A80(s32 a0) {
         sceNandSetWriteProtect(1);
     return 0;
 }
-#endif
 
 s32 func_00011AB0(void) {
     return 0;
@@ -1973,11 +1769,6 @@ s32 sceNandReadPagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     return func_000113DC(ppn, user, spare, len, 0x20);
 }
 
-#if FW_VERSION == 100
-s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
-    return func_000115B8(ppn, user, spare, len, (user == NULL) ? 0x30 : 0x20);
-}
-#else
 s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     s32 mode = 0x20;
     if (user == NULL) {
@@ -1985,7 +1776,6 @@ s32 sceNandWritePagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {
     }
     return func_000115B8(ppn, user, spare, len, mode);
 }
-#endif
 
 s32 sceNandReadPagesRawAll(u32 ppn, void *user, void *spare, u32 len) {
     return func_000113DC(ppn, user, spare, len, 0x31);
@@ -2153,25 +1943,6 @@ s32 func_00011358(void)
     return n;
 }
 
-#if FW_VERSION == 100
-s32 func_000128FC(u32 ppn)
-{
-    s32 bad = 0;
-    u8 *spare = D_00016764;
-    s32 ret;
-    s32 i;
-
-    for (i = 0; i < 4; i++) {
-        ret = sceNandReadPagesRawAll(ppn, D_00016564, D_00016764, 1);
-        if (ret >= 0) {
-            if (spare[5] != 0xFF)
-                bad = 1;
-            return bad != 0;
-        }
-    }
-    return ret;
-}
-#else
 s32 func_000128FC(u32 ppn)
 {
     s32 bad = 0;
@@ -2207,27 +1978,6 @@ s32 func_000128D4(void) {
     }
     return count;
 }
-#endif
-
-#if FW_VERSION == 100
-s32 func_00011488(void) {
-    s32 i;
-    s32 count = 0;
-    s32 ret;
-
-    for (i = 0; i < (s32)D_00018BCC.totalBlocks; i++) {
-        ret = sceNandEraseBlockWithRetry(i * D_00018BCC.pagesPerBlock);
-        if (ret < 0) {
-            count++;
-        }
-        if (ret == 0x80230007) {
-            count = 0x80230007;
-            break;
-        }
-    }
-    return count;
-}
-#endif
 
 s32 sceNandTestBlock(u32 ppn) {
     u8 user[32][0x200];
@@ -2290,3 +2040,4 @@ s32 func_00012BEC(void) {
 s32 func_00012BF8(void) {
     return D_00018BD4;
 }
+#endif
