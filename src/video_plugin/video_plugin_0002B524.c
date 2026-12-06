@@ -1804,7 +1804,23 @@ Class_000449D8::~Class_000449D8() {
     ((paf::PhHandler *) ((s32) this))->paf::PhHandler::KillTimerCB(0x0100000A);
 }
 
+#if FW_VERSION == 100
+struct Q32B88 { u8 pad0[0x460]; s32 tab[0x13]; };
+extern "C" void func_00033558(void *, s32, void *);
+extern "C" void func_00032B88(s32 key, void *obj, Q32B88 *t) {
+    if (((M2C_FIELD(obj, u32 *, 8) >> 8) & 0x80) == 0) {
+        if (t != 0) {
+            s32 idx = -1;
+            for (s32 i = 0; i < 0x13; i++) {
+                if (key == t->tab[i]) { idx = i; break; }
+            }
+            if (idx >= 0) func_00033558(t, idx, obj);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032B88);
+#endif
 
 void func_00032BF4(s32 arg0, void *arg1) {
     if (M2C_FIELD(arg1, u8 *, 8) != 0x1A) {
