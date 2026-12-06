@@ -2914,7 +2914,31 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View13GetBottomPageEv);
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00001930(struct Unk_D_000E15A8 *, paf::View *, void *, s32, s32);
+extern "C" void func_0000A25C(paf::View *v, s32 page) {
+    s32 table;
+    s32 node;
+    s32 idx;
+    void *w = (void *) *func_0000ED54(page);
+    if (w != 0 && PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
+        idx = 0;
+        PAF_Resource_DOMGetNodeFirstChild(table, &node);
+        s32 cur;
+        while ((cur = node) != 0) {
+            if (cur == page) {
+                if (page != 0)
+                    func_00001930(D_000E15A8, v, w, v->drawPriority, idx);
+                return;
+            }
+            idx--;
+            PAF_Resource_DOMGetNodeNext(cur, &node);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A25C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE);
 

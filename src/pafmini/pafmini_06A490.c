@@ -728,12 +728,62 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00086728);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct H_00071D1C;
+struct H_00071C88;
+extern "C" void func_00071D1C(H_00071D1C *);
+extern "C" void func_00071C88(H_00071C88 *);
+extern char D_000D98B8[];
+struct RC_6C398 { virtual ~RC_6C398(); int refCount; };
+static inline void rel_6C398(RC_6C398 *p) {
+    if (p != 0 && --p->refCount <= 0)
+        delete p;
+}
+extern "C" void func_000834C8(char *self) {
+    *(void **) self = D_000D98B8;
+    func_00071D1C((H_00071D1C *) (self + 0x39C));
+    func_00071C88((H_00071C88 *) (self + 0x390));
+    rel_6C398(*(RC_6C398 **) (self + 0x38C));
+    rel_6C398(*(RC_6C398 **) (self + 0x388));
+    rel_6C398(*(RC_6C398 **) (self + 0x384));
+    rel_6C398(*(RC_6C398 **) (self + 0x380));
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000834C8);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006C398(char *self) {
+    *(void **) self = D_000D98B8;
+    func_00071D1C((H_00071D1C *) (self + 0x39C));
+    func_00071C88((H_00071C88 *) (self + 0x390));
+    rel_6C398(*(RC_6C398 **) (self + 0x38C));
+    rel_6C398(*(RC_6C398 **) (self + 0x388));
+    rel_6C398(*(RC_6C398 **) (self + 0x384));
+    rel_6C398(*(RC_6C398 **) (self + 0x380));
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C398);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006C4AC(char *self) {
+    *(void **) self = D_000D98B8;
+    func_00071D1C((H_00071D1C *) (self + 0x39C));
+    func_00071C88((H_00071C88 *) (self + 0x390));
+    rel_6C398(*(RC_6C398 **) (self + 0x38C));
+    rel_6C398(*(RC_6C398 **) (self + 0x388));
+    rel_6C398(*(RC_6C398 **) (self + 0x384));
+    rel_6C398(*(RC_6C398 **) (self + 0x380));
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+    ::operator delete((void *) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006C4AC);
+#endif
 
 #if FW_VERSION == 100
 int h6C5C8(char *self, char *ev) __asm__("func_0006C5C8");
@@ -2630,9 +2680,45 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074B68);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074BEC);
 
+#if FW_VERSION == 100
+extern char D_000D9BF8[];
+struct RC_74C70 { virtual ~RC_74C70(); int refCount; };
+extern "C" void func_00074C70(char *self) {
+    *(void **) self = D_000D9BF8;
+    paf::MiconPointee *a = *(paf::MiconPointee **) (self + 0x4C);
+    if (a != 0)
+        a->Release();
+    paf::MiconPointee *b = *(paf::MiconPointee **) (self + 0x48);
+    if (b != 0)
+        b->Release();
+    RC_74C70 *c = *(RC_74C70 **) (self + 0x44);
+    if (c != 0 && --c->refCount <= 0)
+        delete c;
+    *(void **) self = (void *) &D_000D80D8;
+    *(void **) (self + 8) = (void *) &D_000D1930;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074C70);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00074D14(char *self) {
+    *(void **) self = D_000D9BF8;
+    paf::MiconPointee *a = *(paf::MiconPointee **) (self + 0x4C);
+    if (a != 0)
+        a->Release();
+    paf::MiconPointee *b = *(paf::MiconPointee **) (self + 0x48);
+    if (b != 0)
+        b->Release();
+    RC_74C70 *c = *(RC_74C70 **) (self + 0x44);
+    if (c != 0 && --c->refCount <= 0)
+        delete c;
+    *(void **) self = (void *) &D_000D80D8;
+    *(void **) (self + 8) = (void *) &D_000D1930;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074D14);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00074DB8);
 

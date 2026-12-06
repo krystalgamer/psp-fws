@@ -1237,12 +1237,61 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009D268);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct N88;
+extern "C" void func_000FC13C(N88 **);
+extern "C" void func_000FC0A8(N88 **);
+extern char D_0019B970[];
+struct RC_F67B8 { virtual ~RC_F67B8(); int refCount; };
+static inline void rel_F67B8(RC_F67B8 *p) {
+    if (p != 0 && --p->refCount <= 0)
+        delete p;
+}
+extern "C" void func_00099E58(char *self) {
+    *(void **) self = D_0019B970;
+    func_000FC13C((N88 **) (self + 0x39C));
+    func_000FC0A8((N88 **) (self + 0x390));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x38C));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x388));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x384));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x380));
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00099E58);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000F67B8(char *self) {
+    *(void **) self = D_0019B970;
+    func_000FC13C((N88 **) (self + 0x39C));
+    func_000FC0A8((N88 **) (self + 0x390));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x38C));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x388));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x384));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x380));
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F67B8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_000F68CC(char *self) {
+    *(void **) self = D_0019B970;
+    func_000FC13C((N88 **) (self + 0x39C));
+    func_000FC0A8((N88 **) (self + 0x390));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x38C));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x388));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x384));
+    rel_F67B8(*(RC_F67B8 **) (self + 0x380));
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+    ::operator delete((void *) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F68CC);
+#endif
 
 #if FW_VERSION == 100
 extern const float D_0012FD38;
