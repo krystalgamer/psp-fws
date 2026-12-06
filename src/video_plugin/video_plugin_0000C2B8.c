@@ -90,7 +90,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CCD8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CE60);
 
+#if FW_VERSION == 100
+struct VO { void **vt; };
+struct CF { u8 pad0[8]; VO *m8; u8 padC[8]; s32 m14; u8 pad18[0x28]; s32 m40; };
+extern "C" s32 func_0000CFB0(s32 a, u8 b) {
+    CF *t = (CF *)a;
+    s32 r = 2;
+    if (t->m14 != 0) { func_0000B240(t->m14); t->m40 = 0; }
+    if (t->m8 != 0) r = ((s32 (*)(void *, u32))t->m8->vt[7])(t->m8, b);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000CFB0);
+#endif
 
 #if FW_VERSION == 100
 typedef s32 (*VF38_Msg)(void *, Msg28);
