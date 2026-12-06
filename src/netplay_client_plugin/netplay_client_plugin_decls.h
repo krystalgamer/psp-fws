@@ -456,13 +456,13 @@ public:
 #endif
 
 #ifdef __cplusplus
-void NcpMapDestroy(VMap *m) __asm__("func_000029F8");
+extern "C" void func_000029F8(VMap *m);
 /* 1.00 layout (as dialogmain's) */
 class paf::View::InitParam {
 public:
     InitParam();
     ~InitParam() {
-        NcpMapDestroy(&this->map);
+        func_000029F8(&this->map);
     }
     Str_00000480 name;
     Str_00000480 module;
