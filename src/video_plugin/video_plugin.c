@@ -225,12 +225,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000003EC);
 #endif
 #endif
 
+#if FW_VERSION == 100
+Class_00040F88::Class_00040F88(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00040940, 0, 0), unk20(1) {
+    s32 unused[4];
+}
+#else
 #if FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88C2Ei);
 #endif
 
 #if FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F88C1Ei);
+#endif
 #endif
 
 #if FW_VERSION < 250
