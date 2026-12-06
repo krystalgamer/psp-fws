@@ -44,7 +44,21 @@ extern "C" char *sce_paf_private_strcpy(char *d, const char *s) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0014F3A8);
+extern "C" int func_0014F3A8(const char *s, const char *set);
+extern "C" int func_0014F3A8(const char *s, const char *set) {
+    const char *p = s;
+    const char *q;
+    while (*p != 0) {
+        q = set;
+        while (*q != 0) {
+            if (*q == *p) break;
+            q++;
+        }
+        if (*q != 0) break;
+        p++;
+    }
+    return p - s;
+}
 
 char *func_0010BB4C(const char *s, int c) {
     c = (char)c;
@@ -138,7 +152,20 @@ extern "C" char *strncpy_d(char *d, const char *s, int n) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010BE38);
+extern "C" char *func_0010BE38(const char *s, const char *set);
+extern "C" char *func_0010BE38(const char *s, const char *set) {
+    const char *q;
+    const char *p = s;
+    while (*p != 0) {
+        q = set;
+        while (*q != 0) {
+            if (*q == *p) return (char *) p;
+            q++;
+        }
+        p++;
+    }
+    return 0;
+}
 
 char *sce_paf_private_strrchr(const char *s, char c) {
     const char *p = s;
@@ -236,7 +263,21 @@ extern "C" unsigned short *sce_paf_private_wcscpy(unsigned short *d, const unsig
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0014FF8C);
+extern "C" int func_0014FF8C(const u16 *s, const u16 *set);
+extern "C" int func_0014FF8C(const u16 *s, const u16 *set) {
+    const u16 *p = s;
+    const u16 *q;
+    while (*p != 0) {
+        q = set;
+        while (*q != 0) {
+            if (*q == *p) break;
+            q++;
+        }
+        if (*q != 0) break;
+        p++;
+    }
+    return p - s;
+}
 
 extern "C" int sce_paf_private_wcslen(const unsigned short *s);
 
@@ -302,7 +343,20 @@ extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsi
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00150278);
+extern "C" u16 *func_00150278(const u16 *s, const u16 *set);
+extern "C" u16 *func_00150278(const u16 *s, const u16 *set) {
+    const u16 *q;
+    const u16 *p = s;
+    while (*p != 0) {
+        q = set;
+        while (*q != 0) {
+            if (*q == *p) return (u16 *) p;
+            q++;
+        }
+        p++;
+    }
+    return 0;
+}
 
 extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsigned short c);
 
@@ -319,7 +373,21 @@ extern "C" unsigned short *sce_paf_private_wcsrchr(const unsigned short *s, unsi
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00150318);
+extern "C" int func_00150318(const u16 *s, const u16 *set);
+extern "C" int func_00150318(const u16 *s, const u16 *set) {
+    const u16 *p = s;
+    const u16 *q;
+    while (*p != 0) {
+        q = set;
+        while (*q != 0) {
+            if (*q == *p) break;
+            q++;
+        }
+        if (*q == 0) break;
+        p++;
+    }
+    return p - s;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010CA00);
 
@@ -391,7 +459,23 @@ INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010E1A8);
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151B8C);
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010E25C);
+extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n);
+extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
+    u16 *p = d;
+    const u16 *q = s;
+    if (d == 0) return 0;
+    if (d >= s) {
+        while (--n >= 0) {
+            p[n] = q[n];
+        }
+    } else {
+        while (n > 0) {
+            *p++ = *q++;
+            n--;
+        }
+    }
+    return d;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151CC0);
 
