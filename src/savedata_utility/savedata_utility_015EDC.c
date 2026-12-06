@@ -5,7 +5,45 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_utility_015EDC", func_00015EDC);
+struct SuDumpIt {
+    SuMem_00000464 *p;
+    SuDumpIt(SuMem_00000464 *q) : p(q) {}
+    SuDumpIt(const SuDumpIt &o) : p(o.p) {}
+    SuDumpIt &operator=(const SuDumpIt &o) { p = o.p; return *this; }
+    bool operator!=(const SuDumpIt &o) const { return p != o.p; }
+    SuDumpIt operator++(int) {
+        SuDumpIt t = *this;
+        ++p;
+        return t;
+    }
+    SuMem_00000464 &operator*() const { return *p; }
+};
+struct SuDumpVec {
+    SuMem_00000464 *data;
+    s32 count;
+};
+struct SuDumpObj {
+    u8 pad[0x20];
+    SuDumpVec vec;
+};
+extern "C" void func_00015EDC(SuDumpObj *o) {
+    SuDumpVec *v = &o->vec;
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", v->count);
+    SuDumpIt it(o->vec.data);
+    it = SuDumpIt(it);
+    for (;;) {
+        SuDumpIt e(o->vec.data + v->count);
+        if (!(it != e)) {
+            break;
+        }
+        sce_paf_private_printf("\t%s\n", (*it).unk0);
+        it++;
+    }
+    sce_paf_private_printf("----- dump ----------------------A--\n");
+}
+
+/* the original rodata ends with two empty strings */
+__asm__(".pushsection .rodata\n.word 0,0\n.popsection");
 
 VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }

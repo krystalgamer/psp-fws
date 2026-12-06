@@ -3047,7 +3047,7 @@ s32 func_0000BA4C(void *arg0);
 void func_0000BA5C(void *arg0);
 void func_0000BAD8(void *arg0);
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c);
-void func_0000BBD4(void *obj, s32 owner, s32 b, s32 c);
+void func_0000BBD4(void *obj, void *owner, void *b, s32 c);
 s32 func_0000BCA8(void *self, s32 b, s32 x, s32 c);
 void func_0000C7B0(void *arg0, void *job);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);

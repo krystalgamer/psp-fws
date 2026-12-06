@@ -21,7 +21,7 @@ void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o)
     s32 first = ((Class_00025160 *) *it)->unk10;
     it.advance(idx - first);
     if (o->unk50 != 0) {
-        func_0000BBD4(o->unk50, o->owner, M2C_FIELD(((Class_0001FC80 *) *it)->unk1C, s32 *, 4), first);
+        func_0000BBD4(o->unk50, (void *) o->owner, (void *) M2C_FIELD(((Class_0001FC80 *) *it)->unk1C, s32 *, 4), first);
     }
 }
 
