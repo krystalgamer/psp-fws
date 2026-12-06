@@ -500,7 +500,7 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* vtable _ZTV19Class_00097DC8_v271 is data (vptr = label - 8 + 8) */
 class Class_00097DC8_v271 {
 public:
     s32 unk4;

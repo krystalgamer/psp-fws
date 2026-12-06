@@ -5533,13 +5533,7 @@ Class_0002C870_b2::~Class_0002C870_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_00023CC4(M2C_UNK **arg0) {
-    *arg0 = &D_0002C870;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002C870::~Class_0002C870() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
@@ -5557,13 +5551,7 @@ Class_0002CAA0_b2::~Class_0002CAA0_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_00023EF8(M2C_UNK **arg0) {
-    *arg0 = &D_0002CAA0;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002CAA0::~Class_0002CAA0() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
@@ -5585,13 +5573,7 @@ Class_0002CBA0_b2::~Class_0002CBA0_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_0002423C(M2C_UNK **arg0) {
-    *arg0 = &D_0002CBA0;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002CBA0::~Class_0002CBA0() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
@@ -5613,13 +5595,7 @@ Class_0002CBF0_b2::~Class_0002CBF0_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_0002452C(M2C_UNK **arg0) {
-    *arg0 = &D_0002CBF0;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002CBF0::~Class_0002CBF0() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
@@ -5635,13 +5611,7 @@ Class_0002CCA0_b2::~Class_0002CCA0_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_0002469C(M2C_UNK **arg0) {
-    *arg0 = &D_0002CCA0;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002CCA0::~Class_0002CCA0() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
@@ -5663,13 +5633,7 @@ Class_0002CD10_b2::~Class_0002CD10_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_000248D0(M2C_UNK **arg0) {
-    *arg0 = &D_0002CD10;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002CD10::~Class_0002CD10() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
@@ -5953,13 +5917,7 @@ Class_0002CEA0_b2::~Class_0002CEA0_b2() {
 #endif
 
 #if FW_VERSION == 330
-void func_00024BF4(M2C_UNK **arg0) {
-    *arg0 = &D_0002CEA0;
-    _ZN14Class_0002BA30D2Ev((s32) arg0);
-}
-
 Class_0002CEA0::~Class_0002CEA0() {
-    _ZN14Class_0002BA30D2Ev((s32) this);
 }
 #endif
 
