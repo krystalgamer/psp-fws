@@ -30,7 +30,7 @@ extern "C" void func_00028760(char *p) {
     func_0002C6B0_a(p + 0x48, D_00043B58);
     func_0002C688_a(p + 0x74, D_00043B68);
     *(char **) (p + 0x74) = (char *) &D_00043A98;
-    _ZN14Class_000440B8C1Ev(p + 0x7C);
+    new ((void *) (p + 0x7C)) Class_000440B8();
     *(char **) (p + 0x60) = p + 0x5C;
     *(char **) (p + 0x68) = p + 0x64;
     *(u8 *) (p + 0x50) = 0;
@@ -50,7 +50,7 @@ extern "C" void func_00028808(char *p) {
     func_0002C6B0_a(p + 0x48, D_00043B58);
     func_0002C688_a(p + 0x74, D_00043B68);
     *(char **) (p + 0x74) = (char *) &D_00043A98;
-    _ZN14Class_000440B8C1Ev(p + 0x7C);
+    new ((void *) (p + 0x7C)) Class_000440B8();
     *(char **) (p + 0x60) = p + 0x5C;
     *(char **) (p + 0x68) = p + 0x64;
     *(u8 *) (p + 0x50) = 0;

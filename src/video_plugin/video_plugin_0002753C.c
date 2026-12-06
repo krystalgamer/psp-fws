@@ -19,12 +19,12 @@ void func_0002753C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 Class_00043A98::~Class_00043A98() {
-    _ZN14Class_000440B8D1Ev((u8 *) (u8 *) this + 8);
+    (((Class_000440B8 *) ((u8 *) (u8 *) this + 8)))->Class_000440B8::~Class_000440B8();
 }
 
 void func_0002759C(M2C_UNK **arg0) {
     *arg0 = &D_00043A98;
-    _ZN14Class_000440B8D1Ev((u8 *) arg0 + 8);
+    (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
 
