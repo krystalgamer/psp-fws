@@ -3465,8 +3465,8 @@ void *func_000A4D30(void *arg0, float fparg0) {
     return arg0;
 }
 
-extern const u32 d_k_8A678[1] __asm__("D_00108034") = {0x3F800000};
-extern const float k_8A678 __asm__("D_00108034");
+struct Kf { float v; };
+extern "C" const Kf D_00108034 = {1.0f};
 extern "C" float *func_0008A678(float *v, float s);
 
 extern "C" float *func_0008A678(float *v, float s) {
@@ -3475,7 +3475,7 @@ extern "C" float *func_0008A678(float *v, float s) {
         float y = v[1];
         float z = v[2];
         float w = v[3];
-        s = k_8A678 / s;
+        s = D_00108034.v / s;
         v[3] = w * s;
         v[1] = y * s;
         v[2] = z * s;

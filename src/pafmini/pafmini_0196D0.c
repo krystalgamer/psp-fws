@@ -394,20 +394,19 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A56C);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k1_3A5D4[1] __asm__("D_000FF604") = {0x3F800000};
+struct Kf { float v; };
+extern "C" const Kf D_000FF604 = {1.0f};
 extern const u32 D_000FF608[1] = {0x3F000000};
-extern const u32 d_k3_3A5D4[1] __asm__("D_000FF60C") = {0x3F2AAAAB};
+extern "C" const Kf D_000FF60C = {0.6666667f};
 extern const u32 D_000FF610[1] = {0x40000000};
 extern const u32 D_000FF614[1] = {0x3E2AAAAB};
-extern const float k1_3A5D4 __asm__("D_000FF604");
-extern const float k3_3A5D4 __asm__("D_000FF60C");
 
 extern "C" float func_0003A5D4(float x) {
     float z = 0.0f;
     if (x < z) x = -x;
-    if (x < k1_3A5D4) {
+    if (x < D_000FF604.v) {
         float s = x * x;
-        return s * (*(const float*)D_000FF608) * x - s + k3_3A5D4;
+        return s * (*(const float*)D_000FF608) * x - s + D_000FF60C.v;
     }
     if (x < (*(const float*)D_000FF610)) {
         x = (*(const float*)D_000FF610) - x;
@@ -441,16 +440,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A65C);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k3_3A6B0[1] __asm__("D_000FF620") = {0x40400000};
-extern const float k3_3A6B0 __asm__("D_000FF620");
+extern "C" const Kf D_000FF620 = {3.0f};
 float sc_3A6B0(float) __asm__("func_0003A65C");
 float func_0003A6B0_s(float x) __asm__("func_0003A6B0");
 
 float func_0003A6B0_s(float x) {
     if (x < 0.0f) x = -x;
-    if (x < k3_3A6B0) {
+    if (x < D_000FF620.v) {
         float a = sc_3A6B0(x);
-        return a * sc_3A6B0(x / k3_3A6B0);
+        return a * sc_3A6B0(x / D_000FF620.v);
     }
     return 0.0f;
 }

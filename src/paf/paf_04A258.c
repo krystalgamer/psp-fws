@@ -396,21 +396,20 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC50);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k1_3ACB8[1] __asm__("D_00126EF4") = {0x3F800000};
+struct Kf { float v; };
+extern "C" const Kf D_00126EF4 = {1.0f};
 extern const u32 D_00126EF8[1] = {0x3F000000};
-extern const u32 d_k3_3ACB8[1] __asm__("D_00126EFC") = {0x3F2AAAAB};
+extern "C" const Kf D_00126EFC = {0.6666667f};
 extern const u32 D_00126F00[1] = {0x40000000};
 extern const u32 D_00126F04[1] = {0x3E2AAAAB};
-extern const float k1_3ACB8 __asm__("D_00126EF4");
-extern const float k3_3ACB8 __asm__("D_00126EFC");
 extern "C" float func_0003ACB8(float x);
 
 extern "C" float func_0003ACB8(float x) {
     float z = 0.0f;
     if (x < z) x = -x;
-    if (x < k1_3ACB8) {
+    if (x < D_00126EF4.v) {
         float s = x * x;
-        return s * (*(const float*)D_00126EF8) * x - s + k3_3ACB8;
+        return s * (*(const float*)D_00126EF8) * x - s + D_00126EFC.v;
     }
     if (x < (*(const float*)D_00126F00)) {
         x = (*(const float*)D_00126F00) - x;
@@ -444,16 +443,15 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD40);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k3_3A6B0[1] __asm__("D_00126F10") = {0x40400000};
-extern const float k3_3A6B0 __asm__("D_00126F10");
+extern "C" const Kf D_00126F10 = {3.0f};
 float sc_3A6B0(float) __asm__("func_0003AD40");
 float func_0003AD94_s(float x) __asm__("func_0003AD94");
 
 float func_0003AD94_s(float x) {
     if (x < 0.0f) x = -x;
-    if (x < k3_3A6B0) {
+    if (x < D_00126F10.v) {
         float a = sc_3A6B0(x);
-        return a * sc_3A6B0(x / k3_3A6B0);
+        return a * sc_3A6B0(x / D_00126F10.v);
     }
     return 0.0f;
 }
