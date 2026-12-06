@@ -264,7 +264,6 @@ void func_00027324(struct Unk_func_00027324_0 *arg0) {
 
 #if FW_VERSION == 100
 struct SI_020DBC;
-extern "C" void dec_020DBC(SI_020DBC *) __asm__("_ZN13psjsname_impl6DecRefEv");
 struct Arr_020DBC { SI_020DBC **p; s32 n; };
 extern "C" void func_00027334(Arr_020DBC *a);
 extern "C" void func_00027334(Arr_020DBC *a) {
@@ -276,7 +275,7 @@ extern "C" void func_00027334(Arr_020DBC *a) {
             do {
                 SI_020DBC *s = *(SI_020DBC **)((u8 *)p + o);
                 i--;
-                if (__builtin_expect(s != 0, 0)) { dec_020DBC(s); p = a->p; }
+                if (__builtin_expect(s != 0, 0)) { ((psjsname_impl *)(s))->DecRef(); p = a->p; }
                 o = i * 4;
             } while (i >= 0);
         }

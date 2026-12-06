@@ -1109,13 +1109,12 @@ INCLUDE_ASM("nonmatchings/paf", func_00005360);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 View_GetPage(s32 *v, s32 name) __asm__("_ZNK3paf4View7GetPageEPKc");
-extern "C" s32 View_GetPage(s32 *v, s32 name) {
+s32 paf::View::GetPage(char const *name) const {
     s32 sp;
-    s32 res = v[0x50 / 4];
+    s32 res = resource;
     s32 r = 0;
     if (__builtin_expect(res != 0, 1)) {
-        if (PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0) return r;
+        if (PAF_Resource_GetPageNodeByID(res, (s32)name, (s32)&sp) != 0) return r;
         r = sp;
     }
     return r;
@@ -1459,14 +1458,13 @@ s32 paf::View::PageRoot(void* cxxp1) const {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 View_PageRootN(s32 *v, s32 name) __asm__("_ZNK3paf4View8PageRootEPKc");
-extern "C" s32 View_PageRootN(s32 *v, s32 name) {
+s32 paf::View::PageRoot(char const *name) const {
     s32 sp;
-    s32 res = v[0x50 / 4];
+    s32 res = resource;
     s32 r = 0;
     if (__builtin_expect(res != 0, 1)) {
-        if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0, 0)) return r;
-        r = _ZNK3paf4View8PageRootEPv((s32)v, sp);
+        if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, (s32)name, (s32)&sp) != 0, 0)) return r;
+        r = PageRoot((void *)sp);
     }
     return r;
 }
@@ -1475,11 +1473,10 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8PageRootEPKc);
 
 #endif
 #if FW_VERSION == 100
-extern "C" void *PhScene_GetCamera(void *, s32) __asm__("_ZNK3paf7PhScene9GetCameraEi");
 void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
     void *scene = (void *)*func_0003F340((s32)node);
     s32 k = 500;
-    void *cam = PhScene_GetCamera(scene, 0);
+    void *cam = ((paf::PhScene *)scene)->GetCamera(0);
     _ZN3paf8PhCamera16SetVirtualScreenEfff(cam, (float)w, (float)h, (float)k);
 }
 #else
@@ -1787,7 +1784,6 @@ INCLUDE_ASM("nonmatchings/paf", func_000095AC);
 INCLUDE_ASM("nonmatchings/paf", func_000097F8);
 
 #if FW_VERSION == 100
-extern "C" void *n999C(u32) __asm__("_ZN10PSJSObjectnwEj");
 extern "C" void m999C(void *, char *, s32, s32) __asm__("func_00012600");
 extern "C" s32 *p999C(char *, s32 *) __asm__("func_0000C2DC");
 extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key);
@@ -1804,7 +1800,7 @@ extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key) {
         out[0] = v;
         if (v) v[0]++;
     } else {
-        void *o = n999C(0x2C);
+        void *o = PSJSObject::operator new(0x2C);
         m999C(o, self, *(s32 *)(self + 0x50), key);
         s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
         ((PSJSValue *)(p999C(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
@@ -2127,11 +2123,9 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BAC8);
 #endif
 
 #if FW_VERSION == 100
-void *a_BAEC_GetSound(void *self, const char *n) __asm__("_ZN3paf4View8GetSoundEPKc");
-
 extern "C" void func_0000BAEC(void *self, const char *name);
 void func_0000BAEC(void *self, const char *name) {
-    void *snd = a_BAEC_GetSound(self, name);
+    void *snd = (void *)((paf::View *)self)->GetSound(name);
     if (snd) {
         ((void(*)(void *,void *))func_0000BAC8)(self, snd);
     }
@@ -5367,7 +5361,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00013640);
 #endif
 
 #if FW_VERSION == 100
-s32 _ZN11PSJSAttrMapD1Ev(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
 extern M2C_UNK D_0016F250;
 extern M2C_UNK D_001704C0;
 
@@ -5387,7 +5380,7 @@ void func_00013698(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
     }
-    _ZN11PSJSAttrMapD1Ev(arg0 + 8);
+    ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00013698);
@@ -5413,7 +5406,7 @@ void func_00013728(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
     }
-    _ZN11PSJSAttrMapD1Ev(arg0 + 8);
+    ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
 #else
