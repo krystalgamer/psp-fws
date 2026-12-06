@@ -26,45 +26,17 @@ s32 func_000250F0(s32 arg0) {
     return func_00025940(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void func_0002510C(M2C_UNK **arg0) {
-    *arg0 = &D_000644E8;
-    func_0002558C((s32) ((u8 *) arg0 + 4));
+Class_000644E8::Class_000644E8() {
+    func_0002558C((s32) this + 4);
 }
 
-s32 func_00025134(s32 arg0) {
-    (*(void **)(arg0)) = &D_000644E8;
-    return func_0002558C(arg0 + 4);
+Class_000644E8::Class_000644E8(const char *) {
+    func_0002564C((s32) this + 4);
 }
 
-void func_0002515C(M2C_UNK **arg0) {
-    *arg0 = &D_000644E8;
-    func_0002564C((s32) ((u8 *) arg0 + 4));
+Class_000644E8::~Class_000644E8() {
+    func_00025708(M2C_FIELD(this, s32 *, 4));
 }
-
-s32 func_00025184(s32 arg0) {
-    (*(void **)(arg0)) = &D_000644E8;
-    return func_0002564C(arg0 + 4);
-}
-
-s32 _ZN14Class_000644E8D2Ev(s32 arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644E8;
-    return func_00025708(M2C_FIELD(arg0, s32 *, 4));
-}
-
-s32 _ZN14Class_000644E8D1Ev(s32 arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644E8;
-    return func_00025708(M2C_FIELD(arg0, s32 *, 4));
-}
-
-#if FW_VERSION == 100
-extern "C" void _ZN14Class_000644E8D0Ev(s32 arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644E8;
-    func_00025708(M2C_FIELD(arg0, s32 *, 4));
-    operator delete((void *) arg0);
-}
-#else
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", _ZN14Class_000644E8D0Ev);
-#endif
 
 void func_0001DB9C(void) {
 
