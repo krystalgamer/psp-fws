@@ -296,52 +296,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7CC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7E4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C804);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C820);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C840);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C85C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C874);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C890);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8AC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8C0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C914);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C92C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C94C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C968);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C980);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C994);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9B0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9C4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9D8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9EC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005CA08);
-
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002840);
@@ -979,13 +933,33 @@ void func_00011130(s32 arg0) {
     func_00011228(temp_s0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011178);
+extern "C" void func_00011178(void) {
+    s32 r = 0;
+    switch (func_0001C7B4(D_00061E1C)) {
+    case 0: r = 5; break;
+    case 1: r = 2; break;
+    case 2: r = 3; break;
+    case 3:
+    case 4:
+        break;
+    case 5: r = 1; break;
+    }
+    func_0001C7C4(D_00061E1C, r);
+    func_00011290(r);
+    if (r != 0) {
+        func_0001C66C(D_00061E1C);
+        func_000113E8(0);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011210);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7E4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011218);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C804);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011220);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C820);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C840);
+
 
 extern "C" void func_00011228(s32 arg0) {
     void **temp_v0;
@@ -1001,27 +975,159 @@ extern "C" void func_00011228(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011290);
+extern M2C_UNK D_0005C804;
+extern M2C_UNK D_0005C820;
+extern M2C_UNK D_0005C840;
+extern "C" void func_00011290(s32 arg0) {
+    void **a = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
+    void **b = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
+    void **c = ((paf::PhWidget *) D_00061E48)->paf::PhWidget::FindChild((char const*) (&D_0005C840), 0);
+    M2C_FIELD(a, s8 *, 0x1FE) = 0;
+    M2C_FIELD(a, s8 *, 0x1FF) = 0;
+    ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
+    M2C_FIELD(b, s8 *, 0x1FE) = 0;
+    M2C_FIELD(b, s8 *, 0x1FF) = 0;
+    ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
+    M2C_FIELD(c, s8 *, 0x1FE) = 0;
+    M2C_FIELD(c, s8 *, 0x1FF) = 0;
+    ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
+    switch (arg0) {
+    case 0:
+    case 4:
+        break;
+    case 5:
+        M2C_FIELD(a, s8 *, 0x1FE) = 1;
+        M2C_FIELD(a, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) a)->paf::PhWidget::UpdateCameras();
+        M2C_FIELD(b, s8 *, 0x1FE) = 1;
+        M2C_FIELD(b, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
+        break;
+    case 1:
+        M2C_FIELD(b, s8 *, 0x1FE) = 1;
+        M2C_FIELD(b, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
+        break;
+    case 2:
+        M2C_FIELD(c, s8 *, 0x1FE) = 1;
+        M2C_FIELD(c, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
+        break;
+    case 3:
+        M2C_FIELD(b, s8 *, 0x1FE) = 1;
+        M2C_FIELD(b, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) b)->paf::PhWidget::UpdateCameras();
+        M2C_FIELD(c, s8 *, 0x1FE) = 1;
+        M2C_FIELD(c, s8 *, 0x1FF) = 1;
+        ((paf::PhWidget *) c)->paf::PhWidget::UpdateCameras();
+        break;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0001139C);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C874);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113B0);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C890);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113C4);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8AC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C914);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C92C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C94C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C968);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C980);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C994);
+
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113E8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011558);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011A74);
+extern s32 D_000613D8;
+extern M2C_UNK D_0005C7BC;
+extern M2C_UNK D_0005C8AC;
+extern M2C_UNK D_0005C8C0;
+extern M2C_UNK D_0005C8DC;
+extern M2C_UNK D_0005C8F4;
+extern M2C_UNK D_0005C914;
+extern M2C_UNK D_0005C92C;
+extern M2C_UNK D_0005C94C;
+extern M2C_UNK D_0005C968;
+extern M2C_UNK D_0005C980;
+extern M2C_UNK D_0005C994;
+extern "C" s32 func_00011A74(s32 arg0) {
+    const char *a = 0;
+    const char *b = 0;
+    paf::PhWidget *w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((char const *) &D_0005C2F0, 0);
+    M2C_FIELD(w, s8 *, 0x1FE) = 0;
+    M2C_FIELD(w, s8 *, 0x1FF) = 0;
+    w->UpdateCameras();
+    ((paf::PhWidget *) D_00061E48)->KillTimerCB(2);
+    D_000613D8 = arg0;
+    switch (arg0) {
+    case 0:
+        a = (const char *) &D_0005C8AC;
+        b = (const char *) &D_0005C8C0;
+        break;
+    case 1:
+        a = (const char *) &D_0005C8DC;
+        b = (const char *) &D_0005C8F4;
+        break;
+    case 2:
+        a = (const char *) &D_0005C914;
+        b = (const char *) &D_0005C92C;
+        break;
+    case 3: {
+        a = (const char *) &D_0005C968;
+        b = (const char *) &D_0005C94C;
+        const char *nm = (const char *) &D_0005C7BC;
+        paf::PhWidget *p;
+        if ((paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild(nm, 0) != 0 && (w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild(nm, 0))->vIsInherit(paf::PhProgress::WidgetType())) {
+            p = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild(nm, 0);
+        } else {
+            p = 0;
+        }
+        p->KillTimerCB(0x1000009);
+        break;
+    }
+    case 4:
+        D_00061E31 = 1;
+        a = (const char *) &D_0005C980;
+        b = (const char *) &D_0005C994;
+        break;
+    }
+    paf::PhWidget *c = w = (paf::PhWidget *) ((paf::PhWidget *) D_00061E48)->FindChild((char const *) &D_0005C2D8, 0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *) D_00061DFC)->GetTexture(a);
+        c->SetTexture(t, 1);
+    }
+    {
+        paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *) D_00061DFC)->GetTexture(b);
+        c->SetTexture(t, 3);
+    }
+    M2C_FIELD(c, s8 *, 0x1FE) = 1;
+    M2C_FIELD(c, s8 *, 0x1FF) = 1;
+    c->UpdateCameras();
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C18);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9C4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C2C);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9D8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011C40);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9EC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011CD4);
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005CA08);
 
 extern "C" s32 func_00011CF4(s32 arg0) {
     func_000113E8(arg0);
