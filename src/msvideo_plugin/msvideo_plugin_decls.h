@@ -618,6 +618,7 @@ public:
     u8 pad4[0x4];
     s32 unk8;
     Class_000644C0();
+    Class_000644C0(const char *);
     virtual void vf0();
     virtual ~Class_000644C0();
     virtual void vf3();

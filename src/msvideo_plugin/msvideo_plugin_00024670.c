@@ -153,16 +153,9 @@ s32 func_00024C48(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void func_00024E58(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025134((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-void func_00024E98(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025134((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_000644C0::Class_000644C0(const char *) {
+    func_00025134((s32) this + 0xC);
+    M2C_FIELD(this, s32 *, 4) = 0;
 }
 
 Class_000644C0::Class_000644C0() {
