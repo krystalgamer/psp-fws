@@ -6192,7 +6192,42 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011C20);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00011C68(s32 a0, s32 a1) {
+    char *arg0 = (char *)a0;
+    u32 *arg1 = (u32 *)a1;
+    s32 temp_s0;
+    s32 temp_v0;
+    u32 temp_v1;
+    u32 temp_a2;
+    void **temp_a0;
+    void **temp_v0_2;
+
+    temp_s0 = a0 + 0x40;
+    func_0001FFF4(temp_s0, a0 + 0x9E4);
+    temp_v1 = M2C_FIELD(arg0, u32 *, 0x9E0);
+    temp_a2 = M2C_FIELD(arg0, u32 *, 0x9E4);
+    if (temp_v1 > temp_a2) {
+        M2C_FIELD(arg0, u32 *, 0x9E4) = temp_v1;
+        M2C_FIELD(arg0, u32 *, 0x9E0) = temp_a2;
+    }
+    if (arg1 != NULL) {
+        *arg1 = M2C_FIELD(arg0, u32 *, 0x9E4);
+    }
+    temp_v0 = func_0001FC0C(temp_s0, 3, M2C_FIELD(arg0, u32 *, 0x9E0), M2C_FIELD(arg0, u32 *, 0x9E4));
+    if (temp_v0 != 0) {
+
+    } else {
+        temp_v0_2 = M2C_FIELD(arg0, void ***, 0x76C);
+        M2C_FIELD(*temp_v0_2, M2C_UNK (**)(void **, M2C_UNK, u32), 0x14)(temp_v0_2, 0, M2C_FIELD(arg0, u32 *, 0x9E0));
+        temp_a0 = M2C_FIELD(arg0, void ***, 0x76C);
+        M2C_FIELD(*temp_a0, M2C_UNK (**)(void **, M2C_UNK, u32), 0x14)(temp_a0, 1, M2C_FIELD(arg0, u32 *, 0x9E4));
+    }
+    return temp_v0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00011C68);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

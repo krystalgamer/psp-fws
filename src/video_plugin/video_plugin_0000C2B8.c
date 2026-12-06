@@ -115,8 +115,31 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D030);
 #endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D0B4);
-
+#if FW_VERSION == 100
+struct Dev0D1FC;
+struct DevVt0D1FC { u8 p[0xAC]; s32 (*f0AC)(Dev0D1FC *); s32 (*f0B0)(Dev0D1FC *); u8 pB4[0x3C]; s32 (*f0F0)(Dev0D1FC *, s32); s32 (*f0F4)(Dev0D1FC *); s32 (*f0F8)(Dev0D1FC *, s32 *); s32 (*f0FC)(Dev0D1FC *); s32 (*f100)(Dev0D1FC *, s32); };
+struct Dev0D1FC { DevVt0D1FC *vt; };
+struct Ob0D1FC { u8 p0[8]; Dev0D1FC *dev; u8 pC[0x40]; s32 w4C; };
+extern "C" s32 func_0000D1FC(s32 p0, s32 p1, s32 a2, s32 p3, s32 a4) {
+    Ob0D1FC *o = (Ob0D1FC *)p0;
+    s32 *out = (s32 *)p1;
+    s32 *a3 = (s32 *)p3;
+    s32 r = 2;
+    Dev0D1FC *d = o->dev;
+    *out = o->w4C;
+    if (__builtin_expect(d != 0, 0) && d->vt->f0AC(d) == 0) {
+        r = o->dev->vt->f0F8(o->dev, a3);
+        if (r == 0 && *a3 != 2) {
+            r = o->dev->vt->f100(o->dev, a2);
+            if (r == 0) r = o->dev->vt->f0F0(o->dev, a4);
+        }
+        o->dev->vt->f0B0(o->dev);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D1FC);
+#endif
 
 s32 func_0000D30C(s32 *arg0) {
     s32 r = 2;
