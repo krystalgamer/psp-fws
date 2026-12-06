@@ -3395,7 +3395,26 @@ extern "C" void func_0008CFE0(char *self) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFE0);
 #endif
 
+#if FW_VERSION == 100
+struct K8D0B8 { float v; };
+struct K8D0B8b { float v, pad[3]; };
+extern "C" const K8D0B8 D_00106F24 = {0.5f};
+extern "C" const K8D0B8b D_00106F28 = {1.0f, {0.0f, 0.0f, 0.0f}};
+extern "C" s32 func_0008D0B8(s32 s) {
+    char *self = (char *) s;
+    vec4 v;
+    ((int (*)(void *, int, void *)) func_00055480)(self + 0x20, 0x12, &v);
+    vec4 a(v.x * (*(float *) (self + 0xB60) * D_00106F24.v - D_00106F24.v), 0.0f, 0.0f, D_00106F28.v);
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x10, &a);
+    a.x = v.x * *(float *) (self + 0xB60);
+    a.y = v.y;
+    a.z = v.z;
+    a.w = D_00106F28.v;
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x7A0, 0x12, &a);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008D0B8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_00106F38);
 #else
