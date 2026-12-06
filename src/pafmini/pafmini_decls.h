@@ -3265,10 +3265,14 @@ public:
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
     int IsClass(unsigned short const*) const;
     float ToFloat() const;
+#if FW_VERSION == 282
+    void ToString() const;
+#else
+    psjsstring ToString() const;
+#endif
     void ToInt32() const;
     void ToUint32() const;
     void Assign(PSJSContext const&, PSJSValueImpl*);
-    void ToString() const;
     void SetPrototype(PSJSValue const&);
     void IsSubClass(unsigned short const*) const;
     void ToNumber(PSJSContext const&) const;
