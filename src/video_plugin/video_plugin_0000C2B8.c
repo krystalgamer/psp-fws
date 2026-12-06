@@ -1786,12 +1786,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013518);
 #endif
 
 extern "C" s32 q_wait_s(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
-extern "C" s32 q_sig_s(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 func_0001358C(void *arg0) {
     s32 *volatile p = &M2C_FIELD(arg0, s32 *, 0x44);
     q_wait_s(M2C_FIELD(arg0, s32 *, 0x44), 1, 0);
     s32 r = M2C_FIELD(arg0, s32 *, 4)++;
-    q_sig_s(*p, 1);
+    sceKernelSignalSema(*p, 1);
     return r;
 }
 

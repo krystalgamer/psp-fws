@@ -357,13 +357,13 @@ void func_0002C7D4(s32 arg0) {
     sce_paf_private_printf("%s\n", arg0);
 }
 
-extern "C" s32 vsp_2C7F8(char *, const char *, void *) __asm__("sce_paf_private_vsprintf");
+extern "C" s32 sce_paf_private_vsprintf(char *, const char *, void *);
 extern "C" void func_0002C7D4(s32);
 extern "C" void func_0002C7F8(const char *fmt, ...) {
     __builtin_va_list ap;
     __builtin_va_start(ap, fmt);
     char *buf = (char *)operator new[](0x400);
-    char *end = buf + vsp_2C7F8(buf, fmt, ap);
+    char *end = buf + sce_paf_private_vsprintf(buf, fmt, ap);
     if (end[-1] == 10) end[-1] = 0;
     func_0002C7D4((s32)buf);
 }
@@ -439,7 +439,7 @@ s32 func_0002CA3C(s32 arg0, u32 arg1) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 q_wait_b(s32 id, u32 bits, u32 wait, u32 *out, u32 *to) __asm__("sceKernelWaitEventFlag");
+extern "C" s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, u32 *to);
 extern "C" s32 func_0002CA68(s32 id, s32 bits, s32 mode, s32 *out) {
     s32 r;
     u32 w = (mode << 1) & 0x20;
@@ -453,14 +453,14 @@ extern "C" s32 func_0002CA68(s32 id, s32 bits, s32 mode, s32 *out) {
         return -0x11;
     }
     r = 0;
-    if (q_wait_b(id, bits, w, (u32 *)out, 0) != 0) r = -5;
+    if (sceKernelWaitEventFlag(id, bits, w, (u32 *)out, 0) != 0) r = -5;
     return r;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CA68);
 #endif
 
-extern "C" s32 q_wait_a(s32 id, u32 bits, u32 wait, u32 *out, u32 *to) __asm__("sceKernelWaitEventFlag");
+extern "C" s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, u32 *to);
 extern "C" s32 func_0002CAC4(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) {
     s32 r = 0;
     u32 w = 0;
@@ -474,12 +474,12 @@ extern "C" s32 func_0002CAC4(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) 
     default:
         return -0x11;
     }
-    s32 e = q_wait_a(id, bits, w, (u32 *)out, (u32 *)&timeout);
+    s32 e = sceKernelWaitEventFlag(id, bits, w, (u32 *)out, (u32 *)&timeout);
     if (e != 0) r = (e == (s32)0x800201A8) ? -0x32 : -5;
     return r;
 }
 
-extern "C" s32 q_poll_a(s32 id, u32 bits, u32 wait, u32 *out) __asm__("sceKernelPollEventFlag");
+extern "C" s32 sceKernelPollEventFlag(s32 id, u32 bits, u32 wait, u32 *out);
 extern "C" s32 func_0002CB48(s32 id, s32 bits, s32 mode, s32 *out) {
     s32 r;
     u32 w = 0;
@@ -494,7 +494,7 @@ extern "C" s32 func_0002CB48(s32 id, s32 bits, s32 mode, s32 *out) {
         return -0x11;
     }
     r = 0;
-    if (q_poll_a(id, bits, w, (u32 *)out) != 0) r = -5;
+    if (sceKernelPollEventFlag(id, bits, w, (u32 *)out) != 0) r = -5;
     return r;
 }
 
@@ -657,7 +657,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D010);
 
 #if FW_VERSION == 100
 extern "C" s32 q2D0C0_wait(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
-extern "C" s32 q2D0C0_sig(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 q2D0C0_tid(void) __asm__("sceKernelGetThreadId");
 extern "C" s32 *q2D0C0_get(void *, void *) __asm__("func_0002CC7C");
 extern "C" s32 func_0002D0C0(s32 a) {
@@ -674,7 +674,7 @@ extern "C" s32 func_0002D0C0(s32 a) {
         } else {
             r = -5;
         }
-        q2D0C0_sig(o[0], 1);
+        sceKernelSignalSema(o[0], 1);
     }
     return r;
 }
@@ -684,7 +684,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D0C0);
 
 #if FW_VERSION == 100
 extern "C" s32 sema_wait_2D160(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
-extern "C" s32 sema_sig_2D160(s32 id, s32 n) __asm__("sceKernelSignalSema");
+extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 *get_2D160(void *, void *) __asm__("func_0002CC7C");
 extern "C" s32 func_0002D160(void *a) {
     s32 sp[4];
@@ -694,7 +694,7 @@ extern "C" s32 func_0002D160(void *a) {
     if (sema_wait_2D160(o[0], 1, 0) == 0) {
         o[2] = 0;
         sceKernelSetEventFlag(o[1], 1);
-        sema_sig_2D160(o[0], 1);
+        sceKernelSignalSema(o[0], 1);
     } else {
         r = -5;
     }

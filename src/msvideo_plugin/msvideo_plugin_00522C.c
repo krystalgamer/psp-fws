@@ -3253,7 +3253,7 @@ void func_0000D72C(void) {
 #if FW_VERSION == 100
 extern "C" void func_0000AC7C(void *a);
 extern "C" s32 func_00005730(s32 a, s32 b);
-extern "C" void q_2DE0(s32 a) __asm__("func_00002DE0");
+extern "C" void func_00002DE0(s32 a);
 extern "C" void func_0000B950(void *arg0, s32 x) {
     s32 a2 = M2C_FIELD(arg0, s32 *, 0x30);
     s32 a3;
@@ -3264,7 +3264,7 @@ extern "C" void func_0000B950(void *arg0, s32 x) {
     }
     s32 o = M2C_FIELD(arg0, s32 *, 0x20);
     if (o) {
-        if (func_00005730(o, x)) q_2DE0(M2C_FIELD(arg0, s32 *, 0x20));
+        if (func_00005730(o, x)) func_00002DE0(M2C_FIELD(arg0, s32 *, 0x20));
     }
 }
 #else
