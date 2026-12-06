@@ -2572,7 +2572,18 @@ s32 func_00017A58(s32 *arg0) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000C7A8(s32, s32, s32, s32, s32, Msg28, s32);
+extern "C" s32 func_00017A90(s32 *p, s32 a1, s32 a2, s32 a3, s32 a4, Msg28 m) {
+    s32 o = *p;
+    if (o != 0) {
+        return func_0000C7A8(o, a1, a2, a3, a4, m, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00017A90);
+#endif
 
 #if FW_VERSION == 100
 struct S28 { s32 w[10]; };

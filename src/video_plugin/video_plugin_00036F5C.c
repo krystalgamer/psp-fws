@@ -22,7 +22,26 @@ void func_00036F68(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00036F70);
 
+#if FW_VERSION == 100
+struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
+extern "C" void func_00037388(s32, s32, s32, s32, s32, s32);
+extern "C" void func_00037468(s32, s32, s32, s32, s32);
+extern "C" void func_000371C8(s32 a0, s32 a1, s32 mode, s32 p) {
+    Args371C8 *a = (Args371C8 *)p;
+    switch (mode) {
+    case 0:
+        func_00037388(a0, a->f0, a->f4, a->f8, a->fC, a->f10);
+        break;
+    case 2:
+        break;
+    case 1:
+        func_00037468(a0, a->f0, a->f8, a->fC, a->f11 ^ 1);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000371C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037238);
 

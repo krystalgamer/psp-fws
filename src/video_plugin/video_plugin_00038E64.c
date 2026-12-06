@@ -12,8 +12,8 @@ s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 
 void *** func_00025F44_a(...) __asm__("func_00025F44");
 #if FW_VERSION == 100
-void func_00038E64(s32 arg0, s32 arg1, s32 arg2) {
-    func_000371C8(arg0 - PAF_BASE_SIZE, arg1, arg2);
+void func_00038E64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_000371C8(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
 
 s32 func_00038E80(s32 arg0) {
