@@ -168,7 +168,30 @@ extern "C" void c_707BC(char *self, float x, float a, float b) {
     o->vt->f(o, 0x1000003, 4, &v, a, b);
 }
 
+#if FW_VERSION == 100
+void paf::PhXmList::IconMove(int i, vec4 const &v, float a, float b, bool rel) {
+    PafListNode<paf::PhXmItem *> *it;
+    vec4 base;
+
+    if (i < 0 || unk330 - 1 < i) {
+        return;
+    }
+    if (rel) {
+        base = GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    } else {
+        base.x = 0.0f;
+        base.y = 0.0f;
+        base.z = 0.0f;
+        base.w = 0.0f;
+    }
+    it = items->next;
+    PafListAdvance(it, ItemIndex(i));
+    paf::PhXmItem *item = it->value;
+    func_0006B610(item, v - base, a, b, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", _ZN3paf8PhXmList8IconMoveEiRK4vec4ffb);
+#endif
 
 void paf::PhXmList::SetTextAlpha(int i, float alpha, float a, float b) {
     PafListNode<paf::PhXmItem *> *it;

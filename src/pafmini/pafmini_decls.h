@@ -3815,6 +3815,7 @@ public:
     void BlinkStart(float);
     void FocusGlobal(float);
     void ReleaseLabel(int, int);
+    void IconMove(int, vec4 const&, float, float, bool);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
 #if FW_VERSION != 100
     u8 unk4[0x330 - 4];
@@ -6785,6 +6786,8 @@ void func_0006B418(void *, vec4 const &, float, float);
 #endif
 #ifdef __cplusplus
 void func_0006B448(void *, vec4 const &, float, float);
+void func_0006B610(void *, vec4 const &, float, float, int);
+extern "C++" vec4 operator-(vec4 const &, vec4 const &);
 #endif
 #ifdef __cplusplus
 void func_0006B478(void *, vec4 const &, float, float);

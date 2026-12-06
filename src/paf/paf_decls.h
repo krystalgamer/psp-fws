@@ -1287,6 +1287,7 @@ public:
     void BlinkStart(float);
     void FocusGlobal(float);
     void ReleaseLabel(int, int);
+    void IconMove(int, vec4 const&, float, float, bool);
     paf::PhXmItem *GetItemWidget(int);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
 #if FW_VERSION != 100
@@ -9684,6 +9685,10 @@ s32 func_000F614C(struct Unk_func_000F614C_0 *arg0);
 s32 func_000F6184(struct Unk_func_000F6184_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
 void func_000F6208(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000F6234(struct Unk_func_000F6234_0 *arg0, s32 arg1);
+#ifdef __cplusplus
+void func_000F5A30(void *, vec4 const &, float, float, int);
+extern "C++" vec4 operator-(vec4 const &, vec4 const &);
+#endif
 int func_000F6264(void *);
 void func_000F62C0(struct Unk_func_000F62C0_0 *arg0);
 s32 func_000F62F0(s32 arg0, s32 arg1);
