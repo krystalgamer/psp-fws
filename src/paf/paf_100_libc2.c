@@ -45,7 +45,9 @@ extern "C" void *memset_d(void *d, int c, int n)
     if (d != 0) { if (c == 0 && (((int)d | n) & 3) == 0) return func_001508C0(d, c, n); char *p = (char *)d; int i = n; unsigned char uc = c; while (i > 0) { i--; *p++ = uc; } } return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_libc2", func_0010AB00);
+extern "C" s32 func_0010AB00(const void *a, const void *b, s32 n) {
+    return sce_paf_private_memcmp(a, b, n);
+}
 
 void func_0010AB1C(const void *src, void *dst, s32 n) {
     memmove_d(dst, src, n);

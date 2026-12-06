@@ -3536,7 +3536,7 @@ void func_000214B0(void *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_000219F4((s32) arg0, temp_v1 - 0xA);
+        func_000219F4(arg0, temp_v1 - 0xA);
     }
 }
 #endif
@@ -3585,7 +3585,38 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000217CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000218DC);
 
+#if FW_VERSION == 100
+struct VArrE219F4 { s32 v; ~VArrE219F4() {} };
+struct VArr219F4 { VArrE219F4 *data; s32 count; s32 capacity; };
+void func_000219F4(void *arg0, s32 n) {
+    VArr219F4 *a = (VArr219F4 *) arg0;
+    if (a->data == 0) {
+        a->data = (VArrE219F4 *) func_0002767C(n * 4);
+        a->capacity = n;
+        return;
+    }
+    VArrE219F4 *nd = (VArrE219F4 *) func_0002767C(n * 4);
+    s32 i = 0;
+    if (a->count > 0)
+    do {
+        VArrE219F4 *s = &a->data[i];
+        VArrE219F4 *p = &nd[i];
+        if (p != 0) {
+            *p = *s;
+        }
+        i++;
+    } while (i < a->count);
+    VArrE219F4 *old = a->data;
+    for (s32 i = 0; i < a->count; i++) {
+        old[i].~VArrE219F4();
+    }
+    PSJSHeap::private_free(old);
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000219F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021AB8);
 

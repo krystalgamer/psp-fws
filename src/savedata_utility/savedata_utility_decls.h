@@ -3213,7 +3213,7 @@ void func_000120A4(struct Unk_func_000120A4_0 *arg0);
 s32 func_000120E8(s32, s32);
 void func_000121E0(void);
 void func_000121E8(void);
-s32 func_000121F0(s32, s32);
+void func_000121F0(void *, s32);
 s32 func_0001233C(void);
 void func_00012344(s32 arg0, s32 arg1);
 s32 func_00012368(const char *name, s32 chunk);

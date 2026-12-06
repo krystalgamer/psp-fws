@@ -2439,7 +2439,17 @@ void func_0000C248(struct Unk_func_0000C248_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+struct S2B94;
+extern "C" S2B94 *func_0000275C(S2B94 *t, const char *s, int n);
+s32 func_0000202C(s32 arg0, s32 arg1) {
+    s32 len = 0;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        len = sce_paf_private_strlen(arg1);
+    }
+    return (s32) func_0000275C((S2B94 *) arg0, (const char *) arg1, len);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000202C);
 #endif
 
