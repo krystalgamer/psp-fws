@@ -1259,7 +1259,31 @@ s32 func_0002E3F8(void *arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Cur2E408 { s32 p; s32 *owner; };
+extern "C" s32 func_0002E408(s32 *self, s32 idx, Cur2E408 *out) {
+    s32 r = 0;
+    s32 base = *self;
+    s32 a = func_0002F2E0(base + 8) + base;
+    if (idx >= 0 && idx < self[1]) {
+        s32 p = a + 6;
+        if (idx > 0) {
+            s32 i = idx;
+            do {
+                i -= 1;
+                p = func_0002F2E0(p) + p + 4;
+            } while (i != 0);
+        }
+        out->p = p;
+        out->owner = self;
+    } else {
+        r = 6;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E408);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002E4B8(s32 *a0, u8 *a1);

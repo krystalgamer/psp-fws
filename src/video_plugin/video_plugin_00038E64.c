@@ -531,7 +531,26 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D364);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D714);
 
+#if FW_VERSION == 100
+struct Mpeg3D8E0 { u8 p[0x940]; void *mpeg; u8 q[0x14]; void *s1[9]; void *s2[8]; void *s3[0x20]; };
+extern "C" s32 func_0003D8E0(Mpeg3D8E0 *self) {
+    for (s32 i = 0; i < 9; i++) {
+        if (self->s1[i] == 0) break;
+        sceMpegUnRegistStream(self->mpeg, self->s1[i]);
+    }
+    for (s32 i = 0; i < 8; i++) {
+        if (self->s2[i] == 0) break;
+        sceMpegUnRegistStream(self->mpeg, self->s2[i]);
+    }
+    for (s32 i = 0; i < 0x20; i++) {
+        if (self->s3[i] == 0) break;
+        sceMpegUnRegistStream(self->mpeg, self->s3[i]);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D8E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D9A4);
 
