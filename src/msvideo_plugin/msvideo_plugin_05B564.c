@@ -6168,9 +6168,34 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CD48);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CF38);
 
+#if FW_VERSION == 100
+struct M5CFDC { u8 pad[8]; s32 w; u8 pad2[4]; s32 *arr; };
+extern "C" s32 func_0005CFDC(s32 a0, s32 row, s32 c, s32 o) {
+    M5CFDC *a = (M5CFDC *)a0;
+    u32 col = c;
+    s32 *out = (s32 *)o;
+    if (a != 0 && col >= (u32)a->w) return 0x5001;
+    M5CFDC *m = ((M5CFDC *(*)(M5CFDC *, s32 *))func_0005D0EC)(a, &row);
+    if (m == 0) return 0x5001;
+    *out = m->arr[row * m->w + col];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CFDC);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0005D064(s32 a0, s32 row, s32 o) {
+    M5CFDC *a = (M5CFDC *)a0;
+    s32 *out = (s32 *)o;
+    M5CFDC *m = ((M5CFDC *(*)(M5CFDC *, s32 *))func_0005D0EC)(a, &row);
+    if (m == 0) return 0x5001;
+    for (u32 i = 0; i < (u32)m->w; i++) out[i] = m->arr[row * m->w + i];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005D064);
+#endif
 #endif
 
 #if FW_VERSION == 100
