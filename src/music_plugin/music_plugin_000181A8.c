@@ -91,18 +91,16 @@ void *func_000183B8(void **arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000181A8", func_000183F0);
 
-void ***func_00018574(void ***arg0, void *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_v1;
-
-    temp_v1 = *arg2;
-    temp_s0 = M2C_FIELD(temp_v1, void ***, 4);
-    *temp_s0 = M2C_FIELD(temp_v1, void **, 0);
-    M2C_FIELD(M2C_FIELD(temp_v1, void **, 0), void ***, 4) = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 4) - 1);
-    return arg0;
+MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
+    MusicListIter r;
+    void *n = arg2.node;
+    void **next = M2C_FIELD(n, void ***, 4);
+    *next = M2C_FIELD(n, void **, 0);
+    M2C_FIELD(M2C_FIELD(n, void **, 0), void ***, 4) = next;
+    sce_paf_private_free2(n);
+    r.node = next;
+    arg1->size = arg1->size - 1;
+    return r;
 }
 
 struct LN185 { LN185 *next; LN185 *prev; s32 val; };
