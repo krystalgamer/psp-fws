@@ -2502,20 +2502,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00017DC0);
 
 #if FW_VERSION == 100
 struct Lk17F50 { s32 state; Lk17F50(s32 s) { state = s; } ~Lk17F50() { sceKernelResumeDispatchThread(state); } };
-extern "C" float tf_17F50(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
 extern "C" void *ed_17F50(int) __asm__("func_0000ED54");
 extern "C" s32 fn_17F50(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) __asm__("func_00017F50");
 
 extern "C" s32 fn_17F50(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
-        c = tf_17F50(argv);
+        c = (float)(((PSJSValue const *)(argv))->ToFloat());
         if (argc >= 2) {
-            a = tf_17F50(argv + 1);
+            a = (float)(((PSJSValue const *)(argv + 1))->ToFloat());
             if (argc >= 3) {
-                d = tf_17F50(argv + 2);
+                d = (float)(((PSJSValue const *)(argv + 2))->ToFloat());
                 if (argc >= 4) {
-                    b = tf_17F50(argv + 3);
+                    b = (float)(((PSJSValue const *)(argv + 3))->ToFloat());
                 }
             }
         }
@@ -2553,20 +2552,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00017F50);
 
 #if FW_VERSION == 100
 struct Lk180A0 { s32 state; Lk180A0(s32 s) { state = s; } ~Lk180A0() { sceKernelResumeDispatchThread(state); } };
-extern "C" float tf_180A0(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
 extern "C" void *ed_180A0(int) __asm__("func_0000ED54");
 extern "C" s32 func_000180A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
 
 extern "C" s32 func_000180A0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
-        c = tf_180A0(argv);
+        c = (float)(((PSJSValue const *)(argv))->ToFloat());
         if (argc >= 2) {
-            a = tf_180A0(argv + 1);
+            a = (float)(((PSJSValue const *)(argv + 1))->ToFloat());
             if (argc >= 3) {
-                d = tf_180A0(argv + 2);
+                d = (float)(((PSJSValue const *)(argv + 2))->ToFloat());
                 if (argc >= 4) {
-                    b = tf_180A0(argv + 3);
+                    b = (float)(((PSJSValue const *)(argv + 3))->ToFloat());
                 }
             }
         }
@@ -2608,20 +2606,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000181F0);
 
 #if FW_VERSION == 100
 struct Lk1835C { s32 state; Lk1835C(s32 s) { state = s; } ~Lk1835C() { sceKernelResumeDispatchThread(state); } };
-extern "C" float tf_1835C(PSJSValue const *) __asm__("_ZNK9PSJSValue7ToFloatEv");
 extern "C" void *ed_1835C(int) __asm__("func_0000ED54");
 extern "C" s32 func_0001835C(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret);
 
 extern "C" s32 func_0001835C(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
-        c = tf_1835C(argv);
+        c = (float)(((PSJSValue const *)(argv))->ToFloat());
         if (argc >= 2) {
-            a = tf_1835C(argv + 1);
+            a = (float)(((PSJSValue const *)(argv + 1))->ToFloat());
             if (argc >= 3) {
-                d = tf_1835C(argv + 2);
+                d = (float)(((PSJSValue const *)(argv + 2))->ToFloat());
                 if (argc >= 4) {
-                    b = tf_1835C(argv + 3);
+                    b = (float)(((PSJSValue const *)(argv + 3))->ToFloat());
                 }
             }
         }

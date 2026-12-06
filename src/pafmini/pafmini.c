@@ -810,7 +810,7 @@ int PSJSValue::GetAttr(PSJSContext const& cxxp1, psjsname const& cxxp2, PSJSValu
 int PSJSValue::IsClass(unsigned short const* cxxp1) const {
 }
 
-void PSJSValue::ToFloat() const {
+float PSJSValue::ToFloat() const {
 }
 
 void PSJSValue::ToInt32() const {

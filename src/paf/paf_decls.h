@@ -1410,6 +1410,7 @@ public:
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+    float ToFloat() const;
     PSJSValue() {}
     PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
     PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
