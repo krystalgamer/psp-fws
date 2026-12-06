@@ -3,7 +3,7 @@
 /* compiler[280-352]: 1.9.2 */
 
 #if FW_VERSION >= 350
-extern "C" void operator delete(void *) scePaf_6261C0A5();
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 #endif
 
 #include "common.h"
