@@ -1541,7 +1541,49 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000029F8);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct S_23F0 { s32 p; s32 n; };
+struct N_23F0 {
+    s32 f0;
+    N_23F0 *l;
+    N_23F0 *r;
+    S_23F0 key;
+    s32 pad;
+    s32 f18;
+    s32 f1C;
+    S_23F0 val;
+    s32 pad2;
+    s8 f2C;
+};
+extern "C" s32 func_000023F0(s32 a, s32 color, s32 srcp) {
+    N_23F0 *src = (N_23F0 *) srcp;
+    N_23F0 *n = (N_23F0 *) sce_paf_private_malloc2(0x30);
+    if (n != 0) {
+        n->f0 = color;
+        n->l = 0;
+        s8 c = src->f2C;
+        n->r = 0;
+        S_23F0 *k = &n->key;
+        k->p = (s32) &D_000E6030;
+        k->n = 0;
+        func_00002F1C((s32) k, (s32) &src->key);
+        n->f1C = src->f1C;
+        n->f18 = src->f18;
+        S_23F0 *v = &n->val;
+        v->p = (s32) &D_000E6030;
+        v->n = 0;
+        func_00002F1C((s32) v, (s32) &src->val);
+        n->f2C = c;
+    }
+    if (src->l != 0)
+        n->l = (N_23F0 *) func_000023F0(a, (s32) n, (s32) src->l);
+    if (src->r != 0)
+        n->r = (N_23F0 *) func_000023F0(a, (s32) n, (s32) src->r);
+    return (s32) n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000023F0);
+#endif
 #endif
 
 #if FW_VERSION < 282
