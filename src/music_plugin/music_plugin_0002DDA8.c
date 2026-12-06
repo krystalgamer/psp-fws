@@ -597,7 +597,32 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030020);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000301C4);
 
+#if FW_VERSION == 100
+extern s32 D_0006303C;
+extern s32 D_00063044[];
+extern "C" s32 func_00030DE4(s32);
+extern "C" s32 func_000302B0(s32 arg0) {
+    SceKernelEventFlagInfo info;
+    s32 ret = 0xA1FAFFC;
+    s32 e;
+    if ((D_00063044[0] != 1) | (arg0 != 1)) goto out;
+    info.size = sizeof(info);
+    e = sceKernelReferEventFlagStatus(D_0006303C, &info);
+    if (e != 0) {
+        ret = func_00030DE4(e);
+        goto out;
+    }
+    ret = 0xA1FAFFF;
+    if (info.currPattern & 0x1000) goto out;
+    e = sceKernelSetEventFlag(D_0006303C, 0x1000);
+    ret = 0;
+    if (e != 0) ret = func_00030DE4(e);
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_000302B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_00030354);
 
