@@ -3306,5 +3306,7 @@ extern const char D_000229DC[];
 extern const char *const D_00021C54[];
 extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
+extern "C" s32 func_00009B3C(void *o);
+
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);

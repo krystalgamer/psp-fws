@@ -396,7 +396,41 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A9D4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+namespace paf { void Sleep(int); }
+extern "C" s32 sceKernelSysClock2USec(void *clock, u32 *sec, u32 *usec);
+s32 func_00009B3C(void *o) {
+    u32 t0[2];
+    u32 t1[2];
+    u32 s0, u0, s1, u1;
+    s32 r;
+    if (sceKernelGetSystemTime(t0) != 0) {
+        r = -1;
+        goto end;
+    }
+    sceKernelSysClock2USec(t0, &s0, &u0);
+    for (;;) {
+        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+            break;
+        }
+        if (sceKernelGetSystemTime(t1) != 0) {
+            r = 0x80101081;
+            goto end;
+        }
+        sceKernelSysClock2USec(t1, &s1, &u1);
+        if ((s32) (s1 - s0) >= 0x3D) {
+            r = 0x8010108A;
+            goto end;
+        }
+        paf::Sleep(1000);
+    }
+    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+end:
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009B3C);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

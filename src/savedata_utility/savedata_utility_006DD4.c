@@ -2195,7 +2195,39 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A46C_v150);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00008AA0(void *o) {
+    SceKernelSysClock t0;
+    SceKernelSysClock t1;
+    u32 s0, u0, s1, u1;
+    s32 r;
+    if (sceKernelGetSystemTime(&t0) != 0) {
+        r = -1;
+        goto end;
+    }
+    sceKernelSysClock2USec(&t0, &s0, &u0);
+    for (;;) {
+        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+            break;
+        }
+        if (sceKernelGetSystemTime(&t1) != 0) {
+            r = 0x80101081;
+            goto end;
+        }
+        sceKernelSysClock2USec(&t1, &s1, &u1);
+        if ((s32) (s1 - s0) >= 0x3D) {
+            r = 0x8010108A;
+            goto end;
+        }
+        paf::Sleep(1000);
+    }
+    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+end:
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008AA0);
+#endif
 #endif
 
 #if FW_VERSION == 100
