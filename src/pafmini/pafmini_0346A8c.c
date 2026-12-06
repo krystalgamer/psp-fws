@@ -548,7 +548,30 @@ int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00043008);
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003F634(paf::PhWidget *a, u8 f);
+
+int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
+    int r = 0;
+    e->type = (e->type & 0xFFF0FFFF) | 0x20000;
+    if (*(u32 *) ((u8 *) this + 0x10) & 0x10) {
+        paf::PhWidget *w = (paf::PhWidget *) this;
+        paf::PhWidget *p = (w != 0 && w->vIsInherit((const char *) w->WidgetType())) ? w : 0;
+        if (p == 0) {
+            r = -1;
+        } else if (func_0003F634(p, 0) < 0) {
+            r = -1;
+        } else {
+            DoCallBack(0x20002, e);
+            *(u32 *) ((u8 *) this + 0x10) &= ~0x10;
+            r = 1;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", _ZN3paf9PhHandler19HandleFocusOutEventEPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0004316C);
 

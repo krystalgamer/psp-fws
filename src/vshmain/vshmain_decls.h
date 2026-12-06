@@ -1119,7 +1119,7 @@ public:
     void ScrollDown(float, paf::PhEvent *);
     void ScrollUp(float, paf::PhEvent *);
     void AnimIconPlay(int, int, float);
-    u8 unk4[0x330 - 4];         /* PhWidget declares no data (vptr only) */
+    u8 unk4[0x330 - sizeof(paf::PhWidget)];
     s32 unk330;                 /* 0x330 (1.00; read from a column's entry) */
     s32 numColumns;             /* 0x334 (1.00) */
     s32 curList;                /* 0x338 (1.00): index of the focused column (main object's lists[]) */

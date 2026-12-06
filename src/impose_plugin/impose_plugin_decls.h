@@ -24,9 +24,11 @@ typedef void (*ImposeTimerCB)(paf::PhWidget *, paf::PhTimer *, int, void *);
 /* the impose widgets' state bytes (1.00 offsets) */
 class ImposeWidget : public paf::PhWidget {
 public:
+#if FW_VERSION != 100
     u8 unk4[0x1FA];
     u8 unk1FE;
     u8 unk1FF;
+#endif
 };
 #endif
 

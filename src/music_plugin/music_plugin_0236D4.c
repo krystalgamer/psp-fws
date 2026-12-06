@@ -54,15 +54,4 @@ extern "C" s32 func_0002384C(void) {
 const char *func_00023864(void) {
     return "msstor0:";
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0236D4", func_00023870);
-
-s32 func_00023A1C(s32 arg0) {
-    return arg0 & 0x7F;
-}
-
-s32 func_00023A24(s32 arg0) {
-    return arg0 & 0xFF;
-}
-
 #endif

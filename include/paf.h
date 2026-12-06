@@ -195,12 +195,24 @@ public:
     void RemoveChild(const PhWidget*);
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
-#if FW_VERSION == 100 && defined(PAF_WIDGET_DATA)   /* opt-in: derived classes declare their members after 0x330 */
-    u8 handlerData[0x10];       /* 0x04: PhHandler members */
+#if FW_VERSION == 100   /* derived classes declare their members after 0x330 */
+    union {
+        const char *name;       /* 0x04: the widget name (osk key widgets) */
+        s32 pageId;             /* or its resource page id (sysconf lists) */
+    };
+    u8 handlerData[0xC];
     u32 flags;                  /* 0x14 */
-    u8 unk18[0x1E8 - 0x18];
+    u8 unk18[0x1D0 - 0x18];
+    PhWidget *unk1D0;           /* 0x1D0 */
+    s32 unk1D4;
+    u8 unk1D8[0x1E8 - 0x1D8];
     PhAppear *appear;           /* 0x1E8 */
-    u8 unk1EC[0x330 - 0x1EC];
+    s32 unk1EC;
+    u8 unk1F0[0x1FE - 0x1F0];
+    u8 unk1FE;                  /* camera update flags */
+    u8 unk1FF;
+    u8 unk200[0x320 - 0x200];
+    struct { float x, y, z, w; } unk320;
 #endif
 };
 

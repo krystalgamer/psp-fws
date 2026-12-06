@@ -494,9 +494,11 @@ struct UpdApp {
 /* the main plane widget (two flag bytes at 0x1FE in 1.00) */
 class UpdPlane : public paf::PhWidget {
 public:
+#if FW_VERSION != 100
     u8 pad4[0x1FE - 4];
     u8 unk1FE;
     u8 unk1FF;
+#endif
 };
 #endif
 
