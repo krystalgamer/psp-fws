@@ -1900,8 +1900,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011689C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void d116904(void *arg0, s32 arg1) __asm__("func_00116904");
-extern "C" void d116904(void *arg0, s32 arg1) {
+extern "C" void func_00116904(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
         u8 *t = *(u8 **) ((u8 *) arg0 + 0x4C);
         if (t != 0) {
@@ -1935,8 +1934,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00116960);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void d1169D8(void *arg0) __asm__("func_001169D8");
-extern "C" void d1169D8(void *arg0) {
+extern "C" void func_001169D8(void *arg0) {
     if (arg0 != NULL) {
         s32 a1 = M2C_FIELD(arg0, s32 *, 0x4C);
         if (a1 != 0) {

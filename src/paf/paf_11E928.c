@@ -128,7 +128,7 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5184);
 
 #if FW_VERSION == 100
 extern "C" void sceGuDrawBuffer(s32, s32, s32);
-extern "C" s32 hc61b4(s32 *) __asm__("func_000C61B4");
+extern "C" s32 func_000C61B4(s32 *) __asm__("func_000C61B4");
 extern "C" s32 func_000C52C8(s32 *self);
 s32 func_000C52C8(s32 *self) {
     s32 p = self[0x18];
@@ -137,7 +137,7 @@ s32 func_000C52C8(s32 *self) {
     if (self[0x16] == 0) pitch = self[0x14];
     if (self[2] >= 4U) return 0x65;
     s32 addr = p + self[0x10] * pitch - 0x4000000;
-    sceGuDrawBuffer(hc61b4(self), addr, (self[0x11] << 3) >> self[3]);
+    sceGuDrawBuffer(func_000C61B4(self), addr, (self[0x11] << 3) >> self[3]);
     return 0;
 }
 #else
@@ -233,12 +233,11 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5524);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" s32 hc61b4(s32 *) __asm__("func_000C61B4");
 extern "C" s32 func_000C5548(s32 *self);
 s32 func_000C5548(s32 *self) {
     if (self[8] == 0) return 0x64;
     if (self[2] >= 4U) return 0x65;
-    sceGuClutMode(hc61b4(self), 0, 0xFF, 0);
+    sceGuClutMode(func_000C61B4(self), 0, 0xFF, 0);
     sceGuClutLoad(((self[9] << 3) >> self[3]) >> (8 - self[3]), (void *)self[8]);
     return 0;
 }
@@ -466,12 +465,11 @@ void func_0011F05C(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" void *hmalloc2(u32) __asm__("sce_paf_private_malloc2");
 struct Nd { Nd *a; Nd *b; s32 v; };
 struct Hd { Nd *h; s32 c; };
 extern "C" void func_0011F07C(Hd *p, s32 *q);
 void func_0011F07C(Hd *p, s32 *q) {
-    Nd *n = (Nd *)hmalloc2(0xC);
+    Nd *n = (Nd *)sce_paf_private_malloc2(0xC);
     s32 *e = &n->v;
     if (e) *e = *q;
     n->a = p->h->a;

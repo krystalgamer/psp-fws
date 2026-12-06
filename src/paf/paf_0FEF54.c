@@ -516,14 +516,13 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4700);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00101578);
 
 #if FW_VERSION == 100
-extern "C" void hFree(void *) __asm__("sce_paf_private_free");
 extern u8 D_001A5C85;
 extern "C" void func_000A4978(char *p);
 void func_000A4978(char *p) {
     ((void(*)(void *))func_001020E4)(*(void **)(p + 0x18));
     ((void(*)(s32))sceAtracReleaseAtracID)(*(s32 *)(p + 8));
-    hFree(*(void **)(p + 0xC));
-    hFree(*(void **)(p + 0x10));
+    sce_paf_private_free(*(void **)(p + 0xC));
+    sce_paf_private_free(*(void **)(p + 0x10));
     paf::MiconPointee *m = *(paf::MiconPointee **)(p + 0x1C);
     D_001A5C85 = 0;
     if (__builtin_expect(m != 0, 0)) m->Release();

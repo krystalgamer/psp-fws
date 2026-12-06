@@ -925,11 +925,10 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_00170848);
 #if FW_VERSION == 100
 extern const u32 d_31F0C[1] __asm__("D_0017084C") = {0x46FFFE00};
 extern const float k_31F0C __asm__("D_0017084C");
-extern "C" s32 h_31F0C() __asm__("sce_paf_private_rand");
 extern "C" float func_00031F0C();
 
 extern "C" float func_00031F0C() {
-    return (float)h_31F0C() / k_31F0C;
+    return (float)sce_paf_private_rand() / k_31F0C;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031F0C);
@@ -1196,13 +1195,12 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 xA30598(s32) __asm__("func_000331AC");
 extern "C" s32 x30598(s32 **ctx, s32 *src) __asm__("func_00030598");
 
 extern "C" s32 x30598(s32 **ctx, s32 *src) {
     s32 *dst = 0;
     if (*ctx != 0) {
-        dst = (s32 *)xA30598((s32)*ctx + 8);
+        dst = (s32 *)func_000331AC((s32)*ctx + 8);
         if (dst != 0) {
         dst[1] = src[1];
         switch (src[1]) {
@@ -1705,14 +1703,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00037BC8);
 
 #if FW_VERSION == 100
 extern "C" void func_0002F9B4(u8 *, s32);
-extern "C" s32 u3_31C84(u8 *) __asm__("sce_paf_private_strlen");
 extern "C" void *func_00031C84(void *t);
 
 extern "C" void *func_00031C84(void *t) {
     u8 buf[64];
     u16 w[64];
     func_0002F9B4(buf, 0x3F);
-    s32 n = u3_31C84(buf) + 1;
+    s32 n = sce_paf_private_strlen(buf) + 1;
     for (s32 i = 0; i < n; i++) w[i] = buf[i];
     new (t) psjsstring(w);
     return t;

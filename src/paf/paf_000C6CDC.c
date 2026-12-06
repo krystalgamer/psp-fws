@@ -1105,8 +1105,7 @@ s32 func_00124650(void) {
 #if FW_VERSION == 100
 struct X24658Ev { u16 type; u16 s; s32 a; s32 b; };
 extern "C" s32 x24658pop(void *, X24658Ev *) __asm__("func_001248A0");
-extern "C" s32 x24658(u8 *self) __asm__("func_00124658");
-extern "C" s32 x24658(u8 *self) {
+extern "C" s32 func_00124658(u8 *self) {
     s32 i, r;
     X24658Ev raw, ev;
     for (i = 0; i < 100; i++) {

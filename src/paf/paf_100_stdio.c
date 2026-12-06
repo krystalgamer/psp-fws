@@ -13,7 +13,6 @@ INCLUDE_ASM("nonmatchings/paf_100_stdio", sce_paf_private_fclose);
 
 INCLUDE_ASM("nonmatchings/paf_100_stdio", sce_paf_private_fseek);
 
-extern "C" int fwrite_d(const void *b, int sz, int n, void *fp) __asm__("sce_paf_private_fwrite");
 extern "C" int func_0010AC9C(char *buf, int n, const char *fmt, __builtin_va_list ap);
 extern "C" int sce_paf_private_printf(const char *fmt, ...);
 extern "C" int sce_paf_private_printf(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = func_0010AC9C(buf, 0x400, fmt, ap); if (n > 0) ((void(*)(const char *,int))func_0010E35C)(buf, n); return n; }

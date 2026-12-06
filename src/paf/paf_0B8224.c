@@ -117,7 +117,6 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8804);
 #endif
 #if FW_VERSION == 100
 extern "C" void phI2(void (*)(void)) __asm__("InputDevice_PspPad_SetDigitalHandler");
-extern "C" void pfI2(void) __asm__("func_000B87D0");
 extern s32 D_001A5280;
 extern s32 D_001A5284;
 extern s32 D_001A5288[13];
@@ -128,7 +127,7 @@ extern "C" s32 func_000B882C(void) {
     D_001A5284 = 0;
     for (u32 i = 0; i < 13; i++) D_001A5288[i] = 0;
     D_001A52BC = 0;
-    phI2(pfI2);
+    phI2(func_000B87D0);
     return 1;
 }
 #else
@@ -311,7 +310,6 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B8EF0);
 
 #if FW_VERSION == 100
 extern "C" void phI3(void (*)(void)) __asm__("InputDevice_PspHprm_SetDigitalHandler");
-extern "C" void pfI3(void) __asm__("func_000B8EF0");
 extern s32 D_001A52DC;
 extern s32 D_001A52E0;
 extern s32 D_001A52E4[6];
@@ -322,7 +320,7 @@ extern "C" s32 func_000B8F38(void) {
     D_001A52E0 = 0;
     for (u32 i = 0; i < 6; i++) D_001A52E4[i] = 0;
     D_001A52FC = 0;
-    phI3(pfI3);
+    phI3(func_000B8EF0);
     return 1;
 }
 #else
