@@ -102,7 +102,27 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D088);
+void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    s32 r;
+    void *c;
+    SuKeyTable *tb = M2C_FIELD(o, SuKeyTable **, 0x30);
+    r = func_00013CDC(tb, 5);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    r = func_00013CDC(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    func_0000D154((s32) w, o, 1);
+    w->KillTimerCB(0xC9);
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FA84);
 

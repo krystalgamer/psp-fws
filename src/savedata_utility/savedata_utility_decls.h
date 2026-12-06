@@ -3181,6 +3181,7 @@ void func_00011BDC(void *self, paf::PhWidget *w, s32 a3);
 M2C_UNK func_00011BDC(s32);
 #endif
 void func_00011CB0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);
