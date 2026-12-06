@@ -1960,7 +1960,7 @@ extern "C" PhPArrIt func_0001E3B8(PArr_00018B30 *a, const PhPArrIt &first, const
 
 #ifdef __cplusplus
 PhMapIt PhMapFind(PhIntMap *m, const s32 &key) __asm__("func_0002CE1C");
-PhMapVal *PhMapGet(PhIntMap *m, s32 key) __asm__("func_0001722C");
+extern "C" PhMapVal *func_0001722C(PhIntMap *m, s32 key);
 #endif
 
 #ifdef __cplusplus
@@ -1976,7 +1976,7 @@ struct PhIntMapPair {
     s32 key;
     PhMapVal *val;
 };
-PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) __asm__("func_000177B4");
+extern "C" PhMapVal *&func_000177B4(PhIntMap *m, const s32 &key);
 #endif
 
 #ifdef __cplusplus
@@ -2183,12 +2183,12 @@ extern vec4 D_00025620[];
 extern const char D_00030F88[];
 extern "C" void func_000248FC(s32 idx, float t);
 extern char D_000226AC[];
-void PhStopAndWait(paf::PhWidget *w) __asm__("func_0001FBB0");
+extern "C" void func_0001FBB0(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
-s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
+extern "C" s32 func_00027600(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f);
 extern "C" void func_00016250(void);
 struct PhPlaneList {
     s32 unk0;
@@ -2760,8 +2760,7 @@ struct PhEntryOwner {
     u8 unk0[0x10];
     PArr_00018B30 entries;      /* +0x10 */
 };
-s32 func_000206C4(s32 a);
-Class_000250E8 *PhEntryFindOrAdd(PhEntryOwner *o, s32 a) __asm__("func_0001EDA4");
+extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a);
 #endif
 
 #ifdef __cplusplus
@@ -2785,7 +2784,7 @@ public:
     Arr_0001E1E4 items;         /* +0x3C */
     PhNodeList *At(u32 i) __asm__("func_00007000");
 };
-s32 PhCloseChildrenJob(PhNodeList **job) __asm__("func_0001CF54");
+extern "C" s32 func_0001CF54(PhNodeList **job);
 /* the browser state that opens the first usable child (real class unknown) */
 struct PhBrowse {
     s32 unk0;
@@ -2849,7 +2848,7 @@ public:
     s32 unk10;
     PhItemView1(paf::PhXmList *l) : unk4(0), unk8(0), list(l), unk10(0) {}
 };
-void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_0000D2F4");
+extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
 void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
 extern char D_00023FE0[];
@@ -4158,7 +4157,6 @@ void func_00010424(s32 code, void (*cb)(void));
 void func_00010820(struct Unk_func_0001036C_0 *arg0);
 void func_00010864(void *arg0);
 #ifdef __cplusplus
-paf::PhWidget *func_00010A38(const char *name, u8 on);
 #endif
 #ifdef __cplusplus
 VWStrC func_00010AAC(u32 bytes);
@@ -4245,7 +4243,6 @@ void func_00013514(M2C_UNK **arg0);
 void func_0001353C(M2C_UNK **arg0);
 void func_00013564(M2C_UNK **arg0);
 void func_00013574(M2C_UNK **arg0);
-void func_0001359C(M2C_UNK **arg0);
 void func_000135DC(M2C_UNK **arg0, M2C_UNK *arg1);
 void func_0001361C(void *arg0);
 void func_0001366C(s32 arg0);
@@ -4344,7 +4341,6 @@ s32 func_0001ADD0(PhNamedHolder *o, s32 arg1);
 #endif
 void func_0001AE90(s32 arg0);
 void func_0001AEAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-PhSize func_0001B2F8(void *obj);
 void func_0001B350(void);
 void func_0001B35C(void *arg0);
 s32 func_0001B47C(const char *path);
@@ -4394,7 +4390,6 @@ s32 func_0001CBF0(void);
 s32 func_0001CC7C(s32);
 s32 func_0001CDD4(void *arg0);
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
-void func_0001CF54(void ***);
 void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status);
 void func_0001D0BC(s32 arg0);
 void func_0001D0D8(s32 arg0);
@@ -4597,7 +4592,6 @@ s32 func_00026CEC(void *arg0);
 void func_00026D98(void);
 s32 func_00027044(s32 arg0);
 s32 func_00027590(void);
-s32 func_00027600(s32, s32, s32, s32, s32, s32, s32);
 s32 func_00027978(s32, u8, s32, M2C_UNK);
 s32 func_00027FD0(struct Unk_func_00027FD0_0 *arg0, M2C_UNK arg1);
 s32 func_00028090(s32);

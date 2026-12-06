@@ -383,8 +383,7 @@ INCLUDE_ASM("nonmatchings/paf_0EE3AC", func_000EF2A0);
 #if FW_VERSION == 100
 struct VP000EF38C { s32 *data; s32 n; s32 cap; };
 extern "C" void vg000EF38C(VP000EF38C *, int) __asm__("func_000EF400");
-void vp000EF38C(VP000EF38C *, s32 *) __asm__("func_000EF38C");
-void vp000EF38C(VP000EF38C *v, s32 *x) {
+extern "C" void func_000EF38C(VP000EF38C *v, s32 *x) {
     s32 n = v->n;
     if (v->cap < n + 1) {
         vg000EF38C(v, v->cap + 10);

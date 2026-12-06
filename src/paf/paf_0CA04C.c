@@ -151,7 +151,6 @@ extern void func_000E0A84(s32);
 struct S5B50 { s32 w0; s16 h4; s16 h6; };
 struct T5B50 { u8 p[0x30]; u16 f30; };
 s32 func_000D0704(u8 *p);
-extern struct S5B50 *D_0017494C_q __asm__("D_0017494C");
 extern s32 D_00174954;
 extern u8 D_0017DF2C[];
 struct S_8 { s32 w0; s16 h4; s16 h6; };
@@ -181,8 +180,6 @@ extern u16 D_001781D6;
 extern u16 D_001781D8;
 extern u16 D_001781DA;
 s32 func_000D4584(s16 a, s16 b, s16 c, u8 *p);
-extern s16 D_0017809C_s __asm__("D_0017809C");
-extern u8 D_00178058_b[] __asm__("D_00178058");
 extern u16 D_00177E90;
 extern u16 D_00177EA2;
 extern u8 *D_001781BC;
@@ -2059,8 +2056,8 @@ s32 func_000D5C5C(void) {
         case 2:
             if (D_00178096 != 0) { r = -1; goto done; }
             D_0017809A = (*(u16*)D_00178014) - (*(u16*)D_00178012) + 1;
-            func_000CA804(1, (*(s16*)D_00178012), D_0017809A, (s32)D_00178058_b, (s32)&D_0017809C);
-            D_00178058_b[D_0017809C_s] = 0;
+            func_000CA804(1, (*(s16*)D_00178012), D_0017809A, (s32)((u8*)&D_00178058), (s32)&D_0017809C);
+            ((u8*)&D_00178058)[(*(s16*)&D_0017809C)] = 0;
             func_000CA290((s32)((u8*)&D_00178030), 2);
             if (func_000D62C8(0x100) == 1) func_000CA3D0((s32)D_0019D614, (s32)&D_0017802C);
             else func_000CA3D0((s32)D_0019D608, (s32)&D_0017802C);
@@ -3478,7 +3475,6 @@ INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000E11E0);
 extern s32 D_00175A14;
 extern s16 D_0017596E, D_00175E28;
 extern u8 D_00174B84, D_00174BF6, D_00174BE9;
-extern u8 D_00174BE8_b __asm__("D_00174BE8");
 void func_000E126C_d(s16 arg0) __asm__("func_000E126C");
 void func_000E126C_d(s16 arg0) {
     switch (arg0 + 0) {
@@ -3544,7 +3540,7 @@ void func_000E17FC_d(void) __asm__("func_000E17FC");
 void func_000E17FC_d(void) {
     D_00176D58 = 0;
     D_00177C64 = D_00178108 & 1;
-    if (D_00177C72 != 2 && D_00175A14 == 1 && ((*(s16*)&D_00177DA6) != 0 || (*(s16*)&D_00177DA8) == 1) && D_00176D5A == 0 && D_00176D5C == 0) {
+    if (D_00177C72 != 2 && D_00175A14 == 1 && ((*(s16*)&D_00177DA6) != 0 || D_00177DA8 == 1) && D_00176D5A == 0 && D_00176D5C == 0) {
         func_000E1070();
     }
     if (D_00177C72 == 2) {

@@ -890,9 +890,8 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D5494);
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D5528);
 
-void h0D5608(void *p) __asm__("func_000D5608");
 
-void h0D5608(void *p) {
+extern "C" void func_000D5608(void *p) {
     struct LN { LN *next; LN *prev; };
     struct LH { LN *node; s32 n; };
     LH *l = (LH *)p;

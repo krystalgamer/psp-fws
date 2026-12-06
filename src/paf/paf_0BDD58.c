@@ -419,8 +419,8 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim6SpriteEPKNS_8PhWidgetEiiR
 #if FW_VERSION == 100
 struct R000C2410 { float a, b, c, d[3], pad[2]; };
 struct O000C2410 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C2410 r[3][8]; };
-extern const u32 dk000C2410[1] __asm__("D_0012D640") = {0x3F800000};
-extern const float kk000C2410 __asm__("D_0012D640");
+struct Kf { float v; };
+extern "C" const Kf D_0012D640 = {1.0f};
 extern "C" void func_00069820(void *);
 extern "C" void func_000C2B64(void *);
 extern char D_001990A8[];
@@ -443,9 +443,9 @@ extern "C" void func_000C2410(O000C2410 *o) {
         o->r[2][i].a = 0;
         o->r[1][i].a = 0;
         o->r[0][i].a = 0;
-        o->r[2][i].c = kk000C2410;
-        o->r[1][i].c = kk000C2410;
-        o->r[0][i].c = kk000C2410;
+        o->r[2][i].c = D_0012D640.v;
+        o->r[1][i].c = D_0012D640.v;
+        o->r[0][i].c = D_0012D640.v;
     }
     func_000C2B64(o);
 }
@@ -456,8 +456,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2410);
 #if FW_VERSION == 100
 struct R000C24C8 { float a, b, c, d[3], pad[2]; };
 struct O000C24C8 { const void *vt; char pad0[0x64]; s32 n68; char pad1[0x50]; R000C24C8 r[3][8]; };
-extern const u32 dk000C24C8[1] __asm__("D_0012D644") = {0x3F800000};
-extern const float kk000C24C8 __asm__("D_0012D644");
+extern "C" const Kf D_0012D644 = {1.0f};
 extern "C" void func_00069820(void *);
 extern "C" void func_000C2B64(void *);
 extern char D_001990A8[];
@@ -480,9 +479,9 @@ extern "C" void func_000C24C8(O000C24C8 *o) {
         o->r[2][i].a = 0;
         o->r[1][i].a = 0;
         o->r[0][i].a = 0;
-        o->r[2][i].c = kk000C24C8;
-        o->r[1][i].c = kk000C24C8;
-        o->r[0][i].c = kk000C24C8;
+        o->r[2][i].c = D_0012D644.v;
+        o->r[1][i].c = D_0012D644.v;
+        o->r[0][i].c = D_0012D644.v;
     }
     func_000C2B64(o);
 }

@@ -325,7 +325,6 @@ s32 sce_paf_private_check_leak2(void) {
 INCLUDE_ASM("nonmatchings/paf_14A044", Heap_Create);
 
 #if FW_VERSION == 100
-void func_0014BCD8(void *) __asm__("func_0014BCD8");
 s32 Heap_Destroy(void *p) __asm__("Heap_Destroy");
 s32 Heap_Destroy(void *p) {
     if (p) func_0014BCD8(p);
@@ -383,7 +382,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BBD0);
 
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0014BC14);
 
-void func_0014BCD8(s8 *arg0) {
+extern "C" void func_0014BCD8(s8 *arg0) {
     *arg0 = 0;
 }
 
@@ -640,16 +639,16 @@ INCLUDE_ASM("nonmatchings/paf_14A044", func_0014D5DC);
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_acosf);
 
 #if FW_VERSION == 100
-extern const u32 d_00135F74[1] __asm__("D_00135F74") = {0x3F800000};
-extern const float D_00135F74;
+struct Kf { float v; };
+extern "C" const Kf D_00135F74 = {1.0f};
 extern "C" float func_0014D6FC(float x) {
     float xx = x * x;
     float t = 0.0f;
     int i;
     for (i = 10; i > 0; i--) {
-        t = (float)(i * i) * xx / ((float)i + (float)i + D_00135F74 + t);
+        t = (float)(i * i) * xx / ((float)i + (float)i + D_00135F74.v + t);
     }
-    t = x / (t + D_00135F74);
+    t = x / (t + D_00135F74.v);
     return t;
 }
 #else

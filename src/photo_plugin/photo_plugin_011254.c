@@ -169,8 +169,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013244);
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013428);
 
 // symbol: func_0001359C
-void PhRbRotateLeft(PhRbNode **root, PhRbNode *n) __asm__("func_0001359C");
-void PhRbRotateLeft(PhRbNode **root, PhRbNode *n) {
+extern "C" void func_0001359C(PhRbNode **root, PhRbNode *n);
+extern "C" void func_0001359C(PhRbNode **root, PhRbNode *n) {
     PhRbNode *c = n->right;
     PhRbNode *p = n->parent;
     PhRbNode *cl = c->left;
@@ -878,7 +878,7 @@ void func_00025968(void) {
 // symbol: func_00025984
 void PhPlaneListInit(PhPlaneList *o) {
     o->plane = PhGetPlane(o->unk4, 0);
-    o->list = PhNewList(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
+    o->list = func_00027600(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00016250);

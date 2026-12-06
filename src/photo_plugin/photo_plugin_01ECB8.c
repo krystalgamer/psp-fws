@@ -6,10 +6,10 @@
 
 #if FW_VERSION == 100
 // symbol: func_000206C4
-s32 PhParseDcfName(const char *name) __asm__("func_000206C4");
+extern "C" s32 func_000206C4(const char *name);
 /* the file number of a DCF name "XXXXnnnn.JPG" (1..9999), else -1 */
 
-s32 PhParseDcfName(const char *name) {
+extern "C" s32 func_000206C4(const char *name) {
     s32 i;
     s32 n;
 
@@ -36,7 +36,7 @@ s32 PhParseDcfName(const char *name) {
 }
 
 // symbol: func_0001EDA4
-Class_000250E8 *PhEntryFindOrAdd(PhEntryOwner *o, s32 a) {
+extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a) {
     s32 num = func_000206C4(a);
 
     if (num == -1) {

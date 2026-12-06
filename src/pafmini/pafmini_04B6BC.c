@@ -743,7 +743,8 @@ float func_000515C8(void) {
 
 extern const u32 D_00104CBC[1] = {0x3A83126F};
 extern const u32 D_00104CC0[1] = {0x3F7FFFEF};
-extern const u32 dp_00104CC4[1] __asm__("D_00104CC4") = {0x3F800000};
+struct Kf { float v; };
+extern "C" const Kf D_00104CC4 = {1.0f};
 extern const u32 D_00104CC8[1] = {0x3F7EB9F3};
 extern const u32 D_00104CCC[1] = {0x3F67AC99};
 extern const u32 D_00104CD0[1] = {0x3F4A5F1D};
@@ -758,7 +759,7 @@ extern const u32 D_00104CF0[1] = {0x3EAFA4AB};
 extern const u32 D_00104CF4[1] = {0x3EA39409};
 extern const u32 D_00104CF8[1] = {0x3E991074};
 extern const u32 D_00104CFC[1] = {0x3E8FD1FA};
-extern const u32 dp_00104D00[1] __asm__("D_00104D00") = {0x4071999A};
+extern "C" const Kf D_00104D00 = {3.775f};
 extern const u32 D_00104D04[1] = {0x3E91EB85};
 extern const u32 D_00104D08[1] = {0x3F800000};
 
@@ -780,8 +781,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_04B6BC", D_000D7EF8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_04B6BC", D_000D7EFC);
 
-extern const float K02 __asm__("D_00104CC4");
-extern const float K17 __asm__("D_00104D00");
 struct PT { void *vt; float f4; float f8; int fC; int f10; float f14; float f18; int f1C; int f20; };
 extern float D_000E1210, D_000E1214;
 extern "C" void pT_515D4(PT *t, int mode, float a, float b) __asm__("func_000515D4");
@@ -803,7 +802,7 @@ extern "C" void pT_515D4(PT *t, int mode, float a, float b) {
     t->f4 = f;
     if (f < D_000E1210) t->f4 = D_000E1210;
     float q = t->f4;
-    t->f8 = K02 / q;
+    t->f8 = D_00104CC4.v / q;
     if (t->f20 != 4) return;
     if (n < 15) {
         switch (n) {
@@ -821,10 +820,10 @@ extern "C" void pT_515D4(PT *t, int mode, float a, float b) {
     case 12: f = (*(const float*)D_00104CF4); break;
     case 13: f = (*(const float*)D_00104CF8); break;
     case 14: f = (*(const float*)D_00104CFC); break;
-        default: f = K02; break;
+        default: f = D_00104CC4.v; break;
         }
     } else {
-        t->f14 = K02 / ((float) (n - 15) * (*(const float*)D_00104D04) + K17);
+        t->f14 = D_00104CC4.v / ((float) (n - 15) * (*(const float*)D_00104D04) + D_00104D00.v);
         return;
     }
     t->f14 = f;

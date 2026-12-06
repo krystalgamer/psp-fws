@@ -473,7 +473,7 @@ u16 PhOrientItem::GetOrient() {
 
         if (m != 0) {
             unk24 = 2;
-            PhMapVal *v = PhMapGet(&m->map, 0x112);
+            PhMapVal *v = func_0001722C(&m->map, 0x112);
             if (v != 0) {
                 orient = func_0002CA9C((Unk_func_0002CA9C_0 *) v);
             }
@@ -834,9 +834,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B180);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_0001B1E8
-VStrN PhPathTail(void *self, const Str_0000389C *path) __asm__("func_0001B1E8");
+extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path);
 
-VStrN PhPathTail(void *self, const Str_0000389C *path) {
+extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
     if (i < 0) {
@@ -2293,9 +2293,9 @@ Class_00024FA8::~Class_00024FA8() {
 }
 
 // symbol: func_0001B1E8
-VStrN PhPathTail(void *self, const Str_0000389C *path) __asm__("func_0001B1E8");
+extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path);
 
-VStrN PhPathTail(void *self, const Str_0000389C *path) {
+extern "C" VStrN func_0001B1E8(void *self, const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
     if (i < 0) {

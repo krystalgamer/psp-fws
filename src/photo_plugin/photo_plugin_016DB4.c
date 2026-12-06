@@ -99,7 +99,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018B48);
 #if FW_VERSION == 100
 
 // symbol: func_0001722C
-PhMapVal *PhMapGet(PhIntMap *m, s32 key) {
+extern "C" PhMapVal *func_0001722C(PhIntMap *m, s32 key) {
     PhMapIt it = PhMapFind(m, key);
 
     if (it != PhMapIt(NULL)) {
@@ -122,7 +122,7 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base) {
         s32 count = func_0002CB04(p, 4, big);
         p += 4;
         PhMapVal *v = new PhMapVal(type, count, p, base, big);
-        PhMapIndex(&map, tag) = v;
+        func_000177B4(&map, tag) = v;
         p += 4;
     }
     return func_0002CB04(p, 2, big);
@@ -321,7 +321,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00019210);
 
 #if FW_VERSION == 100
 // symbol: func_000177B4
-PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) {
+extern "C" PhMapVal *&func_000177B4(PhIntMap *m, const s32 &key) {
     PhMapIt it = PhMapFind(m, key);
 
     if (it != PhMapIt(NULL)) {

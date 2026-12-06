@@ -518,8 +518,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00001E84);
 #if FW_VERSION == 100
 struct V1F70 { void **d; int n; int cap; };
 extern "C" void hgr1F70(V1F70 *, int) __asm__("func_000025C0");
-void d1F70(V1F70 *a, void **x) __asm__("func_00001F70");
-void d1F70(V1F70 *a, void **x) {
+extern "C" void func_00001F70(V1F70 *a, void **x) {
     if (a->cap < a->n + 1) hgr1F70(a, a->cap + 10);
     void **p = &a->d[a->n];
     if (p) *p = *x;
@@ -4902,8 +4901,7 @@ void func_00011F10(char *p, char *ctx, s32 x, s32 y) {
 
 #if FW_VERSION == 100
 extern char D_0016F1E0[];
-void h00012600(char *p, char *ctx, s32 x, s32 y) __asm__("func_00012600");
-void h00012600(char *p, char *ctx, s32 x, s32 y) {
+extern "C" void func_00012600(char *p, char *ctx, s32 x, s32 y) {
     char *q;
     char *r;
     ::new ((void *)(p)) PSJSObject(*(PSJSContext const *)(ctx + 0xE8));

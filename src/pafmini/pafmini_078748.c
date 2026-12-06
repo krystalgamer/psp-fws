@@ -2450,9 +2450,8 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 
 #if FW_VERSION == 100
 extern const u32 D_00107FF8[1] = {0x3C638E39};
-float dFC(char *p, s32 *err, float f) __asm__("func_000374FC");
 
-float dFC(char *p, s32 *err, float f) {
+extern "C" float func_000374FC(char *p, s32 *err, float f) {
     *err = 0;
     if (p == 0) {
         *err = 0x80460002;
@@ -3465,8 +3464,8 @@ void *func_000A4D30(void *arg0, float fparg0) {
     return arg0;
 }
 
-extern const u32 d_k_8A678[1] __asm__("D_00108034") = {0x3F800000};
-extern const float k_8A678 __asm__("D_00108034");
+struct Kf { float v; };
+extern "C" const Kf D_00108034 = {1.0f};
 extern "C" float *func_0008A678(float *v, float s);
 
 extern "C" float *func_0008A678(float *v, float s) {
@@ -3475,7 +3474,7 @@ extern "C" float *func_0008A678(float *v, float s) {
         float y = v[1];
         float z = v[2];
         float w = v[3];
-        s = k_8A678 / s;
+        s = D_00108034.v / s;
         v[3] = w * s;
         v[1] = y * s;
         v[2] = z * s;

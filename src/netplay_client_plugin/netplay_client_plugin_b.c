@@ -222,7 +222,7 @@ void func_00000C78(paf::PhScene *scene, s32 err, paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000C18);
 
 // symbol: func_00000F40
-void NcpDownloadTimer(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+extern "C" void func_00000F40(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
     NcpVersion st;
     u16 buf[5];
     s32 r;
@@ -571,7 +571,7 @@ void func_0000220C(void) {
 }
 
 // symbol: func_000036E8
-void NcpOnDownloadPage(paf::PhWidget *w) {
+extern "C" void func_000036E8(paf::PhWidget *w) {
     u16 buf[5];
     paf::PhWidget *x;
     s32 r;
@@ -597,7 +597,7 @@ void NcpOnDownloadPage(paf::PhWidget *w) {
         func_00000C78(paf::WidgetCast<paf::PhScene>(w), r, x);
     }
     w->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00001318, 0);
-    w->SetInterval(4, 100.0f, NcpDownloadTimer, x);
+    w->SetInterval(4, 100.0f, func_00000F40, x);
 }
 
 void func_00002478(void) {
@@ -632,10 +632,10 @@ void func_000025AC(void) {
 
 }
 
-void NcpOnCancel2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000025B4");
+extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 
 // symbol: func_000025B4
-void NcpOnCancel2(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+extern "C" void func_000025B4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 ev = e->unk8;
 
     if (!((ev >> 8) & 0x80)) {
