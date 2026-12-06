@@ -1492,7 +1492,53 @@ void func_0000F13C(SceThread *thread, s32 intr) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F1EC);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F234);
+s32 func_0000F1EC(void);
+
+/* Picks the thread that runs next; the idle/cleaner thread overrides the ready queues. */
+void func_0000F234(void) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+    SceThread *next;
+    s32 prio;
+    SceThreadQueue *queue;
+
+    g_threadmanInfo.nextThread = cur;
+    if (g_threadmanInfo.unk58C != 0) {
+        next = g_threadmanInfo.cleanerThread;
+        g_threadmanInfo.unk58C = 0;
+        next->status = THREAD_RUNNING;
+        g_threadmanInfo.nextThread = next;
+        if (cur->status == THREAD_RUNNING) {
+            cur->status = THREAD_READY;
+            func_0000F08C(cur);
+        }
+    } else if (cur->status != THREAD_RUNNING) {
+        prio = func_0000F1EC();
+        if (prio < 0x80) {
+            queue = &g_threadmanInfo.readyQueue[prio];
+            next = queue->next;
+            func_0000F0E4(next, prio);
+            next->status = THREAD_RUNNING;
+            g_threadmanInfo.nextThread = next;
+        } else {
+            Kprintf("Panic: not found executable Thread\n");
+        }
+    } else {
+        prio = func_0000F1EC();
+        if (prio < 0x80) {
+            queue = &g_threadmanInfo.readyQueue[prio];
+            if (prio < cur->currentPriority) {
+                next = queue->next;
+                func_0000F0E4(next, prio);
+                next->status = THREAD_RUNNING;
+                cur->status = THREAD_READY;
+                g_threadmanInfo.nextThread = next;
+                func_0000F08C(cur);
+            }
+        } else {
+            Kprintf("Panic: not found ready Thread\n");
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00016984);
 
