@@ -434,7 +434,50 @@ s32 sceNetInetSetsockopt(s32 s, s32 level, s32 name, const void *val, u32 valsiz
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockopt);
 
+#if FW_VERSION == 100
+s32 sceNetInetGetsockname(s32 s, struct sockaddr *asa, u32 *alen) {
+    struct SceNetInetWaiter *w;
+    struct socket *so;
+    struct mbuf *m;
+    u32 len;
+    s32 error;
+
+    INET_THREAD_ENTER(w, error, 0xFD0);
+    if (w == NULL) {
+        return -1;
+    }
+    so = getsock(s);
+    if (so == NULL) {
+        error = 9; /* EBADF */
+        goto out;
+    }
+    SO_WAITER_ATTACH(w, so);
+    len = *alen;
+    error = 12; /* ENOMEM */
+    m = sceNetMGetclr(M_WAITOK, MT_SONAME);
+    if (m == NULL) {
+        goto detach;
+    }
+    error = so->so_proto->pr_usrreq(so, 15 /* PRU_SOCKADDR */, NULL, m, NULL);
+    if (error) {
+        goto bad;
+    }
+    if (len > m->m_len) {
+        len = m->m_len;
+    }
+    func_0002C9B8(mtod(m, u8 *), asa, len);
+    *alen = len;
+bad:
+    sceNetMFreem(m);
+detach:
+    SO_WAITER_DETACH(w, so);
+out:
+    error = _sce_pspnet_thread_leave(w, error);
+    return error;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetGetsockname);
+#endif
 
 #if FW_VERSION < 201
 s32 sceNetInetGetpeername(s32 s, struct sockaddr *asa, u32 *alen) {
