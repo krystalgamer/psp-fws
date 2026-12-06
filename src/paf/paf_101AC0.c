@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -1106,7 +1107,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001048B8);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
 
+#if FW_VERSION == 100
+extern "C" void func_000A7A94(void *);
+extern "C" s32 func_00104D9C(s32);
+extern "C" void func_00104AE8(char *self, vec4 *v) {
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x20, 0x12, v);
+    char *q = self + 0x3E0;
+    vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(q, 0x12, &r);
+    func_000A7A94(self);
+    func_00104D9C((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104AE8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void sceGumTranslate(void *);
@@ -1133,7 +1147,24 @@ void func_00104C54(void *arg0, float fparg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_000A7A94(void *s) {
+    char *self = (char *) s;
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xB64);
+    if (fl & 1) *(float *) (self + 0xB70) = sz.x * 0.5f;
+    else if (fl & 2) *(float *) (self + 0xB70) = -sz.x * 0.5f;
+    if (fl & 0x20) *(float *) (self + 0xB74) = sz.y * 0.5f;
+    else if (fl & 0x10) *(float *) (self + 0xB74) = -sz.y * 0.5f;
+    if (fl & 0x200) *(float *) (self + 0xB78) = sz.z * 0.5f;
+    else if (fl & 0x100) *(float *) (self + 0xB78) = -sz.z * 0.5f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C7C);
 #endif
