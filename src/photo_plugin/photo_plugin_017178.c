@@ -1185,7 +1185,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00019E78);
 void func_0001AC50(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x1FD) = 0;
     M2C_FIELD(arg0, s8 *, 0x1FE) = 0;
-    _ZN3paf8PhWidget13UpdateCamerasEv();
+    ((paf::PhWidget *) arg0)->UpdateCameras();
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001AC74);

@@ -6,8 +6,7 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION >= 282
-Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *)this + 0x20), 0);
+Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), tex(0) {
     this->unk24 = arg2;
     this->unk1C = 0;
     func_00011ED4(this);
@@ -94,8 +93,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F84C);
 #endif
 
 #if FW_VERSION == 271
-Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x20), 0);
+Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), tex(0) {
     this->unk24 = arg2;
     this->unk1C = 0;
     func_00011ED4(this);
@@ -111,8 +109,7 @@ Class_000212C0::Class_000212C0(s32 arg1, s32 arg2) : Class_00022578(arg1), tex(0
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 271)
-Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1) {
-    _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_((s32*) ((u8 *) this + 0x24), 0);
+Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), tex(0) {
     this->unk28 = arg2;
     this->unk1C = 0;
     func_00011ED4(this);

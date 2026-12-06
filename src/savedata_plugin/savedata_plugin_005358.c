@@ -13,13 +13,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000054FC);
 
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 
+namespace paf {
+Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
+}
+
 extern "C" void func_00006080(s32 arg0, VWStr *arg1, s32 arg2) {
     u16 sp10[8];
-    s32 sp20[4];
     sce_paf_private_swprintf(sp10, 5, D_00021DF0, arg2);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(sp20, arg0, sp10, 0, 0, 0, 0, 0, 0, 0, 0);
-    *arg1 = *(VWStr *) sp20;
-    ((Str_000020C4 *) sp20)->~Str_000020C4();
+    Str_000020C4 s = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, 0, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = *(VWStr *) &s;
 }
 
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o) : ptr(o.ptr) {
@@ -69,7 +72,27 @@ extern "C" void func_000057D4(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005854);
+extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
+    switch (code) {
+    case 0x80101010:
+    case 0x80101011:
+    case 0x80101012:
+    case 0x80101013:
+    case 0x80101014:
+    case 0x80101015:
+    case 0x80102103:
+    case 0x80105002:
+    case 0x80105005:
+    case 0x80105008:
+    case 0x80105009:
+    case 0x80107005:
+    case 0x80107008:
+    case 0x80107009:
+        *out = 8;
+        return;
+    }
+    *out = 2;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000058E4);
 

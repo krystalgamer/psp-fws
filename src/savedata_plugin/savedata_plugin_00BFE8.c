@@ -255,20 +255,11 @@ void func_0000C898(s32 arg0) {
 }
 #endif
 
-void _ZN14Class_00022578C2Ei(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00022578;
-    func_0000F280(arg0);
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = -1;
-}
-
-void _ZN14Class_00022578C1Ei(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
-    arg0->unk0 = &D_00022578;
-    func_0000F280((Class_00022578*) arg0);
-    arg0->unk4 = arg1;
-    arg0->unk10 = -1;
-    arg0->unk14 = -1;
+Class_00022578::Class_00022578(s32 arg1) {
+    func_0000F280(this);
+    M2C_FIELD(this, s32 *, 4) = arg1;
+    M2C_FIELD(this, s32 *, 0x10) = -1;
+    M2C_FIELD(this, s32 *, 0x14) = -1;
 }
 
 Class_00022578::~Class_00022578() {

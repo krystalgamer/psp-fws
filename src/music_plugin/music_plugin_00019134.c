@@ -118,20 +118,11 @@ extern "C" void func_00019ADC_2(void *, void *) __asm__("func_00019ADC");
 extern "C" char D_0005CE80[];
 extern "C" char D_0005CE88[];
 
-extern "C" void func_00019658(char *arg0) {
+Class_0005CE98::Class_0005CE98() {
     s32 tmp;
-    *(s32 *) arg0 = (s32) &D_0005CE98;
-    func_00019ADC_2(arg0 + 0x808, &tmp);
-    sce_paf_private_strcpy(arg0 + 0x405, D_0005CE80);
-    sce_paf_private_strcpy(arg0 + 4, D_0005CE88);
-}
-
-extern "C" void func_000196B4(char *arg0) {
-    s32 tmp;
-    *(s32 *) arg0 = (s32) &D_0005CE98;
-    func_00019ADC_2(arg0 + 0x808, &tmp);
-    sce_paf_private_strcpy(arg0 + 0x405, D_0005CE80);
-    sce_paf_private_strcpy(arg0 + 4, D_0005CE88);
+    func_00019ADC_2((u8 *) this + 0x808, &tmp);
+    sce_paf_private_strcpy((char *) this + 0x405, D_0005CE80);
+    sce_paf_private_strcpy((char *) this + 4, D_0005CE88);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019658);
@@ -243,7 +234,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00019134", D_0005CE98);
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019E44);
 
 extern "C" char *func_0001B66C(void *, s32);
-extern "C" void func_0001B5D4(void *);
+extern "C" void _ZN14Class_0005CFA0D1Ev(void *);
 struct DirBuf34 {
     u8 path[0x410];
     u8 dirent[0x158];
@@ -255,38 +246,28 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
     func_0001B518(&b, (s32)(arg0 + 0xC));
     char *p = func_0001B66C(&b, arg1);
     if (p == 0) {
-        func_0001B5D4(&b);
+        _ZN14Class_0005CFA0D1Ev(&b);
         return 0x8000FFFF;
     }
     fd = sceIoDopen(p);
     if (fd < 0) {
-        func_0001B5D4(&b);
+        _ZN14Class_0005CFA0D1Ev(&b);
         return 0x80070005;
     }
     b.priv = 0;
     while (sceIoDread(fd, b.dirent) > 0) {
     }
     sceIoDclose(fd);
-    func_0001B5D4(&b);
+    _ZN14Class_0005CFA0D1Ev(&b);
     return 0;
 }
 
-void _ZN14Class_0005CF20C2Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005CF20;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    sce_paf_private_memset(arg0 + 0x14, 0, 0x41);
-}
-
-void _ZN14Class_0005CF20C1Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0005CF20;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    sce_paf_private_memset(arg0 + 0x14, 0, 0x41);
+Class_0005CF20::Class_0005CF20() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
+    M2C_FIELD(this, s32 *, 0xC) = 0;
+    M2C_FIELD(this, s32 *, 0x10) = 0;
+    sce_paf_private_memset((u8 *) this + 0x14, 0, 0x41);
 }
 
 Class_0005CF20::~Class_0005CF20() {

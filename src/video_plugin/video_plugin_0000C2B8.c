@@ -115,8 +115,31 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D030);
 #endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D0B4);
-
+#if FW_VERSION == 100
+struct Dev0D1FC;
+struct DevVt0D1FC { u8 p[0xAC]; s32 (*f0AC)(Dev0D1FC *); s32 (*f0B0)(Dev0D1FC *); u8 pB4[0x3C]; s32 (*f0F0)(Dev0D1FC *, s32); s32 (*f0F4)(Dev0D1FC *); s32 (*f0F8)(Dev0D1FC *, s32 *); s32 (*f0FC)(Dev0D1FC *); s32 (*f100)(Dev0D1FC *, s32); };
+struct Dev0D1FC { DevVt0D1FC *vt; };
+struct Ob0D1FC { u8 p0[8]; Dev0D1FC *dev; u8 pC[0x40]; s32 w4C; };
+extern "C" s32 func_0000D1FC(s32 p0, s32 p1, s32 a2, s32 p3, s32 a4) {
+    Ob0D1FC *o = (Ob0D1FC *)p0;
+    s32 *out = (s32 *)p1;
+    s32 *a3 = (s32 *)p3;
+    s32 r = 2;
+    Dev0D1FC *d = o->dev;
+    *out = o->w4C;
+    if (__builtin_expect(d != 0, 0) && d->vt->f0AC(d) == 0) {
+        r = o->dev->vt->f0F8(o->dev, a3);
+        if (r == 0 && *a3 != 2) {
+            r = o->dev->vt->f100(o->dev, a2);
+            if (r == 0) r = o->dev->vt->f0F0(o->dev, a4);
+        }
+        o->dev->vt->f0B0(o->dev);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D1FC);
+#endif
 
 s32 func_0000D30C(s32 *arg0) {
     s32 r = 2;
@@ -923,21 +946,14 @@ s32 func_0000FE78(s32 arg0) {
     var_v0 = D_00045A90;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000FF1C((s32 *) temp_v0, arg0);
+        _ZN14Class_00041F08C1Ei(temp_v0, arg0);
         D_00045A90 = temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
 }
 
-void func_0000FEDC(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00041E30, 0x1, 0x1);
-    a[0] = (s32)&D_00041F08;
-}
-
-void func_0000FF1C(s32 *a, s32 b) {
-    ((void (*)(s32, s32, s32, s32, s32))_ZN14Class_00042AE0C2Eiiii)((s32)a, b, (s32)&D_00041E30, 0x1, 0x1);
-    a[0] = (s32)&D_00041F08;
+Class_00041F08::Class_00041F08(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00041E30, 1, 1) {
 }
 
 void func_0000FF5C(void **a) { void **p = (void **)*a; M2C_FIELD(a, s32 *, 0x14) = 0; typedef void (*F)(void *); F f = (F)p[2]; f(a); }
@@ -1450,45 +1466,14 @@ s32 func_00011DE8(s32 arg0) {
     var_v0 = D_00045B04;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
-        func_00011EB4(temp_v0, arg0);
+        _ZN14Class_000426E8C1Ei(temp_v0, arg0);
         D_00045B04 = temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
 }
 
-extern "C" void func_00011E4C(s32 arg, s32 a) {
-    char *p = (char *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
-    register void *vt __asm__("$2") = &D_000426E8; /* stand-in */
-    register s32 m __asm__("$3") = -1; /* stand-in */
-    *(void **)p = vt;
-    *(s32 *)(p + 0x30) = m;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s32 *)(p + 0x2C) = 0;
-    *(u8 *)(p + 0x34) = 0;
-    *(u8 *)(p + 0x35) = 0;
-    *(u8 *)(p + 0x36) = 0;
-    *(s32 *)(p + 0x38) = 0;
-}
-
-extern "C" void func_00011EB4(s32 arg, s32 a) {
-    char *p = (char *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
-    register void *vt __asm__("$2") = &D_000426E8; /* stand-in */
-    register s32 m __asm__("$3") = -1; /* stand-in */
-    *(void **)p = vt;
-    *(s32 *)(p + 0x30) = m;
-    *(s32 *)(p + 0x20) = 0;
-    *(s32 *)(p + 0x24) = 0;
-    *(s32 *)(p + 0x28) = 0;
-    *(s32 *)(p + 0x2C) = 0;
-    *(u8 *)(p + 0x34) = 0;
-    *(u8 *)(p + 0x35) = 0;
-    *(u8 *)(p + 0x36) = 0;
-    *(s32 *)(p + 0x38) = 0;
+Class_000426E8::Class_000426E8(s32 arg1) : Class_00042AE0(arg1, (s32) &D_000421A0, 1, 2), unk20(0), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(0), unk35(0), unk36(0), unk38(0) {
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000421A0);
@@ -1868,80 +1853,7 @@ extern "C" void func_000138B4(W4 *s) {
     }
 }
 
-extern "C" void func_00013934(s32 arg, s32 a) {
-    Class_00042AC0 *p = (Class_00042AC0 *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
-    register void *vt __asm__("$2") = &D_00042AC0; /* stand-in */
-    *(void **)p = vt;
-    p->unk20 = 0;
-    p->unk24 = 0;
-    p->unk28 = 0;
-    p->unk2C = 0;
-    p->unk30 = 0;
-    p->unk34 = 0;
-    p->unk38 = 0;
-    p->unk3C = 0;
-    p->unk40 = 0;
-    p->unk44 = 0;
-    p->unk48 = 0;
-    p->unk4C = 0;
-    p->unk50 = 0;
-    p->unk54 = 0;
-    p->unk58 = 0;
-    p->unk5C = 0;
-    p->unk60 = 0;
-    p->unk64 = 0;
-    p->unk68 = 0;
-    p->unk6C = 0;
-    p->unk70 = 0;
-    p->unk74 = 0;
-    p->unk78 = 0;
-    p->unk7C = 0;
-    p->unk80 = 0;
-    p->unk84 = 0;
-    p->unk88 = 0;
-    p->unk8C = 0;
-    p->unk94 = 0;
-    p->unkB0 = 0;
-    p->unkB4 = 0;
-}
-
-extern "C" void func_000139F0(s32 arg, s32 a) {
-    Class_00042AC0 *p = (Class_00042AC0 *)arg;
-    _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
-    register void *vt __asm__("$2") = &D_00042AC0; /* stand-in */
-    *(void **)p = vt;
-    p->unk20 = 0;
-    p->unk24 = 0;
-    p->unk28 = 0;
-    p->unk2C = 0;
-    p->unk30 = 0;
-    p->unk34 = 0;
-    p->unk38 = 0;
-    p->unk3C = 0;
-    p->unk40 = 0;
-    p->unk44 = 0;
-    p->unk48 = 0;
-    p->unk4C = 0;
-    p->unk50 = 0;
-    p->unk54 = 0;
-    p->unk58 = 0;
-    p->unk5C = 0;
-    p->unk60 = 0;
-    p->unk64 = 0;
-    p->unk68 = 0;
-    p->unk6C = 0;
-    p->unk70 = 0;
-    p->unk74 = 0;
-    p->unk78 = 0;
-    p->unk7C = 0;
-    p->unk80 = 0;
-    p->unk84 = 0;
-    p->unk88 = 0;
-    p->unk8C = 0;
-    p->unk94 = 0;
-    p->unkB0 = 0;
-    p->unkB4 = 0;
+Class_00042AC0::Class_00042AC0(s32 arg1) : Class_00042AE0(arg1, (s32) &D_000427C0, 1, 3), unk20(0), unk24(0), unk28(0), unk2C(0), unk30(0), unk34(0), unk38(0), unk3C(0), unk40(0), unk44(0), unk48(0), unk4C(0), unk50(0), unk54(0), unk58(0), unk5C(0), unk60(0), unk64(0), unk68(0), unk6C(0), unk70(0), unk74(0), unk78(0), unk7C(0), unk80(0), unk84(0), unk88(0), unk8C(0), unk94(0), unkB0(0), unkB4(0) {
 }
 
 Class_00042AC0::~Class_00042AC0() {
@@ -1955,7 +1867,7 @@ s32 func_00013B44(s32 arg0) {
     var_v0 = D_00045B60;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0xC0)));
-        func_000139F0(temp_v0, arg0);
+        _ZN14Class_00042AC0C1Ei(temp_v0, arg0);
         D_00045B60 = temp_v0;
         var_v0 = temp_v0;
     }

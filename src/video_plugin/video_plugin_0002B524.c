@@ -26,7 +26,27 @@ void *** func_00025F44_a(...) __asm__("func_00025F44");
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B524);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B610);
+struct Item2B610 { s32 a, b, c, d; };
+struct Q2B610 { u8 p0[4]; s32 head; u8 p8[4]; s32 w0C; Item2B610 *buf; s32 tail; s32 cap; CMutex mtx; };
+extern "C" s32 func_0002B610(s32 a0, s32 *a1) {
+    Q2B610 *q = (Q2B610 *)a0;
+    Item2B610 *in = (Item2B610 *)a1;
+    q->mtx.Lock();
+    s32 r = 0;
+    s32 h = q->head;
+    s32 nh = h - 1;
+    if (nh != q->tail && (h != 0 || q->cap != 1)) {
+        q->head = nh;
+        r = 1;
+        if (nh < 0) q->head = q->cap - 1;
+        Item2B610 *e = (Item2B610 *)(q->head * 16 + (s32)q->buf);
+        *e = *in;
+        func_0002CA10(q->w0C, 1);
+    }
+    q->mtx.Unlock();
+    func_0002DAF4(1);
+    return r;
+}
 
 Class_00043FA8::~Class_00043FA8() {
     func_0002C9E4(M2C_FIELD(this, s32 *, 4));
@@ -69,74 +89,25 @@ void func_0002B9E8(s32 arg0, s32 arg1) {
 Class_00043FF0::~Class_00043FF0() {
 }
 
-void func_0002BA54(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_000440B8::Class_000440B8() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
 }
 
-void func_0002BA6C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-void func_0002BA84(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
+Class_000440B8::~Class_000440B8() {
+    if (M2C_FIELD(this, s32 *, 4) != 0) {
+        void *var_v0 = M2C_FIELD(this, void **, 8);
         if (var_v0 != NULL) {
+            void *temp_s0;
             do {
                 temp_s0 = M2C_FIELD(var_v0, void **, 8);
                 if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
+                    operator delete(var_v0);
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);
         }
     }
-}
-
-void _ZN14Class_000440B8D2Ev(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-
-void func_0002BB34(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION == 100
@@ -297,28 +268,14 @@ s32 func_0002C3F0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void func_0002C410(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C660((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_00044140::Class_00044140(const char *) {
+    func_0002C660((s32) this + 0xC);
+    M2C_FIELD(this, s32 *, 4) = 0;
 }
 
-void func_0002C448(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C660((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-void _ZN14Class_00044140C2Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C6B0((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-void _ZN14Class_00044140C1Ev(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C6B0((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+Class_00044140::Class_00044140() {
+    func_0002C6B0((s32) this + 0xC);
+    M2C_FIELD(this, s32 *, 4) = 0;
 }
 
 Class_00044140::~Class_00044140() {
@@ -342,24 +299,12 @@ s32 func_0002C61C(s32 arg0) {
     return func_0002D0C0(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void func_0002C638(M2C_UNK **arg0) {
-    *arg0 = &D_00044158;
-    func_0002CD0C((s32) ((u8 *) arg0 + 4));
+Class_00044158::Class_00044158() {
+    func_0002CD0C((s32) this + 4);
 }
 
-s32 func_0002C660(s32 arg0) {
-    (*(void **)(arg0)) = &D_00044158;
-    return func_0002CD0C(arg0 + 4);
-}
-
-void func_0002C688(M2C_UNK **arg0) {
-    *arg0 = &D_00044158;
-    func_0002CDCC((s32) ((u8 *) arg0 + 4));
-}
-
-s32 func_0002C6B0(s32 arg0) {
-    (*(void **)(arg0)) = &D_00044158;
-    return func_0002CDCC(arg0 + 4);
+Class_00044158::Class_00044158(const char *) {
+    func_0002CDCC((s32) this + 4);
 }
 
 Class_00044158::~Class_00044158() {

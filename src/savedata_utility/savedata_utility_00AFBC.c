@@ -283,9 +283,9 @@ Class_00025160::Class_00025160(s32 owner) {
 Class_00025160::~Class_00025160() {
 }
 
-void _ZN14Class_000251605ResetEv(void *self) {
-    M2C_FIELD(self, s32 *, 8) = 1;
-    M2C_FIELD(self, s32 *, 0xC) = 0;
+void Class_00025160::Reset() {
+    state = 1;
+    jobId = 0;
 }
 
 void func_0000B978(void *arg0, s32 arg1) {

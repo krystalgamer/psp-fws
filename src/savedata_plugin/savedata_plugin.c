@@ -5,6 +5,11 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
+namespace paf {
+Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
+                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
+}
+
 #if FW_VERSION == 100
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
@@ -3200,15 +3205,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007984);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00007984(void *arg0, void *arg1) {
-    s32 sp10;
     void **temp_a0;
 
     func_00010104(3, 1);
     func_000065FC(3);
     temp_a0 = M2C_FIELD(arg1, void ***, 0x1C);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
-    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 #endif
 
@@ -3218,25 +3221,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00008C48);
 
 #if FW_VERSION >= 350
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1) {
-    M2C_UNK sp10;
 
     func_00010104(3, 1);
     func_0000767C(3);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_00010184((struct Unk_func_00010184_0 *) arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
-    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1) {
-    M2C_UNK sp10;
 
     func_00010104(3, 1);
     func_0000767C(3);
-    _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_(&sp10, ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) ((s32) ((paf::View *) (arg1->unk4))->paf::View::GetString((char const*) (&D_00022270))), 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_00010184(arg1->unk1C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00008F6C, 5, 0, (s32) arg1);
-    ((Str_000020C4 *) ((s32) &sp10))->~Str_000020C4();
 }
 #endif
 

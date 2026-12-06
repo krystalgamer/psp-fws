@@ -338,8 +338,39 @@ s32 func_00044204(s32 a, s32 b, s32 *out) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E278);
+#if FW_VERSION == 100
+extern "C" void func_0005E398(s32 a0) {
+    char *arg0 = (char *)a0;
+    s32 *temp_a0;
+    s32 *temp_a0_2;
 
+    M2C_FIELD(arg0, s32 *, 0) = 8;
+    if (M2C_FIELD(arg0, s32 *, 0xC) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xC) = 0x5C;
+        M2C_FIELD(arg0, s32 *, 0) = 0x64;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
+        func_0004447C(a0 + 0x7C);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x7C));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x98) != 0) {
+        func_0005E520(a0 + 0x98);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x98));
+    }
+    temp_a0 = M2C_FIELD(arg0, s32 **, 0x28C);
+    if (__builtin_expect(temp_a0 != NULL, 0)) {
+        func_00044448(temp_a0);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + *M2C_FIELD(arg0, s32 **, 0x28C));
+    }
+    temp_a0_2 = M2C_FIELD(arg0, s32 **, 0x288);
+    if (__builtin_expect(temp_a0_2 != NULL, 0)) {
+        func_0005E964(temp_a0_2);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + *M2C_FIELD(arg0, s32 **, 0x288));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E398);
+#endif
 
 void func_00044448(void *arg0) {
     s32 temp_v1;
@@ -384,11 +415,41 @@ void func_0005E520(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + temp_v0);
     }
 }
+#if FW_VERSION == 100
+void func_0005E5BC(s32 a0) {
+    char *arg0 = (char *)a0;
+    s32 *temp_a0;
 
+    M2C_FIELD(arg0, s32 *, 0) = 8;
+    if (M2C_FIELD(arg0, s32 *, 8) != 0) {
+        M2C_FIELD(arg0, s32 *, 8) = 0x14;
+        M2C_FIELD(arg0, s32 *, 0) = 0x1C;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x1C) = 0x10;
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + 0x10);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
+        func_0005EA5C(a0 + 0x2C);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x2C));
+    }
+    temp_a0 = M2C_FIELD(arg0, s32 **, 0x158);
+    if (__builtin_expect(temp_a0 == NULL, 1)) {
+        if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+            func_0005E698(a0 + 0x4C);
+            M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 0x4C));
+        }
+    } else {
+        func_0005E698(temp_a0);
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + *M2C_FIELD(arg0, s32 **, 0x158));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_0005E5BC);
+#endif
 
 void func_0005E698(void *arg0) {
-    func_0003EB88();
+    func_0003EB88(arg0);
     if (M2C_FIELD(arg0, s32 *, 8) != 0) {
         func_000446AC(arg0 + 8);
         M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8));

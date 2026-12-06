@@ -359,6 +359,7 @@ public:
 /* vtable _ZTV14Class_00041F08 is data (vptr = label - 8 + 8) */
 class Class_00041F08 : public Class_00042AE0 {
 public:
+    Class_00041F08(s32 arg1);
     virtual ~Class_00041F08();
 };
 #endif
@@ -383,6 +384,17 @@ public:
 /* vtable _ZTV14Class_000426E8 is data (vptr = label - 8 + 8) */
 class Class_000426E8 : public Class_00042AE0 {
 public:
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 pad37;
+    s32 unk38;
+    Class_000426E8(s32 arg1);
     virtual ~Class_000426E8();
 };
 #endif
@@ -552,9 +564,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* intrusive list head: unk4 = count, unk8 = first node (node->next at 8); members stay M2C_FIELD
+   because the derived classes' pads start at 4 */
 class Class_000440B8 {
 public:
+    Class_000440B8();
     virtual ~Class_000440B8();
 };
 #endif
@@ -600,6 +614,7 @@ public:
 class Class_00044140 {
 public:
     Class_00044140();
+    Class_00044140(const char *);
 #if FW_VERSION == 100
     virtual void v0() {}
     virtual ~Class_00044140();
@@ -647,6 +662,8 @@ public:
 /* vtable _ZTV14Class_00044158 is data (vptr = label - 8 + 8) */
 class Class_00044158 {
 public:
+    Class_00044158();
+    Class_00044158(const char *);
     virtual ~Class_00044158();
 };
 #endif
@@ -886,6 +903,7 @@ public:
 /* vtable _ZTV14Class_00044E20 is data (vptr = label - 8 + 8) */
 class Class_00044E20 : public Class_00042AE0 {
 public:
+    Class_00044E20(s32 arg1);
     virtual ~Class_00044E20();
 };
 #endif
@@ -1534,7 +1552,7 @@ extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
 extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
-extern "C" s32 func_00014BA4(s32);
+extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
 extern "C" void func_00011D70(void);
 extern "C" void func_00016924(void);
@@ -1549,17 +1567,17 @@ extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
 extern "C" s32 func_00010F58(s32, s32);
 
-extern "C" s32 func_00014BA4(s32);
+extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
 extern "C" void func_00011D70(void);
 extern "C" void func_00016924(void);
 
-extern "C" s32 func_00014BA4(s32);
+extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
 extern "C" void func_00011D70(void);
 extern "C" void func_00016924(void);
 
-extern "C" s32 func_00014BA4(s32);
+extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
 extern "C" void func_00011D70(void);
 extern "C" void func_00016924(void);
@@ -1572,7 +1590,7 @@ extern "C" void func_00034218(s32, s32);
 extern "C" void func_000346C4(s32, s32);
 extern "C" void _ZN14Class_00044E58C1Ei(s32, s32);
 
-extern "C" s32 func_00014BA4(s32);
+extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
 extern "C" void func_00011D70(void);
 extern "C" void func_00016924(void);
@@ -1589,7 +1607,7 @@ extern "C" void func_000350D0(s32);
 
 extern "C" void func_000350D0(s32);
 
-extern "C" s32 func_00014BA4(s32);
+extern "C" void func_00014BA4(s32);
 extern "C" void func_000114F0(void);
 extern "C" void func_00011D70(void);
 extern "C" void func_00016924(void);
@@ -1708,7 +1726,7 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" void func_0002B610(s32, s32 *);
+extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
@@ -1720,7 +1738,7 @@ extern "C" void func_0002D828(s32);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" void func_0002B610(s32, s32 *);
+extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
@@ -1732,7 +1750,7 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" void func_0002B610(s32, s32 *);
+extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
@@ -2534,6 +2552,9 @@ void _ZN14Class_00042738D2Ev(void *arg0);
 void _ZN14Class_00042760D0Ev(s32 **arg0);
 void _ZN14Class_00042760D1Ev(s32 **arg0);
 void _ZN14Class_00042AC0C1Ei(s32 arg0, s32 arg1);
+void _ZN14Class_000426E8C1Ei(s32 arg0, s32 arg1);
+void _ZN14Class_00041F08C1Ei(s32 arg0, s32 arg1);
+void _ZN14Class_00044E20C1Ei(s32 arg0, s32 arg1);
 void _ZN14Class_00042AC0D0Ev(s32 **arg0);
 void _ZN14Class_00042AC0D1Ev(s32 **arg0);
 void _ZN14Class_00042AC0D2Ev(s32 **arg0);
@@ -2567,9 +2588,12 @@ void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00043FD0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000440B8D2Ev(void *arg0);
-void _ZN14Class_00044140C1Ev(void *arg0);
-void _ZN14Class_00044140C2Ev(void *arg0);
+void func_0002BA54(void *arg0);
+void func_0002BA6C(void *arg0);
+void func_0002BA84(void *arg0);
+void func_0002BB34(void *arg0);
+void _ZN14Class_000440B8C1Ev(void *arg0);
+void _ZN14Class_000440B8D1Ev(void *arg0);
 void _ZN14Class_00044140D1Ev(void *arg0);
 void _ZN14Class_00044140D2Ev(void *arg0);
 void _ZN14Class_00044158D0Ev(void *arg0);
@@ -3762,11 +3786,7 @@ void func_0002B9E8(s32 arg0, s32 arg1);
 void func_0002BA0C(s32 **arg0);
 void func_0002BA1C(s32 **arg0);
 void func_0002BA2C(s32 **arg0);
-void func_0002BA54(void *arg0);
-void func_0002BA6C(void *arg0);
-void func_0002BA84(void *arg0);
 void func_0002BADC(void *arg0);
-void func_0002BB34(void *arg0);
 extern "C" void **func_0002BC30(u8 *l, s32 i);
 s32 func_0002BE1C(s32, s32);
 s32 func_0002C0E8(s32, s32, s32);

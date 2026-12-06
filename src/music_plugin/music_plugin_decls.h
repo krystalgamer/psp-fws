@@ -195,6 +195,11 @@ public:
 /* vtable _ZTV14Class_0005E058 is data (vptr = label - 8 + 8) */
 class Class_0005E058 : public Class_0005E038_2 {
 public:
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_0005E058();
     virtual ~Class_0005E058();
 };
 #endif
@@ -680,6 +685,16 @@ public:
 };
 #endif
 
+#if FW_VERSION == 100 && defined(__cplusplus)
+/* vtable _ZTV14Class_0005CFA0: path buffer with a heap pointer at 0x408 */
+class Class_0005CFA0 {
+public:
+    u8 buf[0x404];
+    char *unk408;
+    virtual ~Class_0005CFA0();
+};
+#endif
+
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005F658 is data (vptr = label - 8 + 8) */
 class Class_0005F658 : public Class_0005FD70 {
@@ -750,6 +765,7 @@ public:
 /* vtable _ZTV16Class_00060540_2 is data (vptr = label - 8 + 8) */
 class Class_00060540_2 {
 public:
+    Class_00060540_2();
     virtual ~Class_00060540_2();
 };
 #endif
@@ -888,6 +904,7 @@ public:
 /* vtable _ZTV14Class_00060C38 is data (vptr = label - 8 + 8) */
 class Class_00060C38 {
 public:
+    Class_00060C38();
     virtual ~Class_00060C38();
 };
 #endif
@@ -2824,6 +2841,7 @@ class Class_0005CE98 {
 public:
     u8 pad4[0x804];
     Arr_00019AEC unk808;
+    Class_0005CE98();
     virtual ~Class_0005CE98();
 };
 #endif
