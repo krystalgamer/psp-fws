@@ -6067,60 +6067,15 @@ s32 func_0002C3F0(s32 arg0, s32 arg1) {
     return 0;
 }
 #endif
-#if FW_VERSION >= 150 && FW_VERSION < 271
-void func_0002C410(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C660((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 271
+Class_00044140::Class_00044140(const char *) {
+    func_0002C660((s32) this + 0xC);
+    M2C_FIELD(this, s32 *, FW_VERSION == 103 ? 4 : 8) = 0;
 }
-#endif
-#if FW_VERSION == 103
-void func_0002C410(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C660((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-#if FW_VERSION >= 150 && FW_VERSION < 271
-void func_0002C448(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C660((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-#if FW_VERSION == 103
-void func_0002C448(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C660((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-#if FW_VERSION >= 150 && FW_VERSION < 271
-void func_0002C480(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C6B0((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-#if FW_VERSION == 103
-void func_0002C480(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C6B0((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-#if FW_VERSION >= 150 && FW_VERSION < 271
-void func_0002C4B8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C6B0((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-#if FW_VERSION == 103
-void func_0002C4B8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00044140;
-    func_0002C6B0((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+
+Class_00044140::Class_00044140() {
+    func_0002C6B0((s32) this + 0xC);
+    M2C_FIELD(this, s32 *, FW_VERSION == 103 ? 4 : 8) = 0;
 }
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 260

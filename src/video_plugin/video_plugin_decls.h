@@ -614,6 +614,7 @@ public:
 class Class_00044140 {
 public:
     Class_00044140();
+    Class_00044140(const char *);
 #if FW_VERSION == 100
     virtual void v0() {}
     virtual ~Class_00044140();
@@ -2593,8 +2594,6 @@ void func_0002BA84(void *arg0);
 void func_0002BB34(void *arg0);
 void _ZN14Class_000440B8C1Ev(void *arg0);
 void _ZN14Class_000440B8D1Ev(void *arg0);
-void _ZN14Class_00044140C1Ev(void *arg0);
-void _ZN14Class_00044140C2Ev(void *arg0);
 void _ZN14Class_00044140D1Ev(void *arg0);
 void _ZN14Class_00044140D2Ev(void *arg0);
 void _ZN14Class_00044158D0Ev(void *arg0);
