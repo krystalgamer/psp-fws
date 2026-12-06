@@ -3372,7 +3372,7 @@ void func_000175FC(void);
 void func_00017604(struct Unk_func_00017604_0 *arg0, s8 arg1);
 s32 func_0001760C(struct Unk_func_0001760C_0 *arg0);
 M2C_UNK *func_00017614(void);
-s32 func_00017620(void);
+void *func_00017620(s32 size);
 s32 func_0001764C(void);
 void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);

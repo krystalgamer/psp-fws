@@ -2294,7 +2294,37 @@ s32 func_00002860(void *self)
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern const float D_0001F4A4;
+extern const float D_0001F4A8;
+s32 func_00002910(void *self, s32 a, s32 b) {
+    Sd2738 *o = (Sd2738 *) self;
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    XmL2738 *l = o->unk38;
+    s32 n = func_00008F10(o->unk28);
+    l->SetItemNum(n);
+    XmL2738 *w2 = o->unk38;
+    w2->ShowFade(D_0001F4A4, 1, 0);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) o->unk1C)[9])(o->unk1C);
+    paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_00024494);
+    if (__builtin_expect(pg != 0, 0)) {
+        pg->KillTimerCB(0x32);
+        pg->SetInterval(0x32, D_0001F4A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002A50, o);
+    }
+    func_000142C4(3, 1);
+    o->unk58 = 4;
+    return 0;
+}
+
+extern const float D_0001F4A4 = 200.0f;
+extern const float D_0001F4A8 = 16.0f;
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002910);
+#endif
 
 void func_00002A50(paf::PhWidget *h, s32 a, s32 b, void *o) {
     void *p = M2C_FIELD(o, void **, 0x20);
