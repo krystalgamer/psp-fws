@@ -7208,7 +7208,7 @@ s32 func_0003E788(void *arg0, s32 *arg1);
 s32 func_0003EB78(s32 arg0);
 s32 func_0003EB88(void *);
 s32 func_0003ED44(s32 a, s32 *b);
-s32 func_0003F09C(s32, s32, s32);
+void func_0003F09C(s32, s32, s32);
 void func_0003F1A8(struct Unk_func_0003F1A8_0 *arg0, M2C_UNK arg1);
 void func_0003F1F0(struct Unk_func_0003F1F0_0 *arg0, s32 arg1);
 void func_0003F2F8(struct Unk_func_0003F2F8_0 *arg0, s32 arg1);
