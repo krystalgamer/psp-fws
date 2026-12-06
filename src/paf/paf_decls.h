@@ -8487,7 +8487,7 @@ M2C_UNK func_0006A618(s32);
 void func_0006A634(void);
 void func_0006A650(void);
 void func_0006A66C(void);
-void func_0006A688(void);
+s32 func_0006A688(const void *a, const void *b, s32 n);
 s32 func_0006A6BC(s32 arg0);
 s32 func_0006A6CC(s32 arg0);
 M2C_UNK *func_0006B018(void);
@@ -10972,7 +10972,7 @@ M2C_UNK sce_paf_private_malloc2(...);
 #endif
 M2C_UNK sce_paf_private_memalign(M2C_UNK, s32);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_memcmp(...);
+s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n);
 #endif
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_memcpy(...);

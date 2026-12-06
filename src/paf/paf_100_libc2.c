@@ -5,7 +5,14 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_100_libc2", sce_paf_private_memcmp);
+extern "C" s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n) {
+    const unsigned char *p = (const unsigned char *)a, *q = (const unsigned char *)b;
+    for (; n > 0; n--, p++, q++) {
+        int lt = *p < *q;
+        if (*p != *q) return -lt | 1;
+    }
+    return 0;
+}
 
 extern "C" void *func_00150844(void *d, const void *s, int n);
 extern "C" void *memcpy_d(void *d, const void *s, int n) __asm__("sce_paf_private_memcpy");

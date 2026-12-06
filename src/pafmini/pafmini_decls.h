@@ -8051,7 +8051,7 @@ void func_000ED3D0(s32 arg0, s32 arg1);
 void func_000EECCC(void);
 s32 *func_000EF43C(void);
 void *func_000EFE8C(const void *s, s32 c, s32 n);
-void func_000F0050(void);
+int func_000F0050(const void *a, const void *b, s32 n);
 void func_000F006C(const void *src, void *dst, s32 n);
 s32 func_000F048C(void);
 void func_000F0914(void *arg0);
@@ -8078,7 +8078,7 @@ void fwrite(void);
 M2C_UNK *get_crc_table(void);
 M2C_UNK inflateReset(s32);
 void malloc(void);
-void memcmp(void);
+int memcmp(const void *a, const void *b, s32 n);
 void memcpy(void);
 void memset(void);
 s32 module_start(void);
@@ -8329,7 +8329,7 @@ M2C_UNK sce_paf_private_malloc2(...);
 #endif
 M2C_UNK sce_paf_private_memalign(M2C_UNK, s32);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_memcmp(...);
+int sce_paf_private_memcmp(const void *a, const void *b, s32 n);
 #endif
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_memcpy(...);
