@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -fno-merge-constants */
 #include "common.h"
 #include "paf_decls.h"
 
@@ -928,7 +929,35 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103ED4);
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7158);
 
+#if FW_VERSION == 100
+extern char D_0019C050[];
+extern M2C_UNK D_00199C78;
+struct SpM { void *vt; u8 pad[0x60]; s32 *surf; u8 rest[0x3C0 - 0x68]; };
+struct Dm_8CAB4 { void *vt; s32 id; void *vt8; u8 pad[0x20 - 0xC]; SpM a; SpM b; SpM c; };
+static inline void dtor_8CAB4(SpM *m, s32 **pp) {
+    m->vt = D_001990E8;
+    s32 *p = *pp;
+    if (p != 0) {
+        s32 c = p[1] - 1;
+        p[1] = c;
+        if (c <= 0) {
+            void **vt = *(void ***) p;
+            ((void (*)(void *)) vt[1])(p);
+        }
+    }
+    m->vt = &D_00199128;
+}
+extern "C" void func_000A72D0(Dm_8CAB4 *self) {
+    self->vt = D_0019C050;
+    dtor_8CAB4(&self->c, &self->c.surf);
+    dtor_8CAB4(&self->b, &self->b.surf);
+    dtor_8CAB4(&self->a, &self->a.surf);
+    self->vt = &D_00199C78;
+    self->vt8 = &D_0016EE58;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A72D0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -937,9 +966,32 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103FE4);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001041A0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_001042C8(Dm_8CAB4 *self) {
+    self->vt = D_0019C050;
+    dtor_8CAB4(&self->c, &self->c.surf);
+    dtor_8CAB4(&self->b, &self->b.surf);
+    dtor_8CAB4(&self->a, &self->a.surf);
+    self->vt = &D_00199C78;
+    self->vt8 = &D_0016EE58;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001042C8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_001043F0(Dm_8CAB4 *self) {
+    self->vt = D_0019C050;
+    dtor_8CAB4(&self->c, &self->c.surf);
+    dtor_8CAB4(&self->b, &self->b.surf);
+    dtor_8CAB4(&self->a, &self->a.surf);
+    self->vt = &D_00199C78;
+    self->vt8 = &D_0016EE58;
+    _ZdlPv((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001043F0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000A7A94(void *);
@@ -1055,7 +1107,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001048B8);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
 
+#if FW_VERSION == 100
+extern "C" void func_000A7A94(void *);
+extern "C" s32 func_00104D9C(s32);
+extern "C" void func_00104AE8(char *self, vec4 *v) {
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x20, 0x12, v);
+    char *q = self + 0x3E0;
+    vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(q, 0x12, &r);
+    func_000A7A94(self);
+    func_00104D9C((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104AE8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void sceGumTranslate(void *);
@@ -1082,7 +1147,24 @@ void func_00104C54(void *arg0, float fparg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_000A7A94(void *s) {
+    char *self = (char *) s;
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xB64);
+    if (fl & 1) *(float *) (self + 0xB70) = sz.x * 0.5f;
+    else if (fl & 2) *(float *) (self + 0xB70) = -sz.x * 0.5f;
+    if (fl & 0x20) *(float *) (self + 0xB74) = sz.y * 0.5f;
+    else if (fl & 0x10) *(float *) (self + 0xB74) = -sz.y * 0.5f;
+    if (fl & 0x200) *(float *) (self + 0xB78) = sz.z * 0.5f;
+    else if (fl & 0x100) *(float *) (self + 0xB78) = -sz.z * 0.5f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C7C);
 #endif

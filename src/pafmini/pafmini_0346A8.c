@@ -1073,6 +1073,48 @@ void func_0003D5A4(struct Unk_func_0003D5A4_0 *arg0, s32 *arg1, s32 arg2) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim11SetupMatrixEPKNS_8PhWidgetE);
+#elif FW_VERSION == 100
+extern "C" void sceGumLoadMatrix(void *);
+extern "C" void sceGumTranslate(void *);
+extern "C" void sceGumScale(void *);
+extern "C" void sceGumStoreMatrix(void *);
+extern "C" s32 func_000559E8(char *self, char *parent) {
+    if ((*(u32 *) (self + 4) & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
+        sceGumLoadMatrix(self + 0x70);
+        return 0;
+    }
+    vec4 t = *(vec4 *) (self + 0x20);
+    vec4 s;
+    s = *(vec4 *) (self + 0x30);
+    s32 *res = *(s32 **) (self + 0x64);
+    s32 fl;
+    if (res != 0) {
+        fl = *(s32 *) (self + 0x60);
+        s32 hi = fl >> 16;
+        if (hi & 0x10) s.x = (float) res[6];
+        if (hi & 0x20) s.y = (float) res[7];
+    } else {
+        fl = *(s32 *) (self + 0x60);
+    }
+    s32 m = *(s32 *) (self + 0xB0);
+    if (m != 0 && m != 2) {
+        float tmp = s.x;
+        s.x = s.y;
+        s.y = tmp;
+    }
+    s32 lo = fl & 0xFFFF;
+    if (fl & 1) t.x += s.x * 0.5f;
+    else if (fl & 2) t.x -= s.x * 0.5f;
+    if (lo & 0x20) t.y += s.y * 0.5f;
+    else if (lo & 0x10) t.y -= s.y * 0.5f;
+    if (lo & 0x200) t.z += s.z * 0.5f;
+    else if (lo & 0x100) t.z -= s.z * 0.5f;
+    sceGumTranslate(&t);
+    sceGumScale(&s);
+    sceGumStoreMatrix(self + 0x70);
+    *(u32 *) (self + 4) &= 0xFDFA3FFF;
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000559E8);
 #endif
