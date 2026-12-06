@@ -195,6 +195,13 @@ public:
     void RemoveChild(const PhWidget*);
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
+#if FW_VERSION == 100 && defined(PAF_WIDGET_DATA)   /* opt-in: derived classes declare their members after 0x330 */
+    u8 handlerData[0x10];       /* 0x04: PhHandler members */
+    u32 flags;                  /* 0x14 */
+    u8 unk18[0x1E8 - 0x18];
+    PhAppear *appear;           /* 0x1E8 */
+    u8 unk1EC[0x330 - 0x1EC];
+#endif
 };
 
 class View {
