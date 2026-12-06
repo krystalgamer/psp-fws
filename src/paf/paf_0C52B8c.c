@@ -755,5 +755,4 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_000C84B4);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", scePaf_DDA68BE8);
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8c", _ZN3paf9PhHandler11KillTimerCBEi);
 #endif

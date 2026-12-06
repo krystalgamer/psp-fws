@@ -94,7 +94,7 @@ segments:
       - [0x54530, c, pafmini_0346A8]
       - [0x59040, c, pafmini_0346A8b]
       - [0x59110, c, pafmini_0346A8c]
-      - [0x5BC40, c, pafmini_100_IsTimerCB]
+      - [0x5BB78, c, pafmini_100_IsTimerCB]
       - [0x5BCA4, c, pafmini_100_5BC24]
       - [0x60DA4, c, pafmini_00049D40]
       - [0x6262C, c, pafmini_04B644]

@@ -743,6 +743,4 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00043DB4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", scePaf_DDA68BE8);
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", _ZN3paf9PhHandler11KillTimerCBEi);
-
 #endif

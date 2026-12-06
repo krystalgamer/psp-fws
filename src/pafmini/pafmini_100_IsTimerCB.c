@@ -15,6 +15,49 @@ struct PafTIter {
     PafTIter(PafTIter const &o) : p(o.p) {}
 };
 
+extern "C" void func_00044880(PafTIter *out, void *list, PafTIter *it);
+
+int paf::PhHandler::KillTimerCB(int id) {
+    int r = 0;
+    if ((*(u16 *) ((u8 *) this + 0x12) & 1) == 0) {
+        if (id == 0x1000007) {
+            id = 0x1000006;
+        }
+        PafTNode *head = *(PafTNode **) ((u8 *) this + 0x1A0);
+        void *lst = (u8 *) this + 0x1A0;
+        PafTIter first;
+        first.p = head;
+        for (;;) {
+            PafTIter cur(first);
+            PafTNode *nx = cur.p->next;
+            first.p = nx;
+            PafTIter last;
+            last.p = head->prev;
+            if (cur.p == last.p) {
+                r = 0;
+                break;
+            }
+            if (id == nx->id) {
+                if (__builtin_expect(nx == *(PafTNode **) ((u8 *) this + 0x1AC), 1)) {
+                    PafTIter out;
+                    PafTIter it;
+                    it.p = nx;
+                    func_00044880(&out, lst, &it);
+                    *(PafTNode **) ((u8 *) this + 0x1AC) = out.p;
+                } else {
+                    PafTIter out;
+                    PafTIter it;
+                    it.p = nx;
+                    func_00044880(&out, lst, &it);
+                }
+                r = 1;
+                break;
+            }
+        }
+    }
+    return r;
+}
+
 int paf::PhHandler::IsTimerCB(int id) {
     int r;
     PafTNode *head;

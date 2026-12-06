@@ -1167,6 +1167,7 @@ public:
     s32 LineDown(unsigned int);
     void SetPrivateSurfacePool(paf::SurfacePool*);
     void SetSize(float, float, float);
+    void SetVScroll(paf::PhScroll*);
 };
 }
 namespace paf {
