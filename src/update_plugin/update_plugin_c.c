@@ -8,11 +8,11 @@
 INCLUDE_RODATA("nonmatchings/update_plugin_c", D_00007C68);
 
 // symbol: func_000058D8
-s32 UpdCheckFile(UpdApp *app) {
+s32 func_000058D8(UpdApp *app) {
     char name[0x100];
 
     sce_paf_private_memset(name, 0, sizeof(name));
-    UpdMakeTempDir(app, name);
+    func_00005F34(app, name);
     UpdStrLocal root(D_00007C68);
     VStr sub(name);
     VStr dir(app->unk50);
@@ -21,7 +21,7 @@ s32 UpdCheckFile(UpdApp *app) {
     s32 fd = sceIoDopen(D_00007C88);
     sceIoDclose(fd);
     if (fd < 0) {
-        UpdMkdirs(app, (dir + D_00007C84).buf);
+        func_00005E1C(app, (dir + D_00007C84).buf);
     } else {
         sceIoRename(D_00007C88, name);
     }
@@ -100,7 +100,7 @@ void func_00004184(void) {
 }
 
 // symbol: func_00005F34
-void UpdMakeTempDir(UpdApp *app, char *name) {
+void func_00005F34(UpdApp *app, char *name) {
     bool renamed = false;
 
     sce_paf_private_strcpy(name, "_UPDATE");

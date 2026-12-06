@@ -1003,7 +1003,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_000005AC);
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 // symbol: func_000003D4
-void UpdCancel(s32 arg) {
+void func_000003D4(s32 arg) {
     UpdApp *app = func_00005364();
     paf::PhWidget *w;
 
@@ -1071,7 +1071,7 @@ void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         {
             paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
             UpdWStrLocal s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
-            sceVshCommonGui_1A6F3382(plane, &s.str, 0, (void (*)(s32, s32 *)) UpdCancel, 0, 1, 0);
+            sceVshCommonGui_1A6F3382(plane, &s.str, 0, (void (*)(s32, s32 *)) func_000003D4, 0, 1, 0);
         }
         app->unk6C = 1;
     }
@@ -1243,7 +1243,7 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00000E3C);
 
 #if FW_VERSION == 100
 // symbol: func_00000A78
-void UpdShowSize(paf::PhWidget *w) {
+void func_00000A78(paf::PhWidget *w) {
     u16 buf[8];
     u32 c0, c1, c2, c3;
     UpdApp *app = func_00005364();
@@ -1279,7 +1279,7 @@ void UpdShowSize(paf::PhWidget *w) {
 #if FW_VERSION < 150
 #if FW_VERSION == 100
 // symbol: func_00000C3C
-void UpdOnNetconf(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     if ((e->unk8 >> 8) & 0x80) {
         return;
     }
@@ -1507,7 +1507,7 @@ s32 UpdDownloadJob(void *arg) {
     s32 info;
     UpdApp *app = func_00005364();
     s32 remain = app->unk44;
-    s32 type = UpdCheckFile(app);
+    s32 type = func_000058D8(app);
     s32 total = remain;
 
     if (type != 0) {
