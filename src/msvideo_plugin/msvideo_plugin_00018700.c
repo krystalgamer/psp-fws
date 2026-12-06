@@ -2654,80 +2654,32 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024E34);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024E58);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00024E58(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025134((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_000644C0::Class_000644C0(const char *) {
+    func_00025134((s32) this + 0xC);
 #if FW_VERSION == 103
-void func_00024E58(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025134((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 4) = 0;
+#else
+    this->unk8 = 0;
+#endif
+}
+
+Class_000644C0::Class_000644C0() {
+    func_00025184((s32) this + 0xC);
+#if FW_VERSION == 103
+    M2C_FIELD(this, s32 *, 4) = 0;
+#else
+    this->unk8 = 0;
+#endif
 }
 #endif
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024E98);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00024E98(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025134((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00024E98(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025134((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024ED8);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00024ED8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025184((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00024ED8(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025184((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-#endif
-
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00024F18);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00024F18(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025184((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00024F18(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000644C0;
-    func_00025184((s32) (arg0 + 0xC));
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
