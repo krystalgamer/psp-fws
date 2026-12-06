@@ -323,7 +323,25 @@ int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
     return 1;
 }
 
+#if FW_VERSION == 100
+extern "C" paf::PhWidget *func_00052A78(paf::PhWidget *w, paf::PhWidget *f, int a);
+
+int paf::PhWidget::ReleaseFocus(bool force) {
+    paf::PhWidget *f = (paf::PhWidget *) D_000E1788;
+    int r;
+    if (f == 0) {
+        r = -1;
+    } else if (f == this || (__builtin_expect(force, 1) && f == func_00052A78(this, f, 0))) {
+        paf::PhEvent ev(0x82, 0x100000, 0, 0, 0, 0, 0);
+        r = M2C_FIELD(*(void **) f, int (**)(void *, paf::PhEvent *), 0x14)(f, &ev);
+    } else {
+        r = -1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget12ReleaseFocusEb);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054964);
 
