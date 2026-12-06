@@ -249,7 +249,7 @@ extern const float k_6AF3C __asm__("D_001065B8");
 struct V6AF3C { float x, y, z, w; };
 extern "C" void func_0006AF3C(void ***self, float a, float b);
 extern "C" void func_0006AF3C(void ***self, float a, float b) {
-    register void **vt __asm__("$8") = *self;
+    void **vt = *self;
     float one = k_6AF3C;
     V6AF3C v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, V6AF3C *)) vt[0xC4 / 4])(self, 0x100000B, a, b, 4, &v);

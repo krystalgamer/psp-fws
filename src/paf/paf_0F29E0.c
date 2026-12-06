@@ -702,7 +702,7 @@ extern const float k_F535C __asm__("D_0012FAF8");
 struct VF535C { float x, y, z, w; };
 extern "C" void func_000F535C(void ***self, float a, float b);
 extern "C" void func_000F535C(void ***self, float a, float b) {
-    register void **vt __asm__("$8") = *self;
+    void **vt = *self;
     float one = k_F535C;
     VF535C v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, VF535C *)) vt[0xC4 / 4])(self, 0x100000B, a, b, 4, &v);

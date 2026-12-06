@@ -1547,7 +1547,6 @@ extern "C" float func_000C9A10(char *p) {
         f = *(float *)(*(char **)(p + 0xEC) + 0x54);
         v[1] = f;
     }
-    __asm__ volatile("" : : "r"(v));
     return f;
 }
 #else

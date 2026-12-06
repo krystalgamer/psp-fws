@@ -876,7 +876,7 @@ extern "C" void func_0003D0D4(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        void **vt = (void **) *p;
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_000FF5D8;
@@ -893,7 +893,7 @@ extern "C" void func_0003D130(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        void **vt = (void **) *p;
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_000FF5D8;
@@ -910,7 +910,7 @@ extern "C" void func_0003D18C(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_000FF7CC;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        void **vt = (void **) *p;
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_000FF5D8;
@@ -944,7 +944,7 @@ extern "C" void func_0003D304(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        void **vt = (void **) *p;
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_000FF5D8;
@@ -961,7 +961,7 @@ extern "C" void func_0003D360(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        void **vt = (void **) *p;
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_000FF5D8;
@@ -978,7 +978,7 @@ extern "C" void func_0003D3BC(void *arg0) {
     void **p = M2C_FIELD(arg0, void ***, 0xC);
     *(M2C_UNK **) arg0 = &D_000FF7B0;
     if (__builtin_expect(p != NULL, 0)) {
-        register void **vt __asm__("$2") = (void **) *p;
+        void **vt = (void **) *p;
         ((void (*)(void *)) vt[3])(p);
     }
     *(M2C_UNK **) arg0 = &D_000FF5D8;

@@ -510,7 +510,7 @@ extern "C" void func_000C2D2C(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -531,7 +531,7 @@ extern "C" void func_000C2D98(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -553,7 +553,7 @@ extern "C" void func_000C2E0C(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -574,7 +574,7 @@ extern "C" void func_000C2E78(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
