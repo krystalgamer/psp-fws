@@ -24,7 +24,13 @@ s32 func_000375EC(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_0003764C);
+extern "C" s32 func_0003764C(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    D_00063070.unk8 = M2C_FIELD(arg0, s32 *, 0x10);
+    func_00038F5C(arg3, 0);
+    M2C_FIELD(arg3, s32 *, 0x2C) = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037690);
 

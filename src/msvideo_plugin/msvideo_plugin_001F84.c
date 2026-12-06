@@ -214,7 +214,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002CB0);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+struct O2D { void **vt; };
+struct C2D { u8 pad0[8]; O2D *m8; u8 pad[0x43]; u8 m4F; u8 pad2[0x400]; s32 m450; };
+extern "C" void func_00002DE0(s32 a) {
+    C2D *t = (C2D *)a;
+    if (t->m8 != 0) {
+        ((void (*)(void *))t->m8->vt[1])(t->m8);
+        t->m8 = 0;
+    }
+    t->m450 = -1;
+    t->m4F = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DE0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

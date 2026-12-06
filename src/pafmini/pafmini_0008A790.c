@@ -1,0 +1,975 @@
+/* lang: c++ */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "pafmini_decls.h"
+
+#if FW_VERSION == 100
+vec4 operator+(vec4 const &a, vec4 const &b);
+vec4 operator-(vec4 const &a, vec4 const &b);
+vec4 operator*(vec4 const &a, vec4 const &b);
+vec4 operator*(vec4 const &v, float f);
+vec4 operator/(vec4 const &v, float f);
+vec4 &operator*=(vec4 &v, float f);
+extern "C" vec4 func_0008A400(vec4 const &a);
+extern "C" vec4 func_0008A790(vec4 const &v) {
+    float len = sce_paf_private_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+    if (len == 0.0f) return v;
+    len = 1.0f / len;
+    return vec4(v.x * len, v.y * len, v.z * len, v.w);
+}
+
+extern "C" vec4 func_0008A854(vec4 const &a, vec4 const &b, float t) {
+    return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, a.w);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008A8AC);
+
+float func_0008A954(void *arg0, void *arg1) {
+    return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
+}
+
+extern "C" float sq_0008A994(float) __asm__("sce_paf_private_sqrtf");
+extern "C" float func_0008A994(float *v);
+extern "C" float func_0008A994(float *v) { return sq_0008A994(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]); }
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008A9D8);
+
+extern "C" vec4 func_0008AAAC(vec4 const &a, vec4 const &b, float t) {
+    return vec4((b.x - a.x) * t + a.x, (b.y - a.y) * t + a.y, (b.z - a.z) * t + a.z, (b.w - a.w) * t + a.w);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _Z6clamp4RK4vec4ff);
+
+extern "C" float *func_0008ABE8(float *out, float *v, float s) {
+    float a, b, c, t;
+    t = v[0];
+    a = s < t ? s : t;
+    t = v[1];
+    b = s < t ? s : t;
+    t = v[2];
+    c = s < t ? s : t;
+    t = v[3];
+    s = s < t ? s : t;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = s;
+    return out;
+}
+
+extern "C" float *func_0008AC5C(float *out, float *v, float s) {
+    float a, b, c, t;
+    t = v[0];
+    a = t < s ? s : t;
+    t = v[1];
+    b = t < s ? s : t;
+    t = v[2];
+    c = t < s ? s : t;
+    t = v[3];
+    s = t < s ? s : t;
+    out[0] = a;
+    out[1] = b;
+    out[2] = c;
+    out[3] = s;
+    return out;
+}
+
+struct Mat4Ops {
+    vec4 r0, r1, r2, r3;
+    Mat4Ops(const vec4 &a, const vec4 &b, const vec4 &c, const vec4 &d) : r0(a), r1(b), r2(c), r3(d) {}
+    Mat4Ops(float x, float y, float z) : r0(1.0f, 0.0f, 0.0f, 0.0f), r1(0.0f, 1.0f, 0.0f, 0.0f), r2(0.0f, 0.0f, 1.0f, 0.0f), r3(x, y, z, 1.0f) {}
+};
+struct Mat4Scale {
+    vec4 r0, r1, r2, r3;
+    Mat4Scale(float x, float y, float z) : r0(x, 0.0f, 0.0f, 0.0f), r1(0.0f, y, 0.0f, 0.0f), r2(0.0f, 0.0f, z, 0.0f), r3(0.0f, 0.0f, 0.0f, 1.0f) {}
+};
+
+extern "C" Mat4Ops func_0008ACD0(const Mat4Ops &a, const Mat4Ops &b) {
+    return Mat4Ops(a.r0 + b.r0, a.r1 + b.r1, a.r2 + b.r2, a.r3 + b.r3);
+}
+
+extern "C" Mat4Ops func_0008ADCC(const Mat4Ops &a, const Mat4Ops &b) {
+    return Mat4Ops(a.r0 - b.r0, a.r1 - b.r1, a.r2 - b.r2, a.r3 - b.r3);
+}
+
+extern "C" Mat4Ops func_0008AEC8(const Mat4Ops &a) {
+    return Mat4Ops(func_0008A400(a.r0), func_0008A400(a.r1), func_0008A400(a.r2), func_0008A400(a.r3));
+}
+
+s32 func_0008AFB0(s32 arg0) {
+    func_0008B720();
+    return arg0;
+}
+
+extern "C" Mat4Ops func_0008AFD8(const Mat4Ops &a, float f) {
+    return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
+}
+
+extern "C" Mat4Ops func_0008B0D8(const Mat4Ops &a, float f) {
+    return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
+}
+
+extern "C" Mat4Ops func_0008B1D8(const Mat4Ops &a, float f) {
+    if (f == 0.0f) return a;
+    f = 1.0f / f;
+    return Mat4Ops(a.r0 * f, a.r1 * f, a.r2 * f, a.r3 * f);
+}
+
+extern "C" void *func_0008B328_s92(void *o) __asm__("func_0008B328");
+extern "C" void *func_0008B328_s92(void *o) { func_0008B54C(1.0f); return o; }
+
+extern "C" void g_0008B358(char *, char *) __asm__("func_0008A568");
+extern "C" char *func_0008B358(char *d, char *s);
+extern "C" char *func_0008B358(char *d, char *s) { g_0008B358(d, s); g_0008B358(d + 0x10, s + 0x10); g_0008B358(d + 0x20, s + 0x20); g_0008B358(d + 0x30, s + 0x30); return d; }
+
+extern "C" void g_0008B3B4(char *, char *) __asm__("func_0008A5B0");
+extern "C" char *func_0008B3B4(char *d, char *s);
+extern "C" char *func_0008B3B4(char *d, char *s) { g_0008B3B4(d, s); g_0008B3B4(d + 0x10, s + 0x10); g_0008B3B4(d + 0x20, s + 0x20); g_0008B3B4(d + 0x30, s + 0x30); return d; }
+
+struct M4 { float m[16]; };
+extern "C" M4 h8b720(M4 *, s32) __asm__("func_0008B720");
+extern "C" M4 *func_0008B410(M4 *self, s32 x);
+
+M4 *func_0008B410(M4 *self, s32 x) {
+    *self = h8b720(self, x);
+    return self;
+}
+
+extern "C" void *func_0008B47C(void *self, float f) {
+    float *p = (float *) self;
+    func_000A4D30(p, f);
+    func_000A4D30(p + 4, f);
+    func_000A4D30(p + 8, f);
+    func_000A4D30(p + 12, f);
+    return self;
+}
+
+extern "C" void *func_0008B4D4(void *self, float f) {
+    float *p = (float *) self;
+    if (f == 0.0f) return self;
+    f = 1.0f / f;
+    func_000A4D30(p, f);
+    func_000A4D30(p + 4, f);
+    func_000A4D30(p + 8, f);
+    func_000A4D30(p + 12, f);
+    return self;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B54C);
+
+extern "C" void *func_0008B630(void *r, s32 b, void *v) { ((void(*)(void *,s32,void *,float))func_0008B54C)(r, b, v, ((float *) v)[3]); return r; }
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B65C);
+
+extern "C" void *func_0008B6F4(void *r, s32 b, void *v) { func_0008B65C(r, b, v, ((float *) v)[3]); return r; }
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B720);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B818);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B8F4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008B988);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008BC6C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008BE14);
+
+M2C_UNK *func_0008BEEC(void) {
+    return &D_000E2050;
+}
+
+extern "C" Mat4Ops func_0008BF2C(float x, float y, float z);
+extern "C" Mat4Ops func_0008BEF8(float *v);
+Mat4Ops func_0008BEF8(float *v) { return func_0008BF2C(v[0], v[1], v[2]); }
+
+Mat4Ops func_0008BF2C(float x, float y, float z) {
+    return Mat4Ops(x, y, z);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008BF8C);
+
+struct V4_8C0D4 { float x, y, z, w; };
+
+extern "C" s32 func_0008C0D4(s32 a, float u, float x, float y, float z) {
+    V4_8C0D4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = 1.0f;
+    func_0008BF8C(a, &v);
+    return a;
+}
+
+struct Mat4Rx {
+    vec4 r0, r1, r2, r3;
+    Mat4Rx(float c, float s) : r0(1.0f, 0.0f, 0.0f, 0.0f), r1(0.0f, c, s, 0.0f), r2(0.0f, -s, c, 0.0f), r3(0.0f, 0.0f, 0.0f, 1.0f) {}
+};
+struct Mat4Ry {
+    vec4 r0, r1, r2, r3;
+    Mat4Ry(float c, float s) : r0(c, 0.0f, -s, 0.0f), r1(0.0f, 1.0f, 0.0f, 0.0f), r2(s, 0.0f, c, 0.0f), r3(0.0f, 0.0f, 0.0f, 1.0f) {}
+};
+struct Mat4Rz {
+    vec4 r0, r1, r2, r3;
+    Mat4Rz(float c, float s) : r0(c, s, 0.0f, 0.0f), r1(-s, c, 0.0f, 0.0f), r2(0.0f, 0.0f, 1.0f, 0.0f), r3(0.0f, 0.0f, 0.0f, 1.0f) {}
+};
+
+extern "C" Mat4Rx func_0008C118(float a) {
+    float c = sce_paf_private_cosf(a);
+    float s = sce_paf_private_sinf(a);
+    return Mat4Rx(c, s);
+}
+
+extern "C" Mat4Ry func_0008C1BC(float a) {
+    float c = sce_paf_private_cosf(a);
+    float s = sce_paf_private_sinf(a);
+    return Mat4Ry(c, s);
+}
+
+extern "C" Mat4Rz func_0008C260(float a) {
+    float c = sce_paf_private_cosf(a);
+    float s = sce_paf_private_sinf(a);
+    return Mat4Rz(c, s);
+}
+
+struct M_8C304 { float m[16]; };
+
+extern "C" M_8C304 *func_0008C304(M_8C304 *out, float *e) {
+    M_8C304 t;
+    Mat4Rx a = func_0008C118(e[0]);
+    Mat4Ry b = func_0008C1BC(e[1]);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(&t, &a, &b);
+    Mat4Rz c = func_0008C260(e[2]);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(out, &t, &c);
+    return out;
+}
+
+extern "C" M_8C304 *func_0008C394(M_8C304 *out, float *e) {
+    M_8C304 t;
+    Mat4Ry a = func_0008C1BC(e[1]);
+    Mat4Rx b = func_0008C118(e[0]);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(&t, &a, &b);
+    Mat4Rz c = func_0008C260(e[2]);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(out, &t, &c);
+    return out;
+}
+
+extern "C" M_8C304 *func_0008C424(M_8C304 *out, float *e) {
+    M_8C304 t;
+    Mat4Rz a = func_0008C260(e[2]);
+    Mat4Ry b = func_0008C1BC(e[1]);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(&t, &a, &b);
+    Mat4Rx c = func_0008C118(e[0]);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(out, &t, &c);
+    return out;
+}
+
+extern "C" M_8C304 *func_0008C4B4(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t;
+    Mat4Rx a = func_0008C118(x);
+    Mat4Ry b = func_0008C1BC(y);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(&t, &a, &b);
+    Mat4Rz c = func_0008C260(z);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(out, &t, &c);
+    return out;
+}
+
+extern "C" M_8C304 *func_0008C54C(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t;
+    Mat4Ry a = func_0008C1BC(y);
+    Mat4Rx b = func_0008C118(x);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(&t, &a, &b);
+    Mat4Rz c = func_0008C260(z);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(out, &t, &c);
+    return out;
+}
+
+extern "C" M_8C304 *func_0008C5E8(M_8C304 *out, float x, float y, float z) {
+    M_8C304 t;
+    Mat4Rz a = func_0008C260(z);
+    Mat4Ry b = func_0008C1BC(y);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(&t, &a, &b);
+    Mat4Rx c = func_0008C118(x);
+    ((void(*)(void *,void *,void *))func_0008AFB0)(out, &t, &c);
+    return out;
+}
+
+extern "C" Mat4Scale func_0008C6B8(float x, float y, float z);
+extern "C" Mat4Scale func_0008C684(float *v);
+Mat4Scale func_0008C684(float *v) { return func_0008C6B8(v[0], v[1], v[2]); }
+
+Mat4Scale func_0008C6B8(float x, float y, float z) {
+    return Mat4Scale(x, y, z);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C718);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C7A8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C880);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C908);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008C9C4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CA74);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CC24);
+
+extern "C" void *func_0008CC94(void *r, float *v);
+extern "C" void *func_0008CC94(void *r, float *v) { func_0008CCCC(r, v[0], v[1], v[2], v[3]); return r; }
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CCCC);
+
+s32 func_0008CD8C(s32 arg0) {
+    func_0008A9D8();
+    return arg0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CDB4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CE5C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CFF0);
+
+extern "C" float cs_D21C(float) __asm__("sce_paf_private_cosf");
+extern "C" float sn_D21C(float) __asm__("sce_paf_private_sinf");
+struct Q_D21C { float x, y, z, w; };
+extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e);
+
+extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e) {
+    float a = e[0] * 0.5f;
+    float b = e[1] * 0.5f;
+    float c = e[2] * 0.5f;
+    float cx = cs_D21C(a);
+    float sx = sn_D21C(a);
+    float cy = cs_D21C(b);
+    float sy = sn_D21C(b);
+    float cz = cs_D21C(c);
+    float sz = sn_D21C(c);
+    r->x = cz * cy * sx - cx * sz * sy;
+    r->y = cx * cz * sy + cy * sz * sx;
+    r->z = cx * cy * sz - cz * sy * sx;
+    r->w = cz * cy * cx + sz * sy * sx;
+    return r;
+}
+
+extern "C" float cs_D330(float) __asm__("sce_paf_private_cosf");
+extern "C" float sn_D330(float) __asm__("sce_paf_private_sinf");
+struct Q_D330 { float x, y, z, w; };
+extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e);
+
+extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e) {
+    float a = e[0] * 0.5f;
+    float b = e[1] * 0.5f;
+    float c = e[2] * 0.5f;
+    float cx = cs_D330(a);
+    float sx = sn_D330(a);
+    float cy = cs_D330(b);
+    float sy = sn_D330(b);
+    float cz = cs_D330(c);
+    float sz = sn_D330(c);
+    r->x = cy * cz * sx + sy * cx * sz;
+    r->y = sy * cx * cz - cy * sx * sz;
+    r->z = cy * cx * sz - sy * cz * sx;
+    r->w = cy * cx * cz + sy * sx * sz;
+    return r;
+}
+
+extern "C" float cs_D440(float) __asm__("sce_paf_private_cosf");
+extern "C" float sn_D440(float) __asm__("sce_paf_private_sinf");
+struct Q_D440 { float x, y, z, w; };
+extern "C" Q_D440 *ml_D440(Q_D440 *, const Q_D440 *, float) __asm__("_ZmlRK4vec4f");
+
+extern "C" Q_D440 *func_0008D440(Q_D440 *r, vec4 const &axis, float ang) {
+    float h = ang * 0.5f;
+    vec4 v = func_0008A790(axis);
+    ml_D440(r, (const Q_D440 *) &v, sn_D440(h));
+    r->w = cs_D440(h);
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008D4A4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008D608);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008D76C);
+
+void func_0008D800(void) {
+    func_0008D76C(1, 0xFFFF);
+}
+
+extern char k_8D820[] __asm__("D_000DB0D8");
+
+extern "C" void func_0008D820(void *p) {
+    void **t = (void **)p;
+    func_0008E13C(t, 0, 0, -1, 1, 1, 1, 0, 0);
+    t[0] = k_8D820;
+    t[0x78 / 4] = 0;
+}
+
+extern char k_8D878[] __asm__("D_000DB0D8");
+
+extern "C" void func_0008D878(void *p) {
+    void **t = (void **)p;
+    func_0008E13C(t, 0, 0, -1, 1, 1, 1, 0, 0);
+    t[0] = k_8D878;
+    t[0x78 / 4] = 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A7FB8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A80E4);
+
+extern "C" s32 func_0008DD44(s32 *arg0) {
+    s32 r = 0x64;
+    if (__builtin_expect(arg0[0x18] != 0, 1)) {
+        func_000A82B4(arg0);
+        D_0010FC2C = arg0;
+        r = 0;
+    }
+    return r;
+}
+
+Class_000DB0D8::~Class_000DB0D8() {
+}
+
+void func_000A82B4(void *arg0) {
+    s32 temp_a4;
+    s32 temp_v0;
+
+    temp_a4 = M2C_FIELD(arg0, s32 *, 0x60);
+    if ((temp_a4 != 0) && ((u32) M2C_FIELD(arg0, u32 *, 8) < 4U)) {
+        if (D_0010FC20 == 0) {
+            sceGuDispBuffer(M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), temp_a4 + (M2C_FIELD(arg0, s32 *, 0x40) * M2C_FIELD(arg0, s32 *, 0x4C)) + 0xFC000000, (s32) (M2C_FIELD(arg0, s32 *, 0x44) * 8) >> M2C_FIELD(arg0, s32 *, 0xC));
+            temp_v0 = M2C_FIELD(arg0, s32 *, 0x78);
+            if (temp_v0 == 0) {
+
+            } else {
+                sceDisplaySetFrameBuf(temp_v0, 0x200, 3, 1);
+            }
+            D_0010FC20 = 1;
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008DE0C);
+
+extern "C" int func_0008DF90(int x) {
+    int m = x & (x - 1);
+    int r = 1;
+    if (x > 0) {
+        int n, t, u, k;
+        r = x;
+        n = (x - 0x100) >> 16;
+        n &= 8;
+        x <<= n;
+        t = ((x - 0x1000) >> 16) & 4; x <<= t; n += t;
+        t = ((x - 0x4000) >> 16) & 2; x <<= t; n += t;
+        u = ~(x >> 15);
+        x >>= 14;
+        k = (x & u) - n;
+        if (m) r = 1 << (k + 14);
+    }
+    return r;
+}
+
+void func_0008E040(s32 arg0, s32 arg1) {
+    func_00091848((s32) &D_000E20E8, arg0, arg1);
+    D_000E20C8 = 1;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8484);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008E13C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7SurfaceC1Eii9ImageMode10ImageOrderbiPvi);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8798);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A8A98);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN14Class_001081C8D2Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN14Class_001081C8D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN14Class_001081C8D0Ev);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_000DB0D8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_00108118);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_0010815C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_0010819C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EB78);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_001081B8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_001081C8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_001081E8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_000DB140);
+
+s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
+    if (mode == 1) {
+        return *(s32 *) ((u8 *) this + 0x50);
+    }
+    return *(s32 *) ((u8 *) this + 0x4C);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EC24);
+
+s32 func_0008ED14(void) {
+    return 0x67;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008ED1C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008ED90);
+
+void func_000A91E4(void *arg0) {
+    func_0000AC60((s32) ((char *) arg0 + 0x6C), 0);
+}
+
+int paf::Surface::AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const &clut) {
+    int r = 0x66;
+    paf::SurfaceCLUT *p = clut.ptr;
+
+    if (p) {
+        func_0000ACD8((s32) ((u8 *) this + 0x70), (M2C_UNK) p);
+        r = 0;
+    }
+    return r;
+}
+
+void func_0008EE64(s32 arg0) {
+    func_0000ACD8(arg0 + (0x70 + LAYOUT_282_M16), 0);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EE84);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008EF28);
+
+int paf::Surface::Lock() {
+    PafSemaLock lock(&D_0010FC44);
+
+    if (*((u8 *) this + 0x54) == 0) {
+        *((u8 *) this + 0x54) = 1;
+        return func_0008F7F0(this, 0);
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface6UnlockEv);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiPKv10ImageOrderi);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf7Surface4CopyEiRKNS_12SurfaceRCPtrIS0_EEi);
+
+void func_000A9B48(void *arg0) {
+    s32 temp_a1;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_a1 = M2C_FIELD(arg0, s32 *, 0x48);
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x4C) + 1;
+    M2C_FIELD(arg0, s32 *, 0x4C) = temp_v0;
+    if (temp_v0 >= temp_a1) {
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    }
+    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x50) + 1;
+    M2C_FIELD(arg0, s32 *, 0x50) = temp_v0_2;
+    if (temp_v0_2 >= temp_a1) {
+        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F7F0);
+
+s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
+    s32 var_v0;
+
+    var_v0 = M2C_FIELD(arg0, s32 *, 0x60);
+    if (var_v0 == 0) {
+        var_v0 = func_000AB40C((s32) &D_000E20E8, 1 << M2C_FIELD(arg0, s32 *, 0x64), M2C_FIELD(arg0, s32 *, 0x40) * M2C_FIELD(arg0, s32 *, 0x48));
+        M2C_FIELD(arg0, s32 *, 0x60) = var_v0;
+    }
+    return var_v0 != 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9C14);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9CA4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008F974);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9E24);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfaceCLUTC1E9ImageModePvi);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000A9FDC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfaceCLUTC1EPNS_11SurfacePoolE9ImageModei);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA224);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA2C8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA36C);
+
+int paf::SurfaceCLUT::Copy(void *src) {
+    if (data == 0) {
+        return 100;
+    }
+    sce_paf_private_memcpy(data, src, ((count << bitsPerEntry) + 7) >> 3);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090078);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090100);
+
+void func_0009021C(void) {
+    func_00090100(1, 0xFFFF);
+}
+
+void func_0009023C(void) {
+    func_00090100(0, 0xFFFF);
+}
+
+void func_0009025C(M2C_UNK **arg0) {
+    *arg0 = &D_000DB140;
+    operator delete((void *) (arg0));
+}
+
+Class_000DB140::~Class_000DB140() {
+}
+
+extern "C" u8 *func_000AA6B8(u32 a);
+extern "C" u8 *func_000AA6B8(u32 a) { return D_0010FC74 + ((a >> 4) & 0x3C); }
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AA6D0);
+
+extern "C" void sceGuDrawBuffer(s32, s32, s32);
+extern "C" s32 func_000AA814(s32 *self);
+
+s32 func_000AA814(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] >= 4U) return 0x65;
+    s32 addr = p + self[0x10] * pitch - 0x4000000;
+    sceGuDrawBuffer(((s32(*)(s32 *))func_000AB700)(self), addr, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+
+extern "C" void sceGuDepthBuffer(s32, s32);
+extern "C" s32 func_000AA8A8(s32 *self);
+
+s32 func_000AA8A8(s32 *self) {
+    s32 p = self[0x18];
+    if (p == 0) return 0x64;
+    s32 pitch = 0;
+    if (self[0x16] == 0) pitch = self[0x14];
+    if (self[2] != 0x64) return 0x65;
+    sceGuDepthBuffer(p + self[0x10] * pitch - 0x4000000, (self[0x11] << 3) >> self[3]);
+    return 0;
+}
+
+void func_000AA924_v100(void *arg0, s32 arg1) {
+    s32 temp_a0;
+
+    if (M2C_FIELD(arg0, u8 *, 0x24) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x64) = 0xD;
+        temp_a0 = M2C_FIELD(arg0, s32 *, 0xC) + 3;
+        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((arg1 + (1 << temp_a0)) - 1) & (-1 << temp_a0));
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x44) = (s32) ((arg1 + 0xF) & ~0xF);
+        M2C_FIELD(arg0, s32 *, 0x64) = 6;
+    }
+    M2C_FIELD(arg0, s32 *, 0x5C) = 6;
+}
+
+extern "C" void func_000AA988(s32 *arg0, s32 arg1) {
+    s32 sz = arg0[8] == 2 ? (arg1 + 7) & ~7 : arg1;
+    s32 sh = arg0[0x19];
+    arg0[0x10] = (arg0[0x11] * sz + (1 << sh) - 1) & (-1 << sh);
+}
+
+s32 _ZN3paf7Surface11GetPageSizeEii9ImageMode10ImageOrder(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 temp_s0;
+    s32 var_s2;
+
+    var_s2 = arg1;
+    temp_s0 = (((s32) ((arg0 << func_000AB680(arg2)) + 7) >> 3) + 0xF) & ~0xF;
+    if (arg3 == 2) {
+        var_s2 = (var_s2 + 7) & ~7;
+    }
+    return temp_s0 * var_s2;
+}
+
+void func_000AAA54(void) {
+    sceKernelDcacheWritebackAll();
+}
+
+s32 func_000AAA70(void *arg0) {
+    return (((s32) ((M2C_FIELD(arg0, s32 *, 0x18) << M2C_FIELD(arg0, s32 *, 0xC)) + 7) >> 3) + 0x1F) & ~0x1F;
+}
+
+extern "C" s32 func_000AAA94(s32 *self);
+
+s32 func_000AAA94(s32 *self) {
+    if (self[8] == 0) return 0x64;
+    if (self[2] >= 4U) return 0x65;
+    sceGuClutMode(((s32(*)(s32 *))func_000AB700)(self), 0, 0xFF, 0);
+    sceGuClutLoad(((self[9] << 3) >> self[3]) >> (8 - self[3]), (void *)self[8]);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AAB18);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AADDC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB080);
+
+s32 func_000AB130(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x40) * (3 - M2C_FIELD(arg0, s32 *, 0x20));
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB14C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_0010824C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_000DB154);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0008A790", D_00108270);
+
+void func_000AB260(void) {
+    func_000AB14C(1, 0xFFFF);
+}
+
+void func_000AB280(void) {
+    func_000AB14C(0, 0xFFFF);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2A0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB2F4);
+
+void func_000AB348(void *arg0) {
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
+}
+
+void func_000AB364(void *arg0) {
+    sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00091848);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB40C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB580);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB680);
+
+s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
+    struct Unk_scePaf_08DD2D50_0 *arg0 = (struct Unk_scePaf_08DD2D50_0 *) this;
+    s32 arg1 = (s32) cxxp1;
+    return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
+}
+
+extern "C" s32 func_000AB700(void *arg0) {
+    u32 i = *(u32 *)((u8 *)arg0 + 8);
+    s32 r = -1;
+    if (i < 8U) {
+        r = D_0010F070[i];
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000902CC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", _ZN3paf11SurfacePoolC1EPviPKc);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB954);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABA0C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABAC4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090714);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000907CC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABCB0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0009090C);
+
+void func_000909B8(void) {
+    func_0009090C(1, 0xFFFF);
+}
+
+void func_000909D8(void) {
+    func_0009090C(0, 0xFFFF);
+}
+
+struct N_000909F8 { N_000909F8 *a; N_000909F8 *b; s32 v; };
+struct H_000909F8 { N_000909F8 *h; s32 n; };
+extern "C" void *ma_000909F8(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_000909F8(H_000909F8 *t, s32 *s);
+
+extern "C" void func_000909F8(H_000909F8 *t, s32 *s) {
+    N_000909F8 *n = (N_000909F8 *) ma_000909F8(0xC);
+    s32 *pv = &n->v;
+    if (pv) *pv = *s;
+    n->a = t->h->a;
+    t->n++;
+    n->b = t->h;
+    t->h->a->b = n;
+    t->h->a = n;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090A78);
+
+void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg2) {
+    void **temp_s0;
+    void *temp_a1;
+    struct Unk_func_00090B04_temp_v1 *temp_v1;
+
+    temp_v1 = *arg2;
+    temp_s0 = temp_v1->unk4;
+    temp_a1 = temp_v1->unk0;
+    *temp_s0 = temp_a1;
+    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
+    sce_paf_private_free2(temp_v1, temp_a1);
+    *arg0 = temp_s0;
+    arg1->unk4 = (s32) (arg1->unk4 - 1);
+    return arg0;
+}
+
+struct N_00090B6C { N_00090B6C *a; N_00090B6C *b; };
+struct H_00090B6C { N_00090B6C *a; N_00090B6C *b; };
+extern "C" void *sce_paf_private_malloc2_00090B6C(u32) __asm__("sce_paf_private_malloc2");
+extern "C" void func_00090B6C(H_00090B6C *t);
+
+extern "C" void func_00090B6C(H_00090B6C *t) {
+    t->b = 0;
+    t->a = (N_00090B6C *) sce_paf_private_malloc2_00090B6C(0xC);
+    t->a->a = t->a;
+    t->a->b = t->a;
+}
+
+struct N_00090BA8 { N_00090BA8 *a; N_00090BA8 *b; };
+struct H_00090BA8 { N_00090BA8 *a; N_00090BA8 *b; };
+extern "C" void fr_00090BA8(void *) __asm__("sce_paf_private_free2");
+extern "C" void func_00090BA8(H_00090BA8 *t);
+
+extern "C" void func_00090BA8(H_00090BA8 *t) {
+    N_00090BA8 *h = t->a;
+    N_00090BA8 *n = h->b;
+    while (n != h) {
+        N_00090BA8 *nx = n->b;
+        fr_00090BA8(n);
+        n = nx;
+        h = t->a;
+    }
+    fr_00090BA8(h);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", sceCccSetTable);
+
+void scePaf_8D3EAEA3(s32 arg0) {
+    D_000E211C = arg0;
+}
+
+void scePaf_C8E7B03F(s32 arg0) {
+    D_000E2120 = arg0;
+}
+
+extern "C" void g_15939BB8() __asm__("scePaf_15939BB8");
+extern "C" void g_8D736C8F(s32) __asm__("scePaf_8D736C8F");
+extern "C" void sceCccSetCTable_s203(s32 a, s32 b) __asm__("sceCccSetCTable");
+extern "C" void sceCccSetCTable_s203(s32 a, s32 b) { g_15939BB8(); g_8D736C8F(b); }
+
+extern u16 *D_000E2128;
+extern u16 *D_000E212C;
+extern u16 *D_000E2130;
+extern s32 D_000E2134;
+
+extern "C" void scePaf_15939BB8(u16 *p) {
+    D_000E2128 = p;
+    if (p != 0) {
+        u32 n = p[2];
+        u16 *q = p + 3;
+        D_000E212C = q;
+        D_000E2130 = q + n * 3;
+        D_000E2134 = n;
+    } else {
+        D_000E212C = 0;
+        D_000E2130 = 0;
+        D_000E2134 = 0;
+    }
+}
+
+extern u16 *D_000E2138;
+extern u16 *D_000E213C;
+extern u16 *D_000E2140;
+extern s32 D_000E2144;
+
+extern "C" void scePaf_8D736C8F(u16 *p) {
+    D_000E2138 = p;
+    if (p != 0) {
+        u32 n = p[2];
+        u16 *q = p + 3;
+        D_000E213C = q;
+        D_000E2140 = q + n * 3;
+        D_000E2144 = n;
+    } else {
+        D_000E213C = 0;
+        D_000E2140 = 0;
+        D_000E2144 = 0;
+    }
+}
+
+M2C_UNK func_0009282C(s32 arg0) {
+    u16 temp_v0;
+
+    temp_v0 = D_000E2124;
+    D_000E2124 = (u16) arg0;
+    return (s32) temp_v0;
+}
+
+s32 func_000AC158(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = D_0010FCC8;
+    D_0010FCC8 = arg0;
+    return temp_v0;
+}
+
+s32 func_000AC168(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = D_0010FCCC;
+    D_0010FCCC = arg0;
+    return temp_v0;
+}
+
+u32 func_000AC178(s32 arg0) {
+    return (u32) ~arg0 >> 0x1F;
+}
+
+s32 func_000AC184(u32 arg0) {
+    s32 cmp_tmp = arg0 > 0xFFFFU;
+    return cmp_tmp == 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AC194);
+#endif

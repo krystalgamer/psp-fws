@@ -707,7 +707,17 @@ void func_000D4CDC(struct Unk_func_000D4CDC_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000D4CEC(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D4CEC);
+#endif
 
 void free2_1(void *) __asm__("sce_paf_private_free2");
 

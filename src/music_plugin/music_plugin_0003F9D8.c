@@ -5,9 +5,7 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-struct VStr178 { char *buf; s32 len; };
-
-extern "C" VStr178 *func_0003F9D8(VStr178 *self, const VStr178 *o) {
+VStr *func_0003F9D8(VStr *self, const VStr *o) {
     if (self->buf != &PRX_ZERO) {
         sce_paf_private_free2(self->buf);
     }

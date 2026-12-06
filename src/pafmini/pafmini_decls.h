@@ -8170,7 +8170,7 @@ void sce_paf_private_bcopy(const void *src, void *dst, s32 n);
 s32 sce_paf_private_check_leak(void);
 s32 sce_paf_private_check_leak2(void);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_cosf(...);
+float sce_paf_private_cosf(float);
 #endif
 #if FW_VERSION == 100
 float sce_paf_private_fabsf(float fparg0);
@@ -8186,7 +8186,7 @@ M2C_UNK sce_paf_private_fopen(s32);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_free(...);
 #endif
-M2C_UNK sce_paf_private_free2(void *, void *);
+void sce_paf_private_free2(void *, ...);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_fwrite(...);
 #endif
@@ -8218,11 +8218,11 @@ void sce_paf_private_qsort(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 M2C_UNK sce_paf_private_rand(...);
 #endif
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_sinf(...);
+float sce_paf_private_sinf(float);
 #endif
 int sce_paf_private_sprintf(char *, const char *, ...);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_sqrtf(...);
+float sce_paf_private_sqrtf(float);
 #endif
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
@@ -8613,12 +8613,6 @@ int sceKernelStartThread(int, int, void *);
 #endif
 #if (FW_VERSION == 100)
 void func_0008B65C(void *, s32, void *, float);
-#endif
-#if (FW_VERSION == 100)
-void func_0008BF2C(float, float, float);
-#endif
-#if (FW_VERSION == 100)
-void func_0008C6B8(float, float, float);
 #endif
 #if (FW_VERSION == 100)
 void func_0008CCCC(void *, float, float, float, float);

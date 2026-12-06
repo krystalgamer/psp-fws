@@ -12,11 +12,24 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+class VStr;
 /* member buffer (freed unless it is the shared empty one): non-virtual dtor, called as D1 */
 class MuBuf_00001290 {
 public:
     ~MuBuf_00001290();
     char *buf;
+};
+
+extern char PRX_ZERO;
+/* the 8-byte string (buffer + length) with its inline empty ctor; the D1 comes from MuBuf_00001290 */
+class MuStr {
+public:
+    MuBuf_00001290 b;
+    s32 len;
+    MuStr() {
+        b.buf = &PRX_ZERO;
+        len = 0;
+    }
 };
 #endif
 
@@ -613,10 +626,12 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005FD60 is data (vptr = label - 8 + 8) */
+#if FW_VERSION != 100
 class Class_0005FD60 {
 public:
     virtual ~Class_0005FD60();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -1022,10 +1037,56 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000610E0 is data (vptr = label - 8 + 8) */
+#if FW_VERSION == 100
+class Class_000610E0 {
+public:
+    Class_000610E0();
+    Class_000610E0(const VStr &s);
+    virtual ~Class_000610E0();
+    u8 pad4[0x8000];
+    s32 unk8004;
+    s32 unk8008;
+    MuStr name;
+    s32 unk8014;
+    s32 unk8018;
+    s32 unk801C;
+    s32 unk8020;
+    s32 unk8024;
+    s32 unk8028;
+    s32 unk802C;
+    s32 unk8030;
+};
+#else
 class Class_000610E0 {
 public:
     virtual ~Class_000610E0();
 };
+#endif
+
+#if FW_VERSION == 100
+/* vtable _ZTV14Class_0005FD60 is data */
+class Class_0005FD60 {
+public:
+    Class_0005FD60();
+    Class_0005FD60(const VStr &s);
+    virtual ~Class_0005FD60();
+    Class_000610E0 base4;
+    s32 unk8038;
+    s32 unk803C;
+    s32 unk8040;
+    s32 unk8044;
+    s32 unk8048;
+    s32 unk804C;
+    s32 unk8050;
+    s32 unk8054;
+    s32 unk8058;
+    s32 unk805C;
+    s32 unk8060;
+    s32 unk8064;
+    s32 unk8068;
+    s32 unk806C;
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -5471,6 +5532,9 @@ s32 func_00025EB0(void);
 s32 func_00025EBC(s32 arg0);
 s32 func_000261F8(s32, s32);
 s32 func_000262A0(s32);
+#if FW_VERSION == 100
+s32 func_000263EC(s32);
+#endif
 s32 func_00026400(s32);
 s32 func_00026410(s32, s32);
 s32 func_00026428(s32);
@@ -5826,7 +5890,7 @@ s32 func_00038D48(s32, s32);
 #if FW_VERSION == 100
 s32 func_00038EFC(void);
 #endif
-M2C_UNK func_00038F5C(M2C_UNK, s32);
+void func_00038F5C(s32, s32);
 s32 func_00039210(s32 arg0);
 s32 func_000396B4(s32 *, M2C_UNK);
 s32 func_000396B8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
@@ -6469,6 +6533,9 @@ void func_00055D48(s32 arg0);
 s32 func_00055FF4(s32);
 void func_00056128(s32 arg0);
 void func_00056160(s32 arg0);
+#if FW_VERSION == 100
+VStr *func_0003F9D8(VStr *self, const VStr *o);
+#endif
 s32 func_0005620C(s32);
 s32 func_0005629C(s32 arg0);
 u32 func_000562D0(void *arg0);

@@ -497,7 +497,17 @@ void func_000C45F4(struct Unk_func_000C45F4_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000C4604(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4604);
+#endif
 
 Class_00199160::~Class_00199160() {
     func_000C4588((s32) ((u8 *) this + 4));
@@ -555,14 +565,14 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4738);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000C4FDC(void *);
+extern "C" void func_000C4FDC(PafPtrArray *);
 extern "C" void func_000C7404(void *);
 extern "C" void func_000C4784(char *t);
 extern "C" void func_000C4784(char *t) {
     *(void **)t = &D_00199188;
     s32 ***o = *(s32 ****)(t + 0x1C8);
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
-    func_000C4FDC(t + 0x1B4);
+    func_000C4FDC((PafPtrArray *) (t + 0x1B4));
     func_000C7404(t);
 }
 #else
@@ -570,14 +580,14 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4784);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000C4FDC(void *);
+extern "C" void func_000C4FDC(PafPtrArray *);
 extern "C" void func_000C7404(void *);
 extern "C" void func_000C47E4(char *t);
 extern "C" void func_000C47E4(char *t) {
     *(void **)t = &D_00199188;
     s32 ***o = *(s32 ****)(t + 0x1C8);
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
-    func_000C4FDC(t + 0x1B4);
+    func_000C4FDC((PafPtrArray *) (t + 0x1B4));
     func_000C7404(t);
 }
 #else
@@ -585,14 +595,14 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C47E4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000C4FDC(void *);
+extern "C" void func_000C4FDC(PafPtrArray *);
 extern "C" void func_000C7404(void *);
 extern "C" void func_000C4844(char *t);
 extern "C" void func_000C4844(char *t) {
     *(void **)t = &D_00199188;
     s32 ***o = *(s32 ****)(t + 0x1C8);
     if (__builtin_expect(o != 0, 0)) ((void (*)(void *))(*o)[1])(o);
-    func_000C4FDC(t + 0x1B4);
+    func_000C4FDC((PafPtrArray *) (t + 0x1B4));
     func_000C7404(t);
     _ZdlPv(t);
 }
@@ -648,7 +658,17 @@ void func_000C4FCC(struct Unk_func_000C4FCC_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000C4FDC(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4FDC);
+#endif
 
 #if FW_VERSION == 100
 struct V_501C { void **d; int n; int cap; };

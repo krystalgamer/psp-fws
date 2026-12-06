@@ -9222,7 +9222,8 @@ void func_000E1514(void);
 s32 func_000E1520(s32);
 void func_000E1584(struct Unk_func_000E1584_0 *arg0);
 s32 func_000E168C(void);
-s32 func_000E1730(s32);
+struct PafPtrArray { void *data; int count; };
+void func_000E1730(struct PafPtrArray *);
 void func_000E1880(struct Unk_func_000E1880_0 *arg0);
 void func_000E18EC(struct Unk_func_000E18EC_0 *arg0);
 s32 func_000E1930(s32, s32);
@@ -9570,7 +9571,7 @@ void func_000F4C9C(s32 arg0, s32 arg1, s32 arg2);
 void func_000F4CC8(s32 arg0, s32 arg1, s32 arg2);
 void func_000F4CF4(s32 arg0, s32 arg1, s32 arg2);
 void func_000F4D20(struct Unk_func_000F4D20_0 *arg0);
-s32 func_000F4D30(s32);
+void func_000F4D30(struct PafPtrArray *);
 s32 func_000F4EDC(s32 arg0, s32 arg1);
 void func_000F4EE8(s32 arg0, s32 arg1);
 s32 func_000F4F08(void);
@@ -10865,7 +10866,7 @@ void sce_paf_private_bcopy(s32 arg0, M2C_UNK arg1);
 s32 sce_paf_private_check_leak(void);
 s32 sce_paf_private_check_leak2(void);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_cosf(...);
+float sce_paf_private_cosf(float);
 #endif
 float sce_paf_private_fabsf(float fparg0);
 M2C_UNK sce_paf_private_fclose(s32);
@@ -10880,7 +10881,7 @@ s32 sce_paf_private_fread(s32, s32, s32, s32);
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_free(...);
 #endif
-M2C_UNK sce_paf_private_free2(void *, void *);
+void sce_paf_private_free2(void *, ...);
 M2C_UNK sce_paf_private_fseek(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_ftell(s32);
 #ifdef __cplusplus
@@ -10919,11 +10920,11 @@ M2C_UNK sce_paf_private_realloc(...);
 #endif
 s32 sce_paf_private_setjmp(s32);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_sinf(...);
+float sce_paf_private_sinf(float);
 #endif
 int sce_paf_private_sprintf(char *, const char *, ...);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_sqrtf(...);
+float sce_paf_private_sqrtf(float);
 #endif
 void sce_paf_private_srand(s32 arg0);
 char *sce_paf_private_strchr(const char *s, int c);
@@ -11017,10 +11018,10 @@ extern u8 D_00178012[];
 extern u8 D_001759D4[];
 extern u8 D_001781CC[];
 extern u8 D_00174BE0[];
-extern void func_000DBB18(void);
+extern void func_000DBB18(struct PafPtrArray *);
 extern void func_000DBF58(void);
 extern void func_000C3C00(void);
-extern void func_000EF260(void);
+extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);
 extern void func_00153164(void);
 extern void func_00152E8C(void);

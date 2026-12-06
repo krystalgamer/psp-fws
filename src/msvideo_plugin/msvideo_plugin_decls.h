@@ -5492,7 +5492,7 @@ void func_00002844(s32 arg0);
 void func_00002868(s32 *arg0, s32 arg1);
 M2C_UNK func_00002888(...);
 s32 func_000028A8(s32);
-s32 func_00002DE0(s32);
+void func_00002DE0(s32);
 void func_00002F58(void *arg0);
 void func_00002F8C(void *arg0);
 s32 func_000030BC(void *arg0, s32 *arg1);

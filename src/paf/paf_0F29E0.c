@@ -87,7 +87,7 @@ extern "C" void hWD2b(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0009668C(char *p);
 void func_0009668C(char *p) {
     *(void **)p = D_0019B548;
-    func_000F4D30((s32) (p + 0x360));
+    func_000F4D30((PafPtrArray *) ((s32) (p + 0x360)));
     hWD2b(p);
 }
 #elif FW_VERSION < 200
@@ -95,7 +95,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009668C);
 #endif
 
 Class_0019B548::~Class_0019B548() {
-    func_000F4D30((s32) ((u8 *) this + 0x360));
+    func_000F4D30((PafPtrArray *) ((u8 *) this + 0x360));
 }
 
 #if FW_VERSION == 100
@@ -576,7 +576,17 @@ void func_000F4D20(struct Unk_func_000F4D20_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000F4D30(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4D30);
+#endif
 
 #if FW_VERSION == 100
 struct VP000F4D70 { s32 *data; s32 n; s32 cap; };

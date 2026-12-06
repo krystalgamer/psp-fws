@@ -9,7 +9,17 @@ void func_000ED8E8(struct Unk_func_000ED8E8_0 *arg0) {
     arg0->unk4 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000ED8F8(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000ED8F8);
+#endif
 
 void func_000ED938(struct Unk_func_000ED938_0 *arg0) {
     arg0->unk8 = 0;
@@ -17,7 +27,17 @@ void func_000ED938(struct Unk_func_000ED938_0 *arg0) {
     arg0->unk4 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000ED948(PafPtrArray *a) {
+    void *p = a->data;
+    if (p) {
+        for (int i = a->count - 1; i >= 0; i--) {}
+        sce_paf_private_free2(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000ED948);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_0008A1C8);

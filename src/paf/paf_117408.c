@@ -42,7 +42,16 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BC254);
 #endif
 
 #if FW_VERSION < 151
+#if FW_VERSION == 100
+extern "C" int func_000BA070(void *a, void *b, int *out) {
+    *out = 0;
+    if (!a) *out = 0x80460002;
+    else if (!b) *out = 0x80460003;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA070);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA09C);
 #endif
