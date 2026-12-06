@@ -214,7 +214,28 @@ s32 paf::PhXmItem::WidgetType() {
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AB00);
 
+#if FW_VERSION == 100
+extern "C" void func_00079088(void *, s32);
+static inline paf::PhAppear *DefaultXmItemAppear(paf::PhAppear *a, paf::PhXmItem *owner) {
+    if (a == 0) {
+        void *p = operator new(0x1600);
+        func_00079088(p, (s32) owner);
+        a = (paf::PhAppear *) p;
+    }
+    return a;
+}
+
+paf::PhXmItem::PhXmItem(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, DefaultXmItemAppear(appear, this)) {
+    func_0000A7CC(&unk330, 0);
+    func_0000A7CC(&unk334, 0);
+    func_0000A7CC(&unk338, 0);
+    unk33C = 0;
+    flags |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00085290);
@@ -415,7 +436,22 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem8IconSizeERK4vec4ff);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", scePaf_515EE222);
 
+#if FW_VERSION == 100
+void paf::PhXmItem::AnimIconPlay(float t) {
+    SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk330, 8);
+    SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk334, 9);
+    vec4 v(1.0f, 1.0f, 1.0f, 1.0f);
+    SetAnim(0x1000018, 200.0f, 0.0f, 0, v);
+    float r = 1.0f / t;
+    v.x = r;
+    v.y = r;
+    v.z = r;
+    v.w = r;
+    SetAnim(0x100001A, 1000.0f, 0.0f, 0, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconPlayEf);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem12AnimIconStopEv);
@@ -606,7 +642,7 @@ void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1) {
 }
 #endif
 
-void func_0006BE14(struct Unk_func_0006BE14_0 *arg0) {
+void func_0006BE14(struct Unk_func_0006BE14_0 *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
@@ -1065,7 +1101,32 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E9B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006EB84);
 
+#if FW_VERSION == 100
+void paf::PhXmList::ReleaseLabel(int idx, int arg) {
+    if (idx == 0xFFFF) {
+        PafListIter<paf::PhXmItem *> it;
+        int i = 0;
+
+        it.node = items->next;
+        while (it != PafListIter<paf::PhXmItem *>(items) && i < itemCount) {
+            func_0006BE14((Unk_func_0006BE14_0 *) *it, arg);
+            i++;
+            it++;
+        }
+    } else {
+        PafListIter<paf::PhXmItem *> it;
+        int n = ItemIndex(idx);
+
+        if (n >= 0) {
+            it.node = items->next;
+            PafListAdvance(it.node, n);
+            func_0006BE14((Unk_func_0006BE14_0 *) *it, arg);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList12ReleaseLabelEii);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006ED54);
 
