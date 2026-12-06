@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "pafmini_decls.h"
 
 vec4 operator+(vec4 const &a, vec4 const &b);
@@ -141,7 +142,44 @@ void paf::PhWidget::SetPos_ontimer(vec4 const &pos, paf::PhWidget *rel) {
     func_00054270((s32) this, 1);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget6GetPosEPS0_RK4vec4);
+extern "C" void func_00054334(paf::PhWidget *w);
+struct PafMat4 { vec4 r0, r1, r2, r3; };
+extern "C" vec4 func_0008B54C(const PafMat4 &m, const float *v, float w);
+struct PafOne { float v; };
+extern "C" const PafOne D_00104DE4 = {1.0f};
+
+vec4 paf::PhWidget::GetPos(paf::PhWidget *rel, vec4 const &pos) {
+    if (rel == 0) {
+        return *(vec4 *) ((u8 *) this + 0x220);
+    }
+    func_00054334(this);
+    func_00054334(rel);
+    u32 fl = *(u32 *) ((u8 *) this + 0x200);
+    float x = pos.x;
+    if (fl & 1) x = -x;
+    float y = pos.y;
+    if (fl & 2) y = -y;
+    float z = pos.z;
+    if (fl & 4) z = -z;
+    float w = D_00104DE4.v;
+    vec4 v;
+    v.z = z;
+    v.x = x;
+    v.y = y;
+    v.w = w;
+    vec4 r = func_0008B54C(((PafMat4 (*)(void *, void *)) func_0008AFB0)((u8 *) rel + 0x2E0, (u8 *) this + 0x2A0), &v.x, w);
+    fl = *(u32 *) ((u8 *) rel + 0x200);
+    float rx = r.x;
+    if (fl & 1) rx = -rx;
+    r.x = rx;
+    float ry = r.y;
+    if (fl & 2) ry = -ry;
+    r.y = ry;
+    float rz = r.z;
+    if (fl & 4) rz = -rz;
+    r.z = rz;
+    return r;
+}
 
 void paf::PhWidget::SetScale_ontimer(vec4 const& cxxp1) {
     struct Unk_scePaf_58BFC2AC_0 *arg0 = (struct Unk_scePaf_58BFC2AC_0 *) this;
@@ -229,7 +267,29 @@ int paf::PhWidget::HandleFocusInEvent(paf::PhEvent *e) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11SetDispatchEv);
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget8SetFocusEPNS_7PhEventEb);
+extern "C" s32 func_00040514(paf::PhWidget *w, s32 a, s32 b, s32 c);
+extern "C" int func_0004316C(paf::PhWidget *w, paf::PhEvent *e);
+
+int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
+    if ((M2C_FIELD(this, u32 *, 0x14) & 0x80) == 0) {
+        return 0;
+    }
+    if (!force && func_00040514(this, 0, 0, 0) != 0 && (e == 0 || (*(u16 *) ((u8 *) e + 6) & 1))) {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        return M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x10)(this, &ev);
+    }
+    if (SetDispatch() == 0) {
+        return 0;
+    }
+    if (e != 0) {
+        func_0004316C(this, e);
+    } else {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        func_0004316C(this, &ev);
+    }
+    func_000578E4(*(s32 *) ((u8 *) this + 0x1D0));
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget12ReleaseFocusEb);
 

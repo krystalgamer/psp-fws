@@ -690,7 +690,44 @@ void func_000EC4D8(void) {
     func_000FA4F4();
 }
 
+#if FW_VERSION == 100
+typedef struct Q88X Q88X; struct Q88X { s32 a, b, c; };
+typedef struct Q88Z4 Q88Z4; struct Q88Z4 { u8 p[4]; u8 a; };
+typedef struct Q88Z7 Q88Z7; struct Q88Z7 { u8 p[7]; u8 a; };
+extern u8 D_00176C40[];
+extern u8 D_00176C70[];
+void func_000EC630(s16 a) {
+    u8 x;
+    s16 y;
+    s16 i;
+    if (D_00176140 != 0) {
+        x = ((u8 *) &D_00176C44)[a];
+        y = ((u8 *) &D_00176C77)[a];
+        if (D_00176140 > a) {
+            D_00176148 = D_00176148 + x;
+        } else {
+            D_00176148 = D_00177EA6;
+        }
+        if (D_00176140 <= a) {
+            D_00176140 = 0;
+            (*(s16*)&D_00176142) = 0;
+            return;
+        }
+        D_00176140 = (*(u16*)&D_00176140) - a;
+        func_000CA2D4(D_00176140 * 12, &((Q88X*)&D_0017664C)[a], ((Q88X*)&D_0017664C));
+        func_000CA2D4(D_00176140, &((s8 *) &D_00176CE7)[a], ((s8 *) &D_00176CE7));
+        (*(s16*)&D_00176142) = D_00176142 - y;
+        func_000CA2D4((*(s16*)&D_00176142), &((u8 *) &D_001765E4)[y], ((u8 *) &D_001765E4));
+        for (i = 1;; i++) {
+            if (i > D_00176140) break;
+            ((u8 *) &D_00176C44)[i] = ((Q88Z4 *)(i + a + (s32)D_00176C40))->a - x;
+            ((u8 *) &D_00176C77)[i] = ((Q88Z7 *)(i + a + (s32)D_00176C70))->a - y;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EC630);
+#endif
 
 void func_000EC86C(s16 arg0) {
     D_00176148 = 0;
@@ -2208,7 +2245,7 @@ s32 func_000F9650(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 == 0) {
         return -3;
     }
-    n = func_000CB4BC(arg0, func_000CA04C((void *) arg0), buf, 0x20, 0);
+    n = func_000CB4BC((u8 *) arg0, func_000CA04C((u8 *) arg0), buf, 0x20, 0);
     if (n == -1) {
         *(s16 *) arg1 = D_0017E84C;
         return -3;

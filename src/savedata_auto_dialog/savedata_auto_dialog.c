@@ -2680,7 +2680,28 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004EB0);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000501C);
 
+#if FW_VERSION == 100
+s32 func_00005148(void *o, u8 flag) {
+    void *q = M2C_FIELD(o, void **, 0x38);
+    void *p = M2C_FIELD(q, void **, 0x38);
+    Class_00020098Ex *c = M2C_FIELD(q, Class_00020098Ex **, 0x20);
+    s32 idx;
+    void *obj;
+    s32 job;
+    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    obj = func_0000FC80(c, idx);
+    if (obj == 0) {
+        return 0;
+    }
+    func_0000BD58(obj, 2);
+    job = flag ? Job_Start(0, (void (*)()) func_000052F4, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0) : Job_Start(0, (void (*)()) func_00005208, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0);
+    func_0000AFC4(M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x18), job);
+    M2C_FIELD(obj, s32 *, 0xC) = job;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005148);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0000501C(void *, void *, s32);

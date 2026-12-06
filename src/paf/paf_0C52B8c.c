@@ -503,7 +503,44 @@ void func_000C754C(struct Unk_vt_func_000C754C_arg0 **arg0) {
     M2C_FIELD(*arg0, M2C_UNK (**)(), (0x14 + LAYOUT_200_P4))();
 }
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8c", _ZN3paf9PhHandler11HandlerProcEPNS_7PhEventE);
+int paf::PhHandler::HandlerProc(paf::PhEvent *e) {
+    int r = -1;
+    if (e == 0) {
+        return -1;
+    }
+    u32 ty = e->type;
+    if ((ty >> 17) & 1) {
+        return 0;
+    }
+    u16 ev = ty;
+    switch (ev & M2C_FIELD(this, s32 *, 0x14)) {
+    case 0x10:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x18)(this, e);
+        break;
+    case 0x20:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x1C)(this, e);
+        break;
+    case 0x40:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x20)(this, e);
+        break;
+    case 0x80:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x24)(this, e);
+        break;
+    case 0x100:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x34)(this, e);
+        break;
+    case 0x200:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x38)(this, e);
+        break;
+    case 0x400:
+        r = M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x3C)(this, e);
+        break;
+    }
+    if ((e->type >> 16) & 1) {
+        e->type = (e->type & 0xFFF0FFFF) | 0x20000;
+    }
+    return r;
+}
 
 int paf::PhHandler::HandleFocusEvent(paf::PhEvent *e) {
     switch ((u32) *(u16 *) ((u8 *) e + 4)) {

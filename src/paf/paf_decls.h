@@ -561,7 +561,11 @@ public:
     PhEvent();
     PhEvent(u32 type, s32 arg);
     PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#ifdef PAF_PHEVENT_INLINE_DTOR
+    virtual ~PhEvent() {}
+#else
     virtual ~PhEvent();
+#endif
     u32 type;   /* low 16 bits: event, high 16 bits: modifier */
     u32 unk8;
     s32 unkC;
@@ -953,6 +957,7 @@ public:
 namespace paf {
 class PhHandler {
 public:
+    int HandlerProc(paf::PhEvent*);
     s32 HandlePointEvent(paf::PhEvent*);
     s32 HandleCommandEvent(paf::PhEvent*);
     s32 PauseTimerAll();
@@ -1208,7 +1213,7 @@ namespace paf {
 class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
-    int FocusIn(float, float);
+    void FocusIn(float, float);
     int BlinkStart(float);
     int BlinkEnd(float);
     int LabelScrollLoop(vec4 const&, float);
@@ -6823,9 +6828,9 @@ extern M2C_UNK D_00177C6E;
 extern s16 D_00177C72;
 #endif
 extern u16 D_00177CDA;
-extern u16 D_00177DA6;
+extern s16 D_00177DA6;
 #if FW_VERSION == 100
-extern u16 D_00177DA8;
+extern s16 D_00177DA8;
 #endif
 extern u8 D_00177DB2;
 extern M2C_UNK D_00177DB3;
@@ -6833,7 +6838,7 @@ extern M2C_UNK D_00177DC8;
 extern u8 D_00177E32[];
 extern u8 D_00177E52[];
 extern u16 D_00177E96;
-extern u16 D_00177E9E;
+extern s16 D_00177E9E;
 #if FW_VERSION == 100
 extern s16 D_00177EA6;
 #endif
@@ -8970,7 +8975,7 @@ s32 func_000CAE34(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 u16 func_000CAE90(u16 arg0);
 s32 func_000CAFE4(u8 arg0, u8 arg1);
 s32 func_000CB448(u8 arg0);
-s32 func_000CB4BC(s32, s32, void *, s32, s32);
+s32 func_000CB4BC(u8 *src, s16 n, u8 *dst, s16 max, s16 mode);
 s32 func_000CB778(s32 arg0);
 void func_000CB824(s32 arg0);
 void func_000CB988(struct Unk_func_000CB988_0 *arg0, s32 arg1);
@@ -9421,7 +9426,7 @@ s32 func_000EC160(s32, s32, s32);
 s32 func_000EC270(void);
 void func_000EC3B8(s16 arg0);
 void func_000EC4D8(void);
-M2C_UNK func_000EC630(M2C_UNK);
+void func_000EC630(s16);
 void func_000EC86C(s16 arg0);
 void func_000EC8E0(s16 arg0);
 s16 func_000EC978(void);
