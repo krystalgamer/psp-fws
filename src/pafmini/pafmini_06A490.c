@@ -3259,9 +3259,34 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CD9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CE0C);
 
+#if FW_VERSION == 100
+extern "C" void func_0008CFE0(char *);
+extern "C" void func_0008CE94(char *self, vec4 *v) {
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x20, 0x12, v);
+    char *q = self + 0x3E0;
+    vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(q, 0x12, &r);
+    func_0008CFE0(self);
+    func_0008D0B8((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CE94);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void sceGumTranslate(void *);
+extern "C" void func_0008CF28(char *self) {
+    if (*(char **) (self + 4) == 0) return;
+    vec4 v = *(vec4 *) (*(char **) (self + 4) + 0x210);
+    v.w = v.w * *(float *) (*(char **) (self + 4) + 0x208);
+    sceGumTranslate(self + 0xB70);
+    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x3E0, *(char **) (self + 4), &v);
+    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x20, *(char **) (self + 4), &v);
+    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x7A0, *(char **) (self + 4), &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CF28);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
