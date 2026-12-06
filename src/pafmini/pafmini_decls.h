@@ -3479,6 +3479,7 @@ public:
 namespace paf {
 class PhHandler {
 public:
+    int HandlerProc(paf::PhEvent*);
     s32 HandlePointEvent(paf::PhEvent*);
     s32 HandleCommandEvent(paf::PhEvent*);
     s32 PauseTimerAll();
