@@ -68,11 +68,11 @@ s32 func_0001FC0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION == 100
 extern "C" s32 func_000250D4(s32);
 extern "C" s32 func_000250F0(s32);
-extern "C" void func_00021BA8(s32, s32);
+extern "C" s32 func_00021BA8(s32);
 extern "C" s32 func_0001FCD4(u8 *a0) {
     s32 p44;
     func_000250D4((s32)(a0 + 0x58));
-    register s32 one __asm__("$5") = 1; /* stand-in */
+    s32 one = 1;
     s32 s = *(s32 *)(a0 + 0x60);
     if (s == one) goto L50;
     if (s < 2) {
@@ -81,7 +81,7 @@ extern "C" s32 func_0001FCD4(u8 *a0) {
             p44 = *(s32 *)(a0 + 0x44);
             a0[0x80] = 0;
             *(volatile s32 *)(a0 + 0x7C) = one;
-            func_00021BA8(p44, one);
+            func_00021BA8(p44);
             *(s32 *)(a0 + 0x70) = 0;
             *(s32 *)(a0 + 0xC8) = 0;
 L50:
