@@ -19,8 +19,5 @@ func_00002A9C  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned
 func_00002EFC  # mfie/mtie .word + `move t9,ra` trampoline
 func_000030B4  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
 func_00003580  # cache loop + .word hw-register stores, pinned regs
-func_00004608  # mfc0 handwritten
-func_000108E8  # cache handwritten
-sceKernelReboot  # mfc0/mtc0 handwritten
 func_00002004  # word memcpy, unrolled x4 with unfilled branch delay slots (`bne; nop`), twin of sysclib func_00001DC0
 func_00002080  # word memset (wmemset), unfilled delay slots; same as sysclib wmemset

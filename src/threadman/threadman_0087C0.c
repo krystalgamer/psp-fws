@@ -1492,7 +1492,53 @@ void func_0000F13C(SceThread *thread, s32 intr) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F1EC);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F234);
+s32 func_0000F1EC(void);
+
+/* Picks the thread that runs next; the idle/cleaner thread overrides the ready queues. */
+void func_0000F234(void) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+    SceThread *next;
+    s32 prio;
+    SceThreadQueue *queue;
+
+    g_threadmanInfo.nextThread = cur;
+    if (g_threadmanInfo.unk58C != 0) {
+        next = g_threadmanInfo.cleanerThread;
+        g_threadmanInfo.unk58C = 0;
+        next->status = THREAD_RUNNING;
+        g_threadmanInfo.nextThread = next;
+        if (cur->status == THREAD_RUNNING) {
+            cur->status = THREAD_READY;
+            func_0000F08C(cur);
+        }
+    } else if (cur->status != THREAD_RUNNING) {
+        prio = func_0000F1EC();
+        if (prio < 0x80) {
+            queue = &g_threadmanInfo.readyQueue[prio];
+            next = queue->next;
+            func_0000F0E4(next, prio);
+            next->status = THREAD_RUNNING;
+            g_threadmanInfo.nextThread = next;
+        } else {
+            Kprintf("Panic: not found executable Thread\n");
+        }
+    } else {
+        prio = func_0000F1EC();
+        if (prio < 0x80) {
+            queue = &g_threadmanInfo.readyQueue[prio];
+            if (prio < cur->currentPriority) {
+                next = queue->next;
+                func_0000F0E4(next, prio);
+                next->status = THREAD_RUNNING;
+                cur->status = THREAD_READY;
+                g_threadmanInfo.nextThread = next;
+                func_0000F08C(cur);
+            }
+        } else {
+            Kprintf("Panic: not found ready Thread\n");
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00016984);
 
@@ -1515,7 +1561,35 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F570);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F880);
+void func_00000C98(void);
+void func_00000A74(void *ctx);
+void func_00000B88(void *ctx);
+
+/* Switches the VFPU to the context of the thread being scheduled. */
+void func_0000F880(SceThread *thread) {
+    u32 mode;
+
+    if (g_threadmanInfo.vfpuContext == thread->vfpuContext) {
+        return;
+    }
+    mode = thread->attr >> 31;
+    if (g_threadmanInfo.vfpuKernelMode != mode) {
+        func_00000C98();
+        if (mode != 0) {
+            *(volatile u32 *)0xBC000044 &= ~0x20;
+        } else {
+            *(volatile u32 *)0xBC000044 |= 0x20;
+        }
+        __asm__ __volatile__("sync");
+        g_threadmanInfo.vfpuKernelMode = mode;
+    }
+    if (g_threadmanInfo.vfpuContext != NULL) {
+        func_00000A74(g_threadmanInfo.vfpuContext);
+    }
+    g_threadmanInfo.vfpuContext = thread->vfpuContext;
+    func_00000B88(g_threadmanInfo.vfpuContext);
+    g_threadmanInfo.vfpuSwitchCount++;
+}
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateThread);
 

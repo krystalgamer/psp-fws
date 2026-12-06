@@ -28,8 +28,3 @@ sceKernelCpuResumeIntrWithSync  # sync;nop;sync + mtie .word
 func_00003414  # mfie .word; jr
 func_0000399C  # gas `blt`/`bgt` macro expansion via $at with unfilled slots
 module_bootstart  # ctc0/mfc0/mtc0 cp0 handwritten bootstrap
-sceKernelCallUserIntrHandler  # cfc0/ctc0 handwritten
-sceKernelGetCpuClockCounter  # mfc0 handwritten
-sceKernelResumeIntr  # mfc0/mtc0 handwritten
-func_000001E0  # mfc0 handwritten
-sceKernelSetPrimarySyscallHandler  # cache handwritten
