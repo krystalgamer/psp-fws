@@ -1579,7 +1579,6 @@ INCLUDE_ASM("nonmatchings/paf", func_000097F8);
 #if FW_VERSION == 100
 extern "C" void *n999C(u32) __asm__("_ZN10PSJSObjectnwEj");
 extern "C" void m999C(void *, char *, s32, s32) __asm__("func_00012600");
-extern "C" s32 *v999C(char *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject");
 extern "C" s32 *p999C(char *, s32 *) __asm__("func_0000C2DC");
 extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key);
 extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key) {
@@ -1597,7 +1596,7 @@ extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key) {
     } else {
         void *o = n999C(0x2C);
         m999C(o, self, *(s32 *)(self + 0x50), key);
-        s32 *v = v999C(self + 0xE8, o);
+        s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
         ((PSJSValue *)(p999C(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
         if (v) v[0]++;
@@ -2319,7 +2318,6 @@ s32 *func_0000C768(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" void hC9D4(s32 *, s32, s32 *) __asm__("func_0000C9D4");
-extern "C" void hDecRef(void *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
 extern "C" s32 dC2DC(s32 a0, s32 *key) __asm__("func_0000C2DC");
 extern "C" s32 dC2DC(s32 a0, s32 *key) {
     s32 sp0[4];
@@ -2339,7 +2337,7 @@ extern "C" s32 dC2DC(s32 a0, s32 *key) {
         s32 q;
         s32 u = sp20[1];
         q = sp30[0] + 0x10;
-        if (u != 0) hDecRef((void *) u);
+        if (u != 0) ((PSJSValueImpl *)((void *) u))->DecRef();
         r = q;
     }
     return r;
@@ -5448,7 +5446,6 @@ PSJSValueList::~PSJSValueList() {
 }
 
 #if FW_VERSION == 100
-extern "C" void *n14DE0(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
 extern "C" void f_14DE0(int *, char *, int) __asm__("func_00014DE0");
 extern "C" void f_14DE0(int *t, char *c, int d) {
     ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
@@ -5458,14 +5455,13 @@ extern "C" void f_14DE0(int *t, char *c, int d) {
     int *q = t + 9;
     *q = 0;
     ((PSJSValue *)(t + 5))->operator=(*(PSJSValue *)(c + 0xF8));
-    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)(n14DE0(c + 0xE8)));
+    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00014DE0);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *n14E68(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
 extern "C" void func_00014E68(int *, char *, int);
 extern "C" void func_00014E68(int *t, char *c, int d) {
     ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
@@ -5475,7 +5471,7 @@ extern "C" void func_00014E68(int *t, char *c, int d) {
     int *q = t + 9;
     *q = 0;
     ((PSJSValue *)(t + 5))->operator=(*(PSJSValue *)(c + 0xF8));
-    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)(n14E68(c + 0xE8)));
+    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00014E68);
@@ -5544,7 +5540,6 @@ INCLUDE_ASM("nonmatchings/paf", func_000157C8_h);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-void *sjN(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
 void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
 extern char vt_00014FD0[] __asm__("D_0016F680");
 
@@ -5558,8 +5553,8 @@ void func_00014FD0(char *p, char *ctx) {
     *a = 0;
     *b = 0;
     ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0xFC));
-    ((PSJSValue *)(a))->operator=((PSJSValueImpl *)(sjN(c)));
-    ((PSJSValue *)(b))->operator=((PSJSValueImpl *)(sjN(c)));
+    ((PSJSValue *)(a))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
+    ((PSJSValue *)(b))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00014FD0);
@@ -5567,7 +5562,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00014FD0);
 #endif
 
 #if FW_VERSION == 100
-void *sjN(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
 void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
 extern char vt_000157C8[] __asm__("D_0016F680");
 
@@ -5581,8 +5575,8 @@ void func_000157C8(char *p, char *ctx) {
     *a = 0;
     *b = 0;
     ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0xFC));
-    ((PSJSValue *)(a))->operator=((PSJSValueImpl *)(sjN(c)));
-    ((PSJSValue *)(b))->operator=((PSJSValueImpl *)(sjN(c)));
+    ((PSJSValue *)(a))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
+    ((PSJSValue *)(b))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c)))));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_000157C8);

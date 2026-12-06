@@ -2426,7 +2426,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);
 
 #if FW_VERSION == 100
 extern "C" void *n9268(u32) __asm__("_ZN10PSJSObjectnwEj");
-extern "C" s32 *v9268(char *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject");
 extern "C" s32 *l9268(s32 *, char *, s32 *) __asm__("func_0000ABA0");
 extern "C" s32 *p9268(char *, s32 *) __asm__("func_0000BBF8");
 extern "C" s32 **func_00009268(s32 **out, char *self, s32 key);
@@ -2445,7 +2444,7 @@ extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
     } else {
         void *o = n9268(0x2C);
         func_000118A0(o, self, *(s32 *)(self + 0x50), key);
-        s32 *v = v9268(self + 0xE8, o);
+        s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
         ((PSJSValue *)(p9268(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
         if (v) v[0]++;
@@ -3129,7 +3128,6 @@ s32 *func_0000BBC0(s32 *arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 extern "C" void hC2F0(s32 *, s32, s32 *) __asm__("func_0000C2F0");
-extern "C" void hDecRef(void *) __asm__("_ZN13PSJSValueImpl6DecRefEv");
 extern "C" s32 dBBF8(s32 a0, s32 *key) __asm__("func_0000BBF8");
 extern "C" s32 dBBF8(s32 a0, s32 *key) {
     s32 sp0[4];
@@ -3149,7 +3147,7 @@ extern "C" s32 dBBF8(s32 a0, s32 *key) {
         s32 q;
         s32 u = sp20[1];
         q = sp30[0] + 0x10;
-        if (u != 0) hDecRef((void *) u);
+        if (u != 0) ((PSJSValueImpl *)((void *) u))->DecRef();
         r = q;
     }
     return r;
