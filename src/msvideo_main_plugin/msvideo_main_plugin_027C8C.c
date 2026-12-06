@@ -453,20 +453,10 @@ Class_000B1520::~Class_000B1520() {
 
 INCLUDE_ASM("nonmatchings/msvideo_main_plugin_027C8C", func_0002A420);
 
-void func_0002A490(struct Unk_func_0002A490_0 *arg0, s32 arg1) {
-    func_000041F4(arg0, arg1, (s32) &D_000B1558, 0, 0);
-    arg0->unk0 = &D_000B15A8;
-    arg0->unk20 = 1;
-    arg0->unk24 = 1;
-    arg0->unk28 = 0;
-}
-
-void func_0002A4E0(struct Unk_func_0002A4E0_0 *arg0, s32 arg1) {
-    func_000041F4(arg0, arg1, (s32) &D_000B1558, 0, 0);
-    arg0->unk0 = &D_000B15A8;
-    arg0->unk20 = 1;
-    arg0->unk24 = 1;
-    arg0->unk28 = 0;
+Class_000B15A8::Class_000B15A8(s32 arg1) : Class_000AE948(arg1, (s32) &D_000B1558, 0, 0) {
+    this->unk20 = 1;
+    this->unk24 = 1;
+    this->unk28 = 0;
 }
 
 Class_000B15A8::~Class_000B15A8() {

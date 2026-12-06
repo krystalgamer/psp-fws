@@ -99,7 +99,25 @@ s32 func_0000B0FC(void *arg0, s32 arg1) {
     return (func_00017FD4(M2C_FIELD(arg0, s32 *, 4), arg1, 2) > 0) - 1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_0000B124);
+struct Sd0B124 {
+    u8 pad[4];
+    const char *unk4;
+    u8 pad8[0xA30];
+    s32 unkA38;
+    s32 unkA3C;
+    s32 unkA40;
+};
+extern "C" s32 func_0000B124(Sd0B124 *o, s32 a, s32 b) {
+    o->unkA3C = a;
+    const char *n = o->unk4;
+    o->unkA40 = b;
+    s32 r = func_00013554(n, b);
+    if (r > 0) {
+        o->unkA38 = r;
+        return 0;
+    }
+    return r;
+}
 
 #if FW_VERSION == 100
 s32 func_00009680(void *arg0) {

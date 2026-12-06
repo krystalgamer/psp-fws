@@ -2332,25 +2332,18 @@ void func_00006DB0(struct Unk_func_00006DB0_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk8 = arg2;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D2Ev);
 #endif
 
 #if FW_VERSION >= 350
-void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
-    arg0->unk0 = &D_00099DB0;
-    ((paf::View *) (D_000BD58C))->paf::View::PageClose((void*) (arg0->unk4));
+Class_00097DC8_v271::~Class_00097DC8_v271() {
+    ((paf::View *) (D_000BD58C))->paf::View::PageClose((void*) (this->unk4));
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void _ZN19Class_00097DC8_v271D1Ev(struct Unk_func_00006DFC_0 *arg0) {
-    arg0->unk0 = &D_00099DB0;
-    ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (arg0->unk4));
+Class_00097DC8_v271::~Class_00097DC8_v271() {
+    ((paf::View *) (D_000A422C))->paf::View::PageClose((void*) (this->unk4));
 }
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/music_main_plugin", _ZN19Class_00097DC8_v271D0Ev);
 #endif
 
 #if FW_VERSION >= 350

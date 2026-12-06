@@ -6,11 +6,10 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" void _ZN14Class_00060928D2Ev(void *);
 
 Class_0005F880::~Class_0005F880() {
     char *b = (char *) this;
-    _ZN14Class_00060928D2Ev(b + 0x4148);
+    ((Class_00060928 *) (b + 0x4148))->Class_00060928::~Class_00060928();
     ((Class_00060938 *) (b + 0x4110))->Class_00060938::~Class_00060938();
     ((Class_000608F0 *) (b + 0x40F0))->Class_000608F0::~Class_000608F0();
     func_0004BF5C((s32) (b + 0x40EC));

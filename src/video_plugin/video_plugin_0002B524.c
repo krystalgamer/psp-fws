@@ -189,9 +189,44 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BE1C_h);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BED8);
 
+#if FW_VERSION == 100
+struct ObsIf2BF9C { virtual void v0(); virtual void v1(); virtual void v2(void *src, u16 id, s32 arg); };
+struct ObsRec2BF9C { ObsIf2BF9C *obs; u32 id; };
+extern "C" ObsRec2BF9C func_0002BD90(void *list, s32 i);
+extern "C" s32 func_0002BF9C(void *self, s32 a1) {
+    u8 *a0 = (u8 *)self;
+    void *list = a0 + 8;
+    s32 n;
+    s32 i;
+    ((CMutex *)a0)->Lock();
+    n = *(s32 *)((u8 *)list + 4);
+    for (i = 0; i < n; i++) {
+        ObsRec2BF9C r;
+        r = func_0002BD90(list, i);
+        r.obs->v2(a0, (u16)r.id, a1);
+    }
+    ((CMutex *)a0)->Unlock();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BF9C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002C048(void *a0, s32 a1) {
+    void *list = (u8 *)a0 + 8;
+    s32 n = *(s32 *)((u8 *)list + 4);
+    s32 i;
+    for (i = 0; i < n; i++) {
+        ObsRec2BF9C r;
+        r = func_0002BD90(list, i);
+        r.obs->v2(a0, (u16)r.id, a1);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C048);
+#endif
 
 #if FW_VERSION == 100
 struct Pair8 {
@@ -1259,7 +1294,31 @@ s32 func_0002E3F8(void *arg0, s32 *arg1) {
     return 0;
 }
 
+#if FW_VERSION == 100
+struct Cur2E408 { s32 p; s32 *owner; };
+extern "C" s32 func_0002E408(s32 *self, s32 idx, Cur2E408 *out) {
+    s32 r = 0;
+    s32 base = *self;
+    s32 a = func_0002F2E0(base + 8) + base;
+    if (idx >= 0 && idx < self[1]) {
+        s32 p = a + 6;
+        if (idx > 0) {
+            s32 i = idx;
+            do {
+                i -= 1;
+                p = func_0002F2E0(p) + p + 4;
+            } while (i != 0);
+        }
+        out->p = p;
+        out->owner = self;
+    } else {
+        r = 6;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E408);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0002E4B8(s32 *a0, u8 *a1);

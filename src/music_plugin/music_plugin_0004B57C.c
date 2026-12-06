@@ -136,44 +136,10 @@ Class_00060900::Class_00060900() {
 Class_00060900::~Class_00060900() {
 }
 
-void func_0004C1D0(s32 *arg0) {
-    arg0[0] = (s32) &D_00060928;
-    arg0[1] = 0xFF;
-    arg0[9] = -1;
-    arg0[10] = 0xFF;
-    arg0[11] = 0;
-    arg0[12] = 0;
-    arg0[13] = 0;
+Class_00060928::Class_00060928() : unk4(0xFF), unk24(-1), unk28(0xFF), unk2C(0), unk30(0), unk34(0) {
 }
 
-void func_0004C200(s32 *arg0) {
-    arg0[0] = (s32) &D_00060928;
-    arg0[1] = 0xFF;
-    arg0[9] = -1;
-    arg0[10] = 0xFF;
-    arg0[11] = 0;
-    arg0[12] = 0;
-    arg0[13] = 0;
-}
-
-void func_0004C230(s32 *arg0, s32 arg1, s32 arg2) {
-    arg0[0] = (s32) &D_00060928;
-    arg0[1] = 0xFF;
-    arg0[9] = -1;
-    arg0[10] = 0xFF;
-    arg0[11] = 0;
-    arg0[12] = arg1;
-    arg0[13] = arg2;
-}
-
-void func_0004C260(s32 *arg0, s32 arg1, s32 arg2) {
-    arg0[0] = (s32) &D_00060928;
-    arg0[1] = 0xFF;
-    arg0[9] = -1;
-    arg0[10] = 0xFF;
-    arg0[11] = 0;
-    arg0[12] = arg1;
-    arg0[13] = arg2;
+Class_00060928::Class_00060928(s32 arg1, s32 arg2) : unk4(0xFF), unk24(-1), unk28(0xFF), unk2C(0), unk30(arg1), unk34(arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C290);
@@ -198,52 +164,10 @@ s32 func_0004C774(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x2C);
 }
 
-void func_0004C77C(s32 *arg0) {
-    arg0[0] = (s32) &D_00060938;
-    arg0[1] = 0xFF;
-    arg0[7] = -1;
-    arg0[8] = 0xFF;
-    arg0[9] = 0;
-    arg0[10] = 0;
-    arg0[11] = 0;
-    arg0[12] = -1;
-    arg0[13] = -1;
+Class_00060938::Class_00060938() : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
 }
 
-void func_0004C7B4(s32 *arg0) {
-    arg0[0] = (s32) &D_00060938;
-    arg0[1] = 0xFF;
-    arg0[7] = -1;
-    arg0[8] = 0xFF;
-    arg0[9] = 0;
-    arg0[10] = 0;
-    arg0[11] = 0;
-    arg0[12] = -1;
-    arg0[13] = -1;
-}
-
-void func_0004C7EC(s32 *arg0, s32 arg1, s32 arg2) {
-    arg0[0] = (s32) &D_00060938;
-    arg0[1] = 0xFF;
-    arg0[7] = -1;
-    arg0[8] = 0xFF;
-    arg0[9] = 0;
-    arg0[10] = arg1;
-    arg0[11] = arg2;
-    arg0[12] = -1;
-    arg0[13] = -1;
-}
-
-void func_0004C824(s32 *arg0, s32 arg1, s32 arg2) {
-    arg0[0] = (s32) &D_00060938;
-    arg0[1] = 0xFF;
-    arg0[7] = -1;
-    arg0[8] = 0xFF;
-    arg0[9] = 0;
-    arg0[10] = arg1;
-    arg0[11] = arg2;
-    arg0[12] = -1;
-    arg0[13] = -1;
+Class_00060938::Class_00060938(s32 arg1, s32 arg2) : unk4(0xFF), unk1C(-1), unk20(0xFF), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060938D2Ev);

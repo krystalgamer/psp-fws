@@ -3937,7 +3937,30 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006272C);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062730);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern const float D_00046F98;
+extern const float D_00046F9C[3];
+struct Obj0D3AC {
+    u8 p0[0x24];
+    void **h;
+};
+extern "C" void func_0000D3AC(Obj0D3AC *self, u8 b) {
+    void **h = self->h;
+    if (h != 0) {
+        float f;
+        if (b) {
+            f = D_00046F98;
+        } else {
+            f = D_00046F9C[0];
+        }
+        ((void (*)(void **, s32, float))(*(void ***)h)[0x54 / 4])(h, 1, f);
+        ((paf::PhHandler *)h)->paf::PhHandler::KillTimerCB(0x01000003);
+        ((u8 *)self->h)[0x33C] = 1;
+    }
+}
+extern const float D_00046F98 = 0.3f;
+extern const float D_00046F9C[3] = {1.0f, 0.0f, 0.0f};
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D3AC);
 #endif
 
