@@ -1515,7 +1515,35 @@ void func_0000F50C(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F570);
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000F880);
+void func_00000C98(void);
+void func_00000A74(void *ctx);
+void func_00000B88(void *ctx);
+
+/* Switches the VFPU to the context of the thread being scheduled. */
+void func_0000F880(SceThread *thread) {
+    u32 mode;
+
+    if (g_threadmanInfo.vfpuContext == thread->vfpuContext) {
+        return;
+    }
+    mode = thread->attr >> 31;
+    if (g_threadmanInfo.vfpuKernelMode != mode) {
+        func_00000C98();
+        if (mode != 0) {
+            *(volatile u32 *)0xBC000044 &= ~0x20;
+        } else {
+            *(volatile u32 *)0xBC000044 |= 0x20;
+        }
+        __asm__ __volatile__("sync");
+        g_threadmanInfo.vfpuKernelMode = mode;
+    }
+    if (g_threadmanInfo.vfpuContext != NULL) {
+        func_00000A74(g_threadmanInfo.vfpuContext);
+    }
+    g_threadmanInfo.vfpuContext = thread->vfpuContext;
+    func_00000B88(g_threadmanInfo.vfpuContext);
+    g_threadmanInfo.vfpuSwitchCount++;
+}
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelCreateThread);
 
