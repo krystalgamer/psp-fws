@@ -414,14 +414,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002FC94);
 #if FW_VERSION == 100
 extern "C" int g2CF54(void *, void *, void *) __asm__("_ZNK10PSJSObject7GetAttrERK8psjsnameP9PSJSValue");
 extern "C" void *n2CF54(void *, int) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContexti");
-extern "C" void a2CF54(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" int func_0002FCE0(int *p, int *n, void *out) {
     int *ctx = (int *)p[6];
     int key = n[0];
     if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return g2CF54(p, n, out);
     if (out) {
         int *q = (int *)p[7];
-        a2CF54(out, n2CF54(ctx, q ? q[1] : 0));
+        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)(n2CF54(ctx, q ? q[1] : 0)));
     }
     return 1;
 }
@@ -1834,7 +1833,6 @@ struct VT_351A0 { int pad[9]; int (*fn)(void *, int, void *); };
 struct O_351A0 { VT_351A0 *vt; };
 struct I_351A0 { int a; int type; O_351A0 *obj; };
 void *nf_351A0(const void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
-void as_351A0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" int func_000351A0(I_351A0 **p, const void *ctx, int idx, void *out);
 int func_000351A0(I_351A0 **p, const void *ctx, int idx, void *out) {
     I_351A0 *v = *p;
@@ -1842,7 +1840,7 @@ int func_000351A0(I_351A0 **p, const void *ctx, int idx, void *out) {
         return v->obj->vt->fn(v->obj, idx, out);
     }
     if (out != 0) {
-        as_351A0(out, nf_351A0(ctx));
+        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)(nf_351A0(ctx)));
     }
     return 0;
 }
