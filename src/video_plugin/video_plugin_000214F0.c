@@ -103,7 +103,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023368);
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000233DC_v103);
 
 void func_000233F8(s32 arg0) {
-    func_0001EF3C(arg0 - PAF_BASE_SIZE);
+    func_0001EF3C((Class_00043250 *)(arg0 - PAF_BASE_SIZE));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023414);
@@ -351,7 +351,7 @@ void func_00023BEC(s32 arg0) {
 }
 
 void func_00023C08(s32 arg0) {
-    func_0001EF3C(arg0 - 0x3C);
+    func_0001EF3C((Class_00043250 *)(arg0 - 0x3C));
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023C24);
@@ -371,7 +371,7 @@ void func_00023C9C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_00023CB8(s32 arg0, s32 arg1, s32 arg2) {
-    func_0001F590(arg0 - 0x3C, arg1, arg2);
+    func_0001F590((Class_00043250 *)(arg0 - 0x3C), (s32 *)arg1, (s32 *)arg2);
 }
 
 void func_00023CD4(s32 arg0) {

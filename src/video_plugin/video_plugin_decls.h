@@ -804,6 +804,19 @@ public:
     virtual void v10();
     virtual void v11();
     virtual s32 v12(s32, s32 *);
+    virtual void v13();
+    virtual u32 v14();
+};
+
+struct Class_00043250_Evt { s32 kind; s32 b; s32 c; s32 d; s32 e; s32 f; };
+
+/* the object at Class_00043250::m934 */
+class Class_00043250_Obs {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(Class_00043250_Evt *);
 };
 
 /* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8); a second vtable (this - 0x38) holds the thunks */
@@ -819,6 +832,8 @@ public:
     u8 m7D0;
     u8 pad7D1[0x14F];
     s32 m920;
+    u8 pad924[0x10];
+    Class_00043250_Obs *m934;
     virtual void v0();
     virtual ~Class_00043250();
     virtual void v3();
@@ -867,6 +882,8 @@ public:
     virtual void v46();
     virtual void v47();
 };
+extern "C" s32 func_0001F0FC(Class_00043250 *, s32);
+extern "C" void func_0001DB58(Class_00043250 *, u32);
 extern "C" s32 func_0001DC44(Class_00043250 *, s32, s32, s32, s32, S40);
 extern "C" s32 func_00037684(Class_00043250_Sub *);
 extern "C" s32 func_0003772C(Class_00043250_Sub *);
@@ -879,6 +896,8 @@ extern vec4 D_00045B20;
 extern "C" void func_00016890(s32, void *);
 struct Tbl4 { s32 w[4]; };
 extern "C" const Tbl4 D_000431E0;
+extern "C" s32 func_0001F590(Class_00043250 *, s32 *, s32 *);
+extern "C" s32 func_0001EF3C(Class_00043250 *);
 extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
 extern "C" s32 func_000377DC(Class_00043250_Sub *, s32);
 extern "C" s32 func_0001EDBC(Class_00043250 *);
@@ -3231,7 +3250,6 @@ const char *func_0001CF60(void);
 s32 func_0001D18C(s32);
 s32 func_0001D264(s32);
 void func_0001DB4C(s32 arg0);
-s32 func_0001DB58(s32, s32);
 s32 func_0001DE04(s32 arg0);
 s32 func_0001DE60(s32 arg0);
 s32 func_0001DF20(s32 arg0, s32 arg1);
@@ -3249,17 +3267,14 @@ s32 func_0001E4BC(s32 arg0, s32 arg1);
 s32 func_0001E520(s32 arg0, s32 arg1);
 void func_0001EA1C(M2C_UNK **arg0);
 void func_0001EA54(void **arg0);
-s32 func_0001EF3C(s32);
 void func_0001EFDC(s32 **arg0);
 void func_0001F014(s32 **arg0);
 void func_0001F04C(s32 **arg0);
 void func_0001F084(s32 **arg0);
 void func_0001F0BC(s32 **arg0);
 void func_0001F0F4(s32 **arg0);
-s32 func_0001F0FC(s32, s32);
 void func_0001F12C(s32 **arg0);
 void func_0001F164(void **arg0);
-s32 func_0001F590(s32, s32, s32);
 s32 func_0001F6B8(s32 arg0);
 s32 func_0001F764(s32 arg0);
 s32 func_0001F76C(s32 arg0);
@@ -4193,6 +4208,7 @@ s32 func_00039C00(s32);
 void func_00039CB0(void *arg0);
 s32 func_00039D7C(s32);
 void func_0003A01C(s32 arg0);
+void func_0003A028(s32 arg0);
 s32 func_0003A110(s32, s32, s32, s32);
 s32 func_0003A400(s32);
 s32 func_0003A8C4(s32 arg0);
