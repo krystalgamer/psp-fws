@@ -37,11 +37,11 @@ INCLUDE_ASM("nonmatchings/pafmini_0784E0", func_00078548);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0007857C_s92(char *p) __asm__("func_0007857C");
-extern "C" s32 func_0007857C_s92(char *p) {
+extern "C" s32 func_0007857C_s92(char *p, u32 n) __asm__("func_0007857C");
+extern "C" s32 func_0007857C_s92(char *p, u32 n) {
     void *q = *(void **)(p + 0x1C);
     s32 r = -1;
-    if (q) r = func_0004B644(q);
+    if (q) r = func_0004B644(q, n);
     return r;
 }
 #else

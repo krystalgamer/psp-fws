@@ -55,7 +55,7 @@ void memset(void) {
     sce_paf_private_memset();
 }
 
-void memcmp(s32 arg0) {
+s32 memcmp(const void *a, const void *b, u32 n) {
     sce_paf_private_memcmp();
 }
 

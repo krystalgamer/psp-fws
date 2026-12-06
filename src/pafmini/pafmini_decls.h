@@ -8569,7 +8569,7 @@ extern char D_000D9D38[];
 s32 func_0004B570(void *);
 #endif
 #if (FW_VERSION == 100)
-s32 func_0004B644(void *);
+u32 func_0004B644(void *, u32);
 #endif
 #if (FW_VERSION == 100)
 int func_0004B6BC(void *);

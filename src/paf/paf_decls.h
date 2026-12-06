@@ -10685,7 +10685,7 @@ M2C_UNK jpeg_set_defaults(s32);
 void jpeg_set_linear_quality(s32 arg0, s32 arg1, s32 arg2);
 M2C_UNK jpeg_set_quality(s32, M2C_UNK, M2C_UNK);
 void malloc(void);
-void memcmp(s32 arg0);
+s32 memcmp(const void *a, const void *b, u32 n);
 void memcpy(void);
 void memset(void);
 s32 module_start(void);
