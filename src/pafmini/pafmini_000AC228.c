@@ -249,19 +249,17 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009319C);
 #if FW_VERSION == 100
 struct B_000931D4 { s16 a; s16 b; s16 c; char *p; };
 struct O_000931D4 { char pad[0x78]; void *q; char *(*alloc)(int, int); };
-extern "C" u32 sl_000931D4(const char *) __asm__("sce_paf_private_strlen");
-extern "C" char *sc_000931D4(char *, const char *, u32) __asm__("sce_paf_private_strncpy");
 extern "C" s32 func_000931D4(O_000931D4 *t, const char *s);
 extern "C" s32 func_000931D4(O_000931D4 *t, const char *s) {
     if (!s) return 1;
     B_000931D4 b;
-    u32 n = sl_000931D4(s);
+    u32 n = sce_paf_private_strlen(s);
     b.a = 4;
     b.b = 0;
     b.c = n;
     b.p = t->alloc(0, n + 1);
     if (!b.p) return 6;
-    sc_000931D4(b.p, s, n);
+    sce_paf_private_strncpy(b.p, s, n);
     b.p[n] = 0;
     ((s32(*)(void *,void *))func_00095E08)(t->q, &b);
     return 0;
@@ -986,8 +984,7 @@ s32 func_00095E08(void **arg0) {
 
 #if FW_VERSION == 100
 struct V_00095E30 { char pad[0xD9C]; int (*fn)(V_00095E30 *, int, int, int, int); };
-extern "C" int func_00095E30_s92(V_00095E30 **o, int a, int b, int c, int d, int e) __asm__("func_00095E30");
-extern "C" int func_00095E30_s92(V_00095E30 **o, int a, int b, int c, int d, int e) { V_00095E30 *q = *o; q->fn(q, a, b, d, e); return 0; }
+extern "C" int func_00095E30(V_00095E30 **o, int a, int b, int c, int d, int e) { V_00095E30 *q = *o; q->fn(q, a, b, d, e); return 0; }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095E30);
 #endif
@@ -1033,8 +1030,7 @@ s32 func_00095FCC(void) {
 #if FW_VERSION == 100
 struct X95FD4Ev { u16 type; u16 s; s32 a; s32 b; };
 extern "C" s32 x95fd4pop(void *, X95FD4Ev *) __asm__("func_0009621C");
-extern "C" s32 x95fd4(u8 *self) __asm__("func_00095FD4");
-extern "C" s32 x95fd4(u8 *self) {
+extern "C" s32 func_00095FD4(u8 *self) {
     s32 i, r;
     X95FD4Ev raw, ev;
     for (i = 0; i < 100; i++) {

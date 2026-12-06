@@ -359,9 +359,8 @@ extern const u32 d_k_i1a[1] __asm__("D_000FF5EC") = {0x3F800000};
 extern const u32 d_k_i1b[1] __asm__("D_000FF5F0") = {0x40400000};
 extern const float k_i1a __asm__("D_000FF5EC");
 extern const float k_i1b __asm__("D_000FF5F0");
-extern "C" float dI1(float x) __asm__("func_0003A4EC");
 
-extern "C" float dI1(float x) {
+extern "C" float func_0003A4EC(float x) {
     float r = 0.0f;
     if (x < 0.0f) x = -x;
     if (x < k_i1a) r = (x + x - k_i1b) * x * x + k_i1a;
@@ -380,9 +379,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_00016734);
 #if FW_VERSION == 100
 extern const u32 d_k_c3[1] __asm__("D_000FF5F4") = {0x3F800000};
 extern const float k_c3 __asm__("D_000FF5F4");
-extern "C" float dC3(float x) __asm__("func_0003A538");
 
-extern "C" float dC3(float x) {
+extern "C" float func_0003A538(float x) {
     float r = 0.0f;
     if (x < 0.0f) x = -x;
     if (x < k_c3) r = k_c3 - x;
@@ -409,9 +407,8 @@ extern const float k2_3A5D4 __asm__("D_000FF608");
 extern const float k3_3A5D4 __asm__("D_000FF60C");
 extern const float k4_3A5D4 __asm__("D_000FF610");
 extern const float k5_3A5D4 __asm__("D_000FF614");
-extern "C" float bs3A5D4(float x) __asm__("func_0003A5D4");
 
-extern "C" float bs3A5D4(float x) {
+extern "C" float func_0003A5D4(float x) {
     float z = 0.0f;
     if (x < z) x = -x;
     if (x < k1_3A5D4) {
@@ -516,9 +513,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000FF670);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void h3F1(void) __asm__("func_0003A538");
-extern "C" void h3F3(void) __asm__("func_0003A5D4");
-extern "C" void h3F4(void) __asm__("func_0003A4EC");
 extern "C" void h3F5(void) __asm__("func_0003A6B0");
 int h3B378(char *a0) __asm__("func_0003B378");
 
@@ -527,10 +521,10 @@ int h3B378(char *a0) {
     void (*p)(void);
     float f;
     switch (*(u32 *) (self + 0x10)) {
-    case 1: f = D_000FF658; p = h3F1; break;
+    case 1: f = D_000FF658; p = func_0003A538; break;
     case 2: f = D_000FF65C; p = func_0003A56C; break;
-    case 3: f = D_000FF660; p = h3F3; break;
-    case 4: f = D_000FF658; p = h3F4; break;
+    case 3: f = D_000FF660; p = func_0003A5D4; break;
+    case 4: f = D_000FF658; p = func_0003A4EC; break;
     case 5: f = D_000FF664; p = h3F5; break;
     case 6: f = D_000FF660; p = func_0003A720; break;
     default: return 0;

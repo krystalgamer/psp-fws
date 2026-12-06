@@ -5,10 +5,8 @@
 
 extern void func_000CF540(s16, u8 *, s16, s16);
 
-extern void func_000CFD58_v100(s16) __asm__("func_000CFD58");
 
 typedef struct Q88V2 Q88V2; struct Q88V2 { s16 p[5]; s16 a; };
-extern void func_000CFA38_v100(void) __asm__("func_000CFA38");
 
 extern s32 func_000D04F8(u8, u8, u8, u8 *);
 
@@ -17,18 +15,14 @@ extern Q88Y *D_001362B8;
 extern u16 D_00138090;
 extern s16 D_0013627E;
 extern void func_000CFF6C(void);
-extern void func_000D0364_v100(void) __asm__("func_000D0364");
 
 extern s16 Q88_C4 __asm__("D_001360C4");
 extern u16 Q88_C4u __asm__("D_001360C4");
 extern void func_000CF3BC(s16);
 
-extern void func_000D11CC_v100(void) __asm__("func_000D11CC");
 
 extern s16 Q88_8As __asm__("D_0013808A");
 extern s16 D_00138086;
-extern s32 func_000D5B74_h2(void) __asm__("func_000D5B74");
-extern void func_000CFC04_v100(void) __asm__("func_000CFC04");
 
 extern u16 Q88_9Au __asm__("D_0013629A");
 extern s16 Q88_9A __asm__("D_0013629A");
@@ -40,7 +34,6 @@ extern Q88W Q88_5E2A[] __asm__("D_00135E2A");
 extern u8 Q88_7BEA[] __asm__("D_00137BEA");
 extern void func_000CF014(void);
 
-extern void func_000D134C_v100(s32) __asm__("func_000D134C");
 
 extern u16 Q88_8A __asm__("D_0013808A");
 extern s16 func_000CEEE8(void);
@@ -48,7 +41,6 @@ extern s16 func_000CEEE8(void);
 extern void func_000CF254(s16);
 
 typedef struct Q88V Q88V; struct Q88V { s16 p[5]; u16 a; };
-extern void func_000D5B74_h(void) __asm__("func_000D5B74");
 extern void func_000CF7DC_v100(s16) __asm__("func_000CF7DC");
 
 extern void func_000CF140(s16);
@@ -59,14 +51,11 @@ extern void func_000CE844_v100(void) __asm__("func_000CE844");
 
 extern void func_000CFF6C(void);
 
-extern s16 func_000CF8FC_h(s32) __asm__("func_000CF8FC");
 extern void func_000CF9A0_v100(void) __asm__("func_000CF9A0");
 
 extern void func_000CE38C_v100(void) __asm__("func_000CE38C");
 
-extern void func_000D0310_v100(void) __asm__("func_000D0310");
 
-extern void func_000D02BC_v100(void) __asm__("func_000D02BC");
 
 extern void func_000CF3BC(s16);
 extern void func_000CF37C(s16);
@@ -175,7 +164,7 @@ void func_000CE844_v100(void) {
         D_001360D2 = 3;
         D_00136106 = 0, func_000B36C8();
     } else {
-        func_000CF8FC_h((*(Q88S **)&D_001362B8)->h4);
+        func_000CF8FC((*(Q88S **)&D_001362B8)->h4);
         (*(Q88S **)&D_001362B8)->h36 = D_00136106;
     }
     ((void(*)(void))func_000DFA40)();
@@ -292,7 +281,7 @@ void func_000CF140(s16 a) {
         } else {
             (*(Q88S **)&D_001362B8)->h36 = D_00136106 = (*(u16*)&D_00136108) - 1;
         }
-        func_000CF8FC_h((*(Q88S **)&D_001362B8)->h4);
+        func_000CF8FC((*(Q88S **)&D_001362B8)->h4);
     } else if (D_001360D2 == 3) {
         func_000D16AC(a);
     }
@@ -397,7 +386,7 @@ void func_000CF7DC_v100(s16 a) {
         (*(s16*)&D_001360BA) = (*(s16*)&D_00137E22) = t;
         D_00137E24 = ((Q88V *)((*(s16*)&D_00137E22) * 2 + (s32)((s16*)D_00137E1C)))->a;
     }
-    func_000D5B74_h();
+    func_000D5B74();
     (*(s16*)D_001360E8) = 1;
     if (D_001360D2 == 2 && D_00136106 == 0) {
         (*(s16*)&D_001360BA) = D_00137E22;
@@ -427,7 +416,7 @@ s32 func_000CF8FC_v100(s16 a) {
 }
 
 void func_000CF9A0_v100(void) {
-    if (func_000CF8FC_h((*(Q88S **)&D_001362B8)->h4) == -1) return;
+    if (func_000CF8FC((*(Q88S **)&D_001362B8)->h4) == -1) return;
     func_000D7410();
     ((void(*)(void))func_000DFA40)();
 }

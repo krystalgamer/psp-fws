@@ -8,7 +8,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_00052D18);
 #if FW_VERSION == 100
 extern char D_000D6B88[];
 extern "C" s32 x32E48o(s32, const char *) __asm__("sce_paf_private_fopen");
-extern "C" s32 x32E48c(s32) __asm__("sce_paf_private_fclose");
 extern "C" s32 func_00032E48(s32 path, s32 *out);
 extern "C" s32 func_00032E48(s32 path, s32 *out) {
     if (path == 0 || out == 0) {
@@ -19,11 +18,11 @@ extern "C" s32 func_00032E48(s32 path, s32 *out) {
         return 0;
     }
     if (sce_paf_private_fseek(f, 0, 2) != 0) {
-        x32E48c(f);
+        sce_paf_private_fclose(f);
         return 0;
     }
     *out = sce_paf_private_ftell(f);
-    x32E48c(f);
+    sce_paf_private_fclose(f);
     return 1;
 }
 #else
@@ -70,14 +69,13 @@ INCLUDE_ASM("nonmatchings/pafmini_100_52D18", func_0003316C);
 
 #if FW_VERSION == 100
 extern char *D_000E15C4;
-extern "C" void *x33320m(u32) __asm__("sce_paf_private_malloc");
 extern "C" s32 x33320c(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 func_00033320(s32 n);
 extern "C" s32 func_00033320(s32 n) {
     if (n < 0) {
         return 0;
     }
-    void *m = x33320m(n << 3);
+    void *m = sce_paf_private_malloc(n << 3);
     if (m == 0) {
         return 0;
     }

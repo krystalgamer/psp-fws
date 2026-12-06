@@ -381,13 +381,12 @@ void func_000672F4(struct Unk_func_000672F4_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void fr_00067304(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_00067304(S_00067304 *t);
 extern "C" void func_00067304(S_00067304 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_00067304(p);
+        sce_paf_private_free2(p);
     }
 }
 #else
@@ -440,17 +439,14 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00067430);
 
 #if FW_VERSION == 100
 struct V_000674A4 { void **d; int n; int cap; };
-extern "C" void *ma_000674A4(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_000674A4(void *) __asm__("sce_paf_private_free2");
-extern "C" void gr_000674A4(V_000674A4 *, int) __asm__("func_000674A4");
-extern "C" void gr_000674A4(V_000674A4 *a, int n) {
+extern "C" void func_000674A4(V_000674A4 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_000674A4(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_000674A4(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -463,7 +459,7 @@ extern "C" void gr_000674A4(V_000674A4 *a, int n) {
     }
     {
         T *old = a->d;
-        fr_000674A4(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;

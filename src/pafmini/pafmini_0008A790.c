@@ -35,9 +35,8 @@ float func_0008A954(void *arg0, void *arg1) {
     return (M2C_FIELD(arg0, float *, 0) * M2C_FIELD(arg1, float *, 0)) + (M2C_FIELD(arg0, float *, 4) * M2C_FIELD(arg1, float *, 4)) + (M2C_FIELD(arg0, float *, 8) * M2C_FIELD(arg1, float *, 8)) + (M2C_FIELD(arg0, float *, 0xC) * M2C_FIELD(arg1, float *, 0xC));
 }
 
-extern "C" float sq_0008A994(float) __asm__("sce_paf_private_sqrtf");
 extern "C" float func_0008A994(float *v);
-extern "C" float func_0008A994(float *v) { return sq_0008A994(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]); }
+extern "C" float func_0008A994(float *v) { return sce_paf_private_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]); }
 
 extern "C" vec4 func_0008A9D8(vec4 const &v) {
     float len = sce_paf_private_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w);
@@ -436,8 +435,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CE5C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008CFF0);
 
-extern "C" float cs_D21C(float) __asm__("sce_paf_private_cosf");
-extern "C" float sn_D21C(float) __asm__("sce_paf_private_sinf");
 struct Q_D21C { float x, y, z, w; };
 extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e);
 
@@ -445,12 +442,12 @@ extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
     float c = e[2] * 0.5f;
-    float cx = cs_D21C(a);
-    float sx = sn_D21C(a);
-    float cy = cs_D21C(b);
-    float sy = sn_D21C(b);
-    float cz = cs_D21C(c);
-    float sz = sn_D21C(c);
+    float cx = sce_paf_private_cosf(a);
+    float sx = sce_paf_private_sinf(a);
+    float cy = sce_paf_private_cosf(b);
+    float sy = sce_paf_private_sinf(b);
+    float cz = sce_paf_private_cosf(c);
+    float sz = sce_paf_private_sinf(c);
     r->x = cz * cy * sx - cx * sz * sy;
     r->y = cx * cz * sy + cy * sz * sx;
     r->z = cx * cy * sz - cz * sy * sx;
@@ -458,8 +455,6 @@ extern "C" Q_D21C *func_0008D21C(Q_D21C *r, float const *e) {
     return r;
 }
 
-extern "C" float cs_D330(float) __asm__("sce_paf_private_cosf");
-extern "C" float sn_D330(float) __asm__("sce_paf_private_sinf");
 struct Q_D330 { float x, y, z, w; };
 extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e);
 
@@ -467,12 +462,12 @@ extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
     float c = e[2] * 0.5f;
-    float cx = cs_D330(a);
-    float sx = sn_D330(a);
-    float cy = cs_D330(b);
-    float sy = sn_D330(b);
-    float cz = cs_D330(c);
-    float sz = sn_D330(c);
+    float cx = sce_paf_private_cosf(a);
+    float sx = sce_paf_private_sinf(a);
+    float cy = sce_paf_private_cosf(b);
+    float sy = sce_paf_private_sinf(b);
+    float cz = sce_paf_private_cosf(c);
+    float sz = sce_paf_private_sinf(c);
     r->x = cy * cz * sx + sy * cx * sz;
     r->y = sy * cx * cz - cy * sx * sz;
     r->z = cy * cx * sz - sy * cz * sx;
@@ -945,11 +940,10 @@ void func_000909D8(void) {
 
 struct N_000909F8 { N_000909F8 *a; N_000909F8 *b; s32 v; };
 struct H_000909F8 { N_000909F8 *h; s32 n; };
-extern "C" void *ma_000909F8(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_000909F8(H_000909F8 *t, s32 *s);
 
 extern "C" void func_000909F8(H_000909F8 *t, s32 *s) {
-    N_000909F8 *n = (N_000909F8 *) ma_000909F8(0xC);
+    N_000909F8 *n = (N_000909F8 *) sce_paf_private_malloc2(0xC);
     s32 *pv = &n->v;
     if (pv) *pv = *s;
     n->a = t->h->a;
@@ -979,19 +973,17 @@ void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg
 
 struct N_00090B6C { N_00090B6C *a; N_00090B6C *b; };
 struct H_00090B6C { N_00090B6C *a; N_00090B6C *b; };
-extern "C" void *sce_paf_private_malloc2_00090B6C(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_00090B6C(H_00090B6C *t, void *);
 
 extern "C" void func_00090B6C(H_00090B6C *t, void *) {
     t->b = 0;
-    t->a = (N_00090B6C *) sce_paf_private_malloc2_00090B6C(0xC);
+    t->a = (N_00090B6C *) sce_paf_private_malloc2(0xC);
     t->a->a = t->a;
     t->a->b = t->a;
 }
 
 struct N_00090BA8 { N_00090BA8 *a; N_00090BA8 *b; };
 struct H_00090BA8 { N_00090BA8 *a; N_00090BA8 *b; };
-extern "C" void fr_00090BA8(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_00090BA8(H_00090BA8 *t);
 
 extern "C" void func_00090BA8(H_00090BA8 *t) {
@@ -999,11 +991,11 @@ extern "C" void func_00090BA8(H_00090BA8 *t) {
     N_00090BA8 *n = h->b;
     while (n != h) {
         N_00090BA8 *nx = n->b;
-        fr_00090BA8(n);
+        sce_paf_private_free2(n);
         n = nx;
         h = t->a;
     }
-    fr_00090BA8(h);
+    sce_paf_private_free2(h);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", sceCccSetTable);

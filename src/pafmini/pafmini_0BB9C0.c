@@ -128,10 +128,9 @@ void operator delete[](void *) {
 }
 
 #if FW_VERSION == 100
-extern "C" int pfunc_000BC7F4_s92(const char *, ...) __asm__("sce_paf_private_printf");
 extern int D_000E6038; extern char D_000DF580[];
 extern "C" void func_000BC7F4();
-extern "C" void func_000BC7F4() { int a[2]; func_000ED940(D_000E6038, a); pfunc_000BC7F4_s92(D_000DF580, a[0], a[1]); }
+extern "C" void func_000BC7F4() { int a[2]; func_000ED940(D_000E6038, a); sce_paf_private_printf(D_000DF580, a[0], a[1]); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BC7F4);
 #endif
@@ -221,10 +220,9 @@ s32 sce_paf_private_check_leak(void) {
 }
 
 #if FW_VERSION == 100
-extern "C" int pfunc_000BCB88_s92(const char *, ...) __asm__("sce_paf_private_printf");
 extern int D_000E603C; extern char D_000DF580[];
 extern "C" void func_000BCB88();
-extern "C" void func_000BCB88() { int a[2]; func_000ED940(D_000E603C, a); pfunc_000BCB88_s92(D_000DF580, a[0], a[1]); }
+extern "C" void func_000BCB88() { int a[2]; func_000ED940(D_000E603C, a); sce_paf_private_printf(D_000DF580, a[0], a[1]); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BCB88);
 #endif
