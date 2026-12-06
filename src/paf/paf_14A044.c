@@ -478,7 +478,7 @@ extern "C" void func_00109A14(s32 a);
 void func_00109A14(s32 a) {
     char *p = (*(char **)&D_001ABD00);
     if (*(s32 *)(p + 4) == 0) {
-        ((void(*)(char *))func_0014C808)(p);
+        func_0014C808(p);
     }
     func_0014CB80(*(s32 *)(p + 0x360), a);
 }

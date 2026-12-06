@@ -90,7 +90,7 @@ int func_00037C84(void *self, int a, int b) {
     void *o = (void *)(::operator new((unsigned int)(0x14)));
     ct_375A0(o, a, b);
     if (o) {
-        return ((int(*)(void *,void *))func_00042C70)(self, o);
+        return func_00042C70(self, o);
     }
     return 0;
 }
