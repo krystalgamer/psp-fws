@@ -3502,16 +3502,27 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EB04);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640C2Eiiii);
+Class_00062640::Class_00062640(s32 arg1, s32 arg2, s32 arg3, s32 arg4) : unk4(arg1), unk8(arg2), unkC(0), unk10(0), unk14(0), unk18(arg3), unk1C(arg4) {
+    if (arg1 != 0) {
+        if (__builtin_expect(arg2 != 0, 1)) {
+            unkC = ((paf::View *) arg1)->GetPage((const char *) arg2);
+        }
+
+        if (D_000663F0 != 0) {
+            if (unk18 != 0 && unk1C >= 0 && unk1C < D_000663F4) {
+                ((PArr_0000F20C *) &D_000663F0[unk1C + 1])->PushBack((s32) this);
+            } else {
+                ((PArr_0000F20C *) D_000663F0)->PushBack((s32) this);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000BFE8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640C1Eiiii);
-#endif
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00062640D2Ev);

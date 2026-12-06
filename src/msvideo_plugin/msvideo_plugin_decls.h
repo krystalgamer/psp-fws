@@ -286,6 +286,13 @@ public:
 /* vtable _ZTV14Class_00062640 is data (vptr = label - 8 + 8) */
 class Class_00062640 {
 public:
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    bool unk10;
+    s32 unk14;
+    u8 unk18;
+    s32 unk1C;
     Class_00062640();
     Class_00062640(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
     virtual ~Class_00062640();
@@ -376,7 +383,6 @@ public:
 /* vtable _ZTV14Class_00062608 is data (vptr = label - 8 + 8) */
 class Class_00062608 : public Class_00062640 {
 public:
-    u8 pad4[0x1C];
     s32 unk20;
     s32 unk24;
     s32 unk28;
@@ -2211,7 +2217,7 @@ struct Unk_func_0001BA0C_0 {
 
 struct Unk_func_0001BED0_0 {
     u8 pad0[0x10];
-    u8 unk10;
+    bool unk10;
 };
 
 struct Unk_func_0001D144_0 {
