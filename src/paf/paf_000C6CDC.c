@@ -1087,8 +1087,7 @@ extern "C" s32 func_001245FC(void *p) {
     t->fD3C();
     func_00124828((s32) t + 0x100);
     func_00124828((s32) t + 0x710);
-    void (*f)(O_1245FC *, O_1245FC *) = t->fD0;
-    f(t, t);
+    t->fD0(t, t);
     return 0;
 }
 #else
