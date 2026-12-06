@@ -6,13 +6,13 @@
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-s32 func_00017620(void) {
-    s32 (*fn)(void) = (s32 (*)(void)) D_00025B2C;
+void *func_00017620(s32 size) {
+    void *(*fn)(s32) = (void *(*)(s32)) D_00025B2C;
 
     if (fn == NULL) {
         return 0;
     }
-    return fn();
+    return fn(size);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_01080C", func_00017620);

@@ -14,7 +14,7 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BBD4);
 
-s32 func_0000BCA8(void *self, s32 b, s32 x) {
+s32 func_0000BCA8(void *self, s32 b, s32 x, s32 c) {
     s32 r;
     func_0000B978(self, 4);
     s32 *t = M2C_FIELD(M2C_FIELD(self, void **, 4), s32 **, 0x24);
@@ -78,18 +78,18 @@ s32 func_00013960(void *self, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013960);
 #endif
 
-void func_0000BF98(s32 arg0, s32 arg1, s32 arg2, void *arg3)
+void func_0000BF98(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg3)
 {
     if (arg3 == 0) {
-        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        w->KillTimerCB(0x65);
         return;
     }
     if (func_0000ABD8(M2C_FIELD(M2C_FIELD(arg3, void **, 4), void **, 0x18)) != 0) {
-        ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+        w->KillTimerCB(0x65);
         return;
     }
     func_00013960(arg3, 0x65);
-    ((paf::PhWidget *) arg0)->KillTimerCB(0x65);
+    w->KillTimerCB(0x65);
 }
 
 Class_000252A0::Class_000252A0() {

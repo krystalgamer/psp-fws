@@ -22,7 +22,7 @@ s32 func_00012368(const char *name, s32 chunk) {
     if (r != 1) {
         return 0x80082009;
     }
-    p = (SuRdr *) ((void *(*)(s32)) func_00017620)(0x13C);
+    p = (SuRdr *) func_00017620(0x13C);
     if (p == NULL) {
         return 0x80084003;
     }
