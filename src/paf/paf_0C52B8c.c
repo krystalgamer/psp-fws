@@ -942,7 +942,20 @@ void paf::MessageBox::SetColor(float r, float g, float b, float a) {
     }
 }
 
+#if FW_VERSION == 100
+struct Vec4_72600 { float x, y; s32 z; float w; };
+extern "C" void func_00072600(char *self, float x, float y) {
+    Vec4_72600 *v = (Vec4_72600 *) (self + 0x40);
+    *(float *) (self + 0x40) = x;
+    v->w = 1.0f;
+    v->y = y;
+    *(u8 *) (self + 0x50) = 0;
+    v->z = 0;
+    func_000C9B0C(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_00072600);
+#endif
 
 extern "C" void func_000CB92C(char *p, float a, float b);
 
