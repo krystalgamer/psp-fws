@@ -761,7 +761,7 @@ public:
 struct S40 { s32 w[10]; };
 
 /* the sub-object at Class_00043250::m40 (a state machine driven by func_000375EC etc.) */
-struct Class_00043250_SubSrc { u8 p[0x18]; s32 m18; s32 m1C; };
+struct Class_00043250_SubSrc { u8 p[0x14]; s32 m14; s32 m18; s32 m1C; };
 class Class_00043250_SubVt {
 public:
     virtual void v0();
@@ -775,18 +775,49 @@ public:
     virtual void v8();
     virtual void v9();
     virtual s32 v10(s32, s32, s32 *);
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
 };
 struct Class_00043250_Sub {
-    u8 pad00[0x4C];
+    u8 pad00[0x44];
+    s32 m44;
+    u8 pad48[4];
     Class_00043250_SubVt *m4C;
-    u8 pad50[0x60 - 0x50];
-    s32 m60;
-    u8 pad64[0x88 - 0x64];
+    u8 pad50[8];
+    u8 mtx58[8];
+    volatile s32 m60;
+    u8 pad64[0xC];
+    volatile s32 m70;
+    u8 pad74[4];
+    u8 m78;
+    u8 pad79[3];
+    volatile s32 m7C;
+    volatile u8 m80;
+    u8 pad81[7];
     Class_00043250_SubSrc *m88;
-    u8 pad8C[0xA8 - 0x8C];
+    u8 pad8C[0xA4 - 0x8C];
+    s32 mA4;
     s32 mA8;
     s32 mAC;
-    u8 padB0[0xE8 - 0xB0];
+    u8 padB0[0xC8 - 0xB0];
+    volatile s32 mC8;
+    u8 padCC[0xD8 - 0xCC];
+    volatile s32 mD8;
+    u8 padDC[0xE5 - 0xDC];
+    u8 mE5;
+    u8 padE6[2];
     s32 mE8;
     u8 padEC[0x20];
     s32 m10C;
@@ -924,6 +955,7 @@ extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);
 extern "C" s32 func_000377DC(Class_00043250_Sub *, s32);
 extern "C" s32 func_0001EDBC(Class_00043250 *);
 extern "C" s32 func_0003790C(Class_00043250_Sub *, s32 *);
+extern "C" s32 func_0003797C(Class_00043250_Sub *, s32 *);
 extern "C" s32 func_000375EC(u8 *);
 extern "C" void func_0002091C(Class_00043250 *);
 extern "C" s32 func_0001DD24(Class_00043250 *, s32, s32, s32, s32, S40);
@@ -4408,7 +4440,6 @@ extern "C" s32 func_0002F2C8_a(void *) __asm__("func_0002F2C8");
 extern "C" s32 sceMpegbase_AC9E717E(s32, s32);
 extern u8 D_00045968[];
 
-extern "C" s32 func_0003797C(void *, s32 *);
 extern "C" s32 func_00037A34(void *, s32 *);
 extern "C" void func_0002C600_a(s32) __asm__("func_0002C600");
 extern "C" void func_0002C61C_a(s32) __asm__("func_0002C61C");
