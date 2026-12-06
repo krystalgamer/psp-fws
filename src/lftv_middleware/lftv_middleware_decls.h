@@ -481,6 +481,7 @@ public:
 class Class_000555C0 : public Class_00056BA8 {
 public:
     Class_000555C0();
+    Class_000555C0(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_000555C0();
 };
 #endif
