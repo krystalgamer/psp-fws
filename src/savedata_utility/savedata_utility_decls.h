@@ -600,7 +600,9 @@ public:
     Class_00024FC8(s32 owner, s32 arg2);
     virtual ~Class_00024FC8();
 
+#if FW_VERSION != 100
     s32 unk2C;  /* 0x2C (2.71+: 0x28) */
+#endif
 };
 #endif
 
@@ -3304,7 +3306,7 @@ void func_00015404(Arr_00015310 *a, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);
 s32 func_000154EC(const char *path, s32 buf, s32 size);
 void func_000155C8(Arr_00015310 *a, s32 n);
-s32 func_00015654(void *a, void *b);
+s32 func_00015654(const char *name, s32 *b, s32 slot);
 M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
 void func_000157FC(s32 arg0);
@@ -3339,6 +3341,7 @@ SfFile *func_00016298(s32 a, s32 size);
 void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2);
 void func_0001672C(struct Unk_func_0001672C_0 *arg0, s32 arg1);
 s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c);
+s32 func_0000CBFC(Class_00025348 *o, s32 pos);
 void func_00016794(SfFile *f);
 s32 func_00016828(void);
 void func_000169EC(s32 arg0, s32 arg1);
