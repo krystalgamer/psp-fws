@@ -252,6 +252,7 @@ class Class_0005E098 {
 public:
 #if FW_VERSION == 100
     Class_0005E098(const char *name);
+    Class_0005E098(const Class_0005E098 &o);
 #endif
 
     virtual ~Class_0005E098();
