@@ -679,7 +679,28 @@ s32 paf::PhXmItem::WidgetType() {
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F4F20);
 
+#if FW_VERSION == 100
+extern "C" void func_0010770C(void *, s32);
+static inline paf::PhAppear *DefaultXmItemAppear(paf::PhAppear *a, paf::PhXmItem *owner) {
+    if (a == 0) {
+        void *p = operator new(0x1600);
+        func_0010770C(p, (s32) owner);
+        a = (paf::PhAppear *) p;
+    }
+    return a;
+}
+
+paf::PhXmItem::PhXmItem(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, DefaultXmItemAppear(appear, this)) {
+    func_0000C344(&unk330, 0);
+    func_0000C344(&unk334, 0);
+    func_0000C344(&unk338, 0);
+    unk33C = 0;
+    flags |= 0x100;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItemC1EPNS_8PhWidgetEPNS_8PhAppearE);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_0009BDD0);

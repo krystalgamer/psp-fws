@@ -3761,6 +3761,14 @@ public:
 namespace paf {
 class PhXmItem : public PhWidget {
 public:
+    PhXmItem(PhWidget *parent, PhAppear *appear);
+    virtual ~PhXmItem();
+#if FW_VERSION == 100
+    s32 unk330;
+    s32 unk334;
+    s32 unk338;
+    s32 unk33C;
+#endif
     s32 WidgetType();
     void FocusIn(float, float);
     int BlinkStart(float);
