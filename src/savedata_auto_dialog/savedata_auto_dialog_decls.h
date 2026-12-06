@@ -2676,6 +2676,10 @@ extern "C" s32 func_000162D8(const char *name, s32 *b, s32 slot);
 
 extern "C" void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 
+extern "C" s32 func_000045EC(void *o);
+
+extern "C" s32 func_0000F198(void *o);
+
 #endif
 extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);

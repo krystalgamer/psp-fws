@@ -259,7 +259,35 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00012C54_v260);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_0000E554(void *, s32, s32);
+s32 func_0000FDE4(void *o) {
+    s32 k = M2C_FIELD(o, s32 *, 0x14);
+    void *p;
+    void *q;
+    s32 r;
+    if (k == -1 && M2C_FIELD(o, s32 *, 8) != 1) {
+        return 0;
+    }
+    if (k != -1) {
+        M2C_FIELD(o, s32 *, 0x10) = k;
+        M2C_FIELD(o, s32 *, 0x14) = -1;
+    }
+    func_0001186C(M2C_FIELD(o, s32 *, 0x1C));
+    p = M2C_FIELD(o, void **, 4);
+    q = (u8 *) M2C_FIELD(o, void **, 0x1C) + 4;
+    ((VStr *) q)->Assign((const char *) func_0000A958(M2C_FIELD(p, SuTable10 **, 0x28), M2C_FIELD(o, s32 *, 0x10)));
+    func_0000C9A4(o, 2);
+    p = M2C_FIELD(o, void **, 4);
+    r = M2C_FIELD(p, s32 *, 0x18);
+    M2C_FIELD(o, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
+    func_0000E500((void *) r, M2C_FIELD(o, s32 *, 0xC));
+    func_0000E554(M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x18), M2C_FIELD(o, s32 *, 0xC), 3);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FDE4);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

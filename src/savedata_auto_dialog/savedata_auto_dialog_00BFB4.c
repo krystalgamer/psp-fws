@@ -629,7 +629,34 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EFD4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F0B0);
 
+#if FW_VERSION == 100
+s32 func_0000F198(void *o) {
+    s32 k = M2C_FIELD(o, s32 *, 0x14);
+    void *p;
+    void *q;
+    s32 r;
+    if (k == -1 && M2C_FIELD(o, s32 *, 8) != 1) {
+        return 0;
+    }
+    if (k != -1) {
+        M2C_FIELD(o, s32 *, 0x10) = k;
+        M2C_FIELD(o, s32 *, 0x14) = -1;
+    }
+    func_0000E7E0(M2C_FIELD(o, s32 *, 0x1C));
+    p = M2C_FIELD(o, void **, 4);
+    q = (u8 *) M2C_FIELD(o, void **, 0x1C) + 4;
+    ((VStr *) q)->Assign((const char *) func_00009C9C(M2C_FIELD(p, SuTable10 **, 0x28), M2C_FIELD(o, s32 *, 0x10)));
+    func_0000BD58(o, 2);
+    p = M2C_FIELD(o, void **, 4);
+    r = M2C_FIELD(p, s32 *, 0x18);
+    M2C_FIELD(o, s32 *, 0xC) = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
+    func_0000AFC4((void *) r, M2C_FIELD(o, s32 *, 0xC));
+    func_0000B084(M2C_FIELD(M2C_FIELD(o, void **, 4), void **, 0x18), M2C_FIELD(o, s32 *, 0xC), 3);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F198);
+#endif
 
 Class_00020098::Class_00020098() : unk18(0) {
     func_0000F678(this, 0, 0);
