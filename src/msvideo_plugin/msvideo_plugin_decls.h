@@ -618,6 +618,7 @@ public:
     u8 pad4[0x4];
     s32 unk8;
     Class_000644C0();
+    Class_000644C0(const char *);
     virtual void vf0();
     virtual ~Class_000644C0();
     virtual void vf3();
@@ -5326,8 +5327,6 @@ void _ZN14Class_000643D8D0Ev(void *arg0);
 void _ZN14Class_00064400C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_00064400C2Eii(s32 arg0, s32 arg1, s32 arg2);
 s32 _ZN14Class_00064400D2Ev(s32);
-void _ZN14Class_000644C0C1Ev(void *arg0);
-void _ZN14Class_000644C0C2Ev(void *arg0);
 void _ZN14Class_000644C0D1Ev(struct Unk_func_00024D94_0 *arg0);
 void _ZN14Class_000644C0D2Ev(struct Unk_func_00024D48_0 *arg0);
 s32 _ZN14Class_000644E8D1Ev(s32 arg0);
