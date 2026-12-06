@@ -236,6 +236,7 @@ public:
 class Class_0005E088 {
 public:
     Class_0005E088(void *arg1);
+    Class_0005E088(const Class_0005E088 &o);
     virtual ~Class_0005E088();
 };
 #endif
