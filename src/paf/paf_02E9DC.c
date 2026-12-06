@@ -3132,14 +3132,14 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003F55C);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_GetWString);
 
-void func_0003F7CC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0004051C(arg0, arg1, 0x400, arg2, 0);
+s32 func_0003F7CC(s32 arg0, s32 arg1, s32 arg2) {
+    return func_0004051C(arg0, arg1, 0x400, arg2, 0);
 }
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003F7F0);
 
-void func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
-    func_0004051C(arg0, arg1, 0x500, arg2, 0);
+s32 func_0003F8BC(s32 arg0, s32 arg1, s32 arg2) {
+    return func_0004051C(arg0, arg1, 0x500, arg2, 0);
 }
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003F8E0);
@@ -3403,7 +3403,22 @@ s32 func_00041960(s32 arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00041A04(s32 *, s32, s32, s32, s32, s32);
+extern "C" s32 func_00041968(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
+    s32 loc;
+    s32 r = -0x78;
+    if (self[0] == 1) {
+        r = func_0003F7CC((s32) self, p1, (s32) &loc);
+        if (r == 0) {
+            r = func_00041A04(self, loc, p2, p3, p4, p5);
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00041968);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00041A04);
 
@@ -3455,7 +3470,7 @@ extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = ((s32(*)(s32 *,s32,s32 *))func_0003F8BC)(self, p1, &loc);
+        r = func_0003F8BC((s32) self, p1, (s32) &loc);
         if (r == 0) {
             r = func_00036828(self, loc, p2, p3, p4, p5);
         }
