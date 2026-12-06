@@ -611,7 +611,25 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000917C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00009284);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00009400);
+s32 func_00009400(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen) {
+    if (cmd == 0x55465404) {
+        if (outlen < 0x14) {
+            return 0x80010016;
+        }
+        return func_0000BA18(iob, cmd, arg);
+    }
+    switch (cmd) {
+    case 0x8003:
+        return 0;
+    case 0x55465400:
+    case 0x55465401:
+    case 0x55465402:
+    case 0x55465403:
+    case 0x55465404:
+        return func_0000BA18(iob, cmd, arg);
+    }
+    return 0x80010016;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00009490);
 

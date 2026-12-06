@@ -681,7 +681,24 @@ u64 func_0000B634(void)
     return ((u64)hi << 32) + lo;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelGetSystemTime);
+s32 sceKernelGetSystemTime(SceKernelSysClock *clock) {
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    if (k1IsUserMode() && IS_USER_ADDR((u32)clock | ((u32)clock + sizeof(SceKernelSysClock))) == 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    u64ToSysClock(clock, func_0000B634());
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x69, ra, 2, clock->hi, clock->low);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
 
 s64 sceKernelGetSystemTimeWide(void) {
     void *ra = getRa();

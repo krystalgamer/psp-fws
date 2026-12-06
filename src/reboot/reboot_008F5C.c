@@ -652,7 +652,29 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A2AC);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A3B4);
 
+#if FW_VERSION == 100
+s32 func_0000A52C(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen) {
+    if (cmd == 0x55465404) {
+        if (outlen < 0x14) {
+            return 0x80010016;
+        }
+        return func_0000CBD4(iob, cmd, arg);
+    }
+    switch (cmd) {
+    case 0x8003:
+        return 0;
+    case 0x55465400:
+    case 0x55465401:
+    case 0x55465402:
+    case 0x55465403:
+    case 0x55465404:
+        return func_0000CBD4(iob, cmd, arg);
+    }
+    return 0x80010016;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A52C);
+#endif
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A654);
 
