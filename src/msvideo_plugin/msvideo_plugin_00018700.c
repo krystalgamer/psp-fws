@@ -2632,28 +2632,14 @@ s32 func_00024C48(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 201
-void func_00024C68(struct Unk_func_00024C68_0 *arg0) {
-    arg0->unk0 = &D_000644C0;
-    func_00025134((s32) ((u8 *)arg0 + 0xC));
-    arg0->unk8 = 0;
+Class_000644C0::Class_000644C0(const char *) {
+    func_00025134((s32) this + 0xC);
+    this->unk8 = 0;
 }
 
-void func_00024CA0(struct Unk_func_00024CA0_0 *arg0) {
-    arg0->unk0 = &D_000644C0;
-    func_00025134((s32) ((u8 *)arg0 + 0xC));
-    arg0->unk8 = 0;
-}
-
-void func_00024CD8(struct Unk_func_00024CD8_0 *arg0) {
-    arg0->unk0 = &D_000644C0;
-    func_00025184((s32) ((u8 *)arg0 + 0xC));
-    arg0->unk8 = 0;
-}
-
-void func_00024D10(struct Unk_func_00024D10_0 *arg0) {
-    arg0->unk0 = &D_000644C0;
-    func_00025184((s32) ((u8 *)arg0 + 0xC));
-    arg0->unk8 = 0;
+Class_000644C0::Class_000644C0() {
+    func_00025184((s32) this + 0xC);
+    this->unk8 = 0;
 }
 
 Class_000644C0::~Class_000644C0() {
