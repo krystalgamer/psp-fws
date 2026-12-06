@@ -82,7 +82,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001FC64);
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
     s32 r = 1;
     if (__builtin_expect(arg1 != 0, 1)) {
-        r = func_0003790C(arg0 + 0x40, arg1);
+        r = func_0003790C((void *)(arg0 + 0x40), (s32 *)arg1);
     }
     return r;
 }
