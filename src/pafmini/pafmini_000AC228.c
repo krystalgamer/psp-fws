@@ -1015,7 +1015,7 @@ extern "C" s32 func_00095F78(void *p) {
     t->fD3C();
     ((s32(*)(void *))func_000961A4)((char *)t + 0x100);
     ((s32(*)(void *))func_000961A4)((char *)t + 0x710);
-    register void (*f)(O_95F78 *, O_95F78 *) __asm__("$3") = t->fD0;
+    register void (*f)(O_95F78 *, O_95F78 *) __asm__("$3") = t->fD0; /* stand-in */
     f(t, t);
     return 0;
 }

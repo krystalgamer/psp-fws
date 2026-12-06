@@ -422,7 +422,7 @@ extern const float k_6BBD4 __asm__("D_00106610");
 struct V6BBD4 { float x, y, z, w; };
 extern "C" void d6BBD4(void ***self, float a, float b) __asm__("func_0006BBD4");
 extern "C" void d6BBD4(void ***self, float a, float b) {
-    register void **vt __asm__("$8") = *self;
+    register void **vt __asm__("$8") = *self; /* stand-in */
     float one = k_6BBD4;
     V6BBD4 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, V6BBD4 *)) vt[0xC4 / 4])(self, 0x1000024, a, b, 4, &v);
@@ -435,7 +435,7 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006BBD4);
 struct V6BC30 { float x, y, z, w; };
 extern "C" void d6BC30(void ***self, float a, float b) __asm__("func_0006BC30");
 extern "C" void d6BC30(void ***self, float a, float b) {
-    register void **vt __asm__("$8") = *self;
+    register void **vt __asm__("$8") = *self; /* stand-in */
     float one = D_000D95D4;
     V6BC30 v = {one, one, one, one};
     ((void (*)(void ***, s32, float, float, s32, V6BC30 *)) vt[0xC4 / 4])(self, 0x1000025, a, b, 4, &v);
@@ -3380,8 +3380,8 @@ extern M2C_UNK D_000DA040;
 
 extern "C" void func_00077EE8(void *arg0);
 extern "C" void func_00077EE8(void *arg0) {
-    register M2C_UNK *a __asm__("$2");
-    register M2C_UNK *b __asm__("$3");
+    register M2C_UNK *a __asm__("$2"); /* stand-in */
+    register M2C_UNK *b __asm__("$3"); /* stand-in */
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000DA040;
     func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
     a = &D_000D1930;
@@ -3400,8 +3400,8 @@ extern M2C_UNK D_000DA040;
 
 extern "C" void func_00077F34(void *arg0);
 extern "C" void func_00077F34(void *arg0) {
-    register M2C_UNK *a __asm__("$2");
-    register M2C_UNK *b __asm__("$3");
+    register M2C_UNK *a __asm__("$2"); /* stand-in */
+    register M2C_UNK *b __asm__("$3"); /* stand-in */
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000DA040;
     func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
     a = &D_000D1930;

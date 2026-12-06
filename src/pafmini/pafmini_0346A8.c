@@ -984,7 +984,7 @@ extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) __asm__("func_0005537C");
 
 extern "C" s32 x5537Cx(char *o, s32 k, s32 *out) {
     if (k < 13) return gs5537C(*(void **)(o + 8), k, out);
-    register s32 v __asm__("$2");
+    register s32 v __asm__("$2"); /* stand-in */
     switch (k) {
     case 14: v = *(u16 *)(o + 0x60); break;
     case 15: v = *(u8 *)(o + 0x62); break;
@@ -2939,7 +2939,7 @@ extern "C" void xc00042BAC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
     xb00042BAC(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
+    __asm__("" : : "r"(pad)); /* stand-in */
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else

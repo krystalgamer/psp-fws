@@ -569,7 +569,7 @@ extern "C" s32 func_0006DE6C(s32 arg0, s32 *key) {
     s32 sp10[4];
     s32 sp20[4];
     s32 sp30[4];
-    register s32 r __asm__("$3");
+    register s32 r __asm__("$3"); /* stand-in */
     s32 t;
     func_000C6840(sp0, arg0, (s32)key);
     sp10[0] = 0;
@@ -1920,7 +1920,7 @@ void func_000CC7C8(VP000CC7C8 *v, s32 *x) {
         vg000CC7C8(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -1940,7 +1940,7 @@ void func_000CC83C(VP000CC83C *v, s32 *x) {
         vg000CC83C(v, v->cap + 10);
         n = v->n;
     }
-    __asm__("" : "+r"(n));
+    __asm__("" : "+r"(n)); /* stand-in */
     s32 *d = v->data + n;
     if (d != 0) *d = *x;
     v->n = n + 1;
@@ -2530,7 +2530,7 @@ void func_000CE03C(void *arg0) {
     func_000D0FC4(arg0 + 0x16C);
     func_000C5A2C(arg0 + 0x40);
     ((s32(*)(...))func_0000C450)(arg0 + 0x34);
-    register void *a __asm__("$2") = &D_00199128;
+    register void *a __asm__("$2") = &D_00199128; /* stand-in */
     M2C_FIELD(arg0, void **, 0) = a;
     _ZdlPv(arg0);
 }

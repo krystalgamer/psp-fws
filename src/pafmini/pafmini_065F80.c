@@ -211,7 +211,7 @@ extern "C" void d66980(void *arg0, void *arg1) {
         v = *(float *) ((u8 *) arg0 + 0x33C);
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory");
+    __asm__ volatile("" ::: "memory"); /* stand-in */
     func_0008CFC0(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
@@ -531,7 +531,7 @@ extern "C" void func_00067BEC(void *arg0, void *arg1) {
         v = *(float *) ((u8 *) arg0 + 0x340);
     }
     *(float *) ((u8 *) arg0 + 0x330) = v;
-    __asm__ volatile("" ::: "memory");
+    __asm__ volatile("" ::: "memory"); /* stand-in */
     func_00077B8C(*(s32 *) ((u8 *) arg0 + 0x1E8), *(float *) ((u8 *) arg0 + 0x330) / *(float *) ((u8 *) arg0 + 0x334));
 }
 #else
@@ -671,8 +671,8 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068F38);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00068F88(u8 *self, s32 id, bool *out0) {
-    register bool *out __asm__("$6") = out0;
-    register s32 r __asm__("$3") = 0;
+    register bool *out __asm__("$6") = out0; /* stand-in */
+    register s32 r __asm__("$3") = 0; /* stand-in */
     if (id == 0x30) {
         *(u8 *)out = self[0x330];
     } else if (id == 0x31) {
