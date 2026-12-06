@@ -46,9 +46,10 @@ struct Unk_func_00007EF0_0 {
 static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
 
 typedef struct LFlashFreeBlock {
-    s32 unk0;
-    struct LFlashFreeBlock *next;
-    s32 unk8;
+    struct LFlashFreeBlock *prev; /* 0x0 */
+    struct LFlashFreeBlock *next; /* 0x4 */
+    u16 pbn; /* 0x8 */
+    u16 pad;
 } LFlashFreeBlock;
 
 typedef struct LFlashPart LFlashPart;
@@ -201,7 +202,9 @@ struct LFlashSegment {
     u16 maxLbn; /* 0x8 */
     u16 maxPbn; /* 0xA */
     u16 *lpTable; /* 0xC */
-    u32 unk10[3];
+    s32 nFree; /* 0x10 */
+    LFlashFreeBlock *freeHead; /* 0x14 */
+    LFlashFreeBlock *freeTail; /* 0x18 */
 };
 
 typedef struct LFlashDev LFlashDev;

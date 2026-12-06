@@ -1431,9 +1431,9 @@ s32 func_0000F23C(LFlashSegment *seg, u32 idx) {
     for (i = 0; i < 0x1E0; i++) {
         *p++ = 0xFFFF;
     }
-    seg->unk10[0] = 0;
-    seg->unk10[1] = 0;
-    seg->unk10[2] = 0;
+    seg->nFree = 0;
+    seg->freeHead = NULL;
+    seg->freeTail = NULL;
     return 0;
 }
 
