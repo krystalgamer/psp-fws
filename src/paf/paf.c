@@ -2705,9 +2705,35 @@ void func_0000C89C(s32 *arg0, s32 arg1) {
     func_0000D2DC();
 }
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C8BC);
+#endif
 
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::SurfaceCLUT> &paf::SurfaceRCPtr<paf::SurfaceCLUT>::operator=(paf::SurfaceCLUT *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C934);
+#endif
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
