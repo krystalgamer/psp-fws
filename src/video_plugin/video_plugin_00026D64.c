@@ -17,7 +17,6 @@ Class_00043A60::~Class_00043A60() {
 }
 
 __asm__(".globl _ZN11Cx_000440B8D1Ev\n_ZN11Cx_000440B8D1Ev = _ZN14Class_000440B8D2Ev\n");
-__asm__(".globl _ZTV11Cx_00043A98\n_ZTV11Cx_00043A98 = D_00043A98 - 8\n");
 __asm__(".globl func_00027504\nfunc_00027504 = _ZThn56_N14Class_00043A60D1Ev\n");
 __asm__(".globl func_00027520\nfunc_00027520 = _ZThn56_N14Class_00043A60D0Ev\n");
 #endif

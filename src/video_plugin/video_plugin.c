@@ -2957,31 +2957,25 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E98);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-__asm__(".globl _ZTV14Class_00040E98\n_ZTV14Class_00040E98 = D_00040E98 - 8\n");
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 152
-__asm__(".globl _ZTV14Class_00040E98\n_ZTV14Class_00040E98 = D_00040E98 - 8\n");
 #endif
 
 #if FW_VERSION == 150
-__asm__(".globl _ZTV14Class_00040E98\n_ZTV14Class_00040E98 = D_00040E98 - 8\n");
 #endif
 
 #if FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040EB8);
 
-__asm__(".globl _ZTV14Class_00040EB8\n_ZTV14Class_00040EB8 = D_00040EB8 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040F88);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-__asm__(".globl _ZTV14Class_00040F88\n_ZTV14Class_00040F88 = D_00040F88 - 8\n");
 #endif
 
 #if FW_VERSION < 250
-__asm__(".globl _ZTV14Class_00040F88\n_ZTV14Class_00040F88 = D_00040F88 - 8\n");
 #endif
 
 #if FW_VERSION < 271
@@ -3528,7 +3522,6 @@ Class_00041598::~Class_00041598() {
 }
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_00041668 - 8\n");
 extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
     if (arg1->unk1C == 2) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
@@ -3744,11 +3737,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00041584);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041598);
 
-__asm__(".globl _ZTV14Class_00041598\n_ZTV14Class_00041598 = D_00041598 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041668);
 
-__asm__(".globl _ZTV14Class_00041668\n_ZTV14Class_00041668 = D_00041668 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041670);
 #endif
@@ -4123,7 +4114,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B78C);
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041910);
 
-__asm__(".globl _ZTV14Class_00041910\n_ZTV14Class_00041910 = D_00041910 - 8\n");
 #endif
 
 #if FW_VERSION < 271
@@ -4291,7 +4281,6 @@ void func_0000C3CC(void *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041910);
 
-__asm__(".globl _ZTV14Class_00041910\n_ZTV14Class_00041910 = D_00041910 - 8\n");
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000E618);
 #endif
@@ -4649,7 +4638,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000F4C8);
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041910);
 
-__asm__(".globl _ZTV14Class_00041910\n_ZTV14Class_00041910 = D_00041910 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -5143,7 +5131,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000FD34);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041E10);
 
-__asm__(".globl _ZTV16Class_00041E10_2\n_ZTV16Class_00041E10_2 = D_00041E10 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -5216,7 +5203,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00011B88);
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00041E10);
 
-__asm__(".globl _ZTV16Class_00041E10_2\n_ZTV16Class_00041E10_2 = D_00041E10 - 8\n");
 #endif
 
 #if FW_VERSION == 150
@@ -5407,13 +5393,10 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00041F08);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
-__asm__(".globl _ZTV16Class_00041F08_3\n_ZTV16Class_00041F08_3 = D_00041F08 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-__asm__(".globl _ZTV16Class_00041F08_2\n_ZTV16Class_00041F08_2 = D_00041F08 - 8\n");
 
-__asm__(".globl _ZTV14Class_00041F08\n_ZTV14Class_00041F08 = D_00041F08 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -5657,15 +5640,12 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00041F30);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-__asm__(".globl _ZTV14Class_00041F30\n_ZTV14Class_00041F30 = D_00041F30 - 8\n");
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-__asm__(".globl _ZTV14Class_00041F30\n_ZTV14Class_00041F30 = D_00041F30 - 8\n");
 #endif
 
 #if FW_VERSION == 103
-__asm__(".globl _ZTV14Class_00041F30\n_ZTV14Class_00041F30 = D_00041F30 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -6229,7 +6209,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_000426E8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-__asm__(".globl _ZTV14Class_000426E8\n_ZTV14Class_000426E8 = D_000426E8 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
@@ -6237,7 +6216,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00042708);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-__asm__(".globl _ZTV14Class_00042708\n_ZTV14Class_00042708 = D_00042708 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
@@ -6247,17 +6225,14 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00042738);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-__asm__(".globl _ZTV14Class_00042738\n_ZTV14Class_00042738 = D_00042738 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-__asm__(".globl _ZTV14Class_00042738\n_ZTV14Class_00042738 = D_00042738 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00042760);
 
-__asm__(".globl _ZTV14Class_00042760\n_ZTV14Class_00042760 = D_00042760 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
@@ -6320,11 +6295,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00042720);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00042738);
 
-__asm__(".globl _ZTV14Class_00042738\n_ZTV14Class_00042738 = D_00042738 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00042760);
 
-__asm__(".globl _ZTV14Class_00042760\n_ZTV14Class_00042760 = D_00042760 - 8\n");
 #endif
 
 #if FW_VERSION == 152
@@ -7304,15 +7277,12 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00042AC0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-__asm__(".globl _ZTV14Class_00042AC0\n_ZTV14Class_00042AC0 = D_00042AC0 - 8\n");
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-__asm__(".globl _ZTV14Class_00042AC0\n_ZTV14Class_00042AC0 = D_00042AC0 - 8\n");
 #endif
 
 #if FW_VERSION == 103
-__asm__(".globl _ZTV14Class_00042AC0\n_ZTV14Class_00042AC0 = D_00042AC0 - 8\n");
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -7320,13 +7290,11 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00044830);
 #endif
 
 #if FW_VERSION == 260
-__asm__(".globl _ZTV14Class_00044830\n_ZTV14Class_00044830 = D_00044830 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00042AE0);
 
-__asm__(".globl _ZTV14Class_00042AE0\n_ZTV14Class_00042AE0 = D_00042AE0 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00042AF8);
 #endif
@@ -7999,13 +7967,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00046000);
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00046018);
 
 /* Class_00047FE0 is the base; its dtor is inline in the derived ones, whose D1 store only its vptr */
-__asm__(".globl _ZTV14Class_00047FE0\n_ZTV14Class_00047FE0 = D_00046018 - 8\n");
-__asm__(".globl _ZTV14Class_00047FC8\n_ZTV14Class_00047FC8 = D_00046018 - 8\n");
-__asm__(".globl _ZTV14Class_00047FB0\n_ZTV14Class_00047FB0 = D_00046018 - 8\n");
-__asm__(".globl _ZTV14Class_00047F98\n_ZTV14Class_00047F98 = D_00046018 - 8\n");
-__asm__(".globl _ZTV14Class_00047F80\n_ZTV14Class_00047F80 = D_00046018 - 8\n");
-__asm__(".globl _ZTV14Class_00047F68\n_ZTV14Class_00047F68 = D_00046018 - 8\n");
-__asm__(".globl _ZTV14Class_00047F50\n_ZTV14Class_00047F50 = D_00046018 - 8\n");
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
@@ -8024,13 +7985,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00047FC8);
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00047FE0);
 
 /* Class_00047FE0 is the base; its dtor is inline in the derived ones, whose D1 store only its vptr */
-__asm__(".globl _ZTV14Class_00047FE0\n_ZTV14Class_00047FE0 = D_00047FE0 - 8\n");
-__asm__(".globl _ZTV14Class_00047FC8\n_ZTV14Class_00047FC8 = D_00047FE0 - 8\n");
-__asm__(".globl _ZTV14Class_00047FB0\n_ZTV14Class_00047FB0 = D_00047FE0 - 8\n");
-__asm__(".globl _ZTV14Class_00047F98\n_ZTV14Class_00047F98 = D_00047FE0 - 8\n");
-__asm__(".globl _ZTV14Class_00047F80\n_ZTV14Class_00047F80 = D_00047FE0 - 8\n");
-__asm__(".globl _ZTV14Class_00047F68\n_ZTV14Class_00047F68 = D_00047FE0 - 8\n");
-__asm__(".globl _ZTV14Class_00047F50\n_ZTV14Class_00047F50 = D_00047FE0 - 8\n");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 271
