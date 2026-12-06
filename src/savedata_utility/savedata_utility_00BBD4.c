@@ -304,7 +304,26 @@ void Arr_00015310::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015388);
 #endif
 
+#if FW_VERSION == 100
+void func_00015404(Arr_00015310 *a, SuNamedStr *s) {
+    SuStrEntry *d;
+    SuMem_00000464 *m;
+    if (a->capacity < a->count + 1) {
+        func_000155C8(a, a->capacity + 10);
+    }
+    d = a->data + a->count;
+    if (d != 0) {
+        m = &d->str;
+        d->unk0 = s->id;
+        m->unk0 = &PRX_ZERO;
+        m->len = 0;
+        *(VStr *) m = *(VStr *) &s->name;
+    }
+    a->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00015404);
+#endif
 
 template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p) : ptr(p) {
     AddRef();

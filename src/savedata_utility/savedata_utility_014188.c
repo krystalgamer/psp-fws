@@ -190,7 +190,36 @@ s32 func_0001538C(void) {
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_014188", D_00025530);
 
+#if FW_VERSION == 100
+extern const char D_00020120[0x14] = "libsavedata_rw.c";
+
+s32 func_0001B948(s32 dir, void *req, s32 idx) {
+    char path[0x100];
+    s32 ret;
+
+    if (dir == 0) {
+        sce_paf_private___assert(D_00020120, 0x313, D_00025580, D_000255A8);
+    }
+    if (req == 0) {
+        sce_paf_private___assert(D_00020120, 0x314, D_00025580, D_00025598);
+        return 0x80084002;
+    }
+    if (M2C_FIELD(req, s32 *, 0) == 0 || M2C_FIELD(req, s32 *, 4) == 0) {
+        return 0x8008400D;
+    }
+    if (__builtin_expect((u32) idx >= 4, 0)) {
+        return 0x80084009;
+    }
+    sce_paf_private_sprintf(path, D_00025560, D_0002556C, (const char *) dir, D_00020560[idx]);
+    ret = func_0001BA70(path, M2C_FIELD(req, s32 *, 0), M2C_FIELD(req, s32 *, 4));
+    if (ret > 0) {
+        M2C_FIELD(req, s32 *, 8) = ret;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001B948);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_000154EC);
 

@@ -109,7 +109,7 @@ public:
     SuMem_00000464(const VAlloc &a = VAlloc()) : unk0(&PRX_ZERO), len(0) {}
     ~SuMem_00000464();
     char *unk0;
-    s32 len;
+    long len;
     s32 unk8;
 };
 #endif
@@ -3291,10 +3291,10 @@ M2C_UNK func_00015320(void *arg0);
 void func_00015374(s32 arg0, s8 arg1);
 M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
-void func_00015404(void *arr, SuNamedStr *s);
+void func_00015404(Arr_00015310 *a, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);
 s32 func_000154EC(const char *path, s32 buf, s32 size);
-s32 func_000155C8(void *arr, s32 n);
+void func_000155C8(Arr_00015310 *a, s32 n);
 s32 func_00015654(void *a, void *b);
 M2C_UNK func_000156E0(...);
 s32 func_00015770(s32);
