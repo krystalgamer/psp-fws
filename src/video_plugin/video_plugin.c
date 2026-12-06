@@ -3608,7 +3608,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000B984);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000A254);
+extern const float D_00041584;
+struct W_A254 { u8 pad[0x348]; u8 flag; };
+extern "C" void func_0000A254(Class_00041598 *self, float x, float y, float z) {
+    W_A254 *w = (W_A254 *)self;
+    if (x - (float)(s32)x != 0.0f || y - (float)(s32)y != 0.0f) w->flag = 0; else w->flag = 1;
+    vec4 v(x, y, z, D_00041584);
+    self->SetPos_ontimer(v, 0);
+    self->KillTimerCB(0x1000001);
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ev.unkC = w->flag != 0;
+    ((paf::PhHandler *)self)->DoCallBack(0x80005, &ev);
+}
 #endif
 
 #if FW_VERSION < 271
@@ -3941,7 +3952,36 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_000418EC);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern const float D_000418F0;
+extern "C" s32 func_0000B78C(s32);
+struct O_B160 { u8 pad0[0x14]; paf::PhWidget *w; u8 pad18[8]; s32 k20; };
+extern "C" s32 func_0000B160(s32 oo, s32 id) {
+    O_B160 *o = (O_B160 *)oo;
+    if (id == -1) {
+        if (o->k20 != 0) {
+            s32 r = func_0000E84C(o->k20);
+            if (r != 0) {
+                if (r == 2) id = 2;
+            } else {
+                id = 0;
+            }
+        }
+    }
+    if (o->w != 0) {
+        if (func_0000B78C(oo) == 0 || id != 0) {
+            ((paf::PhHandler *)o->w)->KillTimerCB(0x3000003);
+        } else {
+            paf::PhWidget *w = o->w;
+            float t = D_000418F0;
+            w->SetTimeout(0x3000003, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000B54C, 0);
+        }
+    }
+    if (id != -1) func_0000B514(oo, id);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000B160);
+#endif
 
 void func_0000B240(s32 arg0) {
     func_0000B744(arg0);
