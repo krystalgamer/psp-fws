@@ -147,8 +147,44 @@ s32 func_000012D8(s32 ev_id) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+extern char meBootPatchHw[];
+extern char meBootPatchHi[];
+extern void func_00001918(void);
+extern u32 sceKernelGetMEeDramSaveAddr(void);
+extern void *memcpy(void *dst, const void *src, u32 n);
+extern s32 sceSysregMeResetDisable(void);
+extern s32 sceSysregMeBusClockEnable(void);
+extern s32 sceSysregVmeResetDisable(void);
+extern s32 sceSysregAvcResetDisable(void);
+extern s32 sceKernelRegisterIntrHandler(s32, s32, void *, void *, void *);
+
+s32 func_00001368(void) {
+    u32 hi, lo;
+    u32 image = __builtin_allegrex_ins(0x80000000, sceKernelGetMEeDramSaveAddr(), 0, 29);
+    memcpy((void *)0xBFC00040, func_00001918, (u32)sceKernelRegisterIntrHandler - (u32)func_00001918);
+    *(volatile u32 *)((u32)meBootPatchHw - (u32)func_00001918) |= *(volatile u32 *)0xBC100040 & 3;
+    hi = (u32)meBootPatchHi;
+    lo = hi + 4;
+    *(volatile u32 *)(hi - (u32)func_00001918) |= image >> 16;
+    *(volatile u32 *)(lo - (u32)func_00001918) |= image & 0xFFFF;
+    *(volatile s32 *)0xBFC00700 = -3;
+    __asm__ volatile("sync");
+    sceSysregMeResetEnable();
+    sceSysregMeBusClockEnable();
+    sceSysregMeResetDisable();
+    sceSysregVmeResetDisable();
+    sceSysregAvcResetDisable();
+    return 0;
+}
+
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/me_wrapper_b", func_00001368);
+#endif
+
+#if FW_VERSION < 150
 
 s32 func_0000145C(void) {
     while (*(volatile s32 *)0xBFC00700 == -3)
