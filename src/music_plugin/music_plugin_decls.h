@@ -5797,7 +5797,7 @@ void func_0002E504(s32 a0, MusicRpcRes *res);
 s32 func_0002E54C(void);
 s32 func_0002E558(s32 arg0);
 s32 func_0002E5EC(s32, s32);
-M2C_UNK func_0002E638(...);
+s32 func_0002E638(void);
 M2C_UNK func_0002E724(...);
 s32 func_0002E79C(void);
 void func_0002E898(s32 arg0);
@@ -5833,6 +5833,7 @@ s32 func_0002FBC4(void);
 s32 func_0002FF3C(void *arg0);
 #endif
 s32 func_0002FFB4(s32 arg0);
+s32 func_000302B0(s32);
 s32 func_00030354(s32);
 s32 func_00030E44(void);
 s32 func_00031220(s32);

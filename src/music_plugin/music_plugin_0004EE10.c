@@ -22,7 +22,6 @@ s32 func_0004EE18(void *arg0) {
     return var_v1;
 }
 
-extern "C" s32 func_000302B0(s32);
 extern "C" s32 func_0004EE64(void *arg0) {
     s32 t = func_000302B0(M2C_FIELD(arg0, s32 *, 0x28));
     register s32 r __asm__("$5");

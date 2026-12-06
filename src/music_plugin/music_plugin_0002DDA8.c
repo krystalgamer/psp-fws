@@ -258,9 +258,31 @@ extern "C" s32 func_0002E584(void) {
     return r;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002E5D8(void) {
+    s32 r = 0x8300;
+    if (D_00062D7C != 0) {
+        r = func_000302B0(D_00062D78);
+        if (r == 0 || r == 0xA1FAFFF) r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E5D8);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0002E638(void) {
+    s32 r = 0x8300;
+    if (D_00062D7C != 0) {
+        r = func_00030354(D_00062D78);
+        if (r == 0 || r == 0xA1FAFFF) r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E638);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002E698);
 
