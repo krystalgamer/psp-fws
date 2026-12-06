@@ -918,8 +918,8 @@ paf::View::InitParam::InitParam() {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9InitParamC1Ev);
 #endif
 
-void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
-    func_000010AC(D_001A4E1C, arg0, arg1);
+void paf::View::Load(const paf::View::InitParam &param, void (*cb)(paf::View *)) {
+    func_000010AC(D_001A4E1C, (s32) &param, (s32) cb);
 }
 
 #if FW_VERSION < 260
@@ -947,8 +947,8 @@ void paf::View::Unload(paf::View* cxxp1, void (*cxxp2)(char const*)) {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View6UnloadEPKcPFvS2_E);
 #endif
 
-void _ZN3paf4View4FindEPKc(s32 arg0) {
-    func_00001358((s32) D_001A4E1C, arg0);
+int paf::View::Find(char const *name) {
+    return func_00001358((s32) D_001A4E1C, (s32) name);
 }
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
