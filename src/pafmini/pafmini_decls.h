@@ -6017,7 +6017,7 @@ s32 func_000217CC(s32, s32);
 void func_00021804(void *arg0, s32 arg1);
 void func_000218C4(void *arg0, s32 arg1);
 s32 func_000218DC(s32, s32);
-s32 func_000219F4(s32, s32);
+void func_000219F4(void *, s32);
 void func_00021AB8(void);
 s32 func_00021D20(s32 arg0, s32 arg1);
 s32 *func_00021D68(void);

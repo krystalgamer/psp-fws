@@ -346,7 +346,7 @@ void func_0000A428(void *arg0) {
 #if FW_VERSION == 100
 void func_0000A46C(void *arr, const s32 *v) {
     if (M2C_FIELD(arr, s32 *, 8) < M2C_FIELD(arr, s32 *, 4) + 1) {
-        func_000121F0((s32) arr, M2C_FIELD(arr, s32 *, 8) + 10);
+        func_000121F0(arr, M2C_FIELD(arr, s32 *, 8) + 10);
     }
     s32 *slot = &M2C_FIELD(arr, s32 **, 0)[M2C_FIELD(arr, s32 *, 4)];
     if (__builtin_expect(slot != 0, 1)) {
@@ -391,7 +391,38 @@ void func_000121E8(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct VArrE121F0 { s32 v; ~VArrE121F0() {} };
+struct VArr121F0 { VArrE121F0 *data; s32 count; s32 capacity; };
+void func_000121F0(void *arg0, s32 n) {
+    VArr121F0 *a = (VArr121F0 *) arg0;
+    if (a->data == 0) {
+        a->data = (VArrE121F0 *) sce_paf_private_malloc2(n * 4);
+        a->capacity = n;
+        return;
+    }
+    VArrE121F0 *nd = (VArrE121F0 *) sce_paf_private_malloc2(n * 4);
+    s32 i = 0;
+    if (a->count > 0)
+    do {
+        VArrE121F0 *s = &a->data[i];
+        VArrE121F0 *p = &nd[i];
+        if (p != 0) {
+            *p = *s;
+        }
+        i++;
+    } while (i < a->count);
+    VArrE121F0 *old = a->data;
+    for (s32 i = 0; i < a->count; i++) {
+        old[i].~VArrE121F0();
+    }
+    sce_paf_private_free2(old);
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000121F0);
+#endif
 
 #if FW_VERSION == 100
 Class_00025138::Class_00025138(s32 arg1) {

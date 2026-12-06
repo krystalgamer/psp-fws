@@ -1727,7 +1727,26 @@ extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x) {
     v->n = v->n + 1;
 }
 
+#if FW_VERSION == 100
+struct PushArrAC54 { s32 *data; s32 count; s32 capacity; };
+extern "C" void func_0005AC54(void *dst, void *src) {
+    typedef void *T;
+    PushArrAC54 *d = (PushArrAC54 *) dst;
+    const PushArrAC54 *o = (const PushArrAC54 *) src;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AC54);
+#endif
 
 void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0) {
     s32 temp_v0;
