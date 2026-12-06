@@ -606,11 +606,9 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", _ZN3paf12PhDispatcher14SetEventIgnoreEifb
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199150);
 
-__asm__(".globl _ZTV14Class_00199150\n_ZTV14Class_00199150 = D_00199150 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199160);
 
-__asm__(".globl _ZTV14Class_00199160\n_ZTV14Class_00199160 = D_00199160 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0C31CC", D_00199168);
 

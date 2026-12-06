@@ -3473,11 +3473,9 @@ void func_0000EBF8(struct Unk_func_0000EBF8_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE58);
 
-__asm__(".globl _ZTV14Class_0016EE58\n_ZTV14Class_0016EE58 = D_0016EE58 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016EE68);
 
-__asm__(".globl _ZTVN3paf7PhEventE\n_ZTVN3paf7PhEventE = D_0016EE68 - 8\n");
 
 #if FW_VERSION == 100
 extern const char D_001252E8[40] = "unknown animation function type. - %d\n";
@@ -5321,37 +5319,31 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016F0EC);
 INCLUDE_RODATA("nonmatchings/paf", D_0016F100);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F100\n_ZTV14Class_0016F100 = D_0016F100 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F138);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F138\n_ZTV14Class_0016F138 = D_0016F138 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F170);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F170\n_ZTV14Class_0016F170 = D_0016F170 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F1A8);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F1A8\n_ZTV14Class_0016F1A8 = D_0016F1A8 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F1E0);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F1E0\n_ZTV14Class_0016F1E0 = D_0016F1E0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F218);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F218\n_ZTV14Class_0016F218 = D_0016F218 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F250);
@@ -5359,13 +5351,11 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016F250);
 INCLUDE_RODATA("nonmatchings/paf", D_0016F288);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F288\n_ZTV14Class_0016F288 = D_0016F288 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F2C0);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0016F2C0\n_ZTV14Class_0016F2C0 = D_0016F2C0 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016F2F0);

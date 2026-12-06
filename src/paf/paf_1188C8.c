@@ -204,7 +204,6 @@ INCLUDE_ASM("nonmatchings/paf_1188C8", func_00118B3C);
 INCLUDE_RODATA("nonmatchings/paf_1188C8", D_0019D238);
 
 #if FW_VERSION == 100
-__asm__(".globl _ZTV14Class_0019D238\n_ZTV14Class_0019D238 = D_0019D238 - 8\n");
 #endif
 
 vec4 operator/(vec4 const &v, float f) {

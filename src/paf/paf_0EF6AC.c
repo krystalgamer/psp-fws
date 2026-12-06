@@ -93,7 +93,6 @@ INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B044);
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B058);
 
-__asm__(".globl _ZTV14Class_0019B058\n_ZTV14Class_0019B058 = D_0019B058 - 8\n");
 
 INCLUDE_RODATA("nonmatchings/paf_0EF6AC", D_0019B128);
 

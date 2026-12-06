@@ -251,9 +251,7 @@ s32 func_0008A97C(void) {
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A3B8);
 
 #if FW_VERSION >= 270
-__asm__(".globl _ZTV16Class_0019A3B8_2\n_ZTV16Class_0019A3B8_2 = D_0019A3B8 - 8\n");
 #else
-__asm__(".globl _ZTV14Class_0019A3B8\n_ZTV14Class_0019A3B8 = D_0019A3B8 - 8\n");
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
@@ -261,7 +259,6 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A488);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A4A0);
 
-__asm__(".globl _ZTV14Class_0019A4A0\n_ZTV14Class_0019A4A0 = D_0019A4A0 - 8\n");
 #endif
 
 #if FW_VERSION < 282
@@ -269,7 +266,6 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA84);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA98);
 
-__asm__(".globl _ZTV14Class_0012EA98\n_ZTV14Class_0012EA98 = D_0012EA98 - 8\n");
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A574);
