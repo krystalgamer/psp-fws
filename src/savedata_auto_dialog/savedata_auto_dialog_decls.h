@@ -1919,7 +1919,7 @@ s32 func_00006E94(void *self);
 s32 func_00006F0C(s32);
 s32 func_00007034(void *self);
 s32 func_000070E4(void *self, s32 a, s32 b);
-void func_00007224(paf::PhWidget *w, s32 a, s32 b, void *o);
+void func_00007224(paf::PhWidget *w, paf::PhTimer *a, int b, void *o);
 void func_000072DC(void);
 s32 func_000072E4(void *arg0);
 s32 func_00007308(void *self, s32 a, s32 b);
@@ -1939,7 +1939,7 @@ void func_00007FCC(s32 arg0);
 s32 func_00008040(struct Unk_func_00008040_0 *arg0);
 void func_0000809C(s32 a0, void *arg1);
 M2C_UNK func_000080B4(...);
-s32 func_0000817C(s32);
+void func_0000817C(s32);
 void func_00008274(void *arg0);
 s32 func_000082F8(void *g, s32 a);
 s32 func_00008434(s32);
@@ -2149,7 +2149,7 @@ void func_0000C684(s32 **arg0);
 s32 func_0000C6AC(s32 arg0);
 s32 func_0000C6BC(s32, s32);
 s32 func_0000C82C(s32, s32, s32);
-void func_0000CA7C(void);
+void func_0000CA7C(s32);
 void func_0000CAE4(u8 mask, bool on);
 void func_0000CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 s32 func_0000CC04(s32 arg0);
@@ -2679,6 +2679,14 @@ extern "C" void func_00002E08(paf::PhWidget *w, paf::PhTimer *t, int a, void *o)
 extern "C" s32 func_000045EC(void *o);
 
 extern "C" s32 func_0000F198(void *o);
+
+extern "C" void func_000055E0(s32 a, void *self, s32 job, s32 flag);
+
+extern "C" s32 func_00002888(void *self, void *job);
+
+extern "C" s32 func_000016F8(void *self, s32 arg1, s32 arg2);
+
+extern "C" s32 func_00012928(void *self, u8 *buf);
 
 #endif
 extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);

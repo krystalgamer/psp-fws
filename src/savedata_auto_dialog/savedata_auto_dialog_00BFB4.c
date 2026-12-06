@@ -136,7 +136,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C82C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C904);
 
-void func_0000CA7C(void) {
+void func_0000CA7C(s32) {
     void *sp0;
     new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1))))));
     ((Str_00003AAC *) (&sp0))->~Str_00003AAC();
@@ -648,7 +648,45 @@ extern "C" s32 func_0000EF18(void *self, SuTable10 *t)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EF18);
 #endif
 
+#if FW_VERSION == 100
+class SuJobWnd {
+public:
+    virtual ~SuJobWnd();
+    virtual void v8();
+    virtual s32 vC();
+    u8 pad[0xA20 - 4];
+    s32 unkA20;
+    s32 unkA24;
+    s32 unkA28;
+};
+extern "C" s32 func_0000CC48(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
+s32 func_0000EFD4(void *o, s32 job) {
+    Class_000200B8_2 *self = (Class_000200B8_2 *) o;
+    s32 r;
+    if (Job_isCanceled(job) != 0) {
+        return -2;
+    }
+    func_0000BD58(self, 4);
+    if (self->unk1C == 0) {
+        return -1;
+    }
+    r = ((SuJobWnd *) self->unk1C)->vC();
+    if (r != 0) {
+        return r;
+    }
+    if (__builtin_expect(func_0000E95C(self->unk1C) == 0, 0)) {
+        ((paf::SurfaceRCPtr<Rc_00003B4C> *) &self->tex)->operator=(0);
+        return 0;
+    }
+    if (func_0000CC48(M2C_FIELD(self, void **, 4), &self->tex, ((SuJobWnd *) self->unk1C)->unkA20, ((SuJobWnd *) self->unk1C)->unkA28) == 0) {
+        ((paf::SurfaceRCPtr<Rc_00003B4C> *) &self->tex)->operator=(0);
+    }
+    func_0000E9F8(self->unk1C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000EFD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000F0B0);
 

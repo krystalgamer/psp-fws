@@ -198,7 +198,36 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014B24);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014D58);
 
+#if FW_VERSION == 100
+extern s32 D_00021C04[];
+extern s32 D_00021C10;
+s32 func_00012E90(void *self, u8 *buf) {
+    u8 *p = buf;
+    SfEntryRef *ref;
+    s32 i;
+    s32 n;
+    for (i = 0; i < 3; i++) {
+        if (func_0001E0CC(M2C_FIELD(self, SfFile **, 8), D_00021C24[i], (void **) &ref) != 0) {
+            continue;
+        }
+        {
+            n = func_00015280((const char *) p, D_00021C04[i]);
+            if (n > 0 && n < D_00021C04[i]) {
+                if (func_0001BF30(M2C_FIELD(self, SfFile **, 8), ref, p, n) != 0) {
+                    continue;
+                }
+            }
+            p += D_00021C04[i];
+        }
+    }
+    if (buf[0x500] < 12) {
+        func_0001BF30(M2C_FIELD(self, SfFile **, 8), ref, buf + 0x500, D_00021C10);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012E90);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012F9C);
 

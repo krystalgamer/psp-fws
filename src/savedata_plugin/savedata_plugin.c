@@ -981,7 +981,29 @@ void func_00001F58(s32 arg0, void *arg1) {
 #endif
 
 #if FW_VERSION < 103
+#if FW_VERSION == 100
+extern const char D_00021938[];
+class Unk1C2C {
+public:
+    virtual ~Unk1C2C();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual paf::View *v28();
+};
+struct Unk1C2CO { u8 pad[0x1C]; Unk1C2C *unk1C; };
+s32 func_00001C2C(s32 a, s32 b, s32 c) {
+    ((Unk1C2CO *) D_00022EE0)->unk1C->v28()->PlaySound(D_00021938);
+    return func_000009C8(a, b, c);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001C2C);
+#endif
 #endif
 
 #if FW_VERSION >= 282
