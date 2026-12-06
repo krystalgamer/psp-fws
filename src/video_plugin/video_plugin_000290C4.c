@@ -1075,7 +1075,27 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F70);
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B164);
 
 
+#if FW_VERSION == 100
+struct Item2B240 { long a, b, c, d; };
+struct Q2B240 { u8 p0[4]; s32 head; u8 p8[8]; Item2B240 *buf; s32 tail; s32 cap; CMutex mtx; };
+extern "C" s32 func_0002B240(Q2B240 *q, Item2B240 *out) {
+    q->mtx.Lock();
+    s32 r = 0;
+    s32 h = q->head;
+    if (h != q->tail) {
+        s32 nh = h + 1;
+        q->head = nh;
+        Item2B240 *e = (Item2B240 *)(h * 16 + (s32)q->buf);
+        r = 1;
+        *out = *e;
+        if (nh >= q->cap) q->head = 0;
+    }
+    q->mtx.Unlock();
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B240);
+#endif
 
 extern M2C_UNK D_00043F98;
 extern "C" s32 func_0002C998_x(void *, s32) __asm__("func_0002C998");
