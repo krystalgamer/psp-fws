@@ -542,11 +542,90 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC0FC);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 
+#if FW_VERSION == 100
+extern char D_00199FF0[];
+extern "C" void func_000DC284(char *self) {
+    *(char **) self = D_00199FF0;
+    void **p = (void **) (self + 0x398);
+    for (s32 i = 9; i >= 0; i--) {
+        ((void (*)(void *)) func_000CE0A8)(*p);
+        p++;
+    }
+    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C0));
+    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C4));
+    *(char **) (self + 0x384) = (char *) &D_0016EE58;
+    if (self != (char *) -0x364) {
+        char *e = self + 0x37C;
+        char *b = self + 0x364;
+        for (;;) {
+            if (b == e)
+                break;
+            e -= 0xC;
+            ((void (*)(void *)) func_0000C450)(e);
+        }
+    }
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC284);
+#endif
 
+#if FW_VERSION == 100
+extern char D_00199FF0[];
+extern "C" void func_000DC32C(char *self) {
+    *(char **) self = D_00199FF0;
+    void **p = (void **) (self + 0x398);
+    for (s32 i = 9; i >= 0; i--) {
+        ((void (*)(void *)) func_000CE0A8)(*p);
+        p++;
+    }
+    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C0));
+    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C4));
+    *(char **) (self + 0x384) = (char *) &D_0016EE58;
+    if (self != (char *) -0x364) {
+        char *e = self + 0x37C;
+        char *b = self + 0x364;
+        for (;;) {
+            if (b == e)
+                break;
+            e -= 0xC;
+            ((void (*)(void *)) func_0000C450)(e);
+        }
+    }
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC32C);
+#endif
 
+#if FW_VERSION == 100
+extern char D_00199FF0[];
+extern "C" void func_000DC3D4(char *self) {
+    *(char **) self = D_00199FF0;
+    void **p = (void **) (self + 0x398);
+    for (s32 i = 9; i >= 0; i--) {
+        ((void (*)(void *)) func_000CE0A8)(*p);
+        p++;
+    }
+    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C0));
+    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C4));
+    *(char **) (self + 0x384) = (char *) &D_0016EE58;
+    if (self != (char *) -0x364) {
+        char *e = self + 0x37C;
+        char *b = self + 0x364;
+        for (;;) {
+            if (b == e)
+                break;
+            e -= 0xC;
+            ((void (*)(void *)) func_0000C450)(e);
+        }
+    }
+    _ZN3paf8PhWidgetD2Ev((s32) self);
+    ::operator delete((void *) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC3D4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199E4C);
 

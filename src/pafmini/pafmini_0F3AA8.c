@@ -1196,7 +1196,17 @@ void sceGuColorMaterial(int components)
 	send_commandi(83, components);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuMaterial);
+void sceGuMaterial(int mode, unsigned int color)
+{
+	if (mode & 0x01) {
+		send_commandi(85, color & 0xffffff);
+		send_commandi(88, color >> 24);
+	}
+	if (mode & 0x02)
+		send_commandi(86, color & 0xffffff);
+	if (mode & 0x04)
+		send_commandi(87, color & 0xffffff);
+}
 
 void func_000F6484(unsigned int c)
 {

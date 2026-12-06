@@ -2089,7 +2089,31 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View13GetBottomPageEv);
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View11ForEachPageEPFbPS0_PvS2_ES2_);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000014F8(struct Unk_D_001A4E1C *, paf::View *, void *, s32, s32);
+extern "C" void func_0000BDD4(paf::View *v, s32 page) {
+    s32 table;
+    s32 node;
+    s32 idx;
+    void *w = (void *) *func_0003F340(page);
+    if (w != 0 && PAF_Resource_DOMGetNodeTable(v->resource, 0x800, &table) == 0) {
+        idx = 0;
+        PAF_Resource_DOMGetNodeFirstChild(table, &node);
+        s32 cur;
+        while ((cur = node) != 0) {
+            if (cur == page) {
+                if (page != 0)
+                    func_000014F8(D_001A4E1C, v, w, v->drawPriority, idx);
+                return;
+            }
+            idx--;
+            PAF_Resource_DOMGetNodeNext(cur, &node);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000BDD4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE);
 
