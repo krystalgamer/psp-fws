@@ -194,7 +194,43 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016170);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_0000C3C4);
 
+#if FW_VERSION == 100
+s32 func_000162D8(const char *name, s32 *b, s32 slot) {
+    char path[0x100];
+    s32 fd;
+    s32 r;
+
+    if (b == NULL) {
+        return 0x80084002;
+    }
+    if (b[1] == 0x2000000 || b[2] == 0x2000000) {
+        return 0x8008400D;
+    }
+    if ((u32) b[1] < (u32) b[2]) {
+        return 0x8008400D;
+    }
+    if (b[0] == 0 || b[1] == 0) {
+        return 0x8008400D;
+    }
+    sce_paf_private_sprintf(path, D_0001AF84, D_0001AF90, name, D_000209AC[slot]);
+    fd = sceIoOpen(path, 0x202, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    r = sceIoWrite(fd, (void *) b[0], b[2]);
+    if (r < 0) {
+        sceIoClose(fd);
+        return r;
+    }
+    r = sceIoClose(fd);
+    if (r > 0) {
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000162D8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_000163DC);
 #endif

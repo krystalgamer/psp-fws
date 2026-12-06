@@ -3301,5 +3301,10 @@ typedef struct SuKeyTable {
 
 extern "C" void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 
+extern const char D_000229D0[];
+extern const char D_000229DC[];
+extern const char *const D_00021C54[];
+extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
+
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);

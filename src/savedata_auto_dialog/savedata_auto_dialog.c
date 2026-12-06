@@ -1402,12 +1402,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000EB0);
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_000162D8();
 extern "C" s32 func_00000F60(void *a, s32 *b, s32 c) {
     s32 r = 0x80103008;
     if (b) {
         if (b[0] && b[1]) {
-            r = ((s32 (*)(void *, void *, s32)) func_000162D8)(a, b, c);
+            r = func_000162D8((const char *) a, (s32 *) b, c);
             if (r >= 0) {
                 goto zero;
             }
