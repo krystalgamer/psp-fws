@@ -3259,9 +3259,34 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CD9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CE0C);
 
+#if FW_VERSION == 100
+extern "C" void func_0008CFE0(char *);
+extern "C" void func_0008CE94(char *self, vec4 *v) {
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(self + 0x20, 0x12, v);
+    char *q = self + 0x3E0;
+    vec4 r = *v + vec4(9.0f, 0.0f, 0.0f, 1.0f);
+    ((int (*)(void *, int, void *)) _ZN3paf7PhSPrim8SetStyleEiRK4vec4)(q, 0x12, &r);
+    func_0008CFE0(self);
+    func_0008D0B8((s32) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CE94);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void sceGumTranslate(void *);
+extern "C" void func_0008CF28(char *self) {
+    if (*(char **) (self + 4) == 0) return;
+    vec4 v = *(vec4 *) (*(char **) (self + 4) + 0x210);
+    v.w = v.w * *(float *) (*(char **) (self + 4) + 0x208);
+    sceGumTranslate(self + 0xB70);
+    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x3E0, *(char **) (self + 4), &v);
+    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x20, *(char **) (self + 4), &v);
+    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x7A0, *(char **) (self + 4), &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CF28);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -3276,7 +3301,23 @@ void func_0008CFC0(void *arg0, float fparg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_0008CFE0(char *self) {
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xB64);
+    if (fl & 1) *(float *) (self + 0xB70) = sz.x * 0.5f;
+    else if (fl & 2) *(float *) (self + 0xB70) = -sz.x * 0.5f;
+    if (fl & 0x20) *(float *) (self + 0xB74) = sz.y * 0.5f;
+    else if (fl & 0x10) *(float *) (self + 0xB74) = -sz.y * 0.5f;
+    if (fl & 0x200) *(float *) (self + 0xB78) = sz.z * 0.5f;
+    else if (fl & 0x100) *(float *) (self + 0xB78) = -sz.z * 0.5f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFE0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008D0B8);
 
