@@ -3217,7 +3217,40 @@ Class_0001F6D0::~Class_0001F6D0() {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00004318(void *self, void *job) {
+    s32 ret = 0;
+    if (self != 0 && M2C_FIELD(self, u8 *, 0x51) == 0) {
+        void **o = M2C_FIELD(self, void ***, 0x1C);
+        paf::PhWidget *w = M2C_FIELD(self, paf::PhWidget **, 0x38);
+        paf::View *view = (paf::View *) M2C_FIELD(*o, void *(**)(void **), 0x24)(o);
+        void *item = M2C_FIELD(job, void **, 0x1C);
+        s32 kind = M2C_FIELD(item, s32 *, 0x10);
+        void *p = job;
+        if (kind == 2) {
+            func_0000D674(view, w, M2C_FIELD(job, s32 *, 0x10));
+        } else {
+            u8 x;
+            u8 lim = M2C_FIELD(self, u8 *, 0x50);
+            if (lim != 0 && (x = M2C_FIELD(item, u8 *, 0xA30)) != 0 && x > lim) {
+                func_0000D88C(view, w, M2C_FIELD(job, s32 *, 0x10));
+            } else {
+                if (kind == 3) {
+                    void *r = M2C_FIELD(M2C_FIELD(self, void **, 0x20), void **, 0x58);
+                    if (r != 0) {
+                        p = r;
+                    }
+                }
+                func_0000DAA4(view, w, M2C_FIELD(job, s32 *, 0x10), (u8 *) p + 0x24);
+            }
+        }
+        ret = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00004318);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
