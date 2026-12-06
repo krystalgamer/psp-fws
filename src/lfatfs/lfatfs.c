@@ -3999,9 +3999,31 @@ s32 func_00004754(UFatUnit *unit) {
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000372C_v100);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00004918(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen) {
+    if (cmd == 0x55465404) {
+        if (outlen < 0x14) {
+            return 0x80010016;
+        }
+        return func_000073B0(iob, cmd, arg);
+    }
+    switch (cmd) {
+    case 0x8003:
+        return 0;
+    case 0x55465400:
+    case 0x55465401:
+    case 0x55465402:
+    case 0x55465403:
+    case 0x55465404:
+        return func_000073B0(iob, cmd, arg);
+    }
+    return 0x80010016;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004918);
+#endif
 
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", func_00004BA8);
 
 INCLUDE_ASM("nonmatchings/lfatfs", func_00003AD8);
@@ -6760,7 +6782,20 @@ s32 func_0000AF30(void) {
 }
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_0000AF3C(s32 a0, s32 a1, s32 cmd) {
+    switch (cmd) {
+    case 0x3D804:
+        return func_0000B1AC();
+    case 0x3D805:
+        return func_0000B22C();
+    case 0x3D800:
+    case 0x3D801:
+        return 0;
+    }
+    return 0;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/lfatfs", func_0000AF3C);
 #endif
 
