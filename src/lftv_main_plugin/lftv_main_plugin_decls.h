@@ -1017,6 +1017,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005D758 {
 public:
+    Class_0005D778 *unk4;
+    s32 unk8;
     Class_0005D758();
     Class_0005D758(s32 arg1, s32 arg2);
     virtual ~Class_0005D758();
@@ -1036,6 +1038,9 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005D7C8 {
 public:
+    s32 unk4;
+    s32 unk8;
+    Class_0005D7C8();
     virtual ~Class_0005D7C8();
 };
 #endif
@@ -1052,6 +1057,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0005D820 {
 public:
+    Class_0005D840 *unk4;
+    s32 unk8;
     Class_0005D820();
     Class_0005D820(s32 arg1, s32 arg2);
     virtual ~Class_0005D820();
@@ -1156,6 +1163,17 @@ public:
 class Class_0005DA18 : public Class_0005D5C8 {
 public:
     virtual ~Class_0005DA18();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_0005DAC0 is data (vptr = label - 8 + 8) */
+class Class_0005DAC0 {
+public:
+    s32 unk4;
+    s32 unk8;
+    Class_0005DAC0(s32 arg1);
+    virtual ~Class_0005DAC0();
 };
 #endif
 
@@ -2679,6 +2697,7 @@ typedef struct Class_0005D9E8 Class_0005D9E8;
 typedef struct Class_0005DA18 Class_0005DA18;
 typedef struct Class_0005DA78 Class_0005DA78;
 typedef struct Class_0005DAA0 Class_0005DAA0;
+typedef struct Class_0005DAC0 Class_0005DAC0;
 typedef struct Class_0005DB00 Class_0005DB00;
 typedef struct PSJSValueImpl PSJSValueImpl;
 typedef struct PhApplication PhApplication;
@@ -3182,9 +3201,13 @@ struct Class_0005D700 {
 };
 struct Class_0005D738 {
     void *vptr;
+    Class_0005D778 *unk4;
+    s32 unk8;
 };
 struct Class_0005D758 {
     void *vptr;
+    Class_0005D778 *unk4;
+    s32 unk8;
 };
 struct Class_0005D778 {
     void *vptr;
@@ -3193,18 +3216,28 @@ struct Class_0005D778 {
 };
 struct Class_0005D7B0 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0005D7C8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0005D7E0 {
     void *vptr;
+    Class_0005D840 *unk4;
+    s32 unk8;
 };
 struct Class_0005D800 {
     void *vptr;
+    Class_0005D840 *unk4;
+    s32 unk8;
 };
 struct Class_0005D820 {
     void *vptr;
+    Class_0005D840 *unk4;
+    s32 unk8;
 };
 struct Class_0005D840 {
     void *vptr;
@@ -3257,6 +3290,11 @@ struct Class_0005DAA0 {
     M2C_UNK *unk14;
     u8 pad18[0x14];
     M2C_UNK *unk2C;
+};
+struct Class_0005DAC0 {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_0005DB00 {
     void *vptr;
@@ -3717,6 +3755,7 @@ void _ZN14Class_0005D758C2Eii(struct Unk_func_0004D77C_0 *arg0, s32 arg1, s32 ar
 s32 _ZN14Class_0005D758D2Ev(s32);
 void _ZN14Class_0005D7B0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0005D7B0D1Ev(M2C_UNK **arg0);
+void _ZN14Class_0005D7C8C2Ev(struct Unk_func_0004E4E8_0 *arg0);
 s32 _ZN14Class_0005D7C8D2Ev(s32);
 void _ZN14Class_0005D7E0C1Eii(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void _ZN14Class_0005D7E0D0Ev(M2C_UNK **arg0);
@@ -3747,6 +3786,7 @@ void _ZN14Class_0005D9E8D2Ev(struct Unk_func_00050DFC_0 *arg0);
 void _ZN14Class_0005DAA0D0Ev(struct Unk_func_00051CC4_0 *arg0);
 void _ZN14Class_0005DAA0D1Ev(struct Unk_func_00051C5C_0 *arg0);
 s32 _ZN14Class_0005DAA0D2Ev(s32 arg0);
+void _ZN14Class_0005DAC0C1Ei(struct Unk_func_00051824_0 *arg0, s32 arg1);
 void _ZN16Class_00042B28_2D0Ev(M2C_UNK **arg0);
 void _ZN16Class_00042B28_2D1Ev(M2C_UNK **arg0);
 void _ZN16Class_00043D80_2D0Ev(M2C_UNK **arg0);
@@ -4747,8 +4787,6 @@ void func_0004DD1C(M2C_UNK **arg0);
 void func_0004DD44(M2C_UNK **arg0);
 s32 func_0004DF28(s32, s32, s32);
 void func_0004E108(struct Unk_func_0004E108_0 *arg0);
-void func_0004E4E8(struct Unk_func_0004E4E8_0 *arg0);
-void func_0004E500(struct Unk_func_0004E500_0 *arg0);
 s32 func_0004E518(s32);
 void func_0004E7A4(M2C_UNK **arg0, s32 arg1, s32 arg2);
 void func_0004E7FC(M2C_UNK **arg0, s32 arg1, s32 arg2);
@@ -4836,8 +4874,6 @@ void func_000516DC(M2C_UNK **arg0);
 void func_00051714(M2C_UNK **arg0);
 s32 func_0005173C(struct Unk_func_0005173C_0 *arg0);
 void func_000517D4(M2C_UNK **arg0);
-void func_0005180C(struct Unk_func_0005180C_0 *arg0, s32 arg1);
-void func_00051824(struct Unk_func_00051824_0 *arg0, s32 arg1);
 s32 func_00051884(s32);
 void func_00051ADC(struct Unk_func_00051ADC_0 *arg0, s32 arg1, s32 arg2);
 void func_00051B68(struct Unk_func_00051B68_0 *arg0, s32 arg1, s32 arg2);

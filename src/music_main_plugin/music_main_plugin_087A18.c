@@ -105,17 +105,7 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00088578);
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", _ZN14Class_00097E58D2Ev);
-
-void _ZN14Class_00097E58D1Ev(s32 **arg0) {
-    *arg0 = &D_000A21E0;
-    _ZN14Class_000A2088D2Ev(arg0);
-}
-
-void _ZN14Class_00097E58D0Ev(s32 **arg0) {
-    *arg0 = &D_000A21E0;
-    _ZN14Class_000A2088D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_00097E58::~Class_00097E58() {
 }
 #endif
 
@@ -145,17 +135,7 @@ void _ZN14Class_00097E48C1Ev(s32 **arg0, s32 arg1, s32 arg2) {
     *arg0 = &D_000A21D0;
 }
 
-INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", _ZN14Class_00097E48D2Ev);
-
-void _ZN14Class_00097E48D1Ev(s32 **arg0) {
-    *arg0 = &D_000A21D0;
-    _ZN14Class_000A2078D2Ev(arg0);
-}
-
-void _ZN14Class_00097E48D0Ev(s32 **arg0) {
-    *arg0 = &D_000A21D0;
-    _ZN14Class_000A2078D2Ev(arg0);
-    operator delete((void *) (arg0));
+Class_00097E48::~Class_00097E48() {
 }
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_087A18", func_00088738);

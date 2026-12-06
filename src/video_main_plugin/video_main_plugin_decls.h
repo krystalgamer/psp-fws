@@ -221,6 +221,7 @@ class Class_00053668_2 {
 public:
     s32 unk4;
     struct Unk_func_00024330_var_v0 *unk8;
+    Class_00053668_2();
     virtual ~Class_00053668_2();
 };
 #endif
@@ -3488,11 +3489,6 @@ void func_0002423C(s32 arg0, M2C_UNK arg1);
 void func_00024260(M2C_UNK **arg0);
 void func_00024270(M2C_UNK **arg0);
 void func_00024280(M2C_UNK **arg0);
-void func_000242A8(struct Unk_func_000242A8_0 *arg0);
-void func_000242C0(struct Unk_func_000242C0_0 *arg0);
-void func_000242D8(struct Unk_func_000242D8_0 *arg0);
-void func_00024330(struct Unk_func_00024330_0 *arg0);
-void func_00024388(struct Unk_func_00024388_0 *arg0);
 s32 func_00024770(s32 arg0, s32 *arg1);
 s32 func_000247C0(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_000248B0(s32 arg0);
