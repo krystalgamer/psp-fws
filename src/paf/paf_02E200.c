@@ -30,12 +30,12 @@ INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E484);
 
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E884);
 
-void _ZN10PSJSObjectnwEj(u32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+void *PSJSObject::operator new(unsigned int size) {
+    return (void *) ::PSJS_Malloc(size);
 }
 
-void _ZN10PSJSObjectdlEPv(void* arg0) {
-    ::PSJS_Free((void*) (arg0));
+void PSJSObject::operator delete(void *p) {
+    ::PSJS_Free(p);
 }
 
 void func_0002E988(u32 arg0) {

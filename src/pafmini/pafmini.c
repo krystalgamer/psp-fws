@@ -681,10 +681,10 @@ void scePaf_4EC4EEC6(void) {
 void scePaf_02A6AA18(void) {
 }
 
-void _ZN10PSJSObjectnwEj(s32 arg0) {
+void *PSJSObject::operator new(unsigned int) {
 }
 
-void _ZN9PSJSValuenaEj(s32 arg0) {
+void *PSJSValue::operator new[](unsigned int) {
 }
 
 void * PSJS_Malloc(unsigned int cxxp1) {
@@ -831,7 +831,7 @@ void psjsstring_impl::DecRef() {
 void psjsstring_impl::compare(psjsstring_impl const* cxxp1) const {
 }
 
-void _ZN10PSJSObjectdlEPv(s32 arg0) {
+void PSJSObject::operator delete(void *) {
 }
 
 void PSJSContext::SetHeapIsEmptyCallback(void (*cxxp1)(void*), void* cxxp2) {
@@ -855,7 +855,7 @@ int PSJSExec::Suspend(void (*cxxp1)(void*, void*, void*, bool), void* cxxp2, voi
 void PSJSValue::Assign(PSJSContext const& cxxp1, PSJSValueImpl* cxxp2) {
 }
 
-void _ZN9PSJSValuedaEPv(s32 arg0) {
+void PSJSValue::operator delete[](void *) {
 }
 
 int PSJSPage::IsOpen() const {
@@ -1799,8 +1799,8 @@ paf::View::InitParam::InitParam() {
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View9InitParamC1Ev);
 #endif
 
-void _ZN3paf4View4LoadERKNS0_9InitParamEPFvPS0_E(s32 arg0, s32 arg1) {
-    func_000014E4(D_000E15A8, arg0, arg1);
+void paf::View::Load(const paf::View::InitParam &param, void (*cb)(paf::View *)) {
+    func_000014E4(D_000E15A8, (s32) &param, (s32) cb);
 }
 
 #if FW_VERSION < 282
@@ -1820,8 +1820,8 @@ void paf::View::Unload(paf::View* cxxp1, void (*cxxp2)(char const*)) {
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View6UnloadEPKcPFvS2_E);
 #endif
 
-void _ZN3paf4View4FindEPKc(s32 arg0) {
-    func_00001790((s32) D_000E15A8, arg0);
+int paf::View::Find(char const *name) {
+    return func_00001790((s32) D_000E15A8, (s32) name);
 }
 
 #if FW_VERSION < 282

@@ -391,7 +391,7 @@ extern "C" void func_00022924(void *arg0) {
         ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
     }
     ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
-    _ZN10PSJSObjectdlEPv(arg0);
+    PSJSObject::operator delete((void *) arg0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022924);
