@@ -193,7 +193,31 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CC00", D_00022578);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000DC30);
 
+#if FW_VERSION == 100
+void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, void *o) {
+    s32 r;
+    void *c;
+    SuKeyTable *tb = M2C_FIELD(o, SuKeyTable **, 0x30);
+    r = func_0000FB1C(tb, 5);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    r = func_0000FB1C(M2C_FIELD(o, SuKeyTable **, 0x30), 7);
+    if (__builtin_expect(r != 0, 1)) {
+        c = w->FindChild((const char *) r, 0);
+        if (c != 0 && ((M2C_FIELD(c, u32 *, 0x10) >> 12) & 1)) {
+            return;
+        }
+    }
+    func_0000E180((s32) w, o, 1);
+    w->KillTimerCB(0xC9);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000E0B4);
+#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CC00", D_000210C4);
 

@@ -2650,4 +2650,25 @@ extern "C" s32 func_0000C088(void *self, s32 b, s32 x, s32 c);
 
 extern "C" s32 func_00000DE0(s32 a, void *b, s32 type, u32 d, s32 *out);
 
+extern "C" s32 func_00000A9C(s32 a, u8 *obj, u32 d, u32 *mask);
+
+extern "C" s32 func_00000BC0(s32 a, u8 *obj, u32 d, u32 *mask);
+
+/* a key -> value table (16-byte entries; real type unknown) */
+typedef struct SuKeyEntry {
+    s32 key;
+    s32 value;
+    s32 unk8;
+    s32 unkC;
+} SuKeyEntry;
+typedef struct SuKeyTable {
+    s32 unk0;
+    SuKeyEntry *items;
+    s32 count;
+} SuKeyTable;
+
+extern "C" void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+
 #endif
+extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);
+extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);

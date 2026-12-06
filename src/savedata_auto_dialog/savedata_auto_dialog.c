@@ -1095,7 +1095,31 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000908);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_000006BC(s32 x, s32 y) {
+    s32 fd = func_00014BE0((const char *) x, 0);
+    s32 neg = fd < 0;
+    s32 z = fd == 0;
+    s32 r;
+    if (z | neg) {
+        return fd;
+    }
+    r = func_0000189C(y, 0);
+    if (r < 0) {
+        func_0000A734(fd);
+        return r;
+    }
+    r = func_000007A0(y, fd, x, 0, 0);
+    if (r < 0) {
+        func_0000A734(fd);
+        return r;
+    }
+    func_0000A734(fd);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000006BC);
+#endif
 
 void func_00000784(void *arg0, s32 arg1) {
     func_000006BC(M2C_FIELD(arg0, s32 *, 4), arg1);
@@ -1162,7 +1186,33 @@ err:
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+s32 func_00000A9C(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_00000D2C(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_00000D2C(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_00000D2C(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_00000D2C(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000A9C);
+#endif
 #endif
 
 #if FW_VERSION == 201
@@ -1260,7 +1310,33 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00006130);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00000BC0(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_00000DE0(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_00000DE0(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_00000DE0(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_00000DE0(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000BC0);
+#endif
 
 u32 func_00000CE4(s32 arg0, void *arg1, u32 arg2) {
     s32 temp_v1;
