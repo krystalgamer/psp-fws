@@ -43,7 +43,7 @@ s32 func_00006014(VWStr *s)
 
     do {
         u16 num[0x20];
-        func_0000E2A8_w(i, num, 0x40);
+        func_0000E2A8(i, num, 0x40);
         i++;
         *s = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
         if (func_0001961C(s->buf, s->len * 4, 0) != 0) {

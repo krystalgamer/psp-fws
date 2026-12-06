@@ -34,9 +34,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049504);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000495C4);
 
-void f_497B0(char *arg0) __asm__("func_000497B0");
+extern "C" void func_000497B0(char *arg0);
 
-void f_497B0(char *arg0) {
+void func_000497B0(char *arg0) {
     *(char **)arg0 = (char *)&D_00060540;
     func_0004B918(arg0 + 4);
     *(s32 *)(arg0 + 0x1C) = -1;

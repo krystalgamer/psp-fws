@@ -5,15 +5,15 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 f0003E49C_s(s32, s32) __asm__("func_0003E49C");
-extern "C" s32 f0003E500_s(s32, s32) __asm__("func_0003E500");
+extern "C" s32 func_0003E49C(s32, s32);
+extern "C" s32 func_0003E500(s32, s32);
 
 extern "C" s32 func_0003E450(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 1:
-        return f0003E49C_s(arg0, arg1);
+        return func_0003E49C(arg0, arg1);
     case 9:
-        return f0003E500_s(arg0, arg1);
+        return func_0003E500(arg0, arg1);
     }
     return 0;
 }

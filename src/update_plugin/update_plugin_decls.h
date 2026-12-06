@@ -409,13 +409,13 @@ public:
 #endif
 
 #ifdef __cplusplus
-void UpdMapDestroy(VMap *m) __asm__("func_000023F8");
+extern "C" void func_000023F8(VMap *m);
 /* 1.00 layout (as dialogmain's) */
 class paf::View::InitParam {
 public:
     InitParam();
     ~InitParam() {
-        UpdMapDestroy(&this->map);
+        func_000023F8(&this->map);
     }
     VStr name;
     VStr module;
@@ -437,7 +437,7 @@ struct UpdPluginIface {
     s32 unk4;
     void (*unk8)(void);
 };
-void UpdOnNetconf(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00000C3C");
+extern "C" void func_00000C3C(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 
 #ifdef __cplusplus
@@ -518,21 +518,21 @@ typedef struct UpdSysIface {
 
 #ifdef __cplusplus
 s32 UpdDownloadJob(void *arg) __asm__("func_00001210");
-s32 UpdCheckFile(UpdApp *app) __asm__("func_000058D8");
+extern "C" s32 func_000058D8(UpdApp *app);
 s32 UpdWriteData(UpdApp *app, void *buf, s32 n) __asm__("func_00003F30");
 #endif
 
 #ifdef __cplusplus
-s32 UpdMkdirs(UpdApp *app, const char *path) __asm__("func_00005E1C");
+extern "C" s32 func_00005E1C(UpdApp *app, const char *path);
 #endif
 
 #ifdef __cplusplus
-s32 UpdStrlen(const char *s) __asm__("sce_paf_private_strlen");
+extern "C" s32 sce_paf_private_strlen(const char *s);
 inline VStr operator+(const VStr &a, const char *b) {
     VStr r(a);
-    return r.Append(b, UpdStrlen(b));
+    return r.Append(b, sce_paf_private_strlen(b));
 }
-void UpdMakeTempDir(UpdApp *app, char *name) __asm__("func_00005F34");
+extern "C" void func_00005F34(UpdApp *app, char *name);
 #endif
 
 #ifndef __cplusplus
@@ -759,7 +759,7 @@ M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 s32 Job_Start(s32 a, void *job, void *arg, s32 b, s32 c, void *done);
 void UpdAbortDl(void) __asm__("sceUpdateDownloadAbort");
-void UpdCancel(s32 arg) __asm__("func_000003D4");
+extern "C" void func_000003D4(s32 arg);
 int UpdChangeValue(paf::PhWidget *bar, float v, float t, int a) __asm__("_ZN3paf10PhProgress11ChangeValueEffi");
 void UpdErrorDialog(const char *msg, s32 err, s32 flag) __asm__("func_000019CC");
 VWStr UpdFormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4, const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9) __asm__("_ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_");
@@ -778,7 +778,7 @@ UpdWStrLocal UpdSetBackStringL(const wchar_t *s) __asm__("_ZN3vsh30SetButtonNavi
 #endif
 bool UpdShowBack(bool b) __asm__("_ZN3vsh25ShowButtonNavigation_BackEb");
 bool UpdShowEnter(bool b) __asm__("_ZN3vsh26ShowButtonNavigation_EnterEb");
-void UpdShowSize(paf::PhWidget *w) __asm__("func_00000A78");
+extern "C" void func_00000A78(paf::PhWidget *w);
 M2C_UNK _ZN3paf8PhWidget8HideFadeEfbi(f32, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_00000000(...);
 void func_0000015C(s32 arg0);

@@ -31,12 +31,12 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00060EF0);
 
 
 #if FW_VERSION == 100
-extern const char k_60F80[0x38] __asm__("D_00060F80") = "T_MagicGateA   \0T_SDMI         \0T_SDMI_PD      ";
+extern const char D_00060F80[0x38] = "T_MagicGateA   \0T_SDMI         \0T_SDMI_PD      ";
 
 extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (sce_paf_private_memcmp(arg1, (s32)k_60F80 + i * 16, 15) == 0) return 1;
+        if (sce_paf_private_memcmp(arg1, (s32)D_00060F80 + i * 16, 15) == 0) return 1;
     }
     return 0;
 }
@@ -79,8 +79,8 @@ void func_0005546C(s32 *arg0) {
 }
 
 extern "C" void func_00057D84(char *);
-void f_554B4(char *arg0) __asm__("func_000554B4");
-void f_554B4(char *arg0) {
+extern "C" void func_000554B4(char *arg0);
+void func_000554B4(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = (char *)&D_00061028;
     *(char **)(arg0 + 4) = (char *)&D_00061028 + 0x34;
@@ -89,8 +89,8 @@ void f_554B4(char *arg0) {
     *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
 }
 
-void f_55508(char *arg0) __asm__("func_00055508");
-void f_55508(char *arg0) {
+extern "C" void func_00055508(char *arg0);
+void func_00055508(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = (char *)&D_00061028;
     *(char **)(arg0 + 4) = (char *)&D_00061028 + 0x34;
@@ -134,8 +134,8 @@ void func_000557FC(void *arg0) {
 }
 
 extern "C" char D_00060FB8[];
-void f_5580C(char *arg0) __asm__("func_0005580C");
-void f_5580C(char *arg0) {
+extern "C" void func_0005580C(char *arg0);
+void func_0005580C(char *arg0) {
     func_00057D04((s32 *)arg0);
     *(char **)arg0 = D_00060FB8;
     *(char **)(arg0 + 4) = D_00060FB8 + 0x34;
@@ -144,8 +144,8 @@ void f_5580C(char *arg0) {
     *(s8 *)(arg0 + 0x8132) = 0;
 }
 
-void f_5585C(char *arg0) __asm__("func_0005585C");
-void f_5585C(char *arg0) {
+extern "C" void func_0005585C(char *arg0);
+void func_0005585C(char *arg0) {
     func_00057D04((s32 *)arg0);
     *(char **)arg0 = D_00060FB8;
     *(char **)(arg0 + 4) = D_00060FB8 + 0x34;

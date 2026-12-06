@@ -5937,7 +5937,7 @@ s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a)
 {
     u16 buf[0x10];
 
-    func_0000E2A8_w(v, buf, 0x20);
+    func_0000E2A8(v, buf, 0x20);
     VWStrLocal str;
     str.str.Assign(buf);
     return w->vfuncB0(&str.str, a);
@@ -5954,7 +5954,7 @@ s32 func_00006538(s32 w, s32 v, s32 a)
     const wchar_t *fmt = (const wchar_t *) func_0000D230(D_0001D084, -1);
     u16 num[0x10];
 
-    func_0000E2A8_w(v, num, 0x20);
+    func_0000E2A8(v, num, 0x20);
     VWStr text = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
     return ((paf::PhWidget *) w)->vfuncB0(&text, a);
 }
