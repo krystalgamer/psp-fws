@@ -819,8 +819,12 @@ namespace paf { class SurfacePool; }
 namespace paf { class PhSRender; }
 namespace paf { class PhEvent; }
 namespace paf { class PhFontStyle; }
+class PSJSValueImpl;
 class PSJSContext {
 public:
+#if FW_VERSION == 100
+    int RegistGlobal(char const*, PSJSValueImpl*);
+#endif
     s32 GetUserData() const;
     s32 SetUserData(void*);
     void SetHeapIsEmptyCallback(void (*)(void*), void*);
@@ -1437,7 +1441,11 @@ public:
     static void operator delete[](void *);
     int Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
+#if FW_VERSION == 100
+    int SetAttr(psjsname const&, PSJSValue const&);
+#else
     void SetAttr(psjsname const&, PSJSValue const&);
+#endif
     ~PSJSValue() { if (impl) impl->DecRef(); }
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);

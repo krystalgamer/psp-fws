@@ -2898,7 +2898,27 @@ void func_0001AC14(s32 **arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001AC68);
 
+#if FW_VERSION == 100
+struct GEntry { char const *name; PSJSValue v; };
+int PSJSContext::RegistGlobal(char const *name, PSJSValueImpl *val) {
+    s32 *c = *(s32 **) this;
+    if (c != 0) {
+        PafArray<GEntry> &arr = *(PafArray<GEntry> *) ((u8 *) c + 0x34);
+        PafPtrIter<GEntry> it(0);
+        for (it = PafPtrIter<GEntry>(arr.data); it != PafPtrIter<GEntry>(arr.data + arr.count); it++) {
+            if (sce_paf_private_strcmp((*it).name, name) == 0) {
+                (*it).v = val;
+                return 1;
+            }
+        }
+    }
+    val->refCount++;
+    val->DecRef();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN11PSJSContext12RegistGlobalEPKcP13PSJSValueImpl);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001ADF8);
 
@@ -7253,7 +7273,17 @@ int PSJSValue::GetAttr(PSJSContext const &ctx, psjsname const &name, PSJSValue *
     return 0;
 }
 
+#if FW_VERSION == 100
+int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
+    PSJSValueImpl *v = impl;
+
+    if (v != 0 && v->type == 9) {
+        v->obj->SetAttr(name, val);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValue7SetAttrERK8psjsnameRKS_);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031EE4);
 #endif
