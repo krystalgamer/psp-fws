@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "pafmini_decls.h"
 
 vec4 operator+(vec4 const &a, vec4 const &b);
@@ -126,7 +127,23 @@ void paf::PhWidget::StartAnim(bool recurse) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
+struct PafOneMA { float v; };
+extern "C" const PafOneMA D_00104DD8 = {1.0f};
+
+void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
+    float c = a < 0.0f ? 0.0f : a;
+    *(float *) ((u8 *) this + 0x208) = c;
+    c = D_00104DD8.v < c ? D_00104DD8.v : c;
+    *(float *) ((u8 *) this + 0x208) = c;
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            paf::PhWidget *w = *it;
+            M2C_FIELD(*(void **) w, void (**)(paf::PhWidget *, float, bool), 0x54)(w, a, recurse);
+            w->KillTimerCB(0x1000003);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000534E0);
 
@@ -266,7 +283,29 @@ int paf::PhWidget::HandleFocusInEvent(paf::PhEvent *e) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget11SetDispatchEv);
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget8SetFocusEPNS_7PhEventEb);
+extern "C" s32 func_00040514(paf::PhWidget *w, s32 a, s32 b, s32 c);
+extern "C" int func_0004316C(paf::PhWidget *w, paf::PhEvent *e);
+
+int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
+    if ((M2C_FIELD(this, u32 *, 0x14) & 0x80) == 0) {
+        return 0;
+    }
+    if (!force && func_00040514(this, 0, 0, 0) != 0 && (e == 0 || (*(u16 *) ((u8 *) e + 6) & 1))) {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        return M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x10)(this, &ev);
+    }
+    if (SetDispatch() == 0) {
+        return 0;
+    }
+    if (e != 0) {
+        func_0004316C(this, e);
+    } else {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        func_0004316C(this, &ev);
+    }
+    func_000578E4(*(s32 *) ((u8 *) this + 0x1D0));
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget12ReleaseFocusEb);
 
@@ -312,14 +351,13 @@ extern "C" void func_00054CC4(paf::PhWidget *w, float *p, int unused, vec4 *v) {
     w->SetScale_ontimer(*v * (1.0f - t) + *v1 * t);
 }
 
-extern const u32 d_k_f2[1] __asm__("D_00104E10") = {0x3F800000};
-extern const float k_f2 __asm__("D_00104E10");
+extern const u32 D_00104E10[1] = {0x3F800000};
 extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v);
 
 extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v) {
     float t = p[4];
     typedef void (*Fn)(void *, float, s32);
-    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (k_f2 - t) + v[4] * t, 1);
+    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * ((*(const float*)D_00104E10) - t) + v[4] * t, 1);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054DA0);
@@ -607,13 +645,12 @@ s32 func_00055A8C(Class_000D8898 *arg0) {
     return arg0->unk1D4;
 }
 
-extern const u32 d_x55A94[3] __asm__("D_000D7FF4") = {0x3F800000, 0, 0};
-extern const float k_x55A94 __asm__("D_000D7FF4");
+extern const u32 D_000D7FF4[3] = {0x3F800000, 0, 0};
 vec4 clamp4(const vec4 &, float, float);
 extern "C" void func_00055A94(char *self, const vec4 *v);
 
 extern "C" void func_00055A94(char *self, const vec4 *v) {
-    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, k_x55A94);
+    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, (*(const float*)D_000D7FF4));
 }
 
 s32 func_00055AE8(Class_000D8898 *arg0, s32 arg1) {
@@ -1602,14 +1639,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A2DC);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A55C);
 
-extern const u32 d_x5A5ECx[1] __asm__("D_001053AC") = {0x3F800000};
-extern const float k_x5A5ECx __asm__("D_001053AC");
+extern const u32 D_001053AC[1] = {0x3F800000};
 extern "C" void func_0005A5EC(char *self, char *p);
 
 extern "C" void func_0005A5EC(char *self, char *p) {
     float t = *(float *)(p + 0x10);
     float r;
-    if (t < k_x5A5ECx) {
+    if (t < (*(const float*)D_001053AC)) {
         float lo = *(float *)(self + 0x344);
         r = (*(float *)(self + 0x348) - lo) * t + lo;
     } else {
@@ -1620,14 +1656,13 @@ extern "C" void func_0005A5EC(char *self, char *p) {
     func_0005A2DC(self);
 }
 
-extern const u32 d_k_73310[1] __asm__("D_001053B0") = {0x3F800000};
-extern const float k_73310 __asm__("D_001053B0");
+extern const u32 D_001053B0[1] = {0x3F800000};
 struct V73310 { float x, y, z, w; };
 extern "C" void func_00073310(void *a0, float *a1, void *a2, s32 *a3);
 
 extern "C" void func_00073310(void *a0, float *a1, void *a2, s32 *a3) {
     float w = a1[4];
-    float one = k_73310;
+    float one = (*(const float*)D_001053B0);
     V73310 v;
     v.x = one;
     v.y = one;
@@ -1636,14 +1671,13 @@ extern "C" void func_00073310(void *a0, float *a1, void *a2, s32 *a3) {
     ((void(*)(void *,s32,V73310 *))func_000767EC)(a0, a3[1], &v);
 }
 
-extern const u32 d_k_7334C[1] __asm__("D_001053B4") = {0x3F800000};
-extern const float k_7334C __asm__("D_001053B4");
+extern const u32 D_001053B4[1] = {0x3F800000};
 struct V7334C { float x, y, z, w; };
 extern "C" void func_0007334C(void *a0, float *a1, void *a2, s32 *a3);
 
 extern "C" void func_0007334C(void *a0, float *a1, void *a2, s32 *a3) {
     float w = a1[4];
-    float one = k_7334C;
+    float one = (*(const float*)D_001053B4);
     V7334C v = {one, one, one, one - w};
     ((void(*)(void *,s32,V7334C *))func_000767EC)(a0, a3[1], &v);
 }
@@ -1824,7 +1858,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AFB0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005B034);
 
-extern char x5B0B8b[] __asm__("D_000D1930");
 extern "C" void x5B0B8d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B0B8(char *self);
 
@@ -1836,11 +1869,10 @@ extern "C" void func_0005B0B8(char *self) {
         p++;
     }
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = x5B0B8b;
+    *(char **)(self + 0x348) = ((char*)&D_000D1930);
     x5B0B8d(self);
 }
 
-extern char x5B154b[] __asm__("D_000D1930");
 extern "C" void x5B154d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B154(char *self);
 
@@ -1852,11 +1884,10 @@ extern "C" void func_0005B154(char *self) {
         p++;
     }
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = x5B154b;
+    *(char **)(self + 0x348) = ((char*)&D_000D1930);
     x5B154d(self);
 }
 
-extern char x5B1F0b[] __asm__("D_000D1930");
 extern "C" void x5B1F0d(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0005B1F0(char *self);
 
@@ -1868,7 +1899,7 @@ extern "C" void func_0005B1F0(char *self) {
         p++;
     }
     ((void(*)(void *))func_00049968)(*(void **)(self + 0x384));
-    *(char **)(self + 0x348) = x5B1F0b;
+    *(char **)(self + 0x348) = ((char*)&D_000D1930);
     x5B1F0d(self);
     ::operator delete((void *)(self));
 }

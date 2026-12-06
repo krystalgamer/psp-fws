@@ -1224,14 +1224,13 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0E78);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E10F8);
 
 #if FW_VERSION == 100
-extern const u32 d_xE1188x[1] __asm__("D_0012E66C") = {0x3F800000};
-extern const float k_xE1188x __asm__("D_0012E66C");
+extern const u32 D_0012E66C[1] = {0x3F800000};
 extern "C" void func_000E0E78(char *);
 extern "C" void func_000E1188(char *self, char *p);
 extern "C" void func_000E1188(char *self, char *p) {
     float t = *(float *)(p + 0x10);
     float r;
-    if (t < k_xE1188x) {
+    if (t < (*(const float*)D_0012E66C)) {
         float lo = *(float *)(self + 0x344);
         r = (*(float *)(self + 0x348) - lo) * t + lo;
     } else {
@@ -1253,13 +1252,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DAA64);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-extern const u32 d_k_873CC[1] __asm__("D_0012E670") = {0x3F800000};
-extern const float k_873CC __asm__("D_0012E670");
+extern const u32 D_0012E670[1] = {0x3F800000};
 struct V873CC { float x, y, z, w; };
 extern "C" void func_000873CC(void *a0, float *a1, void *a2, s32 *a3);
 extern "C" void func_000873CC(void *a0, float *a1, void *a2, s32 *a3) {
     float w = a1[4];
-    float one = k_873CC;
+    float one = (*(const float*)D_0012E670);
     V873CC v;
     v.x = one;
     v.y = one;
@@ -1272,13 +1270,12 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000873CC);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_87408[1] __asm__("D_0012E674") = {0x3F800000};
-extern const float k_87408 __asm__("D_0012E674");
+extern const u32 D_0012E674[1] = {0x3F800000};
 struct V87408 { float x, y, z, w; };
 extern "C" void func_00087408(void *a0, float *a1, void *a2, s32 *a3);
 extern "C" void func_00087408(void *a0, float *a1, void *a2, s32 *a3) {
     float w = a1[4];
-    float one = k_87408;
+    float one = (*(const float*)D_0012E674);
     V87408 v = {one, one, one, one - w};
     ((void(*)(void *,s32,V87408 *))func_0008A8A8)(a0, a3[1], &v);
 }

@@ -2431,8 +2431,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0003743C);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_c4[1] __asm__("D_00107FF4") = {0x3C638E39};
-extern const float k_c4 __asm__("D_00107FF4");
+extern const u32 D_00107FF4[1] = {0x3C638E39};
 extern "C" float func_000374C8(char *p, s32 *err, float f);
 
 extern "C" float func_000374C8(char *p, s32 *err, float f) {
@@ -2441,7 +2440,7 @@ extern "C" float func_000374C8(char *p, s32 *err, float f) {
         *err = 0x80460002;
         return 0.0f;
     }
-    return f * *(float *)(p + 0x38) * k_c4;
+    return f * *(float *)(p + 0x38) * (*(const float*)D_00107FF4);
 }
 #endif
 
@@ -2450,8 +2449,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_FC[1] __asm__("D_00107FF8") = {0x3C638E39};
-extern const float k_FC __asm__("D_00107FF8");
+extern const u32 D_00107FF8[1] = {0x3C638E39};
 float dFC(char *p, s32 *err, float f) __asm__("func_000374FC");
 
 float dFC(char *p, s32 *err, float f) {
@@ -2460,7 +2458,7 @@ float dFC(char *p, s32 *err, float f) {
         *err = 0x80460002;
         return 0.0f;
     }
-    return f * *(float *)(p + 0x3C) * k_FC;
+    return f * *(float *)(p + 0x3C) * (*(const float*)D_00107FF8);
 }
 #endif
 

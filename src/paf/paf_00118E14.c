@@ -561,23 +561,21 @@ void func_0011BE84(void) {
     func_0011BDF0(1, 0xFFFF);
 }
 
-extern char k_11BEA4[] __asm__("D_0019D328");
 extern "C" void func_0011C7C0(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern "C" void func_0011BEA4(void *p) {
     void **t = (void **)p;
     func_0011C7C0(t, 0, 0, -1, 1, 1, 1, 0, 0);
-    t[0] = k_11BEA4;
+    t[0] = ((char*)&D_0019D328);
     t[0x78 / 4] = 0;
 }
 
-extern char k_11BEFC[] __asm__("D_0019D328");
 extern "C" void func_0011C7C0(void *, s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern "C" void func_0011BEFC(void *p) {
     void **t = (void **)p;
     func_0011C7C0(t, 0, 0, -1, 1, 1, 1, 0, 0);
-    t[0] = k_11BEFC;
+    t[0] = ((char*)&D_0019D328);
     t[0x78 / 4] = 0;
 }
 

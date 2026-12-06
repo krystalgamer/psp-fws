@@ -479,8 +479,7 @@ s32 func_00100D40(struct Unk_func_00100D40_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_100D54[1] __asm__("D_001302A0") = {0x47AFC800};
-extern const float k_100D54 __asm__("D_001302A0");
+extern const u32 D_001302A0[1] = {0x47AFC800};
 extern "C" float c100D54(char *p) __asm__("func_00100D54");
 extern "C" float c100D54(char *p) {
     float r = 0.0f;
@@ -488,7 +487,7 @@ extern "C" float c100D54(char *p) {
         u32 a = *(u32 *)(p + 0x8C);
         if (a != 0) {
             u32 d = a - *(u32 *)(p + 0xE0);
-            r = (float)d / k_100D54;
+            r = (float)d / (*(const float*)D_001302A0);
         }
     }
     return r;

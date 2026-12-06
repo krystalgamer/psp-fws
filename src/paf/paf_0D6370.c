@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* cflags: -O2 -fno-merge-constants */
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "paf_decls.h"
 
 vec4 operator+(vec4 const &a, vec4 const &b);
@@ -201,7 +202,27 @@ void paf::PhWidget::StartAnim(bool recurse) {
     }
 }
 
+#if FW_VERSION == 100
+struct PafOneMA { float v; };
+extern "C" const PafOneMA D_0012E098 = {1.0f};
+
+void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
+    float c = a < 0.0f ? 0.0f : a;
+    *(float *) ((u8 *) this + 0x208) = c;
+    c = D_0012E098.v < c ? D_0012E098.v : c;
+    *(float *) ((u8 *) this + 0x208) = c;
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            paf::PhWidget *w = *it;
+            M2C_FIELD(*(void **) w, void (**)(paf::PhWidget *, float, bool), 0x54)(w, a, recurse);
+            w->KillTimerCB(0x1000003);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D7C20);
 
@@ -351,7 +372,33 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget18HandleFocusInEventEPNS_
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget11SetDispatchEv);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000C4C10(paf::PhWidget *w, s32 a, s32 b, s32 c);
+extern "C" int func_000C786C(paf::PhWidget *w, paf::PhEvent *e);
+
+int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
+    if ((M2C_FIELD(this, u32 *, 0x14) & 0x80) == 0) {
+        return 0;
+    }
+    if (!force && func_000C4C10(this, 0, 0, 0) != 0 && (e == 0 || (*(u16 *) ((u8 *) e + 6) & 1))) {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        return M2C_FIELD(*(void **) this, int (**)(void *, paf::PhEvent *), 0x10)(this, &ev);
+    }
+    if (SetDispatch() == 0) {
+        return 0;
+    }
+    if (e != 0) {
+        func_000C786C(this, e);
+    } else {
+        paf::PhEvent ev(0x81, 0x100000, 0, 0, 0, 0, 0);
+        func_000C786C(this, &ev);
+    }
+    func_0006B960(*(s32 *) ((u8 *) this + 0x1D0));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8SetFocusEPNS_7PhEventEb);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget12ReleaseFocusEb);
 
@@ -423,13 +470,12 @@ INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9404);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 d_k_f2[1] __asm__("D_0012E0D0") = {0x3F800000};
-extern const float k_f2 __asm__("D_0012E0D0");
+extern const u32 D_0012E0D0[1] = {0x3F800000};
 extern "C" void pF2(char **o, float *p, s32 unused, float *v) __asm__("func_000D9498");
 extern "C" void pF2(char **o, float *p, s32 unused, float *v) {
     float t = p[4];
     typedef void (*Fn)(void *, float, s32);
-    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * (k_f2 - t) + v[4] * t, 1);
+    ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * ((*(const float*)D_0012E0D0) - t) + v[4] * t, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D9498);
@@ -736,12 +782,11 @@ s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
 }
 
 #if FW_VERSION == 100
-extern const u32 d_xDA1D4[3] __asm__("D_00199B94") = {0x3F800000, 0, 0};
-extern const float k_xDA1D4 __asm__("D_00199B94");
+extern const u32 D_00199B94[3] = {0x3F800000, 0, 0};
 vec4 clamp4(const vec4 &, float, float);
 extern "C" void func_000DA1D4(char *self, const vec4 *v);
 extern "C" void func_000DA1D4(char *self, const vec4 *v) {
-    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, k_xDA1D4);
+    *(vec4 *)(self + 0x210) = clamp4(*v, 0.0f, (*(const float*)D_00199B94));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA1D4);

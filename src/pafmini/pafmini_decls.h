@@ -471,7 +471,11 @@ public:
     PhEvent();
     PhEvent(u32 type, s32 arg);
     PhEvent(u32 type, u32 mod, u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#ifdef PAF_PHEVENT_INLINE_DTOR
+    virtual ~PhEvent() {}
+#else
     virtual ~PhEvent();
+#endif
     u32 type;   /* low 16 bits: event, high 16 bits: modifier */
     u32 unk8;
     s32 unkC;
@@ -3736,7 +3740,7 @@ namespace paf {
 class PhXmItem : public PhWidget {
 public:
     s32 WidgetType();
-    int FocusIn(float, float);
+    void FocusIn(float, float);
     int BlinkStart(float);
     int BlinkEnd(float);
     int LabelScrollLoop(vec4 const&, float);
