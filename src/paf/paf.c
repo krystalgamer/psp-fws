@@ -2040,7 +2040,25 @@ INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View10GetTextureEPKc);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000B5AC);
 
+#if FW_VERSION == 100
+extern char D_0016ED74[];
+s32 paf::View::GetModel(const char *name) const {
+    s32 h, r;
+    if (__builtin_expect(resource != 0, 1)) {
+        if (func_0003F8BC(resource, name, &h) == 0) {
+            r = func_0000B5AC(this, h);
+        } else {
+            sce_paf_private_printf(D_0016ED74, name);
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZNK3paf4View8GetModelEPKc);
+#endif
 
 #if FW_VERSION == 100
 extern char D_0016ED98[];
