@@ -1057,7 +1057,20 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001049D8);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104AE8);
 
+#if FW_VERSION == 100
+extern "C" void sceGumTranslate(void *);
+extern "C" void func_00104B98(char *self) {
+    if (*(char **) (self + 4) == 0) return;
+    vec4 v = *(vec4 *) (*(char **) (self + 4) + 0x210);
+    v.w = v.w * *(float *) (*(char **) (self + 4) + 0x208);
+    sceGumTranslate(self + 0xB70);
+    ((void (*)(void *, void *, void *)) func_000C2990)(self + 0x3E0, *(char **) (self + 4), &v);
+    ((void (*)(void *, void *, void *)) func_000C2990)(self + 0x20, *(char **) (self + 4), &v);
+    ((void (*)(void *, void *, void *)) func_000C2990)(self + 0x7A0, *(char **) (self + 4), &v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104B98);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C54);
