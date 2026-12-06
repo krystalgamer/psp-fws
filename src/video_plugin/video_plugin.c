@@ -1628,7 +1628,29 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00002ECC);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271)
+#if FW_VERSION == 100
+extern "C" s32 sceIoOpen(const char *, s32, s32);
+extern "C" s32 sceIoClose(s32);
+extern const char D_00040AC4[];
+extern "C" s32 func_0000277C(const char *p, s32 a1, s32 a2) {
+    s32 r = 0;
+    s32 fd = sceIoOpen(p, 1, 0);
+    if (fd < 0) return fd;
+    {
+        if (sce_paf_private_strcmp(p, D_00040AC4) == 0) {
+            r = func_00002718(fd, (char *)a1, a2);
+            if (r != 0) {
+                sceIoClose(fd);
+                return r;
+            }
+        }
+        sceIoClose(fd);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000277C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
