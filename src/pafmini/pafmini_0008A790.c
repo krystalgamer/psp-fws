@@ -480,16 +480,10 @@ extern "C" Q_D330 *func_0008D330(Q_D330 *r, float const *e) {
     return r;
 }
 
-extern "C" float cs_D440(float) __asm__("sce_paf_private_cosf");
-extern "C" float sn_D440(float) __asm__("sce_paf_private_sinf");
-struct Q_D440 { float x, y, z, w; };
-extern "C" Q_D440 *ml_D440(Q_D440 *, const Q_D440 *, float) __asm__("_ZmlRK4vec4f");
-
-extern "C" Q_D440 *func_0008D440(Q_D440 *r, vec4 const &axis, float ang) {
+extern "C" vec4 func_0008D440(vec4 const &axis, float ang) {
     float h = ang * 0.5f;
-    vec4 v = func_0008A790(axis);
-    ml_D440(r, (const Q_D440 *) &v, sn_D440(h));
-    r->w = cs_D440(h);
+    vec4 r = func_0008A790(axis) * sce_paf_private_sinf(h);
+    r.w = sce_paf_private_cosf(h);
     return r;
 }
 
