@@ -3562,7 +3562,49 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FF50);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020004);
 
+#if FW_VERSION == 100
+struct VObj200A4 {
+    virtual s32 v0();
+    virtual s32 v1();
+    virtual s32 v2();
+    virtual s32 v3();
+    virtual s32 v4();
+    virtual s32 v5();
+    virtual s32 v6();
+    virtual s32 v7();
+    virtual s32 v8();
+    virtual s32 v9();
+    virtual s32 v10();
+    virtual s32 v11();
+    virtual s32 v12();
+    virtual s32 v13();
+    virtual s32 v14();
+    virtual s32 v15();
+    virtual s32 v16();
+    virtual s32 v17();
+    virtual s32 v18();
+    virtual s32 v19();
+    virtual s32 v20();
+    virtual s32 v21();
+    virtual s32 v22();
+    virtual s32 v23();
+    virtual s32 v24();
+};
+struct Q200A4 { u8 pad0[0x768]; VObj200A4 *obj; };
+extern "C" s32 func_000200A4(s32 a0, s32 a1) {
+    Q200A4 *self = (Q200A4 *)a0;
+    s32 *out = (s32 *)a1;
+    if (__builtin_expect(out != 0, 1)) {
+        self->obj->v23();
+        s32 r = self->obj->v14();
+        *out = r;
+        self->obj->v24();
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000200A4);
+#endif
 
 s32 func_00020118(s32 arg0) {
     __asm__ volatile(""); /* stand-in */
