@@ -1548,7 +1548,6 @@ INCLUDE_ASM("nonmatchings/paf", func_000094E4);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void a9228(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" s32 f9228(char *self, s32 key, void *out) __asm__("func_00009228");
 extern "C" s32 f9228(char *self, s32 key, void *out) {
     s32 sp0[4];
@@ -1561,7 +1560,7 @@ extern "C" s32 f9228(char *self, s32 key, void *out) {
     sp10[0] = 0;
     sp0[0] = t;
     if (t) {
-        if (out) a9228(out, (void *) (t + 0x10));
+        if (out) ((PSJSValue *)(out))->operator=(*(PSJSValue *)((void *) (t + 0x10)));
         r = 1;
     }
     return r;
@@ -1582,7 +1581,6 @@ extern "C" void *n999C(u32) __asm__("_ZN10PSJSObjectnwEj");
 extern "C" void m999C(void *, char *, s32, s32) __asm__("func_00012600");
 extern "C" s32 *v999C(char *, void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContextP10PSJSObject");
 extern "C" s32 *p999C(char *, s32 *) __asm__("func_0000C2DC");
-extern "C" void a999C(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key);
 extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key) {
     s32 sp0[4];
@@ -1600,7 +1598,7 @@ extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key) {
         void *o = n999C(0x2C);
         m999C(o, self, *(s32 *)(self + 0x50), key);
         s32 *v = v999C(self + 0xE8, o);
-        a999C(p999C(self + 0x198, &key), v);
+        ((PSJSValue *)(p999C(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
         if (v) v[0]++;
     }
@@ -4364,7 +4362,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00011F54);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F288[];
 extern "C" void func_00011854(char *p, char *ctx, s32 x);
 void func_00011854(char *p, char *ctx, s32 x) {
@@ -4372,7 +4369,7 @@ void func_00011854(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F288;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x10C);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x10C));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x400, p + 0x24);
 }
 #else
@@ -4382,7 +4379,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00011854);
 
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F288[];
 extern "C" void func_00011F34(char *p, char *ctx, s32 x);
 void func_00011F34(char *p, char *ctx, s32 x) {
@@ -4390,7 +4386,7 @@ void func_00011F34(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F288;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x10C);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x10C));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x400, p + 0x24);
 }
 #else
@@ -4436,13 +4432,12 @@ s32 func_00012140(void) {
 #if FW_VERSION == 100
 extern "C" void func_0000C4D0(s32 *, s32 *);
 extern "C" void pc_q3(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void pa_q3(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern M2C_UNK D_0016F250;
 extern "C" void func_00012148(char *t, char *c, int a) {
     pc_q3(t, c + 0xE8);
     *(char **) t = (char *) &D_0016F250;
     func_0000C4D0((s32 *) (t + 0x1C), (s32 *) a);
-    pa_q3(t + 0x14, c + 0x110);
+    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0x110));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00012148);
@@ -4453,7 +4448,7 @@ extern "C" void func_000121B4(char *t, char *c, int a) {
     pc_q3(t, c + 0xE8);
     *(char **) t = (char *) &D_0016F250;
     func_0000C4D0((s32 *) (t + 0x1C), (s32 *) a);
-    pa_q3(t + 0x14, c + 0x110);
+    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0x110));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_000121B4);
@@ -4479,7 +4474,6 @@ M2C_UNK *func_00012268(void) {
 
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F218[];
 extern "C" void func_00012274(char *p, char *ctx, s32 x);
 void func_00012274(char *p, char *ctx, s32 x) {
@@ -4487,7 +4481,7 @@ void func_00012274(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F218;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x114);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x114));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x800, p + 0x24);
 }
 #else
@@ -4496,7 +4490,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00012274);
 #endif
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F218[];
 extern "C" void func_000122E8(char *p, char *ctx, s32 x);
 void func_000122E8(char *p, char *ctx, s32 x) {
@@ -4504,7 +4497,7 @@ void func_000122E8(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F218;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x114);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x114));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x800, p + 0x24);
 }
 #else
@@ -4581,7 +4574,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00012620);
 
 #if FW_VERSION == 100
 void sjC(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F1E0[];
 extern "C" void func_00011F10(char *p, char *ctx, s32 x, s32 y);
 void func_00011F10(char *p, char *ctx, s32 x, s32 y) {
@@ -4595,7 +4587,7 @@ void func_00011F10(char *p, char *ctx, s32 x, s32 y) {
     *(s32 *)(p + 0x24) = y;
     *(char **)(p + 0x1C) = ctx;
     *(s32 *)(p + 0x28) = 0;
-    sjA(r, q);
+    ((PSJSValue *)(r))->operator=(*(PSJSValue *)(q));
 }
 #endif
 
@@ -4613,7 +4605,7 @@ void h00012600(char *p, char *ctx, s32 x, s32 y) {
     *(s32 *)(p + 0x24) = y;
     *(char **)(p + 0x1C) = ctx;
     *(s32 *)(p + 0x28) = 0;
-    sjA(r, q);
+    ((PSJSValue *)(r))->operator=(*(PSJSValue *)(q));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00012600);
@@ -4745,7 +4737,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00012B80);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F1A8[];
 extern "C" void func_00012454(char *p, char *ctx, s32 x);
 void func_00012454(char *p, char *ctx, s32 x) {
@@ -4753,7 +4744,7 @@ void func_00012454(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F1A8;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x11C);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x11C));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x900, p + 0x24);
 }
 #else
@@ -4763,7 +4754,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00012454);
 
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F1A8[];
 extern "C" void func_00012B68(char *p, char *ctx, s32 x);
 void func_00012B68(char *p, char *ctx, s32 x) {
@@ -4771,7 +4761,7 @@ void func_00012B68(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F1A8;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x11C);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x11C));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x900, p + 0x24);
 }
 #else
@@ -4818,7 +4808,6 @@ s32 func_00012D5C(void) {
 struct O_00012D64 { int pad[0x14/4]; int v; };
 extern char D_0016F170[];
 extern "C" void ctor_00012D64(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void asg_00012D64(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" void func_00012D64(int *r, char *c, int x, int y);
 extern "C" void func_00012D64(int *r, char *c, int x, int y) {
     ctor_00012D64(r, c + 0xE8);
@@ -4827,7 +4816,7 @@ extern "C" void func_00012D64(int *r, char *c, int x, int y) {
     r[9] = y;
     r[7] = (int)c;
     void *s = c + 0x120;
-    asg_00012D64(r + 5, s);
+    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00012D64);
@@ -4837,7 +4826,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00012D64);
 struct O_00012DD4 { int pad[0x14/4]; int v; };
 extern char D_0016F170[];
 extern "C" void ctor_00012DD4(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void asg_00012DD4(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" void func_00012DD4(int *r, char *c, int x, int y);
 extern "C" void func_00012DD4(int *r, char *c, int x, int y) {
     ctor_00012DD4(r, c + 0xE8);
@@ -4846,7 +4834,7 @@ extern "C" void func_00012DD4(int *r, char *c, int x, int y) {
     r[9] = y;
     r[7] = (int)c;
     void *s = c + 0x120;
-    asg_00012DD4(r + 5, s);
+    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00012DD4);
@@ -4879,7 +4867,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00013030);
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F138[];
 extern "C" void func_000128FC(char *p, char *ctx, s32 x);
 void func_000128FC(char *p, char *ctx, s32 x) {
@@ -4887,7 +4874,7 @@ void func_000128FC(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F138;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x124);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x124));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x600, p + 0x24);
 }
 #else
@@ -4897,7 +4884,6 @@ INCLUDE_ASM("nonmatchings/paf", func_000128FC);
 
 #if FW_VERSION == 100
 extern "C" void hObjCtor(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void hVAssign(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern char D_0016F138[];
 extern "C" void func_00013018(char *p, char *ctx, s32 x);
 void func_00013018(char *p, char *ctx, s32 x) {
@@ -4905,7 +4891,7 @@ void func_00013018(char *p, char *ctx, s32 x) {
     *(void **)p = D_0016F138;
     *(s32 *)(p + 0x20) = x;
     *(void **)(p + 0x1C) = ctx;
-    hVAssign(p + 0x14, ctx + 0x124);
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0x124));
     ((void(*)(s32,s32,void *))PAF_Resource_DOMGetNodeTable)(*(s32 *)(p + 0x20), 0x600, p + 0x24);
 }
 #else
@@ -4952,7 +4938,6 @@ s32 func_0001320C(void) {
 struct O_00013214 { int pad[0x14/4]; int v; };
 extern char D_0016F100[];
 extern "C" void ctor_00013214(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void asg_00013214(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" void func_00013214(int *r, char *c, int x, int y);
 extern "C" void func_00013214(int *r, char *c, int x, int y) {
     ctor_00013214(r, c + 0xE8);
@@ -4961,7 +4946,7 @@ extern "C" void func_00013214(int *r, char *c, int x, int y) {
     r[9] = y;
     r[7] = (int)c;
     void *s = c + 0x128;
-    asg_00013214(r + 5, s);
+    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00013214);
@@ -4971,7 +4956,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00013214);
 struct O_00013284 { int pad[0x14/4]; int v; };
 extern char D_0016F100[];
 extern "C" void ctor_00013284(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void asg_00013284(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" void func_00013284(int *r, char *c, int x, int y);
 extern "C" void func_00013284(int *r, char *c, int x, int y) {
     ctor_00013284(r, c + 0xE8);
@@ -4980,7 +4964,7 @@ extern "C" void func_00013284(int *r, char *c, int x, int y) {
     r[9] = y;
     r[7] = (int)c;
     void *s = c + 0x128;
-    asg_00013284(r + 5, s);
+    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00013284);
@@ -5199,7 +5183,6 @@ void *func_00013570(void **arg0) {
 #if FW_VERSION < 260 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void ctor_00013D5C(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void asg_00013D5C(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" void func_00014B34(void *, void *);
 extern int D_0016F3B8;
 extern "C" void func_00013D5C(int *self, int ctx) {
@@ -5209,7 +5192,7 @@ extern "C" void func_00013D5C(int *self, int ctx) {
     self[7] = ctx;
     func_00014B34(self + 8, tmp);
     *(u8 *)(self + 0xB) = 1;
-    asg_00013D5C(self + 5, (void *)(ctx + 0x130));
+    ((PSJSValue *)(self + 5))->operator=(*(PSJSValue *)((void *)(ctx + 0x130)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00013D5C);
@@ -5219,7 +5202,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00013D5C);
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" void ctor_00013614(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void asg_00013614(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern "C" void func_00014B34(void *, void *);
 extern int D_0016F3B8;
 extern "C" void func_00013614(int *self, int ctx) {
@@ -5229,7 +5211,7 @@ extern "C" void func_00013614(int *self, int ctx) {
     self[7] = ctx;
     func_00014B34(self + 8, tmp);
     *(u8 *)(self + 0xB) = 1;
-    asg_00013614(self + 5, (void *)(ctx + 0x130));
+    ((PSJSValue *)(self + 5))->operator=(*(PSJSValue *)((void *)(ctx + 0x130)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00013614);
@@ -5484,8 +5466,6 @@ PSJSValueList::~PSJSValueList() {
 #if FW_VERSION == 100
 extern "C" void c14DE0(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void *n14DE0(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
-extern "C" void a14DE0(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern "C" void b14DE0(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void f_14DE0(int *, char *, int) __asm__("func_00014DE0");
 extern "C" void f_14DE0(int *t, char *c, int d) {
     c14DE0(t, c + 0xE8);
@@ -5494,8 +5474,8 @@ extern "C" void f_14DE0(int *t, char *c, int d) {
     t[7] = d;
     int *q = t + 9;
     *q = 0;
-    a14DE0(t + 5, c + 0xF8);
-    b14DE0(q, n14DE0(c + 0xE8));
+    ((PSJSValue *)(t + 5))->operator=(*(PSJSValue *)(c + 0xF8));
+    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)(n14DE0(c + 0xE8)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00014DE0);
@@ -5504,8 +5484,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00014DE0);
 #if FW_VERSION == 100
 extern "C" void c14E68(void *, void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
 extern "C" void *n14E68(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
-extern "C" void a14E68(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-extern "C" void b14E68(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 extern "C" void func_00014E68(int *, char *, int);
 extern "C" void func_00014E68(int *t, char *c, int d) {
     c14E68(t, c + 0xE8);
@@ -5514,8 +5492,8 @@ extern "C" void func_00014E68(int *t, char *c, int d) {
     t[7] = d;
     int *q = t + 9;
     *q = 0;
-    a14E68(t + 5, c + 0xF8);
-    b14E68(q, n14E68(c + 0xE8));
+    ((PSJSValue *)(t + 5))->operator=(*(PSJSValue *)(c + 0xF8));
+    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)(n14E68(c + 0xE8)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00014E68);
@@ -5584,8 +5562,6 @@ INCLUDE_ASM("nonmatchings/paf", func_000157C8_h);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-void sjI(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 void *sjN(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
 void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
 extern char vt_00014FD0[] __asm__("D_0016F680");
@@ -5599,9 +5575,9 @@ void func_00014FD0(char *p, char *ctx) {
     *(void **)p = vt_00014FD0;
     *a = 0;
     *b = 0;
-    sjA(p + 0x14, ctx + 0xFC);
-    sjI(a, sjN(c));
-    sjI(b, sjN(c));
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0xFC));
+    ((PSJSValue *)(a))->operator=((PSJSValueImpl *)(sjN(c)));
+    ((PSJSValue *)(b))->operator=((PSJSValueImpl *)(sjN(c)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00014FD0);
@@ -5609,8 +5585,6 @@ INCLUDE_ASM("nonmatchings/paf", func_00014FD0);
 #endif
 
 #if FW_VERSION == 100
-void sjA(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
-void sjI(void *, void *) __asm__("_ZN9PSJSValueaSEP13PSJSValueImpl");
 void *sjN(void *) __asm__("_ZN13PSJSValueImpl11NewFromPoolERK11PSJSContext");
 void a_14fd0_base(void *, void *) __asm__("func_00014DE0");
 extern char vt_000157C8[] __asm__("D_0016F680");
@@ -5624,9 +5598,9 @@ void func_000157C8(char *p, char *ctx) {
     *(void **)p = vt_000157C8;
     *a = 0;
     *b = 0;
-    sjA(p + 0x14, ctx + 0xFC);
-    sjI(a, sjN(c));
-    sjI(b, sjN(c));
+    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(ctx + 0xFC));
+    ((PSJSValue *)(a))->operator=((PSJSValueImpl *)(sjN(c)));
+    ((PSJSValue *)(b))->operator=((PSJSValueImpl *)(sjN(c)));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_000157C8);
@@ -5736,12 +5710,11 @@ INCLUDE_ASM("nonmatchings/paf", func_00015EA4);
 
 #if FW_VERSION == 100
 extern "C" void p_00014DE0(char *t, char *c, int a) __asm__("func_00014DE0");
-extern "C" void pa_00015694(void *, void *) __asm__("_ZN9PSJSValueaSERKS_");
 extern M2C_UNK D_0016F648;
 extern "C" void func_00015694(char *t, char *c, int a) {
     p_00014DE0(t, c, a);
     *(char **) t = (char *) &D_0016F648;
-    pa_00015694(t + 0x14, c + 0xF8);
+    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xF8));
 }
 #endif
 
@@ -5749,7 +5722,7 @@ extern "C" void func_00015694(char *t, char *c, int a) {
 extern "C" void func_00015E70(char *t, char *c, int a) {
     p_00014DE0(t, c, a);
     *(char **) t = (char *) &D_0016F648;
-    pa_00015694(t + 0x14, c + 0xF8);
+    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xF8));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_00015E70);

@@ -2763,6 +2763,15 @@ typedef struct MusicListNode { struct MusicListNode *next; struct MusicListNode 
 typedef struct { u16 a; s16 b; } MusicU16Pair;
 typedef struct { s32 unk0; s32 unk4; } MusicPair_000620A8;
 typedef struct { MusicListNode *head; s32 size; } MusicList;
+#ifdef __cplusplus
+/* list iterator: a class with a user copy ctor, so it is returned through a hidden pointer */
+struct MusicListIter {
+    void *node;
+    MusicListIter() {}
+    MusicListIter(const MusicListIter &o) : node(o.node) {}
+    bool operator!=(const MusicListIter &o) const { return node != o.node; }
+};
+#endif
 
 extern "C" void func_000507B0(void *);
 extern "C" void func_0004FF48(void *);
@@ -5123,7 +5132,11 @@ void func_0001821C(void **arg0);
 void func_00018274(s32 arg0);
 void func_00018290(s32 arg0);
 void *func_000183B8(void **arg0);
+#if defined(__cplusplus) && FW_VERSION == 100
+MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2);
+#else
 void ***func_00018574(void ***arg0, void *arg1, void **arg2);
+#endif
 void func_000186D8(s32 arg0, s32 arg1);
 void func_00018710(s32 arg0);
 s32 func_0001871C(void);
@@ -6620,6 +6633,7 @@ s32 sceCccUTF16toSJIS(void *, s32, void *);
 s32 sceCccDecodeUTF16(const u16 **);
 s32 sceIoClose(s32);
 s32 sceIoDclose(s32);
+s32 sceIoDread(s32, void *);
 s32 sceIoIoctl(s32, s32, void *, u32, void *, u32);
 s32 sceIoOpen(void *, s32, s32);
 s64 sceIoLseek(s32 fd, s64 off, s32 whence);
