@@ -61,6 +61,8 @@ segments:
       - [0x3600, c, reboot_003580]
       - [0x3B48, c, reboot_nand_tail]
       - [0x5330, c, reboot_008F5C]
+      - [0xD458, c, reboot_00E830]
+      - [0xD54C, c, reboot_00E924]
       - [0x11774, c, reboot_012C04]
       - { start: 0x12648, type: prxpad, order: .text }
       - { start: 0x12650, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -75,6 +77,8 @@ segments:
       - [0x12D14, .rodata, reboot_nand]
       - [0x12D78, .rodata, reboot_nand_tail]
       - [0x130B8, .rodata, reboot_008F5C]
+      - [0x13EA0, .rodata, reboot_00E830]
+      - [0x13EB4, .rodata, reboot_00E924]
       - [0x1493C, .rodata, reboot_012C04]
       - { start: 0x14A08, type: prxpad, order: .rodata }
   - name: reboot_seg1

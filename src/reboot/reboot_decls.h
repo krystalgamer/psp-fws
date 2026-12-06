@@ -106,6 +106,13 @@ struct UFatUnit {
     void *nameConv2; /* 0x270 */
 };
 
+typedef struct LFlashFreeBlock {
+    struct LFlashFreeBlock *prev; /* 0x0 */
+    struct LFlashFreeBlock *next; /* 0x4 */
+    u16 pbn; /* 0x8 */
+    u16 pad;
+} LFlashFreeBlock;
+
 typedef struct LFlashSegment LFlashSegment;
 /* lflash segment, 0x1C bytes */
 struct LFlashSegment {
@@ -115,14 +122,17 @@ struct LFlashSegment {
     u16 maxLbn; /* 0x8 */
     u16 maxPbn; /* 0xA */
     u16 *lpTable; /* 0xC */
-    u32 unk10[3];
+    s32 nFree; /* 0x10 */
+    LFlashFreeBlock *freeHead; /* 0x14 */
+    LFlashFreeBlock *freeTail; /* 0x18 */
 };
 
 typedef struct LFlashDev LFlashDev;
 /* lflash device state (D_0000EED0), reboot 1.00: at least 0x1D4 bytes (lfatfs 1.00: 0x1C8) */
 struct LFlashDev {
     u32 state; /* 0x0: bit 0 = mounted, 1 = busy, 3 = error */
-    u8 pad4[0x188];
+    u8 pad4[0x184];
+    s32 refCount; /* 0x188 */
     u32 pageSize; /* 0x18C */
     s32 pageShift; /* 0x190 */
     u32 pagesPerBlock; /* 0x194 */
@@ -353,11 +363,6 @@ typedef struct {
 
 static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
 
-typedef struct LFlashFreeBlock {
-    s32 unk0;
-    struct LFlashFreeBlock *next;
-    s32 unk8;
-} LFlashFreeBlock;
 
 typedef struct {
     u8 blockFmt;    
@@ -485,7 +490,7 @@ extern s32 D_000184A0;
 extern LFlashFreeBlock *D_000184B8;
 extern s32 D_000184BC;
 extern u32 D_000184C0;
-extern u8 D_000184C8[];
+extern s32 D_000184C8[10]; /* SceIoIob head: lflash file */
 extern u32 D_00018580[7];
 extern u8 D_000185A4[0x200];
 extern SceNandSpareExtra D_000187A4;
@@ -658,6 +663,7 @@ void func_0000D9E0(void *arg0, s32 arg1, u8 *arg2);
 s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000E020(void);
 s32 func_0000E028(void);
+s32 func_0000F2F0(LFlashDev *dev);
 s32 func_00010468(LFlashSegment *seg, u32 idx);
 s32 func_0000E924(LFlashDev *dev);
 s32 func_0000E098(void);
