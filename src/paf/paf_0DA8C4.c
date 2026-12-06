@@ -909,12 +909,11 @@ void func_000DE418(s32 arg0, void *arg1, s32 arg2) {
 }
 
 #if FW_VERSION == 100
-extern "C" void xEvC1_DE438(void *, u32, u32, u32, s32, s32, s32, s32) __asm__("_ZN3paf7PhEventC1Ejjjiiii");
 extern "C" void func_000DE438(s32, s32, s32, paf::PhHandler *h);
 void func_000DE438(s32, s32, s32, paf::PhHandler *h) {
-    char ev[0x20];
-    xEvC1_DE438(ev, 0x200, 0x100000, 0, 0, 0, 0, 0);
-    h->DoCallBack(0x80003, (paf::PhEvent *)ev);
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *e = new (buf) paf::PhEvent(0x200, 0x100000, 0, 0, 0, 0, 0);
+    h->DoCallBack(0x80003, e);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE438);

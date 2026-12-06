@@ -1326,7 +1326,16 @@ void func_00070B34(s32 arg0, void *arg1, s32 arg2) {
     func_000708DC(arg2, M2C_FIELD(arg1, s32 *, 0xC));
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00070B54(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void func_00070B54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *e = new (buf) paf::PhEvent(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ((paf::PhHandler *) (arg3))->paf::PhHandler::DoCallBack(0x80003, e);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00070B54);
+#endif
 
 void func_00070BAC(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80004, (paf::PhEvent*) (arg1));
