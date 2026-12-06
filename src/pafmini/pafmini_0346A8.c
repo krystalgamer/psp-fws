@@ -3559,10 +3559,9 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045198);
 
 #if FW_VERSION == 100
 struct T_000451D8; struct W_000451D8;
-extern "C" void st_000451D8(void *, int, float, void (*)(W_000451D8 *, T_000451D8 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void cb_000451D8(W_000451D8 *, T_000451D8 *, int, void *) __asm__("func_00046540");
 extern "C" void func_000451D8_s92(char *o, void *a) __asm__("func_000451D8");
-extern "C" void func_000451D8_s92(char *o, void *a) { st_000451D8(*(void **)(o + 0x80), 0, *(float *)(*(char **)(o + 0xEC) + 0x64), cb_000451D8, a); }
+extern "C" void func_000451D8_s92(char *o, void *a) { ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(0, *(float *)(*(char **)(o + 0xEC) + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cb_000451D8), (void *)(a)); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000451D8);
 #endif
@@ -3632,15 +3631,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045AD0);
 #if FW_VERSION == 100
 struct T_x45D94; struct W_x45D94;
 extern "C" void sf45D94x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
-extern "C" int st45D94x(void *, int, float, void (*)(W_x45D94 *, T_x45D94 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void cb45D94x(W_x45D94 *, T_x45D94 *, int, void *) __asm__("func_00045E0C");
 extern "C" void func_00045D94(void *w, int, int, char *o);
 
 extern "C" void func_00045D94(void *w, int, int, char *o) {
     sf45D94x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
-    st45D94x(w, 1, 0.0f, 0, 0);
+    ((paf::PhWidget *)(w))->SetTimeout(1, 0.0f, 0, 0);
     char *q = *(char **)(o + 0xEC);
-    st45D94x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cb45D94x, o);
+    ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cb45D94x), (void *)(o));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045D94);
@@ -3648,9 +3646,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045D94);
 
 #if FW_VERSION == 100
 struct T_00045E0C; struct W_00045E0C;
-extern "C" void st_00045E0C(void *, int, float, void (*)(W_00045E0C *, T_00045E0C *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) __asm__("func_00045E0C");
-extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) { d[0xF0] = 1; st_00045E0C(o, 2, 0.0f, 0, 0); }
+extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) { d[0xF0] = 1; ((paf::PhWidget *)(o))->SetTimeout(2, 0.0f, 0, 0); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00045E0C);
 

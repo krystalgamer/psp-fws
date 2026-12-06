@@ -1591,27 +1591,25 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA1D0);
 #if FW_VERSION == 100
 struct T_xCA494; struct W_xCA494;
 extern "C" void sfCA494x(void *, float, bool, int) __asm__("_ZN3paf8PhWidget8ShowFadeEfbi");
-extern "C" int stCA494x(void *, int, float, void (*)(W_xCA494 *, T_xCA494 *, int, void *), void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 extern "C" void cbCA494x(W_xCA494 *, T_xCA494 *, int, void *) __asm__("func_000CA50C");
 extern "C" void func_000CA494(void *w, int, int, char *o);
 
 extern "C" void func_000CA494(void *w, int, int, char *o) {
     sfCA494x(*(void **)(o + 0x84), *(float *)(*(char **)(o + 0xEC) + 0x64), true, 0);
-    stCA494x(w, 1, 0.0f, 0, 0);
+    ((paf::PhWidget *)(w))->SetTimeout(1, 0.0f, 0, 0);
     char *q = *(char **)(o + 0xEC);
-    stCA494x(*(void **)(o + 0x80), 2, *(float *)(q + 0x64), cbCA494x, o);
+    ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(2, *(float *)(q + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cbCA494x), (void *)(o));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA494);
 #endif
 
 #if FW_VERSION == 100
- extern "C" s32 aSTO(void *, s32, float, void *, void *) __asm__("_ZN3paf8PhWidget10SetTimeoutEifPFvPS0_PNS_7PhTimerEiPvES4_");
 s32 h0CA50C(char *self, s32 a1, s32 a2, char *obj) __asm__("func_000CA50C");
 
 s32 h0CA50C(char *self, s32 a1, s32 a2, char *obj) {
     obj[0xF0] = 1;
-    return aSTO(self, 2, 0.0f, 0, 0);
+    return ((paf::PhWidget *)(self))->SetTimeout(2, 0.0f, 0, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA50C);
