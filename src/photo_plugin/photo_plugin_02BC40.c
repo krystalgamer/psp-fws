@@ -469,7 +469,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A430);
 // symbol: func_0001A534
 u16 PhOrientItem::GetOrient() {
     if (orient == 0) {
-        PhExif *m = PhExifLoad(GetEntry()->GetName().buf);
+        PhExif *m = func_0002BF84(GetEntry()->GetName().buf);
 
         if (m != 0) {
             unk24 = 2;
@@ -491,7 +491,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A534);
 #if FW_VERSION == 100
 // symbol: func_000180E8
 
-paf::Image *PhImgRequest(PhImgOwner *o, s32 w, s32 h, bool async) {
+paf::Image *func_000180E8(PhImgOwner *o, s32 w, s32 h, bool async) {
     paf::Image *cur = o->image;
 
     if (cur != 0) {
@@ -527,7 +527,7 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
 // symbol: func_0001820C
 
-void PhSetImage(PhImageHolder *o, paf::Image *img) {
+void func_0001820C(PhImageHolder *o, paf::Image *img) {
     if (o->img != 0) {
         paf::ImageExtent a;
         a = o->img->GetSize();
@@ -2066,9 +2066,9 @@ void func_0001A7F0(u8 *obj, s32 v) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A814);
 
 // symbol: func_000185B0
-s32 PhLoadImage(PhImgEntry *o, s32 w, s32 h) __asm__("func_000185B0");
+extern "C" s32 func_000185B0(PhImgEntry *o, s32 w, s32 h);
 /* load the entry's image at w x h, turned by its EXIF orientation */
-s32 PhLoadImage(PhImgEntry *o, s32 w, s32 h) {
+s32 func_000185B0(PhImgEntry *o, s32 w, s32 h) {
     paf::Image *img = o->OpenImage();
 
     if (img == NULL) {
@@ -2112,7 +2112,7 @@ s32 PhLoadImage(PhImgEntry *o, s32 w, s32 h) {
         break;
     }
     img->Load(true);
-    PhSetImage((PhImageHolder *) o, img);
+    func_0001820C((PhImageHolder *) o, img);
     return 1;
 }
 
@@ -2471,7 +2471,6 @@ Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0) {
     func_0001A384(this);
 }
 
-__asm__(".globl _ZN12Arr_0000970CD1Ev\n_ZN12Arr_0000970CD1Ev = func_00009658\n");
 
 Class_00024F70::~Class_00024F70() {
     u32 i;

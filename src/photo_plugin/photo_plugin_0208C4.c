@@ -34,7 +34,6 @@ Arr_0001FAA4::Arr_0001FAA4(const Arr_0001FAA4Alloc &a) : alloc(a) {
 }
 
 /* (func_0002108C still calls the C1 by its old name) */
-__asm__(".globl func_00021854\nfunc_00021854 = _ZN12Arr_0001FAA4C1ERK17Arr_0001FAA4Alloc\n");
 
 /* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
 void func_00021864(PArr_00018B30 *a, const s32 *v) {

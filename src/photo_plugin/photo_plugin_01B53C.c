@@ -104,9 +104,9 @@ s32 func_0001C0A4(PhNamedHolder *o) {
 }
 
 // symbol: func_0001C154
-s32 PhLoadThumbImage(PhThumbOwner *o, s32 w, s32 h) __asm__("func_0001C154");
+extern "C" s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h);
 /* load the entry's image at w x h; use the embedded thumbnail when it is big enough and has the same aspect */
-s32 PhLoadThumbImage(PhThumbOwner *o, s32 w, s32 h) {
+s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h) {
     paf::Image *img = paf::Image::Open(o->entry->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
     PhBufRef t = o->entry->GetThumb();
 
@@ -140,7 +140,7 @@ s32 PhLoadThumbImage(PhThumbOwner *o, s32 w, s32 h) {
     }
     img->SetExtent(paf::ImageExtent(w, h), (paf::OpResizeType) 0);
     img->Load(true);
-    PhSetImage((PhImageHolder *) o, img);
+    func_0001820C((PhImageHolder *) o, img);
     return 1;
 }
 

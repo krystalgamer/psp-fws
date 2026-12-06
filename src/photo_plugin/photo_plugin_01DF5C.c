@@ -130,9 +130,9 @@ s32 func_0001FCC4(void) {
 }
 
 // symbol: func_0001FCCC
-Str_0000389C PhJoinPath(const char *dir, const char *name) __asm__("func_0001FCCC");
+extern "C" Str_0000389C func_0001FCCC(const char *dir, const char *name);
 
-Str_0000389C PhJoinPath(const char *dir, const char *name) {
+Str_0000389C func_0001FCCC(const char *dir, const char *name) {
     return Str_0000389C(dir) + D_00025728 + Str_0000389C(name);
 }
 

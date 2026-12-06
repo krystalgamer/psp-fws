@@ -278,13 +278,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000001BC);
 
 #if FW_VERSION == 100
 // symbol: func_00000300
-__asm__(".globl _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_\n_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1EPS1_ = func_00020E98\n");
 extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
                      const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
 /* -1.0f (a literal placed with the later functions' rodata) */
 extern const float D_0002EE18;
-void PhSetPlayingIcon(paf::PhWidget *w) __asm__("func_00000300");
-void PhSetPlayingIcon(paf::PhWidget *w) {
+extern "C" void func_00000300(paf::PhWidget *w);
+void func_00000300(paf::PhWidget *w) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
     paf::SurfaceRCPtr<paf::Surface> tex = ((paf::View *) D_00031B30)->GetTexture("tex_listitem_playing");
     paf::SurfaceRCPtr<paf::Surface> none(0);
@@ -827,10 +826,9 @@ void func_00000EBC(s32 arg0) {
 
 #if FW_VERSION == 100
 /* the wide string's dtor (VWStrC is Str_000038CC without the allocator argument) */
-__asm__("_ZN6VWStrCD1Ev = _ZN12Str_000038CCD1Ev\n");
 
 // symbol: func_00000EE8
-void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
+void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
     u8 work[0x10];
     s32 res = ((PhViewRes *) D_00031B30)->res;
     s32 item = ip->item;
@@ -984,9 +982,9 @@ void func_000011A0(s32 arg0, void *arg1) {
 
 #if FW_VERSION == 100
 // symbol: func_00001038_v100
-void PhZoomKey(paf::PhWidget *w, s32 *ev) __asm__("func_00001038_v100");
+extern "C" void func_00001038_v100(paf::PhWidget *w, s32 *ev);
 
-void PhZoomKey(paf::PhWidget *w, s32 *ev) {
+void func_00001038_v100(paf::PhWidget *w, s32 *ev) {
     u32 k = ev[2];
 
     if ((k >> 8) & 0x80) {
@@ -1557,7 +1555,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 
 #if FW_VERSION < 150
 // symbol: func_000033B4
-void PhPluginStart(paf::View *v) {
+void func_000033B4(paf::View *v) {
     u8 b;
 
     D_00031B30 = (s32) v;
@@ -1601,9 +1599,9 @@ void func_000032A4(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00003264
-void PhTerminate(void) __asm__("func_00003264");
+extern "C" void func_00003264(void);
 
-void PhTerminate(void) {
+void func_00003264(void) {
     u8 b = D_000246FC;
     PhotoMode *t;
 

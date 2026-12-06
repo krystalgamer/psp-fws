@@ -23,7 +23,4 @@ Class_00064D88::~Class_00064D88() {
     } while (q < (s32) this + 0x188);
 }
 
-__asm__(".globl _ZN11Cx_000418FCD1Ev\n_ZN11Cx_000418FCD1Ev = func_000418FC\n");
-__asm__(".globl func_00025478\nfunc_00025478 = _ZThn56_N14Class_00064D88D1Ev\n");
-__asm__(".globl func_00025494\nfunc_00025494 = _ZThn56_N14Class_00064D88D0Ev\n");
 #endif

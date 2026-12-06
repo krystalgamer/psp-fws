@@ -23,3 +23,4 @@ _ZTV16Class_000202C8_2 = 0x000202C0;
 _ZTV14Class_000202C8 = 0x000202C0;
 /* a relocation in func_0000CC04 targets text 0xFA70 (inside func_00016D5C) */
 func_0000FA70 = 0x0000FA70;
+_ZN10ListElem12D1Ev = func_00012BB4;

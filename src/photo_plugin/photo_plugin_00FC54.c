@@ -104,8 +104,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011848);
 
 // symbol: func_000118C0
 
-s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
-    return PhAddItemEx(a, b, c, q, 0, cb, x, f);
+s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) {
+    return func_00011910(a, b, c, q, 0, cb, x, f);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
@@ -113,7 +113,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
 // symbol: func_0001036C
 
 s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
-    return PhAddItemCb(a, b, c, q, (void *) PhItemCb124CC, x, f);
+    return func_000118C0(a, b, c, q, (void *) func_000124CC, x, f);
 }
 
 s32 func_00011B28(void) {
@@ -127,9 +127,9 @@ static inline Quad ZeroQuad() {
     Quad q = {{0, 0, 0, 0}};
     return q;
 }
-s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) __asm__("func_00011C94");
+extern "C" s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f);
 
-s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) {
+s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f) {
     if (o == NULL) {
         return 0;
     }
@@ -145,15 +145,15 @@ s32 PhAddThumb(PhNamedHolder *o, void *cb, s32 x, bool f) {
         w /= 2;
         h /= 2;
     }
-    return PhAddItemCb((s32) o->Entry()->GetName().buf, w, h, ZeroQuad(), cb, x, f);
+    return func_000118C0((s32) o->Entry()->GetName().buf, w, h, ZeroQuad(), cb, x, f);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
 
 // symbol: func_00012168
-paf::ImageExtent PhFitExtent(paf::ImageExtent src, paf::ImageExtent dst, bool fit) __asm__("func_00012168");
+extern "C" paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool fit);
 
-paf::ImageExtent PhFitExtent(paf::ImageExtent src, paf::ImageExtent dst, bool fit) {
+paf::ImageExtent func_00012168(paf::ImageExtent src, paf::ImageExtent dst, bool fit) {
     bool wide = src.h * dst.w < src.w * dst.h;
 
     if (fit ? wide : !wide) {
@@ -172,11 +172,10 @@ s32 func_00012230(void *arg0, s32 arg1) {
     return temp_v0 == 0;
 }
 
-__asm__("_ZN8PhJobBufD1Ev = func_000127FC\n");
 
 // symbol: func_00010C18
 
-void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) {
+void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg) {
     PhJobForget(job);
     if (r == 0 && q->cb != 0) {
         q->cb(arg, q->unk8, q->unkC);

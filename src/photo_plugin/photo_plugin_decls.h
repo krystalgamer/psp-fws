@@ -883,7 +883,7 @@ public:
     s32 unk4;
     s32 unk8;
 };
-u32 PhReadIfd(PhOwnedMap *m, u32 off, const u8 *base, u8 big) __asm__("func_0001FFE4");
+extern "C" u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big);
 class Class_000250D0 : public Class_00024EC8 {
 public:
     Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
@@ -1929,15 +1929,15 @@ struct PhBufTree {
 };
 void PhBufTreeClear(PhBufTree *t) __asm__("func_00012C1C");
 void PhJobForget(s32 job) __asm__("func_00011848");
-void PhJobDone(s32 r, PhJobReq *q, s32 job, s32 arg) __asm__("func_00010C18");
+extern "C" void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg);
 #endif
 
 #ifdef __cplusplus
 /* 1.00 list-item adders: forwarders with a by-value Quad; the callee's int result passes through */
-s32 PhAddItemEx(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f) __asm__("func_00011910");
-s32 PhAddItemCb(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f) __asm__("func_000118C0");
+extern "C" s32 func_00011910(s32 a, s32 b, s32 c, Quad q, s32 d, void *cb, s32 x, bool f);
+extern "C" s32 func_000118C0(s32 a, s32 b, s32 c, Quad q, void *cb, s32 x, bool f);
 s32 PhAddItem(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) __asm__("func_0001036C");
-void PhItemCb124CC(void) __asm__("func_000124CC");
+extern "C" void func_000124CC(void);
 #endif
 
 #ifdef __cplusplus
@@ -1953,9 +1953,9 @@ struct PhPArrIt {
     PhPArrIt &operator++() { ++p; return *this; }
     s32 &operator*() const { return *p; }
 };
-PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_00012A88");
-PhPArrIt PhPArrErase2(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E278");
-PhPArrIt PhPArrErase3(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) __asm__("func_0001E3B8");
+extern "C" PhPArrIt func_00012A88(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last);
+extern "C" PhPArrIt func_0001E278(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last);
+extern "C" PhPArrIt func_0001E3B8(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last);
 #endif
 
 #ifdef __cplusplus
@@ -1970,8 +1970,8 @@ struct PhMapInsertResult {
     PhMapInsertResult(const PhMapIt &i, const bool &b) : it(i), inserted(b) {}
     PhMapInsertResult(const PhMapInsertResult &o) : it(o.it), inserted(o.inserted) {}
 };
-PhIntMapNode *PhMapInsertNode(PhIntMap *m, const void *kv, bool *inserted) __asm__("func_0002CF10");
-PhMapInsertResult PhMapInsert(PhIntMap *m, const void *kv) __asm__("func_000179C8");
+extern "C" PhIntMapNode *func_0002CF10(PhIntMap *m, const void *kv, bool *inserted);
+extern "C" PhMapInsertResult func_000179C8(PhIntMap *m, const void *kv);
 struct PhIntMapPair {
     s32 key;
     PhMapVal *val;
@@ -1991,7 +1991,7 @@ struct PhImgReq {
     s32 h;
     PhImgOwner *owner;
 };
-paf::Image *PhImgRequest(PhImgOwner *o, s32 w, s32 h, bool async) __asm__("func_000180E8");
+extern "C" paf::Image *func_000180E8(PhImgOwner *o, s32 w, s32 h, bool async);
 /* a waiter called once the object's load result is known */
 struct PhWaiter {
     void (*cb)(s32 result, s32 arg);
@@ -2014,7 +2014,7 @@ struct PhImageHolder {
     u8 unk0[0x50];
     paf::Image *img;
 };
-void PhSetImage(PhImageHolder *o, paf::Image *img) __asm__("func_0001820C");
+extern "C" void func_0001820C(PhImageHolder *o, paf::Image *img);
 #endif
 
 #ifdef __cplusplus
@@ -2029,7 +2029,7 @@ public:
     s32 tiffPos;        /* +0x10 */
 };
 /* a JPEG file's EXIF data (NULL without an APP1 segment) */
-PhExif *PhExifLoad(const char *path) __asm__("func_0002BF84");
+extern "C" PhExif *func_0002BF84(const char *path);
 /* an item whose orientation is read once from its file's map (real class unknown) */
 class PhOrientItem {
 public:
@@ -2138,14 +2138,14 @@ struct PhImgItem {
     PhNamed **objs;             /* +0x18 */
     s32 nobjs;                  /* +0x1C */
 };
-Str_0000389C PhImgItemName(PhImgItem *it) __asm__("func_0001FA64_v100");
+extern "C" Str_0000389C func_0001FA64_v100(PhImgItem *it);
 #endif
 
 #ifdef __cplusplus
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 extern char D_000308A4[];
 extern char D_000308B8[];
-void PhViewerSuspend(void *v, float t) __asm__("func_000072C0");
+extern "C" void func_000072C0(void *v, float t);
 void PhOpenInfo(void) __asm__("func_0001FFA8");
 #endif
 
@@ -2168,20 +2168,20 @@ public:
 };
 }
 }
-Str_000038CC PhFormatDate(const PhDateTime *p) __asm__("func_000205C0");
+extern "C" Str_000038CC func_000205C0(const PhDateTime *p);
 #endif
 
 #ifdef __cplusplus
 extern char D_00030CD8[];
 void func_00023A5C(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
-void PhSlideOut1(void) __asm__("func_00023E24");
-void PhSlideOut0(void) __asm__("func_00023F14");
+extern "C" void func_00023E24(void);
+extern "C" void func_00023F14(void);
 #endif
 
 #ifdef __cplusplus
 extern vec4 D_00025620[];
 extern const char D_00030F88[];
-void PhFadeTo(s32 idx, float t) __asm__("func_000248FC");
+extern "C" void func_000248FC(s32 idx, float t);
 extern char D_000226AC[];
 void PhStopAndWait(paf::PhWidget *w) __asm__("func_0001FBB0");
 #endif
@@ -2189,7 +2189,7 @@ void PhStopAndWait(paf::PhWidget *w) __asm__("func_0001FBB0");
 #ifdef __cplusplus
 s32 PhGetPlane(s32 a, s32 b) __asm__("func_00007000");
 s32 PhNewList(s32 plane, s32 w, s32 h, s32 d, void *cb, void *arg, s32 f) __asm__("func_00027600");
-void PhListCb16250(void) __asm__("func_00016250");
+extern "C" void func_00016250(void);
 struct PhPlaneList {
     s32 unk0;
     s32 unk4;
@@ -2199,7 +2199,7 @@ struct PhPlaneList {
     s32 list;
 };
 void PhPlaneListInit(PhPlaneList *o) __asm__("func_00025984");
-void PhSetNoTexture(paf::PhWidget *w) __asm__("func_0001FF2C");
+extern "C" void func_0001FF2C(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
@@ -2246,18 +2246,18 @@ struct PhHostIface {
 extern char D_0002432C[];
 extern char D_0002431C[];
 s32 sceVshCommonUtil_741C9BE1(s32 a, void *buf, s32 n);
-void PhPluginStart(paf::View *v) __asm__("func_000033B4");
+extern "C" void func_000033B4(paf::View *v);
 #endif
 
 #ifdef __cplusplus
-s32 PhStrFind(const VStr *str, const char *s, u32 pos, u32 n) __asm__("func_0000372C");
+extern "C" s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n);
 #endif
 
 #ifdef __cplusplus
 s32 PhListFocus3(s32 list, s32 a, s32 b) __asm__("func_0000C2A8");
-void PhViewerPrepare(void *v) __asm__("func_00003C40");
+extern "C" void func_00003C40(void *v);
 void PhViewerBack(void **v) __asm__("func_00004028");
-void PhViewerClose(void *v) __asm__("func_00007EA8");
+extern "C" void func_00007EA8(void *v);
 void PhViewerUnzoom(void *v) __asm__("func_0001B74C");
 #endif
 
@@ -2293,7 +2293,7 @@ struct PhDelReq {
     s32 refresh;
 };
 extern char D_0002266C[];
-void PhDeleteDone(s32 r, PhDelReq *q) __asm__("func_0000ED4C");
+extern "C" void func_0000ED4C(s32 r, PhDelReq *q);
 #endif
 
 #ifdef __cplusplus
@@ -2327,7 +2327,7 @@ struct PhItemPos {
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
 s32 PAF_Resource_DOMGetNodeData(s32 node);
 s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
-void PhSetItemLabel(paf::PhWidget *list, const PhItemPos *ip, s32 node) __asm__("func_00000EE8");
+extern "C" void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node);
 #endif
 
 /* ctype-style range macros (a range test is folded to an unsigned-char compare: write PH_ISDIGIT((u8) c)) */
@@ -2458,7 +2458,7 @@ public:
 
 
 #ifdef __cplusplus
-vec4 PhImageExtentOf(void *o) __asm__("func_000086F0");
+extern "C" vec4 func_000086F0(void *o);
 /* an object with the name of its image widget at +0x20 (real class unknown) */
 struct PhNamedView {
     u8 unk0[0x20];
@@ -2731,8 +2731,8 @@ struct PhSortKey {
     s32 lo;
     PhSortKey(s32 h, s32 l) { hi = h; lo = l; }
 };
-PhSortKey PhGetSortKey(void *o) __asm__("func_0001EF68");
-s32 PhCompareKeys(void **a, void **b) __asm__("func_0001D3F8");
+extern "C" PhSortKey func_0001EF68(void *o);
+extern "C" s32 func_0001D3F8(void **a, void **b);
 /* an object with a sortable list at +0x3C (real class unknown) */
 struct PhSortOwner {
     u8 unk0[0x28];
@@ -2740,7 +2740,7 @@ struct PhSortOwner {
     u8 unk2C[0x10];
     Arr_0001E1E4 items;         /* +0x3C */
 };
-void PhSortItems(PhSortOwner *o) __asm__("func_0001D1F4");
+extern "C" void func_0001D1F4(PhSortOwner *o);
 #endif
 
 #ifdef __cplusplus
@@ -2750,8 +2750,8 @@ struct PhEntryUser {
     Class_000250E8 *entry;      /* +0x54 */
 };
 s32 PhCountName(PhEntryUser *u, const Str_0000389C *name) __asm__("func_0001A5EC");
-s32 PhEntryTotal(PhEntryUser *u) __asm__("func_0001D9C8");
-bool PhEntryAny(PhEntryUser *u) __asm__("func_0001DC34");
+extern "C" s32 func_0001D9C8(PhEntryUser *u);
+extern "C" bool func_0001DC34(PhEntryUser *u);
 #endif
 
 #ifdef __cplusplus
@@ -2807,7 +2807,7 @@ struct PhArrOwner {
     Arr_0000970C arr;
 };
 void PhArrOwnerDtor(PhArrOwner *o) __asm__("func_00013350");
-void PhArrOwnerDtor2(PhArrOwner *o) __asm__("func_000225C8");
+extern "C" void func_000225C8(PhArrOwner *o);
 #endif
 
 #ifdef __cplusplus
@@ -2851,16 +2851,16 @@ public:
 };
 void PhShowItem(PhListOwner2 *o, s32 unused, const PhItemPos *ip) __asm__("func_0000D2F4");
 void PhShowItem4(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000D2F4");
-void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) __asm__("func_0000F3EC");
+extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
 extern char D_00023FE0[];
 void PhListReset(PhListOwner2 *o) __asm__("func_0000C974");
-PhItem *PhPrevItem(PhItem *self) __asm__("func_000107EC");
-PhItem *PhNextItem(PhItem *self) __asm__("func_000108FC");
+extern "C" PhItem *func_000107EC(PhItem *self);
+extern "C" PhItem *func_000108FC(PhItem *self);
 void PhStartItemTask(PhListOwner2 *o) __asm__("func_0000DDC0");
 #endif
 
 #ifdef __cplusplus
-void PhListAttach(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) __asm__("func_0000C508");
+extern "C" void func_0000C508(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list);
 #endif
 
 #ifndef __cplusplus
