@@ -25,7 +25,29 @@ s32 func_00006608(s32 arg0) {
     return D_00021CA8;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000B124(void *self, s32 a, s32 b);
+s32 func_00006614(void *self, s32 job) {
+    s32 idx;
+    Class_000227B8Ex *l;
+    void *r;
+    if (self == NULL) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    idx = -1;
+    l = M2C_FIELD(self, Class_000227B8Ex **, 0x20);
+    if (M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0x33C);
+    }
+    r = func_00012CB4(l, idx);
+    return func_0000B124(M2C_FIELD(r, void **, 0x1C), M2C_FIELD(self, s32 *, 0x58), 0x800000);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006614);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 
