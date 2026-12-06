@@ -1982,7 +1982,7 @@
   "Arr_00035FC8": "#ifdef __cplusplus\n/* an array of VArrElem (template instance; real class unknown) */\nclass Arr_00035FC8 {\npublic:\n    VArrElem *data;\n    s32 count;\n    s32 capacity;\n    void Clear();\n};\n#endif",
   "Class_0005CDA0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CDA0 (vptr D_0005CDA0) */\nclass Class_0005CDA0 : public paf::PhWidget {\npublic:\n    virtual ~Class_0005CDA0();\n};\n#endif",
   "Class_0005CE78": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE78 is data (vptr = label - 8 + 8) */\nclass Class_0005CE78 {\npublic:\n    virtual ~Class_0005CE78();\n};\n#endif",
-  "Class_0005CE98": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */\nclass Class_0005CE98 {\npublic:\n    u8 pad4[0x804];\n    Arr_00019AEC unk808;\n    virtual ~Class_0005CE98();\n};\n#endif",
+  "Class_0005CE98": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CE98 is data (vptr = label - 8 + 8) */\nclass Class_0005CE98 {\npublic:\n    u8 pad4[0x804];\n    Arr_00019AEC unk808;\n    Class_0005CE98();\n    virtual ~Class_0005CE98();\n};\n#endif",
   "Class_0005CF08": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CF08 is data (vptr = label - 8 + 8) */\nclass Class_0005CF08 : public Class_0005DFF8 {\npublic:\n    Class_0005CF08();\n    virtual ~Class_0005CF08();\n};\n#endif",
   "Class_0005CF20": "#ifdef __cplusplus\n/* dtor still asm/m2c (not trivial) */\nclass Class_0005CF20 {\npublic:\n    Class_0005CF20();\n    virtual ~Class_0005CF20();\n};\n#endif",
   "Class_0005CF48": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */\nclass Class_0005CF48 : public Class_0005CF20 {\npublic:\n    Class_0005CF48();\n    virtual ~Class_0005CF48();\n};\n#endif",

@@ -118,20 +118,11 @@ extern "C" void func_00019ADC_2(void *, void *) __asm__("func_00019ADC");
 extern "C" char D_0005CE80[];
 extern "C" char D_0005CE88[];
 
-extern "C" void func_00019658(char *arg0) {
+Class_0005CE98::Class_0005CE98() {
     s32 tmp;
-    *(s32 *) arg0 = (s32) &D_0005CE98;
-    func_00019ADC_2(arg0 + 0x808, &tmp);
-    sce_paf_private_strcpy(arg0 + 0x405, D_0005CE80);
-    sce_paf_private_strcpy(arg0 + 4, D_0005CE88);
-}
-
-extern "C" void func_000196B4(char *arg0) {
-    s32 tmp;
-    *(s32 *) arg0 = (s32) &D_0005CE98;
-    func_00019ADC_2(arg0 + 0x808, &tmp);
-    sce_paf_private_strcpy(arg0 + 0x405, D_0005CE80);
-    sce_paf_private_strcpy(arg0 + 4, D_0005CE88);
+    func_00019ADC_2((u8 *) this + 0x808, &tmp);
+    sce_paf_private_strcpy((char *) this + 0x405, D_0005CE80);
+    sce_paf_private_strcpy((char *) this + 4, D_0005CE88);
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_00019134", func_00019658);
