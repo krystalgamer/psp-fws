@@ -5590,6 +5590,9 @@ void func_00024DE4(void);
 void func_00024DEC(void);
 void func_00024DF4(void);
 const char *func_00024EF4(void);
+#if FW_VERSION == 100
+extern "C" s32 func_000398E8(s32, s32, s32, s32);
+#endif
 const char *func_00024F00(void);
 s32 func_00024FAC(void);
 s32 func_00025158(s32);
@@ -6842,6 +6845,26 @@ s32 vshMSAudioGetICVInfo(...);
 
 #ifdef __cplusplus
 }
+#endif
+
+#if FW_VERSION == 100 && defined(__cplusplus)
+struct Seek28A78 {
+    s32 unk0;
+    s32 pad4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[0x104];
+    s32 unk114;
+    s32 unk118;
+    s32 unk11C;
+    u8 pad120[0x10];
+    s32 unk130;
+    u8 pad134[8];
+    s32 unk13C;
+    s32 unk140;
+    s32 unk144;
+    u8 unk148[1];
+};
 #endif
 
 #endif
