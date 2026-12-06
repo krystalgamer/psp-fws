@@ -2369,7 +2369,30 @@ void func_00001AFC(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00001AFC);
 #endif
 
-#if FW_VERSION < 271
+#if FW_VERSION == 100
+struct LStr { char *buf; s32 len; s32 unk8; LStr() : buf(&PRX_ZERO), len(0) {} };
+struct LVal { s32 t; s32 unk4; LStr str; LVal() : t(0), unk4(0) {} };
+struct LPair {
+    LStr key;
+    LVal val;
+    s32 unk20;
+    LPair(const VStr &k) { *(VStr *)&key = k; }
+    ~LPair() {
+        ((Str_00001834 *)&val.str)->~Str_00001834();
+        ((Str_00001834 *)&key)->~Str_00001834();
+    }
+};
+extern "C" VMapVal &func_00004DF0(VMap *m, const VStr &key) {
+    VMapIter it = ((VMapIter (*)(VMap *, const VStr &))func_00005218)(m, key);
+    VMapIter end(0);
+    if (it.node == end.node) {
+        LPair p(key);
+        VMapNode *n = m->Insert(*(VMapPair *)&p).it.node;
+        return n->kv.val;
+    }
+    return it.node->kv.val;
+}
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004DF0);
 #endif
 
