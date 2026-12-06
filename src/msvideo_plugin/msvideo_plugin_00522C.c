@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 /* cflags: -O2 -ffunction-sections */
@@ -4151,7 +4152,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010964);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010A30);
 
+#if FW_VERSION == 100
+extern "C" void func_00010CF8(paf::PhWidget *);
+
+extern "C" void func_00010C94(paf::PhWidget *w) {
+    w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    func_00010CF8(w);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010C94);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00010CF8);
 

@@ -1,3 +1,4 @@
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -196,7 +197,23 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BF9C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C048);
 
+#if FW_VERSION == 100
+struct Pair8 {
+    s32 a;
+    u16 b;
+};
+
+s32 func_0002C0E8(s32 self, s32 a, s32 v) {
+    u16 t = v;
+    ((CMutex *)self)->Lock();
+    Pair8 p = { a, t };
+    func_0002BBA0((L202 *)(self + 8), (R202 *)&p);
+    ((CMutex *)self)->Unlock();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C0E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C144);
 
@@ -1822,7 +1839,16 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032DE0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032EAC);
 
+#if FW_VERSION == 100
+extern "C" void func_00033178(paf::PhWidget *);
+
+extern "C" void func_00033114(paf::PhWidget *w) {
+    w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    func_00033178(w);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00033114);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00033178);
 
