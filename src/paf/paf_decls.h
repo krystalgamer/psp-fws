@@ -665,8 +665,10 @@ namespace paf {
 /* colour lookup table surface (layout checked for 1.00 only) */
 class SurfaceCLUT {
 public:
+    virtual ~SurfaceCLUT();
+    s32 refCount;       /* 0x04 */
+    u8 unk8[4];
     int Copy(void*);
-    u8 unk0[0xC];
     s32 bitsPerEntry;   /* 0x0C: log2 */
     u8 unk10[0x18 - 0x10];
     s32 count;          /* 0x18 */

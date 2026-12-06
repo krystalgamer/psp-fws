@@ -3047,7 +3047,16 @@ s32 PAF_Resource_DOMGetNodeType(struct Unk_scePaf_D6CD39AF_0 *arg0) {
     return (arg0->unk1 << 8) | arg0->unk0;
 }
 
+#if FW_VERSION == 100
+extern "C" char *PAF_Resource_DOMGetNodeID(int res, int n) {
+    char *base = *(char **) (res + 0xC);
+    const u8 *h = (const u8 *) base + 0x10;
+    const u8 *q = (const u8 *) n;
+    return base + mk4(h[0x30], h[0x31], h[0x32], h[0x33]) + mk4(q[4], q[5], q[6], q[7]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeID);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", PAF_Resource_DOMGetNodeData);
 
