@@ -25,7 +25,39 @@ s32 func_00042288(s32 arg0, s32 *arg1) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_000422C8);
+struct Worker422C8 {
+    s32 unk0;
+    s32 unk4[2];
+    s32 unkC[3];
+    volatile u8 unk18;
+    s32 unk1C;
+    volatile s32 unk20;
+};
+extern void (*D_000630D8)(s32, s32);
+extern s32 D_00061C68;
+extern "C" void func_0002D9D0(void *, void *, s32, s32);
+extern "C" void func_000422C8(s32 p) {
+    Worker422C8 *arg0 = (Worker422C8 *)p;
+    func_0002DC5C(arg0->unkC);
+    for (;;) {
+        if (arg0->unk18 != 0)
+            break;
+        if (arg0->unk20 >= 0) {
+            if (D_000630D8 != 0) {
+                s32 code = 0;
+                switch (arg0->unk1C) {
+                case 2: code = 0x961C; break;
+                case 3: code = 0x960D; break;
+                case 4: code = 0x960B; break;
+                }
+                D_000630D8(code, arg0->unk20);
+            }
+            arg0->unk20 = -1;
+        }
+        func_0002D9D0(arg0->unk4, arg0->unkC, D_00061C68, 0);
+    }
+    func_0002DC98((s32)arg0->unkC);
+}
 
 extern void (*D_000630D4)(s32, s32, u32);
 extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
