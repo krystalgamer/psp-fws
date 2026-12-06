@@ -2967,7 +2967,6 @@ extern "C" void func_00042C58(char *self, s32 a1) {
     ((void(*)(void *,void *))func_00044510)(self + 0x180, t1);
     ((void(*)(void *,void *))func_00044510)(self + 0x190, t1);
     xb00042C58(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else

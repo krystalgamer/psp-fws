@@ -870,7 +870,6 @@ extern "C" void func_000C72AC(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
     xb000C72AC(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
@@ -899,7 +898,6 @@ extern "C" void func_000C7358(char *self, s32 a1) {
     ((void(*)(void *,void *))func_000C8C10)(self + 0x180, t1);
     ((void(*)(void *,void *))func_000C8C10)(self + 0x190, t1);
     xb000C7358(self + 0x1A0, t2);
-    __asm__("" : : "r"(pad));
     *(s32 *)(self + 0x1AC) = 0;
 }
 #else
