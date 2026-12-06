@@ -6665,7 +6665,7 @@ extern M2C_UNK D_00172674;
 extern M2C_UNK D_00173720;
 extern u16 D_00174958;
 extern u16 D_0017495C;
-extern u16 D_0017495E;
+extern s16 D_0017495E;
 extern u16 D_00174962;
 extern u16 D_00174980;
 extern u8 D_001749A8;
