@@ -89,9 +89,7 @@ s32 func_0001FD1C(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001FD4C);
 
-extern "C" s32 func_0001FE68_v100(s32 a0, s32 *a1) __asm__("func_0001FE68");
-
-s32 func_0001FE68_v100(s32 a0, s32 *a1) {
+s32 func_0001FE68(s32 a0, s32 *a1) {
     s32 r = 1;
     if (a1 != 0) {
         r = func_0003797C((void *)(a0 + 0x40), a1);
@@ -100,9 +98,7 @@ s32 func_0001FE68_v100(s32 a0, s32 *a1) {
     return r;
 }
 
-extern "C" s32 func_0001FEB0_v100(s32 a0, s32 *a1) __asm__("func_0001FEB0");
-
-s32 func_0001FEB0_v100(s32 a0, s32 *a1) {
+s32 func_0001FEB0(s32 a0, s32 *a1) {
     s32 r = 1;
     if (a1 != 0) {
         r = func_00037A34((void *)(a0 + 0x40), a1);

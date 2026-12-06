@@ -12,8 +12,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B51C);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0003B51C(void *, void *);
-extern "C" s32 q_3B5BC(void *a0, u8 *a1) __asm__("func_0003B5BC");
-extern "C" s32 q_3B5BC(void *a0, u8 *a1) {
+
+extern "C" s32 func_0003B5BC(void *a0, u8 *a1) {
     u8 buf[0x48];
     s32 r = func_0003B51C(a0, buf);
     if (r == 0) {
@@ -55,8 +55,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003B618);
 
 #if FW_VERSION == 100
 extern "C" s32 q_3B618(void *, s32, void *) __asm__("func_0003B618");
-extern "C" s32 q_3B68C(void *a0, u8 *a1) __asm__("func_0003B68C");
-extern "C" s32 q_3B68C(void *a0, u8 *a1) {
+
+extern "C" s32 func_0003B68C(void *a0, u8 *a1) {
     u8 buf[0x20];
     s32 r = q_3B618(a0, 0, buf);
     if (r == 0) {

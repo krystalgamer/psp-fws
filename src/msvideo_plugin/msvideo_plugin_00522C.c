@@ -4133,9 +4133,8 @@ extern const float k_D9D8_0 __asm__("D_00047034");
 extern const float k_D9D8_1 __asm__("D_00047038");
 extern const float k_D9D8_2 __asm__("D_0004703C");
 extern float D_00049F00[4];
-extern "C" void dD9D8(s32 a, s32 b) __asm__("func_0000D9D8");
 
-extern "C" void dD9D8(s32 a, s32 b) {
+extern "C" void func_0000D9D8(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
         D_00049F00[0] = k_D9D8_0;
         D_00049F00[2] = 0;
@@ -4380,9 +4379,8 @@ extern const float k_11594_0 __asm__("D_00047244");
 extern const float k_11594_1 __asm__("D_00047248");
 extern const float D_00062CF4;
 extern float D_00049F10[4];
-extern "C" void d11594(s32 a, s32 b) __asm__("func_00011594");
 
-extern "C" void d11594(s32 a, s32 b) {
+extern "C" void func_00011594(s32 a, s32 b) {
     if (b == 0xFFFF && a == 1) {
         D_00049F10[0] = k_11594_0;
         D_00049F10[2] = 0;
