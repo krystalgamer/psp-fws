@@ -1,0 +1,2 @@
+# 1.00 emc_sm: cache instruction gcc cannot emit
+nandDmaWritePage  # cache handwritten

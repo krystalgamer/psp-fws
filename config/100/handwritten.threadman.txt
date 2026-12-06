@@ -16,3 +16,9 @@ func_0000A9F4  # reads systimer then eret
 func_0000EE28  # idle loop: mfc0 + cache + sleep .word, endless j
 sysClockDivMod  # gas `divu` macro expansion (bnez/break 7 before mflo), not cc1 output
 func_0000F1EC  # bitrev + clz (no cc1 output at 1.00)
+func_000007F4  # cfc0/mfc0/mtc0 handwritten
+func_00000BD8  # cache/ctc0 handwritten
+module_bootstart  # ctc0/mfc0 handwritten
+func_0000F570  # ctc0 handwritten
+sceKernelChangeCurrentThreadAttr  # mfc0/mtc0 handwritten
+sceKernelStartThread  # cache handwritten
