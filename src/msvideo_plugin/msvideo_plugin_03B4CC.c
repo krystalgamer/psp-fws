@@ -839,11 +839,69 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FEF8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003FF80);
 
+#if FW_VERSION == 100
+struct LNode_40020 {
+    u8 pad0[0x20];
+    LNode_40020 *next;
+};
+struct LList_40020 {
+    u8 pad0[0x34];
+    u32 count;
+    LNode_40020 *head;
+};
+s32 *func_00040020(void *a, u32 n) {
+    LNode_40020 *r = 0;
+    LList_40020 *l = (LList_40020 *)a;
+    if (n >= l->count) return 0;
+    LNode_40020 *p = l->head;
+    u32 i = 0;
+    if (n != 0) {
+        do {
+            LNode_40020 *nx = p->next;
+            i++;
+            r = 0;
+            if (nx == 0) return (s32 *)r;
+            p = nx;
+        } while (i < n);
+    }
+    return (s32 *)p;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040020);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040068);
 
+#if FW_VERSION == 100
+struct LNode_400FC {
+    u8 pad0[0x218];
+    LNode_400FC *next;
+};
+struct LList_400FC {
+    u8 pad0[0xE8];
+    u32 count;
+    LNode_400FC *head;
+};
+extern "C" s32 func_000400FC(s32 a, u32 n) {
+    LNode_400FC *r = 0;
+    LList_400FC *l = (LList_400FC *)a;
+    if (n >= l->count) return 0;
+    LNode_400FC *p = l->head;
+    u32 i = 0;
+    if (n != 0) {
+        do {
+            LNode_400FC *nx = p->next;
+            i++;
+            r = 0;
+            if (nx == 0) return (s32)r;
+            p = nx;
+        } while (i < n);
+    }
+    return (s32)p;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000400FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040144);
 
