@@ -1671,19 +1671,18 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00085F64);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 x86008a(u8 *, s32, s32, ...) __asm__("_ZN3paf7PhSPrim8SetStyleEiRK4vec4");
 extern "C" s32 x86008b(s32, s32, s32, ...) __asm__("func_0004A290");
 
 extern "C" s32 func_00086008(u8 *arg0, s32 sel, s32 v, s32 w) {
     switch (sel) {
-    case 0x19: x86008a(arg0 + 0x20, v, w); break;
+    case 0x19: ((paf::PhSPrim *)(arg0 + 0x20))->SetStyle(v, *(vec4 const *)w); break;
     case 0x1A:
         if (*(s32 *) (arg0 + 0xE0) != 0) x86008b(*(s32 *) (arg0 + 0xE0), v, w);
         break;
-    case 0x1C: x86008a(arg0 + 0xF0, v, w); break;
-    case 0x1D: x86008a(arg0 + 0x350, v, w); break;
-    case 0x1E: x86008a(arg0 + 0x1D0, v, w); break;
-    case 0x1F: x86008a(arg0 + 0x290, v, w); break;
+    case 0x1C: ((paf::PhSPrim *)(arg0 + 0xF0))->SetStyle(v, *(vec4 const *)w); break;
+    case 0x1D: ((paf::PhSPrim *)(arg0 + 0x350))->SetStyle(v, *(vec4 const *)w); break;
+    case 0x1E: ((paf::PhSPrim *)(arg0 + 0x1D0))->SetStyle(v, *(vec4 const *)w); break;
+    case 0x1F: ((paf::PhSPrim *)(arg0 + 0x290))->SetStyle(v, *(vec4 const *)w); break;
     default: return (*(s32 (**)(u8 *, s32, s32, ...)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, w);
     }
     return 0;

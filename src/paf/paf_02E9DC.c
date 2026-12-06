@@ -617,7 +617,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003170C);
 #endif
 
 #if FW_VERSION == 100
-s32 _ZN11PSJSAttrMapD1Ev(void *) __asm__("_ZN11PSJSAttrMapD1Ev");
 extern M2C_UNK D_001704C0;
 extern M2C_UNK D_00170818;
 
@@ -637,7 +636,7 @@ void func_00031784(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
     }
-    _ZN11PSJSAttrMapD1Ev(arg0 + 8);
+    ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
     PSJSObject::operator delete((void *) arg0);
 }
 #else
@@ -1708,7 +1707,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00037BC8);
 #if FW_VERSION == 100
 extern "C" void func_0002F9B4(u8 *, s32);
 extern "C" s32 u3_31C84(u8 *) __asm__("sce_paf_private_strlen");
-extern "C" void u4_31C84(void *, u16 *) __asm__("_ZN10psjsstringC1EPKt");
 extern "C" void *func_00031C84(void *t);
 
 extern "C" void *func_00031C84(void *t) {
@@ -1717,7 +1715,7 @@ extern "C" void *func_00031C84(void *t) {
     func_0002F9B4(buf, 0x3F);
     s32 n = u3_31C84(buf) + 1;
     for (s32 i = 0; i < n; i++) w[i] = buf[i];
-    u4_31C84(t, w);
+    new (t) psjsstring(w);
     return t;
 }
 #endif

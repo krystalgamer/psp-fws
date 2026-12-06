@@ -2079,7 +2079,7 @@ extern "C" void fn_147F4(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), v0, 1, &v1, &v2);
@@ -2167,7 +2167,7 @@ extern "C" void fn_14DC0(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x28), v0, 1, &v1, &v2);
@@ -2189,7 +2189,7 @@ extern "C" void fn_14EB8(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x2C), v0, 1, &v1, &v2);
@@ -2342,7 +2342,7 @@ extern "C" void fn_16510(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x28), v0, 1, &v1, &v2);
@@ -2364,7 +2364,7 @@ extern "C" void fn_16608(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x2C), v0, 1, &v1, &v2);
@@ -2386,7 +2386,7 @@ extern "C" void fn_16700(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x30), v0, 1, &v1, &v2);
@@ -2408,7 +2408,7 @@ extern "C" void fn_167F8(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x34), v0, 1, &v1, &v2);
@@ -2432,7 +2432,7 @@ extern "C" void fn_169E8(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x3C), v0, 1, &v1, &v2);
@@ -2454,7 +2454,7 @@ extern "C" void fn_16AE0(void *arg0, void *arg1, void *arg2, bool arg3) {
                 o = (s32) p->obj;
             }
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-            PSJSValue v1 = PSJS_BuildValueTmp(*ctx);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
             v2.impl = 0;
             PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x40), v0, 1, &v1, &v2);
@@ -3196,9 +3196,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FE774);
 
 struct SI_ayD1Ev;
 struct Arr_ayD1Ev { SI_ayD1Ev **p; s32 n; };
-extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) __asm__("_ZN14PSJSValueArrayD1Ev");
 
-extern "C" void fn_ayD1Ev(Arr_ayD1Ev *a) {
+PSJSValueArray::~PSJSValueArray() {
+    Arr_ayD1Ev *a = (Arr_ayD1Ev *)this;
     SI_ayD1Ev **p = a->p;
     if (p) {
         s32 i = a->n - 1;
@@ -3265,7 +3265,6 @@ void func_00020DAC(void *arg0) {
 
 #if FW_VERSION == 100
 struct SI_020DBC;
-extern "C" void dec_020DBC(SI_020DBC *) __asm__("_ZN13psjsname_impl6DecRefEv");
 struct Arr_020DBC { SI_020DBC **p; s32 n; };
 extern "C" void func_00020DBC(Arr_020DBC *a);
 
@@ -3278,7 +3277,7 @@ extern "C" void func_00020DBC(Arr_020DBC *a) {
             do {
                 SI_020DBC *s = *(SI_020DBC **)((u8 *)p + o);
                 i--;
-                if (__builtin_expect(s != 0, 0)) { dec_020DBC(s); p = a->p; }
+                if (__builtin_expect(s != 0, 0)) { ((psjsname_impl *)(s))->DecRef(); p = a->p; }
                 o = i * 4;
             } while (i >= 0);
         }
@@ -3715,14 +3714,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021EFC);
 
 #if FW_VERSION == 100
 struct HO_021F70 { u8 pad[0x18]; s32 ctx; s32 pad2; u8 *data; s32 n; };
-extern "C" void as_021F70(u8 *, s32, s32) __asm__("_ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl");
 extern "C" void func_00021F70(HO_021F70 *a, s32 i, s32 *v);
 
 extern "C" void func_00021F70(HO_021F70 *a, s32 i, s32 *v) {
     u8 *arr = (u8 *)a + 0x20;
     if (i >= *(s32 *)(arr + 4)) { func_00021358(arr, i + 1); }
     if (i >= 0) {
-        if (i < *(s32 *)(arr + 4)) { as_021F70(*(u8 **)arr + i * 4, a->ctx, *v); }
+        if (i < *(s32 *)(arr + 4)) { ((PSJSValue *)(*(u8 **)arr + i * 4))->Assign(*(PSJSContext const *)a->ctx, (PSJSValueImpl *)*v); }
     }
 }
 #endif
@@ -3941,14 +3939,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000224E8);
 
 #if FW_VERSION == 100
 struct HO_02255C { u8 pad[0x18]; s32 ctx; u8 *data; s32 n; };
-extern "C" void as_02255C(u8 *, s32, s32) __asm__("_ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl");
 extern "C" void func_0002255C(HO_02255C *a, s32 i, s32 *v);
 
 extern "C" void func_0002255C(HO_02255C *a, s32 i, s32 *v) {
     u8 *arr = (u8 *)a + 0x1C;
     if (i >= *(s32 *)(arr + 4)) { func_00021358(arr, i + 1); }
     if (i >= 0) {
-        if (i < *(s32 *)(arr + 4)) { as_02255C(*(u8 **)arr + i * 4, a->ctx, *v); }
+        if (i < *(s32 *)(arr + 4)) { ((PSJSValue *)(*(u8 **)arr + i * 4))->Assign(*(PSJSContext const *)a->ctx, (PSJSValueImpl *)*v); }
     }
 }
 #endif
@@ -6377,12 +6374,11 @@ void func_0002EB8C(struct Unk_func_0003191C_0 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void fr_0002EBBC(void *) __asm__("_Z9PSJS_FreePv");
 extern "C" void func_0002EBBC_s92(int *p) __asm__("func_0002EBBC");
 
 extern "C" void func_0002EBBC_s92(int *p) {
     int x = p[2];
-    if (x) fr_0002EBBC((void *)x);
+    if (x) PSJS_Free((void *)x);
 }
 #endif
 
@@ -7094,7 +7090,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031524);
 
 #if FW_VERSION == 100
 extern "C" s32 u3_315A0(u8 *) __asm__("sce_paf_private_strlen");
-extern "C" void u4_315A0(void *, u16 *) __asm__("_ZN10psjsstringC1EPKt");
 extern "C" void *func_000315A0(void *t);
 
 extern "C" void *func_000315A0(void *t) {
@@ -7103,7 +7098,7 @@ extern "C" void *func_000315A0(void *t) {
     func_0002F2D0(buf, 0x3F);
     s32 n = u3_315A0(buf) + 1;
     for (s32 i = 0; i < n; i++) w[i] = buf[i];
-    u4_315A0(t, w);
+    new (t) psjsstring(w);
     return t;
 }
 #endif

@@ -1977,13 +1977,12 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000055E8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 View_GetPage(s32 *v, s32 name) __asm__("_ZNK3paf4View7GetPageEPKc");
-extern "C" s32 View_GetPage(s32 *v, s32 name) {
+s32 paf::View::GetPage(char const *name) const {
     s32 sp;
-    s32 res = v[0x50 / 4];
+    s32 res = resource;
     s32 r = 0;
     if (__builtin_expect(res != 0, 1)) {
-        if (PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0) return r;
+        if (PAF_Resource_GetPageNodeByID(res, (s32)name, (s32)&sp) != 0) return r;
         r = sp;
     }
     return r;
@@ -2326,14 +2325,13 @@ s32 paf::View::PageRoot(void* cxxp1) const {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 View_PageRootN(s32 *v, s32 name) __asm__("_ZNK3paf4View8PageRootEPKc");
-extern "C" s32 View_PageRootN(s32 *v, s32 name) {
+s32 paf::View::PageRoot(char const *name) const {
     s32 sp;
-    s32 res = v[0x50 / 4];
+    s32 res = resource;
     s32 r = 0;
     if (__builtin_expect(res != 0, 1)) {
-        if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, name, (s32)&sp) != 0, 0)) return r;
-        r = _ZNK3paf4View8PageRootEPv((s32)v, sp);
+        if (__builtin_expect(PAF_Resource_GetPageNodeByID(res, (s32)name, (s32)&sp) != 0, 0)) return r;
+        r = PageRoot((void *)sp);
     }
     return r;
 }
@@ -2342,11 +2340,10 @@ INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View8PageRootEPKc);
 
 #endif
 #if FW_VERSION == 100
-extern "C" void *PhScene_GetCamera(void *, s32) __asm__("_ZNK3paf7PhScene9GetCameraEi");
 void paf::View::SetVirtualScreenSize(void *node, int w, int h) {
     void *scene = (void *)*func_0000ED54((s32)node);
     s32 k = 500;
-    void *cam = PhScene_GetCamera(scene, 0);
+    void *cam = ((paf::PhScene *)scene)->GetCamera(0);
     _ZN3paf8PhCamera16SetVirtualScreenEfff(cam, (float)w, (float)h, (float)k);
 }
 #else
@@ -2632,7 +2629,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00008E78);
 INCLUDE_ASM("nonmatchings/pafmini", func_000090C0);
 
 #if FW_VERSION == 100
-extern "C" void *n9268(u32) __asm__("_ZN10PSJSObjectnwEj");
 extern "C" s32 *l9268(s32 *, char *, s32 *) __asm__("func_0000ABA0");
 extern "C" s32 *p9268(char *, s32 *) __asm__("func_0000BBF8");
 extern "C" s32 **func_00009268(s32 **out, char *self, s32 key);
@@ -2649,7 +2645,7 @@ extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
         out[0] = v;
         if (v) v[0]++;
     } else {
-        void *o = n9268(0x2C);
+        void *o = PSJSObject::operator new(0x2C);
         func_000118A0(o, self, *(s32 *)(self + 0x50), key);
         s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
         ((PSJSValue *)(p9268(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
@@ -2960,9 +2956,8 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F50);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *g_00009F74(void *, const char *) __asm__("_ZN3paf4View8GetSoundEPKc");
 extern "C" void func_00009F74(void *t, const char *s);
-extern "C" void func_00009F74(void *t, const char *s) { void *r = g_00009F74(t, s); if (r) ((void(*)(void *,void *))func_00009F50)(t, r); }
+extern "C" void func_00009F74(void *t, const char *s) { void *r = (void *)((paf::View *)t)->GetSound(s); if (r) ((void(*)(void *,void *))func_00009F50)(t, r); }
 #else
 INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 #endif
