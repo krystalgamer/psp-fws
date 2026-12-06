@@ -1828,7 +1828,27 @@ void func_00032BF4(s32 arg0, void *arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct P32; struct Q32; extern "C" void func_00033764(Q32 *, s32, P32 *);
+struct P32 { u8 pad[4]; u32 m4; u8 b8; };
+struct Q32 { u8 pad[0x460]; s32 tab[0x13]; };
+extern "C" void func_00032C24(s32 key, P32 *p, Q32 *q) {
+    if (p->b8 != 0x1A) {
+        p->m4 = (p->m4 & 0xFFF0FFFF) | 0x40000;
+        return;
+    }
+    if (q == 0) return;
+    s32 idx = -1;
+    s32 i;
+    for (i = 0; i < 0x13; i++) {
+        if (key == q->tab[i]) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    func_00033764(q, idx, p);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_00032C24);
+#endif
 
 extern "C" void func_00033C20_v(void *, s32, s32) __asm__("func_00033C20");
 typedef s32 (*VFn)(void *, s32);
