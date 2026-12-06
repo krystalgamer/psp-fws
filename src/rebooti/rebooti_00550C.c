@@ -39,7 +39,32 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001388C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00005F78);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006078);
+s32 func_00006078(const char *path) {
+    s32 ret;
+
+    if (!(D_00015494 & 2)) {
+        return -1;
+    }
+    if (D_00015494 & 4) {
+        return -1;
+    }
+    D_000165C0[1] = 0;
+    D_000165C0[2] = 0;
+    D_000165C0[3] = 0;
+    D_000165C0[4] = 0;
+    D_000165C0[5] = 0;
+    D_000165C0[6] = 0;
+    D_000165C0[7] = 0;
+    D_000165C0[8] = 0;
+    D_000165C0[9] = 0;
+    D_000165C0[0] = 1;
+    ret = func_00006E34(D_000165C0, path, 1, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    D_00015494 |= 4;
+    return 0;
+}
 
 s32 func_00006114(void) {
     return 0;
@@ -367,9 +392,9 @@ s32 func_00007E54(void) {
     return 0;
 }
 
-void func_00007E5C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void func_00007E5C(s32 *iob, const char *path, s32 flags, s32 mode) {
     func_0000CE50();
-    func_00006E34(arg0, arg1, arg2, arg3);
+    func_00006E34(iob, path, flags, mode);
 }
 
 s32 func_00007EB8(s32 arg0) {
@@ -1248,7 +1273,41 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000DC64);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000DED8);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E0CC);
+s32 func_0000E0CC(LFlashDev *dev) {
+    u32 i;
+    LFlashSegment *seg;
+
+    func_0000D728(dev);
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+        if (dev->unk1B4 != 0) {
+            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
+            return 0;
+        }
+    }
+    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            seg->lpTable = NULL;
+        }
+    }
+    seg = dev->segments;
+    if (dev->unk1C4 != NULL) {
+        dev->unk1C4 = NULL;
+    }
+    if (dev->unk1C0 != NULL) {
+        dev->unk1C0 = NULL;
+    }
+    if (dev->unk1BC != NULL) {
+        dev->unk1BC = NULL;
+    }
+    if (dev->blockBuf != NULL) {
+        dev->blockBuf = NULL;
+    }
+    if (seg != NULL) {
+        dev->segments = NULL;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E190);
 
@@ -1256,7 +1315,30 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", df_open_locked);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E748);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E880);
+s64 func_0000E880(void *iob, SceOff off, s32 whence) {
+    SceIoIob *io = iob;
+    static const char fn[12] = "df_lseek";
+    static const char fmt[36] = "lflash.c:%s:whence:INVALID Value\n";
+
+    switch (whence) {
+    case 0:
+        io->i_fpos = off;
+        break;
+    case 1:
+        io->i_fpos += off;
+        break;
+    case 2:
+        Kprintf(D_00013E68, D_00013E88, fn, 0xDBE);
+        for (;;)
+            ;
+    default:
+        Kprintf(fmt, fn);
+        Kprintf(D_00013E68, D_00013E88, fn, 0xDC2);
+        for (;;)
+            ;
+    }
+    return off;
+}
 
 s32 func_0000E95C(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen)
 {
@@ -1327,7 +1409,33 @@ void func_0000F0FC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F120);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F23C);
+s32 func_0000F23C(LFlashSegment *seg, u32 idx) {
+    u16 i;
+    u16 *p;
+
+    seg->segno = idx;
+    seg->firstLbn = idx * 0x1E0;
+    seg->firstPbn = idx * 0x1F0;
+    seg->maxLbn = idx * 0x1E0 + 0x1E0;
+    seg->maxPbn = idx * 0x1F0 + 0x1F0;
+    if (seg->lpTable == NULL) {
+        seg->lpTable = &D_0002CD1C[idx * 0x1E0];
+        if (seg->lpTable == NULL) {
+            Kprintf("lflash.c:%s:SCE_LFLASH_ERROR_ERROR\n", "SegmentInit");
+            Kprintf(D_00013E68, D_00013E88, "SegmentInit", 0x6CA);
+            for (;;)
+                ;
+        }
+    }
+    p = seg->lpTable;
+    for (i = 0; i < 0x1E0; i++) {
+        *p++ = 0xFFFF;
+    }
+    seg->unk10[0] = 0;
+    seg->unk10[1] = 0;
+    seg->unk10[2] = 0;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000F324);
 
