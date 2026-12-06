@@ -89,7 +89,45 @@ void func_000179EC(s32 arg0, s32 arg1) {
     func_00021DC0(arg0 + (0x200 + LAYOUT_103_P12), arg1);
 }
 
+#if FW_VERSION == 100
+struct MixParam { s32 w[10]; };
+extern const MixParam D_00047514;
+struct MixObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 v6(s32, s32, s32, s32, const MixParam *);
+    virtual s32 v7(s32, s32, s32, s32, const MixParam *);
+    u8 p4[0x960];
+    s32 w964;
+};
+extern "C" s32 func_00020064(void *, s32 *);
+extern "C" void func_00012794(MixObj *self, s32 mode) {
+    MixParam k = D_00047514;
+    s32 a, b;
+    u8 *sub;
+    switch (mode) {
+    case 1:
+        break;
+    case 2:
+        sub = (u8 *)self + 0x40;
+        if (*(s32 *)(sub + 0xE8) == mode) {
+            if (func_00020064(sub, &a) != 0) return;
+            if (func_0002011C(sub, &b) != 0) return;
+            self->v7(a, b, 0, 0, &k);
+        } else if (*(s32 *)(sub + 0xE8) == 3) {
+            if (func_00020064(sub, &a) != 0) return;
+            self->v6(a, self->w964, 0, 0, &k);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012794);
+#endif
 #endif
 
 #if FW_VERSION == 103
