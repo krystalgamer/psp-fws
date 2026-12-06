@@ -972,6 +972,7 @@ public:
     int HandleFocusOutEvent(paf::PhEvent*);
     int HandleFocusEvent(paf::PhEvent*);
     int HandleAnalogEvent(paf::PhEvent*);
+    int HandleStateEvent(paf::PhEvent*);
     int IsTimerCB(int);
     int IsCallBack(int);
 };
