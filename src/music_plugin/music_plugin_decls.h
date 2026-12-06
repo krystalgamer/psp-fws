@@ -755,6 +755,7 @@ public:
 /* vtable _ZTV16Class_00060540_2 is data (vptr = label - 8 + 8) */
 class Class_00060540_2 {
 public:
+    Class_00060540_2();
     virtual ~Class_00060540_2();
 };
 #endif

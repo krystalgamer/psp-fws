@@ -34,21 +34,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049504);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_000495C4);
 
-extern "C" void func_000497B0(char *arg0);
-
-void func_000497B0(char *arg0) {
-    *(char **)arg0 = (char *)&D_00060540;
-    func_0004B918(arg0 + 4);
-    *(s32 *)(arg0 + 0x1C) = -1;
-    *(s32 *)(arg0 + 0x10) = 0xFF;
-    *(s32 *)(arg0 + 0x14) = 0;
-    *(s8 *)(arg0 + 0x18) = 0;
-    *(s32 *)(arg0 + 0x20) = 0xFF;
-    *(s32 *)(arg0 + 0x24) = 0xFF;
-    *(s32 *)(arg0 + 0x28) = 0;
+Class_00060540_2::Class_00060540_2() {
+    func_0004B918((u8 *) this + 4);
+    M2C_FIELD(this, s32 *, 0x1C) = -1;
+    M2C_FIELD(this, s32 *, 0x10) = 0xFF;
+    M2C_FIELD(this, s32 *, 0x14) = 0;
+    M2C_FIELD(this, s8 *, 0x18) = 0;
+    M2C_FIELD(this, s32 *, 0x20) = 0xFF;
+    M2C_FIELD(this, s32 *, 0x24) = 0xFF;
+    M2C_FIELD(this, s32 *, 0x28) = 0;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049808);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0492F0", func_00049860);
 
