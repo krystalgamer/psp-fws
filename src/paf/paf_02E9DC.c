@@ -494,13 +494,101 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030C60);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00030EB0);
 
+#if FW_VERSION == 100
+extern "C" int func_000310F0(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x41) < 0x1A ? src[i] + 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000310F0);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int func_00031234(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x41) < 0x1A ? src[i] + 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031234);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int func_00031378(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x61) < 0x1A ? src[i] - 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031378);
+#endif
 
+#if FW_VERSION == 100
+extern "C" int func_000314BC(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x61) < 0x1A ? src[i] - 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000314BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00031600);
 

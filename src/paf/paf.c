@@ -787,7 +787,37 @@ paf::View::Argument::operator float() const {
     return 0.0f;
 }
 
+#if FW_VERSION == 100
+extern char D_0016E660[];
+extern "C" s32 *scePaf_8860B0FD(s32 *ret, paf::View::Argument *a) {
+    s32 unused[2];
+    switch (a->type) {
+    case 0:
+        ret[0] = (s32) &D_001ABCF0;
+        ret[1] = 0;
+        func_0000202C((s32) ret, (s32) D_0016E660);
+        break;
+    case 1:
+        ret[0] = (s32) &D_001ABCF0;
+        ret[1] = 0;
+        func_0000202C((s32) ret, (s32) D_0016E660);
+        break;
+    case 2:
+        ret[0] = (s32) &D_001ABCF0;
+        ret[1] = 0;
+        func_00002AE4((s32) ret, (s32) a + 8);
+        break;
+    default:
+        ret[0] = (s32) &D_001ABCF0;
+        ret[1] = 0;
+        func_0000202C((s32) ret, (s32) D_0016E660);
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", scePaf_8860B0FD);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf", func_00002820);
@@ -1075,7 +1105,26 @@ INCLUDE_RODATA("nonmatchings/paf", D_0016E77C);
 
 INCLUDE_RODATA("nonmatchings/paf", D_0016E78C);
 
+#if FW_VERSION == 100
+void paf::View::PageClose(void *page) {
+    if (*(u8 *) this == 0) {
+        sce_paf_private_printf("Error: Can't PageClose while initializing.\n");
+        return;
+    }
+    paf::PhWidget *w = (paf::PhWidget *) *func_0003F340((s32) page);
+    if (w == 0)
+        return;
+    func_0000184C(D_001A4E1C, w);
+    w->DestroyWidget();
+    func_0000A950(this, (s32) page, (void *) func_00002C90, 0);
+    if (unk1C8 == page)
+        unk1C8 = 0;
+    if (pageClosed != 0)
+        pageClosed(this, page);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View9PageCloseEPv);
+#endif
 
 #if FW_VERSION < 200
 void paf::View::PageClose(char const* cxxp1) {
@@ -1131,7 +1180,28 @@ void paf::View::PageCloseAll() {
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageCloseAllEv);
 #endif
 
+#if FW_VERSION == 100
+void paf::View::PageActivate(void *page) {
+    paf::View *v = this;
+    s32 arg = (s32) page;
+    if (*(u8 *) v == 0) {
+        sce_paf_private_printf("Error: Can't PageActivate while initializing.\n");
+        return;
+    }
+    s32 *p = (s32 *) *func_0003F340(arg);
+    if (p == 0) {
+        sce_paf_private_printf("Error: Can't PageActivate while page is closed.\n");
+        return;
+    }
+    s32 *vt = (s32 *) p[0];
+    ((void (*)(s32 *, s32, s32)) vt[0xB8 / 4])(p, 0, 0);
+    v->unk1C8 = (void *) arg;
+    if (v->pageActivated != 0)
+        v->pageActivated(v, (void *) arg);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View12PageActivateEPv);
+#endif
 
 #if FW_VERSION < 200
 void paf::View::PageActivate(char const* cxxp1) {
@@ -1170,7 +1240,28 @@ void paf::View::PageActivate(char const* cxxp1) {
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION == 100
+extern "C" void func_00004F70(s32 a, s32 arg) {
+    paf::View *v = (paf::View *) a;
+    if (*(u8 *) v == 0) {
+        sce_paf_private_printf("Error: Can't PageInactivate while initializing.\n");
+        return;
+    }
+    s32 *p = (s32 *) *func_0003F340(arg);
+    if (p == 0) {
+        sce_paf_private_printf("Error: Can't PageInactivate while page is closed.\n");
+        return;
+    }
+    s32 *vt = (s32 *) p[0];
+    if (((s32 (*)(s32 *, s32)) vt[0xBC / 4])(p, 1) < 0) {
+        sce_paf_private_printf("Error: PageInactivate failed\n");
+        return;
+    }
+    v->unk1C8 = (void *) arg;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00004F70);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/paf", _ZN3paf4View14PageInactivateEPv);
 #endif
@@ -2260,12 +2351,12 @@ void func_0000C450(void **arg0, void *arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 sce_paf_private_wcslen(const u16 *s);
-extern "C" void func_0000C4F0(s32 a, const u16 *s, s32 n);
+extern "C" s32 *func_0000C4F0(s32 *t, const u16 *s, s32 n);
 extern "C" s32 func_0000C480(s32 a, s32 str) {
     const u16 *s = (const u16 *) str;
     s32 n = 0;
     if (s != 0) n = sce_paf_private_wcslen(s);
-    func_0000C4F0(a, s, n);
+    func_0000C4F0((s32 *) a, s, n);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf", func_0000C480);
@@ -2279,7 +2370,26 @@ void func_0000C4D0(s32 **a, s32 **b) { *a = *b; func_0000CC60(a); }
 INCLUDE_ASM("nonmatchings/paf", func_0000C4D0);
 #endif
 
+#if FW_VERSION == 100
+s32 *func_0000C4F0(s32 *t, const u16 *s, s32 n) {
+    if (t[0] != (s32) &D_001ABCF4)
+        sce_paf_private_free2((void *) t[0]);
+    if (s != 0 && s[0] != 0) {
+        u32 size = (n + 1) << 1;
+        u32 len = n * sizeof(u16);
+        t[0] = (s32) sce_paf_private_malloc2(size);
+        t[1] = n;
+        sce_paf_private_memcpy((void *) t[0], s, len);
+        *(u16 *) (len + t[0]) = 0;
+    } else {
+        t[0] = (s32) &D_001ABCF4;
+        t[1] = 0;
+    }
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000C4F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000C5A4);
 
