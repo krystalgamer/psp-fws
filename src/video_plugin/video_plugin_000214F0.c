@@ -1766,7 +1766,28 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002189C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002193C);
 
+#if FW_VERSION == 100
+class V219 {
+public:
+    virtual ~V219();
+    s32 f4;
+};
+extern "C" void func_00021748(void *, s32);
+extern "C" V219 *func_000219E4(s32 a) {
+    V219 *t = (V219 *)operator new(0xD8);
+    func_00021748(t, a);
+    V219 *o = t;
+    if (o) {
+        if (o->f4 != 0) {
+            delete o;
+            o = 0;
+        }
+    }
+    return o;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000219E4);
+#endif
 
 s32 func_00021A54(void *arg0, s32 arg1) {
     s32 temp_v0;
