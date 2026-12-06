@@ -944,6 +944,7 @@ public:
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     int HandleFocusOutEvent(paf::PhEvent*);
+    int SetFocus(paf::PhEvent*, bool);
 };
 }
 namespace paf {

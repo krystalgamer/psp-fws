@@ -129,10 +129,26 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton19HandleFocusOutEventEPNS_7PhEventE);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
-
 #if FW_VERSION == 100
 extern "C" void func_000DABFC(void *p, void *q);
+extern "C" const float D_00199D14;
+
+int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
+    paf::SurfaceRCPtr<paf::Surface> tex(0);
+    M2C_FIELD(*(void **) this, int (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, int), 0xAC)(this, &tex, 2);
+    if (tex.ptr != 0) {
+        ((paf::PhWidget *) this)->SetStyle(2, 0xD, true);
+        float a = D_00199D14;
+        float z = 0.0f;
+        scePaf_DDA68BE8(this, 0x1000009, a, z, 0x400, (void *) func_000DABFC, 0);
+    }
+    return ((paf::PhWidget *) this)->paf::PhWidget::SetFocus(e, force);
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
+#endif
+
+#if FW_VERSION == 100
 void func_000DABFC(void *p, void *q) { (*(void (**)(void *, s32, s32, float)) (*(u8 **) p + 0x80))(p, 2, 0x14, *(float *) ((u8 *) q + 0x10)); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DABFC);

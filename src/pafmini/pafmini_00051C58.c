@@ -901,10 +901,26 @@ int paf::PhButton::HandleFocusOutEvent(paf::PhEvent *e) {
     return ((paf::PhHandler *) this)->paf::PhHandler::HandleFocusOutEvent(e);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
-
 struct V_000564BC { char pad[0x80]; void (*fn)(V_000564BC **, int, int, float); };
 extern "C" void func_000564BC(V_000564BC **o, char *b);
+extern "C" const float D_000D8174;
+
+#if FW_VERSION == 100
+int paf::PhButton::SetFocus(paf::PhEvent *e, bool force) {
+    paf::SurfaceRCPtr<paf::Surface> tex(0);
+    M2C_FIELD(*(void **) this, int (**)(void *, paf::SurfaceRCPtr<paf::Surface> *, int), 0xAC)(this, &tex, 2);
+    if (tex.ptr != 0) {
+        ((paf::PhWidget *) this)->SetStyle(2, 0xD, true);
+        float a = D_000D8174;
+        float z = 0.0f;
+        scePaf_DDA68BE8(this, 0x1000009, a, z, 0x400, (void *) func_000564BC, 0);
+    }
+    return ((paf::PhWidget *) this)->paf::PhWidget::SetFocus(e, force);
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhButton8SetFocusEPNS_7PhEventEb);
+#endif
+
 extern "C" void func_000564BC(V_000564BC **o, char *b) { (*o)->fn(o, 2, 0x14, *(float *)(b + 0x10)); }
 
 s32 func_000564E8(s32 arg0, s32 arg1) {
