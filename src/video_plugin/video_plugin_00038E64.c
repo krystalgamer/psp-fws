@@ -865,7 +865,20 @@ s32 func_0003F154(s32 arg0) {
     return sp;
 }
 
+#if FW_VERSION == 100
+struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
+ void draw(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        vec4 v = *(vec4 *)((char *)w + 0x210);
+        v.w *= *(float *)((char *)w + 0x208);
+        prim.Render(w, v);
+    }
+ }
+};
+extern "C" void func_0003F178(PrimHolder *self) { self->draw(self->w); }
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F178);
+#endif
 
 s32 func_0003F1E0(s32 arg0, s32 *arg1) {
     func_00004FD4(arg0 + 0x84, *arg1);
