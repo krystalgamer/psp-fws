@@ -910,7 +910,22 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem8IconSizeERK4vec4ff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_515EE222);
 
+#if FW_VERSION == 100
+void paf::PhXmItem::AnimIconPlay(float t) {
+    SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk330, 8);
+    SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *) &unk334, 9);
+    vec4 v(1.0f, 1.0f, 1.0f, 1.0f);
+    SetAnim(0x1000018, 200.0f, 0.0f, 0, v);
+    float r = 1.0f / t;
+    v.x = r;
+    v.y = r;
+    v.z = r;
+    v.w = r;
+    SetAnim(0x100001A, 1000.0f, 0.0f, 0, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem12AnimIconPlayEf);
+#endif
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmItem12AnimIconStopEv);
@@ -1108,7 +1123,7 @@ void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1) {
 }
 #endif
 
-void func_000F6234(struct Unk_func_000F6234_0 *arg0) {
+void func_000F6234(struct Unk_func_000F6234_0 *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk1E8;
@@ -1609,7 +1624,32 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8DD4);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F8FA4);
 
+#if FW_VERSION == 100
+void paf::PhXmList::ReleaseLabel(int idx, int arg) {
+    if (idx == 0xFFFF) {
+        PafListIter<paf::PhXmItem *> it;
+        int i = 0;
+
+        it.node = items->next;
+        while (it != PafListIter<paf::PhXmItem *>(items) && i < itemCount) {
+            func_000F6234((Unk_func_000F6234_0 *) *it, arg);
+            i++;
+            it++;
+        }
+    } else {
+        PafListIter<paf::PhXmItem *> it;
+        int n = ItemIndex(idx);
+
+        if (n >= 0) {
+            it.node = items->next;
+            PafListAdvance(it.node, n);
+            func_000F6234((Unk_func_000F6234_0 *) *it, arg);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList12ReleaseLabelEii);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F9174);
 

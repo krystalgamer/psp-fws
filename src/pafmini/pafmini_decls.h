@@ -3814,6 +3814,7 @@ public:
     void BlinkEnd(float);
     void BlinkStart(float);
     void FocusGlobal(float);
+    void ReleaseLabel(int, int);
     /* layout checked for 1.00-1.52 only; the fields from 0x350 on moved by 0x10 in 1.50 */
 #if FW_VERSION != 100
     u8 unk4[0x330 - 4];
@@ -6803,7 +6804,7 @@ void *func_0006BCDC(void *arg0, void *arg1);
 #endif
 s32 func_0006BD2C(struct Unk_func_0006BD2C_0 *arg0);
 s32 func_0006BD64(struct Unk_func_0006BD64_0 *arg0, s32 arg1, float arg2, float arg3, s32 arg4, void* arg5);
-void func_0006BE14(struct Unk_func_0006BE14_0 *arg0);
+void func_0006BE14(struct Unk_func_0006BE14_0 *arg0, s32 arg1);
 int func_0006BE44(void *);
 void func_0006BEA0(struct Unk_func_0006BEA0_0 *arg0);
 s32 func_0006BED0(s32 arg0, s32 arg1);
