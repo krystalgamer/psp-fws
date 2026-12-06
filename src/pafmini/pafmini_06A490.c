@@ -2,6 +2,7 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define PAF_PHEVENT_INLINE_DTOR 1
 #include "pafmini_decls.h"
 
 #if FW_VERSION < 282
@@ -237,8 +238,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9490);
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9560);
 
 #if FW_VERSION != 201
-int paf::PhXmItem::FocusIn(float a, float b) {
-    return SetAnim(0x100000A, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+void paf::PhXmItem::FocusIn(float a, float b) {
+    SetAnim(0x100000A, a, b, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmItem7FocusInEff);
@@ -941,9 +942,77 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10InsertItemEif);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10InsertItemEi);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0006E650(paf::PhXmList *self, paf::PhEvent *ev);
+extern "C" void func_0006E3F0(paf::PhXmList *self, float t);
+extern "C" void func_0006E520(paf::PhXmList *self, float t);
+
+void paf::PhXmList::ScrollUp(float t, paf::PhEvent *ev) {
+    if (unk33C > 0) {
+        PafListIter<paf::PhXmItem *> it;
+
+        it.node = items->next;
+        PafListAdvance(it.node, focusIndex);
+        if (unk3A9 != 0) {
+            (*it)->BlinkEnd(10.0f);
+        }
+        func_0006AF3C((void ***) *(it--), 200.0f, 0.0f);
+        (*it)->FocusIn(200.0f, 0.0f);
+        if (unk3A9 != 0) {
+            (*it)->BlinkStart(t);
+        }
+        unk33C--;
+        focusIndex--;
+        func_0006E650(this, ev);
+        func_0006E3F0(this, t);
+        if (ev != 0) {
+            ev->unkC = unk33C;
+            ev->unk10 = unk33C + 1;
+            ((paf::PhHandler *) this)->DoCallBack(0x80003, ev);
+        } else {
+            paf::PhEvent e(0x200, 0x100000, 0, 0, 0, 0, 0);
+            e.unkC = unk33C;
+            e.unk10 = unk33C + 1;
+            ((paf::PhHandler *) this)->DoCallBack(0x80003, &e);
+        }
+    }
+}
+
+void paf::PhXmList::ScrollDown(float t, paf::PhEvent *ev) {
+    if (unk33C < unk330 - 1) {
+        PafListIter<paf::PhXmItem *> it;
+
+        it.node = items->next;
+        PafListAdvance(it.node, focusIndex);
+        if (unk3A9 != 0) {
+            (*it)->BlinkEnd(10.0f);
+        }
+        func_0006AF3C((void ***) *(it++), 200.0f, 0.0f);
+        (*it)->FocusIn(200.0f, 0.0f);
+        if (unk3A9 != 0) {
+            (*it)->BlinkStart(t);
+        }
+        unk33C++;
+        focusIndex++;
+        func_0006E650(this, ev);
+        func_0006E520(this, t);
+        if (ev != 0) {
+            ev->unkC = unk33C;
+            ev->unk10 = unk33C - 1;
+            ((paf::PhHandler *) this)->DoCallBack(0x80003, ev);
+        } else {
+            paf::PhEvent e(0x200, 0x100000, 0, 0, 0, 0, 0);
+            e.unkC = unk33C;
+            e.unk10 = unk33C - 1;
+            ((paf::PhHandler *) this)->DoCallBack(0x80003, &e);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList8ScrollUpEfPNS_7PhEventE);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", _ZN3paf8PhXmList10ScrollDownEfPNS_7PhEventE);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006E3F0);
 
