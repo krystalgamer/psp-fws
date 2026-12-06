@@ -39,7 +39,32 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001388C);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00005F78);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00006078);
+s32 func_00006078(const char *path) {
+    s32 ret;
+
+    if (!(D_00015494 & 2)) {
+        return -1;
+    }
+    if (D_00015494 & 4) {
+        return -1;
+    }
+    D_000165C0[1] = 0;
+    D_000165C0[2] = 0;
+    D_000165C0[3] = 0;
+    D_000165C0[4] = 0;
+    D_000165C0[5] = 0;
+    D_000165C0[6] = 0;
+    D_000165C0[7] = 0;
+    D_000165C0[8] = 0;
+    D_000165C0[9] = 0;
+    D_000165C0[0] = 1;
+    ret = func_00006E34(D_000165C0, path, 1, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    D_00015494 |= 4;
+    return 0;
+}
 
 s32 func_00006114(void) {
     return 0;
@@ -367,9 +392,9 @@ s32 func_00007E54(void) {
     return 0;
 }
 
-void func_00007E5C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void func_00007E5C(s32 *iob, const char *path, s32 flags, s32 mode) {
     func_0000CE50();
-    func_00006E34(arg0, arg1, arg2, arg3);
+    func_00006E34(iob, path, flags, mode);
 }
 
 s32 func_00007EB8(s32 arg0) {
