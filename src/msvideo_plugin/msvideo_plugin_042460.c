@@ -125,8 +125,28 @@ void func_0004362C(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043658);
-
+#if FW_VERSION == 100
+extern "C" s32 func_00043850(s32 *p) {
+    s32 r = 0x500F;
+    u32 mx = 0;
+    if (p != 0) {
+        r = 0x2003;
+        if (p[3] != 0) {
+            u32 i;
+            for (i = 0; i < (u32)p[2]; i++) {
+                if (((s32 *)func_00042278((s32)p, i))[3] != 0) {
+                    if (mx < ((u32 *)func_00042278((s32)p, i))[10]) mx = ((u32 *)func_00042278((s32)p, i))[10];
+                }
+            }
+            p[9] = mx;
+            r = 0;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043850);
+#endif
 #endif
 
 #if FW_VERSION < 201

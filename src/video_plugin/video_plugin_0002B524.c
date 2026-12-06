@@ -26,7 +26,27 @@ void *** func_00025F44_a(...) __asm__("func_00025F44");
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B524);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002B610);
+struct Item2B610 { s32 a, b, c, d; };
+struct Q2B610 { u8 p0[4]; s32 head; u8 p8[4]; s32 w0C; Item2B610 *buf; s32 tail; s32 cap; CMutex mtx; };
+extern "C" s32 func_0002B610(s32 a0, s32 *a1) {
+    Q2B610 *q = (Q2B610 *)a0;
+    Item2B610 *in = (Item2B610 *)a1;
+    q->mtx.Lock();
+    s32 r = 0;
+    s32 h = q->head;
+    s32 nh = h - 1;
+    if (nh != q->tail && (h != 0 || q->cap != 1)) {
+        q->head = nh;
+        r = 1;
+        if (nh < 0) q->head = q->cap - 1;
+        Item2B610 *e = (Item2B610 *)(q->head * 16 + (s32)q->buf);
+        *e = *in;
+        func_0002CA10(q->w0C, 1);
+    }
+    q->mtx.Unlock();
+    func_0002DAF4(1);
+    return r;
+}
 
 Class_00043FA8::~Class_00043FA8() {
     func_0002C9E4(M2C_FIELD(this, s32 *, 4));

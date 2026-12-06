@@ -1708,7 +1708,7 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" void func_0002B610(s32, s32 *);
+extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
@@ -1720,7 +1720,7 @@ extern "C" void func_0002D828(s32);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" void func_0002B610(s32, s32 *);
+extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
@@ -1732,7 +1732,7 @@ extern "C" int sce_paf_private_atoi(const char *);
 
 extern "C" void func_00028F68(s32, s32);
 extern "C" void func_00028FA4(s32, s32);
-extern "C" void func_0002B610(s32, s32 *);
+extern "C" s32 func_0002B610(s32, s32 *);
 extern "C" void func_0002D6D8(s32);
 extern "C" s32 func_00021C6C(s32, s32, u8 *);
 
