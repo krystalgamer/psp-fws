@@ -569,9 +569,68 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000155E8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015720);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015858);
+struct RbIt34 {
+    s32 n;
+    RbIt34() {}
+    RbIt34(const RbIt34 &o) : n(o.n) {}
+};
+struct VObj36 {
+    virtual ~VObj36();
+};
+extern "C" MusicListIter func_000182AC(MusicList *, MusicListIter, MusicListIter);
+static inline MusicListIter lbegin(MusicList *l) {
+    MusicListIter r;
+    r.node = ((void **)l->head)[1];
+    return r;
+}
+static inline MusicListIter lend(MusicList *l) {
+    MusicListIter r;
+    r.node = l->head;
+    return r;
+}
+extern "C" void func_00018340(void *, RbIt34 *, RbIt34 *);
+extern "C" s32 func_000183B8_(void *) __asm__("func_000183B8");
+extern "C" void func_00015858(u8 *arg0) {
+    MusicList *l = (MusicList *)arg0;
+    func_000182AC(l, lbegin(l), lend(l));
+    RbIt34 a;
+    RbIt34 b;
+    a.n = func_000183B8_(arg0 + 0xC);
+    b.n = 0;
+    func_00018340(arg0 + 0xC, &a, &b);
+    VObj36 *p = *(VObj36 **)(arg0 + 0x82C);
+    if (__builtin_expect(p != 0, 0)) {
+        delete p;
+    }
+    p = *(VObj36 **)(arg0 + 0x830);
+    if (__builtin_expect(p != 0, 0)) {
+        delete p;
+    }
+    *(s32 *)(arg0 + 0x24) = (s32)&D_0005CE78;
+    func_00018290((s32)(arg0 + 0xC));
+    func_0001821C((void **)arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001592C);
+extern "C" void func_0001592C(u8 *arg0) {
+    MusicList *l = (MusicList *)arg0;
+    func_000182AC(l, lbegin(l), lend(l));
+    RbIt34 a;
+    RbIt34 b;
+    a.n = func_000183B8_(arg0 + 0xC);
+    b.n = 0;
+    func_00018340(arg0 + 0xC, &a, &b);
+    VObj36 *p = *(VObj36 **)(arg0 + 0x82C);
+    if (__builtin_expect(p != 0, 0)) {
+        delete p;
+    }
+    p = *(VObj36 **)(arg0 + 0x830);
+    if (__builtin_expect(p != 0, 0)) {
+        delete p;
+    }
+    *(s32 *)(arg0 + 0x24) = (s32)&D_0005CE78;
+    func_00018290((s32)(arg0 + 0xC));
+    func_0001821C((void **)arg0);
+}
 
 s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_00016CEC(arg0, arg1);

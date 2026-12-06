@@ -32,7 +32,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016088);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016310);
+extern "C" void func_00016088(s32, s32, void *, s32);
+extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
+    if (func_00015BAC(arg1, arg2, arg3) == 0) {
+        V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
+        func_00016088(arg1, arg2, &obj, arg3);
+    }
+    s32 *src;
+    if (arg3) {
+        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x28);
+    } else {
+        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x24);
+    }
+    func_00012F80(arg0, src);
+    return arg0;
+}
 
 extern "C" s32 func_000163DC(s32 arg0, s32 arg1) {
     s32 t = M2C_FIELD(arg1, s32 *, 0xC);
