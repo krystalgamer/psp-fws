@@ -156,7 +156,31 @@ s32 func_00028498(void *arg0, s32 arg1) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+class O284B4 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v7(s32, s32);
+    u8 pad[0x368];
+     s32 w36C;
+    u8 pad370[0x21];
+     bool b391;
+};
+extern "C" s32 func_00023ED0(void *, void *);
+extern "C" s32 func_000284B4(O284B4 *o, s32 a, s32 c) {
+    if (o->w36C == 0) return -1;
+    o->b391 = 1;
+    o->v7(0, 1);
+    s32 args[2];
+    args[0] = 1;
+    args[1] = c;
+    func_00023ED0((u8 *)o + 0x68, args);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030D84", func_000284B4);
+#endif
 
 s32 func_0002852C(void *arg0) {
     M2C_FIELD(arg0, s8 *, (0x391 + LAYOUT_103_M200)) = 0;

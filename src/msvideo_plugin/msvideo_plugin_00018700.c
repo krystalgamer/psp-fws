@@ -166,12 +166,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018B7C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018BB0);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00018BB0(void *, s32, s32);
+extern "C" s32 func_00018CC4(u32 *out, s32 b) {
+    u8 buf[4];
+    s32 r = func_00018BB0(buf, 4, b);
+    if (r == 4) {
+        *out = (buf[0] << 24) + (buf[1] << 16) + (buf[2] << 8) + buf[3];
+        return 4;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018CC4);
+#endif
 #endif
 
 #if FW_VERSION < 201
 void func_00013E70(s32 arg0) {
+#if FW_VERSION == 100
+    ((void (*)(void))func_00018CC4)();
+#else
     func_00018CC4();
+#endif
 }
 #endif
 
@@ -182,12 +199,29 @@ void func_00018D38(void) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00018BB0(void *, s32, s32);
+extern "C" s32 func_00018D54(u16 *out, s32 b) {
+    u8 buf[2];
+    s32 r = func_00018BB0(buf, 2, b);
+    if (r == 2) {
+        *out = (buf[0] << 8) + buf[1];
+        return 2;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018D54);
+#endif
 #endif
 
 #if FW_VERSION < 201
 void func_00013EE8(s32 arg0) {
+#if FW_VERSION == 100
+    ((void (*)(void))func_00018D54)();
+#else
     func_00018D54();
+#endif
 }
 #endif
 
@@ -200,7 +234,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00016098);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+struct F13F04 { void *buf; s32 p4; s32 p8; s32 fd; u32 w10; s32 p14; s32 w18; };
+extern "C" s32 func_00013F04(F13F04 *f) {
+    s32 r = sceIoRead(f->fd, f->buf, 0x4000);
+    bool a = r != (s32)0x80020323; bool b = r >= 0; if (a & b) {
+        f->w18 = r;
+        sceIoLseek(f->fd, (u64)f->w10, 0);
+    } else {
+        r = -1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013F04);
+#endif
 #endif
 
 #if FW_VERSION < 201
