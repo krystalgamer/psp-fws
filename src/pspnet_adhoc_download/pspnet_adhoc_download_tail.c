@@ -130,7 +130,20 @@ void func_00001D24(DlNode *n) {
     n->next = NULL;
 }
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001D68);
+void func_00001D68(DlNode *n)
+{
+    DlNode *prev;
+
+    if (D_00003D64 == n) {
+        D_00003D64 = n->next;
+    } else {
+        for (prev = D_00003D64; prev->next != n && prev->next != NULL; prev = prev->next)
+            ;
+        if (prev->next == n)
+            prev->next = n->next;
+    }
+    n->next = NULL;
+}
 
 s32 sceNetAdhocDownloadInitClient(s32 poolsize)
 {

@@ -2099,7 +2099,34 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003390);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00002C90);
+typedef struct AmMember {
+    struct AmMember *next;
+    u8 mac[6];
+} AmMember;
+
+void func_00002C90(u8 *ctx, u32 *buflen, u8 *buf)
+{
+    AmMember *slot;
+    s32 written = 0;
+    s32 off = 4;
+    AmMember *prev = NULL;
+
+    while (off < *(s32 *)(ctx + 0x60)) {
+        slot = (AmMember *)(buf + written);
+        if (buf != NULL) {
+            if (*buflen < written + sizeof(AmMember))
+                break;
+            __builtin_memcpy(slot->mac, *(u8 **)(ctx + 0x64) + off, 6);
+            slot->next = NULL;
+            if (prev != NULL)
+                prev->next = slot;
+            prev = slot;
+        }
+        off += 6;
+        written += sizeof(AmMember);
+    }
+    *buflen = written;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
