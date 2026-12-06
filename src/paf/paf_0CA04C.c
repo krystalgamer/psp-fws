@@ -90,7 +90,7 @@ extern u8 D_0017617C;
 extern u16 D_00176304;
 extern u8 D_00178108;
 extern s32 func_000E66C8(s32);
-extern void func_000E6A2C(void);
+void func_000E6A2C(void);
 void func_001448F8(void);
 extern u16 D_00175E32_u2 __asm__("D_00175E32");
 extern u16 D_001A0B10[];
@@ -248,7 +248,7 @@ extern u8 D_001762FA;
 void func_000E71F8(void);
 s32 func_000E77A8(void);
 s32 func_000E6EF8(s16 arg0);
-struct S_AA284 { u16 a; u16 b; union { u16 c; s16 cs; u8 c8; }; u16 d; u16 e; u16 f[3]; u16 g; u8 _x[0x2A]; u16 h3C; u16 h3E; };
+struct S_AA284 { u16 a; union { u16 b; s16 h2; }; union { u16 c; s16 cs; u8 c8; }; u16 d; u16 e; u16 f[3]; u16 g; u8 _x[6]; u16 h18; u8 _1a[6]; u16 h20; u8 _22[0xE]; s16 h30; s16 h32; u16 h34; u16 h36; u16 h38; u16 h3A; u16 h3C; u16 h3E; };
 extern u8 *D_00175E58;
 extern u8 D_0017AF2C[];
 extern s32 D_0017494C;
@@ -4102,7 +4102,51 @@ end:
 
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000E66C8);
 
+#if FW_VERSION == 100
+extern u16 D_0017619C;
+extern u16 D_00176176;
+extern u16 D_00176306;
+extern u16 D_00176308;
+extern u8 D_00176328[];
+extern u8 D_0017632C[];
+extern u8 D_00176340[];
+extern u8 D_001763A8[];
+void func_000E6A2C(void) {
+    s16 a;
+    s16 b;
+    D_0017633C->h3A = (u16)D_00176156_s2;
+    D_0017633C->h38 = D_00178106;
+    if (!(D_0017619C & 0x100)) return;
+    D_0017633C->h18 = D_0017630A;
+    (*(u8 **)D_00176328) = D_00176340;
+    (*(u8 **)D_0017632C) = D_001763A8;
+    if (D_00176156_s2 >= 2 && D_0017633C->h2 != 0x10D) {
+        D_0017633C->h20 = (*(u16*)&D_0017630C);
+    }
+    a = D_0017633C->h30;
+    b = D_0017633C->h32;
+    if (D_00178104 == 2 && D_00176156_s2 >= 2) {
+        D_0017633C->h30 = 0;
+        if (D_00176156_s2 == 8) {
+            D_0017633C->h32 = D_00176176;
+        } else {
+            D_0017633C->h32 = D_00176C78;
+        }
+    } else {
+        D_0017633C->h30 = D_00176306;
+        D_0017633C->h32 = D_00176308;
+    }
+    if (D_0017633C->h30 != a) {
+        D_00176304 |= 0x200;
+    }
+    if (D_0017633C->h32 != b) {
+        D_00176304 |= 0x400;
+    }
+    D_0017633C->h3E = D_00176304;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000E6A2C);
+#endif
 
 void func_000E6C2C(void) {
     D_0017633C->e = D_0017633C->c;
