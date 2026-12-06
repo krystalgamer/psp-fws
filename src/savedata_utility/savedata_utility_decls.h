@@ -3036,6 +3036,7 @@ s32 func_0000BCA8(void *self, s32 b, s32 x);
 M2C_UNK func_0000BCEC(s32, M2C_UNK);
 s32 func_0000BCF0(s32, s32);
 s32 func_0000BD50(void *o, s32 job);
+void func_0000BDD0(void);
 s32 func_0000BE0C(s32, s32, s32);
 void func_0000BE34(s32 arg0, s32 arg1);
 void func_0000BE88(void);
@@ -3259,7 +3260,7 @@ s32 func_00013714(u8 *out, s32 max, s32 skip);
 s32 func_00013898(s32 arg0);
 #endif
 s32 func_000138D0(s32 arg0);
-void func_00013960(void *arg0, s32 arg1);
+s32 func_00013960(void *arg0, s32 arg1);
 s32 func_00013970(const char *pDirName, const char *pFileName);
 s32 func_00013A48(s32 arg0);
 s32 func_00013A90(u32 *a, u32 *b, u32 *c, u32 *d);
