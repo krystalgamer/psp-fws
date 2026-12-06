@@ -2798,6 +2798,7 @@ void func_000042B8(M2C_UNK **arg0);
 s32 func_00004318(void *self, void *job);
 s32 func_00004418(void *o, u8 flag);
 void func_00004498(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
+void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, void *o);
 void func_00004528(void *w, void *o);
 void func_00004974(s32 a, s32 b, s32 c);
 void func_00004A10(s32 arg0, s32 arg1);
