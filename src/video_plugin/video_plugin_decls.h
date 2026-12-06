@@ -443,7 +443,7 @@ public:
     s8 unk8C;
     s8 unk8D;
     u8 pad8E[0x6];
-    s8 unk94;
+    u8 unk94;
     s8 unk95;
     s8 unk96;
     u8 pad97[0x19];
@@ -874,6 +874,9 @@ extern "C" s32 func_0001E188(Class_00043250 *, S40);
 extern "C" const S40 D_0004321C;
 extern "C" void func_00020774(Class_00043250 *, s32);
 extern "C" s32 func_0001F1F8(Class_00043250 *, s32);
+extern "C" void func_000159E0(s32);
+extern vec4 D_00045B20;
+extern "C" void func_00016890(s32, void *);
 struct Tbl4 { s32 w[4]; };
 extern "C" const Tbl4 D_000431E0;
 extern "C" s32 func_0001F364(Class_00043250 *, s32, s32);

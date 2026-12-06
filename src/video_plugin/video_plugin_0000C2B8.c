@@ -2146,7 +2146,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015B90);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015D6C);
 
-extern u8 D_00045B20;
 struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88; };
 
 extern "C" void func_00015E88(s32 a0, s32 b, M2C_UNK c, M2C_UNK d) {
