@@ -371,10 +371,50 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00048334);
 void func_00050F1C(struct Unk_func_00050F1C_0 *arg0) {
     arg0->unk8 = 1;
 }
-
+#if FW_VERSION == 100
+extern s32 D_00049300;
+struct Ob40A5C { void *vptr; VStr name; u8 p0C[4]; u8 a10[0x3A0]; u8 a3B0[0x708]; u8 *buf; s32 cap; s32 w0AC0; s32 w0AC4; };
+extern "C" void func_00040A5C(Ob40A5C *o, const char *s) {
+    s32 unused[4];
+    VStr *n = &o->name;
+    o->vptr = &D_00049300;
+    n->len = 0;
+    n->buf = &PRX_ZERO;
+    n->Assign(s);
+    o->buf = 0;
+    o->cap = 0;
+    o->w0AC0 = 0;
+    o->w0AC4 = 0;
+    sce_paf_private_memset(o->a10, 0, 0x3A0);
+    sce_paf_private_memset(o->a3B0, 0, 0x708);
+    u8 *b = new u8[0x8000];
+    o->buf = b;
+    o->cap = 0x400;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040A5C);
-
+#endif
+#if FW_VERSION == 100
+extern "C" void func_00040AE8(Ob40A5C *o, const char *s) {
+    s32 unused[4];
+    VStr *n = &o->name;
+    o->vptr = &D_00049300;
+    n->len = 0;
+    n->buf = &PRX_ZERO;
+    n->Assign(s);
+    o->buf = 0;
+    o->cap = 0;
+    o->w0AC0 = 0;
+    o->w0AC4 = 0;
+    sce_paf_private_memset(o->a10, 0, 0x3A0);
+    sce_paf_private_memset(o->a3B0, 0, 0x708);
+    u8 *b = new u8[0x8000];
+    o->buf = b;
+    o->cap = 0x400;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040AE8);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

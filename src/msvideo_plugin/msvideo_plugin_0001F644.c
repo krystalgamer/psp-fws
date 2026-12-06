@@ -23,7 +23,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001F644", func_00026E08);
 #if FW_VERSION == 100
 struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
 extern "C" void func_0001FA70(s32, s32, s32, s32, s32, s32);
-extern "C" void func_0001FB50(s32, s32, s32, s32, s32);
+extern "C" s32 func_0001FB50(s32, s32, s32, s32, s32);
 void func_0002701C(s32 a, s32 b, s32 mode, void *arg) {
     P2701C *p = (P2701C *)arg;
     if (mode == 1) {

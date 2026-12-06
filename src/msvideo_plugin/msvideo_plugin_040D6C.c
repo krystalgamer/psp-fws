@@ -16,8 +16,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_040D6C", func_0005A1D0);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_040D6C", func_00040F20);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_040D6C", func_0004105C);
-
+#if FW_VERSION == 100
+struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
+extern "C" s32 func_000412E8(Ver412E8 *a, Ver412E8 *b) {
+    if (a && b) {
+        if (a->major < b->major) return 1;
+        if (b->major < a->major) return -1;
+        if (a->b16 < b->b16) return 1;
+        if (b->b16 < a->b16) return -1;
+        if (a->b17 < b->b17) return 1;
+        if (b->b17 < a->b17) return -1;
+        if (a->b18 < b->b18) return 1;
+        if (b->b18 < a->b18) return -1;
+        if (a->b19 < b->b19) return 1;
+        if (b->b19 < a->b19) return -1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_040D6C", func_000412E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_040D6C", func_000413A8);
 
