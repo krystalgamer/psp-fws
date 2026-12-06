@@ -413,8 +413,8 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 #if FW_VERSION == 100
 extern const float D_00199A84;
 extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
-extern "C" float pE3(float x) __asm__("func_000D61E8");
-extern "C" float pE3(float x) {
+extern "C" float func_000D61E8(float x);
+extern "C" float func_000D61E8(float x) {
     if (x >= D_00199A84) return D_00199A84;
     if (x <= 0.0f) return 0.0f;
     return hE3(x);
@@ -436,8 +436,8 @@ extern const float D_00199A8C;
 extern const float D_00199A90;
 extern const float D_00199A94;
 extern "C" float sn_xD6260x(float) __asm__("sce_paf_private_sinf");
-extern "C" float xD6260x(float x) __asm__("func_000D6260");
-extern "C" float xD6260x(float x) {
+extern "C" float func_000D6260(float x);
+extern "C" float func_000D6260(float x) {
     if (x >= D_00199A8C) return D_00199A8C;
     if (x <= 0.0f) return 0.0f;
     return (sn_xD6260x((x - D_00199A90) * D_00199A94) + D_00199A8C) * D_00199A90;
@@ -449,8 +449,8 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6260);
 #if FW_VERSION == 100
 extern "C" float r1_D62D4(void *, float, float) __asm__("func_000D5D08");
 extern "C" float func_000D6338(void *, float, float);
-extern "C" float r3_D62D4(char *t, float a, float b) __asm__("func_000D62D4");
-extern "C" float r3_D62D4(char *t, float a, float b) {
+extern "C" float func_000D62D4(char *t, float a, float b);
+extern "C" float func_000D62D4(char *t, float a, float b) {
     s32 n = (s32)r1_D62D4(t, a, b);
     float x = *(float *)(t + 0x10);
     for (; n > 0; n--) x = func_000D6338(t, x, b);

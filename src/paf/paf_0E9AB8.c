@@ -216,10 +216,9 @@ s32 func_000EA2D8(struct Unk_func_000EA2D8_0 *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
 #if FW_VERSION == 100
-s32 a_func_0008B9EC(...) __asm__("func_0008B9EC");
 s32 h0EA314(void **arg0, s32 arg1, s32 arg2) __asm__("func_000EA314");
 s32 h0EA314(void **arg0, s32 arg1, s32 arg2) {
-    a_func_0008B9EC();
+    ((s32(*)(...))func_0008B9EC)();
     if (arg1 != 0xE) {
 
     } else {

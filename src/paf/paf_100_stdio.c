@@ -15,9 +15,8 @@ INCLUDE_ASM("nonmatchings/paf_100_stdio", sce_paf_private_fseek);
 
 extern "C" int fwrite_d(const void *b, int sz, int n, void *fp) __asm__("sce_paf_private_fwrite");
 extern "C" int func_0010AC9C(char *buf, int n, const char *fmt, __builtin_va_list ap);
-extern "C" void out_d(const char *b, int n) __asm__("func_0010E35C");
 extern "C" int sce_paf_private_printf(const char *fmt, ...);
-extern "C" int sce_paf_private_printf(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = func_0010AC9C(buf, 0x400, fmt, ap); if (n > 0) out_d(buf, n); return n; }
+extern "C" int sce_paf_private_printf(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = func_0010AC9C(buf, 0x400, fmt, ap); if (n > 0) ((void(*)(const char *,int))func_0010E35C)(buf, n); return n; }
 
 extern "C" int func_00150554(unsigned short *buf, int n, const char *fmt, __builtin_va_list ap);
 extern "C" int sce_paf_private_wprintf(const char *fmt, ...);
@@ -28,13 +27,12 @@ extern "C" int sce_paf_private_wprintf(const char *fmt, ...) {
     int n = func_00150554(wb, 0x400, fmt, ap);
     int i = 0;
     do { b[i] = wb[i]; i++; } while (i < 0x400);
-    if (n > 0) out_d(b, n);
+    if (n > 0) ((void(*)(const char *,int))func_0010E35C)(b, n);
     return n;
 }
 
-extern "C" int fread_g(void *b, int sz, int n, void *fp) __asm__("sce_paf_private_fread");
 extern "C" int sce_paf_private_fgetc(void *fp);
-extern "C" int sce_paf_private_fgetc(void *fp) { char c; int r = -1; if (fread_g(&c, 1, 1, fp) == 1) { r = c; } return r; }
+extern "C" int sce_paf_private_fgetc(void *fp) { char c; int r = -1; if (((int(*)(void *,int,int,void *))sce_paf_private_fread)(&c, 1, 1, fp) == 1) { r = c; } return r; }
 
 INCLUDE_ASM("nonmatchings/paf_100_stdio", func_0014EB5C);
 

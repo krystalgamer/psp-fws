@@ -103,14 +103,13 @@ INCLUDE_ASM("nonmatchings/paf_168A04", func_00121674);
 INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
 
 #if FW_VERSION == 100
-u32 a_12176c_f(char *) __asm__("func_0016B084");
 
 extern "C" s32 func_0012176C(char *p, s32 n, u32 lim);
 s32 func_0012176C(char *p, s32 n, u32 lim) {
     s32 i = 0;
     if (n > 0) {
         do {
-            u32 v = a_12176c_f(p + 2);
+            u32 v = ((u32(*)(char *))func_0016B084)(p + 2);
             p += 0xA;
             if (lim < v) {
                 break;

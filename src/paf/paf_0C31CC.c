@@ -524,14 +524,13 @@ s32 func_000C46E0(void) {
 #if FW_VERSION == 100
 extern M2C_UNK D_00199188;
 extern "C" void func_000C72AC(void *, s32);
-void a_4FCC(void *, void *) __asm__("func_000C4FCC");
 extern "C" void func_000C46EC(char *self);
 void func_000C46EC(char *self) {
     s32 loc[4];
     func_000C72AC(self, 0);
     *(void **)self = &D_00199188;
     *(s32 *)(self + 0x1B0) = 0;
-    a_4FCC(self + 0x1B4, loc);
+    ((void(*)(void *,void *))func_000C4FCC)(self + 0x1B4, loc);
     *(s32 *)(self + 0x1C4) = 0;
     *(s32 *)(self + 0x1C8) = 0;
 }
@@ -541,14 +540,13 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C46EC);
 
 #if FW_VERSION == 100
 extern "C" void func_000C72AC(void *, s32);
-void a_4FCC(void *, void *) __asm__("func_000C4FCC");
 extern "C" void func_000C4738(char *self);
 void func_000C4738(char *self) {
     s32 loc[4];
     func_000C72AC(self, 0);
     *(void **)self = &D_00199188;
     *(s32 *)(self + 0x1B0) = 0;
-    a_4FCC(self + 0x1B4, loc);
+    ((void(*)(void *,void *))func_000C4FCC)(self + 0x1B4, loc);
     *(s32 *)(self + 0x1C4) = 0;
     *(s32 *)(self + 0x1C8) = 0;
 }

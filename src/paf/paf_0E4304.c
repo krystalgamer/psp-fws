@@ -95,11 +95,10 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern char v0008A810[] __asm__("D_0012EA98");
 extern "C" void hWD2_0008A810(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0008A810(char *p);
 void func_0008A810(char *p) {
-    *(void **)p = v0008A810;
+    *(void **)p = ((char*)&D_0012EA98);
     hWD2_0008A810(p);
 }
 #else
@@ -189,10 +188,9 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE188);
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void hA2128(void *) __asm__("func_000A2128");
 void d8A928(char *p) __asm__("func_0008A928");
 void d8A928(char *p) {
-    hA2128(*(void **)(p + 0x1E8));
+    ((void(*)(void *))func_000A2128)(*(void **)(p + 0x1E8));
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);

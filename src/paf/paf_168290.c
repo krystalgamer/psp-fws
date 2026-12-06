@@ -42,7 +42,6 @@ s32 func_00168290(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 xg1682E4(s32 *, s32) __asm__("func_00121AD8");
 extern "C" s32 func_001682E4(s32 *arg0, s32);
 s32 func_001682E4(s32 *arg0, s32 a1) {
     s32 t = *arg0;
@@ -50,7 +49,7 @@ s32 func_001682E4(s32 *arg0, s32 a1) {
     if ((t & 0xF) == 0xF) {
         r = 0x80615004;
         if ((u32)(t >> 4) < 3U) {
-            r = xg1682E4(arg0, a1);
+            r = ((s32(*)(s32 *,s32))func_00121AD8)(arg0, a1);
         }
     }
     return r;

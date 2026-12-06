@@ -1113,7 +1113,6 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", _ZN13PSJSValueImpl11NewFromPoolERK11PSJSC
 #if FW_VERSION < 282
 #if FW_VERSION == 100
 extern "C" s32 xA30598(s32) __asm__("func_000331AC");
-extern "C" s32 *xB30598(s32) __asm__("func_00031D30");
 extern "C" s32 x30598(s32 **ctx, s32 *src) __asm__("func_00030598");
 extern "C" s32 x30598(s32 **ctx, s32 *src) {
     s32 *dst = 0;
@@ -1132,7 +1131,7 @@ extern "C" s32 x30598(s32 **ctx, s32 *src) {
             *(float *)(dst + 2) = *(float *)(src + 2);
             break;
         case 8: {
-            s32 *t = xB30598(4);
+            s32 *t = ((s32 *(*)(s32))func_00031D30)(4);
             s32 *p = **(s32 ***)(src + 2);
             *(s32 **)t = p;
             if (p != 0) ++*p;
@@ -3397,14 +3396,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_000371BC);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" s32 xa36460(s32 *, s32, s32 *) __asm__("func_0003FA44");
 extern "C" s32 func_0003651C(s32 *, s32, s32, s32, s32, s32, s32, s32);
 extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7);
 extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = xa36460(self, p1, &loc);
+        r = ((s32(*)(s32 *,s32,s32 *))func_0003FA44)(self, p1, &loc);
         if (r == 0) {
             r = func_0003651C(self, loc, p2, p3, p4, p5, p6, p7);
         }
@@ -3430,14 +3428,13 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0003754C);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-extern "C" s32 xa3678C(s32 *, s32, s32 *) __asm__("func_0003F8BC");
 extern "C" s32 func_00036828(s32 *, s32, s32, s32, s32, s32);
 extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5);
 extern "C" s32 func_0003678C(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = xa3678C(self, p1, &loc);
+        r = ((s32(*)(s32 *,s32,s32 *))func_0003F8BC)(self, p1, &loc);
         if (r == 0) {
             r = func_00036828(self, loc, p2, p3, p4, p5);
         }

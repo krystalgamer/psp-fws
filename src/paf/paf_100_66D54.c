@@ -76,8 +76,6 @@ extern s32 D_001A5240;
 extern s32 D_001A5238;
 extern char D_0019872C[];
 extern "C" void *xB7A2Cm(u32) __asm__("sce_paf_private_malloc");
-extern "C" void xB7A2Ci(void *) __asm__("func_000B8188");
-extern "C" s32 xB7A2Cc(const char *, s32, s32, s32, s32) __asm__("sceKernelCreateSema");
 extern "C" s32 func_000B7A2C(s32 n);
 extern "C" s32 func_000B7A2C(s32 n) {
     if (n < 0) {
@@ -90,9 +88,9 @@ extern "C" s32 func_000B7A2C(s32 n) {
     D_001A523C = (char *)m;
     D_001A5240 = n;
     for (s32 i = 0; i < D_001A5240; i++) {
-        xB7A2Ci(D_001A523C + (i << 3));
+        ((void(*)(void *))func_000B8188)(D_001A523C + (i << 3));
     }
-    s32 s = xB7A2Cc(D_0019872C, 0x100, 1, 1, 0);
+    s32 s = ((s32(*)(const char *,s32,s32,s32,s32))sceKernelCreateSema)(D_0019872C, 0x100, 1, 1, 0);
     D_001A5238 = s;
     return s > 0;
 }
@@ -108,8 +106,6 @@ INCLUDE_RODATA("nonmatchings/paf_100_66D54", D_0019872C);
 extern char *D_001A523C;
 extern s32 D_001A5240;
 extern "C" void *xB7Ca(void *, s32) __asm__("func_000B81E8");
-extern "C" void *xB7Cb(void *) __asm__("func_000B81D4");
-extern "C" void *xB7Cc(void *, s32) __asm__("func_000B8224");
 extern "C" s32 func_000B7878(s32);
 extern "C" void func_000B7C18(s32);
 extern "C" void xB7Cf(void *) __asm__("sce_paf_private_free");
@@ -122,7 +118,7 @@ extern "C" s32 func_000B7AE4(void) {
     for (i = 0; i < D_001A5240; i++) {
         p = xB7Ca(D_001A523C + i * 8, 0);
         if (p != 0) do {
-            u8 *e = (u8 *)xB7Cb(p);
+            u8 *e = (u8 *)((void *(*)(void *))func_000B81D4)(p);
             s32 a;
             switch (*(u32 *)(e + 0x18)) {
             case 0:
@@ -146,7 +142,7 @@ extern "C" s32 func_000B7AE4(void) {
             s32 q = *(s32 *)(e + 0x10);
             s32 w = *(s32 *)(e + 4);
             (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
-            xB7Cf(xB7Cc(D_001A523C + i * 8, 0));
+            xB7Cf(((void *(*)(void *,s32))func_000B8224)(D_001A523C + i * 8, 0));
             p = xB7Ca(D_001A523C + i * 8, 0);
         } while (p != 0);
     }
@@ -165,7 +161,7 @@ INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7C18);
 extern "C" s32 func_000B7CAC(void) {
     s32 i;
     for (i = 0; i < D_001A5240; i++) {
-        X335 *e = (X335 *)xB7Cb(xB7Ca(D_001A523C + i * 8, 0));
+        X335 *e = (X335 *)((void *(*)(void *))func_000B81D4)(xB7Ca(D_001A523C + i * 8, 0));
         if (e) {
             switch (*(u32 *)((u8 *)e + 0x18)) {
             case 0:
@@ -174,7 +170,7 @@ extern "C" s32 func_000B7CAC(void) {
                 break;
             case 2:
                 (*(void (**)(s32, s32, void *, s32))((u8 *)e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
-                xB7Cf(xB7Cc(D_001A523C + i * 8, 0));
+                xB7Cf(((void *(*)(void *,s32))func_000B8224)(D_001A523C + i * 8, 0));
                 if (!func_000B7878(i)) return 0;
                 break;
             case 4:

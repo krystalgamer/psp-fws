@@ -106,10 +106,9 @@ void func_0011C40C(struct Unk_func_0011C40C_0 *arg0) {
 #if FW_VERSION == 100
 extern "C" s32 sceGuSwapBuffers(...);
 extern "C" s32 sceDmacMemcpy(...);
-s32 a_func_000C45FC(...) __asm__("func_000C45FC");
 extern "C" void func_0011C490(void *arg0);
 void func_0011C490(void *arg0) {
-    a_func_000C45FC();
+    ((s32(*)(...))func_000C45FC)();
     if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
         if (M2C_FIELD(arg0, s32 *, 0x60) == 0) {
 

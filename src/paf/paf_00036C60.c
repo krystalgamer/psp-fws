@@ -4,8 +4,6 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-void a_36C60(void *, int) __asm__("func_000494E4");
-void b_36C60(void *) __asm__("func_00049E00");
 void c_36C60(void *, int, void *, void *) __asm__("func_00043554");
 extern "C" void func_00036C60(char *p);
 
@@ -13,9 +11,9 @@ void func_00036C60(char *p) {
     int y[4];
     int x;
     *(int *)p = 0;
-    a_36C60(p + 4, 0);
-    a_36C60(p + 0x18, 0);
-    b_36C60(p + 0x2C);
+    ((void(*)(void *,int))func_000494E4)(p + 4, 0);
+    ((void(*)(void *,int))func_000494E4)(p + 0x18, 0);
+    ((void(*)(void *))func_00049E00)(p + 0x2C);
     *(int *)(p + 0x80) = 0;
     *(int *)(p + 0x84) = 0;
     *(int *)(p + 0x88) = 0;
@@ -26,8 +24,6 @@ void func_00036C60(char *p) {
     *(int *)(p + 0xA4) = 0;
 }
 
-void a_422EC(void *, int) __asm__("func_000494E4");
-void b_422EC(void *) __asm__("func_00049E00");
 void c_422EC(void *, int, void *, void *) __asm__("func_00043554");
 extern "C" void func_000422EC(char *p);
 
@@ -35,9 +31,9 @@ void func_000422EC(char *p) {
     int y[4];
     int x;
     *(int *)p = 0;
-    a_422EC(p + 4, 0);
-    a_422EC(p + 0x18, 0);
-    b_422EC(p + 0x2C);
+    ((void(*)(void *,int))func_000494E4)(p + 4, 0);
+    ((void(*)(void *,int))func_000494E4)(p + 0x18, 0);
+    ((void(*)(void *))func_00049E00)(p + 0x2C);
     *(int *)(p + 0x80) = 0;
     *(int *)(p + 0x84) = 0;
     *(int *)(p + 0x88) = 0;
@@ -48,17 +44,15 @@ void func_000422EC(char *p) {
     *(int *)(p + 0xA4) = 0;
 }
 
-extern "C" void p42360_1895C(void *, int) __asm__("func_000494E4");
-extern "C" void p42360_19278(void *) __asm__("func_00049E00");
 extern "C" void p42360_12F68(void *, int, int *, void *) __asm__("func_00043554");
 
 extern "C" void func_00042360(int *t, int x) {
     char al[16];
     int tmp;
     t[0] = 0;
-    p42360_1895C(t + 1, x);
-    p42360_1895C(t + 6, x);
-    p42360_19278(t + 0xB);
+    ((void(*)(void *,int))func_000494E4)(t + 1, x);
+    ((void(*)(void *,int))func_000494E4)(t + 6, x);
+    ((void(*)(void *))func_00049E00)(t + 0xB);
     t[0x20] = 0;
     t[0x21] = 0;
     t[0x22] = 0;
@@ -69,17 +63,15 @@ extern "C" void func_00042360(int *t, int x) {
     t[0x29] = 0;
 }
 
-extern "C" void p423DC_1895C(void *, int) __asm__("func_000494E4");
-extern "C" void p423DC_19278(void *) __asm__("func_00049E00");
 extern "C" void p423DC_12F68(void *, int, int *, void *) __asm__("func_00043554");
 
 extern "C" void func_000423DC(int *t, int x) {
     char al[16];
     int tmp;
     t[0] = 0;
-    p423DC_1895C(t + 1, x);
-    p423DC_1895C(t + 6, x);
-    p423DC_19278(t + 0xB);
+    ((void(*)(void *,int))func_000494E4)(t + 1, x);
+    ((void(*)(void *,int))func_000494E4)(t + 6, x);
+    ((void(*)(void *))func_00049E00)(t + 0xB);
     t[0x20] = 0;
     t[0x21] = 0;
     t[0x22] = 0;
