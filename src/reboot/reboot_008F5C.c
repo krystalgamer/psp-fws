@@ -1477,7 +1477,34 @@ INCLUDE_ASM("nonmatchings/reboot_008F5C", df_open_locked);
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F990);
 
+#if FW_VERSION == 100
+s64 func_0000FAE0(void *iob, SceOff off, s32 whence) {
+    SceIoIob *io = iob;
+    static const char fn[12] = "df_lseek";
+    static const char fmt[36] = "lflash.c:%s:whence:INVALID Value\n";
+
+    switch (whence) {
+    case 0:
+        io->i_fpos = off;
+        break;
+    case 1:
+        io->i_fpos += off;
+        break;
+    case 2:
+        Kprintf(D_00015B34, D_00015B54, fn, 0xDBE);
+        for (;;)
+            ;
+    default:
+        Kprintf(fmt, fn);
+        Kprintf(D_00015B34, D_00015B54, fn, 0xDC2);
+        for (;;)
+            ;
+    }
+    return off;
+}
+#else
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAE0);
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000142F0);

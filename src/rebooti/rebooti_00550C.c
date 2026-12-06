@@ -1315,7 +1315,30 @@ INCLUDE_ASM("nonmatchings/rebooti_00550C", df_open_locked);
 
 INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E748);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_0000E880);
+s64 func_0000E880(void *iob, SceOff off, s32 whence) {
+    SceIoIob *io = iob;
+    static const char fn[12] = "df_lseek";
+    static const char fmt[36] = "lflash.c:%s:whence:INVALID Value\n";
+
+    switch (whence) {
+    case 0:
+        io->i_fpos = off;
+        break;
+    case 1:
+        io->i_fpos += off;
+        break;
+    case 2:
+        Kprintf(D_00013E68, D_00013E88, fn, 0xDBE);
+        for (;;)
+            ;
+    default:
+        Kprintf(fmt, fn);
+        Kprintf(D_00013E68, D_00013E88, fn, 0xDC2);
+        for (;;)
+            ;
+    }
+    return off;
+}
 
 s32 func_0000E95C(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen)
 {
