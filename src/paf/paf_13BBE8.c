@@ -2625,7 +2625,7 @@ void *func_000FC9E4(void *arg0) {
     } else {
         spC = sp8 + 0x39F4;
         M2C_AT(sp4, void *, 0x12C) = (void *) (sp4 + 0x130);
-        func_000FCE90(sp4, spC);
+        func_000FCE90((W86C *) sp4, (W86B *) spC);
         sp8 = M2C_AT(arg0, s32, 0x4);
         sp10 = 0;
 loop_5:
@@ -2673,7 +2673,38 @@ s32 func_000FCB50(void *arg0, s32 arg1, u32 arg2) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FCC34);
 
+#if FW_VERSION == 100
+struct W86S { u16 h0; u16 pad; u8 b4; u8 b5; u8 b6; };
+extern "C" s32 func_000FCE90(W86C *a, W86B *b) {
+    W86D *dst;
+    W86S *src;
+    u8 *ptr;
+    s32 n;
+    u32 i;
+    b->n = a->n;
+    for (i = 0; i < b->n; i++) {
+        src = (W86S *)(i * 0x4C + (s32)a + 0x8C);
+        dst = &b->ec[i];
+        func_00105860(&b->ec[i], 0, 0x40);
+        dst->h0 = src->h0;
+        dst->n7 = func_0010566C((u8 *)src + 0x18);
+        dst->h2 = 0xFF;
+        dst->b4 = src->b4;
+        dst->b5 = src->b5;
+        dst->b6 = src->b6;
+        ptr = (u8 *)a + i * 66;
+        dst->f = ptr;
+        n = func_0010566C((u8 *)src + 4) - 3;
+        if (n < 0) n = 0;
+        *ptr = n;
+        if (n > 0) func_001056C4(ptr + 1, (u8 *)src + 7, n);
+        func_001057F0(ptr + n + 1, (u8 *)src + 0x18);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FCE90);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000FD074);
 

@@ -12,13 +12,10 @@ extern void func_000D16AC_v100(s16) __asm__("func_000D16AC");
 typedef struct Q88X Q88X; struct Q88X { s32 a, b, c; };
 typedef struct Q88Z4 Q88Z4; struct Q88Z4 { u8 p[4]; u8 a; };
 typedef struct Q88Z7 Q88Z7; struct Q88Z7 { u8 p[7]; u8 a; };
-extern u8 Q88_C63a[] __asm__("D_00136C63");
 extern void func_000D1B7C(s16);
 
 extern s16 D_00136CDC;
 extern s16 D_00137E1A;
-extern u8 Q88_C63 __asm__("D_00136C63");
-extern u8 Q88_7BEA[] __asm__("D_00137BEA");
 extern void func_000D1508(void);
 
 typedef struct Q88V Q88V; struct Q88V { s16 p[5]; u16 a; };
@@ -403,7 +400,7 @@ void func_000D1508(void) {
         D_00136CDC = 1, func_000D9804();
         ((void(*)(s32))func_000C67B8)(0);
         if (D_001360BC < 10) {
-            ((void(*)(void *,void *))func_000AF91C)(D_00135E2E, Q88_7BEA);
+            ((void(*)(void *,void *))func_000AF91C)(D_00135E2E, ((u8*)&D_00137BEA));
             ((void(*)(s32))func_000C67B8)(1);
         }
         ((void(*)(void *,s32))func_000AF7DC)(D_00136157, 0x1F);
@@ -415,9 +412,9 @@ void func_000D1508(void) {
             (*(s16*)D_001360E2) = (*(u16*)D_00137E1C);
             if ((*(s16*)D_00137E1C) > 0 && (*(s16*)D_00137E1C) < 17 && D_00137E1A <= (*(s16*)D_00137E1C)) {
                 if (D_00137E1A == 0) D_00137E1A = 1;
-                Q88_C63 = (((*(u8*)D_00137E1C) - 1) << 4) | ((*(u8*)&D_00137E1A) - 1);
+                D_00136C63 = (((*(u8*)D_00137E1C) - 1) << 4) | ((*(u8*)&D_00137E1A) - 1);
             } else {
-                Q88_C63 = 0;
+                D_00136C63 = 0;
             }
         }
         D_00136108 = (*(u16*)&D_00136CDC);
@@ -527,7 +524,7 @@ void func_000D1B7C(s16 a) {
         }
         D_001360BC = (*(u16*)&D_001360BC) - a;
         ((void(*)(s32,void *,void *))func_000AF820)(D_001360BC * 12, &((Q88X*)D_001365C8)[a], ((Q88X*)D_001365C8));
-        ((void(*)(s32,void *,void *))func_000AF820)(D_001360BC, &Q88_C63a[a], Q88_C63a);
+        ((void(*)(s32,void *,void *))func_000AF820)(D_001360BC, &((u8*)&D_00136C63)[a], ((u8*)&D_00136C63));
         (*(s16*)D_001360BE) = (*(u16*)D_001360BE) - y;
         ((void(*)(s32,void *,void *))func_000AF820)((*(s16*)D_001360BE), &D_00136560[y], D_00136560);
         for (i = 1;; i++) {

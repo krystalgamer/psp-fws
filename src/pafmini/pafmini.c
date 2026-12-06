@@ -1315,7 +1315,7 @@ INCLUDE_RODATA("nonmatchings/pafmini", D_000D1328);
 INCLUDE_ASM("nonmatchings/pafmini", func_00001EC0);
 
 #if FW_VERSION == 100
-extern const char k2128[0x18] __asm__("D_000FD258") = "sceWaveStop failed.\n";
+extern const char D_000FD258[0x18] = "sceWaveStop failed.\n";
 extern "C" void func_00002128(char *t, s32 id);
 extern "C" void func_00002128(char *t, s32 id) {
     PafDispatchLock lk;
@@ -1323,7 +1323,7 @@ extern "C" void func_00002128(char *t, s32 id) {
         if (*(s32 *)(t + 0x28) == 1 && *(s32 *)(t + 0x2C) == id) {
             *(s32 *)(t + 0x28) = 2;
             if (func_000F93EC(i)) {
-                sce_paf_private_printf(k2128);
+                sce_paf_private_printf(D_000FD258);
                 break;
             }
         }
