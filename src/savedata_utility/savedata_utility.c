@@ -2370,7 +2370,39 @@ s32 func_00002B10(void *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern const float D_0001F4AC;
+s32 func_00002B34(void *self, s32 a, s32 b) {
+    Sd2738 *o = (Sd2738 *) self;
+    s32 n = func_00008F10(o->unk28);
+    s32 m = M2C_FIELD(o->unk38, s32 *, 0x334);
+    if (n < m) {
+        void *t = o->unk20;
+        func_0000F38C(t, func_00008F10(o->unk28));
+    } else {
+        func_0000F38C(o->unk20, m);
+    }
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetVisible(1, 0.0f);
+    XmL2738 *l = o->unk38;
+    s32 cnt = func_00008F10(o->unk28);
+    l->SetItemNum(cnt);
+    XmL2738 *w2 = o->unk38;
+    w2->ShowFade(D_0001F4AC, 1, 0);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    void *w = M2C_FIELD(o, void **, 0x18);
+    s32 job = Job_Start(0, (s32 *) func_00002C84, o, -1, -1, (s32 *) func_00002CD0);
+    func_000126C0(w, job);
+    func_00012714(M2C_FIELD(o, void **, 0x18), job, 2);
+    return 0;
+}
+
+extern const float D_0001F4AC = 200.0f;
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00002B34);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250

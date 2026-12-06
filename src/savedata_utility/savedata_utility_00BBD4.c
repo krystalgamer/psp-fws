@@ -14,7 +14,7 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BBD4);
 
-s32 func_0000BCA8(void *self, s32 b, s32 x) {
+s32 func_0000BCA8(void *self, s32 b, s32 x, s32 c) {
     s32 r;
     func_0000B978(self, 4);
     s32 *t = M2C_FIELD(M2C_FIELD(self, void **, 4), s32 **, 0x24);
