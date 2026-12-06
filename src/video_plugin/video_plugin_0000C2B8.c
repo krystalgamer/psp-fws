@@ -2583,7 +2583,20 @@ s32 func_00017F58(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+extern "C" void func_000180A8(const char *);
+struct DispLock { s32 saved; DispLock() { saved = sceKernelSuspendDispatchThread(); } ~DispLock() { sceKernelResumeDispatchThread(saved); } };
+extern "C" s32 func_00017F88(s32 x) {
+    if (x != 0) return func_000176E8(0);
+    DispLock l;
+    ((paf::View *)paf::View::Find((const char *)&D_00042B2C))->PageCloseAll();
+    paf::View::Unload((paf::View *)paf::View::Find((const char *)&D_00042B2C), func_000180A8);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00017F88);
+#endif
 
 void func_00018000(s32 arg0) {
     func_000176E8(0);
