@@ -564,9 +564,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
+/* intrusive list head: unk4 = count, unk8 = first node (node->next at 8); members stay M2C_FIELD
+   because the derived classes' pads start at 4 */
 class Class_000440B8 {
 public:
+    Class_000440B8();
     virtual ~Class_000440B8();
 };
 #endif
@@ -2583,7 +2585,12 @@ void _ZN14Class_00043FD0C2Eii(M2C_UNK **arg0, M2C_UNK arg1, M2C_UNK arg2);
 void _ZN14Class_00043FD0D0Ev(M2C_UNK **arg0);
 void _ZN14Class_00043FD0D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00043FD0D2Ev(M2C_UNK **arg0);
-void _ZN14Class_000440B8D2Ev(void *arg0);
+void func_0002BA54(void *arg0);
+void func_0002BA6C(void *arg0);
+void func_0002BA84(void *arg0);
+void func_0002BB34(void *arg0);
+void _ZN14Class_000440B8C1Ev(void *arg0);
+void _ZN14Class_000440B8D1Ev(void *arg0);
 void _ZN14Class_00044140C1Ev(void *arg0);
 void _ZN14Class_00044140C2Ev(void *arg0);
 void _ZN14Class_00044140D1Ev(void *arg0);
@@ -3778,11 +3785,7 @@ void func_0002B9E8(s32 arg0, s32 arg1);
 void func_0002BA0C(s32 **arg0);
 void func_0002BA1C(s32 **arg0);
 void func_0002BA2C(s32 **arg0);
-void func_0002BA54(void *arg0);
-void func_0002BA6C(void *arg0);
-void func_0002BA84(void *arg0);
 void func_0002BADC(void *arg0);
-void func_0002BB34(void *arg0);
 extern "C" void **func_0002BC30(u8 *l, s32 i);
 s32 func_0002BE1C(s32, s32);
 s32 func_0002C0E8(s32, s32, s32);

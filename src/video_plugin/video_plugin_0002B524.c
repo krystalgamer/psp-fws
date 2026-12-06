@@ -89,74 +89,25 @@ void func_0002B9E8(s32 arg0, s32 arg1) {
 Class_00043FF0::~Class_00043FF0() {
 }
 
-void func_0002BA54(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+Class_000440B8::Class_000440B8() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
 }
 
-void func_0002BA6C(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-}
-
-void func_0002BA84(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
+Class_000440B8::~Class_000440B8() {
+    if (M2C_FIELD(this, s32 *, 4) != 0) {
+        void *var_v0 = M2C_FIELD(this, void **, 8);
         if (var_v0 != NULL) {
+            void *temp_s0;
             do {
                 temp_s0 = M2C_FIELD(var_v0, void **, 8);
                 if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
+                    operator delete(var_v0);
                 }
                 var_v0 = temp_s0;
             } while (temp_s0 != NULL);
         }
     }
-}
-
-void _ZN14Class_000440B8D2Ev(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-
-void func_0002BB34(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    operator delete((void *) (arg0));
 }
 
 #if FW_VERSION == 100

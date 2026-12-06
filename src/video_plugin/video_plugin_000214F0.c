@@ -4761,12 +4761,12 @@ void func_00028B90(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028BAC);
 
 Class_00043A98::~Class_00043A98() {
-    _ZN14Class_000440B8D2Ev((u8 *) (u8 *) this + 8);
+    _ZN14Class_000440B8D1Ev((u8 *) (u8 *) this + 8);
 }
 
 void func_0002759C(M2C_UNK **arg0) {
     *arg0 = &D_00043A98;
-    _ZN14Class_000440B8D2Ev((u8 *) arg0 + 8);
+    _ZN14Class_000440B8D1Ev((u8 *) arg0 + 8);
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
 
@@ -4832,12 +4832,12 @@ void func_00029408(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00029424);
 
 Class_00043A98::~Class_00043A98() {
-    _ZN14Class_000440B8D2Ev((u8 *) (u8 *) this + 8);
+    _ZN14Class_000440B8D1Ev((u8 *) (u8 *) this + 8);
 }
 
 void func_0002759C(M2C_UNK **arg0) {
     *arg0 = &D_00043A98;
-    _ZN14Class_000440B8D2Ev((u8 *) arg0 + 8);
+    _ZN14Class_000440B8D1Ev((u8 *) arg0 + 8);
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
 
@@ -5879,6 +5879,28 @@ void func_0002B9E8(s32 arg0, s32 arg1) {
 Class_00043FF0::~Class_00043FF0() {
 }
 
+#if FW_VERSION < 260
+Class_000440B8::Class_000440B8() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    M2C_FIELD(this, s32 *, 8) = 0;
+}
+
+Class_000440B8::~Class_000440B8() {
+    if (M2C_FIELD(this, s32 *, 4) != 0) {
+        void *var_v0 = M2C_FIELD(this, void **, 8);
+        if (var_v0 != NULL) {
+            void *temp_s0;
+            do {
+                temp_s0 = M2C_FIELD(var_v0, void **, 8);
+                if (var_v0 != NULL) {
+                    operator delete(var_v0);
+                }
+                var_v0 = temp_s0;
+            } while (temp_s0 != NULL);
+        }
+    }
+}
+#else
 void func_0002BA54(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -5910,7 +5932,7 @@ void func_0002BA84(void *arg0) {
     }
 }
 
-void _ZN14Class_000440B8D2Ev(void *arg0) {
+void _ZN14Class_000440B8D1Ev(void *arg0) {
     void *temp_s0;
     void *var_v0;
 
@@ -5929,26 +5951,6 @@ void _ZN14Class_000440B8D2Ev(void *arg0) {
     }
 }
 #endif
-#if FW_VERSION >= 103 && FW_VERSION < 260
-void func_0002BB34(void *arg0) {
-    void *temp_s0;
-    void *var_v0;
-
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000440B8;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        var_v0 = M2C_FIELD(arg0, void **, 8);
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = M2C_FIELD(var_v0, void **, 8);
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-    operator delete((void *) (arg0));
-}
 #endif
 #if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002BB34);
