@@ -5,5 +5,23 @@
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038890", func_00038890);
+struct I38890 { u8 p[0x14]; s32 w14; };
+struct S38890 { s32 w0; I38890 *w4; };
+struct O38890 { S38890 *w0; };
+extern "C" s32 func_00038890(O38890 *o) {
+    S38890 *p = (S38890 *)func_00041908(8);
+    o->w0 = p;
+    if (__builtin_expect(p != 0, 0)) {
+        p->w4 = (I38890 *)func_00041908(0x18);
+        S38890 *q = o->w0;
+        if (q->w4 == 0) {
+            func_00041C08(q);
+            o->w0 = 0;
+            return 1;
+        }
+        q->w4->w14 = 0;
+        return 0;
+    }
+    return 1;
+}
 #endif

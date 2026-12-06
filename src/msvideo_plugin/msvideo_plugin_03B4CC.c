@@ -1217,8 +1217,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00041760);
 #endif
 
 #if FW_VERSION < 280
-void func_00041908(s32 arg0) {
-    sce_paf_private_calloc(1, arg0);
+void *func_00041908(s32 arg0) {
+    return sce_paf_private_calloc(1, arg0);
 }
 
 void func_00041928(s32 arg0) {
