@@ -23,6 +23,10 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_00055228 {
 public:
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
+    Class_00055228();
     virtual ~Class_00055228();
 };
 #endif
@@ -1677,21 +1681,39 @@ struct Class_00054D80 {
 };
 struct Class_000550F8 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
 };
 struct Class_00055130 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
 };
 struct Class_000551E8 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
 };
 struct Class_00055208 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
 };
 struct Class_00055228 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
 };
 struct Class_00055240 {
     void *vptr;
+    u8 unk4;
+    u8 pad5[0x3];
+    s32 unk8;
 };
 struct Class_00055590 {
     void *vptr;
@@ -2478,8 +2500,6 @@ s32 func_0001FCD0(s32);
 void func_0001FF84(struct Unk_func_0001FF84_0 *arg0);
 s32 func_0001FFAC(s32);
 u8 func_0002049C(struct Unk_func_0002049C_0 *arg0);
-void func_000204B4(struct Unk_func_000204B4_0 *arg0);
-void func_000204D0(struct Unk_func_000204D0_0 *arg0);
 void func_000204E8(void);
 s32 func_000204EC(s32);
 void func_00020514(M2C_UNK **arg0);
