@@ -70,6 +70,7 @@ s32 module_stop(void);
 #if FW_VERSION == 100
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 #endif
+s32 sceKernelCreateSema(const char *name, u32 attr, s32 init, s32 max, void *opt);
 s32 sceKernelDeleteSema(s32 id);
 s32 sceKernelDeleteVpl(s32);
 s32 sceKernelFreeVpl(s32, void *);

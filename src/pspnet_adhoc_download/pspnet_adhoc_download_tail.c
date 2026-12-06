@@ -102,7 +102,32 @@ void func_00001D24(DlNode *n) {
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", func_00001D68);
 
-INCLUDE_ASM("nonmatchings/pspnet_adhoc_download_tail", sceNetAdhocDownloadInitClient);
+s32 sceNetAdhocDownloadInitClient(s32 poolsize)
+{
+    s32 ret;
+    s32 err;
+    s32 sema;
+
+    ret = 0x80410C02;
+    if (D_000023C0 != 0)
+        goto end;
+    err = func_000020D4(poolsize);
+    if (err < 0) {
+        ret = err;
+        goto end;
+    }
+    sema = sceKernelCreateSema("SceNetAdhocDownloadClient", 0, 1, 1, NULL);
+    if (sema < 0) {
+        func_00002118();
+        ret = sema;
+        goto end;
+    }
+    D_000023C8 = sema;
+    D_000023C0 = 1;
+    ret = 0;
+end:
+    return ret;
+}
 
 s32 sceNetAdhocDownloadStartClient(s32 a0, s32 a1, s32 a2, s32 a3)
 {
