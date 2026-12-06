@@ -558,9 +558,61 @@ err:
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000618C(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_0000641C(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_0000641C(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_0000641C(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_0000641C(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000618C);
+#endif
 
+#if FW_VERSION == 100
+s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask) {
+    s32 n;
+    s32 total = 0;
+    n = 0;
+    *mask = 0;
+    if (func_000064D0(a, obj + 0x584, 0, d, &n) == 0) {
+        *mask |= 1;
+        total = n;
+    }
+    if (func_000064D0(a, obj + 0x594, 1, d, &n) == 0) {
+        *mask |= 2;
+        total += n;
+    }
+    if (func_000064D0(a, obj + 0x5A4, 2, d, &n) == 0) {
+        *mask |= 4;
+        total += n;
+    }
+    if (func_000064D0(a, obj + 0x5B4, 3, d, &n) == 0) {
+        *mask |= 8;
+        total += n;
+    }
+    return total;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000062B0);
+#endif
 
 u32 func_000063D4(s32 arg0, void *arg1, u32 arg2) {
     s32 temp_v1;
