@@ -3833,8 +3833,11 @@ public:
     VArrElem *data;
     s32 count;
     s32 capacity;
+    s32 unkC;
     ~Arr_0000F1BC();
 };
+extern Arr_0000F1BC *D_000663F0;
+extern s32 D_000663F4;
 #endif
 
 #ifdef __cplusplus

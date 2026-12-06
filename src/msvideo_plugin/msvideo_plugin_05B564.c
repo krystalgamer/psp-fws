@@ -5980,7 +5980,23 @@ s32 func_0005C178(struct Unk_func_0005C178_0 *arg0) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_0005C1B0(s32 arg0, u8 arg1) {
+    s32 *p = (s32 *) arg0;
+    if (arg1 == 3) {
+        if (p[6] != 0) {
+            func_00041C08((void *) p[6]);
+        }
+        if (p[13] != 0) {
+            func_00041C08((void *) p[13]);
+        }
+        func_00041C08(p);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005C1B0);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
@@ -6498,7 +6514,25 @@ s32 func_0005DAAC(s32 arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0005DADC(s32 arg0) {
+    s32 *p = (s32 *) arg0;
+    s32 *next;
+    do {
+        next = (s32 *) p[3];
+        if (p[4] != 0) {
+            func_00041C08((void *) p[4]);
+        }
+        if (p[5] != 0) {
+            func_00041C08((void *) p[5]);
+        }
+        func_00041C08(p);
+        p = next;
+    } while (p != 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005DADC);
+#endif
 #endif
 
 #if FW_VERSION < 201
