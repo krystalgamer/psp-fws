@@ -1706,9 +1706,29 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013360);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013428);
 
+#if FW_VERSION == 100
+struct Mbox_func_000134A4 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool flag; u8 pad[0xB]; s32 sema; };
+extern "C" s32 func_000134A4(Mbox_func_000134A4 *arg0, s32 arg1) {
+    SemaLock lock(&arg0->sema);
+    arg0->val = arg1;
+    arg0->flag = 1;
+    return arg0->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000134A4);
+#endif
 
+#if FW_VERSION == 100
+struct Mbox_func_00013518 { s32 unk0; s32 count; u8 pad8[0x34]; s32 val; bool flag; u8 pad[0x3]; s32 sema; };
+extern "C" s32 func_00013518(Mbox_func_00013518 *arg0, s32 arg1) {
+    SemaLock lock(&arg0->sema);
+    arg0->val = arg1;
+    arg0->flag = 1;
+    return arg0->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013518);
+#endif
 
 extern "C" s32 q_wait_s(s32 id, s32 n, void *t) __asm__("sceKernelWaitSema");
 extern "C" s32 q_sig_s(s32 id, s32 n) __asm__("sceKernelSignalSema");
@@ -2246,20 +2266,33 @@ void func_00016A78(void) {
     func_000169C0(1, 0xFFFF);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016A98);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016B8C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016C04);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016CD8);
-
 #if FW_VERSION == 100
 struct PArrSlot : PArr_000174B8 {
     s32 pad;
 };
 extern PArrSlot *D_00045B70;
 extern s32 D_00045B74;
+#endif
+
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016A98);
+
+#if FW_VERSION == 100
+extern "C" void func_00016B8C(void) {
+    if (D_00045B70 != 0) {
+        delete[] (Arr_00017468 *) D_00045B70;
+        D_00045B70 = 0;
+    }
+    D_00045B74 = 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016B8C);
+#endif
+
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016C04);
+
+INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00016CD8);
+
+#if FW_VERSION == 100
 
 Class_00042AE0::Class_00042AE0(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     view = (paf::View *) arg1;
