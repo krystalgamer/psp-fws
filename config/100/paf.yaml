@@ -142,6 +142,7 @@ segments:
       - [0x6CE50, c, paf_0C52B8]
       - [0x74E60, c, paf_000CE480]
       - [0x7C044, c, paf_0D5868]
+      - [0x7CAF0, c, paf_000D6338]
       - [0x7CB18, c, paf_0D6360]
       - [0x7CB28, c, paf_0D6370]
       - [0x80FA8, c, paf_0DA8C4]
