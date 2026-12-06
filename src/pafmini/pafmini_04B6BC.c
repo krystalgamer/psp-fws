@@ -878,39 +878,70 @@ extern "C" void func_000517D8(void *o, s32 f) {
     if (__builtin_expect(f != 0, 1)) func_00051894(k_h1);
 }
 
+#if FW_VERSION == 100
+extern "C" float func_00051A70(void *, float, float);
+extern "C" float func_00051AA8(void *, float, float);
+extern "C" float func_00051AE8(void *, float, float);
+extern "C" float func_00051B20(void *, float, float);
+extern "C" float func_00051B94(char *, float, float);
+extern "C" void func_000517FC(char *p, s32 sel) {
+    float u;
+    switch (sel) {
+    case 1:
+        func_00051AA8(p, u, ((float *) p)[1]);
+        break;
+    default:
+    case 0:
+        func_00051A70(p, u, ((float *) p)[1]);
+        break;
+    case 2:
+        func_00051AE8(p, u, ((float *) p)[1]);
+        break;
+    case 3:
+        func_00051B20(p, u, ((float *) p)[1]);
+        break;
+    case 4:
+        func_00051B94(p, u, ((float *) p)[1]);
+        break;
+    }
+}
+
+__asm__(".pushsection .rodata\n.word 0, 0\n.popsection");
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_000517FC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00051894);
 
-extern "C" float func_00051A70(float x);
+extern "C" float func_00051A70(void *, float x, float);
 
-extern "C" float func_00051A70(float x) {
+extern "C" float func_00051A70(void *, float x, float) {
     if (x >= D_000D7EE0) return D_000D7EE0;
     if (x <= 0.0f) return 0.0f;
     return x;
 }
 
 extern "C" float hE3(float) __asm__("sce_paf_private_sqrtf");
-extern "C" float func_00051AA8(float x);
+extern "C" float func_00051AA8(void *, float x, float);
 
-extern "C" float func_00051AA8(float x) {
+extern "C" float func_00051AA8(void *, float x, float) {
     if (x >= D_000D7EE4) return D_000D7EE4;
     if (x <= 0.0f) return 0.0f;
     return hE3(x);
 }
 
-extern "C" float func_00051AE8(float x);
+extern "C" float func_00051AE8(void *, float x, float);
 
-extern "C" float func_00051AE8(float x) {
+extern "C" float func_00051AE8(void *, float x, float) {
     if (x >= D_000D7EE8) return D_000D7EE8;
     if (x <= 0.0f) return 0.0f;
     return x * x;
 }
 
 extern "C" float sn_x51B20x(float) __asm__("sce_paf_private_sinf");
-extern "C" float func_00051B20(float x);
+extern "C" float func_00051B20(void *, float x, float);
 
-extern "C" float func_00051B20(float x) {
+extern "C" float func_00051B20(void *, float x, float) {
     if (x >= D_000D7EEC) return D_000D7EEC;
     if (x <= 0.0f) return 0.0f;
     return (sn_x51B20x((x - D_000D7EF0) * D_000D7EF4) + D_000D7EEC) * D_000D7EF0;

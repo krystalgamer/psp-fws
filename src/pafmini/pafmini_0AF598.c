@@ -4810,7 +4810,7 @@ void func_000CC220(void) {
     if (D_00138080 == 0) {
         D_00138080 = 0;
     } else {
-        D_001362B8->e = 1, ((void(*)(void))func_000B6348)();
+        D_001362B8->e = 1, func_000B6348();
         func_000CC3F4();
         if (D_0013E7EC) {
             func_000E0D64(D_0013E7EC);

@@ -793,7 +793,23 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008DF84);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8B48);
 #endif
 
+#if FW_VERSION == 100
+extern "C" const float D_0019A6AC;
+extern "C" void func_000E8C18(char *self, float *p) {
+    float t = p[4];
+    float v;
+    if (t < D_0019A6AC) {
+        float a = *(float *)(self + 0x358);
+        v = (*(float *)(self + 0x35C) - a) * t + a;
+    } else {
+        v = *(float *)(self + 0x35C);
+    }
+    *(float *)(self + 0x354) = v;
+    func_000E8714((paf::PhWidget *) self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8C18);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E2880);

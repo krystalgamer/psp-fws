@@ -1929,7 +1929,7 @@ extern "C" s32 func_000756E4(void **arg0, s32 arg1, s32 arg2);
 extern "C" s32 func_000756E4(void **arg0, s32 arg1, s32 arg2) {
     register s32 m __asm__("$3"); /* stand-in */
     s32 temp_s0;
-    func_00068F38();
+    func_00068F38((u8 *) arg0, arg1, arg2);
     m = ~0xF0;
     temp_s0 = arg2 & m;
     if (arg1 == 0xE) {
