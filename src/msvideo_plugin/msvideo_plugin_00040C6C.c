@@ -114,7 +114,25 @@ void func_000414F8(u8 *arg0, u32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_000414F8);
 #endif
 
+#if FW_VERSION == 100
+struct E5A { u8 f; u8 pad[0x1F]; };
+struct T5A { u8 pad[0xAB8]; E5A *tab; u8 pad2[4]; u32 cnt; };
+extern "C" s32 func_0005A548(T5A *t, u32 i) {
+    s32 r = 2;
+    if (i < t->cnt) {
+        s32 f = t->tab[i].f & 0xF0;
+        r = 1;
+        if (f != 0x10) {
+            r = 0;
+            if (f > 0x10) r = 2;
+            else if (f != 0) r = 2;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00040C6C", func_0005A548);
+#endif
 
 #if FW_VERSION == 100
 void func_000415B4(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
