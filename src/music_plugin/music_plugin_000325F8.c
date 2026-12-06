@@ -62,11 +62,11 @@ extern "C" s32 func_00032C5C(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000325F8", D_0005E5E4);
 
-extern const char k_5E5F8[4] __asm__("D_0005E5F8") = "/";
+extern const char D_0005E5F8[4] = "/";
 extern "C" s32 func_00032C90(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 == 2) {
-        r = (s32)new (operator new(0x1C)) Class_0005E548((s32)k_5E5F8, 1, 1);
+        r = (s32)new (operator new(0x1C)) Class_0005E548((s32)D_0005E5F8, 1, 1);
     }
     return r;
 }

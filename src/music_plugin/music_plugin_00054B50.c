@@ -29,9 +29,9 @@ void func_00054BB4(s32 *arg0) {
 
 extern "C" void func_00057D84(char *);
 extern "C" char D_00060EF0[];
-void f_54BFC(char *arg0) __asm__("func_00054BFC");
+extern "C" void func_00054BFC(char *arg0);
 
-void f_54BFC(char *arg0) {
+void func_00054BFC(char *arg0) {
     func_00057D84(arg0);
     *(char **)arg0 = D_00060EF0;
     *(char **)(arg0 + 4) = D_00060EF0 + 0x34;
