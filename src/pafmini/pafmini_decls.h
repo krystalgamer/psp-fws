@@ -7160,7 +7160,7 @@ void func_0009025C(M2C_UNK **arg0);
 void func_00090284(M2C_UNK **arg0);
 void func_00090294(M2C_UNK **arg0);
 void func_000902A4(M2C_UNK **arg0);
-M2C_UNK func_0009090C(M2C_UNK, M2C_UNK);
+void func_0009090C(u32, u32);
 void func_000909B8(void);
 void func_000909D8(void);
 void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg2);

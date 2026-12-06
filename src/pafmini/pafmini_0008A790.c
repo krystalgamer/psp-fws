@@ -913,7 +913,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000907CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABCB0);
 
+#if FW_VERSION == 100
+struct H_00090B6C;
+struct H_00090BA8;
+extern "C" void func_00090B6C(H_00090B6C *t, void *);
+extern "C" void func_00090BA8(H_00090BA8 *t);
+extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern s32 D_000E20D8[];
+extern s32 D_000E20E4;
+extern const char D_000DB154[];
+void func_0009090C(u32 a, u32 b) {
+    char t[16];
+    if (b == 0xFFFF && a == 1) {
+        func_00090B6C((H_00090B6C *)D_000E20D8, t);
+        D_000E20E4 = sceKernelCreateSema(D_000DB154, 0x100, 1, 1, 0);
+    }
+    if (b == 0xFFFF && a == 0) {
+        sceKernelDeleteSema(D_000E20E4);
+        func_00090BA8((H_00090BA8 *)D_000E20D8);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0009090C);
+#endif
 
 void func_000909B8(void) {
     func_0009090C(1, 0xFFFF);
@@ -960,9 +982,9 @@ void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg
 struct N_00090B6C { N_00090B6C *a; N_00090B6C *b; };
 struct H_00090B6C { N_00090B6C *a; N_00090B6C *b; };
 extern "C" void *sce_paf_private_malloc2_00090B6C(u32) __asm__("sce_paf_private_malloc2");
-extern "C" void func_00090B6C(H_00090B6C *t);
+extern "C" void func_00090B6C(H_00090B6C *t, void *);
 
-extern "C" void func_00090B6C(H_00090B6C *t) {
+extern "C" void func_00090B6C(H_00090B6C *t, void *) {
     t->b = 0;
     t->a = (N_00090B6C *) sce_paf_private_malloc2_00090B6C(0xC);
     t->a->a = t->a;
