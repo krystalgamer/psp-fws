@@ -1014,7 +1014,29 @@ void func_000105D0(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010608);
 
+#if FW_VERSION == 100
+extern "C" void func_000107FC(s32);
+extern s32 D_00045A7C;
+struct VX107 { virtual ~VX107(); };
+extern "C" void func_00010768(void) {
+    s32 p = D_00045A8C;
+    if (p != 0) {
+        func_000107FC(p);
+        operator delete((void *)p);
+        D_00045A8C = 0;
+    }
+    VX107 *v = (VX107 *)D_00045A80;
+    if (__builtin_expect(v != 0, 0)) {
+        delete v;
+        D_00045A80 = 0;
+    }
+    D_00045A7C = 0;
+    D_00045A84 = 0;
+    D_00045A88 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010768);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000107FC);
 
