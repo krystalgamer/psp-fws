@@ -2732,7 +2732,15 @@ extern "C" void func_0000581C(void *arg0, vec4 const &v) {
 }
 extern "C" const float D_00040E88[4] = {1.0f, 0.0f, 0.0f, 0.0f};
 #else
+#if FW_VERSION == 100
+
+
+extern "C" void func_0000581C(u8 *arg0, const vec4 &arg1) {
+    *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_00040E88[0]);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000581C);
+#endif
 #endif
 
 s32 func_00005870(void *arg0, s32 arg1) {

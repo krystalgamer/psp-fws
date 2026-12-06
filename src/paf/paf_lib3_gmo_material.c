@@ -347,7 +347,24 @@ INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00157B30);
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00157C44);
 
+#if FW_VERSION == 100
+
+
+float *func_00157D40( float *dst, const float *src1, const float *src2, int dim, float rate )
+{
+ if ( rate >= 1.0f ) return (float *)memcpy( dst, src2, sizeof( float ) * dim ) ;
+ if ( rate <= 0.0f ) return (float *)memcpy( dst, src1, sizeof( float ) * dim ) ;
+ float *dp = dst ;
+ { int i ; for ( i = 0 ; i < dim ; i ++ ) {
+  float a = *( src1 ++ ) ;
+  float b = *( src2 ++ ) ;
+  *( dp ++ ) = ( b - a ) * rate + a ;
+ } }
+ return dst ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00157D40);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_lib3_gmo_material", func_00157DE4);
 #endif

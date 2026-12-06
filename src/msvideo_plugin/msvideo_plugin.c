@@ -407,7 +407,21 @@ extern "C" void func_0000043C(s32 a0) {
     }
 }
 #else
+#if FW_VERSION == 100
+
+
+extern "C" void func_0000043C(s32 a0) {
+    void **o = D_00065DEC;
+    if (__builtin_expect(o != 0, 0)) {
+        void **vt = (void **)*o;
+        register s32 b __asm__("$5") = a0; /* stand-in */
+        ((s32 *)o)[5] = b;
+        ((void (*)(void *, s32))vt[7])(o, b);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000043C);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000004AC);

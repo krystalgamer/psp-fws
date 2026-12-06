@@ -18,7 +18,21 @@ extern void (*g_free_memory2)( void *addr );
 
 void sceGimPictureSetMemoryManager( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) );
 
+#if FW_VERSION == 100
+
+
+void func_0015A38C( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) )
+{
+ if ( alloc_func == 0 ) alloc_func = malloc ;
+ if ( free_func == 0 ) free_func = free ;
+ D_001A4D24 = alloc_func ;
+ D_001A4D28 = free_func ;
+ D_001A4D2C = alloc_func ;
+ D_001A4D30 = free_func ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib3_gim_callback", func_0015A38C);
+#endif
 
 void func_0015A3D0( void *(*alloc_func)( size_t size ), void (*free_func)( void *addr ) )
 {

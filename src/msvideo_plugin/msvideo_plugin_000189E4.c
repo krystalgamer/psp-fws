@@ -93,7 +93,19 @@ extern "C" void func_000195C8(V_195C8 *v, E_195C8 *x) {
     v->n = v->n + 1;
 }
 #else
+#if FW_VERSION == 100
+struct E_AA8C { int a[3]; };
+struct V_AA8C { E_AA8C *d; int n; int cap; };
+
+extern "C" void func_000195C8(V_AA8C *v, E_AA8C *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_AA8C *,int))func_0001965C)(v, v->cap + 10);
+    E_AA8C *p = v->d + v->n;
+    if (p) *p = *x;
+    v->n = v->n + 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000195C8);
+#endif
 #endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001965C);

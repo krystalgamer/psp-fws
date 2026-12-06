@@ -1422,7 +1422,27 @@ extern "C" void func_000E1770(V_1770 *v, E_1770 *x) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1770);
 #endif
 
+#if FW_VERSION == 100
+struct PushArr { s32 *data; s32 count; s32 capacity; };
+
+extern "C" void func_000E17F0(void *dst, void *src) {
+    typedef void *T;
+    PushArr *d = (PushArr *) dst;
+    const PushArr *o = (const PushArr *) src;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E17F0);
+#endif
 
 void func_000E1880(struct Unk_func_000E1880_0 *arg0) {
     s32 temp_v0;
