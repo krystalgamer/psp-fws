@@ -53,15 +53,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", func_0001E064);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", func_0001E0C8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", func_0001E12C);
+INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", _ZN16Class_0005D138_2C2Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", func_0001E1A8);
+INCLUDE_ASM("nonmatchings/music_plugin_0001D5F8", _ZN16Class_0005D138_2C1Ev);
 
 Class_0005D138_2::~Class_0005D138_2() {
-    ((Class_0005E098 *) ((u8 *) this + 0x24))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) this + 0x1C))->Class_0005E088::~Class_0005E088();
-    ((Class_0005E098 *) ((u8 *) this + 0x14))->Class_0005E098::~Class_0005E098();
-    ((Class_0005E088 *) ((u8 *) this + 0xC))->Class_0005E088::~Class_0005E088();
 }
 
 s32 *func_0001E318(void) {

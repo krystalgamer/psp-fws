@@ -9,10 +9,10 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-extern "C" void func_0001E1A8(s32 **);
+extern "C" void _ZN16Class_0005D138_2C1Ev(s32 **);
 extern "C" s32 func_0001E554(s32 arg0, s32 arg1) {
     if (arg1 == 0xFFFF && arg0 == 1) {
-        func_0001E1A8((s32 **)&D_00062058);
+        _ZN16Class_0005D138_2C1Ev((s32 **)&D_00062058);
     }
     if (arg1 == 0xFFFF && arg0 == 0) {
         _ZN16Class_0005D138_2D1Ev((s32 **)&D_00062058);
