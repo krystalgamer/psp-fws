@@ -144,7 +144,27 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #if FW_VERSION < 271
 #endif
 
+#if FW_VERSION == 100
+class SuViewHost {
+public:
+    virtual ~SuViewHost();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+};
+
+void Class_0001FC80::LoadTexture() {
+    unk18 = 0;
+    tex = ((SuViewHost *) M2C_FIELD(owner, s32 *, 0x1C))->GetView()->GetTexture("icon_loading");
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC8011LoadTextureEv);
+#endif
 
 #if FW_VERSION < 282
 void func_0000EB30(void *arg0, s32 arg1) {
