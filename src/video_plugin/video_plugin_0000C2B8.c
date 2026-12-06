@@ -1014,7 +1014,29 @@ void func_000105D0(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010608);
 
+#if FW_VERSION == 100
+extern "C" void func_000107FC(s32);
+extern s32 D_00045A7C;
+struct VX107 { virtual ~VX107(); };
+extern "C" void func_00010768(void) {
+    s32 p = D_00045A8C;
+    if (p != 0) {
+        func_000107FC(p);
+        operator delete((void *)p);
+        D_00045A8C = 0;
+    }
+    VX107 *v = (VX107 *)D_00045A80;
+    if (__builtin_expect(v != 0, 0)) {
+        delete v;
+        D_00045A80 = 0;
+    }
+    D_00045A7C = 0;
+    D_00045A84 = 0;
+    D_00045A88 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010768);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000107FC);
 
@@ -2052,7 +2074,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015B90);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015D6C);
 
+#if FW_VERSION == 100
+extern u8 D_00045B20;
+struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88; };
+extern "C" void func_00015E88(s32 a0, s32 b, M2C_UNK c, M2C_UNK d) {
+    T15 *t = (T15 *)a0;
+    func_00014684((s32)t, (s32)&D_00045B20, (s32)&D_00045B20);
+    if (t->m3C != 0) t->m3C->SetFocus(0, 0);
+    paf::PhWidget *w = t->m88;
+    if (__builtin_expect(w != 0, 0)) {
+        *((u8 *)w + 0x1FE) = 0;
+        *((u8 *)w + 0x1FF) = 0;
+        w->UpdateCameras();
+        t->m88->KillTimerCB(0x1000003);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015E88);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00015F14);
 
@@ -2507,7 +2546,16 @@ s32 func_00017A58(s32 *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00017A90);
 
+#if FW_VERSION == 100
+struct S28 { s32 w[10]; };
+extern "C" s32 func_0000CCD8(s32, s32, s32, s32, s32, S28);
+extern "C" s32 func_00017B14(s32 *a, s32 b, s32 c, s32 d, s32 e, S28 s) {
+    if (*a != 0) return func_0000CCD8(*a, b, c, d, e, s);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00017B14);
+#endif
 
 s32 func_00017B94(s32 arg0, s32 arg1) {
     s32 temp_v0;
@@ -2695,9 +2743,37 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000183E0);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00018454);
 
+#if FW_VERSION == 100
+struct Z18 { s32 w0, w4, w8, wC; };
+struct X18 { s32 w[10]; };
+struct O18 { s32 a, b, c, d, e, f, g; };
+extern "C" s32 func_00018550(s32 *t, O18 *o) {
+    s32 q, p;
+    Z18 z; X18 x;
+    s32 r = func_0000D1FC(*t, (s32)&p, (s32)&q, (s32)&z, (s32)&x);
+    if (r == 0) {
+        o->a = z.w8; o->b = z.wC; o->c = x.w[0]; o->d = x.w[2]; o->e = x.w[4]; o->f = x.w[6]; o->g = x.w[8];
+        return 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00018550);
+#endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000185D0(s32 *t) {
+    O18 buf;
+    s32 m = *t;
+    if (m == 0) return 2;
+    if (func_000183E0(t, 4) == 0) { func_0000F420(m); return 2; }
+    s32 r = func_00018550(t, &buf);
+    if (r != 0) return r;
+    return func_00018454(t, 4, &buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000185D0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042BDC);
 
@@ -2978,7 +3054,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001AAC8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001ABF4);
 
+#if FW_VERSION == 100
+struct T1A { s32 m0, m4, m8, mC; S28 s; };
+struct B1A { u8 pad[0x28]; s32 *m28; };
+extern "C" s32 func_0001AE4C(void *tt, void *bb) { T1A *t = (T1A *)tt; B1A *b = (B1A *)bb;
+    return func_00017B14(b->m28, t->m0, t->m4, t->m8, t->mC, t->s);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001AE4C);
+#endif
 
 void func_0001AECC(s32 *arg0, void *arg1) {
     func_00017C0C(M2C_FIELD(arg1, s32 **, 0x28), *arg0);

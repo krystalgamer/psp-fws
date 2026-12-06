@@ -255,7 +255,21 @@ void func_00029C38(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029C78);
 
+#if FW_VERSION == 100
+extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+extern "C" s32 func_00029CE8(s32 t, s32 name) {
+    PsLL *arr = (PsLL *)(t + 0x124);
+    s32 i;
+    s32 r;
+    for (i = 0; i < arr->count; i++) {
+        r = ((s32 (*)(PsLL *, s32))func_0002AA78)(arr, i);
+        if (sce_paf_private_memcmp((void *)(r + 0x2C), (void *)name, 5) == 0) return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029CE8);
+#endif
 
 void func_00029D74(s32 arg0) {
     s32 **temp_s1;
