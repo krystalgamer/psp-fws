@@ -37,7 +37,7 @@ void Arr_0001E224::Clear() {
 }
 
 // symbol: func_0001E278
-PhPArrIt PhPArrErase2(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+PhPArrIt func_0001E278(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
     typedef void *T;
     PhPArrIt b(a->data);
     s32 l = last - b;
@@ -72,7 +72,7 @@ void Arr_0001E364::Clear() {
 }
 
 // symbol: func_0001E3B8
-PhPArrIt PhPArrErase3(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+PhPArrIt func_0001E3B8(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
     typedef void *T;
     PhPArrIt b(a->data);
     s32 l = last - b;
@@ -243,7 +243,7 @@ Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001CF2C);
 
 // symbol: func_0001D1F4
-void PhSortItems(PhSortOwner *o) {
+void func_0001D1F4(PhSortOwner *o) {
     Arr_0001E1E4 *arr = &o->items;
     u32 n = arr->count;
 
@@ -252,7 +252,7 @@ void PhSortItems(PhSortOwner *o) {
         for (u32 i = 0; i < n; i++) {
             tmp[i] = o->items.At(i);
         }
-        sce_paf_private_qsort(tmp, n, 4, (s32 (*)(const void *, const void *)) PhCompareKeys);
+        sce_paf_private_qsort(tmp, n, 4, (s32 (*)(const void *, const void *)) func_0001D3F8);
         arr->Clear();
         for (u32 i = 0; i < n; i++) {
             func_0001E4A4((PArr_00018B30 *) arr, (const s32 *) &tmp[i]);
@@ -265,7 +265,7 @@ void PhSortItems(PhSortOwner *o) {
 Str_0000389C PhMid(const Str_0000389C *s, s32 pos, s32 n) __asm__("func_0000394C");
 
 /* (folder number, file number) parsed from the names */
-PhSortKey PhGetSortKey(void *o) {
+PhSortKey func_0001EF68(void *o) {
     PhSortItem *it = (PhSortItem *) o;
     Str_0000389C dir = it->Parent()->GetName();
     Str_0000389C a = PhMid(&dir, dir.len - 0x15, 3);
@@ -275,10 +275,10 @@ PhSortKey PhGetSortKey(void *o) {
 }
 
 // symbol: func_0001D3F8
-s32 PhCompareKeys(void **a, void **b) {
+s32 func_0001D3F8(void **a, void **b) {
     void *bo = *b;
-    PhSortKey x = PhGetSortKey(*a);
-    PhSortKey y = PhGetSortKey(bo);
+    PhSortKey x = func_0001EF68(*a);
+    PhSortKey y = func_0001EF68(bo);
 
     if (x.hi < y.hi) {
         return -1;
@@ -357,7 +357,7 @@ u16 PhOrientItem2::GetOrient2() {
 
 // symbol: func_0001D9C8
 
-s32 PhEntryTotal(PhEntryUser *u) {
+s32 func_0001D9C8(PhEntryUser *u) {
     s32 total = PhCountName(u, &((PhNamed *) u->entry->child)->GetName());
     Arr_0001F8C4 list(u->entry->items);
 
@@ -383,7 +383,7 @@ s32 func_0001DBF8(void *arg0) {
 }
 
 // symbol: func_0001DC34
-bool PhEntryAny(PhEntryUser *u) {
+bool func_0001DC34(PhEntryUser *u) {
     if (u->entry != 0) {
         if (func_0001DBF8(((PhNamed *) u->entry->child)->GetName().buf) != 0) {
             return true;
@@ -411,8 +411,8 @@ VStrN func_0001F6A8(PhNamed *o) {
 
 // symbol: func_0001DDE8
 /* -1: no loader, already loaded or failed; 1: the load ran now */
-s32 PhLoadPoll(PhOrientItem2 *o) __asm__("func_0001DDE8");
-s32 PhLoadPoll(PhOrientItem2 *o) {
+extern "C" s32 func_0001DDE8(PhOrientItem2 *o);
+s32 func_0001DDE8(PhOrientItem2 *o) {
     PhLoadState *l = o->info->state;
 
     if (l == NULL) {

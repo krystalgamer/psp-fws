@@ -865,7 +865,7 @@ vec4 func_000045F4(const PhNamedGroup *o) {
 void PhClampImagePos(PhNamedView *o) __asm__("func_00004690");
 /* keep the image widget "<name>..." inside half of the view on both axes */
 void PhClampImagePos(PhNamedView *o) {
-    vec4 lim = PhImageExtentOf(o);
+    vec4 lim = func_000086F0(o);
     char name[0x20];
 
     PhotoStrcpy(name, o->name);
@@ -1214,8 +1214,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001AC60);
 extern const char D_00030474[];
 extern const char D_0003048C[];
 extern const char D_000304F0[];
-void PhViewerBusyText(void *v) __asm__("func_0001B1CC");
-void PhViewerBusyText(void *v) {
+extern "C" void func_0001B1CC(void *v);
+void func_0001B1CC(void *v) {
     PhItem *cur = M2C_FIELD(v, PhItem **, 4);
 
     if (cur->IsBusy() != 2) {
@@ -1266,14 +1266,14 @@ void func_0001B350(void) {
 extern const char D_00030504[];
 extern const char D_00030520[];
 void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
-void PhViewerStep(void *v) __asm__("func_0001B35C");
-void PhViewerStep(void *v) {
+extern "C" void func_0001B35C(void *v);
+void func_0001B35C(void *v) {
     PhItem *cur = M2C_FIELD(v, PhItem **, 4);
 
     if (cur->IsBusy() != 0) {
         return;
     }
-    PhItem *it = PhPrevItem(M2C_FIELD(v, PhItem **, 4));
+    PhItem *it = func_000107EC(M2C_FIELD(v, PhItem **, 4));
     if (it != NULL) {
         PhViewerShow(v, it, 0);
         func_000183B8((struct Unk_D_00031B40 *) v, D_00030504, 0, 1, 0);
@@ -1298,14 +1298,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B35C);
 extern const char D_00030538[];
 extern const char D_00030544[];
 void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
-void PhViewerStepNext(void *v) __asm__("func_0001B4E8");
-void PhViewerStepNext(void *v) {
+extern "C" void func_0001B4E8(void *v);
+void func_0001B4E8(void *v) {
     PhItem *cur = M2C_FIELD(v, PhItem **, 4);
 
     if (cur->IsBusy() != 0) {
         return;
     }
-    PhItem *it = PhNextItem(M2C_FIELD(v, PhItem **, 4));
+    PhItem *it = func_000108FC(M2C_FIELD(v, PhItem **, 4));
     if (it != NULL) {
         PhViewerShow(v, it, 1);
         func_000183B8((struct Unk_D_00031B40 *) v, D_00030538, 0, 1, 0);
@@ -1493,7 +1493,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C924);
 #if FW_VERSION == 100
 // symbol: func_00007974
 extern const char D_000229C8[];
-void PhSaveDone(s32 err, PhSaveReq *r) __asm__("func_00008B50");
+extern "C" void func_00008B50(s32 err, PhSaveReq *r);
 void PhViewerSave(void *v) __asm__("func_00007974");
 void PhViewerSave(void *v) {
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000305F4));
@@ -1531,7 +1531,7 @@ void PhViewerSave(void *v) {
     PhSaveReq *r = new PhSaveReq;
     r->dlg = (vsh::MessageDialog *) dlg;
     r->img = img == M2C_FIELD(v, paf::Image **, 8) ? 0 : img;
-    ifc->Save(img, PhSaveDone, r);
+    ifc->Save(img, func_00008B50, r);
 }
 #endif
 
@@ -1604,11 +1604,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007E50);
 #if FW_VERSION == 100
 // symbol: func_00007EA8
 
-void PhViewerClose(void *v) {
+void func_00007EA8(void *v) {
     if (__builtin_expect(D_00031DE0 != 0, 1)) {
         func_00012108(D_00031DE0, 0);
     }
-    PhViewerSuspend(v, 0.3f);
+    func_000072C0(v, 0.3f);
     if (M2C_FIELD(v, u8 *, 0x1D) != 0) {
         PhViewerUnzoom(v);
     }
@@ -1756,10 +1756,10 @@ void func_0001D0D8(s32 arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_0001D144
-void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000202C0");
+extern "C" void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void PhViewerKey2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0002042C");
-void PhSlideKey(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00015358");
-void PhViewerLayout(void *v) __asm__("func_0001D564");
+extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+extern "C" void func_0001D564(void *v);
 void PhViewerOpenPage(void *v) __asm__("func_0001D144");
 void PhViewerOpenPage(void *v) {
     const char *page = D_00030568;
@@ -1773,16 +1773,16 @@ void PhViewerOpenPage(void *v) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(page);
     if (w != NULL) {
         if (D_00031DE0 != 0) {
-            w->SetCallBack(0x10001, PhSlideKey, 0);
+            w->SetCallBack(0x10001, func_00015358, 0);
         } else {
-            w->SetCallBack(0x10001, PhViewerKey1, 0);
+            w->SetCallBack(0x10001, func_000202C0, 0);
             w->SetCallBack(0x10002, PhViewerKey2, 0);
         }
         M2C_FIELD(w, u32 *, 0x14) |= 0x20;
         w->SetCallBack(0x10006, func_0001F444, 0);
         w->SetCallBack(0x10007, PhStopAndWaitCb, 0);
     }
-    PhViewerLayout(v);
+    func_0001D564(v);
     paf::View *view = (paf::View *) paf::View::Find((const char *) &D_000301E8);
     if (view != NULL) {
         view->PlaySound(D_00022A0C);
@@ -1831,16 +1831,16 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D3FC);
 // symbol: func_0001D564
 extern const char D_000306A4[];
 extern const char D_000306B0[];
-void PhSetArrows(bool lr, bool ud) __asm__("func_0001FCEC");
-void PhViewerLayout(void *v) __asm__("func_0001D564");
-void PhViewerLayout(void *v) {
+extern "C" void func_0001FCEC(bool lr, bool ud);
+extern "C" void func_0001D564(void *v);
+void func_0001D564(void *v) {
     s32 slide = D_00031DE0;
 
     if (__builtin_expect(slide == 0, 0)) {
-        vec4 p = PhImageExtentOf(v);
+        vec4 p = func_000086F0(v);
         bool ud = 0.0f < p.y;
         bool lr = 0.0f < p.x;
-        PhSetArrows((M2C_FIELD(v, u32 *, 0x14) & 1) == 0 ? ud : lr, (M2C_FIELD(v, u32 *, 0x14) & 1) == 0 ? lr : ud);
+        func_0001FCEC((M2C_FIELD(v, u32 *, 0x14) & 1) == 0 ? ud : lr, (M2C_FIELD(v, u32 *, 0x14) & 1) == 0 ? lr : ud);
         paf::PhButton *bt = PHOTO_WIDGET_CAST(paf::PhButton, ((paf::View *) D_00031B30)->FindWidget(D_000306B0));
         if (bt != NULL) {
             func_0001FCA4((paf::PhWidget *) bt, M2C_FIELD(v, s32 *, 0x18) != 2);
@@ -1921,8 +1921,8 @@ void func_00008AF8(s32 arg0) {
 
 // symbol: func_00008B50
 extern const char D_00022A88[];
-void PhSaveDone(s32 err, PhSaveReq *r) __asm__("func_00008B50");
-void PhSaveDone(s32 err, PhSaveReq *r) {
+extern "C" void func_00008B50(s32 err, PhSaveReq *r);
+void func_00008B50(s32 err, PhSaveReq *r) {
     vsh::BusyIcon_Dec();
     if (r->dlg != 0) {
         r->dlg->HideDelete();
@@ -2144,8 +2144,8 @@ extern const char D_00030844[];
 extern const char D_00030864[];
 extern const char D_00030884[];
 #define PH_BUTTON(n) PHOTO_WIDGET_CAST(paf::PhButton, ((paf::View *) D_00031B30)->FindWidget((const char *) &(n)))
-void PhSetArrows(bool lr, bool ud) __asm__("func_0001FCEC");
-void PhSetArrows(bool lr, bool ud) {
+extern "C" void func_0001FCEC(bool lr, bool ud);
+void func_0001FCEC(bool lr, bool ud) {
     paf::PhButton *l = PH_BUTTON(D_00030828);
     paf::PhButton *r = PH_BUTTON(D_00030844);
     paf::PhButton *u = PH_BUTTON(D_00030864);
@@ -2168,7 +2168,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FCEC);
 
 // symbol: func_0001FF2C
 
-void PhSetNoTexture(paf::PhWidget *w) {
+void func_0001FF2C(paf::PhWidget *w) {
     w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
 }
 #else
@@ -2326,7 +2326,7 @@ void func_0000A52C(void *arg0, void **arg1) {
 // symbol: func_0000A584
 extern const char D_00023A44[];
 extern const char D_00023A54[];
-Str_000038CC PhDisplayName(PhNamedFile *f) __asm__("func_0000F110");
+extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
 Str_000038CC PhSizeString(u32 bytes) __asm__("func_00010AAC");
 void PhFolderInfo(void *o) __asm__("func_0000A584");
 void PhFolderInfo(void *o) {
@@ -2335,7 +2335,7 @@ void PhFolderInfo(void *o) {
 
     if (info != NULL) {
         {
-            Str_000038CC s = PhDisplayName(M2C_FIELD(o, PhNamedFile **, 0xC));
+            Str_000038CC s = func_0000F110(M2C_FIELD(o, PhNamedFile **, 0xC));
             info->vfuncB0(&s, 0xC9);
         }
         u32 total = 0;
@@ -2531,9 +2531,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BE68);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BAA4);
 
 // symbol: func_0000BEE8
-void PhShowBusyMsg(void) __asm__("func_0000BEE8");
+extern "C" void func_0000BEE8(void);
 
-void PhShowBusyMsg(void) {
+void func_0000BEE8(void) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00022E94);
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, w);
 
@@ -2662,10 +2662,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C824);
 
 #if FW_VERSION == 100
 // symbol: func_0000C508
-void PhListAttach(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) __asm__("func_0000C508");
+extern "C" void func_0000C508(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list);
 /* attach a (loading) item list to a list widget */
 
-void PhListAttach(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) {
+void func_0000C508(PhListView *v, PhAsyncLoader *items, paf::PhXmList *list) {
     v->list = list;
     list->SetItemType(3, 0xFFFF);
     if (items->IsValid()) {
@@ -2912,9 +2912,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBCC);
 #if FW_VERSION == 100
 // symbol: func_0000CFF4
 /* refresh the list after its items changed: drop the items' objects, redraw from item n */
-void PhListRefresh(PhListView *v, u32 n, bool focus) __asm__("func_0000CFF4");
+extern "C" void func_0000CFF4(PhListView *v, u32 n, bool focus);
 
-void PhListRefresh(PhListView *v, u32 n, bool focus) {
+void func_0000CFF4(PhListView *v, u32 n, bool focus) {
     if (n < v->items->Count()) {
         if (focus) {
             v->list->FocusOut(0.0f);
@@ -3002,7 +3002,7 @@ void func_0000DB98(void *arg0) {
 #if FW_VERSION < 201
 #if FW_VERSION == 100
 // symbol: func_0000DBD0
-void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_000202C0");
+extern "C" void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void PhViewerKey2(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_0002042C");
 void PhListOpenItem(PhListOwner2 *o) __asm__("func_0000DBD0");
 void PhListOpenItem(PhListOwner2 *o) {
@@ -3029,7 +3029,7 @@ void PhListOpenItem(PhListOwner2 *o) {
     }
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_000301C4);
     if (w != NULL) {
-        w->SetCallBack(0x10001, PhViewerKey1, 0);
+        w->SetCallBack(0x10001, func_000202C0, 0);
         w->SetCallBack(0x10002, PhViewerKey2, 0);
     }
 }
@@ -3121,7 +3121,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E974);
 #if FW_VERSION == 100
 // symbol: func_0000ED4C
 
-void PhDeleteDone(s32 r, PhDelReq *q) {
+void func_0000ED4C(s32 r, PhDelReq *q) {
     if (r != -1) {
         return;
     }
@@ -3202,7 +3202,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E904);
 #if FW_VERSION == 103
 // symbol: func_0000F3EC
 
-void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
+void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
     if (o->items->Count() == 0) {
         ((paf::PhWidget *) o->list)->vfunc6C(0x30, 4);
         Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023FE0, -1));
@@ -3342,9 +3342,9 @@ void *func_00012DE4(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010424);
 
 // symbol: func_000104AC
-paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) __asm__("func_000104AC");
+extern "C" paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
 
-paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) {
+paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill) {
     if (w == 0 || h == 0) {
         return paf::ImageExtent(0, 0);
     }
@@ -3366,8 +3366,8 @@ static inline s32 PhIsEmptyDate(const Str_0000389C *s) {
 static inline bool PhIsEmptyDate2(const Str_0000389C *s) {
     return PhStrEq(s->buf, (const char *) &D_0002FCC8);
 }
-Str_000038CC PhExifDate(const Str_0000389C *s) __asm__("func_00010548");
-Str_000038CC PhExifDate(const Str_0000389C *s) {
+extern "C" Str_000038CC func_00010548(const Str_0000389C *s);
+Str_000038CC func_00010548(const Str_0000389C *s) {
     if (PhIsEmptyDate2(s)) {
         Str_0000389C t(*s);
         return func_000101C4((const char *const *) &t.buf);
@@ -3392,14 +3392,14 @@ Str_000038CC PhExifDate(const Str_0000389C *s) {
     t.hour = sce_paf_private_atoi(h.buf);
     t.minute = sce_paf_private_atoi(mi.buf);
     t.second = sce_paf_private_atoi(se.buf);
-    return PhFormatDate(&t);
+    return func_000205C0(&t);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 // symbol: func_000205C0
 
-Str_000038CC PhFormatDate(const PhDateTime *p) {
+Str_000038CC func_000205C0(const PhDateTime *p) {
     PhDateTime t = *p;
     paf::DateTime d(t.year, t.month, t.day, t.hour, t.minute, t.second, 0);
     u16 buf[32];
@@ -3442,9 +3442,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010AAC);
 
 // symbol: func_00010AFC
 extern const char D_00023A54[];
-Str_000038CC PhIntToStr(s32 v) __asm__("func_00010AFC");
+extern "C" Str_000038CC func_00010AFC(s32 v);
 
-Str_000038CC PhIntToStr(s32 v) {
+Str_000038CC func_00010AFC(s32 v) {
     char buf[0x10];
 
     sce_paf_private_sprintf(buf, D_00023A54, v);
@@ -5223,14 +5223,14 @@ void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items) {
 // symbol: func_0000E2CC
 extern char D_00023FA4[];
 extern char D_00023FB8[];
-void PhListOpen(PhListOwner2 *o, PhAsyncLoader *items, bool slide) __asm__("func_0000E2CC");
-void PhListOpen(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
+extern "C" void func_0000E2CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide);
+void func_0000E2CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
     ((paf::View *) D_00031B30)->PageOpen(D_00023FA4, 0, 0);
     ((paf::View *) D_00031B30)->PageActivate(D_00023FA4);
     paf::PhWidget *lw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00023FB8);
     paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, lw);
     if (list != NULL) {
-        PhListAttach((PhListView *) o, items, list);
+        func_0000C508((PhListView *) o, items, list);
     }
     if (o->items->Count() == 0) {
         o->list->SetItemNum(1);
@@ -5290,7 +5290,7 @@ void PhListClose(PhListOwner2 *o, bool anim) {
 }
 
 // symbol: func_0000F3EC
-void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
+void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
     if (o->items->Count() == 0) {
         ((paf::PhWidget *) o->list)->vfunc6C(0x30, 4);
         Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023FE0, -1));
@@ -5303,14 +5303,14 @@ void PhListEvent(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
 
 // symbol: func_0000E7CC
 extern char D_00023FD4[];
-void PhListReopen(PhListOwner2 *o, PhAsyncLoader *items, bool slide) __asm__("func_0000E7CC");
-void PhListReopen(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
+extern "C" void func_0000E7CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide);
+void func_0000E7CC(PhListOwner2 *o, PhAsyncLoader *items, bool slide) {
     ((paf::View *) D_00031B30)->PageOpen((const char *) &D_00023FC4, 0, 0);
     ((paf::View *) D_00031B30)->PageActivate((const char *) &D_00023FC4);
     paf::PhWidget *lw = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00023FD4);
     paf::PhXmList *list = PHOTO_WIDGET_CAST(paf::PhXmList, lw);
     if (list != NULL) {
-        PhListAttach((PhListView *) o, items, list);
+        func_0000C508((PhListView *) o, items, list);
     }
     paf::PhHandler *w = (paf::PhHandler *) ((paf::View *) D_00031B30)->FindWidget((const char *) &D_00023FC4);
     if (w != NULL) {
@@ -5361,14 +5361,14 @@ public:
     virtual ~PhSubList();
 };
 void PhListDefault(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000CE48");
-void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) __asm__("func_0000F8C8");
-void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) {
+extern "C" void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c);
+void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
     PhItem *it = func_0000EE48(o);
 
     if (it != NULL && it->IsBusy() == 1) {
         PhSubList *s = new PhSubList((s32) o);
         D_00031B3C = s;
-        PhListOpen((PhListOwner2 *) s, (PhAsyncLoader *) it, true);
+        func_0000E2CC((PhListOwner2 *) s, (PhAsyncLoader *) it, true);
     } else {
         PhListDefault(o, a, b, c);
     }
@@ -5383,7 +5383,7 @@ void PhListEnter(PhListOwner2 *o, s32 a, s32 b, s32 c) {
 
 void PhOpenInfo(void) {
     if (D_00031B40 != NULL) {
-        PhViewerSuspend(D_00031B40, 0.0f);
+        func_000072C0(D_00031B40, 0.0f);
     }
     if (__builtin_expect(D_00031DE0 != 0, 1)) {
         func_00012108(D_00031DE0, 0);
@@ -5411,7 +5411,7 @@ void func_00020250(void *p) {
 }
 
 // symbol: func_000202C0
-void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 type = M2C_FIELD(e, u32 *, 8);
 
     if ((type >> 8) & 0x80) {
@@ -5426,7 +5426,7 @@ void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     case 5:
     case 6:
         if (D_00031B40 != NULL) {
-            PhViewerClose(D_00031B40);
+            func_00007EA8(D_00031B40);
         }
         break;
     case 29:
@@ -5439,7 +5439,7 @@ void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
             if (M2C_FIELD(D_00031B40, u8 *, 0x3C) != 0) {
                 func_00017AD4((struct Unk_func_00017AD4_0 *) D_00031B40, 0);
             } else {
-                PhViewerStep(D_00031B40);
+                func_0001B35C(D_00031B40);
             }
         }
         break;
@@ -5448,7 +5448,7 @@ void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
             if (M2C_FIELD(D_00031B40, u8 *, 0x3C) != 0) {
                 func_00017AD4((struct Unk_func_00017AD4_0 *) D_00031B40, 1);
             } else {
-                PhViewerStepNext(D_00031B40);
+                func_0001B4E8(D_00031B40);
             }
         }
         break;
@@ -5460,12 +5460,12 @@ void PhViewerKey1(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         break;
     case 82:
         if (D_00031B40 != NULL) {
-            PhViewerStepNext(D_00031B40);
+            func_0001B4E8(D_00031B40);
         }
         break;
     case 83:
         if (D_00031B40 != NULL) {
-            PhViewerStep(D_00031B40);
+            func_0001B35C(D_00031B40);
         }
         break;
     }
@@ -5547,8 +5547,8 @@ Str_000038CC func_000101C4(const char *const *s) {
 // symbol: func_0000F110
 extern const char D_00030A70[];
 extern const char D_00030A94[];
-Str_000038CC PhDisplayName(PhNamedFile *f) __asm__("func_0000F110");
-Str_000038CC PhDisplayName(PhNamedFile *f) {
+extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
+Str_000038CC func_0000F110(PhNamedFile *f) {
     VAlloc a;
     if (f->HasFile() == 0) {
         const u16 *s = scePaf_BB3CBD19(D_00031B30, D_00030A70, -1);
@@ -5582,9 +5582,9 @@ void func_00010424(s32 code, void (*cb)(void)) {
 }
 
 // symbol: func_000104AC
-paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) __asm__("func_000104AC");
+extern "C" paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
 
-paf::ImageExtent PhFitSize(s32 w, s32 h, s32 W, s32 H, bool fill) {
+paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill) {
     if (w == 0 || h == 0) {
         return paf::ImageExtent(0, 0);
     }
@@ -5606,8 +5606,8 @@ static inline s32 PhIsEmptyDate(const Str_0000389C *s) {
 static inline bool PhIsEmptyDate2(const Str_0000389C *s) {
     return PhStrEq(s->buf, (const char *) &D_0002FCC8);
 }
-Str_000038CC PhExifDate(const Str_0000389C *s) __asm__("func_00010548");
-Str_000038CC PhExifDate(const Str_0000389C *s) {
+extern "C" Str_000038CC func_00010548(const Str_0000389C *s);
+Str_000038CC func_00010548(const Str_0000389C *s) {
     if (PhIsEmptyDate2(s)) {
         Str_0000389C t(*s);
         return func_000101C4((const char *const *) &t.buf);
@@ -5632,12 +5632,12 @@ Str_000038CC PhExifDate(const Str_0000389C *s) {
     t.hour = sce_paf_private_atoi(h.buf);
     t.minute = sce_paf_private_atoi(mi.buf);
     t.second = sce_paf_private_atoi(se.buf);
-    return PhFormatDate(&t);
+    return func_000205C0(&t);
 }
 
 // symbol: func_000205C0
 
-Str_000038CC PhFormatDate(const PhDateTime *p) {
+Str_000038CC func_000205C0(const PhDateTime *p) {
     PhDateTime t = *p;
     paf::DateTime d(t.year, t.month, t.day, t.hour, t.minute, t.second, 0);
     u16 buf[32];
@@ -5647,7 +5647,7 @@ Str_000038CC PhFormatDate(const PhDateTime *p) {
 }
 
 // symbol: func_000107EC
-PhItem *PhPrevItem(PhItem *self) {
+PhItem *func_000107EC(PhItem *self) {
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];
     u32 i = 0;
     PhItem *c;
@@ -5679,7 +5679,7 @@ fail:
 }
 
 // symbol: func_000108FC
-PhItem *PhNextItem(PhItem *self) {
+PhItem *func_000108FC(PhItem *self) {
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];
     u32 i = 0;
     PhItem *c;
@@ -5739,9 +5739,9 @@ VWStrC func_00010AAC(u32 bytes) {
 
 // symbol: func_00010AFC
 extern const char D_00023A54[];
-Str_000038CC PhIntToStr(s32 v) __asm__("func_00010AFC");
+extern "C" Str_000038CC func_00010AFC(s32 v);
 
-Str_000038CC PhIntToStr(s32 v) {
+Str_000038CC func_00010AFC(s32 v) {
     char buf[0x10];
 
     sce_paf_private_sprintf(buf, D_00023A54, v);

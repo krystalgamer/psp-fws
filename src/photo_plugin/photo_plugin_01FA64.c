@@ -10,7 +10,7 @@ inline Class_00024EC8::~Class_00024EC8() {
 }
 
 // symbol: func_0001FA64_v100
-Str_0000389C PhImgItemName(PhImgItem *it) {
+Str_0000389C func_0001FA64_v100(PhImgItem *it) {
     if (it->entry != 0 && it->entry->unk20 == 0) {
         return it->entry->GetName();
     }
@@ -35,7 +35,7 @@ Class_000250D0::~Class_000250D0() {
 INCLUDE_ASM("nonmatchings/photo_plugin_01FA64", func_0001FD28);
 
 // symbol: func_0001FFE4
-u32 PhReadIfd(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
+u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
     const u8 *p = base + off;
     s32 n = func_00020738(p, 2, big);
     s32 i;

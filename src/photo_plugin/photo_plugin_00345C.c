@@ -161,11 +161,11 @@ void func_00003BA4(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00003C40);
 
 // symbol: func_00003F04
-void PhViewerRelayout(void *v, s32 kind, s32 dir) __asm__("func_00007FE0");
+extern "C" void func_00007FE0(void *v, s32 kind, s32 dir);
 s32 PhViewerInit() __asm__("func_0001B7B4");
-void PhViewerBusyText(void *v) __asm__("func_0001B1CC");
-void PhViewerKind1(void *v) __asm__("func_0001A988");
-void PhViewerKind2(void *v) __asm__("func_00005534");
+extern "C" void func_0001B1CC(void *v);
+extern "C" void func_0001A988(void *v);
+extern "C" void func_00005534(void *v);
 void PhViewerShow(void *v, PhItem *it, s32 dir) __asm__("func_00003F04");
 void PhViewerShow(void *v, PhItem *it, s32 dir) {
     PhItem *cur;
@@ -193,14 +193,14 @@ void PhViewerShow(void *v, PhItem *it, s32 dir) {
     M2C_FIELD(v, PhItem **, 4) = it;
     func_0001C81C((struct Unk_func_0001BDB4_0 *) v);
     kind = it->IsBusy();
-    PhViewerRelayout(v, kind, d);
+    func_00007FE0(v, kind, d);
     func_00007BF0(v);
     if (kind == 0) {
-        PhViewerKind2(v);
+        func_00005534(v);
     } else if (kind == 1) {
-        PhViewerKind1(v);
+        func_0001A988(v);
     } else if (kind == 2) {
-        PhViewerBusyText(v);
+        func_0001B1CC(v);
     }
 }
 
@@ -208,7 +208,7 @@ void PhViewerShow(void *v, PhItem *it, s32 dir) {
 void PhViewerBack(void **v) {
     void *l = v[1];
 
-    PhViewerPrepare(v);
+    func_00003C40(v);
     PhListFocus3((s32) l, 0, 1);
 }
 

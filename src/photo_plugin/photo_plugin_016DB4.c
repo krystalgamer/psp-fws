@@ -7,7 +7,7 @@
 /* 1.00: the int-map/EXIF reader is an object of its own, built without -fgcse (17114/171A0 only match so) */
 #if FW_VERSION == 100
 // symbol: func_0002BF84
-PhExif *PhExifLoad(const char *path) {
+PhExif *func_0002BF84(const char *path) {
     void *fp = sce_paf_private_fopen(path, "rb");
     PhExif *exif;
 
@@ -329,7 +329,7 @@ PhMapVal *&PhMapIndex(PhIntMap *m, const s32 &key) {
     }
     PhIntMapPair kv;
     kv.key = key;
-    return PhMapInsert(m, &kv).it.Value();
+    return func_000179C8(m, &kv).it.Value();
 }
 #endif
 
@@ -428,9 +428,9 @@ s32 *func_0002CE1C(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_000179C8
-PhMapInsertResult PhMapInsert(PhIntMap *m, const void *kv) {
+PhMapInsertResult func_000179C8(PhIntMap *m, const void *kv) {
     bool inserted;
-    PhMapIt it = PhMapInsertNode(m, kv, &inserted);
+    PhMapIt it = func_0002CF10(m, kv, &inserted);
 
     return PhMapInsertResult(it, inserted);
 }

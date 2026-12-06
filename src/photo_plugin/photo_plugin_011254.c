@@ -6,7 +6,7 @@
 
 #if FW_VERSION == 100
 // symbol: func_00012A88
-PhPArrIt PhPArrErase(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
+PhPArrIt func_00012A88(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
     typedef void *T;
     PhPArrIt b(a->data);
     s32 l = last - b;
@@ -553,7 +553,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012DD4);
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00013074);
 
 // symbol: func_000225C8
-void PhArrOwnerDtor2(PhArrOwner *o) {
+void func_000225C8(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
     o->arr.Clear();
@@ -569,9 +569,9 @@ void PhArrOwnerDtor(PhArrOwner *o) {
 }
 
 // symbol: func_00022604
-void PhSlideKey(paf::PhWidget *w, paf::PhEvent *e, void *arg) __asm__("func_00015358");
+extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void PhSlideTick(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) __asm__("func_00024C30");
-void PhSlideLoadConfig(void *s) __asm__("func_00021A70");
+extern "C" void func_00021A70(void *s);
 s32 PhSlideStart(void *s, s32 item) __asm__("func_00022604");
 s32 PhSlideStart(void *s, s32 item) {
     if (__builtin_expect(item == 0, 0)) {
@@ -587,11 +587,11 @@ s32 PhSlideStart(void *s, s32 item) {
         D_00031B40 = (struct Unk_D_00031B40 *) v;
         func_00003BA4((s32) v, item);
     }
-    PhSlideLoadConfig(s);
+    func_00021A70(s);
     func_00021004((s32) s);
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030C74);
     if (w != NULL) {
-        w->SetCallBack(0x10001, PhSlideKey, 0);
+        w->SetCallBack(0x10001, func_00015358, 0);
     }
     PhSetAnalog((s32) D_00031B40, false);
     if (w != NULL) {
@@ -639,7 +639,7 @@ void PhSlideStop(PhListModel *s, s32 item) {
             item = (s32) s->items.At(PhSlideIndexOf(s, cur) + 1);
         }
         if (item != 0) {
-            PhViewerPrepare(D_00031B40);
+            func_00003C40(D_00031B40);
             PhListFocus3(item, 0, 1);
         } else {
             PhViewerBack((void **) D_00031B40);
@@ -711,7 +711,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023834);
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00023A5C);
 
 // symbol: func_00023E24
-void PhSlideOut1(void) {
+void func_00023E24(void) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
 
     if (w == NULL) {
@@ -723,7 +723,7 @@ void PhSlideOut1(void) {
 }
 
 // symbol: func_00023F14
-void PhSlideOut0(void) {
+void func_00023F14(void) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030CD8);
 
     if (w == NULL) {
@@ -753,7 +753,7 @@ void func_00024760(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00015358);
 
 // symbol: func_000248FC
-void PhFadeTo(s32 idx, float t) {
+void func_000248FC(s32 idx, float t) {
     paf::PhWidget *w = (paf::PhWidget *) ((paf::View *) D_00031B30)->FindWidget(D_00030F88);
 
     if (w == 0) {
@@ -878,7 +878,7 @@ void func_00025968(void) {
 // symbol: func_00025984
 void PhPlaneListInit(PhPlaneList *o) {
     o->plane = PhGetPlane(o->unk4, 0);
-    o->list = PhNewList(o->plane, 0x34, 0x34, 0, (void *) PhListCb16250, o, 1);
+    o->list = PhNewList(o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00016250);
