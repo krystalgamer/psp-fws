@@ -2884,8 +2884,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00004AFC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00016CEC(s32 arg0, s32 arg1) {
-    func_000168F8(arg0, arg1, 0x80040A06);
+s32 func_00016CEC(s32 arg0, s32 arg1) {
+    return func_000168F8(arg0, arg1, 0x80040A06);
 }
 #endif
 
@@ -3026,8 +3026,8 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_000062D0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00017BA8(s32 arg0, s32 arg1) {
-    func_00016CEC(arg0, arg1);
+s32 func_00017BA8(s32 arg0, s32 arg1) {
+    return func_00016CEC(arg0, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_00017BC4);
