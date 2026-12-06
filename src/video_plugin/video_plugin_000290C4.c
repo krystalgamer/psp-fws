@@ -543,14 +543,14 @@ extern "C" void func_0002A73C(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
-    __asm__("" : "+r"(n));
-    register PsLN *h __asm__("$2") = l->head;
+    __asm__("" : "+r"(n)); /* stand-in */
+    register PsLN *h __asm__("$2") = l->head; /* stand-in */
     n->v = v;
     if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h;
+        register PsLN *t __asm__("$3") = h; /* stand-in */
         PsLN *x = h->next;
         if (x) {
-            register PsLN *c __asm__("$4") = x;
+            register PsLN *c __asm__("$4") = x; /* stand-in */
             do { x = c->next; t = c; c = x; } while (x);
         }
         t->next = n;
@@ -558,8 +558,8 @@ extern "C" void func_0002A73C(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1;
-    __asm__("" : "+r"(q), "+r"(k));
+    register s32 k __asm__("$3") = q + 1; /* stand-in */
+    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
     l->count = k;
 }
 #else
@@ -593,7 +593,7 @@ extern "C" s32 func_0002A810_a(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TMpsInfo*]", (s32 *) s_0002A810b, 0x53, (s32 *) s_0002A810c);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head;
+    register PsLN *n __asm__("$2") = l->head; /* stand-in */
     PsLN *p = n;
     c = n->next;
     if (i == 0) {
@@ -623,14 +623,14 @@ extern "C" void func_0002A8E0(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
-    __asm__("" : "+r"(n));
-    register PsLN *h __asm__("$2") = l->head;
+    __asm__("" : "+r"(n)); /* stand-in */
+    register PsLN *h __asm__("$2") = l->head; /* stand-in */
     n->v = v;
     if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h;
+        register PsLN *t __asm__("$3") = h; /* stand-in */
         PsLN *x = h->next;
         if (x) {
-            register PsLN *c __asm__("$4") = x;
+            register PsLN *c __asm__("$4") = x; /* stand-in */
             do { x = c->next; t = c; c = x; } while (x);
         }
         t->next = n;
@@ -638,8 +638,8 @@ extern "C" void func_0002A8E0(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1;
-    __asm__("" : "+r"(q), "+r"(k));
+    register s32 k __asm__("$3") = q + 1; /* stand-in */
+    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
     l->count = k;
 }
 #else
@@ -679,14 +679,14 @@ extern "C" void func_0002A9F4(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
-    __asm__("" : "+r"(n));
-    register PsLN *h __asm__("$2") = l->head;
+    __asm__("" : "+r"(n)); /* stand-in */
+    register PsLN *h __asm__("$2") = l->head; /* stand-in */
     n->v = v;
     if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h;
+        register PsLN *t __asm__("$3") = h; /* stand-in */
         PsLN *x = h->next;
         if (x) {
-            register PsLN *c __asm__("$4") = x;
+            register PsLN *c __asm__("$4") = x; /* stand-in */
             do { x = c->next; t = c; c = x; } while (x);
         }
         t->next = n;
@@ -694,8 +694,8 @@ extern "C" void func_0002A9F4(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1;
-    __asm__("" : "+r"(q), "+r"(k));
+    register s32 k __asm__("$3") = q + 1; /* stand-in */
+    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
     l->count = k;
 }
 #else
@@ -729,7 +729,7 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TClip*]", (s32 *) s_0002AAC8b, 0x53, (s32 *) s_0002AAC8c);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head;
+    register PsLN *n __asm__("$2") = l->head; /* stand-in */
     PsLN *p = n;
     c = n->next;
     if (i == 0) {
@@ -766,7 +766,7 @@ extern "C" s32 func_0002AB98_a(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TPlayList*]", (s32 *) s_0002AB98b, 0x53, (s32 *) s_0002AB98c);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head;
+    register PsLN *n __asm__("$2") = l->head; /* stand-in */
     PsLN *p = n;
     c = n->next;
     if (i == 0) {
@@ -796,14 +796,14 @@ extern "C" void func_0002AC68(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
-    __asm__("" : "+r"(n));
-    register PsLN *h __asm__("$2") = l->head;
+    __asm__("" : "+r"(n)); /* stand-in */
+    register PsLN *h __asm__("$2") = l->head; /* stand-in */
     n->v = v;
     if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h;
+        register PsLN *t __asm__("$3") = h; /* stand-in */
         PsLN *x = h->next;
         if (x) {
-            register PsLN *c __asm__("$4") = x;
+            register PsLN *c __asm__("$4") = x; /* stand-in */
             do { x = c->next; t = c; c = x; } while (x);
         }
         t->next = n;
@@ -811,8 +811,8 @@ extern "C" void func_0002AC68(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1;
-    __asm__("" : "+r"(q), "+r"(k));
+    register s32 k __asm__("$3") = q + 1; /* stand-in */
+    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
     l->count = k;
 }
 #else
@@ -835,7 +835,7 @@ extern "C" s32 func_0002ACFC_a(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvSequenceInfo_Stream*]", (s32 *) s_0002ACFCb, 0x53, (s32 *) s_0002ACFCc);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head;
+    register PsLN *n __asm__("$2") = l->head; /* stand-in */
     PsLN *p = n;
     c = n->next;
     if (i == 0) {
@@ -865,14 +865,14 @@ extern "C" void func_0002ADCC(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
-    __asm__("" : "+r"(n));
-    register PsLN *h __asm__("$2") = l->head;
+    __asm__("" : "+r"(n)); /* stand-in */
+    register PsLN *h __asm__("$2") = l->head; /* stand-in */
     n->v = v;
     if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h;
+        register PsLN *t __asm__("$3") = h; /* stand-in */
         PsLN *x = h->next;
         if (x) {
-            register PsLN *c __asm__("$4") = x;
+            register PsLN *c __asm__("$4") = x; /* stand-in */
             do { x = c->next; t = c; c = x; } while (x);
         }
         t->next = n;
@@ -880,8 +880,8 @@ extern "C" void func_0002ADCC(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1;
-    __asm__("" : "+r"(q), "+r"(k));
+    register s32 k __asm__("$3") = q + 1; /* stand-in */
+    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
     l->count = k;
 }
 #else
@@ -901,7 +901,7 @@ extern "C" s32 func_0002AE50_a(PsLL *l, s32 i) {
         func_0002C76C((s32 *) D_00043EE4, (s32 *) s_0002AE50b, 0x53, (s32 *) s_0002AE50c);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head;
+    register PsLN *n __asm__("$2") = l->head; /* stand-in */
     PsLN *p = n;
     c = n->next;
     if (i == 0) {
@@ -941,14 +941,14 @@ extern "C" void func_0002AF60(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
-    __asm__("" : "+r"(n));
-    register PsLN *h __asm__("$2") = l->head;
+    __asm__("" : "+r"(n)); /* stand-in */
+    register PsLN *h __asm__("$2") = l->head; /* stand-in */
     n->v = v;
     if (__builtin_expect(h != 0, 0)) {
-        register PsLN *t __asm__("$3") = h;
+        register PsLN *t __asm__("$3") = h; /* stand-in */
         PsLN *x = h->next;
         if (x) {
-            register PsLN *c __asm__("$4") = x;
+            register PsLN *c __asm__("$4") = x; /* stand-in */
             do { x = c->next; t = c; c = x; } while (x);
         }
         t->next = n;
@@ -956,8 +956,8 @@ extern "C" void func_0002AF60(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1;
-    __asm__("" : "+r"(q), "+r"(k));
+    register s32 k __asm__("$3") = q + 1; /* stand-in */
+    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
     l->count = k;
 }
 #else

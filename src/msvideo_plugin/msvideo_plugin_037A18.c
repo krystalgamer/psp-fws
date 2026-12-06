@@ -121,8 +121,8 @@ extern "C" s32 func_000384CC(s32 **a0, s32 *a1) {
         s32 *p = *a0;
         r = 0;
         a1 = (s32 *)p[2];
-        register s32 x __asm__("$3") = p[0];
-        register s32 y __asm__("$4") = a1[0];
+        register s32 x __asm__("$3") = p[0]; /* stand-in */
+        register s32 y __asm__("$4") = a1[0]; /* stand-in */
         out[0] = x;
         out[1] = y;
         out[2] = a1[1];

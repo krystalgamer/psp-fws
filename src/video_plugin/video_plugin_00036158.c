@@ -68,8 +68,8 @@ void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" s32 func_00036328(char *a0) {
     char *p = a0 + 0x44;
     func_0002C600(p);
-    register s32 one __asm__("$2") = 1;
-    register char *o __asm__("$5") = *(char **)(a0 + 0x40);
+    register s32 one __asm__("$2") = 1; /* stand-in */
+    register char *o __asm__("$5") = *(char **)(a0 + 0x40); /* stand-in */
     a0[0x5D] = one;
     (*(void (**)(char *))(*(char **)o + 0x18))(o);
     func_0002C61C(p);
