@@ -138,7 +138,56 @@ Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(this, s32 *, 0x14) = arg3;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_0003221C);
+extern "C" char D_0005E548[];
+struct S3221C {
+    const void *vptr;
+    s32 unk4;
+    s32 pad8;
+    char *buf;
+    s32 unk10;
+    s32 unk14;
+    u32 len;
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_00031164", func_000322B4);
+extern "C" void func_0003221C(void *dst, void *src) {
+    S3221C *t = (S3221C *) dst;
+    const S3221C *o = (const S3221C *) src;
+    _ZN14Class_0005F628C2Ev(t);
+    t->buf = 0;
+    t->unk4 = 2;
+    t->vptr = D_0005E548;
+    t->unk14 = 0;
+    t->len = 0;
+    t->unk10 = 0;
+    if (o->buf != 0) {
+        t->buf = new char[o->len];
+        if (t->buf != 0) {
+            sce_paf_private_memcpy(t->buf, o->buf, o->len);
+            t->unk10 = o->unk10;
+            t->len = o->len;
+        }
+    }
+    t->unk14 = o->unk14;
+}
+
+extern "C" void func_000322B4(void *dst, s32 src) {
+    S3221C *t = (S3221C *) dst;
+    const S3221C *o = (const S3221C *) src;
+    _ZN14Class_0005F628C2Ev(t);
+    t->buf = 0;
+    t->unk4 = 2;
+    t->vptr = D_0005E548;
+    t->unk14 = 0;
+    t->len = 0;
+    t->unk10 = 0;
+    if (o->buf != 0) {
+        t->buf = new char[o->len];
+        if (t->buf != 0) {
+            sce_paf_private_memcpy(t->buf, o->buf, o->len);
+            t->unk10 = o->unk10;
+            t->len = o->len;
+        }
+    }
+    t->unk14 = o->unk14;
+}
 #endif

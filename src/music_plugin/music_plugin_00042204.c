@@ -70,7 +70,15 @@ extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00042204", func_00042470);
+extern "C" void func_00042470(void *arg0, s32 arg1, s32 arg2) {
+    if (D_000630D8 != 0) {
+        func_0002DC5C(arg0 + 0xC);
+        M2C_FIELD(arg0, void **, 0x1C) = arg2;
+        M2C_FIELD(arg0, void **, 0x20) = arg1;
+        func_0002DA7C(arg0 + 4, D_00061C68);
+        func_0002DC98(arg0 + 0xC);
+    }
+}
 
 void func_000424F4(s32 arg) {
     if (D_000630DC != NULL) {
