@@ -2913,7 +2913,7 @@ void func_00007B20(void);
 void func_00007C50(M2C_UNK **arg0);
 void func_00007C78(M2C_UNK **arg0);
 void func_00007CA0(M2C_UNK **arg0);
-void func_00007E0C(void);
+void func_00007E0C(s32 a, void *self, s32 job, s32 flag);
 void func_00007ED4(void *o);
 void func_00008134(s32 **arg0);
 s32 func_0000819C(s32 a0, s32 a1);

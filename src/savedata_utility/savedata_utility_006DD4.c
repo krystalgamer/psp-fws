@@ -1149,7 +1149,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007848);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 #endif
 
+#if FW_VERSION == 100
+s32 func_0000C370(void *o, u8 flag) {
+    void *q = M2C_FIELD(o, void **, 0x38);
+    void *p = M2C_FIELD(q, void **, 0x38);
+    Class_00025348 *c = M2C_FIELD(q, Class_00025348 **, 0x20);
+    s32 idx;
+    void *obj;
+    s32 job;
+    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    obj = func_00016C7C(c, idx);
+    if (obj == 0) {
+        return 0;
+    }
+    func_0000B978(obj, 2);
+    job = flag ? Job_Start(0, (M2C_UNK *) func_00007B20, o, -1, -1, (M2C_UNK *) func_00007E0C) : Job_Start(0, (M2C_UNK *) func_00007A34, o, -1, -1, (M2C_UNK *) func_00007E0C);
+    func_000126C0(M2C_FIELD(M2C_FIELD(o, void **, 0x38), void **, 0x18), job);
+    M2C_FIELD(obj, s32 *, 0xC) = job;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C370);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C9EC);
@@ -1186,7 +1207,39 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C640);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_00007E0C(s32 a, void *self, s32 job, s32 flag) {
+    void *q;
+    void *p;
+    s32 idx;
+    void *obj;
+    Class_00025348 *c;
+    func_00012714(M2C_FIELD(M2C_FIELD(self, void **, 0x38), void **, 0x18), job, 3);
+    q = M2C_FIELD(self, void **, 0x38);
+    if (M2C_FIELD(q, u8 *, 0x51) != 0) {
+        return;
+    }
+    if (a != 0) {
+        return;
+    }
+    c = M2C_FIELD(q, Class_00025348 **, 0x20);
+    p = M2C_FIELD(q, void **, 0x38);
+    idx = M2C_FIELD(p, s32 *, 0x330) != 0 ? M2C_FIELD(p, s32 *, 0x33C) : -1;
+    obj = func_00016C7C(c, idx);
+    if (obj == 0) {
+        func_0000B978(0, 0x10);
+        return;
+    }
+    if (flag == 0) {
+        func_0000B978(obj, 8);
+    } else {
+        func_0000B978(obj, 0x10);
+    }
+    func_00004318(M2C_FIELD(self, void **, 0x38), (s32) obj);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
