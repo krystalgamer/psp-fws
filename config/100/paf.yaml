@@ -144,7 +144,7 @@ segments:
       - [0x6CE50, c, paf_0C52B8]
       - [0x6D0BC, c, paf_0C52B8b]
       - [0x6D18C, c, paf_0C52B8c]
-      - [0x6FCBC, c, paf_100_IsTimerCB]
+      - [0x6FBF4, c, paf_100_IsTimerCB]
       - [0x6FD20, c, paf_100_6FCA0]
       - [0x74E60, c, paf_000CE480]
       - [0x7C044, c, paf_0D5868]

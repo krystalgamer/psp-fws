@@ -2019,7 +2019,20 @@ extern "C" N13DC8 **func_00013DC8(N13DC8 **ret, L13DC8 *l, N13DC8 **it) {
 Class_000FDF08::~Class_000FDF08() {
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN13PSJSValueListD1Ev);
+PSJSValueList::~PSJSValueList() {
+    PSJSValueListNode *h = head;
+    PSJSValueListNode *n = h->next;
+    while (n != h) {
+        PSJSValueListNode *nx = n->next;
+        if (n->value != 0) {
+            n->value->DecRef();
+        }
+        PSJSHeap::private_free(n);
+        h = head;
+        n = nx;
+    }
+    PSJSHeap::private_free(h);
+}
 
 extern M2C_UNK D_000FE208;
 extern "C" void func_00013FA0(char *t, char *c, int a);

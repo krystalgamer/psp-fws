@@ -606,7 +606,42 @@ s32 paf::PhHandler::HandlePointEvent(paf::PhEvent* cxxp1) {
     return 1;
 }
 
+#if FW_VERSION == 100
+int paf::PhHandler::HandleStateEvent(paf::PhEvent *e) {
+    u32 w = *(u32 *) ((u8 *) e + 4);
+    u32 *flags = (u32 *) ((u8 *) this + 0x10);
+    switch (w & 0xFFFF) {
+    case 0x101:
+        if (((*flags >> 8) & 1) == 0) {
+            *flags |= 0x100;
+            DoCallBack(0x20008, e);
+            w = *(u32 *) ((u8 *) e + 4);
+        }
+        break;
+    case 0x102:
+        if ((*flags >> 8) & 1) {
+            *flags &= ~0x100;
+            DoCallBack(0x20009, e);
+            w = *(u32 *) ((u8 *) e + 4);
+        }
+        break;
+    case 0x103:
+        DoCallBack(0x2000A, e);
+        w = *(u32 *) ((u8 *) e + 4);
+        break;
+    case 0x104:
+        DoCallBack(0x2000B, e);
+        w = *(u32 *) ((u8 *) e + 4);
+        break;
+    }
+    if ((w >> 16) & 1) {
+        *(u32 *) ((u8 *) e + 4) = (w & 0xFFF0FFFF) | 0x20000;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", _ZN3paf9PhHandler16HandleStateEventEPNS_7PhEventE);
+#endif
 
 s32 paf::PhHandler::HandleCommandEvent(paf::PhEvent* cxxp1) {
     s32 arg0 = (s32) this;
@@ -720,5 +755,4 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8c", func_000C84B4);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8c", scePaf_DDA68BE8);
 
-INCLUDE_ASM("nonmatchings/paf_0C52B8c", _ZN3paf9PhHandler11KillTimerCBEi);
 #endif

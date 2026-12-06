@@ -3467,6 +3467,7 @@ public:
     s32 WidgetType();
     s32 HandleFocusSwitchEvent(paf::PhEvent*);
     int HandleFocusOutEvent(paf::PhEvent*);
+    int SetFocus(paf::PhEvent*, bool);
 };
 }
 namespace paf {
@@ -3498,6 +3499,7 @@ public:
     int HandleFocusOutEvent(paf::PhEvent*);
     int HandleFocusEvent(paf::PhEvent*);
     int HandleAnalogEvent(paf::PhEvent*);
+    int HandleStateEvent(paf::PhEvent*);
     int IsCallBack(int);
 };
 }
@@ -3687,6 +3689,7 @@ public:
     s32 LineDown(unsigned int);
     void SetPrivateSurfacePool(paf::SurfacePool*);
     void SetSize(float, float, float);
+    void SetVScroll(paf::PhScroll*);
     void SetSize(const vec4&);
     int SetFontStyle(const PhFontStyle&);
 };
