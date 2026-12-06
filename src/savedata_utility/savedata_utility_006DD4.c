@@ -483,7 +483,31 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00006AC4);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+s32 func_00005DAC(s32 x, s32 y) {
+    s32 fd = func_00013F5C((const char *) x, 0);
+    s32 neg = fd < 0;
+    s32 z = fd == 0;
+    s32 r;
+    if (z | neg) {
+        return fd;
+    }
+    r = func_000008EC(y, 0);
+    if (r < 0) {
+        func_00019DE0(fd);
+        return r;
+    }
+    r = func_00005E90(y, fd, x, 0, 0);
+    if (r < 0) {
+        func_00019DE0(fd);
+        return r;
+    }
+    func_00019DE0(fd);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005DAC);
+#endif
 
 void func_00005E74(void *arg0, s32 arg1) {
     func_00005DAC(M2C_FIELD(arg0, s32 *, 4), arg1);
