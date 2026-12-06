@@ -552,7 +552,7 @@ s32 func_000590D0_v100(s32 *arg0) {
     s32 sp0;
 
     sp0 = 0;
-    if (func_00018CC4((s32)&sp0, *arg0) != 4) {
+    if (func_00018CC4((u32 *)&sp0, *arg0) != 4) {
         func_0004912C(0, 0x80000000, arg0);
     }
     return sp0;

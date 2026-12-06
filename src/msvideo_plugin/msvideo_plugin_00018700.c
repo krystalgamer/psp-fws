@@ -166,12 +166,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018B7C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018BB0);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00018BB0(void *, s32, s32);
+extern "C" s32 func_00018CC4(u32 *out, s32 b) {
+    u8 buf[4];
+    s32 r = func_00018BB0(buf, 4, b);
+    if (r == 4) {
+        *out = (buf[0] << 24) + (buf[1] << 16) + (buf[2] << 8) + buf[3];
+        return 4;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018CC4);
+#endif
 #endif
 
 #if FW_VERSION < 201
 void func_00013E70(s32 arg0) {
+#if FW_VERSION == 100
+    ((void (*)(void))func_00018CC4)();
+#else
     func_00018CC4();
+#endif
 }
 #endif
 

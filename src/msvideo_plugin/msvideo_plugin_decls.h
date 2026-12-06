@@ -6290,7 +6290,11 @@ s32 func_00018794(void);
 s32 func_000189C8(s32 a);
 void func_000189E4(void *arg0);
 void func_00018A14(void *arg0, s32 arg1);
+#if FW_VERSION == 100
+s32 func_00018CC4(u32 *, s32);
+#else
 M2C_UNK func_00018CC4(...);
+#endif
 void func_00018D38(void);
 M2C_UNK func_00018D54(...);
 void func_00018DB0(void);
@@ -6761,7 +6765,8 @@ s32 func_0002A744(void *arg0);
 s32 func_0002A74C(void *arg0);
 s32 func_0002A754(void *arg0);
 M2C_UNK func_0002A87C(s32);
-M2C_UNK func_0002A8E4(s32 *);
+struct Obj2A8E4;
+void func_0002A8E4(Obj2A8E4 *);
 M2C_UNK func_0002AC58(s32);
 M2C_UNK func_0002ACA4(s32);
 void func_0002ADF4(s32 arg0);
@@ -7647,5 +7652,11 @@ public:
 };
 #endif
 
+
+extern void *D_0004E4CC;
+extern s32 D_0004E4D0;
+extern s32 D_0004E4D4;
+
+struct Obj2A8E4 { u8 p0[0xC]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x20]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
 
 #endif

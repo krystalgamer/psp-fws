@@ -634,7 +634,7 @@ s32 func_000294D8(s32 **arg0) {
         *arg0 = temp_v0;
         var_v1 = 2;
         if (temp_v0 != NULL) {
-            func_0002A8E4(temp_v0);
+            func_0002A8E4((Obj2A8E4 *)temp_v0);
             var_v1 = 0;
         }
     }
@@ -978,7 +978,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FC0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_0002A8E4(Obj2A8E4 *s) {
+    sce_paf_private_memset(s, 0, 0x198);
+    s->w10 = 1;
+    s->w14 = 0;
+    s->w28 = 1;
+    s->w2C = 1;
+    s->w34 = 1;
+    s->w38 = 1;
+    s->w44 = 1;
+    s->w48 = 0;
+    s->w6C = 1;
+    s->w70 = 1;
+    s->w78 = 1;
+    s->w7C = 1;
+    s->w84 = 1;
+    s->w194 = -1;
+    s->w0C = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002A8E4);
+#endif
 #endif
 
 #if FW_VERSION == 201
