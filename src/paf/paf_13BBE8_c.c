@@ -4,7 +4,50 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+
+extern u16 D_001A0F78[];
+extern u8 D_001354EC[];
+extern u8 D_00135524[];
+extern u16 D_001355A8[];
+extern "C" u16 func_00101838(u8 *a, u8 n) {
+    u16 r = 0xC8;
+    u8 c;
+    s32 i;
+    s32 cnt;
+    s32 found;
+    u8 *keys;
+    u16 *vals;
+
+    if (n == 0) return r;
+    c = a[n - 1];
+    if (c == 0xDE) {
+        if (n < 2) return r;
+        c = a[n - 2];
+        cnt = 0x12;
+        keys = D_00135524;
+        vals = D_001355A8;
+    } else {
+        cnt = 0x37;
+        keys = D_001354EC;
+        vals = D_001A0F78;
+    }
+    found = 0;
+    for (i = 0; i < cnt; i++) {
+        if (keys[i] == c) {
+            r = vals[i];
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0 && c >= 0x30 && c < 0x3A) {
+        r = func_0010164C(0x10);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00101838);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_001019E0);
 

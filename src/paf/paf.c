@@ -5706,7 +5706,22 @@ extern "C" int func_00014A78(A13C38 *o, float dt) {
 INCLUDE_ASM("nonmatchings/paf", func_00014A78);
 #endif
 
+#if FW_VERSION == 100
+struct RV13C90 { PSJSValueImpl *impl; };
+
+extern "C" void func_00014AD0(char *o, int, int, bool b) {
+    if (b && *(int *) (o + 0x34) == 0) {
+        RV13C90 out;
+        out.impl = 0;
+        PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+        PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), *(PSJSValue *) (o + 0x28), *(int *) (o + 0x2C), *(PSJSValue **) (o + 0x30), (PSJSValue *) &out);
+        register PSJSValueImpl *p __asm__("$3") = out.impl;
+        if (p) p->DecRef();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00014AD0);
+#endif
 
 #if FW_VERSION == 100
 void h14B34(LH11784 *arg0) __asm__("func_00014B34");
