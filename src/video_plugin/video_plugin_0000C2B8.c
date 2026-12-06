@@ -3384,7 +3384,26 @@ void func_0001DB4C(s32 arg0) {
     D_00045B88 = arg0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0001DB58(Class_00043250 *t, u32 flags) {
+    if (flags & 1)
+        func_00036F68((s32)&t->m40);
+    if (flags & 2)
+        func_00028A20((s32)t + 0x178);
+    if (flags & 4)
+        func_00036164((s32)t + 0x200);
+    if (flags & 8)
+        func_000279F0((s32)t + 0x29C);
+    if (flags & 0x10)
+        func_0003563C((s32)t + 0x410);
+    if (flags & 0x20)
+        func_00026F88((s32)t + 0x550);
+    if (flags & 0x40)
+        func_0003A028((s32)t->m764);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001DB58);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001DC44(Class_00043250 *t, s32 a, s32 b, s32 c, s32 d, S40 e) {
