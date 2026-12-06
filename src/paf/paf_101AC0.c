@@ -789,7 +789,7 @@ struct V4 { float x, y, z, w; };
 
 extern "C" void func_00103B0C(char *self);
 void func_00103B0C(char *self) {
-    register char *o __asm__("$7") = *(char **)(self + 4);
+    char *o = *(char **)(self + 4);
     V4 v;
     if (__builtin_expect(o != 0, 0)) {
         v = *(V4 *)(o + 0x210);
@@ -1027,7 +1027,7 @@ extern "C" void func_001047A0(char *arg0, s32 arg1, s32 arg2, float arg3) {
         p = arg0 + 0x7A0;
         break;
     default:
-        register char *vt __asm__("$3") = *(char **)arg0;
+        char *vt = *(char **)arg0;
         (*(void (**)(char *, s32, float))(vt + 0x24))(arg0, arg1, f);
         return;
     }

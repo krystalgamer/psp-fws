@@ -1213,7 +1213,7 @@ extern "C" void func_0003E630(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -1234,7 +1234,7 @@ extern "C" void func_0003E69C(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -1256,7 +1256,7 @@ extern "C" void func_0003E710(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -1277,7 +1277,7 @@ extern "C" void func_0003E77C(void *arg0) {
         s32 c = p[1] - 1;
         p[1] = c;
         if (c <= 0) {
-            register void **vt __asm__("$2") = *(void ***) p;
+            void **vt = *(void ***) p;
             ((void (*)(void *)) vt[1])(p);
         }
     }
@@ -3598,7 +3598,6 @@ extern "C" float func_00045310(char *p) {
         f = *(float *)(*(char **)(p + 0xEC) + 0x54);
         v[1] = f;
     }
-    __asm__ volatile("" : : "r"(v));
     return f;
 }
 #else

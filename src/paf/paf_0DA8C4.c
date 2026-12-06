@@ -205,7 +205,7 @@ extern "C" void func_000814D4(void *arg0) {
         temp_v0 = M2C_FIELD(temp_v1, s32 *, 4) - 1;
         M2C_FIELD(temp_v1, s32 *, 4) = temp_v0;
         if (temp_v0 <= 0) {
-            register void **vt __asm__("$2") = *(void ***) temp_v1;
+            void **vt = *(void ***) temp_v1;
             ((void (*)(void *)) vt[1])(temp_v1);
         }
     }
