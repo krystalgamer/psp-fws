@@ -657,10 +657,10 @@ s32 paf::PhClock::WidgetType() {
 void paf::PhClock::SetFormat(int cxxp1, int cxxp2) {
 }
 
-void _ZN3paf7PhClock7GetTimeERNS0_10datetime_tE(void) {
+void paf::PhClock::GetTime(datetime_t &) {
 }
 
-void _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE(void) {
+void paf::PhClock::SetTime(datetime_t const &) {
 }
 
 void _ZN3paf7PhClockC1EPNS_8PhWidgetE(void) {

@@ -3464,7 +3464,8 @@ class PhClock {
 public:
     struct datetime_t { s16 year, month, day, hour; };
     s32 WidgetType();
-    int GetTime(datetime_t &);
+    void GetTime(datetime_t &);
+    void SetTime(datetime_t const &);
     void SetFormat(int, int);
     void SetShadowRender(paf::PhSRender*);
 };
