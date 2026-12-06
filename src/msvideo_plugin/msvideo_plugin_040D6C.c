@@ -60,8 +60,6 @@ void func_000414F8(u8 *arg0, u32 arg1, s32 arg2) {
     }
 }
 
-struct E5A { u8 f; u8 pad[0x1F]; };
-struct T5A { u8 pad[0xAB8]; E5A *tab; u8 pad2[4]; u32 cnt; };
 
 extern "C" s32 func_0005A548(T5A *t, u32 i) {
     s32 r = 2;

@@ -6092,7 +6092,9 @@ s32 func_00016340(struct Unk_func_00016340_0 *arg0);
 M2C_UNK func_0001636C(s32);
 void func_000163A0(s32 a);
 void func_000163D0(struct Unk_func_000163D0_0 *arg0, M2C_UNK arg1);
-s32 func_000163EC(s32, s32);
+void func_000163EC(s32, s32);
+extern vec4 D_0004DF90;
+extern vec4 D_0004DFA0;
 void func_00016438(s32 arg0);
 void func_0001644C(void);
 void func_00016454(s32 arg0);
@@ -7227,7 +7229,7 @@ M2C_UNK func_0003FA1C(s32);
 #if FW_VERSION == 100
 void func_0003FB3C(s32 *);
 #endif
-void func_0003FBA8(...);
+void func_0003FBA8(void *);
 void func_0003FC30(Unk_func_0003FC30_0 *arg0);
 void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0);
 M2C_UNK func_0003FDAC(s32 *);
@@ -7259,7 +7261,7 @@ void func_00041874(void *arg0);
 void func_0004188C(void *arg0);
 void func_000418A4(void *arg0);
 void func_000418FC(void *arg0);
-void func_00041908(s32 arg0);
+void *func_00041908(s32 arg0);
 void func_00041928(s32 arg0);
 s32 func_00041C08(void *arg0);
 s32 func_00041C34(s32 arg0, struct Unk_func_00041C34_1 *arg1);
@@ -7676,6 +7678,10 @@ public:
 extern void *D_0004E4CC;
 extern s32 D_0004E4D0;
 extern s32 D_0004E4D4;
+
+struct E5A { u8 f; u8 pad[0x1F]; };
+struct T5A { u8 pad[0xAB8]; E5A *tab; u8 pad2[4]; u32 cnt; };
+extern "C" s32 func_0005A548(T5A *, u32);
 
 struct Obj2A8E4 { u8 p0[0xC]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x20]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
 

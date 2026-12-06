@@ -545,65 +545,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_00097E48 {
-public:
-    Class_00097E48();
-    virtual ~Class_00097E48();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00097DF8 is data (vptr = label - 8 + 8) */
-class Class_00097DF8 : public Class_00097E48 {
-public:
-    Class_00097DF8();
-    virtual ~Class_00097DF8();
-};
-#endif
-
-#ifdef __cplusplus
-/* dtor still asm/m2c (not trivial) */
-class Class_00097E58 {
-public:
-    virtual ~Class_00097E58();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00097E08 is data (vptr = label - 8 + 8) */
-class Class_00097E08 : public Class_00097E58 {
-public:
-    virtual ~Class_00097E08();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00097E80 is data (vptr = label - 8 + 8) */
-class Class_00097E80 : public Class_00097E48 {
-public:
-    Class_00097E80();
-    virtual ~Class_00097E80();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00097590 is data (vptr = label - 8 + 8) */
-class Class_00097590 : public Class_00097E80 {
-public:
-    virtual ~Class_00097590();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00097E90 is data (vptr = label - 8 + 8) */
-class Class_00097E90 : public Class_00097E58 {
-public:
-    virtual ~Class_00097E90();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00097EB0 (vptr D_00097EB0) */
 class Class_00097EB0 : public Class_00097CF0 {
 public:
@@ -658,23 +599,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00097F48 is data (vptr = label - 8 + 8) */
-class Class_00097F48 : public Class_00097E48 {
-public:
-    Class_00097F48();
-    virtual ~Class_00097F48();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00097F58 is data (vptr = label - 8 + 8) */
-class Class_00097F58 : public Class_00097E58 {
-public:
-    virtual ~Class_00097F58();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00097F78 (vptr D_00097F78) */
 class Class_00097F78 : public Class_00097CF0 {
 public:
@@ -725,38 +649,6 @@ class Class_00097FC0 : public Class_00097D00 {
 public:
     Class_00097FC0();
     virtual ~Class_00097FC0();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00098068 is data (vptr = label - 8 + 8) */
-class Class_00098068 : public Class_00097E48 {
-public:
-    virtual ~Class_00098068();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00098078 is data (vptr = label - 8 + 8) */
-class Class_00098078 : public Class_00097E58 {
-public:
-    virtual ~Class_00098078();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00098158 is data (vptr = label - 8 + 8) */
-class Class_00098158 : public Class_00097E48 {
-public:
-    virtual ~Class_00098158();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00098168 is data (vptr = label - 8 + 8) */
-class Class_00098168 : public Class_00097E58 {
-public:
-    virtual ~Class_00098168();
 };
 #endif
 
@@ -1317,6 +1209,8 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_0009E618 {
 public:
+    s32 unk4;
+    Class_0009E618();
     virtual ~Class_0009E618();
 };
 #endif
@@ -1325,6 +1219,7 @@ public:
 /* vtable _ZTV14Class_0009C068 is data (vptr = label - 8 + 8) */
 class Class_0009C068 : public Class_0009E618 {
 public:
+    Class_0009C068();
     virtual ~Class_0009C068();
 };
 #endif
@@ -1333,6 +1228,7 @@ public:
 /* vtable _ZTV14Class_0009E628 is data (vptr = label - 8 + 8) */
 class Class_0009E628 : public Class_0009E618 {
 public:
+    Class_0009E628();
     virtual ~Class_0009E628();
 };
 #endif
@@ -1341,6 +1237,7 @@ public:
 /* vtable _ZTV14Class_0009E638 is data (vptr = label - 8 + 8) */
 class Class_0009E638 : public Class_0009E618 {
 public:
+    Class_0009E638();
     virtual ~Class_0009E638();
 };
 #endif
@@ -1349,6 +1246,7 @@ public:
 /* vtable _ZTV14Class_0009E648 is data (vptr = label - 8 + 8) */
 class Class_0009E648 : public Class_0009E618 {
 public:
+    Class_0009E648();
     virtual ~Class_0009E648();
 };
 #endif
@@ -1745,14 +1643,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000A11D0 is data (vptr = label - 8 + 8) */
-class Class_000A11D0 : public Class_00097E80 {
-public:
-    virtual ~Class_000A11D0();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000A12E0 is data (vptr = label - 8 + 8) */
 class Class_000A12E0 : public Class_0009EAF0 {
 public:
@@ -2051,6 +1941,74 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00097E48 : public Class_000A2078 {
+public:
+    Class_00097E48();
+    virtual ~Class_00097E48();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097DF8 is data (vptr = label - 8 + 8) */
+class Class_00097DF8 : public Class_00097E48 {
+public:
+    Class_00097DF8();
+    virtual ~Class_00097DF8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097E80 is data (vptr = label - 8 + 8) */
+class Class_00097E80 : public Class_00097E48 {
+public:
+    Class_00097E80();
+    virtual ~Class_00097E80();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097590 is data (vptr = label - 8 + 8) */
+class Class_00097590 : public Class_00097E80 {
+public:
+    virtual ~Class_00097590();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097F48 is data (vptr = label - 8 + 8) */
+class Class_00097F48 : public Class_00097E48 {
+public:
+    Class_00097F48();
+    virtual ~Class_00097F48();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00098068 is data (vptr = label - 8 + 8) */
+class Class_00098068 : public Class_00097E48 {
+public:
+    virtual ~Class_00098068();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00098158 is data (vptr = label - 8 + 8) */
+class Class_00098158 : public Class_00097E48 {
+public:
+    virtual ~Class_00098158();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000A11D0 is data (vptr = label - 8 + 8) */
+class Class_000A11D0 : public Class_00097E80 {
+public:
+    virtual ~Class_000A11D0();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000A2088 is data (vptr = label - 8 + 8) */
 class Class_000A2088 {
 public:
@@ -2062,6 +2020,54 @@ public:
     Class_000A2088();
     Class_000A2088(s32 arg1);
     virtual ~Class_000A2088();
+};
+#endif
+
+#ifdef __cplusplus
+/* dtor still asm/m2c (not trivial) */
+class Class_00097E58 : public Class_000A2088 {
+public:
+    virtual ~Class_00097E58();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097E08 is data (vptr = label - 8 + 8) */
+class Class_00097E08 : public Class_00097E58 {
+public:
+    virtual ~Class_00097E08();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097E90 is data (vptr = label - 8 + 8) */
+class Class_00097E90 : public Class_00097E58 {
+public:
+    virtual ~Class_00097E90();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00097F58 is data (vptr = label - 8 + 8) */
+class Class_00097F58 : public Class_00097E58 {
+public:
+    virtual ~Class_00097F58();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00098078 is data (vptr = label - 8 + 8) */
+class Class_00098078 : public Class_00097E58 {
+public:
+    virtual ~Class_00098078();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00098168 is data (vptr = label - 8 + 8) */
+class Class_00098168 : public Class_00097E58 {
+public:
+    virtual ~Class_00098168();
 };
 #endif
 
@@ -2588,7 +2594,7 @@ public:
 /* vtable _ZTV14Class_000A2A40 is data (vptr = label - 8 + 8) */
 class Class_000A2A40 : public Class_00097E58 {
 public:
-    u8 pad4[0x20];
+    u8 pad18[0xC];
     s32 unk24;
     virtual ~Class_000A2A40();
 };
@@ -5693,6 +5699,8 @@ struct Class_00097450 {
 };
 struct Class_00097590 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000975D8 {
     void *vptr;
@@ -5837,9 +5845,16 @@ struct Class_00097DD8 {
 };
 struct Class_00097DF8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00097E08 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097E20 {
     void *vptr;
@@ -5849,15 +5864,29 @@ struct Class_00097E30 {
 };
 struct Class_00097E48 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00097E58 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097E80 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00097E90 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097EB0 {
     void *vptr;
@@ -5894,9 +5923,16 @@ struct Class_00097F20 {
 };
 struct Class_00097F48 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00097F58 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00097F78 {
     void *vptr;
@@ -5922,15 +5958,29 @@ struct Class_00097FC0 {
 };
 struct Class_00098068 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00098078 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00098158 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_00098168 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_00098188 {
     void *vptr;
@@ -6096,6 +6146,7 @@ struct Class_0009BCC8 {
 };
 struct Class_0009C068 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0009C078 {
     void *vptr;
@@ -6271,15 +6322,19 @@ struct Class_0009E538_2 {
 };
 struct Class_0009E618 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0009E628 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0009E638 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0009E648 {
     void *vptr;
+    s32 unk4;
 };
 struct Class_0009E658 {
     void *vptr;
@@ -6482,6 +6537,8 @@ struct Class_000A1050 {
 };
 struct Class_000A11D0 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A12E0 {
     void *vptr;
@@ -6792,6 +6849,8 @@ struct Class_000A2370 {
 };
 struct Class_000A23D0 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A2480 {
     void *vptr;
@@ -6836,6 +6895,8 @@ struct Class_000A24F0 {
 };
 struct Class_000A2518 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A25E8 {
     void *vptr;
@@ -6898,35 +6959,70 @@ struct Class_000A29D8 {
 };
 struct Class_000A29F8 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A2A08 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000A2A30 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A2A40 {
     void *vptr;
-    u8 pad4[0x20];
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    u8 pad18[0xC];
     s32 unk24;
 };
 struct Class_000A2A68 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A2A78 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000A2AA0 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A2AA0_2 {
     void *vptr;
+    s32 unk4;
+    s32 unk8;
 };
 struct Class_000A2AB0 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000A2AB0_2 {
     void *vptr;
+    s32 unk4;
+    u8 pad8[0x4];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
 };
 struct Class_000B2AB8 {
     void *vptr;
@@ -7877,6 +7973,7 @@ void _ZN14Class_0009E538C2Ev(struct Unk_func_0004A044_0 *arg0);
 void _ZN14Class_0009E538D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0009E538D1Ev(M2C_UNK **arg0);
 void _ZN14Class_0009E538D2Ev(M2C_UNK **arg0);
+void _ZN14Class_0009E618C2Ev(void *arg0);
 s32 _ZN14Class_0009E618D2Ev(s32);
 void _ZN14Class_0009E628D0Ev(M2C_UNK **arg0);
 void _ZN14Class_0009E628D1Ev(M2C_UNK **arg0);
@@ -8661,8 +8758,6 @@ s32 func_00020F74(struct Unk_func_00020F74_0 *arg0);
 s32 func_00021474(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000214D4(s32, s32);
 s32 func_00021600(struct Unk_func_00021600_0 *arg0, s32 arg1);
-void func_0002177C(struct Unk_func_0002177C_0 *arg0);
-void func_000217B4(struct Unk_func_000217B4_0 *arg0);
 void func_000217EC(M2C_UNK **arg0);
 void func_00021814(M2C_UNK **arg0);
 void func_0002183C(M2C_UNK **arg0);
@@ -9133,22 +9228,16 @@ s32 func_0004DFD4(struct Unk_func_0004D77C_0 *arg0);
 void func_0004E310(M2C_UNK **arg0);
 void func_0004E338(M2C_UNK **arg0);
 void func_0004E360(M2C_UNK **arg0);
-s32 func_0004E4B8(s32);
 s32 func_0004E500(s32);
 s32 func_0004E63C(s32, s32, s32);
-void func_0004E738(struct Unk_func_0004E738_0 *arg0);
 void func_0004E770(M2C_UNK **arg0);
 void func_0004E798(M2C_UNK **arg0);
 void func_0004E7C0(M2C_UNK **arg0);
 s32 func_0004E7F8(struct Unk_func_0004E7F8_0 *arg0);
-void func_0004E808(struct Unk_func_0004E808_0 *arg0);
-void func_0004E840(struct Unk_func_0004E840_0 *arg0);
 void func_0004E878(M2C_UNK **arg0);
 void func_0004E8A0(M2C_UNK **arg0);
 void func_0004E8C8(M2C_UNK **arg0);
 s32 func_0004E900(struct Unk_func_0004E900_0 *arg0);
-void func_0004E980(struct Unk_func_0004E980_0 *arg0);
-void func_0004E9B8(struct Unk_func_0004E9B8_0 *arg0);
 void func_0004E9F0(M2C_UNK **arg0);
 void func_0004EA18(M2C_UNK **arg0);
 void func_0004EA40(M2C_UNK **arg0);

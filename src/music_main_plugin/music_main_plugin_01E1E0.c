@@ -202,16 +202,8 @@ INCLUDE_ASM("nonmatchings/music_main_plugin_01E1E0", func_00021610);
 
 INCLUDE_ASM("nonmatchings/music_main_plugin_01E1E0", func_000216B0);
 
-void func_0002177C(struct Unk_func_0002177C_0 *arg0) {
-    func_0004E4B8(arg0);
-    arg0->unk0 = &D_0009C068;
-    arg0->unk4 = 5;
-}
-
-void func_000217B4(struct Unk_func_000217B4_0 *arg0) {
-    func_0004E4B8(arg0);
-    arg0->unk0 = &D_0009C068;
-    arg0->unk4 = 5;
+Class_0009C068::Class_0009C068() {
+    this->unk4 = 5;
 }
 
 Class_0009C068::~Class_0009C068() {
