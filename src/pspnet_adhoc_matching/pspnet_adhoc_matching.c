@@ -39,7 +39,65 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingInit);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingCreate);
 
+#if FW_VERSION < 150
+typedef struct AmCtx {
+    u8 pad0[8];
+    s32 running;
+    s32 mode;
+    u8 pad10[0x10];
+    u32 helloDelay;
+} AmCtx;
+
+s32 sceNetAdhocMatchingStart(s32 id, s32 evPri, s32 evStack, s32 inPri, s32 inStack, s32 optLen, void *opt)
+{
+    s32 lock;
+    AmCtx *ctx;
+    s32 ret;
+    u32 now;
+
+    if (D_00003400 == 0)
+        return 0x80410813;
+    lock = _sce_pspnet_pmp_lock();
+    ctx = _sce_pspnet_pmp_get_ctx(id);
+    ret = 0x80410807;
+    if (ctx == NULL)
+        goto unlock;
+    ret = 0x8041080A;
+    if (ctx->running != 0)
+        goto unlock;
+    ret = func_0000213C(ctx);
+    if (ret < 0)
+        goto unlock;
+    ret = func_00001054(ctx, evPri, evStack);
+    if (ret < 0)
+        goto delsock;
+    ret = func_00002700(ctx, inPri, inStack);
+    if (ret < 0)
+        goto evterm;
+    if (ctx->mode == 1 || ctx->mode == 3) {
+        ret = func_0000194C(ctx, optLen, opt);
+        if (ret < 0)
+            goto interm;
+        now = sceKernelGetSystemTimeLow();
+        func_000021A8(ctx, now / (0xFFFFFFFF / ctx->helloDelay + 1));
+    }
+    func_00002480(ctx);
+    ctx->running = 2;
+    _sce_pspnet_pmp_unlock(lock);
+    return 0;
+interm:
+    func_00001E50(ctx, &lock);
+evterm:
+    func_00000D58(ctx, &lock);
+delsock:
+    func_0000181C(ctx);
+unlock:
+    _sce_pspnet_pmp_unlock(lock);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", sceNetAdhocMatchingStart);
+#endif
 
 #if FW_VERSION < 150
 int sceNetAdhocMatchingStop(int id)
@@ -1524,7 +1582,43 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_00003920);
 #endif
 
 #if FW_VERSION < 152
+#if FW_VERSION < 150
+typedef struct AmPeer {
+    struct AmPeer *next;
+    s32 state;
+    u8 pad[0x14];
+    void *buf;
+} AmPeer;
+
+void func_0000245C(u8 *ctx)
+{
+    AmPeer *p;
+    AmPeer *next;
+
+    for (p = *(AmPeer **)(ctx + 0x6C); p != NULL; p = next) {
+        switch (p->state) {
+        case 1:
+            break;
+        case 3:
+        case 4:
+        case 5:
+            _sce_pspnet_pmp_stoptimer(p);
+        case 2:
+            func_00002528(ctx, p, 1);
+            break;
+        }
+        if (p->buf != NULL) {
+            sceKernelFreeVpl(D_00003DB0, p->buf);
+            p->buf = NULL;
+        }
+        next = p->next;
+        sceKernelFreeVpl(D_00003DB0, p);
+    }
+    func_00001D40(ctx);
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_matching", func_0000245C);
+#endif
 
 void func_00002528(void *ctx, void *m, s32 state)
 {
