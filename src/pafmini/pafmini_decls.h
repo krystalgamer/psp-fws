@@ -3520,6 +3520,7 @@ class PhIPAddr {
 public:
     s32 WidgetType();
     int GetValue(unsigned char*, int);
+    int SetValue(unsigned char *);
 };
 }
 namespace paf {

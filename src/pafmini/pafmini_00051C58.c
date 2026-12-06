@@ -1992,7 +1992,47 @@ INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_000D8520);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00073CE8);
 
+#if FW_VERSION == 100
+int paf::PhIPAddr::SetValue(unsigned char *s) {
+    s32 *slot = (s32 *) ((u8 *) this + 0x338);
+    s32 *last = (s32 *) ((u8 *) this + 0x344);
+    u8 c = *s;
+    int n;
+    int d;
+
+    for (;;) {
+        n = 0;
+        while (sce_paf_private_look_ctype_table(c) & 4) {
+            d = c - 0x30;
+            n = n * 10 + d;
+            s++;
+            c = *s;
+        }
+        if (c != '.') {
+            break;
+        }
+        if (!(slot < last)) {
+            return 0;
+        }
+        *slot = n;
+        s++;
+        slot++;
+        c = *s;
+    }
+    *slot = n;
+    if (c == 0 || (sce_paf_private_look_ctype_table(c) & 8)) {
+        n = (((u8 *) slot - (u8 *) this) - 0x338 >> 2) + 1;
+        if (n != 4) {
+            return 0;
+        }
+        func_0005BCDC(this);
+        return 4;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhIPAddr8SetValueEPh);
+#endif
 
 int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
     char str[16];
