@@ -8,9 +8,6 @@
 
 /* the constructors/destructor are template instances (single clones) in the original; here they are the C
    functions below under the class members' names */
-__asm__(".globl _ZN11NetconfFadeC1Ev\n_ZN11NetconfFadeC1Ev = func_0000E1E0\n"
-        ".globl _ZN16NetconfPageStackC1ERK16NetconfPageAlloc\n_ZN16NetconfPageStackC1ERK16NetconfPageAlloc = func_0000E1E8\n"
-        ".globl _ZN16NetconfPageStackD1Ev\n_ZN16NetconfPageStackD1Ev = func_0000E1F8\n");
 
 void func_0000DEF8(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {

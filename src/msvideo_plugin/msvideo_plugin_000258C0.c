@@ -21,6 +21,4 @@ Class_00048EB0::~Class_00048EB0() {
     sceAudiocodecReleaseEDRAM(D_0004ECC0);
 }
 
-__asm__(".globl func_00025DA4\nfunc_00025DA4 = _ZThn56_N14Class_00048EB0D1Ev\n");
-__asm__(".globl func_00025DC0\nfunc_00025DC0 = _ZThn56_N14Class_00048EB0D0Ev\n");
 #endif

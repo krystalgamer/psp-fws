@@ -15,7 +15,4 @@ void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
 Class_00064CE0::~Class_00064CE0() {
 }
 
-__asm__(".globl _ZN11Cx_000418FCD1Ev\n_ZN11Cx_000418FCD1Ev = func_000418FC\n");
-__asm__(".globl func_000249F4\nfunc_000249F4 = _ZThn56_N14Class_00064CE0D1Ev\n");
-__asm__(".globl func_00024A10\nfunc_00024A10 = _ZThn56_N14Class_00064CE0D0Ev\n");
 #endif
