@@ -127,7 +127,23 @@ void paf::PhWidget::StartAnim(bool recurse) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget20SetMetaAlpha_ontimerEfb);
+struct PafOneMA { float v; };
+extern "C" const PafOneMA D_00104DD8 = {1.0f};
+
+void paf::PhWidget::SetMetaAlpha_ontimer(float a, bool recurse) {
+    float c = a < 0.0f ? 0.0f : a;
+    *(float *) ((u8 *) this + 0x208) = c;
+    c = D_00104DD8.v < c ? D_00104DD8.v : c;
+    *(float *) ((u8 *) this + 0x208) = c;
+    if (recurse) {
+        PafArray<paf::PhWidget *> &children = *(PafArray<paf::PhWidget *> *) ((u8 *) this + 0x1D8);
+        for (PafPtrIter<paf::PhWidget *> it(children.data); it != PafPtrIter<paf::PhWidget *>(*(paf::PhWidget ***) ((u8 *) this + 0x1D8) + children.count); it++) {
+            paf::PhWidget *w = *it;
+            M2C_FIELD(*(void **) w, void (**)(paf::PhWidget *, float, bool), 0x54)(w, a, recurse);
+            w->KillTimerCB(0x1000003);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000534E0);
 
