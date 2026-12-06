@@ -287,7 +287,44 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013BB0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013D08);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013EA0);
+extern "C" s32 func_00013EA0(s32 arg0) {
+    s32 r;
+    if (arg0 == 0) {
+        return 3;
+    }
+    r = func_00017BA8(D_00061FB4, arg0);
+    switch (r) {
+    case 0:
+        return 0;
+    case 0x9609:
+    case 0x960A:
+    case 0x9617:
+    case 0x9620:
+    case 0x9621:
+    case 0x96A7:
+    case 0x96B1:
+    case 0x96B2:
+    case 0x96B3:
+    case 0x96C0:
+    case 0x96C1:
+    case (s32)0x8000FFFF:
+    case (s32)0x80041001:
+    case (s32)0x80041006:
+    case (s32)0x80041007:
+    case (s32)0x80070005:
+    case (s32)0x80070057:
+        return 1;
+    case 0x9625:
+    case 0x96B4:
+    case 0x96B7:
+    case 0x96C2:
+    case 0x96C3:
+    case (s32)0x80040004:
+    case (s32)0x800496C4:
+        return 2;
+    }
+    return 3;
+}
 
 s32 func_00014020(void *arg0) {
     s32 var_v0;
