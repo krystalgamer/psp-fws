@@ -3280,7 +3280,16 @@ s32 func_000138D0(s32 arg0);
 s32 func_00013960(void *arg0, s32 arg1);
 s32 func_00013970(const char *pDirName, const char *pFileName);
 s32 func_00013A48(s32 arg0);
-s32 func_00013A90(u32 *a, u32 *b, u32 *c, u32 *d);
+/* the out values are loosely typed: the struct field types steer the store/load scheduling */
+enum SuDevCount { SU_DEV_COUNT_0 };
+struct SuDevInfo {
+    s32 f0;
+    SuDevCount f1;
+    s32 f2;
+    long f3;
+    long f4;
+};
+s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d);
 s32 func_00013B3C(s32 arg0);
 void func_00013B68(M2C_UNK **arg0);
 s32 func_00013B70(s32, s32, s32, s32);
