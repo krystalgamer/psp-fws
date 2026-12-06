@@ -596,7 +596,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C60);
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A66C);
 
 #if FW_VERSION == 100
-extern "C" void func_0002A73C(PsLL *l, s32 v) {
+extern "C" s32 func_0002A73C(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -615,9 +615,8 @@ extern "C" void func_0002A73C(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1; /* stand-in */
-    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
-    l->count = k;
+    l->count = q + 1;
+    return q;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A73C);
@@ -676,7 +675,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A810);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002A8E0(PsLL *l, s32 v) {
+extern "C" s32 func_0002A8E0(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -695,9 +694,8 @@ extern "C" void func_0002A8E0(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1; /* stand-in */
-    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
-    l->count = k;
+    l->count = q + 1;
+    return q;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A8E0);
@@ -732,7 +730,7 @@ void func_0002A9DC(void *arg0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0002A9F4(PsLL *l, s32 v) {
+extern "C" s32 func_0002A9F4(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -751,9 +749,8 @@ extern "C" void func_0002A9F4(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1; /* stand-in */
-    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
-    l->count = k;
+    l->count = q + 1;
+    return q;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A9F4);
@@ -849,7 +846,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AB98);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002AC68(PsLL *l, s32 v) {
+extern "C" s32 func_0002AC68(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -868,9 +865,8 @@ extern "C" void func_0002AC68(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1; /* stand-in */
-    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
-    l->count = k;
+    l->count = q + 1;
+    return q;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AC68);
@@ -918,7 +914,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ACFC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002ADCC(PsLL *l, s32 v) {
+extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -937,9 +933,8 @@ extern "C" void func_0002ADCC(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1; /* stand-in */
-    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
-    l->count = k;
+    l->count = q + 1;
+    return q;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADCC);
@@ -994,7 +989,7 @@ Class_00043F30::Class_00043F30() : unk4(0), unk8(0) {
 }
 
 #if FW_VERSION == 100
-extern "C" void func_0002AF60(PsLL *l, s32 v) {
+extern "C" s32 func_0002AF60(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
     PsLN *n = m;
@@ -1013,9 +1008,8 @@ extern "C" void func_0002AF60(PsLL *l, s32 v) {
         l->head = n;
     }
     s32 q = l->count;
-    register s32 k __asm__("$3") = q + 1; /* stand-in */
-    __asm__("" : "+r"(q), "+r"(k)); /* stand-in */
-    l->count = k;
+    l->count = q + 1;
+    return q;
 }
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AF60);

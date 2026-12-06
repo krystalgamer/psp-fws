@@ -1,0 +1,443 @@
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+/* compiler[280-352]: 1.9.2 */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+#if FW_VERSION >= 350
+void operator delete(void *) throw() __asm__("scePaf_6261C0A5");
+#endif
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION < 201
+u8 func_000125EC(void *arg0) {
+    return M2C_FIELD(arg0, u8 *, (0x814 + LAYOUT_103_P56));
+}
+#endif
+
+#if FW_VERSION == 100
+struct Blob34 {
+    s32 w[13];
+};
+
+s32 func_000125F4(s32 arg0, s32 arg1) {
+    s32 r = 1;
+    if (arg1 != 0) {
+        r = 0x401;
+        if (*(u8 *) (arg0 + 0x814) != 0) {
+            *(struct Blob34 *) arg1 = *(struct Blob34 *) (arg0 + 0x7E4);
+            r = 0;
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_000125F4);
+#endif
+
+#if FW_VERSION == 100
+struct Blk34 { s32 w[13]; };
+extern "C" s32 q_16E78(u8 *, Blk34 *) __asm__("func_00016E78");
+
+extern "C" s32 q_16E78(u8 *a, Blk34 *b) {
+    s32 r = 1;
+    if (b != 0) {
+        *(Blk34 *)(a + 0x7E4) = *b;
+        void **o = *(void ***)(a + 0x7AC);
+        u32 v = ((u32 (*)(void *))((void **)*o)[2])(o);
+        r = 0;
+        if (v < (u32)b->w[0]) {
+            a[0x814] = 0;
+            r = 1;
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016E78);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 q_f(char *a0, s32 *a1) __asm__("func_00016F20");
+
+extern "C" s32 q_f(char *a0, s32 *a1) {
+    s32 *s = a1;
+    register s32 t0 __asm__("$5") = s[0]; /* stand-in */
+    *(s32 *)(a0 + 0x950) = t0;
+    *(s32 *)(a0 + 0x954) = s[1];
+    *(s32 *)(a0 + 0x958) = s[2];
+    register char *vt __asm__("$7") = **(char ***)(a0 + 0x76C); /* stand-in */
+    (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + 0x76C));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x76C) + 0x48))(*(char **)(a0 + 0x76C), *(s32 *)(a0 + 0x954));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x76C) + 0x4C))(*(char **)(a0 + 0x76C), *(s32 *)(a0 + 0x958));
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016F20);
+#endif
+
+#if FW_VERSION < 201
+void func_000179EC(s32 arg0, s32 arg1) {
+    func_00021DC0(arg0 + (0x200 + LAYOUT_103_P12), arg1);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012794);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014060);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014914);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00015EF0);
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012994);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_0001434C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00012AB0(void) {
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 201
+s32 func_00012AB8(void) {
+    return 0;
+}
+
+s32 func_00012AC0(void) {
+    return 0;
+}
+
+s32 func_00012AC8(void) {
+    return 0;
+}
+
+s32 func_00012AD0(void) {
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014374);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014C28);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00017DB8);
+#endif
+
+#if FW_VERSION == 100
+void func_00017DB8(s32 arg0) {
+    ((Class_00047548 *) (arg0 - 0x3C))->Class_00047548::~Class_00047548();
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012AF4);
+#endif
+
+#if FW_VERSION == 100
+void func_00012AF4(s32 arg0) {
+    ((Class_00047548 *) (arg0 - 0x38))->Class_00047548::~Class_00047548();
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00017E40);
+#endif
+
+#if FW_VERSION == 100
+void func_00017E40(s32 arg0) {
+    _ZN14Class_00047548D0Ev(arg0 - 0x3C);
+}
+
+void func_00012B2C(s32 arg0) {
+    _ZN14Class_00047548D0Ev(arg0 - 0x38);
+}
+
+void func_00012B48(s32 arg0, s32 arg1) {
+    func_0000FFF0(arg0 - 0x38, arg1);
+}
+
+void func_00012B64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_00013994(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
+
+void func_00012BD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_00013A74(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
+
+void func_00012C4C(s32 arg0) {
+    func_00010264(arg0 - 0x38);
+}
+
+void func_00012C68(s32 arg0) {
+    func_000102C0(arg0 - 0x38);
+}
+
+void func_00012C84(s32 a, u8 b) { func_00013C0C(a - 0x38, b); }
+
+void func_00012CA4(s32 arg0, s32 arg1) {
+    func_00010380(arg0 - 0x38, arg1);
+}
+
+void func_00012CC0(s32 arg0, s32 arg1) {
+    func_000103E0(arg0 - 0x38, arg1);
+}
+
+void func_00012CDC(s32 a, u8 b) { func_00013D38(a - 0x38, b); }
+
+void func_00012CFC(s32 arg0, s32 arg1, s32 arg2) {
+    func_000104A4(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00012D18(s32 arg0, s32 arg1, s32 arg2) {
+    func_00010518(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00012D34(s32 arg0) {
+    func_0001058C(arg0 - 0x38);
+}
+
+struct S_00012D50 { s32 w[10]; };
+extern "C" void func_00013EE0(s32, s32);
+extern "C" void func_00012D50(s32 a, S_00012D50 *p);
+
+extern "C" void func_00012D50(s32 a, S_00012D50 *p) {
+    S_00012D50 t = *p;
+    func_00013EE0(a - 0x38, (s32)&t);
+}
+
+void func_00012DBC(s32 arg0, s32 arg1, s32 arg2) {
+    func_00010694(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00012DD8(s32 arg0, s32 arg1, s32 arg2) {
+    func_00010708(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00012DF4(s32 arg0, s32 arg1, s32 arg2) {
+    func_0001077C(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00012E10(s32 arg0, s32 arg1) {
+    func_000107F0(arg0 - 0x38, arg1);
+}
+
+void func_00012E2C(s32 arg0, s32 arg1) {
+    func_00010854(arg0 - 0x38, arg1);
+}
+
+void func_00012E48(s32 arg0, s32 arg1) {
+    func_000108B8(arg0 - 0x38, arg1);
+}
+
+void func_00012E64(s32 arg0, s32 arg1) {
+    func_0001091C(arg0 - 0x38, arg1);
+}
+
+void func_00012E80(s32 arg0, s32 arg1) {
+    func_00010980(arg0 - 0x38, arg1);
+}
+
+void func_00012E9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_000109E4(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
+
+void func_00012F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
+    func_00010E3C(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+}
+
+void func_00012F84(s32 arg0) {
+    func_0001121C(arg0 - 0x38);
+}
+
+void func_00012FA0(s32 arg0) {
+    func_0001139C(arg0 - 0x38);
+}
+
+void func_00012FBC(s32 a, u8 b) { func_000114E8(a - 0x38, b); }
+
+void func_00012FDC(s32 arg0, s32 arg1) {
+    func_0001155C(arg0 - 0x38, arg1);
+}
+
+void func_00012FF8(s32 arg0, s32 arg1) {
+    func_00011658(arg0 - 0x38, arg1);
+}
+
+void func_00013014(s32 a, u8 b) { func_00011748_v100(a - 0x38, b); }
+
+void func_00013034(s32 arg0, s32 arg1, s32 arg2) {
+    func_000117C4(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00013050(s32 arg0) {
+    func_00015CE8(arg0 - 0x38);
+}
+
+void func_0001306C(s32 a) { func_00011B54(a - 0x38); }
+
+struct S_00013088 { s32 w[10]; };
+extern "C" void func_00015E28(s32, s32);
+extern "C" void func_00013088(s32 a, S_00013088 *p);
+
+extern "C" void func_00013088(s32 a, S_00013088 *p) {
+    S_00013088 t = *p;
+    func_00015E28(a - 0x38, (s32)&t);
+}
+
+void func_000130F4(s32 a) { func_00011C00(a - 0x38); }
+
+void func_00013110(s32 a) { func_00011C08(a - 0x38); }
+
+void func_0001312C(s32 a) { func_00011C10(a - 0x38); }
+
+void func_00013148(s32 a) { func_00011C18(a - 0x38); }
+
+void func_00013164(s32 arg0, s32 arg1) {
+    func_00011C20(arg0 - 0x38, arg1);
+}
+
+void func_00013180(s32 arg0, s32 arg1) {
+    func_00011C68(arg0 - 0x38, arg1);
+}
+
+void func_0001319C(s32 arg0, s32 arg1) {
+    func_00016218(arg0 - 0x38, arg1);
+}
+
+void func_000131B8(s32 arg0, s32 arg1) {
+    func_00011D88(arg0 - 0x38, arg1);
+}
+
+void func_000131D4(s32 arg0) {
+    func_00011E2C(arg0 - 0x38);
+}
+
+void func_000131F0(s32 arg0) {
+    func_00011E4C(arg0 - 0x38);
+}
+
+void func_0001320C(s32 arg0) {
+    func_0001636C(arg0 - 0x38);
+}
+
+void func_00013228(s32 arg0, s32 arg1) {
+    func_00011EA0(arg0 - 0x38, arg1);
+}
+
+void func_00013244(s32 arg0) {
+    func_000163A0(arg0 - 0x38);
+}
+
+void func_00013260(s32 arg0) {
+    func_00011EE0(arg0 - 0x38);
+}
+
+void func_0001327C(s32 arg0) {
+    func_00011EFC(arg0 - 0x38);
+}
+
+void func_00013298(s32 arg0) {
+    func_00011F1C(arg0 - 0x38);
+}
+
+void func_000132B4(s32 arg0) {
+    func_00011F3C(arg0 - 0x38);
+}
+
+void func_000132D0(s32 arg0, s32 arg1) {
+    func_00011F58((O11F58 *)(arg0 - 0x38), (I11F58 *)arg1);
+}
+
+void func_000132EC(s32 arg0) {
+    func_00016574(arg0 - 0x38);
+}
+
+void func_00013308(s32 arg0, s32 arg1) {
+    func_00012000(arg0 - 0x38, arg1);
+}
+
+void func_00013324(s32 arg0) {
+    func_00016724(arg0 - 0x38);
+}
+
+void func_00013340(s32 arg0, s32 arg1) {
+    func_00012134(arg0 - 0x38, arg1);
+}
+
+void func_0001335C(s32 a) { func_0001217C(a - 0x38); }
+
+void func_00013378(s32 arg0, s32 *arg1) {
+    func_00012184(arg0 - 0x38, arg1);
+}
+
+void func_00013394(s32 a) { func_000121C4(a - 0x38); }
+
+void func_000133B0(s32 a) { func_000121CC(a - 0x38); }
+
+void func_000133CC(s32 arg0, s32 arg1, s32 arg2) {
+    func_000167C4(arg0 - 0x38, arg1, arg2);
+}
+
+void func_000133E8(s32 arg0, s32 arg1, s32 arg2) {
+    func_00012288(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00013404(s32 arg0, s32 arg1) {
+    func_00016880(arg0 - 0x38, arg1);
+}
+
+void func_00013420(s32 a) { func_0001234C(a - 0x38); }
+
+void func_0001343C(s32 arg0, s32 arg1, s32 arg2) {
+    func_000168FC(arg0 - 0x38, arg1, arg2);
+}
+
+void func_00013458(s32 arg0) {
+    func_000169B8(arg0 - 0x38);
+}
+
+void func_00013474(s32 a) { func_00012524(a - 0x38); }
+
+void func_00013490(s32 a, s32 b, s8 c) { func_0001252C(a - 0x38, b, c); }
+
+void func_000134B0(s32 a) { func_00012534(a - 0x38); }
+
+void func_000134CC(s32 a) { func_0001253C(a - 0x38); }
+
+void func_000134E8(s32 a) { func_00012544(a - 0x38); }
+
+void func_00013504(s32 a) { func_0001254C(a - 0x38); }
+
+void func_00013520(s32 arg0) {
+    func_00016D1C(arg0 - 0x38);
+}
+
+void func_0001353C(s32 arg0) {
+    func_00016D60(arg0 - 0x38);
+}
+#endif
