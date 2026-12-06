@@ -1,6 +1,3 @@
 # 1.00 loadcorei: cp0/cache instructions gcc cannot emit
-module_bootstart  # mfc0 handwritten
 sceKernelIcacheClearAll  # cache-op/mfc0 handwritten
 sceKernelDcacheWBinvAll  # cache-op/mfc0 handwritten
-func_00002284  # mfc0/mtc0 handwritten
-sceKernelProbeExecutableObject  # mfc0 handwritten

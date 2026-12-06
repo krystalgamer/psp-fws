@@ -7,10 +7,3 @@ suspendIntr  # mfie/mtie .word + nop padding
 resumeIntr  # mtie .word + nop padding
 resumeIntrWithSync  # sync;nop;sync + mtie .word
 func_0000C99C  # mfie .word; jr
-sceKernelSysmemIsValidAccess  # mfc0 handwritten
-module_bootstart  # mfc0 handwritten
-sceKernelDispatchResumeHandlers  # cfc0/mfc0 handwritten
-_CreateHeap  # mfc0 handwritten
-sceKernelSysMemInit  # mfc0 handwritten
-func_00009B8C  # mfc0 handwritten
-func_000046D0  # mfc0 handwritten
