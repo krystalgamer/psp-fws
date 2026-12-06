@@ -20,19 +20,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011AD4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000227B8);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000212C0);
 
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022738);
-
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00021330);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00021340);
 
-
-#if FW_VERSION == 100
 extern "C" s32 func_00011C78(void) {
     if (D_00021CB8 != 0) {
         for (s32 i = 0; i < D_00021CBC; i++) {
@@ -45,9 +40,6 @@ extern "C" s32 func_00011C78(void) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011C78);
-#endif
 
 s32 func_00011D08(void) {
     s32 fd = sceIoOpen((void *) "msstor0p1:/", 3, 0);
@@ -198,9 +190,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014B24);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014D58);
 
-#if FW_VERSION == 100
 extern s32 D_00021C04[];
 extern s32 D_00021C10;
+
 s32 func_00012E90(void *self, u8 *buf) {
     u8 *p = buf;
     SfEntryRef *ref;
@@ -225,109 +217,8 @@ s32 func_00012E90(void *self, u8 *buf) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012E90);
-#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012F9C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014FB0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00013118);
-
-s32 func_00015068(const char *path) {
-    u8 stat[0x58];
-    s32 ret;
-
-    ret = sceIoGetstat(path, stat);
-    if (ret < 0) {
-        return ret;
-    }
-    return 1;
-}
-
-s32 func_000131E0(const char *path, u32 size) {
-    u8 stat[0x58];
-
-    if (sceIoGetstat(path, stat) < 0) {
-        return 0;
-    }
-    if (M2C_FIELD(stat, s64 *, 8) == size) {
-        return 1;
-    }
-    return -1;
-}
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00013234);
-
-s32 func_00015094(const char *a, const char *b, s32 len) {
-    char buf[0xE0];
-    if (len < 0xE0) {
-        return 0;
-    }
-    sce_paf_private_sprintf(buf, "%s/", a);
-    return func_000151EC(buf, D_000213EC, b);
-}
-
-void func_000150F8(const char *dir, char *out)
-{
-    s32 len = sce_paf_private_strlen(dir);
-
-    if (dir[len - 1] != '/') {
-        sce_paf_private_memcpy(out, dir, len);
-        out[len] = '/';
-        out[len + 1] = 0;
-    } else {
-        sce_paf_private_memcpy(out, dir, len);
-        out[len] = 0;
-    }
-}
-
-s32 func_00015180(const char *path) {
-    s32 len = sce_paf_private_strlen(path);
-    s32 n = 0;
-    s32 i;
-
-    for (i = 0; i < len; i++) {
-        if (path[i] == '/') {
-            n++;
-        }
-    }
-    if (n >= 2) {
-        return -1;
-    }
-    return 0;
-}
-
-s32 func_000151EC(const char *a, const char *b, char *out) {
-    char buf[0x100];
-    s32 nb = sce_paf_private_strlen(b);
-    s32 n;
-
-    func_000150F8(a, buf);
-    n = sce_paf_private_strlen(buf);
-    sce_paf_private_memcpy(out, buf, n);
-    sce_paf_private_memcpy(out + n, b, nb);
-    out[n + nb] = 0;
-    return n + nb;
-}
-
-s32 func_00015280(const char *s, s32 n) {
-    s32 i;
-
-    for (i = 0; i < n; i++) {
-        if (s[i] == 0) {
-            return i + 1;
-        }
-    }
-    return -1;
-}
-
-s32 func_00013528(void) {
-    return 0x1330;
-}
-
-void func_00013530(s32 arg0, s32 arg1) {
-    func_0001445C(arg0, (s32) &D_000213EC, arg1);
-}
 #endif
