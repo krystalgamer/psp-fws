@@ -3902,7 +3902,57 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000021F0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelQueryModuleInfo);
+s32 sceKernelQueryModuleInfo(SceUID modId, SceKernelModuleInfo *info) {
+    u32 oldK1;
+    SceModule *mod;
+    s32 i;
+
+    if (info == NULL) {
+        Kprintf("modulemgr.c:%s:pInfo is NULL\n", "sceKernelQueryModuleInfo");
+        return 0x800200D3;
+    }
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)((u32)info | ((u32)info + sizeof(*info))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    mod = sceKernelFindModuleByUID(modId);
+    if (mod == NULL) {
+        Kprintf("modulemgr.c:%s:Unknown module [uid 0x%08x]\n", "sceKernelQueryModuleInfo");
+        setK1(oldK1);
+        return 0x8002012E;
+    }
+    if ((mod->status & 0x100) == 0) {
+        setK1(oldK1);
+        return 0x8002014A;
+    }
+    if ((mod->attribute & 0x800) != 0) {
+        setK1(oldK1);
+        return 0x8002014A;
+    }
+    if ((mod->status & 0xF) != 3) {
+        Kprintf("modulemgr.c:%s:status mismatch\n", "sceKernelQueryModuleInfo");
+        setK1(oldK1);
+        return 0x8002014A;
+    }
+    info->nsegment = mod->nSegment;
+    for (i = 0; i < 4; i++) {
+        info->segmentaddr[i] = mod->segmentAddr[i];
+        info->segmentsize[i] = mod->segmentSize[i];
+    }
+    info->entry_addr = mod->entryAddr;
+    info->gp_value = mod->gpValue;
+    info->text_addr = mod->textAddr;
+    info->text_size = mod->textSize;
+    info->data_size = mod->dataSize;
+    info->bss_size = mod->bssSize;
+    setK1(oldK1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 282
