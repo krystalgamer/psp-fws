@@ -16,6 +16,7 @@ extern "C" {
 class Class_00126EC8 {
 public:
     s32 unk4;
+    Class_00126EC8();
     virtual ~Class_00126EC8();
 };
 #endif
@@ -89,6 +90,7 @@ public:
 /* vtable _ZTV14Class_00171640 is data (vptr = label - 8 + 8) */
 class Class_00171640 : public Class_00126EC8 {
 public:
+    Class_00171640();
     virtual ~Class_00171640();
 };
 #endif
@@ -97,6 +99,7 @@ public:
 /* vtable _ZTV14Class_00171684 is data (vptr = label - 8 + 8) */
 class Class_00171684 : public Class_00126EC8 {
 public:
+    Class_00171684();
     virtual ~Class_00171684();
 };
 #endif
