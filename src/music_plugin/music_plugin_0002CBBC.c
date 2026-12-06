@@ -146,23 +146,6 @@ s32 func_0002CFF0(void *arg0, s32 arg1) {
     return var_a2;
 }
 
-extern s32 D_0005E058;
-
-extern "C" void func_0002D044(void *arg0) {
-    ((void (*)(void *))_ZN16Class_0005E038_2C2Ev)(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005E058;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-}
-
-extern "C" void func_0002D084(void *arg0) {
-    ((void (*)(void *))_ZN16Class_0005E038_2C2Ev)(arg0);
-    M2C_FIELD(arg0, s32 **, 0) = &D_0005E058;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+Class_0005E058::Class_0005E058() : unk18(0), unk1C(0), unk20(0), unk24(0) {
 }
 #endif

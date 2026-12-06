@@ -8,28 +8,14 @@ void func_00050C68(s32 arg0) {
     func_000509B4(arg0 - 4);
 }
 
-extern "C" void func_00050C84(char *arg0);
-void func_00050C84(char *arg0) {
-    *(char **)arg0 = (char *)&D_00060C38;
-    *(long long *)(arg0 + 8) = 0;
-    *(s32 *)(arg0 + 0x28) = -1;
-    *(long long *)(arg0 + 0x10) = 0;
-    *(long long *)(arg0 + 0x30) = 0;
-    *(s32 *)(arg0 + 0x2C) = 0xFF;
-    *(long long *)(arg0 + 0x38) = 0;
-    *(long long *)(arg0 + 0x40) = 0;
-}
-
-extern "C" void func_00050CE4(char *arg0);
-void func_00050CE4(char *arg0) {
-    *(char **)arg0 = (char *)&D_00060C38;
-    *(long long *)(arg0 + 8) = 0;
-    *(s32 *)(arg0 + 0x28) = -1;
-    *(long long *)(arg0 + 0x10) = 0;
-    *(long long *)(arg0 + 0x30) = 0;
-    *(s32 *)(arg0 + 0x2C) = 0xFF;
-    *(long long *)(arg0 + 0x38) = 0;
-    *(long long *)(arg0 + 0x40) = 0;
+Class_00060C38::Class_00060C38() {
+    *(long long *) ((u8 *) this + 8) = 0;
+    *(s32 *) ((u8 *) this + 0x28) = -1;
+    *(long long *) ((u8 *) this + 0x10) = 0;
+    *(long long *) ((u8 *) this + 0x30) = 0;
+    *(s32 *) ((u8 *) this + 0x2C) = 0xFF;
+    *(long long *) ((u8 *) this + 0x38) = 0;
+    *(long long *) ((u8 *) this + 0x40) = 0;
 }
 
 Class_00060C38::~Class_00060C38() {
