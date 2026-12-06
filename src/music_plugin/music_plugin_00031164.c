@@ -57,7 +57,6 @@ extern "C" void *func_00031C28(char *arg0, s32 arg1) {
     return r;
 }
 
-extern "C" void *_Znwj(u32);
 extern "C" void func_0003221C(void *, void *);
 extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
     register s32 *self __asm__("$16") = arg0;
@@ -65,7 +64,7 @@ extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
     if (self[0x1E] != 0) {
         s32 *t = 0;
         if (arg1 == 6) {
-            s32 *n = (s32 *)_Znwj(0x24);
+            s32 *n = (s32 *)operator new(0x24);
             r = n;
             s32 *src = (s32 *)self[0x1E];
             func_0003221C(n, src);
