@@ -4752,7 +4752,13 @@ void *func_0002767C(unsigned int n) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+void PSJSHeap::private_free(void *p) {
+    Heap_Free(D_0010F1C4, 0, (s32) p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN8PSJSHeap12private_freeEPv);
+#endif
 
 void func_0002772C(s32 arg0, s32 arg1) {
     func_000BD488(D_0010F1C4, arg0, arg1);
