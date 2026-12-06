@@ -11,7 +11,17 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000175EC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_000176EC);
+extern "C" s32 func_000175A0(s32 arg0, void *arg1);
+extern "C" s32 func_00017768(s32 arg0, void *arg1, s32 arg2);
+extern "C" s32 func_000176EC(s32 arg0, void *arg1) {
+    s32 i;
+    for (i = 0; i < func_000175A0(arg0, arg1); i++) {
+        if (func_00017768(arg0, arg1, i) != 0) {
+            return i;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175EC", func_00017768);
 
