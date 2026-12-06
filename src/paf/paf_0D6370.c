@@ -400,7 +400,25 @@ int paf::PhWidget::SetFocus(paf::PhEvent *e, bool force) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8SetFocusEPNS_7PhEventEb);
 #endif
 
+#if FW_VERSION == 100
+extern "C" paf::PhWidget *func_000D71B8(paf::PhWidget *w, paf::PhWidget *f, int a);
+
+int paf::PhWidget::ReleaseFocus(bool force) {
+    paf::PhWidget *f = (paf::PhWidget *) D_001A5400;
+    int r;
+    if (f == 0) {
+        r = -1;
+    } else if (f == this || (__builtin_expect(force, 1) && f == func_000D71B8(this, f, 0))) {
+        paf::PhEvent ev(0x82, 0x100000, 0, 0, 0, 0, 0);
+        r = M2C_FIELD(*(void **) f, int (**)(void *, paf::PhEvent *), 0x14)(f, &ev);
+    } else {
+        r = -1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget12ReleaseFocusEb);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000D90A4);
 
