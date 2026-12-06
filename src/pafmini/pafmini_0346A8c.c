@@ -103,9 +103,8 @@ extern "C" void func_00041250(u32 *s) {
     func_00059A5C((s32) s);
 }
 
-extern "C" void dB1(s32 *p) __asm__("func_000412A4");
 
-extern "C" void dB1(s32 *p) {
+extern "C" void func_000412A4(s32 *p) {
     PafSemaLock lock(&D_000E1ED0);
     func_00041A98(p[1]);
     func_00041A98(p[0]);
@@ -253,9 +252,8 @@ s32 *func_00042140(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059DF0);
 
-extern "C" void *g_000421A8(void *, const char *) __asm__("func_000421EC");
 extern "C" void func_000421A8_s92(void *t, const char *s) __asm__("func_000421A8");
-extern "C" void func_000421A8_s92(void *t, const char *s) { void *r = g_000421A8(t, s); if (r) func_00059F30(t, r); }
+extern "C" void func_000421A8_s92(void *t, const char *s) { void *r = func_000421EC(t, s); if (r) func_00059F30(t, r); }
 
 extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
     void *n = *(void **) arg0;
@@ -404,9 +402,8 @@ s32 func_00042BA0(void) {
 }
 
 extern "C" void xb00042BAC(void *, void *) __asm__("func_00044560");
-extern "C" void xc00042BAC(char *self, s32 a1) __asm__("func_00042BAC");
 
-extern "C" void xc00042BAC(char *self, s32 a1) {
+extern "C" void func_00042BAC(char *self, s32 a1) {
     s32 pad[4];
     char t1[16];
     char t2[16];
@@ -450,9 +447,8 @@ extern "C" void func_00042C58(char *self, s32 a1) {
 
 extern "C" void s1_42D04(void *) __asm__("func_0004459C");
 extern "C" void s2_42D04(void *) __asm__("func_00044520");
-extern "C" void s4_42D04(char *t) __asm__("func_00042D04");
 
-extern "C" void s4_42D04(char *t) {
+extern "C" void func_00042D04(char *t) {
     *(void **)t = &D_000D7690;
     s1_42D04(t + 0x1A0);
     s2_42D04(t + 0x190);
@@ -671,44 +667,38 @@ void func_00044510(struct Unk_func_00044510_0 *arg0) {
 }
 
 struct S_00044520 { void *p; s32 n; };
-extern "C" void fr_00044520(void *) __asm__("sce_paf_private_free2");
-extern "C" void func_00044520_s92(S_00044520 *t) __asm__("func_00044520");
 
-extern "C" void func_00044520_s92(S_00044520 *t) {
+extern "C" void func_00044520(S_00044520 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_00044520(p);
+        sce_paf_private_free2(p);
     }
 }
 
 struct N_00044560 { N_00044560 *a; N_00044560 *b; };
 struct H_00044560 { N_00044560 *a; N_00044560 *b; };
-extern "C" void *m_00044560(u32) __asm__("sce_paf_private_malloc2");
-extern "C" void func_00044560_s92(H_00044560 *t) __asm__("func_00044560");
 
-extern "C" void func_00044560_s92(H_00044560 *t) {
+extern "C" void func_00044560(H_00044560 *t) {
     t->b = 0;
-    t->a = (N_00044560 *) m_00044560(0x38);
+    t->a = (N_00044560 *) sce_paf_private_malloc2(0x38);
     t->a->a = t->a;
     t->a->b = t->a;
 }
 
-extern "C" void x4459Ca(void *) __asm__("sce_paf_private_free2");
 extern "C" const u32 x4459Cv __asm__("D_000D7F58");
-extern "C" void x4459Cx(char **self) __asm__("func_0004459C");
 
-extern "C" void x4459Cx(char **self) {
+extern "C" void func_0004459C(char **self) {
     char *head = self[0];
     char *n = *(char **)(head + 4);
     while (n != head) {
         *(const u32 **)(n + 0xC) = &x4459Cv;
         char *next = *(char **)(n + 4);
-        x4459Ca(n);
+        sce_paf_private_free2(n);
         n = next;
         head = self[0];
     }
-    x4459Ca(head);
+    sce_paf_private_free2(head);
 }
 
 struct H_4604 { int a, b, c; };
@@ -729,7 +719,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00044698);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_000447A0);
 
 extern M2C_UNK D_000D7F58;
-extern "C" void free2_44880(void *) __asm__("sce_paf_private_free2");
 
 extern "C" void ***func_00044880(void ***arg0, void *arg1, void **arg2) {
     void **n = (void **) *arg2;
@@ -739,7 +728,7 @@ extern "C" void ***func_00044880(void ***arg0, void *arg1, void **arg2) {
     n[3] = &D_000D7F58;
     *next = prev;
     ((void **) n[0])[1] = next;
-    free2_44880(n);
+    sce_paf_private_free2(n);
     *arg0 = next;
     ((s32 *) arg1)[1] = ((s32 *) arg1)[1] - 1;
     return arg0;
@@ -797,9 +786,8 @@ extern "C" void func_00045110(char *o) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00045198);
 
 struct T_000451D8; struct W_000451D8;
-extern "C" void cb_000451D8(W_000451D8 *, T_000451D8 *, int, void *) __asm__("func_00046540");
 extern "C" void func_000451D8_s92(char *o, void *a) __asm__("func_000451D8");
-extern "C" void func_000451D8_s92(char *o, void *a) { ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(0, *(float *)(*(char **)(o + 0xEC) + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(cb_000451D8), (void *)(a)); }
+extern "C" void func_000451D8_s92(char *o, void *a) { ((paf::PhWidget *)(*(void **)(o + 0x80)))->SetTimeout(0, *(float *)(*(char **)(o + 0xEC) + 0x64), (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))(func_00046540), (void *)(a)); }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0004520C);
 
@@ -845,8 +833,7 @@ extern "C" void func_00045D94(void *w, int, int, char *o) {
 }
 
 struct T_00045E0C; struct W_00045E0C;
-extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) __asm__("func_00045E0C");
-extern "C" void func_00045E0C_s92(void *o, int a, int b, char *d) { d[0xF0] = 1; ((paf::PhWidget *)(o))->SetTimeout(2, 0.0f, 0, 0); }
+extern "C" void func_00045E0C(void *o, int a, int b, char *d) { d[0xF0] = 1; ((paf::PhWidget *)(o))->SetTimeout(2, 0.0f, 0, 0); }
 
 void func_00045E3C(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg2, s32 *, 0x90) = 0;
@@ -1055,14 +1042,12 @@ void func_00047FC0(struct Unk_func_00047FC0_0 *arg0) {
 }
 
 struct S_00047FD0 { void *p; s32 n; };
-extern "C" void fr_00047FD0(void *) __asm__("sce_paf_private_free2");
-extern "C" void func_00047FD0_s92(S_00047FD0 *t) __asm__("func_00047FD0");
 
-extern "C" void func_00047FD0_s92(S_00047FD0 *t) {
+extern "C" void func_00047FD0(S_00047FD0 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_00047FD0(p);
+        sce_paf_private_free2(p);
     }
 }
 
@@ -1073,14 +1058,12 @@ void func_00048010(struct Unk_func_00048010_0 *arg0) {
 }
 
 struct S_00048020 { void *p; s32 n; };
-extern "C" void fr_00048020(void *) __asm__("sce_paf_private_free2");
-extern "C" void func_00048020_s92(S_00048020 *t) __asm__("func_00048020");
 
-extern "C" void func_00048020_s92(S_00048020 *t) {
+extern "C" void func_00048020(S_00048020 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_00048020(p);
+        sce_paf_private_free2(p);
     }
 }
 
@@ -1125,34 +1108,30 @@ extern "C" void func_0004813C(V_813C *v, E_813C *x) {
 }
 
 struct Ss_81B0 { char *d; int n; };
-extern "C" void fs_81B0(void *) __asm__("sce_paf_private_free2");
-extern "C" void *ms_81B0(unsigned) __asm__("sce_paf_private_malloc2");
-extern "C" void cs_81B0(void *, void *, unsigned) __asm__("sce_paf_private_memcpy");
 extern "C" Ss_81B0 *fz_81B0(Ss_81B0 *t, Ss_81B0 *o) __asm__("func_000481B0");
 
 extern "C" Ss_81B0 *fz_81B0(Ss_81B0 *t, Ss_81B0 *o) {
-    if (t->d != (char*)&D_000E6034) fs_81B0(t->d);
+    if (t->d != (char*)&D_000E6034) sce_paf_private_free2(t->d);
     int n = o->n;
     if (n == 0) {
         t->d = (char*)&D_000E6034;
         t->n = 0;
         return t;
     }
-    char *p = (char *)ms_81B0((n + 1) << 1);
+    char *p = (char *)sce_paf_private_malloc2((n + 1) << 1);
     t->d = p;
     int m = o->n;
     t->n = m;
-    cs_81B0(p, o->d, m * 2 + 2);
+    sce_paf_private_memcpy(p, o->d, m * 2 + 2);
     return t;
 }
 
 struct N_0004824C { N_0004824C *a; N_0004824C *b; s32 v; };
 struct H_0004824C { N_0004824C *h; s32 n; };
-extern "C" void *ma_0004824C(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_0004824C(H_0004824C *t, s32 *s);
 
 extern "C" void func_0004824C(H_0004824C *t, s32 *s) {
-    N_0004824C *n = (N_0004824C *) ma_0004824C(0xC);
+    N_0004824C *n = (N_0004824C *) sce_paf_private_malloc2(0xC);
     s32 *pv = &n->v;
     if (pv) *pv = *s;
     n->a = t->h->a;
@@ -1163,18 +1142,15 @@ extern "C" void func_0004824C(H_0004824C *t, s32 *s) {
 }
 
 struct V_000482CC { void **d; int n; int cap; };
-extern "C" void *ma_000482CC(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_000482CC(void *) __asm__("sce_paf_private_free2");
-extern "C" void gr_000482CC(V_000482CC *, int) __asm__("func_000482CC");
 
-extern "C" void gr_000482CC(V_000482CC *a, int n) {
+extern "C" void func_000482CC(V_000482CC *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_000482CC(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_000482CC(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -1187,25 +1163,22 @@ extern "C" void gr_000482CC(V_000482CC *a, int n) {
     }
     {
         T *old = a->d;
-        fr_000482CC(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;
 }
 
 struct V_0004838C { void **d; int n; int cap; };
-extern "C" void *ma_0004838C(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_0004838C(void *) __asm__("sce_paf_private_free2");
-extern "C" void gr_0004838C(V_0004838C *, int) __asm__("func_0004838C");
 
-extern "C" void gr_0004838C(V_0004838C *a, int n) {
+extern "C" void func_0004838C(V_0004838C *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_0004838C(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_0004838C(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -1218,7 +1191,7 @@ extern "C" void gr_0004838C(V_0004838C *a, int n) {
     }
     {
         T *old = a->d;
-        fr_0004838C(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;
@@ -1226,19 +1199,17 @@ extern "C" void gr_0004838C(V_0004838C *a, int n) {
 
 struct N_0004844C { N_0004844C *a; N_0004844C *b; };
 struct H_0004844C { N_0004844C *a; N_0004844C *b; };
-extern "C" void *sce_paf_private_malloc2_0004844C(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_0004844C(H_0004844C *t);
 
 extern "C" void func_0004844C(H_0004844C *t) {
     t->b = 0;
-    t->a = (N_0004844C *) sce_paf_private_malloc2_0004844C(0xC);
+    t->a = (N_0004844C *) sce_paf_private_malloc2(0xC);
     t->a->a = t->a;
     t->a->b = t->a;
 }
 
 struct N_00048488 { N_00048488 *a; N_00048488 *b; };
 struct H_00048488 { N_00048488 *a; N_00048488 *b; };
-extern "C" void fr_00048488(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_00048488(H_00048488 *t);
 
 extern "C" void func_00048488(H_00048488 *t) {
@@ -1246,11 +1217,11 @@ extern "C" void func_00048488(H_00048488 *t) {
     N_00048488 *n = h->b;
     while (n != h) {
         N_00048488 *nx = n->b;
-        fr_00048488(n);
+        sce_paf_private_free2(n);
         n = nx;
         h = t->a;
     }
-    fr_00048488(h);
+    sce_paf_private_free2(h);
 }
 
 void func_000484E0(s32 arg0) {
@@ -1289,9 +1260,8 @@ extern "C" void func_000487AC_s92() {
     ((void(*)(s32))func_0003F408)(D_000E1F34);
 }
 
-extern "C" void c3_000487D0(float) __asm__("func_000487AC");
 extern "C" void func_000487D0(float x);
-extern "C" void func_000487D0(float x) { ((void(*)(void))func_0004874C)(); func_00048754(x); c3_000487D0(x); }
+extern "C" void func_000487D0(float x) { ((void(*)(void))func_0004874C)(); func_00048754(x); func_000487AC(x); }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00048804);
 
@@ -1427,32 +1397,28 @@ extern "C" void func_000608A8(void *p) {
     *(void **)t = k2_608A8;
 }
 
-extern "C" void o1_49898(void *) __asm__("func_0004C4D8");
-extern "C" void o4_49898(void *) __asm__("func_0004132C");
 extern "C" void func_00049898(char *t);
 
 extern "C" void func_00049898(char *t) {
     *(void **)t = &D_000D7C38;
-    o1_49898(t);
+    func_0004C4D8(t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);
-    o4_49898(t + 0x40);
+    func_0004132C(t + 0x40);
     ((void(*)(void *))func_0000A8F8)(t + 0x34);
     *(void **)t = &D_000D7588;
 }
 
-extern "C" void o1_498FC(void *) __asm__("func_0004C4D8");
-extern "C" void o4_498FC(void *) __asm__("func_0004132C");
 extern "C" void func_000498FC(char *t);
 
 extern "C" void func_000498FC(char *t) {
     *(void **)t = &D_000D7C38;
-    o1_498FC(t);
+    func_0004C4D8(t);
     sceKernelDeleteSema(*(s32 *)(t + 0x18C));
     func_0004CDAC(t + 0x178);
     func_0004C884(t + 0x16C);
-    o4_498FC(t + 0x40);
+    func_0004132C(t + 0x40);
     ((void(*)(void *))func_0000A8F8)(t + 0x34);
     *(void **)t = &D_000D7588;
     _ZdlPv(t);

@@ -119,7 +119,6 @@ extern "C" int g_4A0A4(unsigned char *p, int k, int v) {
     return 0;
 }
 
-extern "C" void g_4175C(unsigned char *, float) __asm__("func_0004175C");
 extern "C" void g_4C594(unsigned char *) __asm__("func_0004C594");
 extern "C" float g_41E30(float) __asm__("func_00041E30");
 extern "C" int g_4A184(unsigned char *p, int k, float v) __asm__("func_0004A184");
@@ -130,7 +129,7 @@ extern "C" int g_4A184(unsigned char *p, int k, float v) {
     case 27: {
         unsigned char *s = p + 0x40;
         if (*(float *)(s + 0x10) != v) {
-            g_4175C(s, v);
+            func_0004175C(s, v);
             *(float *)(p + 0x154) = ((float(*)(unsigned char *))func_00041D80)(s);
             g_4C594(p);
             ((void(*)(unsigned char *,int))func_000494B8)(p, 0);

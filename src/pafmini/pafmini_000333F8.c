@@ -217,11 +217,10 @@ extern "C" s32 func_00035708(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_00035768);
 
-extern "C" void fr_000357D4(void *) __asm__("sce_paf_private_free");
 extern "C" s32 func_000357D4(void *p);
 
 extern "C" s32 func_000357D4(void *p) {
-    if (p) fr_000357D4(p);
+    if (p) sce_paf_private_free(p);
     return 0;
 }
 
@@ -295,21 +294,19 @@ extern "C" s32 func_000360A8(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_00036144);
 
-extern "C" void fr_00011A68(void *) __asm__("sce_paf_private_free");
 extern "C" s32 func_00011A68_s92(void *p) __asm__("func_00011A68");
 
 extern "C" s32 func_00011A68_s92(void *p) {
-    if (p) fr_00011A68(p);
+    if (p) sce_paf_private_free(p);
     return 0;
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_0003635C);
 
-extern "C" void fr_00011C1C(void *) __asm__("sce_paf_private_free");
 extern "C" s32 func_00011C1C_s92(void *p) __asm__("func_00011C1C");
 
 extern "C" s32 func_00011C1C_s92(void *p) {
-    if (p) fr_00011C1C(p);
+    if (p) sce_paf_private_free(p);
     return 0;
 }
 

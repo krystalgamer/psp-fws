@@ -26,12 +26,10 @@ extern void func_000D1A24(void);
 
 extern u16 D_001360C4;
 extern void func_000D1A24(void);
-extern void func_000D1E2C_h(s32) __asm__("func_000D1E2C");
 extern void func_000D1904_v100(s16) __asm__("func_000D1904");
 
 typedef struct Q88U Q88U; struct Q88U { s16 p[5]; s16 a; };
 extern s16 D_0013808C[];
-extern void func_000D1E2C_v100(u16) __asm__("func_000D1E2C");
 
 extern void func_000D1DB8(s16);
 
@@ -469,7 +467,7 @@ end:
 
 void func_000D1904_v100(s16 a) {
     if (D_001360D2 != 8) {
-        func_000D1E2C_h(0);
+        func_000D1E2C(0);
         func_000B6E30();
         (*(s16*)&D_001360BA) = D_00136BC1;
         (*(s16*)&D_001360C4) = 0;
@@ -550,7 +548,7 @@ void func_000D1DB8(s16 a) {
     func_000CF37C(a);
 }
 
-void func_000D1E2C_v100(u16 a) {
+void func_000D1E2C(u16 a) {
     s16 i;
     i = a;
     while (i < 30) {

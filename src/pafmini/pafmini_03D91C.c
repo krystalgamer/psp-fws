@@ -291,23 +291,20 @@ extern "C" void func_0001E56C(char *png, void *data, int len) {
     io->pos = io->pos + len;
 }
 
-extern "C" s32 f1E5F8(void *, s32, s32, void *) __asm__("sce_paf_private_fread");
 extern const char D_000D1FF8[];
-extern "C" void x1E5F8(char *png, void *data, s32 len) __asm__("func_0001E5F8");
 
-extern "C" void x1E5F8(char *png, void *data, s32 len) {
-    void *fp = *(void **) (png + 0x414); s32 r = f1E5F8(data, 1, len, fp); if (r != len) ((void(*)(void *,const char *))png_error)(png, D_000D1FF8);
+extern "C" void func_0001E5F8(char *png, void *data, s32 len) {
+    void *fp = *(void **) (png + 0x414); s32 r = sce_paf_private_fread(data, 1, len, fp); if (r != len) ((void(*)(void *,const char *))png_error)(png, D_000D1FF8);
 }
 
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
-extern "C" void c1E56C(void) __asm__("func_0001E56C");
 extern "C" void cpng(void *, void *, void (*)(void)) __asm__("png_set_read_fn");
 
 extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     o->a = x;
     o->c = y;
     o->b = 0;
-    cpng(o->png, &o->a, c1E56C);
+    cpng(o->png, &o->a, func_0001E56C);
     s32 r = 1;
     o->flag = r;
     return r;
@@ -319,7 +316,6 @@ extern const char D_000D2004[];
 extern "C" void *fo1E788(const char *, const char *) __asm__("sce_paf_private_fopen");
 extern "C" s32 er1E788(s32) __asm__("func_000376A4");
 extern "C" void rf1E788(void *, void *, void *) __asm__("png_set_read_fn");
-extern "C" void rd1E788(void *, void *, void *) __asm__("func_0001E5F8");
 
 extern "C" void func_0001E788(char *o, const char **path) {
     const char *name = *path;
@@ -332,7 +328,7 @@ extern "C" void func_0001E788(char *o, const char **path) {
         png_destroy_read_struct(o + 4, o + 8, o + 0xC);
         return;
     }
-    rf1E788(*(void **) (o + 4), fp, (void *) rd1E788);
+    rf1E788(*(void **) (o + 4), fp, (void *) func_0001E5F8);
     o[0x10] = 1;
 }
 

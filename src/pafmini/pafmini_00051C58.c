@@ -882,9 +882,8 @@ extern "C" void func_000566A8(int *r) {
 }
 
 extern M2C_UNK D_000D82C0;
-extern "C" void d6D418(void *arg0) __asm__("func_0006D418");
 
-extern "C" void d6D418(void *arg0) {
+extern "C" void func_0006D418(void *arg0) {
     s32 temp_v0;
     void *temp_v1;
 
@@ -947,8 +946,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056BD8);
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056C30);
 #endif
 
-extern "C" void m2_56C88(void *) __asm__("func_000573D8");
-extern "C" void m3_56C88(void *) __asm__("func_00057360");
 extern "C" void m5_56C88(void *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_00056C88(char *t);
 
@@ -956,8 +953,8 @@ extern "C" void func_00056C88(char *t) {
     void *o = *(void **)(t + 0x1D0);
     *(void **)t = &D_000D82D0;
     func_00067120(o, t);
-    m2_56C88(t + 0x470);
-    m3_56C88(t + 0x460);
+    func_000573D8(t + 0x470);
+    func_00057360(t + 0x460);
     ((void(*)(void *))func_000566A8)(t + 0x420);
     m5_56C88(t);
     _ZdlPv(t);
@@ -1009,18 +1006,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000571F4);
 
 struct N_00057324 { N_00057324 *a; N_00057324 *b; };
 struct H_00057324 { N_00057324 *a; N_00057324 *b; };
-extern "C" void *m_00057324(u32) __asm__("sce_paf_private_malloc2");
 extern "C" void func_00057324(H_00057324 *t);
 
 extern "C" void func_00057324(H_00057324 *t) {
     t->b = 0;
-    t->a = (N_00057324 *) m_00057324(0x18);
+    t->a = (N_00057324 *) sce_paf_private_malloc2(0x18);
     t->a->a = t->a;
     t->a->b = t->a;
 }
 
-extern "C" void x57360a(void *) __asm__("func_000573D8");
-extern "C" void x57360b(void *) __asm__("sce_paf_private_free2");
 extern "C" void x57360c(char **self) __asm__("func_00057360");
 
 extern "C" void x57360c(char **self) {
@@ -1028,12 +1022,12 @@ extern "C" void x57360c(char **self) {
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
-        x57360a(n + 8);
-        x57360b(n);
+        func_000573D8(n + 8);
+        sce_paf_private_free2(n);
         head = self[0];
         n = next;
     }
-    x57360b(head);
+    sce_paf_private_free2(head);
 }
 
 void func_000573C8(struct Unk_func_000573C8_0 *arg0) {
@@ -1043,19 +1037,16 @@ void func_000573C8(struct Unk_func_000573C8_0 *arg0) {
 }
 
 struct S_000573D8 { void *p; s32 n; };
-extern "C" void fr_000573D8(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_000573D8_s92(S_000573D8 *t) __asm__("func_000573D8");
 
 extern "C" void func_000573D8_s92(S_000573D8 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_000573D8(p);
+        sce_paf_private_free2(p);
     }
 }
 
-extern "C" void x57418c(void *) __asm__("sce_paf_private_free2");
-extern "C" void x57418a(void *) __asm__("func_000573D8");
 extern "C" char **func_00057418(char **self);
 
 extern "C" char **func_00057418(char **self) {
@@ -1063,8 +1054,8 @@ extern "C" char **func_00057418(char **self) {
     char *n = *(char **)(head + 4);
     while (n != head) {
         char *next = *(char **)(n + 4);
-        x57418a(n + 8);
-        x57418c(n);
+        func_000573D8(n + 8);
+        sce_paf_private_free2(n);
         head = self[0];
         n = next;
     }
@@ -1079,11 +1070,10 @@ extern "C" char **func_00057418(char **self) {
 
 struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
 struct Lsq_00057484 { Ndq_00057484 *head; int n; };
-extern "C" void *mq_00057484(unsigned) __asm__("sce_paf_private_malloc2");
 extern "C" void func_00057484(Lsq_00057484 *l, void *x);
 
 extern "C" void func_00057484(Lsq_00057484 *l, void *x) {
-    Ndq_00057484 *n = (Ndq_00057484 *)mq_00057484(0x18);
+    Ndq_00057484 *n = (Ndq_00057484 *)sce_paf_private_malloc2(0x18);
     void *p = (char *)n + 8;
     if (p) func_00057818(p, x);
     n->prev = l->head;
@@ -1096,9 +1086,8 @@ extern "C" void func_00057484(Lsq_00057484 *l, void *x) {
 struct E_7510 { float a[2]; };
 struct V_7510 { E_7510 *d; int n; int cap; };
 extern "C" void gr_7510(V_7510 *, int) __asm__("func_000578B0");
-extern "C" void fp_7510(V_7510 *v, E_7510 *x) __asm__("func_00057510");
 
-extern "C" void fp_7510(V_7510 *v, E_7510 *x) {
+extern "C" void func_00057510(V_7510 *v, E_7510 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7510(v, v->cap + 10);
     E_7510 *p = v->d + v->n;
     if (p) *p = *x;
@@ -1107,11 +1096,10 @@ extern "C" void fp_7510(V_7510 *v, E_7510 *x) {
 
 struct Ndq_0005758C { Ndq_0005758C *prev; Ndq_0005758C *next; };
 struct Lsq_0005758C { Ndq_0005758C *head; int n; };
-extern "C" void *mq_0005758C(unsigned) __asm__("sce_paf_private_malloc2");
 extern "C" void func_0005758C(Lsq_0005758C *l, void *x);
 
 extern "C" void func_0005758C(Lsq_0005758C *l, void *x) {
-    Ndq_0005758C *n = (Ndq_0005758C *)mq_0005758C(0x18);
+    Ndq_0005758C *n = (Ndq_0005758C *)sce_paf_private_malloc2(0x18);
     void *p = (char *)n + 8;
     if (p) func_00057818(p, x);
     n->prev = l->head->prev;
@@ -1124,12 +1112,11 @@ extern "C" void func_0005758C(Lsq_0005758C *l, void *x) {
 struct Nd_7618 { Nd_7618 *prev; Nd_7618 *next; char v[12]; };
 struct It_7618 { Nd_7618 *n; };
 struct Ls_7618 { Nd_7618 *head; int cnt; };
-extern "C" void *mn_7618(unsigned) __asm__("sce_paf_private_malloc2");
 extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x);
 
 extern "C" It_7618 *func_00057618(It_7618 *out, Ls_7618 *l, It_7618 *pos, void *x) {
     Nd_7618 *at = pos->n;
-    Nd_7618 *n = (Nd_7618 *)mn_7618(0x18);
+    Nd_7618 *n = (Nd_7618 *)sce_paf_private_malloc2(0x18);
     void *p = n->v;
     if (p) func_00057818(p, x);
     n->prev = at->prev;
@@ -1637,14 +1624,13 @@ void func_0005A974(struct Unk_func_0005A974_0 *arg0) {
 }
 
 struct S_00073454 { void *p; s32 n; };
-extern "C" void fr_00073454(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_00073454_s92(S_00073454 *t) __asm__("func_00073454");
 
 extern "C" void func_00073454_s92(S_00073454 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_00073454(p);
+        sce_paf_private_free2(p);
     }
 }
 
@@ -1657,14 +1643,13 @@ void func_00073494(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A984);
 
 struct S_0005AA38 { void *p; s32 n; s32 z; };
-extern "C" void fr_0005AA38(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_0005AA38(S_0005AA38 *t);
 
 extern "C" void func_0005AA38(S_0005AA38 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = 0; i < t->n; i++) {}
-        fr_0005AA38(p);
+        sce_paf_private_free2(p);
         t->p = 0;
         t->n = 0;
         t->z = 0;
@@ -1705,14 +1690,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AB20);
 #endif
 
 struct S_0005AB94 { void *p; s32 n; };
-extern "C" void fr_0005AB94(void *) __asm__("sce_paf_private_free2");
 extern "C" void func_0005AB94_s92(S_0005AB94 *t) __asm__("func_0005AB94");
 
 extern "C" void func_0005AB94_s92(S_0005AB94 *t) {
     void *p = t->p;
     if (p) {
         for (s32 i = t->n - 1; i >= 0; i--) {}
-        fr_0005AB94(p);
+        sce_paf_private_free2(p);
     }
 }
 
@@ -2104,18 +2088,16 @@ void func_0007610C(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007611C);
 
 struct V_00076214 { void **d; int n; int cap; };
-extern "C" void *ma_00076214(int) __asm__("sce_paf_private_malloc2");
-extern "C" void fr_00076214(void *) __asm__("sce_paf_private_free2");
 extern "C" void gr_00076214(V_00076214 *, int) __asm__("func_00076214");
 
 extern "C" void gr_00076214(V_00076214 *a, int n) {
     typedef void *T;
     if (a->d == 0) {
-        a->d = (T *)ma_00076214(n * sizeof(T));
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
         return;
     }
-    T *nd = (T *)ma_00076214(n * sizeof(T));
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
     for (int i = 0; i < a->n; i++) {
         T *src = &a->d[i];
         T *p = &nd[i];
@@ -2128,7 +2110,7 @@ extern "C" void gr_00076214(V_00076214 *a, int n) {
     }
     {
         T *old = a->d;
-        fr_00076214(old);
+        sce_paf_private_free2(old);
     }
     a->d = nd;
     a->cap = n;

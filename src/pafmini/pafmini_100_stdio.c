@@ -13,10 +13,8 @@ INCLUDE_ASM("nonmatchings/pafmini_100_stdio", sce_paf_private_fclose);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_stdio", sce_paf_private_fseek);
 
-extern "C" int fwrite_d(const void *b, int sz, int n, void *fp) __asm__("sce_paf_private_fwrite");
 extern "C" int vsn_d(char *buf, int n, const char *fmt, __builtin_va_list ap) __asm__("func_000F01EC");
-extern "C" int printf_d(const char *fmt, ...) __asm__("sce_paf_private_printf");
-extern "C" int printf_d(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = vsn_d(buf, 0x400, fmt, ap); if (n > 0) func_000F3954(buf, n); return n; }
+extern "C" int sce_paf_private_printf(const char *fmt, ...) { char buf[0x400]; __builtin_va_list ap; __builtin_va_start(ap, fmt); int n = vsn_d(buf, 0x400, fmt, ap); if (n > 0) func_000F3954(buf, n); return n; }
 
 extern "C" int sce_paf_private_wprintf(const char *fmt, ...);
 
