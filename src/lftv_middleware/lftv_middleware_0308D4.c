@@ -442,16 +442,9 @@ void func_00031490(void) {
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", func_00031490);
 #endif
 
-void _ZN14Class_00056230C2Ev(struct Unk_func_000314B4_0 *arg0) {
-    arg0->unk0 = &D_00056230;
-    arg0->unk4 = 0;
-    func_00030544((s32) ((u8 *)arg0 + 8));
-}
-
-void _ZN14Class_00056230C1Ev(struct Unk_func_000314E4_0 *arg0) {
-    arg0->unk0 = &D_00056230;
-    arg0->unk4 = 0;
-    func_00030544((s32) ((u8 *)arg0 + 8));
+Class_00056230::Class_00056230() {
+    M2C_FIELD(this, s32 *, 4) = 0;
+    func_00030544((s32) this + 8);
 }
 
 INCLUDE_ASM("nonmatchings/lftv_middleware_0308D4", _ZN14Class_00056230D2Ev);

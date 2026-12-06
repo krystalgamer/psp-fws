@@ -206,14 +206,7 @@ s32 func_00022384(void) {
 Class_000555C0::Class_000555C0() {
 }
 
-void func_000223EC(M2C_UNK **arg0) {
-    _ZN14Class_00056BA8C2Eiii();
-    *arg0 = &D_000555C0;
-}
-
-void func_0002241C(M2C_UNK **arg0) {
-    _ZN14Class_00056BA8C2Eiii();
-    *arg0 = &D_000555C0;
+Class_000555C0::Class_000555C0(s32 arg1, s32 arg2, s32 arg3) : Class_00056BA8(arg1, arg2, arg3) {
 }
 
 void func_0002244C(s32 arg0) {

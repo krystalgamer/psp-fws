@@ -677,7 +677,7 @@ public:
 /* dtor still asm/m2c (not trivial) */
 class Class_000644E8 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
     Class_000644E8();
     Class_000644E8(const char *);
 #endif

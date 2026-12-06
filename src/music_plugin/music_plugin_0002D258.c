@@ -70,16 +70,9 @@ Class_0005E098::Class_0005E098(const char *name) {
     (void) *sema;
 }
 
-void func_0002DB84(s32 *arg0, s32 *arg1) {
-    arg0[1] = arg1[1];
-    (void) *(volatile s32 *) &arg0[1];
-    arg0[0] = (s32) &D_0005E098;
-}
-
-void func_0002DBA0(s32 *arg0, s32 *arg1) {
-    arg0[1] = arg1[1];
-    (void) *(volatile s32 *) &arg0[1];
-    arg0[0] = (s32) &D_0005E098;
+Class_0005E098::Class_0005E098(const Class_0005E098 &o) {
+    M2C_FIELD(this, s32 *, 4) = M2C_FIELD(&o, s32 *, 4);
+    (void) *(volatile s32 *) ((char *) this + 4);
 }
 
 Class_0005E098::~Class_0005E098() {

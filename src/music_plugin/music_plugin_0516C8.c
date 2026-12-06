@@ -309,11 +309,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0516C8", _ZN14Class_0005E088D1Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", _ZN14Class_0005E088D0Ev);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_000573D0);
-
-void func_000573E8(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00063BE8;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
+    M2C_FIELD(this, s32 *, 4) = M2C_FIELD(&o, s32 *, 4);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00057400);
@@ -473,11 +470,8 @@ Class_0005E088::~Class_0005E088() {
     sceKernelDeleteEventFlag(M2C_FIELD(this, s32 *, 4));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00058858);
-
-void func_00058870(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 **, 0) = &D_00065260;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
+Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
+    M2C_FIELD(this, s32 *, 4) = M2C_FIELD(&o, s32 *, 4);
 }
 
 s32 func_00058888(s32 arg0) {

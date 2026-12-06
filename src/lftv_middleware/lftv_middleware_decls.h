@@ -229,6 +229,7 @@ public:
 class Class_000561E0 : public Class_00056230 {
 public:
     u32 unk4;
+    Class_000561E0(s32 arg1, s32 arg2);
     virtual ~Class_000561E0();
 };
 #endif
@@ -238,6 +239,7 @@ public:
 class Class_00056208 : public Class_00056230 {
 public:
     u32 unk4;
+    Class_00056208(s32 arg1, s32 arg2);
     virtual ~Class_00056208();
 };
 #endif
@@ -479,6 +481,7 @@ public:
 class Class_000555C0 : public Class_00056BA8 {
 public:
     Class_000555C0();
+    Class_000555C0(s32 arg1, s32 arg2, s32 arg3);
     virtual ~Class_000555C0();
 };
 #endif
