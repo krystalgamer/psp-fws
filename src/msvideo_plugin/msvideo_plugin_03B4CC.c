@@ -334,7 +334,7 @@ extern "C" s32 func_0005C228(s32, s32, s32 **);
 extern "C" s32 q_5C178(s32 *) __asm__("func_0005C178");
 extern "C" s32 func_0003C284(s32 a0, s32 a1) {
     s32 *sp;
-    register s32 r __asm__("$5") = 0x2003;
+    register s32 r __asm__("$5") = 0x2003; /* stand-in */
     s32 *o = *(s32 **)(a0 + 0x24);
     if (o == 0) goto out;
     {
@@ -879,7 +879,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000407D4);
 
 #if FW_VERSION == 100
 extern "C" s32 func_00040864(u8 *a0, u8 *a1, s32 *a2) {
-    register s32 v __asm__("$2");
+    register s32 v __asm__("$2"); /* stand-in */
     if (a0[0xB] & 2) {
         v = *(s32 *)(a0 + 0x18);
     } else {

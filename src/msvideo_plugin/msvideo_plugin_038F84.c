@@ -36,7 +36,7 @@ s32 func_00038FBC(s32 *arg0) {
 #if FW_VERSION == 100
 s32 func_0003A460_1(void) __asm__("func_0003A460");
 extern "C" s32 func_00038FF4(s32 arg0) {
-    register s32 r __asm__("$3") = 4;
+    register s32 r __asm__("$3") = 4; /* stand-in */
     if (arg0) {
         r = func_0003A460_1();
     }
@@ -433,7 +433,7 @@ s32 func_0003957C(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" s32 func_0003B094(s32, s32);
 extern "C" s32 func_000395A8(s32 *a0, s32 a1) {
-    register s32 r __asm__("$7") = 4;
+    register s32 r __asm__("$7") = 4; /* stand-in */
     if ((s32)a0 != 0 || a1 != 0) {
         if (a0 == 0 || *a0 != 0) {
             r = func_0003B094((s32)a0, a1);

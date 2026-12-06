@@ -198,7 +198,7 @@ void func_0000D504(s32 a0) {
         if (((VFAC_D504)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000D56C(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_D504)vt[0xB0 / 4])(q);
         }
     }
@@ -252,7 +252,7 @@ void func_0000D694(s32 a0) {
         if (((VFAC_D694)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000D6FC(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_D694)vt[0xB0 / 4])(q);
         }
     }
@@ -312,7 +312,7 @@ extern "C" void func_0000D980(void **a0, M2C_UNK a1) {
         if (((s32 (*)(void *))vt[0xAC / 4])(v) == 0) {
             func_0000D9F8(a0, b);
             void **o2 = (void **)a0[2];
-            register void **vt2 __asm__("$3") = (void **)*o2;
+            register void **vt2 __asm__("$3") = (void **)*o2; /* stand-in */
             ((void (*)(void *))vt2[0xB0 / 4])(o2);
         }
     }
@@ -356,7 +356,7 @@ void func_0000DD80(s32 a0, s32 a1) {
         if (((VFAC_DD80)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_DDF8_a(a0, a1);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_DD80)vt[0xB0 / 4])(q);
         }
     }
@@ -377,7 +377,7 @@ void func_0000DF88(s32 a0) {
         if (((VFAC_DF88)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000DFF0(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_DF88)vt[0xB0 / 4])(q);
         }
     }
@@ -405,7 +405,7 @@ void func_0000E02C(s32 a0) {
         if (((VFAC_E02C)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000E094(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_E02C)vt[0xB0 / 4])(q);
         }
     }
@@ -427,7 +427,7 @@ void func_0000E170(s32 a0) {
         if (((VFAC_E170)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000E1D8(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_E170)vt[0xB0 / 4])(q);
         }
     }
@@ -452,7 +452,7 @@ void func_0000E5C4(s32 a0) {
         if (((VFAC_E5C4)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000E62C(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_E5C4)vt[0xB0 / 4])(q);
         }
     }
@@ -505,7 +505,7 @@ void func_0000E708(s32 a0) {
         if (((VFAC_E708)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000E770(a0);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_E708)vt[0xB0 / 4])(q);
         }
     }
@@ -574,7 +574,7 @@ void func_0000E9D0_v100(s32 a0, s32 a1) {
         if (((VFAC_E9D0)(*(void ***)o)[0xAC / 4])(o) == 0) {
             func_0000EA48(a0, a1);
             void **q = *(void ***)(a0 + 8);
-            register void **vt __asm__("$3") = *(void ***)q;
+            register void **vt __asm__("$3") = *(void ***)q; /* stand-in */
             ((VFB0_E9D0)vt[0xB0 / 4])(q);
         }
     }
@@ -612,7 +612,7 @@ extern "C" void func_0000EAB4(s32 a0) {
     s32 v = func_0000EC0C(a0);
     void **o = *(void ***)(a0 + 8);
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = (void **)*o;
+        register void **vt __asm__("$3") = (void **)*o; /* stand-in */
         ((VF9C_EAB4)vt[0x9C / 4])(o, &v);
     }
     *(u8 *)(a0 + 0x20) = 1;
@@ -1405,8 +1405,8 @@ s32 func_00011DE8(s32 arg0) {
 extern "C" void func_00011E4C(s32 arg, s32 a) {
     char *p = (char *)arg;
     _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
-    register void *vt __asm__("$2") = &D_000426E8;
-    register s32 m __asm__("$3") = -1;
+    register void *vt __asm__("$2") = &D_000426E8; /* stand-in */
+    register s32 m __asm__("$3") = -1; /* stand-in */
     *(void **)p = vt;
     *(s32 *)(p + 0x30) = m;
     *(s32 *)(p + 0x20) = 0;
@@ -1422,8 +1422,8 @@ extern "C" void func_00011E4C(s32 arg, s32 a) {
 extern "C" void func_00011EB4(s32 arg, s32 a) {
     char *p = (char *)arg;
     _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000421A0, 1, 2);
-    register void *vt __asm__("$2") = &D_000426E8;
-    register s32 m __asm__("$3") = -1;
+    register void *vt __asm__("$2") = &D_000426E8; /* stand-in */
+    register s32 m __asm__("$3") = -1; /* stand-in */
     *(void **)p = vt;
     *(s32 *)(p + 0x30) = m;
     *(s32 *)(p + 0x20) = 0;
@@ -1820,7 +1820,7 @@ extern "C" void func_000138B4(W4 *s) {
 extern "C" void func_00013934(s32 arg, s32 a) {
     Class_00042AC0 *p = (Class_00042AC0 *)arg;
     _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
-    register void *vt __asm__("$2") = &D_00042AC0;
+    register void *vt __asm__("$2") = &D_00042AC0; /* stand-in */
     *(void **)p = vt;
     p->unk20 = 0;
     p->unk24 = 0;
@@ -1858,7 +1858,7 @@ extern "C" void func_00013934(s32 arg, s32 a) {
 extern "C" void func_000139F0(s32 arg, s32 a) {
     Class_00042AC0 *p = (Class_00042AC0 *)arg;
     _ZN14Class_00042AE0C2Eiiii(arg, a, (s32)&D_000427C0, 1, 3);
-    register void *vt __asm__("$2") = &D_00042AC0;
+    register void *vt __asm__("$2") = &D_00042AC0; /* stand-in */
     *(void **)p = vt;
     p->unk20 = 0;
     p->unk24 = 0;
@@ -3371,7 +3371,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001F364);
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001F590);
 
 s32 func_0001F6B8(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
@@ -3380,7 +3380,7 @@ struct Blk28 { s32 w[10]; };
 extern "C" void func_00028D60(void *, s32);
 extern "C" void func_0001F6C0(void *a0, Blk28 b) {
     if (b.w[8] != -1) func_00028D60((char *)a0 + 0x178, b.w[8] != 0);
-    register void **vt __asm__("$3") = *(void ***)a0;
+    register void **vt __asm__("$3") = *(void ***)a0; /* stand-in */
     ((void (*)(void *, s32, s32, s32, s32, Blk28 *))vt[26])(a0, -1, b.w[9], 0, 2, &b);
 }
 #else
@@ -3388,22 +3388,22 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001F6C0);
 #endif
 
 s32 func_0001F764(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
 s32 func_0001F76C(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
 s32 func_0001F774(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
 s32 func_0001F77C(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
@@ -3479,7 +3479,7 @@ void func_0001FC48(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FC64);
 
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
-    register s32 r __asm__("$3") = 1;
+    register s32 r __asm__("$3") = 1; /* stand-in */
     if (__builtin_expect(arg1 != 0, 1)) {
         r = func_0003790C(arg0 + 0x40);
     }
@@ -3517,7 +3517,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FEB0);
 #endif
 
 s32 func_0001FEF8(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
@@ -3535,12 +3535,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001FF00);
 #endif
 
 s32 func_0001FF40(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
 s32 func_0001FF48(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
@@ -3551,7 +3551,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020004);
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000200A4);
 
 s32 func_00020118(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
@@ -3560,17 +3560,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020120);
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000201DC);
 
 s32 func_000202F0(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
 s32 func_000202F8(s32 arg0, s32 arg1, s8 arg2) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
 s32 func_00020300(s32 arg0) {
-    __asm__ volatile("");
+    __asm__ volatile(""); /* stand-in */
     return 0;
 }
 
@@ -3653,11 +3653,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00020634);
 extern "C" s32 q_g(char *a0, s32 *a1) __asm__("func_000206DC");
 extern "C" s32 q_g(char *a0, s32 *a1) {
     s32 *s = a1;
-    register s32 t0 __asm__("$5") = s[0];
+    register s32 t0 __asm__("$5") = s[0]; /* stand-in */
     *(s32 *)(a0 + 0x90C) = t0;
     *(s32 *)(a0 + 0x910) = s[1];
     *(s32 *)(a0 + 0x914) = s[2];
-    register char *vt __asm__("$7") = **(char ***)(a0 + 0x764);
+    register char *vt __asm__("$7") = **(char ***)(a0 + 0x764); /* stand-in */
     (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + 0x764));
     (*(void (**)(char *, s32))(**(char ***)(a0 + 0x764) + 0x48))(*(char **)(a0 + 0x764), *(s32 *)(a0 + 0x910));
     (*(void (**)(char *, s32))(**(char ***)(a0 + 0x764) + 0x4C))(*(char **)(a0 + 0x764), *(s32 *)(a0 + 0x914));

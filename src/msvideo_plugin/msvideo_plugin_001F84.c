@@ -470,7 +470,7 @@ extern "C" void func_00004440(s32 *a0, s32 a1);
 void func_00004440(s32 *a0, s32 a1) {
     void ***o = (void ***)a0[2];
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *o;
+        register void **vt __asm__("$3") = *o; /* stand-in */
         ((void (*)(void *))vt[0xAC / 4])(o);
         func_000044D4((s32)a0, a1);
         void ***o2 = (void ***)a0[2];
@@ -612,7 +612,7 @@ void func_00004C64(s32 *a0) {
     sp = func_00004D58((s32)a0);
     void ***o = (void ***)a0[2];
     if (__builtin_expect(o != 0, 0)) {
-        register void **vt __asm__("$3") = *o;
+        register void **vt __asm__("$3") = *o; /* stand-in */
         ((void (*)(void *, s32 *))vt[0x4C / 4])(o, &sp);
     }
     *(u8 *)((s32)a0 + 0x18) = 1;

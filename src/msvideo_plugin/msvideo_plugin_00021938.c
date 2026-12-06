@@ -60,8 +60,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00021938", func_00021ADC);
 extern "C" s32 func_00021B08(char *a0) {
     char *p = a0 + 0x44;
     func_000250D4(p);
-    register s32 one __asm__("$2") = 1;
-    register char *o __asm__("$5") = *(char **)(a0 + 0x40);
+    register s32 one __asm__("$2") = 1; /* stand-in */
+    register char *o __asm__("$5") = *(char **)(a0 + 0x40); /* stand-in */
     a0[0x5D] = one;
     (*(void (**)(char *))(*(char **)o + 0x18))(o);
     func_000250F0(p);

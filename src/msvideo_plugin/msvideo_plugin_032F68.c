@@ -58,7 +58,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285A0);
 #if FW_VERSION == 100
 s32 MsvQueOwner_32F68::Post_000285D4(s32 a1) {
     CMsg msg;
-    register s32 r __asm__("$6") = -1;
+    register s32 r __asm__("$6") = -1; /* stand-in */
 
     if (enabled != 0) {
         msg.type = 5;
@@ -77,7 +77,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285D4);
 #if FW_VERSION == 100
 s32 MsvQueOwner_32F68::Post_00032FEC(s32 a1) {
     CMsg msg;
-    register s32 r __asm__("$6") = -1;
+    register s32 r __asm__("$6") = -1; /* stand-in */
 
     if (enabled != 0) {
         msg.type = 6;
@@ -137,7 +137,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000330CC);
 #if FW_VERSION == 100
 s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
     CMsg msg;
-    register s32 r __asm__("$6") = -1;
+    register s32 r __asm__("$6") = -1; /* stand-in */
 
     if (enabled != 0) {
         msg.type = 7;

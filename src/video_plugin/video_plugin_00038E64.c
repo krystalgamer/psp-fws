@@ -726,7 +726,7 @@ extern "C" void func_0003E85C(char *p) {
     char *q = p + 0x5C;
     *(char **) p = D_00045218;
     rb_destruct_a(*(void **) (p + 0x54));
-    register void *r __asm__("$3") = *(void **) (p + 0x54);
+    register void *r __asm__("$3") = *(void **) (p + 0x54); /* stand-in */
     if (r != 0) operator delete(r);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
     d_440B8_a(p + 0x64);
@@ -740,7 +740,7 @@ extern "C" void func_0003E8F4(char *p) {
     char *q = p + 0x5C;
     *(char **) p = D_00045218;
     rb_destruct_a(*(void **) (p + 0x54));
-    register void *r __asm__("$3") = *(void **) (p + 0x54);
+    register void *r __asm__("$3") = *(void **) (p + 0x54); /* stand-in */
     if (r != 0) operator delete(r);
     *(char **) (p + 0x5C) = (char *) &D_00043A98;
     d_440B8_a(p + 0x64);

@@ -58,7 +58,7 @@ extern "C" void func_00021BA8(s32, s32);
 extern "C" s32 func_0001FCD4(u8 *a0) {
     s32 p44;
     q_250D4((s32)(a0 + 0x58));
-    register s32 one __asm__("$5") = 1;
+    register s32 one __asm__("$5") = 1; /* stand-in */
     s32 s = *(s32 *)(a0 + 0x60);
     if (s == one) goto L50;
     if (s < 2) {
