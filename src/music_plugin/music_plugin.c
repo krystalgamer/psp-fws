@@ -4016,7 +4016,7 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_0000A3B4);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_0001ADB4(void *arg0) {
+void func_0001ADB4(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -4024,7 +4024,7 @@ void func_0001ADB4(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin", func_0001ADC4);
 
-void func_0001AE04(void *arg0) {
+void func_0001AE04(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
