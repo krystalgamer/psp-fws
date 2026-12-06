@@ -666,8 +666,7 @@ struct Obj4F8 {
 };
 extern Obj4F8 *D_00065DF4;
 
-void Obj4F8_Update() __asm__("func_000004F8");
-void Obj4F8_Update() {
+void func_000004F8() {
     Obj4F8 *p = D_00065DF4;
     if (p == 0) {
         return;

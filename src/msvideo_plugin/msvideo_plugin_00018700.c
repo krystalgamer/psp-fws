@@ -897,8 +897,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001C8A4);
 #if FW_VERSION == 100
 extern "C" void UpdCam(void *) __asm__("_ZN3paf8PhWidget13UpdateCamerasEv");
 extern "C" void KillT(void *, int) __asm__("_ZN3paf9PhHandler11KillTimerCBEi");
-extern "C" void q_1CBB4(char *) __asm__("func_0001CBB4");
-extern "C" void q_1CBB4(char *a) {
+
+extern "C" void func_0001CBB4(char *a) {
     char *o = *(char **)(a + 0x24);
     if (__builtin_expect(o != 0, 0)) {
         o[0x1FE] = 0;

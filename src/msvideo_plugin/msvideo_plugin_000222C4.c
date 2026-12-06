@@ -22,14 +22,14 @@ extern char D_00048C70[]; /* TODO type */
 extern char D_00064B80[]; /* TODO type */
 extern "C" void x_func_00025184(...) __asm__("func_00025184");
 extern char D_00064B90[]; /* TODO type */
-extern "C" void x_func_0002515C(...) __asm__("func_0002515C");
+
 extern "C" void func_000222E0(char *p) {
     x__ZN14Class_00064400C2Eii(p, D_00064B70, D_00064B60);
     char *vt = D_00048C70;
     *(char **) (p + 0x38) = vt + 0x20;
     *(char **) p = vt;
     x_func_00025184(p + 0x48, D_00064B80);
-    x_func_0002515C(p + 0x74, D_00064B90);
+    func_0002515C(p + 0x74, D_00064B90);
     *(char **) (p + 0x74) = (char *) &D_00064AD8;
     func_0004188C(p + 0x7C);
     *(char **) (p + 0x60) = p + 0x5C;
@@ -54,14 +54,14 @@ extern char D_00048C70[]; /* TODO type */
 extern char D_00064B80[]; /* TODO type */
 extern "C" void x_func_00025184(...) __asm__("func_00025184");
 extern char D_00064B90[]; /* TODO type */
-extern "C" void x_func_0002515C(...) __asm__("func_0002515C");
+
 extern "C" void func_00022388(char *p) {
     x__ZN14Class_00064400C2Eii(p, D_00064B70, D_00064B60);
     char *vt = D_00048C70;
     *(char **) (p + 0x38) = vt + 0x20;
     *(char **) p = vt;
     x_func_00025184(p + 0x48, D_00064B80);
-    x_func_0002515C(p + 0x74, D_00064B90);
+    func_0002515C(p + 0x74, D_00064B90);
     *(char **) (p + 0x74) = (char *) &D_00064AD8;
     func_0004188C(p + 0x7C);
     *(char **) (p + 0x60) = p + 0x5C;
