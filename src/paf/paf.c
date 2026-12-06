@@ -997,8 +997,7 @@ extern "C" void f5338(char *t) {
         if (!PAF_Resource_DOMGetNodeTable(*(s32 *)(t + 0x50), 0x800, &sp[0])) {
             if (!PAF_Resource_DOMGetNodeFirstChild(sp[0], (s32)&sp[1])) {
                 _ZN3paf4View8PageOpenEPvii((s32)t, sp[1], 0, 0);
-                register u32 g __asm__("$2") = *(u32 *)(t + 0x1C4); /* stand-in */
-                if (g & 2) _ZN3paf4View12PageActivateEPv((s32)t, sp[1]);
+                if (*(u32 *)(t + 0x1C4) & 2) _ZN3paf4View12PageActivateEPv((s32)t, sp[1]);
             }
         }
     }

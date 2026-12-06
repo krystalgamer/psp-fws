@@ -5266,7 +5266,7 @@ s32 _ZN3paf4View14PageInactivateEPv(s32, s32);
 void _ZN3paf4View6UnloadEPS0_PFvPKcE(s32 arg0, s32 arg1);
 s32 _ZN3paf4View8GetSoundEPKc(void *self, char *);
 void _ZN3paf4View8PageOpenEPKcii(struct Unk_scePaf_F609FA81_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 _ZN3paf4View8PageOpenEPvii(s32, s32, s32, s32);
+void _ZN3paf4View8PageOpenEPvii(s32, s32, s32, s32);
 void _ZN3paf4View9PageCloseEPKc(struct Unk_scePaf_3481F595_0 *arg0, s32 arg1);
 s32 _ZN3paf4View9PageCloseEPv(s32, s32);
 void _ZN3paf4View9PlaySoundEPKc(struct Unk_scePaf_49CE42F7_0 *arg0, char* arg1);

@@ -7384,7 +7384,7 @@ s32 _ZN3paf4View8GetSoundEPKc(void *self, char *);
 #ifdef __cplusplus
 void _ZN3paf4View8PageOpenEPKcii(Unk_scePaf_F609FA81_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
-s32 _ZN3paf4View8PageOpenEPvii(s32, s32, s32, s32);
+void _ZN3paf4View8PageOpenEPvii(s32, s32, s32, s32);
 #ifdef __cplusplus
 void _ZN3paf4View9PageCloseEPKc(Unk_scePaf_3481F595_0 *arg0, s32 arg1);
 #endif
