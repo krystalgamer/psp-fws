@@ -1398,7 +1398,26 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000DE0);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000EB0(s32 a0, s32 a1, u32 n, u32 m, u32 *out) {
+    u32 v = 0;
+    u32 c = 0;
+    s32 r = func_00008724(a0, a1, (s32)&v);
+    if (r < 0) {
+        *out = 0;
+        if (r != 0x80000202) {
+            return r;
+        }
+    }
+    if (v != 0) {
+        c = (v + n - 1) / n;
+    }
+    *out = (m + n - 1) / n - c;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000EB0);
+#endif
 #endif
 
 #if FW_VERSION < 201
