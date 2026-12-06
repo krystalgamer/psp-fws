@@ -969,11 +969,11 @@ s32 func_00000648(s32 arg0, s32 arg1) {
 }
 
 void sinf(void) {
-    sce_paf_private_sinf();
+    ((void (*)(void)) sce_paf_private_sinf)();
 }
 
 void cosf(void) {
-    sce_paf_private_cosf();
+    ((void (*)(void)) sce_paf_private_cosf)();
 }
 
 void sqrtf(void) {

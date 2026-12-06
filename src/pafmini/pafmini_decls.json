@@ -2948,8 +2948,6 @@
   "func_0009EE28": "#if (FW_VERSION < 201) && (FW_VERSION == 100)\ns32 func_0009EE28(u8 *, s32 *);\n#endif",
   "sceKernelStartThread": "#if (!(FW_VERSION >= 150)) && (FW_VERSION == 100)\nint sceKernelStartThread(int, int, void *);\n#endif",
   "func_0008B65C": "#if (FW_VERSION == 100)\nvoid func_0008B65C(void *, s32, void *, float);\n#endif",
-  "func_0008BF2C": "#if (FW_VERSION == 100)\nvoid func_0008BF2C(float, float, float);\n#endif",
-  "func_0008C6B8": "#if (FW_VERSION == 100)\nvoid func_0008C6B8(float, float, float);\n#endif",
   "func_0008CCCC": "#if (FW_VERSION == 100)\nvoid func_0008CCCC(void *, float, float, float, float);\n#endif",
   "func_0008E13C": "#if (FW_VERSION == 100)\nvoid func_0008E13C(void *, s32, s32, s32, s32, s32, s32, s32, s32);\n#endif",
   "func_000D7DE8": "void func_000D7DE8(void);",
