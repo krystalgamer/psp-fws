@@ -4841,7 +4841,88 @@ void func_00001EC4(void *info, s32 size, s32 type, paf::PhWidget *w, NetconfOskD
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001EC4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00001F50(const u16 *text, s32 size, s32 type, paf::PhWidget *w, NetconfOskDoneCb cb, const u16 *title) {
+    NetconfOskState *st = 0;
+
+    for (s32 i = 0; i < 1; i++) {
+        if (!(&D_00012F00)[i].active) {
+            st = &(&D_00012F00)[i];
+            break;
+        }
+    }
+    if (st == 0) {
+        return -1;
+    }
+    SceUtilityOskData *data = &st->data;
+    SceUtilityOskParams *params = &st->params;
+    sce_paf_private_memset(data, 0, sizeof(SceUtilityOskData));
+    data->unk00 = 1;
+    data->unk04 = 0;
+    data->language = 0;
+    data->unk0C = 0;
+    switch (type) {
+    case 0:
+        data->inputType = 0;
+        break;
+    case 1:
+        data->inputType = 1;
+        break;
+    case 2:
+        data->inputType = 0xF;
+        break;
+    default:
+        return -1;
+    }
+    data->lines = 1;
+    data->unk18 = 0;
+    data->desc = (u16 *) title;
+    data->inText = (u16 *) text;
+    data->outTextLength = size;
+    data->outText = (u16 *) text;
+    data->result = 0;
+    data->outTextLimit = size;
+
+    sce_paf_private_memset(params, 0, sizeof(SceUtilityOskParams));
+    func_000001C8(&params->base);
+    params->dataCount = 1;
+    params->data = data;
+
+    paf::View *v = paf::View::Find("osk");
+    if (v != 0) {
+        v->PageActivate(v->unk1C8);
+    } else {
+        paf::View::InitParam param;
+        param.name.Assign("osk");
+        param.module.Assign("netconf_plugin");
+        if (func_0000015C() != 0) {
+            paf::Module mod("osk_plugin", 0, 0);
+            param.iface = *(NetconfPluginFuncs *) mod.GetInterface(1);
+            param.rco.Assign("flash0:/vsh/resource/osk_utility.rco");
+        } else {
+            paf::Module mod("flash0:/vsh/module/osk_plugin.prx", 0, 0);
+            param.iface = *(NetconfPluginFuncs *) mod.GetInterface(1);
+            param.rco.Assign("flash0:/vsh/resource/osk_plugin.rco");
+            param.unk38 = 0x89800;
+        }
+        param.unk34 = 0x28;
+        param.map.Get(Str_000032BC("osk_param")) = VMapVal(0, (s32) params);
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    }
+    st->active = 1;
+    st->cb = cb;
+    func_00005C24(0);
+    func_00002C90(0);
+    w->ReleaseFocus(true);
+    paf::PhWidget *root = w->unk1D0;
+    if (root != 0) {
+        root->HideFade(200.0f, true, 0);
+    }
+    w->SetInterval(3, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000022C4, st);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001F50);
 #endif
 
