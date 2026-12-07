@@ -1546,7 +1546,21 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList9ItemScaleEiRK4vec4ff);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList10DeleteItemEif);
 
+#if FW_VERSION == 100
+extern "C" void func_000F7408(paf::PhXmList *self) {
+    void *first = (*(void ***) ((u8 *) self + 0x39C))[1];
+    void *copy[4];
+    void *ret[4];
+    void *it[4];
+    copy[0] = first;
+    s32 id = ((s32 *) first)[2];
+    it[0] = first;
+    func_000FC294((void ***) ret, (struct Unk_func_000FC294_1 *) ((u8 *) self + 0x39C), it);
+    self->DeleteItem_timer(id);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F7408);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf8PhXmList16DeleteItem_timerEi);
 

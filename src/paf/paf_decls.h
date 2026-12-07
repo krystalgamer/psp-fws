@@ -1279,6 +1279,7 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     s32 WidgetType();
+    void DeleteItem_timer(int);
     s32 SetItemNum(int);
     s32 SetKeyMask(int);
     int FocusIn(float);
