@@ -333,7 +333,19 @@ void func_00155F34( SceGmoPart *part )
  D_001D77A0 = -1 ;
 }
 
+#if FW_VERSION == 100
+_Bool func_00155F54( int index )
+{
+ if ( D_001D77A0 == index ) return 1 ;
+ SceGmoChunk *chunk = func_00155B04( D_001D7798, index ) ;
+ if ( chunk == 0 ) return 0 ;
+ D_001D779C = (SceGmoArraysHeader *)SCEGMO_CHUNK_ARGS( chunk ) ;
+ D_001D77A0 = index ;
+ return 1 ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_part", func_00155F54);
+#endif
 
 void func_00155FD0( SceGmoDrawArrays *cmd )
 {
