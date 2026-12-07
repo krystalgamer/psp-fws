@@ -605,7 +605,7 @@ struct sppp {
 };
 
 struct pppoe_info {
-    u8 b[0x100];
+    u32 w[0x40];
 };
 
 /* NetBSD if_pppoe.c softc (1.00 offsets) */
