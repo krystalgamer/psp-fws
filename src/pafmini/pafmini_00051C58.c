@@ -2289,7 +2289,7 @@ s32 func_0005A984(s32 arg0) {
         s32 i = v->cnt - 1;
         if (i >= 0) {
             for (;;) {
-                func_0005AB94((s32)(d + i * 16));
+                func_0005AB94(d + i * 16);
                 if (--i < 0) {
                     d = v->data;
                     break;
@@ -2367,7 +2367,7 @@ struct V_ABD4 { E_ABD4 *d; int n; int cap; };
 extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x);
 
 extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_ABD4 *,int))func_0005AE7C)(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AE7C(v, v->cap + 10);
     E_ABD4 *p = v->d + v->n;
     if (p) func_0005AC54(p, x);
     v->n = v->n + 1;
@@ -2398,14 +2398,14 @@ void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_0005AB94((arg0->unk0 + (arg0->unk4 * 0x10)) - 0x10);
+    func_0005AB94((void *) ((arg0->unk0 + (arg0->unk4 * 0x10)) - 0x10));
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
-        func_0005AE7C((s32) arg0, temp_v0 - 0xA);
+        func_0005AE7C(arg0, temp_v0 - 0xA);
     }
 }
 
@@ -2454,7 +2454,36 @@ extern "C" void func_0005AD94(void *av, int n) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AD94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0005AE7C(void *av, int n) {
+    V_ABD4 *a = (V_ABD4 *) av;
+    typedef E_ABD4 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            func_0005AC54(p, src);
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        func_0005AB94(&a->d[i]);
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AE7C);
+#endif
 
 s32 func_0005AF6C(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -2763,7 +2792,7 @@ extern "C" void func_00075180(int *p) {
 }
 
 Class_00105610::~Class_00105610() {
-    func_0005AB94((s32) ((u8 *) this + 0x678));
+    func_0005AB94((u8 *) this + 0x678);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007527C);

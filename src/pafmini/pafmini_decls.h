@@ -6764,11 +6764,11 @@ void func_0005A974(struct Unk_func_0005A974_0 *arg0);
 s32 func_0005A984(s32);
 #endif
 void func_0005A9E8(struct Unk_func_0005A9E8_0 *arg0);
-s32 func_0005AB94(s32);
+void func_0005AB94(void *);
 void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0);
 void func_0005AD50(struct Unk_func_0005AD50_0 *arg0);
 void func_0005AD94(void *, s32);
-s32 func_0005AE7C(s32, s32);
+void func_0005AE7C(void *, s32);
 s32 func_0005AF6C(s32 arg0, s32 arg1);
 s32 func_0005AF98(void);
 void func_0005BCDC(void *arg0);

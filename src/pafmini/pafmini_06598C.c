@@ -12,6 +12,7 @@ void func_0006598C(struct Unk_func_0006598C_0 *arg0) {
 #if FW_VERSION == 100
 struct S_0006599C { void *p; s32 n; };
 extern "C" void func_0006599C(S_0006599C *t);
+
 extern "C" void func_0006599C(S_0006599C *t) {
     void *p = t->p;
     if (p) {
@@ -32,6 +33,7 @@ void func_000659DC(struct Unk_func_000659DC_0 *arg0) {
 #if FW_VERSION == 100
 struct S_000659EC { void *p; s32 n; };
 extern "C" void func_000659EC(S_000659EC *t);
+
 extern "C" void func_000659EC(S_000659EC *t) {
     void *p = t->p;
     if (p) {
@@ -69,9 +71,11 @@ INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065B24);
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065C14);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065D04);
 
 INCLUDE_ASM("nonmatchings/pafmini_06598C", func_00065DC8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00080CD4(void) {
