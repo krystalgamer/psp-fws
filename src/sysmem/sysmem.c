@@ -127,7 +127,44 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000DA30);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+#define SYSMEM_DBG_LED(val) do { \
+    u32 _cpuId; \
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(_cpuId)); \
+    if (_cpuId == 0) { \
+        *(volatile u32 *)0xB0000000 = (val); \
+    } else { \
+        *(volatile u32 *)0xBFC00400 = (val); \
+    } \
+} while (0)
+
+s32 _CreateHeap(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHeapBlock **out) {
+    SceSysmemHeapBlock *blk;
+    SceSysmemHeapBlock *p;
+
+    SYSMEM_DBG_LED(0x01010021);
+    if (flag & 2) {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 1, size, 0);
+    } else {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 0, size, 0);
+    }
+    SYSMEM_DBG_LED(0x01010022);
+    if (blk == NULL) {
+        return 0x800200DC;
+    }
+    *out = blk;
+    SYSMEM_DBG_LED(0x01010023);
+    p = *out;
+    p->next = p;
+    p->prev = p;
+    SYSMEM_DBG_LED(0x01010024);
+    func_000049E0((SceSysmemLowheap *)(p + 1), size - 8);
+    SYSMEM_DBG_LED(0x01010025);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", _CreateHeap);
+#endif
 #endif
 
 #if FW_VERSION < 201
