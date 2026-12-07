@@ -76,6 +76,14 @@ float func_00078838(void *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+void func_00078850(s32 arg0) {
+    s32 q = M2C_FIELD(arg0, s32 *, 0x1C);
+    if (q != 0) {
+        func_0004BF08(q);
+    }
+}
+#else
 M2C_UNK func_00078850(s32 arg0) {
     s32 var_v0;
 
@@ -87,6 +95,7 @@ M2C_UNK func_00078850(s32 arg0) {
     }
     return var_v0;
 }
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00092874);
