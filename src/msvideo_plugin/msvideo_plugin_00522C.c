@@ -4256,7 +4256,34 @@ extern "C" s32 func_0000D79C(paf::PhWidget *self, paf::PhEvent *ev) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D79C);
 #endif
 
+#if FW_VERSION == 100
+struct ObjD8B0 : paf::PhHandler {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void SetColor(const vec4 &);
+    u8 pad[0x334 - sizeof(paf::PhHandler) - 3];
+    u8 unk334;
+};
+void func_0000D8B0(s32 a0, s32 a1) {
+    ObjD8B0 *arg0 = (ObjD8B0 *)a0;
+    u8 arg1 = (u8)a1;
+    if (arg0->unk334 == arg1) {
+        return;
+    }
+    arg0->unk334 = arg1;
+    if (arg1 != 0) {
+        arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    } else {
+        arg0->SetColor(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+    arg0->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D8B0);
+#endif
 #endif
 
 #if FW_VERSION == 103
