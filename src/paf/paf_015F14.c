@@ -5,13 +5,8 @@
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-extern "C" void h14DE0(char *, char *) __asm__("func_00014DE0");
-void func_00015F14(char *p, char *q) __asm__("func_00015F14");
-void func_00015F14(char *p, char *q) {
-    h14DE0(p, q);
-    *(void **)p = (void *)&D_0016F610;
-    *(s32 *)(p + 0x28) = 0;
-    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(q + 0x100));
+Class_0016F610::Class_0016F610(char * c, int d) : Class_0016F6B8(c, d), unk28(((PSJSValueImpl *)0)) {
+    proto = *(PSJSValue *)(c + 0x100);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F14);
@@ -26,16 +21,7 @@ void func_00015F14(struct Unk_func_00015F14_0 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 282
-#if FW_VERSION == 100
-extern "C" void h14DE0(char *, char *) __asm__("func_00014DE0");
-void func_00015F64(char *p, char *q) __asm__("func_00015F64");
-void func_00015F64(char *p, char *q) {
-    h14DE0(p, q);
-    *(void **)p = (void *)&D_0016F610;
-    *(s32 *)(p + 0x28) = 0;
-    ((PSJSValue *)(p + 0x14))->operator=(*(PSJSValue *)(q + 0x100));
-}
-#else
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F64);
 #endif
 #else

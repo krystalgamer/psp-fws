@@ -46,6 +46,6 @@ void func_0002E9A4(void* arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void func_0002E9C0(void) {
-    func_0002EB0C();
+void func_0002E9C0(void *a, void *b) {
+    func_0002EB0C(a, b);
 }

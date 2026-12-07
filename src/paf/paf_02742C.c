@@ -3,7 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-void func_0002742C(struct Unk_func_0002742C_0 *arg0) {
+void func_0002742C(struct Unk_func_0002742C_0 *arg0, void *) {
     arg0->unk8 = 0;
     arg0->unk0 = 0;
     arg0->unk4 = 0;

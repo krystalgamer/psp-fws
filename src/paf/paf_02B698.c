@@ -3,6 +3,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02B698", _ZN10PSJSObjectC2ERK11PSJSContext);
 
 INCLUDE_ASM("nonmatchings/paf_02B698", func_0002DC70);
@@ -22,6 +23,7 @@ M2C_UNK *func_0002DD08(void) {
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_0017032C);
 
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_00170338);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_00165BF4);
@@ -31,8 +33,10 @@ INCLUDE_RODATA("nonmatchings/paf_02B698", D_00165BF4);
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_00170344);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_00170380);
 
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_001703B0);
 
 INCLUDE_RODATA("nonmatchings/paf_02B698", D_001703C0);
+#endif
