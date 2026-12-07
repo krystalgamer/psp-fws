@@ -511,7 +511,20 @@ _Bool func_00157950( SceGmoLayer *layer )
  return 1 ;
 }
 
+#if FW_VERSION == 100
+extern const float D_001A1FC8 ;
+
+vec4 *func_00157A38( vec4 *dst, unsigned int src )
+{
+ dst->x = ( src & 255 ) * D_001A1FC8 ;
+ dst->y = ( ( src >> 8 ) & 255 ) * D_001A1FC8 ;
+ dst->z = ( ( src >> 16 ) & 255 ) * D_001A1FC8 ;
+ dst->w = ( ( src >> 24 ) & 255 ) * D_001A1FC8 ;
+ return dst ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157A38);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157B30);
 
