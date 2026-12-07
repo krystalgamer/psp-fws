@@ -149,7 +149,30 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x004D54", D_00007A6C);
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005130);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00005EB0(const char *product) {
+    s32 ret = 0;
+
+    D_000089A8++;
+    if (D_000089A8 == 1) {
+        D_000089D4 = new paf::Module("flash0:/kd/memab.prx", 0, 0);
+        D_000089D8 = new paf::Module("flash0:/kd/pspnet_adhoc.prx", 0, 0);
+        D_000089DC = new paf::Module("flash0:/kd/pspnet_adhoc_auth.prx", 0, 0);
+        D_000089D0 = new paf::Module("flash0:/kd/pspnet_adhocctl.prx", 0, 0);
+        sce_paf_private_memset(&D_000089B0, 0, sizeof(D_000089B0));
+        if (product != 0) {
+            sce_paf_private_strncpy(D_000089B0.name, product, 9);
+        } else {
+            sce_paf_private_strncpy(D_000089B0.name, "testID", 9);
+        }
+        ret = sceNetAdhocctlInit(0x80000, 0x1E, &D_000089B0);
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlInit() failed. ret = %d\n", ret);
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_00005EB0);
 #endif
 
@@ -832,7 +855,99 @@ void func_000060E0(s32 arg0) {
     sceIoClose(arg0);
 }
 
+#if FW_VERSION == 100
+s32 func_000060FC(void) {
+    DmIoStat st;
+    u32 flags;
+    s32 arg;
+
+    if (D_00008A20 == 0) {
+        return 0;
+    }
+    s32 ret = D_00008A20(&flags, &arg);
+    if (ret < 0) {
+        return ret;
+    }
+    if (flags == 0) {
+        return 2;
+    }
+    if (flags & 0x1000) {
+        flags |= 0x10;
+    }
+    if (flags & 0x2000) {
+        flags |= 0x40;
+    }
+    if (flags & 0x4000) {
+        flags |= 0x20;
+    }
+    sce_paf_private_printf("!!!!!!!!!!!! Furui UMD Wo Misutenai !!!!!!!!!!!!!\n");
+    u32 type = 0;
+    u32 mask = flags & 0x70;
+    if (flags & 0x10) {
+        type = 'G';
+    } else if (flags & 0x40) {
+        type = 'A';
+    } else if (flags & 0x20) {
+        type = 'V';
+    }
+    s32 res = 0;
+    if (mask & 0x10) {
+        res = 0x10;
+    }
+    if (mask & 0x40) {
+        res |= 0x20;
+    }
+    if (mask & 0x20) {
+        res |= 0x40;
+    }
+    switch (type) {
+    case 'G':
+        res |= 0x100;
+        break;
+    case 'A':
+        res |= 0x200;
+        break;
+    case 'V':
+        res |= 0x400;
+        break;
+    }
+    if (res & 0x10) {
+        s32 hasGame;
+        s32 hasUpdate;
+        ret = sceIoGetstat(D_00009674, &st);
+        if (ret == 0) {
+            hasGame = 1;
+        } else if (ret == (s32) 0x80010002) {
+            hasGame = 0;
+        } else {
+            return ret;
+        }
+        ret = sceIoGetstat(D_00009690, &st);
+        if (ret == 0) {
+            hasUpdate = 1;
+        } else if (ret == (s32) 0x80010002) {
+            hasUpdate = 0;
+        } else {
+            return ret;
+        }
+        if (hasGame) {
+            if (hasUpdate) {
+                res |= 0x80;
+            }
+        } else {
+            if (!hasUpdate) {
+                return 4;
+            }
+            res &= ~0x10;
+            res &= ~0x90;
+            res |= 0x800;
+        }
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/dialogmain_x004D54", func_000060FC);
+#endif
 
 void func_000062D8_h(DmUmdCheckFunc arg0) {
     D_00008A20 = arg0;
