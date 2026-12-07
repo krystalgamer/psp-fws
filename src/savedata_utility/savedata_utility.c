@@ -779,7 +779,27 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_00021454);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_00024468);
 #endif
 
+#if FW_VERSION == 100
+extern const float D_0001F3B0;
+struct SdXm0F88 { u8 pad0[0x20]; void *unk20; u8 pad24[0x14]; paf::PhXmList *unk38; };
+extern "C" void func_00000F88(paf::PhWidget *w) {
+    SdXm0F88 *o = (SdXm0F88 *) D_000205B0;
+    paf::PhXmList *l = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    void *t = o->unk20;
+    o->unk38 = l;
+    func_0000F38C(t, M2C_FIELD(l, s32 *, 0x334));
+    o->unk38->SetItemType(7, 0xFFFF);
+    o->unk38->SetItemNum(0);
+    paf::PhXmList *y = o->unk38;
+    y->vfunc54(1, 0.0f);
+    y->KillTimerCB(0x1000003);
+    paf::PhXmList *z = o->unk38;
+    z->ShowFade(D_0001F3B0, 1, 0);
+}
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F3B0);
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000F88);
+#endif
 
 #if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001230);
