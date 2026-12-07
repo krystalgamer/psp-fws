@@ -28,7 +28,20 @@ extern "C" int sce_paf_private_wcscmp(const unsigned short *a, const unsigned sh
     return a[0] - b[-1];
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000F1A7C);
+extern "C" u16 func_000C154C(u16 c);
+
+extern "C" int func_000F1A7C(const unsigned short *a, const unsigned short *b) {
+    int na = a == 0;
+    int nb = b == 0;
+    if (na | nb) {
+        if (a == b) return 0;
+        return -na | 1;
+    }
+    while (func_000C154C(*a) == func_000C154C(*b++)) {
+        if (*a++ == 0) return 0;
+    }
+    return func_000C154C(a[0]) - func_000C154C(b[-1]);
+}
 
 extern "C" unsigned short *sce_paf_private_wcscpy(unsigned short *d, const unsigned short *s);
 
@@ -102,7 +115,18 @@ extern "C" int sce_paf_private_wcsncmp(const unsigned short *a, const unsigned s
     return n < 0 ? 0 : a[0] - b[-1];
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_wcschr_tail", func_000F1D00);
+extern "C" int func_000F1D00(const unsigned short *a, const unsigned short *b, int n) {
+    int na = a == 0;
+    int nb = b == 0;
+    if (na | nb) {
+        if (a == b) return 0;
+        return -na | 1;
+    }
+    while (--n >= 0 && func_000C154C(*a) == func_000C154C(*b++)) {
+        if (*a++ == 0) return 0;
+    }
+    return n < 0 ? 0 : func_000C154C(a[0]) - func_000C154C(b[-1]);
+}
 
 extern "C" unsigned short *sce_paf_private_wcsncpy(unsigned short *d, const unsigned short *s, int n);
 
