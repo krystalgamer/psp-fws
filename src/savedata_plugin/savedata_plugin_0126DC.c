@@ -5,7 +5,38 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_000126DC);
+struct M133N { M133N *prev; M133N *next; void **item; };
+struct M133It { M133N *p; int x[3]; };
+union M133U { M133N *p; unsigned char b[4]; };
+extern "C" void func_000126DC(void *self, s32 arg1) {
+    char *o = (char *)self;
+    M133It t[3];
+    M133N *n;
+    M133N *end = *(M133N **)(o + 0xC);
+    t[0].p = end->next;
+    t[1].p = end;
+    if (t[0].p != end) {
+        do {
+            void **it = ((M133U *)&t[0])->p->item;
+            if (it != 0) {
+                ((void (*)(void **))(*(void ***)it)[1])(it);
+                end = *(M133N **)(o + 0xC);
+            }
+            t[2].p = t[0].p;
+            n = t[0].p->next;
+            t[1].p = end;
+            t[0].p = n;
+        } while (n != end);
+    }
+    if (*(char **)(o + 0x40) != 0) {
+        delete[] *(char **)(o + 0x40);
+        *(char **)(o + 0x40) = 0;
+    }
+    *(s32 *)(o + 0x44) = 0;
+    func_00010C38((s32)(o + 0xC));
+    *(s32 *)(o + 0x3C) = arg1;
+    *(u8 *)(o + 0x4C) = 0;
+}
 
 void func_000103B8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, (0x3C + LAYOUT_271_M32)) = arg1;
