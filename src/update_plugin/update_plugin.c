@@ -1381,7 +1381,7 @@ s32 func_00000F94(void) {
     s32 b;
     s32 r;
 
-    if (func_000045D4(D_00007744, buf, &ver, (u8*)&region) > 0) {
+    if (func_000045D4(D_00007744, buf, &ver, &region) > 0) {
         sceUpdateDownloadSetVersion(ver);
         sceUpdateDownloadSetServerRegion(*(u8 *) &region, 0);
     }
