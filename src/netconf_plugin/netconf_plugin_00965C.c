@@ -38,7 +38,34 @@ void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E53C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009750);
+extern "C" const char D_00011CBC[] = "page_scanned_apnet";
+
+void func_00009750(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 st = func_00004484(9);
+    if (st == 0) {
+        return;
+    }
+    w->KillTimerCB(1);
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (st == 1) {
+        s32 r = func_00001DC0();
+        if (r >= 0) {
+            if (func_00001EAC() != 0) {
+                func_0000DBB0(D_00011CBC, 200.0f);
+            } else {
+                D_00013180 = 0;
+                func_0000DBB0(D_0001E53C, 200.0f);
+            }
+        } else {
+            D_00013180 = r;
+            func_0000DBB0(D_0001E53C, 200.0f);
+        }
+    } else {
+        D_00013180 = func_00001DB0();
+        func_0000DBB0(D_0001E53C, 200.0f);
+    }
+}
 
 void func_000104E4(void) {
     func_00005C24(0);
@@ -61,7 +88,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00011D5C);
 
 
 
-__asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.globl D_0001E614\nD_0001E614:\n.float 200.0\n.popsection");
 
 void func_00009868(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
