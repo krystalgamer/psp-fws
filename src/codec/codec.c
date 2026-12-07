@@ -16,6 +16,7 @@ typedef struct {
 } CodecRegVal;
 
 extern const CodecRegVal D_000011B8[4];
+extern const CodecRegVal D_000011C8[7];
 extern const s16 D_00001160[43];
 
 /* WM8750 register write through the shadow copy (I2C address 0x34) */
@@ -33,6 +34,24 @@ static inline s32 codecWriteReg(u8 *buf, s32 reg, s32 val) {
     }
     return ret;
 }
+
+#if FW_VERSION == 100
+static inline s32 codecWriteReg100(u8 *buf, s32 reg, s32 val) {
+    s32 ret;
+
+    if ((u32)reg >= 43) {
+        ret = 0x80000102;
+    } else if (D_00001280.regs[reg] != val) {
+        D_00001280.regs[reg] = val;
+        buf[0] = (reg << 1) | (val >> 8);
+        buf[1] = val;
+        ret = sceI2cMasterTransmit(0x34, buf, 2);
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
+#endif
 
 #if FW_VERSION == 102 || FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/codec", func_00000000);
@@ -150,7 +169,32 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecOutputEnable);
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetOutputVolume);
 #endif
 
-#if FW_VERSION != 271
+#if FW_VERSION == 100
+s32 sceCodecSetHeadphoneVolume(s32 vol) {
+    s32 ret;
+    u8 buf[2];
+
+    vol += D_00001280.unk5B + 0x79;
+    if (vol >= 0x80)
+        return 0x800001FE;
+    if (vol < 0)
+        vol = 0;
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    vol |= 0x180;
+    if (ret < 0)
+        return ret;
+    ret = codecWriteReg100(buf, 2, vol);
+    if (ret >= 0) {
+        ret = codecWriteReg100(buf, 3, vol);
+        if (ret >= 0) {
+            sceKernelSignalSema(D_00001280.sema, 1);
+            return 0;
+        }
+    }
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return ret;
+}
+#elif FW_VERSION != 271
 INCLUDE_ASM("nonmatchings/codec", sceCodecSetHeadphoneVolume);
 #endif
 
@@ -232,7 +276,31 @@ INCLUDE_ASM("nonmatchings/codec", sceCodecSetFrequency);
 INCLUDE_ASM("nonmatchings/codec", func_0000042C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 sceCodecInputEnable(void) {
+    s32 ret;
+    u8 buf[2];
+    s32 i;
+
+    ret = sceKernelWaitSema(D_00001280.sema, 1, NULL);
+    if (ret < 0)
+        return ret;
+    ret = func_00000924(0, 0, 1, 1);
+    if (ret < 0) {
+        sceKernelSignalSema(D_00001280.sema, 1);
+        return ret;
+    }
+    for (i = 0; i < 7; i++) {
+        ret = codecWriteReg100(buf, D_000011C8[i].reg, D_000011C8[i].val);
+        if (ret < 0) {
+            sceKernelSignalSema(D_00001280.sema, 1);
+            return ret;
+        }
+    }
+    sceKernelSignalSema(D_00001280.sema, 1);
+    return 0;
+}
+#elif (FW_VERSION >= 150 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/codec", sceCodecInputEnable);
 #endif
 
