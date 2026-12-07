@@ -7,7 +7,23 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003E0CC);
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004D040);
+struct K_4D040 {
+    s32 a;
+    s32 b;
+};
+
+extern "C" s32 func_0004D040(void *self, const K_4D040 *key, const s32 *e, void *a3, K_4D040 *out) {
+    K_4D040 tmp = { 0, 0 };
+    if (e[0] != 0 || e[1] != 0) {
+        return 0;
+    }
+    const K_4D040 *p = (const K_4D040 *) (e + 2);
+    if (p->a == key->a && p->b == key->b) {
+        *out = *key;
+        return 1;
+    }
+    return 0;
+}
 
 Class_00171704_6::~Class_00171704_6() {
 }
