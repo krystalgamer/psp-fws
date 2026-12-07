@@ -4076,7 +4076,50 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000907C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path) {
+    const u8 *val;
+    SceSize val_len;
+    void *list = NULL;
+    void *p2;
+    void *p3;
+    void *cookie;
+    u32 pos = 0;
+    int ret = 0;
+
+    while (pos < size) {
+        ret = sceParseHttpResponseHeader(buf + pos, size, "Set-Cookie", &val, &val_len);
+        if (ret < 0) {
+            ret = sceParseHttpResponseHeader(buf + pos, size, "Set-Cookie2", &val, &val_len);
+            if (ret < 0) {
+                ret = 0x80431025;
+                break;
+            }
+        }
+        pos += ret;
+        ret = func_00009A68(val, val_len, &list, &p2, &p3);
+        if (ret < 0)
+            break;
+        ret = func_00009460(&cookie, list, hostname, path, p2, p3);
+        if (ret < 0)
+            break;
+        if (cookie != NULL) {
+            ret = func_00009EE0(cookie);
+            if (ret < 0)
+                break;
+        }
+        if (list != NULL) {
+            func_000050F4(list);
+            list = NULL;
+        }
+    }
+    if (list != NULL)
+        func_000050F4(list);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_000092D4);
+#endif
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00009460);
 #endif
@@ -4613,7 +4656,37 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000B2D4);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_0000B484(s32 arg0, s32 arg1, s32 arg2) {
+    u8 *con = (u8 *)arg0;
+    s32 ret;
+    s32 err;
+
+    if (arg2 == 0) {
+        ret = SSL_reuse(*(void **)(con + 0x40));
+        if (ret == 1)
+            return 0;
+        return 0x80431075;
+    }
+    ret = SSL_read(*(void **)(con + 0x40), (void *)arg1, arg2);
+    err = SSL_get_error(*(void **)(con + 0x40), ret);
+    switch (err) {
+    case 1:
+    case 2:
+    case 3:
+        break;
+    case 5:
+    case 6:
+        *(s32 *)(con + 0x148) = 1;
+        break;
+    default:
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B484);
+#endif
 #endif
 
 #if FW_VERSION == 282
