@@ -26,7 +26,50 @@ s32 func_000087E8(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00008878(SceSysmemUidCB *cb) {
+    SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    SceMsgPipe *mp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    s32 woke = 0;
+    s32 ret = 0;
+
+    if (wq->numWaitThreads > 0 && mp->unk4 == 1) {
+        SceThread *th = wq->waitQueue.next;
+        while (th != (SceThread *)&wq->waitQueue) {
+            u32 avail = mp->bufSize - mp->usedSize;
+            u32 req = *(u32 *)((u8 *)th + 0x28);
+            u32 n = req;
+            u32 mode;
+            if (avail < req)
+                n = avail;
+            mode = *(u32 *)((u8 *)th + 0x34);
+            if (mode == 1 && n > 0)
+                goto do_copy;
+            if (mode != 0)
+                break;
+            if (n != req)
+                break;
+        do_copy:
+            {
+                u32 rem;
+                u32 *outLen;
+                func_0000860C(mp, *(u8 **)((u8 *)th + 0x24), n);
+                rem = *(u32 *)((u8 *)th + 0x28) - n;
+                *(u32 *)((u8 *)th + 0x28) = rem;
+                outLen = *(u32 **)((u8 *)th + 0x30);
+                if (outLen != NULL) {
+                    *outLen = *(u32 *)((u8 *)th + 0x2C) - rem;
+                }
+                woke += func_00000268(th);
+            }
+        }
+        ret = woke;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_00008878);
+#endif
 
 s32 func_000089A0(SceSysmemUidCB *cb) {
     SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
@@ -2013,9 +2056,67 @@ fail:
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", sceKernelExtendKernelStack);
 
+#if FW_VERSION == 100
+typedef struct SceExtStack {
+    struct SceExtStack *next;
+    void *stack;
+    s32 stackSize;
+} SceExtStack;
+
+void func_000123E0(SceThread *thread) {
+    SceExtStack *ext;
+    void *oldStack;
+    s32 oldSize;
+    s32 mpid;
+    s32 mbid;
+
+    while (*(SceExtStack **)thread->unk84 != NULL) {
+        ext = *(SceExtStack **)thread->unk84;
+        if ((s32)thread->attr < 0) {
+            oldStack = thread->kStack;
+            oldSize = thread->kStackSize;
+            thread->kStack = ext->stack;
+            thread->kStackSize = ext->stackSize;
+        } else {
+            oldStack = thread->stack;
+            oldSize = thread->stackSize;
+            thread->stack = ext->stack;
+            thread->stackSize = ext->stackSize;
+        }
+        *(SceExtStack **)thread->unk84 = ext->next;
+        if (thread->attr & 0x200000) {
+            memset(oldStack, 0, oldSize);
+        }
+        sceKernelQueryMemoryInfo(oldStack, &mpid, &mbid);
+        sceKernelFreePartitionMemory(mbid);
+    }
+}
+
+s32 func_000124A0(void) {
+    s32 rem;
+    SceThread *th = g_threadmanInfo.currentThread;
+
+    if ((s32)th->attr >= 0 && th->stack == NULL) {
+        return 0;
+    }
+    if ((s32)g_threadmanInfo.currentThread->attr < 0) {
+        rem = (s32)&rem - (s32)g_threadmanInfo.currentThread->kStack;
+    } else {
+        rem = (s32)&rem - (s32)g_threadmanInfo.currentThread->stack;
+    }
+    if (rem < 0x40) {
+        sceKernelCpuSuspendIntr();
+        SaveThreadContext(g_threadmanInfo.currentThread->context);
+        func_0000F50C(g_threadmanInfo.currentThread, g_threadmanInfo.currentThread->attr >> 31, ((u32 *)g_threadmanInfo.currentThread->context)[29]);
+        func_000007F4(1, 1);
+    }
+    return rem;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_000123E0);
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_000124A0);
+#endif
 
 s32 sceKernelCheckThreadKernelStack(void) {
     void *ra = getRa();
