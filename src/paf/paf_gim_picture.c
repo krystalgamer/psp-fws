@@ -124,7 +124,40 @@ SceGimPicture *func_0015A630( SceGimPicture *picture, int flags )
  return picture2 ;
 }
 
+_Bool func_0015D924( const void *buf, int size ) ;
+SceGimChunk *func_0015D9B0( const void *buf, int size, int index ) ;
+_Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int index ) ;
+_Bool func_0015C410( SceGimPicture *picture, const void *buf, int size ) ;
+_Bool func_0015CE68( SceGimPicture *picture, const void *buf, int size ) ;
+
+#if FW_VERSION == 100
+_Bool func_0015A7B0( SceGimPicture *picture, const void *buf, int size, int index )
+{
+ if ( picture == 0 ) return 0 ;
+ if ( buf == 0 || size < 4 ) return 0 ;
+
+ {
+  int signature = *(int *)buf ;
+  if ( signature == 0x2e47494d ) {
+   SceGimChunk *chunk ;
+   if ( !func_0015D924( buf, size ) ) return 0 ;
+   chunk = func_0015D9B0( buf, size, index ) ;
+   if ( chunk == 0 ) return 0 ;
+   return func_0015A8AC( picture, chunk ) ;
+  } else if ( signature == 0x324d4954 ) {
+   return func_0015D428( picture, buf, size, index ) ;
+  } else if ( ( 0xffff & signature ) == 0x4d42 ) {
+   if ( index != 0 ) return 0 ;
+   return func_0015C410( picture, buf, size ) ;
+  } else {
+   if ( index != 0 ) return 0 ;
+   return func_0015CE68( picture, buf, size ) ;
+  }
+ }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gim_picture", func_0015A7B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gim_picture", func_0015A8AC);
 

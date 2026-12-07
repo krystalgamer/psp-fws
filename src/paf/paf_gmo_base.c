@@ -40,7 +40,17 @@ extern "C" void func_0015A150(s32 arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_0015A150);
 #endif
 
+#if FW_VERSION == 100
+void a_func_0015A2D8(...) __asm__("func_0015A2D8");
+extern "C" void func_00116998(s32 arg0);
+void func_00116998(s32 arg0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
+        a_func_0015A2D8();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_base", func_00116998);
+#endif
 
 extern "C" void func_0015A1C8(s32 arg0);
 void func_0015A1C8(s32 arg0) {
