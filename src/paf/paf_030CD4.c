@@ -396,13 +396,7 @@ extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx
 }
 
 
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D08);
 
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D30);
-
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D34);
-
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D38);
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00032428);
 
@@ -492,7 +486,75 @@ INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035904);
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035AB8);
 
-INCLUDE_ASM("nonmatchings/paf_030CD4", _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl);
+void PSJSValue::Assign(PSJSContext const &ctx, PSJSValueImpl *src) {
+    PSJSValueImpl *d = impl;
+
+    if (d == 0) {
+        PSJSValueImpl *n = PSJSValueImpl::NewFromPool(ctx);
+        impl = n;
+        if (n == 0) {
+            return;
+        }
+        n->refCount++;
+        d = impl;
+    } else {
+        if (d == src) {
+            return;
+        }
+        if (d->type == 8) {
+            if (d->str != 0) {
+                delete d->str;
+                d = impl;
+            }
+        } else if (d->type == 9) {
+            PSJSObject *o = d->obj;
+            if (o != 0) {
+                if (--*(s32 *) ((u8 *) o + 4) <= 0) {
+                    delete o;
+                    d = impl;
+                }
+            }
+        }
+    }
+    if (src == 0) {
+        d->type = 0;
+        return;
+    }
+    d->type = src->type;
+    switch (src->type) {
+    case 2:
+        d->b = src->b;
+        break;
+    case 3:
+        d->i = src->i;
+        break;
+    case 4:
+        d->f = src->f;
+        break;
+    case 8:
+        d->str = new (func_00031D30(4)) psjsstring(*src->str);
+        if (impl->str == 0) {
+            impl->type = 0;
+        }
+        break;
+    case 9:
+        d->obj = src->obj;
+        if (impl->obj == 0) {
+            impl->type = 0;
+        } else {
+            (*(s32 *) ((u8 *) impl->obj + 4))++;
+        }
+        break;
+    }
+    src->refCount++;
+    src->DecRef();
+}
+
+INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D30);
+
+INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D34);
+
+INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D38);
 
 void func_00035FFC(u32 arg0) {
     ::PSJS_Malloc((unsigned int) (arg0));

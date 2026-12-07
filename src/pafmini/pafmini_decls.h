@@ -3921,6 +3921,7 @@ public:
 };
 extern "C" {
 void func_00031524(psjsstring *, int);
+void func_0002EFD4(s32 arg0);
 void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
 extern unsigned short D_000FF198[];
 }
@@ -3934,6 +3935,7 @@ public:
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_000FF198; }
     ~psjsstring() { if (impl) impl->DecRef(); }
     psjsstring_impl *impl;
+    static void operator delete(void *p) { func_0002EFD4((s32) p); }
 };
 class psjsname {
 public:

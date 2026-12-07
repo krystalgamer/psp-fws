@@ -1363,6 +1363,7 @@ public:
 class psjsstring;
 extern "C" {
 void func_00034394(psjsstring *, int);
+void func_00031D4C(void *arg0);
 void func_0002CB34(s32 arg0, s32 *arg1, s32 arg2);
 extern const u16 D_00138984[];
 extern unsigned short D_00170848[];
@@ -1377,6 +1378,7 @@ public:
     unsigned short const *c_str() const { return impl != 0 ? impl->str : D_00170848; }
     ~psjsstring() { if (impl) impl->DecRef(); }
     psjsstring_impl *impl;
+    static void operator delete(void *p) { func_00031D4C(p); }
 };
 class psjsname {
 public:
@@ -1465,7 +1467,7 @@ public:
     PSJSValueImpl *impl;
     static void *operator new[](unsigned int);
     static void operator delete[](void *);
-    int Assign(PSJSContext const&, PSJSValueImpl*);
+    void Assign(PSJSContext const&, PSJSValueImpl*);
     int IsClass(unsigned short const*) const;
 #if FW_VERSION == 100
     int SetAttr(psjsname const&, PSJSValue const&);
