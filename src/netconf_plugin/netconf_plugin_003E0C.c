@@ -176,5 +176,27 @@ void func_00004390(paf::PhWidget *w)
     func_00002C90(mode);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004410);
+extern "C" void func_00004410(paf::PhWidget *w, paf::PhEvent *ev) {
+    u16 buf[0x10];
+    s32 idx = ev->unkC;
+    s32 id = (idx << 16) | 0xC8;
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 count = func_00019610();
+    if (idx == 0) {
+        if (count < 10) {
+            list->SetShowState(id, 2);
+        } else {
+            list->SetShowState(id, 1);
+        }
+        VWStr s((const u16 *) func_0000D230(D_0001103C, -1));
+        w->vfuncB0(&s, id);
+    } else {
+        s32 ok = func_0000E884(buf, 0x20, idx - 1);
+        list->SetShowState(id, 2);
+        if (ok != 0) {
+            VWStr s(buf);
+            w->vfuncB0(&s, id);
+        }
+    }
+}
 #endif

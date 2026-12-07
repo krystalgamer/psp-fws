@@ -176,7 +176,31 @@ void func_000031C8(paf::PhMenuList *list, s32 key)
     list->SetSelected(sel);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003278);
+void func_00003278(paf::PhMenuList *w, void *arg, s32 index) {
+    char buf[0x40];
+    s32 unk60;
+    s32 *pWork = &unk60;
+
+    if (D_00014F5C != 0) {
+        s32 base = (D_00012FBC == 1) ? 0x10 : 0xF;
+        if (index >= base) {
+            const char **p = &D_00012734[index];
+            sce_paf_private_snprintf(buf, sizeof(buf), D_0001ACDC, p[-base]);
+            Str_00000B48Local s((const u16 *) scePaf_BB3CBD19(D_0001F320, buf, -1));
+            w->vfuncB0(&s.str, (index << 16) | 0xC8);
+            return;
+        }
+    }
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 r = D_00014EF4;
+    s32 child;
+    const u16 *out;
+    s32 unk6C;
+    PAF_Resource_DOMGetNodeChildByPos(r, (s32) arg, index, &child);
+    PAF_Resource_ResolveRefWString(r, PAF_Resource_DOMGetNodeData(child), lang, pWork, &out, &unk6C);
+    Str_00000B48Local s(out);
+    w->vfuncB0(&s.str, (index << 16) | 0xC8);
+}
 
 void func_000033D0(paf::PhMenuList *list, s32 key, s32 value)
 {

@@ -284,7 +284,28 @@ void func_0000230C(void) {
     D_0000A2C0 = paf::DateTime::Now().month;
 }
 
-INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000020AC);
+DmMode func_000020AC(const DmMode *m, void (*cb)(s32, s32), s32 arg) {
+    DmMode cur = *m;
+    DmMode prev = D_00008950;
+    D_00008950 = cur;
+    if (cur.mode == 0) {
+        if (prev.mode != 0 || cur.sub != prev.sub) {
+            func_00002170();
+        }
+        if (cb != NULL) {
+            cb(0, arg);
+        }
+    } else {
+        if (prev.mode == 1) {
+            if (cb != NULL) {
+                cb(0, arg);
+            }
+        } else {
+            func_000029BC((s32) cb, arg);
+        }
+    }
+    return prev;
+}
 
 INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00002170);
 
