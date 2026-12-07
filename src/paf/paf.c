@@ -2773,6 +2773,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C4F0);
 
 #if FW_VERSION == 100
 struct S2B94 { char *d; int n; };
+
 extern "C" S2B94 *func_0000C5A4(S2B94 *t, S2B94 *s, int start, int len) {
     s32 unused[4];
     if (len == -1) len = s->n - start;
@@ -3551,7 +3552,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D1D8);
 INCLUDE_ASM("nonmatchings/paf", func_0000CEDC);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000D048);
 #endif
 
@@ -3559,11 +3560,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D048);
 INCLUDE_ASM("nonmatchings/paf", func_0000D49C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000D198);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf", func_0000D31C);
 #endif
 
@@ -3573,13 +3574,13 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D77C);
 INCLUDE_ASM("nonmatchings/paf", func_0000D8F0);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf", func_0000D488);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000D680);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 s32 func_0000D7EC(s32 *arg0) {
     void *temp_v0;
     void *temp_v0_2;
@@ -3627,35 +3628,7 @@ void *func_0000D824(void **arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 100
-void *func_0000D85C(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
-
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
-            do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
-        }
-        var_v0 = var_a0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION < 260
 void *func_0000D894(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;

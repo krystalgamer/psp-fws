@@ -56,6 +56,8 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - { start: 0xA4, type: prxpad, order: .text }
       - [0xB0, c, pafmini]
+      - [0xC9E4, c, pafmini_00C964]
+      - [0xCE24, c, pafmini_00CDA4]
       - [0xD268, c, pafmini_00D1E8]
       - [0xD3DC, c, pafmini_00D35C]
       - [0xD630, c, pafmini_00D5B0]
