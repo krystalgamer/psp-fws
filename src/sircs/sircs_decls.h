@@ -86,7 +86,7 @@ typedef struct {
     s32 powerLocked;
     s32 unk4;
     s32 unk8;
-    s32 unkC;
+    u32 *unkC;
     SceUID sema;
     SceUID evf;
     s32 unk18;
