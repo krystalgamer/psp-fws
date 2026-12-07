@@ -534,11 +534,21 @@ SceModule *func_000002F8(SceUID modId) {
 s32 func_00000340() {
     return sceKernelCheckExecFile();
 }
+#endif
 
+#if FW_VERSION == 100
+s32 func_0000035C(void *buf, SceLoadCoreExecFileInfo *execInfo) {
+    return sceKernelProbeExecutableObject(buf, execInfo);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000035C(void) {
     sceKernelProbeExecutableObject();
 }
+#endif
 
+#if FW_VERSION < 150
 void func_00000378() {
     sceKernelLoadExecutableObject();
 }
@@ -1778,6 +1788,7 @@ s32 ReadFile(SceUID fd, void *buf, SceSize size) {
 
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_000013F4);
+#endif
 
 #if FW_VERSION == 100
 void sceKernelIcacheInvalidateAll(void);
@@ -1867,9 +1878,10 @@ s32 func_00001994(SceModuleMgrParam *param) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/modulemgr", func_00001994);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/modulemgr", func_00001994);
 #endif
 
 #if FW_VERSION == 102
@@ -4057,11 +4069,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000041B0);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_000065D8);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelRebootBeforeForUser);
-#endif
-
-#if FW_VERSION < 260
+#if FW_VERSION >= 102 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006060);
 #endif
 
@@ -4085,7 +4093,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00005384);
 INCLUDE_ASM("nonmatchings/modulemgr", func_000053DC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/modulemgr", D_000060A8);
 #endif
 
@@ -4119,7 +4127,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_000041C0);
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000443C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/modulemgr", D_000060C8);
 
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006100);
@@ -4522,46 +4530,6 @@ s32 func_0000428C(SceModule *mod, SceResidentLibraryEntryTable *ent) {
             Kprintf("modulemgr.c:%s:Unknown NID 0x%08x\n", "ProcessModuleExportEnt", nid);
             break;
         }
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 sceKernelRebootBeforeForKernel(void *arg) {
-    s32 count;
-    SceUID blk;
-    SceUID *list;
-    SceModule *mod;
-    s32 ret;
-    s32 i;
-
-    count = sceKernelModuleCount();
-    if (count < 0) {
-        Kprintf(D_00006100, "sceKernelRebootBeforeForKernel", count);
-        return count;
-    }
-    blk = sceKernelAllocPartitionMemory(1, D_0000602C, 1, count * sizeof(SceUID), 0);
-    if (blk < 0) {
-        Kprintf(D_00006E3C, "sceKernelRebootBeforeForKernel", blk);
-        return blk;
-    }
-    list = sceKernelGetBlockHeadAddr(blk);
-    ret = sceKernelGetModuleList(count, list);
-    if (ret < 0) {
-        Kprintf(D_000060C8, "sceKernelRebootBeforeForKernel", ret);
-        return ret;
-    }
-    for (i = count; i > 0; i--) {
-        mod = func_000002F8(list[i - 1]);
-        if (mod != NULL && (s32)mod->moduleRebootBefore != -1 && !(mod->status & 0x100)) {
-            mod->moduleRebootBefore(arg);
-        }
-    }
-    ret = sceKernelFreePartitionMemory(blk);
-    if (ret < 0) {
-        Kprintf(D_00006060, "sceKernelRebootBeforeForKernel", list, ret);
-        return ret;
     }
     return 0;
 }
