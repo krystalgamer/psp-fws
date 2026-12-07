@@ -144,7 +144,27 @@ u32 func_00058998(s32 arg0, s32 arg1) {
     return var_a0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000589D4(s32 unused, u32 v);
+s32 func_000589D4(s32 unused, u32 v) {
+    u32 m = 1;
+    u32 i = 0;
+    s32 n;
+    while ((v & m) == 0 && i < 32) {
+        m <<= 1;
+        i++;
+    }
+    n = i;
+    while (n < 32) {
+        if (!(v & m)) break;
+        m <<= 1;
+        n++;
+    }
+    return n - i;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_058100", func_000589D4);
+#endif
 
 s32 func_00058A38(s32 arg0, u32 arg1) {
     s32 var_a0;
