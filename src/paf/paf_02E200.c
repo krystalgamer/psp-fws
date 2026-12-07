@@ -22,6 +22,7 @@ void func_0002E248(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E264);
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E344);
 
 INCLUDE_ASM("nonmatchings/paf_02E200", func_0002E3E4);
@@ -49,3 +50,4 @@ void func_0002E9A4(void* arg0) {
 void func_0002E9C0(void *a, void *b) {
     func_0002EB0C(a, b);
 }
+#endif

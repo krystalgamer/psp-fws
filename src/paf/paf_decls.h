@@ -1537,7 +1537,11 @@ public:
     virtual int IsClass(unsigned short const*) const;           /* func_0002DCE0 in 1.00 (name guessed) */
     virtual int IsSubClass(unsigned short const*) const;
     PAF_VSLOT(10);                                              /* func_0002DD08 in 1.00 */
+#if FW_VERSION == 100
+    virtual PSJSValue ToPrimitive(ToPrimitiveHint) const;
+#else
     virtual int ToPrimitive(ToPrimitiveHint) const;
+#endif
     virtual int GetAttr(psjsname const&, PSJSValue*) const;
     virtual void SetAttr(psjsname const&, PSJSValue const&);
     virtual int DelAttr(psjsname const&);

@@ -70,6 +70,8 @@ segments:
       - [0x2B7F8, c, paf_02B7A0]
       - [0x2B82C, c, paf_02DD14]
       - [0x2BCFC, c, paf_02E200]
+      - [0x2BE38, c, paf_02E344]
+      - [0x2BF78, c, paf_02E484]
       - [0x2C3F8, c, paf_02E9DC]
       - [0x30D54, c, paf_030CD4]
       - [0x33B14, c, paf_0003F2E0]
