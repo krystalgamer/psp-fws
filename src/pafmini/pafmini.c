@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -1602,7 +1604,78 @@ extern "C" void func_00002630(V_2630 *v, E_2630 *x) {
 INCLUDE_ASM("nonmatchings/pafmini", func_00002630);
 #endif
 
+#if FW_VERSION == 100
+struct RInsElem16_26C4 {
+    s32 a, b, c, d;
+};
+
+static inline void rins_construct_26C4(RInsElem16_26C4 *p, const RInsElem16_26C4 &v) {
+    if (p != 0) {
+        *p = v;
+    }
+}
+
+struct RInsVec_26C4 {
+    RInsElem16_26C4 *data;
+    s32 size;
+    s32 cap;
+};
+
+struct RInsIt_26C4 {
+    RInsElem16_26C4 *p;
+    RInsIt_26C4(RInsElem16_26C4 *q) : p(q) {}
+    RInsIt_26C4(const RInsIt_26C4 &o) : p(o.p) {}
+    s32 operator-(const RInsIt_26C4 &o) const { return p - o.p; }
+    bool operator!=(const RInsIt_26C4 &o) const { return p != o.p; }
+};
+
+extern "C" void func_00002C40(V_2630 *a, int n);
+
+extern "C" void func_000026C4(RInsVec_26C4 *a, const RInsIt_26C4 &pos, RInsIt_26C4 first, RInsIt_26C4 last) {
+    s32 idx;
+    if (a->size == 0) {
+        idx = 0;
+    } else {
+        RInsIt_26C4 b(a->data);
+        idx = pos - b;
+    }
+    s32 cnt = last - first;
+    s32 ncap = a->cap;
+    while (ncap < a->size + cnt) {
+        ncap += 10;
+    }
+    if (a->cap != ncap) {
+        func_00002C40((V_2630 *)a, ncap);
+    }
+    if (a->size > 0) {
+        s32 i;
+        for (i = a->size + cnt - 1; i >= a->size; i--) {
+            RInsElem16_26C4 *p = &a->data[i];
+            rins_construct_26C4(p, *(p - cnt));
+        }
+        for (; i >= idx + cnt; i--) {
+            a->data[i] = a->data[i - cnt];
+        }
+        while (first != last) {
+            a->data[idx] = *first.p;
+            first.p++;
+            idx++;
+        }
+    } else {
+        while (first != last) {
+            RInsElem16_26C4 *p = &a->data[idx];
+            if (p != 0) {
+                *p = *first.p;
+            }
+            first.p++;
+            idx++;
+        }
+    }
+    a->size += cnt;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000026C4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00002C40(V_2630 *a, int n);

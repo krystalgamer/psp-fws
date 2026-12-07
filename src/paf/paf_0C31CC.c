@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -443,7 +445,75 @@ extern "C" void func_000C4040(s32 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4040);
 #endif
 
+#if FW_VERSION == 100
+static inline void rins_construct_C4094(void **p, void *const &v) {
+    if (p != 0) {
+        *p = v;
+    }
+}
+
+struct RInsVec_C4094 {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+struct RInsIt_C4094 {
+    void **p;
+    RInsIt_C4094(void **q) : p(q) {}
+    RInsIt_C4094(const RInsIt_C4094 &o) : p(o.p) {}
+    s32 operator-(const RInsIt_C4094 &o) const { return p - o.p; }
+    bool operator!=(const RInsIt_C4094 &o) const { return p != o.p; }
+};
+
+struct V_000C44C8;
+extern "C" void func_000C44C8(V_000C44C8 *, s32);
+
+extern "C" void func_000C4094(RInsVec_C4094 *a, const RInsIt_C4094 &pos, RInsIt_C4094 first, RInsIt_C4094 last) {
+    s32 idx;
+    if (a->size == 0) {
+        idx = 0;
+    } else {
+        RInsIt_C4094 b(a->data);
+        idx = pos - b;
+    }
+    s32 cnt = last - first;
+    s32 ncap = a->cap;
+    while (ncap < a->size + cnt) {
+        ncap += 10;
+    }
+    if (a->cap != ncap) {
+        func_000C44C8((V_000C44C8 *)a, ncap);
+    }
+    if (a->size > 0) {
+        s32 i;
+        for (i = a->size + cnt - 1; i >= a->size; i--) {
+            void **p = &a->data[i];
+            rins_construct_C4094(p, *(p - cnt));
+        }
+        for (; i >= idx + cnt; i--) {
+            a->data[i] = a->data[i - cnt];
+        }
+        while (first != last) {
+            a->data[idx] = *first.p;
+            first.p++;
+            idx++;
+        }
+    } else {
+        while (first != last) {
+            void **p = &a->data[idx];
+            if (p != 0) {
+                *p = *first.p;
+            }
+            first.p++;
+            idx++;
+        }
+    }
+    a->size += cnt;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4094);
+#endif
 
 #if FW_VERSION == 100
 struct V_4258 { void **d; int n; int cap; };

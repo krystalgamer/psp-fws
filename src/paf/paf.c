@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -692,7 +694,78 @@ extern "C" void func_000021F8(V_21F8 *v, E_21F8 *x) {
 INCLUDE_ASM("nonmatchings/paf", func_000021F8);
 #endif
 
+#if FW_VERSION == 100
+struct RInsElem16_228C {
+    s32 a, b, c, d;
+};
+
+static inline void rins_construct_228C(RInsElem16_228C *p, const RInsElem16_228C &v) {
+    if (p != 0) {
+        *p = v;
+    }
+}
+
+struct RInsVec_228C {
+    RInsElem16_228C *data;
+    s32 size;
+    s32 cap;
+};
+
+struct RInsIt_228C {
+    RInsElem16_228C *p;
+    RInsIt_228C(RInsElem16_228C *q) : p(q) {}
+    RInsIt_228C(const RInsIt_228C &o) : p(o.p) {}
+    s32 operator-(const RInsIt_228C &o) const { return p - o.p; }
+    bool operator!=(const RInsIt_228C &o) const { return p != o.p; }
+};
+
+extern "C" void func_00002808(V_21F8 *a, int n);
+
+extern "C" void func_0000228C(RInsVec_228C *a, const RInsIt_228C &pos, RInsIt_228C first, RInsIt_228C last) {
+    s32 idx;
+    if (a->size == 0) {
+        idx = 0;
+    } else {
+        RInsIt_228C b(a->data);
+        idx = pos - b;
+    }
+    s32 cnt = last - first;
+    s32 ncap = a->cap;
+    while (ncap < a->size + cnt) {
+        ncap += 10;
+    }
+    if (a->cap != ncap) {
+        func_00002808((V_21F8 *)a, ncap);
+    }
+    if (a->size > 0) {
+        s32 i;
+        for (i = a->size + cnt - 1; i >= a->size; i--) {
+            RInsElem16_228C *p = &a->data[i];
+            rins_construct_228C(p, *(p - cnt));
+        }
+        for (; i >= idx + cnt; i--) {
+            a->data[i] = a->data[i - cnt];
+        }
+        while (first != last) {
+            a->data[idx] = *first.p;
+            first.p++;
+            idx++;
+        }
+    } else {
+        while (first != last) {
+            RInsElem16_228C *p = &a->data[idx];
+            if (p != 0) {
+                *p = *first.p;
+            }
+            first.p++;
+            idx++;
+        }
+    }
+    a->size += cnt;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000228C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00002808(V_21F8 *a, int n);
