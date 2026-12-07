@@ -5566,6 +5566,7 @@ void func_000219E0(s32 arg0);
 s32 func_000219FC(void);
 s32 func_00021A28(void);
 s32 func_00021A64(void);
+s32 func_0002E584(void);
 s32 func_00021AD0(void);
 s32 func_00021B00(void);
 s32 func_00021B50(void);
