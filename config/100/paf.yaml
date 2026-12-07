@@ -204,6 +204,7 @@ segments:
       - [0x10AFCC, c, paf_100_stdio]
       - [0x10B394, c, paf_100_stdio2]
       - [0x10B3B4, c, paf_100_stdio3]
+      - [0x10B3F8, c, paf_100_ftell]
       - [0x10B444, c, paf_100_libc3]
       - [0x10B4F8, c, paf_100_stdlib]
       - [0x10B584, c, paf_100_14ED3C]
