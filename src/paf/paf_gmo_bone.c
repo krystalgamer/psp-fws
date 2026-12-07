@@ -229,7 +229,28 @@ SceGmoModel *func_00154584( SceGmoBone *bone )
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154584);
 #endif
 
+#if FW_VERSION == 100
+const mat4 *func_00154598( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return 0 ;
+ if ( !( bone->m_flags & STACK_SCALE_ACTIVE ) ) {
+  return &( bone->m_stack_matrix ) ;
+ } else {
+  mat4 *m = &( bone->m_world_matrix ) ;
+  if ( bone->m_flags & WORLD_MATRIX_DIRTY ) {
+   bone->m_flags &= ~WORLD_MATRIX_DIRTY ;
+   const mat4 *src = &( bone->m_stack_matrix ) ;
+   func_00155100( &( m->x ), &( src->x ), bone->m_stack_scale.x ) ;
+   func_00155100( &( m->y ), &( src->y ), bone->m_stack_scale.y ) ;
+   func_00155100( &( m->z ), &( src->z ), bone->m_stack_scale.z ) ;
+   m->w = src->w ;
+  }
+  return m ;
+ }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154598);
+#endif
 
 #if FW_VERSION == 100
 typedef struct {
