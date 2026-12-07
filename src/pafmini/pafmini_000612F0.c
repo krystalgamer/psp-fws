@@ -17,7 +17,7 @@ extern "C" void func_000612F0(PafVec *v) {
         s32 i = 0;
         if (v->cnt > 0) {
             for (;;) {
-                func_0005AB94((s32)(d + i * 16));
+                func_0005AB94(d + i * 16);
                 if (++i >= v->cnt) {
                     d = v->data;
                     break;
