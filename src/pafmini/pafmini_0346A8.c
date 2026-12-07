@@ -1,6 +1,7 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections */
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
@@ -1944,7 +1945,75 @@ extern "C" void func_0003F944(S_0003F944 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F944);
 #endif
 
+#if FW_VERSION == 100
+static inline void rins_construct_3F998(void **p, void *const &v) {
+    if (p != 0) {
+        *p = v;
+    }
+}
+
+struct RInsVec_3F998 {
+    void **data;
+    s32 size;
+    s32 cap;
+};
+
+struct RInsIt_3F998 {
+    void **p;
+    RInsIt_3F998(void **q) : p(q) {}
+    RInsIt_3F998(const RInsIt_3F998 &o) : p(o.p) {}
+    s32 operator-(const RInsIt_3F998 &o) const { return p - o.p; }
+    bool operator!=(const RInsIt_3F998 &o) const { return p != o.p; }
+};
+
+struct V_0003FDCC;
+extern "C" void func_0003FDCC(V_0003FDCC *, s32);
+
+extern "C" void func_0003F998(RInsVec_3F998 *a, const RInsIt_3F998 &pos, RInsIt_3F998 first, RInsIt_3F998 last) {
+    s32 idx;
+    if (a->size == 0) {
+        idx = 0;
+    } else {
+        RInsIt_3F998 b(a->data);
+        idx = pos - b;
+    }
+    s32 cnt = last - first;
+    s32 ncap = a->cap;
+    while (ncap < a->size + cnt) {
+        ncap += 10;
+    }
+    if (a->cap != ncap) {
+        func_0003FDCC((V_0003FDCC *)a, ncap);
+    }
+    if (a->size > 0) {
+        s32 i;
+        for (i = a->size + cnt - 1; i >= a->size; i--) {
+            void **p = &a->data[i];
+            rins_construct_3F998(p, *(p - cnt));
+        }
+        for (; i >= idx + cnt; i--) {
+            a->data[i] = a->data[i - cnt];
+        }
+        while (first != last) {
+            a->data[idx] = *first.p;
+            first.p++;
+            idx++;
+        }
+    } else {
+        while (first != last) {
+            void **p = &a->data[idx];
+            if (p != 0) {
+                *p = *first.p;
+            }
+            first.p++;
+            idx++;
+        }
+    }
+    a->size += cnt;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F998);
+#endif
 
 #if FW_VERSION == 100
 struct V_FB5C { void **d; int n; int cap; };

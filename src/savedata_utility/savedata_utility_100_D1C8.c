@@ -1,0 +1,571 @@
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "savedata_utility_decls.h"
+
+#if FW_VERSION == 100
+void func_0000D1C8(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv(arg0);
+}
+
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+void func_0000D1E8(VList *l, void *const *v) {
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = *v;
+    }
+    n->prev = l->head;
+    l->count++;
+    n->next = l->head->next;
+    l->head->next->prev = n;
+    l->head->next = n;
+}
+
+void func_0000D268(VList *l, void *const *v) {
+    VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
+    void **slot = &n->value;
+
+    if (slot != 0) {
+        *slot = *v;
+    }
+    l->count++;
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+}
+
+/* 2.50-2.71 and 2.82+: the C2 copy has no symbol (only C1 is called), so it is still
+   part of the preceding asm function there */
+
+Class_00024FE8::Class_00024FE8(s32 owner) : Class_00025148(owner) {
+}
+
+Class_00024FE8::~Class_00024FE8() {
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000086FC);
+
+Class_000250F0::Class_000250F0(s32 arg1, bool arg2, bool arg3) {
+    unk8 = arg1;
+    unk4 = 0;
+    unk1C = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk29 = 0;
+    unk1D = (arg2 == 1) | ((arg3 == 1) << 1);
+}
+
+Class_000250F0::~Class_000250F0() {
+}
+
+s32 func_00008974(s32 a0, s32 a1, s32 a2) {
+    u8 *arg0 = (u8 *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    void *arg2 = (void *)a2;
+    if (arg2 != NULL && arg1 != NULL) {
+        paf::PhEvent ev;
+        if (arg0[0x1D] & 1) {
+            ev.type = (ev.type & 0xFFFF0000) | 0x401;
+            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            ev.unkC = r;
+            ev.unk10 = r;
+            func_00008BE8(arg1, &ev, arg0);
+        }
+        if (arg0[0x1D] & 2) {
+            ev.type = (ev.type & 0xFFFF0000) | 0x400;
+            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            ev.unkC = r;
+            ev.unk10 = r;
+            func_00008BE8(arg1, &ev, arg0);
+        }
+    }
+    return 0;
+}
+
+s32 func_00008A68(void *arg0, u32 arg1) {
+    s32 var_v1;
+    u32 temp_v0;
+
+    temp_v0 = M2C_FIELD(arg0, u32 *, 0x10);
+    var_v1 = 0;
+    if (temp_v0 >= 2U) {
+        var_v1 = arg1 < (u32) (M2C_FIELD(arg0, s32 *, 0xC) * M2C_FIELD(arg0, s32 *, 0x18) * (temp_v0 - 2));
+    }
+    return var_v1;
+}
+
+s32 func_00008AA0(void *o) {
+    SceKernelSysClock t0;
+    SceKernelSysClock t1;
+    u32 s0, u0, s1, u1;
+    s32 r;
+    if (sceKernelGetSystemTime(&t0) != 0) {
+        r = -1;
+        goto end;
+    }
+    sceKernelSysClock2USec(&t0, &s0, &u0);
+    for (;;) {
+        if (M2C_FIELD(o, s32 *, 0x20) >= 2) {
+            break;
+        }
+        if (sceKernelGetSystemTime(&t1) != 0) {
+            r = 0x80101081;
+            goto end;
+        }
+        sceKernelSysClock2USec(&t1, &s1, &u1);
+        if ((s32) (s1 - s0) >= 0x3D) {
+            r = 0x8010108A;
+            goto end;
+        }
+        paf::Sleep(1000);
+    }
+    r = ((M2C_FIELD(o, s32 *, 0x24) & 0x10) ? 0x7FEFEF78 : 0) + 0x80101088;
+end:
+    return r;
+}
+
+s32 func_00008B84(void *arg0) {
+    s32 r;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x20)) {
+    case 0:
+        r = 0x80101081;
+        break;
+    case 1:
+        goto check;
+    case 2:
+        r = 0x80101081;
+        break;
+    default:
+    check:
+        r = (M2C_FIELD(arg0, s32 *, 0x24) & 0x10) ? 0 : 0x80101088;
+        break;
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008BE8);
+
+Class_000250E0::Class_000250E0() {
+    Init();
+}
+
+Class_000250E0::~Class_000250E0() {
+    Clear();
+}
+
+// symbol: func_00008E24
+
+void Class_000250E0::Init() {
+    this->unk4 = 0;
+    this->unk5 = 0;
+    this->unk8 = 0;
+    this->unkC = 0;
+    this->unk10 = 0;
+    this->unk14 = 0;
+}
+
+s32 func_00008E40(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_v0 != 0) {
+        operator delete[]((void *) (temp_v0));
+        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    }
+    var_v0 = M2C_FIELD(arg0, s32 *, 0x14);
+    if (var_v0 != 0) {
+        var_v0 = _ZdaPv(var_v0);
+        M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    }
+    M2C_FIELD(arg0, s8 *, 4) = 0;
+    return var_v0;
+}
+
+s32 func_00008E9C(s32 a0, s32 arg1) {
+    void *arg0 = (void *) a0;
+    s32 r = func_00019048(a0, arg1);
+    M2C_FIELD(arg0, u8 *, 4) = 1;
+    M2C_FIELD(arg0, s32 *, 8) = r;
+    if (r > 0) {
+        return 0;
+    }
+    if (r == 0) {
+        return 0x80102101;
+    }
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    if (r == 0x80081001) {
+        return 0x80101001;
+    }
+    return 0x80102101;
+}
+
+s32 func_00008F10(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 8);
+}
+
+s32 func_00008F18(void *arg0, s32 arg1) {
+    s32 temp_a0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    if ((arg1 >= 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
+        temp_a0 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_150_P4));
+        if (temp_a0 != 0) {
+            var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
+        }
+    }
+    return var_v1;
+}
+
+void func_00008F58(void *t, s32 idx)
+{
+    u8 *e;
+
+    if (idx < 0) {
+        goto clr;
+    }
+    if (idx > M2C_FIELD(t, s32 *, 8)) {
+        goto clr;
+    }
+    if (M2C_FIELD(t, u8 **, 0xC) == 0) {
+        goto clr;
+    }
+    e = M2C_FIELD(t, u8 **, 0xC) + idx * 0x34;
+    if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
+        return;
+    }
+clr:
+    sce_paf_private_memset(M2C_FIELD(t, u8 **, 0xC) + idx * 0x34 + 0x20, 0, 0x10);
+}
+
+s32 func_00008FEC(s32 arg0, s32 arg1) {
+    func_000090CC(arg0, 0, -1);
+    return 0;
+}
+
+s32 func_00009010(void *self, s32 x, s32 n0)
+{
+    s32 n;
+    s32 ret;
+    SuEntry34 *buf;
+
+    if (M2C_FIELD(self, SuEntry34 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, SuEntry34 **, 0xC);
+        M2C_FIELD(self, SuEntry34 **, 0xC) = 0;
+    }
+    n = n0 > M2C_FIELD(self, s32 *, 8) ? M2C_FIELD(self, s32 *, 8) : n0;
+    buf = new SuEntry34[n];
+    M2C_FIELD(self, SuEntry34 **, 0xC) = buf;
+    ret = -100;
+    if (buf != 0) {
+        ret = func_00013714((u8 *) buf, n, x);
+        if (ret >= 0) {
+            M2C_FIELD(self, s32 *, 8) = n;
+            M2C_FIELD(self, SuEntry34 **, 0x10) = M2C_FIELD(self, SuEntry34 **, 0xC);
+            func_00008FEC((s32) self, n);
+            M2C_FIELD(self, u8 *, 5) = 1;
+            ret = M2C_FIELD(self, s32 *, 8);
+        }
+    }
+    return ret;
+}
+
+s32 func_000090CC(s32 arg0, s32 idx, s32 n) {
+    if (n == -1) {
+        n = M2C_FIELD(arg0, s32 *, 8);
+    }
+    func_0000B86C(M2C_FIELD(arg0, char **, 0x10) + idx * 0x34, n, 0x34, func_0000912C);
+    return M2C_FIELD(arg0, s32 *, 8);
+}
+
+s32 func_0000912C(const char *a, const char *b) {
+    s32 r;
+
+    if ((r = func_000091D4(a + 0x20, b + 0x20)) != 0) {
+        return r;
+    }
+    return func_00009188(a, b);
+}
+
+s32 func_00009188(const char *a, const char *b) {
+    const char *p = a;
+
+    do {
+        s8 c = *p++;
+        s8 d = *b++;
+
+        if (c < d) {
+            return 1;
+        }
+        if (c > d) {
+            return -1;
+        }
+        if (c == 0) {
+            return 0;
+        }
+    } while (p - a < 0x21);
+    return 0;
+}
+
+s32 func_000091D4(const char *a0, const char *b0)
+{
+    const u16 *p = (const u16 *) a0;
+    const u16 *q = (const u16 *) b0;
+    u32 a;
+    u32 b;
+
+    a = (p[0] << 16) | p[1];
+    b = (q[0] << 16) | q[1];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    a = (p[2] << 16) | p[3];
+    b = (q[2] << 16) | q[3];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    a = (p[4] << 16) | p[5];
+    b = (q[4] << 16) | q[5];
+    if (a < b) {
+        return 1;
+    }
+    if (b < a) {
+        return -1;
+    }
+    return 0;
+}
+
+s32 func_00009288(s32 self_, s32 a, s32 b, s32 c) {
+    void *self = (void *) self_;
+    u8 buf[0x30];
+    s32 r;
+    r = func_00013B70(a, b, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    if (M2C_FIELD(self, u8 **, 0xC) != 0) {
+        delete[] M2C_FIELD(self, u8 **, 0xC);
+    }
+    M2C_FIELD(self, u8 **, 0xC) = new u8[0x34];
+    if (M2C_FIELD(self, u8 **, 0xC) == 0) {
+        return -100;
+    }
+    sce_paf_private_memcpy(M2C_FIELD(self, u8 **, 0xC), buf, 0x20);
+    sce_paf_private_memset(M2C_FIELD(self, u8 **, 0xC) + 0x20, 0, 0x10);
+    M2C_FIELD(self, s32 *, 8) = 1;
+    M2C_FIELD(self, u8 **, 0x10) = M2C_FIELD(self, u8 **, 0xC);
+    if (func_0000998C((s32) buf) == 0) {
+        return 0x80102101;
+    }
+    func_00017CCC((const char *) buf, M2C_FIELD(self, u8 **, 0xC) + 0x20);
+    M2C_FIELD(self, u8 *, 5) = 1;
+    return 0;
+}
+
+s32 func_0000936C(void *arg0, s32 arg1) {
+    s32 temp_v1;
+    s32 var_a2;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, (0xC + LAYOUT_150_P4));
+    var_a2 = 0;
+    if ((temp_v1 != 0) && (M2C_FIELD(arg0, s32 *, 8) >= arg1)) {
+        var_a2 = M2C_FIELD(((arg1 * 0x34) + temp_v1), s32 *, 0x30);
+    }
+    return var_a2;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
+
+// symbol: func_0000966C
+
+u8 Class_000250E0::Get(s32 i) {
+    u8 v = 0;
+
+    if (this->unk14 != 0) {
+        v = this->unk14[i];
+    }
+    return v;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009688);
+
+SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
+    if (t->count < i) {
+        return &D_00024FF8;
+    }
+    return &t->items[i];
+}
+
+s32 func_000098EC(void *o, s32 i) {
+    char buf[0x20];
+    s32 x = M2C_FIELD(o, s32 *, 8);
+    s32 n;
+
+    if (M2C_FIELD(o, char **, 0x10) == 0) {
+        return -1;
+    }
+    n = sce_paf_private_strlen(M2C_FIELD(o, char **, 0x10) + i * 0x34);
+    sce_paf_private_memcpy(buf, M2C_FIELD(o, char **, 0x10) + i * 0x34, n);
+    buf[n] = 0;
+    func_00009B10(M2C_FIELD(o, s32 *, 0xC), x, buf);
+    M2C_FIELD(o, s32 *, 8) = M2C_FIELD(o, s32 *, 8) - 1;
+    return 0;
+}
+
+s32 func_0000998C(s32 arg0) {
+    return func_000138D0(arg0) != 0;
+}
+
+s32 func_000099AC(s32 a, s32 b) {
+    char path[0x20];
+
+    if (func_00013B70(a, b, (s32) path, sizeof(path)) < 0) {
+        return 0;
+    }
+    return func_000138D0((s32) path) != 0;
+}
+
+s32 func_000099E8(s32 arg0) {
+    return func_00013A48(arg0) != 0;
+}
+
+s32 func_00009A08(s32 a, s32 b) {
+    char path[0x20];
+
+    if (func_00013B70(a, b, (s32) path, sizeof(path)) < 0) {
+        return 0;
+    }
+    return func_00013A48((s32) path) != 0;
+}
+
+s32 func_00009A44(void *self, s32 x, VStr *out)
+{
+    char buf[0x20];
+    s32 r;
+
+    out->Assign((const char *) &D_00024FF8);
+    r = func_00013B70((s32) self, x, (s32) buf, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    SuMem_00000464 tmp;
+    ((VStr *) &tmp)->Assign(buf);
+    *out = *(VStr *) &tmp;
+    return 0;
+}
+
+s32 func_00009AEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return __builtin_allegrex_min(func_00013B70(arg0, arg1, arg2, arg3), 0);
+}
+
+struct SaveDirEntry {
+    char name[0x34];
+};
+
+s32 func_00009B10(s32 a, s32 b, const char *name) {
+    SaveDirEntry *arr = (SaveDirEntry *)a;
+    u32 i;
+    for (i = 0; i < (u32)b; i++) {
+        if (sce_paf_private_strcmp(arr[i].name, name) == 0) {
+            i++;
+            break;
+        }
+    }
+    for (; i < (u32)b; i++) {
+        sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x20);
+    }
+    b--;
+    arr[b].name[0] = '\0';
+    return 0;
+}
+
+VStr &VStr::operator=(const VStr &o) {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (char *) sce_paf_private_malloc2(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, this->len + 1);
+    }
+    return *this;
+}
+
+Class_00025100::~Class_00025100() {
+}
+
+Class_000119A0::Class_000119A0(s32 arg1, s32 arg2) {
+    unk24.Init(VAlloc_00011F6C());
+    unk38 = arg1;
+    unk34 = arg2;
+    unk18 = 0;
+    unk1C = 0;
+    ((Arr_00005B6C *) &unk4)->Clear();
+    unk14 = 0;
+    unk20 = 0;
+    unk21 = 0;
+    unk24.Clear();
+}
+
+Class_000119A0::~Class_000119A0() {
+    unk24.Clear();
+}
+
+void func_00009EFC(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0) = arg1;
+}
+
+void func_00009F14(void *arg0, paf::PhWidget *w, s32 a2, s32 a3) {
+    void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 0x24);
+    w->SetCallBack(0x80004, func_00008BE8, p);
+    M2C_FIELD(arg0, s32 *, 0x18) = a2;
+    M2C_FIELD(arg0, s32 *, 0x1C) = a3;
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_0001F958);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024FA8);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024F40);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024FE8);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024FF8);
+
+/* vtable of Class_00024FE8 (data; every version includes D_00024FE8 above) */
+#endif

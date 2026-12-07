@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* cflags[100]: -O2 -ffunction-sections -fno-gcse */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -63,7 +64,46 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001317C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001196C);
 #endif
 
+#if FW_VERSION == 100
+struct VListSpliceIter {
+    VListNode *node;
+    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
+    ~VListSpliceIter() {}
+    VListSpliceIter operator++(int) {
+        VListSpliceIter tmp(*this);
+        node = node->next;
+        return tmp;
+    }
+    VListSpliceIter operator--(int) {
+        VListSpliceIter tmp(*this);
+        node = node->prev;
+        return tmp;
+    }
+    bool operator!=(const VListSpliceIter &o) const {
+        return node != o.node;
+    }
+};
+
+extern "C" void func_000131FC(VList *self, VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
+    if (count == 0) {
+        for (VListSpliceIter it(first); it != last; it++) {
+            count++;
+        }
+    }
+    VListSpliceIter prev(last);
+    prev--;
+    other.count -= count;
+    self->count += count;
+    first.node->prev->next = last.node;
+    last.node->prev = first.node->prev;
+    pos.node->prev->next = first.node;
+    first.node->prev = pos.node->prev;
+    pos.node->prev = prev.node;
+    prev.node->next = pos.node;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000131FC);
+#endif
 
 #if FW_VERSION < 282
 void ***func_00010E54(void ***arg0, void *arg1, void **arg2) {
