@@ -1703,7 +1703,8 @@ public:
 /* vtable _ZTV14Class_0016F2C0 is data (D_0016F2C0 - 8) */
 class Class_0016F2C0 : public PSJSObject {
 public:
-    s32 unk1C;
+    Class_0016F2C0(char *, int);
+    char *unk1C;
     s32 unk20;
     PSJSValue unk24;
     PSJSValue unk28;
@@ -1743,6 +1744,7 @@ public:
 /* vtable _ZTV14Class_0016F5D8 is data (D_0016F5D8 - 8) */
 class Class_0016F5D8 : public Class_0016F6B8 {
 public:
+    Class_0016F5D8(char *, int);
     PSJSValue unk28;
     PSJSValue unk2C;
     PSJSValue unk30;

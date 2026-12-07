@@ -62,10 +62,25 @@ INCLUDE_ASM("nonmatchings/paf_015F14", func_000164D4);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+Class_0016F5D8::Class_0016F5D8(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x104);
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk34 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk38 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk3C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk40 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015CAC);
 #endif
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000165A4);
+#endif
 
 s32 func_000166F0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016F41C;
