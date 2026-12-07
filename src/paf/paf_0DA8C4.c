@@ -1252,7 +1252,27 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DED08);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DED5C);
 #endif
 
+#if FW_VERSION == 100
+struct ObjDEDC4 : public paf::PhWidget {
+    u8 pad[0x331 - sizeof(paf::PhWidget)];
+    bool flag331;
+    u8 pad332[2];
+    float val334;
+};
+
+extern "C" s32 func_000DEDC4(ObjDEDC4 *self, s32 id, float val) {
+    if (id == 0x30) {
+        if (val > 0.0f) {
+            self->val334 = val;
+            self->flag331 = true;
+        }
+        return 0;
+    }
+    return self->paf::PhWidget::SetStyle(id, val);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DEDC4);
+#endif
 
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DEB50);

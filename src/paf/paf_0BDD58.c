@@ -489,7 +489,32 @@ extern "C" void func_000C24C8(O000C24C8 *o) {
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C24C8);
 #endif
 
+#if FW_VERSION == 100
+struct ObjC2580 {
+    s32 unk0;
+    u32 flags;
+    u8 pad8[0x60];
+    s32 unk68;
+};
+
+extern "C" void func_000C2B64(void *);
+
+extern "C" s32 func_000C2580(s32 self_, s32 id, s32 val) {
+    ObjC2580 *self = (ObjC2580 *) self_;
+    s32 r;
+    if (id == 0x19) {
+        self->unk68 = val;
+        func_000C2B64(self);
+        self->flags |= 0x02000000;
+        r = 0;
+    } else {
+        r = ((s32 (*)(ObjC2580 *, s32, s32)) func_00069170)(self, id, val);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_000C2580);
+#endif
 
 #if FW_VERSION == 100
 s32 g693F8(s32 *, s32, s32 *) __asm__("func_000693F8");

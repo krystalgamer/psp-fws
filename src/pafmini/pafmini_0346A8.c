@@ -1282,7 +1282,30 @@ extern "C" void func_0003DDCC(O0003DDCC *o) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DDCC);
 #endif
 
+#if FW_VERSION == 100
+struct Obj3DE84 {
+    s32 unk0;
+    u32 flags;
+    u8 pad8[0x60];
+    s32 unk68;
+};
+
+extern "C" s32 func_0003DE84(s32 self_, s32 id, s32 val) {
+    Obj3DE84 *self = (Obj3DE84 *) self_;
+    s32 r;
+    if (id == 0x19) {
+        self->unk68 = val;
+        func_0003E468(self);
+        self->flags |= 0x02000000;
+        r = 0;
+    } else {
+        r = ((s32 (*)(Obj3DE84 *, s32, s32)) func_000550F4)(self, id, val);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DE84);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int g_0003DEDC(int *, int, int *) __asm__("func_0005537C");

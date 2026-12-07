@@ -1937,9 +1937,15 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B4CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B570);
 
+#if FW_VERSION == 100
+extern "C" void func_0008B590(s32 arg0, s32 arg1, s32 arg2) {
+    func_0003DE84(arg0 + 0x20, arg1, arg2);
+}
+#else
 void func_0008B590(s32 arg0) {
     func_0003DE84(arg0 + 0x20);
 }
+#endif
 
 void func_0008EBB8(s32 arg0, s32 arg1, float arg2) {
     ((paf::PhSPrim *) (arg0 + 0x20))->paf::PhSPrim::SetStyle((int) (arg1), (float) (arg2));
