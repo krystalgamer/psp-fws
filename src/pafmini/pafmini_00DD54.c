@@ -2842,7 +2842,29 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001B4D0);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct V212 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void func_000212DC(V212 *v);
+
+PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
+    u8 *c = *(u8 **) &ctx;
+
+    if (c == 0) {
+        return PSJSValue((PSJSValueImpl *) 0);
+    }
+    PafArray<PSJSValueImpl *> &pool = *(PafArray<PSJSValueImpl *> *) (c + 0x94);
+    if (pool.count == 0) {
+        void *obj = PSJSObject::operator new(0x1C);
+        ::new (obj) PSJSObject(ctx);
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj));
+    }
+    PSJSValue v((&pool[pool.count])[-1]);
+    func_000212DC((V212 *) &pool);
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _Z31PSJS_BuildValue_TemporaryObjectRK11PSJSContext);
+#endif
 
 // symbol: _Z33PSJS_RecycleValue_TemporaryObjectRK11PSJSContextR9PSJSValue
 
@@ -3362,7 +3384,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00021250);
 #endif
 
 #if FW_VERSION == 100
-struct V212 { PSJSValueImpl **d; int n; int cap; };
 
 extern "C" void func_000212DC(V212 *v) {
     PSJSValueImpl **d = v->d; int n = v->n; PSJSValueImpl **e = d + n; PSJSValueImpl *r = e[-1];

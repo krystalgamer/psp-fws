@@ -657,7 +657,7 @@ u16 func_0010597C(void *arg0) {
     return sp8;
 }
 
-s32 func_00105A28(s32 arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
+s32 func_00105A28(u8 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
     s32 sp10;
     if (arg1 < 2) {
         sp10 = 0;
@@ -677,7 +677,45 @@ s32 func_00105AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return sp10;
 }
 
+#if FW_VERSION == 100
+s32 func_00105B10_v100(unsigned char *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
+    s32 cnt;
+    unsigned char x;
+
+    cnt = 0;
+    x = arg2;
+    if (arg1 >= 2) {
+        if (x != 0) {
+            if (x != arg0[1]) {
+                return -1;
+            }
+            cnt += 1;
+        } else {
+            if (arg4 != 0) {
+            } else {
+                return -1;
+            }
+        }
+    }
+    x = arg3;
+    if (arg1 >= 3) {
+        if (x != 0) {
+            if (x != arg0[2]) {
+                return -1;
+            }
+            cnt += 1;
+        } else {
+            if (arg4 != 0) {
+            } else {
+                return -1;
+            }
+        }
+    }
+    return cnt;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8_c", func_00105B10_v100);
+#endif
 
 s32 func_00105C48(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     s32 sp10;
