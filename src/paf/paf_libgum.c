@@ -153,9 +153,54 @@ static void func_001653F4(void)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgum", sceGumSetMatrixStack);
-
-INCLUDE_ASM("nonmatchings/paf_libgum", func_001690E8);
+void sceGumSetMatrixStack(ScePspFMatrix4 *m, int proj, int view, int world, int tex)
+{
+	if (tex) {
+		D_001734D4[3].top = &m[proj + view + world];
+		D_001734D4[3].cur = &m[proj + view + world];
+		D_001734D4[3].bottom = &m[proj + view + world + tex];
+		D_001734D0 = D_001734D4[3].cur;
+		D_001734CC = 3;
+		func_0011D80C();
+		D_00173504[3] = 1;
+	} else {
+		D_00173504[3] = 0;
+	}
+	if (world) {
+		D_001734D4[2].top = &m[proj + view];
+		D_001734D4[2].cur = &m[proj + view];
+		D_001734D4[2].bottom = &m[proj + view + world];
+		D_001734D0 = D_001734D4[2].cur;
+		D_001734CC = 2;
+		func_0011D80C();
+		D_00173504[2] = 1;
+	} else {
+		D_00173504[2] = 0;
+	}
+	if (view) {
+		D_001734D4[1].top = &m[proj];
+		D_001734D4[1].cur = &m[proj];
+		D_001734D4[1].bottom = &m[proj + view];
+		D_001734D0 = D_001734D4[1].cur;
+		D_001734CC = 1;
+		func_0011D80C();
+		D_00173504[1] = 1;
+	} else {
+		D_00173504[1] = 0;
+	}
+	if (proj) {
+		D_001734D4[0].top = &m[0];
+		D_001734D4[0].cur = &m[0];
+		D_001734D4[0].bottom = &m[proj];
+		D_001734D0 = D_001734D4[0].cur;
+		D_001734CC = 0;
+		func_0011D80C();
+		D_00173504[0] = 1;
+	} else {
+		D_00173504[0] = 1;
+	}
+	D_001734CC = 0;
+}
 
 void sceGumSetCurMatrix(void)
 {
