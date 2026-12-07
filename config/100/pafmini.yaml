@@ -136,6 +136,7 @@ segments:
       - [0x7A1EC, c, pafmini_000612F0]
       - [0x7A264, c, pafmini_0006152C]
       - [0x7D7F0, c, pafmini_06598C]
+      - [0x7DA78, c, pafmini_100_65D04]
       - [0x7DBFC, c, pafmini_065F80]
       - [0x81A4C, c, pafmini_06A38C]
       - [0x81B50, c, pafmini_06A490]
