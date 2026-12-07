@@ -2616,7 +2616,7 @@ typedef struct MusicEngineState {
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s32 unk1C;
+    s32 *unk1C;
     s32 unk20;
     s32 unk24;
     s32 unk28;
