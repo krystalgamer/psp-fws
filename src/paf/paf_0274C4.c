@@ -602,7 +602,22 @@ s32 func_00022AB8(PSJSObject *self, psjsname const *n, PSJSValue *out) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022AB8);
 
 #endif
+#if FW_VERSION == 100
+extern "C" void func_00022B20(char *p, int *n, PSJSValue const *v) {
+    char *ctx = ((char **) p)[6];
+    if (__builtin_expect(n[0] == (*(int **) ctx)[0xB4 / 4], 1)) {
+        s32 i = v->ToInt32();
+        u8 *arr = (u8 *) p + 0x1C;
+        if (i >= 0 && i != *(s32 *) (arr + 4)) {
+            func_000278D0(arr, i);
+        }
+    } else {
+        ((PSJSObject *) p)->PSJSObject::SetAttr(*(psjsname const *) n, *v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022B20);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00022B90(char *p, s32 *n);
