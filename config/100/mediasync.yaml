@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.mediasync
   symbol_addrs_path:
     - config/100/symbol_addrs.mediasync.txt
+    - config/100/func_starts.mediasync.txt
     - tmp/build/100/prx_syms.mediasync.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.mediasync.txt]
   asset_path: tmp/assets/100/mediasync
@@ -53,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, mediasync]
+      - [0x1A4, c, mediasync_rest]
       - { start: 0x584, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x61C, type: prxpad, order: .text }
       - { start: 0x620, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +67,7 @@ segments:
       - { start: 0x714, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x7D8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x824, .rodata, mediasync]
+      - [0x860, .rodata, mediasync_rest]
       - { start: 0x9F8, type: prxpad, order: .rodata }
   - name: mediasync_seg1
     type: code

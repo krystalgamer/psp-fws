@@ -2,7 +2,8 @@
 /* cflags[271]: -O2 -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -mext */
-/* cflags[100,102,103,150,152]: -O2 -frename-registers */
+/* cflags[102,103,150,152]: -O2 -frename-registers */
+/* cflags[100]: -O2 -frename-registers -fno-schedule-insns */
 #include "common.h"
 #include "mediasync_decls.h"
 
@@ -40,7 +41,55 @@ INCLUDE_RODATA("nonmatchings/mediasync", D_00006FB0);
 INCLUDE_RODATA("nonmatchings/mediasync", D_00006FB4);
 #endif
 
+#if FW_VERSION == 100
+s32 module_start(SceSize args, void *argp) {
+    u32 apitype;
+    char *filename;
+    s32 mode = 0;
+    s32 ret;
+
+    sceLfatfsWaitReady();
+    apitype = sceKernelInitApitype();
+    filename = sceKernelInitFileName();
+
+    switch (apitype) {
+    case 0x110:
+    case 0x120:
+        if (filename != NULL && strncmp(filename, "disc", 4) == 0)
+            mode = 1;
+        break;
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        if (filename != NULL && strncmp(filename, "ms", 2) == 0)
+            mode = 2;
+        break;
+    }
+
+    if (mode == 1) {
+        ret = func_00000124();
+    } else if (mode == 2) {
+        ret = func_00000298();
+    } else {
+        return 1;
+    }
+
+    if (ret < 0) {
+        SceUID chunk = sceKernelGetChunk(0);
+        SceMediaSyncParam *param;
+        if (chunk != 0) {
+            param = (SceMediaSyncParam *)sceKernelGetBlockHeadAddr(chunk);
+        } else {
+            param = &D_0000098C;
+            param->size = 0x20;
+        }
+        param->err = ret;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/mediasync", module_start);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediasync", func_0000012C);
@@ -150,45 +199,6 @@ INCLUDE_ASM("nonmatchings/mediasync", func_000049E4);
 INCLUDE_ASM("nonmatchings/mediasync", func_00004B3C);
 
 INCLUDE_ASM("nonmatchings/mediasync", func_00004C40);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00000124(void) {
-    s32 ret;
-    s32 res;
-    SceUID cb;
-
-    D_00000984.evf = sceKernelCreateEventFlag("SceMediaSyncEvDisc", 0, 0, 0);
-    if (D_00000984.evf < 0) {
-        Kprintf(D_000008D4, D_00000858, ret);
-        goto del_evf;
-    }
-    cb = sceKernelCreateCallback("SceMediaSyncDisc", func_00000454, NULL);
-    ret = sceUmdRegisterUMDCallBack(cb);
-    if (ret < 0) {
-        Kprintf(D_00000894, D_00000858, ret);
-        goto unreg;
-    }
-    ret = 0x8001007B;
-    if (sceUmdCheckMedium() == 0)
-        goto unreg;
-    ret = sceUmdActivate(1, "disc0:");
-    if (ret < 0) {
-        Kprintf(D_00000864, D_00000858, ret);
-        return ret;
-    }
-    ret = sceUmdWaitDriveStat(0x28);
-unreg:
-    res = sceUmdUnRegisterUMDCallBack(cb);
-    if (res < 0)
-        Kprintf(D_00006E10, D_00000858, res);
-    sceKernelDeleteCallback(cb);
-del_evf:
-    res = sceKernelDeleteEventFlag(D_00000984.evf);
-    if (res < 0)
-        Kprintf(D_00006E38, D_00000858, res);
-    return ret;
-}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -348,7 +358,7 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00005750);
 INCLUDE_RODATA("nonmatchings/mediasync", D_00006DF0);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/mediasync", D_00006E10);
 #endif
 
@@ -392,11 +402,11 @@ INCLUDE_ASM("nonmatchings/mediasync", func_0000670C);
 INCLUDE_ASM("nonmatchings/mediasync", func_0000687C);
 #endif
 
-#if FW_VERSION < 201 || FW_VERSION >= 282
+#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/mediasync", D_00006E38);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/mediasync", D_00000858);
 #endif
 
@@ -404,11 +414,11 @@ INCLUDE_RODATA("nonmatchings/mediasync", D_00000858);
 INCLUDE_RODATA("nonmatchings/mediasync", D_000009B4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/mediasync", D_00000864);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/mediasync", D_00000894);
 
 INCLUDE_RODATA("nonmatchings/mediasync", D_000008D4);
@@ -454,49 +464,9 @@ INCLUDE_ASM("nonmatchings/mediasync", func_00005C08);
 INCLUDE_ASM("nonmatchings/mediasync", func_00005D78);
 #endif
 
-#if FW_VERSION == 100
-s32 func_00000298(void) {
-    SceUID cb;
-    SceUID cb1;
-    u32 outBits;
-    u32 timeout;
-    SceUID cb2;
-    s32 ret;
-    s32 res;
-
-    timeout = 10000000;
-    D_00000984.evf = sceKernelCreateEventFlag("SceMediaSyncEvMs", 0, 0, 0);
-    if (D_00000984.evf < 0) {
-        Kprintf(D_000008D4, "WaitMs", ret);
-        goto del_evf;
-    }
-    cb = sceKernelCreateCallback("SceMediaSyncMs", func_000004CC, NULL);
-    cb1 = cb;
-    ret = sceIoDevctl("fatms0:", 0x2415821, &cb1, 4, NULL, 0);
-    if (ret < 0)
-        Kprintf(D_00000894, "WaitMs", ret);
-    else
-        ret = sceKernelWaitEventFlagCB(D_00000984.evf, 1, 0x11, &outBits, &timeout);
-    cb2 = cb;
-    res = sceIoDevctl("fatms0:", 0x2415822, &cb2, 4, NULL, 0);
-    if (res < 0)
-        Kprintf(D_00006E10, "WaitMs", res);
-    res = sceKernelDeleteCallback(cb);
-    if (res < 0)
-        Kprintf("mediasync.c:%s:sceKernelDeleteCallback failed 0x%08x\n", "WaitMs", res);
-del_evf:
-    res = sceKernelDeleteEventFlag(D_00000984.evf);
-    if (res < 0)
-        Kprintf(D_00006E38, "WaitMs", res);
-    return ret;
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/mediasync", func_00000298);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00000454(s32 stat) {
     if (stat & 2)
         return 0;
@@ -523,14 +493,7 @@ INCLUDE_ASM("nonmatchings/mediasync", func_000004DC);
 INCLUDE_ASM("nonmatchings/mediasync", func_0000050C);
 #endif
 
-#if FW_VERSION == 100
-s32 func_000004CC(void) {
-    sceKernelSetEventFlag(D_00000988, 1U);
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void sceLfatfsWaitReady(void) {
 
 }
