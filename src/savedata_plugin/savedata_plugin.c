@@ -146,7 +146,28 @@ s32 module_stop(void) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct SdObj15C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual s32 v3();
+    u8 pad[0x4E];
+    bool flag52;
+};
+
+extern "C" s32 func_0000015C(void) {
+    SdObj15C *o = (SdObj15C *) D_00022EE0;
+    if (__builtin_expect(o != 0, 0)) {
+        o->flag52 = true;
+        o->v3();
+        ((void (*)(void *)) func_000002A0)(D_00021C9C);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000015C);
+#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001B0);
