@@ -73,6 +73,7 @@ segments:
       - [0x10080, c, savedata_utility_010000]
       - [0x1088C, c, savedata_utility_01080C]
       - [0x108E4, c, savedata_utility_010864]
+      - [0x11F0C, c, savedata_utility_011E8C]
       - [0x11FAC, c, savedata_utility_011F2C]
       - [0x12048, c, savedata_utility_0189DC]
       - [0x123E8, c, savedata_utility_012368]

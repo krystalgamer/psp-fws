@@ -157,9 +157,69 @@ void func_00007984(void *arg0, void *arg1) {
     func_0000D7B0(M2C_FIELD(arg1, s32 *, 0x2C), M2C_FIELD(arg0, s32 *, 0x1D0), (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000072F0(void);
+struct M133S { VWStr s; s32 pad[6]; };
+extern s32 D_00022294;
+extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
+s32 func_00008DC4(s32 arg0, s32 arg1) {
+    M133S sp;
+    s32 w;
+    s32 h;
+    void **temp_a0;
+    void *p;
+    s32 idx;
+    void *l;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    func_00010104(3, 1);
+    func_000065FC(5);
+    l = M2C_FIELD((void *) arg1, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4((Class_000227B8Ex *) l, idx);
+    func_0000978C(M2C_FIELD(p, void **, 0x1C), &w, &h);
+    temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
+    func_00009868(scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_00022294, -1), &sp.s, h, w);
+    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_000072F0, 5, 0, arg1);
+    ((Str_000020C4 *) &sp)->~Str_000020C4();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008DC4);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00007050(void);
+extern s32 D_000222B4;
+s32 func_00008E98(s32 arg0, s32 arg1) {
+    M133S sp;
+    s32 w;
+    s32 h;
+    void **temp_a0;
+    void *p;
+    s32 idx;
+    void *l;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    func_00010104(3, 1);
+    func_000065FC(3);
+    l = M2C_FIELD((void *) arg1, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD((void *) arg1, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4((Class_000227B8Ex *) l, idx);
+    func_0000978C(M2C_FIELD(p, void **, 0x1C), &w, &h);
+    temp_a0 = M2C_FIELD((void *) arg1, void ***, 0x1C);
+    func_00009868(scePaf_BB3CBD19(M2C_FIELD(*temp_a0, s32 (**)(void **), 0x24)(temp_a0), &D_000222B4, -1), &sp.s, h, w);
+    func_0000D7B0(M2C_FIELD((void *) arg1, s32 *, 0x2C), M2C_FIELD((void *) arg0, s32 *, 0x1D0), (s32) &sp, 5, (s32) &func_00007050, 5, 0, arg1);
+    ((Str_000020C4 *) &sp)->~Str_000020C4();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
 
