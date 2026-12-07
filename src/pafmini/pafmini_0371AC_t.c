@@ -96,7 +96,16 @@ int func_000375A0(void *self, int a, int b) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0371AC_t", _ZN3paf5Image10Rotation90Ei);
+s32 paf::Image::Rotation90(int n) {
+    int r = n % 4;
+    Class_000FF5D8 *op;
+    if (r == 0) {
+        op = new Class_000D1E74;
+    } else {
+        op = new Class_000FF78C(r);
+    }
+    return func_00012684(this, op);
+}
 
 extern "C" s32 func_000376A4(u32 arg0) {
     s32 v;

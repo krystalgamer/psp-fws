@@ -592,27 +592,12 @@ INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C1AC);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0003C454(s32 *p, s32 n);
-
-extern "C" void func_0003C454(s32 *p, s32 n) {
-    ((void(*)(void *))func_00044154)(p);
-    p[0] = (s32)&D_001717B4;
-    p[2] = n % 4;
+Class_001717B4::Class_001717B4(int a) : rot(a % 4) {
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003C454);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_0003C4AC(s32 *p, s32 n);
-
-extern "C" void func_0003C4AC(s32 *p, s32 n) {
-    ((void(*)(void *))func_00044154)(p);
-    p[0] = (s32)&D_001717B4;
-    p[2] = n % 4;
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
