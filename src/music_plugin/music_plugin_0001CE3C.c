@@ -33,6 +33,25 @@ extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
     return (s32)arg1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001CE3C", func_0001CEF0);
+s32 f_16728(s32, s32 *, s32) __asm__("func_00016728");
+s32 f_1D038b(s32 *, s32 *, s32) __asm__("func_0001D038");
+s32 f_1CFA0b(s32 *, s32 *) __asm__("func_0001CFA0");
+extern "C" s32 func_0001CEF0(s32 *arg0, s32 *arg1) {
+    s32 n = f_16660(arg0[1], (s32)arg1);
+    s32 i;
+    if (n > 0) {
+        arg1 = (s32 *)f_16728(arg0[1], arg1, n - 1);
+    } else if ((arg1[0x58 / 4] ^ 0x80) != 0) {
+        do {
+            i = f_1CFA0b(arg0, arg1);
+            if (--i >= 0) {
+                arg1 = (s32 *)f_1D038b(arg0, arg1, i);
+                break;
+            }
+            arg1 = (s32 *)f_1689C(arg0[1], arg1);
+        } while ((arg1[0x58 / 4] ^ 0x80) != 0);
+    }
+    return (s32)arg1;
+}
 
 #endif
