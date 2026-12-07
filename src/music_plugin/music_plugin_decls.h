@@ -2631,6 +2631,8 @@ typedef struct MusicEngineState {
     s32 unk4C;
     s32 unk50;
     s32 unk54;
+    s32 unk58;
+    s32 unk5C;
 } MusicEngineState;
 
 /* creation parameters of the OS-layer event flags / semaphores */
