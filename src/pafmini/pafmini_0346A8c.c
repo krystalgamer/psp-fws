@@ -231,7 +231,7 @@ extern "C" void x42054x(u32 a, u32 b) {
     }
     if (b == 0xFFFF && a == 0) {
         x42054d(D_000E1ED0);
-        ((void(*)(void *))func_00042A7C)(((char*)&D_000E1EC0));
+        func_00042A7C(((char*)&D_000E1EC0));
     }
 }
 
@@ -353,15 +353,39 @@ void func_00042A24(s32 *arg0) {
     arg0[1] = 0;
 }
 
-void func_00042A7C(void) {
-    func_00042A98();
+void func_00042A7C(void *t) {
+    func_00042A98(t);
 }
 
-void func_00042A98(void) {
-    func_0005A694();
+void func_00042A98(void *t) {
+    func_0005A694(t);
 }
 
+#if FW_VERSION == 100
+struct TNode_5A694 { TNode_5A694 *parent; TNode_5A694 *left; TNode_5A694 *right; };
+struct TTree_5A694 { TNode_5A694 *first; TNode_5A694 *last; };
+extern "C" void func_0005A694(void *tree) {
+    TTree_5A694 *t = (TTree_5A694 *) tree;
+    TNode_5A694 *n = (TNode_5A694 *) func_0005A71C((void **) t);
+    while (n) {
+        if (n->left) n = n->left;
+        else if (n->right) n = n->right;
+        else {
+            TNode_5A694 *p = n->parent;
+            if (p) {
+                if (p->left == n) p->left = 0;
+                else p->right = 0;
+            }
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    t->first = 0;
+    t->last = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0005A694);
+#endif
 
 void *func_0005A71C(void **arg0) {
     void *temp_v0;

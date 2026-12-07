@@ -799,7 +799,19 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000738B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073930);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073A14);
+struct VDE34 { char p[0x18]; void (*f)(void *, int, void *); };
+struct WDE34 { char p[0x18]; int (*f)(void *, int, void *); };
+struct ODE34 { VDE34 *vt; };
+struct PDE34 { WDE34 *vt; };
+struct ADE34 { char p[0x1c]; unsigned char *x1c; PDE34 *x20; ODE34 *x24; };
+
+void func_00073A14(s32 arg0, M2C_UNK arg1) {
+    ADE34 *a = (ADE34 *) arg0;
+    vec4 *v = (vec4 *) arg1;
+    a->x24->vt->f(a->x24, 0x12, v);
+    if (a->x20) a->x20->vt->f(a->x20, 0x12, v);
+    if (a->x1c) ((int (*)(unsigned char *, int, vec4 *)) func_0004A290)(a->x1c, 0x12, v);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073AA8);
 

@@ -15,7 +15,29 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F744);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F204_v100);
+struct It_0000F3AC { void *n; It_0000F3AC(void *p) : n(p) {} It_0000F3AC(const It_0000F3AC &o) : n(o.n) {} };
+struct Pr_0000F3AC { It_0000F3AC first; bool second; Pr_0000F3AC(const It_0000F3AC &a, const bool &b) : first(a), second(b) {} Pr_0000F3AC(const Pr_0000F3AC &o) : first(o.first), second(o.second) {} };
+extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k);
+extern "C" s32 func_0000F204_v100(s32 a0, s32 a1) {
+    s32 sp0[4];
+    s32 sp10[4];
+    s32 sp20[8];
+    s32 q;
+    s32 t;
+    func_0000DD54(sp0, a0, a1);
+    sp10[0] = 0;
+    t = sp0[0];
+    q = t + 0x18;
+    if (t == 0) {
+        sp20[0] = (s32) &D_000E6030;
+        sp20[1] = 0;
+        func_00002F1C(sp20, a1);
+        q = (s32) func_0000F3AC((void *) a0, sp20).first.n;
+        q += 0x18;
+        ((void (*)(s32 *)) func_000021EC)(sp20);
+    }
+    return q;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -59,8 +81,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DD14_v250);
 #endif
 
 #if FW_VERSION == 100
-struct It_0000F3AC { void *n; It_0000F3AC(void *p) : n(p) {} It_0000F3AC(const It_0000F3AC &o) : n(o.n) {} };
-struct Pr_0000F3AC { It_0000F3AC first; bool second; Pr_0000F3AC(const It_0000F3AC &a, const bool &b) : first(a), second(b) {} Pr_0000F3AC(const Pr_0000F3AC &o) : first(o.first), second(o.second) {} };
 extern "C" void *ins_0000F3AC(void *, void *, bool *) __asm__("func_0000F548");
 extern "C" Pr_0000F3AC func_0000F3AC(void *t, void *k);
 
@@ -156,13 +176,13 @@ void func_0000FBA4(void *arg0) {
 }
 
 void func_0000FBB0(void *arg0) {
-    func_0000FBCC();
+    func_0000FBCC(arg0);
 }
 #endif
 
 #if FW_VERSION == 100
-void func_0000FBCC(void) {
-    func_0000FBE8();
+void func_0000FBCC(void *a0) {
+    func_0000FBE8(a0);
 }
 #endif
 
@@ -171,7 +191,33 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FBCC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_0000FBE8(void *t) {
+    s32 *a0 = (s32 *) t;
+    s32 *n = (s32 *) func_0000FC80((void **) a0);
+    s32 *p;
+    while (n != 0) {
+        if (n[1] != 0) {
+            n = (s32 *) n[1];
+        } else if (n[2] != 0) {
+            n = (s32 *) n[2];
+        } else {
+            p = (s32 *) n[0];
+            if (p != 0) {
+                if (p[1] == (s32) n) p[1] = 0;
+                else p[2] = 0;
+            }
+            ((void (*)(s32 *)) func_000021EC)(n + 3);
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    a0[0] = 0;
+    a0[1] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FBE8);
+#endif
 
 void *func_0000FC80(void **arg0) {
     void *temp_v0;
