@@ -5299,10 +5299,17 @@ void ***func_00018574(void ***arg0, void *arg1, void **arg2);
 #endif
 void func_000186D8(s32 arg0, s32 arg1);
 void func_00018710(s32 arg0);
+#if FW_VERSION == 100
+void func_0001871C(void *arg0);
+s32 func_00018A84(s32, s32);
+void func_00018AD4(s32, s32);
+void func_00018CB4(void *arg0);
+#else
 s32 func_0001871C(void);
 s32 func_00018A84(s32, s32);
 s32 func_00018AD4(s32, s32);
 s32 func_00018CB4(void);
+#endif
 void func_00018DD8(s32 arg0, s32 arg1);
 void func_00018ED4(s32 arg0, s32 arg1);
 void func_000191B4(s32 **arg0);
@@ -6859,7 +6866,11 @@ M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 void *sce_paf_private_memalign(s32, s32);
 void sce_paf_private_free(void *p);
+#if FW_VERSION == 100
+void sce_paf_private_free2(void *);
+#else
 M2C_UNK sce_paf_private_free2(void *);
+#endif
 void sce_paf_private_srand(s32);
 void *sce_paf_private_malloc2(unsigned int size);
 s32 sce_paf_private_memcmp(s32, s32, s32);
