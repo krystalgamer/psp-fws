@@ -1680,7 +1680,7 @@ extern char D_0001A8C0[0x80];
 extern s32 D_0001A940;
 extern s32 D_0001A944;
 extern s32 D_0001A948;
-extern s32 D_0001A94C;
+extern void *D_0001A94C;
 #ifdef __cplusplus
 extern paf::Module *D_0001A950;
 #endif
@@ -3009,6 +3009,10 @@ M2C_UNK sceSystemFileFree(s32);
 s32 sceSystemFileGetIndex(void *sf, const char *key, s32 *index);
 s32 sceSystemFileGetIndexInfo(void *sf, s32 index, s32 *a, u32 *type, s32 *b);
 s32 sceSystemFileGetValue(void *sf, s32 index, void *value);
+s32 sceSystemFileInitFormatW(void **sf);
+s32 sceSystemFileAddIndexW(void *sf, const char *key, const void *value, s32 size, s32 type, s32 max);
+s32 sceSystemFileCalcSizeW(void *sf, s32 *size);
+s32 sceSystemFileSaveToMemW(void *buf, s32 size, void *sf);
 s32 sceSystemFileLoadIndex(s32 fd, void **sf);
 s32 sceUmdActivate(s32, void *);
 s32 sceUmdCheckMedium(void);

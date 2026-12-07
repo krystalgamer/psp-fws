@@ -563,7 +563,25 @@ void func_00002C28(void) {
     }
 }
 
+#if FW_VERSION == 100
+s32 func_00002CFC(void) {
+    void *sf;
+    s32 ret = sceSystemFileInitFormatW(&sf);
+    if (ret < 0) {
+        return ret;
+    }
+    s32 len = sce_paf_private_strlen(D_0001A8C0) + 1;
+    sceSystemFileAddIndexW(sf, "path", D_0001A8C0, 0x204, len, len);
+    sceSystemFileCalcSizeW(sf, &D_0001A948);
+    void *buf = (void *) sce_paf_private_malloc(D_0001A948);
+    D_0001A94C = buf;
+    sceSystemFileSaveToMemW(buf, D_0001A948, sf);
+    sceSystemFileFree((s32) sf);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_b", func_00002CFC);
+#endif
 
 void vsh_7485813E(s32 arg0) {
     D_0001A898 = arg0;
@@ -578,7 +596,7 @@ void vsh_FDEE4109(void) {
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
     D_0001A89C.unk4 = D_0001A948;
-    D_0001A89C.unk8 = D_0001A94C;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
     D_0001A89C.unk10 = 0x400;
     D_0001A89C.unkC = D_00028DA8;
     D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
@@ -596,7 +614,7 @@ void vsh_80FB409B(void) {
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
     D_0001A89C.unk4 = D_0001A948;
-    D_0001A89C.unk8 = D_0001A94C;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
     D_0001A89C.unk10 = 0x400;
     D_0001A89C.unkC = D_00028DD8;
     D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
@@ -612,7 +630,7 @@ void vsh_F1A72B42(const char *path) {
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
     D_0001A89C.unk4 = D_0001A948;
-    D_0001A89C.unk8 = D_0001A94C;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
     D_0001A89C.unk10 = 0x400;
     D_0001A89C.unkC = D_00028DA8;
     D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
@@ -628,7 +646,7 @@ void vsh_B55C095C(const char *path) {
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
     D_0001A89C.unk4 = D_0001A948;
-    D_0001A89C.unk8 = D_0001A94C;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
     D_0001A89C.unk10 = 0x400;
     D_0001A89C.unkC = D_00028DD8;
     D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
