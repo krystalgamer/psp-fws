@@ -284,7 +284,38 @@ void func_00009438(void *arg0, void *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009438);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000080E0);
+extern const float D_00020ED4;
+extern const float D_00020ED8;
+extern "C" void func_000080E0(void *o) {
+    void **v;
+    void *l;
+    s32 idx;
+    void *p;
+    void *pg;
+    func_00010104(3, 0);
+    if (o == 0) return;
+    l = M2C_FIELD(o, void **, 0x20);
+    idx = -1;
+    if (M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0) {
+        idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C);
+    }
+    p = func_00012CB4((Class_000227B8Ex *) l, idx);
+    func_0000CE64(M2C_FIELD(p, void **, 0x1C));
+    v = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    v = M2C_FIELD(o, void ***, 0x1C);
+    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate((const char *) &D_00021FAC);
+    ((paf::PhXmList *) M2C_FIELD(o, void **, 0x38))->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
+    v = M2C_FIELD(o, void ***, 0x1C);
+    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot((const char *) &D_00022088);
+    if (__builtin_expect(pg != 0, 0)) {
+        func_00004670(pg, o, 0);
+    }
+    func_00001E10(1);
+}
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED4);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED8);
 
 void func_000081E4(void *arg0, s32 arg1) {
     s32 temp_v0;
