@@ -21,7 +21,26 @@ void func_0000522C(s32 a) {
     ((void (*)(s32, s32))func_00004C04)(a, *(s32 *)(a + 0x38));
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00003F70(void *);
+extern "C" void func_00005304(void *);
+extern "C" void func_00005264(void *arg0) {
+    s32 st = M2C_FIELD(arg0, s32 *, 0x38);
+    if (st == 2) {
+        func_00005420((s32)arg0);
+    } else if (__builtin_expect(st == 0, 1) && func_00003E90(arg0) != 0) {
+        func_00003F70(arg0);
+    }
+    func_0000522C((s32)arg0);
+    func_00005304(arg0);
+    void *p = M2C_FIELD(arg0, void **, 0x14);
+    if (__builtin_expect(p != 0, 0)) {
+        func_0001CDA0((s32)p, -1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005264);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005304);
 #endif
