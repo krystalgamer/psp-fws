@@ -31,7 +31,9 @@ void func_00021104(void) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002126C);
 #endif
 
@@ -363,22 +365,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00023E58);
 
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00023ED0);
 
-#if FW_VERSION == 100
-struct S27Stat {
-    s32 mode;
-    s32 attr;
-    long long size;
-    u8 rest[0x50];
-};
-extern "C" s32 sceIoChstat(const char *, S27Stat *, s32);
-extern "C" s32 func_00023F48(const char *arg0, s32 arg1, long long arg2) {
-    S27Stat st;
-    st.size = arg2;
-    return func_00023870(sceIoChstat(arg0, &st, 4));
-}
-#else
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_00023F48);
-#endif
 
 void func_00023F80(void *arg0) {
     func_00023870(sceIoRemove(arg0));
