@@ -3020,7 +3020,50 @@ extern "C" s32 func_000A4430(Cb4430 *o, u32 kind, s32 fd) {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FB8);
+struct Cb44C8 { s32 a0; char pad[0x18]; u32 (*f1C)(s32, s32, void *, u32, u32, s32 *); };
+extern "C" u32 func_000A44C8(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err) {
+    u32 ret;
+    switch (kind) {
+    case 1:
+    case 3:
+    case 4: {
+        u32 *p = (u32 *) a;
+        u32 n = c * d;
+        if (p[0] < p[1] + n) {
+            *err = 0x80460007;
+            ret = 0;
+        } else {
+            sce_paf_private_memcpy(b, (u8 *) p[2] + p[1], n);
+            *err = 0;
+            ret = d;
+            p[1] += n;
+        }
+        break;
+    }
+    case 0:
+    default: {
+        u32 n = c * d;
+        u32 r = sceIoRead(a, b, n);
+        if (r < n) {
+            *err = 0x80460007;
+            ret = 0;
+        } else {
+            ret = r / c;
+            *err = 0;
+        }
+        break;
+    }
+    case 2:
+        if (o->f1C == 0) {
+            *err = 0x80460007;
+            ret = 0;
+        } else {
+            ret = o->f1C(o->a0, a, b, c, d, err);
+        }
+        break;
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FCC);
 
@@ -3040,9 +3083,9 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FF8);
 
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4430);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A44C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4600);
 #endif
