@@ -29,7 +29,15 @@ s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004BF08);
 
-INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00062E08);
+extern "C" void func_00066F64_c(char *, int) __asm__("func_00066F64");
+extern "C" void func_00062E08(PafDequeOwner *p);
+
+extern "C" void func_00062E08(PafDequeOwner *p) {
+    PafDequeRef *d = &p->dq;
+    for (int i = 0; (unsigned) i < p->dq.count; i++) {
+        func_00066F64_c(d->blocks[i >> 3] + (i & 7) * 0x70, 1);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C098);
 

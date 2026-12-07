@@ -3237,6 +3237,16 @@ struct PhListGroup {
     s32 unk8;
     s32 unkC;
 };
+/* paf deque of 0x70-byte elements: 8 per block, block pointer table at +8 */
+struct PafDequeRef {
+    unsigned count;
+    unsigned unk4;
+    char **blocks;
+};
+struct PafDequeOwner {
+    char pad[0x16C];
+    PafDequeRef dq;
+};
 class vec4;
 class psjsvector;
 class psjsstring_impl;

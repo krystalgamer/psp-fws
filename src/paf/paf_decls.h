@@ -557,6 +557,16 @@ typedef struct {
 
 #ifdef __cplusplus
 /* vtable _ZTVN3paf7PhEventE is data (D_0016EE68 - 8 in 1.00) */
+/* paf deque of 0x70-byte elements: 8 per block, block pointer table at +8 */
+struct PafDequeRef {
+    unsigned count;
+    unsigned unk4;
+    char **blocks;
+};
+struct PafDequeOwner {
+    char pad[0x16C];
+    PafDequeRef dq;
+};
 namespace paf {
 class PhEvent {
 public:
