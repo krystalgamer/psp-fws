@@ -135,7 +135,28 @@ void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, voi
     w->SetTimeout(1, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, arg);
 }
 
+#if FW_VERSION == 100
+void func_0000493C(UpdApp *app) {
+    if (app->unk4.count == 0) {
+        return;
+    }
+    VStr *top = app->unk4.data + app->unk4.count;
+    paf::PhWidget *w = (paf::PhWidget *) func_00004A80((s32) app, (paf::PhWidget *) app->unk0->PageRoot(top[-1].buf));
+    w->SetVisible(1, 0.0f);
+    w->SetPos(app->unk30 * -1.0f);
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+    w->SetAnim(0x1000001, app->unk20, v.x, 4, v);
+    v.y = 0.0f;
+    float t = app->unk20;
+    float d = v.y;
+    v.x = 1.0f;
+    v.z = 0.0f;
+    v.w = 1.0f;
+    w->SetAnim(0x1000003, t, d, 0, v);
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_0000493C);
+#endif
 
 s32 func_00004A80(s32 arg0, paf::PhWidget *w) {
     s32 child = 0;
@@ -291,9 +312,18 @@ void VStrArray::Reserve(s32 n) {
     capacity = n;
 }
 
+#if FW_VERSION == 100
+UpdApp::UpdApp() : unk20(100.0f), unk30(0.0f, 0.0f, 0.0f, 1.0f) {
+    s32 unused[4];
+    unk44 = 0;
+    unk48 = 0;
+    unk6C = false;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00003AB4);
 
 INCLUDE_ASM("nonmatchings/update_plugin_00439C", _ZN6UpdAppC1Ev);
+#endif
 
 UpdApp *func_00005364(void) {
     UpdApp *app = D_00005AD0;

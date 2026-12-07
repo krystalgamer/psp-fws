@@ -90,7 +90,37 @@ VListItem *Class_00011F38::Find(s32 id)
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000066A4(VList *);
+union VListIterU_744C {
+    VListNode *p;
+    unsigned char b[4];
+};
+struct Obj744C {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    VList list;
+};
+struct Poly744C {
+    virtual ~Poly744C();
+};
+
+extern "C" void func_0000744C(Obj744C *self) {
+    for (VList::iterator it = self->list.begin(); it != self->list.end(); it++) {
+        Poly744C *p = (Poly744C *)((VListIterU_744C *)&it)->p->value;
+        if (p != NULL) {
+            delete p;
+        }
+    }
+    func_000066A4(&self->list);
+    self->unkC = -1;
+    self->unk4 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00612C", func_0000744C);
+#endif
 
 void Class_00011F38::CancelJobs()
 {

@@ -148,9 +148,15 @@ void func_000235F4(s32 arg0) {
     func_0001FA40(arg0 - PAF_BASE_SIZE);
 }
 
+#if FW_VERSION == 100
+s32 func_00023610(s32 arg0, s32 arg1) {
+    return func_0001FA94(arg0 - PAF_BASE_SIZE, arg1);
+}
+#else
 void func_00023610(s32 arg0) {
     func_0001FA94(arg0 - PAF_BASE_SIZE);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002362C);
 
@@ -438,9 +444,15 @@ void func_00023E04(s32 arg0) {
     func_0001FA40(arg0 - 0x3C);
 }
 
+#if FW_VERSION == 100
+s32 func_00023E20(s32 arg0, s32 arg1) {
+    return func_0001FA94(arg0 - 0x3C, arg1);
+}
+#else
 void func_00023E20(s32 arg0) {
     func_0001FA94(arg0 - 0x3C);
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023E3C);
 

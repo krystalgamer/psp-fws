@@ -24,7 +24,42 @@ extern "C" s32 f_0001FA40(void **a0, s32 a1) {
     return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
 }
 
+#if FW_VERSION == 100
+struct VObj1FA94 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual s32 v18(s32);
+};
+
+extern "C" s32 func_0001FA94(s32 a0, s32 mode) {
+    void *arg0 = (void *)a0;
+    switch (mode) {
+    case 0: {
+        s32 r = M2C_FIELD(arg0, VObj1FA94 **, 0x764)->v18(mode);
+        if (r != 0) {
+            return r;
+        }
+        r = M2C_FIELD(arg0, VObj1FA94 **, 0x764)->v18(1);
+        if (r != 0) {
+            return r;
+        }
+        return func_00037524((char *)arg0 + 0x40, 0, 0, 0);
+    }
+    case 1:
+        return func_00037524((char *)arg0 + 0x40, 1, 0, 0);
+    case 2:
+        return func_00037524((char *)arg0 + 0x40, 2, 0, 0);
+    default:
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0001F784", func_0001FA94);
+#endif
 
 s32 func_0001FB38(s32 arg0) {
     func_0002C600(arg0 + 0x76C);
