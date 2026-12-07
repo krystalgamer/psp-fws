@@ -872,7 +872,44 @@ s32 func_00013BCC(u32 arg0) {
     return func_00013BF8((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013BF8);
+struct RbNode_13BF8 {
+    RbNode_13BF8 *parent;
+    RbNode_13BF8 *left;
+    RbNode_13BF8 *right;
+    psjsname key;
+    PSJSValue val;
+};
+
+struct RbTree_13BF8 {
+    RbNode_13BF8 *root;
+    s32 count;
+};
+
+extern "C" M2C_UNK func_00013BF8(s32 tree_) {
+    RbTree_13BF8 *tree = (RbTree_13BF8 *) tree_;
+    RbNode_13BF8 *n = (RbNode_13BF8 *) func_00013570((void **) tree);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            RbNode_13BF8 *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->~RbNode_13BF8();
+            PSJSHeap::private_free(n);
+            n = p;
+        }
+    }
+    tree->root = 0;
+    tree->count = 0;
+}
 
 void *func_00013570(void **arg0) {
     void *temp_v0;

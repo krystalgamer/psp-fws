@@ -881,7 +881,44 @@ s32 func_00012DA8(void *arg0) {
     func_00012DC4(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00012DC4);
+struct RbNode_12DC4 {
+    RbNode_12DC4 *parent;
+    RbNode_12DC4 *left;
+    RbNode_12DC4 *right;
+    psjsname key;
+    PSJSValue val;
+};
+
+struct RbTree_12DC4 {
+    RbNode_12DC4 *root;
+    s32 count;
+};
+
+extern "C" void func_00012DC4(s32 tree_) {
+    RbTree_12DC4 *tree = (RbTree_12DC4 *) tree_;
+    RbNode_12DC4 *n = (RbNode_12DC4 *) func_00012E8C((void **) tree);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            RbNode_12DC4 *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->~RbNode_12DC4();
+            PSJSHeap::private_free(n);
+            n = p;
+        }
+    }
+    tree->root = 0;
+    tree->count = 0;
+}
 
 void *func_00012E8C(void **arg0) {
     void *temp_v0;
@@ -3720,23 +3757,142 @@ extern "C" char *func_0002A224(void *t, int *key) {
     return (char *) r + 0xC;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002A298);
+extern "C" void func_0002A644(void *, s32);
+extern "C" void *func_0002767C(u32);
+extern "C" s32 func_0002F0CC(const u16 *, const u16 *);
+
+struct HashPair_2A298 {
+    const u16 *key;
+    s32 val;
+};
+
+struct HashNode_2A298 {
+    HashNode_2A298 *prev;
+    HashNode_2A298 *next;
+    HashPair_2A298 kv;
+    u32 hash;
+};
+
+struct HashTable_2A298 {
+    HashNode_2A298 **buckets;
+    u32 bucket_count;
+    s32 count;
+};
+
+struct HashFn_2A298 {
+    ~HashFn_2A298() {}
+    inline u32 operator()(const u16 *s) const {
+        u32 h = 0;
+        while (*s != 0) {
+            h = (h << 1) ^ *s++;
+        }
+        return h;
+    }
+};
+
+struct HashEq_2A298 {
+    ~HashEq_2A298() {}
+    inline s32 operator()(const u16 *a, const u16 *b) const {
+        if (*a == *b) {
+            return func_0002F0CC(a, b) == 0;
+        }
+        return 0;
+    }
+};
+
+struct HashKey_2A298 {
+    const u16 *s;
+};
+
+extern "C" void *func_0002A298(void *table_, const char *key_) {
+    HashTable_2A298 *table = (HashTable_2A298 *) table_;
+    const HashKey_2A298 &key = *(const HashKey_2A298 *) key_;
+    HashFn_2A298 hashFn;
+    HashEq_2A298 eq;
+    u32 h = hashFn(key.s);
+    HashNode_2A298 *n = 0;
+    if (table->buckets != 0) {
+        n = table->buckets[h % table->bucket_count];
+        while (n != 0 && !eq(n->kv.key, key.s)) {
+            n = n->next;
+        }
+    }
+    return n;
+}
 
 extern "C" void func_0002A35C(void *t, const char *s) { void *r = func_0002A298(t, s); if (r) func_0002A3D8(t, r); }
 
 struct It_0002A394 { void *n; It_0002A394(void *p) : n(p) {} It_0002A394(const It_0002A394 &o) : n(o.n) {} };
 struct Pr_0002A394 { It_0002A394 first; bool second; Pr_0002A394(const It_0002A394 &a, const bool &b) : first(a), second(b) {} Pr_0002A394(const Pr_0002A394 &o) : first(o.first), second(o.second) {} };
-extern "C" void *ins_0002A394(void *, void *, bool *) __asm__("func_0002A488");
+extern "C" void *func_0002A488(void *table_, const void *kv_, bool *inserted);
 
 extern "C" Pr_0002A394 func_0002A394(void *t, void *k) {
     bool b;
-    It_0002A394 it(ins_0002A394(t, k, &b));
+    It_0002A394 it(func_0002A488(t, k, &b));
     return Pr_0002A394(it, b);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002A3D8);
+extern "C" void func_0002A3D8(void *table_, void *node_) {
+    HashTable_2A298 *table = (HashTable_2A298 *) table_;
+    HashNode_2A298 *node = (HashNode_2A298 *) node_;
+    if (node->prev != 0) {
+        node->prev->next = node->next;
+    } else {
+        table->buckets[node->hash % table->bucket_count] = node->next;
+    }
+    if (node->next != 0) {
+        node->next->prev = node->prev;
+    }
+    PSJSHeap::private_free(node);
+    table->count--;
+    if (table->count < (s32)table->bucket_count - 20) {
+        func_0002A644(table, (s32)table->bucket_count - 10);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002A488);
+extern "C" void *func_0002A488(void *table_, const void *kv_, bool *inserted) {
+    HashTable_2A298 *table = (HashTable_2A298 *) table_;
+    const HashPair_2A298 &kv = *(const HashPair_2A298 *) kv_;
+    HashFn_2A298 hashFn;
+    HashEq_2A298 eq;
+    u32 h = hashFn(kv.key);
+
+    HashNode_2A298 *n;
+    if (table->buckets != 0) {
+        n = table->buckets[h % table->bucket_count];
+        while (n != 0 && !eq(n->kv.key, kv.key)) {
+            n = n->next;
+        }
+        if (n != 0) {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    if ((s32)table->bucket_count < table->count + 1) {
+        func_0002A644(table, (s32)table->bucket_count + 10);
+    }
+    u32 idx = h % table->bucket_count;
+    n = (HashNode_2A298 *) func_0002767C(sizeof(HashNode_2A298));
+    if (n != 0) {
+        n->next = table->buckets[idx];
+        n->kv.key = kv.key;
+        n->kv.val = kv.val;
+        n->hash = h;
+        n->prev = 0;
+    }
+    if (table->buckets[idx] != 0) {
+        table->buckets[idx]->prev = n;
+    }
+    table->buckets[idx] = n;
+    table->count++;
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002A644);
 
