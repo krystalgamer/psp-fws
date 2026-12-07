@@ -62,7 +62,33 @@ void func_00027644(struct Unk_func_00027644_0 *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct PSJSVal_27678 {
+    long tag;
+    PSJSValueImpl *impl;
+};
+struct Vec_27678 {
+    PSJSVal_27678 *d;
+    s32 n;
+    s32 cap;
+};
+extern "C" void func_00027678(Vec_27678 *v, const PSJSVal_27678 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) {
+        func_00027D40((s32) v, v->cap + 10);
+    }
+    PSJSVal_27678 *p = &v->d[v->n];
+    if (p != 0) {
+        p->tag = x->tag;
+        p->impl = x->impl;
+        if (p->impl != 0) {
+            p->impl->refCount++;
+        }
+    }
+    v->n++;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027678);
+#endif
 
 void func_0002770C(struct Unk_func_0002770C_0 *arg0, s32 arg1) {
     if (arg0->unk8 >= arg1) {
@@ -221,9 +247,9 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AE4);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002802C();
+extern "C" void func_0002802C(void *);
 extern "C" void func_00027AF4(void);
-void func_00027AF4(void) { func_0002802C(); }
+void func_00027AF4(void) { ((void (*)(void)) func_0002802C)(); }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AF4);
 #endif
@@ -386,7 +412,37 @@ extern "C" void func_00027F68(s32 arg0, s32 n) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027F68);
 #endif
 
+#if FW_VERSION == 100
+struct HashNode_2802C {
+    HashNode_2802C *prev;
+    HashNode_2802C *next;
+};
+struct HashTable_2802C {
+    HashNode_2802C **buckets;
+    s32 bucket_count;
+    s32 count;
+};
+extern "C" void func_0002802C(void *t_) {
+    HashTable_2802C *t = (HashTable_2802C *) t_;
+    for (s32 i = 0; i < t->bucket_count; i++) {
+        HashNode_2802C *n = t->buckets[i];
+        while (n != 0) {
+            HashNode_2802C *next = n->next;
+            PSJSHeap::private_free(n);
+            n = next;
+        }
+    }
+    {
+        HashNode_2802C **b = t->buckets;
+        PSJSHeap::private_free(b);
+    }
+    t->buckets = 0;
+    t->bucket_count = 0;
+    t->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002802C);
+#endif
 
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022234);

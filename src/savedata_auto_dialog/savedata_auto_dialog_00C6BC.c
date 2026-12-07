@@ -404,7 +404,38 @@ void Arr_0000E254::Clear() {
     }
 }
 
+#if FW_VERSION == 100
+struct Ent16_E348 {
+    long id;
+    VStr s;
+};
+struct EntArr_E348 {
+    Ent16_E348 *data;
+    s32 count;
+    s32 capacity;
+};
+struct Vec16;
+extern "C" void func_0000E544(Vec16 *, s32);
+
+extern "C" void func_0000E348(EntArr_E348 *a, Ent16_E348 *e) {
+    Ent16_E348 *p;
+    VStr *q;
+    if (a->capacity < a->count + 1) {
+        func_0000E544((Vec16 *) a, a->capacity + 10);
+    }
+    p = &a->data[a->count];
+    q = &p->s;
+    if (p != NULL) {
+        p->id = e->id;
+        q->buf = &PRX_ZERO;
+        q->len = 0;
+        *q = e->s;
+    }
+    a->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E348);
+#endif
 
 void func_0000E3E0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;

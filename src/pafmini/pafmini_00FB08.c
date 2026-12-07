@@ -2599,7 +2599,33 @@ void func_000210CC(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct PSJSVal_21100 {
+    long tag;
+    PSJSValueImpl *impl;
+};
+struct Vec_21100 {
+    PSJSVal_21100 *d;
+    s32 n;
+    s32 cap;
+};
+extern "C" void func_00021100(Vec_21100 *v, const PSJSVal_21100 *x) {
+    if (__builtin_expect(v->cap < v->n + 1, 1)) {
+        func_000217CC((s32) v, v->cap + 10);
+    }
+    PSJSVal_21100 *p = &v->d[v->n];
+    if (p != 0) {
+        p->tag = x->tag;
+        p->impl = x->impl;
+        if (p->impl != 0) {
+            p->impl->refCount++;
+        }
+    }
+    v->n++;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00021100);
+#endif
 
 void func_00021194(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 8) >= arg1) {
@@ -2738,7 +2764,11 @@ void func_00021570(void *arg0) {
 }
 
 void func_00021580(void) {
+#if FW_VERSION == 100
+    ((void (*)(void)) func_00021AB8)();
+#else
     func_00021AB8();
+#endif
 }
 
 struct V_0002159C { psjsstring_impl **d; int n; int cap; };
@@ -2883,7 +2913,37 @@ void func_000219F4(void *arg0, s32 n) {
     a->capacity = n;
 }
 
+#if FW_VERSION == 100
+struct HashNode_21AB8 {
+    HashNode_21AB8 *prev;
+    HashNode_21AB8 *next;
+};
+struct HashTable_21AB8 {
+    HashNode_21AB8 **buckets;
+    s32 bucket_count;
+    s32 count;
+};
+extern "C" void func_00021AB8(void *t_) {
+    HashTable_21AB8 *t = (HashTable_21AB8 *) t_;
+    for (s32 i = 0; i < t->bucket_count; i++) {
+        HashNode_21AB8 *n = t->buckets[i];
+        while (n != 0) {
+            HashNode_21AB8 *next = n->next;
+            PSJSHeap::private_free(n);
+            n = next;
+        }
+    }
+    {
+        HashNode_21AB8 **b = t->buckets;
+        PSJSHeap::private_free(b);
+    }
+    t->buckets = 0;
+    t->bucket_count = 0;
+    t->count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00021AB8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00021B50);
 

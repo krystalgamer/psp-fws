@@ -2464,7 +2464,48 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00004BBC);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+struct E12_4C48 {
+    void *a;
+    void *b;
+    void *c;
+    ~E12_4C48() {}
+};
+struct V12_4C48 {
+    E12_4C48 *d;
+    s32 n;
+    s32 cap;
+};
+struct It_4C48 {
+    E12_4C48 *p;
+    It_4C48(E12_4C48 *q) : p(q) {}
+    It_4C48(const It_4C48 &o) : p(o.p) {}
+    int operator-(const It_4C48 &o) const { return p - o.p; }
+    It_4C48 operator+(int n) const { return It_4C48(p + n); }
+};
+struct Vec506C;
+extern "C" void func_0000506C(Vec506C *a, s32 n);
+extern "C" It_4C48 func_00004C48(V12_4C48 *a, const It_4C48 &first, const It_4C48 &last) {
+    typedef E12_4C48 T;
+    It_4C48 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0000506C((Vec506C *) a, a->cap - 10);
+    }
+    return It_4C48(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004C48);
+#endif
 
 void func_00004D64(s32 *arg0, s32 arg1) {
     *arg0 = arg1;

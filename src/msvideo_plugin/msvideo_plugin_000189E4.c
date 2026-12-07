@@ -125,12 +125,40 @@ void Arr_00019454::Clear() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000194A8);
-
 #if FW_VERSION == 100
-struct E_195C8 { int a[3]; };
+struct E_195C8 { int a[3]; ~E_195C8() {} };
 struct V_195C8 { E_195C8 *d; int n; int cap; };
 extern "C" void func_0001965C(V_195C8 *, int);
+struct It_194A8 {
+    E_195C8 *p;
+    It_194A8(E_195C8 *q) : p(q) {}
+    It_194A8(const It_194A8 &o) : p(o.p) {}
+    int operator-(const It_194A8 &o) const { return p - o.p; }
+    It_194A8 operator+(int n) const { return It_194A8(p + n); }
+};
+extern "C" It_194A8 func_000194A8(V_195C8 *a, const It_194A8 &first, const It_194A8 &last) {
+    typedef E_195C8 T;
+    It_194A8 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0001965C(a, a->cap - 10);
+    }
+    return It_194A8(a->d) + f;
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000194A8);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_000195C8(V_195C8 *v, E_195C8 *x) {
     if (__builtin_expect(v->cap < v->n + 1, 1)) func_0001965C(v, v->cap + 10);
     E_195C8 *p = v->d + v->n;
@@ -153,7 +181,35 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000195C8);
 #endif
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0001965C(V_195C8 *a, int n) {
+    typedef E_195C8 T;
+    if (a->d == 0) {
+        a->d = (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001965C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019744);
 
@@ -443,7 +499,7 @@ void func_0001AA28(void *arg0) {
 }
 
 #if FW_VERSION == 100
-struct E_205D0 { void *a[2]; };
+struct E_205D0 { void *a[2]; ~E_205D0() {} };
 struct V_205D0 { E_205D0 *d; int n; int cap; };
 extern "C" void func_00020740(V_205D0 *, int);
 extern "C" void func_000205D0(V_205D0 *v, E_205D0 *x) {
@@ -456,9 +512,65 @@ extern "C" void func_000205D0(V_205D0 *v, E_205D0 *x) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000205D0);
 #endif
 
+#if FW_VERSION == 100
+struct It_2064C {
+    E_205D0 *p;
+    It_2064C(E_205D0 *q) : p(q) {}
+    It_2064C(const It_2064C &o) : p(o.p) {}
+    int operator-(const It_2064C &o) const { return p - o.p; }
+    It_2064C operator+(int n) const { return It_2064C(p + n); }
+};
+extern "C" It_2064C func_0002064C(V_205D0 *a, const It_2064C &first, const It_2064C &last) {
+    typedef E_205D0 T;
+    It_2064C b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_00020740(a, a->cap - 10);
+    }
+    return It_2064C(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002064C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00020740(V_205D0 *a, int n) {
+    typedef E_205D0 T;
+    if (a->d == 0) {
+        a->d = (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020740);
+#endif
 
 Class_00063FA0::~Class_00063FA0() {
 }
