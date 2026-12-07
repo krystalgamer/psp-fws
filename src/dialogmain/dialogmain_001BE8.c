@@ -1,0 +1,820 @@
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "dialogmain_decls.h"
+
+template <> paf::SurfaceRCPtr<Rc_00005B74> &paf::SurfaceRCPtr<Rc_00005B74>::operator=(Rc_00005B74 *p);
+
+/* the module's instance of the paf smart pointer for Rc_00005B74 (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<Rc_00005B74>::AddRef();
+
+#if FW_VERSION == 100
+s32 module_start(void) {
+    func_00000000();
+    func_00001024(0, 0);
+    return 0;
+}
+
+s32 module_stop(void) {
+    func_00006484();
+    return 0;
+}
+
+void func_000018F0(paf::PhWidget *w) {
+    paf::PhModel *model = paf::WidgetCast<paf::PhModel>(w);
+
+    if (model != 0) {
+        model->SetPatchDivide(4);
+    }
+}
+
+void func_00001A08(void) {
+    ((paf::View *) (D_0000A288))->paf::View::PageClose((char const*) (&D_000088C4));
+}
+
+void func_00001CBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    const wchar_t *fmt = D_000088EC;
+
+    switch (g_DmDateFmt.time) {
+    case 0:
+    case 1:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_00008928;
+            break;
+        case 1:
+            fmt = D_00008940;
+            break;
+        }
+        break;
+    case 2:
+        switch (g_DmDateFmt.date) {
+        case 0:
+            fmt = D_000088F0;
+            break;
+        case 1:
+            fmt = D_00008908;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, fmt);
+    Str_000059C0 text;
+    text = buf;
+    w->vfuncB0(&text, 0);
+}
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000088A8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000088C4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000088D4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000088EC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000088F0);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008908);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008928);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008940);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008960);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008970);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007288);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007290);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008980);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008998);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000089B4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000089FC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008A14);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008A28);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008A40);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_0000734C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007374);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007394);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000073A8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000073B4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008A54);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008A74);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_0000740C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008B7C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008C18);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008C30);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008C4C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008C70);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008C8C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008CA4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008CC4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008CE0);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008CFC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D20);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D3C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D60);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D6C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D78);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D84);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008D98);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008DAC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000076E8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008DBC);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008DD4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008DE0);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008DE8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E1C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E30);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E3C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E48);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E58);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E68);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E78);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008E8C);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008EA0);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008EB0);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008EC4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008ED8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000077F4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008EE8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008FE0);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00008FF4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009004);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009014);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009028);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009040);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009060);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009070);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009080);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000090A8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000090D8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000078C4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000090E4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000078E8);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_000090F4);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009108);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00009134);
+
+void func_00001BF4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_00008968;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+    paf::PhWidget *other;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    other = (paf::PhWidget *) D_0000A288->FindWidget(D_00008960);
+    if (other != 0) {
+        other->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_00008968 >= 60) {
+        D_00008968 = 0;
+    }
+}
+
+void func_00001EDC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 percent;
+    s32 charging;
+    paf::PhWidget *battery;
+    paf::PhWidget *shadow;
+    s32 i;
+
+    percent = scePowerGetBatteryLifePercent();
+    if (percent < 0) {
+        return;
+    }
+    charging = scePowerIsBatteryCharging();
+    if (charging < 0) {
+        return;
+    }
+    battery = (paf::PhWidget *) D_0000A288->FindWidget(D_00007288);
+    shadow = (paf::PhWidget *) D_0000A288->FindWidget(D_00007290);
+    DmBattLevels levels = D_00008970;
+    for (i = 0; i < 4; i++) {
+        if (percent >= levels.v[i]) {
+            f32 y = i * 0.25f;
+            battery->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            shadow->vfunc74(0x17, vec4(0.0f, y, 1.0f, 0.25f));
+            break;
+        }
+    }
+    if (charging != D_0000896C) {
+        if ((D_0000896C = (charging != 0)) != 0) {
+            D_0000A288->PlayAnimSequence(battery, D_00008980);
+        } else {
+            D_0000A288->PlayAnimSequence(battery, D_00008998);
+        }
+    }
+}
+
+void func_0000230C(void) {
+    D_0000A2C0 = paf::DateTime::Now().month;
+}
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000020AC);
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00002170);
+
+INCLUDE_RODATA("nonmatchings/dialogmain_001BE8", D_00007974);
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000024B0);
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000026A4);
+
+void func_000029BC(s32 b, s32 c) {
+    DmJob *job;
+
+    D_00008950.mode = 1;
+    func_0000230C();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_00002C84(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_00008944->PageClose(D_000089FC);
+    job = new DmJob;
+    job->unk0 = 1;
+    job->b = b;
+    job->c = c;
+    job->unk1 = 0;
+    job->a = 0;
+    Job_Start(0, (void *) func_000024B0, job, -1, -1, (void *) func_000026A4);
+}
+
+void func_00002AA0(s32 a, s32 b, s32 c) {
+    DmJob *job;
+
+    D_00008950.mode = 1;
+    func_0000230C();
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    func_00002C84(&color.x, &color.y, &color.z, 0);
+    paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    D_00008944->PageClose(D_000089FC);
+    job = new DmJob;
+    job->unk1 = 1;
+    job->a = a;
+    job->b = b;
+    job->c = c;
+    job->unk0 = 0;
+    Job_Start(0, (void *) func_000024B0, job, -1, -1, (void *) func_000026A4);
+}
+
+void func_00002B90(float *r, float *g, float *b, s32 idx) {
+    DmColorTable table = D_0000740C;
+
+    if (idx == 0) {
+        idx = 13;
+        if (D_0000894C == 0) {
+            idx = (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1;
+        }
+    }
+    s32 i = idx - 1;
+    *r = table.c[i].r;
+    *g = table.c[i].g;
+    *b = table.c[i].b;
+
+}
+
+void func_00002C84(float *r, float *g, float *b, s32 idx) {
+    DmColorTable table = D_00008B7C;
+
+    if (idx == 0) {
+        idx = 13;
+        if (D_0000894C == 0) {
+            idx = (D_0000A2C0 + D_00008950.sub - 1) % 12 + 1;
+        }
+    }
+    s32 i = idx - 1;
+    *r = table.c[i].r;
+    *g = table.c[i].g;
+    *b = table.c[i].b;
+
+}
+
+s32 func_00002D78(void) {
+    return D_00008950.mode;
+}
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00003294);
+
+void func_00003150(void *arg0) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x90) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0x94) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0x98) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0x9C) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xA0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D84)));
+        M2C_FIELD(arg0, s32 *, 0xA4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xA8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xAC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xB0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xB4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xB8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xBC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xC0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xC4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xC8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xCC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xD0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xD4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xD8) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+        M2C_FIELD(arg0, s32 *, 0xDC) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D60)));
+        M2C_FIELD(arg0, s32 *, 0xE0) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D6C)));
+        M2C_FIELD(arg0, s32 *, 0xE4) = ((s32) ((paf::View *) (D_00008940_v100))->paf::View::GetSound((char const*) (&D_00008D78)));
+    }
+}
+
+void func_00003824(u8 show, float t) {
+    paf::PhWidget *w;
+
+    if (show != 0) {
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_000089B4);
+        if (w != 0) {
+            w->ShowFade(t, true, 0);
+        }
+    } else {
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_000089B4);
+        if (w != 0) {
+            w->HideFade(t, true, 0);
+        }
+    }
+}
+
+void func_000038C4(u8 show, float t) {
+    paf::PhWidget *w;
+
+    if (show != 0) {
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_00008A14);
+        if (w != 0) {
+            w->ShowFade(t, true, 0);
+        }
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_000089FC);
+        if (w != 0) {
+            w->ShowFade(t, true, 0);
+        }
+    } else {
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_00008A14);
+        if (w != 0) {
+            w->HideFade(t, true, 0);
+        }
+        w = (paf::PhWidget *) D_00008944->PageRoot(D_000089FC);
+        if (w != 0) {
+            w->HideFade(t, true, 0);
+        }
+    }
+}
+
+void func_00003998(u8 a, float f) {
+    func_00003824(a, f);
+    func_000038C4(a, f);
+}
+
+void func_00003AFC(s32 motion, float t) {
+    paf::PhModel *model = (paf::PhModel *) D_00008944->FindWidget(D_00008D98);
+
+    if (__builtin_expect(model != 0, 0)) {
+        model->SetCurrentMotion(motion, t);
+    }
+}
+
+void func_00003B68(u8 show, float t) {
+    paf::PhWidget *w = (paf::PhWidget *) D_0000A288->PageRoot(D_00008DAC);
+
+    if (w == 0) {
+        return;
+    }
+    if (show != 0) {
+        if (++D_0000895C == 1) {
+            w->ShowFade(t, true, 0);
+        }
+    } else {
+        if (--D_0000895C == 0) {
+            w->HideFade(t, true, 0);
+        }
+    }
+}
+
+void func_00003D00(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_0000A288->PageOpen(D_000088C4, 0, 0);
+    icon = (paf::PhWidget *) D_0000A288->FindWidget((const char *) &D_000076E8);
+    text1 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    text2 = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    icon->SetTexture(tex, 0);
+    {
+        Str_000059C0 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_000059C0 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_00008960_v100 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0);
+        float r, g, b;
+        func_00002B90(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_0000A288->PlayAnimSequence(bg, D_00008DE8);
+        func_00003B68(0, 100.0f);
+    }
+    D_00008960_v100 = 1;
+}
+
+void func_000037D8(void) {
+    if (D_0000A288->PageRoot(D_000088C4) != 0) {
+        D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008DE0), D_00008E1C);
+        D_00008960_v100 = 0;
+        func_00003B68(1, 100.0f);
+    }
+}
+
+u8 func_00003850(void) {
+    return D_00008960_v100;
+}
+
+s32 *func_0000385C(s32 *arg0) {
+    void **temp_v0;
+
+    func_00004DD4(arg0, 0);
+    temp_v0 = ((void **) ((paf::View *) (D_0000A288))->paf::View::FindWidget((char const*) (&D_000076E8)));
+    if (temp_v0 != NULL) {
+        M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32 *, M2C_UNK), 0xAC)(temp_v0, arg0, 0);
+    }
+    return arg0;
+}
+
+Str_000059C0 func_00004034(void) {
+    Str_000059C0 text;
+    paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DBC);
+    if (w != 0) {
+        w->vfuncB4(&text, 0);
+    }
+    return text;
+}
+
+Str_000059C0 func_0000409C(void) {
+    Str_000059C0 text;
+    paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008DD4);
+    if (w != 0) {
+        w->vfuncB4(&text, 0);
+    }
+    return text;
+}
+
+void func_0000398C(void) {
+    if (++D_00008964 == 1) {
+        paf::PhWidget *w;
+        float t;
+
+        D_00008968 = 0;
+        w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E30);
+        t = 100.0f;
+        w->ShowFade(t, 1, 0);
+        w->SetInterval(100, 66.6666f, func_00001BF4, 0);
+        func_00001BF4(w, 0, 0, 0);
+        ((paf::PhWidget *) D_0000A288->FindWidget(D_00008960))->ShowFade(t, 1, 0);
+    }
+}
+
+void func_00003A6C(void) {
+    paf::PhWidget *w;
+
+    if (--D_00008964 != 0) {
+        return;
+    }
+    w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E30);
+    w->HideFade(100.0f, true, 0);
+    ((paf::PhWidget *) D_0000A288->FindWidget(D_00008960))->HideFade(100.0f, true, 0);
+    w->KillTimerCB(100);
+}
+
+u8 func_000042B4(u8 state) {
+    u8 old = 0;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 1:
+        old = D_0000A328[0];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C), state != 0 ? D_00008E48 : D_00008E58);
+        }
+        D_0000A328[0] = state;
+        break;
+    case 0:
+        old = D_0000A328[1];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E68), state != 0 ? D_00008E78 : D_00008E8C);
+        }
+        D_0000A328[1] = state;
+        break;
+    }
+    return old;
+}
+
+u8 func_000043A8(u8 state) {
+    u8 old = 0;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 0:
+        old = D_0000A328[0];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C), state != 0 ? D_00008E48 : D_00008E58);
+        }
+        D_0000A328[0] = state;
+        break;
+    case 1:
+        old = D_0000A328[1];
+        if (old != state) {
+            D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008E68), state != 0 ? D_00008E78 : D_00008E8C);
+        }
+        D_0000A328[1] = state;
+        break;
+    }
+    return old;
+}
+
+u8 func_0000449C(u8 state) {
+    u8 old = D_0000A328[2];
+
+    if (old != state) {
+        D_0000A288->PlayAnimSequence((paf::PhWidget *) D_0000A288->FindWidget(D_00008EA0), state != 0 ? D_00008EB0 : D_00008EC4);
+    }
+    D_0000A328[2] = state;
+    return old;
+}
+
+static inline bool StrEq(const Str_000059C0 &a, const u16 *s) {
+    bool eq = false;
+    if (a.buf[0] == s[0] && sce_paf_private_wcscmp(a.buf, s) == 0) {
+        eq = true;
+    }
+    return eq;
+}
+
+static inline bool StrNe(const Str_000059C0 &a, const u16 *s) {
+    return !StrEq(a, s);
+}
+
+Str_000059C0 func_0000452C(const u16 *s) {
+    Str_000059C0 old;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 1:
+        old = D_00008974[0];
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_000059C0 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_00008974[0] = s;
+        break;
+    case 0:
+        old = D_00008974[1];
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E68);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_000059C0 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_00008974[1] = s;
+        break;
+    }
+    return old;
+}
+
+Str_000059C0 func_0000475C(const u16 *s) {
+    Str_000059C0 old;
+
+    switch (InputDevice_PspPad_GetKeyAssign()) {
+    case 1:
+        old = D_00008974[1];
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E68);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_000059C0 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_00008974[1] = s;
+        break;
+    case 0:
+        old = D_00008974[0];
+        if (StrNe(old, s)) {
+            paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008E3C);
+            paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+            if (text != 0) {
+                text->ReleaseSurface();
+                Str_000059C0 tmp;
+                tmp = s;
+                text->vfuncB0(&tmp, 0);
+            }
+        }
+        D_00008974[0] = s;
+        break;
+    }
+    return old;
+}
+
+Str_000059C0 func_0000498C(const u16 *s) {
+    Str_000059C0 old(D_00008974[2]);
+
+    if (StrNe(old, s)) {
+        paf::PhWidget *w = (paf::PhWidget *) D_0000A288->FindWidget(D_00008EA0);
+        paf::PhText *text = paf::WidgetCast<paf::PhText>(w);
+        if (text != 0) {
+            text->ReleaseSurface();
+            Str_000059C0 tmp;
+            tmp = s;
+            text->vfuncB0(&tmp, 0);
+        }
+    }
+    D_00008974[2] = s;
+    return old;
+}
+
+void func_00004358(s32 kind) {
+    paf::PhWidget *root = (paf::PhWidget *) D_0000A288->PageRoot(D_00008ED8);
+
+    if (root != 0) {
+        switch (kind) {
+        case 0:
+            D_0000A288->PlayAnimSequence(root, D_00008EE8);
+            break;
+        case 1:
+            D_0000A288->PlayAnimSequence(root, D_000077F4);
+            break;
+        }
+    }
+}
+
+const wchar_t *func_00004BFC(u16 key) {
+    switch (key) {
+    case 0x65:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FE0, -1);
+        } else {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FF4, -1);
+        }
+    case 0x62:
+        if (InputDevice_PspPad_GetKeyAssign() == 0) {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FF4, -1);
+        } else {
+            return scePaf_BB3CBD19(D_00008940_v100, D_00008FE0, -1);
+        }
+    }
+    return D_000088EC;
+}
+
+void func_00004C98(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    w->LookAt((paf::PhWidget *) arg, vec4(0.0f, 0.0f, 0.0f, 0.0f), 0, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
+
+void func_00004CE4(u32 n) {
+    paf::PhScene *scene = (paf::PhScene *) D_00008944->PageRoot(D_000089B4);
+    paf::PhWidget *camera;
+    paf::PhWidget *target;
+    char anim[0x40];
+
+    if (scene == 0) {
+        return;
+    }
+    camera = scene->GetCamera(0);
+    target = (paf::PhWidget *) D_00008944->FindWidget(D_00009004);
+    if (n == 0) {
+        camera->KillTimerCB(100);
+        return;
+    }
+    if (n >= 100) {
+        return;
+    }
+    sce_paf_private_snprintf(anim, sizeof(anim), D_00009014, n);
+    D_00008944->PlayAnimSequence(camera, anim);
+    sce_paf_private_snprintf(anim, sizeof(anim), D_00009028, n);
+    D_00008944->PlayAnimSequence(target, anim);
+    camera->SetInterval(100, 33.3333f, func_00004C98, target);
+}
+
+void func_00004F48(paf::View *view) {
+    D_00008944 = view;
+    view->SetEventHandler(D_00007F8C);
+}
+
+void func_00004604(void) {
+    if (D_00008950.mode == 0) {
+        func_00002170();
+    } else {
+        func_000029BC(0, 0);
+    }
+    func_00003998(0, 0.0f);
+}
+
+void func_00004650(void) {
+
+}
+
+void func_00004658(paf::View *view) {
+    D_0000A288 = view;
+    view->SetEventHandler(D_00007FA4);
+}
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_00004680);
+
+void func_000049BC(void) {
+
+}
+
+INCLUDE_ASM("nonmatchings/dialogmain_001BE8", func_000049C4);
+
+void func_00004C64(void) {
+
+}
+
+Str_000059C0 D_00008974[3];
+#endif
