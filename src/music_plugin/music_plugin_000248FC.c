@@ -49,36 +49,4 @@ INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024CBC);
 s32 func_00024D50(s32 arg0) {
     return arg0 < 8;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024D58);
-
-void func_00024DDC(void) {
-
-}
-
-void func_00024DE4(void) {
-
-}
-
-void func_00024DEC(void) {
-
-}
-
-void func_00024DF4(void) {
-
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000248FC", func_00024DFC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000248FC", D_0005D6C8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000248FC", D_0005D728);
-
-const char *func_00024EF4(void) {
-    return "ms0:";
-}
-
-const char *func_00024F00(void) {
-    return "/HIFI";
-}
 #endif
