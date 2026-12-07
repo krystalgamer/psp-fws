@@ -141,7 +141,7 @@ extern "C" s32 func_000B7AE4(void) {
             s32 q = *(s32 *)(e + 0x10);
             s32 w = *(s32 *)(e + 4);
             (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
-            xB7Cf(((void *(*)(void *,s32))func_000B8224)(D_001A523C + i * 8, 0));
+            xB7Cf(func_000B8224(D_001A523C + i * 8, 0));
             p = xB7Ca(D_001A523C + i * 8, 0);
         } while (p != 0);
     }
@@ -169,7 +169,7 @@ extern "C" s32 func_000B7CAC(void) {
                 break;
             case 2:
                 (*(void (**)(s32, s32, void *, s32))((u8 *)e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
-                xB7Cf(((void *(*)(void *,s32))func_000B8224)(D_001A523C + i * 8, 0));
+                xB7Cf(func_000B8224(D_001A523C + i * 8, 0));
                 if (!func_000B7878(i)) return 0;
                 break;
             case 4:

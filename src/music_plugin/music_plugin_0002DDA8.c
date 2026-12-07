@@ -416,7 +416,7 @@ extern "C" s32 func_0002EA88(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002EB08);
 
-extern "C" void func_0002F19C(void);
+extern "C" s32 func_0002F19C(void);
 extern "C" char D_00062E00[];
 
 extern "C" s32 func_0002EC9C(void) {
@@ -504,8 +504,7 @@ extern "C" s32 func_0002F08C(void) {
 }
 
 extern s32 D_00062EC0;
-s32 f_2F19C(void) __asm__("func_0002F19C");
-s32 f_2F19C(void) {
+extern "C" s32 func_0002F19C(void) {
     func_000208E8(D_00061834, -1);
     if (D_00062EC0 != 0) {
         func_0002A6A8(D_00062EC0, &D_0005E14C, 0x66);

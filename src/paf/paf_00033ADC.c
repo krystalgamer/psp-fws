@@ -87,7 +87,7 @@ INCLUDE_ASM("nonmatchings/paf_00033ADC", func_0003F8E0);
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC", func_00034250);
 
-s32 func_0003FA44(s32 arg0, const char *name, s32 *out) {
+s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
     return func_0004051C(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 
@@ -278,7 +278,7 @@ extern "C" s32 func_00036460(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5, 
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = ((s32(*)(s32 *,s32,s32 *))func_0003FA44)(self, p1, &loc);
+        r = func_0003FA44(self, p1, &loc);
         if (r == 0) {
             r = func_0003651C(self, loc, p2, p3, p4, p5, p6, p7);
         }

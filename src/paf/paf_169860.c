@@ -46,7 +46,7 @@ u8 func_0010F1A0(void *arg0) {
 #endif
 
 #if FW_VERSION == 100
-u8 func_00121A40_v100(void *arg0) {
+s32 func_00121A40_v100(s32 *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), u8 *, 5);
 }
 #endif

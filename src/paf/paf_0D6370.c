@@ -531,7 +531,19 @@ int paf::PhWidget::ShowFade(float t, bool b, int n) {
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8ShowFadeEfbi);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000D9580(void);
+
+int paf::PhWidget::HideFade(float t, bool b, int n) {
+    PhWidgetFade *fade = (PhWidgetFade *) ((u8 *) this + 0x90);
+    *(float *) ((u8 *) this + 0x90) = *(float *) ((u8 *) this + 0x208);
+    fade->flag = b;
+    fade->target = 0.0f;
+    return scePaf_DDA68BE8(this, 0x1000003, t, 0.0f, n, (void *) func_000D9580, fade);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget8HideFadeEfbi);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0D6370", _ZN3paf8PhWidget7SetAnimEiffiRK4vec4);
 

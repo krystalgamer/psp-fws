@@ -1768,7 +1768,7 @@ s32 func_000F54E4(s16 arg0) {
     return sp4;
 }
 
-u16 func_000F5548(u16 arg0) {
+s32 func_000F5548(u16 arg0) {
     u16 lo;
 
     if (arg0 > 0x9FFF) {

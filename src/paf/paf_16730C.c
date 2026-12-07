@@ -109,7 +109,7 @@ s32 func_00120ECC(s32 *arg0) {
     if ((t & 0xE) == 0xE) {
         r = 0x80615004;
         if ((u32)(t >> 4) < 3U) {
-            r = ((s32(*)(s32 *))func_00121A40_v100)(arg0);
+            r = func_00121A40_v100(arg0);
         }
     }
     return r;
