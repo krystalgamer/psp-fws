@@ -1948,7 +1948,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1C10);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007A5AC);
 
 void func_000D1D28(s32 arg0) {
-    func_000D1D44();
+    func_000D1D44(arg0);
 }
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1D44);

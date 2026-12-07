@@ -1876,7 +1876,39 @@ extern "C" void func_0003FDCC(V_0003FDCC *a, int n) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FDCC);
 #endif
 
+#if FW_VERSION == 100
+struct PafObj {
+    void (**vt)(PafObj *);
+    char pad[28];
+};
+
+struct PafObjVec {
+    PafObj *data;
+    s32 cnt;
+};
+
+s32 func_0003FE8C(s32 arg0) {
+    PafObjVec *v = (PafObjVec *)arg0;
+    PafObj *d = v->data;
+    if (d) {
+        s32 i = v->cnt - 1;
+        if (i >= 0) {
+            for (;;) {
+                PafObj *o = (PafObj *)(i * 32 + (s32)d);
+                (*o->vt)(o);
+                if (--i < 0) {
+                    d = v->data;
+                    break;
+                }
+                d = v->data;
+            }
+        }
+        sce_paf_private_free2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FE8C);
+#endif
 
 void func_0003FEF8(struct Unk_func_0003FEF8_0 *arg0) {
     arg0->unk0 = 0;
@@ -3977,8 +4009,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D4D0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066348);
 
-void func_0004D5E8(void) {
-    func_0004D604();
+void func_0004D5E8(void *arg0) {
+    func_0004D604(arg0);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D604);

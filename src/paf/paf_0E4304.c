@@ -94,16 +94,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CA8C);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 extern "C" void hWD2_0008A810(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
 extern "C" void func_0008A810(char *p);
+
 void func_0008A810(char *p) {
     *(void **)p = ((char*)&D_0012EA98);
     hWD2_0008A810(p);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A810);
-#endif
 #endif
 
 #if FW_VERSION < 282
@@ -186,15 +183,16 @@ void paf::PhLabelText::SetPrivateSurfacePool(paf::SurfacePool* cxxp1) {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DE188);
 #endif
 
-#if FW_VERSION < 282
 #if FW_VERSION == 100
 void d8A928(char *p) __asm__("func_0008A928");
+
 void d8A928(char *p) {
     ((void(*)(void *))func_000A2128)(*(void **)(p + 0x1E8));
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008A928);
 #endif
 
 #if FW_VERSION == 280
@@ -248,22 +246,16 @@ s32 func_0008A97C(void) {
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A3B8);
 
-#if FW_VERSION >= 270
-#else
-#endif
-
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A488);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A4A0);
-
 #endif
 
 #if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA84);
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0012EA98);
-
 #endif
 
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A574);
@@ -432,9 +424,9 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4F58);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void func_000E50D4(char *t, s32 ***c);
+
 extern "C" void func_000E50D4(char *t, s32 ***c) {
     s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
     if (((s32 (*)(void *, s32))(**c))(c, ty)) {
@@ -442,9 +434,10 @@ extern "C" void func_000E50D4(char *t, s32 ***c) {
     }
     ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E50D4);
 #endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E50D4);
 #endif
 
 #if FW_VERSION < 282
@@ -477,6 +470,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5428);
 extern "C" void func_000E8714(paf::PhWidget *);
 extern "C" void func_000E8898(paf::PhWidget *);
 extern "C" int func_000E54F4(paf::PhWidget *self, int id, float v);
+
 int func_000E54F4(paf::PhWidget *self, int id, float v) {
     if (id != 0x30)
         return self->SetStyle(id, v);
@@ -795,6 +789,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8B48);
 
 #if FW_VERSION == 100
 extern "C" const float D_0019A6AC;
+
 extern "C" void func_000E8C18(char *self, float *p) {
     float t = p[4];
     float v;
@@ -839,6 +834,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8CDC);
 
 #if FW_VERSION == 100
 void free2_1(void *) __asm__("sce_paf_private_free2");
+
 extern "C" void func_000E8E10(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];
     if (p != NULL) {
@@ -855,9 +851,9 @@ extern "C" void func_000E8E10(s32 *arg0) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8E10);
-#endif
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8E64);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000909C8);
@@ -921,6 +917,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8F20);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E9010);
 #endif
 
+#if FW_VERSION >= 150
 s32 func_000E90A0(s32 arg0, s32 arg1) {
     s32 var_v0;
 
@@ -973,13 +970,5 @@ void _ZN3paf7PhMiconC1EPNS_8PhWidgetEPNS_8PhAppearE(struct Unk_func_0006158C_0 *
     arg0->unk14 = 0x100;
 }
 
-#if FW_VERSION == 100
-extern "C" void hWD2_0008E3F8(char *) __asm__("_ZN3paf8PhWidgetD2Ev");
-extern "C" void func_0008E3F8(char *p);
-void func_0008E3F8(char *p) {
-    *(void **)p = ((char*)&D_0019A7B8);
-    hWD2_0008E3F8(p);
-}
-#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E3F8);
 #endif

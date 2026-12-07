@@ -9224,7 +9224,7 @@ void func_000D1B04(struct Unk_func_000D1B04_0 *arg0, s32 arg1);
 s16 func_000D1B90(void);
 void func_000D1D28(s32 arg0);
 #ifdef __cplusplus
-M2C_UNK func_000D1D44(...);
+s32 func_000D1D44(s32);
 #endif
 void func_000D2028(void);
 void func_000D21B4(void);

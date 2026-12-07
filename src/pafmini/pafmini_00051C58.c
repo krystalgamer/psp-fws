@@ -1862,7 +1862,33 @@ void func_00073494(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct PafVec {
+    char *data;
+    s32 cnt;
+};
+
+s32 func_0005A984(s32 arg0) {
+    PafVec *v = (PafVec *)arg0;
+    char *d = v->data;
+    if (d) {
+        s32 i = v->cnt - 1;
+        if (i >= 0) {
+            for (;;) {
+                func_0005AB94((s32)(d + i * 16));
+                if (--i < 0) {
+                    d = v->data;
+                    break;
+                }
+                d = v->data;
+            }
+        }
+        sce_paf_private_free2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005A984);
+#endif
 
 struct S_0005AA38 { void *p; s32 n; s32 z; };
 extern "C" void func_0005AA38(S_0005AA38 *t);

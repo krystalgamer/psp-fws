@@ -6556,9 +6556,9 @@ void func_0004C7A0(struct Unk_func_0004C7A0_0 *arg0);
 void ***func_0004D058(void ***arg0, struct Unk_func_0004D058_1 *arg1, void **arg2);
 void func_0004D3B4(struct Unk_func_0004D3B4_0 *arg0, s32 arg1);
 void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1);
-void func_0004D5E8(void);
+void func_0004D5E8(void *);
 #ifdef __cplusplus
-M2C_UNK func_0004D604(...);
+void func_0004D604(void *);
 #endif
 s32 func_0004E9AC(s32, s32, s32, s32, s32, s32);
 void func_0004F2C4(void *arg0, s8 *arg1);
@@ -6808,7 +6808,7 @@ s32 func_00064054(s32 arg0);
 void func_00064074(void *arg0);
 void func_00064100(void *);
 void func_00064084(void *arg0);
-void func_000645FC(void);
+void func_000645FC(void *);
 s32 func_00065238(s32, s32);
 s32 func_00065898(s32, s32, s32, s32, s32, s32);
 void func_0006598C(struct Unk_func_0006598C_0 *arg0);

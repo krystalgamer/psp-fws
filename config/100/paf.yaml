@@ -163,6 +163,8 @@ segments:
       - [0x80FA8, c, paf_0DA8C4]
       - [0x892FC, c, paf_0E3294]
       - [0x8A604, c, paf_0E4304]
+      - [0x8E2A8, c, paf_000E8E64]
+      - [0x8E320, c, paf_000E90A0]
       - [0x8E4A0, c, paf_0E9248]
       - [0x8E76C, c, paf_0E960C]
       - [0x8EC18, c, paf_0E9AB8]
