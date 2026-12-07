@@ -296,7 +296,21 @@ int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
     }
 }
 
+#if FW_VERSION == 100
+struct O_31EE4 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void f8(int); virtual void v9(); virtual void f10(int, int); virtual void f11(int);
+};
+struct I_31EE4 { int a; int type; O_31EE4 *obj; };
+
+extern "C" int func_00031EE4(I_31EE4 **p, int a) {
+    I_31EE4 *v = *p;
+    if (v != 0 && v->type == 9) v->obj->f8(a);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00031EE4);
+#endif
 
 struct VT_31F28 { int pad[9]; int (*fn)(void *, int, void *); };
 struct O_31F28 { VT_31F28 *vt; };
@@ -313,9 +327,21 @@ extern "C" int func_00031F28(I_31F28 **p, const void *ctx, int idx, void *out) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" int func_00031FA8(I_31EE4 **p, int a, int b) {
+    I_31EE4 *v = *p;
+    if (v != 0 && v->type == 9) v->obj->f10(a, b);
+}
+
+extern "C" int func_00031FEC(I_31EE4 **p, int a) {
+    I_31EE4 *v = *p;
+    if (v != 0 && v->type == 9) v->obj->f11(a);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00031FA8);
 
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00031FEC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000305F0", func_00032030);
 

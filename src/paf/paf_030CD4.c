@@ -304,7 +304,17 @@ int PSJSValue::SetAttr(psjsname const &name, PSJSValue const &val) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_000325C8);
+struct O_325C8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void f8(int); virtual void v9(); virtual void f10(int, int); virtual void f11(int);
+};
+struct I_325C8 { int a; int type; O_325C8 *obj; };
+
+extern "C" int func_000325C8(I_325C8 **p, int a) {
+    I_325C8 *v = *p;
+    if (v != 0 && v->type == 9) v->obj->f8(a);
+}
 
 struct VT_351A0 { int pad[9]; int (*fn)(void *, int, void *); };
 struct O_351A0 { VT_351A0 *vt; };
@@ -322,9 +332,15 @@ int func_000351A0(I_351A0 **p, const void *ctx, int idx, void *out) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_0003268C);
+extern "C" int func_0003268C(I_325C8 **p, int a, int b) {
+    I_325C8 *v = *p;
+    if (v != 0 && v->type == 9) v->obj->f10(a, b);
+}
 
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_000326D0);
+extern "C" int func_000326D0(I_325C8 **p, int a) {
+    I_325C8 *v = *p;
+    if (v != 0 && v->type == 9) v->obj->f11(a);
+}
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_000352C0);
 
