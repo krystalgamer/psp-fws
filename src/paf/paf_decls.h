@@ -666,7 +666,7 @@ struct PhWidgetFade {
     float target;
     s32 unk14;
     s32 unk18;
-    u8 flag;
+    bool flag;
 };
 namespace paf {
 /* colour lookup table surface (layout checked for 1.00 only) */
