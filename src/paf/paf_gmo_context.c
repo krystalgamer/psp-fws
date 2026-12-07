@@ -72,7 +72,23 @@ void func_001596BC()
  c->m_current_trim = D_001A4D14 ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_0015977C);
+extern float D_00136740[];
+
+void func_0015977C()
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ int enable = SCEGMO_ENABLE_DEFAULT ;
+ int current = c->m_current_bits ;
+ func_00159D14( enable ^ current, enable ) ;
+ sceGuTexOffset( 0, 0 ) ;
+ sceGuTexScale( D_00136740[0], D_00136740[0] ) ;
+ sceGuMaterial( 2, 0xffffffff ) ;
+ sceGuMaterial( 1, 0xffffffff ) ;
+ sceGuMaterial( 4, 0x00000000 ) ;
+ sceGuSpecular( 0.0f ) ;
+ sceGuBlendFunc( 0, 2, 3, 0, 0 ) ;
+}
+INCLUDE_RODATA("nonmatchings/paf_gmo_context", D_00136740);
 
 void func_00159818( SceGmoBone *bone, SceGmoModel *model, const int *indices, int n_indices )
 {
