@@ -3430,7 +3430,38 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_0001746C);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, const char *value, int write) {
+    SceSize need = 0;
+
+    need += func_0000BE38(name);
+    need += 1;
+    need += 1;
+    need += func_0000BE38(value);
+    need += 1;
+    need += 1;
+    need += 1;
+    if (needed != NULL) {
+        *needed = need;
+    }
+    if (!write) {
+        return 0;
+    }
+    if (cap < need + 1) {
+        return 0x80431104;
+    }
+    func_0000BBF8(buf, name);
+    func_0000BBF8(buf, "=");
+    func_0000BBF8(buf, "\"");
+    func_0000BBF8(buf, value);
+    func_0000BBF8(buf, "\"");
+    func_0000BBF8(buf, ",");
+    func_0000BBF8(buf, " ");
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00008DA4);
+#endif
 
 void func_00008EBC(const u8 *digest, char *out) {
     u16 i;
