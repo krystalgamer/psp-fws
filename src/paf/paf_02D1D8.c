@@ -107,4 +107,36 @@ extern "C" void *func_0002AB6C(void *table_, void *kv_, bool *inserted) {
     }
     return n;
 }
+
+extern "C" void func_0002D288(void *table_, s32 new_count) {
+    HashTable_2AB6C *table = (HashTable_2AB6C *) table_;
+    if (table->buckets == 0) {
+        table->bucket_count = new_count;
+        table->buckets = (HashNode_2AB6C **) func_00027D60(new_count * sizeof(HashNode_2AB6C *));
+        sce_paf_private_memset(table->buckets, 0, table->bucket_count * sizeof(HashNode_2AB6C *));
+        return;
+    }
+    HashNode_2AB6C **nb = (HashNode_2AB6C **) func_00027D60(new_count * sizeof(HashNode_2AB6C *));
+    sce_paf_private_memset(nb, 0, new_count * sizeof(HashNode_2AB6C *));
+    for (s32 i = 0; i < (s32) table->bucket_count; i++) {
+        HashNode_2AB6C *n = table->buckets[i];
+        while (n != 0) {
+            HashNode_2AB6C *next = n->next;
+            u32 idx = n->hash % (u32) new_count;
+            n->prev = 0;
+            n->next = nb[idx];
+            if (nb[idx] != 0) {
+                nb[idx]->prev = n;
+            }
+            nb[idx] = n;
+            n = next;
+        }
+    }
+    {
+        HashNode_2AB6C **old = table->buckets;
+        PSJSHeap::private_free(old);
+    }
+    table->buckets = nb;
+    table->bucket_count = new_count;
+}
 #endif

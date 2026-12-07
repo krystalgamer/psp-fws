@@ -4,8 +4,6 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/paf_02D288", func_0002D288);
-
 Class_00170380::Class_00170380(PSJSContext const &c, s32 v, u8 f) : PSJSObject(c), unk1C(v), unk20(f) {
     proto = *(PSJSValue *)(*(char **)&c + 0xD8);
 }
