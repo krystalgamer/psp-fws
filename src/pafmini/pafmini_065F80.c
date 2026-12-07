@@ -627,7 +627,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D5BAC);
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_000D5BD0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION != 100 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/pafmini_065F80", D_00106278);
 #endif
 
@@ -681,7 +681,114 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN14Class_000D93A0D0Ev);
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000685B0);
 #endif
 
+#if FW_VERSION == 100
+
+extern "C" s32 func_00068728(u8 *self, u8 *ev) {
+    ((paf::PhHandler *) self)->HandleKeycodeEvent((paf::PhEvent *) ev);
+    if (*(u16 *) (ev + 4) == 0x11) {
+        u32 k = *(u32 *) (ev + 8);
+        switch (k & 0xFF) {
+        case 1:
+            if (*(s32 *) (self + 0x1EC) != 5) {
+                *(u8 *) (self + 0x334) = 1;
+                break;
+            }
+            if (*(s32 *) (self + 0x344) < *(s32 *) (self + 0x340)) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+                ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x344) + 1, -1);
+                break;
+            }
+            if (*(u8 *) (self + 0x330) == 0) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+            ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x338), -1);
+            break;
+        case 2:
+            if (*(s32 *) (self + 0x1EC) != 5) {
+                *(u8 *) (self + 0x334) = 1;
+                break;
+            }
+            if (*(s32 *) (self + 0x344) > *(s32 *) (self + 0x338)) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+                ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x344) - 1, 1);
+                break;
+            }
+            if (*(u8 *) (self + 0x330) == 0) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80009, (paf::PhEvent *) ev);
+            ((paf::PhSpin *) self)->ChangeSelected(*(s32 *) (self + 0x340), 1);
+            break;
+        case 3:
+        case 4:
+            if (*(s32 *) (self + 0x1EC) == 5) {
+                *(u8 *) (self + 0x334) = 1;
+            }
+            break;
+        case 26:
+            if ((k >> 8) & 0x80) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80007, (paf::PhEvent *) ev);
+            if (*(s32 *) (self + 0x1EC) == 5) {
+                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
+                ((paf::PhHandler *) self)->DoCallBack(0x80002, (paf::PhEvent *) ev);
+                if (*(u8 *) (self + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 6);
+                }
+            } else if (*(s32 *) (self + 0x1EC) == 6) {
+                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
+                ((paf::PhHandler *) self)->DoCallBack(0x80001, (paf::PhEvent *) ev);
+                if (*(u8 *) (self + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 5);
+                }
+            }
+            break;
+        case 27:
+            if ((k >> 8) & 0x80) {
+                break;
+            }
+            ((paf::PhHandler *) self)->DoCallBack(0x80008, (paf::PhEvent *) ev);
+            if (*(s32 *) (self + 0x1EC) == 5) {
+                *(s32 *) (ev + 0xC) = *(s32 *) (self + 0x344);
+                ((paf::PhHandler *) self)->DoCallBack(0x80003, (paf::PhEvent *) ev);
+                if (*(u8 *) (self + 0x331) != 0) {
+                    (*(void (***)(u8 *, s32)) self)[0x64 / 4](self, 6);
+                }
+            }
+            break;
+        case 0:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+        case 21:
+        case 22:
+        case 23:
+        case 24:
+        case 25:
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068728);
+#endif
 
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1) {
     if (((u32) (arg1->unk8 - 1) >= 4U) || (arg0->unk331 == 0) || (arg0->unk1EC != 5)) {

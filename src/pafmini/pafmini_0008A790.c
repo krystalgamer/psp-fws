@@ -544,7 +544,26 @@ void func_000A82B4(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0008DE0C(void *arg0);
+extern "C" void sceGuSwapBuffers(void *);
+extern "C" int sceDmacMemcpy(void *, void *, int);
+
+void func_0008DE0C(void *arg0) {
+    ((s32(*)(...))func_000A9B48)();
+    if (M2C_FIELD(arg0, s32 *, 0x78) == 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x60) == 0) {
+
+        } else {
+            sceGuSwapBuffers(arg0);
+        }
+    } else {
+        sceDmacMemcpy(M2C_FIELD(arg0, s32 *, 0x78), func_0008F7F0(arg0, M2C_FIELD(arg0, s32 *, 0x4C)), M2C_FIELD(arg0, s32 *, 0x40));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_0008DE0C);
+#endif
 
 extern "C" int func_0008DF90(int x) {
     int m = x & (x - 1);
