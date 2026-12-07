@@ -135,7 +135,20 @@ extern "C" void func_000781BC(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00078228);
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_000783CC);
+extern "C" s32 func_000783CC(u8 *obj, u16 c) {
+    const u16 *p;
+    if (obj[0x3C] == 0) return 1;
+    if (obj[0x3E] != 0 && (c & 0xFF00) != 0) {
+        for (p = D_00138960; *p != 0; p++) {
+            if (*p == c) return 0;
+        }
+        return 1;
+    }
+    for (p = D_001389E0; *p != 0; p++) {
+        if (*p == c) return 1;
+    }
+    return (c & 0xFF00) != 0;
+}
 
 extern "C" s32 func_000D1AA4(u8 *obj, u16 c) {
     const u16 *p;
