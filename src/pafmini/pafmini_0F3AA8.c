@@ -692,7 +692,23 @@ void func_000F4698(const void *list)
 	}
 }
 
+#if FW_VERSION == 100
+typedef struct { int size; void *context; } GuListArgs;
+extern int D_0012B374;
+void func_000F4728(int mode, const void *list, void *context)
+{
+	GuListArgs args;
+	D_0012B374 = 0;
+	args.size = 8;
+	args.context = context;
+	if (mode == 1)
+		queid[1] = sceGeListEnQueueHead(list, 0, intrCode, &args);
+	else
+		queid[1] = sceGeListEnQueue(list, 0, intrCode, &args);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4728);
+#endif
 
 int func_000F4794(void)
 {
@@ -711,7 +727,24 @@ int func_000F47AC(int mode, int syncType)
 	return 0;
 }
 
+#if FW_VERSION == 100
+void func_000F4818(unsigned int signal)
+{
+	int i;
+	for (;;) {
+		for (i = 0; i < 16; i++) {
+			if (i >= D_0012B34C.index)
+				break;
+			if (D_0012B34C.signals[i] == (unsigned short)signal)
+				return;
+		}
+		sceKernelWaitEventFlag(D_0012B34C.event, 1, 0, 0, 0);
+		sceKernelClearEventFlag(D_0012B34C.event, ~1);
+	}
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4818);
+#endif
 
 void sceGuEnable(int state)
 {
@@ -1591,7 +1624,66 @@ void sceGuMorphWeight(int index, float weight)
 	send_commandf(44 + index, weight);
 }
 
+#if FW_VERSION == 100
+void func_000F715C(int x, int y, unsigned int color, const char *str)
+{
+	int r, g, b, a;
+	int fx, fy;
+	int code;
+	int fontcnt;
+	GuDebugChar *fontbuf;
+
+	fontbuf = aw_fontbuf[aw_frame];
+	fontcnt = aw_fontcnt[aw_frame];
+	fontbuf = &fontbuf[fontcnt];
+	if (fontcnt >= 1024)
+		return;
+	fx = x;
+	fy = y;
+	r = (color >> 0) & 0xff;
+	g = (color >> 8) & 0xff;
+	b = (color >> 16) & 0xff;
+	a = (color >> 24) & 0xff;
+	if (FBuf.pixel_size == 0) {
+		r = r >> 3;
+		g = g >> 2;
+		b = b >> 3;
+		color = (b << 11) | (g << 5) | r;
+	} else if (FBuf.pixel_size == 1) {
+		r = r >> 3;
+		g = g >> 3;
+		b = b >> 3;
+		a = a >> 7;
+		color = (a << 15) | (b << 10) | (g << 5) | r;
+	} else if (FBuf.pixel_size == 2) {
+		r = r >> 4;
+		g = g >> 4;
+		b = b >> 4;
+		a = a >> 4;
+		color = (a << 12) | (b << 8) | (g << 4) | r;
+	}
+	while (*str) {
+		if (*str == '\n') {
+			fx = x;
+			fy += 8;
+			str++;
+			continue;
+		}
+		code = *str - '!' + 1;
+		fontbuf->x = fx;
+		fontbuf->y = fy;
+		fontbuf->color = color;
+		fontbuf->c = code++;
+		fx += 8;
+		str++;
+		fontcnt++;
+		fontbuf++;
+	}
+	aw_fontcnt[aw_frame] = fontcnt;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F715C);
+#endif
 
 void func_000F72A8(void)
 {

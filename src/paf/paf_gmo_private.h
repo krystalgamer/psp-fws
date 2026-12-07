@@ -1558,6 +1558,9 @@ struct SceGmoBone {
  int m_n_blend_offsets ;
  int m_anim_flags ;
  float m_anim_weights[ 5 ] ;
+#if FW_VERSION == 100
+ void *m_extra ;
+#endif
 } ;
 struct SceGmoPart {
  SceGmoBase m_base ;
