@@ -197,7 +197,22 @@ u32 func_000C0FDC(const char *s, const char *set) {
     return p - s;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_strstr);
+extern "C" char *sce_paf_private_strstr(const char *h, const char *n) {
+    if (*n == 0) return (char *) h;
+    for (; *h != 0; h++) {
+        const char *a = h;
+        const char *b = n;
+        for (;;) {
+            char c = *b;
+            if (c == 0) return (char *) h;
+            char v = *a++;
+            if (v == 0) return 0;
+            b++;
+            if (v != c) break;
+        }
+    }
+    return 0;
+}
 
 extern "C" char *sce_paf_private_strtok_r(char *, const char *, char **);
 extern char *D_0012B220;
@@ -389,7 +404,22 @@ extern "C" int func_000C1B48(const u16 *s, const u16 *set) {
     return p - s;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000F1F50);
+extern "C" u16 *func_000F1F50(const u16 *h, const u16 *n) {
+    if (*n == 0) return (u16 *) h;
+    for (; *h != 0; h++) {
+        const u16 *a = h;
+        const u16 *b = n;
+        for (;;) {
+            u16 c = *b;
+            if (c == 0) return (u16 *) h;
+            u16 v = *a++;
+            if (v == 0) return 0;
+            b++;
+            if (v != c) break;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000C1C1C);
 
