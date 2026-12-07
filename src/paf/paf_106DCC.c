@@ -2287,6 +2287,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0011717C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001171F8);
 
+#if FW_VERSION != 100
 #if FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B94C8);
 #endif
@@ -2449,4 +2450,5 @@ s32 func_001172AC(void) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001172B8);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00117338);
+#endif
 #endif

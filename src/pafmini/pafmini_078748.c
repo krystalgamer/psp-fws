@@ -2482,9 +2482,101 @@ extern "C" s32 func_0009FF10(Obj9FE0C *o, u16 id, Par9FE0C *p) {
     return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107DE8);
+extern "C" s32 func_000A0014(Obj9FE0C *o, u16 id, Par9FE0C *p, s32 x, s32 y, s32 w, s32 h) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = 0;
+    if (w == 0 || h == 0) {
+        return ret;
+    }
+    if (x + w == 0) {
+        return ret;
+    }
+    if (y + h == 0) {
+        return ret;
+    }
+    if (x >= p->wC) {
+        return ret;
+    }
+    if (y < p->wE) {
+        ret = func_000A1A7C(o, id, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        if (o->f10 == 0 || o->f14 == 0) {
+            return 0;
+        }
+        if (o->f0C == 0) {
+            return 0x80460001;
+        }
+        switch (p->kind) {
+        case 0:
+            func_000A2358(o->f0C, o->f10, o->f14, p, x, y, w, h);
+        case 1:
+        case 3:
+        case 4:
+            break;
+        case 2:
+            func_000A26A8(o->f0C, o->f10, o->f14, p, x, y, w, h);
+            return 0;
+        }
+        return 0;
+    }
+    return ret;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107DFC);
+extern "C" s32 func_000A0198(Obj9FE0C *o, u16 id, Par9FE0C *p, s32 x, s32 y, s32 w, s32 h) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = 0;
+    if (w == 0 || h == 0) {
+        return ret;
+    }
+    if (x + w == 0) {
+        return ret;
+    }
+    if (y + h == 0) {
+        return ret;
+    }
+    if (x >= p->wC) {
+        return ret;
+    }
+    if (y < p->wE) {
+        ret = func_000A1EB8(o, id, p);
+        if (ret != 0) {
+            return ret;
+        }
+        if (o->f10 == 0 || o->f14 == 0) {
+            return 0;
+        }
+        if (o->f0C == 0) {
+            return 0x80460001;
+        }
+        switch (p->kind) {
+        case 0:
+            func_000A2358(o->f0C, o->f10, o->f14, p, x, y, w, h);
+        case 1:
+        case 3:
+        case 4:
+            break;
+        case 2:
+            func_000A26A8(o->f0C, o->f10, o->f14, p, x, y, w, h);
+            return 0;
+        }
+        return 0;
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107E10);
 
@@ -2542,17 +2634,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F84);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107F90);
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FA4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FB8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FCC);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE4);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE8);
 #else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FE0C);
 
@@ -2561,7 +2642,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FEE4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FF10);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FFE8);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0014);
 
@@ -2570,6 +2650,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A016C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0198);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A02F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000373B0);
 
@@ -2577,7 +2658,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0003743C);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 D_00107FF4[1] = {0x3C638E39};
+extern const u32 D_00107FF4[1];
 extern "C" float func_000374C8(char *p, s32 *err, float f);
 
 extern "C" float func_000374C8(char *p, s32 *err, float f) {
@@ -2595,7 +2676,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000374C8);
 #endif
 
 #if FW_VERSION == 100
-extern const u32 D_00107FF8[1] = {0x3C638E39};
+extern const u32 D_00107FF8[1];
 
 extern "C" float func_000374FC(char *p, s32 *err, float f) {
     *err = 0;
@@ -2856,11 +2937,12 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3954);
 #endif
 
 #if FW_VERSION == 100
+extern const u32 D_00108000[1];
 extern "C" s32 func_000A39D4(float a, float b) {
     register float r __asm__("$f0"); /* stand-in */
     if (a < b) r = a / b;
     else r = b / a;
-    return r > 0.999f;
+    return r > *(const float *) D_00108000;
 }
 #endif
 
@@ -3005,9 +3087,97 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A41B4);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A41FC);
 
+#if FW_VERSION == 100
+struct Cb4430 { s32 a0; char pad[0xC]; void (*f10)(s32, s32); s32 pad2; s32 (*f18)(s32, s32); };
+extern "C" s32 func_000A4430(Cb4430 *o, u32 kind, s32 fd) {
+    s32 (*fn)(s32, s32);
+    switch (kind) {
+    case 1:
+    case 3:
+    case 4:
+        o->f10(o->a0, fd);
+        return 0;
+    case 0:
+    default:
+        {
+            s32 r = sceIoClose(fd);
+            return ((~r >> 31) & 0x7FB9FFFA) - 0x7FB9FFFA;
+        }
+    case 2:
+        if (o->f18 == 0) {
+            return 0x80460006;
+        }
+        fn = o->f18;
+        return fn(o->a0, fd);
+    }
+}
+
+struct Cb44C8 { s32 a0; char pad[0x18]; u32 (*f1C)(s32, s32, void *, u32, u32, s32 *); };
+extern "C" u32 func_000A44C8(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err) {
+    u32 ret;
+    switch (kind) {
+    case 1:
+    case 3:
+    case 4: {
+        u32 *p = (u32 *) a;
+        u32 n = c * d;
+        if (p[0] < p[1] + n) {
+            *err = 0x80460007;
+            ret = 0;
+        } else {
+            sce_paf_private_memcpy(b, (u8 *) p[2] + p[1], n);
+            *err = 0;
+            ret = d;
+            p[1] += n;
+        }
+        break;
+    }
+    case 0:
+    default: {
+        u32 n = c * d;
+        u32 r = sceIoRead(a, b, n);
+        if (r < n) {
+            *err = 0x80460007;
+            ret = 0;
+        } else {
+            ret = r / c;
+            *err = 0;
+        }
+        break;
+    }
+    case 2:
+        if (o->f1C == 0) {
+            *err = 0x80460007;
+            ret = 0;
+        } else {
+            ret = o->f1C(o->a0, a, b, c, d, err);
+        }
+        break;
+    }
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FCC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FE8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FEC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FF0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FF4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FF8);
+
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4430);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A44C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4600);
 #endif
@@ -3026,6 +3196,15 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A85C0);
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A46F8);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107FFC);
+
+extern const u32 D_00108000[1] = {0x3F7FBE77};
+
+INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00108004);
+
 #endif
 
 #if FW_VERSION == 282

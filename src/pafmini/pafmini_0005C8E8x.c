@@ -474,8 +474,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8990);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_000D8A74);
 
-INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105B70);
-
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00061B04);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0007A8A8);
@@ -483,7 +481,76 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0007A8A8);
 Class_000D8BF8::~Class_000D8BF8() {
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00061F7C);
+extern "C" void func_0007B6E8(void *, s32);
+extern "C" s32 func_00061F7C(u8 *self, paf::PhEvent *ev) {
+    ((paf::PhHandler *) self)->HandleKeycodeEvent(ev);
+    if ((u16) ev->type == 0x11) {
+        u32 key = ev->unk8;
+        switch (key & 0xFF) {
+        case 1:
+            if (*(s32 *) (self + 0x6D0) > 0) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80008, ev);
+                func_0007B6E8(self, *(s32 *) (self + 0x6D0) - 1);
+            } else {
+                self[0x331] = 1;
+            }
+            break;
+        case 2:
+            if (*(s32 *) (self + 0x6D0) < *(s32 *) (self + 0x338) - 1) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80008, ev);
+                func_0007B6E8(self, *(s32 *) (self + 0x6D0) + 1);
+            } else {
+                self[0x331] = 1;
+            }
+            break;
+        case 26:
+            if ((key >> 8) & 0x80) {
+                break;
+            }
+            {
+                s32 idx = *(s32 *) (self + 0x6D0);
+                s32 m = idx % (*(s32 *) (self + 0x33C) + 1);
+                u8 *o = **(u8 ***) (*(u8 **) (self + 0x6B8) + (m << 4));
+                if (*(s32 *) (o + 0x1EC) == 2) {
+                    ((paf::PhHandler *) self)->DoCallBack(0x80007, ev);
+                    idx = *(s32 *) (self + 0x6D0);
+                }
+                ev->unkC = idx;
+                ((paf::PhHandler *) self)->DoCallBack(0x80004, ev);
+            }
+            break;
+        case 27:
+            if (!((key >> 8) & 0x80)) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80003, ev);
+            }
+            break;
+        case 28:
+            if (!((key >> 8) & 0x80)) {
+                ev->unkC = *(s32 *) (self + 0x6D0);
+                ((paf::PhHandler *) self)->DoCallBack(0x80005, ev);
+            }
+            break;
+        }
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BE4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BE8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BEC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BF0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BF4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BF8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105BFC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0005C8E8x", D_00105C00);
+
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0007AD30);
 

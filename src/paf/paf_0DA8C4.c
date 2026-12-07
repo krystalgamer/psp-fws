@@ -584,11 +584,11 @@ extern "C" void func_000DC284(char *self) {
     *(char **) self = D_00199FF0;
     void **p = (void **) (self + 0x398);
     for (s32 i = 9; i >= 0; i--) {
-        ((void (*)(void *)) func_000CE0A8)(*p);
+        func_000CE0A8(*p);
         p++;
     }
-    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C0));
-    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C4));
+    func_000CE0A8(*(void **) (self + 0x3C0));
+    func_000CE0A8(*(void **) (self + 0x3C4));
     *(char **) (self + 0x384) = (char *) &D_0016EE58;
     if (self != (char *) -0x364) {
         char *e = self + 0x37C;
@@ -612,11 +612,11 @@ extern "C" void func_000DC32C(char *self) {
     *(char **) self = D_00199FF0;
     void **p = (void **) (self + 0x398);
     for (s32 i = 9; i >= 0; i--) {
-        ((void (*)(void *)) func_000CE0A8)(*p);
+        func_000CE0A8(*p);
         p++;
     }
-    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C0));
-    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C4));
+    func_000CE0A8(*(void **) (self + 0x3C0));
+    func_000CE0A8(*(void **) (self + 0x3C4));
     *(char **) (self + 0x384) = (char *) &D_0016EE58;
     if (self != (char *) -0x364) {
         char *e = self + 0x37C;
@@ -640,11 +640,11 @@ extern "C" void func_000DC3D4(char *self) {
     *(char **) self = D_00199FF0;
     void **p = (void **) (self + 0x398);
     for (s32 i = 9; i >= 0; i--) {
-        ((void (*)(void *)) func_000CE0A8)(*p);
+        func_000CE0A8(*p);
         p++;
     }
-    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C0));
-    ((void (*)(void *)) func_000CE0A8)(*(void **) (self + 0x3C4));
+    func_000CE0A8(*(void **) (self + 0x3C0));
+    func_000CE0A8(*(void **) (self + 0x3C4));
     *(char **) (self + 0x384) = (char *) &D_0016EE58;
     if (self != (char *) -0x364) {
         char *e = self + 0x37C;
@@ -885,7 +885,7 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 extern "C" s32 func_000DDA10(char *o, bool b);
 s32 func_000DDA10(char *o, bool b) {
     if (*(s32 *)(o + 0x35C) != 0) {
-        ((void(*)(void *,s32))func_000DDFC8)(o, -1);
+        func_000DDFC8(o, -1);
     }
     return (s32)(((paf::PhWidget *)(o))->paf::PhWidget::ReleaseFocus(b));
 }
@@ -1278,7 +1278,7 @@ extern "C" void func_000E1188(char *self, char *p) {
         r = *(float *)(self + 0x348);
     }
     *(float *)(self + 0x33C) = r;
-    ((void(*)(char *))func_00086FB8)(self);
+    func_00086FB8(self);
     func_000E0E78(self);
 }
 #else

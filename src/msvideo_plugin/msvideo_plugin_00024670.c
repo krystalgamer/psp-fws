@@ -52,9 +52,6 @@ Class_00064420::~Class_00064420() {
 }
 
 #if FW_VERSION == 100
-struct ObsIf2BF9C { virtual void v0(); virtual void v1(); virtual void v2(void *src, u16 id, s32 arg); };
-struct ObsRec2BF9C { ObsIf2BF9C *obs; u32 id; };
-extern "C" ObsRec2BF9C func_0005BDC8(void *list, s32 i);
 extern "C" s32 func_000247F4(void *self, s32 a1) {
     u8 *a0 = (u8 *)self;
     void *list = a0 + 8;
@@ -63,8 +60,8 @@ extern "C" s32 func_000247F4(void *self, s32 a1) {
     ((CMutex *)a0)->Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
-        ObsRec2BF9C r;
-        r = func_0005BDC8(list, i);
+        _OBSERVERREC r;
+        r = ((ObserverList *)list)->Get(i);
         r.obs->v2(a0, (u16)r.id, a1);
     }
     ((CMutex *)a0)->Unlock();
@@ -80,8 +77,8 @@ extern "C" s32 func_000248A0(void *a0, s32 a1) {
     s32 n = *(s32 *)((u8 *)list + 4);
     s32 i;
     for (i = 0; i < n; i++) {
-        ObsRec2BF9C r;
-        r = func_0005BDC8(list, i);
+        _OBSERVERREC r;
+        r = ((ObserverList *)list)->Get(i);
         r.obs->v2(a0, (u16)r.id, a1);
     }
     return 1;
@@ -110,7 +107,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024940);
 #endif
 
 #if FW_VERSION == 100
-extern "C" ObsRec2BF9C func_0005BCB0(void *list, s32 i);
 extern "C" M2C_UNK func_0002499C(s32 self, s32 key) {
     u8 *a0 = (u8 *)self;
     void *list = a0 + 8;
@@ -120,10 +116,10 @@ extern "C" M2C_UNK func_0002499C(s32 self, s32 key) {
     ((CMutex *)a0)->Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
-        ObsRec2BF9C e;
-        e = func_0005BDC8(list, i);
+        _OBSERVERREC e;
+        e = ((ObserverList *)list)->Get(i);
         if ((s32)e.obs == key) {
-            func_0005BCB0(list, i);
+            ((ObserverList *)list)->Remove(i);
             r = 1;
             break;
         }
@@ -160,7 +156,32 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024670", D_00064400);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024670", D_00064420);
 
 
+#if FW_VERSION == 100
+struct TaskParam24A8C { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
+extern "C" s32 func_00025E50(TaskParam24A8C *);
+
+bool CThread::Start(const char *name, int stack) {
+    mutex.Lock();
+    if (task == 0) {
+        TaskParam24A8C p;
+        p.w0 = (s32) this;
+        p.name = (s32) name;
+        p.entry = (s32) func_00024A58;
+        p.prio = 0x10;
+        p.stack = stack;
+        p.out = &task;
+        if (func_00025E50(&p) != 0) {
+            func_000267E4((s32) __PRETTY_FUNCTION__, (s32) "../video_plugin/VideoCore/Shell/System/CThread.cpp", 0x32, (s32) "task start error!\n");
+        }
+        func_000261A4(task);
+    }
+    func_00024C48((s32) this, 0);
+    mutex.Unlock();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024A8C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000260B8(s32);

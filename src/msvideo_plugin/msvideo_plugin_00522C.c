@@ -5529,7 +5529,7 @@ s32 func_00012674(s32 arg0) {
     temp_v0 = ((M2C_UNK) operator new((unsigned int) (0x9E8)));
     func_0000FBDC(temp_v0, arg0);
     D_00049F24 = temp_v0;
-    func_00024A8C(temp_v0, (s32) "ModeControl", 0x8000);
+    ((CThread *) temp_v0)->Start("ModeControl", 0x8000);
     var_v0 = D_00049F24 + 0x38;
     if (D_00049F24 == 0) {
         var_v0 = 0;
