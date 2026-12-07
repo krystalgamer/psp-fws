@@ -7440,6 +7440,7 @@ s32 func_0004B8C8(struct Unk_func_0004B8C8_0 *arg0, u32 arg1, s32 arg2);
 s32 func_0004B988(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 void func_0004BA0C(s32 a, s32 b, s32 c);
 s32 func_0004BB24(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
+s32 func_0004BFF4(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0004CA9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
 s32 func_0004CFA0(s32);
 s32 func_0004D028(s32, s32, s32);

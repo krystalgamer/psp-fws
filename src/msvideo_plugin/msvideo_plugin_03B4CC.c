@@ -1113,7 +1113,35 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000404B0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0004056C);
 
+#if FW_VERSION == 100
+struct O407D4 { u8 pad0[0xA]; u8 bA; u8 bB; u32 nC; };
+struct P407D4 { u8 pad0[0xB]; u8 bB; u8 pad[0x14]; s32 w20; };
+struct Q407D4 { u8 pad[0x18]; s32 w18; };
+extern "C" s32 func_000407D4(O407D4 *o, u32 idx, P407D4 *p, Q407D4 *q, s32 *out) {
+    s32 v[4];
+    s32 ret;
+    if (o == 0 || o->nC < idx) {
+        ret = 0x100D;
+    } else if (o->bA & 2) {
+        func_00040068(o, idx, v);
+        *out = v[1];
+        ret = 0;
+    } else if (p == 0) {
+        ret = 0x2003;
+    } else if (p->bB & 0x10) {
+        *out = p->w20;
+        ret = 0;
+    } else if (q == 0) {
+        ret = 0x2003;
+    } else {
+        *out = q->w18;
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000407D4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00040864(u8 *a0, u8 *a1, s32 *a2) {
