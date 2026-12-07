@@ -483,7 +483,6 @@ s32 sceKernelGetUIDcontrolBlock(SceUID id, SceSysmemUidCB **uidOut) {
 }
 
 s32 suspendIntr(void);
-void resumeIntr(s32);
 
 s32 sceKernelGetUIDcontrolBlockWithType(SceUID id, SceSysmemUidCB *type, SceSysmemUidCB **outUid) {
     s32 oldIntr = suspendIntr();
@@ -831,7 +830,48 @@ s32 sceKernelUnregisterSysEventHandler(SceSysEventHandler *handler) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysEventDispatch);
+static inline s32 sysEventGetGp(void) {
+    s32 gp;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    return gp;
+}
+
+static inline s32 sysEventSetGp(s32 newGp) {
+    s32 old;
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(newGp));
+    return old;
+}
+
+s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32 *result, s32 breakNonzero, SceSysEventHandler **breakHandler) {
+    SceSysEventHandler *cur;
+    s32 oldGp;
+    s32 oldIntr;
+    s32 ret;
+
+    oldGp = sysEventGetGp();
+    oldIntr = suspendIntr();
+    ret = 0;
+    for (cur = g_sysEventHandlers; cur != NULL; cur = cur->next) {
+        if ((cur->typeMask & typeMask) != 0) {
+            cur->busy = 1;
+            resumeIntr(oldIntr);
+            sysEventSetGp(cur->gp);
+            ret = cur->handler(id, name, param, result);
+            oldIntr = suspendIntr();
+            cur->busy = 0;
+            if (ret < 0 && breakNonzero != 0) {
+                if (breakHandler != NULL) {
+                    *breakHandler = cur;
+                }
+                break;
+            }
+            ret = 0;
+        }
+    }
+    resumeIntr(oldIntr);
+    sysEventSetGp(oldGp);
+    return ret;
+}
 
 s32 func_00008284(void) {
     s32 i;

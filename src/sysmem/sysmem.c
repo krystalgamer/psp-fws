@@ -330,7 +330,65 @@ s32 sceKernelDeleteHeap(SceUID id) {
 }
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
+    SceSysmemHeapBlock *blk;
+    void *ret;
+    u32 newSize;
+
+    if (align != 0) {
+        if ((align & 3) != 0 || align > 0x80 || ((align - 1) & align) != 0) {
+            return NULL;
+        }
+    }
+    blk = heap->firstBlock->next;
+    for (;;) {
+        ret = func_0000405C((SceSysmemLowheap *)(blk + 1), size, align);
+        if (ret != NULL) {
+            return ret;
+        }
+        if (blk == heap->firstBlock) {
+            break;
+        }
+        blk = blk->next;
+    }
+    if ((s32)heap->size >= 4) {
+        newSize = ((s32)heap->size >> 1) << 1;
+        if (align != 0) {
+            u32 rem = 32 % align;
+            u32 shift = 0;
+            size = ((size + 7) >> 3) << 3;
+            if (rem != 0) {
+                shift = align - rem;
+            }
+            if (newSize - 40 < size + shift) {
+                newSize = size + shift + 40;
+            }
+        } else {
+            if (newSize - 40 < size) {
+                size = ((size + 7) >> 3) << 3;
+                newSize = size + 40;
+            }
+        }
+        if (_CreateHeap(MpidToCB(heap->partId), newSize, heap->size & 1, &blk) != 0) {
+            Kprintf("heap.c:%s:%04d:_CreateHeap failed, mpid 0x%x, hsize 0x%x, 0x%x bytes\n", "_AllocHeapMemory", 0x101, heap->partId, newSize, size);
+            return NULL;
+        }
+        heapAssert(sceKernelQueryBlockSize(blk) != -1, D_0000AB60, "_AllocHeapMemory", 0x106);
+        {
+            SceSysmemHeapBlock *headNext = heap->firstBlock->next;
+            blk->next = headNext;
+            blk->prev = headNext->prev;
+            headNext->prev = blk;
+            blk->prev->next = blk;
+        }
+        ret = func_0000405C((SceSysmemLowheap *)(blk + 1), size, align);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
+#endif
 
 void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAllocOption *opt) {
     SceSysmemUidCB *uid;
@@ -861,7 +919,35 @@ s32 func_0000152C(void) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem", func_0000125C);
 
+#if FW_VERSION == 100
+s32 func_00001458(const char *name, u32 attr, u32 addr, u32 size) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryPartition *part;
+    s32 oldIntr;
+    s32 ret;
+
+    oldIntr = suspendIntr();
+    ret = sceKernelCreateUID(g_PartType, name, k1IsUserMode() ? 0xFF : 0, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
+    if (func_0000125C(part, attr, addr, size) != 0) {
+        Kprintf("partition.c:%s:_CreateMemoryPartition failed\n", "sceKernelCreateMemoryPartition");
+        sceKernelDeleteUID(uid->uid);
+        resumeIntr(oldIntr);
+        return 0x800200D5;
+    }
+    if (size != 0) {
+        PartitionInit(part);
+    }
+    resumeIntr(oldIntr);
+    return uid->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", func_00001458);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1529,7 +1615,54 @@ INCLUDE_ASM("nonmatchings/sysmem", func_0000184C);
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000F3F0);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if FW_VERSION == 100
+SceUID sceKernelAllocPartitionMemory(s32 mpid, const char *name, s32 type, u32 size, u32 addr) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryPartition *part;
+    SceSysmemMemoryBlock *blk;
+    void *outAddr;
+    s32 oldIntr;
+    s32 ret;
+    u32 attr;
+
+    if ((u32)type >= 3) {
+        Kprintf("block.c:%s:%04d:type arg illegal: type=%d \n", "sceKernelAllocPartitionMemory", 0xC8, type);
+        return 0x800200D8;
+    }
+    oldIntr = suspendIntr();
+    part = MpidToCB(mpid);
+    if (part == NULL) {
+        resumeIntr(oldIntr);
+        return 0x800200D6;
+    }
+    {
+        u8 flag;
+        attr = (k1IsUserMode() != 0) ? 0x10 : 0;
+        if (k1IsUserMode()) {
+            flag = 0xFF;
+        } else {
+            flag = attr;
+        }
+        ret = sceKernelCreateUID(g_MemBlockType, name, flag, &uid);
+    }
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    outAddr = func_00001EAC(part, type, size, addr);
+    if (outAddr == NULL) {
+        Kprintf("block.c:%s:failed, mpid 0x%08x, name %s, size 0x%x\n", "sceKernelAllocPartitionMemory", mpid, name, size);
+        resumeIntr(oldIntr);
+        return 0x800200D9;
+    }
+    blk->size = ((size + 0xFF) >> 8) << 8;
+    blk->part = part;
+    blk->addr = outAddr;
+    resumeIntr(oldIntr);
+    return uid->uid;
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocPartitionMemory);
 #endif
 
