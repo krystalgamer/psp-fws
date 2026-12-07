@@ -8936,7 +8936,20 @@ s32 func_000B94C8(s32, s32);
 s32 func_000B97C0(s32);
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1);
 s32 func_000B9864(s32, s32);
-s32 func_000BA36C(s32);
+struct Cnt_BA36C {
+    u8 pad0[0x34];
+    u16 n;
+};
+struct Own_BA36C {
+    u8 pad0[0x48];
+    struct Cnt_BA36C *cnt;
+};
+struct Obj_BA36C {
+    u8 flag;
+    u8 pad1[3];
+    struct Own_BA36C *owner;
+};
+s32 func_000BA36C(struct Obj_BA36C *arg0);
 #if FW_VERSION == 100
 u8 *func_000BB08C(void *arg0);
 #endif

@@ -22,7 +22,21 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA260);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA300);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA36C);
+extern "C" void func_000BB0D0(struct Own_BA36C *);
+
+extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
+    s32 r = 0x80460003;
+    if (o) {
+        if (o->flag != 0) {
+            o->flag = 0;
+            o->owner->cnt->n--;
+            func_000BB0D0(o->owner);
+            func_000BB228(o);
+        }
+        r = 0;
+    }
+    return r;
+}
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA3D0);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA67C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA72C);
@@ -347,7 +361,7 @@ s32 func_000BB2A4(void *arg0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C(M2C_FIELD(arg0, s32 *, 0x2C) + var_s1);
+            func_000BA36C((struct Obj_BA36C *) (M2C_FIELD(arg0, s32 *, 0x2C) + var_s1));
             var_s1 += 0x4C;
         } while (var_s2 < M2C_FIELD(arg0, s32 *, 4));
     }

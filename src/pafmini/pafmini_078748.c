@@ -2399,7 +2399,25 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F7AC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F84C);
 
+#if FW_VERSION == 100
+extern "C" void func_000A061C(struct Own_9F8B8 *);
+
+extern "C" s32 func_0009F8B8(struct Obj_9F8B8 *o) {
+    s32 r = 0x80460003;
+    if (o) {
+        if (o->flag != 0) {
+            o->flag = 0;
+            o->owner->cnt->n--;
+            func_000A061C(o->owner);
+            func_000A0774(o);
+        }
+        r = 0;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F8B8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F91C);
 
@@ -2821,7 +2839,7 @@ s32 func_000A07F0(void *arg0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_0009F8B8(M2C_FIELD(arg0, s32 *, 0x2C) + var_s1);
+            func_0009F8B8((struct Obj_9F8B8 *) (M2C_FIELD(arg0, s32 *, 0x2C) + var_s1));
             var_s1 += 0x4C;
         } while (var_s2 < M2C_FIELD(arg0, s32 *, 4));
     }

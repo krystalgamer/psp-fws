@@ -1515,6 +1515,20 @@ struct Unk_func_000504B4_var_v0 {
     void *unk4;
 };
 
+struct Cnt_9F8B8 {
+    u8 pad0[0x34];
+    u16 n;
+};
+struct Own_9F8B8 {
+    u8 pad0[0x48];
+    struct Cnt_9F8B8 *cnt;
+};
+struct Obj_9F8B8 {
+    u8 flag;
+    u8 pad1[3];
+    struct Own_9F8B8 *owner;
+};
+
 struct Unk_func_0005059C_0 {
     s32 unk0;
     s32 unk4;
@@ -7491,7 +7505,7 @@ s32 func_0009E398(s32 *p);
 s32 func_0009EA14(s32, s32);
 s32 func_0009ED0C(s32);
 void func_0009EDA0(s32 arg0);
-s32 func_0009F8B8(s32);
+s32 func_0009F8B8(struct Obj_9F8B8 *arg0);
 #if FW_VERSION == 100
 u8 *func_000A05D8(void *arg0);
 #endif
