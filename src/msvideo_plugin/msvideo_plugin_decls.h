@@ -5372,7 +5372,11 @@ void _ZN14Class_00063BC8D0Ev(s32 **arg0);
 void _ZN14Class_00063BC8D1Ev(s32 **arg0);
 void _ZN14Class_00063C38D0Ev(s32 **arg0);
 void _ZN14Class_00063C38D1Ev(s32 **arg0);
+#if FW_VERSION == 100
+void _ZN14Class_00063EB0D0Ev(s32 arg0);
+#else
 void _ZN14Class_00063EB0D0Ev(s32 arg0, s32 arg1, s32 arg2);
+#endif
 void _ZN14Class_00063F60D1Ev(M2C_UNK **arg0);
 void _ZN14Class_00063F60D2Ev(M2C_UNK **arg0);
 void _ZN14Class_00063FA0D0Ev(s32 **arg0);
