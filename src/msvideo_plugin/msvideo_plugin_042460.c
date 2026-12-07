@@ -8,7 +8,30 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042460);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct S34AC4 { u8 p0[0xC]; u32 n; };
+extern "C" s32 func_00034AC4(S34AC4 *s, u32 pos, u32 *outIdx, u32 *outOff) {
+    u32 i;
+    u32 total;
+    u32 v;
+    if (s == 0) {
+        return 0x500F;
+    }
+    total = 0;
+    for (i = 0; i < s->n; i++) {
+        func_00042410((s32) s, i, 0, &v);
+        total += v;
+        if (pos < total) {
+            *outIdx = i;
+            *outOff = pos - (total - v);
+            return 0;
+        }
+    }
+    return 0x5001;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00034AC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00034B88);
 
