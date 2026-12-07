@@ -162,7 +162,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00000268_v250);
 void func_00000268(void) {
     int p = (int)D_00045A40;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 #endif
@@ -5249,7 +5249,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000FDA0);
 void func_0000FE44(void) {
     int p = (int)D_00045A80;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 #endif
@@ -5666,7 +5666,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00014B98);
 void func_000116B4(void) {
     int p = (int)D_00045AAC;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 #endif
@@ -5871,7 +5871,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00011CA8);
 void func_00011D70(void) {
     int p = (int)D_00045AA4;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 #endif
@@ -7005,7 +7005,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000168E0);
 void func_00016924(void) {
     int p = (int)D_00045B40;
     if (p) {
-        ((void (*)(int))func_00014BA4)(p);
+        func_00014BA4(p);
     }
 }
 #endif

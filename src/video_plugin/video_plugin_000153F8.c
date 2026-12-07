@@ -256,7 +256,7 @@ extern "C" void func_000168E0(void) { s32 o = D_00045B40; if (o) { ((void (*)(s3
 void func_00016924(void) {
     int p = (int)D_00045B40;
     if (p) {
-        ((void (*)(int))func_00014BA4)(p);
+        func_00014BA4(p);
     }
 }
 

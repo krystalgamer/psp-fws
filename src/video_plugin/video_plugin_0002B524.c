@@ -337,7 +337,7 @@ bool CThread::Start(const char *name, int stack) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C234);
 #endif
 
-s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { ((void (*)(s32))func_0002D828)(o); a[1] = 0; r = 1; } return r; }
+s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
 
 s32 func_0002C358(s32 *arg0) {
     s32 r = 0;

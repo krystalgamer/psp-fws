@@ -881,7 +881,7 @@ void func_0000FDA0(s32 a, s32 b) {
 void func_0000FE44(void) {
     int p = (int)D_00045A80;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 
@@ -1272,7 +1272,7 @@ extern "C" void func_00011418(void) {
 void func_000114F0(void) {
     int p = (int)D_00045AB4;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 
@@ -1316,7 +1316,7 @@ s32 func_0001159C(s32 a0, u8 a1, s32 a2) {
 void func_000116B4(void) {
     int p = (int)D_00045AAC;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 
@@ -1478,7 +1478,7 @@ struct Q11B78 { u8 pad0[0x10]; u8 b10; u8 pad11[0x17]; u8 b28; u8 pad29[3]; void
 
 extern "C" void func_00011B78(Q11B78 *o) {
     if (o->b10) {
-        ((void (*)(s32))func_00005884)((s32)o);
+        func_00005884((s32)o);
         if (o->b28) {
             if (o->cb) o->cb();
         }
@@ -1537,7 +1537,7 @@ extern "C" void func_00011CA8(void) {
 void func_00011D70(void) {
     int p = (int)D_00045AA4;
     if (p) {
-        ((void (*)(int))func_00005884)(p);
+        func_00005884(p);
     }
 }
 
