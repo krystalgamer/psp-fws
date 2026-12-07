@@ -70,32 +70,4 @@ extern "C" s32 q_2E4EC(u8 *a0, s32 a1) {
     if ((u32)(r - 0x1018) < 2 || r == 0x101B) return 8;
     return r;
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B13C", func_0002E540);
-
-s32 func_0002E5BC(s32 arg0, s32 *arg1) {
-    s32 ret = 0x2003;
-    if (*(s32 *) (arg0 + 0x180) != 0) {
-        *arg1 = *(s32 *) (arg0 + 0x18C);
-        ret = 0;
-    }
-    return ret;
-}
-
-extern "C" s32 func_0003522C(void *);
-extern "C" s32 q_2E5DC(u8 *a0, u32 a1) __asm__("func_0002E5DC");
-
-extern "C" s32 q_2E5DC(u8 *a0, u32 a1) {
-    register s32 r __asm__("$7") = 0x2003; /* stand-in */
-    if (*(s32 *)(a0 + 0x180) != 0) {
-        r = 6;
-        if (a1 != 0) {
-            r = 0x2002;
-            if (*(u32 *)(a0 + 0x18C) >= a1) {
-                s32 t = func_0003522C(a0 + 0x180); r = t ? 0x2002 : 0;
-            }
-        }
-    }
-    return r;
-}
 #endif
