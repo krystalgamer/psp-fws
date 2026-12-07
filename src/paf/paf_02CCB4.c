@@ -1,0 +1,948 @@
+/* cflags: -O2 -ffunction-sections */
+/* lang: c++ */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#include "common.h"
+#include "paf_decls.h"
+
+#if FW_VERSION == 100
+void func_0002CCB4(M2C_UNK **arg0, M2C_UNK *arg1) {
+    M2C_UNK *temp_a2;
+    M2C_UNK *temp_v0;
+    M2C_UNK *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 8);
+    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
+    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
+    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
+    M2C_FIELD(temp_v1, M2C_UNK **, 4) = arg1;
+    M2C_FIELD(arg1, M2C_UNK **, 8) = temp_v0;
+    if (temp_v0 != NULL) {
+        *temp_v0 = arg1;
+    }
+    if (temp_a2 == NULL) {
+        *arg0 = temp_v1;
+    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
+        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    } else {
+        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+    }
+    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+}
+
+void func_0002CCF4(M2C_UNK **arg0, M2C_UNK *arg1) {
+    M2C_UNK *temp_a2;
+    M2C_UNK *temp_v0;
+    M2C_UNK *temp_v1;
+
+    temp_v1 = M2C_FIELD(arg1, M2C_UNK **, 4);
+    temp_a2 = M2C_FIELD(arg1, M2C_UNK **, 0);
+    temp_v0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
+    M2C_FIELD(arg1, M2C_UNK **, 0) = temp_v1;
+    M2C_FIELD(arg1, M2C_UNK **, 4) = temp_v0;
+    M2C_FIELD(temp_v1, M2C_UNK **, 8) = arg1;
+    if (temp_v0 != NULL) {
+        *temp_v0 = arg1;
+    }
+    if (temp_a2 == NULL) {
+        *arg0 = temp_v1;
+    } else if (M2C_FIELD(temp_a2, M2C_UNK **, 4) == arg1) {
+        M2C_FIELD(temp_a2, M2C_UNK **, 4) = temp_v1;
+    } else {
+        M2C_FIELD(temp_a2, M2C_UNK **, 8) = temp_v1;
+    }
+    M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_a2;
+}
+
+void func_0002F3E4(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x14);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (temp_v1 != 0) {
+        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+}
+
+extern M2C_UNK D_001704C0;
+
+extern "C" void func_0002F434(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+    PSJSObject::operator delete((void *) arg0);
+}
+
+Class_00170570::Class_00170570(PSJSContext const &c, s32 v, u8 f, u16 h) : PSJSObject(c), unk1C(v), unk20(f), unk22(h) {
+    PSJSValue *s = (PSJSValue *)(*(char **)&c + 0xD4);
+    proto = *s;
+}
+
+s32 func_0002F584(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001704F0;
+}
+
+s32 func_0002F598(s32 arg0, s32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_001704F0) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
+
+M2C_UNK *func_0002F5CC(void) {
+    return &D_001704F0;
+}
+
+extern "C" s32 func_0002F5D8(PSJSObject *self, psjsname const *n, PSJSValue *out) {
+    PSJSContext const *ctx = *(PSJSContext const **)((char *)self + 0x18);
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        return self->PSJSObject::GetAttr(*n, out);
+    }
+    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *((u8 *)self + 0x20));
+    return 1;
+}
+
+extern "C" void func_0002F640(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::SetAttr(*n, *v);
+    }
+}
+
+extern "C" void func_0002F680(PSJSObject *self, psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::DelAttr(*n);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F6C0);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001703D8);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001703EC);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017040C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017041C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017043C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001704B8);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001704C0);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001704F0);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F7FC);
+
+Class_00170570::~Class_00170570() {
+}
+
+Class_00170818::Class_00170818(PSJSContext const &c, s32 **v) : PSJSObject(c), unk1C(*v) {
+    if (unk1C) {
+        *unk1C = *unk1C + 1;
+    }
+    PSJSValue *s = (PSJSValue *)(*(char **)&c + 0xE4);
+    proto = *s;
+}
+
+s32 func_0002FC40(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001705A0;
+}
+
+s32 func_0002FC54(s32 arg0, s32 arg1) {
+    s32 var_a2;
+
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_001705A0) {
+        var_a2 = ((s32) ((PSJSObject *) (arg0))->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
+
+M2C_UNK *func_0002FC88(void) {
+    return &D_001705A0;
+}
+
+extern "C" void *func_0002FC94(void **t, char *s);
+
+void *func_0002FC94(void **t, char *s) {
+    void *q = *(void **)(s + 0x18);
+    s32 *x = (s32 *)PSJSValueImpl::NewFromPool(*(PSJSContext const *)q, *(psjsstring const *)(s + 0x1C));
+    *t = x;
+    if (x) *x = *x + 1;
+    return t;
+}
+
+extern "C" int func_0002FCE0(int *p, int *n, void *out) {
+    int *ctx = (int *)p[6];
+    int key = n[0];
+    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return (int)(((PSJSObject *)(p))->PSJSObject::GetAttr(*(psjsname const *)(n), (PSJSValue *)(out)));
+    if (out) {
+        int *q = (int *)p[7];
+        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(ctx), (int)(q ? q[1] : 0)))));
+    }
+    return 1;
+}
+
+extern "C" void func_0002FD58(PSJSObject *self, psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::SetAttr(*n, *v);
+    }
+}
+
+extern "C" void func_0002FD98(PSJSObject *self, psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)self + 0x18) + 0xB4 / 4), 0)) {
+        self->PSJSObject::DelAttr(*n);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FDD8);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170520);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017052C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170570);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001705A0);
+
+extern "C" int func_0002FF30(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_001705A0)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.toString()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_001705A0)) ? o : 0;
+    PSJSValue r;
+    ((void (*)(PSJSValue *, PSJSObject *, int)) func_0002FC94)(&r, p, 1);
+    out = r;
+    return 1;
+}
+
+extern "C" int func_0003002C(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
+    if (!self.IsClass((const unsigned short *) &D_001705A0)) {
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.valueOf()");
+        return 0;
+    }
+    PSJSObject *o = self.GetObject();
+    PSJSObject *p = (o && o->IsSubClass((const unsigned short *) &D_001705A0)) ? o : 0;
+    PSJSValue r;
+    ((void (*)(PSJSValue *, PSJSObject *, int)) func_0002FC94)(&r, p, 0);
+    out = r;
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030128);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_000302DC);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0003045C);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030648);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030890);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002E468);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030C60);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030EB0);
+
+extern "C" int func_000310F0(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x41) < 0x1A ? src[i] + 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+
+extern "C" int func_00031234(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x41) < 0x1A ? src[i] + 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+
+extern "C" int func_00031378(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x61) < 0x1A ? src[i] - 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+
+extern "C" int func_000314BC(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
+    psjsstring s = self->ToString();
+    const u16 *src = s.c_str();
+    int len = func_00031DB0((u16 *) src);
+    u16 *buf = (u16 *) PSJS_Malloc(len * 2 + 2);
+    if (buf != 0) {
+        for (int i = 0; i < len; i++) {
+            buf[i] = (u16) (src[i] - 0x61) < 0x1A ? src[i] - 0x20 : src[i];
+        }
+        buf[len] = 0;
+    }
+    {
+        psjsstring t(buf);
+        ret->operator=(PSJSValueImpl::NewFromPool(*ctx, t));
+    }
+    if (buf != 0)
+        PSJS_Free(buf);
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031600);
+
+extern M2C_UNK D_00170818;
+
+extern "C" void func_0003170C(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    if (temp_v1 == 0) {
+
+    } else {
+        ((psjsstring_impl *) (temp_v1))->psjsstring_impl::DecRef();
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        ((PSJSValueImpl *) (M2C_FIELD(arg0, s32 *, 0x14)))->PSJSValueImpl::DecRef();
+    }
+    ((PSJSAttrMap *) ((u8 *) arg0 + 8))->PSJSAttrMap::~PSJSAttrMap();
+}
+
+extern M2C_UNK D_001704C0;
+extern M2C_UNK D_00170818;
+
+extern "C" void func_00031784(void *arg0);
+
+void func_00031784(void *arg0) {
+    s32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00170818;
+    if (temp_v1 == 0) {
+
+    } else {
+        _ZN15psjsstring_impl6DecRefEv(temp_v1);
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_001704C0;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    ((PSJSAttrMap *)(arg0 + 8))->~PSJSAttrMap();
+    PSJSObject::operator delete((void *) arg0);
+}
+
+extern "C" void func_0002F188(s32 *t, void *src, s32 n) {
+    t[0] = 0;
+    t[1] = n;
+    char *buf = (char *) PSJS_Malloc(n * 2 + 2);
+    t[2] = (s32) buf;
+    if (__builtin_expect(buf != 0, 0)) {
+        sce_paf_private_memcpy(buf, src, t[1] * 2);
+        ((u16 *) t[2])[t[1]] = 0;
+    }
+}
+
+extern "C" void func_00031878(void *tt, unsigned short const *src, s32 n) {
+    s32 *t = (s32 *) tt;
+    t[0] = 0;
+    t[1] = n;
+    char *buf = (char *) PSJS_Malloc(n * 2 + 2);
+    t[2] = (s32) buf;
+    if (__builtin_expect(buf != 0, 0)) {
+        sce_paf_private_memcpy(buf, src, t[1] * 2);
+        ((u16 *) t[2])[t[1]] = 0;
+    }
+}
+
+void func_0002F270(struct Unk_func_0003191C_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk8;
+    if (temp_v0 == 0) {
+
+    } else {
+        ::PSJS_Free((void*) (temp_v0));
+    }
+}
+
+void func_0003191C(struct Unk_func_0003191C_0 *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk8;
+    if (temp_v0 == 0) {
+
+    } else {
+        ::PSJS_Free((void*) (temp_v0));
+    }
+}
+
+void psjsstring_impl::DecRef() {
+    if (--refCount <= 0) {
+        func_0003191C((struct Unk_func_0003191C_0 *) this);
+        func_00031CDC((s32 *) this);
+    }
+}
+
+psjsstring::psjsstring(unsigned short const *s) {
+    s32 len = 0;
+
+    if (s != 0) {
+        len = func_00031DB0((s32) s);
+    } else {
+        s = D_00170848;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_00031CC0(0xC);
+    func_00031878(p, s, len);
+    impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            impl = 0;
+        }
+    }
+}
+
+extern "C" void func_0002F470(psjsstring *t, unsigned short const *s, s32 n);
+
+extern "C" void func_0002F470(psjsstring *t, unsigned short const *s, s32 n) {
+    if (s == 0) {
+        s = D_00170848;
+        n = 0;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_00031CC0(0xC);
+    func_00031878(p, s, n);
+    t->impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            t->impl = 0;
+        }
+    }
+}
+
+extern "C" void func_00031C1C(psjsstring *t, unsigned short const *s, s32 n);
+
+extern "C" void func_00031C1C(psjsstring *t, unsigned short const *s, s32 n) {
+    if (s == 0) {
+        s = D_00170848;
+        n = 0;
+    }
+    psjsstring_impl *p = (psjsstring_impl *) func_00031CC0(0xC);
+    func_00031878(p, s, n);
+    t->impl = p;
+    if (p != 0) {
+        p->refCount++;
+        if (p->str == 0) {
+            p->DecRef();
+            t->impl = 0;
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F5B8);
+
+void *func_00031CC0(u32 arg0) {
+    return (void *) ::PSJS_Malloc((unsigned int) (arg0));
+}
+
+s32 func_00031CDC(s32 *arg0) {
+    return ((M2C_UNK) ::PSJS_Free((void*) (arg0)));
+}
+
+void func_00031CF8(u32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
+}
+
+void func_00031D14(void* arg0) {
+    ::PSJS_Free((void*) (arg0));
+}
+
+s32 *func_00031D30(s32 arg0) {
+    return (void *) ::PSJS_Malloc((unsigned int) (arg0));
+}
+
+void func_00031D4C(void* arg0) {
+    ::PSJS_Free((void*) (arg0));
+}
+
+void func_00031D68(u32 arg0) {
+    ::PSJS_Malloc((unsigned int) (arg0));
+}
+
+void func_00031D84(void* arg0) {
+    ::PSJS_Free((void*) (arg0));
+}
+
+s32 func_00031DA0(s32 arg0, s32 arg1) {
+    return arg1;
+}
+
+s32 func_00031DA8(s32 arg0, s32 arg1) {
+    return arg1;
+}
+
+s32 func_00031DB0(u16 *arg0) {
+    s32 var_v1 = 0;
+    while (*arg0 != 0) {
+        arg0 += 1;
+        var_v1 += 1;
+    }
+    return var_v1;
+}
+
+u16 *func_00031DD4(u16 *arg0, u16 *arg1) {
+    u16 *ret = arg0;
+    while (*arg1 != 0) {
+        *arg0 = *arg1;
+        arg1 += 1;
+        arg0 += 1;
+    }
+    *arg0 = 0;
+    return ret;
+}
+
+extern "C" u16 *func_00031DFC(u16 *d, u16 *s);
+
+u16 *func_00031DFC(u16 *d, u16 *s) {
+    u16 *r = d;
+    while (*d) d++;
+    while (*s) { *d++ = *s++; }
+    *d = 0;
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031E44);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00031EA8);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001705E8);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001705FC);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017060C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017061C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170634);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170644);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170654);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017066C);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170688);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170694);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001706A8);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001706C0);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001706E4);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001706FC);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170818);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170848);
+
+extern const u32 D_0017084C[1] = {0x46FFFE00};
+extern "C" float func_00031F0C();
+
+extern "C" float func_00031F0C() {
+    return (float)sce_paf_private_rand() / (*(const float*)D_0017084C);
+}
+
+extern "C" unsigned short *func_00031F3C(const char *s) {
+    int n = sce_paf_private_strlen(s) + 1;
+    unsigned short *d = (unsigned short *) PSJS_Malloc(n * 2);
+    for (int i = 0; i < n; i++) d[i] = (unsigned char) s[i];
+    return d;
+}
+
+extern "C" u8 *f_31FA4(u16 *s) __asm__("func_00031FA4");
+
+extern "C" u8 *f_31FA4(u16 *s) {
+    s32 n = func_00031DB0(s) + 1;
+    u8 *buf = (u8 *) PSJS_Malloc(n);
+    for (s32 i = 0; i < n; i++) buf[i] = (u8) s[i];
+    return buf;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170850);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170854);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170858);
+
+INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017085C);
+
+extern "C" char *func_00031FA4(s32);
+
+extern "C" void func_0003200C(s32 arg0) {
+    char *s = func_00031FA4(arg0);
+    sce_paf_private_printf("%s", s);
+    ::PSJS_Free(s);
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F9B4);
+
+s32 _Z11PSJS_Mallocj(u32 arg0) {
+    return func_00027D60((s32) arg0);
+}
+
+s32 _Z9PSJS_FreePv(void *arg0) {
+    return _ZN8PSJSHeap12private_freeEPv(arg0);
+}
+
+void func_00032A0C(s32 arg0) {
+    func_000331AC();
+}
+
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx) {
+    PSJSValueImpl *r = 0;
+    u8 *pool = *(u8 **) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+    }
+    return r;
+}
+
+s32 func_00030334(s32 *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = *arg0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = func_000331AC(temp_v0 + 8);
+        var_v1 = temp_v0_2;
+        if (temp_v0_2 != 0) {
+            M2C_FIELD(temp_v0_2, s32 *, 4) = arg1;
+        }
+    }
+    return var_v1;
+}
+
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, bool b) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        if (r != 0) {
+            r->type = 2;
+            r->b = b;
+        }
+    }
+    return r;
+}
+
+s32 PSJSValueImpl::NewFromPool(PSJSContext const& cxxp1, int cxxp2) {
+    s32 *arg0 = (s32 *) &cxxp1;
+    s32 arg1 = (s32) cxxp2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = *arg0;
+    if (temp_v0 != 0) {
+        temp_v0_2 = func_000331AC(temp_v0 + (8 + LAYOUT_282_P8));
+        var_v1 = temp_v0_2;
+        if (temp_v0_2 != 0) {
+            M2C_FIELD(var_v1, s32 *, 4) = 3;
+            M2C_FIELD(var_v1, s32 *, 8) = arg1;
+        }
+    }
+    return var_v1;
+}
+
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, float f) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        if (r != 0) {
+            r->type = 4;
+            r->f = f;
+        }
+    }
+    return r;
+}
+
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, psjsstring const &s) {
+    PSJSValueImpl *v = 0;
+    s32 c = *(s32 *) &ctx;
+
+    if (c != 0) {
+        v = (PSJSValueImpl *) func_000331AC(c + 8);
+        if (v != 0) {
+            v->str = new (func_00031D30(4)) psjsstring(s);
+            v->type = 8;
+        }
+    }
+    return v;
+}
+
+PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *obj) {
+    PSJSValueImpl *r = 0;
+    s32 pool = *(s32 *) &ctx;
+
+    if (pool != 0) {
+        r = (PSJSValueImpl *) func_000331AC(pool + 8);
+        if (r != 0) {
+            r->obj = obj;
+            if (obj != 0) {
+                s32 n = obj->unk4;
+                r->type = 9;
+                obj->unk4 = n + 1;
+            }
+        }
+    } else if (obj != 0 && obj->unk4 <= 0) {
+        delete obj;
+    }
+    return r;
+}
+
+extern "C" s32 x30598(s32 **ctx, s32 *src) __asm__("func_00030598");
+
+extern "C" s32 x30598(s32 **ctx, s32 *src) {
+    s32 *dst = 0;
+    if (*ctx != 0) {
+        dst = (s32 *)func_000331AC((s32)*ctx + 8);
+        if (dst != 0) {
+        dst[1] = src[1];
+        switch (src[1]) {
+        case 2:
+            *(u8 *)(dst + 2) = *(u8 *)(src + 2);
+            break;
+        case 3:
+            dst[2] = src[2];
+            break;
+        case 4:
+            *(float *)(dst + 2) = *(float *)(src + 2);
+            break;
+        case 8: {
+            s32 *t = func_00031D30(4);
+            s32 *p = **(s32 ***)(src + 2);
+            *(s32 **)t = p;
+            if (p != 0) ++*p;
+            dst[2] = (s32)t;
+            break;
+        }
+        case 9: {
+            s32 *p;
+            dst[2] = src[2];
+            p = (s32 *)src[2];
+            if (p == 0) dst[1] = 0;
+            else ++p[1];
+            break;
+        }
+        default:
+            break;
+        }
+        }
+    }
+    return (s32)dst;
+}
+
+extern "C" void func_0003068C(int *);
+
+extern "C" void func_0003068C(int *v) {
+    int t = v[1];
+    if (t == 8) {
+        int *s = (int *) v[2];
+        if (s) {
+            register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
+            if (im) ((psjsstring_impl *)(im))->DecRef();
+            func_00031D4C((void *) s);
+        }
+    } else if (t == 9) {
+        register int *o __asm__("$4") = (int *) v[2]; /* stand-in */
+        if (o) {
+            int c = o[1] - 1;
+            o[1] = c;
+            if (c <= 0) {
+                register int *vt __asm__("$3") = (int *) o[0]; /* stand-in */
+                ((void (*)(void *)) vt[1])(o);
+            }
+        }
+    }
+}
+
+void func_00030728(PSJSValueImpl *v) {
+    switch (v->type) {
+    case 8: {
+        psjsstring *s = v->str;
+        if (s) {
+            s->~psjsstring();
+            func_00031D4C((void *) s);
+        }
+        break;
+    }
+    case 9:
+        if (v->obj) {
+            v->obj->DecRef();
+        }
+        break;
+    }
+}
+
+int PSJSValueImpl::DecRef() {
+    if (--refCount <= 0) {
+        if (unkC != 0) {
+            func_00030A94(unkC, this);
+        } else {
+            func_00030728(this);
+            operator delete(this);
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030828);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_000330B8);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_000331AC);
+
+INCLUDE_ASM("nonmatchings/paf_02CCB4", func_00030A94);
+
+struct N_30474 { int a; int b; int c; int d; N_30474 *next; };
+struct P_30474 { int tag; N_30474 n[100]; };
+extern "C" void func_00030B58(P_30474 *p, int a5, int a6, N_30474 **a7);
+
+void func_00030B58(P_30474 *p, int a5, int a6, N_30474 **a7) {
+    N_30474 *n;
+    int i;
+    p->tag = a6;
+    n = p->n;
+    i = 99;
+    do {
+        i--;
+        n->a = 0;
+        n->b = 0;
+        n->d = 0;
+        n->next = 0;
+        n++;
+    } while (i != -1);
+    __asm__("" : "+r"(p)); /* stand-in */
+    N_30474 *head = *a7;
+    n = &p->n[99];
+    i = 99;
+    do {
+        i--;
+        n->next = head;
+        head = n;
+        n->d = a5;
+        n--;
+    } while (i >= 0);
+    *a7 = p->n;
+}
+
+extern "C" void func_00033348(P_30474 *p, int a5, int a6, N_30474 **a7);
+
+void func_00033348(P_30474 *p, int a5, int a6, N_30474 **a7) {
+    N_30474 *n;
+    int i;
+    p->tag = a6;
+    n = p->n;
+    i = 99;
+    do {
+        i--;
+        n->a = 0;
+        n->b = 0;
+        n->d = 0;
+        n->next = 0;
+        n++;
+    } while (i != -1);
+    __asm__("" : "+r"(p)); /* stand-in */
+    N_30474 *head = *a7;
+    n = &p->n[99];
+    i = 99;
+    do {
+        i--;
+        n->next = head;
+        head = n;
+        n->d = a5;
+        n--;
+    } while (i >= 0);
+    *a7 = p->n;
+}
+
+void PSJSValue::operator=(PSJSValue const &o) {
+    if (impl != o.impl) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = o.impl;
+        if (impl != 0) {
+            impl->refCount++;
+        }
+    }
+}
+
+void PSJSValue::operator=(PSJSValueImpl *v) {
+    if (impl != v) {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+        impl = v;
+        if (v != 0) {
+            v->refCount++;
+        }
+    }
+}
+#endif

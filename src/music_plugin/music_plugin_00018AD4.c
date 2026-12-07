@@ -12,8 +12,4 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 INCLUDE_ASM("nonmatchings/music_plugin_00018AD4", func_00018AD4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00018AD4", func_00018CB4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00018AD4", func_00018DDC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00018AD4", func_00018F50);
 #endif
