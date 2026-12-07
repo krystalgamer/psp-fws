@@ -139,7 +139,30 @@ SceGmoBone *func_00153890( SceGmoBone *bone, int flags )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00153B18);
 
+#if FW_VERSION == 100
+void func_00153FA4( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return ;
+ func_0015383C( bone->m_initial ) ;
+ bone->m_initial = 0 ;
+ func_00151E1C( bone->m_draw_parts ) ;
+ func_00151E1C( bone->m_morph_weights ) ;
+ func_00151E1C( bone->m_blend_bones ) ;
+ func_00151E1C( bone->m_blend_offsets ) ;
+ func_00151E1C( bone->m_extra ) ;
+ bone->m_draw_parts = 0 ;
+ bone->m_morph_weights = 0 ;
+ bone->m_blend_bones = 0 ;
+ bone->m_blend_offsets = 0 ;
+ bone->m_n_draw_parts = 0 ;
+ bone->m_n_morph_weights = 0 ;
+ bone->m_n_blend_bones = 0 ;
+ bone->m_n_blend_offsets = 0 ;
+ bone->m_extra = 0 ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00153FA4);
+#endif
 
 void func_00154020( SceGmoBone *bone, SceGmoModel *model )
 {
@@ -196,13 +219,52 @@ void func_00110C60(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110C60);
 #endif
 
+#if FW_VERSION == 100
+SceGmoModel *func_00154584( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return 0 ;
+ return (SceGmoModel *)sceGmoBaseGetParent( &( bone->m_base ) ) ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154584);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154598);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110D5C);
+#if FW_VERSION == 100
+typedef struct {
+ int w[ 8 ] ;
+} BoneExtra ;
 
+void func_00110D5C( SceGmoBone *bone, const void *src )
+{
+ if ( bone == 0 ) return ;
+ if ( src == 0 ) {
+  func_00151E1C( bone->m_extra ) ;
+  bone->m_extra = 0 ;
+  return ;
+ }
+ void *dst = bone->m_extra ;
+ if ( dst == 0 ) {
+  dst = func_00151DB4( 0x20 ) ;
+  if ( dst == 0 ) return ;
+  bone->m_extra = dst ;
+ }
+ *(BoneExtra *)dst = *(const BoneExtra *)src ;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110D5C);
+#endif
+
+#if FW_VERSION == 100
+void *func_00110E08( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return 0 ;
+ return bone->m_extra ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00110E08);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00154718);
 

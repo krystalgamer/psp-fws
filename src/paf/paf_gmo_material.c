@@ -54,7 +54,7 @@ enum {
 SceGmoMaterial *func_001563B8( SceGmoChunk *chunk );
 _Bool func_001566A4( SceGmoMaterial *material, SceGmoChunk *chunk );
 void func_00156A00( SceGmoMaterial *material );
-int sceGmoMaterialActivate( SceGmoMaterial *material, SceGmoModel *model, int index );
+int func_00156A94( SceGmoMaterial *material, SceGmoModel *model, int index );
 void func_00156AE4( SceGmoMaterial *material, int type, int idx, const float *val, int cnt, float weight );
 void func_00158338( SceGmoMaterial *material, SceGmoModel *parent );
 SceGmoModel *func_00158358( SceGmoMaterial *material );
@@ -62,7 +62,7 @@ int sceGmoMaterialGetLayerCount( SceGmoMaterial *material );
 void func_00156DA8( SceGmoMaterial *material );
 SceGmoLayer *func_001572EC( SceGmoChunk *chunk );
 _Bool func_00157550( SceGmoLayer *layer, SceGmoChunk *chunk );
-int sceGmoLayerActivate( SceGmoLayer *layer, SceGmoModel *model, SceGmoMaterial *material );
+int func_00157718( SceGmoLayer *layer, SceGmoModel *model, SceGmoMaterial *material );
 _Bool func_00157950( SceGmoLayer *layer );
 vec4 *func_00157A38( vec4 *dst, unsigned int src );
 unsigned int func_00157B30( const vec4 *src );
@@ -158,7 +158,20 @@ SceGmoMaterial *func_001564F4( SceGmoMaterial *material, int flags )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_001566A4);
 
-INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156A00);
+void func_001573F8( SceGmoLayer *layer );
+
+void func_00156A00( SceGmoMaterial *material )
+{
+ if ( material == 0 ) return ;
+
+ func_001564A0( material->m_initial ) ;
+ material->m_initial = 0 ;
+
+ { int i ; for ( i = 0 ; i < material->m_n_layers ; i ++ ) {
+  func_001573F8( material->m_layers[ i ] ) ;
+ } }
+ material->m_n_layers = 0 ;
+}
 
 void func_00156A74( SceGmoMaterial *material, SceGmoModel *model )
 {
