@@ -9,7 +9,30 @@ INCLUDE_ASM("nonmatchings/pafmini_100_stdio", sce_paf_private_fread);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_stdio", sce_paf_private_fwrite);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_stdio", sce_paf_private_fclose);
+struct PafFile_close {
+    s32 flags;
+    s32 fd;
+};
+
+extern "C" s32 sce_paf_private_fclose(s32 fh) {
+    PafFile_close *f = (PafFile_close *)fh;
+    int ret = -1;
+    if (f && f->flags) {
+        ret = 0;
+        if ((f->flags & 0xFF) != 2) {
+            int fd = f->fd;
+            ret = -1;
+            if (fd >= 0) {
+                sceIoClose(fd);
+                ret = 0;
+                fd = -1;
+                f->fd = fd;
+            }
+            f->flags = 0;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_stdio", sce_paf_private_fseek);
 
