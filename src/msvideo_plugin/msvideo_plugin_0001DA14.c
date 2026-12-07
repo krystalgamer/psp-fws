@@ -280,7 +280,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002564C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00025BF4(s32, s32);
+extern "C" void *func_00025BF4(s32, s32);
 extern "C" s32 func_00025708(s32);
 extern "C" s32 func_00025708(s32 arg0) {
     s32 x;
@@ -448,7 +448,51 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000645F8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_00064630);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000487AC);
+
+struct Node_25BF4 {
+    void *v;
+    Node_25BF4 *next;
+};
+struct List_25BF4 {
+    void *vptr;
+    s32 count;
+    Node_25BF4 *head;
+};
+extern const char D_000487AC[];
+
+extern "C" void *func_00025BF4(s32 self_, s32 i) {
+    List_25BF4 *self = (List_25BF4 *) self_;
+    if (i < 0 || i >= self->count) {
+        func_000267E4((s32) D_000487AC, (s32) &D_000645F8, 0x53, (s32) &D_00064630);
+        return 0;
+    }
+    Node_25BF4 *n = self->head;
+    Node_25BF4 *c = n->next;
+    Node_25BF4 *p = n;
+    void *v;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        self->head = c;
+    } else {
+        i--;
+        while (i > 0) {
+            i--;
+            p = c;
+            c = c->next;
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    self->count--;
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025BF4);
+#endif
 
 s32 func_00025CC4(s32 arg0, s32 arg1) {
     s32 p;
@@ -518,7 +562,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000646AC);
 #if FW_VERSION == 100
 extern "C" s32 sceKernelWaitThreadEnd(s32, s32);
 extern "C" s32 sceKernelDeleteThread(s32);
-extern "C" void func_0002667C(s32, s32);
+extern "C" void *func_0002667C(s32, s32);
 extern s32 D_0006471C[];
 extern "C" s32 func_00025F58(s32 arg0) {
     s32 x;
@@ -568,7 +612,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_00025FF0);
 
 #if FW_VERSION == 100
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
-extern "C" void func_0002667C(s32, s32);
+extern "C" void *func_0002667C(s32, s32);
 extern s32 D_0006471C[];
 extern "C" s32 func_000260B8(s32 arg0) {
     s32 x;
@@ -823,7 +867,42 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000648AC);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_000648E4);
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001DA14", D_00048A58);
+
+extern const char D_00048A58[];
+
+extern "C" void *func_0002667C(s32 self_, s32 i) {
+    List_25BF4 *self = (List_25BF4 *) self_;
+    if (i < 0 || i >= self->count) {
+        func_000267E4((s32) D_00048A58, (s32) &D_000648AC, 0x53, (s32) &D_000648E4);
+        return 0;
+    }
+    Node_25BF4 *n = self->head;
+    Node_25BF4 *c = n->next;
+    Node_25BF4 *p = n;
+    void *v;
+    if (i == 0) {
+        v = n->v;
+        delete n;
+        self->head = c;
+    } else {
+        i--;
+        while (i > 0) {
+            i--;
+            p = c;
+            c = c->next;
+        }
+        v = c->v;
+        p->next = c->next;
+        delete c;
+    }
+    self->count--;
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001DA14", func_0002667C);
+#endif
 
 s32 func_0002674C(s32 arg0, s32 arg1) {
     s32 p;
