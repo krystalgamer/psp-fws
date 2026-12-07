@@ -377,9 +377,41 @@ void func_0003424C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" extern M2C_UNK D_00049100;
+
+struct Obj_00049100 {
+    void *vt;
+    Cx_00064AD8 m04;
+    u8 p10[0x18 - 0x04 - sizeof(Cx_00064AD8)];
+    Cx_00064AD8 m18;
+    u8 p24[0x2C - 0x18 - sizeof(Cx_00064AD8)];
+    Cx_00064AD8 m2C;
+    u8 p38[0x40 - 0x2C - sizeof(Cx_00064AD8)];
+    Cx_00064AD8 m40;
+};
+
+extern "C" void func_00034268(Obj_00049100 *self) {
+    self->vt = &D_00049100;
+    self->m40.Cx_00064AD8::~Cx_00064AD8();
+    self->m2C.Cx_00064AD8::~Cx_00064AD8();
+    self->m18.Cx_00064AD8::~Cx_00064AD8();
+    self->m04.Cx_00064AD8::~Cx_00064AD8();
+}
+
+extern "C" void func_0003432C(Obj_00049100 *self) {
+    self->vt = &D_00049100;
+    self->m40.Cx_00064AD8::~Cx_00064AD8();
+    self->m2C.Cx_00064AD8::~Cx_00064AD8();
+    self->m18.Cx_00064AD8::~Cx_00064AD8();
+    self->m04.Cx_00064AD8::~Cx_00064AD8();
+    ::operator delete(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034268);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0003432C);
+#endif
 #endif
 
 #if FW_VERSION == 103
