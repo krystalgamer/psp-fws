@@ -240,11 +240,161 @@ bool PSJSValue::ToBool() const {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126C90);
+extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx);
+extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx);
 
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126CB8);
+extern "C" PSJSValue func_00031F70(const PSJSValue *self, const PSJSContext &ctx) {
+    PSJSValueImpl *v = self->impl;
+    PSJSObject *o;
+    PSJSValueImpl *r;
 
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126CE0);
+    if (v == 0) {
+        r = PSJSValueImpl::NewFromPool(ctx);
+    } else {
+        switch (v->type) {
+        case 2:
+            o = new Class_00126230(ctx, self->impl->b);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 3:
+            o = new Class_0016FFC0(ctx, self->impl->i);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 4:
+            o = new Class_0016FE50(ctx, 0, self->impl->f);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 5:
+            o = new Class_0016FE50(ctx, 1, 0.0f);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 6:
+            o = new Class_0016FE50(ctx, 2, 0.0f);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 7:
+            o = new Class_0016FE50(ctx, 3, 0.0f);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 8:
+            o = new Class_00170818(ctx, (s32 **) self->impl->i);
+            r = PSJSValueImpl::NewFromPool(ctx, o);
+            break;
+        case 9:
+            return PSJSValue(v);
+        default:
+            r = PSJSValueImpl::NewFromPool(ctx);
+            break;
+        }
+    }
+    return PSJSValue(r);
+}
+
+extern "C" PSJSValue func_00032134(const PSJSValue *self, const PSJSContext &ctx) {
+    PSJSValueImpl *v = self->impl;
+    PSJSValueImpl *r;
+
+    if (v == 0) {
+        r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 5);
+    } else {
+        switch (v->type) {
+        case 1:
+            r = PSJSValueImpl::NewFromPool(ctx, 0);
+            break;
+        case 2:
+            r = PSJSValueImpl::NewFromPool(ctx, v->b ? 1 : 0);
+            break;
+        case 3: case 4: case 5: case 6: case 7:
+            return PSJSValue(v);
+        case 8: {
+            int iv;
+            float fv;
+            int t = func_00033468(self, &iv, &fv);
+            switch (t) {
+            case 4:
+                r = PSJSValueImpl::NewFromPool(ctx, fv);
+                break;
+            case 3:
+                r = PSJSValueImpl::NewFromPool(ctx, iv);
+                break;
+            case 6:
+                r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 6);
+                break;
+            case 7:
+                r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 7);
+                break;
+            default:
+                r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 5);
+                break;
+            }
+            break;
+        }
+        case 9: {
+            PSJSValue tmp;
+            func_00033CF8(&tmp, self);
+            return func_00032134(&tmp, ctx);
+        }
+        default:
+            r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 5);
+            break;
+        }
+    }
+    return PSJSValue(r);
+}
+
+
+extern "C" PSJSValue func_00034D44(const PSJSValue *self, const PSJSContext &ctx) {
+    PSJSValueImpl *v = self->impl;
+    PSJSValueImpl *r;
+
+    if (v == 0 || (unsigned) v->type > 9) {
+        r = PSJSValueImpl::NewFromPool(ctx, 0);
+    } else {
+        switch (v->type) {
+        case 2:
+            r = PSJSValueImpl::NewFromPool(ctx, v->b ? 1 : 0);
+            break;
+        case 3: case 6: case 7:
+            return PSJSValue(v);
+        case 4:
+            r = PSJSValueImpl::NewFromPool(ctx, (int) v->f);
+            break;
+        case 8: {
+            int iv;
+            float fv;
+            int t = func_00033468(self, &iv, &fv);
+            switch (t) {
+            case 4:
+                r = PSJSValueImpl::NewFromPool(ctx, (int) fv);
+                break;
+            case 3:
+                r = PSJSValueImpl::NewFromPool(ctx, iv);
+                break;
+            case 6:
+                r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 6);
+                break;
+            case 7:
+                r = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 7);
+                break;
+            default:
+                r = PSJSValueImpl::NewFromPool(ctx, 0);
+                break;
+            }
+            break;
+        }
+        case 9: {
+            PSJSValue tmp;
+            func_00033CF8(&tmp, self);
+            return func_00034D44(&tmp, ctx);
+        }
+        default:
+            r = PSJSValueImpl::NewFromPool(ctx, 0);
+            break;
+        }
+    }
+    return PSJSValue(r);
+}
+
 
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D08);
 
@@ -253,12 +403,6 @@ INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D30);
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D34);
 
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D38);
-
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_00031F70);
-
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_00032134);
-
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_00034D44);
 
 INCLUDE_ASM("nonmatchings/paf_030CD4", func_00032428);
 
