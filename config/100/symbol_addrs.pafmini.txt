@@ -3290,3 +3290,7 @@ _ZN14Class_000FE160C2EPci = 0x000150A4; // type:func
 _ZN14Class_000FE160C1EPci = 0x000150F4; // type:func
 _ZN14Class_000FE988C2ERK11PSJSContext = 0x00025A28; // type:func
 _ZN14Class_000FE988C1ERK11PSJSContext = 0x00025A58; // type:func
+_ZN14Class_000FDE10C2EPci = 0x00010CE8; // type:func
+_ZN14Class_000FDE10C1EPci = 0x00010E64; // type:func
+_ZN14Class_000FE128C2EPci = 0x000155C8; // type:func
+_ZN14Class_000FE128C1EPci = 0x00015714; // type:func

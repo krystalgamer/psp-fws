@@ -33,7 +33,24 @@ s32 scePaf_1232B7A3(struct Unk_scePaf_1232B7A3_0 *arg0, s32 arg1, s32 arg2) {
     return var_a3;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00078678(void *, s32);
+
+extern "C" s32 func_0006A528(struct Unk_scePaf_B9BE69FD_0 *arg0, s32 arg1) {
+    s32 var_a2;
+    void *temp_v0;
+
+    var_a2 = -1;
+    temp_v0 = arg0->unk1E8;
+    if (temp_v0 != NULL) {
+        arg0->unk334 = 1;
+        var_a2 = func_00078678(temp_v0, arg1);
+    }
+    return var_a2;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006A528);
+#endif
 
 int paf::PhText::EraseText(unsigned int pos, unsigned int len) {
     int r = -1;

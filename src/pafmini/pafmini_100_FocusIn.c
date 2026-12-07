@@ -1836,7 +1836,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_000D9EC0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_000D9EC4);
 
-INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_000D9EC8);
+struct K8E568 { float v; };
+extern "C" const K8E568 D_000D9EC8 = {0.5f};
 
 INCLUDE_RODATA("nonmatchings/pafmini_100_FocusIn", D_00106FFC);
 
@@ -1941,7 +1942,20 @@ extern "C" void c_00077BAC(void) __asm__("func_00077CFC");
 extern "C" void func_00077BAC(char *p, float x);
 extern "C" void func_00077BAC(char *p, float x) { *(float *)(p + 0xE64) = x; c_00077BAC(); }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0008E568);
+extern "C" void func_0008E568(void *s) {
+    char *self = (char *) s;
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xE68);
+    if (fl & 1) *(float *) (self + 0xE70) = sz.x * D_000D9EC8.v;
+    else if (fl & 2) *(float *) (self + 0xE70) = -sz.x * D_000D9EC8.v;
+    if (fl & 0x20) *(float *) (self + 0xE74) = sz.y * D_000D9EC8.v;
+    else if (fl & 0x10) *(float *) (self + 0xE74) = -sz.y * D_000D9EC8.v;
+    if (fl & 0x200) *(float *) (self + 0xE78) = sz.z * D_000D9EC8.v;
+    else if (fl & 0x100) *(float *) (self + 0xE78) = -sz.z * D_000D9EC8.v;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077CFC);
 
