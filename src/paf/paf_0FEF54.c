@@ -177,7 +177,15 @@ s32 h0FFAA8(char *self, s32 n) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFAA8);
 #endif
 
+#if FW_VERSION == 100
+void func_000FFB04(s32 self) {
+    u8 *o = (u8 *)self;
+    if (o[0x24]) func_000FFB44(self);
+    o[0x24] = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB04);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFB44);
 
