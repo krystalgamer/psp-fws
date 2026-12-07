@@ -8,7 +8,54 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_078838", func_00078838_v100);
+struct PhListGrpWrap_78838 {
+    PhListGroup *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    inline u32 size() const { return (u32) count; }
+};
+
+#define PHL_GR (*(PafArray<PhListGroup> *) (self + 0x6B8))
+#define PHL_GW (*(PhListGrpWrap_78838 *) (self + 0x6B8))
+
+extern "C" s32 func_00078838_v100(s32 self_, s32 arg1, s32 id) {
+    char *self = (char *) self_;
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (*(s32 *) (self + 0x33C) + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL_GR.count && k < PHL_GR[grp].items.count) {
+            u8 *w = PHL_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
+            }
+            return ret;
+        }
+    }
+    if (idx == 3) {
+        for (u32 i = 0; i < PHL_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL_GR[i].items.count; j++) {
+                u8 *w = PHL_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x2C](w, arg1, 0);
+            }
+        }
+        return ret;
+    }
+    return ((s32 (*)(void *, s32, s32)) scePaf_DB230BE1)(self, arg1, id);
+}
+
+#undef PHL_GR
+#undef PHL_GW
 
 INCLUDE_ASM("nonmatchings/pafmini_078838", _ZN3paf6PhList12SetShowStateEii);
 
