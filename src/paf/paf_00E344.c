@@ -262,9 +262,8 @@ paf::Module::~Module() {
 }
 
 extern s32 D_00138F30;
-extern "C" void dS1p(s32 arg0) __asm__("scePaf_78219D10");
 
-extern "C" void dS1p(s32 arg0) {
+void scePaf_78219D10(s32 arg0) {
     D_00138F30 = arg0;
 }
 
@@ -317,14 +316,15 @@ s32 *func_0000FCC0(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-extern "C" void hFA90(s32 *, s32, s32 *) __asm__("func_0000FA90");
+struct It_0000FA90 { void *n; It_0000FA90(void *p) : n(p) {} It_0000FA90(const It_0000FA90 &o) : n(o.n) {} };
+struct Pr_0000FA90 { It_0000FA90 first; bool second; Pr_0000FA90(const It_0000FA90 &a, const bool &b) : first(a), second(b) {} Pr_0000FA90(const Pr_0000FA90 &o) : first(o.first), second(o.second) {} };
+extern "C" Pr_0000FA90 func_0000FA90(void *, void *);
 extern "C" s32 func_0000F8E8(s32 a0, s32 a1);
 
 extern "C" s32 func_0000F8E8(s32 a0, s32 a1) {
     s32 sp0[4];
     s32 sp10[4];
     s32 sp20[8];
-    s32 sp40[4];
     s32 q;
     s32 t;
     func_0000FCC0(sp0, a0, a1);
@@ -335,8 +335,8 @@ extern "C" s32 func_0000F8E8(s32 a0, s32 a1) {
         sp20[0] = (s32) &D_001ABCF0;
         sp20[1] = 0;
         func_00002AE4(sp20, a1);
-        hFA90(sp40, a0, sp20);
-        q = sp40[0];
+        Pr_0000FA90 pr = func_0000FA90((void *) a0, sp20);
+        q = (s32) pr.first.n;
         q += 0x18;
         ((void(*)(s32 *))func_00001DB4)(sp20);
     }
@@ -355,8 +355,6 @@ extern "C" void func_0000FD60(s32 a, s32 b) {
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FDDC);
 
-struct It_0000FA90 { void *n; It_0000FA90(void *p) : n(p) {} It_0000FA90(const It_0000FA90 &o) : n(o.n) {} };
-struct Pr_0000FA90 { It_0000FA90 first; bool second; Pr_0000FA90(const It_0000FA90 &a, const bool &b) : first(a), second(b) {} Pr_0000FA90(const Pr_0000FA90 &o) : first(o.first), second(o.second) {} };
 extern "C" void *func_0000FC2C(void *, void *, bool *);
 
 extern "C" Pr_0000FA90 func_0000FA90(void *t, void *k) {
