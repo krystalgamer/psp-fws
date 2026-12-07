@@ -142,7 +142,38 @@ PhRootDir::PhRootDir(Str_0000389C p) : PhDirBase(p) {
     dcim = new PhDcimDir(dir);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001E778);
+/* a DCF folder name "NNNXXXXX" (NNN = 100..999) */
+// symbol: func_0001E778
+extern "C" s32 func_0001E778(const char *name);
+
+extern "C" s32 func_0001E778(const char *name) {
+    s32 i;
+    s32 n;
+
+    if (name[0] == '.') {
+        return 0;
+    }
+    if (sce_paf_private_strlen((s32) name) != 8) {
+        return 0;
+    }
+    n = 0;
+    for (i = 0; i < 3; i++) {
+        if (!PH_ISDIGIT((u8) name[i])) {
+            return 0;
+        }
+        n *= 10;
+        n += name[i] - '0';
+    }
+    if (n >= 100 && n <= 999) {
+        for (s32 j = 3; j < 8; j++) {
+            if (!PH_ISUPPER((u8) name[j]) && !PH_ISDIGIT((u8) name[j]) && name[j] != '_') {
+                return 0;
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", _ZN9PhDcimDirC2E12Str_0000389C);
 
