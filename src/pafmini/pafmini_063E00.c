@@ -76,7 +76,15 @@ extern "C" char **func_0004D1D0(char **self) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0004D22C);
+struct VecU16_0004D22C { u16 *d; u32 n; };
+
+extern "C" u16 func_0004D22C(VecU16_0004D22C *v, u32 i, s32 *lock) {
+    u16 r;
+    sceKernelWaitSema(lock[0], 1, 0);
+    r = i < v->n ? *(u16 *) ((u8 *) v->d + (i << 1)) : 0;
+    sceKernelSignalSema(lock[0], 1);
+    return r;
+}
 
 s32 func_00064054(s32 arg0) {
     s32 var_a0;

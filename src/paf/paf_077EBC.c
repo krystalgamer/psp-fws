@@ -83,7 +83,15 @@ void func_000D1910(void *arg0) {
     *temp_v0 = temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D196C);
+struct VecU16_000D196C { u16 *d; u32 n; };
+
+extern "C" u16 func_000D196C(VecU16_000D196C *v, u32 i, s32 *lock) {
+    u16 r;
+    sceKernelWaitSema(lock[0], 1, 0);
+    r = i < v->n ? *(u16 *) ((u8 *) v->d + (i << 1)) : 0;
+    sceKernelSignalSema(lock[0], 1);
+    return r;
+}
 
 s32 func_00078110(s32 arg0) {
     s32 var_a0;
