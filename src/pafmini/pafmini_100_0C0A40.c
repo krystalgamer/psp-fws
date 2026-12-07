@@ -493,7 +493,16 @@ extern "C" u16 *func_000F37AC(u16 *d, const u16 *s, int n) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000C34F0);
+extern "C" u16 *func_000C34F0(u16 *d, u16 c, int n) {
+    int bytes = n * 2;
+    if (d != 0) {
+        if (c == 0 && (((int)d | bytes) & 3) == 0) return (u16 *)func_000C20F0(d, 0, bytes);
+        u16 *p = d;
+        int i = n;
+        while (i > 0) { i--; *p++ = c; }
+    }
+    return d;
+}
 
 void func_000F388C(u32 *arg0) {
     *arg0 = sceIoOpen(&D_0010CD84, 3, 0);

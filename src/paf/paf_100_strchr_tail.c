@@ -483,7 +483,17 @@ extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151CC0);
+extern "C" void *func_001508C0(void *d, int c, int n);
+extern "C" u16 *func_00151CC0(u16 *d, u16 c, int n) {
+    int bytes = n * 2;
+    if (d != 0) {
+        if (c == 0 && (((int)d | bytes) & 3) == 0) return (u16 *)func_001508C0(d, 0, bytes);
+        u16 *p = d;
+        int i = n;
+        while (i > 0) { i--; *p++ = c; }
+    }
+    return d;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010E33C);
 
