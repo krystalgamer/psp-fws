@@ -213,7 +213,18 @@ void func_0005091C(void) {
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00050924);
 
+#if FW_VERSION == 100
+extern s32 D_00138F60;
+extern const char D_00127160[0x14] = "ScePafMutex";
+void func_00051204(s32 initialize_p, s32 priority) {
+    if (priority == 0xFFFF && initialize_p == 1)
+        D_00138F60 = sceKernelCreateSema((void *)D_00127160, 0x100, 1, 1, 0);
+    if (priority == 0xFFFF && initialize_p == 0)
+        sceKernelDeleteSema(D_00138F60);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00051204);
+#endif
 
 void func_00051290(void) {
     func_00051204(1, 0xFFFF);
