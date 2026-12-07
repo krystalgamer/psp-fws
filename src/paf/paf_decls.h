@@ -8089,7 +8089,11 @@ s32 func_00027D40(s32, s32);
 s32 func_00027D60(s32);
 #endif
 s32 func_00027E50(s32, s32);
+#if FW_VERSION == 100
+void func_00027F68(s32, s32);
+#else
 s32 func_00027F68(s32, s32);
+#endif
 s32 func_00028190(s32 arg0, s32 arg1);
 M2C_UNK *func_000281D8(void);
 s32 func_00028C24(s32 arg0, s32 arg1);
