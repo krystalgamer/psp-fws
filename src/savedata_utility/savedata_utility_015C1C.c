@@ -356,7 +356,27 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D2Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D2Ev);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+union VListIterU_25348 {
+    VListNode *p;
+    unsigned char b[4];
+};
+
+Class_00025348::~Class_00025348() {
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
+        UnkPolyObj *p = (UnkPolyObj *)((VListIterU_25348 *)&it)->p->value;
+        if (p != NULL) {
+            delete p;
+        }
+    }
+    if (unk40 != NULL) {
+        delete[] unk40;
+        unk40 = NULL;
+    }
+    unk44 = 0;
+    list.Clear();
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D2Ev);
 #endif
 
@@ -368,7 +388,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D1Ev);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION > 100 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D1Ev);
 #endif
 
@@ -380,7 +400,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN16Class_00025348_2D0Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025320D0Ev);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION > 100 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_00025348D0Ev);
 #endif
 

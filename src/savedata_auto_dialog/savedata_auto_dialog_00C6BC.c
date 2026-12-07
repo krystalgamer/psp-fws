@@ -787,11 +787,34 @@ Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     func_0000F678(this, owner, arg2);
 }
 
+#if FW_VERSION == 100
+union VListIterU_20098 {
+    VListNode *p;
+    unsigned char b[4];
+};
+
+Class_00020098::~Class_00020098() {
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
+        UnkPolyObj *p = (UnkPolyObj *)((VListIterU_20098 *)&it)->p->value;
+        if (p != NULL) {
+            delete p;
+        }
+    }
+    Class_00020098Ex *ex = (Class_00020098Ex *)this;
+    if (ex->unk40 != NULL) {
+        delete[] ex->unk40;
+        ex->unk40 = NULL;
+    }
+    ex->unk44 = 0;
+    list.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev);
+#endif
 
 void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;
