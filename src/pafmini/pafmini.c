@@ -4,9 +4,60 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+#if FW_VERSION == 100
+extern "C" void *__deregister_frame_info(const void *begin) __attribute__((weak));
+extern "C" void __register_frame_info(const void *begin, void *object) __attribute__((weak));
+extern "C" void _Jv_RegisterClasses(void *classes) __attribute__((weak));
+extern char D_000D1208[];
+extern char D_000E1584[];
+extern void *D_000D1204[];
+extern void (**D_000E0664)(void);
+extern u8 D_000E1580;
+
+/* crtstuff __do_global_dtors_aux */
+extern "C" void func_00000030(void) {
+    if (D_000E1580) {
+        return;
+    }
+    void (*f)(void);
+    while ((f = *D_000E0664)) {
+        D_000E0664++;
+        f();
+    }
+    if (__deregister_frame_info) {
+        __deregister_frame_info(D_000D1208);
+    }
+    D_000E1580 = 1;
+}
+
+/* crtstuff frame_dummy */
+extern "C" void func_000000B8(void) {
+    if (__register_frame_info) {
+        __register_frame_info(D_000D1208, D_000E1584);
+    }
+    if (D_000D1204[0] && _Jv_RegisterClasses) {
+        _Jv_RegisterClasses(D_000D1204);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00000030);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000000B8);
+#endif
+
+#if FW_VERSION == 100
+struct ViewNode {
+    s32 unk0;
+    s32 type;
+    void *data;
+};
+
+struct ViewNodeHolder {
+    u8 pad0[0xEC];
+    ViewNode *node;
+};
+
+#endif
 
 s32 module_start(void) {
     func_00000000();
@@ -1498,7 +1549,36 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002630);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000026C4);
 
+#if FW_VERSION == 100
+extern "C" void func_00002C40(V_2630 *a, int n);
+struct It_28F0 {
+    E_2630 *p;
+    It_28F0(E_2630 *q) : p(q) {}
+    It_28F0(const It_28F0 &o) : p(o.p) {}
+    int operator-(const It_28F0 &o) const { return p - o.p; }
+    It_28F0 operator+(int n) const { return It_28F0(p + n); }
+};
+extern "C" It_28F0 func_000028F0(V_2630 *a, const It_28F0 &first, const It_28F0 &last) {
+    typedef E_2630 T;
+    It_28F0 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_00002C40(a, a->cap - 10);
+    }
+    return It_28F0(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000028F0);
+#endif
 
 #if FW_VERSION == 100
 struct V_000029F8 { void **d; int n; int cap; };
@@ -1613,7 +1693,35 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002AB8);
 INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00002C40(V_2630 *a, int n) {
+    typedef E_2630 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002C40);
+#endif
 
 #if FW_VERSION < 282
 void *func_00002678(void **arg0) {
@@ -2563,15 +2671,73 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000088E0);
 #endif
 INCLUDE_ASM("nonmatchings/pafmini", func_00008918);
 
+#if FW_VERSION == 100
+void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag) {
+    ViewNodeHolder *v = (ViewNodeHolder *) view;
+    if (flag) {
+        PafDispatchLock lk;
+        s32 table;
+        s32 node;
+        if (PAF_Resource_DOMGetNodeTable(((paf::View *) view)->resource, 0x800, &table) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(table, &node);
+            while (node != 0) {
+                paf::PhWidget *w = (paf::PhWidget *) *func_0000ED54(node);
+                if (w) {
+                    w->PauseAnim(true);
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        u8 *d = (u8 *) ((v->node && v->node->type == 9) ? v->node->data : 0);
+        if (d) {
+            d[0x2C] = 0;
+        }
+    }
+    if (func) {
+        ((void (*)(void *)) func)(arg);
+    }
+}
+
+void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag) {
+    ViewNodeHolder *v = (ViewNodeHolder *) view;
+    if (flag) {
+        PafDispatchLock lk;
+        s32 table;
+        s32 node;
+        if (PAF_Resource_DOMGetNodeTable(((paf::View *) view)->resource, 0x800, &table) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(table, &node);
+            while (node != 0) {
+                paf::PhWidget *w = (paf::PhWidget *) *func_0000ED54(node);
+                if (w) {
+                    w->StartAnim(true);
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        u8 *d = (u8 *) ((v->node && v->node->type == 9) ? v->node->data : 0);
+        if (d) {
+            d[0x2C] = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00008E14);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00008DCC(ViewNodeHolder *item, float t) {
+    void *d = (item->node && item->node->type == 9) ? item->node->data : 0;
+    if (d) {
+        func_00013208(d, t);
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 #endif
 
