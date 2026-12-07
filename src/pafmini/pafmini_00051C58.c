@@ -1499,10 +1499,10 @@ extern "C" void func_00057484(Lsq_00057484 *l, void *x) {
 
 struct E_7510 { float a[2]; };
 struct V_7510 { E_7510 *d; int n; int cap; };
-extern "C" void gr_7510(V_7510 *, int) __asm__("func_000578B0");
+extern "C" void func_000578B0(V_7510 *, int);
 
 extern "C" void func_00057510(V_7510 *v, E_7510 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7510(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000578B0(v, v->cap + 10);
     E_7510 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -1567,7 +1567,35 @@ extern "C" void func_00057818(void *dst, void *src) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057818);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000578B0(V_7510 *a, int n) {
+    typedef E_7510 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000578B0);
+#endif
 
 s32 func_00057978(s32 arg0, s32 arg1) {
     s32 var_v0;
