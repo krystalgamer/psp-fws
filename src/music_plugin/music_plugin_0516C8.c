@@ -3,11 +3,62 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" {
+extern u8 D_00060CE8[];
+extern char D_00060CB8[];
+void _ZN14Class_0005E098C1EPKc(void *, const char *);
+}
+
+struct M516C8 {
+    void *vt;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    u8 f2C[4];
+};
+
+extern "C" void func_000516C8(M516C8 *self) {
+    _ZN14Class_00060D20C2Ev((s32 **) self);
+    self->f28 = -1;
+    self->f18 = -1;
+    self->f14 = -1;
+    self->vt = D_00060CE8;
+    self->f04 = 0;
+    self->f08 = 0;
+    self->f1C = 0;
+    self->f20 = 0;
+    self->f24 = 0;
+    _ZN14Class_0005E098C1EPKc(self->f2C, D_00060CB8);
+}
+
+extern "C" void func_0005172C(M516C8 *self) {
+    _ZN14Class_00060D20C2Ev((s32 **) self);
+    self->f28 = -1;
+    self->f18 = -1;
+    self->f14 = -1;
+    self->vt = D_00060CE8;
+    self->f04 = 0;
+    self->f08 = 0;
+    self->f1C = 0;
+    self->f20 = 0;
+    self->f24 = 0;
+    _ZN14Class_0005E098C1EPKc(self->f2C, D_00060CB8);
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_000516C8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_0005172C);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060C38);
 
 
