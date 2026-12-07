@@ -3118,7 +3118,58 @@ s32 func_0000C7CC(void) {
 INCLUDE_ASM("nonmatchings/paf", func_0000C7CC);
 #endif
 
+#if FW_VERSION == 100
+struct Str_CCAC {
+    char *buf;
+    s32 len;
+    s32 cap;
+};
+
+struct RbLess_CCAC {
+    ~RbLess_CCAC() {}
+    inline bool operator()(const Str_CCAC &a, const Str_CCAC &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_CCAC {
+    RbNode_CCAC *parent;
+    RbNode_CCAC *left;
+    RbNode_CCAC *right;
+    Str_CCAC key;
+    s32 val;
+    s8 red;
+};
+
+struct RbTree_CCAC {
+    RbNode_CCAC *root;
+    s32 count;
+};
+
+extern "C" s32 func_0000CCAC(s32 tree_, s32 key_) {
+    RbTree_CCAC *tree = (RbTree_CCAC *) tree_;
+    const Str_CCAC &key = *(const Str_CCAC *) key_;
+    RbNode_CCAC *n = tree->root;
+    RbLess_CCAC less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CCAC);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000C714);
@@ -3291,7 +3342,27 @@ void func_0000D1C0(s32 arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000D204(s32 tree_, s32 key_) {
+    RbTree_CCAC *tree = (RbTree_CCAC *) tree_;
+    const Str_CCAC &key = *(const Str_CCAC *) key_;
+    RbNode_CCAC *n = tree->root;
+    RbLess_CCAC less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D204);
+#endif
 
 #if FW_VERSION == 100
 void func_0000D2DC(s32 **p) __asm__("func_0000D2DC");

@@ -355,7 +355,58 @@ extern "C" void func_0000FD60(s32 a, s32 b) {
     }
 }
 
+#if FW_VERSION == 100
+struct Str_FDDC {
+    char *buf;
+    s32 len;
+    s32 cap;
+};
+
+struct RbLess_FDDC {
+    ~RbLess_FDDC() {}
+    inline bool operator()(const Str_FDDC &a, const Str_FDDC &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_FDDC {
+    RbNode_FDDC *parent;
+    RbNode_FDDC *left;
+    RbNode_FDDC *right;
+    Str_FDDC key;
+    s32 val;
+    s8 red;
+};
+
+struct RbTree_FDDC {
+    RbNode_FDDC *root;
+    s32 count;
+};
+
+extern "C" s32 func_0000FDDC(s32 tree_, s32 key_) {
+    RbTree_FDDC *tree = (RbTree_FDDC *) tree_;
+    const Str_FDDC &key = *(const Str_FDDC *) key_;
+    RbNode_FDDC *n = tree->root;
+    RbLess_FDDC less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000FDDC);
+#endif
 
 extern "C" void *func_0000FC2C(void *, void *, bool *);
 

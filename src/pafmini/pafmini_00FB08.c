@@ -3823,7 +3823,91 @@ extern "C" int g_0002BC94(int, int) __asm__("func_0002BDD8");
 extern "C" int *func_0002BC94(int *r, int a, int b);
 extern "C" int *func_0002BC94(int *r, int a, int b) { r[0] = g_0002BC94(a, b); return r; }
 
+#if FW_VERSION == 100
+struct Key_2BCCC {
+    psjsname_impl *impl;
+    Key_2BCCC() : impl(0) {}
+    Key_2BCCC(const Key_2BCCC &o) : impl(o.impl) {
+        if (impl != 0) {
+            (*(s32 *) impl)++;
+        }
+    }
+    Key_2BCCC &operator=(const Key_2BCCC &o) {
+        if (impl != o.impl) {
+            if (impl != 0) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != 0) {
+                (*(s32 *) impl)++;
+            }
+        }
+        return *this;
+    }
+    ~Key_2BCCC() {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+    }
+};
+
+struct Val_2BCCC {
+    PSJSValueImpl *impl;
+    Val_2BCCC() : impl(0) {}
+    ~Val_2BCCC() {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+    }
+};
+
+struct Pair_2BCCC {
+    Key_2BCCC key;
+    Val_2BCCC val;
+    Pair_2BCCC(const Key_2BCCC &k) {
+        key = k;
+    }
+};
+
+struct Node_2BCCC {
+    Node_2BCCC *parent;
+    Node_2BCCC *left;
+    Node_2BCCC *right;
+    psjsname_impl *key;
+    PSJSValue val;
+};
+
+struct It_0002BE68 {
+    void *n;
+    It_0002BE68(void *p) : n(p) {}
+    It_0002BE68(const It_0002BE68 &o) : n(o.n) {}
+    bool operator==(const It_0002BE68 &o) const {
+        return n == o.n;
+    }
+};
+
+struct Pr_0002BE68 {
+    It_0002BE68 first;
+    bool second;
+    Pr_0002BE68(const It_0002BE68 &a, const bool &b) : first(a), second(b) {}
+    Pr_0002BE68(const Pr_0002BE68 &o) : first(o.first), second(o.second) {}
+};
+
+extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k);
+extern "C" int *func_0002BE30(int *r, int a, int b);
+
+extern "C" PSJSValue *func_0002BCCC(void *m, const psjsname *key_) {
+    const Key_2BCCC &key = *(const Key_2BCCC *) key_;
+    It_0002BE68 it = ((It_0002BE68 (*)(void *, const void *)) func_0002BE30)(m, &key);
+    if (it == It_0002BE68(0)) {
+        Pair_2BCCC p(key);
+        return &((Node_2BCCC *) func_0002BE68(m, &p).first.n)->val;
+    }
+    return &((Node_2BCCC *) it.n)->val;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002BCCC);
+#endif
 
 extern "C" int g1_0002BD94(int *) __asm__("func_0002BDD8");
 extern "C" void func_0002BD94_s92(int *p) __asm__("func_0002BD94");
@@ -3864,10 +3948,7 @@ extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
 extern "C" int *func_0002BE30(int *r, int a, int b);
 extern "C" int *func_0002BE30(int *r, int a, int b) { r[0] = func_0002BDD8(a, b); return r; }
 
-struct It_0002BE68 { void *n; It_0002BE68(void *p) : n(p) {} It_0002BE68(const It_0002BE68 &o) : n(o.n) {} };
-struct Pr_0002BE68 { It_0002BE68 first; bool second; Pr_0002BE68(const It_0002BE68 &a, const bool &b) : first(a), second(b) {} Pr_0002BE68(const Pr_0002BE68 &o) : first(o.first), second(o.second) {} };
 extern "C" void *ins_0002BE68(void *, void *, bool *) __asm__("func_0002C034");
-extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k);
 
 extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k) {
     bool b;

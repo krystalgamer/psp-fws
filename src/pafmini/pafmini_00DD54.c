@@ -74,6 +74,55 @@ void func_0000DDF4(s32 arg0, s32 arg1) {
         func_0000E138(arg0, temp_v0);
     }
 }
+#elif FW_VERSION == 100
+struct Str_DE70 {
+    char *buf;
+    s32 len;
+    s32 cap;
+};
+
+struct RbLess_DE70 {
+    ~RbLess_DE70() {}
+    inline bool operator()(const Str_DE70 &a, const Str_DE70 &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_DE70 {
+    RbNode_DE70 *parent;
+    RbNode_DE70 *left;
+    RbNode_DE70 *right;
+    Str_DE70 key;
+    s32 val;
+    s8 red;
+};
+
+struct RbTree_DE70 {
+    RbNode_DE70 *root;
+    s32 count;
+};
+
+extern "C" s32 func_0000DE70(s32 tree_, s32 key_) {
+    RbTree_DE70 *tree = (RbTree_DE70 *) tree_;
+    const Str_DE70 &key = *(const Str_DE70 *) key_;
+    RbNode_DE70 *n = tree->root;
+    RbLess_DE70 less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000DE70);
 #endif
