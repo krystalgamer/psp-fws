@@ -4652,7 +4652,57 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000050DC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+int func_0000B2D4(SceHttpConn *con, int sock_id) {
+    void *bio;
+
+    if (*(void **)((u8 *)con + 0x40) != NULL) {
+        if (SSL_reuse(*(void **)((u8 *)con + 0x40)) == 1)
+            return 0;
+        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
+        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
+        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
+        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
+        SSL_free((s32)*(void **)((u8 *)con + 0x40));
+        *(void **)((u8 *)con + 0x40) = NULL;
+    }
+    if (*(void **)((u8 *)con + 0x44) == NULL) {
+        *(void **)((u8 *)con + 0x44) = SSL_CTX_new(SSLv3_client_method());
+        if (*(void **)((u8 *)con + 0x44) == NULL)
+            goto err;
+        SSL_CTX_ctrl(*(void **)((u8 *)con + 0x44), 0x20, 0x2000FFFF, NULL);
+        SSL_CTX_set_verify(*(void **)((u8 *)con + 0x44), 5, NULL);
+        SSL_CTX_set_app_verify_cb(*(void **)((u8 *)con + 0x44), func_0000A094, con);
+        SSL_CTX_set_client_cert_cb(*(void **)((u8 *)con + 0x44), func_0000A67C);
+        sceSsl_lib_D5ABC603(*(void **)((u8 *)con + 0x44), 1);
+    }
+    *(void **)((u8 *)con + 0x40) = SSL_new(*(void **)((u8 *)con + 0x44));
+    if (*(void **)((u8 *)con + 0x40) == NULL)
+        goto err;
+    bio = BIO_new_socket(sock_id, 0);
+    if (bio == NULL)
+        goto err;
+    SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), (M2C_UNK)bio, (M2C_UNK)bio);
+    SSL_set_connect_state(*(void **)((u8 *)con + 0x40));
+    return 0;
+err:
+    if (*(void **)((u8 *)con + 0x40) != NULL) {
+        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
+        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
+        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
+        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
+        SSL_free((s32)*(void **)((u8 *)con + 0x40));
+        *(void **)((u8 *)con + 0x40) = NULL;
+    }
+    if (*(void **)((u8 *)con + 0x44) != NULL) {
+        SSL_CTX_free((s32)*(void **)((u8 *)con + 0x44));
+        *(void **)((u8 *)con + 0x44) = NULL;
+    }
+    return 0x80431075;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B2D4);
+#endif
 #endif
 
 #if FW_VERSION < 150
