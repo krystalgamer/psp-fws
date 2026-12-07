@@ -4,9 +4,46 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION == 100
+extern "C" void *__deregister_frame_info(const void *begin) __attribute__((weak));
+extern "C" void __register_frame_info(const void *begin, void *object) __attribute__((weak));
+extern "C" void _Jv_RegisterClasses(void *classes) __attribute__((weak));
+extern char D_0016E4D0[];
+extern char D_001A4E04[];
+extern void *D_0016E4CC[];
+extern void (**D_001A2DC4)(void);
+extern u8 D_001A4E00;
+
+/* crtstuff __do_global_dtors_aux */
+extern "C" void func_00000030(void) {
+    if (D_001A4E00) {
+        return;
+    }
+    void (*f)(void);
+    while ((f = *D_001A2DC4)) {
+        D_001A2DC4++;
+        f();
+    }
+    if (__deregister_frame_info) {
+        __deregister_frame_info(D_0016E4D0);
+    }
+    D_001A4E00 = 1;
+}
+
+/* crtstuff frame_dummy */
+extern "C" void func_000000B8(void) {
+    if (__register_frame_info) {
+        __register_frame_info(D_0016E4D0, D_001A4E04);
+    }
+    if (D_0016E4CC[0] && _Jv_RegisterClasses) {
+        _Jv_RegisterClasses(D_0016E4CC);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00000030);
 
 INCLUDE_ASM("nonmatchings/paf", func_000000B8);
+#endif
 
 s32 module_start(void) {
     func_00000000();

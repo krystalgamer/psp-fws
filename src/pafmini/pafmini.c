@@ -4,9 +4,60 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
+#if FW_VERSION == 100
+extern "C" void *__deregister_frame_info(const void *begin) __attribute__((weak));
+extern "C" void __register_frame_info(const void *begin, void *object) __attribute__((weak));
+extern "C" void _Jv_RegisterClasses(void *classes) __attribute__((weak));
+extern char D_000D1208[];
+extern char D_000E1584[];
+extern void *D_000D1204[];
+extern void (**D_000E0664)(void);
+extern u8 D_000E1580;
+
+/* crtstuff __do_global_dtors_aux */
+extern "C" void func_00000030(void) {
+    if (D_000E1580) {
+        return;
+    }
+    void (*f)(void);
+    while ((f = *D_000E0664)) {
+        D_000E0664++;
+        f();
+    }
+    if (__deregister_frame_info) {
+        __deregister_frame_info(D_000D1208);
+    }
+    D_000E1580 = 1;
+}
+
+/* crtstuff frame_dummy */
+extern "C" void func_000000B8(void) {
+    if (__register_frame_info) {
+        __register_frame_info(D_000D1208, D_000E1584);
+    }
+    if (D_000D1204[0] && _Jv_RegisterClasses) {
+        _Jv_RegisterClasses(D_000D1204);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00000030);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000000B8);
+#endif
+
+#if FW_VERSION == 100
+struct ViewNode {
+    s32 unk0;
+    s32 type;
+    void *data;
+};
+
+struct ViewNodeHolder {
+    u8 pad0[0xEC];
+    ViewNode *node;
+};
+
+#endif
 
 s32 module_start(void) {
     func_00000000();
@@ -2564,17 +2615,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000088E0);
 INCLUDE_ASM("nonmatchings/pafmini", func_00008918);
 
 #if FW_VERSION == 100
-struct ViewNode {
-    s32 unk0;
-    s32 type;
-    void *data;
-};
-
-struct ViewNodeHolder {
-    u8 pad0[0xEC];
-    ViewNode *node;
-};
-
 void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag) {
     ViewNodeHolder *v = (ViewNodeHolder *) view;
     if (flag) {
