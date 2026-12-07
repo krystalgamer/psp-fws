@@ -2323,7 +2323,7 @@ struct V_AA8C { E_AA8C *d; int n; int cap; };
 extern "C" void func_0005AA8C(V_AA8C *v, E_AA8C *x);
 
 extern "C" void func_0005AA8C(V_AA8C *v, E_AA8C *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_AA8C *,int))func_0005AD94)(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AD94(v, v->cap + 10);
     E_AA8C *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -2419,11 +2419,40 @@ void func_0005AD50(struct Unk_func_0005AD50_0 *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_0005AD94((s32) arg0, temp_v1 - 0xA);
+        func_0005AD94(arg0, temp_v1 - 0xA);
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0005AD94(void *av, int n) {
+    V_AA8C *a = (V_AA8C *) av;
+    typedef E_AA8C T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AD94);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AE7C);
 
