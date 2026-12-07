@@ -537,7 +537,34 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010B33C);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010B438);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0010B918(u8 *self, s32 unused, s32 id) {
+    switch (id) {
+    case 4:
+        if (*(s32 *) (self + 0x280) != 0) {
+            func_000CECE4(*(s32 *) (self + 0x280));
+            *(u8 *) (*(s32 *) (self + 0x280) + 0xC) = 1;
+        }
+        return 0;
+    case 5:
+        if (*(s32 *) (self + 0x284) != 0) {
+            func_000CECE4(*(s32 *) (self + 0x284));
+            *(u8 *) (*(s32 *) (self + 0x284) + 0xC) = 1;
+        }
+        return 0;
+    case 6:
+        if (*(s32 *) (self + 0x288) != 0) {
+            func_000CECE4(*(s32 *) (self + 0x288));
+            *(u8 *) (*(s32 *) (self + 0x288) + 0xC) = 1;
+        }
+        return 0;
+    default:
+        return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010B918);
+#endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010B9D4);

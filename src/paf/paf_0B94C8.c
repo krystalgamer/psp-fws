@@ -449,7 +449,31 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC530);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BC96C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BCE0C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD15C);
+#if FW_VERSION == 100
+extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n);
+extern "C" s32 func_000BD364(u8 *self) {
+    u8 *ctx = *(u8 **) (self + 4);
+    u16 idx = *(u16 *) (self + 2);
+    u16 lo = *(u16 *) (ctx + 0x10E);
+    u8 *ctx2;
+    u8 *ctx3;
+    if (idx < lo || *(u16 *) (ctx + 0x110) < idx) {
+        return 0;
+    }
+    s32 bits = *(s32 *) (ctx + 0x70);
+    u32 off = func_000BE248(*(u8 **) (ctx + 0x1F4), (idx - lo) * bits, bits);
+    ctx2 = *(u8 **) (self + 4);
+    if (off == (1 << *(s32 *) (ctx2 + 0x70)) - 1) {
+        return 0;
+    }
+    s32 bits2 = *(s32 *) (ctx2 + 0x74);
+    u32 v = func_000BE248(*(u8 **) (ctx2 + 0x1F8), off * bits2, bits2);
+    ctx3 = *(u8 **) (self + 4);
+    return *(s32 *) (ctx3 + 0x1FC) + v * *(u16 *) (ctx3 + 0x158);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD364);
+#endif
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD418);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD4D4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BD800);
