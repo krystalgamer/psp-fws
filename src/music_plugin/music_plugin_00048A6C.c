@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -6,7 +6,63 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00048A6C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00048A6C", func_00048B1C);
+extern "C" void func_0001B184(void *, void *);
+extern "C" void *func_00031E7C(void *, u64);
+struct Stat48B1C {
+    u8 pad0[8];
+    u64 st_size;
+    u8 pad10[0x50];
+};
+struct Item48B1C {
+    u8 pad0[0x10];
+    const char *path10;
+    char path14[1];
+};
+struct Iter48B1C {
+    Item48B1C **p;
+    s32 pad[2];
+    Iter48B1C(Item48B1C **q) : p(q) {}
+    Iter48B1C(const Iter48B1C &o) : p(o.p) {}
+    bool operator!=(const Iter48B1C &o) const { return p != o.p; }
+    Iter48B1C operator++(int) { Iter48B1C t(*this); p++; return t; }
+    Item48B1C *operator*() const { return *p; }
+};
+struct Vec48B1C {
+    Item48B1C **data;
+    s32 count;
+    Iter48B1C begin() { return Iter48B1C(data); }
+    Iter48B1C end() { return Iter48B1C(data + count); }
+};
+struct Guard48B1C {
+    u8 buf[0x10];
+    Guard48B1C(void *p) { func_0001B184(this, p); }
+    ~Guard48B1C() { func_0001AE14((s32)this); }
+};
+struct Obj48B1C {
+    u8 pad0[0x6C];
+    Vec48B1C vec;
+};
+
+extern "C" void *func_00048B1C(Obj48B1C *a0, s32 a1) {
+    void *res = 0;
+    switch (a1) {
+        case 1: {
+            Guard48B1C g(&a0->vec);
+            u64 total = 0;
+            for (Iter48B1C it = a0->vec.begin(); it != a0->vec.end(); it++) {
+                Item48B1C *item = *it;
+                const char *p = item->path10 != 0 ? item->path10 : item->path14;
+                Stat48B1C st;
+                if (sceIoGetstat(p, &st) == 0) {
+                    total += st.st_size;
+                }
+            }
+            res = operator new(0x18);
+            func_00031E7C(res, total);
+        } break;
+    }
+    return res;
+}
 
 Class_0005FDD0::Class_0005FDD0() {
 }

@@ -4,9 +4,20 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C1Ev);
+struct VAlloc5FD60 { u8 dummy; };
+struct VStrTmp5FD60 {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    VStrTmp5FD60(const char *s, const VAlloc5FD60 &a = VAlloc5FD60()) : buf(&PRX_ZERO), len(0) {
+        func_00001340((s32)this, (s32)s);
+    }
+    ~VStrTmp5FD60() { ((MuBuf_00001290 *)this)->~MuBuf_00001290(); }
+};
+Class_0005FD60::Class_0005FD60() : base4() {
+    Class_0005FD60((const VStr &)VStrTmp5FD60(0));
+    s32 unused[2];
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", _ZN14Class_0005FD60C2ERK4VStr);
 

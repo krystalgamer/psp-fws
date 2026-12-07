@@ -31,13 +31,13 @@ void func_0001322C(void *arg0) {
     *temp_v0 = temp_v0;
 }
 
-void func_00001340(s32 arg0, s32 arg1) {
+s32 func_00001340(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_000015C0(arg0, arg1, var_v0);
+    return func_000015C0(arg0, arg1, var_v0);
 }
 #endif
