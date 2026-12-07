@@ -5,7 +5,7 @@
 
 s32 func_00042054(s32 arg0) {
     if (arg0 != 0) {
-        sce_paf_private_free();
+        sce_paf_private_free((void *) arg0);
     }
     return 0;
 }
@@ -18,7 +18,7 @@ INCLUDE_ASM("nonmatchings/paf_042054", func_00042078);
 
 s32 func_00042208(s32 arg0) {
     if (arg0 != 0) {
-        sce_paf_private_free();
+        sce_paf_private_free((void *) arg0);
     }
     return 0;
 }

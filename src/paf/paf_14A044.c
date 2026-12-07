@@ -119,12 +119,12 @@ void *operator new[](unsigned int) {
     return (void *) sce_paf_private_malloc();
 }
 
-void operator delete(void *) {
-    sce_paf_private_free();
+void operator delete(void *p) {
+    sce_paf_private_free(p);
 }
 
-void operator delete[](void *) {
-    sce_paf_private_free();
+void operator delete[](void *p) {
+    sce_paf_private_free(p);
 }
 
 #if FW_VERSION == 100
