@@ -2194,7 +2194,18 @@ Class_00042738::~Class_00042738() {
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013360);
 
+#if FW_VERSION == 100
+struct Mbox_func_00013428 { s32 unk0; s32 count; u8 pad8[0x24]; void *val; bool flag; u8 pad[0x13]; s32 sema; };
+
+extern "C" s32 func_00013428(Mbox_func_00013428 *arg0, void *arg1) {
+    SemaLock lock(&arg0->sema);
+    arg0->val = arg1;
+    arg0->flag = 1;
+    return arg0->count++;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013428);
+#endif
 
 struct Mbox_func_000134A4 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool flag; u8 pad[0xB]; s32 sema; };
 

@@ -1963,7 +1963,20 @@ Class_00062180::~Class_00062180() {
 
 #if FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000095DC);
+#endif
 
+#if FW_VERSION == 100
+struct Mbox_func_000096A8 { s32 unk0; s32 count; u8 pad8[0x1C]; void *val; bool flag; u8 pad[0x13]; s32 sema; };
+
+extern "C" s32 func_000096A8(Mbox_func_000096A8 *arg0, void *arg1) {
+    SemaLock lock(&arg0->sema);
+    arg0->val = arg1;
+    arg0->flag = 1;
+    return arg0->count++;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000096A8);
 #endif
 
