@@ -1695,7 +1695,26 @@ extern "C" void func_0003F58C(int a) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F58C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0003FCBC(void *, T_0003F458 *, void *, s32 *);
+
+extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
+    void *ret[4];
+    void *pos[4];
+    void *beg[4];
+    void *cpy[4];
+    s32 v = val;
+    if (idx < 0 || idx > D_000E1764.n + 1) return 0;
+    int *p = D_000E1764.a + idx;
+    cpy[0] = p;
+    pos[0] = p;
+    beg[0] = D_000E1764.a;
+    func_0003FCBC(ret, &D_000E1764, pos, &v);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F5B4);
+#endif
 
 s32 func_0003F624(s32 arg0) {
     s32 temp_v0;

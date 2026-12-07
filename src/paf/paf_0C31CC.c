@@ -306,7 +306,26 @@ void func_000C3C88(s32 a) { func_000C4344((V4344 *)&D53DC_, &a); }
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000C43B8(void *, V4344 *, void *, s32 *);
+
+extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
+    void *ret[4];
+    void *pos[4];
+    void *beg[4];
+    void *cpy[4];
+    s32 v = val;
+    if (idx < 0 || idx > (s32) D_001A53DC[1] + 1) return 0;
+    s32 *p = D_001A53DC[0] + idx;
+    cpy[0] = p;
+    pos[0] = p;
+    beg[0] = D_001A53DC[0];
+    func_000C43B8(ret, (V4344 *) D_001A53DC, pos, &v);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3CB0);
+#endif
 
 s32 func_000C3D20(s32 arg0) {
     s32 temp_v0;
