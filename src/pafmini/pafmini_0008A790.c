@@ -970,8 +970,34 @@ extern "C" void func_000909F8(H_000909F8 *t, s32 *s) {
     t->h->a = n;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00090A78(PafList<int> *self, int *key) {
+    PafListIter<int> it(self->head->next);
+    while (it != PafListIter<int>(self->head)) {
+        if (*it == *key) {
+            it = func_00090B04(self, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090A78);
+#endif
 
+#if FW_VERSION == 100
+PafListIter<int> func_00090B04(PafList<int> *self, PafListIter<int> const &it) {
+    PafListNode<int> *n = it.node;
+    PafListNode<int> *next = n->next;
+    PafListNode<int> *prev = n->prev;
+
+    next->prev = n->prev;
+    n->prev->next = next;
+    sce_paf_private_free2(n, prev);
+    self->count--;
+    return PafListIter<int>(next);
+}
+#else
 void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg2) {
     void **temp_s0;
     void *temp_a1;
@@ -987,6 +1013,7 @@ void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
+#endif
 
 struct N_00090B6C { N_00090B6C *a; N_00090B6C *b; };
 struct H_00090B6C { N_00090B6C *a; N_00090B6C *b; };

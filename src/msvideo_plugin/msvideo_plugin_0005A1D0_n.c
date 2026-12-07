@@ -156,7 +156,40 @@ s32 func_000416E0(void *arg0, u32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *ar
     return 0;
 }
 
+#if FW_VERSION == 100
+struct E5A878 { u8 p0[0xC]; u32 wC; u8 p10[0xC]; u32 w1C; };
+struct O5A878 { u8 p0[0xAB8]; E5A878 *arr; s32 padABC; u32 n; };
+extern "C" s32 func_0005A878(O5A878 *o, u32 idx, s32 *h, s32 *m, s32 *s, u32 *ts) {
+    E5A878 *e;
+    u32 secs, hours, rem, mins, sec;
+    if (idx < o->n) {
+        e = (E5A878 *) ((idx << 5) + (s32) o->arr);
+        if ((e->w1C & 2) != 0) {
+            secs = e->wC / 90000;
+            hours = secs / 3600;
+            rem = secs - hours * 3600;
+            mins = rem / 60;
+            sec = rem - mins * 60;
+            if (h != 0) {
+                *h = hours;
+            }
+            if (m != 0) {
+                *m = mins;
+            }
+            if (s != 0) {
+                *s = sec;
+            }
+            if (ts != 0) {
+                *ts = e->wC;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_0005A878);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0005A1D0_n", func_00041828);
 

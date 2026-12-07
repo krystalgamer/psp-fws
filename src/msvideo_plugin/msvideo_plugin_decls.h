@@ -4181,7 +4181,7 @@ extern "C" s32 func_00011748_v100(s32, u8);
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" s32 func_00050864(u32, s32 *);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" void func_00008828(s32 *, s32, s32);
 extern "C" void func_0001C1FC(s32 *, s32, s32);
@@ -4203,7 +4203,7 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -4225,7 +4225,7 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -4233,7 +4233,7 @@ extern "C" s32 func_0004008C(s32, s32);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
 #ifdef __cplusplus
 extern "C" {
@@ -4244,7 +4244,7 @@ extern "C" {
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -4258,7 +4258,7 @@ extern "C" s32 func_0004BBA8(s32, s32, s32);
 
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
-extern "C" void func_0004C088(s32, s32, s32 *, s32);
+extern "C" s32 func_0004C088(s32, s32, s32 *, s32);
 
 extern "C" s32 func_0004BE54(s32, s32, s32);
 extern "C" s32 func_0004CB20(s32, s32, s32);
@@ -7391,7 +7391,7 @@ void func_0004396C(struct Unk_func_0004396C_0 *arg0);
 void func_00043978(s32 arg0);
 s32 func_000439BC(struct Unk_func_000439BC_0 *arg0, s32 *arg1, s32 arg2);
 s32 func_00043A14(s32, s32, s32);
-s32 func_00043BC4(s32);
+void func_00043BC4(s32);
 #if FW_VERSION == 100
 s32 func_00043D74(s32, s32, s32 *, s32 *);
 #endif

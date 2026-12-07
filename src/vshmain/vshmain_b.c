@@ -658,9 +658,52 @@ void vsh_B55C095C(const char *path) {
 
 INCLUDE_RODATA("nonmatchings/vshmain_b", D_00028DD8);
 
+#if FW_VERSION == 100
+extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        vsh_7485813E(8);
+    }
+    sce_paf_private_strncpy(D_0001A8C0, "usb0", sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unkC = D_00028DA8;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    *(void **) &D_0001A944 = (void *) arg0;
+    *(void **) &D_0001A940 = (void *) arg1;
+    vsh_7485813E(6);
+}
+
+extern "C" void vsh_A3C7DF11(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg1 == 0) {
+        vsh_7485813E(8);
+    }
+    sce_paf_private_strncpy(D_0001A8C0, "wlan0:", sizeof(D_0001A8C0));
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = arg2;
+    D_0001A89C.unk8 = arg3;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unkC = D_00028DA8;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    *(void **) &D_0001A944 = (void *) arg0;
+    *(void **) &D_0001A940 = (void *) arg1;
+    vsh_7485813E(7);
+}
+#else
 INCLUDE_ASM("nonmatchings/vshmain_b", vsh_7DA81064);
 
 INCLUDE_ASM("nonmatchings/vshmain_b", vsh_A3C7DF11);
+#endif
 
 s32 module_start(s32 arg0, struct Unk_module_start_1 *arg1) {
     s32 var_s1;

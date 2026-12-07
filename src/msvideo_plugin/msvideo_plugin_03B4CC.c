@@ -1149,9 +1149,109 @@ extern "C" s32 func_000403A0(s32 *arg0, u32 arg1, u32 *arg2, u32 *arg3, s32 **ar
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000403A0);
 #endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040418);
+#if FW_VERSION == 100
+struct MsvA40418 {
+    u8 pad0[0xA];
+    u8 flags;
+    u8 padB;
+    u32 limit;
+};
 
+struct MsvC40418 {
+    u8 pad0[0xB];
+    u8 flags;
+    u8 padC[0x10];
+    s32 val;
+};
+
+struct MsvD40418 {
+    u8 pad0[0x14];
+    s32 val;
+};
+
+extern "C" s32 func_00040418(MsvA40418 *a, u32 idx, MsvC40418 *c, MsvD40418 *d, s32 *out) {
+    s32 tmp;
+    if (a->limit < idx) {
+        return 0x100D;
+    }
+    if (a->flags & 1) {
+        func_00040068((s32) a, idx, (s32) &tmp);
+        *out = tmp;
+        return 0;
+    }
+    if (c == 0) {
+        return 0x2003;
+    }
+    if (c->flags & 8) {
+        *out = c->val;
+        return 0;
+    }
+    if (d == 0) {
+        return 0x2003;
+    }
+    *out = d->val;
+    return 0;
+}
+#else
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00040418);
+#endif
+
+#if FW_VERSION == 100
+struct MsvA404B0 {
+    u8 pad0[0xA];
+    u8 flagsA;
+    u8 flagsB;
+    u32 limit;
+    u8 pad10[4];
+    u32 val14;
+};
+
+struct MsvC404B0 {
+    u8 pad0[0xB];
+    u8 flagsB;
+    u8 padC[0x18];
+    u32 val24;
+};
+
+struct MsvD404B0 {
+    u8 pad0[0x20];
+    u32 val20;
+};
+
+extern "C" s32 func_000404B0(MsvA404B0 *a, u32 idx, MsvC404B0 *c, MsvD404B0 *d, s32 *out) {
+    u32 tmp[3];
+    u32 v;
+    if (a->limit < idx) {
+        return 0x100D;
+    }
+    if (idx == 0 && (a->flagsB & 4)) {
+        v = a->val14;
+    } else if (a->flagsA & 4) {
+        func_00040068((s32) a, idx, (s32) tmp);
+        v = tmp[2];
+    } else {
+        if (c == 0) {
+            return 0x2003;
+        }
+        if (c->flagsB & 0x20) {
+            v = c->val24;
+        } else {
+            if (d == 0) {
+                return 0x2003;
+            }
+            v = d->val20;
+        }
+    }
+    if (v & 0x10000) {
+        *out = 0;
+    } else {
+        *out = 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000404B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0004056C);
 

@@ -1004,7 +1004,26 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D527C);
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D53C8);
 
-INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D5494);
+struct Obj_000D5494 {
+    char pad0[8];
+    PafList<int> l1;
+    s32 unk10;
+    PafList<int> l2;
+    s32 unk1C;
+    s32 cnt;
+    s32 sema;
+};
+extern "C" void func_000D5720(PafList<int> *, int *);
+
+extern "C" int func_000D5494(Obj_000D5494 *p, int v) {
+    PafSemaLock lock(&p->sema);
+    func_000D5720(&p->l1, &v);
+    func_000D5720(&p->l2, &v);
+    if (p->cnt == v) {
+        return 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D5528);
 
@@ -1049,21 +1068,25 @@ void func_000D56A0(Hd *p, s32 *q) {
     p->h->a = n;
 }
 
-INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D5720);
+extern "C" void func_000D5720(PafList<int> *self, int *key) {
+    PafListIter<int> it(self->head->next);
+    while (it != PafListIter<int>(self->head)) {
+        if (*it == *key) {
+            it = func_000D57AC(self, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
 
-void ***func_000D57AC(void ***arg0, struct Unk_func_000D57AC_1 *arg1, void **arg2) {
-    void **temp_s0;
-    void *temp_a1;
-    struct Unk_func_000D57AC_temp_v1 *temp_v1;
+PafListIter<int> func_000D57AC(PafList<int> *self, PafListIter<int> const &it) {
+    PafListNode<int> *n = it.node;
+    PafListNode<int> *next = n->next;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    temp_a1 = temp_v1->unk0;
-    *temp_s0 = temp_a1;
-    M2C_FIELD(temp_v1->unk0, void ***, 4) = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
-    arg1->unk4 = (s32) (arg1->unk4 - 1);
-    return arg0;
+    next->prev = n->prev;
+    n->prev->next = next;
+    sce_paf_private_free2(n);
+    self->count--;
+    return PafListIter<int>(next);
 }
 #endif

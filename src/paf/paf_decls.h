@@ -799,6 +799,10 @@ template <class T> struct PafListIter {
     }
     bool operator!=(PafListIter const &o) const { return node != o.node; }
 };
+template <class T> struct PafList {
+    PafListNode<T> *head;
+    s32 count;
+};
 template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
     while (n > 0) {
         it = it->next;
@@ -9303,7 +9307,11 @@ void func_000D4B40(void);
 void func_000D4B9C(void **arg0);
 void func_000D4BF4(struct Unk_func_000D4BF4_0 *arg0);
 void func_000D4CDC(struct Unk_func_000D4CDC_0 *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+PafListIter<int> func_000D57AC(PafList<int> *, PafListIter<int> const &);
+#else
 void ***func_000D57AC(void ***arg0, struct Unk_func_000D57AC_1 *arg1, void **arg2);
+#endif
 void func_000D5814(struct Unk_func_000D5814_0 *arg0);
 void func_000D5868(struct Unk_func_000D5868_0 *arg0);
 s32 func_000D58C4(s32);
@@ -10375,7 +10383,11 @@ void func_0011E928(M2C_UNK **arg0);
 void func_0011EF90(u32 a, u32 b);
 void func_0011F03C(void);
 void func_0011F05C(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+PafListIter<int> func_0011F188(PafList<int> *, PafListIter<int> const &);
+#else
 void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg2);
+#endif
 s32 func_0011FCF0(struct Unk_func_0011FCF0_0 *arg0);
 void func_0011FD0C(void);
 M2C_UNK func_0011FD14(M2C_UNK, M2C_UNK);

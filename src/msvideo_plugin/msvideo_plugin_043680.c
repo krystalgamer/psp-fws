@@ -217,9 +217,47 @@ extern "C" s32 func_0005DADC(s32 arg0) {
     } while (p != 0);
 }
 
+#if FW_VERSION == 100
+struct E43BC4 { s32 w0; u8 p4[0x30]; };
+struct O43BC4 { u8 p0[0xC]; u32 n; s32 w10; E43BC4 *arr; };
+extern "C" void func_00043C68(void *);
+extern "C" void func_00043BC4(s32 arg0) {
+    O43BC4 *o = (O43BC4 *) arg0;
+    u32 i;
+    for (i = 0; i < o->n; i++) {
+        if (o->arr != 0 && o->arr[i].w0 != 0) {
+            func_00043C68(&o->arr[i]);
+        }
+    }
+    if (o->arr != 0) {
+        func_00041C08(o->arr);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043BC4);
+#endif
 
+#if FW_VERSION == 100
+struct O43C68 { u8 p0[0x20]; void *w20; void *w24; void *w28[3]; };
+extern "C" void func_0005DC90(void *);
+extern "C" void func_00043C68(void *arg0) {
+    O43C68 *o = (O43C68 *) arg0;
+    u32 i;
+    if (o->w20 != 0) {
+        func_00041C08(o->w20);
+    }
+    if (o->w24 != 0) {
+        func_0005DC90(o->w24);
+    }
+    for (i = 0; i < 3; i++) {
+        if (o->w28[i] != 0) {
+            func_0005DC4C(o->w28[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043C68);
+#endif
 
 void func_0005DC4C(void *arg0) {
     s32 temp_v0;

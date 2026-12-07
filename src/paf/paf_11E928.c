@@ -482,8 +482,34 @@ void func_0011F07C(Hd *p, s32 *q) {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F07C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_0011F0FC(PafList<int> *self, int *key) {
+    PafListIter<int> it(self->head->next);
+    while (it != PafListIter<int>(self->head)) {
+        if (*it == *key) {
+            it = func_0011F188(self, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011F0FC);
+#endif
 
+#if FW_VERSION == 100
+PafListIter<int> func_0011F188(PafList<int> *self, PafListIter<int> const &it) {
+    PafListNode<int> *n = it.node;
+    PafListNode<int> *next = n->next;
+
+
+    next->prev = n->prev;
+    n->prev->next = next;
+    sce_paf_private_free2(n);
+    self->count--;
+    return PafListIter<int>(next);
+}
+#else
 void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg2) {
     void **temp_s0;
     void *temp_a1;
@@ -499,6 +525,7 @@ void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0011F1F0(void *p) {
