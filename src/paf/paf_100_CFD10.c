@@ -57,11 +57,6 @@ void func_000CFFC0(struct Unk_func_000CFFC0_0 *arg0, s32 arg1) {
     func_000CFFE0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x158), arg1);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000CFFE0);
-
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D00DC);
-
-#if FW_VERSION == 100
 struct WStr_D0130 {
     u16 *data;
     u32 len;
@@ -89,6 +84,43 @@ extern "C" void func_00077DC8(void *, u32, u32);
 extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
 extern "C" void func_00076C80(void *, u32, u32, s32);
 
+extern "C" s32 func_000CFFE0(s32 arg0, s32 arg1, s32 arg2) {
+    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
+    u32 pos = (u32) arg1;
+    const WStr_D0130 &str = *(const WStr_D0130 *) arg2;
+    if (self->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_D0130 lock(&self->sema);
+    WStr_D0130 *ws = &self->str;
+    if (pos > ws->len) {
+        return -1;
+    }
+    if (str.len != 0) {
+        if (pos <= self->cursor) {
+            self->cursor += str.len;
+            func_000D0D3C((s32) self);
+        }
+        u32 n = str.len;
+        func_000D15A0((Ss_4CE60 *) ws, pos, str.data, n);
+        func_00076C80(self, pos, pos + str.len, str.len);
+    }
+    return 0;
+}
+
+extern "C" s32 func_000D00DC(s32 arg0, s32 arg1) {
+    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
+    if (arg1 > 0) {
+        return func_000D0130(arg0, self->cursor, arg1);
+    }
+    arg1 = -arg1;
+    if ((u32) arg1 < self->cursor) {
+        return func_000D0130(arg0, self->cursor - arg1, arg1);
+    }
+    return func_000D0130(arg0, 0, self->cursor);
+}
+
+#if FW_VERSION == 100
 extern "C" s32 func_000D0130(s32 arg0, s32 arg1, s32 arg2) {
     PhSText_D0130 *self = (PhSText_D0130 *) arg0;
     u32 pos = (u32) arg1;
