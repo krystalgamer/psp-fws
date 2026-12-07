@@ -41,7 +41,18 @@ void func_0000E2A8(s32 v, u16 *out, s32 size) {
 /* an unreferenced empty string literal follows "%ld" */
 __asm__(".section .rodata\n.space 4\n.previous");
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_00001B90);
+s32 func_00001B90(const u16 *str, s32 len) {
+    s32 val = 0;
+    s32 i = 0;
+
+    for (; i < len && str[i] != 0; i++) {
+        if (str[i] >= '0' && str[i] <= '9') {
+            val *= 10;
+            val += str[i] - '0';
+        }
+    }
+    return val;
+}
 
 s32 func_0000E378(void) {
     sce_paf_private_memset((M2C_UNK *) &D_00020984, 0, sizeof(D_00020984));

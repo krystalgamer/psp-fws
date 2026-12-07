@@ -195,7 +195,31 @@ void func_00009E30(s32 w, s32 index, s32 a)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009E88);
+void func_00009E88(paf::PhWidget *w) {
+    VWStrLocal msg;
+
+    switch (D_00013180) {
+    case 0:
+    case (s32) 0x80410106:
+    case (s32) 0x80410107:
+        msg.str.Assign((const u16 *) func_0000D230(D_00011D38, -1));
+        sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 0, (void *) func_00009FE0, 0, 1, 0);
+        func_00002C90(3);
+        break;
+    case (s32) 0x80410D0C:
+    case (s32) 0x80410D11:
+        msg.str.Assign((const u16 *) func_0000D230(D_00011D08, -1));
+        sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 2, (void *) func_0000A048, 1, 1, 0);
+        func_00002C90(2);
+        break;
+    default:
+        msg.str.Assign((const u16 *) func_0000D230(D_00011D20, -1));
+        sceVshCommonUtil_7EEFA381(&msg.str, D_00013180);
+        sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 2, (void *) func_0000A048, 1, 1, 0);
+        func_00002C90(2);
+        break;
+    }
+}
 
 void func_00009FE0(s32 back)
 {

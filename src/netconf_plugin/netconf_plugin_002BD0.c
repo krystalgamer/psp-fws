@@ -205,7 +205,44 @@ void func_00005C24(u32 mode)
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00005E94);
+static inline void netconf_hide_cam(paf::PhWidget *w) {
+    ((NetconfRootWidget *) w)->unk1FE = 0;
+    ((NetconfRootWidget *) w)->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void func_00005E94(paf::PhWidget *w) {
+    D_000130A0 = w->FindChild(D_0001CFAC, 0);
+    if (D_000130A0 != 0) {
+        netconf_hide_cam(D_000130A0);
+    }
+    D_000130A4 = w->FindChild(D_0001CFC4, 0);
+    if (D_000130A4 != 0) {
+        netconf_hide_cam(D_000130A4);
+    }
+    D_000130A8 = w->FindChild(D_0001CFE0, 0);
+    if (D_000130A8 != 0) {
+        D_000130A8->HideFade(0.0f, true, 0);
+        D_000130A8->vfunc6C(6, 9);
+    }
+    D_000130AC = w->FindChild(D_0001D000, 0);
+    if (D_000130AC != 0) {
+        D_000130AC->HideFade(0.0f, true, 0);
+        D_000130AC->vfunc6C(6, 9);
+    }
+    D_000130B0 = w->FindChild(D_0001D020, 0);
+    if (D_000130B0 != 0) {
+        netconf_hide_cam(D_000130B0);
+    }
+    D_000130B4 = w->FindChild(D_0001D03C, 0);
+    if (D_000130B4 != 0) {
+        netconf_hide_cam(D_000130B4);
+    }
+    D_000130B8 = w->FindChild(D_0001D058, 0);
+    if (D_000130B8 != 0) {
+        netconf_hide_cam(D_000130B8);
+    }
+}
 
 void func_0000608C(void)
 {

@@ -2637,7 +2637,86 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001CCB8);
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001CCC8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00000540(void) {
+    s32 ret = 0;
+
+    if (func_0000015C() != 0) {
+        switch (func_0000D2BC()) {
+        case 0:
+        case 1:
+            if (func_00001C24() != 0) {
+                ret = (s32) 0x80110402;
+            }
+            if (ret == 0) {
+                if (func_00000D18() != 0) {
+                    ret = (s32) 0x80110400;
+                }
+            }
+            break;
+        case 2:
+            if (func_0000354C() != 0) {
+                ret = (s32) 0x80110403;
+            } else {
+                NetconfName8 name;
+                if (func_00000254(&name) == 0) {
+                    ret = (s32) 0x80110401;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    } else {
+        paf::View *v = paf::View::Find(D_0001CCC8);
+        if (v != 0) {
+            s32 (**iface)(void) = (s32 (**)(void)) v->GetInterface(1);
+            if (iface != 0) {
+                if (iface[0x84 / 4]() != 0) {
+                    ret = (s32) 0x80110480;
+                } else if (iface[0x94 / 4]() != 0) {
+                    ret = (s32) 0x80110402;
+                }
+            }
+        } else {
+            ret = (s32) 0x80110400;
+        }
+        switch (func_0000D2BC()) {
+        case 3: {
+            paf::View *tv = paf::View::Find("topmenu_plugin");
+            if (tv != 0) {
+                D_00012C24 = (NetconfPluginIface *) tv->GetInterface(1);
+                if (D_00012C24 != 0) {
+                    D_00012C24->unk18(0xB);
+                }
+            } else {
+                ret = (s32) 0x80110400;
+            }
+        }
+        case 0:
+        case 1:
+        case 2:
+            if (ret == 0) {
+                if (func_00000D18() != 0) {
+                    ret = (s32) 0x80110400;
+                }
+                if (ret == 0) {
+                    if (func_00001C24() != 0) {
+                        ret = (s32) 0x80110402;
+                    }
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    if (ret == 0) {
+        func_00001EB8();
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000540);
 #endif
 
