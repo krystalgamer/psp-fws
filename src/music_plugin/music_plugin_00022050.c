@@ -5,6 +5,7 @@
 
 #if FW_VERSION == 100
 extern u8 D_000620D0[][2];
+
 s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
 }
@@ -27,8 +28,4 @@ extern "C" void func_00022094(void) {
         func_00021E7C(0, i);
     }
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00022050", func_000220F8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00022050", func_00022188);
 #endif
