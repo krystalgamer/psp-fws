@@ -592,7 +592,30 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012820);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000122CC);
 
+#if FW_VERSION == 100
+struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };
+
+extern "C" s32 func_00012374(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValueImpl *impl = self->impl;
+    s32 o;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    } else {
+        o = 0;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 b = *(s32 *) (o + 0x24);
+        s32 a = *(s32 *) (o + 0x1C);
+        LkPageActivate lock(t0);
+        _ZN3paf4View12PageActivateEPv(a, b);
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012374);
+#endif
 
 extern "C" s32 func_00012A94(s32 node) {
     s32 n = 0;
@@ -722,7 +745,28 @@ M2C_UNK *func_0001333C(void) {
     return &D_0016F0D4;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00012CA0(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
+    PSJSValueImpl *impl = self->impl;
+    s32 o;
+    if (impl != 0 && impl->type == 9) {
+        o = (s32) impl->obj;
+    } else {
+        o = 0;
+    }
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 b = *(s32 *) (o + 0x24);
+        s32 a = *(s32 *) (o + 0x1C);
+        LkPageActivate lock(t0);
+        func_0000B914((void *) a, b);
+    }
+    *ret = *self;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012CA0);
+#endif
 
 Class_0016F2C0::~Class_0016F2C0() {
 }

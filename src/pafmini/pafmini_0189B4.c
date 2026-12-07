@@ -6,7 +6,29 @@ INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_000189B4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018B5C);
 
+#if FW_VERSION == 100
+struct P18D84 { s32 x; s32 y; };
+extern "C" s32 func_00018D84(char *arg0, P18D84 *arg1);
+
+extern "C" s32 func_00018C78(char *arg0, P18D84 *pos, s32 val) {
+    P18D84 o;
+    P18D84 sz;
+
+    o.x = 0;
+    o.y = 0;
+    if (pos->x >= 0 && pos->y >= 0) {
+        sz = *(P18D84 *) (arg0 + 8);
+        if (pos->x < sz.x && pos->y < sz.y) {
+            s32 *e = (s32 *) func_00018D84(arg0, pos);
+            e[1] = val;
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0189B4", func_00018C78);
+#endif
 
 #if FW_VERSION == 100
 struct O18CF4 { s32 p; s32 q; s32 w; s32 h; };
@@ -34,7 +56,6 @@ s32 func_00018D50(struct Unk_func_00018D50_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct P18D84 { s32 x; s32 y; };
 extern "C" s32 func_00018D84(char *arg0, P18D84 *arg1) {
     P18D84 o;
     P18D84 sz;
