@@ -772,7 +772,24 @@ s32 func_0004912C(s32 arg0, s32 arg1, void *arg2) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_0003A1CC(s32, s32);
+extern "C" s32 func_00049140(void **arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+    if (*arg0 != 0) {
+        func_0004912C(arg1, 8, arg4);
+        func_0003A1CC(*arg4, arg3);
+        return 0x5001;
+    }
+    *arg0 = func_00041908(arg2);
+    if (*arg0 == 0) {
+        func_0004912C(arg1, 0x40000000, arg4);
+        return 0x5001;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00049140);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000491EC);
 #endif
