@@ -3513,7 +3513,44 @@ void func_000088E8(const char *alg, const char *user, const char *realm, const c
 INCLUDE_ASM("nonmatchings/libhttp", func_000088E8);
 #endif
 
+#if FW_VERSION == 100
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out) {
+    u8 ctx[0x60];
+    u8 ha2[16];
+    u8 resp[16];
+    char ha2hex[33];
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)method, func_0000BE38(method));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)uri, func_0000BE38(uri));
+    if (func_0000BC98(qop, D_0000DA48) == 0) {
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)hentity, 0x20);
+    }
+    sceKernelUtilsMd5BlockResult(ctx, ha2);
+    func_00008EBC(ha2, ha2hex);
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha1, 0x20);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    if (qop[0] != '\0') {
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nc, func_0000BE38(nc));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)qop, func_0000BE38(qop));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha2hex, 0x20);
+        sceKernelUtilsMd5BlockResult(ctx, resp);
+    }
+    func_00008EBC(resp, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00008A80);
+#endif
 #endif
 
 #if FW_VERSION < 150

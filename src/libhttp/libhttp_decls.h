@@ -755,6 +755,7 @@ void *BIO_new_socket(int sock, int close_flag);
 void SSL_set_connect_state(void *ssl);
 int func_0000A094(void);
 int func_0000A67C(void *ssl, void **cert_out, void **key_out);
+extern const char D_0000DA48[];
 extern const char D_000173D0[];
 extern const char D_0001746C[];
 int func_00009A68(const u8 *val, SceSize val_len, void **out1, void **out2, void **out3);
