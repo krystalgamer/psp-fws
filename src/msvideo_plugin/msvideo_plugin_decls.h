@@ -5601,7 +5601,11 @@ void func_000052A8(void *arg0);
 void func_000052C8(void *arg0);
 void func_00005320(s32 arg0, s32 arg1);
 void func_00005358(void);
+#if FW_VERSION == 100
+void func_00005420(s32);
+#else
 s32 func_00005420(s32);
+#endif
 void func_000055AC(void *arg0, u32 arg1, s32 arg2);
 s32 func_00005648(s32 a);
 s32 func_00005684(s32 a);

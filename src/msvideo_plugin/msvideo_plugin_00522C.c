@@ -31,7 +31,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000538C);
 #endif
 
 #if FW_VERSION < 300
+#if FW_VERSION == 100
+extern "C" void func_00003F70(void *);
+extern "C" void func_00005420(s32 a0) {
+    void *arg0 = (void *)a0;
+    if (M2C_FIELD(arg0, s32 *, 0x38) == 0) {
+        if (__builtin_expect(func_00003E90(arg0) == 0, 0)) return;
+        if (func_00003E90(arg0) != 0) {
+            func_00003F70(arg0);
+            goto done;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    ((void (*)(void *, s32))func_00004C04)(arg0, 0);
+done:
+    void *p = M2C_FIELD(arg0, void **, 0x14);
+    if (__builtin_expect(p != 0, 0)) {
+        func_0001CDA0((s32)p, -1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005420);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

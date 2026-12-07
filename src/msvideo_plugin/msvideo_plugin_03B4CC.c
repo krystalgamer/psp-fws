@@ -1704,7 +1704,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00041C80);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_000340B8(void *arg0, s32 arg1) {
+    s32 r;
+    ((void (*)(void *, s32))func_00035B14)(arg0, arg1);
+    if (__builtin_expect(M2C_FIELD(arg0, s32 *, 0xCC) != 0, 0)) {
+        r = func_0004008C((s32)((u8 *)arg0 + 0xCC), arg1);
+        if (r != 0) return r;
+    }
+    if (__builtin_expect(M2C_FIELD(arg0, s32 *, 0) != 0, 0)) {
+        r = func_0004EEB4((s32)arg0, arg1);
+        if (r != 0) return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000340B8);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0005E278_0(void) __asm__("func_0005E278");
