@@ -217,5 +217,4 @@ s32 func_00011CA4(void *self, u8 *buf) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00011DB0);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018924);
 #endif

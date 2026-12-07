@@ -68,6 +68,7 @@ segments:
       - [0x11198, c, savedata_auto_dialog_011118]
       - [0x11510, c, savedata_auto_dialog_011490]
       - [0x11568, c, savedata_auto_dialog_0114E8]
+      - [0x12B90, c, savedata_auto_dialog_012B10]
       - [0x12C30, c, savedata_auto_dialog_012BB0]
       - [0x12CCC, c, savedata_auto_dialog_009330]
       - [0x1306C, c, savedata_auto_dialog_012FEC]
