@@ -8,7 +8,6 @@ extern "C" s32 func_00023778(s32, s8 *);
 extern "C" s32 func_000248FC(s32);
 extern char D_0005D458[];
 extern "C" void func_00024D58(void *, s32, const char *, const char *);
-s32 f_2A6A8(u8 *, const char *, s32) __asm__("func_0002A6A8");
 extern "C" s32 func_00022C84(s32 arg0) {
     static const char fn[] = "ms_au_file_del_close";
     s8 idx;
@@ -19,7 +18,7 @@ extern "C" s32 func_00022C84(s32 arg0) {
             func_00024D58(D_0005D458, 0x1FB, fn, "A_FILE17");
         }
         if (--e->pad0[0x100] == 0) {
-            if (f_2A6A8(e->page, D_0005D458, 0x204) != 0) {
+            if (func_0002A6A8((s32)e->page, (M2C_UNK *)D_0005D458, 0x204) != 0) {
                 func_00024D58(D_0005D458, 0x205, fn, "A_FILE18");
             }
             r = ((s32 (*)(s32))func_00023BFC)(e->fd);
