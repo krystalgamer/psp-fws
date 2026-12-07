@@ -9558,7 +9558,11 @@ s32 func_000EBF5C(s32 arg0, s32 arg1);
 s32 func_000EBF88(void);
 void func_000EBFBC(void);
 s32 func_000EC0C0(s32, s32);
+#if FW_VERSION == 100
+void func_000EC160(s16 arg0);
+#else
 s32 func_000EC160(s32, s32, s32);
+#endif
 s32 func_000EC270(void);
 void func_000EC3B8(s16 arg0);
 void func_000EC4D8(void);

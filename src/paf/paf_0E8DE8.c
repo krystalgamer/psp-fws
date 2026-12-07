@@ -315,31 +315,4 @@ void func_000EA4EC(void) {
 }
 
 INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA6B8);
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EA80C);
-
-void func_000EAA20(void) {
-    s16 sp0;
-
-    if (*(s16 *) &D_00176156 >= 2 && *(s16 *) &D_00176156 < 8) {
-        sp0 = *(s16 *) &D_00176156; func_000F1EC4();
-        D_00176156 = sp0; func_00139328();
-    }
-}
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EAA8C);
-
-void func_000EAD70(void) {
-    D_00176199 = 1;
-    func_000EAA8C(D_0017633C->f04, 0);
-    D_00176199 = 0, func_000FA4F4();
-}
-
-void func_000EADC4(void) {
-    D_00176199 = 1;
-    func_000EAA8C(D_0017633C->f04, 1);
-    D_00176199 = 0, func_000FA4F4();
-}
-
-INCLUDE_ASM("nonmatchings/paf_0E8DE8", func_000EAE18);
 #endif
