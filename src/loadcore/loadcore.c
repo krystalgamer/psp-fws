@@ -2194,7 +2194,35 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003008);
 INCLUDE_ASM("nonmatchings/loadcore", func_000031C8);
 #endif
 
+#if FW_VERSION == 100
+s32 sceKernelCheckPspConfig(void *buf, s32 size) {
+    s32 outSize = 0;
+    s32 ret;
+
+    if (*(u32 *)buf == 0x5053507E) {
+        if (D_00007270 != NULL) {
+            ((s32 (*)(void *, s32, s32 *))D_00007270)(buf, size, &outSize);
+        } else {
+            ret = sceUtilsGetLoadModuleABLength(buf, size, &outSize);
+            if (ret != 0) {
+                ret = sceUtilsGetLoadModuleABLengthByPolling(buf, size, outSize);
+                if (ret < 0)
+                    return ret;
+            }
+        }
+    } else {
+        u32 cpuid;
+        __asm__("mfc0 %0, $22" : "=r"(cpuid));
+        if (cpuid == 0) {
+            Kprintf("Cannot handle plain psp configuration file.\n");
+        }
+        outSize = -1;
+    }
+    return outSize;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckPspConfig);
+#endif
 
 #if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/loadcore", func_00003B74);
