@@ -43,22 +43,4 @@ void func_000478F0(void *arg0, s32 arg1, s32 arg2) {
 void func_00047928(void *arg0, s32 arg1, s32 arg2) {
     func_00047A00((s32) arg0, M2C_FIELD(arg0, s32 *, 0x8068) - 1, arg1, arg2);
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_00047960);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_00047A00);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_00047B98);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000477E0", D_0005FCC0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_00047C28);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_00048124);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_0004839C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_00048568);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000477E0", func_0004870C);
 #endif

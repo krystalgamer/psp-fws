@@ -5,17 +5,16 @@
 
 #if FW_VERSION < 201
 #if FW_VERSION == 100
-extern "C" s32 func_0004AFCC_(s32) __asm__("func_0004AFCC");
-extern "C" s32 func_0004B03C_(s32) __asm__("func_0004B03C");
-extern "C" s32 func_0004B058_(s32) __asm__("func_0004B058");
+#define F4B03C ((s32 (*)(s32))func_0004B03C)
+#define F4B058 ((s32 (*)(s32))func_0004B058)
 extern "C" s32 func_0004B244(s32 arg0, u16 arg1, s32 *arg2) {
     u32 t = func_0004B098(arg1);
     if (t == 2) {
-        *arg2 = func_0004B058_(arg0 + 3);
+        *arg2 = F4B058(arg0 + 3);
     } else if (t == 3) {
-        *arg2 = func_0004B03C_(arg0 + 4);
+        *arg2 = F4B03C(arg0 + 4);
     } else if (t == 4) {
-        *arg2 = func_0004AFCC_(arg0 + 4);
+        *arg2 = func_0004AFCC(arg0 + 4);
     } else {
         return 0;
     }

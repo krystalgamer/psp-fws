@@ -62,6 +62,4 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001C9EC);
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CBE0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CCB0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001C918", func_0001CD80);
 #endif

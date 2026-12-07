@@ -679,7 +679,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E340);
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E348);
 
 extern M2C_UNK D_0005E328;
-s32 f_266EC(s32, s32, s32, s32, void *) __asm__("func_000266EC");
+extern "C" s32 func_000266EC(s32, s32, s32, s32, void *);
 extern "C" s32 func_0002FCE0(s32 arg0) {
     s32 r = 2;
     void *p;
@@ -698,7 +698,7 @@ extern "C" s32 func_0002FCE0(s32 arg0) {
             func_00024D58(&D_0005E328, 0xA9, "amf_read_start", "A_MSM08");
         }
         M2C_FIELD(p, long *, 0x24) = 0;
-        f_266EC(0xC01D, D_000617D0, 2, 0, p);
+        func_000266EC(0xC01D, D_000617D0, 2, 0, p);
     }
     return r;
 }

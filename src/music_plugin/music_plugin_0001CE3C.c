@@ -9,23 +9,22 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-s32 f_1CFA0(s32 *) __asm__("func_0001CFA0");
-s32 f_1689C(s32, s32 *) __asm__("func_0001689C");
-s32 f_16660(s32, s32) __asm__("func_00016660");
-s32 f_1D038(s32 *, s32 *, s32) __asm__("func_0001D038");
-s32 f_1D07C(s32 *, s32) __asm__("func_0001D07C");
+extern "C" s32 func_0001CFA0(s32 *, s32 *);
+extern "C" s32 func_00016660(s32, s32);
+extern "C" s32 func_0001D07C(s32 *, s32);
+#define F1D038 ((s32 (*)(s32 *, s32 *, s32))func_0001D038)
 extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
     s32 x;
     s32 y;
     s32 z;
     if ((arg1[0x58 / 4] ^ 0x80) == 0) {
-        arg1 = (s32 *)f_1D07C(arg0, (s32)arg1);
+        arg1 = (s32 *)func_0001D07C(arg0, (s32)arg1);
     } else {
-        x = f_1CFA0(arg0);
-        y = f_1689C(arg0[1], arg1);
-        z = f_16660(arg0[1], y);
+        x = ((s32 (*)(s32 *))func_0001CFA0)(arg0);
+        y = func_0001689C(arg0[1], (s32)arg1);
+        z = func_00016660(arg0[1], y);
         if (x >= 0 && ++x < z) {
-            arg1 = (s32 *)f_1D07C(arg0, f_1D038(arg0, arg1, x));
+            arg1 = (s32 *)func_0001D07C(arg0, F1D038(arg0, arg1, x));
         } else {
             arg1 = (s32 *)y;
         }
@@ -33,6 +32,22 @@ extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
     return (s32)arg1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001CE3C", func_0001CEF0);
+extern "C" s32 func_0001CEF0(s32 *arg0, s32 *arg1) {
+    s32 n = func_00016660(arg0[1], (s32)arg1);
+    s32 i;
+    if (n > 0) {
+        arg1 = (s32 *)func_00016728(arg0[1], (s32)arg1, n - 1);
+    } else if ((arg1[0x58 / 4] ^ 0x80) != 0) {
+        do {
+            i = func_0001CFA0(arg0, arg1);
+            if (--i >= 0) {
+                arg1 = (s32 *)F1D038(arg0, arg1, i);
+                break;
+            }
+            arg1 = (s32 *)func_0001689C(arg0[1], (s32)arg1);
+        } while ((arg1[0x58 / 4] ^ 0x80) != 0);
+    }
+    return (s32)arg1;
+}
 
 #endif
