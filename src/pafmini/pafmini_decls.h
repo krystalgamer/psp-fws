@@ -3210,6 +3210,10 @@ template <class T> struct PafListIter {
     }
     bool operator!=(PafListIter const &o) const { return node != o.node; }
 };
+template <class T> struct PafList {
+    PafListNode<T> *head;
+    s32 count;
+};
 template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
     while (n > 0) {
         it = it->next;
@@ -3236,6 +3240,16 @@ struct PhListGroup {
     PafArray<u8 *> items;
     s32 unk8;
     s32 unkC;
+};
+/* paf deque of 0x70-byte elements: 8 per block, block pointer table at +8 */
+struct PafDequeRef {
+    unsigned count;
+    unsigned unk4;
+    char **blocks;
+};
+struct PafDequeOwner {
+    char pad[0x16C];
+    PafDequeRef dq;
 };
 class vec4;
 class psjsvector;
@@ -6612,7 +6626,11 @@ void func_00050400(void);
 void func_0005045C(void **arg0);
 void func_000504B4(struct Unk_func_000504B4_0 *arg0);
 void func_0005059C(struct Unk_func_0005059C_0 *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+PafListIter<int> func_0005106C(PafList<int> *, PafListIter<int> const &);
+#else
 void ***func_0005106C(void ***arg0, struct Unk_func_0005106C_1 *arg1, void **arg2);
+#endif
 void func_000510D4(struct Unk_func_000510D4_0 *arg0);
 void func_00051128(struct Unk_func_00051128_0 *arg0);
 s32 func_00051184(s32);

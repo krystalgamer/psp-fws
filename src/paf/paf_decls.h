@@ -557,6 +557,16 @@ typedef struct {
 
 #ifdef __cplusplus
 /* vtable _ZTVN3paf7PhEventE is data (D_0016EE68 - 8 in 1.00) */
+/* paf deque of 0x70-byte elements: 8 per block, block pointer table at +8 */
+struct PafDequeRef {
+    unsigned count;
+    unsigned unk4;
+    char **blocks;
+};
+struct PafDequeOwner {
+    char pad[0x16C];
+    PafDequeRef dq;
+};
 namespace paf {
 class PhEvent {
 public:
@@ -788,6 +798,10 @@ template <class T> struct PafListIter {
         return old;
     }
     bool operator!=(PafListIter const &o) const { return node != o.node; }
+};
+template <class T> struct PafList {
+    PafListNode<T> *head;
+    s32 count;
 };
 template <class T> inline void PafListAdvance(PafListNode<T> *&it, int n) {
     while (n > 0) {
@@ -9282,7 +9296,11 @@ void func_000D4B40(void);
 void func_000D4B9C(void **arg0);
 void func_000D4BF4(struct Unk_func_000D4BF4_0 *arg0);
 void func_000D4CDC(struct Unk_func_000D4CDC_0 *arg0);
+#if FW_VERSION == 100 && defined(__cplusplus)
+PafListIter<int> func_000D57AC(PafList<int> *, PafListIter<int> const &);
+#else
 void ***func_000D57AC(void ***arg0, struct Unk_func_000D57AC_1 *arg1, void **arg2);
+#endif
 void func_000D5814(struct Unk_func_000D5814_0 *arg0);
 void func_000D5868(struct Unk_func_000D5868_0 *arg0);
 s32 func_000D58C4(s32);
