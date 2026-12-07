@@ -1874,7 +1874,24 @@ void func_0003F928(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct B3FA20;
+extern "C" void func_0003FA20(B3FA20 *, s32);
+struct E3F988 { s32 w0; u8 p4[0x10]; };
+struct O3F988 { u8 p0[0xC]; u32 n; s32 w10; E3F988 *arr; };
+extern "C" void func_0003F988(s32 arg0, s32 arg1) {
+    O3F988 *o = (O3F988 *) arg0;
+    u32 i;
+    func_0003F09C((s32) &D_00049194, arg0, arg1);
+    for (i = 0; i < o->n; i++) {
+        if (o->arr[i].w0 != 0) {
+            func_0003FA20((B3FA20 *) &o->arr[i], arg1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F988);
+#endif
 #if FW_VERSION == 100
 struct B3FA20 { s32 size; s32 type; u8 pad8; u8 b9; u8 bA; u8 bB; s32 data; };
 extern M2C_UNK D_000657B8;

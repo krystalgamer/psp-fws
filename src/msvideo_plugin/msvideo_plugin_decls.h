@@ -7305,7 +7305,7 @@ void func_0003F6B0(void *arg0, s32 arg1);
 void func_0003F8D0(s32 arg0, s32 arg1);
 void func_0003F8FC(s32 arg0, s32 arg1);
 void func_0003F928(void *arg0, s32 arg1);
-s32 func_0003F988(s32, s32);
+void func_0003F988(s32, s32);
 void func_0003F9E8(struct Unk_func_0003F9E8_0 *arg0);
 #if FW_VERSION == 100
 extern "C" void func_0003FA1C(s32 *);
@@ -7629,7 +7629,7 @@ void func_0005E9DC(s32);
 void func_0005EA1C(void *);
 void func_0005EA5C(void *arg0);
 void func_0005EAAC(s32);
-M2C_UNK func_0005EBB0(void *);
+void func_0005EBB0(void *);
 s32 func_0005ECC4(struct Unk_func_0005ECC4_0 *arg0);
 void func_0005ECE0(void);
 M2C_UNK func_0005FF5C(...);
