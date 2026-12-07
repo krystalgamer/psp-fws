@@ -328,9 +328,46 @@ void func_000C5E18(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5E18);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_11E928", func_0011FECC);
+#if FW_VERSION == 100
+struct Node_11FECC {
+    s32 unk0;
+    Node_11FECC *prev;
+    Node_11FECC *next;
+    void *data;
+};
 
+struct Pool_11FECC {
+    s32 unk0;
+    void *data;
+    Node_11FECC sent;
+    SceUID sema;
+};
+
+struct SemaLock_11FECC {
+    SceUID *s;
+    SemaLock_11FECC(SceUID *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_11FECC() { sceKernelSignalSema(*s, 1); }
+};
+
+extern "C" s32 func_0011FECC(s32 arg0, s32 arg1, s32 arg2) {
+    Pool_11FECC *p = (Pool_11FECC *) arg0;
+    Node_11FECC *a = (Node_11FECC *) arg1;
+    void *b = (void *) arg2;
+    SemaLock_11FECC lock(&p->sema);
+    if (a != 0 && b != 0) {
+        p->sent.prev = a;
+        p->sent.next = a;
+        a->prev = &p->sent;
+        a->next = &p->sent;
+        a->data = b;
+        p->data = b;
+    }
+}
+#elif FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_11E928", func_0011FECC);
+#endif
+
+#if FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5EC0);
 
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6034);

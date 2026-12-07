@@ -1414,9 +1414,55 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106260);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106380);
 
+#if FW_VERSION == 100
+struct Base_106454 {
+    void *vt;
+    paf::PhWidget *parent;
+    inline Base_106454(paf::PhWidget *a1) : parent(a1) {}
+};
+
+extern M2C_UNK D_0016EE58;
+extern char D_0019C290[];
+extern "C" void *func_00074818(void *, void *, s32);
+
+struct Sub_106454 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline Sub_106454() {
+        vt = &D_0016EE58;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x1110140;
+        f10 = 0;
+    }
+};
+
+struct Obj_106454 : Base_106454 {
+    Sub_106454 sub;
+    void *f1C;
+    inline Obj_106454(paf::PhWidget *a1) : Base_106454(a1) {
+        vt = D_0019C290;
+        void *p = operator new(0x190);
+        func_00074818(p, &sub, 0);
+        f1C = p;
+    }
+};
+
+extern "C" void func_00106454(Obj_106454 *self, paf::PhWidget *a1) {
+    new (self) Obj_106454(a1);
+}
+
+extern "C" void func_001064E0(Obj_106454 *self, paf::PhWidget *a1) {
+    new (self) Obj_106454(a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106454);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001064E0);
+#endif
 
 #if FW_VERSION == 100
 extern char D_0019C290[];

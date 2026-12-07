@@ -142,7 +142,48 @@ extern "C" void func_000781BC(void *arg0) {
     ((void (*)(void *)) sce_paf_private_free)(s->data);
 }
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_00078228);
+extern const u8 D_0012DD48[];
+
+struct VtxBlock_78228 {
+    u8 raw[0x24];
+};
+
+struct VtxPool_78228 {
+    VtxBlock_78228 **blocks;
+    u32 numBlocks;
+    u32 count;
+};
+
+extern "C" void *func_00078228(VtxPool_78228 *s, u32 a1, u32 a2, s32 *out3, s32 *out4) {
+    if (s->count >= s->numBlocks * 16) {
+        VtxBlock_78228 **nb = (VtxBlock_78228 **) sce_paf_private_malloc((s->numBlocks + 1) * 4);
+        if (nb == 0) {
+            return 0;
+        }
+        sce_paf_private_memcpy(nb, s->blocks, s->numBlocks * 4);
+        nb[s->numBlocks] = (VtxBlock_78228 *) sce_paf_private_malloc(0x240);
+        if (nb[s->numBlocks] == 0) {
+            sce_paf_private_free(nb);
+            return 0;
+        }
+        sce_paf_private_free(s->blocks);
+        s->blocks = nb;
+        for (u32 i = 0; i < 16; i += 4) {
+            sce_paf_private_memcpy(&s->blocks[s->numBlocks][i], &D_0012DD48, 0x90);
+        }
+        s->numBlocks++;
+    }
+    VtxBlock_78228 *v = &s->blocks[s->count >> 4][s->count & 0xF];
+    *(u32 *) (v[2].raw + 8) = a1;
+    *(u32 *) (v[3].raw + 8) = a2;
+    *(u32 *) (v[0].raw + 8) = a1;
+    *(u32 *) (v[1].raw + 8) = a2;
+    *out3 = 0x1FF;
+    *out4 = 4;
+    s->count += 4;
+    sceKernelDcacheWritebackAll();
+    return v;
+}
 
 extern "C" s32 func_000783CC(u8 *obj, u16 c) {
     const u16 *p;

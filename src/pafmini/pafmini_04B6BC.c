@@ -75,11 +75,69 @@ void func_0004C7A0(struct Unk_func_0004C7A0_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_0004EC48(void *);
+extern "C" void func_00065A54(void *, PafDequeOwner *);
+
+struct __attribute__((aligned(16))) PafDequeElem_4C7B0 {
+    u8 raw[0x70];
+    PafDequeElem_4C7B0(PafDequeOwner *owner) { func_00065A54(this, owner); }
+    ~PafDequeElem_4C7B0() { func_0004EC48(this); }
+};
+
+struct PafDeque_4C7B0 {
+    u32 count;
+    u32 numBlocks;
+    PafDequeElem_4C7B0 **blocks;
+};
+
+extern "C" void func_0004C7B0(void *arg0) {
+    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) arg0;
+    for (u32 i = 0; i < self->numBlocks; i++) {
+        delete[] self->blocks[i];
+    }
+    delete[] self->blocks;
+}
+
+extern "C" void func_0004C884(void *arg0) {
+    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) arg0;
+    for (u32 i = 0; i < self->numBlocks; i++) {
+        delete[] self->blocks[i];
+    }
+    delete[] self->blocks;
+}
+
+extern "C" void func_0004C958(PafDequeRef *d, s32 newCount_s, PafDequeOwner *owner) {
+    PafDeque_4C7B0 *self = (PafDeque_4C7B0 *) d;
+    u32 newCount = (u32) newCount_s;
+    if (newCount > self->numBlocks * 8) {
+        u32 newBlocks = (newCount + 7) >> 3;
+        PafDequeElem_4C7B0 **nb = new PafDequeElem_4C7B0 *[newBlocks];
+        if (self->numBlocks != 0) {
+            sce_paf_private_memcpy(nb, self->blocks, self->numBlocks * 4);
+        }
+        for (u32 i = self->numBlocks; i < newBlocks; i++) {
+            nb[i] = new PafDequeElem_4C7B0[8](owner);
+        }
+        PafDequeElem_4C7B0 **old = self->blocks;
+        self->blocks = nb;
+        delete[] old;
+        self->numBlocks = newBlocks;
+    }
+    for (u32 i = newCount; i < self->count; i++) {
+        PafDequeElem_4C7B0 *e = &self->blocks[i >> 3][i & 7];
+        func_00066F64((char *) e, 0);
+        func_00050290((Unk_func_0004F5D4_0 *) e, 0);
+    }
+    self->count = newCount;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C7B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C884);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004C958);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_000638DC);
 
