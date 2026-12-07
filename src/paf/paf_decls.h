@@ -7754,7 +7754,7 @@ s32 fill_a_scan(struct Unk_fill_a_scan_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
 void *fill_scans(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void finish_pass_1_quant(void);
 float floorf(float);
-void free(void);
+void free(void *);
 void fullsize_downsample(struct Unk_fullsize_downsample_0 *arg0, struct Unk_fullsize_downsample_1 *arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus
 M2C_UNK func_00000000(...);
@@ -7803,7 +7803,7 @@ void func_00005B88(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0000A6DC(struct Unk_func_0000A6DC_0 *arg0);
 int func_0000A950(void const *, s32, void *, void *);
 void func_0000ACA8(struct Unk_func_0000ACA8_0 *arg0, s32 arg1);
-void func_0000ADD8(void);
+void func_0000ADD8(void *);
 s32 func_0000B7B0(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 s32 func_0000B7D0(s32 arg0, s32 *arg1);
@@ -9158,7 +9158,7 @@ void func_000CC710(struct Unk_func_000CC710_0 *arg0);
 void ***func_000CC760(void ***arg0, struct Unk_func_000CC760_1 *arg1, void **arg2);
 M2C_UNK func_000CC8B0(s32);
 void func_000CCBE0(s32 arg0);
-void func_000CCC00(void);
+void func_000CCC00(void *);
 void func_000CCE8C(float);
 void func_000CCEEC(float);
 void func_000CD02C(void);
@@ -11095,10 +11095,8 @@ s32 sce_paf_private_fread(void *, s32, s32, void *);
 #else
 s32 sce_paf_private_fread(s32, s32, s32, s32);
 #endif
-#ifdef __cplusplus
-M2C_UNK sce_paf_private_free(...);
-#endif
-void sce_paf_private_free2(void *, ...);
+void sce_paf_private_free(void *);
+void sce_paf_private_free2(void *);
 M2C_UNK sce_paf_private_fseek(s32, M2C_UNK, M2C_UNK);
 s32 sce_paf_private_ftell(s32);
 #ifdef __cplusplus

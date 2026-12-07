@@ -167,7 +167,7 @@ void *paf::Surface::operator new(unsigned int) {
 }
 
 void func_0011C6A8(void *arg0, void *arg1) {
-    sce_paf_private_free2(arg0, arg1);
+    sce_paf_private_free2(arg0);
 }
 #endif
 
@@ -529,7 +529,7 @@ void *paf::SurfaceCLUT::operator new(unsigned int) {
 }
 
 void func_0011E2A8(void *arg0, void *arg1) {
-    sce_paf_private_free2(arg0, arg1);
+    sce_paf_private_free2(arg0);
 }
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E2C4);

@@ -80,8 +80,8 @@ void malloc(void) {
     sce_paf_private_malloc();
 }
 
-void free(void) {
-    sce_paf_private_free();
+void free(void *p) {
+    sce_paf_private_free(p);
 }
 
 void memcpy(void) {
@@ -477,7 +477,7 @@ void func_00001DB4(void **arg0, void *arg1) {
 
     temp_v1 = *arg0;
     if (temp_v1 != &D_001ABCF0) {
-        sce_paf_private_free2(temp_v1, arg1);
+        sce_paf_private_free2(temp_v1);
     }
 }
 
@@ -2175,8 +2175,8 @@ extern "C" void func_0000ADB8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000ADB8);
 #endif
 
-void func_0000ADD8(void) {
-    sce_paf_private_free();
+void func_0000ADD8(void *p) {
+    sce_paf_private_free(p);
 }
 
 #if FW_VERSION >= 200
@@ -2716,7 +2716,7 @@ void func_0000C450(void **arg0, void *arg1) {
 
     temp_v1 = *arg0;
     if (temp_v1 != &D_001ABCF4) {
-        sce_paf_private_free2(temp_v1, arg1);
+        sce_paf_private_free2(temp_v1);
     }
 }
 
