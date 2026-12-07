@@ -243,7 +243,48 @@ extern "C" char *func_0010BFA8(char *s, const char *delim) {
     return sce_paf_private_strtok_r(s, delim, &D_0016B150);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strtok_r);
+extern "C" char *sce_paf_private_strtok_r(char *s1, const char *s2, char **lasts)
+{
+    char *s;
+    char *d;
+    char *t;
+    int mark;
+    char c;
+
+    s = s1;
+    if (s == NULL) {
+        s = *lasts;
+        if (s == NULL)
+            return NULL;
+    }
+    while ((c = *s++) != '\0') {
+        mark = 0;
+        for (d = (char *)s2; *d != '\0'; d++) {
+            if (c == *d) {
+                mark = 1;
+                break;
+            }
+        }
+        if (!mark)
+            break;
+    }
+    if (c == '\0') {
+        *lasts = NULL;
+        return NULL;
+    }
+    t = s - 1;
+    while ((c = *s++) != '\0') {
+        for (d = (char *)s2; *d != '\0'; d++) {
+            if (c == *d) {
+                s[-1] = '\0';
+                *lasts = s;
+                return t;
+            }
+        }
+    }
+    *lasts = NULL;
+    return t;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strtol);
 
