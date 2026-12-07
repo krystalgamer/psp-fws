@@ -31,10 +31,6 @@ s32 func_0004B204(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B244);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0004B204", func_0004B9DC);
 
