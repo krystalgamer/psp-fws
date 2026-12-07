@@ -819,7 +819,7 @@ void func_00031D14(void* arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void *func_00031D30(u32 arg0) {
+s32 *func_00031D30(s32 arg0) {
     return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
@@ -1212,7 +1212,7 @@ extern "C" s32 x30598(s32 **ctx, s32 *src) {
             *(float *)(dst + 2) = *(float *)(src + 2);
             break;
         case 8: {
-            s32 *t = ((s32 *(*)(s32))func_00031D30)(4);
+            s32 *t = func_00031D30(4);
             s32 *p = **(s32 ***)(src + 2);
             *(s32 **)t = p;
             if (p != 0) ++*p;
@@ -3186,7 +3186,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_00034250);
 #endif
 
 #if FW_VERSION >= 150
-s32 func_0003FA44(s32 arg0, const char *name, s32 *out) {
+s32 func_0003FA44(s32 *arg0, s32 name, s32 *out) {
     return func_0004051C(arg0, (s32) name, 0x600, (s32) out, 0);
 }
 

@@ -524,7 +524,7 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C7124);
 #endif
 
 #if FW_VERSION >= 150
-void func_000C717C(s32 arg0) {
+void func_000C717C(void *arg0) {
     func_000C7198();
 }
 
