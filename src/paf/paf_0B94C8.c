@@ -482,10 +482,22 @@ extern "C" void func_000BE3A8(u8 flag, u8 *out, u16 val) {
         out[1] = val >> 8;
     }
 }
-void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1) {
-    arg0->pad0[0] = (u8) arg1;
+void func_00117618(u8 *p, u8 v) {
+    *p = v;
 }
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE408);
+extern "C" void func_000BE408(u8 flag, u8 *out, u32 val, u32 size) {
+    switch (size) {
+    case 1:
+        func_00117618(out, val);
+        break;
+    case 2:
+        func_000BE3A8(flag, out, val);
+        break;
+    case 4:
+        func_000BE334(flag, out, val);
+        break;
+    }
+}
 extern "C" s32 func_000BE488(float a, float b);
 extern "C" s32 func_000BE488(float a, float b) {
     register float r __asm__("$f0"); /* stand-in */

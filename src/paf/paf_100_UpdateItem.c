@@ -640,9 +640,31 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FC970);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCA50);
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCAE4);
+extern "C" s32 func_000FE20C(s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCB74);
+extern "C" s32 func_000FCAE4(s32 arg0, s32 k, s32 id, s32 v) {
+    switch (k) {
+    case 3:
+        ((s32 (*)(s32, s32, s32)) func_00069170)(arg0 + 0x30, id, v);
+    case 4:
+        return ((s32 (*)(s32, s32, s32)) func_00069170)(arg0 + 0xF0, id, v);
+    default:
+        return func_000FE20C(arg0, k, id);
+    }
+}
+
+extern "C" s32 func_000FE33C(s32, s32, s32, float);
+extern "C" void func_000FCB74(s32 arg0, s32 k, s32 id, float v) {
+    switch (k) {
+    case 3:
+        ((s32 (*)(s32, s32, float)) func_00069280)(arg0 + 0x30, id, v);
+    case 4:
+        ((s32 (*)(s32, s32, float)) func_00069280)(arg0 + 0xF0, id, v);
+        break;
+    default:
+        func_000FE33C(arg0, k, id, v);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FCBFC);
 
