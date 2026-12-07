@@ -81,7 +81,42 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00016218);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct VObj11D88 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual s32 v18(s32);
+};
+
+extern "C" s32 func_00011D88(s32 a0, s32 mode) {
+    void *arg0 = (void *)a0;
+    switch (mode) {
+    case 0: {
+        s32 r = M2C_FIELD(arg0, VObj11D88 **, 0x76C)->v18(mode);
+        if (r != 0) {
+            return r;
+        }
+        r = M2C_FIELD(arg0, VObj11D88 **, 0x76C)->v18(1);
+        if (r != 0) {
+            return r;
+        }
+        return func_0001FC0C((char *)arg0 + 0x40, 0, 0, 0);
+    }
+    case 1:
+        return func_0001FC0C((char *)arg0 + 0x40, 1, 0, 0);
+    case 2:
+        return func_0001FC0C((char *)arg0 + 0x40, 2, 0, 0);
+    default:
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011D88);
+#endif
 
 s32 func_00011E2C(s32 arg0) {
     func_000250D4(arg0 + (0x7B0 + LAYOUT_103_P56));

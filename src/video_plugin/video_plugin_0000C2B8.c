@@ -1768,7 +1768,30 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_0004216C);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00042188);
 
+#if FW_VERSION == 100
+namespace paf {
+class PhText {
+public:
+    static const char *WidgetType();
+};
+}
+struct Wgt119F0 {
+    virtual bool IsInherit(const char *);
+};
+
+extern "C" void func_000119F0(void *arg0) {
+    paf::PhWidget *w = M2C_FIELD(arg0, paf::PhWidget **, 0x14);
+    if (__builtin_expect(w != NULL, 0)) {
+        M2C_FIELD(arg0, paf::PhWidget **, 0x20) =
+            (__builtin_expect(w->FindChild("messageText", 0) != NULL, 0) &&
+             ((Wgt119F0 *)M2C_FIELD(arg0, paf::PhWidget **, 0x14)->FindChild("messageText", 0))->IsInherit(paf::PhText::WidgetType()))
+            ? M2C_FIELD(arg0, paf::PhWidget **, 0x14)->FindChild("messageText", 0)
+            : NULL;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000119F0);
+#endif
 
 void func_00011A9C(void) {
     if (D_00045B00 != NULL) {

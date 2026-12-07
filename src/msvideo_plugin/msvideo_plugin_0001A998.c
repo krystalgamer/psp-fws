@@ -152,7 +152,32 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063B68);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_00063B98);
 
+#if FW_VERSION == 100
+namespace paf {
+class PhText {
+public:
+    static const char *WidgetType();
+};
+}
+struct Wgt1B5C8 {
+    virtual bool IsInherit(const char *);
+};
+
+extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
+
+extern "C" void func_0001B5C8(void *arg0) {
+    paf::PhWidget *w = M2C_FIELD(arg0, paf::PhWidget **, 0x14);
+    if (__builtin_expect(w != NULL, 0)) {
+        M2C_FIELD(arg0, paf::PhWidget **, 0x20) =
+            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
+             ((Wgt1B5C8 *)M2C_FIELD(arg0, paf::PhWidget **, 0x14)->FindChild(s_msgbox_text, 0))->IsInherit(paf::PhText::WidgetType()))
+            ? M2C_FIELD(arg0, paf::PhWidget **, 0x14)->FindChild(s_msgbox_text, 0)
+            : NULL;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B5C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B674);
 

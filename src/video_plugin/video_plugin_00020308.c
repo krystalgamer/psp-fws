@@ -305,9 +305,15 @@ void func_00021134(s32 arg0) {
     func_0001FA40(arg0 - 0x38);
 }
 
+#if FW_VERSION == 100
+s32 func_00021150(s32 arg0, s32 arg1) {
+    return func_0001FA94(arg0 - 0x38, arg1);
+}
+#else
 void func_00021150(s32 arg0) {
     func_0001FA94(arg0 - 0x38);
 }
+#endif
 
 void func_0002116C(s32 arg0) {
     func_0001FB38(arg0 - 0x38);

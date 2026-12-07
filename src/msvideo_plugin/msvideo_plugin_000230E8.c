@@ -24,7 +24,55 @@ void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
     func_000234B0(a, d[0], d[1], d[2]);
 }
 
+#if FW_VERSION == 100
+extern "C" s32 sceMpegQueryAtracEsSize(s32, s32 *, s32 *);
+struct Slot23340 {
+    void *buf;
+    long f4;
+    long f8;
+    long fC;
+    u8 pad[0x18];
+};
+struct Obj23340 {
+    u8 pad0[0x44];
+    s32 lock;
+    u8 pad48[4];
+    bool inited;
+    u8 pad4D[0x2B];
+    Slot23340 slots[4];
+    u8 pad118[0x24];
+    s32 mpeg;
+};
+
+extern "C" s32 func_00023340(Obj23340 *self) {
+    s32 esSize;
+    s32 outSize;
+    s32 ret = 0;
+
+    ((void (*)(void *))func_000250D4)(&self->lock);
+    if (!self->inited) {
+        self->inited = true;
+        if (sceMpegQueryAtracEsSize(self->mpeg, &esSize, &outSize) != 0) {
+            ret = 4;
+        } else {
+            for (s32 i = 0; i < 4; i++) {
+                self->slots[i].buf = sce_paf_private_memalign(0x40, outSize);
+                if (self->slots[i].buf == NULL) {
+                    ret = 7;
+                    break;
+                }
+                self->slots[i].fC = 0;
+                self->slots[i].f4 = outSize;
+                self->slots[i].f8 = outSize;
+            }
+        }
+    }
+    ((void (*)(void *))func_000250F0)(&self->lock);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000230E8", func_00023340);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00023408(u8 *);
