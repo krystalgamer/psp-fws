@@ -118,6 +118,8 @@ segments:
       - [0x60DA4, c, pafmini_00049D40]
       - [0x616E0, c, pafmini_100_4A65C]
       - [0x61760, c, pafmini_100_4A6D8]
+      - [0x62550, c, pafmini_100_4B570]
+      - [0x625B8, c, pafmini_100_4B5D0]
       - [0x6262C, c, pafmini_04B644]
       - [0x626A4, c, pafmini_04B6BC]
       - [0x68A34, c, pafmini_00051BF8]
