@@ -7938,7 +7938,7 @@ s32 func_000C6FDC(void);
 void func_000C7290(s16 arg0);
 s32 func_000C735C(void);
 s32 func_000C7404(void);
-void func_000C7408(s32);
+void func_000C7408(s16 arg0);
 s32 func_000C7448(void);
 void func_000C745C(void);
 s32 func_000C7544(s32);
