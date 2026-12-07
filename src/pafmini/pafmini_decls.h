@@ -277,6 +277,8 @@ public:
 /* vtable _ZTV14Class_000FF78C is data (vptr = label - 8 + 8) */
 class Class_000FF78C : public Class_000FF5D8 {
 public:
+    s32 rot;
+    Class_000FF78C(int a);
     virtual ~Class_000FF78C();
 };
 #endif

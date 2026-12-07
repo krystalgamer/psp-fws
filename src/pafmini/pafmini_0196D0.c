@@ -561,19 +561,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BAC8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void g_0003BD70(int *, int) __asm__("func_00013B68");
-extern "C" void func_0003BD70(int *r, int a);
-extern "C" void func_0003BD70(int *r, int a) { g_0003BD70(r, a); r[0] = (int)((char*)&D_000FF78C); r[2] = a % 4; }
+Class_000FF78C::Class_000FF78C(int a) : rot(a % 4) {
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003BD70);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void g_0003BDC8(int *, int) __asm__("func_00013B68");
-extern "C" void func_0003BDC8(int *r, int a);
-extern "C" void func_0003BDC8(int *r, int a) { g_0003BDC8(r, a); r[0] = (int)((char*)&D_000FF78C); r[2] = a % 4; }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
