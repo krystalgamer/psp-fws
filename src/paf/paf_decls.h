@@ -9075,7 +9075,11 @@ M2C_UNK func_000C7124(...);
 #endif
 void func_000C717C(void *arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+void func_000C7198(void *);
+#else
 void func_000C7198(void);
+#endif
 #endif
 s32 func_000C7280(s32 arg0, s32 arg1);
 s32 func_000C7294(void);
@@ -11081,7 +11085,11 @@ s32 sce_paf_private_fflush(void);
 #ifdef __cplusplus
 float sce_paf_private_floorf(float);
 #endif
+#if FW_VERSION == 100
+void *sce_paf_private_fopen(const char *, const char *);
+#else
 M2C_UNK sce_paf_private_fopen(s32);
+#endif
 #if FW_VERSION == 100
 s32 sce_paf_private_fread(void *, s32, s32, void *);
 #else

@@ -1760,7 +1760,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00008A5C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00034880(s32, s32, s32 *);
+extern "C" s32 func_00034880(s32, s32, s32 *);
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *, s32);
 extern "C" void func_00008C68(paf::View *self, paf::PhWidget *w, s32 id, s32 name, const paf::SurfaceRCPtr<paf::Surface> *deflt) {
     int h;
@@ -1803,7 +1803,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00008D44);
 
 #if FW_VERSION == 100
 extern "C" s32 func_0000B5AC(void *, s32);
-extern "C" void func_00034880(s32, s32, s32 *);
+extern "C" s32 func_00034880(s32, s32, s32 *);
 extern "C" void func_00008E00(char *p, paf::PhModel *m, s32 a2);
 void func_00008E00(char *p, paf::PhModel *m, s32 a2) {
     s32 buf;
@@ -3982,7 +3982,20 @@ extern "C" s32 func_0000EC48(u32 arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0000EC48);
 #endif
 
+#if FW_VERSION == 100
+extern const char D_00125324[44] = "animation tartget widget doesn't exist.\n";
+extern "C" int func_0000ECBC(int *t, int a1) {
+    s32 w;
+    func_00034880(*(s32 *)(*t + 0x50), a1, &w);
+    if (w == 0) return t[1];
+    int r = func_0000B7B0(*t, w);
+    if (r) return r;
+    sce_paf_private_printf(D_00125324);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000ECBC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf", func_0000ED28);
 

@@ -449,7 +449,36 @@ void func_000670C8(void) {
     }
 }
 
+#if FW_VERSION == 100
+struct RcObj {
+    virtual ~RcObj();
+    s32 rc;
+};
+extern RcObj *D_000E1F50;
+extern RcObj *D_000E1F54;
+extern s32 D_000E1F58[];
+extern char D_000D7D38[];
+void func_000502B0(s32 initialize_p, s32 priority) {
+    s32 unused[4];
+    if (priority == 0xFFFF && initialize_p == 1) {
+        func_0000AC40((s32 *)&D_000E1F50, 0);
+        func_0000AC40((s32 *)&D_000E1F54, 0);
+        D_000E1F58[1] = 0;
+        D_000E1F58[0] = (s32)&D_000E6034;
+        func_000340C4((s32)D_000E1F58, (s32)D_000D7D38);
+    }
+    if (priority == 0xFFFF && initialize_p == 0)
+        ((void (*)(void *))func_0000A8F8)(D_000E1F58);
+    if (priority == 0xFFFF && initialize_p == 0) {
+        if (D_000E1F54 && --D_000E1F54->rc <= 0) delete D_000E1F54;
+    }
+    if (priority == 0xFFFF && initialize_p == 0) {
+        if (D_000E1F50 && --D_000E1F50->rc <= 0) delete D_000E1F50;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_000502B0);
+#endif
 
 void func_000503E0(void) {
     func_000502B0(1, 0xFFFF);
