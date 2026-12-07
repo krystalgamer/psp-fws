@@ -444,7 +444,42 @@ extern "C" void func_0002802C(void *t_) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002802C);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION == 100
+struct Alloc_22234 {
+    Alloc_22234() {}
+};
+
+struct Arr_22234 {
+    PSJSValue *elems;
+    s32 count;
+    Arr_22234(const Alloc_22234 &a = Alloc_22234()) { func_0002742C((struct Unk_func_0002742C_0 *) this, (void *) &a); }
+    void Resize(s32 n) {
+        if (n != count) {
+            func_000278D0((u8 *) this, n);
+        }
+    }
+    void ResizeDirect(s32 n) { func_000278D0((u8 *) this, n); }
+};
+
+class PSJSArgs : public PSJSObject {
+public:
+    PSJSValue f1C;
+    Arr_22234 arr;
+    PSJSArgs(const PSJSContext &ctx, s32 count, PSJSValue *vals, PSJSValue *extra);
+    virtual ~PSJSArgs();
+};
+
+PSJSArgs::PSJSArgs(const PSJSContext &ctx, s32 count, PSJSValue *vals, PSJSValue *extra)
+    : PSJSObject(ctx), f1C((PSJSValueImpl *) 0) {
+    proto = *(PSJSValue *) (*(char **) &ctx + 0xD0);
+    arr.ResizeDirect(count);
+    for (s32 i = 0; i < count; i++) {
+        PSJSValue *p = vals + i;
+        arr.elems[i].Assign(ctx, p->impl);
+    }
+    f1C.Assign(ctx, extra->impl);
+}
+#elif FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022234);
 #endif
 
@@ -469,7 +504,9 @@ M2C_UNK *func_000281D8(void) {
 #endif
 
 #if FW_VERSION < 270
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002231C);
+#endif
 
 s32 func_00022404(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0012600C;
@@ -612,7 +649,19 @@ extern "C" void func_00022748(S22064 *t) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022748);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_000227F4(PSJSArgs *self, s32 count, PSJSValue *vals, PSJSValue *extra) {
+    self->arr.Resize(count);
+    const PSJSContext &ctx = *self->context;
+    for (s32 i = 0; i < count; i++) {
+        PSJSValue *p = vals + i;
+        self->arr.elems[i].Assign(ctx, p->impl);
+    }
+    self->f1C.Assign(ctx, extra->impl);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000227F4);
+#endif
 
 #if FW_VERSION == 100
 extern M2C_UNK D_00126028;
@@ -1009,7 +1058,20 @@ M2C_UNK *func_00025DB4(void) {
 }
 #endif
 
-#if FW_VERSION < 270
+#if FW_VERSION == 100
+extern "C" s32 func_00025DC0(const PSJSContext &ctx, void *arg1, s32 isCall, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    bool b = false;
+    if (argc > 0) {
+        b = argv[0].ToBool();
+    }
+    if (!isCall) {
+        *ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) new Class_00126230(ctx, b));
+    } else {
+        *ret = PSJSValueImpl::NewFromPool(ctx, b);
+    }
+    return 1;
+}
+#elif FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025DC0);
 #endif
 

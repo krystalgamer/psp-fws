@@ -358,6 +358,10 @@ public:
 /* vtable _ZTV14Class_0019D238 is data (vptr = label - 8 + 8) */
 class Class_0019D238 {
 public:
+#if FW_VERSION == 100
+    Class_0019D238(s32 priority, s32 stackSize, const char *name);
+#endif
+    u32 unk4;
     virtual ~Class_0019D238();
 };
 #endif

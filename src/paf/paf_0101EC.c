@@ -217,6 +217,94 @@ int PSJSExec::Resume(void (*cb)(void*, void*, void*, bool), void *a, void *b, vo
     return r;
 }
 
+#if FW_VERSION == 100
+struct LH11784;
+struct L10B74;
+extern "C" void func_00011784(LH11784 *arg0, void *alloc);
+extern "C" void func_000117C0(void **arg0);
+extern "C" void func_00011818(L10B74 *l, void *val);
+extern "C" void func_000BF1AC(void *, void *, void *);
+extern "C" void func_000BF280(void *);
+extern "C" void func_000BF480(char *);
+extern "C" void func_000BF4C8(void *);
+extern const char D_0016EF98[];
+extern const char D_0016EFA4[];
+extern const char D_0016EFB4[];
+
+struct Alloc_010608 {
+    Alloc_010608() {}
+};
+
+struct Item_010608 {
+    s32 a, b, c, d;
+    bool e, f;
+    Item_010608(s32 a_, s32 b_, s32 c_, s32 d_, bool e_, bool f_)
+        : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_) {}
+};
+
+struct Q_010608 {
+    s32 f0;
+    s32 count;
+    s32 f8;
+    Q_010608(const Alloc_010608 &a = Alloc_010608()) { func_00011784((LH11784 *) this, (void *) &a); }
+    ~Q_010608() { func_000117C0((void **) this); }
+    void Push(const Item_010608 &it) { func_00011818((L10B74 *) this, (void *) &it); }
+    s32 Size() const { return count; }
+};
+
+struct Mutex_010608 {
+    SceUID id;
+    Mutex_010608(const char *name) { id = sceKernelCreateSema((void *) name, 0x100, 1, 1, 0); }
+    ~Mutex_010608() { sceKernelDeleteSema(id); }
+    void Lock() { sceKernelWaitSema(id, 1, 0); }
+    void Unlock() { sceKernelSignalSema(id, 1); }
+};
+
+struct Cond_010608 {
+    s32 a, b;
+    Cond_010608(Mutex_010608 *m, const char *name) { func_000BF1AC(this, m, (void *) name); }
+    ~Cond_010608() { func_000BF204((char *) this); }
+    void Signal() { func_000BF280(this); }
+};
+
+class PSJSExecThread : public Class_0019D238 {
+public:
+    Q_010608 q;
+    s32 f14;
+    bool stopped;
+    s32 f1C;
+    u8 pad20[12];
+    Mutex_010608 mtx;
+    Cond_010608 cond1;
+    Cond_010608 cond2;
+    PSJSExecThread(s32 prio, s32 stackSize);
+    virtual ~PSJSExecThread();
+};
+
+PSJSExecThread::PSJSExecThread(s32 prio, s32 stackSize)
+    : Class_0019D238(prio, stackSize, 0), f14(0), stopped(false), f1C(0),
+      mtx(D_0016EF98), cond1(&mtx, D_0016EFA4), cond2(&mtx, D_0016EFB4) {
+    func_000BF480((char *) this);
+}
+
+PSJSExecThread::~PSJSExecThread() {
+    mtx.Lock();
+    bool running = !stopped;
+    stopped = true;
+    if (f1C != 0) {
+        f1C = 0;
+        cond2.Signal();
+    }
+    if (running) {
+        q.Push(Item_010608(0, 0, 0, 0, true, true));
+        if (q.Size() == 1) {
+            cond1.Signal();
+        }
+    }
+    mtx.Unlock();
+    func_000BF4C8(this);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010608);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010B58);
@@ -226,6 +314,7 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010758);
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010D5C);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00010EB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011014);
 
@@ -302,9 +391,13 @@ struct LH11784 {
     LN11784 *head;
     s32 count;
 };
+#if FW_VERSION == 100
+extern "C" void func_00011784(LH11784 *arg0, void *alloc) {
+#else
 extern "C" void func_00011784(LH11784 *arg0);
 
 void func_00011784(LH11784 *arg0) {
+#endif
     arg0->count = 0;
     arg0->head = (LN11784 *) func_00027D60(0x1C);
     arg0->head->next = arg0->head;
@@ -1319,7 +1412,36 @@ M2C_UNK *func_0001589C(void) {
     return &D_0016F3F8;
 }
 
+#if FW_VERSION == 100
+struct Obj_158A8 : PSJSObject {
+    s32 f1C;
+    void *ctx;
+    s32 f24;
+    PSJSValue f28;
+    PSJSValue f2C;
+};
+
+extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
+
+extern "C" s32 func_000158A8(Obj_158A8 *self, const psjsname &name, PSJSValue *out) {
+    char *c = (char *) self->ctx;
+    void *nm = *(void **) &name;
+    if (__builtin_expect(nm == *(void **) (c + 0x144), 1)) {
+        if (out != NULL) {
+            *out = self->f28;
+        }
+    } else if (__builtin_expect(nm == *(void **) (c + 0x168), 1)) {
+        if (out != NULL) {
+            *out = self->f2C;
+        }
+    } else {
+        return func_00014F44(self, name, out);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000158A8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001590C);
 
