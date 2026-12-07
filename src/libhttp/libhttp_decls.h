@@ -1021,7 +1021,9 @@ typedef struct SceHttpCookieEntry {
     s32 secure;         /* 0x24 */
     u64 expires;        /* 0x28 */
     s32 max_age;        /* 0x30 */
-    u8 unk34[0x58 - 0x34];
+    u8 unk34[0x48 - 0x34];
+    struct SceHttpCookieEntry *next; /* 0x48 */
+    u8 unk4C[0x58 - 0x4C];
 } SceHttpCookieEntry;
 
 typedef struct SceHttpFlashCert {
