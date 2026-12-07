@@ -20,11 +20,11 @@ s32 * func_0002DEBC_a(...) __asm__("func_0002DEBC");
 s32 * func_0002B02C_a(...) __asm__("func_0002B02C");
 
 void *** func_00025F44_a(...) __asm__("func_00025F44");
+
 #if FW_VERSION == 100
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00028BE0(arg0 - (0x38 + LAYOUT_103_P4), arg1, arg2, arg3);
 }
-
 
 void func_000290E0(s32 arg0, s32 arg1) {
 
@@ -68,7 +68,6 @@ void func_000290E8(s32 arg0) {
     func_0002A65C(temp_s2);
 }
 
-
 void func_000291A0(s32 arg0) {
     s32 **temp_s1;
     s32 **temp_s2;
@@ -107,7 +106,6 @@ void func_000291A0(s32 arg0) {
     func_0002A65C(temp_s2);
 }
 
-
 void func_00029258(s32 arg0, s32 arg1) {
     void *sp0;
     sce_paf_private_memcpy(&sp0, arg1, 4);
@@ -123,8 +121,6 @@ void func_00029280(void) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B98);
 
-
-
 extern const char D_00043BC8[0xC] = "IN_time: ";
 extern const char D_00043BD4[0xC] = "OUT_Time:";
 
@@ -133,12 +129,9 @@ extern "C" void func_00029288(s32 arg0, s32 arg1) {
     func_000290E0((s32) D_00043BD4, arg1 + 0x2C);
 }
 
-
 void func_000292CC(s32 arg0, s32 arg1) {
     func_000290E0((s32)"mark_time_stamp:", arg1 + 0xC);
 }
-
-
 
 s32 func_000292F0(s32 arg0, s32 *arg1) {
     *arg1 = sce_paf_private_atoi((char *)(arg0 + 0x130));
@@ -147,12 +140,10 @@ s32 func_000292F0(s32 arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
 
-
-
 s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 
-#if FW_VERSION == 100
 extern "C" void func_00029910(void *p, s32 a);
+
 extern "C" s32 func_0002951C(s32 a) {
     s32 *t = (s32 *)operator new(0x138);
     func_00029910(t, a);
@@ -164,9 +155,6 @@ extern "C" s32 func_0002951C(s32 a) {
     }
     return (s32)o;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002951C);
-#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002957C);
 
@@ -193,19 +181,14 @@ s32 func_00029630(s32 arg0) {
     return var_v0;
 }
 
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029694);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029768);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029910);
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002AAC8(PsLL *, s32);
+
 extern "C" s32 func_00029AB8(s32 t) {
     PsLL *arr = (PsLL *)(t + 0x124);
     s32 i = arr->count - 1;
@@ -215,9 +198,6 @@ extern "C" s32 func_00029AB8(s32 t) {
         func_0002AAC8(arr, i);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029AB8);
-#endif
 
 s32 func_00029B38(s32 arg0) {
     s32 temp_a1;
@@ -265,12 +245,10 @@ void func_00029C38(s32 arg0) {
     func_0002A97C(arg0 + 0x10C);
 }
 
-
-
-#if FW_VERSION == 100
 extern "C" s32 *func_00029CE8(s32 t, s32 name);
 extern "C" s32 *func_0002A194(s32 a, s32 b);
 extern "C" s32 func_0002AC68(PsLL *l, s32 v);
+
 extern "C" s32 *func_00029C78(s32 a0, s32 a1) {
     s32 *r = func_00029CE8(a0, a1);
     if (r != 0) return r;
@@ -279,12 +257,9 @@ extern "C" s32 *func_00029C78(s32 a0, s32 a1) {
     func_0002AC68((PsLL *)(a0 + 0x124), (s32)r);
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029C78);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+
 extern "C" s32 *func_00029CE8(s32 t, s32 name) {
     PsLL *arr = (PsLL *)(t + 0x124);
     s32 i;
@@ -295,9 +270,6 @@ extern "C" s32 *func_00029CE8(s32 t, s32 name) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029CE8);
-#endif
 
 void func_00029D74(s32 arg0) {
     s32 **temp_s1;
@@ -320,7 +292,6 @@ void func_00029D74(s32 arg0) {
     func_0002ACEC(temp_s1);
 }
 
-#if FW_VERSION == 100
 s32 func_00029DDC(s32 arg0) {
     s32 **arr = (s32 **) (arg0 + 0x10);
     s32 i;
@@ -330,9 +301,6 @@ s32 func_00029DDC(s32 arg0) {
     }
     func_0002ACEC(arr);
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029DDC);
-#endif
 
 s32 func_00029E44(s32 arg0, s32 *arg1) {
     *arg1 = sce_paf_private_atoi((char *)(arg0 + 0x4C));
@@ -357,7 +325,6 @@ void func_00029EA4(void) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029EAC);
-
 
 s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
 
@@ -417,9 +384,8 @@ s32 func_0002A138(s32 arg0) {
     return var_v0;
 }
 
-
-#if FW_VERSION == 100
 extern "C" void func_0002A43C(void *, void *, void *);
+
 extern "C" s32 *func_0002A194(s32 a, s32 b) {
     s32 *t = (s32 *)operator new(0x54);
     func_0002A43C(t, (void *)a, (void *)b);
@@ -432,21 +398,12 @@ extern "C" s32 *func_0002A194(s32 a, s32 b) {
     }
     return o;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A194);
-#endif
 
 s32 func_0002A20C(void *arg0, u32 arg1) {
     M2C_FIELD(arg0, u32 *, 0x18) = (u32) (arg1 >> 0xB);
     return 0;
 }
 
-
-
-
-
-
-#if FW_VERSION == 100
 extern "C" s32 func_0002E8CC(...);
 extern "C" s32 func_0002EA60_a(...) __asm__("func_0002EA60");
 extern "C" s32 func_0002EB28_a(...) __asm__("func_0002EB28");
@@ -458,6 +415,7 @@ extern "C" void func_0002AF60_a(...) __asm__("func_0002AF60");
 extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
 extern const char D_00043BFC[];
 extern const char D_00043C04[];
+
 extern "C" void func_0002A21C(void *arg0, void *arg1, void *arg2) {
     s32 a, b, c, d;
     s32 r;
@@ -522,11 +480,7 @@ done:
     func_0002DFC8((s32 *) b);
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A21C);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0002A43C(void *arg0, void *arg1, void *arg2) {
     s32 a, b, c, d;
     s32 r;
@@ -591,9 +545,6 @@ done:
     func_0002DFC8((s32 *) b);
     M2C_FIELD(arg0, s32 *, 0) = 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A43C);
-#endif
 
 void func_0002A65C(s32 **arg0) {
     *arg0 = &D_00043F70;
@@ -609,7 +560,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C60);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A66C);
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002A73C(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
@@ -632,9 +582,6 @@ extern "C" s32 func_0002A73C(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A73C);
-#endif
 
 void *func_0002A7C0(void *arg0, s32 arg1) {
     void **temp_v0;
@@ -650,11 +597,10 @@ void *func_0002A7C0(void *arg0, s32 arg1) {
     return var_v0;
 }
 
-
-#if FW_VERSION == 100
 extern char s_0002A810b[] __asm__("D_00043C3C");
 extern char s_0002A810c[] __asm__("D_00043C60");
 extern "C" s32 func_0002A810_a(PsLL *, s32) __asm__("func_0002A810");
+
 extern "C" s32 func_0002A810_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
@@ -684,11 +630,7 @@ extern "C" s32 func_0002A810_a(PsLL *l, s32 i) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A810);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002A8E0(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
@@ -711,9 +653,6 @@ extern "C" s32 func_0002A8E0(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A8E0);
-#endif
 
 Class_00043F60::Class_00043F60() : unk4(0), unk8(0) {
 }
@@ -736,14 +675,12 @@ void func_0002A9CC(s32 **arg0) {
     *arg0 = &D_00043F40;
 }
 
-
 void func_0002A9DC(void *arg0) {
     M2C_FIELD(arg0, s32 **, 0) = &D_00043F70;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002A9F4(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
@@ -766,9 +703,6 @@ extern "C" s32 func_0002A9F4(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A9F4);
-#endif
 
 s32 func_0002AA78(void) {
     s32 *temp_v0;
@@ -784,11 +718,10 @@ s32 func_0002AA78(void) {
     return var_v0;
 }
 
-
-#if FW_VERSION == 100
 extern char s_0002AAC8b[] __asm__("D_00043C3C");
 extern char s_0002AAC8c[] __asm__("D_00043C60");
 extern "C" s32 func_0002AAC8(PsLL *, s32);
+
 extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
@@ -818,14 +751,11 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AAC8);
-#endif
 
-#if FW_VERSION == 100
 extern char s_0002AB98b[] __asm__("D_00043C3C");
 extern char s_0002AB98c[] __asm__("D_00043C60");
 extern "C" s32 func_0002AB98_a(PsLL *, s32) __asm__("func_0002AB98");
+
 extern "C" s32 func_0002AB98_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
@@ -855,11 +785,7 @@ extern "C" s32 func_0002AB98_a(PsLL *l, s32 i) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AB98);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002AC68(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
@@ -882,18 +808,15 @@ extern "C" s32 func_0002AC68(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AC68);
-#endif
 
 void func_0002ACEC(s32 **arg0) {
     *arg0 = &D_00043F30;
 }
 
-#if FW_VERSION == 100
 extern char s_0002ACFCb[] __asm__("D_00043C3C");
 extern char s_0002ACFCc[] __asm__("D_00043C60");
 extern "C" s32 func_0002ACFC_a(PsLL *, s32) __asm__("func_0002ACFC");
+
 extern "C" s32 func_0002ACFC_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
@@ -923,11 +846,7 @@ extern "C" s32 func_0002ACFC_a(PsLL *l, s32 i) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ACFC);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
@@ -950,15 +869,12 @@ extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADCC);
-#endif
 
-#if FW_VERSION == 100
 extern char s_0002AE50b[] __asm__("D_00043C3C");
 extern char s_0002AE50c[] __asm__("D_00043C60");
 extern const char D_00043EE4[60] = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
 extern "C" s32 func_0002AE50_a(PsLL *, s32) __asm__("func_0002AE50");
+
 extern "C" s32 func_0002AE50_a(PsLL *l, s32 i) {
     s32 v;
     PsLN *c;
@@ -988,9 +904,6 @@ extern "C" s32 func_0002AE50_a(PsLL *l, s32 i) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AE50);
-#endif
 
 void func_0002AF20(s32 **arg0) {
     *arg0 = &D_00043F20;
@@ -1002,7 +915,6 @@ Class_00043F20::Class_00043F20() : unk4(0), unk8(0) {
 Class_00043F30::Class_00043F30() : unk4(0), unk8(0) {
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002AF60(PsLL *l, s32 v) {
     PsLN *m = (PsLN *)operator new(8);
     m->next = 0;
@@ -1025,9 +937,6 @@ extern "C" s32 func_0002AF60(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AF60);
-#endif
 
 extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
 
@@ -1065,74 +974,13 @@ Class_00043F20::~Class_00043F20() {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F20);
 
-
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F30);
-
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F40);
 
-
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F50);
-
 
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F60);
 
-
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043F70);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B164);
-
-
-#if FW_VERSION == 100
-struct Item2B240 { long a, b, c, d; };
-struct Q2B240 { u8 p0[4]; s32 head; u8 p8[8]; Item2B240 *buf; s32 tail; s32 cap; CMutex mtx; };
-extern "C" s32 func_0002B240(Q2B240 *q, Item2B240 *out) {
-    q->mtx.Lock();
-    s32 r = 0;
-    s32 h = q->head;
-    if (h != q->tail) {
-        s32 nh = h + 1;
-        q->head = nh;
-        Item2B240 *e = (Item2B240 *)(h * 16 + (s32)q->buf);
-        r = 1;
-        *out = *e;
-        if (nh >= q->cap) q->head = 0;
-    }
-    q->mtx.Unlock();
-    return r;
-}
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B240);
-#endif
-
-extern M2C_UNK D_00043F98;
-extern "C" s32 func_0002C998_x(void *, s32) __asm__("func_0002C998");
-extern "C" s32 func_0002C6B0_x(void *, s32) __asm__("func_0002C6B0");
-void *operator new[](unsigned int);
-void func_0002B2E8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, void **, 0) = (void *) &D_00043F98;
-    M2C_FIELD(arg0, void **, 8) = (void *) &D_00043FA8;
-    func_0002C998_x((u8 *) arg0 + 0xC, arg3);
-    func_0002C6B0_x((u8 *) arg0 + 0x1C, arg2);
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, void **, 0x10) = operator new[](arg1 << 4);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-}
-
-extern "C" void c1DBF4_2B36C(s32 *, s32) __asm__("func_0002C998");
-extern "C" void c25184_2B36C(s32 *, s32) __asm__("func_0002C6B0");
-extern s32 D_00043F98;
-extern s32 D_00043FA8;
-extern "C" M2C_UNK func_0002B36C(void *b0, M2C_UNK a1, M2C_UNK a2, M2C_UNK a3) {
-    s32 *a0 = (s32 *)b0;
-    a0[0] = (s32)&D_00043F98;
-    a0[2] = (s32)&D_00043FA8;
-    c1DBF4_2B36C(a0 + 3, a3);
-    c25184_2B36C(a0 + 7, a2);
-    a0[6] = a1;
-    a0[4] = (s32)operator new[](a1 * 16);
-    a0[5] = 0;
-    a0[1] = 0;
-}
 #endif
