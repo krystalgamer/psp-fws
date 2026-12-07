@@ -3433,6 +3433,7 @@ namespace paf {
 class Image {
 public:
     static void Open(void*, unsigned int, void*, paf::ImageFormat);
+    static Image *Open(const char*, void*, ImageFormat, unsigned int, unsigned int);
     s32 Convert32();
     s32 Copy();
     s32 GetErrorType();
@@ -7727,7 +7728,7 @@ s32 func_000B9FB0(s32, s32);
 s32 func_000BA810(s16 arg0, s16 arg1, s16 arg2);
 M2C_UNK func_000BAE78(s32);
 u16 func_000BAED0(struct Unk_func_000BAED0_0 *arg0);
-s32 func_000BAF0C(void);
+s16 func_000BAF0C(void);
 s32 func_000BB078(s32 *arg0, s32 arg1, s32 *arg2);
 s32 func_000BB158(s32 arg0, s32 arg1);
 s32 func_000BB168(s32 *arg0, s32 arg1);
@@ -9497,7 +9498,7 @@ extern void func_0003E294(void *, void *, void *);
 extern void func_000D666C(s32);
 extern s32 func_000D6090(void);
 extern s16 func_000D65B0(s32);
-extern void func_000CFFD8(s16, s32);
+extern void func_000CFFD8(s32, s32);
 extern s16 func_000D6518(s32);
 extern void func_000D4A24(s32);
 extern s32 func_000DAA94(u16);
