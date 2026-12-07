@@ -142,7 +142,52 @@ INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00064094);
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_00064100);
 #endif
 
+#if FW_VERSION == 100
+extern const u8 D_00104A88[];
+
+struct VtxBlock_6416C {
+    u8 raw[0x24];
+};
+
+struct VtxPool_6416C {
+    VtxBlock_6416C **blocks;
+    u32 numBlocks;
+    u32 count;
+};
+
+extern "C" void *func_0006416C(VtxPool_6416C *s, u32 a1, u32 a2, s32 *out3, s32 *out4) {
+    if (s->count >= s->numBlocks * 16) {
+        VtxBlock_6416C **nb = (VtxBlock_6416C **) sce_paf_private_malloc((s->numBlocks + 1) * 4);
+        if (nb == 0) {
+            return 0;
+        }
+        sce_paf_private_memcpy(nb, s->blocks, s->numBlocks * 4);
+        nb[s->numBlocks] = (VtxBlock_6416C *) sce_paf_private_malloc(0x240);
+        if (nb[s->numBlocks] == 0) {
+            sce_paf_private_free(nb);
+            return 0;
+        }
+        sce_paf_private_free(s->blocks);
+        s->blocks = nb;
+        for (u32 i = 0; i < 16; i += 4) {
+            sce_paf_private_memcpy(&s->blocks[s->numBlocks][i], &D_00104A88, 0x90);
+        }
+        s->numBlocks++;
+    }
+    VtxBlock_6416C *v = &s->blocks[s->count >> 4][s->count & 0xF];
+    *(u32 *) (v[2].raw + 8) = a1;
+    *(u32 *) (v[3].raw + 8) = a2;
+    *(u32 *) (v[0].raw + 8) = a1;
+    *(u32 *) (v[1].raw + 8) = a2;
+    *out3 = 0x1FF;
+    *out4 = 4;
+    s->count += 4;
+    sceKernelDcacheWritebackAll();
+    return v;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_063E00", func_0006416C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00064310(u8 *obj, u16 c) {

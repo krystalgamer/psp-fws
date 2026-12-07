@@ -118,11 +118,69 @@ void func_000D0EE0(struct Unk_func_000D0EE0_0 *arg0) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000D3388(void *);
+extern "C" void func_00079B10(void *, PafDequeOwner *);
+
+struct __attribute__((aligned(16))) PafDequeElem_D0EF0 {
+    u8 raw[0x70];
+    PafDequeElem_D0EF0(PafDequeOwner *owner) { func_00079B10(this, owner); }
+    ~PafDequeElem_D0EF0() { func_000D3388(this); }
+};
+
+struct PafDeque_D0EF0 {
+    u32 count;
+    u32 numBlocks;
+    PafDequeElem_D0EF0 **blocks;
+};
+
+extern "C" void func_000D0EF0(void *arg0) {
+    PafDeque_D0EF0 *self = (PafDeque_D0EF0 *) arg0;
+    for (u32 i = 0; i < self->numBlocks; i++) {
+        delete[] self->blocks[i];
+    }
+    delete[] self->blocks;
+}
+
+extern "C" void func_000D0FC4(void *arg0) {
+    PafDeque_D0EF0 *self = (PafDeque_D0EF0 *) arg0;
+    for (u32 i = 0; i < self->numBlocks; i++) {
+        delete[] self->blocks[i];
+    }
+    delete[] self->blocks;
+}
+
+extern "C" void func_000D1098(PafDequeRef *d, s32 newCount_s, PafDequeOwner *owner) {
+    PafDeque_D0EF0 *self = (PafDeque_D0EF0 *) d;
+    u32 newCount = (u32) newCount_s;
+    if (newCount > self->numBlocks * 8) {
+        u32 newBlocks = (newCount + 7) >> 3;
+        PafDequeElem_D0EF0 **nb = new PafDequeElem_D0EF0 *[newBlocks];
+        if (self->numBlocks != 0) {
+            sce_paf_private_memcpy(nb, self->blocks, self->numBlocks * 4);
+        }
+        for (u32 i = self->numBlocks; i < newBlocks; i++) {
+            nb[i] = new PafDequeElem_D0EF0[8](owner);
+        }
+        PafDequeElem_D0EF0 **old = self->blocks;
+        self->blocks = nb;
+        delete[] old;
+        self->numBlocks = newBlocks;
+    }
+    for (u32 i = newCount; i < self->count; i++) {
+        PafDequeElem_D0EF0 *e = &self->blocks[i >> 3][i & 7];
+        func_0007B020((char *) e, 0);
+        func_000D49D0((void *) e, 0);
+    }
+    self->count = newCount;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0EF0);
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0FC4);
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D1098);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_00077998);
 
