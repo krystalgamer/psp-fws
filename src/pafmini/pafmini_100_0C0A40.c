@@ -404,16 +404,22 @@ extern "C" void func_000C1CF0(WBuf *o, s32 c) {
     *o->p = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_swprintf);
+extern "C" s32 sce_paf_private_swprintf(u16 *buf, int n, const u16 *fmt, ...) {
+    int s[3];
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    s[0] = n - 1;
+    s[1] = 0;
+    s[2] = (int)buf;
+    return func_000C2AFC((void *)func_000C1CF0, s, fmt, ap);
+}
 
-extern "C" void func_000C1D84_s92(int a, int b) __asm__("func_000C1D84");
-
-extern "C" void func_000C1D84_s92(int a, int b) {
+extern "C" void func_000C1D84(int a, int b, const u16 *fmt, __builtin_va_list ap) {
     int s[3];
     s[0] = b - 1;
     s[1] = 0;
     s[2] = a;
-    func_000C2AFC((void *)func_000C1CF0, s);
+    func_000C2AFC((void *)func_000C1CF0, s, fmt, ap);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", sce_paf_private_setjmp);

@@ -404,9 +404,25 @@ extern "C" void func_001504C0(WBuf *o, s32 c) {
     *o->p = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_swprintf);
+extern "C" s32 func_001512CC(void *, void *, const u16 *, __builtin_va_list);
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00150554);
+extern "C" s32 sce_paf_private_swprintf(u16 *buf, int n, const u16 *fmt, ...) {
+    int s[3];
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    s[0] = n - 1;
+    s[1] = 0;
+    s[2] = (int)buf;
+    return func_001512CC((void *)func_001504C0, s, fmt, ap);
+}
+
+extern "C" void func_00150554(int a, int b, const u16 *fmt, __builtin_va_list ap) {
+    int s[3];
+    s[0] = b - 1;
+    s[1] = 0;
+    s[2] = a;
+    func_001512CC((void *)func_001504C0, s, fmt, ap);
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_setjmp);
 
