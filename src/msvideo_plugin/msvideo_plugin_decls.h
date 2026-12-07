@@ -5345,7 +5345,11 @@ void _ZN14Class_00062180D2Ev(void *arg0);
 void _ZN14Class_000621A8D0Ev(s32 **arg0);
 void _ZN14Class_000621A8D1Ev(s32 **arg0);
 void _ZN14Class_00062608C1Eii(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 100
+void _ZN14Class_00062640C2Eiiii(s32, s32, s32, s32, s32);
+#else
 s32 _ZN14Class_00062640C2Eiiii(s32, s32, s32, s32, s32);
+#endif
 s32 _ZN14Class_00062640D2Ev(s32);
 void _ZN14Class_000628C0D0Ev(s32 **arg0);
 void _ZN14Class_000628C0D1Ev(s32 **arg0);
@@ -6378,7 +6382,11 @@ void func_0001932C(s32 **arg0);
 void func_00019358(s32 **arg0);
 M2C_UNK func_00019370(s32, s32, M2C_UNK);
 void func_00019404(void *arg0);
+#if FW_VERSION == 100
+void func_00019444(s32, s32, s32);
+#else
 s32 func_00019444(s32, s32, s32);
+#endif
 void func_000194F0(M2C_UNK **arg0);
 void func_0001951C(s32 **arg0);
 void func_00019548(s32 **arg0);
