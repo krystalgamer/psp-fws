@@ -1213,7 +1213,44 @@ int sceHttpDisableCache(int id) {
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSendRequest);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+int sceHttpAbortRequest(int req_id) {
+    SceHttpReq *req = NULL;
+    int ret = 0x80431001;
+
+    if (D_0000DCCC.inited == 1) {
+        ret = GetHttpReq(req_id, &req);
+        if (ret >= 0) {
+            SceHttpConn *conn;
+            if (req->redirect_con != NULL)
+                conn = req->redirect_con;
+            else
+                conn = req->connection;
+            switch (conn->status) {
+            case 0:
+                ret = 0x80431070;
+                break;
+            case 1:
+                ret = sceNetResolverStop(conn->resolver_id);
+                if (ret < 0)
+                    sceNetInetSocketAbort(conn->sock_id);
+                break;
+            default:
+                ret = sceNetInetSocketAbort(conn->sock_id);
+                if (ret < 0) {
+                    req->network_errno = sceNetInetGetErrno();
+                    conn->network_errno = req->network_errno;
+                    ret = 0x80431063;
+                }
+                break;
+            }
+        }
+    }
+    if (req != NULL)
+        req->reference_counter--;
+    return ret;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpAbortRequest);
 #endif
 
@@ -1888,7 +1925,26 @@ int func_00003614(SceHttpReq *req) {
 #if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/libhttp", func_00003668);
 
+#if FW_VERSION == 100
+int func_00003830(SceHttpCacheEntry *entry) {
+    int sum = 0;
+
+    if (entry == NULL)
+        return 0;
+    sum += entry->size0C;
+    sum += entry->size08;
+    sum += entry->size10;
+    if (entry->buf18 != NULL)
+        _sceHttpFreeInternal(entry->buf18);
+    if (entry->buf1C != NULL)
+        _sceHttpFreeInternal(entry->buf1C);
+    if (entry->buf20 != NULL)
+        _sceHttpFreeInternal(entry->buf1C);
+    return sum;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00003830);
+#endif
 
 void func_000038CC(SceHttpReq *req) {
     SceHttpCacheEntry *entry = req->cache_entry;
@@ -3049,7 +3105,33 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00006F94);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_000073F4(SceHttpMd5Entry *entry, const char *value) {
+    char *copy;
+    char *old = NULL;
+
+    if (entry == NULL)
+        return;
+    copy = _sceHttpMallocInternal(func_0000BE38(value) + 1);
+    if (copy == NULL) {
+        func_0000C0DC(copy, value);
+        {
+            s32 state = sceKernelSuspendDispatchThread();
+            if (entry->status != 1 && entry->unk04 == 0) {
+                old = entry->value;
+                entry->value = copy;
+            }
+            sceKernelResumeDispatchThread(state);
+        }
+        if (old != NULL)
+            _sceHttpFreeInternal(old);
+        return;
+    }
+    _sceHttpFreeInternal(copy);
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_000073F4);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3805,7 +3887,39 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00008790);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_00008FB4(void **list, unsigned char *host) {
+    SceHttpsUnkGroup *cur = D_0000E0A0;
+    int ret;
+
+    if (list == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    *list = NULL;
+    while (cur != NULL) {
+        SceSize hostLen = func_0000BE38((const char *)host);
+        SceSize domLen = func_0000BE38(cur->buf0C);
+        if (hostLen >= domLen) {
+            if (func_0000BC98(cur->buf0C, (const char *)(host + (hostLen - domLen))) == 0) {
+                if (cur != NULL)
+                    *list = cur->items;
+                break;
+            }
+        }
+        cur = cur->next;
+    }
+    if (*list == NULL) {
+        ret = 0x80431025;
+        goto end;
+    }
+    return 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00008FB4);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
