@@ -1032,6 +1032,7 @@ extern s32 D_00015344;
 extern SysconfStrTable D_00015348;
 #endif
 extern SysconfTextField D_00015354[4];
+extern char D_000153D8[0x101];
 extern u16 D_000154DC[0x82];
 #ifdef __cplusplus
 extern paf::PhXmList *D_000155E0;
@@ -1954,11 +1955,22 @@ s32 module_start(s32 arg0, s32 *arg1);
 s32 module_stop(void);
 s32 sceCccUTF16toUTF8(char *dst, u32 size, const u16 *src);
 s32 sceCccUTF8toUTF16(u16 *dst, u32 size, const char *src);
+struct SysconfIoStat {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    u8 pad10[0x50];
+};
 s32 sceIoClose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
+s32 sceIoGetstat(const char *file, struct SysconfIoStat *stat);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 SceUID sceIoOpen(const char *path, s32 flags, s32 mode);
 s32 sceIoRemove(const char *file);
+void *sce_paf_private_memalign(u32 align, u32 size);
+void sce_paf_private_free(void *ptr);
+char *sce_paf_private_strtok_r(char *str, const char *delim, char **saveptr);
+s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);

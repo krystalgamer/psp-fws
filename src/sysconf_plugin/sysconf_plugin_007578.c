@@ -279,7 +279,88 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BB9C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BBAC);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000080C8);
+void func_000080C8(SysconfStrTable *t)
+{
+    SysconfIoStat st;
+    u16 utf16[0x40];
+    s32 outSize = 0;
+    char *saveptr;
+    s32 lineNum = 0;
+
+    sce_paf_private_memset(D_000153D8, 0, sizeof(D_000153D8));
+    if (sceIoGetstat("flash0:/vsh/etc/index.dat", &st) < 0 || st.st_size == 0) {
+        return;
+    }
+    char *buf = (char *) sce_paf_private_memalign(0x40, (u32) st.st_size);
+    if (buf == NULL) {
+        return;
+    }
+    if (vvvGetVersion("flash0:/vsh/etc/index.dat", buf, (u32) st.st_size, &outSize) < 0) {
+        sce_paf_private_free(buf);
+        return;
+    }
+    const char *nl = "\n";
+    const char *colon = ":";
+    char *line = buf;
+    s32 nlLen = sce_paf_private_strlen(nl);
+    char *p = sce_paf_private_strstr(buf, nl);
+    while (p != NULL) {
+        for (s32 i = 0; i < nlLen; i++) {
+            p[i] = '\0';
+        }
+        if (sce_paf_private_strlen(line) != 0) {
+            s32 field = 0;
+            saveptr = NULL;
+            lineNum++;
+            if (lineNum >= 5) {
+                break;
+            }
+            SysconfStrGroup *g = NULL;
+            switch (lineNum) {
+                case 1:
+                    g = &t->g0;
+                    break;
+                case 2:
+                    g = &t->g1;
+                    break;
+                case 3:
+                    g = &t->g2;
+                    break;
+                case 4:
+                    g = &t->g3;
+                    break;
+            }
+            if (g == NULL) {
+                break;
+            }
+            char *tok = sce_paf_private_strtok_r(line, colon, &saveptr);
+            while (tok != NULL) {
+                sceCccUTF8toUTF16(utf16, sizeof(utf16), tok);
+                switch (field) {
+                    case 0:
+                        g->s0.str = utf16;
+                        break;
+                    case 1:
+                        g->s1.str = utf16;
+                        break;
+                    case 2:
+                        g->s2.str = utf16;
+                        break;
+                }
+                field++;
+                tok = sce_paf_private_strtok_r(NULL, colon, &saveptr);
+            }
+        }
+        line = p + nlLen;
+        if (line == NULL) {
+            break;
+        }
+        p = sce_paf_private_strstr(line, nl);
+    }
+    if (buf != NULL) {
+        sce_paf_private_free(buf);
+    }
+}
 
 void func_00008338(Str_00000B48 *out)
 {
