@@ -238,7 +238,6 @@ segments:
       - [0x10B9D0, c, paf_100_strchr_tail]
       - [0x10C454, c, paf_100_wcscat]
       - [0x10C4FC, c, paf_100_wcschr_tail]
-      - [0x10E458, c, paf_100_10E3D8]
       - [0x10E498, c, paf_gmo_callback]
       - [0x10E654, c, paf_gmo_model]
       - [0x10F1F0, c, paf_gmo_model_os]
@@ -304,7 +303,11 @@ segments:
       - { start: 0x123294, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x124824, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x124990, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x1249D4, type: .rodata, name: paf_100_wcschr_tail, linker_section: .ctors }
+      - { start: 0x1249D8, type: rodata, name: ctors_1249D8, linker_section: .ctors }
       - { start: 0x1249DC, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x124A10, type: .rodata, name: paf_100_wcschr_tail, linker_section: .dtors }
+      - { start: 0x124A14, type: rodata, name: dtors_124A14, linker_section: .dtors }
       - { start: 0x124A18, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x124A1C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x124A20, type: prxpad, order: .rodata }
@@ -421,6 +424,8 @@ segments:
     bss_size: 0x4C158
     subsegments:
       - [0x137280, data, paf_data]
-      - { start: 0x138F84, type: bss, vram: 0x138F00 }
+      - { start: 0x138F84, type: bss, vram: 0x138F00, name: bss_138F00 }
+      - { start: 0x138F84, type: .bss, vram: 0x16B154, name: paf_100_wcschr_tail }
+      - { start: 0x138F84, type: bss, vram: 0x16B158, name: bss_16B158 }
   - [0x138F84, bin, elf_trailer]
   - [0x1A55DA]
