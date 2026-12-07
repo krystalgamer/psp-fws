@@ -7391,7 +7391,7 @@ void func_0004396C(struct Unk_func_0004396C_0 *arg0);
 void func_00043978(s32 arg0);
 s32 func_000439BC(struct Unk_func_000439BC_0 *arg0, s32 *arg1, s32 arg2);
 s32 func_00043A14(s32, s32, s32);
-s32 func_00043BC4(s32);
+void func_00043BC4(s32);
 #if FW_VERSION == 100
 s32 func_00043D74(s32, s32, s32 *, s32 *);
 #endif
