@@ -176,13 +176,97 @@ void func_00027AF4(void) { func_0002802C(); }
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027AF4);
 #endif
 
+#if FW_VERSION == 100
+struct V_00027B10 { psjsstring_impl **d; int n; int cap; };
+extern "C" void func_00027B10(s32 vv, s32 cap) {
+    V_00027B10 *v = (V_00027B10 *)vv;
+    if (!v->d) {
+        v->d = (psjsstring_impl **)func_00027D60(cap << 2);
+        v->cap = cap;
+        return;
+    }
+    psjsstring_impl **nd = (psjsstring_impl **)func_00027D60(cap << 2);
+    for (int i = 0; i < v->n; i++) {
+        psjsstring_impl **s = v->d + i;
+        psjsstring_impl **p = ((psjsstring_impl **(*)(int, void *))func_00031DA0)(4, nd + i);
+        psjsstring_impl *x = *s;
+        *p = x;
+        if (x) x->refCount = x->refCount + 1;
+    }
+    for (int j = 0; j < v->n; j++) {
+        psjsstring_impl **q = v->d + j;
+        if (*q) (*q)->DecRef();
+    }
+    psjsstring_impl **o = v->d;
+    PSJSHeap::private_free(o);
+    v->d = nd;
+    v->cap = cap;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027B10);
+#endif
 
+#if FW_VERSION == 100
+struct V_00027C28 { psjsname_impl **d; int n; int cap; };
+extern "C" void func_00027C28(s32 vv, s32 cap) {
+    V_00027C28 *v = (V_00027C28 *)vv;
+    if (!v->d) {
+        v->d = (psjsname_impl **)func_00027D60(cap << 2);
+        v->cap = cap;
+        return;
+    }
+    psjsname_impl **nd = (psjsname_impl **)func_00027D60(cap << 2);
+    for (int i = 0; i < v->n; i++) {
+        psjsname_impl **s = v->d + i;
+        psjsname_impl **p = ((psjsname_impl **(*)(int, void *))func_0002CD8C)(4, nd + i);
+        psjsname_impl *x = *s;
+        *p = x;
+        if (x) x->refCount = x->refCount + 1;
+    }
+    for (int j = 0; j < v->n; j++) {
+        psjsname_impl **q = v->d + j;
+        if (*q) (*q)->DecRef();
+    }
+    psjsname_impl **o = v->d;
+    PSJSHeap::private_free(o);
+    v->d = nd;
+    v->cap = cap;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027C28);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027D40);
 
+#if FW_VERSION == 100
+struct V_00027E50 { PSJSValueImpl **d; int n; int cap; };
+extern "C" void func_00027E50(s32 vv, s32 cap) {
+    V_00027E50 *v = (V_00027E50 *)vv;
+    if (!v->d) {
+        v->d = (PSJSValueImpl **)func_00027D60(cap << 2);
+        v->cap = cap;
+        return;
+    }
+    PSJSValueImpl **nd = (PSJSValueImpl **)func_00027D60(cap << 2);
+    for (int i = 0; i < v->n; i++) {
+        PSJSValueImpl **s = v->d + i;
+        PSJSValueImpl **p = ((PSJSValueImpl **(*)(int, void *))func_000334DC)(4, nd + i);
+        PSJSValueImpl *x = *s;
+        *p = x;
+        if (x) x->refCount = x->refCount + 1;
+    }
+    for (int j = 0; j < v->n; j++) {
+        PSJSValueImpl **q = v->d + j;
+        if (*q) (*q)->DecRef();
+    }
+    PSJSValueImpl **o = v->d;
+    PSJSHeap::private_free(o);
+    v->d = nd;
+    v->cap = cap;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027E50);
+#endif
 
 #if FW_VERSION == 100
 struct VArrE27F68 { s32 v; ~VArrE27F68() {} };
