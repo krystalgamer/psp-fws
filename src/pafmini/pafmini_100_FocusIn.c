@@ -1197,7 +1197,15 @@ extern "C" void d74830(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_0007488C);
+extern "C" void func_0007488C(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_00106CA8;
+    if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
+        func_00049968(M2C_FIELD(arg0, s32 *, 0x1C));
+    }
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_000D80D8;
+    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_000D1930;
+    ::operator delete(arg0);
+}
 
 void func_000749E4(void *arg0, s32 arg1, bool arg2) {
     func_00049FE8(M2C_FIELD(arg0, s32 *, 0x1C), arg1, arg2);

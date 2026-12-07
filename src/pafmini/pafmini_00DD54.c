@@ -6256,12 +6256,16 @@ extern "C" unsigned short *func_0002F1C4(const char *s) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002F22C);
-
-extern "C" char *func_0002F22C(s32);
+extern "C" char *func_0002F22C(u16 *s) {
+    int n = func_0002F038(s) + 1;
+    char *d = (char *) PSJS_Malloc(n);
+    for (int i = 0; i < n; i++)
+        d[i] = (char) s[i];
+    return d;
+}
 
 extern "C" void func_0002F294(s32 arg0) {
-    char *s = func_0002F22C(arg0);
+    char *s = func_0002F22C((u16 *) arg0);
     sce_paf_private_printf("%s", s);
     ::PSJS_Free(s);
 }
