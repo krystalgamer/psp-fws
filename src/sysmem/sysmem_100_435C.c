@@ -1,0 +1,1358 @@
+/* cflags: -O2 */
+/* compiler[280,281]: 1.9.2 */
+/* compiler[270,271]: 1.9.2 */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+#include "common.h"
+#include "k1.h"
+#include "sysmem_decls.h"
+
+/* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
+   shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
+static inline void protectionAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+#if FW_VERSION == 100
+s32 func_0000435C(void *arg0) {
+    return ((((u32) (M2C_FIELD(arg0, s32 *, 4) - 0x10) >> 3) - M2C_FIELD(arg0, s32 *, 8)) * 8) - 8;
+}
+
+void func_0000437C(void) {
+    *(volatile u32 *)0xBC000030 = 0;
+    *(volatile u32 *)0xBC000034 = 0;
+    *(volatile u32 *)0xBC000038 = 0x400;
+    *(volatile u32 *)0xBC00003C = 0x4000000;
+    *(volatile u32 *)0xBC000040 = 0;
+    *(volatile u32 *)0xBC000044 &= ~0x60;
+}
+
+void func_000043DC(void) {
+    *(volatile u32 *)0xBC000030 = 0x300;
+    *(volatile u32 *)0xBC000034 = 0xF00;
+    *(volatile u32 *)0xBC000038 = 0;
+    *(volatile u32 *)0xBC000040 = 0;
+    *(volatile u32 *)0xBC000044 &= ~0x1F;
+    *(volatile u32 *)0xBC000010 = ~0xC;
+    *(volatile u32 *)0xBC000014 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000018 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00001C = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000020 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000024 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000028 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00002C = 0xFFFFFFFF;
+}
+
+void func_00004498(void) {
+    u32 cpuId;
+
+    if (sceKernelDipsw(10) == 1)
+        *(volatile u32 *)0xBC100040 = (*(volatile u32 *)0xBC100040 & ~3) | 2;
+    else
+        *(volatile u32 *)0xBC100040 = (*(volatile u32 *)0xBC100040 & ~3) | 1;
+    *(volatile u32 *)0xBC000000 = 0xCCCCCCCC;
+    *(volatile u32 *)0xBC000004 = 0xCCCCCCCC;
+    *(volatile u32 *)0xBC000008 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00000C = 0xFFFFFFFF;
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(cpuId));
+    if (cpuId == 0)
+        func_0000437C();
+    else
+        func_000043DC();
+}
+
+s32 PartitionProtectInit(SceSysmemMemoryPartition *part) {
+    s32 i;
+    u32 start;
+    s32 count;
+    protectionAssert(part != NULL, "protection.c", "PartitionProtectInit", 163);
+    protectionAssert((part->addr & 0x3FFFF) == 0, "protection.c", "PartitionProtectInit", 164);
+    start = part->addr >> 18;
+    count = part->size >> 18;
+    for (i = 0; i < count; i++) {
+        s32 idx = start + i;
+        if (idx / 8 < 4) {
+            ((volatile u32 *)0xBC000000)[idx / 8] |= (part->attr & 0xF) << (idx * 4);
+        } else if ((part->attr & 0xF) != 0xF) {
+            protectionAssert(0, "protection.c", "PartitionProtectInit", 176);
+            return 0x80020001;
+        }
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_000046D0);
+
+void *AllocSceUIDtypeCB(void) {
+    void *buf = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
+    if (buf != NULL) {
+        wmemclear(buf, sizeof(SceSysmemUidCB));
+    }
+    return buf;
+}
+
+s32 FreeSceUIDtypeCB(void *arg0) {
+    _FreeHeapMemory(&EHeap4UID, arg0);
+    return 0;
+}
+
+SceSysmemUidCB *AllocSceUIDobjectCB(s32 size) {
+    SceSysmemUidCB *uid = _AllocHeapMemory(&EHeap4UID, size, 0);
+    if (uid != NULL) {
+        wmemclear(uid, size);
+    }
+    return uid;
+}
+
+s32 FreeSceUIDobjectCB(void *arg0) {
+    _FreeHeapMemory(&EHeap4UID, arg0);
+    return 0;
+}
+
+char *AllocSceUIDnamestr(const char *str1, const char *str2) {
+    u32 len1 = uidStrnlen(str1, 31);
+    u32 len2 = uidStrnlen(str2, 31);
+    char *buf;
+    if (len1 + len2 >= 32) {
+        return NULL;
+    }
+    buf = _AllocHeapMemory(&EHeap4UID, len1 + len2 + 1, 0);
+    if (buf != NULL) {
+        uidStrncpy(buf, str1, len1);
+        uidStrncpy(buf + len1, str2, len2);
+        buf[len1 + len2] = '\0';
+    }
+    return buf;
+}
+
+s32 FreeSceUIDnamestr(void *arg0) {
+    _FreeHeapMemory(&EHeap4UID, arg0);
+    return 0;
+}
+
+SceSysmemHoldHead *AllocSceUIDHoldHead(void) {
+    SceSysmemHoldHead *head = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemHoldHead), 0);
+    if (head != NULL) {
+        wmemclear(head, sizeof(SceSysmemHoldHead));
+    }
+    return head;
+}
+
+s32 FreeSceUIDHoldHead(void *arg0) {
+    _FreeHeapMemory(&EHeap4UID, arg0);
+    return 0;
+}
+
+SceSysmemHoldElement *AllocSceUIDHoldElement(void) {
+    SceSysmemHoldElement *elem = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemHoldElement), 0);
+    if (elem != NULL) {
+        wmemclear(elem, sizeof(SceSysmemHoldElement));
+    }
+    return elem;
+}
+
+s32 FreeSceUIDHoldElement(void *arg0) {
+    _FreeHeapMemory(&EHeap4UID, arg0);
+    return 0;
+}
+
+void wmemclear(void *dst, u32 size) {
+    s32 *p = dst;
+    s32 n = size >> 2;
+    while (n > 0) {
+        n--;
+        *p++ = 0;
+    }
+}
+
+void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2) {
+    u32 var_a4;
+    u8 *var_a0;
+    u8 *var_a1;
+    u8 var_a3;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_a3 = *var_a1;
+    var_a4 = 0;
+    if ((var_a3 != 0) & (arg2 != 0)) {
+        do {
+            *var_a0 = var_a3;
+            var_a1 += 1;
+            var_a4 += 1;
+            var_a3 = *var_a1;
+            var_a0 += 1;
+        } while ((var_a3 != 0) & (var_a4 < arg2));
+    }
+}
+
+s32 uidStrnlen(const char *s, s32 max) {
+    s32 n;
+    for (n = 0; *s++ != '\0' && n < max; n++) {
+    }
+    return n;
+}
+
+s32 sceKernelCallUIDFunction(SceUID id, s32 funcId, ...) {
+    __builtin_va_list ap;
+    SceSysmemUidFunc func;
+    SceSysmemUidCB *parentUidWithFunc;
+    s32 oldIntr;
+    s32 ret;
+    SceSysmemUidCB *uid;
+
+    __builtin_va_start(ap, funcId);
+    oldIntr = suspendIntr();
+    uid = UIDCB(id);
+    if (id < 0 || uid->uid != id) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    func = NULL;
+    sceKernelLookupUIDFunction(uid->meta, funcId, &func, &parentUidWithFunc);
+    if (func != NULL) {
+        ret = func(uid, parentUidWithFunc, funcId, ap);
+    } else {
+        ret = sceKernelCallUIDObjFunction(uid, 0xB9970352, funcId);
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+s32 sceKernelCallUIDObjFunction(SceSysmemUidCB *uid, s32 funcId, ...) {
+    __builtin_va_list ap;
+    SceSysmemUidFunc func;
+    SceSysmemUidCB *parentUidWithFunc;
+    s32 oldIntr;
+    s32 ret;
+
+    __builtin_va_start(ap, funcId);
+    oldIntr = suspendIntr();
+    func = NULL;
+    sceKernelLookupUIDFunction(uid->meta, funcId, &func, &parentUidWithFunc);
+    if (func != NULL) {
+        ret = func(uid, parentUidWithFunc, funcId, ap);
+    } else {
+        ret = sceKernelCallUIDObjFunction(uid, 0xB9970352, funcId);
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+s32 sceKernelCallUIDObjCommonFunction(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemUidFunc func;
+    s32 oldIntr;
+    s32 ret;
+
+    oldIntr = suspendIntr();
+    sceKernelLookupUIDFunction(uidWithFunc->PARENT1, funcId, &func, &uidWithFunc);
+    if (func != NULL) {
+        ret = func(uid, uidWithFunc, funcId, ap);
+    } else {
+        ret = sceKernelCallUIDObjFunction(uid, 0xB9970352, funcId);
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+s32 sceKernelLookupUIDFunction(SceSysmemUidCB *uid, s32 id, SceSysmemUidFunc *func, SceSysmemUidCB **parentUidWithFunc) {
+    s32 oldIntr = suspendIntr();
+    *func = NULL;
+    while (uid != NULL) {
+        if (uid->funcTable != NULL) {
+            SceSysmemUidLookupFunc *cur = uid->funcTable;
+            while (cur->func != NULL) {
+                if (cur->id == id) {
+                    *parentUidWithFunc = uid;
+                    *func = cur->func;
+                    resumeIntr(oldIntr);
+                    return 0;
+                }
+                cur++;
+            }
+        }
+        uid = uid->PARENT1;
+    }
+    resumeIntr(oldIntr);
+    return 0x800200CE;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", InitUidRoot);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", _sceKernelCreateUIDtypeInherit_sub);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000EABC);
+
+s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *parent;
+    SceSysmemUidCB *uidType;
+    SceSysmemUidCB *metaUidType;
+    char *namePtr;
+    char *metaName;
+    s32 ret;
+    if (parentName == NULL || name == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    if (search_UidType_By_Name(name) != NULL) {
+        resumeIntr(oldIntr);
+        return 0x800200C8;
+    }
+    parent = search_UidType_By_Name(parentName);
+    if (parent == NULL) {
+        resumeIntr(oldIntr);
+        return 0x800200C9;
+    }
+    uidType = AllocSceUIDtypeCB();
+    metaUidType = AllocSceUIDtypeCB();
+    namePtr = AllocSceUIDnamestr(name, D_0000EABC);
+    metaName = AllocSceUIDnamestr("Meta", name);
+    if (namePtr == NULL || metaName == NULL || uidType == NULL || metaUidType == NULL) {
+        if (uidType != NULL) {
+            FreeSceUIDtypeCB(uidType);
+        }
+        if (metaUidType != NULL) {
+            FreeSceUIDtypeCB(metaUidType);
+        }
+        if (namePtr != NULL) {
+            FreeSceUIDnamestr(namePtr);
+        }
+        if (metaName != NULL) {
+            FreeSceUIDnamestr(metaName);
+        }
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    ret = _sceKernelCreateUIDtypeInherit_sub(parent, uidType, metaUidType, namePtr, metaName, size, funcTable, metaFuncTable, uidTypeOut);
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+    return sceKernelCreateUIDtypeInherit("Basic", name, size, funcTable, metaFuncTable, uidTypeOut);
+}
+
+s32 sceKernelDeleteUIDtype(SceSysmemUidCB *uidType) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *cur;
+    if (uidType->PARENT0 == uidType && uidType->meta->next.numChild == 0) {
+        cur = g_uidTypeList.root;
+        while (cur->next.next != uidType) {
+            cur = cur->next.next;
+        }
+        cur->next.next = uidType->next.next;
+        FreeSceUIDnamestr(uidType->name);
+        FreeSceUIDnamestr(uidType->meta->name);
+        FreeSceUIDtypeCB(uidType->meta);
+        FreeSceUIDtypeCB(uidType);
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    resumeIntr(oldIntr);
+    return 0x800200CA;
+}
+
+s32 sceKernelGetUIDname(SceUID id, s32 len, char *out) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid = UIDCB(id);
+    char *name;
+    if (id <= 0 || uid->uid != id) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    name = uid->name;
+    while (len > 1 && *name != '\0') {
+        len--;
+        *out++ = *name++;
+    }
+    *out = '\0';
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelRenameUID(SceUID id, const char *name) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid = UIDCB(id);
+    char *newName;
+    if (id <= 0 || uid->uid != id) {
+        return 0x800200CB;
+    }
+    FreeSceUIDnamestr(uid->name);
+    newName = AllocSceUIDnamestr(name, D_0000EABC);
+    if (newName == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    uid->name = newName;
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelGetUIDtype(SceUID id) {
+    SceSysmemUidCB *uid = UIDCB(id);
+    if (id <= 0 || uid->uid != id) {
+        return 0x800200CB;
+    }
+    return uid->meta->uid;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", _sceKernelCreateUID_sub);
+
+s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, SceSysmemUidCB **outUid) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid;
+    char *nameBuf;
+    s32 ret;
+    if (type == NULL || name == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    *outUid = NULL;
+    uid = AllocSceUIDobjectCB(type->childSize * 4);
+    if (uid == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    nameBuf = AllocSceUIDnamestr(name, D_0000EABC);
+    if (nameBuf == NULL) {
+        FreeSceUIDobjectCB(uid);
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    *outUid = uid;
+    ret = _sceKernelCreateUID_sub(type, uid, nameBuf, attr);
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+s32 sceKernelDeleteUID(SceUID id) {
+    return sceKernelCallUIDFunction(id, 0x87089863);
+}
+
+SceUID sceKernelSearchUIDbyName(const char *name, SceUID typeId) {
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *type;
+    s32 oldIntr;
+
+    if (name == NULL)
+        return 0x80020001;
+    oldIntr = suspendIntr();
+    if (typeId != 0) {
+        type = UIDCB(typeId);
+        if (typeId <= 0 || type->uid != typeId) {
+            resumeIntr(oldIntr);
+            return 0x800200CB;
+        }
+        if (type->meta->meta != g_uidTypeList.metaRoot || type->meta == g_uidTypeList.root) {
+            s32 ret;
+
+            resumeIntr(oldIntr);
+            ret = 0x800200C9; /* permuter: via a variable, so the error block stays inline */
+            return ret;
+        }
+        uid = search_UIDObj_By_Name_With_Type(name, type);
+    } else {
+        type = g_uidTypeList.root;
+        do {
+            uid = search_UIDObj_By_Name_With_Type(name, type);
+            if (uid != NULL)
+                break;
+            type = type->next.next;
+        } while (type != g_uidTypeList.root);
+    }
+    resumeIntr(oldIntr);
+    if (uid == NULL)
+        return 0x800200CD;
+    return uid->uid;
+}
+
+s32 sceKernelGetUIDcontrolBlock(SceUID id, SceSysmemUidCB **uidOut) {
+    SceSysmemUidCB *uid;
+    if (id == 0 || (id & 0x80000001) != 1) {
+        return 0x800200CB;
+    }
+    uid = UIDCB(id);
+    if (id <= 0 || uid->uid != id) {
+        return 0x800200CB;
+    }
+    *uidOut = uid;
+    return 0;
+}
+
+s32 suspendIntr(void);
+void resumeIntr(s32);
+
+s32 sceKernelGetUIDcontrolBlockWithType(SceUID id, SceSysmemUidCB *type, SceSysmemUidCB **outUid) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid;
+    if (id == 0 || (id & 0x80000001) != 1) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    uid = UIDCB(id);
+    if (id <= 0 || uid->uid != id) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    if (uid->meta != type) {
+        resumeIntr(oldIntr);
+        return 0x800200CC;
+    }
+    *outUid = uid;
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelIsKindOf(SceSysmemUidCB *uid, SceSysmemUidCB *type) {
+    SceSysmemUidCB *cur = uid->meta;
+    while (cur != NULL && cur != type) {
+        cur = cur->PARENT1;
+    }
+    return cur == type;
+}
+
+s32 func_00005DBC(const char *s1, const char *s2) {
+    if (s1 == s2) {
+        return 1;
+    }
+    if (s1 == NULL || s2 == NULL) {
+        return 0;
+    }
+    while (*s1 == *s2++) {
+        if (*s1++ == '\0') {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+SceSysmemUidCB *search_UidType_By_Name(const char *name) {
+    SceSysmemUidCB *cur = g_uidTypeList.root;
+    do {
+        if (func_00005DBC(name, cur->name)) {
+            return cur;
+        }
+        cur = cur->next.next;
+    } while (cur != g_uidTypeList.root);
+    return NULL;
+}
+
+SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
+    SceSysmemUidCB *obj = type->PARENT0;
+    SceSysmemUidCB *cur = type;
+    while (obj != cur) {
+        if (func_00005DBC(name, obj->name)) {
+            return obj;
+        }
+        cur = cur->PARENT0;
+    }
+    return NULL;
+}
+
+s32 obj_no_op(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
+}
+
+s32 obj_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemUidCB *parent = uid->PARENT0;
+    uid->meta = NULL;
+    parent->nextChild = uid->nextChild;
+    uid->uid = 0;
+    uid->nextChild->PARENT0 = parent;
+    uid->nextChild = uid;
+    uid->PARENT0 = uid;
+    FreeSceUIDnamestr(uid->name);
+    FreeSceUIDobjectCB(uid);
+    return 0;
+}
+
+s32 obj_do_name(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    s32 len = __builtin_va_arg(ap, s32);
+    char *out = __builtin_va_arg(ap, char *);
+    char *name = uid->name;
+    while (len > 1 && *name != '\0') {
+        len--;
+        *out++ = *name++;
+    }
+    *out = '\0';
+    return 0;
+}
+
+s32 obj_do_type(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->meta->uid;
+}
+
+s32 obj_do_isKindOf(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceUID typeId = __builtin_va_arg(ap, SceUID);
+    SceSysmemUidCB *type = UIDCB(typeId);
+    SceSysmemUidCB *cur;
+    if (typeId <= 0 || type->uid != typeId) {
+        return 0;
+    }
+    cur = uid->meta;
+    while (cur != NULL && cur != type) {
+        cur = cur->PARENT1;
+    }
+    return cur == type;
+}
+
+s32 obj_do_isMemberOf(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceUID typeId = __builtin_va_arg(ap, SceUID);
+    SceSysmemUidCB *type = UIDCB(typeId);
+    if (typeId <= 0 || type->uid != typeId) {
+        return 0;
+    }
+    return uid->meta == type;
+}
+
+s32 obj_do_doseNotRecognize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    Kprintf("WARNING: %s of %s not support 0x%x key\n", uid->name, uid->meta->name, __builtin_va_arg(ap, s32));
+    return 0x800200CE;
+}
+
+void func_00006080(u8 *arg0, u8 *arg1) {
+    u8 *var_a0;
+    u8 *var_a1;
+    u8 var_v0;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_v0 = *var_a1;
+    if (var_v0 != 0) {
+        do {
+            *var_a0 = var_v0;
+            var_a1 += 1;
+            var_v0 = *var_a1;
+            var_a0 += 1;
+        } while (var_v0 != 0);
+    }
+    *var_a0 = 0;
+}
+
+static const char D_0000BA94[] = "Basic";
+static const char D_0000BA9C[] = "MetaBasic";
+
+void InitUidBasic(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName, SceSysmemUidCB *basic, char *basicName, SceSysmemUidCB *metaBasic, char *metaBasicName) {
+    s32 oldIntr = suspendIntr();
+    InitUidRoot(root, rootName, metaRoot, metaRootName);
+    func_000065F8((u8 *)basicName, (u8 *)D_0000BA94);
+    func_000065F8((u8 *)metaBasicName, (u8 *)D_0000BA9C);
+    _sceKernelCreateUIDtypeInherit_sub(g_uidTypeList.root, basic, metaBasic, basicName, metaBasicName, 4, D_0000C2F8, NULL, &g_uidTypeList.basic);
+    resumeIntr(oldIntr);
+}
+
+s32 sceKernelIsHold(SceSysmemUidCB *uid0, SceSysmemUidCB *uid1) {
+    s32 oldIntr = suspendIntr();
+    if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) != 0 && sceKernelIsKindOf(uid0, g_uidTypeList.basic) != 0) {
+        SceSysmemHoldHead *head0 = *UID_CB_TO_DATA(uid0, g_uidTypeList.basic, SceSysmemHoldHead *);
+        SceSysmemHoldHead *head1 = *UID_CB_TO_DATA(uid1, g_uidTypeList.basic, SceSysmemHoldHead *);
+        SceSysmemHoldElem *cur;
+        if (head1->count2 < head0->count1) {
+            cur = head1->hold1.next;
+            while (cur != &head1->hold1) {
+                if (((SceSysmemHoldElement *)((u8 *)cur - 8))->uid0 == uid0) {
+                    resumeIntr(oldIntr);
+                    return 1;
+                }
+                cur = cur->next;
+            }
+        } else {
+            cur = head0->hold0.next;
+            while (cur != &head0->hold0) {
+                if (((SceSysmemHoldElement *)cur)->uid1 == uid1) {
+                    resumeIntr(oldIntr);
+                    return 1;
+                }
+                cur = cur->next;
+            }
+        }
+    }
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelHoldUID(SceUID id0, SceUID id1) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid1 = UIDCB(id1);
+    SceSysmemUidCB *uid0 = UIDCB(id0);
+    if (id1 < 1 || id0 < 1 || uid1->uid != id1 || uid0->uid != id0) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) == 0 || sceKernelIsKindOf(uid0, g_uidTypeList.basic) == 0) {
+        resumeIntr(oldIntr);
+    }
+    return 0x800200CE;
+}
+
+s32 sceKernelReleaseUID(SceUID id0, SceUID id1) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid1 = UIDCB(id1);
+    SceSysmemUidCB *uid0 = UIDCB(id0);
+    if (id1 < 1 || id0 < 1 || uid1->uid != id1 || uid0->uid != id0) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) == 0 || sceKernelIsKindOf(uid0, g_uidTypeList.basic) == 0) {
+        resumeIntr(oldIntr);
+    }
+    return 0x800200CE;
+}
+
+static inline void unlinkHoldElem(SceSysmemHoldElem *e) {
+    e->next->prev = e->prev;
+    e->prev->next = e->next;
+    e->prev = e;
+    e->next = e;
+}
+
+s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHoldHead *head = *(SceSysmemHoldHead **)((u8 *)uid + (g_uidTypeList.basic->size << 2));
+
+    if (head != NULL) {
+        if (head->count1 > 0) {
+            SceSysmemHoldElem *cur = head->hold0.next;
+            while (cur != &head->hold0) {
+                SceSysmemHoldElement *elem = (SceSysmemHoldElement *)cur;
+                SceSysmemHoldElem *next = cur->next;
+                unlinkHoldElem(&elem->hold1);
+                unlinkHoldElem(&elem->hold0);
+                FreeSceUIDHoldElement(elem);
+                cur = next;
+            }
+        }
+        if (head->count2 > 0) {
+            SceSysmemHoldElem *cur = head->hold1.next;
+            while (cur != &head->hold1) {
+                SceSysmemHoldElement *elem = (SceSysmemHoldElement *)(cur - 1);
+                SceSysmemHoldElem *next = cur->next;
+                unlinkHoldElem(&elem->hold1);
+                unlinkHoldElem(&elem->hold0);
+                FreeSceUIDHoldElement(elem);
+                cur = next;
+            }
+        }
+        FreeSceUIDHoldHead(head);
+    }
+    return sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+}
+
+s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHoldHead **head;
+    sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
+    head = UID_CB_TO_DATA(uid, g_uidTypeList.basic, SceSysmemHoldHead *);
+    *head = NULL;
+    return uid->uid;
+}
+
+void func_000065F8(u8 *arg0, u8 *arg1) {
+    u8 *var_a0;
+    u8 *var_a1;
+    u8 var_v0;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_v0 = *var_a1;
+    if (var_v0 != 0) {
+        do {
+            *var_a0 = var_v0;
+            var_a1 += 1;
+            var_v0 = *var_a1;
+            var_a0 += 1;
+        } while (var_v0 != 0);
+    }
+    *var_a0 = 0;
+}
+
+s32 func_00006620(void) {
+    g_sysEventHandlers = NULL;
+    return 0;
+}
+
+s32 sceKernelIsRegisterSysEventHandler(SceSysEventHandler *handler) {
+    s32 oldIntr = suspendIntr();
+    SceSysEventHandler *cur;
+    for (cur = g_sysEventHandlers; cur != NULL; cur = cur->next) {
+        if (cur == handler) {
+            break;
+        }
+    }
+    resumeIntr(oldIntr);
+    return cur != NULL;
+}
+
+s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler) {
+    s32 oldIntr = suspendIntr();
+    s32 gp;
+    if (sceKernelIsRegisterSysEventHandler(handler)) {
+        resumeIntr(oldIntr);
+        return 0x80020067;
+    }
+    handler->busy = 0;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    handler->gp = gp;
+    handler->next = g_sysEventHandlers;
+    g_sysEventHandlers = handler;
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelUnregisterSysEventHandler(SceSysEventHandler *handler) {
+    SceSysEventHandler *cur;
+    SceSysEventHandler *prev;
+    s32 ret;
+    s32 oldIntr = suspendIntr();
+
+    if (handler->busy != 0) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    cur = g_sysEventHandlers;
+    prev = NULL;
+    while (cur != NULL) {
+        if (cur == handler) {
+            if (prev == NULL)
+                g_sysEventHandlers = cur->next;
+            else
+                prev->next = cur->next;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    resumeIntr(oldIntr);
+    if (cur != NULL)
+        ret = 0;
+    else
+        ret = 0x80020068;
+    return ret;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysEventDispatch);
+
+s32 func_00008284(void) {
+    s32 i;
+    s32 j;
+    for (i = 0; i < 32; i++) {
+        g_suspendHandlers[i].handler = NULL;
+    }
+    for (j = 0; j < 32; j++) {
+        g_resumeHandlers[j].handler = NULL;
+    }
+    return 0;
+}
+
+s32 sceKernelRegisterPowerHandlers(s32 arg0) {
+    D_0000C528 = arg0;
+    return 0;
+}
+
+s32 sceKernelPowerLock(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000C528 == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 8)();
+    }
+    return var_v0;
+}
+
+s32 func_0000832C(void) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000C528 == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0x10)();
+    }
+    return var_v0;
+}
+
+s32 sceKernelPowerUnlock(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000C528 == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0xC)();
+    }
+    return var_v0;
+}
+
+s32 func_000083B8(void) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000C528 == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 0x14)();
+    }
+    return var_v0;
+}
+
+s32 sceKernelPowerTick(s32 arg0) {
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (D_0000C528 == 0) {
+
+    } else {
+        var_v0 = M2C_FIELD(D_0000C528, s32 (**)(), 4)();
+    }
+    return var_v0;
+}
+
+s32 sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param) {
+    s32 oldIntr;
+    s32 gp;
+    if ((u32)reg >= 32) {
+        return -1;
+    }
+    oldIntr = suspendIntr();
+    g_suspendHandlers[reg].handler = handler;
+    g_suspendHandlers[reg].param = param;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    g_suspendHandlers[reg].gp = gp;
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelRegisterResumeHandler(s32 reg, void *handler, void *param) {
+    s32 oldIntr;
+    s32 gp;
+    if ((u32)reg >= 32) {
+        return -1;
+    }
+    oldIntr = suspendIntr();
+    g_resumeHandlers[reg].handler = handler;
+    g_resumeHandlers[reg].param = param;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    g_resumeHandlers[reg].gp = gp;
+    resumeIntr(oldIntr);
+    return 0;
+}
+
+s32 sceKernelDispatchSuspendHandlers(s32 unk) {
+    s32 gp;
+    s32 old;
+    s32 i;
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    for (i = 0; i < 32; i++) {
+        SceSysmemSuspendHandler *h = &g_suspendHandlers[i];
+        if (h->handler != NULL) {
+            __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(h->gp) : "memory");
+            h->handler(unk, h->param);
+        }
+    }
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelDispatchResumeHandlers);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_000089F4);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00008CDC);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceSuspendForKernel_67B59042);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceSuspendForKernel_B2C9640B);
+
+s32 sceKernelGetDebugPutchar(void) {
+    return D_0000C82C;
+}
+
+void sceKernelRegisterDebugPutchar(s32 arg0) {
+    D_0000C82C = arg0;
+}
+
+void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1) {
+    g_kprintfHandler = (SceKernelKprintfHandler)arg0;
+    g_kprintfArg = (void *)arg1;
+}
+
+void *func_000070E0(const void *s, s32 c, s32 n) {
+    const u8 *p = s;
+    u8 ch = c;
+    if (p != NULL) {
+        while (n > 0) {
+            if (*p == ch) {
+                return (void *)p;
+            }
+            p++;
+            n--;
+        }
+    }
+    return NULL;
+}
+
+s32 func_00007118(const char *s) {
+    s32 len = 0;
+    if (s == NULL) {
+        return 0;
+    }
+    while (*s++ != '\0') {
+        len++;
+    }
+    return len;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_0000714C);
+
+s32 Kprintf(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 oldIntr;
+    s32 ret = 0;
+    __builtin_va_start(ap, fmt);
+    oldIntr = suspendIntr();
+    if (g_kprintfHandler != NULL) {
+        ret = g_kprintfHandler(g_kprintfArg, fmt, ap);
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
+
+s32 sceKernelDebugWrite(s32 fd, void *data, s32 len) {
+    if (g_debugWrite == NULL) {
+        return 0x80020001;
+    }
+    return g_debugWrite(fd, data, len);
+}
+
+s32 sceKernelRegisterDebugWrite(s32 arg0) {
+    g_debugWrite = (SceKernelDebugIoHandler)arg0;
+    return 0;
+}
+
+s32 sceKernelDebugRead(s32 fd, void *data, s32 len) {
+    if (g_debugRead == NULL) {
+        return 0x80020001;
+    }
+    return g_debugRead(fd, data, len);
+}
+
+s32 sceKernelRegisterDebugRead(s32 arg0) {
+    g_debugRead = (SceKernelDebugIoHandler)arg0;
+    return 0;
+}
+
+s32 sceKernelDebugEcho(void) {
+    return D_0000C518;
+}
+
+s32 sceKernelDebugEchoSet(s32 arg0) {
+    D_0000C518 = arg0;
+    return arg0;
+}
+
+void sceKernelRegisterAssertHandler(s32 arg0) {
+    g_assertHandler = (SceKernelAssertHandler)arg0;
+}
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BAD0);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BAD8);
+
+void sceKernelAssert(s32 test, s32 lvl) {
+    u32 dipLvl = ((u32)sceKernelDipswAll() & 0x300) >> 8;
+    if (test != 0) {
+        return;
+    }
+    if ((u32)lvl < dipLvl) {
+        if (g_assertHandler != NULL) {
+            g_assertHandler(0);
+            return;
+        }
+        Kprintf("There is no assert handler, stop\n");
+        for (;;) {
+        }
+    }
+    Kprintf("assertion ignore (level %d >= %d)\n", lvl, dipLvl);
+}
+
+s32 func_00007A38(s32 arg0, s32 arg1) {
+    D_0000C83C = arg0;
+    D_0000C840 = arg1;
+    return 0;
+}
+
+s32 sceKernelDipsw(u32 arg0) {
+    s32 var_a0;
+
+    var_a0 = 0x80020001;
+    if (arg0 < 0x20U) {
+        var_a0 = ((u32) D_0000C83C >> arg0) & 1;
+    }
+    return var_a0;
+}
+
+s32 sceKernelDipswAll(void) {
+    return D_0000C83C;
+}
+
+s32 sceKernelDipswSet(u32 arg0) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0x80020001;
+    if (arg0 < 0x20U) {
+        temp_v0 = D_0000C83C | (1 << arg0);
+        D_0000C83C = temp_v0;
+        var_v1 = temp_v0;
+    }
+    return var_v1;
+}
+
+s32 sceKernelDipswCpTime(void) {
+    return D_0000C840;
+}
+
+s32 sceKernelSm1RegisterOperations(s32 arg0) {
+    D_0000C844 = arg0;
+    return 0;
+}
+
+s32 sceKernelSm1ReferOperations(void) {
+    return D_0000C844;
+}
+
+s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val) {
+    if ((mode & 1) && (*val & maskA)) {
+        return -2;
+    }
+    if ((mode & 2) && (*val & maskB)) {
+        return -2;
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00007B28);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysmemIsValidAccess);
+
+s32 sceKernelIsValidUserAccess(s32 arg0, s32 arg1, s32 arg2) {
+    return sceKernelSysmemIsValidAccess(arg0, arg1, 2, arg2) == 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysMemCheckCtlBlk);
+
+void sceKernelSysMemDump(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *ctl;
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        Kprintf("partition base 0x%08x, size 0x%08x\n", part->addr, part->size);
+        for (ctl = part->firstCtlBlk; ctl != NULL; ctl = ctl->next) {
+            SceSysmemSeg *seg;
+            u32 i;
+            Kprintf("0x%p == \n", ctl);
+            for (i = 0; i < 20; i++) {
+                seg = &ctl->segs[i];
+                Kprintf(D_0000ECFC, seg, seg->next, seg->used, seg->offset << 8, seg->isProtected, seg->sizeLocked, seg->size << 8);
+            }
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000ECFC);
+
+void sceKernelSysMemDumpBlock(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *ctl;
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        for (ctl = part->firstCtlBlk; ctl != NULL; ctl = ctl->next) {
+            Kprintf("0x%06p == \n", ctl);
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysMemDumpTail);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", module_bootstart);
+
+s32 func_00009498(void) {
+    D_0000C8F8[0] = *(volatile u32 *)0xBC100040;
+    D_0000C8F8[1] = *(volatile u32 *)0xBC000000;
+    D_0000C8F8[2] = *(volatile u32 *)0xBC000004;
+    D_0000C8F8[3] = *(volatile u32 *)0xBC000008;
+    D_0000C8F8[4] = *(volatile u32 *)0xBC00000C;
+    D_0000C8F8[5] = *(volatile u32 *)0xBC000030;
+    D_0000C8F8[6] = *(volatile u32 *)0xBC000034;
+    D_0000C8F8[7] = *(volatile u32 *)0xBC000038;
+    D_0000C8F8[8] = *(volatile u32 *)0xBC00003C;
+    D_0000C8F8[9] = *(volatile u32 *)0xBC000040;
+    D_0000C8F8[10] = *(volatile u32 *)0xBC000044;
+    return 0;
+}
+
+s32 func_00009554(void) {
+    *(volatile u32 *)0xBC100040 = D_0000C8F8[0];
+    *(volatile u32 *)0xBC000000 = D_0000C8F8[1];
+    *(volatile u32 *)0xBC000004 = D_0000C8F8[2];
+    *(volatile u32 *)0xBC000008 = D_0000C8F8[3];
+    *(volatile u32 *)0xBC00000C = D_0000C8F8[4];
+    *(volatile u32 *)0xBC000030 = D_0000C8F8[5];
+    *(volatile u32 *)0xBC000034 = D_0000C8F8[6];
+    *(volatile u32 *)0xBC000038 = D_0000C8F8[7];
+    *(volatile u32 *)0xBC00003C = D_0000C8F8[8];
+    *(volatile u32 *)0xBC000040 = D_0000C8F8[9];
+    *(volatile u32 *)0xBC000044 = D_0000C8F8[10];
+    return 0;
+}
+
+s32 func_00009610(void *arg0) {
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_0000A6E4;
+    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_0000A734;
+    return 2;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysMemInit);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF10);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF1C);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF3C);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF60);
+
+INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000BF88);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00009B8C);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00009E40);
+
+u32 sceKernelSysMemMemSize(void) {
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:no contol data\n", "sceKernelSysMemMemSize", SYSMEM_C_LINE(764));
+        Kprintf(D_0000BF1C, D_0000BF10, "sceKernelSysMemMemSize", SYSMEM_C_LINE(765));
+        sceKernelAssert(0, 0);
+        return 0;
+    }
+    return g_MemInfo_memSize;
+}
+
+u32 sceKernelSysMemMaxFreeMemSize(void) {
+    SceSysmemMemoryPartition *part;
+    u32 max = 0;
+    s32 oldIntr = suspendIntr();
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:: no contol data \n", "sceKernelSysMemMaxFreeMemSize", SYSMEM_C_LINE(782));
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        u32 size = PartitionQueryMaxFreeMemSize(part);
+        if (max < size) {
+            max = size;
+        }
+    }
+    resumeIntr(oldIntr);
+    return max;
+}
+
+u32 sceKernelSysMemTotalFreeMemSize(void) {
+    SceSysmemMemoryPartition *part;
+    u32 total = 0;
+    s32 oldIntr = suspendIntr();
+    if (MpidToCB(1)->firstCtlBlk == NULL) {
+        Kprintf("sysmem.c:%s:%04d:no contol data \n", "sceKernelSysMemTotalFreeMemSize", SYSMEM_C_LINE(809));
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        total += PartitionQueryTotalFreeMemSize(part);
+    }
+    resumeIntr(oldIntr);
+    return total;
+}
+
+void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) {
+    SceSysmemMemoryPartition *part;
+    s32 oldIntr;
+
+    part = MpidToCB(mpid);
+    oldIntr = suspendIntr();
+    if (needsInit != 0) {
+        info->info = part->ctlBlkCount;
+        info->size = part->size;
+        info->gen = part->unk18;
+        info->curSeg = &part->firstCtlBlk->segs[0];
+    } else if (info->gen != part->unk18) {
+        info->info = -1;
+        info->size = -1;
+        info->curSeg = NULL;
+    } else if (info->curSeg == NULL) {
+        info->info = part->size;
+        info->size = 1;
+    } else {
+        SceSysmemSeg *seg = info->curSeg;
+        u32 addr = part->addr + (seg->offset << 8);
+        u32 sz = seg->size << 8;
+        u32 used = seg->used;
+        info->info = addr;
+        info->size = sz;
+        if (used) {
+            SceSysmemCtlBlk *cb = part->firstCtlBlk;
+            while (cb != NULL) {
+                if ((u32)cb == addr) {
+                    info->size |= 2;
+                    break;
+                }
+                cb = cb->next;
+            }
+        } else {
+            info->size = sz | 1;
+        }
+        info->curSeg = seg->next;
+        if (info->curSeg->size == 0) {
+            info->curSeg = NULL;
+        }
+    }
+    resumeIntr(oldIntr);
+}
+
+s32 sceKernelDeci2pRegisterOperations(s32 arg0) {
+    D_0000C848 = arg0;
+    return 0;
+}
+
+s32 sceKernelDeci2pReferOperations(void) {
+    return D_0000C848;
+}
+
+s32 sceKernelGetMEeDramSaveAddr(void) {
+    return D_0000C888;
+}
+
+s32 sceKernelGetAWeDramSaveAddr(void) {
+    return D_0000C888 + 0x200000;
+}
+
+s32 func_0000A5D0(s32 arg0) {
+    return (arg0 & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
+}
+
+s32 func_0000A5FC(s32 arg0) {
+    return (arg0 & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", suspendIntr);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", resumeIntr);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", resumeIntrWithSync);
+
+s32 func_0000A6B4(s32 arg0) {
+    return arg0 == 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_0000C99C);
+#endif
