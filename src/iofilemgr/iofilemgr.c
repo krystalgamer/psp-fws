@@ -943,7 +943,54 @@ s32 terminate_iofm(s32 arg) {
 
 INCLUDE_ASM("nonmatchings/iofilemgr", async_loop);
 
+#if FW_VERSION == 100
+s32 create_async_thread(SceIoIob *iob) {
+    s32 prio;
+    s32 ret;
+    s32 sema;
+    s32 evf;
+
+    iob->asyncClosed = 0;
+    if (iob->asyncPrio >= 0) {
+        prio = iob->asyncPrio;
+    } else {
+        prio = sceKernelGetThreadCurrentPriority();
+    }
+    ret = sceKernelCreateThread("SceIofileAsync", async_loop, prio, 0x2000, 0, NULL);
+    if (ret < 0) {
+        return ret;
+    }
+    iob->asyncThread = ret;
+    sema = sceKernelCreateSema("SceIofileAsync", 0, 1, 1, NULL);
+    if (sema < 0) {
+        sceKernelDeleteThread(iob->asyncThread);
+        iob->asyncThread = 0;
+        return sema;
+    }
+    iob->asyncSema = sema;
+    evf = sceKernelCreateEventFlag("SceIofileAsync", 0x200, 0, NULL);
+    if (evf < 0) {
+        sceKernelDeleteThread(iob->asyncThread);
+        sceKernelDeleteSema(iob->asyncSema);
+        iob->asyncSema = 0;
+        iob->asyncThread = 0;
+        return evf;
+    }
+    iob->asyncEvFlag = evf;
+    ret = sceKernelStartThread(iob->asyncThread, 4, &iob);
+    if (ret < 0) {
+        sceKernelDeleteThread(iob->asyncThread);
+        sceKernelDeleteSema(iob->asyncSema);
+        sceKernelDeleteEventFlag(iob->asyncEvFlag);
+        iob->asyncEvFlag = 0;
+        iob->asyncSema = 0;
+        iob->asyncThread = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/iofilemgr", create_async_thread);
+#endif
 
 s32 start_async(SceIoIob *iob, s32 cmd) {
     s32 ret;
@@ -1061,7 +1108,48 @@ s32 sceIoGetAsyncStat(SceUID fd, s32 poll, s64 *res) {
 }
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+s32 sceIoChangeAsyncPriority(SceUID fd, s32 prio) {
+    SceIoIob *iob;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if ((prio != -1) & ((u32)(prio - 1) >= 0x7E)) {
+        setK1(oldK1);
+        return 0x80020193;
+    }
+    if (k1IsUserMode() && ((prio != -1) & ((u32)(prio - 8) >= 0x70))) {
+        setK1(oldK1);
+        return 0x80020193;
+    }
+    if (fd == -1) {
+        g_defaultThreadPriority = prio;
+        setK1(oldK1);
+        return 0;
+    }
+    ret = validate_fd(fd, 0, 2, 1, &iob);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+    iob->asyncPrio = prio;
+    if (iob->asyncThread != 0) {
+        s32 p;
+        if (prio < 0) {
+            p = sceKernelGetThreadCurrentPriority();
+        } else {
+            p = prio;
+        }
+        ret = sceKernelChangeThreadPriority(iob->asyncThread, p);
+        if (ret != 0) {
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    setK1(oldK1);
+    return 0;
+}
+#elif FW_VERSION < 150 || FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoChangeAsyncPriority);
 #endif
 
@@ -1787,7 +1875,79 @@ s32 sceIoSync(const char *device, u32 unk) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 isGet) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)file < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer path: 0x%x\n", "xx_stat", file);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)stat < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer buf: 0x%x\n", "xx_stat", stat);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = alloc_pathbuf();
+    if (buf == NULL) {
+        Kprintf(D_00005130, "xx_stat");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = alloc_iob(&iob);
+    if (ret < 0) {
+        goto out_buf;
+    }
+    {
+        SceIoIob *p = iob;
+        s32 res;
+        path = buf;
+        res = parsefile(file, &dev, &unit, &path);
+        if (res < 0) {
+            goto set_ret;
+        }
+        p->d_type = res;
+        p->i_unit = unit;
+        p->i_flgs = 0x1000000;
+        p->i_de = dev;
+        switch (isGet) {
+        case 0:
+            if (dev->d_dp->dt_func->df_chstat != NULL) {
+                res = dev->d_dp->dt_func->df_chstat(p, path, stat, bits);
+                goto set_ret;
+            }
+            ret = 0x80020325;
+            break;
+        case 1:
+            if (dev->d_dp->dt_func->df_getstat != NULL) {
+                res = dev->d_dp->dt_func->df_getstat(p, path, stat);
+            set_ret:
+                ret = res;
+            } else {
+                ret = 0x80020325;
+            }
+            break;
+        default:
+            ret = 0x80020325;
+            break;
+        }
+        free_iob(iob);
+    }
+out_buf:
+    if (buf != NULL) {
+        free_pathbuf(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/iofilemgr", xx_stat);
 #endif
 
