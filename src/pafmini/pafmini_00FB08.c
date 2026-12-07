@@ -1109,11 +1109,27 @@ INCLUDE_RODATA("nonmatchings/pafmini_00FB08", D_000FE0D8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000137E4);
 
+#if FW_VERSION == 100
+class PSJSArray : public PSJSObject {
+public:
+    u8 pad1C[8];
+    PSJSValue f24;
+    PSJSValue f28;
+    s32 f2C;
+    PSJSValue *elems;
+    virtual ~PSJSArray();
+};
+
+PSJSArray::~PSJSArray() {
+    delete[] elems;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013954);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013A2C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00013B04);
+#endif
 
 s32 func_00013BE4_v100(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDE78;
