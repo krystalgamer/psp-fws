@@ -7391,6 +7391,7 @@ void InputDevice_PspPad_SetDigitalHandler(s32 arg0);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_isCanceled(struct Unk_scePaf_75062BCF_0 *arg0);
 int PAF_Resource_DOMGetNodeChildByID(s32, s32, char const *, s32 *);
+int PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
 M2C_UNK PAF_Resource_DOMGetNodeFirstChild(s32, s32);
 int PAF_Resource_DOMGetNodeNext(s32, s32 *);
 int PAF_Resource_DOMGetNodeTable(s32, s32, s32 *);
