@@ -5970,7 +5970,33 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00012C84);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000114E8);
+struct Hdl114E8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual s32 v7(s32, s32);
+};
+struct Obj114E8 {
+    u8 pad0[0x40];
+    u8 m40[0x72C];
+    Hdl114E8 *m76C;
+    u8 pad770[0x48];
+    s32 m7B8;
+};
+extern "C" s32 func_0001FD6C(void *);
+extern "C" void q_114E8(Obj114E8 *t, u8 a1) __asm__("func_000114E8");
+extern "C" void q_114E8(Obj114E8 *t, u8 a1) {
+    volatile s32 *ps = &t->m7B8;
+    s32 s = *ps;
+    if (s < -3) goto skip;
+    if (s < 0) goto call;
+    if (s != 3) goto skip;
+call:
+    t->m76C->v7(0, 1);
+skip:
+    if (func_0001FD6C(&t->m40) == 0) {
+        t->m7B8 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001155C);
 

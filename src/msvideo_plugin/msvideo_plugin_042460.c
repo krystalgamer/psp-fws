@@ -94,7 +94,30 @@ s32 func_00035204(void *arg0, s32 *arg1) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 q_3522C(u32 *a0, s32 a1, s32 *a2) __asm__("func_0003522C");
+extern "C" s32 q_3522C(u32 *a0, s32 a1, s32 *a2) {
+    if (a0 == 0 || a0[0] == 0) return 4;
+    u32 n = a0[3];
+    u32 i = 0;
+    if (n != 0) {
+        s32 *q = (s32 *)a0[5] + 6;
+        s32 *p = q - 6;
+        do {
+            if (*q == a1) {
+                *a2 = (s32)p;
+                return 0;
+            }
+            i++;
+            q += 13;
+            p += 13;
+        } while (i < n);
+    }
+    return 0x2002;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003522C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003528C);
 #endif

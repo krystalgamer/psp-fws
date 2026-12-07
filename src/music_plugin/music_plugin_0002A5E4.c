@@ -5,7 +5,6 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 extern s32 D_00061824;
 extern "C" s32 sce_paf_private_printf(const char *, ...);
 extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
@@ -21,7 +20,4 @@ extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
     if (D_00061824 > 0) func_0002088C(D_00061824);
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0002A5E4", func_0002A5E4);
-#endif
 #endif

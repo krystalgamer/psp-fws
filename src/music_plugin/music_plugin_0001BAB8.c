@@ -73,7 +73,4 @@ void func_0000166C(void *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001BAB8", func_0001BE08);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BAB8", func_0001BFE4);
-
 #endif
