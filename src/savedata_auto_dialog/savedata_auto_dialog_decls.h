@@ -2134,7 +2134,7 @@ void func_0000BF7C(void *arg0);
 s32 func_0000BF88(s32 job);
 void func_0000BFB4(void *self, void *p, void *q, s32 idx);
 s32 func_0000C130(void *o, s32 job);
-void func_0000C2A0(void *arg0, s32 arg1);
+s32 func_0000C2A0(void *arg0, s32 arg1);
 void func_0000C378(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 void ***func_0000C3E4(void ***arg0, void *arg1, void **arg2);
 void func_0000C45C(M2C_UNK **arg0);

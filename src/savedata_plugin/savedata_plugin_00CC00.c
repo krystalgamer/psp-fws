@@ -71,7 +71,24 @@ s32 func_0000CD7C(void *o, s32 job) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CDFC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000F7A0);
+s32 func_0000F7A0(void *self, s32 unused) {
+    void *p;
+    s32 t = M2C_FIELD(self, s32 *, 0x14);
+    if (t == -1) {
+        if (M2C_FIELD(self, s32 *, 8) != 1) return 0;
+    }
+    if (t != -1) {
+        M2C_FIELD(self, s32 *, 0x10) = t;
+        M2C_FIELD(self, s32 *, 0x14) = -1;
+    }
+    M2C_FIELD(self, void **, 0x1C) = func_0000A958(M2C_FIELD(M2C_FIELD(self, void **, 4), SuTable10 **, 0x28), M2C_FIELD(self, s32 *, 0x10));
+    func_0000C9A4(self, 2);
+    p = M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18);
+    M2C_FIELD(self, s32 *, 0xC) = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
+    func_0000E500(p, M2C_FIELD(self, s32 *, 0xC));
+    func_0000E554(M2C_FIELD(M2C_FIELD(self, void **, 4), void **, 0x18), M2C_FIELD(self, s32 *, 0xC), 2);
+    return 1;
+}
 
 void func_0000CFC4(s32 arg0, s32 arg1, s32 arg2, void *arg3)
 {
