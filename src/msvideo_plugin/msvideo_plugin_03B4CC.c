@@ -348,7 +348,49 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00024FB4);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct P3C1EC { u8 p0[0x20]; u8 b20; u8 b21; u8 b22; u8 p23[5]; s32 w28; s32 w2C; s32 w30; u8 p34[4]; s32 w38; };
+struct V3C1EC { s32 w0; P3C1EC *p; };
+struct R3C1EC { u8 b0; u8 b1; u8 p2[2]; s32 w4; s32 w8; s32 wC; s32 w10; };
+struct O3C1EC { u8 p0[0x24]; s32 *w24; };
+extern "C" s32 func_0005C228(s32, s32, s32 **);
+extern "C" s32 func_0003C1EC(s32 arg0, s32 arg1) {
+    O3C1EC *o = (O3C1EC *) arg0;
+    R3C1EC *out = (R3C1EC *) arg1;
+    V3C1EC *v;
+    s32 ret;
+    s32 t;
+    P3C1EC *p;
+    V3C1EC *vv;
+    if (o->w24 == 0) {
+        ret = 0x2003;
+        goto out;
+    }
+    t = func_0005C228(o->w24[0] - 0xC, o->w24[3], (s32 **) &v);
+    if (t != 0) {
+        ret = 0x2003;
+        goto out;
+    }
+    vv = v;
+    p = vv->p;
+    if (p->b20 == 0) {
+        ret = 0x2003;
+        goto out;
+    }
+    out->b0 = p->b21;
+    out->b1 = p->b22;
+    out->w4 = p->w28;
+    out->w8 = p->w2C;
+    out->wC = p->w30;
+    out->w10 = p->w38;
+    func_0005C178((Unk_func_0005C178_0 *) vv);
+    ret = 0;
+out:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003C1EC);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0005C228(s32, s32, s32 **);
