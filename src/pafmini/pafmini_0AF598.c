@@ -465,7 +465,28 @@ u8 *func_000B1BA4_v100(u8 *arg0, s16 arg1, u16 *arg2) {
     return arg0;
 }
 
+#if FW_VERSION == 100
+extern s16 D_00137D22;
+extern s16 D_00138080;
+extern s32 D_0013E7EC;
+void func_00098B94(void) {
+    func_000B8CE4();
+    func_000B9DB0();
+    func_000DE7E0();
+    func_000B758C();
+    func_000B4448();
+    func_000B6348();
+    func_000CC3F4();
+    D_00137D22 = 0;
+    D_00138080 = 0;
+    if (D_0013E7EC) {
+        func_000E0E78((void *)D_0013E7EC);
+        D_0013E7EC = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_00098B94);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B1CEC);
 

@@ -3705,6 +3705,7 @@ public:
     int SetSelected(int);
     int SetMaxSelected(int);
     s32 SetAnimTime(float);
+    int ChangeSelected(int, int);
 };
 }
 namespace paf { class PhFontStyle; }
