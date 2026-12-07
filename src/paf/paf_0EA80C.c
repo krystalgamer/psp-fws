@@ -3,9 +3,10 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 100
-typedef struct S_17633C S_17633C; struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[6]; u16 f36; u8 _38[4]; u16 f3C; };
+typedef struct S_17633C S_17633C; struct S_17633C { u8 _0[4]; s16 f04; u8 _6[0x22]; s16 f28; u8 _2a[2]; void *f2C; u8 _30[4]; s16 f34; u16 f36; u8 _38[4]; u16 f3C; };
 extern struct S_17633C *D_0017633C;
 extern u8 D_00176199;
+extern s16 D_00176302;
 extern s16 D_0017614C;
 extern s16 D_0017614A;
 extern s16 D_00176158;
@@ -72,5 +73,36 @@ void func_000EADC4(void) {
     D_00176199 = 0, func_000FA4F4();
 }
 
-INCLUDE_ASM("nonmatchings/paf_0EA80C", func_000EAE18);
+void func_000EAE18(void) {
+    s16 i;
+    u8 *p;
+    s16 len;
+    s16 sv;
+    s16 ch;
+    s16 k;
+    s16 fl;
+    p = (u8 *)D_0017633C->f2C;
+    len = D_0017633C->f28;
+    fl = D_0017633C->f04 == 1;
+    if (p != 0) {
+        if (len == 0) return;
+        D_00176199 = 1, func_000EAA20();
+        sv = D_00178114;
+        i = 0;
+        k = 0;
+        do {
+            if (i >= len) break;
+            if (func_000FB2DC_kr(p[i])) {
+                ch = (p[i] << 8) + p[i + 1];
+                i += 2;
+            } else {
+                ch = p[i];
+                i++;
+            }
+            func_000EAA8C(ch, fl);
+        } while ((s16)(k = k + 1) < D_00176302);
+        D_00178114 = sv;
+        D_00176199 = 0, func_000FA4F4();
+    }
+}
 #endif

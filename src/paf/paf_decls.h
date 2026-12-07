@@ -9647,7 +9647,7 @@ s32 func_000F0320(void *arg0);
 void func_000F0420(s16 arg0, u16 arg1, s16 arg2, void *arg3);
 void func_000F04E8(s16 arg0, s16 arg1, s16 arg2);
 void func_000F0588(s16 arg0, s16 arg1, s16 arg2);
-void func_000F0628(void);
+s32 func_000F0628(void);
 s32 func_000F0920(struct Unk_func_000E4F0C_0 *arg0, struct Unk_func_000E4F0C_1 *arg1);
 s16 func_000F0B44(void);
 s32 func_000F0D8C(void);
