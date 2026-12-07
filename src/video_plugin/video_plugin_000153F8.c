@@ -1319,9 +1319,54 @@ s32 func_0001CF80(void) {
     return 0;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+extern u8 D_0004312C[];
+extern u8 D_00043138[];
+extern u8 D_00043250[];
+void func_00036C40(void *);
+void func_00028808(void *);
+void func_00035EE0(void *);
+void func_00027714(void *);
+void func_000352C8(void *);
+void func_00026C1C(void *);
+void _ZN14Class_00044158C1Ev(void *);
+}
+
+extern "C" void func_0001CF9C(u8 *self) {
+    _ZN14Class_00043FD0C2Eii((M2C_UNK **) self, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
+    u8 *vt = D_00043250;
+    *(void **) (self + 0x00) = vt;
+    *(void **) (self + 0x38) = vt + 0x15C;
+    *(void **) (self + 0x3C) = vt + 0x2A8;
+    func_00036C40(self + 0x40);
+    func_00028808(self + 0x178);
+    func_00035EE0(self + 0x200);
+    func_00027714(self + 0x29C);
+    func_000352C8(self + 0x410);
+    func_00026C1C(self + 0x550);
+    _ZN14Class_00044158C1Ev(self + 0x76C);
+}
+
+extern "C" void func_0001D028(u8 *self) {
+    _ZN14Class_00043FD0C2Eii((M2C_UNK **) self, (M2C_UNK) D_0004312C, (M2C_UNK) D_00043138);
+    u8 *vt = D_00043250;
+    *(void **) (self + 0x00) = vt;
+    *(void **) (self + 0x38) = vt + 0x15C;
+    *(void **) (self + 0x3C) = vt + 0x2A8;
+    func_00036C40(self + 0x40);
+    func_00028808(self + 0x178);
+    func_00035EE0(self + 0x200);
+    func_00027714(self + 0x29C);
+    func_000352C8(self + 0x410);
+    func_00026C1C(self + 0x550);
+    _ZN14Class_00044158C1Ev(self + 0x76C);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001CF9C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001D028);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", _ZN14Class_00043250D2Ev);
 
