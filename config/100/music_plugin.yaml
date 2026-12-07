@@ -297,6 +297,8 @@ segments:
       - [0x4C9C8, c, music_plugin_0004C948]
       - [0x4CD3C, c, music_plugin_0004CCBC]
       - [0x4CDDC, c, music_plugin_0004CD5C]
+      - [0x4CFE0, c, music_plugin_0004CF60]
+      - [0x4D048, c, music_plugin_0004CFC8]
       - [0x4D8D0, c, music_plugin_0004D850]
       - [0x4DADC, c, music_plugin_0004DA5C]
       - [0x4DB14, c, music_plugin_04DA94]
