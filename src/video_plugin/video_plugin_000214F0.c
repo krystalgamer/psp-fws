@@ -1783,13 +1783,63 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023CE0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000217FC);
+extern "C" void _ZN14Class_00044158D1Ev(void *);
+struct Sub2189C {
+    ~Sub2189C() { func_00029C38((s32)this); }
+};
+struct Inner2189C {
+    ~Inner2189C() { func_00024F10((M2C_UNK **)this); }
+};
+struct Elem2189C {
+    u8 pad0[0x34];
+    Inner2189C in;
+    u8 pad35[0xB];
+};
+struct M10_2189C {
+    u8 d[8];
+    ~M10_2189C() { _ZN14Class_00044158D1Ev(this); }
+};
+struct Obj2189C {
+    void *vt;
+    s32 unk4;
+    Sub2189C *unk8;
+    s32 unkC;
+    M10_2189C m10;
+    Elem2189C arr[3];
+    ~Obj2189C() {
+        vt = &D_00043748;
+        if (unk8 != 0) {
+            delete unk8;
+            unk8 = 0;
+        }
+        func_00021A90((s32 *)this);
+    }
+};
+extern "C" void func_000217FC(Obj2189C *a0) {
+    a0->~Obj2189C();
+    a0->vt = &D_000437B8;
+}
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+extern "C" void func_0002189C(Obj2189C *a0) {
+    a0->~Obj2189C();
+    a0->vt = &D_000437B8;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002189C);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_0002193C(Obj2189C *a0) {
+    a0->~Obj2189C();
+    a0->vt = &D_000437B8;
+    operator delete(a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002193C);
+#endif
 
 #if FW_VERSION == 100
 class V219 {

@@ -5826,7 +5826,48 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN16Class_00047548_2D2Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00047548D2Ev);
+extern "C" void _ZN14Class_00064420D2Ev(void *);
+struct VirtDel47548 { virtual ~VirtDel47548(); };
+struct Obj47548 {
+    void *vt0;
+    u8 pad4[0x34];
+    void *vt38;
+    void *vt3C;
+    u8 m40[0x138];
+    u8 m178[0x88];
+    u8 m200[0x9C];
+    u8 m29C[0x17C];
+    u8 m418[0x140];
+    u8 m558[0x214];
+    VirtDel47548 *unk76C;
+    u8 m770[0x3C];
+    VirtDel47548 *unk7AC;
+    u8 m7B0[8];
+};
+
+static inline __attribute__((always_inline)) void dtor47548_body(Obj47548 *a0) {
+    char *vt = D_00047548;
+    a0->vt0 = vt;
+    a0->vt38 = vt + 0x15C;
+    a0->vt3C = vt + 0x2A8;
+    if (a0->unk76C != 0) delete a0->unk76C;
+    if (a0->unk7AC != 0) delete a0->unk7AC;
+    _ZN14Class_000644E8D1Ev((s32)a0->m7B0);
+    _ZN14Class_00065060D1Ev(a0->m770);
+    _ZN14Class_00064D88D1Ev((s32)a0->m558);
+    _ZN14Class_00048EB0D1Ev((s32)a0->m418);
+    _ZN14Class_00048EF0D1Ev((s32)a0->m29C);
+    _ZN14Class_00064B30D1Ev((s32)a0->m200);
+    _ZN14Class_00048C70D1Ev((s32)a0->m178);
+    _ZN14Class_00064AA0D1Ev((s32)a0->m40);
+    _ZN14Class_00064420D2Ev(&a0->vt3C);
+    a0->vt38 = &D_00063588;
+    _ZN14Class_00064400D2Ev((s32)a0);
+}
+
+extern "C" s32 _ZN14Class_00047548D2Ev(s32 a0_) {
+    dtor47548_body((Obj47548 *)a0_);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -5834,7 +5875,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN16Class_00047548_2D1Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00047548D1Ev);
+extern "C" s32 _ZN14Class_00047548D1Ev(s32 a0_) {
+    dtor47548_body((Obj47548 *)a0_);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -5842,7 +5885,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN16Class_00047548_2D0Ev);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_00047548D0Ev);
+extern "C" s32 _ZN14Class_00047548D0Ev(s32 a0_) {
+    dtor47548_body((Obj47548 *)a0_);
+    operator delete((void *)a0_);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
