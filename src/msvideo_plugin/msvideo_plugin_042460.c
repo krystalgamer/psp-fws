@@ -1200,7 +1200,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BF54);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000355D8);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION == 100
+struct MsvSub4BFF4 {
+    u8 pad[0x34];
+    u32 limit;
+};
+
+struct MsvObj4BFF4 {
+    u8 pad[0x108];
+    MsvSub4BFF4 *sub;
+};
+
+extern "C" s32 func_0004BFF4(MsvObj4BFF4 *self, u32 idx, s32 *a2, s32 a3, s32 a4) {
+    if (self->sub == 0) {
+        return 7;
+    }
+    if (idx < self->sub->limit) {
+        return 0x2009;
+    }
+    s32 r = func_0004BE54((s32) self, idx, a4);
+    if (r != 0) {
+        return r;
+    }
+    return func_0004C088((s32) self, idx, a2, a3);
+}
+#elif FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BFF4);
 #endif
 
