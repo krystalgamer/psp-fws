@@ -8527,10 +8527,13 @@ M2C_UNK sce_paf_private_getheaparea1(void *, s32 *);
 M2C_UNK sce_paf_private_getheaparea2(void *, s32 *);
 s32 sce_paf_private_look_ctype_table(s32);
 #ifdef __cplusplus
+#ifdef PAF_MALLOC_IMPL
+M2C_UNK sce_paf_private_malloc(u32);
+M2C_UNK sce_paf_private_malloc2(u32);
+#else
 M2C_UNK sce_paf_private_malloc(...);
-#endif
-#ifdef __cplusplus
 M2C_UNK sce_paf_private_malloc2(...);
+#endif
 #endif
 M2C_UNK sce_paf_private_memalign(M2C_UNK, s32);
 #ifdef __cplusplus
