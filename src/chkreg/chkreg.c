@@ -1,9 +1,55 @@
 #include "common.h"
 #include "chkreg_decls.h"
 
+#if FW_VERSION == 100
+s32 _sceChkregLookupUMDRegionCodeInfo(void) {
+    s32 i;
+    s32 found;
+    SceIdStorageUMDRegionCodeInfo *p = D_00000970;
+
+    for (i = 0; i < 5; i++) {
+        void *buf = &g_pIdStorageUMDConfig[i * 0x200];
+        if (sceIdStorageReadLeaf(0x102 + i, buf) < 0
+            && sceIdStorageReadLeaf(0x122 + i, buf) < 0) {
+            return 0x80000025;
+        }
+    }
+
+    found = 0;
+    for (i = 0; i < 0x100; i++) {
+        if (p[i].regionCode == 1 && ((u32 *)p)[(i << 1) | 1] == 0) {
+            found = 1;
+            break;
+        }
+        if (p[i].regionCode == 1 && ((u32 *)p)[(i << 1) | 1] == 0x70000000) {
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        return 0x80000022;
+    }
+    g_numUMDRegionCodeInfoEntries = i + 1;
+    g_isUMDRegionCodesObtained = 1;
+    return 0;
+}
+
+s32 _sceChkregCheckRegion(u32 flags, u32 regionCode) {
+    u32 i;
+    SceIdStorageUMDRegionCodeInfo *p = D_00000970;
+
+    for (i = 0; i < (u32)g_numUMDRegionCodeInfoEntries; i++) {
+        if (regionCode == p[i].regionCode && flags == ((u32 *)p)[(i << 1) | 1]) {
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/chkreg", _sceChkregLookupUMDRegionCodeInfo);
 
 INCLUDE_ASM("nonmatchings/chkreg", _sceChkregCheckRegion);
+#endif
 
 #if FW_VERSION >= 152
 s32 _sceChkregLookupConsoleIdCertificate(void) {
