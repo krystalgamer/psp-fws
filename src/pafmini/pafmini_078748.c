@@ -2482,9 +2482,101 @@ extern "C" s32 func_0009FF10(Obj9FE0C *o, u16 id, Par9FE0C *p) {
     return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107DE8);
+extern "C" s32 func_000A0014(Obj9FE0C *o, u16 id, Par9FE0C *p, s32 x, s32 y, s32 w, s32 h) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = 0;
+    if (w == 0 || h == 0) {
+        return ret;
+    }
+    if (x + w == 0) {
+        return ret;
+    }
+    if (y + h == 0) {
+        return ret;
+    }
+    if (x >= p->wC) {
+        return ret;
+    }
+    if (y < p->wE) {
+        ret = func_000A1A7C(o, id, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        if (o->f10 == 0 || o->f14 == 0) {
+            return 0;
+        }
+        if (o->f0C == 0) {
+            return 0x80460001;
+        }
+        switch (p->kind) {
+        case 0:
+            func_000A2358(o->f0C, o->f10, o->f14, p, x, y, w, h);
+        case 1:
+        case 3:
+        case 4:
+            break;
+        case 2:
+            func_000A26A8(o->f0C, o->f10, o->f14, p, x, y, w, h);
+            return 0;
+        }
+        return 0;
+    }
+    return ret;
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107DFC);
+extern "C" s32 func_000A0198(Obj9FE0C *o, u16 id, Par9FE0C *p, s32 x, s32 y, s32 w, s32 h) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = 0;
+    if (w == 0 || h == 0) {
+        return ret;
+    }
+    if (x + w == 0) {
+        return ret;
+    }
+    if (y + h == 0) {
+        return ret;
+    }
+    if (x >= p->wC) {
+        return ret;
+    }
+    if (y < p->wE) {
+        ret = func_000A1EB8(o, id, p);
+        if (ret != 0) {
+            return ret;
+        }
+        if (o->f10 == 0 || o->f14 == 0) {
+            return 0;
+        }
+        if (o->f0C == 0) {
+            return 0x80460001;
+        }
+        switch (p->kind) {
+        case 0:
+            func_000A2358(o->f0C, o->f10, o->f14, p, x, y, w, h);
+        case 1:
+        case 3:
+        case 4:
+            break;
+        case 2:
+            func_000A26A8(o->f0C, o->f10, o->f14, p, x, y, w, h);
+            return 0;
+        }
+        return 0;
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_00107E10);
 
@@ -2550,7 +2642,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FEE4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FF10);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FFE8);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0014);
 
@@ -2559,6 +2650,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A016C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A0198);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A02F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000373B0);
 

@@ -150,7 +150,77 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList6CreateEiiii);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList10UpdateItemEi);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void func_0008F7A4(void *, s32);
+extern "C" s32 func_000E9AF0(u8 *self, paf::PhEvent *ev) {
+    ((paf::PhHandler *) self)->HandleKeycodeEvent(ev);
+    if ((u16) ev->type == 0x11) {
+        u32 key = ev->unk8;
+        switch (key & 0xFF) {
+        case 1:
+            if (*(s32 *) (self + 0x6D0) > 0) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80008, ev);
+                func_0008F7A4(self, *(s32 *) (self + 0x6D0) - 1);
+            } else {
+                self[0x331] = 1;
+            }
+            break;
+        case 2:
+            if (*(s32 *) (self + 0x6D0) < *(s32 *) (self + 0x338) - 1) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80008, ev);
+                func_0008F7A4(self, *(s32 *) (self + 0x6D0) + 1);
+            } else {
+                self[0x331] = 1;
+            }
+            break;
+        case 26:
+            if ((key >> 8) & 0x80) {
+                break;
+            }
+            {
+                s32 idx = *(s32 *) (self + 0x6D0);
+                s32 m = idx % (*(s32 *) (self + 0x33C) + 1);
+                u8 *o = **(u8 ***) (*(u8 **) (self + 0x6B8) + (m << 4));
+                if (*(s32 *) (o + 0x1EC) == 2) {
+                    ((paf::PhHandler *) self)->DoCallBack(0x80007, ev);
+                    idx = *(s32 *) (self + 0x6D0);
+                }
+                ev->unkC = idx;
+                ((paf::PhHandler *) self)->DoCallBack(0x80004, ev);
+            }
+            break;
+        case 27:
+            if (!((key >> 8) & 0x80)) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80003, ev);
+            }
+            break;
+        case 28:
+            if (!((key >> 8) & 0x80)) {
+                ev->unkC = *(s32 *) (self + 0x6D0);
+                ((paf::PhHandler *) self)->DoCallBack(0x80005, ev);
+            }
+            break;
+        }
+    }
+    return 0;
+}
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEA4);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEA8);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEAC);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEB0);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEB4);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEB8);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEBC);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0012EEC0);
+
+#elif FW_VERSION < 250 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E9AF0);
 #endif
 
