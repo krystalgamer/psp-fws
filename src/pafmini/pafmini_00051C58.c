@@ -1499,10 +1499,10 @@ extern "C" void func_00057484(Lsq_00057484 *l, void *x) {
 
 struct E_7510 { float a[2]; };
 struct V_7510 { E_7510 *d; int n; int cap; };
-extern "C" void gr_7510(V_7510 *, int) __asm__("func_000578B0");
+extern "C" void func_000578B0(V_7510 *, int);
 
 extern "C" void func_00057510(V_7510 *v, E_7510 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) gr_7510(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_000578B0(v, v->cap + 10);
     E_7510 *p = v->d + v->n;
     if (p) *p = *x;
     v->n = v->n + 1;
@@ -1567,7 +1567,48 @@ extern "C" void func_00057818(void *dst, void *src) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057818);
 #endif
 
+#if FW_VERSION == 100
+struct Elem_578B0 {
+    void *a;
+    void *b;
+    ~Elem_578B0() {}
+};
+
+struct Vec_578B0 {
+    Elem_578B0 *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_000578B0(V_7510 *a_, int n) {
+    Vec_578B0 *a = (Vec_578B0 *) a_;
+    typedef Elem_578B0 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000578B0);
+#endif
 
 s32 func_00057978(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -2454,7 +2495,52 @@ extern "C" void func_0005AD94(void *av, int n) {
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AD94);
 #endif
 
+#if FW_VERSION == 100
+struct Elem_5AE7C {
+    s32 a, b, c, d;
+    Elem_5AE7C(const Elem_5AE7C &o) {
+        func_0005AC54(this, (s32) &o);
+    }
+    ~Elem_5AE7C() {
+        func_0005AB94(this);
+    }
+};
+
+struct Vec_5AE7C {
+    Elem_5AE7C *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_0005AE7C(s32 a_, s32 n) {
+    Vec_5AE7C *a = (Vec_5AE7C *) a_;
+    typedef Elem_5AE7C T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            new (p) T(*src);
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AE7C);
+#endif
 
 s32 func_0005AF6C(s32 arg0, s32 arg1) {
     s32 var_v0;

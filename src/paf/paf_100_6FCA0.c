@@ -109,7 +109,45 @@ extern "C" void ***func_000C8F80(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000C8FF4);
+struct Elem_C8FF4 {
+    s32 a;
+    s32 b;
+    s32 c;
+    bool d;
+    ~Elem_C8FF4() {}
+};
+
+struct Vec_C8FF4 {
+    Elem_C8FF4 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_000C8FF4(Vec16_C8D04 *self_, s32 cap) {
+    Vec_C8FF4 *self = (Vec_C8FF4 *) self_;
+    if (self->data == 0) {
+        self->data = (Elem_C8FF4 *) sce_paf_private_malloc2(cap * sizeof(Elem_C8FF4));
+        self->cap = cap;
+        return;
+    }
+    Elem_C8FF4 *nd = (Elem_C8FF4 *) sce_paf_private_malloc2(cap * sizeof(Elem_C8FF4));
+    for (s32 i = 0; i < self->size; i++) {
+        Elem_C8FF4 *src = &self->data[i];
+        Elem_C8FF4 *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < self->size; i++) {
+        self->data[i].~Elem_C8FF4();
+    }
+    {
+        Elem_C8FF4 *old = self->data;
+        sce_paf_private_free2(old);
+    }
+    self->data = nd;
+    self->cap = cap;
+}
 
 INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_00199230);
 

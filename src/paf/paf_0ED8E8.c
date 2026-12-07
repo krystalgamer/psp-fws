@@ -1,12 +1,19 @@
 /* lang: c++ */
+/* cflags[100]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "paf_decls.h"
 
 void func_000ED8E8(struct Unk_func_000ED8E8_0 *arg0) {
+#if FW_VERSION == 100
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+#else
     arg0->unk8 = 0;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
+#endif
 }
 
 #if FW_VERSION == 100
@@ -22,9 +29,15 @@ INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000ED8F8);
 #endif
 
 void func_000ED938(struct Unk_func_000ED938_0 *arg0) {
+#if FW_VERSION == 100
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+#else
     arg0->unk8 = 0;
     arg0->unk0 = 0;
     arg0->unk4 = 0;
+#endif
 }
 
 #if FW_VERSION == 100
@@ -73,9 +86,66 @@ INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDA80);
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDB70);
 #endif
 
+#if FW_VERSION == 100
+struct VecU8_EDC60 { u8 *d; int n; int cap; };
+struct VecF_EDD24 { float *d; int n; int cap; };
+
+extern "C" void func_000EDC60(VecU8_EDC60 *a, int n) {
+    typedef u8 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+
+extern "C" void func_000EDD24(VecF_EDD24 *a, int n) {
+    typedef float T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDC60);
 
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000EDD24);
+#endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0ED8E8", func_000ED460);

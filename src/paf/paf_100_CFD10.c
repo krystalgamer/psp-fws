@@ -631,9 +631,57 @@ void func_0007B5D8(V7B5D8 *a, void **x) {
     a->n++;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_0007B64C);
+struct Elem_7B64C {
+    void *a;
+    void *b;
+    void *c;
+    ~Elem_7B64C() {}
+};
 
-INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_0007B6E8);
+struct Vec_7B64C {
+    Elem_7B64C *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_0007B64C(Vec_7B64C *self, const Vec_7B64C *o) {
+    self->d = (Elem_7B64C *) sce_paf_private_malloc2(o->cap * sizeof(Elem_7B64C));
+    self->n = o->n;
+    self->cap = o->cap;
+    for (s32 i = 0; i < self->n; i++) {
+        Elem_7B64C *p = &self->d[i];
+        if (p != 0) {
+            *p = o->d[i];
+        }
+    }
+}
+
+extern "C" void func_0007B6E8(Vec12_D4E20 *a_, s32 n) {
+    Vec_7B64C *a = (Vec_7B64C *) a_;
+    typedef Elem_7B64C T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
 
 struct V_000D4F84 { void **d; int n; int cap; };
 

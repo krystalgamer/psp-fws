@@ -613,7 +613,29 @@ extern "C" void func_0006751C(V_751C *v, E_751C *x) {
     v->n = v->n + 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00067590_v100);
+struct Elem_67590 {
+    void *a;
+    void *b;
+    void *c;
+};
+
+struct Vec_67590 {
+    Elem_67590 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_00067590_v100(Vec_67590 *self, const Vec_67590 *o) {
+    self->data = (Elem_67590 *) sce_paf_private_malloc2(o->cap * sizeof(Elem_67590));
+    self->size = o->size;
+    self->cap = o->cap;
+    for (s32 i = 0; i < self->size; i++) {
+        Elem_67590 *p = &self->data[i];
+        if (p != 0) {
+            *p = o->data[i];
+        }
+    }
+}
 
 extern "C" void func_0006762C(V_06E0 *a, int n) {
     typedef E_06E0 T;

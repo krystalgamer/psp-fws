@@ -554,9 +554,77 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBD58);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBDF4);
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBF58);
+#if FW_VERSION == 100
+struct Elem_DBF58 {
+    void *a;
+    void *b;
+};
 
+struct Vec_DBF58 {
+    Elem_DBF58 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_000DBF58(void *self_, s32 o_) {
+    Vec_DBF58 *self = (Vec_DBF58 *) self_;
+    const Vec_DBF58 *o = (const Vec_DBF58 *) o_;
+    self->data = (Elem_DBF58 *) sce_paf_private_malloc2(o->cap * sizeof(Elem_DBF58));
+    self->size = o->size;
+    self->cap = o->cap;
+    for (s32 i = 0; i < self->size; i++) {
+        Elem_DBF58 *p = &self->data[i];
+        if (p != 0) {
+            *p = o->data[i];
+        }
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBF58);
+#endif
+
+#if FW_VERSION == 100
+struct Elem_DBFF0 {
+    void *a;
+    void *b;
+    ~Elem_DBFF0() {}
+};
+
+struct Vec_DBFF0 {
+    Elem_DBFF0 *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_000DBFF0(V_BC50 *a_, s32 n) {
+    Vec_DBFF0 *a = (Vec_DBFF0 *) a_;
+    typedef Elem_DBFF0 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DBFF0);
+#endif
 
 s32 func_000DC0B8(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -1544,9 +1612,96 @@ void func_000E18EC(struct Unk_func_000E18EC_0 *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1930);
+#if FW_VERSION == 100
+struct Elem_E1930 {
+    s32 a;
+    s32 b;
+    s32 c;
+    ~Elem_E1930() {}
+};
 
+struct Vec_E1930 {
+    Elem_E1930 *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_000E1930(s32 a_, s32 n) {
+    Vec_E1930 *a = (Vec_E1930 *) a_;
+    typedef Elem_E1930 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1930);
+#endif
+
+#if FW_VERSION == 100
+struct Elem_E1A18 {
+    s32 a, b, c, d;
+    Elem_E1A18(const Elem_E1A18 &o) {
+        func_000E17F0(this, (s32) &o);
+    }
+    ~Elem_E1A18() {
+        func_000E1730((PafPtrArray *) this);
+    }
+};
+
+struct Vec_E1A18 {
+    Elem_E1A18 *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_000E1A18(s32 a_, s32 n) {
+    Vec_E1A18 *a = (Vec_E1A18 *) a_;
+    typedef Elem_E1A18 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            new (p) T(*src);
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1A18);
+#endif
 
 s32 func_000E1B08(s32 arg0, s32 arg1) {
     s32 var_v0;
