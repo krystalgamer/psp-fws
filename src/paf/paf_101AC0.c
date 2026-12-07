@@ -1223,7 +1223,12 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C110);
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C114);
 
+#if FW_VERSION == 100
+struct KA901C { float v; };
+extern "C" const KA901C D_0019C118 = {0.5f};
+#else
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C118);
+#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0018FBC4);
@@ -1366,7 +1371,22 @@ void func_00106230(void *arg0, float fparg0) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000FEEF8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_000A901C(void *s) {
+    char *self = (char *) s;
+    char *p = *(char **) (self + 4);
+    if (p == 0) return;
+    vec4 *szp = (vec4 *) (p + 0x320);
+    vec4 sz = *szp;
+    u32 fl = *(u32 *) (self + 0xE68);
+    if (fl & 1) *(float *) (self + 0xE70) = sz.x * D_0019C118.v;
+    else if (fl & 2) *(float *) (self + 0xE70) = -sz.x * D_0019C118.v;
+    if (fl & 0x20) *(float *) (self + 0xE74) = sz.y * D_0019C118.v;
+    else if (fl & 0x10) *(float *) (self + 0xE74) = -sz.y * D_0019C118.v;
+    if (fl & 0x200) *(float *) (self + 0xE78) = sz.z * D_0019C118.v;
+    else if (fl & 0x100) *(float *) (self + 0xE78) = -sz.z * D_0019C118.v;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A901C);
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106250);

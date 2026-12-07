@@ -184,7 +184,39 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027D40);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027E50);
 
+#if FW_VERSION == 100
+struct VArrE27F68 { s32 v; ~VArrE27F68() {} };
+struct VArr27F68 { VArrE27F68 *data; s32 count; s32 capacity; };
+
+extern "C" void func_00027F68(s32 arg0, s32 n) {
+    VArr27F68 *a = (VArr27F68 *) arg0;
+    if (a->data == 0) {
+        a->data = (VArrE27F68 *) func_00027D60(n * 4);
+        a->capacity = n;
+        return;
+    }
+    VArrE27F68 *nd = (VArrE27F68 *) func_00027D60(n * 4);
+    s32 i = 0;
+    if (a->count > 0)
+    do {
+        VArrE27F68 *s = &a->data[i];
+        VArrE27F68 *p = &nd[i];
+        if (p != 0) {
+            *p = *s;
+        }
+        i++;
+    } while (i < a->count);
+    VArrE27F68 *old = a->data;
+    for (s32 i = 0; i < a->count; i++) {
+        old[i].~VArrE27F68();
+    }
+    PSJSHeap::private_free(old);
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027F68);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002802C);
 
