@@ -89,7 +89,38 @@ s32 func_00004010(void) {
     return var_v1;
 }
 
+#if FW_VERSION == 100
+extern "C" {
+s32 func_000061EC(VStr *s, const char *needle, s32 pos, s32 n);
+char *sce_paf_private_strncat(char *dst, const char *src, s32 n);
+s32 sceIoMkdir(const char *path, s32 mode);
+}
+
+extern "C" s32 func_00005E1C(UpdApp *unused, const char *path) {
+    sce_paf_private_printf("create Dir in dist = %s\n", path);
+    VStr s(path);
+    UpdAlloc unused_alloc;
+    char buf[0x100];
+    sce_paf_private_memset(buf, 0, sizeof(buf));
+    const char *base = s.buf;
+    s32 pos = func_000061EC(&s, D_00007C84, 0, sce_paf_private_strlen(D_00007C84)) + 1;
+    sce_paf_private_strncpy(buf, base, pos);
+    for (;;) {
+        s32 prev = pos;
+        pos = func_000061EC(&s, D_00007C84, prev, sce_paf_private_strlen(D_00007C84));
+        if (pos < 0) {
+            break;
+        }
+        sce_paf_private_strncat(buf, base + prev, pos - prev);
+        pos++;
+        sceIoMkdir(buf, 0xFFF);
+        sce_paf_private_strncat(buf, D_00007C84, 1);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/update_plugin_c", func_00005E1C);
+#endif
 
 void func_00004184(void) {
     paf::View *view = (paf::View *) paf::View::Find(func_00005364()->unk0->unk10);
