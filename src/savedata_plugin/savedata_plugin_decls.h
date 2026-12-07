@@ -179,6 +179,8 @@ namespace paf {
 class PhXmList {
 public:
     void SetOtherItemAlpha(float, float, float);
+    void BlinkEnd(float);
+    void ShowItems(float, float);
 };
 }
 extern "C++" {

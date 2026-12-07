@@ -1292,7 +1292,18 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B80);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B8C);
 
+#if FW_VERSION == 100
+extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
+extern "C" void func_000026A0(void) {
+    ((paf::PhXmList *) M2C_FIELD(D_00022EE0, void **, 0x38))->BlinkEnd(10.0f);
+    ((paf::PhXmList *) M2C_FIELD(D_00022EE0, void **, 0x38))->ShowItems(200.0f, 0.0f);
+    ((paf::PhXmList *) M2C_FIELD(D_00022EE0, void **, 0x38))->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    void *g = M2C_FIELD(M2C_FIELD(M2C_FIELD(D_00022EE0, void **, 0x20), void **, 0x58), void **, 0x1C);
+    if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000026A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000273C);
 
@@ -2419,7 +2430,25 @@ void func_00004C98(paf::PhWidget *w, void *arg) {
     w->SetInterval(0xD4, 16.0f, func_00004CE0, arg);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004CE0);
+extern const float D_00020AE8;
+extern "C" void sceVshCommonGui_1BCCB74A(void *gui, float time, float delay);
+extern "C" void func_00004CE0(paf::PhWidget *w, paf::PhTimer *t, int id, void *o) {
+    if (o == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+    if (__builtin_expect(func_0000CA3C(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58)) == 0, 1)) return;
+    if (func_00003214(M2C_FIELD(M2C_FIELD(o, void **, 0x20), void **, 0x58)) == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+    void *g = M2C_FIELD(o, void *volatile *, 0x20);
+    void *h = M2C_FIELD(g, void **, 0x58);
+    g = M2C_FIELD(h, void **, 0x1C);
+    sceVshCommonGui_1BCCB74A(g, D_00020AE8, 0.0f);
+    w->KillTimerCB(0xD4);
+}
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020AE8);
 
 void func_00004D70(paf::PhWidget *w, void *arg) {
     if (w == NULL || arg == NULL) {
