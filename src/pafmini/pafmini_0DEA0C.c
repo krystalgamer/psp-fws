@@ -1,0 +1,1885 @@
+/* cflags: -O0 */
+#include "common.h"
+#include "pafmini_decls.h"
+
+#if FW_VERSION == 100
+extern u8 D_00137FAC[];
+extern void func_000DEA0C();
+
+void func_000DEA0C() {
+    ((void(*)(s32,u8 *,u8 *))func_000AF820)(4, D_000DEBE4 + D_00137F9E * 6 - 6, ((u8*)&D_00137FA8));
+    ((void(*)(s32,u8 *,u8 *))func_000AF820)(2, D_0010BD1A + D_00137F9E * 6, D_00137FAC);
+}
+
+s32 func_000DEAA4(s32 a, s16* b) {
+    s16 n;
+    s16 x;
+    s32 r;
+    if (b == 0) {
+        b = &x;
+    }
+    *b = 0;
+    if (a == 0) {
+        r = -5;
+        goto e;
+    }
+    n = ((s16(*)(s32))func_000AF598)(a);
+    if (n >= 0x33) {
+        r = -4;
+        goto e;
+    }
+    if (n == 0) {
+        r = -5;
+        goto e;
+    }
+    if (((s32(*)(s32,s32,s16 *))func_000E0994)(a, n, b) != 0) {
+        *b = func_000E0ACC(a, n, *b);
+        r = -5;
+        goto e;
+    }
+    r = 0;
+e:
+    return r;
+}
+
+s32 func_000DEB9C(s32 arg0, s32 arg1, s32 arg2) {
+    s16 n;
+    u8 buf[0x21];
+    s16 dummy;
+
+    if (arg1 == 0) {
+        arg1 = (s32) &dummy;
+    }
+    *(s16 *) arg1 = 0;
+    if (arg0 == 0) {
+        return -3;
+    }
+    n = func_000B0A08(arg0, func_000AF598((void *) arg0), buf, 0x20, 0);
+    if (n == -1) {
+        *(s16 *) arg1 = D_0013E7C8;
+        return -3;
+    }
+    buf[n] = 0;
+    if (n > 0x10) {
+        return -2;
+    }
+    if (n == 0 || func_000E06D8(buf, n, 1)) {
+        *(s16 *) arg1 = func_000E0ACC(buf, n, D_0013E7C8);
+        return -3;
+    }
+    if (arg2 != 0) {
+        func_000AF5F4(arg2, buf);
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DED0C);
+
+extern s16 func_000DF054(u8, s16);
+
+s16 func_000DF054(u8 c, s16 m) {
+    s16 r;
+    r = 2;
+    if (m >= 4) goto e;
+    if (m == 0) {
+        D_00136278 = 0;
+        D_0013627A = 0;
+        D_0013627B = 0;
+        D_0013627C = 0;
+        ((void(*)(u8 *,s32))func_000AF7DC)(((u8*)&D_00136100), 5);
+    }
+    if (c > 0x40 && c < 0x5B) goto e;
+    ((u8*)&D_00136100)[0] = c;
+    if (m == 0) {
+        r = 1;
+        goto e;
+    }
+    if (m == 1 && (D_00136278 & 0x7C00) == 0x3800) {
+        ((u8*)&D_00136100)[0] = 0xDD;
+        if (c == 0x27) {
+            r = 1;
+            goto e;
+        }
+        r = 5;
+    }
+e:
+    if (D_0013627B != 0) r = r | 0x8000;
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DF1AC);
+
+extern void func_000DF978();
+
+void func_000DF978() {
+    D_0013604E[D_00136290] = D_00136294;
+}
+
+extern void func_000DF9B0();
+
+void func_000DF9B0() {
+    s16 n;
+    u8 *p;
+    p = (u8 *)(D_00136290 + (s32)D_0013604E);
+    *p = D_00136294;
+    n = D_0013628E - (*(u16*)&D_00136290) - 1;
+    if (n > 0) {
+        ((void(*)(u8 *,s32,s32))func_000AF6B4)(p + 1, n, 0xFF);
+    }
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DFA40);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000DFF04);
+
+typedef struct W70B W70B; struct W70B { u16 pad[5]; u16 f; };
+extern s16 func_000E03A4(u16, u16, u16);
+
+s16 func_000E03A4(u16 a, u16 b, u16 c) {
+    u16 i;
+    u16 v;
+    b = b - a;
+    i = b;
+    while (1) {
+        v = ((struct W70B*)(((u16*)D_00137E1C) + (s16)b))->f;
+        if (v != 0xFFFF) {
+            if ((D_0013808A & 8) == 0) {
+                v = v << 1;
+            }
+            if ((s16)v > (s16)c) {
+                break;
+            }
+            b = i;
+        }
+        i = i + 1;
+    }
+    return b;
+}
+
+extern s16 func_000E0474(u8);
+
+s16 func_000E0474(u8 c) {
+    s16 r;
+    if (c < 0x20) {
+        r = 0;
+        goto e;
+    }
+    if (c < 0x30) {
+        r = 8;
+        goto e;
+    }
+    if (c < 0x3A) {
+        r = 4;
+        goto e;
+    }
+    if (c < 0x41) {
+        r = 8;
+        goto e;
+    }
+    if (c < 0x5B) {
+        r = 66;
+        goto e;
+    }
+    if (c < 0x61) {
+        r = 8;
+        goto e;
+    }
+    if (c < 0x7B) {
+        r = 2;
+        goto e;
+    }
+    if (c < 0x7F) {
+        r = 8;
+        goto e;
+    }
+    if (c < 0xA1) {
+        r = 0;
+        goto e;
+    }
+    if (c < 0xA6) {
+        r = 40;
+        goto e;
+    }
+    if (c < 0xE0) {
+        r = 1;
+        goto e;
+    }
+    r = 0;
+e:
+    return r;
+}
+
+extern s32 func_000DAB78(u16);
+extern void func_000E05CC_v100(u8*) __asm__("func_000E05CC");
+
+void func_000E05CC_v100(u8* p) {
+    s16 x;
+    if (D_00136298 == 1) {
+        return;
+    }
+    while (*p != 0) {
+        x = *p++ << 8;
+        if (func_000DA75C(x) != 0) {
+            if (func_000DAB78((u16)(x + *p++)) != 0) {
+                p--;
+                p--;
+                *p++ = 0x81;
+                *p++ = 0xA1;
+            }
+        }
+    }
+}
+
+extern s32 func_000E06D8(u8 *, s16, s16);
+
+s32 func_000E06D8(u8 *p, s16 n, s16 f) {
+    u8 a;
+    u8 b;
+    u8 c;
+    u8 *t;
+    s16 st;
+    u8 *start;
+    s32 r;
+    st = f ? 2 : 0;
+    start = p;
+    t = ((u8*)D_0010BC9A);
+    do {
+        a = *p++;
+        do {
+            if (*t == 0xFF) {
+                (*(u16*)&D_0013E7C8) = (u16)(s32)p - (u16)(s32)start - 1;
+                r = 1;
+                goto e;
+            }
+            b = *t++;
+            c = *t++;
+        } while (a < b || a > c);
+        t = ((u8*)D_000DEB5C) + st;
+    } while (--n > 0);
+    r = 0;
+e:
+    return r;
+}
+
+extern s32 func_000E0828_v100(s8) __asm__("func_000E0828");
+
+s32 func_000E0828_v100(s8 a) {
+    s32 r;
+    if (a >= 0) {
+        r = 0;
+    } else if ((u8)a < 0xA0) {
+        r = 1;
+    } else if ((u8)a < 0xE0) {
+        r = 0;
+    } else {
+        r = 1;
+    }
+    return r;
+}
+
+extern s32 func_000E08A0(u8*, s16, s16);
+
+s32 func_000E08A0(u8* a, s16 b, s16 c) {
+    u16 i;
+    s32 r;
+    if (c >= b) {
+        r = -1;
+    } else {
+        for (i = 0; (s16)i < b; i++) {
+            if (func_000E0828(a[(s16)i]) != 0) {
+                i = i + 1;
+                if ((s16)i == c) {
+                    r = 1;
+                    goto e;
+                }
+            }
+            if ((s16)i >= c) {
+                r = 0;
+                goto e;
+            }
+        }
+        r = 0;
+    }
+e:
+    return r;
+}
+
+s32 func_000E0994(s32 arg0, s16 arg1, s16 *arg2) {
+    u8 *p = (u8 *) arg0;
+
+    if (arg1 > 0x32) {
+        *arg2 = 0x32;
+        return 1;
+    }
+    do {
+        switch (func_000E0B80(*p++)) {
+        case 1:
+            arg1--;
+            if (func_000DAC14(*p++)) {
+                goto found;
+            }
+            break;
+        case 2:
+            goto found;
+        }
+    } while (--arg1 > 0);
+    return 0;
+found:
+    *arg2 = (s16) ((s32) p - arg0 - 1);
+    return 1;
+}
+
+s16 func_000E0ACC(u8 *s, s16 a, s16 b) {
+    s16 i;
+    s16 cnt;
+    i = 0;
+    cnt = 0;
+    for (; i <= b; i++) {
+        if (func_000E0828(s[i])) {
+            i++;
+        }
+        cnt++;
+    }
+    return cnt - 1;
+}
+
+extern s32 func_000E0B80(u8);
+
+s32 func_000E0B80(u8 a) {
+    s32 r;
+    if (a < 0x20) {
+        r = 2;
+    } else if ((s8)a >= 0) {
+        r = 0;
+    } else if (a == 0x80) {
+        r = 2;
+    } else if (a < 0xA0) {
+        r = 1;
+    } else if (a == 0xA0) {
+        r = 2;
+    } else if (a < 0xE0) {
+        r = 0;
+    } else if (a < 0xFD) {
+        r = 1;
+    } else {
+        r = 2;
+    }
+    return r;
+}
+
+typedef struct W70N W70N; struct W70N { char pad[0x1964]; char blk[0x208C]; s32 f39F0; char pad2[0x3A75 - 0x39F4]; u8 f3A75; };
+typedef struct W70P W70P; struct W70P { s32 f0; struct W70N* f4; };
+extern char* func_000E0C68(s32, s32, struct W70P*);
+
+char* func_000E0C68(s32 a, s32 b, struct W70P* c) {
+    struct W70N* q;
+    char* r;
+    q = c->f4;
+    if (c->f4 == 0 || c->f0 == 0) {
+        r = 0;
+        goto e;
+    }
+    func_000EADAC(c->f4, 0, c->f0);
+    func_000EAC10(D_00144FA8, c, 0x20);
+    func_000E5EC4(c);
+    func_000E5904(c);
+    q->f3A75 = 1;
+    q->f39F0 = func_000E8C38(a, q->blk);
+    if (q->f39F0 == 0) {
+        r = 0;
+    } else {
+        b = 0;
+        r = D_00144FA8;
+    }
+e:
+    return r;
+}
+
+extern void func_000E0D64(s32);
+
+void func_000E0D64(s32 a) {
+    func_000E0D9C(a);
+    func_000E5904(a);
+}
+
+typedef struct W70G W70G; struct W70G { char pad[0x39F4]; char blk[0x81]; u8 f3A75; char pad2[0x3BDC - 0x3A76]; s16 f3BDC; };
+typedef struct W70D W70D; struct W70D { s32 p0; struct W70G* f4; s32 p8; s32 fC; };
+
+void func_000E0D9C(struct W70D* a) {
+    struct W70G* p;
+    u8* q;
+    u16 x;
+    p = a->f4;
+    x = 0;
+    func_000EADAC(p->blk, 0, 0x84);
+    p->f3A75 = 1;
+    p->f3BDC = 0;
+    q = func_000E74A8(a->fC, 0);
+    if (q != 0) {
+        if (q[5] == *((u8*)&x + 1) && q[4] == *(u8*)&x) {
+        } else {
+            func_000E6058(a, 0, 0, 0, 0, 0, 0);
+        }
+    }
+}
+
+typedef struct W69_E78 W69_E78; struct W69_E78 { s32 pad; struct W69_E78b *q; };
+typedef struct W69_E78b W69_E78b; struct W69_E78b { u8 pad[0x39F0]; s32 f; };
+extern void func_000E0E78(W69_E78 *);
+
+void func_000E0E78(W69_E78 *a) {
+    W69_E78b *q;
+    q = a->q;
+    func_000E8F54(q->f);
+    q->f = 0;
+}
+
+typedef struct W72_Q W72_Q; struct W72_Q { u8 p[0x3C]; u8 *f; };
+extern void func_000E0EC0(u8 *, u32, u32);
+
+void func_000E0EC0(u8 *a, u32 b, u32 c) {
+    u8 *base;
+    W72_Q *ec;
+    W72_Q *eb;
+    u8 *pc;
+    u8 *pb;
+    u8 tmp[0x50];
+    u32 i;
+    base = a + 0x3BE0;
+    eb = (W72_Q *)(base + b * 0x84);
+    ec = (W72_Q *)(base + c * 0x84);
+    for (i = 0; i < 2; i++) {
+        pc = a + (i * 0x32 + c) * 0x41;
+        pb = a + (i * 0x32 + b) * 0x41;
+        func_000EAC10(tmp, pb, 0x41);
+        func_000EAC10(pb, pc, 0x41);
+        func_000EAC10(pc, tmp, 0x41);
+        ec[i].f = pc;
+        eb[i].f = pb;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E1030);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E19A4);
+
+extern s32 func_000E1E6C(s32, s32, s32);
+
+s32 func_000E1E6C(s32 a, s32 b, s32 c) {
+    return func_000E7820(a, b, func_000EABB8((s8 *)b), c, func_000EABB8((s8 *)c));
+}
+
+extern void func_000E1ED0(s32);
+
+void func_000E1ED0(s32 a) {
+    func_000E5B18(a);
+}
+
+extern void func_000E1F00(s32);
+
+void func_000E1F00(s32 a) {
+    func_000E5904(a);
+}
+
+typedef struct W72_S W72_S; struct W72_S { u8 p[0x88]; u8 b88; u8 p2[0x9D]; u16 h126; u8 b128[4]; u8 *f12C; };
+typedef struct W72_A W72_A; struct W72_A { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; W72_S *f14; };
+extern u8 *func_000E1F30(W72_A *);
+
+u8 *func_000E1F30(W72_A *a) {
+    W72_S *s;
+    s32 b;
+    s32 p;
+    u32 i;
+    s32 t;
+    b = a->f4;
+    s = a->f14;
+    if (s == 0) return 0;
+    if (func_000E5B18(a) == 0) return 0;
+    p = b + 0x39F4;
+    s->f12C = (u8 *)s + 0x130;
+    func_000E23DC(s, p);
+    b = a->f4;
+    for (i = 0; i < s->h126; i++) {
+        t = func_000E61BC(a);
+        if (t == 0) break;
+    }
+    t = func_000E74A8(a->fC, 0);
+    if (t == 0) func_000E6058(a, 0, 0, 0, 0, 0, 0);
+    s->b88 = 0;
+    s->h126 = 0;
+    func_000EADAC((u8 *)s + 0x8C, 0, 0x98);
+    return (u8 *)s + 0x128;
+}
+
+typedef struct W70H W70H; struct W70H { char pad[0x124]; u8 f124; u8 pad2; u16 f126; u16 f128; u16 f12A; };
+typedef struct W70I W70I; struct W70I { s32 p0; struct W70J* f4; };
+typedef struct W70J W70J; struct W70J { char pad[0x39F4]; char blk[4]; };
+typedef struct W70K W70K; struct W70K { s32 p0; char* f4; char pad[0xC]; struct W70H* f14; };
+
+s32 func_000E209C(struct W70K* a, s32 b, u32 c) {
+    char* q;
+    struct W70H* p;
+    char* z;
+    s32 r;
+    p = a->f14;
+    q = a->f4;
+    if (p != 0 && q != 0 && b != 0 && c <= 100) {
+    } else {
+        r = 0;
+        goto e;
+    }
+    z = q + 0x39F4;
+    p->f128 = 0;
+    p->f12A = 0;
+    p->f126 = 0;
+    func_000E5978(a, b, c);
+    p->f124 = 1;
+    func_000E2180(z, p);
+    r = 1;
+e:
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E2180);
+
+typedef struct W86D W86D; struct W86D { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 n7; u8 pad[0x34]; u8 *f; };
+typedef struct W86S W86S; struct W86S { u16 h0; u16 pad; u8 b4; u8 b5; u8 b6; };
+typedef struct W86B W86B; struct W86B { W86D ec[2]; u8 pad; u8 n; };
+typedef struct W86C W86C; struct W86C { u8 pad[0x88]; u8 n; };
+
+s32 func_000E23DC(W86C *a, W86B *b) {
+    W86D *dst;
+    W86S *src;
+    u8 *ptr;
+    s32 n;
+    u32 i;
+    b->n = a->n;
+    for (i = 0; i < b->n; i++) {
+        src = (W86S *)(i * 0x4C + (s32)a + 0x8C);
+        dst = &b->ec[i];
+        func_000EADAC(&b->ec[i], 0, 0x40);
+        dst->h0 = src->h0;
+        dst->n7 = func_000EABB8((u8 *)src + 0x18);
+        dst->h2 = 0xFF;
+        dst->b4 = src->b4;
+        dst->b5 = src->b5;
+        dst->b6 = src->b6;
+        ptr = (u8 *)a + i * 66;
+        dst->f = ptr;
+        n = func_000EABB8((u8 *)src + 4) - 3;
+        if (n < 0) n = 0;
+        *ptr = n;
+        if (n > 0) func_000EAC10(ptr + 1, (u8 *)src + 7, n);
+        func_000EAD3C(ptr + n + 1, (u8 *)src + 0x18);
+    }
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E25C0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E306C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E346C);
+
+extern void func_000E3634(s32, u16, u16);
+
+void func_000E3634(s32 a, u16 b, u16 c) {
+    func_000E3684(a, b, c);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E3684);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E3A64);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E3C0C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E40E8);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E4588);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E47E0);
+
+typedef struct W69_5904 W69_5904; struct W69_5904 { u8 p[0x10]; s32 f10; s32 f14; };
+
+void func_000E5904(W69_5904 *a) {
+    W69_5904 *p;
+    p = a;
+    if (p && p->f10 && p->f14) {
+        func_000EADAC(p->f14, 0, p->f10);
+    }
+}
+
+typedef struct W69_5978b W69_5978b; struct W69_5978b { u8 p[0x130]; u8 buf[1]; };
+typedef struct W69_5978 W69_5978; struct W69_5978 { u8 p[0x14]; W69_5978b *f14; };
+
+s32 func_000E5978(W69_5978 *a, u8 *b, s32 c) {
+    W69_5978b *p;
+    s32 r;
+    p = a->f14;
+    if (p == 0) {
+        r = 0;
+    } else {
+        func_000EAC10(p->buf, b, c);
+        p->buf[c] = 0;
+        r = 1;
+    }
+    return r;
+}
+
+typedef struct W70U W70U; struct W70U { char pad[0x126]; u16 f126; u16 f128; u16 f12A; };
+typedef struct W70V W70V; struct W70V { char pad[0x14]; struct W70U* f14; };
+
+s32 func_000E5A00(struct W70V* a, s32 b, s32 c, s32 d) {
+    struct W70U* p;
+    s32 r;
+    p = a->f14;
+    if (p == 0) {
+        r = 0;
+        goto e;
+    }
+    if ((u32)(p->f128 + b) > 0xFFFF) {
+        r = 0;
+        goto e;
+    }
+    if ((u32)(p->f12A + c) > 0xFFFF) {
+        r = 0;
+        goto e;
+    }
+    if ((u32)(p->f126 + d) > 0xFFFF) {
+        r = 0;
+        goto e;
+    }
+    p->f128 = p->f128 + (u16)b;
+    p->f12A = p->f12A + (u16)c;
+    p->f126 = p->f126 + (u16)d;
+    r = 1;
+e:
+    return r;
+}
+
+typedef struct W69_5B18b W69_5B18b; struct W69_5B18b { u8 p[0x88]; u8 b88; };
+typedef struct W69_5B18 W69_5B18; struct W69_5B18 { u8 p[0x14]; W69_5B18b *q; };
+
+s32 func_000E5B18(W69_5B18 *a) {
+    W69_5B18b *q;
+    s32 r;
+    q = a->q;
+    if (q == 0) {
+        r = 0;
+    } else {
+        r = q->b88 != 0;
+    }
+    return r;
+}
+
+extern u8 func_000E5B6C(s32, u32);
+
+u8 func_000E5B6C(s32 a, u32 n) {
+    u32 i;
+    u8 cnt;
+    s32 r;
+    i = 0;
+    cnt = 0;
+    for (; i < n; cnt++) {
+        r = func_000E5C0C(a, i);
+        if (r == 1) {
+            i = i + 2;
+        } else {
+            i = i + 1;
+        }
+    }
+    return cnt;
+}
+
+extern s32 func_000E5D78(u8 *, s32);
+
+s32 func_000E5C0C(u8 *s, s32 i) {
+    s32 r;
+
+    if (i > 0 && func_000E5D78(s, i - 1)) {
+        if ((u8)s[i] >= 0x40 && (u8)s[i] < 0x7F || (s8)s[i] < 0 && (u8)s[i] < 0xFD) {
+            r = 2;
+            goto e;
+        }
+        r = 3;
+        goto e;
+    }
+    if ((u8)s[i] >= 0x81 && (u8)s[i] < 0xA0 || (u8)s[i] >= 0xE0 && (u8)s[i] < 0xFD) {
+        r = 1;
+        goto e;
+    }
+    r = 0;
+e:
+    return r;
+}
+
+extern s32 func_000E5D78(u8 *, s32);
+
+s32 func_000E5D78(u8 *s, s32 p) {
+    s32 i;
+    if (!((s[p] > 0x80 && s[p] < 0xA0) || (s[p] >= 0xE0 && s[p] < 0xFD))) return 0;
+    i = p;
+    while (--i >= 0 && ((s[i] > 0x80 && s[i] < 0xA0) || (s[i] >= 0xE0 && s[i] < 0xFD))) {}
+    return (p - i) & 1;
+}
+
+typedef struct W70Y W70Y; struct W70Y { s32 f0; };
+typedef struct W70X W70X; struct W70X { s32 p0; s32 p4; struct W70Y* f8; struct W70Y* fC; };
+
+void func_000E5EC4(struct W70X* a) {
+    struct W70X* p;
+    struct W70Y* q;
+    u8* r;
+    u16 x;
+    p = a;
+    if (p->f8 != 0) {
+        q = p->fC;
+        if (q != 0) {
+            if (q->f0 == 0) {
+                func_000E7728(p->fC, p->f8);
+                func_000E6058(a, 0, 0, 0, 0, 0, 0);
+            } else {
+                x = 0;
+                r = func_000E74A8(a->fC, 0);
+                if (r != 0) {
+                    if (r[5] == *((u8*)&x + 1) && r[4] == *(u8*)&x) {
+                    } else {
+                        func_000E6058(a, 0, 0, 0, 0, 0, 0);
+                    }
+                }
+            }
+        }
+    }
+}
+
+typedef struct W69_5FE4 W69_5FE4; struct W69_5FE4 { u8 p[8]; s32 f8; s32 fC; };
+
+void func_000E5FE4(W69_5FE4 *a) {
+    W69_5FE4 *p;
+    p = a;
+    if (p->f8) {
+        func_000E7728(p->fC, p->f8);
+        func_000E6058(a, 0, 0, 0, 0, 0, 0);
+    }
+}
+
+typedef struct W72_6058 W72_6058; struct W72_6058 { u8 p[0xC]; s32 f0C; };
+
+s32 func_000E6058(W72_6058 *a, u16 b, u16 c, u8 *d, u32 e, u8 *f, u8 *g) {
+    u8 buf[0x10];
+    s32 r;
+    u8 *p;
+    func_000EADAC(buf, 0, 4);
+    if (b == 0) {
+        r = func_000E6F2C(a->f0C, b, c, buf, buf, 0, buf, 0);
+    } else {
+        if (e < 4) {
+            func_000EAC10(buf, d, e);
+            e = 0;
+            p = (u8 *)D_000DEDDC;
+        } else {
+            func_000EAC10(buf, d, 3);
+            p = d + 3;
+            e = e - 3;
+        }
+        r = func_000E6F2C(a->f0C, b, c, buf, p, e, f, (u8)(s32)g);
+    }
+    if (r != 0) {
+        if (func_000E5A00(a, 0, 0, 1) == 0) func_000E5904(a);
+    }
+    return r;
+}
+
+typedef struct W70S W70S; struct W70S { s32 f0; s32 f4; s32 f8; };
+typedef struct W70T W70T; struct W70T { char pad[0xC]; struct W70S* fC; };
+
+u8* func_000E61BC(struct W70T* a) {
+    struct W70S* p;
+    s32 n;
+    u8* q;
+    u8* r;
+    p = a->fC;
+    q = 0;
+    if (p == 0) {
+        r = 0;
+        goto e;
+    }
+    if (p->f8 == 0) {
+        r = 0;
+        goto e;
+    }
+    q = (u8*)p + p->f8;
+    n = *q;
+    if (n <= 0) {
+        r = 0;
+        goto e;
+    }
+    if (q == (u8*)p + 0xC) {
+        q = (u8*)p + p->f0;
+    }
+    q = q - n;
+    if (p->f4 == q - (u8*)p) {
+        p->f8 = 0;
+    } else {
+        p->f8 = q - (u8*)p;
+    }
+    r = q;
+e:
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E62CC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEB5C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEB90);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEB9C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEBD0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEBE4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_0010BE14);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_0010BE4C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DED28);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_0010BED0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEDBC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEDC4);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEDD0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_0DEA0C", D_000DEDDC);
+
+u16 func_000E6B98(s32 arg0) {
+    u16 r;
+    switch (arg0) {
+    case 0:
+    default:
+        r = 0;
+        break;
+    case 1:
+        r = 2;
+        break;
+    case 2:
+        r = 18;
+        break;
+    case 3:
+        r = 16;
+        break;
+    case 4:
+        r = 15;
+        break;
+    case 5:
+        r = 13;
+        break;
+    case 6:
+        r = 28;
+        break;
+    case 7:
+        r = 37;
+        break;
+    case 8:
+        r = 38;
+        break;
+    case 9:
+        r = 55;
+        break;
+    case 10:
+        r = 2;
+        break;
+    case 11:
+        r = 51;
+        break;
+    case 12:
+        r = 53;
+        break;
+    case 13:
+        r = 54;
+        break;
+    case 14:
+        r = 58;
+        break;
+    case 15:
+        r = 71;
+        break;
+    case 16:
+        r = 40;
+        break;
+    case 17:
+        r = 91;
+        break;
+    case 18:
+        r = 93;
+        break;
+    case 19:
+        r = 94;
+        break;
+    case 20:
+        r = 95;
+        break;
+    case 21:
+        r = 97;
+        break;
+    case 22:
+        r = 0;
+        break;
+    case 23:
+        r = 98;
+        break;
+    case 24:
+        r = 99;
+        break;
+    case 25:
+        r = 100;
+        break;
+    case 26:
+        r = 90;
+        break;
+    case 27:
+        r = 103;
+        break;
+    case 28:
+        r = 110;
+        break;
+    case 29:
+        r = 114;
+        break;
+    case 30:
+        r = 115;
+        break;
+    case 31:
+        r = 128;
+        break;
+    case 32:
+        r = 135;
+        break;
+    case 33:
+        r = 47;
+        break;
+    case 200:
+        r = 391;
+        break;
+    }
+    return r;
+}
+
+extern u16 func_000E6D84(u8 *, u8);
+
+u16 func_000E6D84(u8 *a, u8 n) {
+    u16 r = 0xC8;
+    u8 c;
+    s32 i;
+    s32 cnt;
+    s32 found;
+    u8 *keys;
+    u16 *vals;
+
+    if (n == 0) return r;
+    c = a[n - 1];
+    if (c == 0xDE) {
+        if (n < 2) return r;
+        c = a[n - 2];
+        cnt = 0x12;
+        keys = D_0010BE4C;
+        vals = D_0010BED0;
+    } else {
+        cnt = 0x37;
+        keys = D_0010BE14;
+        vals = D_000DED28;
+    }
+    found = 0;
+    for (i = 0; i < cnt; i++) {
+        if (keys[i] == c) {
+            r = vals[i];
+            found = 1;
+            break;
+        }
+    }
+    if (found == 0 && c >= 0x30 && c < 0x3A) {
+        r = func_000E6B98(0x10);
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E6F2C);
+
+typedef struct W70Q W70Q; struct W70Q { s32 f0; s32 f4; s32 f8; };
+
+u8* func_000E74A8(struct W70Q* a, u8* b) {
+    s32 n;
+    u8* r;
+    if (a == 0) {
+        r = 0;
+        goto e;
+    }
+    if (b == 0) {
+        if (a->f8 == 0) {
+            r = 0;
+            goto e;
+        }
+        b = (u8*)a + a->f8;
+    } else {
+        if (b == (u8*)a + a->f4) {
+            r = 0;
+            goto e;
+        }
+    }
+    n = *b;
+    if (n <= 0) {
+        r = 0;
+        goto e;
+    }
+    if (b == (u8*)a + 0xC) {
+        b = (u8*)a + a->f0;
+    }
+    b = b - n;
+    r = b;
+e:
+    return r;
+}
+
+typedef struct w72S w72S; struct w72S { s32 a; s32 b; s32 c; };
+extern s32 func_000E75A4(struct w72S *, s32);
+
+s32 func_000E75A4(struct w72S *o, s32 p) {
+    if (o == 0) return 0;
+    if (o->a == 0) return 0;
+    if (p == 0) {
+        if (o->c == 0) return 0;
+        p = (s32)o + o->b;
+        return p;
+    }
+    if (p == (s32)o + o->c && p != (s32)o + o->b) return 0;
+    p = p + func_000E76E8(p);
+    if (*(u8 *)p == 0xFF) p = (s32)o + 0xC;
+    if (p == (s32)o + o->c) return 0;
+    return p;
+}
+
+typedef struct W69_S W69_S; struct W69_S { u8 pad[6]; u8 b6; };
+
+s32 func_000E76E8(void *p) {
+    return (*((u8 *)p + 8) & 0xF) + ((W69_S *)p)->b6 + 9;
+}
+
+typedef struct W69_7728 W69_7728; struct W69_7728 { s32 f0; s32 f4; s32 f8; };
+
+s32 func_000E7728(W69_7728 *a, u32 b) {
+    s32 r;
+    if (a == 0) {
+        r = 0;
+    } else if (b < 0x19) {
+        r = 0;
+    } else {
+        func_000EADAC(a, 0, b);
+        a->f0 = b;
+        a->f4 = 0xC;
+        a->f8 = 0;
+        r = 1;
+    }
+    return r;
+}
+
+extern s32 func_000E77BC(u8 *);
+
+s32 func_000E77BC(u8 *p) {
+    u16 v;
+    s32 r;
+    if (p == 0) {
+        r = 0;
+    } else {
+        v = 0;
+        p[5] = ((u8 *)&v)[1];
+        p[4] = ((u8 *)&v)[0];
+        r = 1;
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E7820);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E7C88);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E809C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E86AC);
+
+extern void func_000E8950(s32);
+
+void func_000E8950(s32 a) {
+    func_000E5FE4(a);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E8980);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E8C38);
+
+typedef struct W69_8F54 W69_8F54; struct W69_8F54 { s32 f0; s32 f4; };
+
+void func_000E8F54(W69_8F54 *a) {
+    if (a->f4 != -1) {
+        func_000E96FC(a);
+        a->f4 = -1;
+    } else {
+        func_000EADAC(a, 0, 0x208C);
+    }
+}
+
+typedef struct W69_8FB8b W69_8FB8b; struct W69_8FB8b { u8 p[0xE]; u16 fE; };
+typedef struct W69_8FB8 W69_8FB8; struct W69_8FB8 { W69_8FB8b *f0; s32 f4; u8 p[0x1CB8 - 8]; u16 f1CB8; };
+
+s32 func_000E8FB8(W69_8FB8 *a) {
+    W69_8FB8b *p;
+    s32 r;
+    if (a->f4 != -1) {
+        r = a->f1CB8;
+    } else {
+        p = a->f0;
+        if (p == 0) {
+            r = 0;
+        } else {
+            r = p->fE;
+        }
+    }
+    return r;
+}
+
+typedef struct W72_T W72_T; struct W72_T { s32 f0; s32 f4; s32 f8; };
+typedef struct W72_O W72_O; struct W72_O { s32 f0; s32 f4; };
+extern u32 w72_8FB8(s32 *) __asm__("func_000E8FB8");
+extern u32 func_000E902C(s32 *, u16);
+
+u32 func_000E902C(s32 *a, u16 b) {
+    s32 base;
+    u8 *p;
+    u16 buf[8];
+    W72_T *tbl;
+    u32 r;
+    if (((W72_O *)a)->f4 != -1) {
+        if (w72_8FB8(a) <= b) goto z;
+        tbl = (W72_T *)((u8 *)a + 0x20);
+        if (tbl[b].f0 == 0) goto z;
+        if (func_000E9960(a, tbl[b].f0, buf) == 0) goto z;
+        r = buf[0];
+        goto e;
+    } else {
+        base = *a;
+        if (base == 0) goto z;
+        tbl = (W72_T *)(base + 0x10);
+        if (tbl[b].f0 == 0) goto z;
+        p = (u8 *)(base + tbl[b].f0);
+        r = *(u16 *)p;
+        goto e;
+    }
+z:
+    r = 0;
+e:
+    return r;
+}
+
+typedef struct W70A W70A; struct W70A { u16 a; u16 f; };
+extern s32 func_000E91B8(s32*, u16, s32*);
+
+s32 func_000E91B8(s32* a, u16 b, s32* c) {
+    char* p;
+    s32* t;
+    s32 r;
+    p = *(char**)a;
+    if (p == 0) {
+        r = 0;
+    } else {
+        t = (s32*)(p + 0x10);
+        if (t[b * 3] == 0) {
+            r = 0;
+        } else {
+            *c = (s32)p + t[b * 3];
+            r = ((struct W70A*)*c)->f;
+        }
+    }
+    return r;
+}
+
+typedef struct W72_E W72_E; struct W72_E { s32 f0; s32 f4; s32 f8; };
+typedef struct W72_P W72_P; struct W72_P { u8 p[3]; u8 b3; };
+extern s32 func_000E9284(s32 *, u16, u8, s32 **);
+
+s32 func_000E9284(s32 *a, u16 i, u8 c, s32 **out) {
+    s32 base;
+    W72_E *tbl;
+    s32 p;
+    u8 t;
+    s32 off;
+    s32 r;
+    base = *a;
+    if (base == 0) {
+        r = 0;
+        goto e;
+    }
+    tbl = (W72_E *)(base + 0x10);
+    if (tbl[i].f4 == 0) {
+        r = 0;
+        goto e;
+    }
+    p = base + tbl[i].f4;
+    off = 0;
+    for (;;) {
+        if ((t = ((W72_P *)p)->b3) == 0) break;
+        if (t == c) {
+            off = *(s32 *)p & 0xFFFFFF;
+            break;
+        }
+        p = p + 4;
+    }
+    if (off == 0) {
+        r = 0;
+        goto e;
+    }
+    *out = (s32 *)(base + off);
+    r = **out;
+e:
+    return r;
+}
+
+extern s32 func_000E93DC(s32 *, s32, s32 *);
+
+s32 func_000E93DC(s32 *a, s32 b, s32 *c) {
+    s32 p;
+    s32 q;
+    s32 r;
+    p = *a;
+    if (p == 0) {
+        r = 0;
+    } else {
+        q = p + b;
+        *c = q;
+        r = 1;
+    }
+    return r;
+}
+
+typedef struct W72_T2 W72_T2; struct W72_T2 { s32 f0; s32 f4; s32 f8; };
+extern u32 w72_8FB8b(s32 *) __asm__("func_000E8FB8");
+extern u32 func_000E944C(s32 *, u16, s32);
+
+u32 func_000E944C(s32 *a, u16 b, s32 c) {
+    W72_T2 *tbl;
+    u8 v;
+    s32 base;
+    u8 *p;
+    u32 r;
+    if (((W72_O *)a)->f4 != -1) {
+        if (w72_8FB8b(a) <= b) goto z;
+        tbl = (W72_T2 *)((u8 *)a + 0x20);
+        v = func_000EA138(a, tbl[b].f8, c);
+        if (v == 0xFF) goto z;
+        r = v;
+        goto e;
+    } else {
+        base = *a;
+        if (base == 0) goto z;
+        tbl = (W72_T2 *)(base + 0x10);
+        if (tbl[b].f8 == 0) goto z;
+        p = (u8 *)(base + tbl[b].f8);
+        if (p != 0) {
+            r = *(u8 *)((s32)p + c);
+            goto e;
+        }
+    }
+z:
+    r = 0;
+e:
+    return r;
+}
+
+extern s32 func_000E95C8(s32, s32);
+
+s32 func_000E95C8(s32 a, s32 b) {
+    return b * 8 + a + 4;
+}
+
+extern s32 func_000E9600(s32 *, s32);
+
+s32 func_000E9600(s32 *a, s32 b) {
+    s32 p;
+    p = *a;
+    s32 r;
+    if (p == 0) {
+        r = 0;
+    } else {
+        r = p + b;
+    }
+    return r;
+}
+
+extern void func_000E9658(s32, s32, s32);
+
+void func_000E9658(s32 a, s32 b, s32 c) {
+    func_000E9898(a, b, 8, c);
+}
+
+typedef struct W69_969C W69_969C; struct W69_969C { s32 f0; u8 p[8]; s32 (*fn)(s32, s32); };
+extern s32 func_000E969C(W69_969C *);
+
+s32 func_000E969C(W69_969C *a) {
+    s32 r;
+    if (a == 0) {
+        r = -1;
+    } else {
+        r = a->fn(a->f0, 1);
+    }
+    return r;
+}
+
+typedef struct W69_96FC W69_96FC; struct W69_96FC { u8 p0[4]; s32 f4; u8 p8[8]; void (*fn)(s32); };
+
+void func_000E96FC(W69_96FC *a) {
+    if (a->f4 != -1) {
+        a->fn(a->f4);
+    }
+}
+
+typedef struct W70C W70C; struct W70C { s32 p0; s32 f4; s32 p8[3]; s32 (*f14)(s32, s32, s32); s32 (*f18)(s32, s32, s32); };
+
+s32 func_000E974C(struct W70C* a, s32 b, s32 c, s32 d) {
+    s32 r;
+    if (a != 0 && a->f4 != -1) {
+        if (a->f14(a->f4, b, 0) != b) {
+            goto z;
+        }
+        c = a->f18(a->f4, d, c);
+        if (c == 0) {
+            goto z;
+        }
+        r = c;
+        goto e;
+    }
+z:
+    r = 0;
+e:
+    return r;
+}
+
+typedef struct W69_981C W69_981C; struct W69_981C { s32 f0; s32 f4; u8 p[0xC]; s32 (*fn)(s32, s32, s32); };
+extern s32 func_000E981C(W69_981C *);
+
+s32 func_000E981C(W69_981C *a) {
+    s32 r;
+    if (a == 0 || a->f4 == -1) {
+        r = 0;
+    } else {
+        r = a->fn(a->f4, 0, 2);
+    }
+    return r;
+}
+
+s32 func_000E9898(s32 a, s32 b, s32 c, s32 d) {
+    s32 r;
+    if (d == 0) {
+        r = 0;
+    } else {
+        if (func_000E974C(a, b, c, d) != c) {
+            r = 0;
+        } else {
+            r = 1;
+        }
+    }
+    return r;
+}
+
+extern s32 func_000E9918(s32, s32);
+
+s32 func_000E9918(s32 a, s32 b) {
+    s32 r;
+    r = func_000E9898(a, 0, 0x1C, b);
+    return r;
+}
+
+s32 func_000E9960(s32 a, s32 b, s32 c) {
+    s32 r;
+    r = func_000E9898(a, b, 8, c);
+    return r;
+}
+
+s32* func_000E99AC(s32 a, s32 b) {
+    s32* p;
+    p = (s32*)(a + 0x207C);
+    if (b != *p) {
+        if (func_000E9898(a, b, 12, p + 1) == 0) {
+            return 0;
+        }
+        *p = b;
+    }
+    return p + 1;
+}
+
+extern s32 func_000E9A40(s32, s32, s32);
+
+s32 func_000E9A40(s32 a, s32 b, s32 c) {
+    s32 r;
+    r = func_000E974C(a, b, 0x41, c) != 0;
+    return r;
+}
+
+typedef struct W70W W70W; struct W70W { s32 f0; s32 p[2]; };
+extern s32 func_000E9A90(s32, u16, s32*);
+
+s32 func_000E9A90(s32 a, u16 b, s32* c) {
+    struct W70W* p;
+    u16 v[8];
+    u32 n;
+    s32 r;
+    if (c == 0) {
+        goto z;
+    }
+    *c = 0;
+    n = func_000E8FB8(a);
+    if (b >= n) {
+        goto z;
+    }
+    p = (struct W70W*)(a + 0x20);
+    if (func_000E9960(a, p[b].f0, v) == 0) {
+        goto z;
+    }
+    if (v[1] >= n) {
+        goto z;
+    }
+    *c = p[b].f0;
+    r = v[1];
+    goto e;
+z:
+    r = 0;
+e:
+    return r;
+}
+
+typedef struct W74D W74D; struct W74D { u32 a; u32 b; u32 c; };
+typedef struct W74F W74F; struct W74F { u8 b[4]; };
+extern u32 w74d_8FB8(u8 *) __asm__("func_000E8FB8");
+extern u32 func_000E9BAC(u8 *, u16, u8, u32 *);
+
+u32 func_000E9BAC(u8 *a, u16 n, u8 c, u32 *out) {
+    W74D *base;
+    u32 *q;
+    W74F *p;
+    u8 t;
+    u32 v;
+
+    if (out == 0) goto z;
+    if (w74d_8FB8(a) <= n) goto z;
+    base = (W74D *)(a + 0x20);
+    p = func_000EA4B8(a, base[n].b);
+    if (p != 0) {
+        v = 0;
+        for (;;) {
+            if ((t = p->b[3]) == 0) break;
+            if (t == c) {
+                v = *(u32 *)p & 0xFFFFFF;
+                break;
+            }
+            p = func_000EA500(a, base[n].b);
+            if (p == 0) goto z;
+        }
+        if (v == 0) return 0;
+        q = func_000E99AC(a, v);
+        if (q != 0) {
+            *out = v;
+            return *q;
+        }
+    }
+z:
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E9D44);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000E9F3C);
+
+typedef struct {
+    u32 base;
+    u32 lo;
+    u32 hi;
+    u8 data[0x14];
+} PafO0ByteCache;
+struct EA138_h { u8 _0[0x1C]; u32 f1C; };
+
+u8 func_000EA138(s32 *arg0, s32 arg1, s32 arg2) {
+    u32 avail;
+    u32 addr;
+    u32 cnt;
+    u32 n;
+    u32 lo = -1;
+    u32 hi = 0;
+    PafO0ByteCache *c = (PafO0ByteCache *) ((u8 *) arg0 + 0x1F5C);
+
+    if (arg1 == c->base) {
+        lo = c->lo;
+        hi = c->hi;
+    }
+    if (arg2 < lo || hi < arg2) {
+        avail = ((struct EA138_h *) arg0)->f1C - arg1;
+        if (arg2 >= avail) {
+            return 0xFF;
+        }
+        lo = arg2;
+        cnt = (avail - lo) < 0x14 ? (avail - lo) : 0x14;
+        addr = arg1 + lo;
+        n = cnt;
+        if (func_000E974C((struct W70C *) arg0, addr, n, (s32) c->data) != n) {
+            return 0xFF;
+        }
+        hi = lo + cnt - 1;
+    }
+    c->base = arg1;
+    c->lo = lo;
+    c->hi = hi;
+    return c->data[arg2 - c->lo];
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EA2F4);
+
+typedef struct W69_A4B8 W69_A4B8; struct W69_A4B8 { u8 pad[0x1F80]; s32 f; };
+
+void func_000EA4B8(W69_A4B8 *a, s32 b) {
+    a->f = 0;
+    ((void(*)(W69_A4B8 *,s32,s32))func_000EA2F4)(a, b, a->f);
+}
+
+typedef struct W69_A500 W69_A500; struct W69_A500 { u8 pad[0x1F80]; s32 f; };
+
+void func_000EA500(W69_A500 *a, s32 b) {
+    a->f = a->f + 1;
+    ((void(*)(W69_A500 *,s32,s32))func_000EA2F4)(a, b, a->f);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EA554);
+
+extern s32 func_000EAABC(u8, u8, u8*, s32);
+
+s32 func_000EAABC(u8 a, u8 b, u8* c, s32 d) {
+    s32 i;
+    i = 0;
+    c[i] = a;
+    i = i + 1;
+    if (d > i) {
+        if (a == 0xC2 && d > i) {
+            c[i] = -0x51;
+            i = i + 1;
+        } else if (b == 0xDE && (u32)(a - 0xCA) < 5) {
+            c[i] = -0x4D;
+            i = i + 1;
+        }
+    }
+    return i;
+}
+
+s32 func_000EABB8(s8 *s) {
+    s32 i;
+    i = 0;
+    while (s[i]) {
+        i = i + 1;
+    }
+    return i;
+}
+
+u8 *func_000EAC10(u8 *d, u8 *s, s32 n) {
+    u8 *p;
+    p = d;
+    while (--n != -1) {
+        *d = *s;
+        d++;
+        s++;
+    }
+    return p;
+}
+
+s32 func_000EAC94(const s8 *arg0, const s8 *arg1, s32 arg2) {
+    if (arg2 <= 0) {
+        return 0;
+    }
+    while (--arg2 && *arg0 == *arg1) {
+        arg0++;
+        arg1++;
+    }
+    return *(u8 *) arg0 - *(u8 *) arg1;
+}
+
+u8 *func_000EAD3C(u8 *a, u8 *s) {
+    u8 *d;
+    s8 c;
+    d = a;
+    do {
+        *d = *s;
+        c = *d;
+        d++;
+        s++;
+    } while (c != 0);
+    return a;
+}
+
+u8 *func_000EADAC(u8 *a, s32 b, s32 n) {
+    u8 *p;
+    p = a;
+    while (--n != -1) {
+        *a = b;
+        a++;
+    }
+    return p;
+}
+
+extern s32 func_000EAE20(u8 *, u8 *);
+
+s32 func_000EAE20(u8 *a, u8 *b) {
+    s32 r;
+    u8 c;
+    r = 0;
+    do {
+        c = *b;
+        r = *a - c;
+        b++;
+        a++;
+    } while (r == 0 && c != 0);
+    if (r < 0) {
+        r = -1;
+    } else if (r > 0) {
+        r = 1;
+    }
+    return r;
+}
+
+typedef struct W69_AEC8e W69_AEC8e; struct W69_AEC8e { u8 p[0x82]; u16 f82; };
+typedef struct W69_AEC8 W69_AEC8; struct W69_AEC8 { u8 p[0x3BDC]; u16 n; u16 pad; W69_AEC8e e[1]; };
+extern u16 func_000EAEC8(W69_AEC8 *);
+
+u16 func_000EAEC8(W69_AEC8 *a) {
+    u16 i;
+    u16 best;
+    u16 idx;
+    u16 n;
+    W69_AEC8e *p;
+    p = a->e;
+    best = 0;
+    idx = 0;
+    n = a->n;
+    for (i = 0; i < n; i++) {
+        if (best < p->f82) {
+            best = p->f82;
+            idx = i;
+        }
+        p++;
+    }
+    return idx;
+}
+
+extern s32 func_000EAF74(s32, s32, u8, u8, s32);
+
+s32 func_000EAF74(s32 a, s32 b, u8 c, u8 d, s32 e) {
+    s32 r;
+    if (b < 2) {
+        r = 0;
+    } else {
+        r = func_000EB05C(a, b, c, d, e);
+    }
+    return r;
+}
+
+extern s32 func_000EAFF4(s32, s32, s32, s32);
+
+s32 func_000EAFF4(s32 a, s32 b, s32 c, s32 d) {
+    s32 r;
+    if (b >= 4) {
+        r = func_000EB194(a, b, c, d);
+    } else {
+        r = 0;
+    }
+    return r;
+}
+
+s32 func_000EB05C(u8 *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4) {
+    s32 cnt;
+    u8 x;
+
+    cnt = 0;
+    x = arg2;
+    if (arg1 >= 2) {
+        if (x != 0) {
+            if (x != arg0[1]) {
+                return -1;
+            }
+            cnt += 1;
+        } else {
+            if (arg4 != 0) {
+            } else {
+                return -1;
+            }
+        }
+    }
+    x = arg3;
+    if (arg1 >= 3) {
+        if (x != 0) {
+            if (x != arg0[2]) {
+                return -1;
+            }
+            cnt += 1;
+        } else {
+            if (arg4 != 0) {
+            } else {
+                return -1;
+            }
+        }
+    }
+    return cnt;
+}
+
+s32 func_000EB194(s32 a, s32 b, u8 *c, s32 d) {
+    s32 r;
+    s32 t;
+    r = 0;
+    if (c == 0) {
+        t = 0;
+    } else {
+        if (b == 3) {
+            goto skip;
+        }
+        r = func_000EB23C(a + 3, b - 3, (s32)(c + 1), *c & 0xF, d);
+skip:
+        t = r;
+    }
+    return t;
+}
+
+s32 func_000EB23C(u8* a, s32 b, u8* c, s32 d, s32 e) {
+    s32 k;
+    u32 i;
+    s32 r;
+    k = b;
+    if (e != 0) {
+        if (b > d) {
+            k = d;
+        }
+    } else {
+        if (b > d) {
+            r = -1;
+            goto z;
+        }
+    }
+    for (i = 0; i < (u32)k; i++) {
+        if (c[i] != a[i]) {
+            r = -1;
+            goto z;
+        }
+    }
+    r = i;
+z:
+    return r;
+}
+
+s32 func_000EB330(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ret;
+    register s32 r;
+
+    if (arg1 != arg3) {
+        ret = 0;
+    } else {
+        r = func_000EAC94(arg0, arg2, arg1);
+        r = r == 0;
+        ret = r;
+    }
+    return ret;
+}
+
+typedef struct W86W W86W; struct W86W { u8 p[7]; u8 n; u8 d[0x34]; u8 *f; };
+typedef struct W86A W86A; struct W86A { W86W ec[2]; u8 pad; u8 n; };
+extern s32 func_000EB3AC(W86A *a, u8 *b, u32 c);
+
+s32 func_000EB3AC(W86A *a, u8 *b, u32 c) {
+    W86W *p;
+    u8 *q;
+    u32 i;
+    u32 off;
+    u8 len;
+    s32 r;
+    off = 0;
+    for (i = 0; i < a->n; i++) {
+        p = &a->ec[i];
+        q = p->f;
+        if (q == 0) break;
+        if (*q & 0x10) {
+            if (c - off < p->n) {
+                r = 0;
+                goto end;
+            }
+            if (((s32(*)(u8 *,u8 *,u32))func_000EAC94)(b + off, p->d, p->n) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + p->n;
+        } else {
+            len = p->n;
+            if (c - off < len) {
+                r = 0;
+                goto end;
+            }
+            if (((s32(*)(u8 *,u8 *,u32))func_000EAC94)(b + off, (u8 *)((*q & 0xF) + (s32)q + 1), len) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + len;
+        }
+    }
+    r = off == c;
+end:
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EB570);
+
+typedef struct W74G W74G; struct W74G { u8 h[4]; u8 p[3]; u8 d[0x35]; u8 *f; };
+typedef struct W74H W74H; struct W74H { W74G e[2]; u8 pad; u8 n; };
+extern s32 func_000EBC10(W74H *, u8 *);
+
+s32 func_000EBC10(W74H *a, u8 *buf) {
+    u32 i;
+    u32 j;
+    s32 pos = 0;
+    W74G *e;
+    s32 len;
+    u8 *s;
+
+    for (i = 0; i < a->n; i++) {
+        e = &a->e[i];
+        for (j = 0;; j++) {
+            if (!(j < 3)) break;
+            if (e->p[j] == 0) break;
+            if (buf) buf[pos] = e->p[j];
+            pos++;
+        }
+        if (j >= 3) {
+            s = e->f;
+            if (s == 0) return -1;
+            len = *s & 0xF;
+            if (len != 0) {
+                if (buf) func_000EAC10(buf + pos, s + 1, len);
+                pos += len;
+            }
+        }
+    }
+    if (buf) buf[pos] = 0;
+    return pos;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EBDC4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EBFCC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EC124);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EC304);
+
+INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EC45C);
+#endif

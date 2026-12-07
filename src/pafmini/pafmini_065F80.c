@@ -1247,7 +1247,9 @@ s32 paf::PhText::WidgetType() {
     return D_000E1284;
 }
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00069D5C);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00077E5C(void *, s32);

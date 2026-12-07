@@ -270,7 +270,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00062364);
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_0007AF10);
 
-INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_000627A0);
+extern "C" s32 func_00077930(s32, s32, s32);
+
+extern "C" s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2) {
+    func_00077930(arg0, arg1, arg2);
+    switch (arg1) {
+    case 14:
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 0xA, 0xE, arg2 & ~0xF0);
+        func_00063994(arg0);
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0006152C", func_00062840);
 
