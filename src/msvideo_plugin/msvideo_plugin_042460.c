@@ -1028,7 +1028,41 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B6A8);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct S4B6EC { u8 p0[0xC]; s32 w0C; u32 n10; s32 w14; };
+extern "C" s32 func_0005DF48(S4B6EC *, s32);
+extern "C" s32 func_0005DFFC(S4B6EC *);
+extern "C" s32 func_0004B6EC(char *arg0, u32 a1, s32 a2) {
+    S4B6EC *s = (S4B6EC *) arg0;
+    s32 ret = 0x500F;
+    u32 n;
+    s32 w;
+    if (s == 0) {
+        return ret;
+    }
+    n = s->n10;
+    if (a1 >= n) {
+        return func_0005DF48(s, a2);
+    }
+    ret = 0;
+    w = s->w0C;
+    if (w != 0) {
+        if (w == a2) {
+            return 0;
+        }
+        if (n < 2) {
+            s->w0C = a2;
+            return 0;
+        }
+        if (func_0005DFFC(s) != 0) {
+            return 1;
+        }
+    }
+    return func_0005CF38((s32) &s->w14, a1, 1, 0, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B6EC);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1422,7 +1456,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D38C);
 
 #if FW_VERSION == 100
 extern "C" s32 q_g(char *a0, u32 a1) __asm__("func_0003E96C");
-extern "C" void func_0004B6EC(char *, u32, s32);
 
 extern "C" s32 q_g(char *a0, u32 a1) {
     s32 r = 7; s32 junk;
