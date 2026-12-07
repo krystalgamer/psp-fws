@@ -482,7 +482,7 @@ void func_000DBBC4(DL *l, s32 x) {
     DN *n = a_dbbc4_m(0x18);
     s32 q = (s32)n + 8;
     if (__builtin_expect(q != 0, 1)) {
-        ((void(*)(void *,s32))func_000DBF58)((void *)q, x);
+        func_000DBF58((void *)q, x);
     }
     n->a = l->head;
     l->cnt++;
@@ -516,7 +516,7 @@ void func_000DBCCC(DL *l, s32 x) {
     DN *n = a_dbbc4_m(0x18);
     s32 q = (s32)n + 8;
     if (__builtin_expect(q != 0, 1)) {
-        ((void(*)(void *,s32))func_000DBF58)((void *)q, x);
+        func_000DBF58((void *)q, x);
     }
     n->a = l->head->a;
     l->cnt++;
