@@ -531,7 +531,19 @@ extern "C" int func_000F36F8(const unsigned short *p, const unsigned short *q, i
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000C33BC);
+extern "C" u16 *func_000C33BC(u16 *d, const u16 *s, int n) {
+    int bytes = n * 2;
+    u16 *r = 0;
+    if (d) {
+        if ((((int)d | (int)s | bytes) & 3) == 0) return (u16 *)func_000C2074(d, s, bytes);
+        u16 *p = d;
+        const u16 *q = s;
+        int i = n;
+        while (i > 0) { i--; *p++ = *q++; }
+        r = d;
+    }
+    return r;
+}
 
 extern "C" u16 *func_000F37AC(u16 *d, const u16 *s, int n);
 extern "C" u16 *func_000F37AC(u16 *d, const u16 *s, int n) {

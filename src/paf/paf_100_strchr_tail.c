@@ -531,7 +531,21 @@ extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, i
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151B8C);
+extern "C" void *func_00150844(void *d, const void *s, int n);
+
+extern "C" u16 *func_00151B8C(u16 *d, const u16 *s, int n) {
+    int bytes = n * 2;
+    u16 *r = 0;
+    if (d) {
+        if ((((int)d | (int)s | bytes) & 3) == 0) return (u16 *)func_00150844(d, s, bytes);
+        u16 *p = d;
+        const u16 *q = s;
+        int i = n;
+        while (i > 0) { i--; *p++ = *q++; }
+        r = d;
+    }
+    return r;
+}
 
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n);
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
