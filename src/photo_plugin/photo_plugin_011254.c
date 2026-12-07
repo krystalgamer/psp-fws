@@ -51,7 +51,24 @@ void *func_00012B74(void **arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" PhIntMapNode *func_00012BAC(PhIntMapNode *x) {
+    if (x->right != 0) {
+        PhIntMapNode *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    PhIntMapNode *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012BAC);
+#endif
 
 // symbol: func_00012C1C
 
@@ -162,34 +179,109 @@ s32 func_00012E9C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012F24);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_0001307C);
-
-struct RbNode_13244 {
-    RbNode_13244 *parent;
-    RbNode_13244 *left;
-    RbNode_13244 *right;
-    u8 pad[0x24];
+struct RbNode_12F24 {
+    RbNode_12F24 *parent;
+    RbNode_12F24 *left;
+    RbNode_12F24 *right;
+    u8 kv[0x24];
     s8 color;
+    inline bool isRoot() const { return parent == 0; }
     inline void setColor(s32 c) { color = c; }
 };
 
-struct RbTree_13244 {
-    RbNode_13244 *root;
+struct RbTree_12F24 {
+    RbNode_12F24 *root;
+    s32 count;
 };
+
+extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
+
+// symbol: func_00012F24
+extern "C" void func_00012F24(s32 tree_, s32 z_) {
+    RbTree_12F24 *tree = (RbTree_12F24 *) tree_;
+    RbNode_12F24 *z = (RbNode_12F24 *) z_;
+    RbNode_12F24 *y;
+    RbNode_12F24 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_12F24 *) func_00012BAC((PhIntMapNode *) z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_12F24 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        tree->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            tree->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_00013244(tree, x, p);
+    }
+
+    func_000127FC((s32 *) z->kv);
+    sce_paf_private_free2(z);
+    tree->count--;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_0001307C);
 
 extern "C" void func_0001359C(M2C_UNK **arg0, M2C_UNK *arg1);
 
-static inline bool rbIsBlack_13244(const RbNode_13244 *n) {
+static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
 
 // symbol: func_00013244
-extern "C" void func_00013244(RbTree_13244 *tree, RbNode_13244 *x, RbNode_13244 *p) {
+extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p) {
     while (p != 0 && rbIsBlack_13244(x)) {
-        RbNode_13244 *w;
+        RbNode_12F24 *w;
         if (p->left == x) {
             w = p->right;
             if (w->color != 0) {
@@ -198,8 +290,8 @@ extern "C" void func_00013244(RbTree_13244 *tree, RbNode_13244 *x, RbNode_13244 
                 func_0001359C((M2C_UNK **) tree, (M2C_UNK *) p);
                 continue;
             }
-            RbNode_13244 *wl = w->left;
-            RbNode_13244 *wr = w->right;
+            RbNode_12F24 *wl = w->left;
+            RbNode_12F24 *wr = w->right;
             if ((wl == 0 || wl->color == 0) && (wr == 0 || wr->color == 0)) {
                 goto recolor;
             } else {
@@ -225,7 +317,7 @@ extern "C" void func_00013244(RbTree_13244 *tree, RbNode_13244 *x, RbNode_13244 
                 func_000135DC((M2C_UNK **) tree, (M2C_UNK *) p);
                 continue;
             }
-            RbNode_13244 *wr2;
+            RbNode_12F24 *wr2;
             wr2 = w->right;
             if ((wr2 == 0 || wr2->color == 0) && (w->left == 0 || w->left->color == 0)) {
             recolor:

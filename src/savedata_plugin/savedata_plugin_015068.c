@@ -28,7 +28,25 @@ s32 func_000131E0(const char *path, u32 size) {
     return -1;
 }
 
+#if FW_VERSION == 100
+extern const char *D_00021C38;
+extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
+    char *p = 0;
+    s32 n = 0;
+    if (__builtin_expect(func_00014FB0(arg0, D_00021C38, (void **)&p, &n) != 0, 0) || p == 0) {
+        return 0x80083007;
+    }
+    for (s32 i = 0; i < 99; i++) {
+        if (p[i * 32] == arg1[0] && sce_paf_private_strcmp((s32)&p[i * 32], (M2C_UNK *)arg1) == 0) {
+            sce_paf_private_memcpy(arg2, &p[i * 32], 32);
+            return 0;
+        }
+    }
+    return 0x8008300C;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_015068", func_00013234);
+#endif
 
 s32 func_00015094(const char *a, const char *b, s32 len) {
     char buf[0xE0];

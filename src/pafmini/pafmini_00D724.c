@@ -5,7 +5,27 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00D724", func_0000D724);
+struct RbNode_D724 {
+    RbNode_D724 *parent;
+    RbNode_D724 *left;
+    RbNode_D724 *right;
+};
+
+extern "C" void *func_0000D724(void *x_) {
+    RbNode_D724 *x = (RbNode_D724 *) x_;
+    if (x->right != 0) {
+        RbNode_D724 *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_D724 *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
 
 struct RbNode_D794 {
     RbNode_D794 *parent;

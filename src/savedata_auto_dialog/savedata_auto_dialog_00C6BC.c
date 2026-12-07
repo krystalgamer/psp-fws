@@ -18,7 +18,54 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C6BC);
 
+#if FW_VERSION == 100
+struct WStr3AAC {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    WStr3AAC(const u16 *t, const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    ~WStr3AAC() { ((Str_00003AAC *)this)->~Str_00003AAC(); }
+};
+struct WgtC82C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 vB0(const WStr3AAC &, u32);
+};
+struct SubC82C {
+    u8 pad0[0x38];
+    WgtC82C *unk38;
+};
+struct ObjC82C {
+    s32 unk0;
+    SubC82C *unk4;
+};
+extern "C" s32 func_0000C904(s32, s32);
+s32 func_0000C82C(s32 a0, s32 a1, s32 arg2) {
+    ObjC82C *arg0 = (ObjC82C *)a0;
+    {
+        WgtC82C *w = arg0->unk4->unk38;
+        w->vB0(WStr3AAC(0), (arg2 << 16) | 4);
+    }
+    {
+        WgtC82C *w = arg0->unk4->unk38;
+        w->vB0(WStr3AAC(0), (arg2 << 16) | 5);
+    }
+    return func_0000C904(a0, a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C82C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C904);
 

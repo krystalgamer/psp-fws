@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -499,7 +500,19 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048218);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063FA0);
 
 
+#if FW_VERSION == 100
+struct Obj1B7A4 {
+    u8 pad0[0x400];
+    paf::PhSPrim prim;
+};
+extern "C" s32 func_0001B7A4(Obj1B7A4 *arg0) {
+    arg0->prim.SetStyle(0x12, vec4(480.0f, 272.0f, 0.0f, 1.0f));
+    arg0->prim.SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B7A4);
+#endif
 
 void func_0001B834(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg1, s32 *, 0);

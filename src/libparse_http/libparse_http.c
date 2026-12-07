@@ -60,6 +60,56 @@ INCLUDE_ASM("nonmatchings/libparse_http", func_00000510);
 INCLUDE_ASM("nonmatchings/libparse_http", func_000005A0);
 
 INCLUDE_ASM("nonmatchings/libparse_http", func_0000061C);
+#elif FW_VERSION == 100
+s32 func_000002D8(const u8 *buf, SceSize len, s32 *ver_major, s32 *ver_minor) {
+    SceSize idx;
+    s32 ret;
+
+    *ver_major = 0;
+    *ver_minor = 0;
+    if (len < 9) {
+        ret = 0x80432060;
+        goto end;
+    }
+    ret = func_000009F0((const char *)buf, "HTTP/", 5);
+    if (ret != 0) {
+        ret = 0x80432060;
+        goto end;
+    }
+    idx = 5;
+    if (!(((const u8 *)&D_00000C41)[buf[idx]] & 4)) {
+        ret = 0x80432060;
+        goto end;
+    }
+
+    while (((const u8 *)&D_00000C41)[buf[idx]] & 4) {
+        *ver_major = (*ver_major * 10) + buf[idx] - '0';
+        idx++;
+    }
+
+    if (buf[idx] != '.') {
+        ret = 0x80432060;
+        goto end;
+    }
+    idx++;
+    if (!(((const u8 *)&D_00000C41)[buf[idx]] & 4)) {
+        ret = 0x80432060;
+        goto end;
+    }
+
+    while (((const u8 *)&D_00000C41)[buf[idx]] & 4) {
+        *ver_minor = (*ver_minor * 10) + buf[idx] - '0';
+        idx++;
+    }
+
+    if (buf[idx] != ' ') {
+        ret = 0x80432060;
+        goto end;
+    }
+    ret = idx + 1;
+end:
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/libparse_http", func_000002D8);
 #endif

@@ -561,7 +561,36 @@ void func_0001A504(struct Unk_func_0001A504_0 *arg0) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A564);
 
+#if FW_VERSION == 100
+extern "C" void func_00019FCC(void *);
+extern "C" void func_0001B3AC(void);
+struct Obj1A60C {
+    u8 pad0[0x24];
+    s32 unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44;
+    u8 pad48[0x18];
+    s32 unk60, unk64, unk68, unk6C;
+    u8 pad70[8];
+    u8 unk78;
+    u8 pad79[3];
+    s32 unk7C;
+};
+extern "C" s32 func_0001A60C(Obj1A60C *arg0) {
+    if (arg0->unk78 != 0) {
+        func_00019FCC(arg0);
+        func_0001A3A0((s32)arg0);
+        return 0;
+    }
+    func_0000019C((s32)func_0001B3AC, (s32)arg0);
+    arg0->unk24 = 0; arg0->unk28 = 0; arg0->unk2C = 0;
+    arg0->unk30 = 0; arg0->unk34 = 0; arg0->unk38 = 0;
+    arg0->unk3C = 0; arg0->unk40 = 0; arg0->unk44 = 0;
+    arg0->unk60 = 0; arg0->unk64 = 0; arg0->unk68 = 0; arg0->unk6C = 0;
+    arg0->unk7C = 0;
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A60C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A698);
 

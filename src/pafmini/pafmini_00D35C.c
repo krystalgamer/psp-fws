@@ -5,7 +5,27 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00D35C", func_0000D35C);
+struct RbNode_D35C {
+    RbNode_D35C *parent;
+    RbNode_D35C *left;
+    RbNode_D35C *right;
+};
+
+extern "C" void *func_0000D35C(void *x_) {
+    RbNode_D35C *x = (RbNode_D35C *) x_;
+    if (x->right != 0) {
+        RbNode_D35C *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_D35C *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
 
 struct RbNode_D3CC {
     RbNode_D3CC *parent;

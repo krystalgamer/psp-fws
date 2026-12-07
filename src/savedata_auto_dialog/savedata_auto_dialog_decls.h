@@ -2110,7 +2110,11 @@ s32 func_0000B914(s32, s32);
 s32 func_0000B944(s32, s32, s32, s32);
 void func_0000BA24(void *dst, const void *src);
 s32 func_0000BA7C(s32, s32, s32);
+#if FW_VERSION == 100
+void func_0000BB14(s32, s32);
+#else
 s32 func_0000BB14(s32, s32);
+#endif
 void func_0000BBF8(void);
 void func_0000BC14(void);
 void func_0000BC30(void);

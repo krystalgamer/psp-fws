@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -3873,11 +3875,125 @@ extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k) {
     return Pr_0002BE68(it, b);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002BEAC_v100);
+struct RbNode_2BEAC {
+    RbNode_2BEAC *parent;
+    RbNode_2BEAC *left;
+    RbNode_2BEAC *right;
+    psjsname_impl *key;
+    PSJSValueImpl *val;
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+};
+
+struct RbTree_2BEAC {
+    RbNode_2BEAC *root;
+    s32 count;
+};
+
+struct RbNode_2C278;
+struct RbTree_2C278;
+extern "C" void *func_0002C208(void *);
+extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 *p);
+
+// symbol: func_0002BEAC_v100
+extern "C" void func_0002BEAC_v100(s32 *tree_, s32 z_) {
+    RbTree_2BEAC *tree = (RbTree_2BEAC *) tree_;
+    RbNode_2BEAC *z = (RbNode_2BEAC *) z_;
+    RbNode_2BEAC *y;
+    RbNode_2BEAC *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_2BEAC *) func_0002C208(z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_2BEAC *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        tree->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            tree->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_0002C278((RbTree_2C278 *) tree, (RbNode_2C278 *) x, (RbNode_2C278 *) p);
+    }
+
+    if (z->val != 0) {
+        z->val->DecRef();
+    }
+    if (z->key != 0) {
+        z->key->DecRef();
+    }
+    PSJSHeap::private_free(z);
+    tree->count--;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002C034);
 
+#if FW_VERSION == 100
+extern "C" void *func_0002C208(void *x_) {
+    RbNode_2BEAC *x = (RbNode_2BEAC *) x_;
+    if (x->right != 0) {
+        RbNode_2BEAC *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_2BEAC *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002C208);
+#endif
 
 struct RbNode_2C278 {
     RbNode_2C278 *parent;

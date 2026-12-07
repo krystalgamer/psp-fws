@@ -28,7 +28,54 @@ s32 func_00013DB8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DD0);
 
+#if FW_VERSION == 100
+struct WStr15CC {
+    char *buf;
+    s32 len;
+    s32 unk8;
+    WStr15CC(const u16 *t, const VAlloc &a = VAlloc()) : buf(&PRX_ZERO), len(0) {
+        ((VWStr *)this)->Assign(t);
+    }
+    ~WStr15CC() { ((Str_000015CC *)this)->~Str_000015CC(); }
+};
+struct Wgt13F4C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 vB0(const WStr15CC &, u32);
+};
+struct Sub13F4C {
+    u8 pad0[0x38];
+    Wgt13F4C *unk38;
+};
+struct Obj13F4C {
+    s32 unk0;
+    Sub13F4C *unk4;
+};
+extern "C" s32 func_00014034(s32, s32);
+s32 func_00013F4C(s32 a0, s32 a1, s32 arg2) {
+    Obj13F4C *arg0 = (Obj13F4C *)a0;
+    {
+        Wgt13F4C *w = arg0->unk4->unk38;
+        w->vB0(WStr15CC(0), (arg2 << 16) | 4);
+    }
+    {
+        Wgt13F4C *w = arg0->unk4->unk38;
+        w->vB0(WStr15CC(0), (arg2 << 16) | 5);
+    }
+    return func_00014034(a0, a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013F4C);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00014034);
 
