@@ -665,7 +665,7 @@ void psjsstring_impl::DecRef() {
 }
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 200 && FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F318);
 #endif
 
