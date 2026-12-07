@@ -320,6 +320,7 @@
   "D_00015478": "extern void **D_00015478;",
   "D_0001547C": "extern void *D_0001547C;",
   "D_00015494": "extern u32 D_00015494;",
+  "D_00013628": "extern char D_00013628[];",
   "D_0002CD1C": "extern u16 D_0002CD1C[];",
   "D_00016598": "extern u8 D_00016598[];",
   "D_000165C0": "extern s32 D_000165C0[10]; /* SceIoIob head: boot-fs file */",
