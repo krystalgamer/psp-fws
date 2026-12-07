@@ -6978,7 +6978,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00016848);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00016890(s32 arg0, void *arg1) {
     if (arg1) {
-        ((void (*)(void *, s32))func_000153F8)(arg1, arg0);
+        func_000153F8(arg1, arg0);
     }
 }
 #endif

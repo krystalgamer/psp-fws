@@ -243,7 +243,7 @@ void func_00016848(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 extern "C" void func_00016890(s32 arg0, void *arg1) {
     if (arg1) {
-        ((void (*)(void *, s32))func_000153F8)(arg1, arg0);
+        func_000153F8(arg1, arg0);
     }
 }
 
