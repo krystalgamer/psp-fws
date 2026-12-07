@@ -11,7 +11,28 @@ _Bool sceGmoModelCheckFileHeader( const void *buf, int size );
 int sceGmoModelGetChunkCount( const void *buf, int size );
 SceGmoChunk *sceGmoModelGetChunk( const void *buf, int size, int index );
 
-INCLUDE_ASM("nonmatchings/paf_gmo_format", func_00159390);
+_Bool func_00159390( const void *buf, int size )
+{
+ if ( buf == 0 ) return 0 ;
+ if ( size > 0 && size < sizeof( SceGmoHeader ) + sizeof( SceGmoChunk ) ) {
+  ;
+  return 0 ;
+ }
+ SceGmoHeader *header = (SceGmoHeader *)buf ;
+ if ( header->signature != (0x2e474d4f) ) {
+  ;
+  return 0 ;
+ }
+ if ( header->version != (0x312e3030) ) {
+  ;
+  return 0 ;
+ }
+ if ( header->style != (0x00505350) ) {
+  ;
+  return 0 ;
+ }
+ return 1 ;
+}
 
 #if FW_VERSION == 100
 s32 func_00115B60(s32 arg0) {
