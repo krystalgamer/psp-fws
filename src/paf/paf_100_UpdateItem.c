@@ -394,9 +394,35 @@ void paf::PhXmList::ProgressLineSet(int i, float a, float b, float c) {
     func_0009984C((s32) it->value, a, b, c);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBB38);
+struct Nd { Nd *a; Nd *b; s32 v; };
+struct Hd { Nd *h; s32 c; };
+extern "C" void func_000FC194(Hd *p, s32 *q);
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBBB4);
+struct Nd134 { Nd134 *prev; Nd134 *next; int v; };
+struct Ls134 { Nd134 *head; int cnt; };
+extern "C" void func_000FC364(Ls134 *l, int *x);
+
+extern "C" s32 func_000FBB38(u8 *self, s32 n) {
+    if (n < 0) return -1;
+    PafListIter<s32> it(((PafList<s32> *)(self + 0x390))->head->next);
+    PafListAdvance(it.node, n);
+    func_000FC194((Hd *)(self + 0x390), &*it);
+    void **ret[4];
+    PafListIter<s32> c(it);
+    func_000FC2FC((void ***)ret, (Unk_func_000FC2FC_1 *)(self + 0x390), (void **)&c);
+    return 0;
+}
+
+extern "C" s32 func_000FBBB4(u8 *self, s32 n) {
+    if (n < 0) return -1;
+    PafListIter<s32> it(((PafList<s32> *)(self + 0x390))->head->next);
+    PafListAdvance(it.node, n);
+    func_000FC364((Ls134 *)(self + 0x390), &*it);
+    void **ret[4];
+    PafListIter<s32> c(it);
+    func_000FC2FC((void ***)ret, (Unk_func_000FC2FC_1 *)(self + 0x390), (void **)&c);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FBC30);
 
@@ -478,10 +504,6 @@ void func_000FC13C(N88 **p) {
     hfree2(h);
 }
 
-struct Nd { Nd *a; Nd *b; s32 v; };
-struct Hd { Nd *h; s32 c; };
-extern "C" void func_000FC194(Hd *p, s32 *q);
-
 void func_000FC194(Hd *p, s32 *q) {
     Nd *n = (Nd *)sce_paf_private_malloc2(0xC);
     s32 *e = &n->v;
@@ -537,10 +559,6 @@ void ***func_000FC2FC(void ***arg0, struct Unk_func_000FC2FC_1 *arg1, void **arg
     arg1->unk4 = (s32) (arg1->unk4 - 1);
     return arg0;
 }
-
-struct Nd134 { Nd134 *prev; Nd134 *next; int v; };
-struct Ls134 { Nd134 *head; int cnt; };
-extern "C" void func_000FC364(Ls134 *l, int *x);
 
 extern "C" void func_000FC364(Ls134 *l, int *x) {
     Nd134 *n = (Nd134 *)sce_paf_private_malloc2(12);
