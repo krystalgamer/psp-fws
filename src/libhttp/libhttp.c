@@ -752,7 +752,102 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateRequestWithURL);
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
+#if FW_VERSION == 100
+int sceHttpDeleteRequest(int request_id) {
+    SceHttpReq *req;
+    SceHttpReq *next_req;
+    SceHttpReq *prev_req;
+    int ret = 0x80431001;
+    int close_conn = 0;
+    s32 state;
+
+    if (D_0000DCCC.inited != 1)
+        goto end;
+    if (request_id == 0x02000000) {
+        ret = 0x80431100;
+        goto end;
+    }
+
+    state = sceKernelSuspendDispatchThread();
+    ret = GetHttpReq(request_id, &req);
+    if (req == NULL) {
+        ret = 0x80431100;
+    } else if (req->reference_counter != 1) {
+        ret = 0x80431067;
+    } else {
+        if (req->pre != NULL)
+            req->pre->next = req->next;
+        if (req->next != NULL)
+            req->next->pre = req->pre;
+        if (req->status != 0 && req->status != 4 && req->status != 6 && req->status != 7)
+            close_conn = 1;
+        if (req->connection->pipeline_counter != 0 && req->connection->pipeline_current_id == req->id) {
+            req->connection->pipeline_counter = 0;
+            req->connection->pipeline_current_id = 0;
+            req->connection->unk14 = 0;
+            close_conn = 1;
+            if (req->pipeline_next != 0) {
+                GetHttpReq(req->pipeline_next, &next_req);
+                while (next_req != NULL) {
+                    next_req->unk24 = 0;
+                    next_req->reference_counter--;
+                    next_req->status = 7;
+                    GetHttpReq(next_req->pipeline_next, &next_req);
+                }
+            }
+        } else if (req->connection->pipeline_counter != 0) {
+            if (req->unk24 != 0) {
+                GetHttpReq(req->unk24, &prev_req);
+                if (prev_req != NULL) {
+                    prev_req->unk48 = 1;
+                    prev_req->reference_counter--;
+                }
+            }
+            if (req->pipeline_next != 0) {
+                GetHttpReq(req->pipeline_next, &next_req);
+                while (next_req != NULL) {
+                    next_req->unk24 = 0;
+                    next_req->reference_counter--;
+                    next_req->status = 7;
+                    GetHttpReq(next_req->pipeline_next, &next_req);
+                }
+            }
+        }
+    }
+    sceKernelResumeDispatchThread(state);
+
+    if (close_conn == 1)
+        func_00006380(req->connection);
+    if (ret < 0)
+        goto end;
+
+    if (req->path != NULL) {
+        _sceHttpFreeInternal(req->path);
+        req->path = NULL;
+    }
+    if (req->query != NULL) {
+        _sceHttpFreeInternal(req->query);
+        req->query = NULL;
+    }
+    if (req->fragment != NULL) {
+        _sceHttpFreeInternal(req->fragment);
+        req->fragment = NULL;
+    }
+    if (req->res_header_buf != NULL)
+        _sceHttpFreeInternal(req->res_header_buf);
+    if (req->header_clone_buf != NULL)
+        _sceHttpFreeInternal(req->header_clone_buf);
+    if (req->cache_key != NULL)
+        _sceHttpFreeInternal(req->cache_key);
+    func_00005798(&req->tmpl);
+    req->connection->reference_counter--;
+    _sceHttpFreeInternal(req);
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteRequest);
+#endif
 #endif
 
 #if FW_VERSION < 150

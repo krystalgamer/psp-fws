@@ -457,7 +457,8 @@ typedef struct SceHttpConn {
     s32 reference_counter;  /* 0x08 */
     s32 pipeline_counter;   /* 0x0C */
     s32 pipeline_current_id; /* 0x10 */
-    u8 unk14[0x1C - 0x14];
+    s32 unk14;              /* 0x14 */
+    u8 unk18[0x1C - 0x18];
     s32 resolver_id;        /* 0x1C */
     s32 network_errno;      /* 0x20 */
 #if FW_VERSION >= 150
@@ -529,7 +530,8 @@ typedef struct SceHttpReq {
     u32 res_header_size;    /* 0x34 */
     u8 unk38[0x44 - 0x38];
     s32 unk44;              /* 0x44 */
-    u8 unk48[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x48];
+    s32 unk48;              /* 0x48 */
+    u8 unk4C[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x4C];
     s32 from_cache;         /* 0x58 (1.02/1.03: 0x5C) */
     u8 unk5C[HTTP_REQ_V(0x5C, 0x60, 0x64) - HTTP_REQ_V(0x5C, 0x60, 0x60)];
     char *cache_key;        /* 0x5C (1.02: 0x60, 1.03: 0x64) */
