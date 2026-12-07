@@ -9392,7 +9392,7 @@ u16 func_000E6B98(s32);
 u8 func_000EA138(s32 *, s32, s32);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
-void func_000C2AFC(void *, void *);
+s32 func_000C2AFC(void *, void *, const u16 *, __builtin_va_list);
 #endif
 #if (FW_VERSION == 100) && (FW_VERSION == 100)
 struct WBuf;
@@ -9506,7 +9506,7 @@ extern void sce_paf_private_snprintf(void);
 extern void func_000509A0(void *, void *);
 extern void func_00050A30(void *);
 extern int func_0004B5D0(void *);
-extern void func_000C1D84(void);
+extern void func_000C1D84(int, int, const u16 *, __builtin_va_list);
 extern u8 D_00138148[];
 s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
 

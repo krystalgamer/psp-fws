@@ -5,10 +5,194 @@
 
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B94C8);
-INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131498);
-INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314AC);
-INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314C0);
-INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314D4);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B97C0);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9D98);
+extern "C" int func_000BA070(void *a, void *b, int *out) {
+    *out = 0;
+    if (!a) *out = 0x80460002;
+    else if (!b) *out = 0x80460003;
+    return 0;
+}
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA260);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA300);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA36C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA3D0);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA67C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA72C);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA7DC);
+INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA850);
+struct ObjBA8C0 { char pad0[0xC]; s32 f0C; s32 f10; s32 f14; };
+struct ParBA8C0 { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
+extern "C" s32 func_000BC530(ObjBA8C0 *, u32, s32);
+extern "C" s32 func_000BC96C(ObjBA8C0 *, u32, ParBA8C0 *);
+extern "C" void func_000BCE0C(s32, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
+extern "C" void func_000BD15C(s32, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
+extern "C" s32 func_000BA8C0(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = func_000BC530(o, id, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    if (o->f10 == 0 || o->f14 == 0) {
+        return 0;
+    }
+    if (o->f0C == 0) {
+        return 0x80460001;
+    }
+    switch (p->kind) {
+    case 0:
+        func_000BCE0C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+    case 1:
+    case 3:
+    case 4:
+        break;
+    case 2:
+        func_000BD15C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+        return 0;
+    }
+    return 0;
+}
+
+extern "C" s32 func_000BA9C4(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = func_000BC96C(o, id, p);
+    if (ret != 0) {
+        return ret;
+    }
+    if (o->f10 == 0 || o->f14 == 0) {
+        return 0;
+    }
+    if (o->f0C == 0) {
+        return 0x80460001;
+    }
+    switch (p->kind) {
+    case 0:
+        func_000BCE0C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+    case 1:
+    case 3:
+    case 4:
+        break;
+    case 2:
+        func_000BD15C(o->f0C, o->f10, o->f14, p, 0, 0, p->wC, p->wE);
+        return 0;
+    }
+    return 0;
+}
+
+extern "C" s32 func_000BAAC8(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32 w, s32 h) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = 0;
+    if (w == 0 || h == 0) {
+        return ret;
+    }
+    if (x + w == 0) {
+        return ret;
+    }
+    if (y + h == 0) {
+        return ret;
+    }
+    if (x >= p->wC) {
+        return ret;
+    }
+    if (y < p->wE) {
+        ret = func_000BC530(o, id, 0);
+        if (ret != 0) {
+            return ret;
+        }
+        if (o->f10 == 0 || o->f14 == 0) {
+            return 0;
+        }
+        if (o->f0C == 0) {
+            return 0x80460001;
+        }
+        switch (p->kind) {
+        case 0:
+            func_000BCE0C(o->f0C, o->f10, o->f14, p, x, y, w, h);
+        case 1:
+        case 3:
+        case 4:
+            break;
+        case 2:
+            func_000BD15C(o->f0C, o->f10, o->f14, p, x, y, w, h);
+            return 0;
+        }
+        return 0;
+    }
+    return ret;
+}
+
+extern "C" s32 func_000BAC4C(ObjBA8C0 *o, u16 id, ParBA8C0 *p, s32 x, s32 y, s32 w, s32 h) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (p == 0) {
+        return 0x80460003;
+    }
+    ret = 0;
+    if (w == 0 || h == 0) {
+        return ret;
+    }
+    if (x + w == 0) {
+        return ret;
+    }
+    if (y + h == 0) {
+        return ret;
+    }
+    if (x >= p->wC) {
+        return ret;
+    }
+    if (y < p->wE) {
+        ret = func_000BC96C(o, id, p);
+        if (ret != 0) {
+            return ret;
+        }
+        if (o->f10 == 0 || o->f14 == 0) {
+            return 0;
+        }
+        if (o->f0C == 0) {
+            return 0x80460001;
+        }
+        switch (p->kind) {
+        case 0:
+            func_000BCE0C(o->f0C, o->f10, o->f14, p, x, y, w, h);
+        case 1:
+        case 3:
+        case 4:
+            break;
+        case 2:
+            func_000BD15C(o->f0C, o->f10, o->f14, p, x, y, w, h);
+            return 0;
+        }
+        return 0;
+    }
+    return ret;
+}
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314E8);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_001314EC);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131500);
@@ -37,38 +221,6 @@ INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131634);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131640);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013165C);
 INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_00131668);
-INCLUDE_RODATA("nonmatchings/paf_0B94C8", D_0013167C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B97C0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_0011744C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9A44);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B9D98);
-extern "C" int func_000BA070(void *a, void *b, int *out) {
-    *out = 0;
-    if (!a) *out = 0x80460002;
-    else if (!b) *out = 0x80460003;
-    return 0;
-}
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA260);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA300);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA36C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA3D0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA67C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA72C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA7DC);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA850);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA8C0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA998);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA9C4);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BAA9C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BAAC8);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BAC20);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BAC4C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BADA4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBAAC);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BBB38);
 extern "C" float func_000BBBC4(char *p, s32 *err, float f);
@@ -228,7 +380,30 @@ u32 func_000BEC68(void *a) {
     return b[0] << 24 | b[2] << 16 | b[4] << 8 | b[6];
 }
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BECB0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BEEE4);
+struct Cb4430 { s32 a0; char pad[0xC]; void (*f10)(s32, s32); s32 pad2; s32 (*f18)(s32, s32); };
+extern "C" s32 func_000BEEE4(Cb4430 *o, u32 kind, s32 fd);
+s32 func_000BEEE4(Cb4430 *o, u32 kind, s32 fd) {
+    s32 (*fn)(s32, s32);
+    switch (kind) {
+    case 1:
+    case 3:
+    case 4:
+        o->f10(o->a0, fd);
+        return 0;
+    case 0:
+    default:
+        {
+            s32 r = sceIoClose(fd);
+            return ((~r >> 31) & 0x7FB9FFFA) - 0x7FB9FFFA;
+        }
+    case 2:
+        if (o->f18 == 0) {
+            return 0x80460006;
+        }
+        fn = o->f18;
+        return fn(o->a0, fd);
+    }
+}
 struct Cb44C8 { s32 a0; char pad[0x18]; u32 (*f1C)(s32, s32, void *, u32, u32, s32 *); };
 extern "C" u32 func_000BEF7C(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err);
 u32 func_000BEF7C(Cb44C8 *o, u32 kind, s32 a, void *b, u32 c, u32 d, s32 *err) {

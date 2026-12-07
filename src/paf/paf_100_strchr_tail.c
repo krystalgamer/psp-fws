@@ -33,7 +33,18 @@ extern "C" int strcmp_d(const char *a, const char *b) {
     return a[0] - b[-1];
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strcasecmp);
+extern "C" int sce_paf_private_strcasecmp(const char *a, const char *b) {
+    int na = a == 0;
+    int nb = b == 0;
+    if (na | nb) {
+        if (a == b) return 0;
+        return -na | 1;
+    }
+    while (sce_paf_private_tolower(*a) == sce_paf_private_tolower(*b++)) {
+        if (*a++ == 0) return 0;
+    }
+    return sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
+}
 
 extern "C" char *sce_paf_private_strcpy(char *d, const char *s);
 
@@ -134,7 +145,18 @@ extern "C" int sce_paf_private_strncmp(const char *a, const char *b, int n) {
     return n < 0 ? 0 : a[0] - b[-1];
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010BCF8);
+extern "C" int func_0010BCF8(const char *a, const char *b, int n) {
+    int na = a == 0;
+    int nb = b == 0;
+    if (na | nb) {
+        if (a == b) return 0;
+        return -na | 1;
+    }
+    while (--n >= 0 && sce_paf_private_tolower(*a) == sce_paf_private_tolower(*b++)) {
+        if (*a++ == 0) return 0;
+    }
+    return n < 0 ? 0 : sce_paf_private_tolower(a[0]) - sce_paf_private_tolower(b[-1]);
+}
 
 extern "C" char *strncpy_d(char *d, const char *s, int n) __asm__("sce_paf_private_strncpy");
 
@@ -197,7 +219,22 @@ u32 func_0014F7AC(const char *s, const char *set) {
     return p - s;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_strstr);
+extern "C" char *sce_paf_private_strstr(const char *h, const char *n) {
+    if (*n == 0) return (char *) h;
+    for (; *h != 0; h++) {
+        const char *a = h;
+        const char *b = n;
+        for (;;) {
+            char c = *b;
+            if (c == 0) return (char *) h;
+            char v = *a++;
+            if (v == 0) return 0;
+            b++;
+            if (v != c) break;
+        }
+    }
+    return 0;
+}
 
 extern "C" char *sce_paf_private_strtok_r(char *, const char *, char **);
 extern char *D_0016B150;
@@ -389,7 +426,22 @@ extern "C" int func_00150318(const u16 *s, const u16 *set) {
     return p - s;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010CA00);
+extern "C" u16 *func_0010CA00(const u16 *h, const u16 *n) {
+    if (*n == 0) return (u16 *) h;
+    for (; *h != 0; h++) {
+        const u16 *a = h;
+        const u16 *b = n;
+        for (;;) {
+            u16 c = *b;
+            if (c == 0) return (u16 *) h;
+            u16 v = *a++;
+            if (v == 0) return 0;
+            b++;
+            if (v != c) break;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_001503EC);
 
@@ -404,9 +456,25 @@ extern "C" void func_001504C0(WBuf *o, s32 c) {
     *o->p = 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_swprintf);
+extern "C" s32 func_001512CC(void *, void *, const u16 *, __builtin_va_list);
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00150554);
+extern "C" s32 sce_paf_private_swprintf(u16 *buf, int n, const u16 *fmt, ...) {
+    int s[3];
+    __builtin_va_list ap;
+    __builtin_va_start(ap, fmt);
+    s[0] = n - 1;
+    s[1] = 0;
+    s[2] = (int)buf;
+    return func_001512CC((void *)func_001504C0, s, fmt, ap);
+}
+
+extern "C" void func_00150554(int a, int b, const u16 *fmt, __builtin_va_list ap) {
+    int s[3];
+    s[0] = b - 1;
+    s[1] = 0;
+    s[2] = a;
+    func_001512CC((void *)func_001504C0, s, fmt, ap);
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", sce_paf_private_setjmp);
 
@@ -463,7 +531,21 @@ extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, i
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151B8C);
+extern "C" void *func_00150844(void *d, const void *s, int n);
+
+extern "C" u16 *func_00151B8C(u16 *d, const u16 *s, int n) {
+    int bytes = n * 2;
+    u16 *r = 0;
+    if (d) {
+        if ((((int)d | (int)s | bytes) & 3) == 0) return (u16 *)func_00150844(d, s, bytes);
+        u16 *p = d;
+        const u16 *q = s;
+        int i = n;
+        while (i > 0) { i--; *p++ = *q++; }
+        r = d;
+    }
+    return r;
+}
 
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n);
 extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
@@ -483,7 +565,17 @@ extern "C" u16 *func_0010E25C(u16 *d, const u16 *s, int n) {
     return d;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151CC0);
+extern "C" void *func_001508C0(void *d, int c, int n);
+extern "C" u16 *func_00151CC0(u16 *d, u16 c, int n) {
+    int bytes = n * 2;
+    if (d != 0) {
+        if (c == 0 && (((int)d | bytes) & 3) == 0) return (u16 *)func_001508C0(d, 0, bytes);
+        u16 *p = d;
+        int i = n;
+        while (i > 0) { i--; *p++ = c; }
+    }
+    return d;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010E33C);
 
