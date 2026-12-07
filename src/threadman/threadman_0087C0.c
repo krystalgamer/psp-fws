@@ -730,7 +730,40 @@ INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_0001679C);
 
 INCLUDE_RODATA("nonmatchings/threadman_0087C0", D_00014F74);
 
+#if FW_VERSION == 100
+SceUID setAlarm(u64 clock, void *handler, void *common) {
+    SceSysmemUidCB *cb;
+    SceTimer *timer;
+    SceAlarm *alarm;
+    s32 ret;
+    s32 intr;
+
+    if (!k1IsUserMode()) {
+        s32 u = IS_USER_ADDR(handler);
+        if (u)
+            return 0x800200D3;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelCreateUID(g_threadmanInfo.uidAlarmType, "SceThreadmanAlarm", k1IsUserMode() ? 0xFF : 0, &cb);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return ret;
+    }
+    alarm = UID_CB_TO_DATA(cb, g_threadmanInfo.uidAlarmType, SceAlarm);
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    u64ToSysClock(&timer->time, clock + func_0000B634());
+    alarm->unk0 = k1IsUserMode() != 0;
+    alarm->handler = handler;
+    alarm->common = common;
+    alarm->gp = getGp();
+    func_0000B258(timer);
+    timerUpdate();
+    sceKernelCpuResumeIntr(intr);
+    return cb->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman_0087C0", setAlarm);
+#endif
 
 SceUID sceKernelSetAlarm(u32 clock, void *handler, void *common) {
     SceUID ret;
