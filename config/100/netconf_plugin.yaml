@@ -55,6 +55,8 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, netconf_plugin]
+      - [0x2ADC, c, netconf_plugin_002A5C]
+      - [0x2C50, c, netconf_plugin_002BD0]
       - [0x3BE4, c, netconf_plugin_003B64]
       - [0x3E8C, c, netconf_plugin_003E0C]
       - [0x45C0, c, netconf_plugin_004540]
@@ -88,16 +90,17 @@ segments:
       - { start: 0xF4F0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0xF6F0, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0xF980, type: rodata, name: ctors, linker_section: .ctors }
-      - { start: 0xF984, type: .rodata, name: netconf_plugin, linker_section: .ctors }
+      - { start: 0xF984, type: .rodata, name: netconf_plugin_002BD0, linker_section: .ctors }
       - { start: 0xF988, type: .rodata, name: netconf_plugin_00CA18, linker_section: .ctors }
       - { start: 0xF98C, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0xF990, type: rodata, name: dtors, linker_section: .dtors }
-      - { start: 0xF994, type: .rodata, name: netconf_plugin, linker_section: .dtors }
+      - { start: 0xF994, type: .rodata, name: netconf_plugin_002BD0, linker_section: .dtors }
       - { start: 0xF998, type: .rodata, name: netconf_plugin_00CA18, linker_section: .dtors }
       - { start: 0xF99C, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0xF9A0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0xF9A4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xF9A8, .rodata, netconf_plugin]
+      - [0x10E9C, .rodata, netconf_plugin_002BD0]
       - [0x10FBC, .rodata, netconf_plugin_003E0C]
       - [0x110E8, .rodata, netconf_plugin_004540]
       - [0x11158, .rodata, netconf_plugin_0047B8]
@@ -123,7 +126,7 @@ segments:
     subsegments:
       - [0x12480, data, netconf_plugin_data]
       - { start: 0x12C64, type: bss, vram: 0x12BF0, name: bss_12BF0 }
-      - { start: 0x12C64, type: .bss, vram: 0x13084, name: netconf_plugin }
+      - { start: 0x12C64, type: .bss, vram: 0x13084, name: netconf_plugin_002BD0 }
       - { start: 0x12C64, type: bss, vram: 0x130A0, name: bss_130A0 }
       - { start: 0x12C64, type: .bss, vram: 0x131C0, name: netconf_plugin_00CA18 }
       - { start: 0x12C64, type: bss, vram: 0x13208, name: bss_13208 }

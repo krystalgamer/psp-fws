@@ -57,6 +57,8 @@ segments:
       - [0xA4, c, sysconf_plugin_crtbegin]
       - [0x18C, c, sysconf_plugin]
       - [0x744, c, sysconf_plugin_0006C4]
+      - [0x2A04, c, sysconf_plugin_002984]
+      - [0x2B78, c, sysconf_plugin_003F34]
       - [0x75F8, c, sysconf_plugin_007578]
       - [0xBAB0, c, sysconf_plugin_00BA30]
       - [0xEF80, c, sysconf_plugin_crtend]
@@ -85,6 +87,8 @@ segments:
       - { start: 0xFD6C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xFD70, .rodata, sysconf_plugin]
       - [0x10990, .rodata, sysconf_plugin_0006C4]
+      - [0x10C74, .rodata, sysconf_plugin_002984]
+      - [0x1113C, .rodata, sysconf_plugin_003F34]
       - [0x116F8, .rodata, sysconf_plugin_007578]
       - [0x11D48, .rodata, sysconf_plugin_00BA30]
       - [0x121C8, .rodata, sysconf_plugin_crtend]

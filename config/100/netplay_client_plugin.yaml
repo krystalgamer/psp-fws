@@ -57,6 +57,8 @@ segments:
       - [0xA4, c, netplay_client_plugin]
       - [0x55C, c, netplay_client_plugin_b]
       - [0x2A78, c, netplay_client_plugin_c]
+      - [0x3570, c, netplay_client_plugin_0034F0]
+      - [0x36E4, c, netplay_client_plugin_003664]
       - [0x4C64, c, netplay_client_plugin_d]
       - [0x552C, c, netplay_client_plugin_pmbase]
       - [0x5590, c, netplay_client_plugin_crtend]
@@ -86,7 +88,7 @@ segments:
       - { start: 0x5EB4, type: prxpad, order: .rodata }
       - [0x5EB8, .rodata, netplay_client_plugin]
       - [0x6334, .rodata, netplay_client_plugin_b]
-      - [0x681C, .rodata, netplay_client_plugin_c]
+      - [0x681C, .rodata, netplay_client_plugin_003664]
       - [0x6A20, .rodata, netplay_client_plugin_d]
       - [0x6AA0, .rodata, netplay_client_plugin_crtend]
       - { start: 0x6AF8, type: prxpad, order: .rodata }

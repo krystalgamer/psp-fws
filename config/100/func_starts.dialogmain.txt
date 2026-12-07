@@ -87,3 +87,6 @@ func_00006484 = 0x00006484; // type:func
 func_0000113C = 0x0000113C; // type:func
 func_000060E0 = 0x000060E0; // type:func
 func_000062D8_h = 0x000062D8; // type:func
+_Z41__static_initialization_and_destruction_0ii = 0x00004C6C; // type:func
+_GLOBAL__I__ZN12Str_000010D4D2Ev = 0x00004D14; // type:func
+_GLOBAL__D__ZN12Str_000010D4D2Ev = 0x00004D34; // type:func
