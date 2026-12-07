@@ -1322,7 +1322,19 @@ end:
     return ret;
 }
 
+#if FW_VERSION == 100
+void func_000D08D4(void) {
+    s16 pos;
+
+    func_000CA290((s32) &D_0017802C, 4);
+    pos = 0;
+    while (pos < D_00174960) {
+        pos = func_000CF5C8(0, pos + *(s32 *) D_00174964) + (u16) pos;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0CA04C", func_000D08D4);
+#endif
 
 void func_000D095C(u8 *arg0, u8 *arg1) {
     s16 i;
