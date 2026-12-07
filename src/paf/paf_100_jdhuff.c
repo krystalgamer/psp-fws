@@ -8,4 +8,14 @@
 #include "lib/jdhuff.c"
 
 /* not part of libjpeg */
-INCLUDE_ASM("nonmatchings/paf_100_jdhuff", func_0005183C);
+void func_0005183C(char *ctx, float *src) {
+    char *obj = *(char **)(ctx + 0x1B8);
+    int *dst = (int *)(obj + 0x14);
+    int i = 0;
+    do {
+        i++;
+        *dst++ = (int)-*src;
+        src += 2;
+    } while (i < *(int *)(ctx + 0x144));
+    *(unsigned *)(obj + 0x10) &= ~7;
+}
