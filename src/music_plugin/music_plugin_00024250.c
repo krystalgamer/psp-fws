@@ -4,9 +4,15 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+s32 func_00024250(s32 arg0, s32 arg1) {
+    return func_000240CC(func_00023864(), arg0, arg1);
+}
+#else
 void func_00024250(s32 arg0, s32 arg1) {
     func_000240CC(func_00023864(), arg0, arg1);
 }
+#endif
 
 s32 func_00024290(void *arg0, u32 arg1) {
     s32 temp_v0;
