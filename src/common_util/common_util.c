@@ -91,7 +91,84 @@ s32 func_00000168(const char *path, char *dir, char *name) {
 INCLUDE_ASM("nonmatchings/common_util", func_00000168);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+struct RegKeyDef {
+    const char *name;
+    s32 type;
+    s32 size;
+    void *defval;
+};
+
+extern "C" {
+extern const char *D_0000AF78[];
+extern RegKeyDef D_0000B008[][20];
+int sceRegCreateKey(u32 cat, const char *name, int type, u32 size);
+int vshRegSysconfInitRegistry(void);
+}
+
+int vshRegSysconfInitRegistry(void) {
+    SceRegParam reg;
+    u32 h;
+    u32 cat;
+    void *val;
+    s32 r;
+    s32 i;
+    s32 j;
+
+    sce_paf_private_memset(&reg, 0, sizeof(SceRegParam));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, D_0000AB54);
+    reg.namelen = sce_paf_private_strlen(D_0000AB54);
+    reg.unk2 = 1;
+    reg.unk3 = 1;
+    r = sceRegOpenRegistry(&reg, 1, &h);
+    if (r != 0) {
+        return r;
+    }
+    for (i = 0; D_0000AF78[i] != NULL; i++) {
+        r = sceRegOpenCategory(h, D_0000AF78[i], 1, &cat);
+        if (r != 0) {
+            sceRegCloseRegistry(h);
+            return r;
+        }
+        for (j = 0; D_0000B008[i][j].name != NULL; j++) {
+            const char *name = D_0000B008[i][j].name;
+            s32 type = D_0000B008[i][j].type;
+            s32 size = D_0000B008[i][j].size;
+            val = D_0000B008[i][j].defval;
+            r = sceRegCreateKey(cat, name, type, size);
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+            switch (type) {
+            case 2:
+                r = sceRegSetKeyValue(cat, name, &val, size);
+                break;
+            case 3:
+                r = sceRegSetKeyValue(cat, name, val, sce_paf_private_strlen((const char *) val) + 1);
+                break;
+            case 4:
+                r = sceRegSetKeyValue(cat, name, val, size);
+                break;
+            }
+            if (r != 0) {
+                sceRegCloseCategory(cat);
+                sceRegCloseRegistry(h);
+                return r;
+            }
+        }
+        sceRegFlushCategory(cat);
+        sceRegCloseCategory(cat);
+    }
+    sceRegFlushRegistry(h);
+    sceRegCloseRegistry(h);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/common_util", vshRegSysconfInitRegistry);
 #endif
 
