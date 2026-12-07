@@ -545,7 +545,7 @@ s32 func_00000778(void *arg0) {
 void func_000007B4(void *arg0) {
     M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_102_P4 + LAYOUT_201_M4 + LAYOUT_271_M4)) = 0;
     if (M2C_FIELD(arg0, s32 *, (0x1C + LAYOUT_201_M12 + LAYOUT_271_P72)) != 0) {
-        M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_102_P4 + LAYOUT_201_M4 + LAYOUT_271_M4)) = func_00000960();
+        M2C_FIELD(arg0, s32 *, (0x54 + LAYOUT_102_P4 + LAYOUT_201_M4 + LAYOUT_271_M4)) = func_00000960(arg0);
     }
 }
 #else
@@ -573,7 +573,7 @@ s32 func_000008C8(struct Unk_func_000008C8_0 *arg0) {
 void func_00000924(struct Unk_func_00000924_0 *arg0) {
     arg0->unk50 = 0;
     if (arg0->unk58 != 0) {
-        arg0->unk50 = func_00000960();
+        arg0->unk50 = func_00000960(arg0);
     }
 }
 #endif

@@ -331,7 +331,7 @@ void func_000081E4(void *arg0, s32 arg1) {
         if (temp_v0 == 0) {
 
         } else {
-            func_0000E180(temp_v0, (s32) arg0, 0);
+            func_0000E180((paf::PhWidget *) temp_v0, arg0, 0);
             temp_a0_2 = M2C_FIELD(arg0, void ***, 0x1C);
             M2C_FIELD(*temp_a0_2, M2C_UNK (**)(void **), 0x1C)(temp_a0_2);
             temp_s0 = M2C_FIELD(arg0, void ***, 0x1C);

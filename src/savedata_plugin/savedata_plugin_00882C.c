@@ -21,7 +21,42 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00022434);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020F9C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00009E30);
+extern char D_000223B4[];
+extern char D_000223C8[];
+extern const float D_00020FA0;
+extern const float D_00020FA4;
+extern const float D_00020FA8;
+extern "C" void func_00004670(void *pg, void *o, s32 z);
+extern "C" void func_00009E30(void *o, u8 flag) {
+    void **v;
+    void *pg;
+    func_00010104(3, 0);
+    func_00010260(M2C_FIELD(o, void **, 0x2C));
+    v = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    v = M2C_FIELD(o, void ***, 0x1C);
+    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
+    if (flag != 0) {
+        paf::PhXmList *l = (paf::PhXmList *) M2C_FIELD(o, void **, 0x38);
+        l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
+    } else {
+        paf::PhXmList *l = (paf::PhXmList *) M2C_FIELD(o, void **, 0x38);
+        l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
+    }
+    v = M2C_FIELD(o, void ***, 0x1C);
+    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_000223C8);
+    if (__builtin_expect(pg != 0, 0)) {
+        func_00004670(pg, o, 0);
+    }
+    func_00001E10(1);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA8);
 
 s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
     s32 var_v1;
@@ -29,8 +64,8 @@ s32 func_00009F20(s32 arg0, void *arg1, s32 arg2) {
     var_v1 = 0;
     if (arg2 == 0x80101003) {
         func_0000D850(M2C_FIELD(arg1, s32 *, 0x2C));
-        func_0000E180(arg0, (s32) arg1, 0);
-        func_00009E30((s32) arg1, 1);
+        func_0000E180((paf::PhWidget *) arg0, arg1, 0);
+        func_00009E30(arg1, 1);
         var_v1 = 1;
     }
     return var_v1;
