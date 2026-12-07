@@ -86,7 +86,17 @@ INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042458);
 
 INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5ImageD1Ev);
 
-INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5Image4OpenEPKcPvNS_11ImageFormatEjj);
+paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, unsigned w, unsigned h) {
+    void *tmp[8];
+    tmp[0] = &D_001ABCF0;
+    tmp[1] = 0;
+    func_0000202C((s32) tmp, (s32) path);
+    void *img = ::operator new(0x1C);
+    func_0003D0AC(img, (s32) tmp, w, h);
+    paf::Image *r = (paf::Image *) func_00042800((s32) img, (s32) buf, (s32) fmt);
+    ((void (*)(void *)) func_00001DB4)(tmp);
+    return r;
+}
 
 void paf::Image::Open(void *cxxp1, unsigned int cxxp2, void *cxxp3, paf::ImageFormat cxxp4) {
     s32 arg0 = (s32) cxxp1;
