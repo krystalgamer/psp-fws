@@ -10372,7 +10372,11 @@ void func_0011E928(M2C_UNK **arg0);
 void func_0011EF90(u32 a, u32 b);
 void func_0011F03C(void);
 void func_0011F05C(void);
+#if FW_VERSION == 100 && defined(__cplusplus)
+PafListIter<int> func_0011F188(PafList<int> *, PafListIter<int> const &);
+#else
 void ***func_0011F188(void ***arg0, struct Unk_func_0011F188_1 *arg1, void **arg2);
+#endif
 s32 func_0011FCF0(struct Unk_func_0011FCF0_0 *arg0);
 void func_0011FD0C(void);
 M2C_UNK func_0011FD14(M2C_UNK, M2C_UNK);
