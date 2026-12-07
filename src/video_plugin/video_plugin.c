@@ -2878,7 +2878,46 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00005A84);
 INCLUDE_ASM("nonmatchings/video_plugin", func_00006AD4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" {
+s32 PAF_Resource_DOMGetNodeTable(void *, s32, void **);
+s32 PAF_Resource_DOMGetNodeFirstChild(void *, void **);
+s32 PAF_Resource_DOMGetNodeNext(void *, void **);
+}
+
+struct VView_7B24 {
+    u8 pad[0x50];
+    void *dom;
+};
+
+struct VObj_7B24 {
+    u8 pad[0x9C];
+    VView_7B24 *view;
+    s32 unkA0;
+    s32 w;
+    s32 h;
+};
+
+void func_00007B24(s32 arg0, s32 w, s32 h) {
+    VObj_7B24 *self = (VObj_7B24 *) arg0;
+    void *table;
+    void *node;
+    void *dom = self->view->dom;
+
+    self->w = w;
+    self->h = h;
+    if (PAF_Resource_DOMGetNodeTable(dom, 0x800, &table) != 0) {
+        return;
+    }
+    PAF_Resource_DOMGetNodeFirstChild(table, &node);
+    while (node != 0) {
+        if (((paf::View *) self->view)->PageRoot(node) != 0) {
+            ((paf::View *) self->view)->SetVirtualScreenSize(node, w, h);
+        }
+        PAF_Resource_DOMGetNodeNext(node, &node);
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_00007B24);
 #endif
 
