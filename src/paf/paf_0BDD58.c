@@ -311,7 +311,7 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
 #if FW_VERSION == 100
 extern "C" s32 func_00069740(char *self, void **o, float *v);
 extern "C" s32 func_00069740(char *self, void **o, float *v) {
-    ((void(*)(void))func_00069608)();
+    func_00069608();
     if (*o) {
         if (((s32(*)(void *,float,float,float,float))func_0011D2A8)(*o, v[0], v[1], v[2], v[3]) == 0) {
             ((void(*)(s32))sceGuEnable)(9);
@@ -344,7 +344,7 @@ int func_000C1A2C(int a, void **p) {
         ((void(*)(int))sceGuEnable)(9);
         return 1;
     }
-    ((void(*)(int))sceGuDisable)(9);
+    sceGuDisable(9);
     return 0;
 }
 #else
