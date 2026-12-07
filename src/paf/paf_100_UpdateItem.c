@@ -806,7 +806,25 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDA60);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDB34);
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDCD8);
+struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
+struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
+extern "C" int func_000FDD50(StyleHost *);
+extern "C" void func_000CE728(s32, s32, u8);
+
+extern "C" s32 func_000FDCD8(StyleHost *self, s32 *p) {
+    s32 r = 0;
+    if (p[1] == 0) {
+        if (self->w != 0)
+            *(u8 *)(self->w + 0xC) = 0;
+    } else if (func_000FDD50(self) < 0) {
+        r = -1;
+    } else {
+        func_000CECE4(self->w, (s32) p);
+        *(u8 *)(self->w + 0xC) = 1;
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FDD50);
 
@@ -833,11 +851,6 @@ INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE20C);
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE33C);
 
 INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FE438);
-
-struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
-struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
-extern "C" int func_000FDD50(StyleHost *);
-extern "C" void func_000CE728(s32, s32, u8);
 
 extern "C" int func_000FE530(StyleHost *self, int id, bool v) {
     if (id < 12)

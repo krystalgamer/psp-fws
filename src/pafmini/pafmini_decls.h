@@ -6576,7 +6576,7 @@ M2C_UNK func_0004A0A4(s32);
 M2C_UNK func_0004A184(s32);
 M2C_UNK func_0004A290(s32);
 s32 func_0004A54C(s32);
-M2C_UNK func_0004A5A4(s32);
+s32 func_0004A5A4(s32, ...);
 s32 func_0004A65C(s32, s32, s32, s32);
 #if FW_VERSION == 100
 s32 func_0004A6D8(struct PafDequeOwner *p, s32 idx, s32 a);

@@ -469,7 +469,21 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5130);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5390);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void func_000E8714(paf::PhWidget *);
+extern "C" void func_000E8898(paf::PhWidget *);
+
+s32 func_0008B9EC(s32 arg0, s32 id, s32 v) {
+    paf::PhWidget *self = (paf::PhWidget *) arg0;
+    if (id != 0xE)
+        return self->SetStyle(id, v);
+    *(s32 *)((char *)self + 0x360) = v;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(s32, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 3, 0xE, (v & ~0xF0) | 0x30);
+    func_000E8714(self);
+    func_000E8898(self);
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B9EC);
 #else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5428);

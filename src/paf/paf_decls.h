@@ -9218,7 +9218,7 @@ s32 func_000CE95C(s32, s32, s32);
 M2C_UNK func_000CE9D0(s32);
 s32 func_000CEA28(s32, s32);
 s32 func_000CEC8C(s32);
-M2C_UNK func_000CECE4(s32);
+s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
 s32 func_000CED9C(s32, s32, s32, s32);
 #if FW_VERSION == 100

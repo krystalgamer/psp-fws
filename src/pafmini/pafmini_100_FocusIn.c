@@ -795,7 +795,24 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073640);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073714);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000738B8);
+struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
+struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
+extern "C" int func_00073930(StyleHost *);
+
+extern "C" s32 func_000738B8(StyleHost *self, s32 *p) {
+    s32 r = 0;
+    if (p[1] == 0) {
+        if (self->w != 0)
+            *(u8 *)(self->w + 0xC) = 0;
+    } else if (func_00073930(self) < 0) {
+        r = -1;
+    } else {
+        func_0004A5A4(self->w, (s32) p);
+        *(u8 *)(self->w + 0xC) = 1;
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073930);
 
@@ -838,10 +855,6 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073DEC);
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00073F1C);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00074018);
-
-struct StyleObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual int SetBool(int, bool); virtual int SetInt(int, int); virtual int SetFloat(int, float); };
-struct StyleHost { char pad[8]; char r[0x14]; s32 w; char pad2[4]; StyleObj *o; };
-extern "C" int func_00073930(StyleHost *);
 
 extern "C" int func_00074110(StyleHost *self, int id, bool v) {
     if (id < 12)
