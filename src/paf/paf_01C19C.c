@@ -91,16 +91,24 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _ZN11PSJSContext12SetExceptionERK9PSJSVal
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
     void *obj = PSJSObject::operator new(0x1C);
 
+#if FW_VERSION == 100
+    ::new (obj) PSJSObject(ctx);
+#else
     func_0002DC70(obj, &ctx);
+#endif
     return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
 }
 
 // symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
 
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
+#if FW_VERSION == 100
+    Class_00126170 *arr = new Class_00126170(ctx);
+#else
     void *arr = PSJSObject::operator new(0x2C);
 
     func_0003B844(arr, &ctx);
+#endif
     if (arr != 0) {
         if (vals != 0) {
             for (int i = 0; i < n; i++) {
@@ -165,12 +173,9 @@ INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ErrorRK11PSJSCont
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
 #else
 #if FW_VERSION == 100
-extern "C" void func_0002D40C(void *, void *, int, int);
 extern "C" void func_0001BBB4(PSJSContext const &ctx, int x, u8 f);
 extern "C" void func_0001BBB4(PSJSContext const &ctx, int x, u8 f) {
-    void *obj = PSJSObject::operator new(0x24);
-
-    func_0002D40C(obj, (void *) &ctx, x, f);
+    Class_00170380 *obj = new Class_00170380(ctx, x, f);
     PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
 }
 #else
@@ -188,7 +193,11 @@ PSJSValue PSJS_BuildValue_TemporaryObject(PSJSContext const &ctx) {
     PafArray<PSJSValueImpl *> &pool = *(PafArray<PSJSValueImpl *> *) (c + 0x94);
     if (pool.count == 0) {
         void *obj = PSJSObject::operator new(0x1C);
+#if FW_VERSION == 100
+        ::new (obj) PSJSObject(ctx);
+#else
         func_0002DC70(obj, &ctx);
+#endif
         return PSJSValue(PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj));
     }
     PSJSValue v((&pool[pool.count])[-1]);
