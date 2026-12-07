@@ -1001,11 +1001,11 @@ int memcmp(const void *a, const void *b, s32 n) {
 }
 
 void floorf(void) {
-    sce_paf_private_floorf();
+    ((void (*)(void))sce_paf_private_floorf)();
 }
 
 void acosf(void) {
-    sce_paf_private_acosf();
+    ((void (*)(void))sce_paf_private_acosf)();
 }
 
 #if FW_VERSION == 100

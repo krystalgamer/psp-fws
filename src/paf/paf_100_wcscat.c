@@ -1,0 +1,30 @@
+/* cflags: -Os */
+/* lang: c++ */
+/* compiler[100]: 1.3.1 */
+#include "common.h"
+#include "paf_decls.h"
+
+#if FW_VERSION == 100
+extern "C" int sce_paf_private_wcslen(const unsigned short *s);
+
+extern "C" u16 *func_0010C3D4(u16 *d, const u16 *s) {
+    int na = d == 0;
+    int nb = s == 0;
+    u16 *p = d;
+    const u16 *q = s;
+    u16 *r;
+    if (!(na | nb)) {
+        u16 *de = d + sce_paf_private_wcslen(d);
+        const u16 *se = s + sce_paf_private_wcslen(s);
+        r = 0;
+        if (de != se) {
+            while (*p++ != 0) ;
+            p--;
+            do { *p = *q++; r = d; } while (*p++ != 0);
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
+#endif
