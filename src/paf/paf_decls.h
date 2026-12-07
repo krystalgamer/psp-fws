@@ -9141,7 +9141,7 @@ int func_000C98D8(void *, void *);
 s32 func_000C9954(s32, s32);
 void func_000C99E0(struct Unk_func_000C99E0_0 *arg0);
 void func_000C9B0C(void *);
-s32 func_000C9CE4(void);
+s32 func_000C9CE4(void *);
 s32 func_000C9FC0(s32, s32, s32);
 s16 func_000CA04C(u8 *arg0);
 void func_000CA0A8(u8 *arg0, u8 *arg1);

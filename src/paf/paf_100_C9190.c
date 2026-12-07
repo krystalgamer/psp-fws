@@ -1,0 +1,245 @@
+/* lang: c++ */
+#include "common.h"
+#include "paf_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9190);
+
+s32 func_000C9274(void *arg0, s16 arg1) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x111, (s32) arg1, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_000C92A8(void) {
+    return 0;
+}
+
+s32 func_00124CE0(struct Unk_func_00124CE0_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
+    return M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xDB4), s16 *, 0x3A) != 7;
+}
+
+s32 func_00124D28(struct Unk_func_00124D28_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x109, 0, temp_a0 + 0x3C4);
+    return M2C_FIELD(M2C_FIELD(arg0, s32 *, 0xDB4), s16 *, 0x3A) != 1;
+}
+
+s32 func_00124D70(struct Unk_func_00124D70_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x106, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00124DA0(struct Unk_func_00124DA0_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x107, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_00124DD0);
+
+struct I_124EB8 { char pad0[0x18]; s16 len; char pad1[2]; void *buf; };
+struct O_124EB8 { char pad[0xDB4]; I_124EB8 *p; };
+
+extern "C" s32 func_00124EB8(void *p, char *dst, s32 max) {
+    O_124EB8 *t = (O_124EB8 *)p;
+    I_124EB8 *i = t->p;
+    s32 n = __builtin_allegrex_min(max - 1, i->len);
+    sce_paf_private_memcpy(dst, i->buf, n);
+    dst[n] = 0;
+    return 0;
+}
+
+s32 func_00124F0C(void) {
+    return 0;
+}
+
+s32 func_00124F14(void) {
+    return 0;
+}
+
+s32 func_00124F1C(void) {
+    return 0;
+}
+
+s32 func_00124F24(void) {
+    return 0;
+}
+
+s32 func_00124F34(struct Unk_func_00124F34_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x100, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00124F64(struct Unk_func_00124F64_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x101, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00124F94(struct Unk_func_00124F94_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x10B, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00124FC4(struct Unk_func_00124FC4_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x10C, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00124FF4(struct Unk_func_00124FF4_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x104, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+s32 func_00125024(struct Unk_func_00125024_0 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xDB4);
+    func_0012592C(temp_a0, 0x109, 0x105, 0, temp_a0 + 0x3C4);
+    return 0;
+}
+
+extern "C" s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3);
+
+s32 func_000C961C(char *arg0, s32 arg1, s8 *arg2, s32 *arg3) {
+    char *s = *(char **)(arg0 + 0xDB4);
+    *arg3 = 0;
+    *arg2 = 0;
+    *(s8 **)(s + 0x2C) = arg2;
+    if (func_0012592C((s32)s, 0x109, 0x10D, arg1, (s32)(*(s8 **)(arg0 + 0xDB4) + 0x3C4)) == 0 && *(s8 **)(s + 0x2C) != 0) {
+        *arg3 = *(s16 *)(s + 0x28);
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9694);
+
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_001252D0);
+
+extern "C" s32 func_0012203C(s32, s32);
+extern "C" s32 func_0012549C(char *self, s32 *o1, s32 *o2);
+
+s32 func_0012549C(char *self, s32 *o1, s32 *o2) {
+    char *p = *(char **)(self + 0xDB4);
+    s32 x = *(s16 *)(p + 0x32);
+    s32 y = *(s16 *)(p + 0x30);
+    if (x > 0) {
+        x = func_0012203C(*(s32 *)(p + 0x1C) + y, x);
+    }
+    if (y > 0) {
+        y = func_0012203C(*(s32 *)(p + 0x1C), y);
+    }
+    if (o1) *o1 = y;
+    if (o2) *o2 = x;
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0019D43C);
+
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9AA0);
+
+s32 func_000C9CE4(void *) {
+    func_001269B8();
+    func_000C9FC0((s32) &D_0019D43C, (s32) &D_0013BAEC, 0x3C00);
+    return 0;
+}
+
+struct S972 { s16 a, b, c, d; s16 e; u8 pad[0x30]; u16 f; };
+s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) __asm__("func_0012592C");
+
+s32 fn_9725(S972 *arg0, s16 a, s16 b, s16 c, u16 *out) {
+    arg0->a = a;
+    arg0->b = b;
+    arg0->c = c;
+    func_0012698C((s32)arg0);
+    if (out != NULL) {
+        *out = arg0->f;
+    }
+    return arg0->e;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_0012597C);
+
+INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_00131A7C);
+
+s32 func_001259CC(s32 arg0) {
+    bool b = D_001A7EE0->unkE0(D_001A7EE0, arg0) != 0;
+    return -(s32) b;
+}
+
+INCLUDE_ASM("nonmatchings/paf_100_C9190", func_00125A04);
+
+s32 func_00125A9C(s32 arg0, s32 arg1, s32 arg2) {
+    s32 temp_s4;
+
+    temp_s4 = D_001A7EE0->unkEC(D_001A7EE0, arg0);
+    D_001A7EE0->unkE4(D_001A7EE0, arg0, arg1, arg2, 1);
+    return D_001A7EE0->unkEC(D_001A7EE0, arg0) - temp_s4;
+}
+
+s32 func_00125B30(void *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+    s32 var_s2;
+    s32 var_v1;
+
+    var_s2 = 0;
+    temp_v0 = sceIoOpen(arg0, 1, 0);
+    if (temp_v0 >= 0) {
+        var_s2 = sceIoRead(temp_v0, arg1, arg2);
+        sceIoClose(temp_v0);
+    }
+    var_v1 = 0;
+    if (var_s2 < arg2) {
+        sce_paf_private_memset(arg1, 0, arg2);
+        var_v1 = -1;
+    }
+    return var_v1;
+}
+
+extern "C" s32 sceKernelPowerLock(s32);
+extern "C" s32 sceKernelPowerUnlock(s32);
+s32 hC9FC0(char *path, char *buf, s32 len) __asm__("func_000C9FC0");
+
+s32 hC9FC0(char *path, char *buf, s32 len) {
+    s32 w;
+    sceKernelPowerLock(0);
+    s32 fd = sceIoOpen(path, 0x602, 0x180);
+    w = 0;
+    if (fd >= 0) {
+        w = sceIoWrite(fd, buf, len);
+        sceIoClose(fd);
+    }
+    sceKernelPowerUnlock(0);
+    s32 c = w < len;
+    __asm__("" : "+r"(c)); /* stand-in */
+    return -c;
+}
+#endif

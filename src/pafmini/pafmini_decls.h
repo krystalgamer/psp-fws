@@ -7729,7 +7729,7 @@ void func_000AECC0(void *arg0, s32 arg1);
 #ifdef __cplusplus
 M2C_UNK func_000AEF78(...);
 #endif
-s32 func_000AF230(void);
+s32 func_000AF230(void *);
 void func_000AF498(void);
 s32 func_000AF50C(void *arg0, void *arg1, u32 arg2);
 s16 func_000AF598(u8 *arg0);
