@@ -47,7 +47,30 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019250);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000192F4);
 
+#if FW_VERSION == 100
+struct O19370 { u8 pad0[0xC]; u8 *w0C; s32 n10; u8 pad14[8]; u8 *w1C; };
+extern "C" M2C_UNK func_00019370(s32 self, s32 idx, s32 mode) {
+    O19370 *o = (O19370 *) self;
+    u8 *t = o->w1C;
+    if (t != 0 && idx >= 0 && idx < o->n10) {
+        s32 off = idx * 12;
+        u32 x = *(u32 *) (o->w0C + off + 8);
+        switch (mode) {
+        case 0:
+            func_000414F8(t, x, mode);
+            break;
+        case 1:
+            func_000414F8(t, x, mode);
+            break;
+        case 2:
+            func_000414F8(t, x, mode);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019370);
+#endif
 
 void func_00019404(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;

@@ -201,7 +201,22 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CECE4);
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CED9C);
 
+#if FW_VERSION == 100
+extern "C" void func_000D4884_c(char *, int) __asm__("func_000D4884");
+extern "C" void func_000D1098_c(PafDequeRef *, int, PafDequeOwner *) __asm__("func_000D1098");
+extern "C" int g_CEE18(PafDequeOwner *p, int idx, int a) __asm__("func_000CEE18");
+
+extern "C" int g_CEE18(PafDequeOwner *p, int idx, int a) {
+    PafDequeRef *d = &p->dq;
+    if ((unsigned) idx >= p->dq.count) {
+        func_000D1098_c(d, idx + 1, p);
+    }
+    func_000D4884_c(d->blocks[idx >> 3] + (idx & 7) * 0x70, a);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CEE18);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CEF14);
 

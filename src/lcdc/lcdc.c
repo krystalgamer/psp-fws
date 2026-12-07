@@ -350,9 +350,48 @@ float sceLcdcGetPixelClockFreq(void) {
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetPixelClockFreq);
 #endif
 
+#if FW_VERSION == 100
+static inline float lcdc_get_pclk(void) {
+    float r;
+
+    switch ((D_00000C70.cur.clkA << 2) | D_00000C70.cur.clkB) {
+    case 0:
+        r = 9000000.0f;
+        break;
+    case 1:
+        r = 27000000.0f;
+        break;
+    case 2:
+        r = 13500000.0f;
+        break;
+    case 5:
+        r = 25175000.0f;
+        break;
+    default:
+        return 0.0f;
+    }
+    return r;
+}
+
+float sceLcdcGetHsyncFreq(void) {
+    float clk = lcdc_get_pclk();
+    s32 h = D_00000C70.cur.hTiming[0] + D_00000C70.cur.hTiming[1] + D_00000C70.cur.hTiming[2] + D_00000C70.cur.width;
+
+    return clk / (float)h;
+}
+
+float sceLcdcGetVsyncFreq(void) {
+    float clk = lcdc_get_pclk();
+    s32 h = D_00000C70.cur.hTiming[0] + D_00000C70.cur.hTiming[1] + D_00000C70.cur.hTiming[2] + D_00000C70.cur.width;
+    s32 v = D_00000C70.cur.vTiming[0] + D_00000C70.cur.vTiming[1] + D_00000C70.cur.vTiming[2] + D_00000C70.cur.height;
+
+    return clk / (float)(h * v);
+}
+#else
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetHsyncFreq);
 
 INCLUDE_ASM("nonmatchings/lcdc", sceLcdcGetVsyncFreq);
+#endif
 
 s32 sceLcdcReadUnderflow(void) {
     s32 v = *(volatile s32 *)0xBE140050;
