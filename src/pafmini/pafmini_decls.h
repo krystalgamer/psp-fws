@@ -8512,10 +8512,15 @@ s32 sce_paf_private_fflush(void);
 float sce_paf_private_floorf(float);
 #endif
 M2C_UNK sce_paf_private_fopen(s32);
+#ifdef PAF_MALLOC_IMPL
+void sce_paf_private_free(void *);
+void sce_paf_private_free2(void *);
+#else
 #ifdef __cplusplus
 M2C_UNK sce_paf_private_free(...);
 #endif
 void sce_paf_private_free2(void *, ...);
+#endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
 s32 sce_paf_private_fwrite(void *, s32, s32, void *);
