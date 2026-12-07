@@ -8080,15 +8080,15 @@ M2C_UNK func_00027AE4(...);
 #ifdef __cplusplus
 void func_00027AF4(void);
 #endif
-s32 func_00027B10(s32, s32);
-s32 func_00027C28(s32, s32);
+void func_00027B10(s32, s32);
+void func_00027C28(s32, s32);
 void func_00027C3C(s32 arg0);
 void func_00027CB8(s32 arg0);
 s32 func_00027D40(s32, s32);
 #if FW_VERSION == 100
 s32 func_00027D60(s32);
 #endif
-s32 func_00027E50(s32, s32);
+void func_00027E50(s32, s32);
 #if FW_VERSION == 100
 void func_00027F68(s32, s32);
 #else

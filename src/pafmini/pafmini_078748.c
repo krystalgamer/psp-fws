@@ -2168,13 +2168,126 @@ extern "C" s32 func_00088930(S_886C0 *p, N_88930 *n, s32 src, s32 size) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088930);
 #endif
 
+#if FW_VERSION == 100
+struct S_88A00 {
+    char pad[0x3C];
+    s32 (*copy)(void *, s32, s32);
+    s32 count;
+};
+struct N_88A00 {
+    s32 id;
+    char pad[0x10];
+    s32 b;
+    s32 a;
+};
+extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, s32 r);
+
+extern "C" s32 func_00088A00(S_88A00 *p, N_88A00 *n, s32 r) {
+    void *dst = (void *)r;
+    r = -1;
+    if (p) {
+        if (n) {
+            if (__builtin_expect(n->a != 0, 1)) {
+                p->copy(dst, n->a, n->b);
+                s32 c = p->count + 1;
+                p->count = c;
+                n->id = c;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088A00);
+#endif
 
+#if FW_VERSION == 100
+struct N_88A7C {
+    s32 id;
+    char pad[0x18];
+    s32 b;
+    s32 a;
+};
+extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, s32 r);
+
+extern "C" s32 func_00088A7C(S_88A00 *p, N_88A7C *n, s32 r) {
+    void *dst = (void *)r;
+    r = -1;
+    if (p) {
+        if (n) {
+            if (__builtin_expect(n->a != 0, 1)) {
+                p->copy(dst, n->a, n->b);
+                s32 c = p->count + 1;
+                p->count = c;
+                n->id = c;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088A7C);
+#endif
 
+#if FW_VERSION == 100
+struct N_88AF8 {
+    s32 id;
+    char pad[0x20];
+    s32 b;
+    s32 a;
+};
+extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, s32 r);
+
+extern "C" s32 func_00088AF8(S_88A00 *p, N_88AF8 *n, s32 r) {
+    void *dst = (void *)r;
+    r = -1;
+    if (p) {
+        if (n) {
+            if (__builtin_expect(n->a != 0, 1)) {
+                p->copy(dst, n->a, n->b);
+                s32 c = p->count + 1;
+                p->count = c;
+                n->id = c;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088AF8);
+#endif
 
+#if FW_VERSION == 100
+struct N_88B74 {
+    s32 id;
+    char pad[0x28];
+    s32 b;
+    s32 a;
+};
+extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r);
+
+extern "C" s32 func_00088B74(S_88A00 *p, N_88B74 *n, s32 r) {
+    void *dst = (void *)r;
+    r = -1;
+    if (p) {
+        if (n) {
+            if (__builtin_expect(n->a != 0, 1)) {
+                p->copy(dst, n->a, n->b);
+                s32 c = p->count + 1;
+                p->count = c;
+                n->id = c;
+                r = 0;
+            }
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088B74);
+#endif
 
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009EA14);
