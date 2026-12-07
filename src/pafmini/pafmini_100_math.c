@@ -33,7 +33,18 @@ extern "C" float func_000EFB84(float x) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_math", func_000BF6B0);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_math", func_000BF6FC);
+extern "C" const Kf D_0010C8F4 = {1.0f};
+extern "C" const Kf D_0010C8F8 = {2.718281746f};
+
+extern "C" float func_000BF6B0(float x);
+extern "C" float func_000BF6FC(float x) {
+    if (x < 0.0f) return D_0010C8F4.v / func_000BF6FC(-x);
+    if (x < D_0010C8F4.v) return func_000BF6B0(x);
+    int n = (int)x;
+    float r = D_0010C8F4.v;
+    for (int i = 0; i < n; i++) r *= D_0010C8F8.v;
+    return r * func_000BF6B0(x - (float)n);
+}
 
 extern "C" const Kf D_0010C8FC = {1.0f};
 
@@ -66,7 +77,28 @@ extern "C" float func_000BF80C(float x) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_math", sce_paf_private_powf);
+extern "C" const Kf D_0010C90C = {1.0f};
+extern "C" const Kf D_0010C910 = {1e-6f};
+extern "C" float func_000EFAF4(float x);
+
+extern "C" float sce_paf_private_powf(float x, float y) {
+    int n = (int)y;
+    if (y < 0.0f) {
+        if (x < 0.0f) {
+            if (0.0f < y - (float)n) return 0.0f;
+        }
+        return D_0010C90C.v / sce_paf_private_powf(x, -y);
+    }
+    if (y == 0.0f) goto one;
+    if (sce_paf_private_fabsf(y - (float)n) <= D_0010C910.v) {
+        float r = x;
+        for (int i = 1; (float)i < y; i++) r *= x;
+        return r;
+    }
+    return func_000BF6FC(y * func_000EFAF4(x));
+one:
+    return D_0010C90C.v;
+}
 
 void *func_000EFE8C(const void *s, s32 c, s32 n) {
     const u8 *p = s;
