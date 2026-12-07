@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -104,7 +106,107 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C54C);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+struct RbNode_2C590 {
+    RbNode_2C590 *parent;
+    RbNode_2C590 *left;
+    RbNode_2C590 *right;
+    psjsname_impl *key;
+    PSJSValueImpl *val;
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+};
+
+struct RbTree_2C590 {
+    RbNode_2C590 *root;
+    s32 count;
+};
+
+struct RbNode_2C95C;
+struct RbTree_2C95C;
+extern "C" void *func_0002C8EC(void *);
+extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C *p);
+
+// symbol: func_0002C590
+extern "C" void func_0002C590(void *tree_, void *z_) {
+    RbTree_2C590 *tree = (RbTree_2C590 *) tree_;
+    RbNode_2C590 *z = (RbNode_2C590 *) z_;
+    RbNode_2C590 *y;
+    RbNode_2C590 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_2C590 *) func_0002C8EC(z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_2C590 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        tree->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            tree->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_0002C95C((RbTree_2C95C *) tree, (RbNode_2C95C *) x, (RbNode_2C95C *) p);
+    }
+
+    if (z->val != 0) {
+        z->val->DecRef();
+    }
+    if (z->key != 0) {
+        z->key->DecRef();
+    }
+    PSJSHeap::private_free(z);
+    tree->count--;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C590);
+#endif
 #endif
 
 #if FW_VERSION == 250
