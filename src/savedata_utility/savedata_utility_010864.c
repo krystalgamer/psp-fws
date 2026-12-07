@@ -65,7 +65,41 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0002537C);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_00025390);
 
+#if FW_VERSION == 100
+struct LogTbl10D44 {
+    void *f0;
+    void *f4;
+    void *f8;
+    s32 (*log)(const char *, ...);
+};
+
+extern "C" {
+extern s32 D_00020510[];
+extern s32 (*D_000205D4)(const char *, ...);
+}
+
+extern "C" s32 func_00010D44(const char *arg0) {
+    const char *p = arg0;
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        s32 n = func_00018BF4(p, D_00020510[i]);
+        if (n <= 0 || n > D_00020510[i]) {
+            if ((u32)i < 2) {
+                ((LogTbl10D44 *)&D_00025B2C)->log("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
+                return (s32)0x8008400D;
+            }
+        }
+        p += D_00020510[i];
+    }
+    if ((u8)arg0[0x500] >= 12) {
+        D_000205D4("parental lock level : %d.\n", (u8)arg0[0x500]);
+        return (s32)0x8008400D;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010D44);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_000179AC);
 

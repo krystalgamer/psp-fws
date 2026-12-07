@@ -71,7 +71,41 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADA0);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADB4);
 
+#if FW_VERSION == 100
+struct LogTbl119C8 {
+    void *f0;
+    void *f4;
+    void *f8;
+    s32 (*log)(const char *, ...);
+};
+
+extern "C" {
+extern s32 D_0002095C[];
+extern s32 (*D_00020A44)(const char *, ...);
+}
+
+extern "C" s32 func_000119C8(const char *arg0) {
+    const char *p = arg0;
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        s32 n = func_00009548(p, D_0002095C[i]);
+        if (n <= 0 || n > D_0002095C[i]) {
+            if ((u32)i < 2) {
+                ((LogTbl119C8 *)&D_00047D24)->log("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
+                return (s32)0x8008400D;
+            }
+        }
+        p += D_0002095C[i];
+    }
+    if ((u8)arg0[0x500] >= 12) {
+        D_00020A44("parental lock level : %d.\n", (u8)arg0[0x500]);
+        return (s32)0x8008400D;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000119C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011AB8);
 

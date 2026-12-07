@@ -65,7 +65,37 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000227EC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022800);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00011F30);
+struct LogTbl11F30 {
+    void *f0;
+    void *f4;
+    void *f8;
+    s32 (*log)(const char *, ...);
+};
+
+extern "C" {
+extern s32 D_00021C04[];
+extern s32 (*D_00021CD0)(const char *, ...);
+}
+
+extern "C" s32 func_00011F30(const char *arg0) {
+    const char *p = arg0;
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        s32 n = func_00015280(p, D_00021C04[i]);
+        if (n <= 0 || n > D_00021C04[i]) {
+            if ((u32)i < 2) {
+                ((LogTbl11F30 *)&D_00022F0C)->log("need system file param(%s).\n", i == 0 ? "title" : "savedata_title");
+                return (s32)0x8008400D;
+            }
+        }
+        p += D_00021C04[i];
+    }
+    if ((u8)arg0[0x500] >= 12) {
+        D_00021CD0("parental lock level : %d.\n", (u8)arg0[0x500]);
+        return (s32)0x8008400D;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014038);
 

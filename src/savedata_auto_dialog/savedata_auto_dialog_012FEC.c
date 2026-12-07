@@ -46,7 +46,49 @@ s32 func_00012FEC(const char *name, s32 chunk) {
     return (s32) p;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000130C8);
+struct IoStat130C8 {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    u8 pad[0x50];
+};
+
+extern "C" s32 func_000130C8(SuRdr *p, void *buf) {
+    char dir[0xE0];
+    char path[0x100];
+    IoStat130C8 st;
+    s32 fd;
+    s32 n;
+    s32 r;
+
+    sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, p->dir);
+    if (p->size == p->pos) {
+        func_00013AD8(p, dir);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            return r;
+        }
+        p->size = (s32)st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_0001AF08, dir, p->file);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        return fd;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+}
 
 s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
     char dir[0xE0];
