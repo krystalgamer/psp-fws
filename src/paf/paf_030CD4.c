@@ -194,9 +194,31 @@ INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00170C10);
 
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00170C1C);
 
-INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126C40);
+extern const unsigned short D_00170C10[];
+extern const unsigned short D_00170C1C[];
+extern "C" void func_00033A88(PSJSValue *, const PSJSValue *);
+psjsstring func_00031C84_s(float) __asm__("func_00031C84");
+psjsstring func_00031CF4_s(unsigned) __asm__("func_00031CF4");
 
-INCLUDE_ASM("nonmatchings/paf_030CD4", _ZNK9PSJSValue8ToStringEv);
+psjsstring PSJSValue::ToString() const {
+    PSJSValueImpl *v = impl;
+    unsigned t = 0;
+    if (v != 0) {
+        switch (v->type) {
+        case 2: if (v->b) return psjsstring(D_00170C10); return psjsstring(D_00170C1C);
+        case 3: return psjsstring(v->i);
+        case 4: return func_00031C84_s(v->f);
+        case 8: return psjsstring(*v->str);
+        case 9: {
+            PSJSValue p;
+            func_00033A88(&p, this);
+            return p.ToString();
+        }
+        default: t = *(PSJSValueType *)&v->type; break;
+        }
+    }
+    return func_00031CF4_s(t);
+}
 
 static inline bool PsjsStrEmpty(const psjsstring *s) {
     psjsstring_impl *q = s->impl;
