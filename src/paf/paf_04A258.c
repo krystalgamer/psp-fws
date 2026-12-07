@@ -1117,7 +1117,28 @@ s32 func_0003DB04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Sink_3DB58 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual s32 Process(s32, s32, s32, s32, s32, s32, s32);
+};
+extern "C" void func_000388C4(s32, s32);
+extern "C" void func_00049CB0(s32, s32);
+extern "C" s32 func_0003DB58(u8 *self, s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
+    func_000388C4(a, c);
+    func_00049CB0(b, c);
+    if (func_00049B9C((struct Unk_func_00049B9C_0 *) a) != 0 && func_00049B9C((struct Unk_func_00049B9C_0 *) b) != 0) {
+        return (*(Sink_3DB58 **) (self + 0xC))->Process(a, b, c, *(s32 *) (self + 4), *(s32 *) (self + 8), d, e);
+    }
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003DB58);
 #endif
 

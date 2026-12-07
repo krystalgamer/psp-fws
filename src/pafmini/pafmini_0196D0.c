@@ -1037,7 +1037,30 @@ s32 func_0003D420(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return temp_v0 != 0;
 }
 
+#if FW_VERSION == 100
+struct Sink_3D474 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual s32 Process(s32, s32, s32, s32, s32, s32, s32);
+};
+extern "C" void func_000381E0(s32, s32);
+extern "C" void func_00019128(s32, s32);
+extern "C" s32 func_0003D474(u8 *self, s32 a, s32 b, s32 c, s32 unused, s32 d, s32 e) {
+    func_000381E0(a, c);
+    func_00019128(b, c);
+    if (func_00019014((struct Unk_func_00019014_0 *) a) != 0 && func_00019014((struct Unk_func_00019014_0 *) b) != 0) {
+        return (*(Sink_3D474 **) (self + 0xC))->Process(a, b, c, *(s32 *) (self + 4), *(s32 *) (self + 8), d, e);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D474);
+#endif
 #endif
 
 #if FW_VERSION == 282

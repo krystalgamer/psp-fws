@@ -520,7 +520,34 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007CCB8);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007CDB4);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0007D294(u8 *self, s32 unused, s32 id) {
+    switch (id) {
+    case 4:
+        if (*(s32 *) (self + 0x280) != 0) {
+            func_0004A5A4(*(s32 *) (self + 0x280));
+            *(u8 *) (*(s32 *) (self + 0x280) + 0xC) = 1;
+        }
+        return 0;
+    case 5:
+        if (*(s32 *) (self + 0x284) != 0) {
+            func_0004A5A4(*(s32 *) (self + 0x284));
+            *(u8 *) (*(s32 *) (self + 0x284) + 0xC) = 1;
+        }
+        return 0;
+    case 6:
+        if (*(s32 *) (self + 0x288) != 0) {
+            func_0004A5A4(*(s32 *) (self + 0x288));
+            *(u8 *) (*(s32 *) (self + 0x288) + 0xC) = 1;
+        }
+        return 0;
+    default:
+        return -1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007D294);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097060);
@@ -3066,7 +3093,31 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2358);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A26A8);
 
+#if FW_VERSION == 100
+extern "C" u32 func_000A3794(u8 *buf, s32 pos, u32 n);
+extern "C" s32 func_000A28B0(u8 *self) {
+    u8 *ctx = *(u8 **) (self + 4);
+    u16 idx = *(u16 *) (self + 2);
+    u16 lo = *(u16 *) (ctx + 0x10E);
+    u8 *ctx2;
+    u8 *ctx3;
+    if (idx < lo || *(u16 *) (ctx + 0x110) < idx) {
+        return 0;
+    }
+    s32 bits = *(s32 *) (ctx + 0x70);
+    u32 off = func_000A3794(*(u8 **) (ctx + 0x1F4), (idx - lo) * bits, bits);
+    ctx2 = *(u8 **) (self + 4);
+    if (off == (1 << *(s32 *) (ctx2 + 0x70)) - 1) {
+        return 0;
+    }
+    s32 bits2 = *(s32 *) (ctx2 + 0x74);
+    u32 v = func_000A3794(*(u8 **) (ctx2 + 0x1F8), off * bits2, bits2);
+    ctx3 = *(u8 **) (self + 4);
+    return *(s32 *) (ctx3 + 0x1FC) + v * *(u16 *) (ctx3 + 0x158);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A28B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A2964);
 
