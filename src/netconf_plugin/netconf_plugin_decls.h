@@ -83,10 +83,10 @@ typedef struct NetconfListItem {
     s32 index;              /* +0x0C */
 } NetconfListItem;
 
-/* D_00013120: menu entries (name id + value), count D_00013150 */
+/* D_00013120: menu entries (name id + callback), count D_00013150 */
 typedef struct NetconfMenuEntry {
     const char *name;
-    s32 value;
+    s32 (*value)(s32, s32);
 } NetconfMenuEntry;
 
 /* D_000131C4: stack of opened pages (12-byte entries) */
@@ -2253,6 +2253,9 @@ void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_000093F4(void);
 void func_00009400(u8 v);
 s32 func_0000941C(void);
+#ifdef __cplusplus
+void func_00009E88(paf::PhWidget *w);
+#endif
 void func_00009428(void *arg0);
 s32 func_00009458(s32, s32, s32, s32);
 void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err);

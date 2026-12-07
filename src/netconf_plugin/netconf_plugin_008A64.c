@@ -12,7 +12,34 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008A64);
+void func_00008A64(s32 a) {
+    if (a == D_00013158) {
+        return;
+    }
+    func_00008B60();
+    switch (a) {
+    case 1:
+        D_00013120[0].value = func_00008E1C;
+        D_00013120[0].name = "msgshare_connect";
+        D_00013120[1].value = func_00008E74;
+        D_00013120[1].name = "msgshare_opt_edit";
+        break;
+    case 2:
+        D_00013120[0].value = func_00008E74;
+        D_00013120[0].name = "msgshare_opt_edit";
+        D_00013120[1].value = func_00008ECC;
+        D_00013120[1].name = "msgshare_opt_connect_test";
+        break;
+    default:
+        return;
+    }
+    D_00013120[2].value = func_00008F7C;
+    D_00013120[2].name = "msgshare_opt_del";
+    D_00013120[3].value = func_00008F24;
+    D_00013120[3].name = "msgshare_opt_info";
+    D_00013150 = 4;
+    D_00013158 = a;
+}
 
 void func_00008B60(void) {
     func_00008BEC();
