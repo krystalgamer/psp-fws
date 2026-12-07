@@ -176,7 +176,54 @@ void func_00041A98_s(R_41A98 *o) {
     }
 }
 
+#if FW_VERSION == 100
+struct Param599A0 {
+    float f0;
+    u8 pad4[0x10];
+    u16 f14;
+    u16 f16;
+    u16 f18;
+    u16 f1A;
+    u8 pad1C[0x8C];
+};
+
+struct Obj599A0 {
+    u8 pad0[8];
+    u16 f8;
+    u16 fA;
+};
+
+extern "C" s32 func_0009EF90(s32, void *, s32 *);
+
+extern "C" s32 func_000599A0(Obj599A0 *self, s32 mode, float f) {
+    Param599A0 p;
+    s32 out;
+
+    if (*(u8 *) &D_0010ED38 == 0) {
+        s32 r = 0x10000;
+        if (mode == 0) {
+            r = 0x10001;
+        }
+        return r;
+    }
+    if (mode == 1) {
+        return 0;
+    }
+    sce_paf_private_memset(&p, 0, sizeof(p));
+    p.f0 = f;
+    p.f14 = self->f8;
+    p.f16 = self->fA;
+    p.f18 = 0;
+    p.f1A = 2;
+    s32 r = func_0009EF90(D_000E1EBC, &p, &out);
+    if (r >= 0 && out == 0) {
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_000599A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059A5C);
 
@@ -395,7 +442,88 @@ extern "C" void func_00059F30(void *tree_, void *z_) {
     tree->count--;
 }
 
+#if FW_VERSION == 100
+struct RbPair_5A080 {
+    u32 key;
+    s32 val;
+};
+
+struct RbLess_5A080 {
+    ~RbLess_5A080() {}
+    inline int operator()(u32 a, u32 b) const { return a < b; }
+};
+
+struct RbNode_5A080 {
+    RbNode_5A080 *parent;
+    RbNode_5A080 *left;
+    RbNode_5A080 *right;
+    RbPair_5A080 kv;
+    s8 red;
+};
+
+struct RbTree_5A080 {
+    RbNode_5A080 *root;
+    s32 count;
+};
+
+extern "C" void func_0005A440(void *, void *);
+
+extern "C" void *func_0005A080(void *tree_, const void *kv_, bool *inserted) {
+    RbTree_5A080 *tree = (RbTree_5A080 *) tree_;
+    const RbPair_5A080 &kv = *(const RbPair_5A080 *) kv_;
+    RbNode_5A080 *parent = 0;
+    s32 dir = 0;
+    RbNode_5A080 *n = tree->root;
+    RbLess_5A080 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0005A440(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_5A080 *) sce_paf_private_malloc2(sizeof(RbNode_5A080));
+    if (n != 0) {
+        u32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0005A440(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0005A080);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_0005A1EC(void *x_) {

@@ -112,7 +112,77 @@ extern "C" void func_0000D048(void *tree_, void *z_) {
     tree->count--;
 }
 
-INCLUDE_ASM("nonmatchings/paf_00D048", func_0000D198);
+struct RbPair_D198 {
+    u32 key;
+    PSJSValue val;
+};
+
+struct RbLess_D198 {
+    ~RbLess_D198() {}
+    inline int operator()(u32 a, u32 b) const { return a < b; }
+};
+
+struct RbNode_D198 {
+    RbNode_D198 *parent;
+    RbNode_D198 *left;
+    RbNode_D198 *right;
+    RbPair_D198 kv;
+    s8 red;
+    RbNode_D198(RbNode_D198 *p, const RbPair_D198 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_D198 {
+    RbNode_D198 *root;
+    s32 count;
+};
+
+extern "C" void func_0000DC94(void *, void *);
+
+extern "C" void *func_0000D198(void *tree_, const void *kv_, bool *inserted) {
+    RbTree_D198 *tree = (RbTree_D198 *) tree_;
+    const RbPair_D198 &kv = *(const RbPair_D198 *) kv_;
+    RbNode_D198 *parent = 0;
+    s32 dir = 0;
+    RbNode_D198 *n = tree->root;
+    RbLess_D198 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0000DC94(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_D198 *) func_00027D60(sizeof(RbNode_D198));
+    if (n != 0) {
+        new (n) RbNode_D198(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0000DC94(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 extern "C" void func_0000D31C(void *tree_, void *z_) {
     RbTree_00D31C *tree = (RbTree_00D31C *) tree_;

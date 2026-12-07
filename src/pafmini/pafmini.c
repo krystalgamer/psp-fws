@@ -3892,7 +3892,58 @@ void func_0000C0E8(void) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C0E8);
 #endif
 
+#if FW_VERSION == 100
+struct Str_B050 {
+    char *buf;
+    s32 len;
+    s32 cap;
+};
+
+struct RbLess_B050 {
+    ~RbLess_B050() {}
+    inline bool operator()(const Str_B050 &a, const Str_B050 &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_B050 {
+    RbNode_B050 *parent;
+    RbNode_B050 *left;
+    RbNode_B050 *right;
+    Str_B050 key;
+    s32 val;
+    s8 red;
+};
+
+struct RbTree_B050 {
+    RbNode_B050 *root;
+    s32 count;
+};
+
+extern "C" s32 func_0000B050(s32 tree_, s32 key_) {
+    RbTree_B050 *tree = (RbTree_B050 *) tree_;
+    const Str_B050 &key = *(const Str_B050 *) key_;
+    RbNode_B050 *n = tree->root;
+    RbLess_B050 less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B050);
+#endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B248);
@@ -4031,7 +4082,27 @@ void func_0000B38C(s32 arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000B3D0(s32 tree_, s32 key_) {
+    RbTree_B050 *tree = (RbTree_B050 *) tree_;
+    const Str_B050 &key = *(const Str_B050 *) key_;
+    RbNode_B050 *n = tree->root;
+    RbLess_B050 less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B3D0);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0000B4A8_s92(int **p) __asm__("func_0000B4A8");
@@ -4248,7 +4319,88 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000BB98);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct RbPair_C7F8 {
+    u32 key;
+    s32 val;
+};
+
+struct RbLess_C7F8 {
+    ~RbLess_C7F8() {}
+    inline int operator()(u32 a, u32 b) const { return a < b; }
+};
+
+struct RbNode_C7F8 {
+    RbNode_C7F8 *parent;
+    RbNode_C7F8 *left;
+    RbNode_C7F8 *right;
+    RbPair_C7F8 kv;
+    s8 red;
+};
+
+struct RbTree_C7F8 {
+    RbNode_C7F8 *root;
+    s32 count;
+};
+
+extern "C" void func_0000D1E8(void *, void *);
+
+extern "C" void *func_0000C7F8(void *tree_, void *kv_, bool *inserted) {
+    RbTree_C7F8 *tree = (RbTree_C7F8 *) tree_;
+    const RbPair_C7F8 &kv = *(const RbPair_C7F8 *) kv_;
+    RbNode_C7F8 *parent = 0;
+    s32 dir = 0;
+    RbNode_C7F8 *n = tree->root;
+    RbLess_C7F8 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0000D1E8(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_C7F8 *) sce_paf_private_malloc2(sizeof(RbNode_C7F8));
+    if (n != 0) {
+        u32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0000D1E8(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C7F8);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

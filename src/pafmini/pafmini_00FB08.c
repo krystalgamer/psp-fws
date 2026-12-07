@@ -3948,7 +3948,91 @@ extern "C" int g_0002BC94(int, int) __asm__("func_0002BDD8");
 extern "C" int *func_0002BC94(int *r, int a, int b);
 extern "C" int *func_0002BC94(int *r, int a, int b) { r[0] = g_0002BC94(a, b); return r; }
 
+#if FW_VERSION == 100
+struct Key_2BCCC {
+    psjsname_impl *impl;
+    Key_2BCCC() : impl(0) {}
+    Key_2BCCC(const Key_2BCCC &o) : impl(o.impl) {
+        if (impl != 0) {
+            (*(s32 *) impl)++;
+        }
+    }
+    Key_2BCCC &operator=(const Key_2BCCC &o) {
+        if (impl != o.impl) {
+            if (impl != 0) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != 0) {
+                (*(s32 *) impl)++;
+            }
+        }
+        return *this;
+    }
+    ~Key_2BCCC() {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+    }
+};
+
+struct Val_2BCCC {
+    PSJSValueImpl *impl;
+    Val_2BCCC() : impl(0) {}
+    ~Val_2BCCC() {
+        if (impl != 0) {
+            impl->DecRef();
+        }
+    }
+};
+
+struct Pair_2BCCC {
+    Key_2BCCC key;
+    Val_2BCCC val;
+    Pair_2BCCC(const Key_2BCCC &k) {
+        key = k;
+    }
+};
+
+struct Node_2BCCC {
+    Node_2BCCC *parent;
+    Node_2BCCC *left;
+    Node_2BCCC *right;
+    psjsname_impl *key;
+    PSJSValue val;
+};
+
+struct It_0002BE68 {
+    void *n;
+    It_0002BE68(void *p) : n(p) {}
+    It_0002BE68(const It_0002BE68 &o) : n(o.n) {}
+    bool operator==(const It_0002BE68 &o) const {
+        return n == o.n;
+    }
+};
+
+struct Pr_0002BE68 {
+    It_0002BE68 first;
+    bool second;
+    Pr_0002BE68(const It_0002BE68 &a, const bool &b) : first(a), second(b) {}
+    Pr_0002BE68(const Pr_0002BE68 &o) : first(o.first), second(o.second) {}
+};
+
+extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k);
+extern "C" int *func_0002BE30(int *r, int a, int b);
+
+extern "C" PSJSValue *func_0002BCCC(void *m, const psjsname *key_) {
+    const Key_2BCCC &key = *(const Key_2BCCC *) key_;
+    It_0002BE68 it = ((It_0002BE68 (*)(void *, const void *)) func_0002BE30)(m, &key);
+    if (it == It_0002BE68(0)) {
+        Pair_2BCCC p(key);
+        return &((Node_2BCCC *) func_0002BE68(m, &p).first.n)->val;
+    }
+    return &((Node_2BCCC *) it.n)->val;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002BCCC);
+#endif
 
 extern "C" int g1_0002BD94(int *) __asm__("func_0002BDD8");
 extern "C" void func_0002BD94_s92(int *p) __asm__("func_0002BD94");
@@ -3989,10 +4073,7 @@ extern "C" void *func_0002BDD8(void **arg0, s32 *arg1) {
 extern "C" int *func_0002BE30(int *r, int a, int b);
 extern "C" int *func_0002BE30(int *r, int a, int b) { r[0] = func_0002BDD8(a, b); return r; }
 
-struct It_0002BE68 { void *n; It_0002BE68(void *p) : n(p) {} It_0002BE68(const It_0002BE68 &o) : n(o.n) {} };
-struct Pr_0002BE68 { It_0002BE68 first; bool second; Pr_0002BE68(const It_0002BE68 &a, const bool &b) : first(a), second(b) {} Pr_0002BE68(const Pr_0002BE68 &o) : first(o.first), second(o.second) {} };
 extern "C" void *ins_0002BE68(void *, void *, bool *) __asm__("func_0002C034");
-extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k);
 
 extern "C" Pr_0002BE68 func_0002BE68(void *t, void *k) {
     bool b;
@@ -4098,7 +4179,105 @@ extern "C" void func_0002BEAC_v100(s32 *tree_, s32 z_) {
     tree->count--;
 }
 
+#if FW_VERSION == 100
+struct RbKey_2C034 {
+    psjsname_impl *impl;
+    RbKey_2C034(const RbKey_2C034 &o) : impl(o.impl) {
+        if (impl != 0) {
+            (*(s32 *) impl)++;
+        }
+    }
+    RbKey_2C034 &operator=(const RbKey_2C034 &o) {
+        if (impl != o.impl) {
+            if (impl != 0) {
+                impl->DecRef();
+            }
+            impl = o.impl;
+            if (impl != 0) {
+                (*(s32 *) impl)++;
+            }
+        }
+        return *this;
+    }
+};
+
+struct RbPair_2C034 {
+    RbKey_2C034 key;
+    PSJSValue val;
+};
+
+struct RbLess_2C034 {
+    ~RbLess_2C034() {}
+    inline bool operator()(const RbKey_2C034 &a, const RbKey_2C034 &b) const {
+        return (s32) a.impl < (s32) b.impl;
+    }
+};
+
+struct RbNode_2C034 {
+    RbNode_2C034 *parent;
+    RbNode_2C034 *left;
+    RbNode_2C034 *right;
+    RbPair_2C034 kv;
+    s8 red;
+    RbNode_2C034(RbNode_2C034 *p, const RbPair_2C034 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct RbTree_2C034 {
+    RbNode_2C034 *root;
+    s32 count;
+};
+
+extern "C" void *func_0002767C(u32);
+extern "C" void func_0002C45C(void *, void *);
+
+extern "C" void *func_0002C034(void *tree_, const void *kv_, bool *inserted) {
+    RbTree_2C034 *tree = (RbTree_2C034 *) tree_;
+    const RbPair_2C034 &kv = *(const RbPair_2C034 *) kv_;
+    RbNode_2C034 *parent = 0;
+    s32 dir = 0;
+    RbNode_2C034 *n = tree->root;
+    RbLess_2C034 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0002C45C(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_2C034 *) func_0002767C(sizeof(RbNode_2C034));
+    if (n != 0) {
+        new (n) RbNode_2C034(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0002C45C(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0002C034);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void *func_0002C208(void *x_) {

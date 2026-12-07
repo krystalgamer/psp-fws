@@ -3118,7 +3118,58 @@ s32 func_0000C7CC(void) {
 INCLUDE_ASM("nonmatchings/paf", func_0000C7CC);
 #endif
 
+#if FW_VERSION == 100
+struct Str_CCAC {
+    char *buf;
+    s32 len;
+    s32 cap;
+};
+
+struct RbLess_CCAC {
+    ~RbLess_CCAC() {}
+    inline bool operator()(const Str_CCAC &a, const Str_CCAC &b) const {
+        s32 lt = 0;
+        if (a.buf[0] < b.buf[0] || sce_paf_private_strcmp(a.buf, b.buf) < 0) {
+            lt = 1;
+        }
+        return lt;
+    }
+};
+
+struct RbNode_CCAC {
+    RbNode_CCAC *parent;
+    RbNode_CCAC *left;
+    RbNode_CCAC *right;
+    Str_CCAC key;
+    s32 val;
+    s8 red;
+};
+
+struct RbTree_CCAC {
+    RbNode_CCAC *root;
+    s32 count;
+};
+
+extern "C" s32 func_0000CCAC(s32 tree_, s32 key_) {
+    RbTree_CCAC *tree = (RbTree_CCAC *) tree_;
+    const Str_CCAC &key = *(const Str_CCAC *) key_;
+    RbNode_CCAC *n = tree->root;
+    RbLess_CCAC less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CCAC);
+#endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf", func_0000C714);
@@ -3291,7 +3342,27 @@ void func_0000D1C0(s32 arg0, s32 arg1) {
 }
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_0000D204(s32 tree_, s32 key_) {
+    RbTree_CCAC *tree = (RbTree_CCAC *) tree_;
+    const Str_CCAC &key = *(const Str_CCAC *) key_;
+    RbNode_CCAC *n = tree->root;
+    RbLess_CCAC less;
+
+    while (n != 0) {
+        if (less(key, n->key)) {
+            n = n->left;
+        } else if (less(n->key, key)) {
+            n = n->right;
+        } else {
+            return (s32) n;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000D204);
+#endif
 
 #if FW_VERSION == 100
 void func_0000D2DC(s32 **p) __asm__("func_0000D2DC");
@@ -3549,7 +3620,88 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D1D8);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+struct RbPair_CEDC {
+    u32 key;
+    s32 val;
+};
+
+struct RbLess_CEDC {
+    ~RbLess_CEDC() {}
+    inline int operator()(u32 a, u32 b) const { return a < b; }
+};
+
+struct RbNode_CEDC {
+    RbNode_CEDC *parent;
+    RbNode_CEDC *left;
+    RbNode_CEDC *right;
+    RbPair_CEDC kv;
+    s8 red;
+};
+
+struct RbTree_CEDC {
+    RbNode_CEDC *root;
+    s32 count;
+};
+
+extern "C" void func_0000D8CC(void *, void *);
+
+extern "C" void *func_0000CEDC(void *tree_, void *kv_, bool *inserted) {
+    RbTree_CEDC *tree = (RbTree_CEDC *) tree_;
+    const RbPair_CEDC &kv = *(const RbPair_CEDC *) kv_;
+    RbNode_CEDC *parent = 0;
+    s32 dir = 0;
+    RbNode_CEDC *n = tree->root;
+    RbLess_CEDC less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0000D8CC(tree, n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (RbNode_CEDC *) sce_paf_private_malloc2(sizeof(RbNode_CEDC));
+    if (n != 0) {
+        u32 k = kv.key;
+        s32 a = kv.val;
+        s8 r = 1;
+        n->red = r;
+        n->kv.key = k;
+        n->kv.val = a;
+        n->parent = parent;
+        n->left = 0;
+        n->right = 0;
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0000D8CC(tree, n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000CEDC);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
