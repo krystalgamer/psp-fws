@@ -638,7 +638,36 @@ INCLUDE_ASM("nonmatchings/paf", func_000021F8);
 
 INCLUDE_ASM("nonmatchings/paf", func_0000228C);
 
+#if FW_VERSION == 100
+extern "C" void func_00002808(V_21F8 *a, int n);
+struct It_24B8 {
+    E_21F8 *p;
+    It_24B8(E_21F8 *q) : p(q) {}
+    It_24B8(const It_24B8 &o) : p(o.p) {}
+    int operator-(const It_24B8 &o) const { return p - o.p; }
+    It_24B8 operator+(int n) const { return It_24B8(p + n); }
+};
+extern "C" It_24B8 func_000024B8(V_21F8 *a, const It_24B8 &first, const It_24B8 &last) {
+    typedef E_21F8 T;
+    It_24B8 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_00002808(a, a->cap - 10);
+    }
+    return It_24B8(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_000024B8);
+#endif
 
 #if FW_VERSION == 100
 struct V_000025C0 { void **d; int n; int cap; };
@@ -760,7 +789,35 @@ INCLUDE_ASM("nonmatchings/paf", func_00002680);
 INCLUDE_ASM("nonmatchings/paf", func_0000275C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00002808(V_21F8 *a, int n) {
+    typedef E_21F8 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_00002808);
+#endif
 
 #if FW_VERSION < 260
 void *func_00002578(void **arg0) {

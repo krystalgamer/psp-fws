@@ -1549,7 +1549,36 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002630);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_000026C4);
 
+#if FW_VERSION == 100
+extern "C" void func_00002C40(V_2630 *a, int n);
+struct It_28F0 {
+    E_2630 *p;
+    It_28F0(E_2630 *q) : p(q) {}
+    It_28F0(const It_28F0 &o) : p(o.p) {}
+    int operator-(const It_28F0 &o) const { return p - o.p; }
+    It_28F0 operator+(int n) const { return It_28F0(p + n); }
+};
+extern "C" It_28F0 func_000028F0(V_2630 *a, const It_28F0 &first, const It_28F0 &last) {
+    typedef E_2630 T;
+    It_28F0 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_00002C40(a, a->cap - 10);
+    }
+    return It_28F0(a->d) + f;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_000028F0);
+#endif
 
 #if FW_VERSION == 100
 struct V_000029F8 { void **d; int n; int cap; };
@@ -1664,7 +1693,35 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00002AB8);
 INCLUDE_ASM("nonmatchings/pafmini", func_00002B94);
 #endif
 
+#if FW_VERSION == 100
+extern "C" void func_00002C40(V_2630 *a, int n) {
+    typedef E_2630 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &a->d[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_00002C40);
+#endif
 
 #if FW_VERSION < 282
 void *func_00002678(void **arg0) {
