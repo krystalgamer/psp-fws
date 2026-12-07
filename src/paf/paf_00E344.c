@@ -216,7 +216,26 @@ INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F150);
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F5B0);
 
+#if FW_VERSION == 100
+struct SMOption_F670 { s32 size; s32 mpidstack; s32 stacksize; s32 priority; s32 attribute; };
+extern "C" s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, SMOption_F670 *opt);
+
+extern "C" s32 func_0000F670(char *self, s32 arg, s32 unused, s32 flag) {
+    s32 status;
+    SMOption_F670 opt;
+    opt.size = 0x14;
+    opt.mpidstack = ((s32 *(*)(void))func_000103D4)()[1];
+    opt.stacksize = 0x1000;
+    opt.priority = ((s32 *(*)(void))func_000103D4)()[3];
+    opt.attribute = 0;
+    if (flag & 1) {
+        return sceKernelStartModule(*(s32 *)(self + 0xC), 4, &arg, &status, &opt);
+    }
+    return sceKernelStartModule(*(s32 *)(self + 0xC), 0, 0, &status, &opt);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F670);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_00E344", func_0000F310);
 

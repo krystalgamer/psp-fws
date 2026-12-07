@@ -319,7 +319,27 @@ void func_000CAAD4(void) {
 void func_000CAADC(void) {
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CAAE4);
+extern "C" s32 func_000C9898(char *obj, s32 arg);
+
+extern "C" void func_000CAAE4(s32 arg, s32 unused, char *obj) {
+    if (*(u8 *)(obj + 0xF0) == 0) {
+        return;
+    }
+    s32 n = func_000C9898(obj, arg);
+    if (n <= 0) {
+        return;
+    }
+    char *base = *(char **)(obj + 0xB8);
+    s32 off = (n - 1) << 2;
+    void *e = *(void **)(base + off);
+    if ((*(s32 (**)(void *, s32, s32))(*(char **)e + 0xB8))(e, 0, 0) == 0) {
+        return;
+    }
+    *(void **)(obj + 0x94) = *(void **)(*(char **)(obj + 0xB8) + off);
+    if (D_001A5BA8 != 0) {
+        ((void (*)(s32))D_001A5BA8)(0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CAB8C);
 

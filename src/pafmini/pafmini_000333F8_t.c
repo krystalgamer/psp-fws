@@ -576,7 +576,28 @@ extern "C" s32 func_00012618(char *arg0, P12618 *arg1) {
     return r;
 }
 
+#if FW_VERSION == 100
+struct O12808;
+extern "C" void func_00012808(O12808 *o, s32 x);
+
+extern "C" int func_00012684(void *self, void *decoder) {
+    paf::Image *img = (paf::Image *) operator new(0xA8);
+    func_00011DF0((int *) img, *(int *) ((char *) self + 8));
+    if (img == 0) {
+        return 0;
+    }
+    *(void **) img = decoder;
+    if (func_00013BE4((Unk_func_00013BE4_0 *) decoder, self, (s32) img + 4, (s32) img + 0x18, (s32) img + 0x2C) != 0) {
+        func_00012808((O12808 *) self, (s32) img);
+        return (int) img;
+    }
+    img->~Image();
+    operator delete(img);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00012684);
+#endif
 
 s32 paf::Image::Convert32() {
     s32 arg0 = (s32) this;

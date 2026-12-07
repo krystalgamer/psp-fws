@@ -492,7 +492,46 @@ extern "C" void func_00052A6C(char *o, const char **path) {
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052A6C);
 #endif
 
+#if FW_VERSION == 100
+struct PngReader_52AF0 {
+    u8 _0[4];
+    void *png;
+    void *info;
+    u8 _c[4];
+    u8 opened;
+    u8 headerRead;
+    u8 _12[0x12];
+    u32 width;
+    u32 height;
+    s32 bitDepth;
+    s32 colorType;
+    s32 interlace;
+    void *palette;
+    s32 numPalette;
+};
+extern "C" void png_read_info(void *png, void *info);
+extern "C" u32 png_get_IHDR(void *png, void *info, u32 *w, u32 *h, s32 *depth, s32 *ctype, s32 *interlace, s32 *compression, s32 *filter);
+extern "C" u32 png_get_PLTE(void *png, void *info, void **palette, s32 *num);
+
+extern "C" s32 func_00052AF0(PngReader_52AF0 *self) {
+    s32 r = 0;
+    s32 compression;
+    s32 filter;
+    if (self->opened != 0 && self->headerRead == 0) {
+        if (sce_paf_private_setjmp((s32) self->png) != 0) {
+            return 0;
+        }
+        png_read_info(self->png, self->info);
+        png_get_IHDR(self->png, self->info, &self->width, &self->height, &self->bitDepth, &self->colorType, &self->interlace, &compression, &filter);
+        png_get_PLTE(self->png, self->info, &self->palette, &self->numPalette);
+        self->headerRead = 1;
+        r = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052AF0);
+#endif
 
 void func_00052B98(struct Unk_func_00052B98_0 *arg0) {
     func_000A0B78(arg0->unk4);
@@ -568,7 +607,29 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052ED8);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000530E4);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00056170(void *png, void *dst, s32 w, s32 h, s32 stride);
+
+extern "C" s32 func_00041A5C(char *self, void *dst, s32 stride) {
+    if (*(u8 *)(self + 0x11) == 0 && func_00052AF0((PngReader_52AF0 *) self) == 0) {
+        return 0;
+    }
+    if (sce_paf_private_setjmp(*(s32 *)(self + 4)) != 0) {
+        return 0;
+    }
+    if (dst == 0) {
+        return 0;
+    }
+    png_start_read_image(*(struct Unk_scePaf_DB1549DF_0 **)(self + 4));
+    if (func_00056170(*(void **)(self + 4), dst, *(s32 *)(self + 0x24), *(s32 *)(self + 0x28), stride) != 0) {
+        return 0;
+    }
+    png_read_end(*(void **)(self + 4), *(void **)(self + 0xC));
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00041A5C);
+#endif
 
 extern "C" void func_00041B04(s32 *p);
 void func_00041B04(s32 *p) { *p = (s32) &D_00171A5C; }

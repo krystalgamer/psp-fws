@@ -308,7 +308,27 @@ void func_000463D4(void) {
 void func_000463DC(void) {
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_000463E4);
+extern "C" s32 func_00045198(char *obj, s32 arg);
+
+extern "C" void func_000463E4(s32 arg, s32 unused, char *obj) {
+    if (*(u8 *)(obj + 0xF0) == 0) {
+        return;
+    }
+    s32 n = func_00045198(obj, arg);
+    if (n <= 0) {
+        return;
+    }
+    char *base = *(char **)(obj + 0xB8);
+    s32 off = (n - 1) << 2;
+    void *e = *(void **)(base + off);
+    if ((*(s32 (**)(void *, s32, s32))(*(char **)e + 0xB8))(e, 0, 0) == 0) {
+        return;
+    }
+    *(void **)(obj + 0x94) = *(void **)(*(char **)(obj + 0xB8) + off);
+    if (D_000E1F30 != 0) {
+        ((void (*)(s32))D_000E1F30)(0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_0004648C);
 
