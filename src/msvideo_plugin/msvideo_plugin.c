@@ -611,7 +611,46 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000002A4);
 #endif
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+struct Obj380 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    u8 pad4[0xC];
+    bool f10;
+    u8 pad11[3];
+    s32 pad14;
+    u8 f18;
+    u8 pad19[7];
+    s32 f20;
+};
+extern "C" void func_00000380(void) {
+    Obj380 *s = (Obj380 *)D_00065DEC;
+    if (s) {
+        if (s->f20 != 1) {
+            if (!s->f10) {
+                s->v2();
+                s->f10 = 1;
+                s->v8();
+            }
+            if (s->f18) {
+                if (func_0000EF10(s) == 0) {
+                    s->v10();
+                    s->v6();
+                }
+            }
+        }
+    }
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000380);
 #endif
 

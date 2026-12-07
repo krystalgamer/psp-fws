@@ -7237,7 +7237,7 @@ s32 func_00039BFC(s32 *arg0);
 s32 func_00039C34(void **arg0, s32 *arg1);
 s32 func_00039C6C(s32 arg0, s32 arg1);
 s32 func_00039C98(s32 arg0, s32 arg1);
-s32 func_0003A288(s32, s32, s32);
+void func_0003A288(s32, s32, s32);
 s32 func_0003A3E4(void **arg0);
 s32 func_0003A404(s32);
 void func_0003A460(void);
