@@ -1325,27 +1325,21 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_0011448C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void x30728(int *) __asm__("func_00030728");
-
-extern "C" void x30728(int *v) {
-    int t = v[1];
-    if (t == 8) {
-        int *s = (int *) v[2];
+void func_00030728(PSJSValueImpl *v) {
+    switch (v->type) {
+    case 8: {
+        psjsstring *s = v->str;
         if (s) {
-            register int *im __asm__("$4") = (int *) s[0]; /* stand-in */
-            if (im) ((psjsstring_impl *)(im))->DecRef();
+            s->~psjsstring();
             func_00031D4C((void *) s);
         }
-    } else if (t == 9) {
-        register int *o __asm__("$4") = (int *) v[2]; /* stand-in */
-        if (o) {
-            int c = o[1] - 1;
-            o[1] = c;
-            if (c <= 0) {
-                register int *vt __asm__("$3") = (int *) o[0]; /* stand-in */
-                ((void (*)(void *)) vt[1])(o);
-            }
+        break;
+    }
+    case 9:
+        if (v->obj) {
+            v->obj->DecRef();
         }
+        break;
     }
 }
 #endif

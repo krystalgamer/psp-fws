@@ -3334,6 +3334,7 @@ public:
     PSJSValue() {}
     inline PSJSValue(PSJSValueImpl *p);
     inline PSJSValue(PSJSValue const &o);
+    inline PSJSObject *GetObject() const;
 };
 class PSJSObject {
 public:
@@ -3355,6 +3356,7 @@ public:
     virtual void SetAttr(int, PSJSValue const&);
     virtual int DelAttr(int);
     static void operator delete(void *);
+    void DecRef() { if (--unk4 <= 0) delete this; }
     s32 unk4;
     PSJSAttrMap attrs;
     PSJSValue proto;
@@ -3396,6 +3398,10 @@ inline PSJSValueList::PSJSValueList() { int tmp[2]; func_00013CF4(this, tmp); }
 inline PSJSAttrMap::PSJSAttrMap() { int cmp[2]; func_0000E794(this, cmp); }
 inline PSJSValue::PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
 inline PSJSValue::PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
+inline PSJSObject *PSJSValue::GetObject() const {
+    if (impl && impl->type == 9) return impl->obj;
+    return 0;
+}
 extern "C++" {
 namespace paf {
     void Sleep(int);
@@ -5233,7 +5239,11 @@ extern M2C_UNK func_000147F4;
 extern M2C_UNK func_00016608;
 extern M2C_UNK func_00016700;
 extern M2C_UNK func_000167F8;
+#if FW_VERSION == 100 && defined(__cplusplus)
+void func_000168F0(void *arg0, void *arg1, void *arg2, bool arg3);
+#else
 extern M2C_UNK func_000168F0;
+#endif
 extern M2C_UNK func_000169E8;
 extern M2C_UNK func_00016AE0;
 extern M2C_UNK initList;
@@ -6051,8 +6061,13 @@ void func_0001A3CC(M2C_UNK **arg0);
 void func_0001A8C8(M2C_UNK **arg0);
 void func_0001A8F0(M2C_UNK **arg0);
 void func_0001A918(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void func_0001A9C8(void *arg0, const void *arg1, long arg2);
+void func_0001A9F8(void *arg0, const void *arg1, long arg2);
+#else
 void func_0001A9C8(M2C_UNK **arg0);
 void func_0001A9F8(M2C_UNK **arg0);
+#endif
 void func_0001AA28(M2C_UNK **arg0);
 void func_0001AA50(M2C_UNK **arg0);
 void func_0001AA78(M2C_UNK **arg0);

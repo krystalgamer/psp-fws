@@ -1940,11 +1940,7 @@ extern "C" void fn_147F4(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2004,11 +2000,7 @@ extern "C" void func_00014DC0(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2024,11 +2016,7 @@ extern "C" void func_00014EB8(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2166,11 +2154,7 @@ extern "C" void func_00016510(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2188,11 +2172,7 @@ extern "C" void fn_16608(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2210,11 +2190,7 @@ extern "C" void fn_16700(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2232,11 +2208,7 @@ extern "C" void fn_167F8(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2247,7 +2219,21 @@ extern "C" void fn_167F8(void *arg0, void *arg1, void *arg2, bool arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000168F0);
+void func_000168F0(void *arg0, void *arg1, void *arg2, bool arg3) {
+    if (arg3) {
+        PSJSValue v0;
+        v0.impl = 0;
+        if (func_00008E10(arg0, arg1, &v0)) {
+            s32 o = (s32) v0.GetObject();
+            PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
+            PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
+            PSJSValue v2;
+            v2.impl = 0;
+            PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x38), v0, 1, &v1, &v2);
+            PSJS_RecycleValue_TemporaryObject(*ctx, v1);
+        }
+    }
+}
 
 extern "C" void fn_169E8(void *arg0, void *arg1, void *arg2, bool arg3) __asm__("func_000169E8");
 
@@ -2256,11 +2242,7 @@ extern "C" void fn_169E8(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -2278,11 +2260,7 @@ extern "C" void fn_16AE0(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00008E10(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl;
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -6806,7 +6784,23 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF418);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030044);
+void func_00030044(PSJSValueImpl *v) {
+    switch (v->type) {
+    case 8: {
+        psjsstring *s = v->str;
+        if (s) {
+            s->~psjsstring();
+            func_0002EFD4((s32) s);
+        }
+        break;
+    }
+    case 9:
+        if (v->obj) {
+            v->obj->DecRef();
+        }
+        break;
+    }
+}
 
 int PSJSValueImpl::DecRef() {
     if (--refCount <= 0) {
