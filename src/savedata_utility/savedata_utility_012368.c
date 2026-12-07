@@ -40,7 +40,49 @@ s32 func_00012368(const char *name, s32 chunk) {
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012368);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012444);
+struct IoStat12444 {
+    s32 st_mode;
+    u32 st_attr;
+    s64 st_size;
+    u8 pad[0x50];
+};
+
+extern "C" s32 func_00012444(SuRdr *p, void *buf) {
+    char dir[0xE0];
+    char path[0x100];
+    IoStat12444 st;
+    s32 fd;
+    s32 n;
+    s32 r;
+
+    sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->dir);
+    if (p->size == p->pos) {
+        func_00012E54(p, dir);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            return r;
+        }
+        p->size = (s32)st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        return fd;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+}
 
 #if FW_VERSION == 100
 s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3) {

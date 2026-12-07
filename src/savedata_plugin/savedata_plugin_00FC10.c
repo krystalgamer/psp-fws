@@ -79,7 +79,27 @@ s32 func_0000FD8C(s32 a0, s32 a1, s32 arg2) {
     return func_0000FE74(a0, a1);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FE74);
+extern "C" s32 func_0000FE74(s32 a0, s32 a1) {
+    ObjFD8C *arg0 = (ObjFD8C *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    const char *n;
+    WgtFD8C *w;
+    n = (const char *)func_0000FB1C(arg0->unk4->unk30, 2);
+    if (n != 0) {
+        w = (WgtFD8C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr20C4(0), 0);
+    }
+    n = (const char *)func_0000FB1C(arg0->unk4->unk30, 3);
+    if (n != 0) {
+        w = (WgtFD8C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr20C4(0), 0);
+    }
+    n = (const char *)func_0000FB1C(arg0->unk4->unk30, 4);
+    if (n != 0) {
+        w = (WgtFD8C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr20C4(0), 0);
+    }
+}
 
 void func_0000D6C8(void) {
     void *sp0;

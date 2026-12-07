@@ -100,7 +100,31 @@ s32 func_00013F4C(s32 a0, s32 a1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013F4C);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00014034(s32 a0, s32 a1) {
+    Obj13F4C *arg0 = (Obj13F4C *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    const char *n;
+    Wgt13F4C *w;
+    n = (const char *)func_00013CDC(arg0->unk4->unk30, 2);
+    if (n != 0) {
+        w = (Wgt13F4C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr15CC(0), 0);
+    }
+    n = (const char *)func_00013CDC(arg0->unk4->unk30, 3);
+    if (n != 0) {
+        w = (Wgt13F4C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr15CC(0), 0);
+    }
+    n = (const char *)func_00013CDC(arg0->unk4->unk30, 4);
+    if (n != 0) {
+        w = (Wgt13F4C *)arg1->FindChild(n, 0);
+        if (w != 0) w->vB0(WStr15CC(0), 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00014034);
+#endif
 
 void func_0000C69C(s32 arg0) {
     void *sp0;
