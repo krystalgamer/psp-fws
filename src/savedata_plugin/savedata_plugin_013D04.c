@@ -188,9 +188,23 @@ u32 func_00012B50(u16 mode) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014B24);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014D58);
-
 extern s32 D_00021C04[];
+
+s32 func_00014D58(s32 h, void *buf) {
+    void *data = NULL;
+    s32 size;
+    u8 *p = (u8 *)buf;
+    sce_paf_private_memset((s32)buf, 0, 0x500);
+    for (s32 i = 0; i < 3; i++) {
+        func_00014FB0((void *)h, D_00021C24[i], &data, &size);
+        sce_paf_private_memcpy(p, data, size);
+        p[D_00021C04[i] - 1] = 0;
+        p += D_00021C04[i];
+    }
+    func_00014FB0((void *)h, D_00021C24[3], &data, &size);
+    ((u8 *)buf)[0x500] = ((u8 *)data)[0];
+    return 0;
+}
 extern s32 D_00021C10;
 
 s32 func_00012E90(void *self, u8 *buf) {

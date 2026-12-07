@@ -3149,7 +3149,11 @@ Class_000D8F40::~Class_000D8F40() {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00088F94);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+void func_00088F94(u8 *p, u8 v) {
+    *p = v;
+}
+#elif FW_VERSION < 201
 void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1) {
     arg0->pad0[0] = (u8) arg1;
 }
@@ -3196,7 +3200,21 @@ void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_000A3954(u8 flag, u8 *out, u32 val, u32 size) {
+    switch (size) {
+    case 1:
+        func_00088F94(out, val);
+        break;
+    case 2:
+        func_000A38F4(flag, out, val);
+        break;
+    case 4:
+        func_000A3880(flag, out, val);
+        break;
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3954);
 #endif
 

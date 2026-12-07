@@ -220,7 +220,42 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BD90);
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BE1C_h);
 #endif
 
+#if FW_VERSION == 100
+struct ObserverRec {
+    s32 a;
+    s32 b;
+};
+struct ObserverNode {
+    ObserverRec val;
+    ObserverNode *next;
+    ObserverNode() : next(0) {}
+};
+struct ObserverList2 {
+    void *vt;
+    s32 count;
+    ObserverNode *head;
+};
+
+extern "C" bool func_0002BED8(ObserverList2 *self, s32 idx, ObserverRec val) {
+    if (idx < 0 || idx > self->count) {
+        return false;
+    }
+    ObserverNode *node = new ObserverNode();
+    node->val = val;
+    if (idx == 0) {
+        node->next = self->head;
+        self->head = node;
+    } else {
+        ObserverNode *prev = (ObserverNode *) func_0002BC30((u8 *) self, idx - 1);
+        node->next = prev->next;
+        prev->next = node;
+    }
+    self->count++;
+    return true;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BED8);
+#endif
 
 #if FW_VERSION == 100
 typedef _OBSERVERREC ObsRec2BF9C;

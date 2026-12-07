@@ -84,7 +84,15 @@ void func_000D1910(void *arg0) {
     *temp_v0 = temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D196C);
+struct VecU16_000D196C { u16 *d; u32 n; };
+
+extern "C" u16 func_000D196C(VecU16_000D196C *v, u32 i, s32 *lock) {
+    u16 r;
+    sceKernelWaitSema(lock[0], 1, 0);
+    r = i < v->n ? *(u16 *) ((u8 *) v->d + (i << 1)) : 0;
+    sceKernelSignalSema(lock[0], 1);
+    return r;
+}
 
 s32 func_00078110(s32 arg0) {
     s32 var_a0;
@@ -136,7 +144,20 @@ extern "C" void func_000781BC(void *arg0) {
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00078228);
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_000783CC);
+extern "C" s32 func_000783CC(u8 *obj, u16 c) {
+    const u16 *p;
+    if (obj[0x3C] == 0) return 1;
+    if (obj[0x3E] != 0 && (c & 0xFF00) != 0) {
+        for (p = D_00138960; *p != 0; p++) {
+            if (*p == c) return 0;
+        }
+        return 1;
+    }
+    for (p = D_001389E0; *p != 0; p++) {
+        if (*p == c) return 1;
+    }
+    return (c & 0xFF00) != 0;
+}
 
 extern "C" s32 func_000D1AA4(u8 *obj, u16 c) {
     const u16 *p;

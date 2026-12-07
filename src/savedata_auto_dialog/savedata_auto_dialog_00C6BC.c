@@ -413,7 +413,61 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E544);
+struct Pair16 {
+    s32 key;
+    Str_0000053C str;
+    ~Pair16() {}
+};
+struct Vec16 {
+    Pair16 *data;
+    s32 count;
+    s32 cap;
+};
+
+extern "C" void func_0000E544(Vec16 *self, s32 n) {
+    if (self->data == NULL) {
+        self->data = (Pair16 *) sce_paf_private_malloc2(n * sizeof(Pair16));
+        self->cap = n;
+        return;
+    }
+    Pair16 *p = (Pair16 *) sce_paf_private_malloc2(n * sizeof(Pair16));
+    Pair16 *old;
+    s32 i = 0;
+    if (i < self->count) {
+        old = self->data;
+        do {
+            Pair16 *dst = &p[i];
+            const Pair16 &src = old[i];
+            if (dst != NULL) {
+                VStr *ds = (VStr *) &dst->str;
+                s32 k = src.key;
+                ds->buf = &PRX_ZERO;
+                ds->len = 0;
+                dst->key = k;
+                *ds = *(const VStr *) &src.str;
+                old = self->data;
+            }
+            i++;
+        } while (i < self->count);
+    } else {
+        old = self->data;
+    }
+    if (self->count > 0) {
+        s32 j = 0;
+        do {
+            old[j].str.~Str_0000053C();
+            j++;
+            if (j >= self->count) {
+                old = self->data;
+                break;
+            }
+            old = self->data;
+        } while (1);
+    }
+    sce_paf_private_free2(old);
+    self->data = p;
+    self->cap = n;
+}
 
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef() {
     if (this->ptr != 0) {
@@ -733,11 +787,34 @@ Class_00020098::Class_00020098(s32 owner, s32 arg2) : unk18(0) {
     func_0000F678(this, owner, arg2);
 }
 
+#if FW_VERSION == 100
+union VListIterU_20098 {
+    VListNode *p;
+    unsigned char b[4];
+};
+
+Class_00020098::~Class_00020098() {
+    for (VList::iterator it = list.begin(); it != list.end(); it++) {
+        UnkPolyObj *p = (UnkPolyObj *)((VListIterU_20098 *)&it)->p->value;
+        if (p != NULL) {
+            delete p;
+        }
+    }
+    Class_00020098Ex *ex = (Class_00020098Ex *)this;
+    if (ex->unk40 != NULL) {
+        delete[] ex->unk40;
+        ex->unk40 = NULL;
+    }
+    ex->unk44 = 0;
+    list.Clear();
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_00020098D0Ev);
+#endif
 
 void func_0000F678(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x38) = arg1;

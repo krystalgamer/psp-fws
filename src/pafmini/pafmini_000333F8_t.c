@@ -66,9 +66,39 @@ extern "C" s32 func_0000F69C(s32 res, const u8 *node, s32 *outPtr, u32 *outLen) 
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0000F728);
 
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", PAF_Resource_GetPageNodeByID);
+s32 PAF_Resource_GetPageNodeByID(s32 res, s32 name, s32 out) {
+    s32 table;
+    s32 node;
+    s32 r = PAF_Resource_DOMGetNodeTable(res, 0x800, &table);
+    if (r != 0) {
+        r = -0x66;
+    } else {
+        r = PAF_Resource_DOMGetNodeChildByID(res, table, (const char *) name, &node);
+    }
+    if (r == 0) {
+        *(s32 *) out = node;
+        return 0;
+    }
+    *(s32 *) out = 0;
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003411C);
+s32 func_0003411C(s32 res, s32 pos, s32 out) {
+    s32 table;
+    s32 node;
+    s32 r = PAF_Resource_DOMGetNodeTable(res, 0x800, &table);
+    if (r != 0) {
+        r = -0x66;
+    } else {
+        r = PAF_Resource_DOMGetNodeChildByPos(res, table, pos, &node);
+    }
+    if (r == 0) {
+        *(s32 *) out = node;
+        return 0;
+    }
+    *(s32 *) out = 0;
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003419C);
 

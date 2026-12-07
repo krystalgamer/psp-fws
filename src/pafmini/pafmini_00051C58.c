@@ -1440,7 +1440,32 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056D38);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
 
+struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
+struct Lsq_00057484 { Ndq_00057484 *head; int n; };
+extern "C" char **func_00057418(char **self);
+extern "C" void func_00057484(Lsq_00057484 *l, void *x);
+
+#if FW_VERSION == 100
+extern "C" void func_000570B0(char *, int, char *);
+extern "C" void func_000571F4(char *);
+
+extern "C" void func_00056FC8(char *self) {
+    if (*(u8 *) (self + 0x480) != 0) {
+        char *head;
+        struct { char *p; int pad[3]; } it;
+        func_00057418((char **) (self + 0x460));
+        func_00057484((Lsq_00057484 *) (self + 0x460), self + 0x470);
+        head = *(char **) (self + 0x460);
+        it.p = *(char **) (head + 4);
+        *(char **) (self + 0x46C) = it.p;
+        func_000570B0(self, *(int *) (self + 0x1D0), *(char **) (head + 4) + 8);
+        *(u8 *) (self + 0x480) = 0;
+    }
+    func_000571F4(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056FC8);
+#endif
 
 struct x57048T { float a, b, c, d; };
 struct x57048U { char *p; float f; };
@@ -1504,8 +1529,6 @@ extern "C" void func_000573D8_s92(S_000573D8 *t) {
     }
 }
 
-extern "C" char **func_00057418(char **self);
-
 extern "C" char **func_00057418(char **self) {
     register char *head __asm__("$2") = self[0]; /* stand-in */
     char *n = *(char **)(head + 4);
@@ -1524,10 +1547,6 @@ extern "C" char **func_00057418(char **self) {
     *r = (char *)r;
     return r;
 }
-
-struct Ndq_00057484 { Ndq_00057484 *prev; Ndq_00057484 *next; };
-struct Lsq_00057484 { Ndq_00057484 *head; int n; };
-extern "C" void func_00057484(Lsq_00057484 *l, void *x);
 
 extern "C" void func_00057484(Lsq_00057484 *l, void *x) {
     Ndq_00057484 *n = (Ndq_00057484 *)sce_paf_private_malloc2(0x18);
@@ -1856,7 +1875,24 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000700F4);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00051C58", D_00105268);
 
+#if FW_VERSION == 100
+extern "C" s32 func_000701D8(char *self, paf::PhEvent *e) {
+    u8 dir = *((u8 *) e + 8);
+    s32 r;
+    if (dir == 3) {
+        if (*(s32 *) (self + 0x334) != 0) return 0;
+    } else if (dir != 4) {
+        goto call;
+    }
+    if (*(s32 *) (self + 0x334) != 5 && *(s32 *) (self + 0x358) == 1) return 0;
+    if (*(s32 *) (self + 0x334) != 6 && *(s32 *) (self + 0x358) == 2) return 0;
+call:
+    r = ((paf::PhWidget *) self)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_000701D8);
+#endif
 
 void func_00070260(s32 arg0) {
     func_0007028C(arg0);

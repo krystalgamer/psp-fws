@@ -50,7 +50,51 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_000147F4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014A00);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_00014BE0);
+extern "C" {
+extern const char D_00020610[];
+extern const char D_00020618[];
+s32 func_00008DEC(void *sfo, const char *path);
+s32 func_00014E0C(void *sfo);
+}
+
+s32 func_00014BE0(const char *name, u16 mode) {
+    char path[0xE0];
+    void *sfo;
+    s32 ret;
+
+    if (__builtin_expect(func_00009448(name) == 0, 0)) {
+        sce_paf_private_sprintf(path, D_00020610, "ms0:/PSP/SAVEDATA", name);
+        ret = func_00009330(path);
+        if (ret != 1) {
+            return ret;
+        }
+        sfo = ((void *(*)(s32))func_00007F74)(0x104);
+        if (sfo == NULL) {
+            return 0;
+        }
+        func_0000AEF0(sfo);
+        sce_paf_private_sprintf(path, D_00020610, "ms0:/PSP/SAVEDATA", name);
+        ret = func_00008DEC(sfo, path);
+        if (ret != 0) {
+            func_00015280(sfo);
+            return ret;
+        }
+        sce_paf_private_sprintf((char *)sfo + 0xC, D_00020618, path);
+        ret = func_00014E0C(sfo);
+        if (ret < 0) {
+            func_00015280(sfo);
+            return ret;
+        }
+        ret = func_00015394(sfo);
+        if (ret != 0) {
+            func_00015280(sfo);
+            return ret;
+        }
+        M2C_FIELD(sfo, u16 *, 0xFA) = func_000125E8(mode);
+        return (s32)sfo;
+    }
+    return (s32)0x80083014;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
 

@@ -2074,7 +2074,11 @@ s32 func_0000A7D4(u8 *arg0, s32 arg1);
 void func_0000A7FC(s32 *arg0, s32 arg1, s32 arg2);
 void func_0000A808(void *arg0);
 void func_0000A84C(void *arr, const s32 *v);
+#if FW_VERSION == 100
+void func_0000A8C8(s32, s32);
+#else
 s32 func_0000A8C8(s32, s32);
+#endif
 void func_0000A9C0(void *arr, s32 n);
 void func_0000AA68(void);
 s32 func_0000AAA4(void);

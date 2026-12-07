@@ -586,9 +586,33 @@ s32 func_0003E4A0(void *arg0, s32 arg1) {
     return func_0003A400((s32) (arg0 - 0x8C));
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E4BC);
+struct Obj_00045158 {
+    void *vt;
+    Cx_00043A98 m04;
+    u8 p10[0x18 - 0x04 - sizeof(Cx_00043A98)];
+    Cx_00043A98 m18;
+    u8 p24[0x2C - 0x18 - sizeof(Cx_00043A98)];
+    Cx_00043A98 m2C;
+    u8 p38[0x40 - 0x2C - sizeof(Cx_00043A98)];
+    Cx_00043A98 m40;
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E568);
+extern "C" void func_0003E4BC(Obj_00045158 *self) {
+    self->vt = &D_00045158;
+    self->m40.Cx_00043A98::~Cx_00043A98();
+    self->m2C.Cx_00043A98::~Cx_00043A98();
+    self->m18.Cx_00043A98::~Cx_00043A98();
+    self->m04.Cx_00043A98::~Cx_00043A98();
+}
+
+extern "C" void func_0003E568(Obj_00045158 *self) {
+    self->vt = &D_00045158;
+    self->m40.Cx_00043A98::~Cx_00043A98();
+    self->m2C.Cx_00043A98::~Cx_00043A98();
+    self->m18.Cx_00043A98::~Cx_00043A98();
+    self->m04.Cx_00043A98::~Cx_00043A98();
+    ::operator delete(self);
+}
 
 s32 func_0003E61C(void) {
     return 0;
