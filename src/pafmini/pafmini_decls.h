@@ -7250,8 +7250,8 @@ s32 func_0007E18C(void *arg0, float fparg0);
 s32 func_0007E9F8(s32);
 s32 func_0007EA14(s32);
 M2C_UNK func_0007EE24(s32);
-void func_0007F134(s32, float);
-s32 func_000805DC(void *arg0, s32 arg1);
+s32 func_0007F134(s32, float);
+s32 func_000805DC(u8 *arg0, s32 arg1);
 void func_00080CD4(void);
 void func_000813F0(struct Unk_func_000813F0_0 *arg0, struct Unk_func_000813F0_1 *arg1);
 #if FW_VERSION == 100

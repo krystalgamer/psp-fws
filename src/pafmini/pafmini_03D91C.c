@@ -326,12 +326,34 @@ extern "C" s32 func_0001E64C(S0_1E64C *o, int x, int y) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
-
 extern const char D_000D2004[];
 extern "C" void *fo1E788(const char *, const char *) __asm__("sce_paf_private_fopen");
 extern "C" s32 er1E788(s32) __asm__("func_000376A4");
 extern "C" void rf1E788(void *, void *, void *) __asm__("png_set_read_fn");
+
+#if FW_VERSION == 100
+extern "C" void func_0001E694(S08_0003EB28 *self, int pathArg, int offset) {
+    char *o = (char *) self;
+    const char **path = (const char **) pathArg;
+    const char *name = *path;
+    void *fp = fo1E788(name, D_000D2004);
+    *(void **) (o + 0x20) = fp;
+    if (fp == 0) {
+        er1E788(5);
+        s32 one = 1;
+        *(u8 *) o = one;
+        png_destroy_read_struct(o + 4, o + 8, o + 0xC);
+        return;
+    }
+    if (offset != 0) {
+        sce_paf_private_fseek((s32) fp, offset, 0);
+    }
+    rf1E788(*(void **) (o + 4), *(void **) (o + 0x20), (void *) func_0001E5F8);
+    o[0x10] = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001E694);
+#endif
 
 extern "C" void func_0001E788(char *o, const char **path) {
     const char *name = *path;

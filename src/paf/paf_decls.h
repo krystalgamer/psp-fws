@@ -8834,7 +8834,7 @@ s32 func_00092630(void *arg0, float fparg0);
 #endif
 s32 func_00092C78(s32);
 s32 func_00092E9C(s32);
-void func_000935D8(s32, float);
+s32 func_000935D8(s32, float);
 s32 func_00093BBC(s32, s32, s32);
 s32 func_00093D0C(s32);
 void *func_000941F8(void *arg0, s32 arg1);
@@ -11326,7 +11326,7 @@ extern "C" PSJSValueImpl *func_0001C3F8(PSJSContext const &, int, psjsstring con
 #else
 extern void func_0001C3F8(void);
 #endif
-extern void func_00052978(void);
+extern void func_00052978(char *, const char **, s32);
 extern void sceGuEnable(void);
 extern void func_00069608(void);
 extern void func_0011D2A8(void);

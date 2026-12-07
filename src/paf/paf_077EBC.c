@@ -242,7 +242,19 @@ INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079210);
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_00079314);
 
+#if FW_VERSION == 100
+extern "C" void func_000D1F58(void *, s32, s32, s32, s32, float);
+extern "C" void func_000D2BB0(s32 **self, s32 a, s32 b) {
+    u8 *cfg = (u8 *) **self + 0x40;
+    float v = *(float *) (cfg + 0x14);
+    func_000D1F58(self + 1, a, b, 0, 0, v);
+    if (*(u8 *) (cfg + 0xA0) != 0) {
+        func_000D1F58(self + 9, a, b, *(s32 *) (cfg + 0x20), *(s32 *) (cfg + 0x24), v);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D2BB0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_077EBC", func_000D2C4C);
 

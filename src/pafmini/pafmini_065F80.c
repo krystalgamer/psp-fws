@@ -532,7 +532,28 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007EFAC);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F070);
 
+#if FW_VERSION == 100
+extern "C" void func_00067AA4(void *self);
+extern "C" s32 func_0007F134(s32 arg0, float v) {
+    u8 *self = (u8 *) arg0;
+    if (v < 0.0f) {
+        v = 0.0f;
+    } else {
+        float max = *(float *) (self + 0x334) - *(float *) (self + 0x338);
+        if (max < v) {
+            v = max;
+        }
+    }
+    ((paf::PhHandler *) self)->KillTimerCB(0x1000009);
+    *(float *) (self + 0x330) = v;
+    *(float *) (self + 0x344) = v;
+    func_00077B8C(*(s32 *) (self + 0x1E8), v / *(float *) (self + 0x334));
+    func_00067AA4(self);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_0007F134);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_065F80", _ZN3paf8PhScroll11SetMaxValueEf);
 
@@ -827,7 +848,21 @@ INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068CE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_00068DC4);
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" const float D_001063C4;
+extern "C" s32 func_000805DC(u8 *self, s32 id) {
+    float f = 0.0f;
+    if (id == 5) {
+        f = D_001063C4;
+    }
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x370, 0x14, f);
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x430, 0x14, f);
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x4f0, 0x14, f);
+    ((s32 (*)(u8 *, s32, float)) func_00055204)(self + 0x5b0, 0x14, f);
+    *(s32 *) (self + 0x1ec) = id;
+    return 0;
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_065F80", func_000805DC);
 #else
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1) {

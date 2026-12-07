@@ -934,7 +934,20 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABA0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABAC4);
 
+#if FW_VERSION == 100
+extern "C" void *func_000ED7AC(s32, s32, s32, s32);
+extern "C" void *func_00090714(u8 *self, s32 align, s32 size) {
+    PafSemaLock lock((s32 *) (self + 0x18));
+    if (*(s32 *) (self + 4) != 0) {
+        void *p = func_000ED7AC(*(s32 *) (self + 4), 0, align, size);
+        *(s32 *) (self + 0x14) += 1;
+        return p;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090714);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000907CC(char *self, s32 arg) {

@@ -469,11 +469,31 @@ extern "C" s32 func_00052930(S0_1E64C *o, int x, int y) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052978);
-
 #if FW_VERSION == 100
 extern const char D_001271EC[];
 extern "C" s32 func_00037D88(s32);
+extern "C" void func_00052978(char *o, const char **path, s32 offset) {
+    const char *name = *path;
+    void *fp = sce_paf_private_fopen(name, D_001271EC);
+    *(void **) (o + 0x20) = fp;
+    if (fp == 0) {
+        func_00037D88(5);
+        s32 one = 1;
+        *(u8 *) o = one;
+        png_destroy_read_struct(o + 4, o + 8, o + 0xC);
+        return;
+    }
+    if (offset != 0) {
+        sce_paf_private_fseek((s32) fp, offset, 0);
+    }
+    png_set_read_fn(*(void **) (o + 4), *(void **) (o + 0x20), (void *) func_000528DC);
+    o[0x10] = 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052978);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00052A6C(char *o, const char **path) {
     const char *name = *path;
     void *fp = sce_paf_private_fopen(name, D_001271EC);

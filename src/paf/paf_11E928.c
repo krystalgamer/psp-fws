@@ -407,7 +407,20 @@ INCLUDE_ASM("nonmatchings/paf_11E928", func_000C6578);
 #endif
 
 #if FW_VERSION < 270 || FW_VERSION == 282
+#if FW_VERSION == 100
+extern "C" void *func_0010825C(s32, s32, s32, s32);
+extern "C" void *func_0011ED98(u8 *self, s32 align, s32 size) {
+    PafSemaLock lock((s32 *) (self + 0x18));
+    if (*(s32 *) (self + 4) != 0) {
+        void *p = func_0010825C(*(s32 *) (self + 4), 0, align, size);
+        *(s32 *) (self + 0x14) += 1;
+        return p;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011ED98);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0011EE50(char *self, s32 arg) {
