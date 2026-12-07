@@ -260,7 +260,38 @@ _OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000493C4);
 
+#if FW_VERSION == 100
+struct ObserverNode12 {
+    _OBSERVERREC val;
+    ObserverNode12 *next;
+    ObserverNode12() : next(0) {}
+};
+struct ObserverList12 {
+    void *vt;
+    s32 count;
+    ObserverNode12 *head;
+};
+
+extern "C" bool func_00041CF8(ObserverList12 *self, s32 idx, _OBSERVERREC val) {
+    if (idx < 0 || idx > self->count) {
+        return false;
+    }
+    ObserverNode12 *node = new ObserverNode12();
+    node->val = val;
+    if (idx == 0) {
+        node->next = self->head;
+        self->head = node;
+    } else {
+        ObserverNode12 *prev = (ObserverNode12 *) func_0005BC68((u8 *) self, idx - 1);
+        node->next = prev->next;
+        prev->next = node;
+    }
+    self->count++;
+    return true;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041CF8);
+#endif
 
 void func_00041DBC(s32 *a) {
     a[0] = (s32)&D_000493E0;
