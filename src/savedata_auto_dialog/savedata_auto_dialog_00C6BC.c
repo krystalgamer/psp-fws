@@ -492,7 +492,17 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020008);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
 
+#if FW_VERSION == 100
+void Class_000200B8_2::LoadTexture() {
+    paf::SurfaceRCPtr<Rc_00003B4C> *d = (paf::SurfaceRCPtr<Rc_00003B4C> *) &tex;
+    *(s32 *)((char *)this + 0x18) = 0;
+    void *v = ((void *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
+    paf::SurfaceRCPtr<paf::Surface> t = ((paf::View *)v)->GetTexture("icon_loading");
+    d->operator=(*(Rc_00003B4C **)&t);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EE7C);
+#endif
 
 void func_0000EF10(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
