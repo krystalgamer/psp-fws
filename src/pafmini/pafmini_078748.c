@@ -2407,14 +2407,62 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FBC8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FC78);
 
+#if FW_VERSION == 100
+struct Obj9FE0C {
+    char pad0[0xC];
+    s32 f0C;
+    union { s32 f10; u16 w10; };
+    union { s32 f14; u16 w14; };
+};
+struct Par9FE0C { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
+struct Size9FD28 { u16 w; u16 h; };
+extern "C" s32 func_000A1A7C(Obj9FE0C *, u32, s32);
+extern "C" s32 func_000A1EB8(Obj9FE0C *, u32, Par9FE0C *);
+
+extern "C" s32 func_0009FD28(Obj9FE0C *o, u16 id, Size9FD28 *out) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (out == 0) {
+        return 0x80460003;
+    }
+    ret = func_000A1A7C(o, id, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    u16 w = o->w10;
+    u16 h = o->w14;
+    out->w = w;
+    out->h = h;
+    return 0;
+}
+
+extern "C" s32 func_0009FD9C(Obj9FE0C *o, u16 id, Size9FD28 *out) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (out == 0) {
+        return 0x80460003;
+    }
+    ret = func_000A1EB8(o, id, (Par9FE0C *) out);
+    if (ret != 0) {
+        return ret;
+    }
+    u16 w = o->w10;
+    u16 h = o->w14;
+    out->w = w;
+    out->h = h;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FD28);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009FD9C);
+#endif
 
 #if FW_VERSION == 100
-struct Obj9FE0C { char pad0[0xC]; s32 f0C; s32 f10; s32 f14; };
-struct Par9FE0C { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
-extern "C" s32 func_000A1A7C(Obj9FE0C *, u32, s32);
 extern "C" void func_000A2358(s32, s32, s32, Par9FE0C *, s32, s32, u32, u32);
 extern "C" void func_000A26A8(s32, s32, s32, Par9FE0C *, s32, s32, u32, u32);
 extern "C" s32 func_0009FE0C(Obj9FE0C *o, u16 id, Par9FE0C *p) {
