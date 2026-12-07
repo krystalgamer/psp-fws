@@ -2582,7 +2582,79 @@ int InsertNewHttpReq(SceHttpReq *new_request) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+int CopyHttpTmpl(const SceHttpTmpl *src, SceHttpTmpl *dst) {
+    int ret;
+
+    if (dst == NULL || src == NULL) {
+        ret = 0x804311FE;
+        goto err;
+    }
+    memset(dst, 0, sizeof(SceHttpTmpl));
+    dst->id = src->id;
+    dst->http_ver = src->http_ver;
+    dst->use_netcnf = src->use_netcnf;
+    dst->resolver_timeo = src->resolver_timeo;
+    dst->resolver_retry = src->resolver_retry;
+    dst->keep_alive = src->keep_alive;
+    dst->redirect = src->redirect;
+    dst->cache = src->cache;
+    dst->cookie = src->cookie;
+    dst->auth = src->auth;
+    dst->connect_timeo = src->connect_timeo;
+    dst->receive_timeo = src->receive_timeo;
+    dst->send_timeo = src->send_timeo;
+    dst->unk24 = src->unk24;
+    dst->unk28 = src->unk28;
+    *(void **)((u8 *)dst + 0x68) = NULL;
+    *(void **)((u8 *)dst + 0x6C) = NULL;
+    dst->unk2C = src->unk2C;
+    dst->proxy_status = src->proxy_status;
+    dst->proxy_port = src->proxy_port;
+    dst->password_cb = src->password_cb;
+    dst->unk58 = src->unk58;
+    dst->unk5C = src->unk5C;
+    if (src->proxy_host != NULL) {
+        dst->proxy_host = _sceHttpMallocInternal(func_0000BE38(src->proxy_host) + 1);
+        if (dst->proxy_host == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        func_0000C0DC(dst->proxy_host, src->proxy_host);
+    }
+    if (src->username != NULL && src->username[0] != '\0') {
+        dst->username = _sceHttpMallocInternal(func_0000BE38(src->username) + 1);
+        if (dst->username == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        func_0000C0DC(dst->username, src->username);
+    }
+    if (src->password != NULL && src->password[0] != '\0') {
+        dst->password = _sceHttpMallocInternal(func_0000BE38(src->password) + 1);
+        if (dst->password == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        func_0000C0DC(dst->password, src->password);
+    }
+    ret = CopyHttpHeaderList(&dst->header_list, src->header_list);
+    if (ret < 0)
+        goto err;
+    return 0;
+err:
+    FreeHttpHederList(dst->header_list);
+    if (dst->proxy_host != NULL)
+        _sceHttpFreeInternal(dst->proxy_host);
+    if (dst->username != NULL)
+        _sceHttpFreeInternal(dst->username);
+    if (dst->password != NULL)
+        _sceHttpFreeInternal(dst->password);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", CopyHttpTmpl);
+#endif
 
 int CopyHttpHeaderList(_SceHttpReqHeaderList **out, const _SceHttpReqHeaderList *src) {
     _SceHttpReqHeaderList *head;
@@ -3513,7 +3585,44 @@ void func_000088E8(const char *alg, const char *user, const char *realm, const c
 INCLUDE_ASM("nonmatchings/libhttp", func_000088E8);
 #endif
 
+#if FW_VERSION == 100
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out) {
+    u8 ctx[0x60];
+    u8 ha2[16];
+    u8 resp[16];
+    char ha2hex[33];
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)method, func_0000BE38(method));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)uri, func_0000BE38(uri));
+    if (func_0000BC98(qop, D_0000DA48) == 0) {
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)hentity, 0x20);
+    }
+    sceKernelUtilsMd5BlockResult(ctx, ha2);
+    func_00008EBC(ha2, ha2hex);
+
+    sceKernelUtilsMd5BlockInit(ctx);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha1, 0x20);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nonce, func_0000BE38(nonce));
+    sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+    if (qop[0] != '\0') {
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)nc, func_0000BE38(nc));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)cnonce, func_0000BE38(cnonce));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)qop, func_0000BE38(qop));
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)D_000173D0, 1);
+        sceKernelUtilsMd5BlockUpdate(ctx, (const u8 *)ha2hex, 0x20);
+        sceKernelUtilsMd5BlockResult(ctx, resp);
+    }
+    func_00008EBC(resp, out);
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00008A80);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -4652,7 +4761,57 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000050DC);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+int func_0000B2D4(SceHttpConn *con, int sock_id) {
+    void *bio;
+
+    if (*(void **)((u8 *)con + 0x40) != NULL) {
+        if (SSL_reuse(*(void **)((u8 *)con + 0x40)) == 1)
+            return 0;
+        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
+        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
+        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
+        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
+        SSL_free((s32)*(void **)((u8 *)con + 0x40));
+        *(void **)((u8 *)con + 0x40) = NULL;
+    }
+    if (*(void **)((u8 *)con + 0x44) == NULL) {
+        *(void **)((u8 *)con + 0x44) = SSL_CTX_new(SSLv3_client_method());
+        if (*(void **)((u8 *)con + 0x44) == NULL)
+            goto err;
+        SSL_CTX_ctrl(*(void **)((u8 *)con + 0x44), 0x20, 0x2000FFFF, NULL);
+        SSL_CTX_set_verify(*(void **)((u8 *)con + 0x44), 5, NULL);
+        SSL_CTX_set_app_verify_cb(*(void **)((u8 *)con + 0x44), func_0000A094, con);
+        SSL_CTX_set_client_cert_cb(*(void **)((u8 *)con + 0x44), func_0000A67C);
+        sceSsl_lib_D5ABC603(*(void **)((u8 *)con + 0x44), 1);
+    }
+    *(void **)((u8 *)con + 0x40) = SSL_new(*(void **)((u8 *)con + 0x44));
+    if (*(void **)((u8 *)con + 0x40) == NULL)
+        goto err;
+    bio = BIO_new_socket(sock_id, 0);
+    if (bio == NULL)
+        goto err;
+    SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), (M2C_UNK)bio, (M2C_UNK)bio);
+    SSL_set_connect_state(*(void **)((u8 *)con + 0x40));
+    return 0;
+err:
+    if (*(void **)((u8 *)con + 0x40) != NULL) {
+        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
+        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
+        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
+        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
+        SSL_free((s32)*(void **)((u8 *)con + 0x40));
+        *(void **)((u8 *)con + 0x40) = NULL;
+    }
+    if (*(void **)((u8 *)con + 0x44) != NULL) {
+        SSL_CTX_free((s32)*(void **)((u8 *)con + 0x44));
+        *(void **)((u8 *)con + 0x44) = NULL;
+    }
+    return 0x80431075;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B2D4);
+#endif
 #endif
 
 #if FW_VERSION < 150
