@@ -1005,7 +1005,7 @@ void floorf(void) {
 }
 
 void acosf(void) {
-    sce_paf_private_acosf();
+    ((void (*)(void))sce_paf_private_acosf)();
 }
 
 #if FW_VERSION == 100

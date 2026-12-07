@@ -8289,7 +8289,7 @@ void sceRegSetKeyValue(void);
 int sceRtcGetCurrentClockLocalTime(void *);
 s32 sce_paf_private_abs(s32 arg0);
 #ifdef __cplusplus
-M2C_UNK sce_paf_private_acosf(...);
+float sce_paf_private_acosf(float);
 #endif
 void sce_paf_private_atoi(s32 arg0);
 void sce_paf_private_atol(s32 arg0);
