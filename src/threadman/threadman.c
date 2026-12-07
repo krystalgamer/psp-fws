@@ -1173,7 +1173,61 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000114C);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadEventHandlerStatus);
 
+#if FW_VERSION == 100
+SceUID sceKernelCreateCallback(const char *name, void *func, void *arg) {
+    SceThread *curThread = g_threadmanInfo.currentThread;
+    SceSysmemUidCB *uid;
+    SceThreadCbObj *cb;
+    SceThreadCbObj *q;
+    s32 ret;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (k1IsUserMode() && (s32)func < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (!k1IsUserMode()) {
+        s32 u = IS_USER_ADDR(func);
+        if (u) {
+            setK1(oldK1);
+            return 0x800200D3;
+        }
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelCreateUID(g_threadmanInfo.uidCallbackType, name, k1IsUserMode() ? 0xFF : 0, &uid);
+    if (ret == 0) {
+        cb = UID_CB_TO_DATA(uid, g_threadmanInfo.uidCallbackType, SceThreadCbObj);
+        ret = uid->uid;
+        cb->unk8 = ret;
+        cb->thread = curThread;
+        cb->notifyCount = 0;
+        cb->notifyArg = 0;
+        cb->unk20 = k1IsUserMode() != 0;
+        cb->callback = func;
+        cb->common = arg;
+        cb->gp = getGp();
+        q = (SceThreadCbObj *)&curThread->callbacks;
+        cb->next = q;
+        cb->prev = q->prev;
+        q->prev = cb;
+        cb->prev->next = cb;
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0x82, ra, 3, func, arg, ret);
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateCallback);
+#endif
 
 #if FW_VERSION < 270
 s32 sceKernelDeleteCallback(SceUID cbid) {

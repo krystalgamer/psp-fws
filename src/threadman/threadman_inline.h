@@ -9,6 +9,13 @@ static inline void *getRa(void) {
     return ra;
 }
 
+static inline void *getGp(void) {
+    void *gp;
+
+    __asm__ __volatile__("move %0, $28" : "=r"(gp));
+    return gp;
+}
+
 /* 2.01+ combines the halves with | (1.00-1.52: +) */
 static inline u64 sysClockToU64(SceKernelSysClock *clock) {
     if (FW_VERSION >= 201) {
