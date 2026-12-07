@@ -753,9 +753,63 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000F80);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000EA4);
 #endif
 
-#if FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000F90);
+#if FW_VERSION == 100
+struct SdInner_0F90 {
+    u8 pad[4];
+    u8 unk04;
+    u8 pad2[0x17];
+    u8 unk1C;
+};
 
+struct SdObj_0F90 {
+    u8 pad[0x14];
+    s32 unk14;
+    u8 pad2[0xC];
+    SdInner_0F90 *unk24;
+};
+
+s32 func_00000F90(void *arg0, s32 mode) {
+    SdObj_0F90 *self = (SdObj_0F90 *) arg0;
+    SdInner_0F90 *p = self->unk24;
+    s32 r;
+
+    if (!p->unk04) {
+        r = 0x80101001;
+    } else {
+        switch ((u32) mode) {
+        case 3:
+        case 5:
+        case 6:
+        case 7: {
+            u8 f = p->unk1C;
+            if ((f >> 2) & 1) {
+                r = 0x80101008;
+                break;
+            }
+            if ((f & 1) == 0) {
+                if ((f >> 1) & 1) {
+                    r = 0x80101009;
+                    break;
+                }
+            }
+        }
+        case 2:
+        case 4:
+            r = 0;
+            break;
+        default:
+            func_0000A190(self->unk14, 0x80103008, (s32) func_00001438);
+            r = 0;
+            break;
+        }
+    }
+    return r;
+}
+#elif FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00000F90);
+#endif
+
+#if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F304);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00001040);

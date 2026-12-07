@@ -1334,7 +1334,38 @@ extern "C" void func_00074D14(char *self) {
     *(void **) (self + 8) = (void *) &D_000D1930;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00074DB8);
+struct Ref_74DB8 {
+    void (**vt)(void *);
+    s32 refcnt;
+    void Release() {
+        if (--refcnt <= 0) {
+            vt[1](this);
+        }
+    }
+};
+
+struct Obj_74DB8 {
+    void *vt0;
+    s32 pad4;
+    void *vt8;
+    u8 pad[0x38];
+    Ref_74DB8 *f44;
+    paf::MiconPointee *f48;
+    paf::MiconPointee *f4C;
+};
+
+extern "C" void func_00074DB8(Obj_74DB8 *self) {
+    self->vt0 = D_000D9BF8;
+    if (self->f4C != 0)
+        self->f4C->Release();
+    if (self->f48 != 0)
+        self->f48->Release();
+    if (self->f44 != 0)
+        self->f44->Release();
+    self->vt0 = &D_000D80D8;
+    self->vt8 = &D_000D1930;
+    ::operator delete(self);
+}
 
 void func_00074E64(void) {
 }

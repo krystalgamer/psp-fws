@@ -7,7 +7,23 @@
 #if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0003D91C);
 
-INCLUDE_ASM("nonmatchings/pafmini_03D91C", func_0001C344);
+struct K_1C344 {
+    s32 a;
+    s32 b;
+};
+
+extern "C" s32 func_0001C344(void *self, const K_1C344 *key, const s32 *e, void *a3, K_1C344 *out) {
+    K_1C344 tmp = { 0, 0 };
+    if (e[0] != 0 || e[1] != 0) {
+        return 0;
+    }
+    const K_1C344 *p = (const K_1C344 *) (e + 2);
+    if (p->a == key->a && p->b == key->b) {
+        *out = *key;
+        return 1;
+    }
+    return 0;
+}
 
 Class_000D1ED8_2::~Class_000D1ED8_2() {
 }
