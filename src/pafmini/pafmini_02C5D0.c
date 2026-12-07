@@ -816,7 +816,30 @@ INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_00030144);
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_00030238);
 
+#if FW_VERSION == 100
+struct N_30474;
+struct P_30474;
+extern "C" void func_000304D0(P_30474 *p, int a5, int a6, N_30474 **a7);
+
+extern "C" s32 func_0003032C(s32 pool) {
+    s32 *p = (s32 *) pool;
+    s32 r = 0;
+    s32 head = p[1];
+    if (head == 0) {
+        s32 chunk = func_00032D50(0x7D4);
+        func_000304D0((P_30474 *) chunk, (int) p, p[0], (N_30474 **) &p[1]);
+        p[0] = chunk;
+        head = p[1];
+    }
+    if (head != 0) {
+        r = head;
+        p[1] = *(s32 *) (head + 0x10);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0003032C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_000303B0);
 
