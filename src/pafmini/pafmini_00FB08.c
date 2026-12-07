@@ -3289,7 +3289,28 @@ Class_000FE940::Class_000FE940(PSJSContext const &c, u8 flag) : PSJSObject(c) {
 
 extern int D_000FE940;
 
+#if FW_VERSION == 100
+extern const u16 D_000FE8C0[];
+extern const u16 D_000FE8CC[];
+
+struct PSJSBoolean_255CC : PSJSObject {
+    bool val;
+};
+
+extern "C" PSJSValue func_000255CC(PSJSObject *self_, int hint) {
+    const PSJSBoolean_255CC *self = (const PSJSBoolean_255CC *) self_;
+    const PSJSContext &ctx = *self->context;
+    if (hint == 1) {
+        if (self->val == 1) {
+            return PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(D_000FE8C0)));
+        }
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(D_000FE8CC)));
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_000255CC);
+#endif
 
 s32 func_00025688(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE8B0;
@@ -3569,7 +3590,23 @@ Class_000FEBF0::Class_000FEBF0(PSJSContext const &c, int a) : PSJSObject(c) {
     proto = *(PSJSValue *)(*(char **)&c + 0xDC);
 }
 
+#if FW_VERSION == 100
+struct PSJSNumber_26AA0 : PSJSObject {
+    s32 val;
+};
+
+extern "C" PSJSValue func_00026AA0(PSJSObject *self_, int hint) {
+    const PSJSNumber_26AA0 *self = (const PSJSNumber_26AA0 *) self_;
+    const PSJSContext &ctx = *self->context;
+    if (hint == 1) {
+        psjsstring s(self->val);
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00026AA0);
+#endif
 
 s32 func_00026B48(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FEAF0;

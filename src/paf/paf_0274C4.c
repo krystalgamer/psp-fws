@@ -959,7 +959,28 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025BF8);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025C54);
 #endif
 
+#if FW_VERSION == 100
+extern const u16 D_001261B0[];
+extern const u16 D_001261BC[];
+
+struct PSJSBoolean_25CB0 : PSJSObject {
+    bool val;
+};
+
+extern "C" PSJSValue func_00025CB0(PSJSObject *self_, int hint) {
+    const PSJSBoolean_25CB0 *self = (const PSJSBoolean_25CB0 *) self_;
+    const PSJSContext &ctx = *self->context;
+    if (hint == 1) {
+        if (self->val == 1) {
+            return PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(D_001261B0)));
+        }
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(D_001261BC)));
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025CB0);
+#endif
 
 s32 func_00025D6C(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001261A0;
@@ -1492,7 +1513,23 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000270CC);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000294A0);
 #endif
 
+#if FW_VERSION == 100
+struct PSJSNumber_294FC : PSJSObject {
+    s32 val;
+};
+
+extern "C" PSJSValue func_000294FC(PSJSObject *self_, int hint) {
+    const PSJSNumber_294FC *self = (const PSJSNumber_294FC *) self_;
+    const PSJSContext &ctx = *self->context;
+    if (hint == 1) {
+        psjsstring s(self->val);
+        return PSJSValue(PSJSValueImpl::NewFromPool(ctx, s));
+    }
+    return PSJSValue(PSJSValueImpl::NewFromPool(ctx, self->val));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000294FC);
+#endif
 
 s32 func_000295A4(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_0016FE80;
