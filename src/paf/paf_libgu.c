@@ -603,7 +603,17 @@ void func_0011A3B0(int mode)
 	D_0016B418 = mode;
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A3BC);
+void func_0011A3BC(int signal, int behavior)
+{
+	func_00119930(14, (behavior & 0xffff) | ((signal & 0xff) << 16));
+	func_00119930(12, 0);
+	if (signal != 3) {
+	} else {
+		func_00119930(15, 0);
+		func_00119930(12, 0);
+	}
+	func_00119960(0, 0);
+}
 
 extern int D_0016B3F8[];
 void func_0011A438(int mode)
@@ -616,7 +626,19 @@ void func_0015E5D8(void)
 	sceGeContinue();
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A474);
+void func_0011A474(const void *list)
+{
+	unsigned int addr = (unsigned int)list;
+
+	if (D_0016B418 == 1) {
+		func_00119930(14, (addr >> 16) | 0x110000);
+		func_00119930(12, addr & 0xffff);
+		func_00119960(0, 0);
+	} else {
+		func_00119930(16, (addr >> 8) & 0xf0000);
+		func_00119960(10, addr & 0xffffff);
+	}
+}
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A504);
 
@@ -784,9 +806,25 @@ unsigned int func_0015EEC8(void)
 	return D_001D7A68;
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0015EED4);
+void func_0015EED4(int state, int status)
+{
+	if (!status)
+		sceGuDisable(state);
+	else
+		sceGuEnable(state);
+}
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011AA50);
+void func_0011AA50(unsigned int status)
+{
+	int i;
+
+	for (i = 0; i < 22; i++) {
+		if ((status >> i) & 1)
+			sceGuEnable(i);
+		else
+			sceGuDisable(i);
+	}
+}
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -1203,7 +1241,17 @@ void func_0011C18C(int components)
 	func_00119930(83, components);
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", sceGuMaterial);
+void sceGuMaterial(int mode, unsigned int color)
+{
+	if (mode & 0x01) {
+		func_00119930(85, color & 0xffffff);
+		func_00119930(88, color >> 24);
+	}
+	if (mode & 0x02)
+		func_00119930(86, color & 0xffffff);
+	if (mode & 0x04)
+		func_00119930(87, color & 0xffffff);
+}
 
 void func_0011C260(unsigned int c)
 {

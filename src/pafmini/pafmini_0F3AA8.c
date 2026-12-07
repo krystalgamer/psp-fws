@@ -639,7 +639,19 @@ void sceGuContinue(void)
 	sceGeContinue();
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4698);
+void func_000F4698(const void *list)
+{
+	unsigned int addr = (unsigned int)list;
+
+	if (call_mode == 1) {
+		send_commandi(14, (addr >> 16) | 0x110000);
+		send_commandi(12, addr & 0xffff);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(16, (addr >> 8) & 0xf0000);
+		send_commandi_stall(10, addr & 0xffffff);
+	}
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4728);
 
@@ -660,103 +672,83 @@ int func_000F47AC(int mode, int syncType)
 	return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D524);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D57C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_0F3AA8", D_0010D5D4);
-
-extern const unsigned d_gu1[1] __asm__("D_0010D5F0") = {0x3F800000};
-
 INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4818);
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuEnable);
+void sceGuEnable(int state)
+{
+	switch (state) {
+	case 0: send_commandi(34, 1); break;
+	case 1: send_commandi(35, 1); break;
+	case 2:
+		_ctx[__aw_list_mode].scissor_enable = 1;
+		send_commandi(212, (_ctx[__aw_list_mode].scissor_start[1] << 10) | _ctx[__aw_list_mode].scissor_start[0]);
+		send_commandi(213, (_ctx[__aw_list_mode].scissor_end[1] << 10) | _ctx[__aw_list_mode].scissor_end[0]);
+		break;
+	case 3: send_commandi(36, 1); break;
+	case 4: send_commandi(33, 1); break;
+	case 5: send_commandi(29, 1); break;
+	case 6: send_commandi(32, 1); break;
+	case 7: send_commandi(31, 1); break;
+	case 8: send_commandi(28, 1); break;
+	case 9: send_commandi(30, 1); break;
+	case 10: send_commandi(23, 1); break;
+	case 11: send_commandi(24, 1); break;
+	case 12: send_commandi(25, 1); break;
+	case 13: send_commandi(26, 1); break;
+	case 14: send_commandi(27, 1); break;
+	case 15: send_commandi(37, 1); break;
+	case 16: send_commandi(38, 1); break;
+	case 17: send_commandi(39, 1); break;
+	case 18: send_commandi(40, 1); break;
+	case 19: send_commandi(81, 1); break;
+	case 20: send_commandi(56, 1); break;
+	case 21:
+		_ctx[__aw_list_mode].fragment_2x = 0x10000;
+		send_commandi(201, _ctx[__aw_list_mode].texture_function | 0x10000);
+		break;
+	}
+	if (state < 22) __gu_status |= 1 << state;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4930);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4938);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49A0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49A8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49B0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49B8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49C0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49C8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49D0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49D8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49E0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49E8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49F0);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F49F8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A00);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A08);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A10);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A18);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A20);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A28);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4A30);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuDisable);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4AF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B00);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B54);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B5C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B64);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B6C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B74);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B7C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B84);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B8C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B94);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4B9C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BA4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BAC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BB4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BBC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BC4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BCC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BD4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BDC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4BE4);
+void sceGuDisable(int state)
+{
+	GuDrawBuffer *db = &FBuf;
+	switch (state) {
+	case 0: send_commandi(34, 0); break;
+	case 1: send_commandi(35, 0); break;
+	case 2: {
+		int ey = db->height - 1;
+		int ex = db->width - 1;
+		_ctx[__aw_list_mode].scissor_enable = 0;
+		send_commandi(212, 0);
+		send_commandi(213, (ey << 10) | ex);
+		break;
+	}
+	case 3: send_commandi(36, 0); break;
+	case 4: send_commandi(33, 0); break;
+	case 5: send_commandi(29, 0); break;
+	case 6: send_commandi(32, 0); break;
+	case 7: send_commandi(31, 0); break;
+	case 8: send_commandi(28, 0); break;
+	case 9: send_commandi(30, 0); break;
+	case 10: send_commandi(23, 0); break;
+	case 11: send_commandi(24, 0); break;
+	case 12: send_commandi(25, 0); break;
+	case 13: send_commandi(26, 0); break;
+	case 14: send_commandi(27, 0); break;
+	case 15: send_commandi(37, 0); break;
+	case 16: send_commandi(38, 0); break;
+	case 17: send_commandi(39, 0); break;
+	case 18: send_commandi(40, 0); break;
+	case 19: send_commandi(81, 0); break;
+	case 20: send_commandi(56, 0); break;
+	case 21:
+		_ctx[__aw_list_mode].fragment_2x = 0;
+		send_commandi(201, _ctx[__aw_list_mode].texture_function);
+		break;
+	}
+	if (state < 22) __gu_status &= ~(1 << state);
+}
 
 #if FW_VERSION == 100
 s32 func_000F4C14(s32 arg0) {
@@ -777,9 +769,25 @@ unsigned int sceGuGetAllStatus(void)
 	return __gu_status;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000C4998);
+void func_000C4998(int state, int status)
+{
+	if (!status)
+		sceGuDisable(state);
+	else
+		sceGuEnable(state);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4C74);
+void func_000F4C74(unsigned int status)
+{
+	int i;
+
+	for (i = 0; i < 22; i++) {
+		if ((status >> i) & 1)
+			sceGuEnable(i);
+		else
+			sceGuDisable(i);
+	}
+}
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
 {
@@ -1284,15 +1292,27 @@ void sceGuLightSpot(int light, const ScePspFVector3 *direction, float exponent, 
 	send_commandf(D_000E02D0[light].zdir, direction->z);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuLightColor);
+void sceGuLightColor(int light, int component, unsigned int color)
+{
+	unsigned int c = color & 0xffffff;
+	switch (component) {
+	case 0: break;
+	case 1: send_commandi(D_000E02D0[light].ambient, c); break;
+	case 2: send_commandi(D_000E02D0[light].diffuse, c); break;
+	case 3:
+		send_commandi(D_000E02D0[light].ambient, c);
+		send_commandi(D_000E02D0[light].diffuse, c);
+		break;
+	case 4: send_commandi(D_000E02D0[light].specular, c); break;
+	case 5: break;
+	case 6:
+		send_commandi(D_000E02D0[light].diffuse, c);
+		send_commandi(D_000E02D0[light].specular, c);
+		break;
+	}
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6820);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6838);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F685C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F6874);
+extern const unsigned d_gu1[1] __asm__("D_0010D5F0") = {0x3F800000};
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {
