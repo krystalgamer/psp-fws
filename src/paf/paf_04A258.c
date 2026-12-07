@@ -17,7 +17,38 @@ Class_001717B4_2::~Class_001717B4_2() {
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A2E0);
 
+#if FW_VERSION == 100
+extern "C" void func_0004A588(int, int, int, int, int, int);
+extern "C" void func_0004A700(int, int, int, int, int, int);
+extern "C" void func_0004A88C(int, int, int, int, int, int);
+extern "C" void func_0004AB6C(int, int, int, int, int, int);
+extern "C" void func_0004AD68(int, int, int, int, int, int);
+extern "C" int func_0004A460(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1, int *t2) {
+    int x = t0 ? *t0 : 0;
+    switch (*(u32 *) (obj + 0x38)) {
+    case 0:
+        func_0004A588((int) obj, t1, *a1, *a3, *t2, 0);
+        return 1;
+    case 1:
+        func_0004A700((int) obj, t1, *a1, *a3, *t2, 0);
+        return 1;
+    case 2:
+        func_0004A88C((int) obj, t1, *a1, *a3, *t2, 0);
+        return 1;
+    case 3:
+    default:
+        return 0;
+    case 4:
+        func_0004AB6C((int) obj, t1, *a1, *a3, *t2, x);
+        return 1;
+    case 5:
+        func_0004AD68((int) obj, t1, *a1, *a3, *t2, x);
+        return 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A460);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004A588);
 
@@ -75,6 +106,11 @@ Class_001717B4_3::~Class_001717B4_3() {
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004AF8C);
+
+#if FW_VERSION == 100
+/* vtable header (offset, typeinfo) of D_00171640 */
+extern const u32 D_00171640_hdr[2] = {0, 0};
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_04A258", D_00171640);
 #endif
