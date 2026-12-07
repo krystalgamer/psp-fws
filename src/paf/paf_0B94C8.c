@@ -5,7 +5,24 @@
 
 /* 1.00: one object from func_000B94C8 to the 1188C8 unit (the former units paf_117408/paf_1175E0 are merged in) */
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B94C8);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B97C0);
+struct Obj_B97C0 {
+    void *arg;
+    char pad[0xC];
+    void (*cb)(void *, void *);
+    char pad2[0x30];
+    void *cbdata;
+};
+extern "C" s32 func_000BB308(s32 *);
+
+s32 func_000B97C0(s32 self) {
+    Obj_B97C0 *o = (Obj_B97C0 *) self;
+    if (o == 0) return 0x80460002;
+    func_000BB2A4(o);
+    if (o->cbdata != 0) {
+        o->cb(o->arg, o->cbdata);
+    }
+    return func_000BB308((s32 *) o);
+}
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B981C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B98DC);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000B993C);

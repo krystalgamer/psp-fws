@@ -850,7 +850,18 @@ void func_000CE03C(void *arg0) {
     _ZdlPv(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CE0A8);
+extern "C" s32 func_000D5494(void *, void *);
+
+void func_000CE0A8(void *self) {
+    u8 *o = (u8 *) self;
+    if (o) {
+        *(bool *) (o + 0x188) = true;
+        void *g = D_001397E4;
+        if (g == 0 || func_000D5494(g, o)) {
+            (*(void (***)(void *)) o)[1](o);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_00074AF8);
 #endif

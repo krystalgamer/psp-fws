@@ -3551,7 +3551,21 @@ s32 *func_0000A928(s32 *t, const u16 *s, s32 n) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A928);
 #endif
 
+#if FW_VERSION == 100
+struct S2B94 { char *d; int n; };
+extern "C" S2B94 *func_00002B94(S2B94 *t, const char *s, int n);
+extern "C" S2B94 *func_0000A9DC(S2B94 *t, S2B94 *s, int start, int len) {
+    s32 unused[4];
+    if (len == -1) len = s->n - start;
+    char *p = s->d + start;
+    t->d = (char *) &D_000E6030;
+    t->n = 0;
+    func_00002B94(t, p, len);
+    return t;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", func_0000A9DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000AA38);
 
@@ -3745,7 +3759,6 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000ADF0);
 #endif
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-struct S2B94 { char *d; int n; };
 extern "C" S2B94 *func_00002B94(S2B94 *t, const char *s, int n) {
     if (t->d != (char *)&D_000E6030) sce_paf_private_free2(t->d);
     if (s && *s) {

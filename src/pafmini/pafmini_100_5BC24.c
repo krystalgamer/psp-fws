@@ -806,7 +806,18 @@ extern "C" void func_000498FC(char *t) {
     _ZdlPv(t);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00049968);
+extern "C" s32 func_00050D54(void *, void *);
+
+void func_00049968(void *self) {
+    u8 *o = (u8 *) self;
+    if (o) {
+        *(bool *) (o + 0x188) = true;
+        void *g = D_0010FA50;
+        if (g == 0 || func_00050D54(g, o)) {
+            (*(void (***)(void *)) o)[1](o);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00060A3C);
 #endif
