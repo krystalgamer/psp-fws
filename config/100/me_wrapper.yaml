@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, me_wrapper]
+      - [0x804, c, me_wrapper_fee0]
+      - [0xA60, c, me_wrapper_tail]
       - [0x1028, c, me_wrapper_b]
       - { start: 0x15D8, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x16A8, type: prxpad, order: .text }
@@ -67,6 +69,7 @@ segments:
       - { start: 0x17B4, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x1938, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x19A0, .rodata, me_wrapper]
+      - [0x1A10, .rodata, me_wrapper_fee0]
       - [0x1A5C, .rodata, me_wrapper_b]
       - { start: 0x1A68, type: prxpad, order: .rodata }
   - name: me_wrapper_seg1
