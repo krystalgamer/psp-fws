@@ -1052,6 +1052,7 @@ void *CRYPTO_malloc(SceSize size);
 void CRYPTO_free(void *ptr);
 void *SSLCERT_from_binary(void *a0, const u8 **pp, SceSize len);
 int func_0000B5C4(const char *pem, u8 *out, SceSize *out_len, SceSize out_cap);
+int func_0000B93C(const char *path, char *buf, SceSize bufSize, SceSize *outSize, int readFile);
 
 SceUID sceIoOpen(const char *path, int flags, int mode);
 s64 sceIoLseek(SceUID fd, s64 offset, int whence);

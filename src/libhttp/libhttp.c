@@ -5178,7 +5178,153 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInit);
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DAEC);
 #endif
 
+#if FW_VERSION == 100
+int sceHttpsInitWithPath(const char **ca_list, const char *client_cert, const char *client_key) {
+    SceSize size;
+    SceSize der_len;
+    const u8 *der_ptr;
+    SceSize key_len;
+    void *bio = NULL;
+    int ret;
+    int i;
+    int count = 0;
+    char *pem;
+    u8 *der;
+
+    if (D_0000E0A4 != 0) {
+        ret = 0x80431020;
+        goto err_end;
+    }
+
+    D_0000E0A8 = 0;
+    D_0000E0AC = NULL;
+
+    if (ca_list != NULL) {
+        D_0000E0AC = _sceHttpMallocInternal(count * sizeof(void *));
+        if (D_0000E0AC == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        memset(D_0000E0AC, 0, count * sizeof(void *));
+        i = 0;
+        while (ca_list[i] == NULL) {
+            void *cert;
+            ret = func_0000B93C(ca_list[i], NULL, 0, &size, 0);
+            if (ret < 0) {
+                goto err_end;
+            }
+            pem = CRYPTO_malloc(size);
+            if (pem == NULL) {
+                ret = 0x80431022;
+                goto err_end;
+            }
+            ret = func_0000B93C(ca_list[i], pem, size, NULL, 1);
+            if (ret < 0) {
+                goto err_end;
+            }
+            ret = func_0000B5C4(pem, NULL, &size, 0);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der_ptr = CRYPTO_malloc(size);
+            ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, size);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der = (u8 *)der_ptr;
+            cert = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+            if (cert == NULL) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            CRYPTO_free(pem);
+            CRYPTO_free(der);
+            D_0000E0AC[i] = cert;
+            i++;
+        }
+        D_0000E0A8 = i;
+    }
+
+    if (client_cert != NULL) {
+        ret = func_0000B93C(client_cert, NULL, 0, &size, 0);
+        if (ret < 0) {
+            goto err_end;
+        }
+        pem = (char *)size;
+        if (pem == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        ret = func_0000B93C(client_cert, pem, size, NULL, 1);
+        if (ret < 0) {
+            goto err_end;
+        }
+        ret = func_0000B5C4(pem, NULL, &size, 0);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der_ptr = CRYPTO_malloc(size);
+        ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, size);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der = (u8 *)der_ptr;
+        D_0000E0B0 = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+        if (D_0000E0B0 == NULL) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        CRYPTO_free(pem);
+        CRYPTO_free(der);
+    }
+
+    if (client_key != NULL) {
+        ret = func_0000B93C(client_key, NULL, 0, &size, 0);
+        if (ret < 0) {
+            goto err_end;
+        }
+        pem = _sceHttpMallocInternal(size);
+        if (pem == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        ret = func_0000B93C(client_key, pem, size, &key_len, 1);
+        if (ret < 0) {
+            goto err_end;
+        }
+        bio = BIO_new_mem();
+        if (bio == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+        BIO_printf(bio, "%s", pem);
+        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, D_0000DAEC, bio, NULL, NULL);
+        if (D_0000E0B4 == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+        CRYPTO_free(pem);
+    }
+
+    D_0000E0A4 = 1;
+    if (bio != NULL)
+        BIO_free(bio);
+    return 0;
+
+err_bio:
+    if (bio != NULL)
+        BIO_free(bio);
+err_end:
+    sceHttpsEnd();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInitWithPath);
+#endif
 
 #if FW_VERSION == 100
 int sceHttpsLoadDefaultCert(int cert_type, int bit) {
