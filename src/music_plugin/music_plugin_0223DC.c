@@ -5,6 +5,7 @@
 
 #if FW_VERSION == 100
 extern "C" s32 D_00061800, D_00061804, D_00061808, D_0006180C, D_00061810, D_00061814, D_00061818, D_0006181C, D_00061820;
+
 extern "C" s32 func_000223DC(void) {
     u8 *p = (u8 *)&D_000620E0;
     u8 *e = p + 0xAF8;
@@ -72,6 +73,4 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0223DC", D_0005D564);
 INCLUDE_ASM("nonmatchings/music_plugin_0223DC", func_00022B40);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0223DC", func_00022C84);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0223DC", func_00022DF8);
 #endif
