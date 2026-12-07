@@ -6397,6 +6397,8 @@ extern "C" void func_00004408(paf::PhWidget *arg0);
 extern "C" char *func_000033C8(char *arg0, char *arg1, s32 arg2);
 char *sce_paf_private_strcat(char *dst, const char *src);
 char *sce_paf_private_strcpy(char *dst, const char *src);
+int sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+long sce_paf_private_strtol(const char *s, char **end, int base);
 extern "C" s32 func_00003000(void);
 extern "C" void func_0000B608(void);
 extern "C" void func_00004200(s32 arg0, s32 arg1);
