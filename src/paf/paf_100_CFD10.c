@@ -1,3 +1,4 @@
+/* compiler[100]: 1.5.1 */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
@@ -60,9 +61,101 @@ INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000CFFE0);
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D00DC);
 
+#if FW_VERSION == 100
+struct WStr_D0130 {
+    u16 *data;
+    u32 len;
+};
+
+struct SemaLock_D0130 {
+    SceUID *s;
+    SemaLock_D0130(SceUID *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_D0130() { sceKernelSignalSema(*s, 1); }
+};
+
+struct PhSText_D0130 {
+    u8 pad0[0x34];
+    WStr_D0130 str;
+    u8 pad3C[0x11C];
+    u32 cursor;
+    u8 pad15C[0x28];
+    u32 flags;
+    u32 unk188;
+    SceUID sema;
+};
+
+struct Ss_4CE60;
+extern "C" void func_00077DC8(void *, u32, u32);
+extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
+extern "C" void func_00076C80(void *, u32, u32, s32);
+
+extern "C" s32 func_000D0130(s32 arg0, s32 arg1, s32 arg2) {
+    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
+    u32 pos = (u32) arg1;
+    u32 len = (u32) arg2;
+    if (self->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_D0130 lock(&self->sema);
+    WStr_D0130 *ws = &self->str;
+    if (pos >= ws->len) {
+        return -1;
+    }
+    if (ws->len - pos < len) {
+        len = ws->len - pos;
+    }
+    if (len != 0) {
+        if (pos < self->cursor) {
+            if (pos + len < self->cursor) {
+                self->cursor -= len;
+            } else {
+                self->cursor = pos;
+            }
+            func_000D0D3C((s32) self);
+        }
+        func_00077DC8(ws, pos, len);
+        func_00076C80(self, pos, pos + len, -(s32) len);
+    }
+    return 0;
+}
+
+extern "C" s32 func_000D0244(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    PhSText_D0130 *self = (PhSText_D0130 *) arg0;
+    u32 pos = (u32) arg1;
+    u32 len = (u32) arg2;
+    const WStr_D0130 &str = *(const WStr_D0130 *) arg3;
+    if (self->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_D0130 lock(&self->sema);
+    WStr_D0130 *ws = &self->str;
+    if (pos > ws->len) {
+        return -1;
+    }
+    if (ws->len - pos < len) {
+        len = ws->len - pos;
+    }
+    if (pos <= self->cursor) {
+        if (pos + len < self->cursor) {
+            self->cursor -= (str.len - len);
+        } else {
+            self->cursor = pos + str.len;
+        }
+        func_000D0D3C((s32) self);
+    }
+    if (len != 0) {
+        func_00077DC8(ws, pos, len);
+    }
+    func_000D15A0((Ss_4CE60 *) ws, pos, str.data, str.len);
+    u32 end = (len < str.len) ? (pos + str.len) : (pos + len);
+    func_00076C80(self, pos, end, str.len - len);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0130);
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_000D0244);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_100_CFD10", func_00076C80);
 
