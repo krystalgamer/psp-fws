@@ -1665,7 +1665,38 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424E4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011F1C);
 
+typedef struct V4 { float x, y, z, w; } V4;
+extern V4 D_00045AC0, D_00045AD0, D_00045AE0, D_00045AF0;
+extern float D_0004583C;
+
+#if FW_VERSION == 100
+extern "C" void func_000339C4(void *, s32);
+
+extern "C" void func_000122CC(void *arg0) {
+    void *temp_v0;
+    s32 var_a1;
+    s32 temp_v0_2;
+
+    temp_v0 = M2C_FIELD(arg0, void **, 0x20);
+    if (temp_v0 != NULL) {
+        var_a1 = M2C_FIELD(arg0, s32 *, 0x30);
+        if (var_a1 < 0) {
+            var_a1 = 6;
+        }
+        func_000339C4(temp_v0, var_a1);
+    }
+    temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x24);
+    if (temp_v0_2 != 0 && func_0000ED38(temp_v0_2) != 0) {
+        func_00012B90((s32) arg0, func_0000ED38(M2C_FIELD(arg0, s32 *, 0x24)));
+        func_00012BF4((s32) arg0, func_0000C7A0((void *) M2C_FIELD(arg0, s32 *, 0x24)));
+    }
+    if (M2C_FIELD(arg0, void **, 0x20) != NULL) {
+        func_00033AA0(M2C_FIELD(arg0, void **, 0x20), &D_00045AC0, &D_00045AD0, &D_00045AE0, &D_00045AF0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000122CC);
+#endif
 
 s32 func_00012394(s32 arg0) {
     void *temp_v1;
@@ -1800,10 +1831,6 @@ void func_00012CF4(void **arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012D1C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012E14);
-
-typedef struct V4 { float x, y, z, w; } V4;
-extern V4 D_00045AC0, D_00045AD0, D_00045AE0, D_00045AF0;
-extern float D_0004583C;
 
 void func_00012F54(V4 *a, V4 *b, V4 *c, V4 *d, float f) {
     D_00045AC0 = *a; D_00045AD0 = *b; D_00045AE0 = *c; D_00045AF0 = *d; D_0004583C = f;
