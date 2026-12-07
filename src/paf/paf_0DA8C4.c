@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "paf_decls.h"
@@ -775,7 +777,17 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock13SetDateFormatEi);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", scePaf_C6CF9352);
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000840A4);
+extern "C" s32 _ZN3paf7PhClock13SetDateFormatEi(void *, s32);
+extern "C" s32 scePaf_C6CF9352(void *, s32);
+extern "C" s32 func_000840A4(void *c, s32 a, s32 b) {
+    if (_ZN3paf7PhClock13SetDateFormatEi(c, a) < 0) {
+        return -1;
+    }
+    if (scePaf_C6CF9352(c, b) < 0) {
+        return -1;
+    }
+    return 0;
+}
 
 s32 func_000840F8(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x354);
