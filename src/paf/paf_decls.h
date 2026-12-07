@@ -8789,7 +8789,11 @@ void func_0008AE3C(void);
 s32 func_0008B9EC(s32, s32, s32);
 s32 func_0008BABC(void *arg0, s32 arg1, s32 *arg2);
 s32 func_0008BDE8(s32, s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_0008C09C(s32, s32, s32, float);
+#else
 s32 func_0008C09C(s32, s32, s32);
+#endif
 s32 func_0008C34C(s32, s32, s32, s32);
 void func_0008C380(struct Unk_func_0008C380_0 *arg0);
 void func_0008CBA4(void *arg0, s32 arg1);

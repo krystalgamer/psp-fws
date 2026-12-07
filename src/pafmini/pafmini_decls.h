@@ -7153,11 +7153,19 @@ M2C_UNK func_00077BCC(s32);
 #if FW_VERSION == 100
 s32 func_00077CFC(s32);
 #endif
+#if FW_VERSION == 100 && defined(__cplusplus)
+s32 func_00077A78(s32, s32, s32, bool);
+#else
 s32 func_00077A78(s32, s32, s32, s32);
+#endif
 s32 func_00078544(s32, s32, s32);
 s32 func_00078838_v100(s32, s32, s32);
 s32 func_00077D2C(s32, s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_00077FE0(s32, s32, s32, float);
+#else
 s32 func_00077FE0(s32, s32, s32);
+#endif
 #if FW_VERSION == 100
 s32 func_0007804C(void *arg0, s32 arg1, float fparg0);
 #endif

@@ -1,0 +1,100 @@
+/* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+#if FW_VERSION == 100
+#define PAF_PHEVENT_INLINE_DTOR 1
+#endif
+
+#include "common.h"
+#include "pafmini_decls.h"
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_05C92C", D_000D87F4);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005C92C);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005CBB4);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D2Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D1Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D0Ev);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005D2AC);
+
+s32 func_0005D398(Class_000D8898 *arg0, struct Unk_func_0005D398_1 *arg1) {
+    if (((u32) (arg1->unk8 - 1) >= 2U) || (arg0->unk331 != 0)) {
+        ((paf::PhWidget *) ((Unk_func_0005D398_0*) arg0))->paf::PhWidget::HandleFocusSwitchEvent((paf::PhEvent*) (arg1));
+    }
+    arg0->unk331 = 0U;
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_00077374);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_000774F4);
+
+extern "C" void func_0005D560(char *t, s32 ***c) {
+    s32 ty = _ZN3paf8PhScroll10WidgetTypeEv();
+    if (((s32 (*)(void *, s32))(**c))(c, ty)) {
+        *(s32 *)(t + 0x6B4) = 0;
+    }
+    ((paf::PhWidget *)t)->RemoveChild((paf::PhWidget *)c);
+}
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_000776C8);
+
+INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005D81C);
+
+extern "C" s32 func_00077930(void *arg0, s32 id, s32 v);
+
+extern "C" s32 func_00077930(void *arg0, s32 id, s32 v) {
+    paf::PhWidget *self = (paf::PhWidget *) arg0;
+    if (id != 0xE)
+        return self->SetStyle(id, v);
+    *(s32 *)((char *)self + 0x360) = v;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 3, 0xE, (v & ~0xF0) | 0x30);
+    func_00060BA0(self);
+    func_00060D24(self);
+    return 0;
+}
+
+s32 func_0005D980(void *arg0, s32 id, float v) {
+    paf::PhWidget *self = (paf::PhWidget *) arg0;
+    if (id != 0x30)
+        return self->SetStyle(id, v);
+    s32 r = 0;
+    if (v > 0.0f) {
+        *(float *)((char *)self + 0x334) = v;
+        func_00060BA0(self);
+        func_00060D24(self);
+    }
+    return r;
+}
+
+s32 func_00077A00(void *arg0, s32 arg1, s32 *arg2) {
+    s32 var_a5;
+
+    var_a5 = 0;
+    if (arg1 != 0xE) {
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(int *) (arg2)));
+    } else {
+        *arg2 = M2C_FIELD(arg0, s32 *, 0x360);
+    }
+    return var_a5;
+}
+
+s32 func_0005DA30(void *arg0, s32 arg1, float *arg2) {
+    s32 var_a5;
+
+    var_a5 = 0;
+    if (arg1 != 0x30) {
+        var_a5 = ((M2C_UNK) ((paf::PhWidget *) (arg0))->paf::PhWidget::GetStyle((int) (arg1), *(float *) (arg2)));
+    } else {
+        *arg2 = M2C_FIELD(arg0, float *, 0x334);
+    }
+    return var_a5;
+}
+#endif
