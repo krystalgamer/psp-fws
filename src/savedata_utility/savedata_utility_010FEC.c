@@ -375,7 +375,46 @@ void func_000120A4(struct Unk_func_000120A4_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct Vec20Full {
+    Elem20 *data;
+    s32 count;
+    s32 cap;
+};
+
+void func_000120E8(s32 a0, s32 n) {
+    Vec20Full *self = (Vec20Full *)a0;
+    if (self->data == NULL) {
+        self->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
+        self->cap = n;
+        return;
+    }
+    Elem20 *p = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
+    Elem20 *old;
+    s32 i = 0;
+    if (i < self->count) {
+        old = self->data;
+        do {
+            Elem20 *dst = &p[i];
+            const Elem20 &src = old[i];
+            if (dst != NULL) {
+                *dst = src;
+            }
+            i++;
+        } while (i < self->count);
+    } else {
+        old = self->data;
+    }
+    for (s32 j = 0; j < self->count; j++) {
+        old[j].~Elem20();
+    }
+    sce_paf_private_free2(old);
+    self->data = p;
+    self->cap = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000120E8);
+#endif
 
 #if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000121D0);
