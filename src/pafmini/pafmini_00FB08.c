@@ -1957,7 +1957,31 @@ extern "C" int func_0001A7B0(unsigned *p) { int r = 0; if (p[0] == 0x584D5356) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001A7E4);
 
-INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_0001AA40);
+struct S22064;
+extern "C" void func_00022064(S22064 *);
+
+extern "C" void func_0001AA40(u8 *arg0, s32 arg1) {
+    u8 *used = arg0 + 0x84;
+    void **slot = (void **) (*(u8 **) (arg0 + 0x74) + arg1 * 4);
+    u8 *e;
+    S22064 *t;
+
+    if (*(u32 *) (used + 4) < 5) {
+        e = (u8 *) *slot;
+        t = 0;
+        if (e != 0 && *(s32 *) e == 1) {
+            if (*(s32 *) (e + 4) == 9) {
+                t = *(S22064 **) (e + 8);
+            }
+        } else if (e != 0) {
+            goto out;
+        }
+        func_00022064(t);
+        func_00021250(used, slot);
+    }
+out:
+    func_00021358(arg0 + 0x74, arg1);
+}
 
 void func_0001AAE8(s32 *arg0) {
     *arg0 = 0;

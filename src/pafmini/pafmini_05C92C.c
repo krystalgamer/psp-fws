@@ -22,7 +22,39 @@ INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D1Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_05C92C", _ZN14Class_000D8898D0Ev);
 
-INCLUDE_ASM("nonmatchings/pafmini_05C92C", func_0005D2AC);
+extern "C" void func_000600A4(u8 *, s32);
+
+extern "C" s32 func_0005D2AC(u8 *self, u8 *ev) {
+    ((paf::PhHandler *) self)->HandleKeycodeEvent((paf::PhEvent *) ev);
+    if (*(u16 *) (ev + 4) == 0x11) {
+        u32 k = *(u32 *) (ev + 8);
+        s32 i;
+        switch (k & 0xFF) {
+        case 1:
+            i = *(s32 *) (self + 0x34C);
+            if (i > 0) {
+                func_000600A4(self, i - 1);
+            } else {
+                *(u8 *) (self + 0x331) = 1;
+            }
+            break;
+        case 2:
+            i = *(s32 *) (self + 0x34C);
+            if (i >= *(s32 *) (self + 0x338) - *(s32 *) (self + 0x340)) {
+                *(u8 *) (self + 0x331) = 1;
+            } else {
+                func_000600A4(self, i + 1);
+            }
+            break;
+        case 0x1B:
+            if (((k >> 8) & 0x80) == 0) {
+                ((paf::PhHandler *) self)->DoCallBack(0x80003, (paf::PhEvent *) ev);
+            }
+            break;
+        }
+    }
+    return 0;
+}
 
 s32 func_0005D398(Class_000D8898 *arg0, struct Unk_func_0005D398_1 *arg1) {
     if (((u32) (arg1->unk8 - 1) >= 2U) || (arg0->unk331 != 0)) {
