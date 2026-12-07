@@ -489,7 +489,11 @@ s32 func_00015650(void) {
     return v == 0;
 }
 
+#if FW_VERSION == 100
+s32 func_000156D4(s32 arg0) {
+#else
 s32 func_000156D4(s32 arg0, s32 arg1) {
+#endif
     u8 de[0x160];
     s32 fd;
     s32 r;

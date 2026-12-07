@@ -559,9 +559,9 @@ s32 func_0000D214(s32 arg0) {
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-s32 func_00009F38(s32 a0, s32 arg1) {
+s32 func_00009F38(s32 a0) {
     void *arg0 = (void *) a0;
-    s32 r = func_000156D4(a0, arg1);
+    s32 r = func_000156D4(a0);
     M2C_FIELD(arg0, u8 *, 4) = 1;
     M2C_FIELD(arg0, s32 *, 8) = r;
     if (r > 0) {

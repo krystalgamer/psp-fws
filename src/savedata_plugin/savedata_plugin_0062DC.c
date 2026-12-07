@@ -148,7 +148,56 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000072F0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
 
+#if FW_VERSION == 100
+struct Sub38_76E0 {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[8];
+    s32 unk33C;
+};
+
+struct SubRet76E0 {
+    u8 pad0[0x1C];
+    s32 unk1C;
+};
+
+struct Sub20_76E0 {
+    SubRet76E0 *GetItem(s32 idx) {
+        return (SubRet76E0 *)func_00012CB4((Class_000227B8Ex *)this, idx);
+    }
+};
+
+struct Obj76E0 {
+    u8 pad0[0x18];
+    void *unk18;
+    s32 unk1C;
+    Sub20_76E0 *unk20;
+    u8 pad24[0x14];
+    Sub38_76E0 *unk38;
+};
+
+extern "C" void func_000080E0(void *);
+
+extern "C" void func_000076E0(s32, s32 a1_) {
+    Obj76E0 *a1 = (Obj76E0 *)a1_;
+    if (a1 == 0) {
+        return;
+    }
+    if (D_00021CB0 != 0) {
+        Job_Cancel(0, D_00021CB0);
+    }
+    SubRet76E0 *s = a1->unk20->GetItem((a1->unk38->unk330 != 0) ? a1->unk38->unk33C : -1);
+    s32 sp0, sp4;
+    func_0000978C(s->unk1C, (s32)&sp0, (s32)&sp4);
+    if (sp4 == 1) {
+        func_0000BDF0(a1->unk18, (void (*)(void *, void *))func_000080E0, a1, 0);
+    } else {
+        func_0000BDF0(a1->unk18, (void (*)(void *, void *))&func_000077F8, a1, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000076E0);
+#endif
 
 void func_00007798(s32 arg0, void *arg1) {
     if (arg1 != NULL) {
