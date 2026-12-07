@@ -103,7 +103,21 @@ void func_00159818( SceGmoBone *bone, SceGmoModel *model, const int *indices, in
  func_001541D4( bone, model, indices, n_indices ) ;
 }
 
-INCLUDE_ASM("nonmatchings/paf_gmo_context", func_0015986C);
+int func_00159F98( void ) ;
+int func_00156A94( SceGmoMaterial *material, SceGmoModel *model, int index, int flags ) ;
+
+int func_0015986C( SceGmoMaterial *material, SceGmoModel *model, int index )
+{
+ SceGmoContext *c = &D_001D77B0 ;
+ if ( c->m_material != material || c->m_layer_index != index || c->m_model != model || ( c->m_flags & 0x8000 ) ) {
+  int enable = func_00159F98() ;
+  c->m_model = model ;
+  c->m_material = material ;
+  c->m_layer_index = index ;
+  c->m_layer_state = func_00156A94( material, model, index, enable ) ;
+ }
+ return c->m_layer_state ;
+}
 
 void func_00159918( SceGmoTexture *texture, SceGmoModel *model )
 {

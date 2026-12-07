@@ -54,7 +54,7 @@ enum {
 SceGmoMaterial *func_001563B8( SceGmoChunk *chunk );
 _Bool func_001566A4( SceGmoMaterial *material, SceGmoChunk *chunk );
 void func_00156A00( SceGmoMaterial *material );
-int func_00156A94( SceGmoMaterial *material, SceGmoModel *model, int index );
+int func_00156A94( SceGmoMaterial *material, SceGmoModel *model, int index, int enable );
 void func_00156AE4( SceGmoMaterial *material, int type, int idx, const float *val, int cnt, float weight );
 void func_00158338( SceGmoMaterial *material, SceGmoModel *parent );
 SceGmoModel *func_00158358( SceGmoMaterial *material );
@@ -62,7 +62,7 @@ int sceGmoMaterialGetLayerCount( SceGmoMaterial *material );
 void func_00156DA8( SceGmoMaterial *material );
 SceGmoLayer *func_001572EC( SceGmoChunk *chunk );
 _Bool func_00157550( SceGmoLayer *layer, SceGmoChunk *chunk );
-int func_00157718( SceGmoLayer *layer, SceGmoModel *model, SceGmoMaterial *material );
+int func_00157718( SceGmoLayer *layer, SceGmoModel *model, SceGmoMaterial *material, int enable );
 _Bool func_00157950( SceGmoLayer *layer );
 vec4 *func_00157A38( vec4 *dst, unsigned int src );
 unsigned int func_00157B30( const vec4 *src );
@@ -179,7 +179,20 @@ void func_00156A74( SceGmoMaterial *material, SceGmoModel *model )
  func_00156DA8( material ) ;
 }
 
+#if FW_VERSION == 100
+int func_00156A94( SceGmoMaterial *material, SceGmoModel *model, int index, int enable )
+{
+ int ret = 0 ;
+ if ( material != 0 && index < material->m_n_layers ) {
+  SceGmoSubject *parent = material->m_base.m_parent.m_subject ;
+  if ( parent != 0 ) model = (SceGmoModel *)parent ;
+  ret = func_00157718( material->m_layers[ index ], model, material, enable ) ;
+ }
+ return ret ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156A94);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00156AE4);
 
@@ -504,7 +517,27 @@ INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157B30);
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157C44);
 
+#if FW_VERSION == 100
+extern const float D_001A1FDC ;
+
+float *func_00157D40( float *dst, const float *src1, const float *src2, int count, float f )
+{
+ if ( f >= D_001A1FDC ) return (float *)memcpy( dst, src2, sizeof( float ) * count ) ;
+ if ( f <= 0.0f ) return (float *)memcpy( dst, src1, sizeof( float ) * count ) ;
+ {
+  float *dp = dst ;
+  int i ;
+  for ( i = 0 ; i < count ; i ++ ) {
+   float a = *( src1 ++ ) ;
+   float b = *( src2 ++ ) ;
+   *( dp ++ ) = ( b - a ) * f + a ;
+  }
+ }
+ return dst ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157D40);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_gmo_material", func_00157DE4);
 #endif
