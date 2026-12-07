@@ -894,7 +894,43 @@ s32 func_00039A48(struct Unk_func_00039A48_0 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0003BD20(s32 *, s32, s32);
+s32 func_00039A74(s32 *a, s32 b, s32 p3) {
+    s32 r = 4;
+    s32 any = (a != 0) & (b == 0);
+    if (((s32)a | b) == 0) return r;
+    if (any) { if (*a == 0) return r; }
+    return func_0003BD20(a, b, p3);
+}
+
+extern "C" s32 func_0003BD84(s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 func_00039AC8(s32 *a, s32 b, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7, s32 p8) {
+    s32 r = 4;
+    s32 any = (a != 0) & (b == 0);
+    if (((s32)a | b) == 0) return r;
+    if (any) { if (*a == 0) return r; }
+    return func_0003BD84(a, b, p3, p4, p5, p6, p7, p8);
+}
+
+extern "C" s32 func_0003BE3C(s32 *, s32, s32, s32, s32, s32);
+s32 func_00039B1C(s32 *a, s32 b, s32 p3, s32 p4, s32 p5, s32 p6) {
+    s32 r = 4;
+    s32 any = (a != 0) & (b == 0);
+    if (((s32)a | b) == 0) return r;
+    if (any) { if (*a == 0) return r; }
+    return func_0003BE3C(a, b, p3, p4, p5, p6);
+}
+
+extern "C" s32 func_0003BF60(s32 *, s32, s32, s32, s32, s32, s32);
+s32 func_00039B70(s32 *a, s32 b, s32 p3, s32 p4, s32 p5, s32 p6, s32 p7) {
+    s32 r = 4;
+    s32 any = (a != 0) & (b == 0);
+    if (((s32)a | b) == 0) return r;
+    if (any) { if (*a == 0) return r; }
+    return func_0003BF60(a, b, p3, p4, p5, p6, p7);
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039A74);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039AC8);
