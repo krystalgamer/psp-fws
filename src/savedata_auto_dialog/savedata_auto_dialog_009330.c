@@ -38,7 +38,25 @@ s32 func_00012C78(const char *path, u32 size) {
     return -1;
 }
 
+#if FW_VERSION == 100
+extern const char *D_00020990;
+extern "C" s32 func_00012CCC(void *arg0, const char *arg1, void *arg2) {
+    char *p = 0;
+    s32 n = 0;
+    if (__builtin_expect(func_00009278(arg0, D_00020990, (void **)&p, &n) != 0, 0) || p == 0) {
+        return 0x80083007;
+    }
+    for (s32 i = 0; i < 99; i++) {
+        if (p[i * 32] == arg1[0] && sce_paf_private_strcmp(&p[i * 32], arg1) == 0) {
+            sce_paf_private_memcpy(arg2, &p[i * 32], 32);
+            return 0;
+        }
+    }
+    return 0x8008300C;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_009330", func_00012CCC);
+#endif
 
 s32 func_0000935C(const char *a, const char *b, s32 len) {
     char buf[0xE0];
