@@ -2083,7 +2083,48 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00003C2C);
 #endif
 
 #if FW_VERSION < 103
+#if FW_VERSION == 100
+int func_00003AA8(SceHttpReq *req) {
+    u8 buf[0x80];
+    int ret = 0;
+
+    if (req->unk14 == 2)
+        return 0;
+    if (req->has_content_length == 1) {
+        SceULong64 rem = req->content_length - req->total_body_recv;
+        while (rem != 0) {
+            if (rem < 0x80)
+                ret = func_000060F8(req, buf, (SceSize)rem, 0);
+            else
+                ret = func_000060F8(req, buf, 0x80, 0);
+            if (ret < 0)
+                goto end;
+            if (ret == 0) {
+                ret = 0x80431064;
+                goto end;
+            }
+            rem -= ret;
+        }
+        if (req->redirect_con != NULL) {
+            req->redirect_con->pipeline_counter--;
+            req->redirect_con->pipeline_current_id = req->pipeline_next;
+        } else {
+            req->connection->pipeline_counter--;
+            req->connection->pipeline_current_id = req->pipeline_next;
+        }
+        goto end;
+    }
+    do {
+        ret = func_000060F8(req, buf, 0x80, 0);
+        if (ret < 0)
+            return 0;
+    } while (ret != 0);
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00003AA8);
+#endif
 #endif
 
 #if FW_VERSION < 150
