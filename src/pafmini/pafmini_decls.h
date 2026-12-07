@@ -3298,7 +3298,11 @@ public:
 #else
     psjsstring ToString() const;
 #endif
+#if FW_VERSION == 100
+    unsigned int ToUint32() const;
+#else
     void ToUint32() const;
+#endif
     void Assign(PSJSContext const&, PSJSValueImpl*);
     void SetPrototype(PSJSValue const&);
     void IsSubClass(unsigned short const*) const;
@@ -8528,7 +8532,7 @@ void func_0002A3D8(void *, void *);
 void func_0002BEAC_v100(int *, int);
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
-void func_0002F2D0(u8 *, s32);
+void func_0002F2D0(u8 *, s32, float);
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
 extern const unsigned short D_000FF280[];
