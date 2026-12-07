@@ -176,7 +176,54 @@ void func_00041A98_s(R_41A98 *o) {
     }
 }
 
+#if FW_VERSION == 100
+struct Param599A0 {
+    float f0;
+    u8 pad4[0x10];
+    u16 f14;
+    u16 f16;
+    u16 f18;
+    u16 f1A;
+    u8 pad1C[0x8C];
+};
+
+struct Obj599A0 {
+    u8 pad0[8];
+    u16 f8;
+    u16 fA;
+};
+
+extern "C" s32 func_0009EF90(s32, void *, s32 *);
+
+extern "C" s32 func_000599A0(Obj599A0 *self, s32 mode, float f) {
+    Param599A0 p;
+    s32 out;
+
+    if (*(u8 *) &D_0010ED38 == 0) {
+        s32 r = 0x10000;
+        if (mode == 0) {
+            r = 0x10001;
+        }
+        return r;
+    }
+    if (mode == 1) {
+        return 0;
+    }
+    sce_paf_private_memset(&p, 0, sizeof(p));
+    p.f0 = f;
+    p.f14 = self->f8;
+    p.f16 = self->fA;
+    p.f18 = 0;
+    p.f1A = 2;
+    s32 r = func_0009EF90(D_000E1EBC, &p, &out);
+    if (r >= 0 && out == 0) {
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_000599A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059A5C);
 
