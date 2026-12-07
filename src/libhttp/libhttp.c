@@ -2582,7 +2582,79 @@ int InsertNewHttpReq(SceHttpReq *new_request) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+int CopyHttpTmpl(const SceHttpTmpl *src, SceHttpTmpl *dst) {
+    int ret;
+
+    if (dst == NULL || src == NULL) {
+        ret = 0x804311FE;
+        goto err;
+    }
+    memset(dst, 0, sizeof(SceHttpTmpl));
+    dst->id = src->id;
+    dst->http_ver = src->http_ver;
+    dst->use_netcnf = src->use_netcnf;
+    dst->resolver_timeo = src->resolver_timeo;
+    dst->resolver_retry = src->resolver_retry;
+    dst->keep_alive = src->keep_alive;
+    dst->redirect = src->redirect;
+    dst->cache = src->cache;
+    dst->cookie = src->cookie;
+    dst->auth = src->auth;
+    dst->connect_timeo = src->connect_timeo;
+    dst->receive_timeo = src->receive_timeo;
+    dst->send_timeo = src->send_timeo;
+    dst->unk24 = src->unk24;
+    dst->unk28 = src->unk28;
+    *(void **)((u8 *)dst + 0x68) = NULL;
+    *(void **)((u8 *)dst + 0x6C) = NULL;
+    dst->unk2C = src->unk2C;
+    dst->proxy_status = src->proxy_status;
+    dst->proxy_port = src->proxy_port;
+    dst->password_cb = src->password_cb;
+    dst->unk58 = src->unk58;
+    dst->unk5C = src->unk5C;
+    if (src->proxy_host != NULL) {
+        dst->proxy_host = _sceHttpMallocInternal(func_0000BE38(src->proxy_host) + 1);
+        if (dst->proxy_host == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        func_0000C0DC(dst->proxy_host, src->proxy_host);
+    }
+    if (src->username != NULL && src->username[0] != '\0') {
+        dst->username = _sceHttpMallocInternal(func_0000BE38(src->username) + 1);
+        if (dst->username == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        func_0000C0DC(dst->username, src->username);
+    }
+    if (src->password != NULL && src->password[0] != '\0') {
+        dst->password = _sceHttpMallocInternal(func_0000BE38(src->password) + 1);
+        if (dst->password == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        func_0000C0DC(dst->password, src->password);
+    }
+    ret = CopyHttpHeaderList(&dst->header_list, src->header_list);
+    if (ret < 0)
+        goto err;
+    return 0;
+err:
+    FreeHttpHederList(dst->header_list);
+    if (dst->proxy_host != NULL)
+        _sceHttpFreeInternal(dst->proxy_host);
+    if (dst->username != NULL)
+        _sceHttpFreeInternal(dst->username);
+    if (dst->password != NULL)
+        _sceHttpFreeInternal(dst->password);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", CopyHttpTmpl);
+#endif
 
 int CopyHttpHeaderList(_SceHttpReqHeaderList **out, const _SceHttpReqHeaderList *src) {
     _SceHttpReqHeaderList *head;
