@@ -462,7 +462,29 @@ void func_0007B5D8(V7B5D8 *a, void **x) {
     a->n++;
 }
 
-INCLUDE_ASM("nonmatchings/paf_077EBC", func_0007B64C);
+struct Elem_7B64C {
+    void *a;
+    void *b;
+    void *c;
+};
+
+struct Vec_7B64C {
+    Elem_7B64C *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0007B64C(Vec_7B64C *self, const Vec_7B64C *o) {
+    self->data = (Elem_7B64C *) sce_paf_private_malloc2(o->cap * sizeof(Elem_7B64C));
+    self->size = o->size;
+    self->cap = o->cap;
+    for (s32 i = 0; i < self->size; i++) {
+        Elem_7B64C *p = &self->data[i];
+        if (p != 0) {
+            *p = o->data[i];
+        }
+    }
+}
 
 extern "C" void func_0007B6E8(Vec12_D4E20 *a, s32 n) {
     typedef V12_D4E20 T;

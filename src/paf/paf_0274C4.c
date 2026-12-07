@@ -2015,4 +2015,63 @@ extern "C" s32 func_0002CF00(s32 arg0, s32 *key) {
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CF00);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_00031E44(const u16 *, const u16 *);
+
+struct HashNode_2CF30 {
+    HashNode_2CF30 *prev;
+    HashNode_2CF30 *next;
+    const u16 *key;
+    s32 val;
+    u32 hash;
+};
+
+struct HashTable_2CF30 {
+    HashNode_2CF30 **buckets;
+    u32 bucket_count;
+    s32 count;
+};
+
+struct HashFn_2CF30 {
+    ~HashFn_2CF30() {}
+    inline u32 operator()(const u16 *s) const {
+        u32 h = 0;
+        while (*s != 0) {
+            h = (h << 1) ^ *s++;
+        }
+        return h;
+    }
+};
+
+struct HashEq_2CF30 {
+    ~HashEq_2CF30() {}
+    inline s32 operator()(const u16 *a, const u16 *b) const {
+        if (*a == *b) {
+            return func_00031E44(a, b) == 0;
+        }
+        return 0;
+    }
+};
+
+struct HashKey_2CF30 {
+    const u16 *s;
+};
+
+extern "C" s32 func_0002CF30(M2C_UNK table_, M2C_UNK key_) {
+    HashTable_2CF30 *table = (HashTable_2CF30 *) table_;
+    const HashKey_2CF30 &key = *(const HashKey_2CF30 *) key_;
+    HashFn_2CF30 hashFn;
+    HashEq_2CF30 eq;
+    u32 h = hashFn(key.s);
+    HashNode_2CF30 *n = 0;
+    if (table->buckets != 0) {
+        n = table->buckets[h % table->bucket_count];
+        while (n != 0 && !eq(n->key, key.s)) {
+            n = n->next;
+        }
+    }
+    return (s32) n;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002CF30);
+#endif

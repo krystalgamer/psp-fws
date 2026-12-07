@@ -450,7 +450,54 @@ void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1) {
     arg0->unk4 = (s32) (var_a2 + 1);
 }
 
+#if FW_VERSION == 100
+struct VStr_B9864 {
+    void *buf;
+    s32 len;
+    s32 pad;
+    VStr_B9864(const VStr_B9864 &o) : buf(&D_001ABCF0), len(0) {
+        func_00002AE4((s32)this, (s32)&o);
+    }
+    ~VStr_B9864() {
+        ((void(*)(void *))func_00001DB4)(this);
+    }
+};
+
+struct Vec_B9864 {
+    VStr_B9864 *d;
+    int n;
+    int cap;
+};
+
+extern "C" s32 func_000B9864(s32 a_, s32 n) {
+    Vec_B9864 *a = (Vec_B9864 *) a_;
+    typedef VStr_B9864 T;
+    if (a->d == 0) {
+        a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+    } else {
+        T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        for (int i = 0; i < a->n; i++) {
+            T *src = &a->d[i];
+            T *p = &nd[i];
+            if (p != 0) {
+                new (p) T(*src);
+            }
+        }
+        for (int i = 0; i < a->n; i++) {
+            a->d[i].~T();
+        }
+        {
+            T *old = a->d;
+            sce_paf_private_free2(old);
+        }
+        a->d = nd;
+        a->cap = n;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B9864);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0B8224", sceFontNewLib);
