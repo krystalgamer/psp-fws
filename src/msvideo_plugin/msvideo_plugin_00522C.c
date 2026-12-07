@@ -3667,7 +3667,32 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E7B0);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Alloc_E828 {};
+struct Arr_E828 {
+    s32 a, b, c, d;
+    Arr_E828(const Alloc_E828 &al = Alloc_E828()) {
+        ((void (*)(void *, const void *))func_0000F1FC)(this, &al);
+    }
+    ~Arr_E828() {
+        ((Arr_0000F1BC *) this)->~Arr_0000F1BC();
+    }
+};
+
+extern "C" void func_0000E828(s32 n) {
+    if (D_000663F0 != 0) {
+        delete[] (Arr_E828 *) D_000663F0;
+        D_000663F0 = 0;
+        D_000663F4 = 0;
+    }
+    if (n > 0) {
+        D_000663F0 = (s32) new Arr_E828[n + 1];
+        D_000663F4 = n;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E828);
+#endif
 #endif
 
 #if FW_VERSION == 100
