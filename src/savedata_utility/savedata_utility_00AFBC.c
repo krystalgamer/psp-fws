@@ -199,7 +199,55 @@ void func_0000B3C8(void *arg0) {
     }
 }
 
+#if FW_VERSION == 100
+struct Val20 {
+    s32 a, b, c, d, e;
+};
+struct Node20 {
+    Node20 *prev;
+    Node20 *next;
+    Val20 val;
+};
+struct List20Iter {
+    Node20 *p;
+    List20Iter() : p(0) {}
+    List20Iter(Node20 *q) : p(q) {}
+    List20Iter(const List20Iter &o) : p(o.p) {}
+    List20Iter operator++(int) {
+        List20Iter tmp(*this);
+        p = p->next;
+        return tmp;
+    }
+    Val20 &operator*() const { return p->val; }
+    bool operator!=(const List20Iter &o) const { return p != o.p; }
+};
+struct List20 {
+    Node20 *head;
+    unsigned long size;
+    List20Iter begin() const { return List20Iter(head->next); }
+    List20Iter end() const { return List20Iter(head); }
+    static inline Node20 *createNode(const Val20 &v) {
+        Node20 *n = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
+        Val20 *p = &n->val;
+        if (p != 0) {
+            *p = v;
+        }
+        return n;
+    }
+};
+void func_00012E6C(void *a0, void *a1) {
+    List20 *l = (List20 *) a0;
+    const Val20 *v = (const Val20 *) a1;
+    Node20 *n = List20::createNode(*v);
+    l->size++;
+    n->prev = l->head->prev;
+    n->next = l->head;
+    l->head->prev->next = n;
+    l->head->prev = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00012E6C);
+#endif
 
 #if FW_VERSION == 100
 void func_00012F78(void *arg0, const SuCb12 *e) {
@@ -247,9 +295,68 @@ s32 func_0001300C(s32 a0, s32 n) {
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001300C);
 #endif
 
+#if FW_VERSION == 100
+void func_0001311C(void *a0, const void *a1) {
+    List20 *dst = (List20 *) a0;
+    const List20 *src = (const List20 *) a1;
+    dst->size = src->size;
+    Node20 *h = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
+    dst->head = h;
+    Node20 *cur = h;
+    List20Iter it;
+    for (it = src->begin(); it != src->end(); it++) {
+        Node20 *n = List20::createNode(*it);
+        cur->next = n;
+        n->prev = cur;
+        cur = n;
+    }
+    cur->next = dst->head;
+    dst->head->prev = cur;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0001311C);
+#endif
 
+#if FW_VERSION == 100
+struct Elem12Ptr {
+    void *a;
+    void *b;
+    void *c;
+    ~Elem12Ptr() {}
+};
+struct Vec12Ptr {
+    Elem12Ptr *data;
+    s32 count;
+    s32 capacity;
+};
+void func_0000B734(Vec12 *a0, s32 n) {
+    Vec12Ptr *a = (Vec12Ptr *) a0;
+    if (a->data == 0) {
+        a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
+        a->capacity = n;
+        return;
+    }
+    Elem12Ptr *nd = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
+    for (s32 i = 0; i < a->count; i++) {
+        Elem12Ptr *src = &a->data[i];
+        Elem12Ptr *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        a->data[i].~Elem12Ptr();
+    }
+    {
+        Elem12Ptr *old = a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000B734);
+#endif
 
 void func_0000B818(void) {
     sce_paf_private_malloc();
