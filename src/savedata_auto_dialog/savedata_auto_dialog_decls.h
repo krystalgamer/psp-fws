@@ -26,6 +26,18 @@ public:
 #ifdef __cplusplus
 extern "C++" {
 namespace paf {
+class PhEvent {
+public:
+    PhEvent();
+    virtual ~PhEvent() {}
+    u32 type;
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
 class PhSRender {
 public:
     int SetStyle(int id, int value);
@@ -1973,7 +1985,11 @@ void func_00008AA4(s32 **arg0);
 void func_00008D0C(M2C_UNK **arg0);
 void func_00008D1C(M2C_UNK **arg0);
 void func_00008D2C(s32 **arg0);
+#if FW_VERSION == 100
+s32 func_00008D54(s32 a, s32 b, s32 c);
+#else
 void func_00008D54(s32 a, s32 b, s32 c);
+#endif
 #if FW_VERSION == 100
 s32 func_00008E48(void *arg0, u32 arg1);
 #endif
@@ -2715,7 +2731,11 @@ extern "C" s32 func_00012928(void *self, u8 *buf);
 extern "C" s32 func_000007A0(s32 a, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
 extern "C" void func_00002EE4(s32 a, s32 b, s32 c);
+#if FW_VERSION == 100
+extern "C" void func_0000C1B0(s32 arg0, void *arg1, s32 arg2, s32 arg3);
+#else
 extern "C" void func_0000C1B0(void);
+#endif
 extern "C" void func_0000B084(void *w, s32 job, s32 n);
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" s32 func_0000AD8C(void);

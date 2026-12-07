@@ -36,5 +36,42 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00019DE0);
+s32 func_00019DE0(s32 a0) {
+    void *arg0 = (void *)a0;
+    char path[0x100];
+    s32 ret;
+    s32 fd;
+    if (arg0 == NULL) {
+        return (s32)0x80082007;
+    }
+    sce_paf_private_sprintf(path, D_000254E4, (char *)arg0 + 0xC, "PARAM.SFO");
+    ret = func_000189DC(path);
+    if (ret == 1) {
+        func_000145FC(arg0);
+        return 0;
+    }
+    if (__builtin_expect(func_00014468(arg0) < 0, 0)) {
+        ret = (s32)0x8008200D;
+        goto fail;
+    }
+    fd = sceIoOpen(path, 0x202, 0x1FF);
+    if (fd < 0) {
+        ret = fd;
+        goto fail;
+    }
+    ret = sceIoWrite(fd, M2C_FIELD(arg0, void **, 0), M2C_FIELD(arg0, s32 *, 4));
+    if (ret < 0) {
+        sceIoClose(fd);
+        goto fail;
+    }
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        goto fail;
+    }
+    func_000145FC(arg0);
+    return 0;
+fail:
+    func_000145FC(arg0);
+    return ret;
+}
 #endif

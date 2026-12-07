@@ -12,6 +12,22 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
+extern "C++" {
+namespace paf {
+class PhEvent {
+public:
+    PhEvent();
+    virtual ~PhEvent() {}
+    u32 type;
+    u32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+};
+}
+}
 namespace vsh {
 class FixedAlloc {
 public:
@@ -3375,6 +3391,10 @@ extern "C" s32 func_00006614(void *self, s32 job);
 
 #endif
 extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key);
+#if FW_VERSION == 100
+extern "C" void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3);
+#else
 extern "C" void func_0000CDFC(void);
+#endif
 extern "C" void func_0000E554(void *w, s32 job, s32 n);
 extern "C" void InputDevice_PspPad_Lock(void);

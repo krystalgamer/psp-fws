@@ -70,7 +70,44 @@ s32 func_0000BD50(void *o, s32 job) {
     return 0;
 }
 
+#if FW_VERSION == 100
+void func_0000BDD0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    if (arg1 == NULL) {
+        return;
+    }
+    func_00012714(M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x18), arg2, 3);
+    if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
+        _ZN14Class_000251605ResetEv(arg1);
+        M2C_FIELD(arg1, s32 *, 0x14) = -1;
+        return;
+    }
+    if (arg0 == 0) {
+        void *w = M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x38);
+        s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
+        s32 sel = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+        if (cur == sel) {
+            if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
+                if (arg3 == 0) {
+                    func_0000B978(arg1, 8);
+                    return;
+                }
+                if (arg3 == -1) {
+                    _ZN14Class_000251605ResetEv(arg1);
+                }
+            }
+            func_0000B978(arg1, 0x10);
+            return;
+        }
+    }
+    if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
+        _ZN14Class_000251605ResetEv(arg1);
+        return;
+    }
+    func_0000B978(arg1, 0x10);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BDD0);
+#endif
 
 #if FW_VERSION == 100
 s32 func_00013960(void *self, s32 arg1) {

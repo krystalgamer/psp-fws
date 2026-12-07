@@ -74,7 +74,40 @@ s32 func_0000C130(void *o, s32 job) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C1B0);
+void func_0000C1B0(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
+    if (arg1 == NULL) {
+        return;
+    }
+    func_0000B084(M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x18), arg2, 3);
+    if (M2C_FIELD(M2C_FIELD(arg1, void **, 4), u8 *, 0x51) != 0) {
+        func_0000BD48(arg1);
+        M2C_FIELD(arg1, s32 *, 0x14) = -1;
+        return;
+    }
+    if (arg0 == 0) {
+        void *w = M2C_FIELD(M2C_FIELD(arg1, void **, 4), void **, 0x38);
+        s32 cur = M2C_FIELD(arg1, s32 *, 0x10);
+        s32 sel = M2C_FIELD(w, s32 *, 0x330) != 0 ? M2C_FIELD(w, s32 *, 0x33C) : -1;
+        if (cur == sel) {
+            if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
+                if (arg3 == 0) {
+                    func_0000BD58(arg1, 8);
+                    return;
+                }
+                if (arg3 == -1) {
+                    func_0000BD48(arg1);
+                }
+            }
+            func_0000BD58(arg1, 0x10);
+            return;
+        }
+    }
+    if (M2C_FIELD(arg1, s32 *, 0x14) == -1) {
+        func_0000BD48(arg1);
+        return;
+    }
+    func_0000BD58(arg1, 0x10);
+}
 
 s32 func_0000C2A0(void *self, s32 unused) {
     void *p;

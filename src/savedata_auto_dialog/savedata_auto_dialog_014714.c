@@ -56,5 +56,47 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020610);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014714", func_0000A734);
+extern "C" {
+extern const char D_00020610[];
+s32 func_000150EC(void *arg0);
+}
+
+s32 func_0000A734(s32 a0) {
+    void *arg0 = (void *)a0;
+    char path[0x100];
+    s32 ret;
+    s32 fd;
+    if (arg0 == NULL) {
+        return (s32)0x80082007;
+    }
+    sce_paf_private_sprintf(path, D_00020610, (char *)arg0 + 0xC, "PARAM.SFO");
+    ret = func_00009330(path);
+    if (ret == 1) {
+        func_00015280(arg0);
+        return 0;
+    }
+    if (__builtin_expect(func_000150EC(arg0) < 0, 0)) {
+        ret = (s32)0x8008200D;
+        goto fail;
+    }
+    fd = sceIoOpen(path, 0x202, 0x1FF);
+    if (fd < 0) {
+        ret = fd;
+        goto fail;
+    }
+    ret = sceIoWrite(fd, M2C_FIELD(arg0, void **, 0), M2C_FIELD(arg0, s32 *, 4));
+    if (ret < 0) {
+        sceIoClose(fd);
+        goto fail;
+    }
+    ret = sceIoClose(fd);
+    if (ret < 0) {
+        goto fail;
+    }
+    func_00015280(arg0);
+    return 0;
+fail:
+    func_00015280(arg0);
+    return ret;
+}
 #endif

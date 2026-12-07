@@ -354,7 +354,33 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+s32 func_00009A10(s32 a0, s32 a1, s32 a2) {
+    u8 *arg0 = (u8 *)a0;
+    paf::PhWidget *arg1 = (paf::PhWidget *)a1;
+    void *arg2 = (void *)a2;
+    if (arg2 != NULL && arg1 != NULL) {
+        paf::PhEvent ev;
+        if (arg0[0x1D] & 1) {
+            ev.type = (ev.type & 0xFFFF0000) | 0x401;
+            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x5C)();
+            ev.unkC = r;
+            ev.unk10 = r;
+            func_00009C84(arg1, &ev, arg0);
+        }
+        if (arg0[0x1D] & 2) {
+            ev.type = (ev.type & 0xFFFF0000) | 0x400;
+            s32 r = M2C_FIELD(arg2, s32 (**)(void), 0x58)();
+            ev.unkC = r;
+            ev.unk10 = r;
+            func_00009C84(arg1, &ev, arg0);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009A10);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
@@ -997,7 +1023,29 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D718);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+struct SaveDirEntry {
+    char name[0x34];
+};
+s32 func_0000ABAC(s32 a, s32 b, const char *name) {
+    SaveDirEntry *arr = (SaveDirEntry *)a;
+    u32 i;
+    for (i = 0; i < (u32)b; i++) {
+        if (sce_paf_private_strcmp((s32)arr[i].name, (M2C_UNK *)name) == 0) {
+            i++;
+            break;
+        }
+    }
+    for (; i < (u32)b; i++) {
+        sce_paf_private_memcpy(&arr[i - 1], &arr[i], 0x20);
+    }
+    b--;
+    arr[b].name[0] = '\0';
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000ABAC);
+#endif
 
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
