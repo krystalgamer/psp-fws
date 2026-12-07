@@ -2624,7 +2624,45 @@ template <> void paf::SurfaceRCPtr<Rc_0000504C>::AddRef() {
     }
 }
 
+#if FW_VERSION == 100
+struct Elem506C {
+    void *a;
+    void *b;
+    void *c;
+    ~Elem506C() {}
+};
+struct Vec506C {
+    Elem506C *data;
+    s32 count;
+    s32 capacity;
+};
+extern "C" void func_0000506C(Vec506C *a, s32 n) {
+    if (a->data == 0) {
+        a->data = (Elem506C *) sce_paf_private_malloc2(n * sizeof(Elem506C));
+        a->capacity = n;
+        return;
+    }
+    Elem506C *nd = (Elem506C *) sce_paf_private_malloc2(n * sizeof(Elem506C));
+    for (s32 i = 0; i < a->count; i++) {
+        Elem506C *src = &a->data[i];
+        Elem506C *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        a->data[i].~Elem506C();
+    }
+    {
+        Elem506C *old = a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = nd;
+    a->capacity = n;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000506C);
+#endif
 #endif
 
 #if FW_VERSION >= 282

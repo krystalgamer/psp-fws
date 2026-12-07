@@ -2790,7 +2790,11 @@ void func_0000C50C(struct Unk_func_0000C50C_0 *arg0, s32 arg1);
 void func_0000C528(M2C_UNK **arg0);
 void func_0000C538(M2C_UNK **arg0);
 void func_0000C548(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void func_0000C760(s32, s32);
+#else
 s32 func_0000C760(s32, s32);
+#endif
 void func_0000C844(void);
 void func_0000C860(void);
 void func_0000C87C(void);
