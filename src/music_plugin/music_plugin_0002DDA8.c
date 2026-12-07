@@ -613,30 +613,7 @@ s32 func_0002F8D0(s32 arg0) {
     return 1;
 }
 
-extern "C" void func_00029D90(void);
-extern "C" s32 func_000268E4(s32, s32, s32, s32);
-extern s32 D_000617FC;
-extern s32 D_000617D8;
-extern s32 D_000617D4;
-extern char D_0005E18C[];
-extern "C" void func_00024D58(void *, s32, const char *, const char *);
-
-extern "C" s32 func_0002F904_v100(s32 arg0) __asm__("func_0002F904");
-
-extern "C" s32 func_0002F904_v100(s32 arg0) {
-    s32 bits;
-
-    func_00029C78(arg0);
-    func_00029D90();
-    func_000204EC(D_000617FC, 2);
-    func_00020564(&bits, D_000617F4, 0x300, 0x11, -1);
-    func_000268E4(0xC015, D_000617D8, 1, 0);
-    func_000268E4(0xC01E, D_000617D4, 1, 0);
-    if (func_0002EC9C() != 0) {
-        func_00024D58(D_0005E18C, 0x10B, "ms_au_code_disable", "msau_deallocate_codec() in ms_au_code_disable()");
-    }
-    return 0;
-}
+INCLUDE_ASM("nonmatchings/music_plugin_0002DDA8", func_0002F904);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002DDA8", D_0005E27C);
 
