@@ -1,4 +1,5 @@
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -15,8 +16,7 @@ struct RbNode_18768 {
     RbNode_18768 *right;
 };
 
-extern "C" void *func_00018768(void *x_) {
-    RbNode_18768 *x = (RbNode_18768 *) x_;
+extern "C" RbNode_18768 *func_00018768(RbNode_18768 *x) {
     if (x->right != 0) {
         RbNode_18768 *r = x->right;
         while (r->left != 0) {

@@ -1568,21 +1568,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00057818);
 #endif
 
 #if FW_VERSION == 100
-struct Elem_578B0 {
-    void *a;
-    void *b;
-    ~Elem_578B0() {}
-};
-
-struct Vec_578B0 {
-    Elem_578B0 *d;
-    int n;
-    int cap;
-};
-
-extern "C" void func_000578B0(V_7510 *a_, int n) {
-    Vec_578B0 *a = (Vec_578B0 *) a_;
-    typedef Elem_578B0 T;
+extern "C" void func_000578B0(V_7510 *a, int n) {
+    typedef E_7510 T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
@@ -2330,7 +2317,7 @@ s32 func_0005A984(s32 arg0) {
         s32 i = v->cnt - 1;
         if (i >= 0) {
             for (;;) {
-                func_0005AB94((s32)(d + i * 16));
+                func_0005AB94(d + i * 16);
                 if (--i < 0) {
                     d = v->data;
                     break;
@@ -2408,7 +2395,7 @@ struct V_ABD4 { E_ABD4 *d; int n; int cap; };
 extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x);
 
 extern "C" void func_0005ABD4(V_ABD4 *v, E_ABD4 *x) {
-    if (__builtin_expect(v->cap < v->n + 1, 1)) ((void(*)(V_ABD4 *,int))func_0005AE7C)(v, v->cap + 10);
+    if (__builtin_expect(v->cap < v->n + 1, 1)) func_0005AE7C(v, v->cap + 10);
     E_ABD4 *p = v->d + v->n;
     if (p) func_0005AC54(p, x);
     v->n = v->n + 1;
@@ -2439,14 +2426,14 @@ void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0) {
     s32 temp_v0;
     s32 temp_v1;
 
-    func_0005AB94((arg0->unk0 + (arg0->unk4 * 0x10)) - 0x10);
+    func_0005AB94((void *) ((arg0->unk0 + (arg0->unk4 * 0x10)) - 0x10));
     temp_v1 = arg0->unk4 - 1;
     temp_v0 = arg0->unk8;
     arg0->unk4 = temp_v1;
     if (temp_v1 >= (temp_v0 - 0x14)) {
 
     } else {
-        func_0005AE7C((s32) arg0, temp_v0 - 0xA);
+        func_0005AE7C(arg0, temp_v0 - 0xA);
     }
 }
 
@@ -2496,25 +2483,9 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0005AD94);
 #endif
 
 #if FW_VERSION == 100
-struct Elem_5AE7C {
-    s32 a, b, c, d;
-    Elem_5AE7C(const Elem_5AE7C &o) {
-        func_0005AC54(this, (s32) &o);
-    }
-    ~Elem_5AE7C() {
-        func_0005AB94(this);
-    }
-};
-
-struct Vec_5AE7C {
-    Elem_5AE7C *d;
-    int n;
-    int cap;
-};
-
-extern "C" void func_0005AE7C(s32 a_, s32 n) {
-    Vec_5AE7C *a = (Vec_5AE7C *) a_;
-    typedef Elem_5AE7C T;
+extern "C" void func_0005AE7C(void *av, int n) {
+    V_ABD4 *a = (V_ABD4 *) av;
+    typedef E_ABD4 T;
     if (a->d == 0) {
         a->d = (T *)sce_paf_private_malloc2(n * sizeof(T));
         a->cap = n;
@@ -2525,11 +2496,11 @@ extern "C" void func_0005AE7C(s32 a_, s32 n) {
         T *src = &a->d[i];
         T *p = &nd[i];
         if (p != 0) {
-            new (p) T(*src);
+            func_0005AC54(p, src);
         }
     }
     for (int i = 0; i < a->n; i++) {
-        a->d[i].~T();
+        func_0005AB94(&a->d[i]);
     }
     {
         T *old = a->d;
@@ -2849,7 +2820,7 @@ extern "C" void func_00075180(int *p) {
 }
 
 Class_00105610::~Class_00105610() {
-    func_0005AB94((s32) ((u8 *) this + 0x678));
+    func_0005AB94((u8 *) this + 0x678);
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0007527C);

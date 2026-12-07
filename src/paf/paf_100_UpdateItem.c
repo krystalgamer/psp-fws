@@ -148,7 +148,19 @@ void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_0009DE00);
+extern "C" void func_0009DE00(paf::PhXmList *self, float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = self->items->next;
+    for (i = 0; i < self->itemCount; i++) {
+        func_000F5838(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
+
+struct VT_FABDC { char pad[0xC4]; void (*f)(void *, s32, s32, vec4 *, float, float); };
+struct O_FABDC { VT_FABDC *vt; };
 
 void paf::PhXmList::ShowItems(float a, float b) {
     func_000FABDC(this, 1.0f, a, b);
@@ -158,7 +170,11 @@ void paf::PhXmList::HideItems(float a, float b) {
     func_000FABDC(this, 0.0f, a, b);
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_UpdateItem", func_000FABDC);
+extern "C" void func_000FABDC(void *self, float x, float a, float b) {
+    vec4 v(x, 0.0f, 0.0f, 1.0f);
+    O_FABDC *o = *(O_FABDC **)((char *)self + 0x354);
+    o->vt->f(o, 0x1000003, 4, &v, a, b);
+}
 
 #if FW_VERSION == 100
 void paf::PhXmList::IconMove(int i, vec4 const &v, float a, float b, bool rel) {

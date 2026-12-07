@@ -8,7 +8,68 @@
 #include "libhttp_decls.h"
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_0000C114(s32 s_arg, s32 end_arg, s32 base) {
+    const char *s = (const char *)s_arg;
+    char **endptr = (char **)end_arg;
+    s32 sign = 1;
+    s32 val = 0;
+
+    if (s == NULL)
+        return 0;
+    while (func_0000BB00(*s) & 8)
+        s++;
+    while (*s == '-') {
+        sign = -sign;
+        s++;
+    }
+    if (base < 2 || base > 36)
+        base = 0;
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+        case 'X':
+        case 'x':
+            if (base == 0 || base == 16) {
+                base = 16;
+                s++;
+            }
+            break;
+        case 'B':
+        case 'b':
+            if (base == 0 || base == 2) {
+                base = 2;
+                s++;
+            }
+            break;
+        default:
+            if (base == 0 || base == 8)
+                base = 8;
+            break;
+        }
+    } else if (func_0000BAA8(*s) == 'O') {
+        base = 8;
+        s++;
+    }
+    if (base == 0)
+        base = 10;
+    {
+        u32 d;
+        while ((d = func_0000C2F0(*s++)) <= (u32)base) {
+            if (val > 0x7FFFFFFF / base) {
+            }
+            val = val * base + d;
+        }
+    }
+    if (endptr == NULL)
+        goto done;
+    *endptr = (char *)(s - 1);
+done:
+    return val * sign;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp_strtol", func_0000C114);
+#endif
 
 int func_0000C2F0(int c) {
     char ch = c;

@@ -9467,13 +9467,8 @@ struct PafPtrArray { void *data; int count; };
 void func_000E1730(struct PafPtrArray *);
 void func_000E1880(struct Unk_func_000E1880_0 *arg0);
 void func_000E18EC(struct Unk_func_000E18EC_0 *arg0);
-#if FW_VERSION == 100
-void func_000E1930(s32, s32);
-void func_000E1A18(s32, s32);
-#else
-s32 func_000E1930(s32, s32);
-s32 func_000E1A18(s32, s32);
-#endif
+void func_000E1930(void *, s32);
+void func_000E1A18(void *, s32);
 s32 func_000E1A30(void);
 void func_000E1AFC(void);
 s32 func_000E1B08(s32 arg0, s32 arg1);
@@ -11307,13 +11302,14 @@ extern u8 D_001759D4[];
 extern u8 D_001781CC[];
 extern u8 D_00174BE0[];
 extern void func_000DBB18(struct PafPtrArray *);
-extern void func_000DBF58(void *, s32);
+extern void func_000DBF58(void *, void *);
 extern void func_000C3C00(void);
 extern void func_000EF260(struct PafPtrArray *);
 extern void sceAtracReleaseAtracID(void);
 extern void func_00153164(void);
 extern void func_00152E8C(void);
 s32 _ZN3paf8PhWidget8SetStyleEiib(u8 *self, s32 id, s32 v, u8 b);
+s32 _ZN3paf8PhWidget10SetTextureERKNS_12SurfaceRCPtrINS_7SurfaceEEEi(u8 *self, s32 *tex, s32 id);
 
 extern char D_00199230[];
 extern u8 D_0017657C[];

@@ -71,25 +71,52 @@ extern "C" void func_000C8C9C(void **arg0) {
     a_sce_paf_private_free2(var_a0);
 }
 
-struct V12_C8D04 { s32 a, b, c; };
-struct V16_C8D04 { V12_C8D04 v; u8 d; u8 pad[3]; };
+struct V16_C8D04 {
+    int a, b, c;
+    bool d;
+    V16_C8D04() {}
+};
 struct Vec16_C8D04 { V16_C8D04 *data; s32 size; s32 cap; };
 extern "C" void func_000C8FF4(Vec16_C8D04 *, s32);
 
 extern "C" void func_000C8D04(Vec16_C8D04 *v, V16_C8D04 *e) {
-    if (v->cap < v->size + 1) {
+    if (__builtin_expect(v->cap < v->size + 1, 1)) {
         func_000C8FF4(v, v->cap + 10);
     }
 
     V16_C8D04 *p = v->data + v->size;
     if (p != 0) {
-        p->v = e->v;
-        p->d = e->d;
+        *p = *e;
     }
     v->size++;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000C8D98);
+struct It_C8D98 {
+    V16_C8D04 *p;
+    It_C8D98(V16_C8D04 *q) : p(q) {}
+    It_C8D98(const It_C8D98 &o) : p(o.p) {}
+    int operator-(const It_C8D98 &o) const { return p - o.p; }
+    It_C8D98 operator+(int n) const { return It_C8D98(p + n); }
+};
+
+extern "C" It_C8D98 func_000C8D98(Vec16_C8D04 *a, const It_C8D98 &first, const It_C8D98 &last) {
+    typedef V16_C8D04 T;
+    It_C8D98 b(a->data);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->size; i++) {
+        a->data[f + (i - l)] = a->data[i];
+    }
+    for (int i = a->size - n; i < a->size; i++) {
+        a->data[i].~T();
+    }
+    a->size -= n;
+    if (a->size < a->cap - 20) {
+        func_000C8FF4(a, a->cap - 10);
+    }
+    return It_C8D98(a->data) + f;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000C8EA0);
 
@@ -109,44 +136,30 @@ extern "C" void ***func_000C8F80(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
-struct Elem_C8FF4 {
-    s32 a;
-    s32 b;
-    s32 c;
-    bool d;
-    ~Elem_C8FF4() {}
-};
-
-struct Vec_C8FF4 {
-    Elem_C8FF4 *data;
-    s32 size;
-    s32 cap;
-};
-
-extern "C" void func_000C8FF4(Vec16_C8D04 *self_, s32 cap) {
-    Vec_C8FF4 *self = (Vec_C8FF4 *) self_;
-    if (self->data == 0) {
-        self->data = (Elem_C8FF4 *) sce_paf_private_malloc2(cap * sizeof(Elem_C8FF4));
-        self->cap = cap;
+extern "C" void func_000C8FF4(Vec16_C8D04 *a, s32 n) {
+    typedef V16_C8D04 T;
+    if (a->data == 0) {
+        a->data = (T *)sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
         return;
     }
-    Elem_C8FF4 *nd = (Elem_C8FF4 *) sce_paf_private_malloc2(cap * sizeof(Elem_C8FF4));
-    for (s32 i = 0; i < self->size; i++) {
-        Elem_C8FF4 *src = &self->data[i];
-        Elem_C8FF4 *p = &nd[i];
+    T *nd = (T *)sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->size; i++) {
+        T *src = &a->data[i];
+        T *p = &nd[i];
         if (p != 0) {
             *p = *src;
         }
     }
-    for (s32 i = 0; i < self->size; i++) {
-        self->data[i].~Elem_C8FF4();
+    for (int i = 0; i < a->size; i++) {
+        a->data[i].~T();
     }
     {
-        Elem_C8FF4 *old = self->data;
+        T *old = a->data;
         sce_paf_private_free2(old);
     }
-    self->data = nd;
-    self->cap = cap;
+    a->data = nd;
+    a->cap = n;
 }
 
 INCLUDE_RODATA("nonmatchings/paf_100_6FCA0", D_00199230);

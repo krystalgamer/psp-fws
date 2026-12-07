@@ -4819,7 +4819,88 @@ void func_00009E68(SceHttpsUnkGroup *g) {
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+int func_00009EE0(void *cookie) {
+    SceHttpsUnkGroup *cur = D_0000E0A0;
+    SceHttpsUnkGroup *prev = NULL;
+    SceHttpsUnkItem *prev_item = NULL;
+    int found = 0;
+    int ret = 0;
+
+    if (cookie == NULL)
+        return 0;
+    while (1) {
+        if (cur == NULL)
+            break;
+        if (func_0000BC98(cur->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]) == 0) {
+            found = 1;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+    }
+    if (found == 1) {
+        SceHttpsUnkItem *it;
+        if (cur->items == NULL) {
+            cur->items = (SceHttpsUnkItem *)cookie;
+            goto end;
+        }
+        it = cur->items;
+        while (it != NULL) {
+            SceHttpsUnkItem *c = (SceHttpsUnkItem *)cookie;
+            while (c != NULL) {
+                if (func_0000BC98((const char *)c->buf[0], (const char *)it->buf[0]) == 0) {
+                    SceHttpsUnkItem *del;
+                    if (prev_item == NULL)
+                        cur->items = it->next;
+                    else
+                        prev_item->next = it->next;
+                    del = it;
+                    it = it->next;
+                    func_00009DA0(del);
+                    _sceHttpFreeInternal(del);
+                    if (it == NULL)
+                        break;
+                }
+                c = c->next;
+            }
+            prev_item = it;
+            if (it == NULL)
+                goto set_head;
+            it = it->next;
+        }
+        prev_item->next = (SceHttpsUnkItem *)cookie;
+        goto end;
+set_head:
+        cur->items = (SceHttpsUnkItem *)cookie;
+    } else {
+        SceHttpsUnkGroup *g = _sceHttpMallocInternal(0x20);
+        if (g == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memset(g, 0, 0x20);
+        g->buf0C = _sceHttpMallocInternal(func_0000BE38((const char *)((SceHttpsUnkItem *)cookie)->buf[2]) + 1);
+        if (g->buf0C == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        func_0000C0DC(g->buf0C, (const char *)((SceHttpsUnkItem *)cookie)->buf[2]);
+        g->items = (SceHttpsUnkItem *)cookie;
+        g->prev = cur;
+        if (prev == NULL) {
+            D_0000E0A0 = g;
+        } else {
+            prev->next = g;
+            g->prev = prev;
+        }
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00009EE0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4971,7 +5052,127 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000080FC);
 INCLUDE_ASM("nonmatchings/libhttp", func_000087E8);
 #endif
 
+#if FW_VERSION == 100
+int sceHttpsInit(int ca_count, SceHttpsData **ca_list, SceHttpsData *client_cert, SceHttpsData *client_key) {
+    SceSize der_cap;
+    SceSize der_len;
+    const u8 *der_ptr;
+    void *bio = NULL;
+    int ret;
+    int i;
+    char *pem;
+    u8 *der;
+
+    if (D_0000E0A4 != 0) {
+        ret = 0x80431020;
+        goto err_end;
+    }
+
+    D_0000E0A8 = 0;
+    D_0000E0AC = NULL;
+    der_ptr = NULL;
+
+    if (ca_list != NULL && ca_count > 0) {
+        D_0000E0A8 = ca_count;
+        D_0000E0AC = _sceHttpMallocInternal(ca_count * sizeof(void *));
+        if (D_0000E0AC == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        memset(D_0000E0AC, 0, ca_count * sizeof(void *));
+        for (i = 0; i < ca_count; i++) {
+            void *cert;
+            pem = CRYPTO_malloc(ca_list[i]->size + 1);
+            if (pem == NULL) {
+                ret = 0x80431022;
+                goto err_end;
+            }
+            memcpy(pem, ca_list[i]->ptr, ca_list[i]->size);
+            pem[ca_list[i]->size] = '\0';
+            ret = func_0000B5C4(pem, NULL, &der_cap, 0);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der_ptr = CRYPTO_malloc(der_cap);
+            ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, der_cap);
+            if (ret < 0) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            der = (u8 *)der_ptr;
+            cert = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+            if (cert == NULL) {
+                ret = 0x80431075;
+                goto err_end;
+            }
+            CRYPTO_free(pem);
+            CRYPTO_free(der);
+            D_0000E0AC[i] = cert;
+        }
+        D_0000E0A8 = ca_count;
+    }
+
+    if (client_cert != NULL) {
+        pem = CRYPTO_malloc(client_cert->size + 1);
+        if (pem == NULL) {
+            ret = 0x80431022;
+            goto err_end;
+        }
+        memcpy(pem, client_cert->ptr, client_cert->size);
+        pem[client_cert->size] = '\0';
+        ret = func_0000B5C4(pem, NULL, &der_cap, 0);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der_ptr = CRYPTO_malloc(der_cap);
+        ret = func_0000B5C4(pem, (u8 *)der_ptr, &der_len, der_cap);
+        if (ret < 0) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        der = (u8 *)der_ptr;
+        D_0000E0B0 = SSLCERT_from_binary(NULL, &der_ptr, der_len);
+        if (D_0000E0B0 == NULL) {
+            ret = 0x80431075;
+            goto err_end;
+        }
+        CRYPTO_free(pem);
+        CRYPTO_free(der);
+    }
+
+    if (client_key != NULL) {
+        bio = BIO_new_mem();
+        if (bio == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+        for (i = 0; (SceSize)i < client_key->size; i++) {
+            BIO_printf(bio, "%c", client_key->ptr[i]);
+        }
+        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, D_0000DAEC, bio, NULL, NULL);
+        if (D_0000E0B4 == NULL) {
+            ret = 0x80431075;
+            goto err_bio;
+        }
+    }
+
+    D_0000E0A4 = 1;
+    if (bio != NULL)
+        BIO_free(bio);
+    return 0;
+
+err_bio:
+    if (bio != NULL)
+        BIO_free(bio);
+err_end:
+    sceHttpsEnd();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInit);
+#endif
 
 #if FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DAEC);

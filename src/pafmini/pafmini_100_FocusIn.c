@@ -148,7 +148,16 @@ void paf::PhXmList::SetItemAlpha(float alpha, float a, float b) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00087470);
+extern "C" void func_00087470(paf::PhXmList *self, float alpha, float a, float b) {
+    PafListIter<paf::PhXmItem *> it;
+    int i;
+
+    it.node = self->items->next;
+    for (i = 0; i < self->itemCount; i++) {
+        func_0006B418(*it, vec4(1.0f, 1.0f, 1.0f, alpha), a, b);
+        it++;
+    }
+}
 
 void paf::PhXmList::ShowItems(float a, float b) {
     func_000707BC(this, 1.0f, a, b);

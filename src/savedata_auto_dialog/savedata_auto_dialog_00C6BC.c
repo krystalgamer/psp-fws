@@ -902,7 +902,74 @@ void func_0000FD50(Class_00020098Ex *o)
     sce_paf_private_printf(D_00020068);
 }
 
+#if FW_VERSION == 100
+struct VirtFDE8 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual s32 vC();
+};
+
+struct NodeFDE8 {
+    NodeFDE8 *prev;
+    NodeFDE8 *next;
+    VirtFDE8 *val;
+};
+
+struct IterBaseFDE8 {
+    NodeFDE8 *p;
+    s32 pad[2];
+    IterBaseFDE8(NodeFDE8 *q) : p(q) {}
+    IterBaseFDE8(const IterBaseFDE8 &o) : p(o.p) {}
+    IterBaseFDE8 &operator=(const IterBaseFDE8 &o) { p = o.p; return *this; }
+};
+
+struct IterFDE8 : public IterBaseFDE8 {
+    IterFDE8(NodeFDE8 *q) : IterBaseFDE8(q) {}
+    bool operator!=(const IterFDE8 &o) const { return p != o.p; }
+    IterFDE8 operator++(int) { IterFDE8 t(*this); p = p->next; return t; }
+    VirtFDE8 *operator*() const { return p->val; }
+};
+
+struct ListFDE8 {
+    NodeFDE8 *head;
+    s32 count;
+    IterFDE8 begin() { return IterFDE8(head->next); }
+    IterFDE8 end() { return IterFDE8(head); }
+};
+
+struct Sub38_FDE8 {
+    u8 pad0[0x18];
+    void *unk18;
+};
+
+struct ObjFDE8 {
+    u8 pad0[0xC];
+    ListFDE8 list;
+    u8 pad14[0x24];
+    Sub38_FDE8 *unk38;
+};
+
+extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, void *a3_) {
+    ObjFDE8 *a3 = (ObjFDE8 *)a3_;
+    if (a3 == 0) {
+        a0->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000AFB8(a3->unk38->unk18) != 0) {
+        a0->KillTimerCB(0x70);
+        return;
+    }
+    s32 cnt = 0;
+    IterFDE8 it = a3->list.begin();
+    for (it = a3->list.begin(); it != a3->list.end(); it++) {
+        if ((*it)->vC() != 0) cnt++;
+    }
+    if (cnt == 0) {
+        a0->KillTimerCB(0x70);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FEA0);
 

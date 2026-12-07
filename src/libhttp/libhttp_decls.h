@@ -608,7 +608,7 @@ typedef struct SceHttpsUnkItem {
 } SceHttpsUnkItem;
 typedef struct SceHttpsUnkGroup {
     struct SceHttpsUnkGroup *next; /* 0x00 */
-    s32 unk04;
+    struct SceHttpsUnkGroup *prev; /* 0x04 */
     SceHttpsUnkItem *items; /* 0x08 */
     char *buf0C;            /* 0x0C domain */
 } SceHttpsUnkGroup;
@@ -657,6 +657,18 @@ typedef struct __attribute__((packed)) {
     u32 w;
     u16 h;
 } SceHttpStr6;
+typedef struct SceHttpsData {
+    char *ptr;
+    SceSize size;
+} SceHttpsData;
+
+extern const char D_0000DAEC[];
+void *BIO_new_mem(void);
+int BIO_printf(void *bio, const char *fmt, ...);
+void BIO_free(void *bio);
+void *PEM_ASN1_read_bio(void *d2i, const char *name, void *bio, void **x, void *cb);
+extern void d2i_PrivateKey(void);
+
 extern const SceHttpStr5 D_0000D754 __attribute__((aligned(4)));
 extern const SceHttpStr6 D_0000D75C __attribute__((aligned(4)));
 extern SceHttpGlobals D_0000DCCC;
