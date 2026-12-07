@@ -142,7 +142,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_000776C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_0005D81C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0005C8E8x", func_00077930);
+extern "C" s32 func_00077930(void *arg0, s32 id, s32 v);
+
+extern "C" s32 func_00077930(void *arg0, s32 id, s32 v) {
+    paf::PhWidget *self = (paf::PhWidget *) arg0;
+    if (id != 0xE)
+        return self->SetStyle(id, v);
+    *(s32 *)((char *)self + 0x360) = v;
+    M2C_FIELD(M2C_FIELD(arg0, void **, 0), M2C_UNK (**)(void *, M2C_UNK, M2C_UNK, s32), 0x7C)(arg0, 3, 0xE, (v & ~0xF0) | 0x30);
+    func_00060BA0(self);
+    func_00060D24(self);
+    return 0;
+}
 
 s32 func_0005D980(void *arg0, s32 id, float v) {
     paf::PhWidget *self = (paf::PhWidget *) arg0;
