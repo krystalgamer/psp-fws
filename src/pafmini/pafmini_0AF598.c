@@ -1093,7 +1093,19 @@ end:
     return ret;
 }
 
+#if FW_VERSION == 100
+void func_000B5E20(void) {
+    s16 pos;
+
+    func_000AF7DC((s32) &D_00137FA8, 4);
+    pos = 0;
+    while (pos < D_001348DC) {
+        pos = func_000B4B14(0, pos + *(s32 *) D_001348E0) + (u16) pos;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5E20);
+#endif
 
 void func_000B5EA8(u8 *arg0, u8 *arg1) {
     s16 i;
