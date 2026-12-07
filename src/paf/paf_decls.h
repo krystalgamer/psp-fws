@@ -1473,6 +1473,11 @@ public:
     void operator=(PSJSValueImpl*);
     void operator=(PSJSValue const&);
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
+#if FW_VERSION == 100
+    bool ToBool() const;
+    int ToInt32() const;
+    unsigned int ToUint32() const;
+#endif
     float ToFloat() const;
     psjsstring ToString() const;
     PSJSValue() {}
