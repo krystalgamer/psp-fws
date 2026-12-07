@@ -889,7 +889,37 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000010A0);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct Sub0ED0 {
+    u8 pad0[4];
+    u8 unk4;
+};
+
+struct Obj0ED0 {
+    u8 pad0[0x24];
+    Sub0ED0 *unk24;
+    s32 unk28;
+};
+
+extern "C" s32 func_00000ED0(s32 a0_, s32 a1) {
+    Obj0ED0 *a0 = (Obj0ED0 *)a0_;
+    if (a0 == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(a1) != 0) {
+        return -1;
+    }
+    if (a0->unk24->unk4 == 0) {
+        return 0x80101001;
+    }
+    if (Job_isCanceled(a1) != 0) {
+        return -1;
+    }
+    return func_00009F38(a0->unk28);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F54);
 #endif

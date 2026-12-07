@@ -157,7 +157,74 @@ void func_0001099C(Class_000227B8Ex *o)
     sce_paf_private_printf(D_00021270);
 }
 
+#if FW_VERSION == 100
+struct Virt12D94 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual s32 vC();
+};
+
+struct Node12D94 {
+    Node12D94 *prev;
+    Node12D94 *next;
+    Virt12D94 *val;
+};
+
+struct IterBase12D94 {
+    Node12D94 *p;
+    s32 pad[2];
+    IterBase12D94(Node12D94 *q) : p(q) {}
+    IterBase12D94(const IterBase12D94 &o) : p(o.p) {}
+    IterBase12D94 &operator=(const IterBase12D94 &o) { p = o.p; return *this; }
+};
+
+struct Iter12D94 : public IterBase12D94 {
+    Iter12D94(Node12D94 *q) : IterBase12D94(q) {}
+    bool operator!=(const Iter12D94 &o) const { return p != o.p; }
+    Iter12D94 operator++(int) { Iter12D94 t(*this); p = p->next; return t; }
+    Virt12D94 *operator*() const { return p->val; }
+};
+
+struct List12D94 {
+    Node12D94 *head;
+    s32 count;
+    Iter12D94 begin() { return Iter12D94(head->next); }
+    Iter12D94 end() { return Iter12D94(head); }
+};
+
+struct Sub38_12D94 {
+    u8 pad0[0x18];
+    s32 unk18;
+};
+
+struct Obj12D94 {
+    u8 pad0[0xC];
+    List12D94 list;
+    u8 pad14[0x24];
+    Sub38_12D94 *unk38;
+};
+
+extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, void *a3_) {
+    Obj12D94 *a3 = (Obj12D94 *)a3_;
+    if (a3 == 0) {
+        a0->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000BC04(a3->unk38->unk18) != 0) {
+        a0->KillTimerCB(0x70);
+        return;
+    }
+    s32 cnt = 0;
+    Iter12D94 it = a3->list.begin();
+    for (it = a3->list.begin(); it != a3->list.end(); it++) {
+        if ((*it)->vC() != 0) cnt++;
+    }
+    if (cnt == 0) {
+        a0->KillTimerCB(0x70);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012D94);
+#endif
 
 void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg) {
     ((paf::PhWidget *) w)->SetInterval(0x70, 16.0f, func_00012D94, (void *) arg);
