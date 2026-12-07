@@ -5168,7 +5168,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A298);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0002A35C(void *t, const char *s) { void *r = ((void *(*)(void *,const char *))func_0002A298)(t, s); if (r) func_0002A3D8(t, r); }
+extern "C" void func_0002A35C(void *t, const char *s) { void *r = func_0002A298(t, s); if (r) func_0002A3D8(t, r); }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5463,7 +5463,7 @@ extern "C" void func_0002B598(s32 *a0);
 
 extern "C" void func_0002B598(s32 *a0) {
     s32 p;
-    ((void(*)(s32))func_00012DC4)((s32) (a0 + 2));
+    func_00012DC4((s32) (a0 + 2));
     p = a0[5];
     if (p != 0) ((PSJSValueImpl *)((void *) p))->DecRef();
     a0[5] = 0;
