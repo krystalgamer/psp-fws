@@ -135,6 +135,8 @@ segments:
       - [0xEFB50, c, pafmini_100_math]
       - [0xEFF44, c, pafmini_100_libc2]
       - [0xF051C, c, pafmini_100_stdio]
+      - [0xF0634, c, pafmini_100_fwrite]
+      - [0xF06C0, c, pafmini_100_stdio4]
       - [0xF08E4, c, pafmini_100_stdio2]
       - [0xF0904, c, pafmini_100_stdio3]
       - [0xF0948, c, pafmini_100_ftell]
