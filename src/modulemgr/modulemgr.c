@@ -2076,7 +2076,120 @@ s32 StartModule(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, v
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00001D78(SceModuleMgrParam *modParams, SceModule *mod, s32 mode, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus) {
+    SceKernelThreadOptParam opt;
+    s32 ret = 0;
+    u32 gp;
+    void *entry;
+
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    switch ((u32)(mod->status & 0xF)) {
+    case 2:
+        Kprintf("modulemgr.c:%s:Module not started\n", "StopModule");
+        return 0x80020001;
+    case 5:
+        break;
+    case 6:
+        Kprintf("modulemgr.c:%s:MCB_STATUS_STOPPING --- failed\n", "StopModule");
+        return 0x8002013F;
+    case 7:
+        Kprintf("modulemgr.c:%s:MCB_STATUS_STOPPED --- failed\n", "StopModule");
+        return 0x80020135;
+    default:
+        Kprintf("modulemgr.c:%s:Unknown status 0x%x\n", "StopModule", mod->status & 0xF);
+        return 0x80020001;
+    }
+
+    entry = mod->moduleStop;
+    if ((s32)entry != -1) {
+        s32 prio;
+        SceSize stack;
+        u32 attr;
+        const char *name;
+
+        if (modParams->threadPriority != 0) {
+            prio = modParams->threadPriority;
+        } else if (mod->moduleStopThreadPriority != -1) {
+            prio = mod->moduleStopThreadPriority;
+        } else {
+            prio = 0x20;
+        }
+        if (modParams->stackSize != 0) {
+            stack = modParams->stackSize;
+        } else if (mod->moduleStopThreadStacksize != (SceSize)-1) {
+            stack = mod->moduleStopThreadStacksize;
+        } else {
+            stack = 0;
+        }
+        if (modParams->threadAttr != 0) {
+            attr = modParams->threadAttr;
+        } else if (mod->moduleStopThreadAttr != (u32)-1) {
+            attr = mod->moduleStopThreadAttr;
+        } else {
+            attr = 0;
+        }
+
+        if (mod->status & 0x100) {
+            name = "SceKernelModmgrUserStart";
+            if (stack == 0)
+                stack = 0x40000;
+            attr |= 0x80000000;
+        } else {
+            name = "SceKernelModmgrKernelStart";
+            if (stack == 0)
+                stack = 0x1000;
+        }
+
+        opt.size = sizeof(SceKernelThreadOptParam);
+        if (modParams->threadMpIdStack == 0) {
+            opt.stackMpid = 0;
+        } else {
+            opt.stackMpid = mod->mpIdData;
+        }
+
+        __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+        mod->userModThid = sceKernelCreateThread(name, entry, prio, stack, attr, &opt);
+        __asm__ volatile("move $28, %0" : : "r"(gp));
+
+        if (mod->userModThid < 0) {
+            Kprintf(D_00005018, "StopModule", mod->userModThid);
+            return mod->userModThid;
+        }
+
+        modMgrCB.userThreadId = mod->userModThid;
+        mod->status = ((mod->status >> 4) << 4) | 6;
+        if (sceKernelStartThread(mod->userModThid, argSize, argp) == 0) {
+            ret = sceKernelWaitThreadEnd(mod->userModThid, NULL);
+        }
+        modMgrCB.userThreadId = -1;
+        sceKernelDeleteThread(mod->userModThid);
+        mod->userModThid = -1;
+        sceKernelChangeThreadPriority(0, 0x20);
+        if (pStatus != NULL) {
+            *pStatus = ret;
+        }
+        if (ret != 0) {
+            if (ret == 1) {
+                ret = 0x80020136;
+            }
+            mod->status = ((mod->status >> 4) << 4) | 5;
+            return ret;
+        }
+    }
+
+    ret = EpilogueModule(mod);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:EpilogueModule failed 0x%08x\n", "StopModule", ret);
+        mod->status = ((mod->status >> 4) << 4) | 5;
+        return ret;
+    }
+    mod->status = ((mod->status >> 4) << 4) | 7;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/modulemgr", func_00001D78);
+#endif
 #endif
 
 #if FW_VERSION == 102
