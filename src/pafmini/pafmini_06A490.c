@@ -854,36 +854,36 @@ extern "C" int func_0006C5C8(char *self, char *ev) {
             n = *(s32 *) (self + 0x330);
             if (n > 0) {
                 if ((fl >> 8) & 0x80) break;
-                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80006, 0, ev);
+                func_000719FC(self, 0x80006, 0, ev);
                 n = *(s32 *) (self + 0x330);
             }
             idx = -1;
             if (n != 0) idx = *(s32 *) (self + 0x33C);
-            ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80001, idx, ev);
+            func_000719FC(self, 0x80001, idx, ev);
             break;
         case 1:
             if (*(s32 *) (self + 0x33C) > 0) {
-                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80007, 0, ev);
+                func_000719FC(self, 0x80007, 0, ev);
             }
             ((paf::PhXmList *)(self))->ScrollUp(D_001067F8, (paf::PhEvent *)(ev));
             break;
         case 2:
             if (*(s32 *) (self + 0x33C) < *(s32 *) (self + 0x330) - 1) {
-                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80007, 0, ev);
+                func_000719FC(self, 0x80007, 0, ev);
             }
             ((paf::PhXmList *)(self))->ScrollDown(D_001067F8, (paf::PhEvent *)(ev));
             break;
         case 27:
             if (*(s32 *) (self + 0x330) > 0) {
                 if ((fl >> 8) & 0x80) break;
-                ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80008, 0, ev);
+                func_000719FC(self, 0x80008, 0, ev);
             }
             break;
         case 28:
             if ((fl >> 8) & 0x80) break;
             idx = -1;
             if (*(s32 *) (self + 0x330) != 0) idx = *(s32 *) (self + 0x33C);
-            ((void(*)(void *,int,int,void *))func_000719FC)(self, 0x80002, idx, ev);
+            func_000719FC(self, 0x80002, idx, ev);
             break;
         case 0: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
         case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22:

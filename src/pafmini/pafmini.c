@@ -996,8 +996,8 @@ void memset(void) {
     sce_paf_private_memset();
 }
 
-void memcmp(void) {
-    sce_paf_private_memcmp();
+int memcmp(const void *a, const void *b, s32 n) {
+    return sce_paf_private_memcmp(a, b, n);
 }
 
 void floorf(void) {

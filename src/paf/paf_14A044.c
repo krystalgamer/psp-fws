@@ -818,7 +818,7 @@ INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memset);
 
 #if FW_VERSION == 100
 extern "C" void func_0010AB00(void);
-void func_0010AB00(void) { sce_paf_private_memcmp(); }
+s32 func_0010AB00(const void *a, const void *b, s32 n) { return sce_paf_private_memcmp(a, b, n); }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", func_0010AB00);
 #endif

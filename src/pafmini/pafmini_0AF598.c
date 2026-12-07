@@ -352,7 +352,7 @@ s32 func_000B0A08_v100(u8 *src, s16 n, u8 *dst, s16 max, s16 mode) {
             i++;
             c = src[i];
             t = t + c;
-            t = ((s32(*)(u16))func_000DAA94)(t);
+            t = func_000DAA94(t);
             t = func_000D3E5C(t);
             if (t == -1) {
                 if (mode == 0) return -1;
@@ -1418,7 +1418,7 @@ void func_000B7434(void) {
     D_00137FAF = 0;
     for (i = 0xB1; i < 0xDD; i++) {
         (*(u8*)D_00137FAE) = i;
-        if (((s32(*)(s32,u8 *))func_000DD38C)(2, &(*(u8*)D_00137FAE)) == 1) {
+        if (func_000DD38C(2, &(*(u8*)D_00137FAE)) == 1) {
             ((void(*)(s32,s32))func_000B5EA8)((s32)&(*(u8*)&D_00137FA8), (s32)&((s32*)D_00106A98)[0x8C + i]);
         }
         for (j = 0; j < D_00138158; j++) {
@@ -2232,7 +2232,7 @@ s32 func_000BB1A8(void) {
             func_000AF7DC((s32)((u8*)&D_00137FAC), 2);
             if (func_000BB814(0x100) == 1) func_000AF91C((s32)D_000DB3C4, (s32)((u8*)&D_00137FA8));
             else func_000AF91C((s32)Q1A_3B8, (s32)((u8*)&D_00137FA8));
-            r = ((s32(*)(void))func_000BAF0C)(); goto done;
+            r = func_000BAF0C(); goto done;
         case 3:
             r = -1; goto done;
         default:
@@ -2860,7 +2860,7 @@ s32 func_000BE7C8(s16 a) {
     if (func_000BF99C(1, (void *)(D_001358E6 * 36 + (s32)Q7C_B64), a) == 0) return 0;
     if (D_00135944 != 0 && D_00135958 == D_001358E6 && D_00135956 == a) {
         func_000AF91C((s32)D_0013595A, (s32)((u8*)&D_00137FA8));
-        if (((s32(*)(void))func_000BAF0C)() == 1) {
+        if (func_000BAF0C() == 1) {
             func_000AF5F4((s32)((u8*)&D_00137FD4), (s32)Q7C_924);
             func_000AF91C((s32)D_00134918, (s32)D_001358F0);
             (*(s16*)&D_00138012) = Q7C_90C;
@@ -3976,7 +3976,7 @@ extern s16 func_000C7248(s16 a);
 s16 func_000C7248(s16 a) {
     struct Q_C7248_S *p = (struct Q_C7248_S *)(D_00135D94 * 36 + (s32)((struct Q_C7248_S*)D_00134AF8));
     if (((*(s16*)D_001358EA) == 0 && p->b3) || ((*(s16*)D_001358EA) == 1 && (p->b3 & 0xF) && (p->b3 & 0xF0))) {
-        ((void(*)(s32))func_000C7408)(0);
+        func_000C7408(0);
         (*(u16*)D_001358EA) = (*(u16*)D_001358EA) + 1;
         a |= 0x10; goto end;
     }
@@ -3988,7 +3988,7 @@ s16 func_000C7248(s16 a) {
             Q_C7248_20 = (*(u16*)D_00135DA4); goto end;
         }
     }
-    if (D_00136CD8 > 0) ((void(*)(s32))func_000C7408)(1);
+    if (D_00136CD8 > 0) func_000C7408(1);
     if (D_00136CD8 < (*(s16*)&D_00136CDA)) {
         func_000C78A0();
         D_00136CD8 = (*(u16*)&D_00136CD6) + D_00134AFA;
@@ -5033,7 +5033,7 @@ void func_000CCD54(void) {
         }
     }
     if (D_001360D8 != 1) {
-        D_001360EA = 1, ((void(*)(void))func_000DFA40)();
+        D_001360EA = 1, func_000DFA40();
         D_00136280 |= 0x100, func_000CD124();
     } else {
         (*(struct SCD54 **)&D_001362B8)->h = D_001360CC, func_000CD51C();

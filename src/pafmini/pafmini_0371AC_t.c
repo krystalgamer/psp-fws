@@ -91,7 +91,7 @@ int func_000375A0(void *self, int a, int b) {
     void *o = (void *)(::operator new((unsigned int)(0x14)));
     ct_375A0(o, a, b);
     if (o) {
-        return ((int(*)(void *,void *))func_00012684)(self, o);
+        return func_00012684(self, o);
     }
     return 0;
 }

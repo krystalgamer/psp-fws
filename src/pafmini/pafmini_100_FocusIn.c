@@ -1751,9 +1751,9 @@ extern "C" void func_0008CF28(char *self) {
     vec4 v = *(vec4 *) (*(char **) (self + 4) + 0x210);
     v.w = v.w * *(float *) (*(char **) (self + 4) + 0x208);
     sceGumTranslate(self + 0xB70);
-    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x3E0, *(char **) (self + 4), &v);
-    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x20, *(char **) (self + 4), &v);
-    ((void (*)(void *, void *, void *)) func_0003E294)(self + 0x7A0, *(char **) (self + 4), &v);
+    func_0003E294(self + 0x3E0, *(char **) (self + 4), &v);
+    func_0003E294(self + 0x20, *(char **) (self + 4), &v);
+    func_0003E294(self + 0x7A0, *(char **) (self + 4), &v);
 }
 
 void func_0008CFC0(void *arg0, float fparg0) {

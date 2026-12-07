@@ -715,11 +715,11 @@ extern "C" s32 func_00049358(void *a, void *b) {
     void *g = D_0010FA50;
     if (__builtin_expect(!g, 1)) {
         g = operator new(0x34);
-        ((void(*)(void *,void *))func_000509A0)(g, b);
+        func_000509A0(g, b);
         D_0010FA50 = g;
         if (!g) return -1;
     }
-    ((void(*)(void *))func_00050A30)(g);
+    func_00050A30(g);
     return 0;
 }
 

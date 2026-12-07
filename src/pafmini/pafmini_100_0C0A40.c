@@ -465,7 +465,13 @@ extern "C" u16 *func_000C3384(u16 *s, u16 c, s32 n) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000F36F8);
+extern "C" int func_000F36F8(const unsigned short *p, const unsigned short *q, int n) {
+    for (; n > 0; n--, p++, q++) {
+        int lt = *p < *q;
+        if (*p != *q) return -lt | 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_0C0A40", func_000C33BC);
 
