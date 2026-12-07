@@ -6082,7 +6082,9 @@ void psjsstring_impl::DecRef() {
     }
 }
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002EC34);
+#endif
 
 psjsstring::psjsstring(unsigned short const *s) {
     s32 len = 0;

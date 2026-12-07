@@ -229,7 +229,9 @@ s32 paf::PhXmItem::WidgetType() {
     return D_000E1288;
 }
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0006AB00);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_00079088(void *, s32);
