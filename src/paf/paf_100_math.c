@@ -77,7 +77,28 @@ extern "C" float func_0014DE90(float x) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_math", sce_paf_private_powf);
+extern "C" const Kf D_0013600C = {1.0f};
+extern "C" const Kf D_00136010 = {1e-6f};
+extern "C" float func_0010A5A4(float x);
+
+extern "C" float sce_paf_private_powf(float x, float y) {
+    int n = (int)y;
+    if (y < 0.0f) {
+        if (x < 0.0f) {
+            if (0.0f < y - (float)n) return 0.0f;
+        }
+        return D_0013600C.v / sce_paf_private_powf(x, -y);
+    }
+    if (y == 0.0f) goto one;
+    if (sce_paf_private_fabsf(y - (float)n) <= D_00136010.v) {
+        float r = x;
+        for (int i = 1; (float)i < y; i++) r *= x;
+        return r;
+    }
+    return func_0014DD80(y * func_0010A5A4(x));
+one:
+    return D_0013600C.v;
+}
 
 void *func_0010A93C(const void *s, s32 c, s32 n) {
     const u8 *p = s;
