@@ -427,7 +427,42 @@ INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B95A0);
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B966C);
 #endif
 
+#if FW_VERSION == 100
+struct VStr_B9864 {
+    void *buf;
+    s32 len;
+    s32 pad;
+    VStr_B9864(const VStr_B9864 &o) : buf(&D_001ABCF0), len(0) {
+        func_00002AE4((s32)this, (s32)&o);
+    }
+    ~VStr_B9864() {
+        ((void(*)(void *))func_00001DB4)(this);
+    }
+};
+
+struct VecClr_B9748 {
+    VStr_B9864 *d;
+    int n;
+    int cap;
+};
+
+extern "C" void func_000B9748(VecClr_B9748 *a) {
+    if (a->d != 0) {
+        for (int i = 0; i < a->n; i++) {
+            a->d[i].~VStr_B9864();
+        }
+        {
+            VStr_B9864 *old = a->d;
+            sce_paf_private_free2(old);
+        }
+        a->d = 0;
+        a->n = 0;
+        a->cap = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B9748);
+#endif
 
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1) {
     s32 temp_v0;
@@ -451,18 +486,6 @@ void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-struct VStr_B9864 {
-    void *buf;
-    s32 len;
-    s32 pad;
-    VStr_B9864(const VStr_B9864 &o) : buf(&D_001ABCF0), len(0) {
-        func_00002AE4((s32)this, (s32)&o);
-    }
-    ~VStr_B9864() {
-        ((void(*)(void *))func_00001DB4)(this);
-    }
-};
-
 struct Vec_B9864 {
     VStr_B9864 *d;
     int n;

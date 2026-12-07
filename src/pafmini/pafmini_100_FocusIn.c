@@ -639,7 +639,20 @@ void func_000724F8(s32 arg0, M2C_UNK arg1) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072550);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072630);
+extern "C" s32 func_00073CF4(s32, s32, s32, s32);
+extern "C" s32 func_00074018(s32, s32, s32);
+
+extern "C" void func_00072630(s32 arg0, s32 k, s32 id, u8 v) {
+    switch (k) {
+    case 3:
+        ((s32 (*)(s32, s32, s32)) func_000551B8)(arg0 + 0x30, id, v);
+    case 4:
+        ((s32 (*)(s32, s32, s32)) func_000551B8)(arg0 + 0xF0, id, v);
+        break;
+    default:
+        func_00073CF4(arg0, k, id, v);
+    }
+}
 
 extern "C" s32 func_00073DEC(s32, s32, s32);
 
@@ -667,7 +680,16 @@ extern "C" void func_00072754(s32 arg0, s32 k, s32 id, float v) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000727DC);
+extern "C" s32 func_000727DC(s32 arg0, s32 k, s32 id, vec4 const *v) {
+    switch (k) {
+    case 3:
+        ((paf::PhSPrim *) (arg0 + 0x30))->SetStyle(id, *v);
+    case 4:
+        return ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(id, *v);
+    default:
+        return func_00074018(arg0, k, id);
+    }
+}
 
 void func_0007286C(struct Unk_func_0007286C_0 *arg0) {
     struct Unk_vt_func_0007286C_temp_a0 **temp_a0;
