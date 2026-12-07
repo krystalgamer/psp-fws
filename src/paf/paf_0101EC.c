@@ -1126,7 +1126,31 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00014F44);
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000153A8);
 
+#if FW_VERSION == 100
+extern "C" void func_00015538(char *p, int *n) {
+    int *k = ((int **) p)[8];
+    if (n[0] == k[0x134 / 4]) return;
+    if (n[0] == k[0x138 / 4]) return;
+    if (n[0] == k[0x13C / 4]) return;
+    if (n[0] == k[0x180 / 4]) return;
+    if (__builtin_expect(n[0] != k[0x140 / 4], 0)) {
+        ((PSJSObject *) p)->PSJSObject::DelAttr(*(psjsname const *) n);
+        return;
+    }
+    ((PSJSValue *) (p + 0x24))->operator=((PSJSValueImpl *) PSJSValueImpl::NewFromPool(*((PSJSContext const **) p)[6]));
+    {
+        s32 t0 = sceKernelSuspendDispatchThread();
+        s32 kk = *(s32 *) (p + 0x1C);
+        LkPageActivate lock(t0);
+        paf::PhHandler *w = (paf::PhHandler *) *(s32 *) func_0003F340(kk);
+        if (w != 0) {
+            w->SetCallBack(0x2000A, 0, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00015538);
+#endif
 
 void func_00015614(void *arg0, s32 arg1, s32 arg2) {
     ((PSJSExec *) (arg2 + (0xF0 + LAYOUT_150_P4)))->PSJSExec::RegistExec((void (*)(void*, void*, void*, bool)) ((s32) &func_00015644), (void*) (arg2), (void*) (M2C_FIELD(arg0, s32 *, 0x1C)), (void*) (0), (bool) 0);
