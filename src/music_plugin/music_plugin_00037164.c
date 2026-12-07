@@ -14,8 +14,4 @@ extern "C" s32 func_00037238(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     func_00038F5C(arg3, r);
     return r;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_000372AC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_00037354);
 #endif
