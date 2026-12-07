@@ -652,9 +652,60 @@ s32 _sceKernelReturnFromTimerHandler(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000ADAC);
+static inline u32 tmSwapGp(u32 gp) {
+    u32 old;
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return old;
+}
 
-INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000AE54);
+static inline void tmRestoreGp(u32 gp) {
+    __asm__ __volatile__("move $gp, %0" : : "r"(gp));
+}
+
+u32 func_0000ADAC(SceSysmemUidCB *cb) {
+    SceAlarm *alarm;
+    u32 oldGp;
+    u32 ret;
+
+    alarm = UID_CB_TO_DATA(cb, g_threadmanInfo.uidAlarmType, SceAlarm);
+    g_threadmanInfo.unk440 = cb->uid;
+    oldGp = tmSwapGp(alarm->gp);
+    if (alarm->unk0 == 0) {
+        ret = ((u32 (*)(void *))alarm->handler)(alarm->common);
+    } else {
+        void *stack = (void *)sceKernelGetUserIntrStack();
+        ret = sceKernelCallUserIntrHandler(alarm->common, 0, 0, 0, alarm->handler, stack);
+    }
+    tmRestoreGp(oldGp);
+    g_threadmanInfo.unk440 = 0;
+    return ret;
+}
+
+u32 func_0000AE54(SceSysmemUidCB *cb) {
+    SceVTimer *vtimer;
+    SceKernelSysClock diff;
+    u32 oldGp;
+    u32 ret;
+
+    vtimer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidVTimerType, SceVTimer);
+    g_threadmanInfo.unk440 = cb->uid;
+    u64ToSysClock(&diff, func_0000B634() - sysClockToU64(&vtimer->base));
+    oldGp = tmSwapGp(vtimer->gp);
+    if (vtimer->unk14 == 0) {
+        ret = ((u32 (*)(SceUID, SceKernelSysClock *, SceKernelSysClock *, void *))vtimer->handler)(cb->uid, &vtimer->schedule, &diff, vtimer->common);
+    } else {
+        s32 intr = sceKernelCpuSuspendIntr();
+        SceKernelSysClock *ustack = (SceKernelSysClock *)sceKernelGetUserIntrStack();
+        ustack -= 2;
+        ustack[0] = vtimer->schedule;
+        ustack[1] = diff;
+        ret = sceKernelCallUserIntrHandler(cb->uid, ustack, ustack + 1, vtimer->common, vtimer->handler, ustack);
+        sceKernelCpuResumeIntr(intr);
+    }
+    tmRestoreGp(oldGp);
+    g_threadmanInfo.unk440 = 0;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/threadman_0087C0", func_0000AF9C);
 

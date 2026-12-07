@@ -648,7 +648,44 @@ void func_0000072C(SceThread *thread, s32 isIntr, s32 intr) {
 }
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION == 100
+static inline void tmSetSwIntr(void) {
+    u32 cause;
+    __asm__ __volatile__("mfc0 %0, $13\n\tori %0, %0, 0x200\n\tmtc0 %0, $13" : "=&r"(cause));
+}
+
+static inline void tmProfilerCtrl(u32 val) {
+    u32 tmp;
+    __asm__ __volatile__(
+        ".set noreorder\n\t"
+        "cfc0 %0, $25\n\t"
+        "beqz %0, 1f\n\t"
+        "nop\n\t"
+        "sw %z1, 0(%0)\n\t"
+        "sync\n\t"
+        "1:\n\t"
+        ".set reorder"
+        : "=r"(tmp) : "rJ"(val) : "memory"
+    );
+}
+
+void func_000007F4(s32 release, s32 saveNow) {
+    SceThread *th = g_threadmanInfo.currentThread;
+
+    th->preemptCount = release ? &th->releaseCount : &th->threadPreemptCount;
+    if (!saveNow) {
+        tmSetSwIntr();
+        sceKernelEnableIntr(0x41);
+    } else {
+        tmProfilerCtrl(0);
+        if (SaveThreadContext(th->context) == 0) {
+            ReturnToThread(func_0000F570(th->context));
+        }
+        th->unk54 = 0;
+        tmProfilerCtrl(1);
+    }
+}
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000007F4);
 #endif
 

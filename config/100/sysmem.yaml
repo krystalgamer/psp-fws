@@ -54,6 +54,8 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, sysmem]
+      - [0x4084, c, sysmem_100_lowheap]
+      - [0x43DC, c, sysmem_100_435C]
       - { start: 0xA748, type: prxpad, order: .text }
       - { start: 0xA750, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xA754, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -63,6 +65,7 @@ segments:
       - { start: 0xA7D0, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0xA804, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - [0xABB0, .rodata, sysmem]
+      - [0xBA78, .rodata, sysmem_100_435C]
   - name: sysmem_seg1
     type: code
     start: 0xC270
