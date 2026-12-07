@@ -1201,7 +1201,24 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000355D8);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+s32 func_0004BFF4(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 r;
+    if (*(s32 *) (arg0 + 0x108) == 0) {
+        return 7;
+    }
+    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x34)) {
+        return 0x2009;
+    }
+    r = func_0004BE54(arg0, arg1, arg4);
+    if (r != 0) {
+        return r;
+    }
+    return ((s32 (*)(s32, s32, s32, s32)) func_0004C088)(arg0, arg1, arg2, arg3);
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BFF4);
+#endif
 #endif
 
 #if FW_VERSION < 280
@@ -1518,7 +1535,29 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D618);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+s32 func_0004D784(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+    s32 r;
+    s32 v0, v1;
+    if (*(s32 *) (arg0 + 0x108) == 0) {
+        return 7;
+    }
+    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x3C)) {
+        return 0x2009;
+    }
+    r = func_0004BD80(arg0, arg1, arg3);
+    if (r != 0) {
+        return r;
+    }
+    r = func_0004AC04(arg0, arg1, &v0, &v1, arg2);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D784);
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -1835,7 +1874,24 @@ void func_0003F928(void *arg0, s32 arg1) {
     }
 }
 
+#if FW_VERSION == 100
+struct B3FA20;
+extern "C" void func_0003FA20(B3FA20 *, s32);
+struct E3F988 { s32 w0; u8 p4[0x10]; };
+struct O3F988 { u8 p0[0xC]; u32 n; s32 w10; E3F988 *arr; };
+extern "C" void func_0003F988(s32 arg0, s32 arg1) {
+    O3F988 *o = (O3F988 *) arg0;
+    u32 i;
+    func_0003F09C((s32) &D_00049194, arg0, arg1);
+    for (i = 0; i < o->n; i++) {
+        if (o->arr[i].w0 != 0) {
+            func_0003FA20((B3FA20 *) &o->arr[i], arg1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003F988);
+#endif
 #if FW_VERSION == 100
 struct B3FA20 { s32 size; s32 type; u8 pad8; u8 b9; u8 bA; u8 bB; s32 data; };
 extern M2C_UNK D_000657B8;

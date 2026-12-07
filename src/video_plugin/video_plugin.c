@@ -2926,6 +2926,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00006AD4);
 #if FW_VERSION == 100
 extern "C" {
 s32 PAF_Resource_DOMGetNodeTable(void *, s32, void **);
+s32 PAF_Resource_DOMGetNodeType(void *);
 s32 PAF_Resource_DOMGetNodeFirstChild(void *, void **);
 s32 PAF_Resource_DOMGetNodeNext(void *, void **);
 }
@@ -3312,7 +3313,24 @@ extern "C" s32 func_00007F48(void) {
     if (D_00045A54 == 0) D_00045A54 = func_00009920(0x300000); if (D_00045A54 != 0) { void *m = operator new(0x1C); D_00045A50 = (s32) new (m) paf::SurfacePool((void *)D_00045A54, 0x300000, 0); } return D_00045A50;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00007FE4);
+extern "C" s32 func_00007FE4(void *node) {
+    void *child;
+    switch (PAF_Resource_DOMGetNodeType(node)) {
+    case 0x802:
+    case 0x803:
+    case 0x812:
+    case 0x81A:
+        PAF_Resource_DOMGetNodeFirstChild(node, &child);
+        while (child != 0) {
+            if (func_00007FE4(child) == 0) {
+                return 0;
+            }
+            PAF_Resource_DOMGetNodeNext(child, &child);
+        }
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000808C);
 
