@@ -1359,7 +1359,33 @@ void func_00087550(void *arg0) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct PafVec {
+    char *data;
+    s32 cnt;
+};
+
+s32 func_000E1520(s32 arg0) {
+    PafVec *v = (PafVec *)arg0;
+    char *d = v->data;
+    if (d) {
+        s32 i = v->cnt - 1;
+        if (i >= 0) {
+            for (;;) {
+                func_000E1730((PafPtrArray *)(d + i * 16));
+                if (--i < 0) {
+                    d = v->data;
+                    break;
+                }
+                d = v->data;
+            }
+        }
+        sce_paf_private_free2(d);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1520);
+#endif
 
 #if FW_VERSION == 282
 void func_000E1584(struct Unk_func_000E1584_0 *arg0) {

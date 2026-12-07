@@ -546,10 +546,28 @@ s32 func_000786B8(u32 arg0) {
 }
 
 void func_000D1D28(s32 arg0) {
-    func_000D1D44();
+    func_000D1D44(arg0);
 }
 
+#if FW_VERSION == 100
+struct PafVec {
+    s32 pad;
+    u32 cnt;
+    char *data;
+};
+
+s32 func_000D1D44(s32 arg0) {
+    PafVec *v = (PafVec *)arg0;
+    if (v->data) {
+        for (u32 i = 0; i < v->cnt; i++)
+            func_0000C8BC((s32)(v->data + i * 16), 0);
+        sce_paf_private_free(v->data);
+    }
+    v->cnt = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D1D44);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_00078764);
 

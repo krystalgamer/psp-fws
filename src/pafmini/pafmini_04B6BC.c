@@ -252,15 +252,33 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004D3D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004D4D0);
 
-void func_000645FC(void) {
-    func_0004D604();
+void func_000645FC(void *arg0) {
+    func_0004D604(arg0);
 }
 
-void func_0004D5E8(void) {
-    func_0004D604();
+void func_0004D5E8(void *arg0) {
+    func_0004D604(arg0);
 }
 
+#if FW_VERSION == 100
+struct PafVec {
+    s32 pad;
+    u32 cnt;
+    char *data;
+};
+
+void func_0004D604(void *arg0) {
+    PafVec *v = (PafVec *)arg0;
+    if (v->data) {
+        for (u32 i = 0; i < v->cnt; i++)
+            func_0000AC60((s32)(v->data + i * 16), 0);
+        sce_paf_private_free(v->data);
+    }
+    v->cnt = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004D604);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_000646A8);
 
