@@ -73,7 +73,7 @@ s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8", func_0000F204);
 
-void func_0000F2D0(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_0000F2D0(s32 *arg0, s32 arg1, s32 *arg2) {
     func_0000FF30(arg0, arg1, 0x500, arg2, 0);
 }
 
@@ -284,7 +284,7 @@ extern "C" s32 func_000360A8(s32 *self, s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) 
     s32 loc;
     s32 r = -0x78;
     if (self[0] == 1) {
-        r = ((s32(*)(s32 *,s32,s32 *))func_0000F2D0)(self, p1, &loc);
+        r = func_0000F2D0(self, p1, &loc);
         if (r == 0) {
             r = func_00036144(self, loc, p2, p3, p4, p5);
         }

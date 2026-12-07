@@ -2975,7 +2975,7 @@ extern "C" void func_0000B054(s32 *a0) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000B054);
 #endif
 
-s32 func_0000B0CC(s32 arg0, s32 arg1) {
+int func_0000B0CC(int arg0, int arg1) {
     return *func_0000ED54(arg1);
 }
 
@@ -3522,7 +3522,7 @@ extern "C" s32 func_0000BE40(s32 a0, s32 a1) {
     s32 sp40[4];
     register s32 q __asm__("$16"); /* stand-in */
     s32 t;
-    ((s32(*)(s32 *,s32,s32))func_0000C45C)(sp0, a0, a1);
+    func_0000C45C(sp0, a0, a1);
     sp10[0] = 0;
     t = sp0[0];
     q = t + 0x18;
@@ -3831,7 +3831,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000B5AC);
 #endif
 
 #if FW_VERSION < 250
-s32 *func_0000C45C(s32 *arg0, s32 arg1, s32 arg2) {
+s32 func_0000C45C(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = func_0000B3D0(arg1, arg2);
     return arg0;
 }
@@ -3907,7 +3907,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000C560);
 #if FW_VERSION == 100
 extern "C" void dC5A4(s32 *a0) __asm__("func_0000C5A4");
 extern "C" void dC5A4(s32 *a0) {
-    s32 *n = (s32 *) ((s32(*)(s32 *))func_0000D108)(a0);
+    s32 *n = (s32 *) func_0000D108(a0);
     s32 *p;
     while (n != 0) {
         if (n[1] != 0) {
@@ -4043,7 +4043,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000CF9C);
 #endif
 
 #if FW_VERSION < 282
-void *func_0000D108(void **arg0) {
+s32 func_0000D108(s32 *arg0) {
     void *temp_v0;
     void *temp_v0_2;
     void *var_a0;

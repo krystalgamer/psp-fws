@@ -2,7 +2,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-s32 *func_00033B18(s32 **arg0, s32 arg1) {
+void *func_00033B18(void *arg0, s32 arg1) {
     s32 **var_a2;
     s32 *temp_s1;
 

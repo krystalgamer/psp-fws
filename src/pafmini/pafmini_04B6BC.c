@@ -678,7 +678,7 @@ extern "C" void dG1(char *p) __asm__("func_000510D4");
 
 extern "C" void dG1(char *p) {
     *(const void *const **)p = k_g1;
-    ((void(*)(char *))func_000A4750)(p + 0x28);
+    func_000A4750(p + 0x28);
     hG1b(*(s32 *)(p + 0x24));
     func_00051184(p + 0x14);
     func_00051184(p + 8);

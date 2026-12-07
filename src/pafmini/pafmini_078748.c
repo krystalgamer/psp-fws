@@ -3203,7 +3203,7 @@ void paf::Cond::Notify() {
 #endif
 
 #if FW_VERSION < 201
-void func_000A4750(void *arg0) {
+void func_000A4750(char *arg0) {
     sceKernelDeleteEventFlag(M2C_FIELD(arg0, s32 *, 4));
 }
 

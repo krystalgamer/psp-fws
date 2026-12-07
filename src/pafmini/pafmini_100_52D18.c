@@ -131,7 +131,7 @@ extern "C" s32 func_000333D8(void) {
             s32 q = *(s32 *)(e + 0x10);
             s32 w = *(s32 *)(e + 4);
             (*(void (**)(s32, s32, void *, s32))(e + 0x14))(a, w, e, q);
-            x335f(((void *(*)(void *,s32))func_00033B18)(D_000E15C4 + i * 8, 0));
+            x335f(func_00033B18(D_000E15C4 + i * 8, 0));
             p = x335a(D_000E15C4 + i * 8, 0);
         } while (p != 0);
     }
@@ -159,7 +159,7 @@ extern "C" s32 func_000335A0(void) {
                 break;
             case 2:
                 (*(void (**)(s32, s32, void *, s32))(e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
-                x335f(((void *(*)(void *,s32))func_00033B18)(D_000E15C4 + i * 8, 0));
+                x335f(func_00033B18(D_000E15C4 + i * 8, 0));
                 if (!func_0003316C(i)) return 0;
                 break;
             case 4:
