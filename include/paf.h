@@ -162,7 +162,7 @@ public:
     void * FindChild(char const*, int);
     int UpdateState();
     int GetChild(int) const;
-    int DestroyWidget();
+    void DestroyWidget();
     void LookAt(paf::PhWidget *target, vec4 const &offset, paf::PhWidget *up, vec4 const &upOffset);
     int GetStyle(int, int&);
     int SetStyle(int, int);

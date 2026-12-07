@@ -105,7 +105,76 @@ INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecInit);
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodec_3DD7EE1A);
 #endif
 
+#if FW_VERSION == 100
+static inline int k1BufBad3(u32 addr, u32 size) {
+    if (!k1IsUserMode())
+        return 0;
+    return (s32)(addr | size | (addr + size)) < 0;
+}
+
+s32 sceAudiocodecDecode(u32 *buf, s32 type) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+    s32 inSize, outSize;
+    u32 addr;
+
+    if (type == 0x1002) {
+        inSize = buf[10];
+    } else if (type == 0x1004) {
+        inSize = buf[10];
+    } else {
+        inSize = func_000007D4(buf, type);
+        if (inSize < 0) {
+            ret = inSize;
+            goto end;
+        }
+    }
+    {
+        outSize = func_000008B4(buf, type);
+        if (outSize < 0) {
+            ret = outSize;
+        } else if (k1IsUserMode() && (s32)((u32)buf | ((u32)buf + 0x68)) < 0) {
+            ret = 0x80000023;
+        } else {
+            if (k1BufBad3(buf[3], buf[4])) {
+                ret = 0x80000023;
+            } else {
+                addr = buf[6];
+                if (k1BufBad3(addr, inSize)) {
+                    ret = 0x80000023;
+                } else {
+                    addr = buf[8];
+                    if (k1BufBad3(addr, outSize)) {
+                        ret = 0x80000023;
+                    } else {
+                        sceKernelDcacheWritebackRange((void *)buf[6], inSize);
+                        sceKernelDcacheWritebackInvalidateRange((void *)buf[8], outSize);
+                        ret = sceMeWrapper_driver_BAC7C2BE(type, buf);
+                        if (ret != 0) {
+                            switch (ret) {
+                            case -1:
+                            case -2:
+                                ret = 0x807F0001;
+                                break;
+                            case -3:
+                            case -4:
+                            default:
+                                ret = 0x807F0002;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+end:
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/audiocodec", sceAudiocodecDecode);
+#endif
 
 #if FW_VERSION == 100
 s32 sceAudiocodecGetInfo(u32 *buf, s32 type) {
