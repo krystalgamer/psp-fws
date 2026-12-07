@@ -300,7 +300,33 @@ struct PArrSlot : PArr_000174B8 {
 extern PArrSlot *D_00045B70;
 extern s32 D_00045B74;
 
+#if FW_VERSION == 100
+struct Alloc_16A98 {};
+struct Arr_16A98 {
+    s32 a, b, c, d;
+    Arr_16A98(const Alloc_16A98 &al = Alloc_16A98()) {
+        ((void (*)(void *, const void *))func_000174A8)(this, &al);
+    }
+    ~Arr_16A98() {
+        ((Arr_00017468 *) this)->~Arr_00017468();
+    }
+};
+
+extern "C" void func_00016A98(s32 n) {
+    if (D_00045B70 != 0) {
+        delete[] (Arr_16A98 *) D_00045B70;
+        D_00045B70 = 0;
+        D_00045B74 = 0;
+    }
+    if (n >= 0) {
+        D_00045B70 = (PArrSlot *) new Arr_16A98[n + 1];
+        D_00045B74 = n;
+    }
+    D_00045B78 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00016A98);
+#endif
 
 extern "C" void func_00016B8C(void) {
     if (D_00045B70 != 0) {

@@ -3218,7 +3218,11 @@ void func_00016958(void);
 void func_0001698C(void);
 s32 func_000169C0(s32, s32);
 void func_00016A78(void);
+#if FW_VERSION == 100
+void func_00016A98(s32);
+#else
 M2C_UNK func_00016A98(M2C_UNK);
+#endif
 s32 func_00016ADC(void);
 void func_00016B8C(void);
 M2C_UNK func_00016C04(...);
