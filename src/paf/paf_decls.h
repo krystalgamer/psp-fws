@@ -8922,7 +8922,11 @@ void func_000A1D2C(s32 arg0, s32 arg1);
 #ifdef __cplusplus
 void func_000A1F00(void *arg0, s32 arg1, bool arg2);
 #endif
+#if FW_VERSION == 100
+void func_000A1F20(s32 arg0, s32 arg1, s32 arg2);
+#else
 void func_000A1F20(s32 arg0);
+#endif
 void func_000A1F3C(s32 arg0, s32 arg1, float arg2);
 void func_000A1F58(s32 arg0, s32 arg1, void* arg2);
 #ifdef __cplusplus
@@ -9025,7 +9029,11 @@ s32 func_000C07DC(void);
 s32 func_000C0FF8(u8 *arg0);
 s32 func_000C1090(void);
 void func_000C1CA0(struct Unk_func_000C1CA0_0 *arg0, s32 *arg1, s32 arg2);
+#if FW_VERSION == 100
+s32 func_000C2580(s32, s32, s32);
+#else
 M2C_UNK func_000C2580(s32);
+#endif
 M2C_UNK func_000C25D8(s32);
 void func_000C2C80(u32 a, u32 b);
 void func_000C2CEC(void);
@@ -11178,10 +11186,13 @@ M2C_UNK sce_paf_private_getheaparea2(void *, s32 *);
 M2C_UNK sce_paf_private_longjmp(void *, s32);
 s32 sce_paf_private_look_ctype_table(s32);
 #ifdef __cplusplus
+#ifdef PAF_MALLOC_IMPL
+M2C_UNK sce_paf_private_malloc(u32);
+M2C_UNK sce_paf_private_malloc2(u32);
+#else
 M2C_UNK sce_paf_private_malloc(...);
-#endif
-#ifdef __cplusplus
 M2C_UNK sce_paf_private_malloc2(...);
+#endif
 #endif
 M2C_UNK sce_paf_private_memalign(M2C_UNK, s32);
 #ifdef __cplusplus

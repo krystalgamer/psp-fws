@@ -679,7 +679,49 @@ M2C_UNK *func_00012C24(void) {
     return &D_0016F090;
 }
 
+#if FW_VERSION == 100
+extern "C" u16 D_001702B4[];
+extern "C" s32 func_00031EA8(s32, s32);
+
+struct Obj_12C30 {
+    u8 pad[0x18];
+    PSJSContext *ctx;
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+};
+
+struct Name_12C30 {
+    psjsname_impl *impl;
+    const u16 *c_str() const { return impl ? *(const u16 **)((u8 *)impl + 8) : D_001702B4; }
+};
+
+extern "C" s32 func_00012C30(Obj_12C30 *self, const Name_12C30 &name, PSJSValue *out) {
+    s32 node = 0;
+    if (self->unk24 != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->unk24, (s32) &node);
+        while (node != 0) {
+            if (func_00031EA8((s32) PAF_Resource_DOMGetNodeID(self->unk20, node), (s32) name.c_str()) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(node, (s32) &node);
+        }
+    }
+    if (node != 0) {
+        if (out != 0) {
+            Class_0016F170 *obj = new Class_0016F170(self->unk1C, self->unk20, node);
+            *out = PSJSValueImpl::NewFromPool(*self->ctx, obj);
+        }
+        return 1;
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(*self->ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012C30);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012D54);
 
@@ -738,7 +780,33 @@ M2C_UNK *func_000130D4(void) {
     return &D_0016F0BC;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_000130E0(Obj_12C30 *self, const Name_12C30 &name, PSJSValue *out) {
+    s32 node = 0;
+    if (self->unk24 != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->unk24, (s32) &node);
+        while (node != 0) {
+            if (func_00031EA8((s32) PAF_Resource_DOMGetNodeID(self->unk20, node), (s32) name.c_str()) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(node, (s32) &node);
+        }
+    }
+    if (node != 0) {
+        if (out != 0) {
+            Class_0016F100 *obj = new Class_0016F100(self->unk1C, self->unk20, node);
+            *out = PSJSValueImpl::NewFromPool(*self->ctx, obj);
+        }
+        return 1;
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(*self->ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_000130E0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013204);
 

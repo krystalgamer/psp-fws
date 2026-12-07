@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #if FW_VERSION == 100
@@ -140,7 +142,61 @@ extern "C" void func_000E8C18(char *self, float *p) {
     func_000E8714((paf::PhWidget *) self);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000E17F0(void *, const void *);
+
+struct Elem_8E09C {
+    s32 f[4];
+    Elem_8E09C() {
+        s32 tmp[4];
+        ((void (*)(void *, void *)) func_0008A1C8)(this, tmp);
+    }
+    Elem_8E09C(const Elem_8E09C &o) {
+        ((void (*)(void *, const void *)) func_000E17F0)(this, &o);
+    }
+    ~Elem_8E09C() {
+        func_000E1730((PafPtrArray *) this);
+    }
+};
+
+struct Vec_8E09C {
+    Elem_8E09C *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_0008E09C(Vec_8E09C *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->data[self->size - 1].~Elem_8E09C();
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_000E1A18(self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_000E1A18(self, cap);
+        }
+        Elem_8E09C val;
+        for (s32 i = self->size; i < new_size; i++) {
+            Elem_8E09C *p = &self->data[i];
+            if (p != 0) new (p) Elem_8E09C(val);
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_08C8F4", func_0008E09C);
+#endif
 
 extern "C" void func_000E8E10(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];

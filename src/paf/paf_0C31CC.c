@@ -307,7 +307,23 @@ INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C3C88);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000C43B8(void *, V4344 *, void *, s32 *);
+struct VecIter_C43B8 {
+    void **p;
+    VecIter_C43B8() {}
+    VecIter_C43B8(void **p_) : p(p_) {}
+    VecIter_C43B8(const VecIter_C43B8 &o) : p(o.p) {}
+    ~VecIter_C43B8() {}
+    s32 operator-(const VecIter_C43B8 &o) const { return p - o.p; }
+};
+
+struct Vec_C43B8 {
+    void **data;
+    s32 size;
+    s32 cap;
+    VecIter_C43B8 begin() { return VecIter_C43B8(data); }
+};
+
+extern "C" VecIter_C43B8 func_000C43B8(Vec_C43B8 *self, VecIter_C43B8 pos, void *const &val);
 
 extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
     void *ret[4];
@@ -320,7 +336,7 @@ extern "C" s32 func_000C3CB0(s32 val, s32 idx) {
     cpy[0] = p;
     pos[0] = p;
     beg[0] = D_001A53DC[0];
-    func_000C43B8(ret, (V4344 *) D_001A53DC, pos, &v);
+    ((void (*)(void *, V4344 *, void *, s32 *)) func_000C43B8)(ret, (V4344 *) D_001A53DC, pos, &v);
     return 1;
 }
 #else
@@ -475,7 +491,37 @@ void func_000C4344(V4344 *v, s32 *x) {
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C4344);
 #endif
 
+#if FW_VERSION == 100
+struct V_000C44C8;
+extern "C" void func_000C44C8(V_000C44C8 *a, int n);
+
+extern "C" VecIter_C43B8 func_000C43B8(Vec_C43B8 *self, VecIter_C43B8 pos, void *const &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_C43B8 b = self->begin();
+        VecIter_C43B8 tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_000C44C8((V_000C44C8 *) self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        void **p = self->data + self->size;
+        if (p != 0) *p = self->data[self->size - 1];
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        void **p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_C43B8(self->data + idx);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C31CC", func_000C43B8);
+#endif
 
 #if FW_VERSION == 100
 struct V_000C44C8 { void **d; int n; int cap; };

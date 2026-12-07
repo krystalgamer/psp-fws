@@ -1282,7 +1282,30 @@ extern "C" void func_0003DDCC(O0003DDCC *o) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DDCC);
 #endif
 
+#if FW_VERSION == 100
+struct Obj3DE84 {
+    s32 unk0;
+    u32 flags;
+    u8 pad8[0x60];
+    s32 unk68;
+};
+
+extern "C" s32 func_0003DE84(s32 self_, s32 id, s32 val) {
+    Obj3DE84 *self = (Obj3DE84 *) self_;
+    s32 r;
+    if (id == 0x19) {
+        self->unk68 = val;
+        func_0003E468(self);
+        self->flags |= 0x02000000;
+        r = 0;
+    } else {
+        r = ((s32 (*)(Obj3DE84 *, s32, s32)) func_000550F4)(self, id, val);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003DE84);
+#endif
 
 #if FW_VERSION == 100
 extern "C" int g_0003DEDC(int *, int, int *) __asm__("func_0005537C");
@@ -1788,7 +1811,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003F58C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0003FCBC(void *, T_0003F458 *, void *, s32 *);
+struct VecIter_3FCBC {
+    void **p;
+    VecIter_3FCBC() {}
+    VecIter_3FCBC(void **p_) : p(p_) {}
+    VecIter_3FCBC(const VecIter_3FCBC &o) : p(o.p) {}
+    ~VecIter_3FCBC() {}
+    s32 operator-(const VecIter_3FCBC &o) const { return p - o.p; }
+};
+
+struct Vec_3FCBC {
+    void **data;
+    s32 size;
+    s32 cap;
+    VecIter_3FCBC begin() { return VecIter_3FCBC(data); }
+};
+
+extern "C" VecIter_3FCBC func_0003FCBC(Vec_3FCBC *self, VecIter_3FCBC pos, void *const &val);
 
 extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
     void *ret[4];
@@ -1801,7 +1840,7 @@ extern "C" s32 func_0003F5B4(s32 val, s32 idx) {
     cpy[0] = p;
     pos[0] = p;
     beg[0] = D_000E1764.a;
-    func_0003FCBC(ret, &D_000E1764, pos, &v);
+    ((void (*)(void *, T_0003F458 *, void *, s32 *)) func_0003FCBC)(ret, &D_000E1764, pos, &v);
     return 1;
 }
 #else
@@ -1953,7 +1992,37 @@ extern "C" void fp_FC48(V_FC48 *v, E_FC48 *x) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FC48);
 #endif
 
+#if FW_VERSION == 100
+struct V_0003FDCC;
+extern "C" void func_0003FDCC(V_0003FDCC *a, int n);
+
+extern "C" VecIter_3FCBC func_0003FCBC(Vec_3FCBC *self, VecIter_3FCBC pos, void *const &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_3FCBC b = self->begin();
+        VecIter_3FCBC tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_0003FDCC((V_0003FDCC *) self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        void **p = self->data + self->size;
+        if (p != 0) *p = self->data[self->size - 1];
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        void **p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_3FCBC(self->data + idx);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003FCBC);
+#endif
 
 #if FW_VERSION == 100
 struct V_0003FDCC { void **d; int n; int cap; };

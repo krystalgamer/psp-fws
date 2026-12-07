@@ -1,4 +1,6 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #if FW_VERSION == 100
@@ -139,7 +141,59 @@ extern "C" void func_000610A4(char *self, float *p) {
     func_00060BA0(self);
 }
 
+#if FW_VERSION == 100
+struct Elem_79FE0 {
+    s32 f[4];
+    Elem_79FE0() {
+        s32 tmp[4];
+        ((void (*)(void *, void *)) func_0007610C)(this, tmp);
+    }
+    Elem_79FE0(const Elem_79FE0 &o) {
+        func_0005AC54(this, (void *) &o);
+    }
+    ~Elem_79FE0() {
+        func_0005AB94(this);
+    }
+};
+
+struct Vec_79FE0 {
+    Elem_79FE0 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_00079FE0(Vec_79FE0 *self, s32 new_size) {
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->data[self->size - 1].~Elem_79FE0();
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_0005AE7C((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_0005AE7C((s32) self, cap);
+        }
+        Elem_79FE0 val;
+        for (s32 i = self->size; i < new_size; i++) {
+            Elem_79FE0 *p = &self->data[i];
+            if (p != 0) new (p) Elem_79FE0(val);
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078838", func_00079FE0);
+#endif
 
 extern "C" void func_0006129C(s32 *arg0) {
     s32 *p = (s32 *)arg0[0];

@@ -4,13 +4,86 @@
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "k1.h"
 #include "sircs_decls.h"
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sircs", func_00000000);
 #endif
 
+#if FW_VERSION == 100
+s32 sceSircsSend(u8 *data, s32 count) {
+    u32 buf[44];
+    u32 outBits;
+    volatile u32 *hw;
+    s32 intr;
+    s32 i = 0;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && (s32)((u32)data | ((u32)data + 4)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (func_00001394() != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return -1;
+    }
+    D_00002148.unk18 = 1;
+    sceKernelCpuResumeIntr(intr);
+    if (data[0] != 12 && data[0] != 15 && data[0] != 20) {
+        D_00002148.unk18 = 0;
+        setK1(oldK1);
+        return -1;
+    }
+    if (sceKernelWaitSema(D_00002148.sema, 1, NULL) != 0) {
+        D_00002148.unk18 = 0;
+        setK1(oldK1);
+        return -1;
+    }
+    hw = (volatile u32 *)0xBE340000;
+    func_000004D8();
+    sceSysregSircsClkEnable();
+    sceSysregSircsIoEnable();
+    sceGpioPortClear(4);
+    func_00000BA4(data, buf);
+    *(volatile u32 *)0xBE340000 = 0xA0;
+    hw[1] = 0x14;
+    hw[3] = 7;
+    sceKernelEnableIntr(0xE);
+    for (; i < count; i++) {
+        u32 t;
+        D_00002148.unk4 = data[0] * 2 + 2;
+        D_00002148.unkC = buf;
+        D_00002148.unk8 = 0;
+        sceKernelClearEventFlag(D_00002148.evf, -1);
+        while (!(*(volatile u32 *)0xBE340010 & 0x20)) {
+            hw[5] = *(volatile u32 *)D_00002148.unkC++;
+            (*(volatile s32 *)&D_00002148.unk8)++;
+        }
+        t = sceKernelGetSystemTimeLow();
+        *(volatile u32 *)0xBE340000 |= 0x1200;
+        sceKernelWaitEventFlag(D_00002148.evf, 1, 0x11, &outBits, NULL);
+        func_00000294(t);
+    }
+    sceKernelDisableIntr(0xE);
+    sceGpioPortSet(4);
+    sceSysregSircsClkDisable();
+    sceSysregSircsIoDisable();
+    D_00002148.unk18 = 0;
+    func_00000518();
+    sceKernelSignalSema(D_00002148.sema, 1);
+    setK1(oldK1);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", sceSircsSend);
+#endif
 
 #if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/sircs", sceSircsReceive);
@@ -34,9 +107,9 @@ s32 func_000002E8(void) {
     if ((u32)((volatile SceSircsCtx *)&D_00002148)->unk8 < (u32)((volatile SceSircsCtx *)&D_00002148)->unk4) {
         while ((*(volatile u32 *)0xBE340010 & 0x20) == 0 &&
                (u32)((volatile SceSircsCtx *)&D_00002148)->unk8 < (u32)((volatile SceSircsCtx *)&D_00002148)->unk4) {
-            u32 *p = (u32 *)D_00002148.unkC;
+            u32 *p = D_00002148.unkC;
             u32 val = *p;
-            D_00002148.unkC = (s32)(p + 1);
+            D_00002148.unkC = p + 1;
             regs[5] = val;
             ((volatile SceSircsCtx *)&D_00002148)->unk8++;
         }
@@ -353,7 +426,74 @@ s32 func_00000EC8(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, void *outdata
     return ret;
 }
 
+#if FW_VERSION == 100
+s32 func_00001050(SceIoIob *iob, char *dev, s32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen) {
+    s32 ret = 0;
+
+    switch (cmd) {
+    case 0x05110001:
+        if (D_00002720.inited != 0) {
+            ret = 0x802A0007;
+            break;
+        }
+        if (indata == NULL || inlen != 4) {
+            ret = 0x80020324;
+            break;
+        }
+        D_00002720.unk10 = *(s32 *)indata;
+        break;
+    case 0x05120002:
+        if (outdata == NULL || outlen != 4) {
+            ret = 0x80020324;
+            break;
+        }
+        *(s32 *)outdata = D_00002720.unk10;
+        break;
+    case 0x05110003:
+        if (D_00002720.inited != 0) {
+            ret = 0x802A0007;
+            break;
+        }
+        if (indata == NULL || inlen != 4) {
+            ret = 0x80020324;
+            break;
+        }
+        D_00002720.unk34 = *(s32 *)indata;
+        break;
+    case 0x05120004:
+        if (outdata == NULL || outlen != 4) {
+            ret = 0x80020324;
+            break;
+        }
+        *(s32 *)outdata = D_00002720.unk34;
+        break;
+    case 0x05110005:
+        if (D_00002720.inited != 0) {
+            ret = 0x802A0007;
+            break;
+        }
+        if (indata == NULL || inlen != 4) {
+            ret = 0x80020324;
+            break;
+        }
+        D_00002720.unk38 = *(s32 *)indata;
+        break;
+    case 0x05120006:
+        if (outdata == NULL || outlen != 4) {
+            ret = 0x80020324;
+            break;
+        }
+        *(s32 *)outdata = D_00002720.unk38;
+        break;
+    default:
+        ret = 0x80020325;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001050);
+#endif
 
 INCLUDE_ASM("nonmatchings/sircs", func_000011E4);
 

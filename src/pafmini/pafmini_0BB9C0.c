@@ -1,5 +1,8 @@
 /* lang: c++ */
 /* cflags[100]: -O2 -fno-merge-constants */
+#if FW_VERSION == 100
+#define PAF_MALLOC_IMPL 1
+#endif
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -111,12 +114,12 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BC654);
 void __cxa_pure_virtual(void) {
 }
 
-void *operator new(unsigned int) {
-    return (void *) sce_paf_private_malloc();
+void *operator new(unsigned int n) {
+    return (void *) sce_paf_private_malloc(n);
 }
 
-void *operator new[](unsigned int) {
-    return (void *) sce_paf_private_malloc();
+void *operator new[](unsigned int n) {
+    return (void *) sce_paf_private_malloc(n);
 }
 
 void operator delete(void *) {
@@ -146,17 +149,80 @@ s32 func_000BC82C(void) {
     return temp_v0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_malloc);
+#if FW_VERSION == 100
+extern "C" void *func_000ED7AC(s32, s32, s32, s32);
+extern "C" void *func_000BD0DC(s32, s32, s32, s32);
+extern "C" const char D_000DF5AC[];
 
+extern "C" M2C_UNK sce_paf_private_malloc(u32 size) {
+    if (D_000E6038 == 0) {
+        func_000BC82C();
+    }
+    void *p = (void *) Heap_Alloc((s32) D_000E6038, 0, (s32) size);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, size);
+        ((void (*)(s32)) func_000BC7F4)(0);
+    }
+    return (M2C_UNK) p;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_malloc);
+#endif
+
+#if FW_VERSION == 100
+extern "C" M2C_UNK sce_paf_private_memalign(s32 align, s32 size) {
+    if (D_000E6038 == 0) {
+        func_000BC82C();
+    }
+    void *p = func_000ED7AC((s32) D_000E6038, 0, align, size);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, size);
+        ((void (*)(s32)) func_000BC7F4)(0);
+    }
+    return (M2C_UNK) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memalign);
+#endif
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_realloc);
 #else
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_000ECEB0(s32 align, s32 size) {
+    if (D_000E6038 == 0) {
+        func_000BC82C();
+    }
+    void *p = func_000BD0DC((s32) D_000E6038, 0, align, size);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, size);
+        ((void (*)(s32)) func_000BC7F4)(0);
+    }
+    return (M2C_UNK) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000ECEB0);
 #endif
+#endif
 
+#if FW_VERSION == 100
+extern "C" M2C_UNK sce_paf_private_calloc(s32 nmemb, s32 size) {
+    s32 total = size * nmemb;
+    if (D_000E6038 == 0) {
+        func_000BC82C();
+    }
+    void *p = (void *) Heap_Alloc((s32) D_000E6038, 0, total);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, total);
+        ((void (*)(s32)) func_000BC7F4)(0);
+    } else {
+        sce_paf_private_memset(p, 0, total);
+    }
+    return (M2C_UNK) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_calloc);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_free);
 
@@ -238,18 +304,73 @@ s32 func_000BCBC0(void) {
     return temp_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" M2C_UNK sce_paf_private_malloc2(u32 size) {
+    if (D_000E603C == 0) {
+        func_000BCBC0();
+    }
+    void *p = (void *) Heap_Alloc((s32) D_000E603C, 0, (s32) size);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, size);
+        ((void (*)(s32)) func_000BCB88)(0);
+    }
+    return (M2C_UNK) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_malloc2);
+#endif
 
+#if FW_VERSION == 100
+extern "C" M2C_UNK sce_paf_private_memalign2(s32 align, s32 size) {
+    if (D_000E603C == 0) {
+        func_000BCBC0();
+    }
+    void *p = func_000ED7AC((s32) D_000E603C, 0, align, size);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, size);
+        ((void (*)(s32)) func_000BCB88)(0);
+    }
+    return (M2C_UNK) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memalign2);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000DA084);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_000ED238(s32 align, s32 size) {
+    if (D_000E603C == 0) {
+        func_000BCBC0();
+    }
+    void *p = func_000BD0DC((s32) D_000E603C, 0, align, size);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, size);
+        ((void (*)(s32)) func_000BCB88)(0);
+    }
+    return (M2C_UNK) p;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000ED238);
+#endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000ED2CC);
+extern "C" M2C_UNK func_000ED2CC(s32 nmemb, s32 size) {
+    s32 total = size * nmemb;
+    if (D_000E603C == 0) {
+        func_000BCBC0();
+    }
+    void *p = (void *) Heap_Alloc((s32) D_000E603C, 0, total);
+    if (p == 0) {
+        sce_paf_private_printf(D_000DF5AC, total);
+        ((void (*)(s32)) func_000BCB88)(0);
+    } else {
+        sce_paf_private_memset(p, 0, total);
+    }
+    return (M2C_UNK) p;
+}
 #endif
 
 #if FW_VERSION >= 250

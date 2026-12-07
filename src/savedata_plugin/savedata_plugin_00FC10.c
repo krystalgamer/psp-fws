@@ -458,7 +458,62 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
     return *this;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00011554);
+struct Pair16 {
+    s32 key;
+    Str_00011150 str;
+    ~Pair16() {}
+};
+struct Vec16 {
+    Pair16 *data;
+    s32 count;
+    s32 cap;
+};
+
+extern "C" void func_00011554(EntArr *a, s32 n) {
+    Vec16 *self = (Vec16 *) a;
+    if (self->data == NULL) {
+        self->data = (Pair16 *) sce_paf_private_malloc2(n * sizeof(Pair16));
+        self->cap = n;
+        return;
+    }
+    Pair16 *p = (Pair16 *) sce_paf_private_malloc2(n * sizeof(Pair16));
+    Pair16 *old;
+    s32 i = 0;
+    if (i < self->count) {
+        old = self->data;
+        do {
+            Pair16 *dst = &p[i];
+            const Pair16 &src = old[i];
+            if (dst != NULL) {
+                VStr *ds = (VStr *) &dst->str;
+                s32 k = src.key;
+                ds->buf = &PRX_ZERO;
+                ds->len = 0;
+                dst->key = k;
+                *ds = *(const VStr *) &src.str;
+                old = self->data;
+            }
+            i++;
+        } while (i < self->count);
+    } else {
+        old = self->data;
+    }
+    if (self->count > 0) {
+        s32 j = 0;
+        do {
+            old[j].str.~Str_00011150();
+            j++;
+            if (j >= self->count) {
+                old = self->data;
+                break;
+            }
+            old = self->data;
+        } while (1);
+    }
+    sce_paf_private_free2(old);
+    self->data = p;
+    self->cap = n;
+}
 
 template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef() {
     if (this->ptr != 0) {

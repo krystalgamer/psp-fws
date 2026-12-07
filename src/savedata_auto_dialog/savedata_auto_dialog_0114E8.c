@@ -194,9 +194,23 @@ u32 func_000125E8(u16 mode) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008DEC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00009020);
-
 extern s32 D_0002095C[];
+
+s32 func_00009020(s32 h, void *buf) {
+    void *data = NULL;
+    s32 size;
+    u8 *p = (u8 *)buf;
+    sce_paf_private_memset((s32)buf, 0, 0x500);
+    for (s32 i = 0; i < 3; i++) {
+        func_00009278((void *)h, D_0002097C[i], &data, &size);
+        sce_paf_private_memcpy(p, data, size);
+        p[D_0002095C[i] - 1] = 0;
+        p += D_0002095C[i];
+    }
+    func_00009278((void *)h, D_0002097C[3], &data, &size);
+    ((u8 *)buf)[0x500] = ((u8 *)data)[0];
+    return 0;
+}
 extern s32 D_00020968;
 extern "C" s32 func_0001BC10(SfFile *f, const char *key, void **out);
 extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size);

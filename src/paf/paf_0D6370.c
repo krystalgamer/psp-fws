@@ -1029,7 +1029,50 @@ void paf::PhWidget::UpdateCameras() {
     }
 }
 
+#if FW_VERSION == 100
+struct VecIter_DA0BC {
+    void **p;
+    VecIter_DA0BC() {}
+    VecIter_DA0BC(void **p_) : p(p_) {}
+    VecIter_DA0BC(const VecIter_DA0BC &o) : p(o.p) {}
+    ~VecIter_DA0BC() {}
+    s32 operator-(const VecIter_DA0BC &o) const { return p - o.p; }
+};
+
+struct Vec_DA0BC {
+    void **data;
+    s32 size;
+    s32 cap;
+    VecIter_DA0BC begin() { return VecIter_DA0BC(data); }
+};
+
+extern "C" VecIter_DA0BC func_000DA0BC(Vec_DA0BC *self, VecIter_DA0BC pos, void *const &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_DA0BC b = self->begin();
+        VecIter_DA0BC tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_000C517C((s32) self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        void **p = self->data + self->size;
+        if (p != 0) *p = self->data[self->size - 1];
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        void **p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_DA0BC(self->data + idx);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D6370", func_000DA0BC);
+#endif
 
 s32 func_000DA1CC(struct Unk_func_000DA1CC_0 *arg0) {
     return arg0->unk1D4;

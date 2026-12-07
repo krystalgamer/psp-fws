@@ -686,7 +686,49 @@ s32 *func_00011EA0(void) {
     return &D_000FDBE8;
 }
 
+#if FW_VERSION == 100
+extern "C" u16 D_000FEDB4[];
+extern "C" s32 func_0002F130(s32, s32);
+
+struct Obj_11EAC {
+    u8 pad[0x18];
+    PSJSContext *ctx;
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+};
+
+struct Name_11EAC {
+    psjsname_impl *impl;
+    const u16 *c_str() const { return impl ? *(const u16 **)((u8 *)impl + 8) : D_000FEDB4; }
+};
+
+extern "C" s32 func_00011EAC(Obj_11EAC *self, const Name_11EAC &name, PSJSValue *out) {
+    s32 node = 0;
+    if (self->unk24 != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->unk24, (s32) &node);
+        while (node != 0) {
+            if (func_0002F130((s32) PAF_Resource_DOMGetNodeID(self->unk20, node), (s32) name.c_str()) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(node, (s32) &node);
+        }
+    }
+    if (node != 0) {
+        if (out != 0) {
+            Class_000FDCC0 *obj = new Class_000FDCC0(self->unk1C, self->unk20, node);
+            *out = PSJSValueImpl::NewFromPool(*self->ctx, obj);
+        }
+        return 1;
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(*self->ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00011EAC);
+#endif
 
 void func_00011FD0(void) {
 
@@ -749,7 +791,33 @@ s32 *func_00012348(void) {
     return &D_000FDC14;
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00012354(Obj_11EAC *self, const Name_11EAC &name, PSJSValue *out) {
+    s32 node = 0;
+    if (self->unk24 != 0) {
+        PAF_Resource_DOMGetNodeFirstChild(self->unk24, (s32) &node);
+        while (node != 0) {
+            if (func_0002F130((s32) PAF_Resource_DOMGetNodeID(self->unk20, node), (s32) name.c_str()) == 0) {
+                break;
+            }
+            PAF_Resource_DOMGetNodeNext(node, (s32) &node);
+        }
+    }
+    if (node != 0) {
+        if (out != 0) {
+            Class_000FDC50 *obj = new Class_000FDC50(self->unk1C, self->unk20, node);
+            *out = PSJSValueImpl::NewFromPool(*self->ctx, obj);
+        }
+        return 1;
+    }
+    if (out != 0) {
+        *out = PSJSValueImpl::NewFromPool(*self->ctx);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00012354);
+#endif
 
 void func_00012478(void) {
 
@@ -2562,7 +2630,57 @@ extern "C" void func_000212DC(V212 *v) {
     if (m < v->cap - 0x14) ((void(*)(void *,int))func_000218DC)(v, v->cap - 0xA);
 }
 
+#if FW_VERSION == 100
+struct Val_21358 {
+    PSJSValueImpl *impl;
+    static void *operator new(u32 sz, void *p) { return (void *) func_00032DF8((s32) sz, (s32) p); }
+    Val_21358() : impl(0) {}
+    Val_21358(const Val_21358 &o) : impl(o.impl) {
+        if (impl != 0) (*(s32 *)impl)++;
+    }
+    ~Val_21358() {
+        if (impl != 0) impl->DecRef();
+    }
+};
+
+struct Vec_21358 {
+    Val_21358 *data;
+    s32 size;
+    s32 cap;
+};
+
+extern "C" void func_00021358(u8 *self_, s32 new_size) {
+    Vec_21358 *self = (Vec_21358 *) self_;
+    if (new_size < self->size) {
+        s32 cap = self->cap;
+        while (new_size < self->size) {
+            self->data[self->size - 1].~Val_21358();
+            self->size--;
+            if (self->size < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (self->cap != cap) {
+            func_000218DC((s32) self, cap);
+        }
+    } else if (self->size < new_size) {
+        s32 cap = self->cap;
+        while (cap < new_size) {
+            cap += 10;
+        }
+        if (self->cap != cap) {
+            func_000218DC((s32) self, cap);
+        }
+        Val_21358 val;
+        for (s32 i = self->size; i < new_size; i++) {
+            new (&self->data[i]) Val_21358(val);
+        }
+        self->size = new_size;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00FB08", func_00021358);
+#endif
 
 void func_000214B0(void *arg0) {
     s32 temp_v0;

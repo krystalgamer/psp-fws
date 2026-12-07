@@ -623,7 +623,58 @@ extern "C" Ss_2AE4 *fz_2AE4(Ss_2AE4 *t, Ss_2AE4 *o) {
 }
 #endif
 
+#if FW_VERSION == 100
+struct V_21F8;
+extern "C" void func_00002808(V_21F8 *, int);
+
+struct Elem16_207C {
+    s32 a, b, c, d;
+};
+
+struct VecIter_207C {
+    Elem16_207C *p;
+    VecIter_207C() {}
+    VecIter_207C(Elem16_207C *p_) : p(p_) {}
+    VecIter_207C(const VecIter_207C &o) : p(o.p) {}
+    ~VecIter_207C() {}
+    s32 operator-(const VecIter_207C &o) const { return p - o.p; }
+};
+
+struct Vec_207C {
+    Elem16_207C *data;
+    s32 size;
+    s32 cap;
+    VecIter_207C begin() { return VecIter_207C(data); }
+};
+
+extern "C" VecIter_207C func_0000207C(Vec_207C *self, VecIter_207C pos, const Elem16_207C &val) {
+    s32 idx;
+    if (self->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_207C b = self->begin();
+        VecIter_207C tmp;
+        idx = pos - b;
+    }
+    if (self->cap < self->size + 1) {
+        func_00002808((V_21F8 *) self, self->cap + 10);
+    }
+    if (self->size > 0) {
+        Elem16_207C *p = self->data + self->size;
+        const Elem16_207C *src = p - 1;
+        if (p != 0) *p = *src;
+        for (s32 i = self->size - 1; i > idx; i--) self->data[i] = self->data[i - 1];
+        self->data[idx] = val;
+    } else {
+        Elem16_207C *p = self->data;
+        if (p != 0) *p = val;
+    }
+    self->size++;
+    return VecIter_207C(self->data + idx);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf", func_0000207C);
+#endif
 
 #if FW_VERSION == 100
 struct E_21F8 { int a[4]; };
