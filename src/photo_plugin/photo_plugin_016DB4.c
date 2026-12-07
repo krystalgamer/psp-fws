@@ -288,7 +288,13 @@ s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0) {
     return *arg0->unk4;
 }
 
+#if FW_VERSION == 100
+Str_0000389C func_0002CAC0(const PhMapVal *v) {
+    return Str_0000389C((const char *) v->data);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002CAC0);
+#endif
 
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0) {
     return arg0->unk4;
