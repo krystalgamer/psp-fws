@@ -362,7 +362,30 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB478);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB628);
 
+#if FW_VERSION == 100
+struct DL;
+extern "C" void func_000DBB58(void *arg0);
+extern "C" void func_000DBBC4(DL *l, s32 x);
+extern "C" void func_000DB7F0(char *, int, char *);
+extern "C" void func_000DB934(char *);
+
+extern "C" void func_000DB708(char *self) {
+    if (*(u8 *) (self + 0x480) != 0) {
+        char *head;
+        struct { char *p; int pad[3]; } it;
+        func_000DBB58(self + 0x460);
+        func_000DBBC4((DL *) (self + 0x460), (s32) (self + 0x470));
+        head = *(char **) (self + 0x460);
+        it.p = *(char **) (head + 4);
+        *(char **) (self + 0x46C) = it.p;
+        func_000DB7F0(self, *(int *) (self + 0x1D0), *(char **) (head + 4) + 8);
+        *(u8 *) (self + 0x480) = 0;
+    }
+    func_000DB934(self);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DB708);
+#endif
 
 #if FW_VERSION == 100
 struct y57048T { float a, b, c, d; };
@@ -958,7 +981,24 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000841B0);
 #endif
 
+#if FW_VERSION == 100
+extern "C" s32 func_000DDA68(char *self, paf::PhEvent *e) {
+    u8 dir = *((u8 *) e + 8);
+    s32 r;
+    if (dir == 3) {
+        if (*(s32 *) (self + 0x334) != 0) return 0;
+    } else if (dir != 4) {
+        goto call;
+    }
+    if (*(s32 *) (self + 0x334) != 5 && *(s32 *) (self + 0x358) == 1) return 0;
+    if (*(s32 *) (self + 0x334) != 6 && *(s32 *) (self + 0x358) == 2) return 0;
+call:
+    r = ((paf::PhWidget *) self)->paf::PhWidget::HandleFocusSwitchEvent(e);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA68);
+#endif
 
 void func_000DDAF0(s32 arg0) {
     func_000DDB1C();
