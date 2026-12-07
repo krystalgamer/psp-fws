@@ -4641,7 +4641,11 @@ u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0);
 s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0);
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);
 #ifdef __cplusplus
+#if FW_VERSION == 100
+Str_0000389C func_0002CAC0(const PhMapVal *v);
+#else
 VStrC func_0002CAC0(const PhCStrHolder *h);
+#endif
 #endif
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0);
 u32 func_0002CB04(const u8 *p, s32 n, u8 big);
