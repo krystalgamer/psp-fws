@@ -198,11 +198,113 @@ int func_00165520(void)
 	return 0;
 }
 
+#if FW_VERSION == 100
+int func_0011E914(unsigned int ch, void *data, int size, int flags)
+{
+	SceWaveVoice *v;
+
+	if (ch >= 8)
+		return 0x80440005;
+	if ((unsigned int)size > 0x1800000)
+		return 0x80440007;
+	if (func_0011EBC8(ch) != 0)
+		return 0x80440009;
+	if (!(flags & 0x400)) {
+		if (data == NULL)
+			return 0x80440006;
+		if (size <= 0)
+			return 0x80440007;
+		v = &D_001E09E8[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	} else {
+		if (data != NULL)
+			return 0x80440006;
+		if (size != 0)
+			return 0x80440007;
+		v = &D_001E09E8[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	}
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011E914);
+#endif
 
+#if FW_VERSION == 100
+int func_0011EA6C(unsigned int ch, int *left, int *right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left == NULL)
+		return 0x8044000A;
+	if (right == NULL)
+		return 0x8044000A;
+	if (D_001E09E8[ch].vol_l <= 0)
+		*left = 0;
+	else if (D_001E09E8[ch].vol_l >= 128)
+		*left = (D_001E09E8[ch].vol_l - 1) / 32;
+	else
+		*left = D_001E09E8[ch].vol_l / 32;
+	if (D_001E09E8[ch].vol_r <= 0)
+		*right = 0;
+	else if (D_001E09E8[ch].vol_r >= 128)
+		*right = (D_001E09E8[ch].vol_r - 1) / 32;
+	else
+		*right = D_001E09E8[ch].vol_r / 32;
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EA6C);
+#endif
 
+#if FW_VERSION == 100
+int func_0011EB5C(unsigned int ch, int *rest)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (rest == NULL)
+		return 0x8044000C;
+	if (D_001E09E8[ch].stat == 0)
+		*rest = 0;
+	else if (!(D_001E09E8[ch].flags & 0x400))
+		*rest = D_001E09E8[ch].size - D_001E09E8[ch].pos;
+	else
+		*rest = 0;
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EB5C);
+#endif
 
 int func_0011EBC8(unsigned int ch)
 {
@@ -211,15 +313,100 @@ int func_0011EBC8(unsigned int ch)
 	return D_001E09E8[ch].stat;
 }
 
+#if FW_VERSION == 100
+int func_0011EBFC(unsigned int ch, int left, int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left < 0 || left >= 128)
+		return 0x8044000A;
+	if (right < 0 || right >= 128)
+		return 0x8044000A;
+	if (D_001E09E8[ch].data == NULL && !(D_001E09E8[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_001E09E8[ch].stat != 0) {
+		D_001E09E8[ch].flags |= 0x110000;
+		D_001745FC[ch].stat = 1;
+		D_001745FC[ch].vol_l = left * 0x1000 / 127;
+		D_001745FC[ch].vol_r = right * 0x1000 / 127;
+		D_001745FC[ch].pos = 0;
+		D_001745FC[ch].unk30 = 0;
+		D_001745FC[ch].unk34 = 0;
+		D_001745FC[ch].unk28 = 0;
+		D_001745FC[ch].unk2C = 0;
+	} else {
+		D_001E09E8[ch].stat = 1;
+		D_001E09E8[ch].vol_l = left * 0x1000 / 127;
+		D_001E09E8[ch].vol_r = right * 0x1000 / 127;
+		D_001E09E8[ch].pos = 0;
+		D_001E09E8[ch].unk30 = 0;
+		D_001E09E8[ch].unk34 = 0;
+		D_001E09E8[ch].unk28 = 0;
+		D_001E09E8[ch].unk2C = 0;
+	}
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EBFC);
+#endif
 
+#if FW_VERSION == 100
+int func_0011ED68(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left > 0x1000)
+		return 0x8044000A;
+	if (right > 0x1000)
+		return 0x8044000A;
+	if (D_001E09E8[ch].data == NULL && !(D_001E09E8[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_001E09E8[ch].stat != 0) {
+		D_001E09E8[ch].flags |= 0x110000;
+		D_001745FC[ch].stat = 1;
+		D_001745FC[ch].vol_l = left;
+		D_001745FC[ch].vol_r = right;
+		D_001745FC[ch].pos = 0;
+		D_001745FC[ch].unk30 = 0;
+		D_001745FC[ch].unk34 = 0;
+		D_001745FC[ch].unk28 = 0;
+		D_001745FC[ch].unk2C = 0;
+	} else {
+		D_001E09E8[ch].stat = 1;
+		D_001E09E8[ch].vol_l = left;
+		D_001E09E8[ch].vol_r = right;
+		D_001E09E8[ch].pos = 0;
+		D_001E09E8[ch].unk30 = 0;
+		D_001E09E8[ch].unk34 = 0;
+		D_001E09E8[ch].unk28 = 0;
+		D_001E09E8[ch].unk2C = 0;
+	}
+	return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011ED68);
+#endif
 
+#if FW_VERSION == 100
+int func_0011EE60(int prio)
+{
+	if (D_00173514 != 1)
+		return 0x80440003;
+	if ((unsigned int)(prio - 8) >= 0x70)
+		return 0x80440012;
+	return _waveThreadStart(prio);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EE60);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EEF0);
+#endif
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011EEF8);
+#endif
 
 int func_0011EF4C(void)
 {
@@ -300,7 +487,14 @@ int func_0011F22C_v100(unsigned int ch, int mode)
 	return 0;
 }
 
+#if FW_VERSION == 100
+int func_0011F28C(unsigned int ch)
+{
+	return _waveStop(ch);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11E7AC", func_0011F28C);
+#endif
 
 #if FW_VERSION == 100
 s32 func_0011F318(u32 arg0) {
