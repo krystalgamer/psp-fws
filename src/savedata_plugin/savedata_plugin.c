@@ -688,11 +688,11 @@ extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 
 extern "C" void func_00000BE4(paf::PhWidget *w) {
     void *d = D_00022EE0;
-    s32 t = M2C_FIELD(d, s32 *, 0x30);
-    func_0000FA70(t, 0, (s32) &D_0002197C);
-    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 2, (s32) "savedata_title_text");
-    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 3, (s32) "detail_text");
-    func_0000FA70(M2C_FIELD(d, s32 *, 0x30), 4, (s32) "detail_sub_text");
+    void *t = M2C_FIELD(d, void **, 0x30);
+    func_0000FA70(t, 0, (const char *) &D_0002197C);
+    func_0000FA70(M2C_FIELD(d, void **, 0x30), 2, "savedata_title_text");
+    func_0000FA70(M2C_FIELD(d, void **, 0x30), 3, "detail_text");
+    func_0000FA70(M2C_FIELD(d, void **, 0x30), 4, "detail_sub_text");
     if (M2C_FIELD(M2C_FIELD(d, void **, 0x28), u8 *, 4) != 0) {
         if (func_00009FAC(M2C_FIELD(d, void **, 0x28)) == 0) {
             func_00004670(w, d, 1);

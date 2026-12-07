@@ -1648,6 +1648,11 @@ public:
 #endif
 
 #ifdef __cplusplus
+struct Ent16 { long id; VStr s; };
+struct EntArr { Ent16 *data; s32 count; s32 capacity; };
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00022B58 is data (vptr = label - 8 + 8) */
 class Class_00022B58 {
 public:
@@ -2926,7 +2931,7 @@ void func_0000F8C4(s32 arg0, s32 arg1, s32 arg2);
 void func_0000F9A8(M2C_UNK **arg0);
 void func_0000F9E4(M2C_UNK **arg0);
 void func_0000FA20(M2C_UNK **arg0);
-s32 func_0000FA70(s32, s32, s32);
+s32 func_0000FA70(void *, s32, const char *);
 s32 func_0000FB58(s32 arg0, s32 arg1);
 void func_0000FB5C(void *arg0, s32 arg1);
 void func_0000FB84(struct Unk_func_0000FB84_0 *arg0, s32 arg1);

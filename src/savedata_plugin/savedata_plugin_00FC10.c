@@ -306,8 +306,6 @@ void Arr_00011180::Clear() {
     }
 }
 
-struct Ent16 { long id; VStr s; };
-struct EntArr { Ent16 *data; s32 count; s32 capacity; };
 extern "C" void func_00011554(EntArr *, s32);
 
 extern "C" void func_00011274(EntArr *a, Ent16 *e) {

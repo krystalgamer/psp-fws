@@ -466,8 +466,8 @@ void func_00009CC8(s32 arg0, s32 arg1, void *arg2) {
     static const char str1[] = "ope_title_name";
     static const char str2[] = "ope_size";
     static const char str3[] = "ope_makedate";
-    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 5, (s32) str1);
-    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 6, (s32) str2);
-    func_0000FA70(M2C_FIELD(arg2, s32 *, 0x30), 7, (s32) str3);
+    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 5, str1);
+    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 6, str2);
+    func_0000FA70(M2C_FIELD(arg2, void **, 0x30), 7, str3);
 }
 #endif
