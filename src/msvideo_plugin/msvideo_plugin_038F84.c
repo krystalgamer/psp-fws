@@ -866,7 +866,22 @@ s32 func_000399C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00021E18);
 #endif
 
-#if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_0003BBF8(void *, s32, s32, u16, u16, s32, s32);
+
+extern "C" s32 func_000399F0(void **a, s32 b, s32 c, u16 d, u16 e, s32 f, s32 g) {
+    s32 r = 4;
+    if (((s32) a | b) == 0) {
+        return r;
+    }
+    if ((a != 0) & (b == 0)) {
+        if (*a == 0) {
+            return r;
+        }
+    }
+    return func_0003BBF8(a, b, c, d, e, f, g);
+}
+#elif FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_000399F0);
 #endif
 
