@@ -1176,6 +1176,8 @@ s32 sceKernelDeleteThread(s32 id);
 s32 sceKernelExitDeleteThread(s32 status);
 s32 sceKernelStartThread(s32 id, u32 len, void *arg);
 s32 sceNetAdhocctlInit(s32, s32, DmAdhocctlProduct *);
+char *sce_paf_private_strncpy(char *dst, const char *src, u32 n);
+s32 func_00005EB0(const char *product);
 s32 sceNetAdhocctlTerm(void);
 s32 sceNetApctlInit(s32, s32);
 s32 sceNetApctlTerm(void);

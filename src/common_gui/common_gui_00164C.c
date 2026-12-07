@@ -322,7 +322,32 @@ s32 func_00003028(vsh::ContentInfo *info, void *model) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb);
+// symbol: _ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb
+int vsh::ContentInfo::SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool b) {
+    if (unk18 == 0) {
+        return -1000;
+    }
+    if ((u8) unk18->IsPlaying(0) != 0) {
+        return -1001;
+    }
+    unk18->vfunc68(0xD, movie.ptr != 0);
+    if (__builtin_expect(movie.ptr != 0 && *(u32 *)((u8 *) movie.ptr + 0x10) <= 0x7D000, 1)) {
+        unk18->SetMovie(movie);
+        if (b) {
+            unk18->SetChannels(0x11);
+        } else {
+            unk18->SetChannels(0x21);
+        }
+    } else {
+        unk18->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0));
+        if (b) {
+            unk18->SetChannels(0x11);
+        } else {
+            unk18->SetChannels(0x21);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/common_gui_00164C", _ZN3vsh11ContentInfo8SetMusicERKN3paf10MiconRCPtrINS1_13MusicResourceEEE);
 
