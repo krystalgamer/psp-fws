@@ -7011,7 +7011,7 @@ void func_00074B34(struct Unk_func_00074B34_0 *arg0);
 #ifdef __cplusplus
 s32 func_00074B60(void);
 #endif
-s32 func_00074BEC(s32, s32);
+void func_00074BEC(s32, s32);
 void func_00074E64(void);
 s32 func_00074E6C(void);
 s32 func_00074E74(void);
