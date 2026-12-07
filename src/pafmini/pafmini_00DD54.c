@@ -551,11 +551,19 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000113E8_h);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010CE8);
+Class_000FDE10::Class_000FDE10(char *c, int d) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(c), unk20(d), unk24((PSJSValueImpl *)0), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x108);
+    unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_000FDDD8(unk1C, d));
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_000FDD68(unk1C, d));
+    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_000FDCF8(unk1C, d));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_000FDC88(unk1C, d));
+}
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010E64);
+#endif
 
 s32 func_00010FE0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDB38;
@@ -2035,9 +2043,22 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001533C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000154E0);
 
+#if FW_VERSION == 100
+Class_000FE128::Class_000FE128(char *c, int d) : Class_000FE208(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x104);
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk34 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk38 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk3C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk40 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000155C8);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00015714);
+#endif
 
 s32 func_00015860(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FDF6C;

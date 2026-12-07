@@ -4132,7 +4132,8 @@ public:
 /* vtable _ZTV14Class_000FDE10 is data (D_000FDE10 - 8) */
 class Class_000FDE10 : public PSJSObject {
 public:
-    s32 unk1C;
+    Class_000FDE10(char *, int);
+    char *unk1C;
     s32 unk20;
     PSJSValue unk24;
     PSJSValue unk28;
@@ -4172,6 +4173,7 @@ public:
 /* vtable _ZTV14Class_000FE128 is data (D_000FE128 - 8) */
 class Class_000FE128 : public Class_000FE208 {
 public:
+    Class_000FE128(char *, int);
     PSJSValue unk28;
     PSJSValue unk2C;
     PSJSValue unk30;
