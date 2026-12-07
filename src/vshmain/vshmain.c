@@ -3587,9 +3587,9 @@ s32 func_00002CFC(void) {
     temp_v0 = sce_paf_private_strlen(&D_0001A8C0) + 1;
     D_0001A948 = temp_v0;
     temp_v0_2 = sce_paf_private_malloc(temp_v0);
-    D_0001A94C = temp_v0_2;
+    D_0001A94C = (void *) temp_v0_2;
     sce_paf_private_memset(temp_v0_2, 0, D_0001A948);
-    sce_paf_private_snprintf(D_0001A94C, D_0001A948, &D_0001A8C0);
+    sce_paf_private_snprintf((s32) D_0001A94C, D_0001A948, &D_0001A8C0);
     return 0;
 }
 #endif
@@ -3721,7 +3721,7 @@ void vsh_F1A72B42(const char *path) {
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
     D_0001A89C.unk4 = D_0001A948;
-    D_0001A89C.unk8 = D_0001A94C;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
     D_0001A89C.unk10 = 0x400;
     D_0001A89C.unkC = D_00028DA8;
     D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
