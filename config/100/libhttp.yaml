@@ -54,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, libhttp]
+      - [0x6F24, c, libhttp_100_6EA4]
       - [0xBB28, c, libhttp_libc]
       - [0xC194, c, libhttp_strtol]
       - [0xC3F8, c, libhttp_udivdi3]
@@ -70,6 +71,7 @@ segments:
       - { start: 0xD568, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0xD6D8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xD738, .rodata, libhttp]
+      - [0xD9C4, .rodata, libhttp_100_6EA4]
       - [0xDB94, .rodata, libhttp_umoddi3]
       - { start: 0xDC94, type: prxpad, order: .rodata }
   - name: libhttp_seg1
