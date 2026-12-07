@@ -67,3 +67,4 @@ func_0004AED4 = _ZN14Class_00171684C1Ev;
 _ZTVN3paf8PhButtonE = 0x0012E268;
 func_00080E7C = _ZN3paf8PhButtonC1EPNS_8PhWidgetEPNS_8PhAppearE;
 _ZTVN3paf8PhXmItemE = 0x0012FB60;
+func_001690E8 = sceGumSetMatrixStack + 0x19C;
