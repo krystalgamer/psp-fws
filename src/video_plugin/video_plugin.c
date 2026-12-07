@@ -3358,9 +3358,66 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00009290);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00009360);
 
+#if FW_VERSION == 100
+extern "C" void _ZN13PSJSValueImpl6DecRefEv(s32);
+extern "C" void _ZN10PSJSObjectdlEPv(void *);
+extern s32 D_00041460;
+
+extern "C" void func_000094DC(void *arg0) {
+    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x3C);
+    M2C_FIELD(arg0, void **, 0) = &D_00041460;
+    if (temp_a0 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x38));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x34));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x30));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x2C));
+    }
+    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_000096A4((s32) ((u8 *) arg0 + 8));
+}
+
+extern "C" void func_000095BC(void *arg0) {
+    s32 temp_a0 = M2C_FIELD(arg0, s32 *, 0x3C);
+    M2C_FIELD(arg0, void **, 0) = &D_00041460;
+    if (temp_a0 != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(temp_a0);
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x38));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x34));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x30));
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x2C) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x2C));
+    }
+    M2C_FIELD(arg0, void **, 0) = (u8 *) &PRX_ZERO + 8;
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        _ZN13PSJSValueImpl6DecRefEv(M2C_FIELD(arg0, s32 *, 0x14));
+    }
+    func_000096A4((s32) ((u8 *) arg0 + 8));
+    _ZN10PSJSObjectdlEPv(arg0);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin", func_000094DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000095BC);
+#endif
 
 void func_000096A4(s32 arg0) {
     func_000096C0((void *)arg0);
