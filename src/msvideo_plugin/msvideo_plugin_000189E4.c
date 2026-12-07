@@ -112,7 +112,21 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001965C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019744);
 
+#if FW_VERSION == 100
+extern const u16 D_0004E3CC[];
+extern "C" u16 *sce_paf_private_wcsncpy(u16 *, const u16 *, s32);
+extern "C" s32 func_00019844(u16 *dst, s32 n) {
+    s32 len = 0;
+    if (dst == 0 || n == 0)
+        return len;
+    len = sce_paf_private_wcslen((s32)D_0004E3CC) + 1;
+    sce_paf_private_wcsncpy(dst, D_0004E3CC, n);
+    dst[n - 1] = 0;
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019844);
+#endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000198D0(void **a, s32 *b, s32 *c) {
