@@ -118,7 +118,94 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C718);
 #if FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C8EC);
 
+#if FW_VERSION == 100
+struct RbNode_2C95C {
+    RbNode_2C95C *parent;
+    RbNode_2C95C *left;
+    RbNode_2C95C *right;
+    u8 pad[0x8];
+    s8 color;
+    inline void setColor(s32 c) { color = c; }
+};
+
+struct RbTree_2C95C {
+    RbNode_2C95C *root;
+};
+
+static inline bool rbIsBlack_2C95C(const RbNode_2C95C *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+
+// symbol: func_0002C95C
+extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C *p) {
+    while (p != 0 && rbIsBlack_2C95C(x)) {
+        RbNode_2C95C *w;
+        if (p->left == x) {
+            w = p->right;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0002CCB4((M2C_UNK **) tree, (M2C_UNK *) p);
+                continue;
+            }
+            RbNode_2C95C *wl = w->left;
+            RbNode_2C95C *wr = w->right;
+            if ((wl == 0 || wl->color == 0) && (wr == 0 || wr->color == 0)) {
+                goto recolor;
+            } else {
+                if (wr == 0 || wr->color == 0) {
+                    if (wl != 0) wl->color = 0;
+                    w->color = 1;
+                    func_0002CCF4((M2C_UNK **) tree, (M2C_UNK *) w);
+                    w = wl;
+                    wr = w->right;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (wr != 0) wr->color = 0;
+                func_0002CCB4((M2C_UNK **) tree, (M2C_UNK *) p);
+                x = tree->root;
+                break;
+            }
+        } else {
+            w = p->left;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0002CCF4((M2C_UNK **) tree, (M2C_UNK *) p);
+                continue;
+            }
+            RbNode_2C95C *wr2;
+            wr2 = w->right;
+            if ((wr2 == 0 || wr2->color == 0) && (w->left == 0 || w->left->color == 0)) {
+            recolor:
+                x = p;
+                p = p->parent;
+                w->setColor(1);
+            } else {
+                if (w->left == 0 || w->left->color == 0) {
+                    if (wr2 != 0) wr2->color = 0;
+                    w->color = 1;
+                    func_0002CCB4((M2C_UNK **) tree, (M2C_UNK *) w);
+                    w = wr2;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (w->left != 0) w->left->color = 0;
+                func_0002CCF4((M2C_UNK **) tree, (M2C_UNK *) p);
+                x = tree->root;
+                p = 0;
+            }
+        }
+    }
+    if (x != 0) {
+        x->color = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C95C);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
