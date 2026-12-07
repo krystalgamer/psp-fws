@@ -22,16 +22,72 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA09C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA18C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA260);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA300);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA36C);
+extern "C" void func_000BB0D0(struct Own_BA36C *);
+
+extern "C" s32 func_000BA36C(struct Obj_BA36C *o) {
+    s32 r = 0x80460003;
+    if (o) {
+        if (o->flag != 0) {
+            o->flag = 0;
+            o->owner->cnt->n--;
+            func_000BB0D0(o->owner);
+            func_000BB228(o);
+        }
+        r = 0;
+    }
+    return r;
+}
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA3D0);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA67C);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA72C);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA7DC);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BA850);
-struct ObjBA8C0 { char pad0[0xC]; s32 f0C; s32 f10; s32 f14; };
+struct ObjBA8C0 {
+    char pad0[0xC];
+    s32 f0C;
+    union { s32 f10; u16 w10; };
+    union { s32 f14; u16 w14; };
+};
 struct ParBA8C0 { s32 kind; u16 w4; u16 w6; u16 w8; u16 wA; u16 wC; u16 wE; };
+struct SizeBA7DC { u16 w; u16 h; };
 extern "C" s32 func_000BC530(ObjBA8C0 *, u32, s32);
 extern "C" s32 func_000BC96C(ObjBA8C0 *, u32, ParBA8C0 *);
+
+extern "C" s32 func_000BA7DC(ObjBA8C0 *o, u16 id, SizeBA7DC *out) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (out == 0) {
+        return 0x80460003;
+    }
+    ret = func_000BC530(o, id, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    u16 w = o->w10;
+    u16 h = o->w14;
+    out->w = w;
+    out->h = h;
+    return 0;
+}
+
+extern "C" s32 func_000BA850(ObjBA8C0 *o, u16 id, SizeBA7DC *out) {
+    s32 ret;
+    if (o == 0) {
+        return 0x80460003;
+    }
+    if (out == 0) {
+        return 0x80460003;
+    }
+    ret = func_000BC96C(o, id, (ParBA8C0 *) out);
+    if (ret != 0) {
+        return ret;
+    }
+    u16 w = o->w10;
+    u16 h = o->w14;
+    out->w = w;
+    out->h = h;
+    return 0;
+}
 extern "C" void func_000BCE0C(s32, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
 extern "C" void func_000BD15C(s32, s32, s32, ParBA8C0 *, s32, s32, u32, u32);
 extern "C" s32 func_000BA8C0(ObjBA8C0 *o, u16 id, ParBA8C0 *p) {
@@ -305,7 +361,7 @@ s32 func_000BB2A4(void *arg0) {
         var_s1 = 0;
         do {
             var_s2 += 1;
-            func_000BA36C(M2C_FIELD(arg0, s32 *, 0x2C) + var_s1);
+            func_000BA36C((struct Obj_BA36C *) (M2C_FIELD(arg0, s32 *, 0x2C) + var_s1));
             var_s1 += 0x4C;
         } while (var_s2 < M2C_FIELD(arg0, s32 *, 4));
     }
@@ -349,10 +405,55 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDB34);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDE34);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE0F4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE1EC);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE248);
+extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n) {
+    u32 val = 0;
+    u32 ret = 0;
+    if (n <= 32) {
+        if (n != 0) {
+            s32 i;
+            buf += (u32) pos >> 3;
+            pos &= 7;
+            for (i = 0; (s32) n > 0;) {
+                if ((*buf >> pos) & 1) val |= 1 << i;
+                i++;
+                if (pos++ >= 7) { pos = 0; buf++; }
+                n--;
+            }
+            ret = val;
+        }
+    }
+    return ret;
+}
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE2C0);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE334);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE3A8);
+extern "C" s32 func_000BE2C0(u8);
+
+extern "C" void func_000BE334(u8 flag, u8 *out, u32 val) {
+    u32 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000BE2C0(flag)) {
+        out[3] = b[3];
+        out[2] = b[2];
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[3] = tmp >> 24;
+        out[2] = tmp >> 16;
+        out[1] = tmp >> 8;
+        out[0] = b[0];
+    }
+}
+
+extern "C" void func_000BE3A8(u8 flag, u8 *out, u16 val) {
+    u16 tmp = val;
+    u8 *b = (u8 *) &tmp;
+    if (func_000BE2C0(flag)) {
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[0] = b[0];
+        out[1] = val >> 8;
+    }
+}
 void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1) {
     arg0->pad0[0] = (u8) arg1;
 }
