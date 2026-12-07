@@ -23,7 +23,25 @@ void func_00015934(s32 arg0) {
     func_00015F14(arg0);
 }
 
+#if FW_VERSION == 100
+extern "C" void func_00016348(void);
+extern "C" void func_00014A1C(void *);
+extern "C" s32 func_00015950(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
+    void *o = M2C_FIELD((void *)arg0, void **, 0x20);
+    if (__builtin_expect(o != 0, 0)) {
+        s32 id = M2C_FIELD(arg2, s32 *, 0xC);
+        if (((s32 (*)(s32, s32, s32))func_0000FA94)((s32)o, id, (s32)func_00016348) != 0) {
+            func_000152E8(arg0, func_0000EC50((s32)M2C_FIELD((void *)arg0, void **, 0x20), id));
+            func_000159E0(arg0);
+            func_00014A1C((void *)arg0);
+        } else {
+            func_00016348();
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015950);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000159E0);
 
