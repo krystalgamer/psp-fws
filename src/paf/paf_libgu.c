@@ -637,103 +637,135 @@ int func_0011A588(int mode, int syncType)
 	return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_00136FAC);
-
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137004);
-
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_0013705C);
-
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137078);
-
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A5F4);
 
+#if FW_VERSION == 100
+void sceGuEnable(int state)
+{
+	switch (state) {
+	case 0: func_00119930(34, 1); break;
+	case 1: func_00119930(35, 1); break;
+	case 2:
+		D_0016B2A4[D_0016B40C].scissor_enable = 1;
+		func_00119930(212, (D_0016B2A4[D_0016B40C].scissor_start[1] << 10) | D_0016B2A4[D_0016B40C].scissor_start[0]);
+		func_00119930(213, (D_0016B2A4[D_0016B40C].scissor_end[1] << 10) | D_0016B2A4[D_0016B40C].scissor_end[0]);
+		break;
+	case 3: func_00119930(36, 1); break;
+	case 4: func_00119930(33, 1); break;
+	case 5: func_00119930(29, 1); break;
+	case 6: func_00119930(32, 1); break;
+	case 7: func_00119930(31, 1); break;
+	case 8: func_00119930(28, 1); break;
+	case 9: func_00119930(30, 1); break;
+	case 10: func_00119930(23, 1); break;
+	case 11: func_00119930(24, 1); break;
+	case 12: func_00119930(25, 1); break;
+	case 13: func_00119930(26, 1); break;
+	case 14: func_00119930(27, 1); break;
+	case 15: func_00119930(37, 1); break;
+	case 16: func_00119930(38, 1); break;
+	case 17: func_00119930(39, 1); break;
+	case 18: func_00119930(40, 1); break;
+	case 19: func_00119930(81, 1); break;
+	case 20: func_00119930(56, 1); break;
+	case 21:
+		D_0016B2A4[D_0016B40C].fragment_2x = 0x10000;
+		func_00119930(201, D_0016B2A4[D_0016B40C].texture_function | 0x10000);
+		break;
+	}
+	if (state < 22) D_001D7A68 |= 1 << state;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuEnable);
+#endif
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A70C);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A714);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A77C);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A784);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A78C);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A794);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A79C_h);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7A4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7AC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7B4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7BC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7C4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7CC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7D4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7DC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7E4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7EC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7F4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A7FC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A804);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A80C);
 
+#if FW_VERSION == 100
+void sceGuDisable(int state)
+{
+	GuDrawBuffer *db = &D_001D7A6C;
+	switch (state) {
+	case 0: func_00119930(34, 0); break;
+	case 1: func_00119930(35, 0); break;
+	case 2: {
+		int ey = db->height - 1;
+		int ex = db->width - 1;
+		D_0016B2A4[D_0016B40C].scissor_enable = 0;
+		func_00119930(212, 0);
+		func_00119930(213, (ey << 10) | ex);
+		break;
+	}
+	case 3: func_00119930(36, 0); break;
+	case 4: func_00119930(33, 0); break;
+	case 5: func_00119930(29, 0); break;
+	case 6: func_00119930(32, 0); break;
+	case 7: func_00119930(31, 0); break;
+	case 8: func_00119930(28, 0); break;
+	case 9: func_00119930(30, 0); break;
+	case 10: func_00119930(23, 0); break;
+	case 11: func_00119930(24, 0); break;
+	case 12: func_00119930(25, 0); break;
+	case 13: func_00119930(26, 0); break;
+	case 14: func_00119930(27, 0); break;
+	case 15: func_00119930(37, 0); break;
+	case 16: func_00119930(38, 0); break;
+	case 17: func_00119930(39, 0); break;
+	case 18: func_00119930(40, 0); break;
+	case 19: func_00119930(81, 0); break;
+	case 20: func_00119930(56, 0); break;
+	case 21:
+		D_0016B2A4[D_0016B40C].fragment_2x = 0;
+		func_00119930(201, D_0016B2A4[D_0016B40C].texture_function);
+		break;
+	}
+	if (state < 22) D_001D7A68 &= ~(1 << state);
+}
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_0013705C);
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137078);
+#else
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuDisable);
+#endif
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8D4);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A8DC);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A930);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A938);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A940);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A948);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A950);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A958);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A960);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A968);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A970);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A978);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A980);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A988_h);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A990);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A998);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9A0);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9A8);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9B0);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9B8);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A9C0);
 
 #if FW_VERSION == 100
 s32 func_0011A9F0(s32 arg0) {
