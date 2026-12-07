@@ -353,14 +353,14 @@ typedef struct {
 /* sceUriParse output as used by 1.00 libhttp (layout from sceHttpCreateRequestWithURL) */
 typedef struct {
     s32 opaque;
-    char *scheme;
-    char *username;     /* 0x08 */
-    char *password;     /* 0x0C */
-    char *hostname;     /* 0x10 */
-    char *path;         /* 0x14 */
-    char *query;        /* 0x18 */
-    char *fragment;     /* 0x1C */
-    u16 port;           /* 0x20 */
+    unsigned char *scheme;
+    unsigned char *username; /* 0x08 */
+    unsigned char *password; /* 0x0C */
+    unsigned char *hostname; /* 0x10 */
+    unsigned char *path;     /* 0x14 */
+    unsigned char *query;    /* 0x18 */
+    unsigned char *fragment; /* 0x1C */
+    u16 port;                /* 0x20 */
     u8 reserved[0x2C - 0x22];
 } SceUriElement100;
 
@@ -647,6 +647,16 @@ extern s32 D_0000DC30;
 extern char D_0000DC34[];
 extern u8 D_0000DC35[];
 extern SceHttpMallocFuncs D_0000DCC0;
+typedef struct __attribute__((packed)) {
+    u32 w;
+    u8 b;
+} SceHttpStr5;
+typedef struct __attribute__((packed)) {
+    u32 w;
+    u16 h;
+} SceHttpStr6;
+extern const SceHttpStr5 D_0000D754 __attribute__((aligned(4)));
+extern const SceHttpStr6 D_0000D75C __attribute__((aligned(4)));
 extern SceHttpGlobals D_0000DCCC;
 extern s32 D_0000DD28;
 extern SceHttpTmpl D_0000DD2C;
@@ -722,6 +732,11 @@ int InsertNewHttpReq(SceHttpReq *new_request);
 int InsertNewHttpTmpl(SceHttpTmpl *new_template);
 int RecvResponseHeader(SceHttpReq *request);
 void SSLCERT_free(void *cert);
+int SSLCERT_NAME_get_entry_count(void *name);
+void *SSLCERT_NAME_get_entry(void *name, int idx);
+int SSLCERT_NAME_ENTRY_get_info(void *entry, int a, void **oid, int *oidLen, int *type, const char **data, int *dataLen);
+const char *SSLCERT_OID_to_string(void *oid, int oidLen, int a);
+int func_0000BED4(const char *a, const char *b, int len);
 M2C_UNK SSL_CTX_free(s32);
 M2C_UNK SSL_clear(s32);
 M2C_UNK SSL_free(s32);
