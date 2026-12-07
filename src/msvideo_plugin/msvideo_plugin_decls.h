@@ -6666,6 +6666,22 @@ public:
 #else
 s32 func_00024A8C(s32, s32, s32);
 #endif
+#if FW_VERSION == 100
+struct ObsIf2BF9C { virtual void v0(); virtual void v1(); virtual void v2(void *src, u16 id, s32 arg); };
+struct _OBSERVERREC { ObsIf2BF9C *obs; u32 id; };
+struct ObsNode { _OBSERVERREC r; ObsNode *next; };
+extern const char D_000659B8[];
+
+class ObserverList {
+public:
+    _OBSERVERREC Remove(int i);
+    _OBSERVERREC Get(int i);
+    _OBSERVERREC Set(int i, _OBSERVERREC rec);
+    s32 x;
+    long count;
+    ObsNode *head;
+};
+#endif
 s32 func_00024B68(s32 *a0);
 s32 func_00024C20(struct Unk_func_00024C20_0 *arg0);
 s32 func_00024C40(void);

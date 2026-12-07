@@ -118,7 +118,33 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_00065968);
 #if FW_VERSION >= 201
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+_OBSERVERREC ObserverList::Remove(int i) {
+    if (i < 0 || i >= count) {
+        func_000267E4((s32) __PRETTY_FUNCTION__, (s32) D_000659B8, 0x51, 0);
+        return (_OBSERVERREC) {0, 0};
+    }
+    _OBSERVERREC r;
+    ObsNode *first = head;
+    ObsNode *n = first->next;
+    ObsNode *prev = first;
+    if (i == 0) {
+        r = first->r;
+        operator delete(first);
+        head = n;
+    } else {
+        for (i--; i > 0; i--) {
+            prev = n;
+            n = n->next;
+        }
+        r = n->r;
+        prev->next = n->next;
+        operator delete(n);
+    }
+    count--;
+    return r;
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BCB0);
 #endif
 
@@ -202,7 +228,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0001CBB4);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0004CF1C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION == 100
+_OBSERVERREC ObserverList::Get(int i) {
+    ObsNode *n = (ObsNode *) func_0005BC68((u8 *) this, i);
+    if (n)
+        return n->r;
+    func_000267E4((s32) __PRETTY_FUNCTION__, (s32) D_000659B8, 0x7B, 0);
+    return (_OBSERVERREC) {0, 0};
+}
+#elif FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005BDC8);
 #endif
 
@@ -213,7 +247,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000447C4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041C3C);
+_OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
+    ObsNode *n = (ObsNode *) func_0005BC68((u8 *) this, i);
+    if (!n) {
+        func_000267E4((s32) __PRETTY_FUNCTION__, (s32) D_000659B8, 0x8A, 0);
+        return (_OBSERVERREC) {0, 0};
+    }
+    _OBSERVERREC old = n->r;
+    n->r = rec;
+    return old;
+}
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000493C4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041CF8);
 
