@@ -52,9 +52,6 @@ Class_00064420::~Class_00064420() {
 }
 
 #if FW_VERSION == 100
-struct ObsIf2BF9C { virtual void v0(); virtual void v1(); virtual void v2(void *src, u16 id, s32 arg); };
-struct ObsRec2BF9C { ObsIf2BF9C *obs; u32 id; };
-extern "C" ObsRec2BF9C func_0005BDC8(void *list, s32 i);
 extern "C" s32 func_000247F4(void *self, s32 a1) {
     u8 *a0 = (u8 *)self;
     void *list = a0 + 8;
@@ -63,8 +60,8 @@ extern "C" s32 func_000247F4(void *self, s32 a1) {
     ((CMutex *)a0)->Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
-        ObsRec2BF9C r;
-        r = func_0005BDC8(list, i);
+        _OBSERVERREC r;
+        r = ((ObserverList *)list)->Get(i);
         r.obs->v2(a0, (u16)r.id, a1);
     }
     ((CMutex *)a0)->Unlock();
@@ -80,8 +77,8 @@ extern "C" s32 func_000248A0(void *a0, s32 a1) {
     s32 n = *(s32 *)((u8 *)list + 4);
     s32 i;
     for (i = 0; i < n; i++) {
-        ObsRec2BF9C r;
-        r = func_0005BDC8(list, i);
+        _OBSERVERREC r;
+        r = ((ObserverList *)list)->Get(i);
         r.obs->v2(a0, (u16)r.id, a1);
     }
     return 1;
@@ -110,7 +107,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00024670", func_00024940);
 #endif
 
 #if FW_VERSION == 100
-extern "C" ObsRec2BF9C func_0005BCB0(void *list, s32 i);
 extern "C" M2C_UNK func_0002499C(s32 self, s32 key) {
     u8 *a0 = (u8 *)self;
     void *list = a0 + 8;
@@ -120,10 +116,10 @@ extern "C" M2C_UNK func_0002499C(s32 self, s32 key) {
     ((CMutex *)a0)->Lock();
     n = *(s32 *)((u8 *)list + 4);
     for (i = 0; i < n; i++) {
-        ObsRec2BF9C e;
-        e = func_0005BDC8(list, i);
+        _OBSERVERREC e;
+        e = ((ObserverList *)list)->Get(i);
         if ((s32)e.obs == key) {
-            func_0005BCB0(list, i);
+            ((ObserverList *)list)->Remove(i);
             r = 1;
             break;
         }
