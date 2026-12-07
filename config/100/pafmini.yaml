@@ -137,6 +137,8 @@ segments:
       - [0xF051C, c, pafmini_100_stdio]
       - [0xF0634, c, pafmini_100_fwrite]
       - [0xF06C0, c, pafmini_100_stdio4]
+      - [0xF072C, c, pafmini_100_fseek]
+      - [0xF07AC, c, pafmini_100_stdio5]
       - [0xF08E4, c, pafmini_100_stdio2]
       - [0xF0904, c, pafmini_100_stdio3]
       - [0xF0948, c, pafmini_100_ftell]
