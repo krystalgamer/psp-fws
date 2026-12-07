@@ -46,7 +46,7 @@ INCLUDE_ASM("nonmatchings/paf_02CFF4", func_0002D288);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-Class_00170380::Class_00170380(PSJSContext const & c, s32 v, u8 f) : PSJSObject(c), unk1C(v), unk20(f) {
+Class_00170380::Class_00170380(PSJSContext const &c, s32 v, u8 f) : PSJSObject(c), unk1C(v), unk20(f) {
     proto = *(PSJSValue *)(*(char **)&c + 0xD8);
 }
 #else

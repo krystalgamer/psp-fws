@@ -5,7 +5,7 @@
 
 #if FW_VERSION < 282
 #if FW_VERSION == 100
-Class_0016F610::Class_0016F610(char * c, int d) : Class_0016F6B8(c, d), unk28(((PSJSValueImpl *)0)) {
+Class_0016F610::Class_0016F610(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0) {
     proto = *(PSJSValue *)(c + 0x100);
 }
 #else

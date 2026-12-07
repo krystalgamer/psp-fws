@@ -400,7 +400,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022924);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-Class_00126170::Class_00126170(PSJSContext const & c) : PSJSObject(c) {
+Class_00126170::Class_00126170(PSJSContext const &c) : PSJSObject(c) {
     proto = *(PSJSValue *)(*(char **)&c + 0xEC);
 }
 #else
@@ -808,7 +808,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000260B4);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-Class_0016FCD0::Class_0016FCD0(PSJSContext const & c) : PSJSObject(c) {
+Class_0016FCD0::Class_0016FCD0(PSJSContext const &c) : PSJSObject(c) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002610C);
@@ -1034,7 +1034,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000289CC);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-Class_0016FE50::Class_0016FE50(PSJSContext const & c, int a, float f) : PSJSObject(c), unk1C(a), unk20(f) {
+Class_0016FE50::Class_0016FE50(PSJSContext const &c, int a, float f) : PSJSObject(c), unk1C(a), unk20(f) {
     char *b = *(char **)&c;
     proto = *(PSJSValue *)(b + 0xE0);
 }
@@ -1118,7 +1118,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_000293EC);
 
 #if FW_VERSION < 200
 #if FW_VERSION == 100
-Class_0016FFC0::Class_0016FFC0(PSJSContext const & c, int a) : PSJSObject(c), unk1C(a) {
+Class_0016FFC0::Class_0016FFC0(PSJSContext const &c, int a) : PSJSObject(c), unk1C(a) {
     char *b = *(char **)&c;
     proto = *(PSJSValue *)(b + 0xDC);
 }

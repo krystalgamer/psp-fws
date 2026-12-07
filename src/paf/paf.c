@@ -4691,7 +4691,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00011F54);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-Class_0016F288::Class_0016F288(char * c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F288::Class_0016F288(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk1C = c;
     proto = *(PSJSValue *)(c + 0x10C);
@@ -4743,7 +4743,7 @@ s32 func_00012140(void) {
 
 #if FW_VERSION == 100
 extern "C" void func_0000C4D0(s32 *, s32 *);
-Class_0016F250::Class_0016F250(char * c, s32 * a) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F250::Class_0016F250(char *c, s32 *a) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     func_0000C4D0((s32 *)&unk1C, a);
     proto = *(PSJSValue *)(c + 0x110);
 }
@@ -4774,7 +4774,7 @@ M2C_UNK *func_00012268(void) {
 }
 
 #if FW_VERSION == 100
-Class_0016F218::Class_0016F218(char * c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F218::Class_0016F218(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk1C = c;
     proto = *(PSJSValue *)(c + 0x114);
@@ -4855,7 +4855,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00012620);
 #endif
 
 #if FW_VERSION == 100
-Class_0016F1E0::Class_0016F1E0(char * c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F1E0::Class_0016F1E0(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk24 = y;
     unk1C = c;
@@ -4994,7 +4994,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00012B80);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-Class_0016F1A8::Class_0016F1A8(char * c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F1A8::Class_0016F1A8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk1C = c;
     proto = *(PSJSValue *)(c + 0x11C);
@@ -5045,7 +5045,7 @@ s32 func_00012D5C(void) {
 #endif
 
 #if FW_VERSION == 100
-Class_0016F170::Class_0016F170(char * c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F170::Class_0016F170(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk24 = y;
     unk1C = c;
@@ -5086,7 +5086,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00013030);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-Class_0016F138::Class_0016F138(char * c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F138::Class_0016F138(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk1C = c;
     proto = *(PSJSValue *)(c + 0x124);
@@ -5137,7 +5137,7 @@ s32 func_0001320C(void) {
 #endif
 
 #if FW_VERSION == 100
-Class_0016F100::Class_0016F100(char * c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F100::Class_0016F100(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
     unk20 = x;
     unk24 = y;
     unk1C = c;
@@ -5363,7 +5363,7 @@ void *func_00013570(void **arg0) {
 
 #if FW_VERSION < 260 || FW_VERSION == 282
 #if FW_VERSION == 100
-Class_0016F3B8::Class_0016F3B8(char * c) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(c) {
+Class_0016F3B8::Class_0016F3B8(char *c) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(c) {
     unk2C = 1;
     proto = *(PSJSValue *)(c + 0x130);
 }
@@ -5638,7 +5638,7 @@ PSJSValueList::~PSJSValueList() {
 }
 
 #if FW_VERSION == 100
-Class_0016F6B8::Class_0016F6B8(char * c, int d) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk24((PSJSValueImpl *)0) {
+Class_0016F6B8::Class_0016F6B8(char *c, int d) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk24((PSJSValueImpl *)0) {
     unk20 = c;
     unk1C = d;
     proto = *(PSJSValue *)(c + 0xF8);
@@ -5715,7 +5715,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000157C8_h);
 
 #if FW_VERSION == 100
 #if FW_VERSION == 100
-Class_0016F680::Class_0016F680(char * c, int d) : Class_0016F6B8(c, d), unk28(((PSJSValueImpl *)0)), unk2C(((PSJSValueImpl *)0)) {
+Class_0016F680::Class_0016F680(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0) {
     proto = *(PSJSValue *)(c + 0xFC);
     unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
     unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
@@ -5832,7 +5832,7 @@ INCLUDE_ASM("nonmatchings/paf", func_00015EA4);
 #endif
 
 #if FW_VERSION == 100
-Class_0016F648::Class_0016F648(char * c, int d) : Class_0016F6B8(c, d) {
+Class_0016F648::Class_0016F648(char *c, int d) : Class_0016F6B8(c, d) {
     proto = *(PSJSValue *)(c + 0xF8);
 }
 #endif
