@@ -51,7 +51,25 @@ s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 }
 }
 
+#if FW_VERSION == 100
+extern "C" s32 func_00040804(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 r;
+    if (func_0004CFF8((void *)(arg0 + 8)) == 0) {
+        r = 0;
+        *arg2 = 0x1005;
+    } else {
+        s32 v = func_0004D008((void *)(arg0 + 8));
+        r = 1;
+        if (v >= 0) {
+            *arg1 = v;
+            *arg2 = 0x1000;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040804);
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F758);
 
