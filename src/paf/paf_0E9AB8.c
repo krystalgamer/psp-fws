@@ -411,7 +411,7 @@ void func_000EA528(struct Unk_func_000EA528_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
-        func_0008C09C((s32) arg0, arg1, arg2);
+        ((s32 (*)(s32, s32, s32)) func_0008C09C)((s32) arg0, arg1, arg2);
     } else {
         temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32), 0x70)(temp_v0, arg2);

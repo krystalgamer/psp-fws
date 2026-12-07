@@ -289,7 +289,7 @@ void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
-        func_00077A78((s32) arg0, arg1, arg2, arg3);
+        ((s32 (*)(s32, s32, s32, s32)) func_00077A78)((s32) arg0, arg1, arg2, arg3);
     } else {
         temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32, s32), 0x68)(temp_v0, arg2, arg3);
@@ -311,7 +311,7 @@ void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
     if ((arg1 & 0xFFFF) != 0xA) {
-        func_00077FE0((s32) arg0, arg1, arg2);
+        ((s32 (*)(s32, s32, s32)) func_00077FE0)((s32) arg0, arg1, arg2);
     } else {
         temp_v0 = M2C_FIELD(arg0, void ***, 0x6FC);
         M2C_FIELD(*temp_v0, M2C_UNK (**)(void **, s32), 0x70)(temp_v0, arg2);
