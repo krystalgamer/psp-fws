@@ -268,7 +268,7 @@ extern "C" void func_00000D28(s32 a, O1160 *o) {
     if (__builtin_expect(o->cb != 0, 0)) o->cb(o->b);
     char *x = (char *)o->x;
     if (__builtin_expect(x != 0, 0)) {
-        ((void(*)(void *))func_00001FE4)(x + 0x40);
+        func_00001FE4(x + 0x40);
         ((void(*)(void *))func_00001DB4)(x + 0x24);
         ((void(*)(void *))func_00001DB4)(x + 0xC);
         ((void(*)(void *))func_00001DB4)(x);
@@ -528,7 +528,7 @@ extern "C" void func_00001F70(V1F70 *a, void **x) {
 INCLUDE_ASM("nonmatchings/paf", func_00001F70);
 
 #endif
-void func_00001FE4(s32 arg0) {
+void func_00001FE4(void *arg0) {
     func_00002000();
 }
 
@@ -1380,7 +1380,7 @@ extern "C" void d5AF8(s32 a0, s32 a1, s32 a2) {
     sp0 = a1;
     func_0000519C(a0, a1);
     o = (s32 *) operator new(0x18);
-    ((void(*)(s32 *,s32,s32,s32))func_0000EA6C)(o, a0, sp0, a2);
+    func_0000EA6C(o, a0, sp0, a2);
     r = hB84C(a0 + 0x44, &sp0);
     *r = (s32) o;
     _ZN3paf9PhHandler11SetCallBackEiPFvPNS_8PhWidgetEPNS_7PhEventEPvES5_(sp0, 0x100004, (s32) func_00005B88, a0);
@@ -1779,7 +1779,7 @@ extern "C" s32 **func_0000999C(s32 **out, char *self, s32 key) {
     s32 sp0[4];
     s32 sp10[4];
     sp0[0] = 0;
-    ((s32 *(*)(s32 *,char *,s32 *))func_0000C374)(sp10, self + 0x198, &key);
+    func_0000C374(sp10, self + 0x198, &key);
     s32 *t = (s32 *)sp10[0];
     sp10[0] = 0;
     sp0[0] = (s32) t;
@@ -2678,7 +2678,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000C734);
 #endif
 
 #if FW_VERSION < 260
-s32 *func_0000C374(s32 *arg0, s32 arg1, s32 arg2) {
+s32 *func_0000C374(s32 *arg0, char *arg1, s32 *arg2) {
     *arg0 = func_0000CF90(arg1, arg2);
     return arg0;
 }
@@ -2754,7 +2754,7 @@ extern "C" s32 func_0000C524(s32 a0, s32 a1) {
     s32 sp40[4];
     s32 q;
     s32 t;
-    ((s32(*)(s32 *,s32,s32))func_0000CB40)(sp0, a0, a1);
+    func_0000CB40(sp0, a0, a1);
     sp10[0] = 0;
     t = sp0[0];
     q = t + 0x18;
@@ -3151,7 +3151,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000E89C);
 #endif
 
 #if FW_VERSION < 250
-s32 *func_0000CB40(s32 *arg0, s32 arg1, s32 arg2) {
+s32 func_0000CB40(s32 *arg0, s32 arg1, s32 arg2) {
     *arg0 = func_0000D204(arg1, arg2);
     return arg0;
 }
@@ -3226,7 +3226,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000CC44);
 #if FW_VERSION < 260
 #if FW_VERSION == 100
 extern "C" void func_0000CC88(s32 *a0) {
-    s32 *n = (s32 *) ((s32(*)(s32 *))func_0000D7EC)(a0);
+    s32 *n = (s32 *) func_0000D7EC(a0);
     s32 *p;
     while (n != 0) {
         if (n[1] != 0) {
@@ -3365,7 +3365,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000D680);
 #endif
 
 #if FW_VERSION < 260
-void *func_0000D7EC(void **arg0) {
+s32 func_0000D7EC(s32 *arg0) {
     void *temp_v0;
     void *temp_v0_2;
     void *var_a0;
@@ -3663,7 +3663,7 @@ INCLUDE_ASM("nonmatchings/paf", func_0000EA44);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000EA6C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void func_0000EA6C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg2;
     M2C_FIELD(arg0, s32 *, 8) = arg3;
@@ -3972,7 +3972,7 @@ extern "C" void func_0000FBD4(u32 a, u32 b) {
     }
     if (b == 0xFFFF && a == 0) {
         sceKernelDeleteSema(D_001A4E2C);
-        ((void(*)(void *))func_00010774)(((char*)&D_001A4E20));
+        func_00010774(((char*)&D_001A4E20));
     }
 }
 #else
@@ -4199,7 +4199,7 @@ void func_0001071C(void *arg0) {
 INCLUDE_ASM("nonmatchings/paf", func_0001071C);
 #endif
 
-void func_00010774(s32 arg0) {
+void func_00010774(void *arg0) {
     func_00010790();
 }
 
@@ -4218,7 +4218,7 @@ INCLUDE_ASM("nonmatchings/paf", func_000106AC);
 #if FW_VERSION < 260
 #if FW_VERSION == 100
 extern "C" void func_000102CC(s32 *a0) {
-    s32 *n = (s32 *) ((s32(*)(s32 *))func_00010364)(a0);
+    s32 *n = (s32 *) func_00010364(a0);
     s32 *p;
     while (n != 0) {
         if (n[1] != 0) {
@@ -4243,7 +4243,7 @@ extern "C" void func_000102CC(s32 *a0) {
 INCLUDE_ASM("nonmatchings/paf", func_000102CC);
 #endif
 
-void *func_00010364(void **arg0) {
+s32 func_00010364(s32 *arg0) {
     void *temp_v0;
     void *temp_v0_2;
     void *var_a0;

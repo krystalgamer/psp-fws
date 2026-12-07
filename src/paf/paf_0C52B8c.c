@@ -219,7 +219,7 @@ extern "C" void func_000C6754(u32 a, u32 b) {
     }
     if (b == 0xFFFF && a == 0) {
         sceKernelDeleteSema(D_001A5B48);
-        ((void(*)(void *))func_000C717C)(((char*)&D_001A5B38));
+        func_000C717C(((char*)&D_001A5B38));
     }
 }
 
@@ -363,7 +363,7 @@ void func_000C7124(s32 *arg0) {
     arg0[1] = 0;
 }
 
-void func_000C717C(s32 arg0) {
+void func_000C717C(void *arg0) {
     func_000C7198();
 }
 

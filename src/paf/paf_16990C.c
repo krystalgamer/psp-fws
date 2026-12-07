@@ -40,7 +40,7 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00169950);
 #endif
 
 #if FW_VERSION < 200
-s32 func_00121AD8(void *arg0, void *arg1) {
+s32 func_00121AD8(s32 *arg0, s32 arg1) {
     s32 var_s1;
     void *temp_s0;
 
