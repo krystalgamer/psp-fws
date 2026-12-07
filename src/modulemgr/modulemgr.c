@@ -1207,7 +1207,110 @@ s32 ModuleReleaseLibraries(SceModule *mod) {
 INCLUDE_ASM("nonmatchings/modulemgr", ModuleReleaseLibraries);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
+s32 func_00000E7C(SceModuleMgrParam *param, SceModule *mod) {
+    SceKernelThreadOptParam opt;
+    s32 ret;
+    void *entry;
+    s32 prio;
+    SceSize stack;
+    u32 attr;
+    const char *name;
+    u32 gp;
+
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    ret = func_00000C4C(mod);
+    if (ret < 0) {
+        Kprintf(D_00005124, D_0000504C, ret);
+    } else if ((s32)mod->stubTop != -1) {
+        if (mod->status & 0x100) {
+            ret = func_000003E8(mod->stubTop, mod->stubSize);
+        } else {
+            ret = func_000003CC(mod->stubTop, mod->stubSize);
+        }
+        if (ret < 0) {
+            Kprintf(D_000050D0, D_0000504C, ret);
+            ModuleReleaseLibraries(mod);
+        }
+    }
+    if (ret < 0) {
+        Kprintf(D_00005108, D_0000504C, ret);
+        return ret;
+    }
+
+    if ((s32)mod->moduleStart != -1) {
+        entry = mod->moduleStart;
+    } else if ((s32)mod->moduleBootstart != -1) {
+        entry = mod->moduleBootstart;
+    } else {
+        entry = (void *)mod->entryAddr;
+    }
+
+    if (entry == NULL || (s32)entry == -1) {
+        Kprintf(D_00005088, D_0000504C);
+        mod->userModThid = -1;
+        return 0;
+    }
+
+    if (param->threadPriority != 0) {
+        prio = param->threadPriority;
+    } else if (mod->moduleStartThreadPriority != -1) {
+        prio = mod->moduleStartThreadPriority;
+    } else {
+        prio = 0x20;
+    }
+    if (param->stackSize != 0) {
+        stack = param->stackSize;
+    } else if (mod->moduleStartThreadStacksize != (SceSize)-1) {
+        stack = mod->moduleStartThreadStacksize;
+    } else {
+        stack = 0;
+    }
+    if (param->threadAttr != 0) {
+        attr = param->threadAttr;
+    } else if (mod->moduleStartThreadAttr != (u32)-1) {
+        attr = mod->moduleStartThreadAttr;
+    } else {
+        attr = 0;
+    }
+
+    if (mod->status & 0x100) {
+        if (stack == 0)
+            stack = 0x40000;
+        if (mod->attribute & 0x800) {
+            name = "SceModmgrStartVSH";
+            attr |= 0xC0000000;
+        } else if (mod->attribute & 0x400) {
+            name = D_00005070;
+            attr |= 0xA0000000;
+        } else {
+            name = D_0000505C;
+            attr |= 0x80000000;
+        }
+    } else {
+        name = "SceModmgrStartKernel";
+        if (stack == 0)
+            stack = 0x1000;
+    }
+
+    opt.size = sizeof(SceKernelThreadOptParam);
+    if (param->threadMpIdStack == 0) {
+        opt.stackMpid = mod->mpIdData;
+    } else {
+        opt.stackMpid = param->threadMpIdStack;
+    }
+
+    __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+    mod->userModThid = sceKernelCreateThread(name, entry, prio, stack, attr, &opt);
+    __asm__ volatile("move $28, %0" : : "r"(gp));
+
+    if (mod->userModThid < 0) {
+        Kprintf(D_00005018, D_0000504C, mod->userModThid);
+        return mod->userModThid;
+    }
+    return 0;
+}
+#elif FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/modulemgr", func_00000E7C);
 #endif
 
