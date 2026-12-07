@@ -578,7 +578,44 @@ void func_00119F0C(void)
 
 INCLUDE_RODATA("nonmatchings/paf_libgu", D_001A29C8);
 
-INCLUDE_ASM("nonmatchings/paf_libgu", sceGuStart);
+extern const float k_gu1 __asm__("D_00137078");
+
+void sceGuStart(int type, void *list, int size)
+{
+	GuContext *context = &D_0016B2A4[type];
+	GuDrawBuffer *fb = &D_001D7A6C;
+	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
+
+	context->parent_context = D_0016B40C;
+	D_0016B408 = context;
+	context->current = local_list;
+	context->start = local_list;
+	D_0016B40C = type;
+	if (!type) {
+		D_0016B3C4.index = 0;
+		D_0016B3B8[0] = sceGeListEnQueue(local_list, local_list, D_0016B3F4, 0);
+	}
+	if (!D_0016B410) {
+		GuDitherInit dither_matrix = D_001A29C8;
+
+		func_0011A0B8(dither_matrix.m);
+		func_0011C0B0(16, 16);
+		func_0011C18C(7);
+		float one = k_gu1;
+
+		sceGuSpecular(one);
+		sceGuTexScale(one, one);
+		D_0016B410 = 1;
+	}
+	if (!D_0016B40C) {
+		int width = fb->frame_width;
+
+		if (width) {
+			func_00119930(156, ((unsigned int)fb->frame_buffer) & 0xffffff);
+			func_00119930(157, ((((unsigned int)fb->frame_buffer) & 0xff000000) >> 8) | width);
+		}
+	}
+}
 
 void func_0011A0B8(const int *matrix)
 {
@@ -594,9 +631,48 @@ void func_0011A0B8(const int *matrix)
 	func_00119930(229, dither[3]);
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A204);
+int func_0011A204(void)
+{
+	if (D_0016B40C == 0 || D_0016B40C == 2) {
+		func_00119930(15, 0);
+		func_00119960(12, 0);
+	} else if (D_0016B418 == 1) {
+		func_00119930(14, 0x120000);
+		func_00119930(12, 0);
+		func_00119960(0, 0);
+	} else {
+		func_00119930(11, 0);
+	}
+	{
+		GuContext *c = D_0016B408;
+		unsigned int size = (unsigned int)c->current - (unsigned int)c->start;
+		D_0016B40C = c->parent_context;
+		D_0016B408 = &D_0016B2A4[c->parent_context];
+		return size;
+	}
+}
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011A2D8);
+int func_0011A2D8(unsigned int id)
+{
+	unsigned int a = id & 0xffff;
+	if (D_0016B40C == 0 || D_0016B40C == 2) {
+		func_00119930(15, a);
+		func_00119960(12, 0);
+	} else if (D_0016B418 == 1) {
+		func_00119930(14, 0x120000);
+		func_00119930(12, 0);
+		func_00119960(0, 0);
+	} else {
+		func_00119930(11, 0);
+	}
+	{
+		GuContext *c = D_0016B408;
+		unsigned int size = (unsigned int)c->current - (unsigned int)c->start;
+		D_0016B40C = c->parent_context;
+		D_0016B408 = &D_0016B2A4[c->parent_context];
+		return size;
+	}
+}
 
 void func_0011A3B0(int mode)
 {
@@ -914,9 +990,38 @@ void func_0011AF64(int vtype, int ucount, int vcount, const void *indices, const
 	func_00119960(5, (vcount << 8) | ucount);
 }
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0015F644);
+void func_0015F644(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices)
+{
+	if (vtype)
+		func_00119930(18, vtype);
+	if (indices) {
+		func_00119930(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		func_00119930(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		func_00119930(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		func_00119930(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	func_00119960(6, (vedge << 18) | (uedge << 16) | (vcount << 8) | ucount);
+}
 
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011B12C);
+void func_0011B12C(int vtype, int count, const void *indices, const void *vertices)
+{
+	if (vtype)
+		func_00119930(18, vtype);
+	if (indices) {
+		func_00119930(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		func_00119930(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		func_00119930(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		func_00119930(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	func_00119930(7, count);
+	p_bbox[D_0016B4C0++] = D_0016B408->current;
+	func_00119930(16, 0);
+	func_00119930(9, 0);
+}
 
 void func_0011B234(void)
 {

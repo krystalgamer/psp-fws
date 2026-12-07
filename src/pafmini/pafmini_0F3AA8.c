@@ -603,9 +603,48 @@ void sceGuSetDither(const int *matrix)
 	send_commandi(229, dither[3]);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F4428);
+int func_000F4428(void)
+{
+	if (__aw_list_mode == 0 || __aw_list_mode == 2) {
+		send_commandi(15, 0);
+		send_commandi_stall(12, 0);
+	} else if (call_mode == 1) {
+		send_commandi(14, 0x120000);
+		send_commandi(12, 0);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(11, 0);
+	}
+	{
+		GuContext *c = pList;
+		unsigned int size = (unsigned int)c->current - (unsigned int)c->start;
+		__aw_list_mode = c->parent_context;
+		pList = &_ctx[c->parent_context];
+		return size;
+	}
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F44FC);
+int func_000F44FC(unsigned int id)
+{
+	unsigned int a = id & 0xffff;
+	if (__aw_list_mode == 0 || __aw_list_mode == 2) {
+		send_commandi(15, a);
+		send_commandi_stall(12, 0);
+	} else if (call_mode == 1) {
+		send_commandi(14, 0x120000);
+		send_commandi(12, 0);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(11, 0);
+	}
+	{
+		GuContext *c = pList;
+		unsigned int size = (unsigned int)c->current - (unsigned int)c->start;
+		__aw_list_mode = c->parent_context;
+		pList = &_ctx[c->parent_context];
+		return size;
+	}
+}
 
 void func_000F45D4(int mode)
 {
@@ -877,9 +916,38 @@ void func_000F5188(int vtype, int ucount, int vcount, const void *indices, const
 	send_commandi_stall(5, (vcount << 8) | ucount);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", sceGuDrawSpline);
+void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi_stall(6, (vedge << 18) | (uedge << 16) | (vcount << 8) | ucount);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0F3AA8", func_000F5350);
+void func_000F5350(int vtype, int count, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi(7, count);
+	p_bbox[n_bbox++] = pList->current;
+	send_commandi(16, 0);
+	send_commandi(9, 0);
+}
 
 void func_000F5458(void)
 {
