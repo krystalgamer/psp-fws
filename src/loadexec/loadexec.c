@@ -4,7 +4,8 @@
 /* cflags[270,271]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mno-split-addresses -mext */
-/* cflags[100,102,103]: -O2 -mno-split-addresses */
+/* cflags[102,103]: -O2 -mno-split-addresses */
+/* cflags[100]: -O2 -mno-split-addresses -fno-builtin */
 /* cflags: -O2 -frename-registers -mno-split-addresses */
 #include "common.h"
 #include "loadexec_decls.h"
@@ -128,9 +129,184 @@ s32 func_00000214(char **path)
     return func_00000C18(path);
 }
 
+#if FW_VERSION == 100
+typedef struct {
+    void *path;
+    void *buf;
+    u32 size;
+} SceBtcnfEntry100;
+
+typedef struct {
+    void *path;   /* 0x00 */
+    void *buf;    /* 0x04 */
+    u32 size;     /* 0x08 */
+    u32 unkC;     /* 0x0C */
+    u32 flags;    /* 0x10 */
+    void *unk14;  /* 0x14 */
+    u32 unk18;    /* 0x18 */
+    u32 unk1C;    /* 0x1C */
+} SceLoadExecMod100;
+
+typedef struct {
+    u32 unk0[3];
+    s32 num_modules;             /* 0x0C */
+    SceLoadExecMod100 *modules;  /* 0x10 */
+    u32 unk14;                   /* 0x14 */
+    s32 unk18;                   /* 0x18 */
+} SceLoadExecBoot100;
+
+extern char D_00003164[];
+extern SceBtcnfEntry100 D_00003364;
+extern u32 D_00003050;
+
+s32 func_00000280(void *ctx_arg, char **file_arg) {
+    SceLoadExecBoot100 *param = (SceLoadExecBoot100 *)ctx_arg;
+    SceBtcnfEntry100 *info = (SceBtcnfEntry100 *)file_arg;
+    u32 next_addr = 0;
+    char *p;
+    char *end;
+    SceLoadExecMod100 *mod;
+
+    p = (char *)info->buf;
+    info->size = sceKernelCheckPspConfig(p, info->size);
+    end = p + info->size;
+    while (p < end) {
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+
+    p = (char *)info->buf;
+    param->num_modules = 0;
+    mod = param->modules;
+    while (p < end) {
+        if (*p == '@') {
+            p++;
+        } else if (*p == '!') {
+            p++;
+            if (*p == 'd') {
+                p++;
+                D_00003050 = func_00000130(&p);
+            }
+        } else if (*p != '#') {
+            s32 pct;
+            D_00003164[0] = '\0';
+            pct = 0;
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += func_00000000(D_00003164, p, 0x100);
+            if (pct == 2 && param->unk18 == 2) {
+                mod->path = D_00003164;
+                mod->buf = (u32 *)next_addr;
+                mod->size = 0;
+                mod->flags |= 2;
+                param->num_modules++;
+                mod++;
+            } else {
+                D_00003364.path = D_00003164;
+                D_00003364.size = 0;
+                if (func_00000214((char **)&D_00003364) == 0) {
+                    mod->path = D_00003364.path;
+                    mod->size = D_00003364.size;
+                    mod->flags = 0;
+                    next_addr = (u32)D_00003364.buf + mod->size * 4;
+                    next_addr = ((next_addr + 0x3F) >> 6) << 6;
+                    mod->buf = D_00003364.buf;
+                    mod->unk14 = 0;
+                    mod->unk18 = 0;
+                    mod->unk1C = 0;
+                    switch (pct) {
+                    case 0:
+                        mod->flags = 0;
+                        break;
+                    case 2:
+                        mod->flags = 2;
+                        /* fallthrough */
+                    case 1:
+                        mod->flags |= 1;
+                        break;
+                    default:
+                        mod->flags = 0;
+                        break;
+                    }
+                    param->num_modules++;
+                    mod++;
+                }
+            }
+        }
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+    return 0;
+}
+
+s32 func_000005F0(char **file_arg, const char *key, char *out1, char *out2) {
+    SceBtcnfEntry100 *info = (SceBtcnfEntry100 *)file_arg;
+    s32 found1 = 0;
+    s32 found2 = 0;
+    char *p;
+    char *end;
+
+    p = (char *)info->buf;
+    info->size = sceKernelCheckPspConfig(p, info->size);
+    end = p + info->size;
+    while (p < end) {
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+
+    p = (char *)info->buf;
+    while (p < end) {
+        if (*p != '#') {
+            s32 pct = 0;
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += func_00000000(D_00003264, p, 0x100);
+            if (strcmp(D_00003264, key) == 0) {
+                if (pct != 0) {
+                    if (found2 == 0) {
+                        p += func_00000000(out2, p, 0x100);
+                        found2 = 1;
+                    }
+                } else {
+                    if (found1 == 0) {
+                        p += func_00000000(out1, p, 0x100);
+                        found1 = 1;
+                    }
+                }
+                if (found1 && found2)
+                    break;
+            }
+        }
+        while (p < end && *p >= 0x20)
+            p++;
+        while (p < end && *p < 0x20)
+            p++;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadexec", func_00000280);
 
 INCLUDE_ASM("nonmatchings/loadexec", func_000005F0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -594,7 +770,130 @@ INCLUDE_RODATA("nonmatchings/loadexec", D_00002B54);
 INCLUDE_RODATA("nonmatchings/loadexec", D_00002B88);
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 280)
+#if FW_VERSION == 100
+typedef struct {
+    u32 size;
+    u32 unk4;
+    u32 unk8;
+    u32 addr;
+    u32 memsize;
+    u32 unk14;
+    u32 unk18;
+    u32 unk1C;
+} SceMemBlockInfo100;
+
+typedef struct {
+    u8 unk0[0x34];
+    s32 text_mbid;
+} SceModInfo100;
+
+typedef struct {
+    u32 addr;
+    u32 size;
+    u32 type;
+    u8 unkC[0x10];
+} LoadExecSeg100;
+
+typedef struct {
+    u32 unk0[3];
+    s32 num_modules;
+    SceLoadExecMod100 *modules;
+    u32 unk14;
+    s32 unk18;
+    u32 nsegs;
+    LoadExecSeg100 *segs;
+} LoadExecParam100;
+
+extern char D_00002AF4[];
+
+s32 func_00000EB0(void *arg0, LoadExecParam100 *param, LoadExecOpt *opt) {
+    SceMemBlockInfo100 info;
+    s32 mpid;
+    s32 mbid;
+    s32 ret;
+    SceModInfo100 *mod;
+    u32 sp_val;
+    u32 sr;
+    LoadExecSeg100 *seg;
+    SceLoadExecMod100 *m;
+
+    if (opt != NULL && (opt->key != NULL || opt->path != NULL)) {
+        ret = sceKernelRebootBeforeForUser(opt);
+        if (ret < 0) {
+            Kprintf("loadexec.c:%s:sceKernelRebootBeforeForUser failed 0x%08x\n", "LoadExecAction", ret);
+            return ret;
+        }
+
+        ret = func_00000DAC();
+        if (ret < 0)
+            return ret;
+
+        Kprintf("loadexec.c:%s:Does not call --- sceIoCloseAll\n", "LoadExecAction");
+
+        ret = sceKernelSuspendAllUserThreads();
+        if (ret < 0) {
+            Kprintf("loadexec.c:%s:sceKernelSuspendAllUserThreads failed 0x%08x\n", "LoadExecAction", ret);
+        }
+
+        if ((opt->unk20 & 0x10000) == 0) {
+            func_0000083C((u8 *)param, opt->key, opt->path, opt->unk1C);
+        }
+
+        ret = sceKernelRebootBeforeForKernel(opt);
+        if (ret < 0) {
+            Kprintf("loadexec.c:%s:sceKernelRebootBefore failed 0x%08x\n", "LoadExecAction", ret);
+            return ret;
+        }
+
+        if (opt->unk20 & 0x10000) {
+            m = &param->modules[param->num_modules - 1];
+            m->unk14 = arg0;
+        }
+
+        mod = (SceModInfo100 *)sceKernelFindModuleByName(D_00002AF4);
+        if (mod != NULL) {
+            info.size = 0x14;
+            ret = sceKernelQueryMemoryBlockInfo(mod->text_mbid, &info);
+            if (ret < 0) {
+                Kprintf("loadexec.c:%s:sceKernelQueryMemoryBlockInfo failed 0x%08x\n", "LoadExecAction", ret);
+                return ret;
+            }
+        } else {
+            Kprintf("loadexec.c:%s:Cannot find reboot\n", "LoadExecAction");
+            return 0x80020001;
+        }
+
+        {
+            seg = &param->segs[param->nsegs];
+            seg->addr = info.addr;
+            seg->size = info.memsize;
+            seg->type = 0x200;
+            param->nsegs++;
+        }
+
+        __asm__ volatile ("move %0, $sp" : "=r"(sp_val));
+        Kprintf("loadexec.c:%s:sp=0x%08x\n", "LoadExecAction", sp_val);
+        if (sceKernelQueryMemoryInfo(sp_val, &mpid, &mbid) >= 0) {
+            if (sceKernelQueryMemoryBlockInfo(mbid, &info) >= 0) {
+                seg = &param->segs[param->nsegs];
+                seg->addr = info.addr;
+                seg->size = info.memsize;
+                seg->type = 0x200;
+                param->nsegs++;
+            }
+        }
+
+        __asm__ volatile ("mfc0 %0, $12" : "=r"(sr));
+        sr &= ~0x1F;
+        __asm__ volatile ("mtc0 %0, $12" :: "r"(sr));
+
+        func_00001250(param, opt);
+        return ((s32 (*)(void *, void *, void *))sceKernelReboot)(param, opt, arg0);
+    }
+    Kprintf("loadexec.c:%s:illegal situation\n", "LoadExecAction");
+    return 0x80020001;
+}
+#elif FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 280)
 INCLUDE_ASM("nonmatchings/loadexec", func_00000EB0);
 #endif
 
@@ -690,9 +989,158 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00001568);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/loadexec", func_00001350);
+typedef struct {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;
+    u32 unk14;
+} SceVshExitParam100;
 
-s32 func_00001350(SceSize args, void *argp);
+typedef struct {
+    u32 apiType;
+    u32 bufSize;
+    void *bufOrPath;
+    LoadExecOpt *opt;
+    u32 unk10;
+} SceLoadExecBodyArg100;
+
+typedef struct {
+    u32 unk0[3];
+    s32 num_modules;
+    void *modules;
+    u32 unk14;
+    s32 unk18;
+    u32 nsegs;
+    LoadExecSegW *segs;
+    u32 unk24;
+    u32 argSeg;
+} LoadExecParamBody100;
+
+s32 func_00001350(SceSize args, void *argp) {
+    SceLoadExecBodyArg100 *arg = (SceLoadExecBodyArg100 *)argp;
+    LoadExecOpt local_opt;
+    u32 apiType;
+    u32 bufSize;
+    void *bufOrPath;
+    u32 unk10;
+    LoadExecParamBody100 *param;
+    LoadExecSegW *seg;
+    SceVshExitParam100 *vsh;
+    SceVshExitParam100 *vsh2;
+    s32 chunk;
+
+    if (arg == NULL) {
+        Kprintf("loadexec.c:%s:something wrong\n", "LoadExecBody");
+        return 0x80020001;
+    }
+
+    apiType = arg->apiType;
+    bufSize = arg->bufSize;
+    bufOrPath = arg->bufOrPath;
+    unk10 = arg->unk10;
+    memcpy(&local_opt, arg->opt, sizeof(LoadExecOpt));
+
+    if (local_opt.key == NULL && local_opt.path == NULL) {
+        Kprintf("loadexec.c:%s:something wrong\n", "LoadExecBody");
+        return 0x80020001;
+    }
+
+    param = (LoadExecParamBody100 *)func_00000CA4();
+
+    switch (apiType) {
+    case 0x100:
+    case 0x110:
+    case 0x120:
+    case 0x130:
+    case 0x131:
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        param->unk18 = 2;
+        break;
+    case 0x200:
+    case 0x210:
+    case 0x220:
+        param->unk18 = 1;
+        break;
+    default:
+        Kprintf("loadexec.c:%s:Unknown apitype: 0x%08x\n", "LoadExecBody", apiType);
+        return 0x80020001;
+    }
+
+    if (bufSize != 0) {
+        seg = param->segs;
+        seg->addr = (u32)bufOrPath;
+        seg->size = bufSize;
+        seg->type = 1;
+        param->nsegs = 1;
+        param->unk24 = 0;
+        func_00001148((LoadExecCtx *)param, (LoadExecArgs *)&local_opt);
+        goto do_exec;
+    }
+    if (bufOrPath != NULL) {
+        seg = param->segs;
+        seg->addr = (u32)bufOrPath;
+        seg->size = strlen(bufOrPath) + 1;
+        seg->type = 2;
+        param->nsegs = 1;
+        param->unk24 = 0;
+        func_00001148((LoadExecCtx *)param, (LoadExecArgs *)&local_opt);
+        goto do_exec;
+    }
+    if (local_opt.unk10 != 0) {
+        u32 n;
+        vsh = (SceVshExitParam100 *)local_opt.unk14;
+        seg = &param->segs[param->nsegs];
+        seg->addr = (u32)vsh;
+        vsh2 = (SceVshExitParam100 *)seg->addr;
+        seg->size = local_opt.unk10;
+        seg->type = 0x100;
+        n = param->nsegs;
+        param->nsegs = n + 1;
+        param->argSeg = n;
+        vsh->unk4 = 0x20;
+        if (unk10 == 0)
+            goto use_vsh_key;
+        vsh->unk8 = unk10;
+    clear_vsh:
+        vsh->unkC = 0;
+        vsh->unk10 = 0;
+        vsh->unk14 = 0;
+        goto do_exec;
+    use_vsh_key:
+        if (vsh->unk14 != 0) {
+            vsh2->unk8 = vsh->unk14;
+        } else if (vsh->unk10 != 0) {
+            vsh2->unk8 = vsh->unk10;
+        } else if (vsh->unkC != 0) {
+            vsh2->unk8 = vsh->unkC;
+        }
+        goto clear_vsh;
+    } else {
+        chunk = sceKernelGetChunk(0);
+        if (chunk != 0) {
+            u32 n;
+            seg = &param->segs[param->nsegs];
+            seg->addr = (u32)sceKernelGetBlockHeadAddr(chunk);
+            seg->size = sceKernelQueryBlockSize((void *)seg->addr);
+            seg->type = 0x100;
+            n = param->nsegs;
+            param->nsegs = n + 1;
+            param->argSeg = n;
+            vsh2 = (SceVshExitParam100 *)seg->addr;
+            vsh2->unk4 = 0x20;
+            vsh2->unk8 = unk10;
+            vsh2->unkC = 0;
+            vsh2->unk10 = 0;
+            vsh2->unk14 = 0;
+        }
+    }
+do_exec:
+    return func_00000EB0((void *)apiType, (LoadExecParam100 *)param, &local_opt);
+}
 
 s32 func_0000162C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 {
