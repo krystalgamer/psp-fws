@@ -237,7 +237,27 @@ extern "C" void func_00043BC4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043BC4);
 #endif
 
+#if FW_VERSION == 100
+struct O43C68 { u8 p0[0x20]; void *w20; void *w24; void *w28[3]; };
+extern "C" void func_0005DC90(void *);
+extern "C" void func_00043C68(void *arg0) {
+    O43C68 *o = (O43C68 *) arg0;
+    u32 i;
+    if (o->w20 != 0) {
+        func_00041C08(o->w20);
+    }
+    if (o->w24 != 0) {
+        func_0005DC90(o->w24);
+    }
+    for (i = 0; i < 3; i++) {
+        if (o->w28[i] != 0) {
+            func_0005DC4C(o->w28[i]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043C68);
+#endif
 
 void func_0005DC4C(void *arg0) {
     s32 temp_v0;

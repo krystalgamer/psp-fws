@@ -634,7 +634,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003A998);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" s32 func_00018BB0(s32, s32, s32);
+extern "C" s32 func_0003A9E8(u32 *arg0, u32 arg1, s32 *arg2) {
+    u8 b[4];
+    s32 r;
+    u32 i;
+    r = func_00018BB0((s32) arg0, (s32) arg1, *arg2);
+    if (r != arg1) {
+        func_0004912C(0, 0x80000000, arg2);
+    }
+    for (i = 0; i < arg1 / 4; i++) {
+        *(u32 *) b = *arg0;
+        *arg0 = (b[0] << 24) + (b[1] << 16) + (b[2] << 8) + b[3];
+        arg0++;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003A9E8);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1885,7 +1904,29 @@ void func_0004F7C0(struct Unk_func_0004F7C0_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct O4F868 { u8 p0[0x20]; char name[0x40]; u8 b60; };
+extern M2C_UNK D_000491F4;
+extern "C" void func_0004F868(s32 arg0, s32 arg1) {
+    O4F868 *o = (O4F868 *) arg0;
+    s8 len;
+    s32 n;
+    func_0003F09C((s32) &D_000491F4, arg0, arg1);
+    if (o->b60 == 0) {
+        len = sce_paf_private_strlen(o->name);
+        func_00059450(&len, 1, arg1);
+        n = len;
+        if (n > 0) {
+            func_00059450(o->name, n, arg1);
+        }
+    } else {
+        n = sce_paf_private_strlen(o->name) + 1;
+        func_00059450(o->name, n, arg1);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004F868);
+#endif
 #endif
 
 #if FW_VERSION < 201
