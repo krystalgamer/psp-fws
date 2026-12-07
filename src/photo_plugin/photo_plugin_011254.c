@@ -51,7 +51,24 @@ void *func_00012B74(void **arg0) {
     return var_v0;
 }
 
+#if FW_VERSION == 100
+extern "C" PhIntMapNode *func_00012BAC(PhIntMapNode *x) {
+    if (x->right != 0) {
+        PhIntMapNode *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    PhIntMapNode *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_011254", func_00012BAC);
+#endif
 
 // symbol: func_00012C1C
 

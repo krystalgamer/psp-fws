@@ -204,7 +204,25 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F548);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+extern "C" void *func_0000F740(void *x_) {
+    RbNode_F3F0 *x = (RbNode_F3F0 *) x_;
+    if (x->right != 0) {
+        RbNode_F3F0 *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_F3F0 *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F740);
+#endif
 
 #if FW_VERSION == 100
 struct RbNode_F7B0 {

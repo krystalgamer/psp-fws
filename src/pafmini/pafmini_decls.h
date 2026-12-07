@@ -5852,7 +5852,11 @@ void func_0000CB28(struct Unk_func_0000CB28_0 *arg0);
 s32 func_0000CB68(void *arg0);
 void func_0000CBA8(struct Unk_func_0000CBA8_0 *arg0);
 void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0);
+#if FW_VERSION == 100
+void func_0000CC38(void *arg0, void *arg1);
+#else
 void func_0000CC38(struct Unk_func_0000CC38_0 *arg0);
+#endif
 void func_0000CC8C(struct Unk_func_0000CC8C_0 *arg0);
 M2C_UNK func_0000CDBC(void *);
 s32 func_0000D108(s32 *arg0);

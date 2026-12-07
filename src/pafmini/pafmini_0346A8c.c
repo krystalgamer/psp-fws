@@ -397,7 +397,25 @@ extern "C" void func_00059F30(void *tree_, void *z_) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0005A080);
 
+#if FW_VERSION == 100
+extern "C" void *func_0005A1EC(void *x_) {
+    RbNode_59F30 *x = (RbNode_59F30 *) x_;
+    if (x->right != 0) {
+        RbNode_59F30 *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_59F30 *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0005A1EC);
+#endif
 
 struct RbNode_5A25C {
     RbNode_5A25C *parent;

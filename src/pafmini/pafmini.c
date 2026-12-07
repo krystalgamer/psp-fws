@@ -3574,6 +3574,7 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000A928);
 #if FW_VERSION == 100
 struct S2B94 { char *d; int n; };
 extern "C" S2B94 *func_00002B94(S2B94 *t, const char *s, int n);
+
 extern "C" S2B94 *func_0000A9DC(S2B94 *t, S2B94 *s, int start, int len) {
     s32 unused[4];
     if (len == -1) len = s->n - start;
@@ -4250,15 +4251,15 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000BB98);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C7F8);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C964);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CAB4);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CC38);
 #endif
 
@@ -4268,13 +4269,13 @@ INCLUDE_ASM("nonmatchings/pafmini", func_0000BFC8);
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C13C);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CDA4);
 
 INCLUDE_ASM("nonmatchings/pafmini", func_0000CF9C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_0000D108(s32 *arg0) {
     void *temp_v0;
     void *temp_v0_2;
@@ -4322,35 +4323,7 @@ void *func_0000D140(void **arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 100
-void *func_0000D178(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_v0;
-    void *var_v1;
-
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = M2C_FIELD(var_a0, void **, 4);
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
-            do {
-                temp_v0_2 = M2C_FIELD(var_v1, void **, 4);
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
-        }
-        var_v0 = var_a0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION < 282
 void *func_0000D1B0(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;

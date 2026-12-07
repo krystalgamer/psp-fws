@@ -218,7 +218,25 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C718);
 #endif
 
 #if FW_VERSION < 260
+#if FW_VERSION == 100
+extern "C" void *func_0002C8EC(void *x_) {
+    RbNode_2C590 *x = (RbNode_2C590 *) x_;
+    if (x->right != 0) {
+        RbNode_2C590 *r = x->right;
+        while (r->left != 0) {
+            r = r->left;
+        }
+        return r;
+    }
+    RbNode_2C590 *y = x;
+    while (y->parent != 0 && y->parent->left != y) {
+        y = y->parent;
+    }
+    return y->parent;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C8EC);
+#endif
 
 #if FW_VERSION == 100
 struct RbNode_2C95C {
