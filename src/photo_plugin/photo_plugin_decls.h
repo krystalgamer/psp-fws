@@ -4700,7 +4700,7 @@ s32 sce_paf_private_atoi(const char *s);
 s32 sce_paf_private_fclose(void *fp);
 void *sce_paf_private_fopen(const char *path, const char *mode);
 s32 sce_paf_private_fread(void *buf, s32 size, s32 n, void *fp);
-M2C_UNK sce_paf_private_free2(void *);
+void sce_paf_private_free2(void *);
 s32 sce_paf_private_fseek(void *fp, s32 off, s32 whence);
 s32 sce_paf_private_ftell(void *fp);
 void *sce_paf_private_malloc2(unsigned int size);

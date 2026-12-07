@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -302,7 +304,96 @@ extern "C" Pr_00059EEC func_00059EEC(void *t, void *k) {
     return Pr_00059EEC(it, b);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059F30);
+struct RbNode_59F30 {
+    RbNode_59F30 *parent;
+    RbNode_59F30 *left;
+    RbNode_59F30 *right;
+    u8 kv[0x8];
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+};
+
+struct RbTree_59F30 {
+    RbNode_59F30 *root;
+    s32 count;
+};
+
+struct RbNode_5A25C;
+struct RbTree_5A25C;
+extern "C" void *func_0005A1EC(void *);
+extern "C" void func_0005A25C(RbTree_5A25C *tree, RbNode_5A25C *x, RbNode_5A25C *p);
+
+// symbol: func_00059F30
+extern "C" void func_00059F30(void *tree_, void *z_) {
+    RbTree_59F30 *tree = (RbTree_59F30 *) tree_;
+    RbNode_59F30 *z = (RbNode_59F30 *) z_;
+    RbNode_59F30 *y;
+    RbNode_59F30 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_59F30 *) func_0005A1EC(z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_59F30 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        tree->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            tree->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_0005A25C((RbTree_5A25C *) tree, (RbNode_5A25C *) x, (RbNode_5A25C *) p);
+    }
+
+    sce_paf_private_free2(z);
+    tree->count--;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_0005A080);
 

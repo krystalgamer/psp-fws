@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[100]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -97,7 +98,101 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3AC);
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+struct RbNode_F3F0 {
+    RbNode_F3F0 *parent;
+    RbNode_F3F0 *left;
+    RbNode_F3F0 *right;
+    u8 kv[0x10];
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+};
+
+struct RbTree_F3F0 {
+    RbNode_F3F0 *root;
+    s32 count;
+};
+
+struct RbNode_F7B0;
+struct RbTree_F7B0;
+extern "C" void *func_0000F740(void *);
+extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p);
+
+// symbol: func_0000F3F0
+extern "C" void func_0000F3F0(s32 tree_, s32 z_) {
+    RbTree_F3F0 *tree = (RbTree_F3F0 *) tree_;
+    RbNode_F3F0 *z = (RbNode_F3F0 *) z_;
+    RbNode_F3F0 *y;
+    RbNode_F3F0 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_F3F0 *) func_0000F740(z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_F3F0 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        tree->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            tree->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_0000F7B0((RbTree_F7B0 *) tree, (RbNode_F7B0 *) x, (RbNode_F7B0 *) p);
+    }
+
+    ((void (*)(void *)) func_000021EC)(z->kv);
+    sce_paf_private_free2(z);
+    tree->count--;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3F0);
+#endif
 #endif
 
 #if FW_VERSION == 250
