@@ -62,7 +62,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00037FF8);
 #endif
 
 #if FW_VERSION < 250
+#if FW_VERSION == 100
+extern "C" s32 func_00038660(s32, s32, s32);
+
+extern "C" s32 func_000381E8(s32 a0, s32 a1, s32 a2) {
+    u8 buf0[0x60];
+    s32 param[9];
+    u8 buf2[0x100];
+    sce_paf_private_memset(param, 0, 0x24);
+    param[0] = a0;
+    param[1] = a1;
+    param[2] = a2;
+    param[4] = 1;
+    return (func_00038660((s32)buf0, (s32)param, (s32)buf2) != 0) ? (s32)0x80618006 : 0x284;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_000381E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_037A18", func_00038274);
 

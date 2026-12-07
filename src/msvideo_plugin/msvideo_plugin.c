@@ -655,7 +655,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000380);
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+struct Obj043C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v1C();
+    u8 pad4[0x10];
+    s32 unk14;
+};
+
+extern "C" void func_0000043C(s32 a0) {
+    Obj043C *o = (Obj043C *)D_00065DEC;
+    if (__builtin_expect(o != 0, 0)) {
+        o->unk14 = a0;
+        o->v1C();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000043C);
+#endif
 
 #if FW_VERSION < 201
 void func_00000480(void) {
