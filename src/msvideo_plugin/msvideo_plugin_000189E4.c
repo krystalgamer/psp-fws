@@ -45,7 +45,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E474);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00019250);
 
+#if FW_VERSION == 100
+struct Ent192F4 { s32 a, b, c; };
+struct Obj192F4 {
+    s32 pad[3];
+    Ent192F4 *arr;
+    s32 count;
+    s32 pad14[2];
+    s32 flag1C;
+    inline Ent192F4 &at(s32 i) { return arr[i]; }
+};
+extern "C" s32 func_000192F4(Obj192F4 *arg0, s32 arg1) {
+    if ((arg0->flag1C != 0) && (arg1 >= 0) && (arg1 < arg0->count)) {
+        s32 r = func_0005A548(arg0->flag1C, arg0->at(arg1).c);
+        if (r == 1) return 1;
+        if (r == 0) return 0;
+        return 2;
+    }
+    return 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000192F4);
+#endif
 
 #if FW_VERSION == 100
 struct O19370 { u8 pad0[0xC]; u8 *w0C; s32 n10; u8 pad14[8]; u8 *w1C; };
