@@ -4549,7 +4549,22 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FE18);
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
+    SuElem20 e;
+    void *p;
+    func_0000A2DC(&e, (s32) w);
+    p = (char *) o + 0x24;
+    e.unk4 = M2C_FIELD(p, s32 *, 4) + 0x12C;
+    e.unk10 = c;
+    func_0000A764(p, &e);
+    w->SetInterval(e.unk4, 16.0f, func_0000A434, M2C_FIELD(o, void **, 0x38));
+}
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001FE24);
+#else
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000A358);
+#endif
 
 void func_0000A3D4(void *arg0, s32 arg1)
 {
@@ -6027,14 +6042,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020138D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN14Class_00020138D0Ev);
 
-void func_00010930(void *arg0, M2C_UNK arg1) {
+void func_00010930(void *arg0, M2C_UNK arg1, s32 arg2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_v0 == 0) {
 
     } else {
-        func_0000A358(temp_v0);
+        func_0000A358(temp_v0, (paf::PhWidget *) arg1, arg2);
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
 
