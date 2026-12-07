@@ -1978,7 +1978,69 @@ int func_00003614(SceHttpReq *req) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00003668(SceHttpReq *req) {
+    SceHttpConn *conn;
+    SceHttpCacheEntry *ce;
+    SceSize need;
+    SceSize cl;
+
+    if (req->status != 2 && req->tmpl.cache == 1 && req->response_code == 304) {
+        req->content_length = req->cache_md5->cache->size08;
+        req->unk44 = 0;
+        req->has_content_length = 1;
+        req->from_cache = 1;
+        return;
+    }
+    if (D_0000DCCC.cache_inited != 1)
+        return;
+    if (req->redirect_con != NULL)
+        conn = req->redirect_con;
+    else
+        conn = req->connection;
+    if (req->has_content_length != 1)
+        return;
+    if (conn->protocol == 1)
+        return;
+    if (req->content_length > 0xFFFFFFFFULL)
+        goto end;
+    cl = (SceSize)req->content_length;
+    need = cl + req->res_header_size + sizeof(SceHttpCacheEntry);
+    if (D_0000DCCC.cache_size < need)
+        goto end;
+    if (D_0000DCCC.cache_size < D_0000DCCC.cache_used + need) {
+        if ((u32)func_00005DE0(need) < need)
+            return;
+    }
+    ce = _sceHttpMallocInternal(sizeof(SceHttpCacheEntry));
+    if (ce == NULL)
+        return;
+    memset(ce, 0, sizeof(SceHttpCacheEntry));
+    ce->buf18 = _sceHttpMallocInternal(req->res_header_size);
+    if (ce->buf18 == NULL)
+        goto err;
+    ce->buf1C = _sceHttpMallocInternal(cl);
+    if (ce->buf1C == NULL)
+        goto err;
+    memcpy(ce->buf18, req->res_header_buf, req->res_header_size);
+    ce->size0C = req->res_header_size;
+    ce->size08 = cl;
+    ce->unk14 = 0;
+    if (sceRtcGetCurrentTick(&ce->tick) < 0)
+        goto err;
+    req->cache_entry = ce;
+    D_0000DCCC.cache_used += need;
+end:
+    return;
+err:
+    if (ce != NULL) {
+        func_00003830(ce);
+        _sceHttpFreeInternal(ce);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00003668);
+#endif
 
 #if FW_VERSION == 100
 int func_00003830(SceHttpCacheEntry *entry) {
@@ -2260,20 +2322,77 @@ void func_00003EEC(SceHttpMd5Entry *entry) {
 }
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000D754);
-
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000D75C);
-#endif
-
 #if FW_VERSION < 150
+#if FW_VERSION == 100
+void func_00003FB0(SceHttpReq *req) {
+    SceUriElement100 elem;
+    char schemeHttp[] = "http";
+    char schemeHttps[] = "https";
+    char datebuf[0x30];
+    SceSize required;
+    _SceHttpReqHeaderList *hdr;
+    SceHttpConn *conn;
+    char *url;
+    SceHttpMd5Entry *md5;
+
+    memset(&elem, 0, sizeof(elem));
+    required = 0;
+    conn = req->connection;
+    if (conn->protocol == 1)
+        elem.scheme = schemeHttps;
+    else
+        elem.scheme = schemeHttp;
+    elem.username = req->tmpl.username;
+    elem.password = req->tmpl.password;
+    elem.hostname = conn->hostname;
+    elem.port = conn->port;
+    elem.path = req->path;
+    elem.query = req->query;
+    elem.fragment = req->fragment;
+    if (sceUriBuild(NULL, &required, 0, &elem, 0xFFFF) < 0)
+        return;
+    url = _sceHttpMallocInternal(required);
+    if (url == NULL)
+        return;
+    if (sceUriBuild(url, NULL, required, &elem, 0xFFFF) < 0)
+        goto cleanup;
+    func_00003D28(url, &req->cache_md5);
+    md5 = req->cache_md5;
+    if (md5 != NULL && md5->cache != NULL) {
+        s32 state = sceKernelSuspendDispatchThread();
+        SceHttpCacheEntry *ce = md5->cache;
+        int err = 0;
+        if (ce->status == 1)
+            err = -1;
+        else
+            ce->reference_counter++;
+        sceKernelResumeDispatchThread(state);
+        if (err > 0)
+            goto cleanup;
+        if (sceRtcFormatRFC2822(datebuf, &req->cache_md5->cache->tick, 0) > 0)
+            goto cleanup;
+        if (CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"If-Modified-Since", (const SceUChar8 *)datebuf) < 0)
+            goto cleanup;
+        if (req->tmpl.header_list == NULL) {
+            req->tmpl.header_list = hdr;
+        } else {
+            hdr->next = req->tmpl.header_list;
+            req->tmpl.header_list = hdr;
+        }
+    }
+cleanup:
+    if (url != NULL)
+        _sceHttpFreeInternal(url);
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_00003FB0);
+#endif
 
 #if FW_VERSION == 100
 char *func_000041A8(SceHttpReq *req) {
     SceUriElement100 elem;
-    SceHttpStr5 schemeHttp = D_0000D754;
-    SceHttpStr6 schemeHttps = D_0000D75C;
+    char schemeHttp[] = "http";
+    char schemeHttps[] = "https";
     SceSize required;
     SceHttpConn *conn;
     char *url;
@@ -2285,9 +2404,9 @@ char *func_000041A8(SceHttpReq *req) {
         conn = req->connection;
     }
     if (conn->protocol == 0) {
-        elem.scheme = (unsigned char *)&schemeHttp;
+        elem.scheme = schemeHttp;
     } else {
-        elem.scheme = (unsigned char *)&schemeHttps;
+        elem.scheme = schemeHttps;
     }
     elem.hostname = conn->hostname;
     elem.port = conn->port;
@@ -2743,7 +2862,50 @@ int HttpWhichId(int id) {
     return ret;
 }
 
+#if FW_VERSION == 100
+int ConnectNonblock(int sock_id, const struct SceNetInetSockaddrIn *sin_addr, int usec) {
+    SceNetInetFdSet rset;
+    SceNetInetFdSet wset;
+    struct SceNetInetTimeval tv;
+    int err;
+    int optlen;
+    int ret;
+    u32 i;
+    u8 *p;
+
+    ret = sceNetInetConnect(sock_id, sin_addr, sizeof(*sin_addr));
+    if (ret < 0) {
+        if (sceNetInetGetErrno() != 0x77)
+            return 0x80431063;
+    }
+    if (ret != 0) {
+        p = (u8 *)&rset;
+        for (i = 0; i < sizeof(rset); i++)
+            *p++ = 0;
+        rset.fds_bits[(u32)sock_id >> 5] |= 1 << (sock_id & 31);
+        wset = rset;
+        tv.tv_sec = usec / 1000000;
+        tv.tv_usec = usec % 1000000;
+        ret = sceNetInetSelect(sock_id + 1, &rset, &wset, NULL, usec ? &tv : NULL);
+        if (ret == 0) {
+            sceNetInetClose(sock_id);
+            return 0x80431068;
+        }
+        if ((rset.fds_bits[(u32)sock_id >> 5] & (1 << (sock_id & 31))) ||
+            (wset.fds_bits[(u32)sock_id >> 5] & (1 << (sock_id & 31)))) {
+            optlen = sizeof(err);
+            ret = sceNetInetGetsockopt(sock_id, 0xFFFF, 0x1007, &err, &optlen);
+            if (err != 0 || ret < 0)
+                return 0x80431068;
+        } else {
+            return 0x80431063;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", ConnectNonblock);
+#endif
 
 int CreateHttpExtraHeader(_SceHttpReqHeaderList **out, const SceUChar8 *name, const SceUChar8 *value) {
     _SceHttpReqHeaderList *h;

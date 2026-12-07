@@ -353,13 +353,13 @@ typedef struct {
 /* sceUriParse output as used by 1.00 libhttp (layout from sceHttpCreateRequestWithURL) */
 typedef struct {
     s32 opaque;
-    unsigned char *scheme;
-    unsigned char *username; /* 0x08 */
-    unsigned char *password; /* 0x0C */
-    unsigned char *hostname; /* 0x10 */
-    unsigned char *path;     /* 0x14 */
-    unsigned char *query;    /* 0x18 */
-    unsigned char *fragment; /* 0x1C */
+    char *scheme;
+    char *username; /* 0x08 */
+    char *password; /* 0x0C */
+    char *hostname; /* 0x10 */
+    char *path;     /* 0x14 */
+    char *query;    /* 0x18 */
+    char *fragment; /* 0x1C */
     u16 port;                /* 0x20 */
     u8 reserved[0x2C - 0x22];
 } SceUriElement100;
@@ -468,7 +468,7 @@ typedef struct SceHttpConn {
     s32 unk28;
 #endif
     s32 status;             /* 0x2C (1.03: 0x28) */
-    unsigned char *hostname; /* 0x30 (1.03: 0x2C) */
+    char *hostname;         /* 0x30 (1.03: 0x2C) */
     s32 unk34;
     s32 resolved;           /* 0x38 (1.00; 1.50: 0x3C) cleared by sceHttpSetProxy */
     u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
@@ -534,9 +534,9 @@ typedef struct SceHttpReq {
     u8 unk5C[HTTP_REQ_V(0x5C, 0x60, 0x64) - HTTP_REQ_V(0x5C, 0x60, 0x60)];
     char *cache_key;        /* 0x5C (1.02: 0x60, 1.03: 0x64) */
     u8 unk60[HTTP_REQ_V(0x68, 0x6C, 0x70) - HTTP_REQ_V(0x60, 0x64, 0x68)];
-    unsigned char *path;    /* 0x68 (1.02: 0x6C, 1.03: 0x70) */
-    unsigned char *query;   /* 0x6C */
-    unsigned char *fragment; /* 0x70 */
+    char *path;             /* 0x68 (1.02: 0x6C, 1.03: 0x70) */
+    char *query;            /* 0x6C */
+    char *fragment;         /* 0x70 */
     unsigned char *res_header_buf; /* 0x74 (1.02: 0x78, 1.03: 0x7C) */
     u8 unk78[HTTP_REQ_V(0x7C, 0x80, 0x84) - HTTP_REQ_V(0x78, 0x7C, 0x80)];
     unsigned char *header_clone_buf; /* 0x7C (1.02: 0x80, 1.03: 0x84) */
@@ -989,6 +989,11 @@ int sceKernelUtilsMd5BlockResult(); /* unprototyped: 1.50 C calls it without the
 int sceKernelUtilsMd5BlockUpdate(); /* unprototyped: 1.50 C calls it without the pass-through args */
 M2C_UNK sceKernelUtilsMd5Digest();
 int sceNetApctlGetInfo(int code, union SceNetApctlInfo *info);
+int sceNetInetConnect(int s, const struct SceNetInetSockaddrIn *addr, int addrlen);
+int sceNetInetSelect(int nfds, SceNetInetFdSet *readfds, SceNetInetFdSet *writefds, SceNetInetFdSet *exceptfds, struct SceNetInetTimeval *timeout);
+int sceNetInetGetsockopt(int s, int level, int optname, void *optval, int *optlen);
+int sceNetInetClose(int s);
+int sceNetInetGetErrno(void);
 int sceNetInetInetPton(); /* (int af, const char *src, void *dst); unprototyped for other versions */
 s32 sceNetInetRecv(s32, void *, u32, s32);
 s32 sceNetInetSend(s32, void *, u32, s32);
