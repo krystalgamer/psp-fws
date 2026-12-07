@@ -7279,7 +7279,11 @@ s32 func_00088DF4(void);
 s32 func_00088E00(void);
 void func_00088F34(M2C_UNK **arg0);
 void func_00088F5C(M2C_UNK **arg0);
+#if FW_VERSION == 100
+void func_00088F94(u8 *, u8);
+#else
 void func_00088F94(struct Unk_func_00088F94_0 *arg0, s32 arg1);
+#endif
 void func_000892C8(s32 arg0, s32 arg1, s32 arg2);
 void func_000892E4(s32 arg0, s32 arg1, float arg2);
 void func_00089300(s32 arg0, s32 arg1, void* arg2);

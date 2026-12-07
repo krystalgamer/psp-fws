@@ -641,9 +641,31 @@ INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072550);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072630);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000726C4);
+extern "C" s32 func_00073DEC(s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00072754);
+extern "C" s32 func_000726C4(s32 arg0, s32 k, s32 id, s32 v) {
+    switch (k) {
+    case 3:
+        ((s32 (*)(s32, s32, s32)) func_000550F4)(arg0 + 0x30, id, v);
+    case 4:
+        return ((s32 (*)(s32, s32, s32)) func_000550F4)(arg0 + 0xF0, id, v);
+    default:
+        return func_00073DEC(arg0, k, id);
+    }
+}
+
+extern "C" s32 func_00073F1C(s32, s32, s32, float);
+extern "C" void func_00072754(s32 arg0, s32 k, s32 id, float v) {
+    switch (k) {
+    case 3:
+        ((s32 (*)(s32, s32, float)) func_00055204)(arg0 + 0x30, id, v);
+    case 4:
+        ((s32 (*)(s32, s32, float)) func_00055204)(arg0 + 0xF0, id, v);
+        break;
+    default:
+        func_00073F1C(arg0, k, id, v);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_000727DC);
 
