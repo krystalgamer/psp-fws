@@ -740,8 +740,6 @@ void sceGuDisable(int state)
 	}
 	if (state < 22) D_001D7A68 &= ~(1 << state);
 }
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_0013705C);
-INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137078);
 #else
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuDisable);
 #endif
@@ -1283,15 +1281,32 @@ void func_0011C50C(int light, const ScePspFVector3 *direction, float exponent, f
 	func_001199B4(D_001A2958[light].zdir, direction->z);
 }
 
+#if FW_VERSION == 100
+void sceGuLightColor(int light, int component, unsigned int color)
+{
+	unsigned int c = color & 0xffffff;
+	switch (component) {
+	case 0: break;
+	case 1: func_00119930(D_001A2958[light].ambient, c); break;
+	case 2: func_00119930(D_001A2958[light].diffuse, c); break;
+	case 3:
+		func_00119930(D_001A2958[light].ambient, c);
+		func_00119930(D_001A2958[light].diffuse, c);
+		break;
+	case 4: func_00119930(D_001A2958[light].specular, c); break;
+	case 5: break;
+	case 6:
+		func_00119930(D_001A2958[light].diffuse, c);
+		func_00119930(D_001A2958[light].specular, c);
+		break;
+	}
+}
+INCLUDE_RODATA("nonmatchings/paf_libgu", D_00137078);
+#else
 INCLUDE_ASM("nonmatchings/paf_libgu", sceGuLightColor);
 
 INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C5FC);
-
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C614_h);
-
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C638);
-
-INCLUDE_ASM("nonmatchings/paf_libgu", func_0011C650);
+#endif
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {
