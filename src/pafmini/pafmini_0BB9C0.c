@@ -771,8 +771,8 @@ void *sce_paf_private_memmove(void *dst, const void *src, s32 n) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memset);
 
-void func_000F0050(void) {
-    sce_paf_private_memcmp();
+int func_000F0050(const void *a, const void *b, s32 n) {
+    return sce_paf_private_memcmp(a, b, n);
 }
 #endif
 

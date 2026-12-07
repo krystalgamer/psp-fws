@@ -92,8 +92,8 @@ void func_0006A66C(void) {
     sce_paf_private_memcpy();
 }
 
-void func_0006A688(void) {
-    sce_paf_private_memcmp();
+s32 func_0006A688(const void *a, const void *b, s32 n) {
+    return sce_paf_private_memcmp(a, b, n);
 }
 
 INCLUDE_ASM("nonmatchings/paf_069F78", func_0006A6A4);

@@ -5,7 +5,14 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/pafmini_100_libc2", sce_paf_private_memcmp);
+extern "C" int sce_paf_private_memcmp(const void *a, const void *b, int n) {
+    const unsigned char *p = (const unsigned char *)a, *q = (const unsigned char *)b;
+    for (; n > 0; n--, p++, q++) {
+        int lt = *p < *q;
+        if (*p != *q) return -lt | 1;
+    }
+    return 0;
+}
 
 extern "C" void *memcpy_d(void *d, const void *s, int n) __asm__("sce_paf_private_memcpy");
 
@@ -41,8 +48,8 @@ extern "C" void *memset_d(void *d, int c, int n)
     if (d != 0) { if (c == 0 && (((int)d | n) & 3) == 0) return func_000C20F0(d, c, n); char *p = (char *)d; int i = n; unsigned char uc = c; while (i > 0) { i--; *p++ = uc; } } return d;
 }
 
-void func_000F0050(void) {
-    sce_paf_private_memcmp();
+int func_000F0050(const void *a, const void *b, s32 n) {
+    return sce_paf_private_memcmp(a, b, n);
 }
 
 void func_000F006C(const void *src, void *dst, s32 n) {

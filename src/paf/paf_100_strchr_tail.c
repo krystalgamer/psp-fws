@@ -455,7 +455,13 @@ extern "C" u16 *func_00151B54(u16 *s, u16 c, s32 n) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_0010E1A8);
+extern "C" int func_0010E1A8(const unsigned short *p, const unsigned short *q, int n) {
+    for (; n > 0; n--, p++, q++) {
+        int lt = *p < *q;
+        if (*p != *q) return -lt | 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/paf_100_strchr_tail", func_00151B8C);
 
