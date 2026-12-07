@@ -405,7 +405,25 @@ INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDB34);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BDE34);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE0F4);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE1EC);
-INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE248);
+extern "C" u32 func_000BE248(u8 *buf, s32 pos, u32 n) {
+    u32 val = 0;
+    u32 ret = 0;
+    if (n <= 32) {
+        if (n != 0) {
+            s32 i;
+            buf += (u32) pos >> 3;
+            pos &= 7;
+            for (i = 0; (s32) n > 0;) {
+                if ((*buf >> pos) & 1) val |= 1 << i;
+                i++;
+                if (pos++ >= 7) { pos = 0; buf++; }
+                n--;
+            }
+            ret = val;
+        }
+    }
+    return ret;
+}
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE2C0);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE334);
 INCLUDE_ASM("nonmatchings/paf_0B94C8", func_000BE3A8);
