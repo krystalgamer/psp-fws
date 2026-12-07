@@ -480,11 +480,16 @@ public:
 #endif
     u32 type;   /* low 16 bits: event, high 16 bits: modifier */
     u32 unk8;
+#ifdef PAF_PHEVENT_ARRAY_PARAMS
+    s32 unkC[4];
+    void *unk1C;
+#else
     s32 unkC;
     s32 unk10;
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+#endif
 };
 }
 #endif

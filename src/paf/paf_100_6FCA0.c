@@ -1,5 +1,6 @@
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
+#define PAF_PHEVENT_ARRAY_PARAMS
 #include "common.h"
 #include "paf_decls.h"
 
@@ -800,13 +801,113 @@ void func_000CD538(struct Unk_func_000CD538_0 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD56C);
+struct VecIter_CD56C {
+    paf::PhEvent *p;
+    VecIter_CD56C() {}
+    VecIter_CD56C(paf::PhEvent *q) : p(q) {}
+    VecIter_CD56C(const VecIter_CD56C &o) : p(o.p) {}
+    ~VecIter_CD56C() {}
+    s32 operator-(const VecIter_CD56C &o) const { return p - o.p; }
+    VecIter_CD56C operator+(s32 n) const { return VecIter_CD56C(p + n); }
+};
+struct Vec_CD56C {
+    paf::PhEvent *d;
+    s32 n;
+    s32 cap;
+    paf::PhEvent &operator[](int i) { return d[i]; }
+    VecIter_CD56C begin() const { return VecIter_CD56C(d); }
+};
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD6C0);
+extern "C" VecIter_CD56C func_000CD56C(Vec_CD56C *a, const VecIter_CD56C &first, const VecIter_CD56C &last) {
+    typedef paf::PhEvent T;
+    VecIter_CD56C b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        (*a)[f + (i - l)] = (*a)[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        (*a)[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_000CD96C((s32) a, a->cap - 10);
+    }
+    return VecIter_CD56C(a->d) + f;
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD8B8);
+extern "C" VecIter_CD56C func_000CD6C0(Vec_CD56C *v, const VecIter_CD56C &pos, const paf::PhEvent &val) {
+    s32 idx;
+    if (v->n == 0) {
+        idx = 0;
+    } else {
+        VecIter_CD56C b = v->begin();
+        VecIter_CD56C tmp;
+        idx = pos - b;
+    }
+    if (v->cap < v->n + 1) {
+        func_000CD96C((s32) v, v->cap + 10);
+    }
+    if (v->n > 0) {
+        paf::PhEvent *p = &v->d[v->n];
+        const paf::PhEvent &last = v->d[v->n - 1];
+        if (p != 0) {
+            new (p) paf::PhEvent(last);
+        }
+        for (s32 i = v->n - 1; i > idx; i--) {
+            v->d[i] = v->d[i - 1];
+        }
+        v->d[idx] = val;
+    } else {
+        paf::PhEvent *p = v->d;
+        if (p != 0) {
+            new (p) paf::PhEvent(val);
+        }
+    }
+    v->n++;
+    return v->begin() + idx;
+}
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CD96C);
+extern "C" void func_000CD8B8(s32 v_, s32 x_) {
+    Vec_CD56C *v = (Vec_CD56C *) v_;
+    const paf::PhEvent &x = *(const paf::PhEvent *) x_;
+    if (v->cap < v->n + 1) {
+        func_000CD96C((s32) v, v->cap + 10);
+    }
+    paf::PhEvent *p = &v->d[v->n];
+    if (p != 0) {
+        new (p) paf::PhEvent(x);
+    }
+    v->n++;
+}
+
+extern "C" s32 func_000CD96C(s32 a_, s32 n) {
+    Vec_CD56C *a = (Vec_CD56C *) a_;
+    typedef paf::PhEvent T;
+    if (a->d == 0) {
+        a->d = (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->cap = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (int i = 0; i < a->n; i++) {
+        T *src = &(*a)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            new (p) T(*src);
+        }
+    }
+    for (int i = 0; i < a->n; i++) {
+        (*a)[i].~T();
+    }
+    {
+        T *old = a->d;
+        sce_paf_private_free2(old);
+    }
+    a->d = nd;
+    a->cap = n;
+}
 
 extern "C" void func_0007B0E4(void);
 extern "C" void func_000D50E0(void *, void *);
