@@ -2844,7 +2844,39 @@ void func_00001D3C(s32 arg0) {
     func_00002DA8(arg0);
 }
 
+#if FW_VERSION == 100
+extern const float D_0001F650;
+extern "C" void func_00003DF0(void *o) {
+    void **v;
+    void *r;
+    u8 *x;
+    s32 idx;
+    paf::PhWidget *pg;
+    if (o == 0) return;
+    idx = M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x330) != 0 ? M2C_FIELD(M2C_FIELD(o, void **, 0x38), s32 *, 0x33C) : -1;
+    if (idx < 0) return;
+    r = func_00016C7C(M2C_FIELD(o, Class_00025348 **, 0x20), idx);
+    if (r == 0) return;
+    x = M2C_FIELD(r, u8 **, 0x1C);
+    if (x == 0) return;
+    func_00004418(o, (M2C_FIELD(x, s32 *, 0x10) ^ 3) != 0);
+    v = M2C_FIELD(o, void ***, 0x1C);
+    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_0001F5DC);
+    if (pg != 0) {
+        if (M2C_FIELD(x, s32 *, 0x10) == 3) {
+            func_00004E20(pg, o);
+        } else {
+            pg->KillTimerCB(0xCA);
+            float t = D_0001F650;
+            pg->SetInterval(0xCA, t, func_0000A720, o);
+        }
+    }
+    func_00003C60((s32) o);
+}
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001F650);
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00003DF0);
+#endif
 
 void func_00003EEC(s32 arg0) {
     func_00003C60(arg0);

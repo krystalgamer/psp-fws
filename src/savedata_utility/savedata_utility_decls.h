@@ -2741,7 +2741,7 @@ s32 func_00001B48(s32);
 s32 func_00001C40(s32);
 s32 func_00001CA4(u32 err, s32 a);
 void func_00001D3C(s32 arg0);
-void func_00003DF0(s32 arg0);
+void func_00003DF0(void *arg0);
 void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 void func_00001DE8(void *arg0);
 void func_00001DF0(struct Unk_func_00001DF0_0 *arg0, s32 arg1, s8 arg2, s8 arg3);
