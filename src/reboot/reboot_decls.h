@@ -484,6 +484,7 @@ extern void *D_00017344;
 extern void **D_00017348;
 extern void *D_0001734C;
 extern u32 D_00017364;
+extern char D_000152C4[];
 extern u8 D_00018468[];
 extern s32 D_00018490[10]; /* SceIoIob head: boot-fs file */
 extern s32 D_000184A0;

@@ -37,7 +37,37 @@ INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_00013884);
 
 INCLUDE_RODATA("nonmatchings/rebooti_00550C", D_0001388C);
 
-INCLUDE_ASM("nonmatchings/rebooti_00550C", func_00005F78);
+s32 func_00005F78(s32 unit)
+{
+    char opts[16];
+    char name[16];
+    u32 *fs;
+    s32 ret;
+
+    if (D_00015494 & 2)
+        return -1;
+    ret = func_00005EE0();
+    if (ret != 0)
+        return ret;
+    fs = (u32 *)D_00016598;
+    fs[0] = 1;
+    fs[1] = 0;
+    fs[2] = 0;
+    fs[3] = 0;
+    fs[4] = 0;
+    fs[5] = 0;
+    fs[6] = 0;
+    fs[7] = 0;
+    fs[8] = 0;
+    fs[9] = 0;
+    sprintf(opts, "lflash0:0,%d", unit);
+    sprintf(name, "%s%d:", D_00013628, unit);
+    ret = func_00007428(fs, name, opts, 1, 0, 0);
+    if (ret != 0)
+        return ret;
+    D_00015494 |= 2;
+    return 0;
+}
 
 s32 func_00006078(const char *path) {
     s32 ret;
