@@ -621,32 +621,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011870);
 #endif
 
 #if FW_VERSION == 100
-struct O_00011170 { int pad[0x14/4]; int v; };
-struct B_00011170 { void *vt; int p[4]; O_00011170 val; int c; int d; int e; };
-extern char D_000FDDD8[];
-extern "C" void func_00011170(int *r, char *c, int x);
-
-extern "C" void func_00011170(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDDD8;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x10C));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x400, r + 9);
-}
-
-struct O_000111E4 { int pad[0x14/4]; int v; };
-struct B_000111E4 { void *vt; int p[4]; O_000111E4 val; int c; int d; int e; };
-extern char D_000FDDD8[];
-extern "C" void func_000111E4(int *r, char *c, int x);
-
-extern "C" void func_000111E4(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDDD8;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x10C));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x400, r + 9);
+Class_000FDDD8::Class_000FDDD8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x10C);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x400, &unk24);
 }
 #endif
 
@@ -695,29 +674,14 @@ void func_000113F0(void) {
 #endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_000FDDA0;
-
-extern "C" void func_000113F8(char *t, char *c, int a) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    *(char **) t = (char *) &D_000FDDA0;
-    func_0000A8D8((s32 *) (t + 0x1C), (s32 *) a);
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0x110));
+Class_000FDDA0::Class_000FDDA0(char *c, s32 *a) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    func_0000A8D8((s32 *)&unk1C, a);
+    proto = *(PSJSValue *)(c + 0x110);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000113F8);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00011464(char *t, char *c, int a);
-
-extern "C" void func_00011464(char *t, char *c, int a) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    *(char **) t = (char *) &D_000FDDA0;
-    func_0000A8D8((s32 *) (t + 0x1C), (s32 *) a);
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0x110));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -753,39 +717,16 @@ M2C_UNK *func_00011518(void) {
 #endif
 
 #if FW_VERSION == 100
-struct O_00011524 { int pad[0x14/4]; int v; };
-struct B_00011524 { void *vt; int p[4]; O_00011524 val; int c; int d; int e; };
-extern char D_000FDD68[];
-extern "C" void func_00011524(int *r, char *c, int x);
-
-extern "C" void func_00011524(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDD68;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x114));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x800, r + 9);
+Class_000FDD68::Class_000FDD68(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x114);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x800, &unk24);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011524);
-#endif
-
-#if FW_VERSION == 100
-struct O_00011598 { int pad[0x14/4]; int v; };
-struct B_00011598 { void *vt; int p[4]; O_00011598 val; int c; int d; int e; };
-extern char D_000FDD68[];
-extern "C" void func_00011598(int *r, char *c, int x);
-
-extern "C" void func_00011598(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDD68;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x114));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x800, r + 9);
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -863,31 +804,13 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011F3C);
 #endif
 
 #if FW_VERSION == 100
-extern char D_000FDD30[];
-extern "C" void func_0001182C(int *r, char *c, int a, int b);
-
-extern "C" void func_0001182C(int *r, char *c, int a, int b) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDD30;
-    r[8] = a;
-    r[9] = b;
-    r[7] = (int)c;
-    r[10] = 0;
-    char *s = c + 0x118;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
-}
-
-extern "C" void f118A0(int *r, char *c, int a, int b) __asm__("func_000118A0");
-
-extern "C" void f118A0(int *r, char *c, int a, int b) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDD30;
-    r[8] = a;
-    r[9] = b;
-    r[7] = (int)c;
-    r[10] = 0;
-    char *s = c + 0x118;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
+Class_000FDD30::Class_000FDD30(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk24 = y;
+    unk1C = c;
+    unk28 = 0;
+    PSJSValue *s = (PSJSValue *)(c + 0x118);
+    proto = *s;
 }
 #endif
 
@@ -1142,32 +1065,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001249C);
 #endif
 
 #if FW_VERSION == 100
-struct O_00011D70 { int pad[0x14/4]; int v; };
-struct B_00011D70 { void *vt; int p[4]; O_00011D70 val; int c; int d; int e; };
-extern char D_000FDCF8[];
-extern "C" void func_00011D70(int *r, char *c, int x);
-
-extern "C" void func_00011D70(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDCF8;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x11C));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x900, r + 9);
-}
-
-struct O_00011DE4 { int pad[0x14/4]; int v; };
-struct B_00011DE4 { void *vt; int p[4]; O_00011DE4 val; int c; int d; int e; };
-extern char D_000FDCF8[];
-extern "C" void func_00011DE4(int *r, char *c, int x);
-
-extern "C" void func_00011DE4(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDCF8;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x11C));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x900, r + 9);
+Class_000FDCF8::Class_000FDCF8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x11C);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x900, &unk24);
 }
 #endif
 
@@ -1220,39 +1122,17 @@ void func_00011FD8(void) {
 #endif
 
 #if FW_VERSION == 100
-struct O_00011FE0 { int pad[0x14/4]; int v; };
-extern char D_000FDCC0[];
-extern "C" void func_00011FE0(int *r, char *c, int x, int y);
-
-extern "C" void func_00011FE0(int *r, char *c, int x, int y) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDCC0;
-    r[8] = x;
-    r[9] = y;
-    r[7] = (int)c;
-    void *s = c + 0x120;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
+Class_000FDCC0::Class_000FDCC0(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk24 = y;
+    unk1C = c;
+    PSJSValue *s = (PSJSValue *)(c + 0x120);
+    proto = *s;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00011FE0);
-#endif
-
-#if FW_VERSION == 100
-struct O_00012050 { int pad[0x14/4]; int v; };
-extern char D_000FDCC0[];
-extern "C" void func_00012050(int *r, char *c, int x, int y);
-
-extern "C" void func_00012050(int *r, char *c, int x, int y) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDCC0;
-    r[8] = x;
-    r[9] = y;
-    r[7] = (int)c;
-    void *s = c + 0x120;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1296,32 +1176,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001294C);
 #endif
 
 #if FW_VERSION == 100
-struct O_00012218 { int pad[0x14/4]; int v; };
-struct B_00012218 { void *vt; int p[4]; O_00012218 val; int c; int d; int e; };
-extern char D_000FDC88[];
-extern "C" void func_00012218(int *r, char *c, int x);
-
-extern "C" void func_00012218(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDC88;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x124));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x600, r + 9);
-}
-
-struct O_0001228C { int pad[0x14/4]; int v; };
-struct B_0001228C { void *vt; int p[4]; O_0001228C val; int c; int d; int e; };
-extern char D_000FDC88[];
-extern "C" void func_0001228C(int *r, char *c, int x);
-
-extern "C" void func_0001228C(int *r, char *c, int x) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDC88;
-    r[8] = x;
-    r[7] = (int)c;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(c + 0x124));
-    ((void(*)(int,int,void *))PAF_Resource_DOMGetNodeTable)(r[8], 0x600, r + 9);
+Class_000FDC88::Class_000FDC88(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk1C = c;
+    proto = *(PSJSValue *)(c + 0x124);
+    PAF_Resource_DOMGetNodeTable(unk20, 0x600, &unk24);
 }
 #endif
 
@@ -1370,39 +1229,17 @@ void func_00012480(void) {
 #endif
 
 #if FW_VERSION == 100
-struct O_00012488 { int pad[0x14/4]; int v; };
-extern char D_000FDC50[];
-extern "C" void func_00012488(int *r, char *c, int x, int y);
-
-extern "C" void func_00012488(int *r, char *c, int x, int y) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDC50;
-    r[8] = x;
-    r[9] = y;
-    r[7] = (int)c;
-    void *s = c + 0x128;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
+Class_000FDC50::Class_000FDC50(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+    unk20 = x;
+    unk24 = y;
+    unk1C = c;
+    PSJSValue *s = (PSJSValue *)(c + 0x128);
+    proto = *s;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012488);
-#endif
-
-#if FW_VERSION == 100
-struct O_000124F8 { int pad[0x14/4]; int v; };
-extern char D_000FDC50[];
-extern "C" void func_000124F8(int *r, char *c, int x, int y);
-
-extern "C" void func_000124F8(int *r, char *c, int x, int y) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    r[0] = (int)D_000FDC50;
-    r[8] = x;
-    r[9] = y;
-    r[7] = (int)c;
-    void *s = c + 0x128;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(s));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1571,37 +1408,14 @@ void *func_00012E8C(void **arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00013CF4(void *, void *);
-extern int D_000FDF08;
-
-extern "C" void func_00012EC4(int *self, int ctx) {
-    int tmp[2];
-    ::new ((void *)(self)) PSJSObject(*(PSJSContext const *)((void *)(ctx + 0xE8)));
-    self[0] = (int)&D_000FDF08;
-    self[7] = ctx;
-    func_00013CF4(self + 8, tmp);
-    *(u8 *)(self + 0xB) = 1;
-    ((PSJSValue *)(self + 5))->operator=(*(PSJSValue *)((void *)(ctx + 0x130)));
+Class_000FDF08::Class_000FDF08(char *c) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C((s32)c) {
+    unk2C = 1;
+    proto = *(PSJSValue *)(c + 0x130);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00012EC4);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00013CF4(void *, void *);
-extern int D_000FDF08;
-
-extern "C" void func_00012F30(int *self, int ctx) {
-    int tmp[2];
-    ::new ((void *)(self)) PSJSObject(*(PSJSContext const *)((void *)(ctx + 0xE8)));
-    self[0] = (int)&D_000FDF08;
-    self[7] = ctx;
-    func_00013CF4(self + 8, tmp);
-    *(u8 *)(self + 0xB) = 1;
-    ((PSJSValue *)(self + 5))->operator=(*(PSJSValue *)((void *)(ctx + 0x130)));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2032,29 +1846,9 @@ PSJSValueList::~PSJSValueList() {
     PSJSHeap::private_free(h);
 }
 
-extern M2C_UNK D_000FE208;
-extern "C" void func_00013FA0(char *t, char *c, int a);
-
-extern "C" void func_00013FA0(char *t, char *c, int a) {
-    char *q = t + 0x24;
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    *(char **)t = (char *)&D_000FE208;
-    *(int *)(t + 0x1C) = a;
-    *(char **)(t + 0x20) = c;
-    *(int *)q = 0;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xF8));
-    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
-}
-
-extern "C" void func_00014028(int *t, char *c, int d) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c + 0xE8));
-    t[0] = (int) &D_000FE208;
-    t[8] = (int) c;
-    t[7] = d;
-    int *q = t + 9;
-    *q = 0;
-    ((PSJSValue *)(t + 5))->operator=(*(PSJSValue *)(c + 0xF8));
-    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
+Class_000FE208::Class_000FE208(char *c, int a) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(a), unk20((s32)c), unk24((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0xF8);
+    unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
 }
 
 s32 func_000140B0(s32 arg0, s32 arg1) {
@@ -2107,32 +1901,10 @@ extern "C" void fn_147F4(void *arg0, void *arg1, void *arg2, bool arg3) {
     }
 }
 
-extern M2C_UNK D_000FE1D0;
-
-extern "C" void func_000148EC(char *t, char *c) {
-    char *p = t + 0x28;
-    char *q = t + 0x2C;
-    ((void(*)(char *,char *))func_00013FA0)(t, c);
-    *(char **)t = (char *)&D_000FE1D0;
-    *(int *)p = 0;
-    *(int *)q = 0;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xFC));
-    ((PSJSValue *)(p))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
-    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
-}
-
-extern M2C_UNK D_000FE1D0;
-
-extern "C" void func_00014978(char *t, char *c) {
-    char *p = t + 0x28;
-    char *q = t + 0x2C;
-    ((void(*)(char *,char *))func_00013FA0)(t, c);
-    *(char **)t = (char *)&D_000FE1D0;
-    *(int *)p = 0;
-    *(int *)q = 0;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xFC));
-    ((PSJSValue *)(p))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
-    ((PSJSValue *)(q))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8)))));
+Class_000FE1D0::Class_000FE1D0(char *c, int a) : Class_000FE208(c, a), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0xFC);
+    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
 }
 
 s32 func_00014A04(s32 arg0, s32 arg1) {
@@ -2213,18 +1985,8 @@ extern "C" void func_00014EB8(void *arg0, void *arg1, void *arg2, bool arg3) {
     }
 }
 
-extern M2C_UNK D_000FE198;
-
-extern "C" void func_00014FB0(char *t, char *c, int a) {
-    func_00013FA0(t, c, a);
-    *(char **) t = (char *) &D_000FE198;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xF8));
-}
-
-extern "C" void func_00015000(char *t, char *c, int a) {
-    func_00013FA0(t, c, a);
-    *(char **) t = (char *) &D_000FE198;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0xF8));
+Class_000FE198::Class_000FE198(char *c, int a) : Class_000FE208(c, a) {
+    proto = *(PSJSValue *)(c + 0xF8);
 }
 
 s32 func_00015050(s32 arg0, s32 arg1) {
@@ -2245,20 +2007,8 @@ M2C_UNK *func_00015098(void) {
     return &D_000FDF54;
 }
 
-extern M2C_UNK D_000FE160;
-
-extern "C" void func_000150A4(char *t, char *c, int a) {
-    func_00013FA0(t, c, a);
-    *(char **) t = (char *) &D_000FE160;
-    *(int *) (t + 0x28) = 0;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0x100));
-}
-
-extern "C" void func_000150F4(char *t, char *c, int a) {
-    func_00013FA0(t, c, a);
-    *(char **) t = (char *) &D_000FE160;
-    *(int *) (t + 0x28) = 0;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(c + 0x100));
+Class_000FE160::Class_000FE160(char *c, int a) : Class_000FE208(c, a), unk28((PSJSValueImpl *)0) {
+    proto = *(PSJSValue *)(c + 0x100);
 }
 
 s32 func_00015144(s32 arg0, s32 arg1) {
@@ -2957,18 +2707,27 @@ void PSJSContext::SetHeapIsEmptyCallback(void (*cb)(void *), void *arg) {
 // symbol: _Z26PSJS_BuildValueImpl_ObjectRK11PSJSContext
 
 PSJSValueImpl *PSJS_BuildValueImpl_Object(PSJSContext const &ctx) {
+#if FW_VERSION == 100
+    PSJSObject *obj = new PSJSObject(ctx);
+    return PSJSValueImpl::NewFromPool(ctx, obj);
+#else
     void *obj = PSJSObject::operator new(0x1C);
 
     func_0002B024(obj, &ctx);
     return PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
+#endif
 }
 
 // symbol: _Z25PSJS_BuildValueImpl_ArrayRK11PSJSContextiP9PSJSValue
 
 PSJSValueImpl *PSJS_BuildValueImpl_Array(PSJSContext const &ctx, int n, PSJSValue *vals) {
+#if FW_VERSION == 100
+    Class_000FE880 *arr = new Class_000FE880(ctx);
+#else
     void *arr = PSJSObject::operator new(0x2C);
 
     func_00022324(arr, &ctx);
+#endif
     if (arr != 0) {
         if (vals != 0) {
             for (int i = 0; i < n; i++) {
@@ -3004,14 +2763,10 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000EBAC4);
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FE2FC);
 
-extern "C" void ctor_0001B4D0(void *, void *, int, int) __asm__("func_0002A7C8");
 extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f);
 
 extern "C" void func_0001B4D0(PSJSContext const &ctx, int x, u8 f) {
-    void *obj = PSJSObject::operator new(0x24);
-
-    ctor_0001B4D0(obj, (void *) &ctx, x, f);
-    PSJSValueImpl::NewFromPool(ctx, (PSJSObject *) obj);
+    PSJSValueImpl::NewFromPool(ctx, new Class_000FEE50(ctx, x, f));
 }
 #endif
 
@@ -3361,7 +3116,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00020E40);
 #endif
 
 #if FW_VERSION < 201
-void func_00020EB4(void *arg0) {
+void func_00020EB4(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -3863,32 +3618,15 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00022240);
 #endif
 
 #if FW_VERSION == 100
-extern char D_000FE880[];
-extern "C" void func_000222C8(int *r, char *c);
-
-extern "C" void func_000222C8(int *r, char *c) {
+Class_000FE880::Class_000FE880(PSJSContext const &c) : PSJSObject(c) {
     int tmp[3];
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    r[0] = (int)D_000FE880;
-    ((void(*)(void *,void *))func_00020EB4)(r + 7, tmp);
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*(char **)c + 0xEC));
+    func_00020EB4(&unk1C, tmp);
+    proto = *(PSJSValue *)(*(char **)&c + 0xEC);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000222C8);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00022324_s238(int *r, char *c) __asm__("func_00022324");
-
-extern "C" void func_00022324_s238(int *r, char *c) {
-    int tmp[3];
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    r[0] = (int)&D_000FE880;
-    ((void(*)(void *,void *))func_00020EB4)(r + 7, tmp);
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*(char **)c + 0xEC));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4119,13 +3857,10 @@ Class_000FE880::~Class_000FE880() {
 
 #if FW_VERSION == 100
 extern int D_000FE940;
-
-extern "C" void func_00025514(int *self, int *ctx, u8 flag) {
-    ::new ((void *)(self)) PSJSObject(*(PSJSContext const *)(ctx));
-    int c = *ctx;
-    self[0] = (int)&D_000FE940;
-    *(u8 *)(self + 7) = flag;
-    ((PSJSValue *)(self + 5))->operator=(*(PSJSValue *)((void *)(c + 0xE8)));
+Class_000FE940::Class_000FE940(PSJSContext const &c, u8 flag) : PSJSObject(c) {
+    char *rt = *(char **)&c;
+    unk1C = flag;
+    proto = *(PSJSValue *)(rt + 0xE8);
 }
 #endif
 
@@ -4135,14 +3870,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00025514);
 
 #if FW_VERSION == 100
 extern int D_000FE940;
-
-extern "C" void func_00025570(int *self, int *ctx, u8 flag) {
-    ::new ((void *)(self)) PSJSObject(*(PSJSContext const *)(ctx));
-    int c = *ctx;
-    self[0] = (int)&D_000FE940;
-    *(u8 *)(self + 7) = flag;
-    ((PSJSValue *)(self + 5))->operator=(*(PSJSValue *)((void *)(c + 0xE8)));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4279,13 +4006,7 @@ Class_000FE940::~Class_000FE940() {
 #endif
 
 #if FW_VERSION == 100
-extern int D_000FE988;
-extern "C" void ctor_00025A28(void *) __asm__("_ZN10PSJSObjectC2ERK11PSJSContext");
-extern "C" void func_00025A28_s92(int *r) __asm__("func_00025A28");
-
-extern "C" void func_00025A28_s92(int *r) {
-    ctor_00025A28(r);
-    r[0] = (int)&D_000FE988;
+Class_000FE988::Class_000FE988(PSJSContext const &c) : PSJSObject(c) {
 }
 #endif
 
@@ -4293,12 +4014,14 @@ extern "C" void func_00025A28_s92(int *r) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00025A28);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00025A58(s32 **arg0) {
     _ZN10PSJSObjectC2ERK11PSJSContext();
     *arg0 = &D_000FE988;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00025A88(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_000FE970;
 }
@@ -4481,32 +4204,15 @@ Class_000FE988::~Class_000FE988() {
 #endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_000FEAC0;
-
-extern "C" void func_00025FC8(char *t, char *c, int a, float f) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
-    char *b = *(char **) c;
-    *(char **) t = (char *) &D_000FEAC0;
-    *(int *) (t + 0x1C) = a;
-    *(float *) (t + 0x20) = f;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(b + 0xE0));
+Class_000FEAC0::Class_000FEAC0(PSJSContext const &c, int a, float f) : PSJSObject(c) {
+    unk1C = a;
+    unk20 = f;
+    proto = *(PSJSValue *)(*(char **)&c + 0xE0);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00025FC8);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00026034(int *r, char **c, int x, float f);
-
-extern "C" void func_00026034(int *r, char **c, int x, float f) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    r[0] = (int)&D_000FEAC0;
-    r[7] = x;
-    *(float *)(r + 8) = f;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*c + 0xE0));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4640,17 +4346,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00027C50);
 Class_000FEAC0::~Class_000FEAC0() {
 }
 
-extern M2C_UNK D_000FEBF0;
-
-extern "C" void func_000269E8(char *t, char *c, int a) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
-    char *b = *(char **) c;
-    *(char **) t = (char *) &D_000FEBF0;
-    *(int *) (t + 0x1C) = a;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(b + 0xDC));
+Class_000FEBF0::Class_000FEBF0(PSJSContext const &c, int a) : PSJSObject(c) {
+    unk1C = a;
+    proto = *(PSJSValue *)(*(char **)&c + 0xDC);
 }
-
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00026A44);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00026AA0);
 
@@ -5205,23 +4904,10 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002A644);
 #endif
 
 #if FW_VERSION == 100
-extern char D_000FEE50[];
-extern "C" void func_0002A75C(int *r, char **c, int x, u8 b);
-
-extern "C" void func_0002A75C(int *r, char **c, int x, u8 b) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    *(u8 *)(r + 8) = b;
-    r[0] = (int)D_000FEE50;
-    r[7] = x;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*c + 0xD8));
-}
-
-extern "C" void func_0002A7C8(int *r, char **c, int x, u8 b) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    *(u8 *)(r + 8) = b;
-    r[0] = (int)D_000FEE50;
-    r[7] = x;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*c + 0xD8));
+Class_000FEE50::Class_000FEE50(PSJSContext const &c, int x, u8 b) : PSJSObject(c) {
+    unk20 = b;
+    unk1C = x;
+    proto = *(PSJSValue *)(*(char **)&c + 0xD8);
 }
 #endif
 
@@ -5319,25 +5005,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FEE90);
 #if FW_VERSION < 201
 Class_000FEE50::~Class_000FEE50() {
 }
-
-INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObjectC2ERK11PSJSContext);
 #endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_000FEF30;
-
-extern "C" void func_0002B024(void *tt, const PSJSContext *cc) {
-    char *t = (char *)tt;
-    char **c = (char **)cc;
-    int tmp[2];
-    *(char **)t = (char *)&D_000FEF30;
-    *(int *)(t + 4) = 0;
-    ((void(*)(void *,void *))func_0000E794)(t + 8, tmp);
-    char *x = *c;
-    *(char ***)(t + 0x18) = c;
-    *(int *)(t + 0x14) = 0;
-    if (__builtin_expect(x != 0, 0)) ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(x + 0xD0));
+PSJSObject::PSJSObject(PSJSContext const &c) : unk4(0), proto((PSJSValueImpl *)0), context(&c) {
+    int x = *(int *)&c;
+    if (x != 0) proto = *(PSJSValue *)(x + 0xD0);
 }
+#elif FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN10PSJSObjectC2ERK11PSJSContext);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5562,7 +5238,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000E740);
 #endif
 
 #if FW_VERSION < 201 || FW_VERSION == 282
-void func_0000E794(void *arg0) {
+void func_0000E794(void *arg0, void *arg1) {
     func_0000E7B0(arg0);
 }
 #endif
@@ -5760,34 +5436,16 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C6A0);
 #endif
 
 #if FW_VERSION == 100
-extern char D_000FEFB0[];
-extern "C" void func_0002C6F8(int *r, char **c, int x, u8 b, u16 h);
-
-extern "C" void func_0002C6F8(int *r, char **c, int x, u8 b, u16 h) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    *(u8 *)(r + 8) = b;
-    r[0] = (int)D_000FEFB0;
-    r[7] = x;
-    *(u16 *)((char *)r + 0x22) = h;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*c + 0xD4));
+Class_000FEFB0::Class_000FEFB0(PSJSContext const &c, int x, u8 b, u16 h) : PSJSObject(c) {
+    unk20 = b;
+    unk1C = x;
+    unk22 = h;
+    proto = *(PSJSValue *)(*(char **)&c + 0xD4);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002C6F8);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_0002C774(int *r, char **c, int x, u8 b, u16 h);
-
-extern "C" void func_0002C774(int *r, char **c, int x, u8 b, u16 h) {
-    ::new ((void *)(r)) PSJSObject(*(PSJSContext const *)(c));
-    *(u8 *)(r + 8) = b;
-    r[0] = (int)D_000FEFB0;
-    r[7] = x;
-    *(u16 *)((char *)r + 0x22) = h;
-    ((PSJSValue *)(r + 5))->operator=(*(PSJSValue *)(*c + 0xD4));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5909,24 +5567,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002D814);
 #endif
 
 #if FW_VERSION == 100
-extern M2C_UNK D_000FF168;
-
-extern "C" void func_0002CDD4(char *t, char **c, int **r) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
-    int *p = *r;
-    *(char **)t = (char *)&D_000FF168;
-    *(int **)(t + 0x1C) = p;
+Class_000FF168::Class_000FF168(PSJSContext const &c, s32 **r) : PSJSObject(c) {
+    s32 *p = *r;
+    unk1C = p;
     if (p) ++*p;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(*c + 0xE4));
-}
-
-extern "C" void func_0002CE44(char *t, char **c, int **r) {
-    ::new ((void *)(t)) PSJSObject(*(PSJSContext const *)(c));
-    int *p = *r;
-    *(char **)t = (char *)&D_000FF168;
-    *(int **)(t + 0x1C) = p;
-    if (p) ++*p;
-    ((PSJSValue *)(t + 0x14))->operator=(*(PSJSValue *)(*c + 0xE4));
+    proto = *(PSJSValue *)(*(char **)&c + 0xE4);
 }
 #endif
 

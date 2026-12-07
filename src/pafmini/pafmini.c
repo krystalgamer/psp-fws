@@ -2632,8 +2632,12 @@ extern "C" s32 **func_00009268(s32 **out, char *self, s32 key) {
         out[0] = v;
         if (v) v[0]++;
     } else {
+#if FW_VERSION == 100
+        Class_000FDD30 *o = new Class_000FDD30(self, *(s32 *)(self + 0x50), key);
+#else
         void *o = PSJSObject::operator new(0x2C);
         func_000118A0(o, self, *(s32 *)(self + 0x50), key);
+#endif
         s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8), (PSJSObject *)(o)));
         ((PSJSValue *)(p9268(self + 0x198, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
