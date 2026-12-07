@@ -155,9 +155,33 @@ void func_0005585C(char *arg0) {
     *(s8 *)(arg0 + 0x8132) = 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000558AC);
+struct Obj558AC {
+    void *vt0;
+    void *vt4;
+    void *vt8;
+    u8 padC[0x38];
+    void *unk44;
+    u8 pad48[0x80EA];
+    u8 unk8132;
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055908);
+extern "C" void func_000558AC(Obj558AC *a0) {
+    func_00057D84((char *)a0);
+    a0->vt0 = &D_00060FB8[0];
+    a0->vt4 = &D_00060FB8[0x34];
+    a0->vt8 = &D_00060FB8[0x4C];
+    a0->unk8132 = 0;
+    a0->unk44 = (void *)(((u32)a0 + 0x87) & -0x40);
+}
+
+extern "C" void func_00055908(Obj558AC *a0) {
+    func_00057D84((char *)a0);
+    a0->vt0 = &D_00060FB8[0];
+    a0->vt4 = &D_00060FB8[0x34];
+    a0->vt8 = &D_00060FB8[0x4C];
+    a0->unk8132 = 0;
+    a0->unk44 = (void *)(((u32)a0 + 0x87) & -0x40);
+}
 
 Class_00060FB8::~Class_00060FB8() {
     if (unk44 != 0) {
