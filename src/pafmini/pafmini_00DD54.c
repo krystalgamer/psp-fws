@@ -6842,7 +6842,7 @@ extern "C" void func_0002FFA8(int *v) {
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0002FFA8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 201 && FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF1DC);
 #endif
 
@@ -6912,15 +6912,7 @@ void PSJSValue::operator=(PSJSValueImpl *v) {
 }
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF204);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF22C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF254);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 201 && FW_VERSION != 100
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF27C);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF280);
@@ -7076,15 +7068,104 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000305F0);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030C18);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00030E88);
+#endif
 
+#if FW_VERSION == 100
+extern "C" void func_00030E88(PSJSValue *, const PSJSValue *);
+extern "C" int func_000305F0(const PSJSValue *, int *, float *);
+extern const float D_000FF454;
+
+int PSJSValue::ToInt32() const {
+    PSJSValueImpl *v = impl;
+    if (v == 0) return 0;
+    switch (v->type) {
+    case 2: return v->b != 0;
+    case 3: return v->i;
+    case 4: return (int)v->f;
+    case 8: {
+        int i;
+        float f;
+        int k = func_000305F0(this, &i, &f);
+        if (k == 3) return i;
+        if (k == 4) return (int)f;
+        return 0;
+    }
+    case 9: {
+        PSJSValue t;
+        func_00030E88(&t, this);
+        int r = t.ToInt32();
+        return r;
+    }
+    default: return 0;
+    }
+}
+
+#endif
+
+#if FW_VERSION < 201 && FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue7ToInt32Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000311A4);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue8ToUint32Ev);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00031300);
+#endif
 
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF204);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF22C);
+
+float PSJSValue::ToFloat() const {
+    PSJSValueImpl *v = impl;
+    if (v == 0) return 0.0f;
+    switch (v->type) {
+    case 2: return v->b ? D_000FF454 : 0.0f;
+    case 3: return (float)v->i;
+    case 4: return v->f;
+    case 8: {
+        int i;
+        float f;
+        int k = func_000305F0(this, &i, &f);
+        if (k == 3) return (float)i;
+        if (k == 4) return f;
+        return 0.0f;
+    }
+    case 9: {
+        PSJSValue t;
+        func_00030E88(&t, this);
+        float r = t.ToFloat();
+        return r;
+    }
+    default: return 0.0f;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF27C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF280);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF294);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF2A0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF2B0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF2C0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF2C8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF2DC);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF2F0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF300);
+#endif
+
+#if FW_VERSION < 201 && FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue7ToFloatEv);
 #endif
 
@@ -7150,28 +7231,6 @@ INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF338);
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF344);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF350);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF378);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF3A0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF3C8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF3F0);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF418);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF440);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF444);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF448);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF44C);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF450);
-
-INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF454);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7197,22 +7256,55 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000316C4);
 #if FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue8ToStringEv);
 
+#if FW_VERSION != 100
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZNK9PSJSValue6ToBoolEv);
 
 s32 func_00031854(void) {
     return 0;
 }
 #endif
+#endif
 
 #if FW_VERSION == 100
-extern "C" int func_0003185C(void *a0, int ***a1);
-
-extern "C" int func_0003185C(void *a0, int ***a1) {
-    int *q = **(int ***) ((char *) a1 + 8);
-    register int r __asm__("$4") = 0;
-    if (q == 0 || q[1] == 0) r = 1;
-    return r ^ 1;
+static inline bool PsjsStrEmpty(const psjsstring *s) {
+    psjsstring_impl *q = s->impl;
+    bool r = 0;
+    if (q == 0 || q->unk4 == 0) r = 1;
+    return r;
 }
+
+bool PSJSValue::ToBool() const {
+    PSJSValueImpl *v = impl;
+    if (v == 0) return 0;
+    switch (v->type) {
+    case 2: return v->b;
+    case 3: return v->i != 0;
+    case 4: return v->f != 0.0f;
+    case 6: case 7: case 9: return 1;
+    case 8: return !PsjsStrEmpty(v->str);
+    default: return 0;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF3A0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF3C8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF3F0);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF418);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF440);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF444);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF448);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF44C);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF450);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DD54", D_000FF454);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7220,9 +7312,11 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003185C);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION != 100
 s32 func_00031884(void) {
     return 1;
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003188C);
 

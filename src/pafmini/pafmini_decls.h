@@ -3283,7 +3283,13 @@ public:
 #else
     void SetAttr(psjsname const&, PSJSValue const&);
 #endif
+#if FW_VERSION == 100
+    bool ToBool() const;
+    int ToInt32() const;
+#else
     void ToBool() const;
+    void ToInt32() const;
+#endif
     int GetAttr(PSJSContext const&, psjsname const&, PSJSValue*) const;
     int IsClass(unsigned short const*) const;
     float ToFloat() const;
@@ -3292,7 +3298,6 @@ public:
 #else
     psjsstring ToString() const;
 #endif
-    void ToInt32() const;
     void ToUint32() const;
     void Assign(PSJSContext const&, PSJSValueImpl*);
     void SetPrototype(PSJSValue const&);
