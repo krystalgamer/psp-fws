@@ -396,7 +396,22 @@ INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", _ZN3paf10MessageBox12GetSpaceInfoE
 
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", scePaf_FA05BF7B);
 
+#if FW_VERSION == 100
+extern char D_000E1F1C[];
+struct H_0004844C;
+struct H_00048488;
+extern "C" void func_0004844C(H_0004844C *t);
+extern "C" void func_00048488(H_00048488 *t);
+void func_00047F00(s32 initialize_p, s32 priority) {
+    s32 tmp[4];
+    if (priority == 0xFFFF && initialize_p == 1)
+        ((void (*)(void *, void *))func_0004844C)(D_000E1F1C, tmp);
+    if (priority == 0xFFFF && initialize_p == 0)
+        func_00048488((H_00048488 *)D_000E1F1C);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_5BC24", func_00047F00);
+#endif
 
 void func_00047F80(void) {
     func_00047F00(1, 0xFFFF);

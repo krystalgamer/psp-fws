@@ -272,7 +272,30 @@ extern "C" void pT_D5D14(PT *t, int mode, float a, float b) {
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5D14);
 #endif
 
+#if FW_VERSION == 100
+extern "C" float func_000D5F3C(char *p, float u, s32 sel);
+
+struct O_51794 {
+    u8 pad0[8];
+    float a;
+    float b;
+    float c;
+    u8 pad14[0xC];
+    u8 mode;
+};
+
+extern "C" float func_000D5ED4(O_51794 *p, s32 mode) {
+    if (mode == p->mode) {
+        return p->c;
+    }
+    if (mode == 4) {
+        return 0.0f;
+    }
+    return func_000D5F3C((char *) p, p->b * p->a, mode);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5ED4);
+#endif
 
 #if FW_VERSION == 100
 extern "C" void func_000D5FD4(float);
@@ -348,34 +371,24 @@ INCLUDE_RODATA("nonmatchings/paf_0D5868", D_00199AA0);
 #endif
 
 #if FW_VERSION == 100
-struct Q5F3C {
-    void m0(float, float) __asm__("func_000D61B0");
-    void m1(float, float) __asm__("func_000D61E8");
-    void m2(float, float) __asm__("func_000D6228");
-    void m3(float, float) __asm__("func_000D6260");
-    void m4(float, float) __asm__("func_000D62D4");
-};
-extern "C" void func_000D5F3C(Q5F3C *p, s32 sel);
-
-extern "C" void func_000D5F3C(Q5F3C *p, s32 sel) {
-    float u;
+extern "C" float func_000D61B0(void *, float, float);
+extern "C" float func_000D61E8(void *, float, float);
+extern "C" float func_000D6228(void *, float, float);
+extern "C" float func_000D6260(void *, float, float);
+extern "C" float func_000D62D4(char *, float, float);
+extern "C" float func_000D5F3C(char *p, float u, s32 sel) {
     switch (sel) {
     case 1:
-        p->m1(u, ((float *)p)[1]);
-        break;
+        return func_000D61E8(p, u, ((float *) p)[1]);
     default:
     case 0:
-        p->m0(u, ((float *)p)[1]);
-        break;
+        return func_000D61B0(p, u, ((float *) p)[1]);
     case 2:
-        p->m2(u, ((float *)p)[1]);
-        break;
+        return func_000D6228(p, u, ((float *) p)[1]);
     case 3:
-        p->m3(u, ((float *)p)[1]);
-        break;
+        return func_000D6260(p, u, ((float *) p)[1]);
     case 4:
-        p->m4(u, ((float *)p)[1]);
-        break;
+        return func_000D62D4(p, u, ((float *) p)[1]);
     }
 }
 
@@ -388,16 +401,14 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5FD4);
 
 #if FW_VERSION == 100
 extern float D_00199A80;
-extern "C" float func_000D61B0(float f) { if (f >= D_00199A80) return D_00199A80; if (f <= 0.0f) return 0.0f; return f; }
+extern "C" float func_000D61B0(void *, float f, float) { if (f >= D_00199A80) return D_00199A80; if (f <= 0.0f) return 0.0f; return f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61B0);
 #endif
 
 #if FW_VERSION == 100
 extern const float D_00199A84;
-extern "C" float func_000D61E8(float x);
-
-extern "C" float func_000D61E8(float x) {
+extern "C" float func_000D61E8(void *, float x, float) {
     if (x >= D_00199A84) return D_00199A84;
     if (x <= 0.0f) return 0.0f;
     return sce_paf_private_sqrtf(x);
@@ -408,7 +419,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D61E8);
 
 #if FW_VERSION == 100
 extern float D_00199A88;
-extern "C" float func_000D6228(float f) { if (f >= D_00199A88) return D_00199A88; if (f <= 0.0f) return 0.0f; return f * f; }
+extern "C" float func_000D6228(void *, float f, float) { if (f >= D_00199A88) return D_00199A88; if (f <= 0.0f) return 0.0f; return f * f; }
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 #endif
@@ -417,9 +428,7 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6228);
 extern const float D_00199A8C;
 extern const float D_00199A90;
 extern const float D_00199A94;
-extern "C" float func_000D6260(float x);
-
-extern "C" float func_000D6260(float x) {
+extern "C" float func_000D6260(void *, float x, float) {
     if (x >= D_00199A8C) return D_00199A8C;
     if (x <= 0.0f) return 0.0f;
     return (sce_paf_private_sinf((x - D_00199A90) * D_00199A94) + D_00199A8C) * D_00199A90;

@@ -367,27 +367,27 @@ extern "C" void func_00052628(S08_00052628 *o, int x, int y) {
     if (__builtin_expect(!o->b, 0)) ((void(*)(S08_00052628 *,int,int))func_00052978)(o, x, y);
 }
 
-extern "C" void func_00052A6C(void *, s32);
-extern "C" void func_00040F00(char *t, s32 a);
+extern "C" void func_00052A6C(char *, const char **);
+extern "C" void func_00040F00(char *t, const char **a);
 
-extern "C" void func_00040F00(char *t, s32 a) {
+extern "C" void func_00040F00(char *t, const char **a) {
     s32 *p = (s32 *)(t + 0x14);
     p[2] = 0;
     *(s32 *)(t + 0x14) = 0;
     p[1] = 0;
-    ((void(*)(void *,s32))func_000523A0)(t, a);
+    ((void(*)(void *,const char **))func_000523A0)(t, a);
     if (*(u8 *)t == 0) func_00052A6C(t, a);
 }
 
-extern "C" void func_00052A6C(void *, s32);
-extern "C" void func_00040F60(char *t, s32 a);
+extern "C" void func_00052A6C(char *, const char **);
+extern "C" void func_00040F60(char *t, const char **a);
 
-extern "C" void func_00040F60(char *t, s32 a) {
+extern "C" void func_00040F60(char *t, const char **a) {
     s32 *p = (s32 *)(t + 0x14);
     p[2] = 0;
     *(s32 *)(t + 0x14) = 0;
     p[1] = 0;
-    ((void(*)(void *,s32))func_000523A0)(t, a);
+    ((void(*)(void *,const char **))func_000523A0)(t, a);
     if (*(u8 *)t == 0) func_00052A6C(t, a);
 }
 
@@ -455,7 +455,26 @@ extern "C" s32 func_00052930(S0_1E64C *o, int x, int y) {
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052978);
 
+#if FW_VERSION == 100
+extern const char D_001271EC[];
+extern "C" s32 func_00037D88(s32);
+extern "C" void func_00052A6C(char *o, const char **path) {
+    const char *name = *path;
+    void *fp = sce_paf_private_fopen(name, D_001271EC);
+    *(void **) (o + 0x20) = fp;
+    if (fp == 0) {
+        func_00037D88(5);
+        s32 one = 1;
+        *(u8 *) o = one;
+        png_destroy_read_struct(o + 4, o + 8, o + 0xC);
+        return;
+    }
+    png_set_read_fn(*(void **) (o + 4), fp, (void *) func_000528DC);
+    o[0x10] = 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052A6C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00052AF0);
 
