@@ -670,7 +670,28 @@ s32 func_0000B0EC(OskEdit *o, s32 limit, u32 pos, VWStr *text)
     return n;
 }
 
+#if FW_VERSION == 100
+s32 func_0000B1C0(OskEdit *o, s32 max) {
+    if (__builtin_expect(o->text418 != NULL, 0)) {
+        s32 len = o->text418->GetTextLength();
+        if (max < len) {
+            o->text418->EraseText(max, len - max);
+            if (max < o->unk460) {
+                o->unk460 = max;
+                o->unk464 = max;
+                o->unk46C = max;
+                o->unk468 = 0;
+                o->unk470 = 0;
+            }
+            len = max;
+        }
+        return len;
+    }
+    return max;
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000B1C0);
+#endif
 
 static inline u16 *osk_wstr_alloc(u32 n) {
     return (u16 *) sce_paf_private_malloc2(n * sizeof(u16));
