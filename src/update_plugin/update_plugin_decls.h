@@ -904,7 +904,7 @@ void func_000043A0(void *arg0);
 s32 func_000043D4(UpdApp *app, const char *page);
 s32 func_00004490(UpdApp *app);
 s32 func_0000454C(UpdApp *app, const char *page);
-s32 func_000045D4(const char *path, char *buf, s32 *version, u8 *region);
+s32 func_000045D4(const char *path, char *buf, s32 *version, s32 *region);
 void func_000046B4(UpdApp *p, paf::PhWidget *w);
 void func_00004714(UpdApp *app, paf::PhWidget *w);
 void func_00004740(UpdApp *p, void (*cb)(s32, s32, s32, void *), vec4 v, void *arg, float f);
