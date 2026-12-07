@@ -811,7 +811,7 @@ s32 _Z9PSJS_FreePv(void *arg0) {
 }
 
 void func_00032A0C(s32 arg0) {
-    func_000331AC();
+    func_000331AC(arg0);
 }
 #endif
 

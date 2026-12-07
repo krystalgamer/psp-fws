@@ -6344,7 +6344,7 @@ void func_000303B0(s32, PSJSValueImpl *);
 s32 func_00031854(void);
 s32 func_00031884(void);
 s32 func_000328BC(void);
-void func_00032D50(s32 arg0);
+s32 func_00032D50(s32 arg0);
 void func_00032D6C(s32 arg0);
 void func_00032D88(s32 arg0);
 void func_00032DA4(s32 arg0);

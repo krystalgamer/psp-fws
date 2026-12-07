@@ -8209,14 +8209,20 @@ u16 *func_00031DD4(u16 *arg0, u16 *arg1);
 s32 func_00031F38(void);
 s32 func_00031F68(void);
 void func_00032A0C(s32 arg0);
-#ifdef __cplusplus
+#if FW_VERSION == 100
+s32 func_000331AC(s32);
+#elif defined(__cplusplus)
 M2C_UNK func_000331AC(...);
 #endif
 s32 func_000334DC(s32 arg0, s32 arg1);
 s32 func_000339F0(void *arg0);
 s32 func_00033B6C(void *arg0);
 s32 func_00033B9C(s32);
+#if FW_VERSION == 100
+s32 func_00035FFC(u32 arg0);
+#else
 void func_00035FFC(u32 arg0);
+#endif
 void func_00036018(void* arg0);
 void func_00036034(u32 arg0);
 void func_00036050(void* arg0);

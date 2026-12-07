@@ -554,8 +554,8 @@ INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF444);
 
 INCLUDE_RODATA("nonmatchings/pafmini_000305F0", D_000FF448);
 
-void func_00032D50(s32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+s32 func_00032D50(s32 arg0) {
+    return (s32) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00032D6C(s32 arg0) {

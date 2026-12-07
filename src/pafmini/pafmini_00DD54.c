@@ -3325,8 +3325,8 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0003281C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", _ZN9PSJSValue6AssignERK11PSJSContextP13PSJSValueImpl);
 
-void func_00032D50(s32 arg0) {
-    ::PSJS_Malloc((unsigned int) (arg0));
+s32 func_00032D50(s32 arg0) {
+    return (s32) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
 void func_00032D6C(s32 arg0) {

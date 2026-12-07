@@ -556,9 +556,15 @@ INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D34);
 
 INCLUDE_RODATA("nonmatchings/paf_030CD4", D_00126D38);
 
+#if FW_VERSION == 100
+s32 func_00035FFC(u32 arg0) {
+    return (s32) ::PSJS_Malloc((unsigned int) (arg0));
+}
+#else
 void func_00035FFC(u32 arg0) {
     ::PSJS_Malloc((unsigned int) (arg0));
 }
+#endif
 
 void func_00036018(void* arg0) {
     ::PSJS_Free((void*) (arg0));
