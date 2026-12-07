@@ -978,5 +978,9 @@ M2C_UNK sceRtcParseDateTime();
 M2C_UNK sceRtcTickAddSeconds();
 int sceUriBuild(char *out, SceSize *required, SceSize capacity, SceUriElement100 *elem, u32 option);
 int sceUriParse(SceUriElement100 *out, const unsigned char *src, void *pool, SceSize *required, SceSize capacity);
+SceUID sceIoOpen(const char *path, int flags, int mode);
+s64 sceIoLseek(SceUID fd, s64 offset, int whence);
+int sceIoRead(SceUID fd, void *buf, SceSize size);
+int sceIoClose(SceUID fd);
 
 #endif

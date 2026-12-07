@@ -4483,7 +4483,52 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009E18);
 #endif
 
 #if FW_VERSION < 271
+#if FW_VERSION == 100
+int func_0000B93C(const char *path, char *buf, SceSize bufSize, SceSize *outSize, int readFile) {
+    SceUID fd = 0;
+    s64 size;
+    int ret;
+    SceSize aligned;
+
+    ret = sceIoOpen(path, 1, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    fd = ret;
+    size = sceIoLseek(fd, 0, 2);
+    if (size < 0) {
+        ret = (int)size;
+        goto close_out;
+    }
+    aligned = (SceSize)size + 1;
+    if (readFile == 1) {
+        if (size >= (s64)bufSize) {
+            ret = 0x80431022;
+            goto close_out;
+        }
+        ret = (int)sceIoLseek(fd, 0, 0);
+        if (ret < 0) {
+            goto close_out;
+        }
+        ret = sceIoRead(fd, buf, (SceSize)size);
+        buf[(SceSize)size] = '\0';
+        if (ret < 0) {
+            goto close_out;
+        }
+    }
+    aligned += (4 - (aligned & 3)) & 3;
+    if (outSize != NULL) {
+        *outSize = aligned;
+    }
+close_out:
+    if (fd != 0) {
+        sceIoClose(fd);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B93C);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
