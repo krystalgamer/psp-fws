@@ -7,7 +7,79 @@
 #include "k1.h"
 #include "vaudio_decls.h"
 
+#if FW_VERSION == 100
+static inline int k1BufBad(const void *buf, s32 size) {
+    if (!k1IsUserMode())
+        return 0;
+    return (s32)((u32)buf | ((u32)buf + size)) < 0;
+}
+
+s32 sceVaudioOutputBlocking(s32 vol, void *buf) {
+    u32 oldK1 = shiftK1();
+    s32 bytes = D_00000990.samples * D_00000990.channels * 2;
+    void *outbuf;
+    s32 ret;
+
+    if (k1BufBad(buf, bytes)) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+
+    sceKernelWaitSema(D_00000990.sema, 1, NULL);
+    if (buf == NULL) {
+        ret = 0;
+        sceKernelSignalSema(D_00000990.sema, 1);
+        setK1(oldK1);
+        return ret;
+    }
+
+    if (D_00000990.changed != 0) {
+        if (D_00000990.effect != 0) {
+            u32 tbl = D_00000D9C[D_00000990.rateIdx][D_00000990.effect - 1];
+            scePEQ_FC45514B((u8 *)D_00000990.work + 0x4000, D_00000990.samples, 0x392CCF, 0x800000, 0, tbl);
+        }
+        sceAudioSetVolumeOffset(-1);
+    }
+
+    D_00000990.unk11 ^= 1;
+    outbuf = (u8 *)D_00000990.work + ((s8)D_00000990.unk11 << 13);
+
+    if (D_00000990.effect != 0) {
+        ret = scePEQ_ED13C3B5((u8 *)D_00000990.work + 0x4000, buf, outbuf);
+    } else {
+        if (D_00000990.channels == 2) {
+            outbuf = buf;
+        } else {
+            s32 i;
+            s32 *dst = (s32 *)outbuf;
+            s16 *src = (s16 *)buf;
+            for (i = 0; i < D_00000990.samples * 2; i++) {
+                dst[i] = src[i];
+            }
+        }
+        ret = 0;
+    }
+
+    if (ret >= 0) {
+        ret = sceAudioSRCOutputBlocking(vol, outbuf);
+    }
+
+    if (D_00000990.changed != 0) {
+        s32 eff = D_00000990.effect;
+        D_00000990.changed = 0;
+        if (eff != 0)
+            sceAudioSetVolumeOffset(1);
+        else
+            sceAudioSetVolumeOffset(0);
+    }
+
+    sceKernelSignalSema(D_00000990.sema, 1);
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/vaudio", sceVaudioOutputBlocking);
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vaudio", func_0000020C);
