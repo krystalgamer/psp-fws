@@ -1421,7 +1421,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001EDBC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001EF3C);
 
+#if FW_VERSION == 100
+extern "C" void q_1F088(Class_00043250 *t, u8 a1) __asm__("func_0001F088");
+extern "C" void q_1F088(Class_00043250 *t, u8 a1) {
+    volatile s32 *ps = &t->m774;
+    s32 s = *ps;
+    if (s < -3) goto skip;
+    if (s < 0) goto call;
+    if (s != 3) goto skip;
+call:
+    t->m764->v7(0, 1);
+skip:
+    if (func_00037684(&t->m40) == 0) {
+        t->m774 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F088);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_0001F0FC);
 
