@@ -919,7 +919,18 @@ INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABAC4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00090714);
 
+#if FW_VERSION == 100
+extern "C" void func_000907CC(char *self, s32 arg) {
+    PafSemaLock lock((s32 *) (self + 0x18));
+    s32 p = *(s32 *) (self + 4);
+    if (p != 0) {
+        Heap_Free(p, 0, arg);
+        *(s32 *) (self + 0x14) = *(s32 *) (self + 0x14) - 1;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000907CC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000ABCB0);
 
