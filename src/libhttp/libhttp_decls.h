@@ -1008,6 +1008,35 @@ M2C_UNK sceRtcParseDateTime();
 M2C_UNK sceRtcTickAddSeconds();
 int sceUriBuild(char *out, SceSize *required, SceSize capacity, SceUriElement100 *elem, u32 option);
 int sceUriParse(SceUriElement100 *out, const unsigned char *src, void *pool, SceSize *required, SceSize capacity);
+typedef struct SceHttpCookieEntry {
+    char *name;         /* 0x00 */
+    char *value;        /* 0x04 */
+    char *domain;       /* 0x08 */
+    char *path;         /* 0x0C */
+    char *comment;      /* 0x10 */
+    char *comment_url;  /* 0x14 */
+    char *port;         /* 0x18 */
+    s32 version;        /* 0x1C */
+    s32 unk20;          /* 0x20 */
+    s32 secure;         /* 0x24 */
+    u64 expires;        /* 0x28 */
+    s32 max_age;        /* 0x30 */
+    u8 unk34[0x58 - 0x34];
+} SceHttpCookieEntry;
+
+typedef struct SceHttpFlashCert {
+    const char *pem;
+    struct SceHttpFlashCert *next;
+} SceHttpFlashCert;
+
+extern const char D_0000D9A0[];
+int sceBase64Encoder(char *dst, const char *src, SceSize len);
+int sceLoadCertFromFlash(int cert_type, int bit, SceHttpFlashCert **list, void *buf, SceSize buf_size, SceSize *out_size);
+void *CRYPTO_malloc(SceSize size);
+void CRYPTO_free(void *ptr);
+void *SSLCERT_from_binary(void *a0, const u8 **pp, SceSize len);
+int func_0000B5C4(const char *pem, u8 *out, SceSize *out_len, SceSize out_cap);
+
 SceUID sceIoOpen(const char *path, int flags, int mode);
 s64 sceIoLseek(SceUID fd, s64 offset, int whence);
 int sceIoRead(SceUID fd, void *buf, SceSize size);
