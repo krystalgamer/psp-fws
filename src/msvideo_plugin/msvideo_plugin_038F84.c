@@ -89,12 +89,12 @@ s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 var_v1;
 
     var_v1 = 4;
     if (arg0 != 0) {
-        var_v1 = func_0003A540(arg0, arg1, arg2, arg3);
+        var_v1 = func_0003A540(arg0, arg1, arg2, arg3, arg4);
     }
     return var_v1;
 }
