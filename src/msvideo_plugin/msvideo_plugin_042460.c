@@ -539,7 +539,21 @@ void func_00046B58(struct Unk_func_00046B58_0 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 280
+#if FW_VERSION == 100
+extern "C" s32 func_00046C0C(u8 *dst, u32 n, s32 *p) {
+    if (n == 0) {
+        *dst = 0;
+        return 1;
+    }
+    func_00059210((s32) dst, n, p);
+    if (dst[n - 1] == 0) return 1;
+    func_0003A288((s32) dst, (s32) (dst + 1), n - 1);
+    dst[n - 1] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046C0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00046C88);
 
