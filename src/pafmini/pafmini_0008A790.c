@@ -756,7 +756,7 @@ s32 func_000AA814(s32 *self) {
     if (self[0x16] == 0) pitch = self[0x14];
     if (self[2] >= 4U) return 0x65;
     s32 addr = p + self[0x10] * pitch - 0x4000000;
-    sceGuDrawBuffer(((s32(*)(s32 *))func_000AB700)(self), addr, (self[0x11] << 3) >> self[3]);
+    sceGuDrawBuffer(func_000AB700(self), addr, (self[0x11] << 3) >> self[3]);
     return 0;
 }
 
@@ -822,7 +822,7 @@ extern "C" s32 func_000AAA94(s32 *self);
 s32 func_000AAA94(s32 *self) {
     if (self[8] == 0) return 0x64;
     if (self[2] >= 4U) return 0x65;
-    sceGuClutMode(((s32(*)(s32 *))func_000AB700)(self), 0, 0xFF, 0);
+    sceGuClutMode(func_000AB700(self), 0, 0xFF, 0);
     sceGuClutLoad(((self[9] << 3) >> self[3]) >> (8 - self[3]), (void *)self[8]);
     return 0;
 }
@@ -879,7 +879,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
     return (s32) ((arg1 << arg0->unkC) + 7) >> 3;
 }
 
-extern "C" s32 func_000AB700(void *arg0) {
+extern "C" s32 func_000AB700(s32 *arg0) {
     u32 i = *(u32 *)((u8 *)arg0 + 8);
     s32 r = -1;
     if (i < 8U) {

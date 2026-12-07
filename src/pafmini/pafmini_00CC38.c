@@ -72,7 +72,7 @@ extern "C" int func_0000CD50(int *t, int a1) {
     int w;
     func_0003419C(*(int *)(*t + 0x50), a1, &w);
     if (w == 0) return t[1];
-    int r = ((int(*)(int,int))func_0000B0CC)(*t, w);
+    int r = func_0000B0CC(*t, w);
     if (r) return r;
     sce_paf_private_printf(D_000FDA34);
     return 0;

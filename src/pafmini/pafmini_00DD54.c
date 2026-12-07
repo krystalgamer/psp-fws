@@ -6506,7 +6506,7 @@ void func_0002EF9C(s32 arg0) {
     ::PSJS_Free((void*) (arg0));
 }
 
-void *func_0002EFB8(s32 arg0) {
+s32 *func_0002EFB8(s32 arg0) {
     return (void *) ::PSJS_Malloc((unsigned int) (arg0));
 }
 
@@ -6786,7 +6786,7 @@ extern "C" s32 x2FEB4(s32 **ctx, s32 *src) {
             *(float *)(dst + 2) = *(float *)(src + 2);
             break;
         case 8: {
-            s32 *t = ((s32 *(*)(s32))func_0002EFB8)(4);
+            s32 *t = func_0002EFB8(4);
             s32 *p = **(s32 ***)(src + 2);
             *(s32 **)t = p;
             if (p != 0) ++*p;
@@ -7657,7 +7657,7 @@ s32 func_0000F1E0(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F204);
 
-void func_0000F2D0(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_0000F2D0(s32 *arg0, s32 arg1, s32 *arg2) {
     func_0000FF30(arg0, arg1, 0x500, arg2, 0);
 }
 
