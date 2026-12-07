@@ -101,6 +101,8 @@ segments:
       - [0x25A5C, c, msvideo_plugin_000259DC]
       - [0x25E5C, c, msvideo_plugin_02F100]
       - [0x26400, c, msvideo_plugin_030680]
+      - [0x26640, c, msvideo_plugin_0308F0]
+      - [0x266C4, c, msvideo_plugin_030974]
       - [0x26A54, c, msvideo_plugin_030D04]
       - [0x26AD4, c, msvideo_plugin_030D84]
       - [0x26CEC, c, msvideo_plugin_030F9C]
