@@ -149,11 +149,50 @@ extern "C" s32 PAF_Resource_ResolveRefWString(s32 a0, s32 a1, s32 a2, u16 *str, 
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034F6C);
+extern "C" s32 func_00034F6C(s32 a0, u8 *base, const u8 *node, u16 *outType, u8 **outPtr, u32 *outLen) {
+    const u8 *p = (const u8 *) PAF_Resource_DOMGetNodeData(node);
+    s32 ret = 0;
+    if (p != 0) {
+        *outType = mk2(p[0], p[1]);
+        u8 *ptr = base + mk4(p[8], p[9], p[10], p[11]);
+        u32 len = mk4(p[4], p[5], p[6], p[7]);
+        *outPtr = ptr;
+        *outLen = len;
+    } else {
+        ret = -105;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035040);
+extern "C" s32 func_00035040(s32 a0, u8 *base, const u8 *node, u16 *outType, u8 **outPtr1, u32 *outLen1, u8 **outPtr2, u32 *outLen2) {
+    const u8 *p = (const u8 *) PAF_Resource_DOMGetNodeData(node);
+    s32 ret = 0;
+    if (p != 0) {
+        *outType = mk2(p[0], p[1]);
+        *outPtr1 = base + mk4(p[0x10], p[0x11], p[0x12], p[0x13]);
+        *outLen1 = mk4(p[0xC], p[0xD], p[0xE], p[0xF]);
+        *outPtr2 = base + mk4(p[0x18], p[0x19], p[0x1A], p[0x1B]);
+        *outLen2 = mk4(p[0x14], p[0x15], p[0x16], p[0x17]);
+    } else {
+        ret = -105;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035188);
+extern "C" s32 func_00035188(s32 a0, u8 *base, const u8 *node, u16 *outType, u8 **outPtr, u32 *outLen) {
+    const u8 *p = (const u8 *) PAF_Resource_DOMGetNodeData(node);
+    s32 ret = 0;
+    if (p != 0) {
+        *outType = mk2(p[0], p[1]);
+        u8 *ptr = base + mk4(p[8], p[9], p[10], p[11]);
+        u32 len = mk4(p[4], p[5], p[6], p[7]);
+        *outPtr = ptr;
+        *outLen = len;
+    } else {
+        ret = -105;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
 

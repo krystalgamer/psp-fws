@@ -443,9 +443,65 @@ extern "C" void func_00054D58(char **o, float *p, s32 unused, float *v) {
     ((Fn) * (void **)(*(char **)o + 0x54))(o, v[0] * ((*(const float*)D_00104E10) - t) + v[4] * t, 1);
 }
 
+#if FW_VERSION == 100
+struct W54DA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20();
+    virtual void v21(s32, float);
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void v29(s32, const vec4 &);
+};
+
+extern "C" void func_00054DA0(paf::PhWidget *w, float *p, int unused, vec4 *v) {
+    vec4 *v1 = v + 1;
+    float t = p[4];
+    ((W54DA0 *) w)->v29(0x17, *v * (1.0f - t) + *v1 * t);
+}
+
+struct AnimState54E40 {
+    u8 pad0[0x10];
+    float t;
+    u8 pad14[8];
+    s32 phase;
+};
+
+struct AnimSub54E40 {
+    float b;
+    u8 pad4[8];
+    u8 hide;
+};
+
+struct AnimData54E40 {
+    float a;
+    u8 pad4[0xC];
+    AnimSub54E40 sub;
+};
+
+extern "C" void func_00054E40(paf::PhWidget *w, AnimState54E40 *st, s32 a2, AnimData54E40 *d) {
+    AnimSub54E40 *sub = &d->sub;
+    float t = st->t;
+    ((W54DA0 *) w)->v21(1, d->a * (1.0f - t) + sub->b * t);
+    bool done = (st->phase == 2);
+    if (!done) {
+        return;
+    }
+    u8 hide = sub->hide;
+    w->unk1FE = 0;
+    if (hide != 0) {
+        w->unk1FF = 0;
+    }
+    w->UpdateCameras();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054DA0);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00054E40);
+#endif
 
 #if FW_VERSION == 100
 struct PafFade { float s; float p[3]; float e; float q[2]; bool flag; };
@@ -467,8 +523,6 @@ INCLUDE_ASM("nonmatchings/pafmini_00051C58", _ZN3paf8PhWidget8ShowFadeEfbi);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00054E40(void);
-
 int paf::PhWidget::HideFade(float t, bool b, int n) {
     PafFade *f = (PafFade *) ((u8 *) this + 0x90);
     *(float *) ((u8 *) this + 0x90) = *(float *) ((u8 *) this + 0x208);
