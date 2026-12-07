@@ -2261,9 +2261,54 @@ extern "C" void func_0008E568(void *s) {
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077CFC);
 
+#if FW_VERSION == 100
+struct Base_77DD0 {
+    void *vt;
+    paf::PhWidget *parent;
+    inline Base_77DD0(paf::PhWidget *a1) : parent(a1) {}
+};
+
+struct Sub_77DD0 {
+    void *vt;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    inline Sub_77DD0() {
+        vt = &D_000D1930;
+        f4 = 1;
+        f8 = 1;
+        fC = 0x1110140;
+        f10 = 0;
+    }
+};
+
+extern M2C_UNK D_000DA040;
+extern "C" void *func_0006075C(void *, void *, s32);
+
+struct Obj_77DD0 : Base_77DD0 {
+    Sub_77DD0 sub;
+    void *f1C;
+    inline Obj_77DD0(paf::PhWidget *a1) : Base_77DD0(a1) {
+        vt = &D_000DA040;
+        void *p = operator new(0x190);
+        func_0006075C(p, &sub, 0);
+        f1C = p;
+    }
+};
+
+extern "C" void func_00077DD0(Obj_77DD0 *self, paf::PhWidget *a1) {
+    new (self) Obj_77DD0(a1);
+}
+
+extern "C" void func_00077E5C(Obj_77DD0 *self, paf::PhWidget *a1) {
+    new (self) Obj_77DD0(a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077DD0);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00077E5C);
+#endif
 
 extern M2C_UNK D_000D1930;
 extern M2C_UNK D_000D80D8;

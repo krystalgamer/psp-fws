@@ -884,7 +884,44 @@ void func_000AB364(void *arg0) {
     sceKernelDeleteSema(M2C_FIELD(arg0, s32 *, (0x18 + LAYOUT_150_P8)));
 }
 
+#if FW_VERSION == 100
+struct Node_91848 {
+    s32 unk0;
+    Node_91848 *prev;
+    Node_91848 *next;
+    void *data;
+};
+
+struct Pool_91848 {
+    s32 unk0;
+    void *data;
+    Node_91848 sent;
+    SceUID sema;
+};
+
+struct SemaLock_91848 {
+    SceUID *s;
+    SemaLock_91848(SceUID *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_91848() { sceKernelSignalSema(*s, 1); }
+};
+
+extern "C" s32 func_00091848(s32 arg0, s32 arg1, s32 arg2) {
+    Pool_91848 *p = (Pool_91848 *) arg0;
+    Node_91848 *a = (Node_91848 *) arg1;
+    void *b = (void *) arg2;
+    SemaLock_91848 lock(&p->sema);
+    if (a != 0 && b != 0) {
+        p->sent.prev = a;
+        p->sent.next = a;
+        a->prev = &p->sent;
+        a->next = &p->sent;
+        a->data = b;
+        p->data = b;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_00091848);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0008A790", func_000AB40C);
 
