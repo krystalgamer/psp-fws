@@ -314,6 +314,15 @@ void paf::PhXmBar::SelectOut(float t) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0F29E0", _ZN3paf7PhXmBar7CloseUpEiibbff);
+#elif FW_VERSION == 100
+extern "C" void func_000FA800(void *, int, int);
+extern "C" void scePaf_78192717(char *self, int i, int j, u8 b);
+extern "C" void scePaf_78192717(char *self, int i, int j, u8 b) {
+    if (*(s32 *) (self + 0x334) - 1 < i || i < 0) {
+        return;
+    }
+    func_000FA800((*(PafArray<void *> *) (self + 0x360))[i], j, b);
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_78192717);
 #endif
@@ -426,7 +435,18 @@ void paf::PhXmBar::SetAlpha(float alpha, float a, float b) {
     }
 }
 
+#if FW_VERSION == 100
+extern "C" void scePaf_98A6C193(void *, int, int, int, int, int, int);
+extern "C" void scePaf_04EF78CD(char *self, int i, int a, int b, int c, int d, int e, int f);
+extern "C" void scePaf_04EF78CD(char *self, int i, int a, int b, int c, int d, int e, int f) {
+    if (i < 0 || *(s32 *) (self + 0x334) - 1 < i) {
+        return;
+    }
+    scePaf_98A6C193((*(PafArray<void *> *) (self + 0x360))[i], a, b, c, d, e, f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", scePaf_04EF78CD);
+#endif
 
 void paf::PhXmBar::AnimIconPlay(int i, int j, float t) {
     if (i < 0 || *(s32 *) ((u8 *) this + 0x334) - 1 < i) {

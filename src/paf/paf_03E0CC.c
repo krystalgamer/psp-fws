@@ -576,7 +576,34 @@ INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00041FE0);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000565E8);
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00056708);
+struct Pal_56708 {
+    u16 n;
+    u16 pad;
+    u8 *ent;
+};
+
+extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total);
+extern "C" s32 func_00056708(void *unused, u8 *dst, Pal_56708 *pal, s32 total) {
+    s32 i;
+    if (dst == 0 || pal == 0 || total == 0) return 0;
+    for (i = 0; i < pal->n; i++) {
+        *dst++ = pal->ent[i * 4 + 2];
+        *dst++ = pal->ent[i * 4 + 1];
+        *dst++ = pal->ent[i * 4 + 0];
+        *dst++ = 0xFF;
+    }
+    if (i < total) {
+        i = total - i;
+        do {
+            *dst++ = 0;
+            *dst++ = 0;
+            *dst++ = 0;
+            *dst++ = 0xFF;
+            i--;
+        } while (i != 0);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000567D4);
 
