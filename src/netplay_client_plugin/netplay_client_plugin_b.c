@@ -219,7 +219,85 @@ void func_00000C78(paf::PhScene *scene, s32 err, paf::PhWidget *w) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00000C18);
+extern "C" {
+extern char D_000063DC[];
+extern char D_00006404[];
+extern char D_00006488[];
+extern char D_0000E200[];
+extern char D_0000E214[];
+}
+
+void func_00000C18(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 ubuf[0x80];
+    s32 count = 0;
+    const char *name;
+    const char *title;
+    s32 level;
+    NcpServerEntry *entry;
+    s32 r;
+
+    if (D_00006CD0 == 0) {
+        return;
+    }
+    vsh::BusyIcon_Dec();
+    D_00006CD0 = 2;
+    w->KillTimerCB(3);
+    if (D_00006CD0 == 3) {
+        r = D_0000E910;
+        goto err;
+    }
+    r = func_00003C60();
+    if (r != 0) {
+        sce_paf_private_printf(D_000063DC);
+        goto err;
+    }
+    r = func_00003CC0(&count);
+    if (r != 0) {
+        sce_paf_private_printf(D_00006404);
+        goto err;
+    }
+    if (count > 0) {
+        for (s32 i = 0; i < count; i++) {
+            level = 0;
+            r = func_00003D9C(i, &name, &title, &level, &entry);
+            if (r != 0) {
+                sce_paf_private_printf(D_00006488);
+                goto err;
+            }
+            if (sce_paf_private_strlen(name) == 0) {
+                NcpWStrLocal s((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E200, -1));
+                func_00003F24(&D_00006CEC, s.str);
+            } else {
+                func_00004C84(name, sce_paf_private_strlen(name), ubuf, 0x100);
+                NcpWStrLocal s(ubuf);
+                func_00003F24(&D_00006CEC, s.str);
+            }
+            if (D_00006D8C == 0 || level == 0 || D_00006D8C >= level) {
+                D_00006D4C[i] = 1;
+                if (sce_paf_private_strlen(title) == 0) {
+                    NcpWStrLocal s((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E200, -1));
+                    func_00003F24(&D_00006CFC, s.str);
+                } else {
+                    func_00004C84(title, sce_paf_private_strlen(title), ubuf, 0x100);
+                    NcpWStrLocal s(ubuf);
+                    func_00003F24(&D_00006CFC, s.str);
+                }
+            } else {
+                D_00006D4C[i] = 0;
+                NcpWStrLocal s((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E214, -1));
+                func_00003F24(&D_00006CFC, s.str);
+            }
+            D_00006D0C[i] = (NcpSession *) entry;
+        }
+        D_00006CC8 = count;
+        func_0000052C(D_0000643C, D_00006454);
+    } else {
+        func_0000052C(D_0000643C, D_000064AC);
+    }
+    return;
+err:
+    func_00000C78(paf::WidgetCast<paf::PhScene>(w), r, (paf::PhWidget *) arg);
+}
 
 // symbol: func_00000F40
 extern "C" void func_00000F40(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
@@ -374,7 +452,19 @@ s32 func_00002528(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_000015D4);
+void func_000015D4(s32 a0, s32 a1, s32 a2, s32 err) {
+    if (err == (s32) 0x80410C0A) {
+        func_00005874();
+        return;
+    }
+    if (err != 0) {
+        sce_paf_private_printf(D_0000E25C);
+        D_0000E910 = err;
+        func_0000052C(D_000065DC, D_000065F0);
+    } else {
+        func_0000052C(D_000065DC, D_0000E240);
+    }
+}
 
 // symbol: func_00001658
 
@@ -535,7 +625,22 @@ void func_00002F9C(paf::PhWidget *list, paf::PhEvent *e) {
     list->vfuncB0(&D_00006CEC.data[i], name);
 }
 
-INCLUDE_ASM("nonmatchings/netplay_client_plugin_b", func_00001F48);
+extern "C" void func_00001F48(paf::PhWidget *w, paf::PhEvent *ev) {
+    if (!((ev->unk8 >> 8) & 0x80)) {
+        D_00006C48 = ev->unkC;
+        if (D_00006D4C[ev->unkC] == 0) {
+            vsh::ShowButtonNavigation_Enter(false);
+            NcpWStrLocal msg((const u16 *) scePaf_BB3CBD19(D_0000E8CC.unk4, D_0000E314, -1));
+            paf::PhScene *scene = (D_00006CE8 != 0 && D_00006CE8->vIsInherit(paf::PhScene::WidgetType()))
+                                      ? (paf::PhScene *) D_00006CE8 : 0;
+            paf::PhWidget *menu = (paf::PhWidget *) D_0000E900->FindWidget(D_0000E338);
+            menu->HideFade(200.0f, true, 0);
+            sceVshCommonGui_1A6F3382(scene, &msg.str, 2, (void (*)(void)) func_00000AB0, 7, 1, (s32) menu);
+        } else {
+            func_0000052C(D_00006454, D_000065DC);
+        }
+    }
+}
 
 void func_0000209C(s32 arg0) {
     vsh::SetButtonNavigationString_Back(scePaf_BB3CBD19((paf::View *) paf::View::Find(D_0000E140), D_0000E158, -1));
