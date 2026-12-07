@@ -1128,7 +1128,52 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00045BB0);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000236C);
+extern "C" {
+void func_00001D88(void *, s32);
+void func_000023F0(s32, s32);
+void *_ZN3paf9Framework8InstanceEv(void);
+}
+
+class VCore_236C {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
+    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+    virtual void v56(); virtual void v57();
+    virtual s32 sleepAudioRenderer();
+};
+
+struct VWrap_236C {
+    s32 pad0;
+    s32 pad4;
+    VCore_236C *core;
+};
+
+struct VFw_236C {
+    u8 pad[0x8C];
+    bool flag8C;
+};
+
+extern "C" void func_0000236C(void) {
+    if (D_00045A3C != 0) {
+        func_00001D88(D_00045A3C, 1);
+    }
+    ((VFw_236C *) _ZN3paf9Framework8InstanceEv())->flag8C = *(bool *) &D_00045A22;
+    s32 r = ((VWrap_236C *) D_00045A38)->core->sleepAudioRenderer();
+    sce_paf_private_printf("cVideoCoreIF::sleepAudioRenderer returns [0x%08x]\n", r);
+    func_000023F0(3, 1);
+}
 #endif
 
 #if FW_VERSION < 201
