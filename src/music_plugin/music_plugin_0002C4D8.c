@@ -22,5 +22,5 @@ extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
     return 0;
 }
 
-__asm__(".pushsection .rodata\n.word 0,0\n.popsection");
+INCLUDE_RODATA("nonmatchings/music_plugin_0002C4D8", D_0005DF98);
 #endif

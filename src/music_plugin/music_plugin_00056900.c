@@ -4,29 +4,7 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00056900(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, void *arg4, s32 *arg5) {
-    arg0 += 0x8000;
-    s32 whence = 0;
-    s32 n;
-    if (arg3 != 0) {
-        if (arg3 != 1) {
-            *arg5 = 0x10FF;
-            return -1;
-        }
-        whence = 2;
-    }
-    if (sceIoLseek(*(s32 *)(arg0 + 0x18), (s64)arg1, whence) < 0) {
-        *arg5 = 0x1004;
-        return -1;
-    }
-    n = sceIoRead(*(volatile s32 *)(arg0 + 0x18), arg4, arg2);
-    if (n < 0) {
-        *arg5 = 0x1003;
-        return -1;
-    }
-    *arg5 = 0x1000;
-    return n;
-}
+INCLUDE_ASM("nonmatchings/music_plugin_00056900", func_00056900);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00056900", D_00060FB8);
 
