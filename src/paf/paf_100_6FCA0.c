@@ -412,7 +412,17 @@ INCLUDE_ASM("nonmatchings/paf_100_6FCA0", _ZN3paf10MessageBox12GetSpaceInfoEPNS0
 
 INCLUDE_ASM("nonmatchings/paf_100_6FCA0", scePaf_FA05BF7B);
 
-INCLUDE_ASM("nonmatchings/paf_100_6FCA0", func_000CC600);
+extern char D_001A5B94[];
+extern "C" void func_000CCB4C(void **a);
+struct N88;
+extern "C" void func_000CCB88(N88 **p);
+void func_000CC600(s32 initialize_p, s32 priority) {
+    s32 tmp[4];
+    if (priority == 0xFFFF && initialize_p == 1)
+        ((void (*)(void *, void *))func_000CCB4C)(D_001A5B94, tmp);
+    if (priority == 0xFFFF && initialize_p == 0)
+        func_000CCB88((N88 **)D_001A5B94);
+}
 
 void func_000CC680(void) {
     func_000CC600(1, 0xFFFF);

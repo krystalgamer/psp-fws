@@ -88,7 +88,26 @@ void paf::DateTime::SetDateTimeFormat(wchar_t const* cxxp1) {
     func_0000C480((s32) &D_001A525C, arg0);
 }
 
+#if FW_VERSION == 100
+void func_000B86EC(s32 initialize_p, s32 priority) {
+    s32 unused[4];
+    if (priority == 0xFFFF && initialize_p == 1) {
+        ((void **)&D_001A5244)[0] = &D_001ABCF4;
+        ((s32 *)&D_001A5244)[1] = 0;
+        ((void **)&D_001A5250)[0] = &D_001ABCF4;
+        ((s32 *)&D_001A5250)[1] = 0;
+        ((void **)&D_001A525C)[0] = &D_001ABCF4;
+        ((s32 *)&D_001A525C)[1] = 0;
+    }
+    if (priority == 0xFFFF && initialize_p == 0) {
+        ((void (*)(void *))func_0000C450)(&D_001A525C);
+        ((void (*)(void *))func_0000C450)(&D_001A5250);
+        ((void (*)(void *))func_0000C450)(&D_001A5244);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0B8224", func_000B86EC);
+#endif
 
 void func_000B8790(void) {
     func_000B86EC(1, 0xFFFF);
