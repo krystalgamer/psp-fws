@@ -142,6 +142,7 @@ segments:
       - [0xDE5EC, c, pafmini_0DE56C]
       - [0xDE8E0, c, pafmini_0DE860]
       - [0xDEA8C, c, pafmini_0DEA0C]
+      - [0xEC04C, c, pafmini_0EBFCC]
       - [0xEC5B0, c, pafmini_0EC530]
       - [0xEC6F0, c, pafmini_0EC670]
       - [0xECD30, c, pafmini_0BB9C0]

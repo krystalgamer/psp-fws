@@ -465,7 +465,15 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_001028B0);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001029C4);
 
+#if FW_VERSION == 100
+extern "C" s32 func_00102AE0(s32 a, s32 b, s32 c) {
+    ((void (*)(s32, s32, s32))func_00102B50)(a, b, c);
+    ((void (*)(s32, s32, s32, float))func_00102D38)(a, b, c, 0.0f);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102AE0);
+#endif
 
 void func_00102B34(s32 arg0) {
     func_00102CFC(arg0);

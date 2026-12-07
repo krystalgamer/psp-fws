@@ -1874,12 +1874,4 @@ s32 func_000EBC10(W74H *a, u8 *buf) {
 }
 
 INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EBDC4);
-
-INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EBFCC);
-
-INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EC124);
-
-INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EC304);
-
-INCLUDE_ASM("nonmatchings/pafmini_0DEA0C", func_000EC45C);
 #endif
