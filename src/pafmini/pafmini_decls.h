@@ -2977,6 +2977,7 @@ public:
     void *root;
     s32 unk4;
     s32 unk8;
+    inline PSJSAttrMap();
     ~PSJSAttrMap();
 };
 struct PSJSValueListNode {
@@ -2984,10 +2985,13 @@ struct PSJSValueListNode {
     PSJSValueListNode *next;
     PSJSValueImpl *value;
 };
+extern "C" void func_00013CF4(void *, void *);
 /* circular list of PSJSValueImpl references; name guessed */
 class PSJSValueList {
 public:
     PSJSValueListNode *head;
+    s32 count;
+    inline PSJSValueList();
     ~PSJSValueList();
 };
 /* array of PSJSValueImpl references; name guessed */
@@ -2995,6 +2999,7 @@ class PSJSValueArray {
 public:
     PSJSValueImpl **data;
     s32 count;
+    s32 unk8;
     ~PSJSValueArray();
 };
 #endif
@@ -3372,6 +3377,9 @@ public:
     static PSJSValueImpl *NewFromPool(PSJSContext const&, bool);
     void NewFromPool(PSJSContext const&, PSJSValueType);
 };
+void func_0000E794(void *arg0, void *arg1);
+inline PSJSValueList::PSJSValueList() { int tmp[2]; func_00013CF4(this, tmp); }
+inline PSJSAttrMap::PSJSAttrMap() { int cmp[2]; func_0000E794(this, cmp); }
 inline PSJSValue::PSJSValue(PSJSValueImpl *p) : impl(p) { if (p) p->refCount++; }
 inline PSJSValue::PSJSValue(PSJSValue const &o) : impl(o.impl) { if (impl) impl->refCount++; }
 extern "C++" {
@@ -4004,6 +4012,10 @@ inline PSJSValue::~PSJSValue() { if (impl) impl->DecRef(); }
 /* vtable _ZTV14Class_000FDC50 is data (D_000FDC50 - 8) */
 class Class_000FDC50 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_000FDC50(char *, int, int);
     virtual ~Class_000FDC50();
 };
 #endif
@@ -4012,6 +4024,10 @@ public:
 /* vtable _ZTV14Class_000FDC88 is data (D_000FDC88 - 8) */
 class Class_000FDC88 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_000FDC88(char *, int);
     virtual ~Class_000FDC88();
 };
 #endif
@@ -4020,6 +4036,10 @@ public:
 /* vtable _ZTV14Class_000FDCC0 is data (D_000FDCC0 - 8) */
 class Class_000FDCC0 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_000FDCC0(char *, int, int);
     virtual ~Class_000FDCC0();
 };
 #endif
@@ -4028,6 +4048,10 @@ public:
 /* vtable _ZTV14Class_000FDCF8 is data (D_000FDCF8 - 8) */
 class Class_000FDCF8 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_000FDCF8(char *, int);
     virtual ~Class_000FDCF8();
 };
 #endif
@@ -4036,6 +4060,11 @@ public:
 /* vtable _ZTV14Class_000FDD30 is data (D_000FDD30 - 8) */
 class Class_000FDD30 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    Class_000FDD30(char *, int, int);
     virtual ~Class_000FDD30();
 };
 #endif
@@ -4044,7 +4073,31 @@ public:
 /* vtable _ZTV14Class_000FDD68 is data (D_000FDD68 - 8) */
 class Class_000FDD68 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_000FDD68(char *, int);
     virtual ~Class_000FDD68();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000FDDA0 is data (D_000FDDA0 - 8) */
+class Class_000FDDA0 : public PSJSObject {
+public:
+    s32 *unk1C;
+    Class_000FDDA0(char *, s32 *);
+    virtual ~Class_000FDDA0();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000FF168 is data (D_000FF168 - 8) */
+class Class_000FF168 : public PSJSObject {
+public:
+    s32 *unk1C;
+    Class_000FF168(PSJSContext const &, s32 **);
+    virtual ~Class_000FF168();
 };
 #endif
 
@@ -4052,6 +4105,10 @@ public:
 /* vtable _ZTV14Class_000FDDD8 is data (D_000FDDD8 - 8) */
 class Class_000FDDD8 : public PSJSObject {
 public:
+    char *unk1C;
+    s32 unk20;
+    s32 unk24;
+    Class_000FDDD8(char *, int);
     virtual ~Class_000FDDD8();
 };
 #endif
@@ -4076,6 +4133,9 @@ class Class_000FDF08 : public PSJSObject {
 public:
     s32 unk1C;
     PSJSValueList unk20;
+    s32 unk28;
+    u8 unk2C;
+    Class_000FDF08(char *);
     virtual ~Class_000FDF08();
 };
 #endif
@@ -4085,6 +4145,7 @@ public:
    emitted with the vtable, stays asm: func_00018618/func_00018690) */
 class Class_000FE208 : public PSJSObject {
 public:
+    Class_000FE208(char *, int);
     s32 unk1C;
     s32 unk20;
     PSJSValue unk24;
@@ -4112,6 +4173,7 @@ public:
 /* vtable _ZTV14Class_000FE160 is data (D_000FE160 - 8) */
 class Class_000FE160 : public Class_000FE208 {
 public:
+    Class_000FE160(char *, int);
     PSJSValue unk28;
     virtual ~Class_000FE160();
 };
@@ -4121,6 +4183,7 @@ public:
 /* vtable _ZTV14Class_000FE198 is data (D_000FE198 - 8) */
 class Class_000FE198 : public Class_000FE208 {
 public:
+    Class_000FE198(char *, int);
     virtual ~Class_000FE198();
 };
 #endif
@@ -4129,6 +4192,7 @@ public:
 /* vtable _ZTV14Class_000FE1D0 is data (D_000FE1D0 - 8) */
 class Class_000FE1D0 : public Class_000FE208 {
 public:
+    Class_000FE1D0(char *, int);
     PSJSValue unk28;
     PSJSValue unk2C;
     virtual ~Class_000FE1D0();
@@ -4140,6 +4204,8 @@ public:
 class Class_000FE880 : public PSJSObject {
 public:
     PSJSValueArray unk1C;
+    s32 unk28;
+    Class_000FE880(PSJSContext const &);
     virtual ~Class_000FE880();
 };
 #endif
@@ -4148,6 +4214,8 @@ public:
 /* vtable _ZTV14Class_000FE940 is data (D_000FE940 - 8) */
 class Class_000FE940 : public PSJSObject {
 public:
+    u8 unk1C;
+    Class_000FE940(PSJSContext const &, u8);
     virtual ~Class_000FE940();
 };
 #endif
@@ -4156,6 +4224,7 @@ public:
 /* vtable _ZTV14Class_000FE988 is data (D_000FE988 - 8) */
 class Class_000FE988 : public PSJSObject {
 public:
+    Class_000FE988(PSJSContext const &);
     virtual ~Class_000FE988();
 };
 #endif
@@ -4164,6 +4233,9 @@ public:
 /* vtable _ZTV14Class_000FEAC0 is data (D_000FEAC0 - 8) */
 class Class_000FEAC0 : public PSJSObject {
 public:
+    s32 unk1C;
+    float unk20;
+    Class_000FEAC0(PSJSContext const &, int, float);
     virtual ~Class_000FEAC0();
 };
 #endif
@@ -4172,6 +4244,8 @@ public:
 /* vtable _ZTV14Class_000FEBF0 is data (D_000FEBF0 - 8) */
 class Class_000FEBF0 : public PSJSObject {
 public:
+    s32 unk1C;
+    Class_000FEBF0(PSJSContext const &, int);
     virtual ~Class_000FEBF0();
 };
 #endif
@@ -4180,6 +4254,9 @@ public:
 /* vtable _ZTV14Class_000FEE50 is data (D_000FEE50 - 8) */
 class Class_000FEE50 : public PSJSObject {
 public:
+    s32 unk1C;
+    u8 unk20;
+    Class_000FEE50(PSJSContext const &, int, u8);
     virtual ~Class_000FEE50();
 };
 #endif
@@ -4188,6 +4265,10 @@ public:
 /* vtable _ZTV14Class_000FEFB0 is data (D_000FEFB0 - 8) */
 class Class_000FEFB0 : public PSJSObject {
 public:
+    s32 unk1C;
+    u8 unk20;
+    u16 unk22;
+    Class_000FEFB0(PSJSContext const &, int, u8, u16);
     virtual ~Class_000FEFB0();
 };
 #endif
@@ -5751,7 +5832,7 @@ M2C_UNK func_0000E138(s32, void *);
 void func_0000E2E8(void *arg0);
 void func_0000E33C(void *arg0);
 s32 func_0000E74C(s32, s32);
-void func_0000E794(void *arg0);
+void func_0000E794(void *arg0, void *arg1);
 void func_0000E7B0(void *arg0);
 void func_0000E808(void);
 #ifdef __cplusplus
@@ -6057,7 +6138,7 @@ s32 func_000205F4(s32 arg0, void *arg1, float *arg2);
 void func_00020D28(void *arg0);
 void func_00020DAC(void *arg0);
 void func_00020E30(void *arg0);
-void func_00020EB4(void *arg0);
+void func_00020EB4(void *arg0, void *arg1);
 void func_00020EC4(void *arg0);
 void func_00020F14(void *arg0);
 void func_00020F30(void);
