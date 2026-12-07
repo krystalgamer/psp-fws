@@ -139,7 +139,30 @@ SceGmoBone *func_00153890( SceGmoBone *bone, int flags )
 
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00153B18);
 
+#if FW_VERSION == 100
+void func_00153FA4( SceGmoBone *bone )
+{
+ if ( bone == 0 ) return ;
+ func_0015383C( bone->m_initial ) ;
+ bone->m_initial = 0 ;
+ func_00151E1C( bone->m_draw_parts ) ;
+ func_00151E1C( bone->m_morph_weights ) ;
+ func_00151E1C( bone->m_blend_bones ) ;
+ func_00151E1C( bone->m_blend_offsets ) ;
+ func_00151E1C( bone->m_extra ) ;
+ bone->m_draw_parts = 0 ;
+ bone->m_morph_weights = 0 ;
+ bone->m_blend_bones = 0 ;
+ bone->m_blend_offsets = 0 ;
+ bone->m_n_draw_parts = 0 ;
+ bone->m_n_morph_weights = 0 ;
+ bone->m_n_blend_bones = 0 ;
+ bone->m_n_blend_offsets = 0 ;
+ bone->m_extra = 0 ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_gmo_bone", func_00153FA4);
+#endif
 
 void func_00154020( SceGmoBone *bone, SceGmoModel *model )
 {
