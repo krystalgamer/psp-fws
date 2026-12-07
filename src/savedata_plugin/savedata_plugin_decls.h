@@ -175,6 +175,12 @@ public:
     int SetCallBack(int, void (*)(paf::PhWidget*, paf::PhEvent*, void*), void*);
 };
 }
+namespace paf {
+class PhXmList {
+public:
+    void SetOtherItemAlpha(float, float, float);
+};
+}
 extern "C++" {
 namespace vsh {
     int GetString_Back();
@@ -2594,7 +2600,7 @@ void func_000062B8(void *arg0, void *arg1, s32 arg2);
 #else
 void func_000062B8(void);
 #endif
-M2C_UNK func_00006504(...);
+void func_00006504(void *arg0);
 void func_000065FC(s32 arg0);
 s32 func_00006608(s32 arg0);
 void func_000068E0(s32 arg0);

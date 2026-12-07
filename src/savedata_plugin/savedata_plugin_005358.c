@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst4[100]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
@@ -29,7 +30,25 @@ extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, void *o) {
     w->KillTimerCB(0xD2);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000054FC);
+extern "C" void func_000054FC(paf::PhWidget *w, void *o, u8 flag) {
+    paf::PhWidget *c;
+    if (o == 0) return;
+    if (M2C_FIELD(o, u8 *, 0x51) != 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
+    if (c == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (flag != 0) {
+        c->ShowFade(200.0f, 1, 0);
+    } else {
+        c->HideFade(200.0f, 1, 0);
+    }
+}
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020AF8);
 
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 

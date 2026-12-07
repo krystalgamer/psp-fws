@@ -120,14 +120,14 @@ Class_00020138::~Class_00020138() {
     delete unk1C;
 }
 
-void func_00010930(void *arg0, M2C_UNK arg1) {
+void func_00010930(void *arg0, M2C_UNK arg1, s32 arg2) {
     s32 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_v0 == 0) {
 
     } else {
-        func_0000A358(temp_v0);
+        func_0000A358(temp_v0, (paf::PhWidget *) arg1, arg2);
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) == 0) {
 

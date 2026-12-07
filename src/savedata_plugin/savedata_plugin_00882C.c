@@ -44,7 +44,30 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_00008E44);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_000091A4);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00882C", func_0000932C);
+extern char D_000223B4[];
+extern char D_000223C8[];
+extern const float D_00020FC8;
+extern "C" void func_00004670(void *pg, void *o, s32 z);
+extern "C" void func_0000932C(void *o) {
+    void **v;
+    void *pg;
+    if (o == 0) return;
+    func_00010260(M2C_FIELD(o, void **, 0x2C));
+    func_00010104(2, 0);
+    v = M2C_FIELD(o, void ***, 0x1C);
+    M2C_FIELD(*v, void (**)(void **), 0x1C)(v);
+    func_000111EC(M2C_FIELD(o, s32 *, 0x1C));
+    v = M2C_FIELD(o, void ***, 0x1C);
+    ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageActivate(D_000223B4);
+    ((paf::PhWidget *) M2C_FIELD(o, void **, 0x38))->ShowFade(D_00020FC8, 1, 0);
+    v = M2C_FIELD(o, void ***, 0x1C);
+    pg = ((paf::View *) (M2C_FIELD(*v, void *(**)(void **), 0x24)(v)))->PageRoot(D_000223C8);
+    if (__builtin_expect(pg != 0, 0)) {
+        func_00004670(pg, o, 0);
+    }
+    func_00001E10(1);
+}
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FC8);
 
 Class_00022488::Class_00022488() {
     Init();

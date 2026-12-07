@@ -644,3 +644,7 @@ _ZN14Class_000226D05PrintEv = 0x0000F84C; // type:func
 D_00020CB0 = 0x00020CB0; // vtable header of Class_00020CB8
 D_00021298 = 0x00021298; // vtable header of Class_000227B8
 D_00020738 = 0x00020738; // force_not_migration:True
+D_00020AF8 = 0x00020AF8; // size:0x8
+D_00020ECC = 0x00020ECC; // size:0x4
+D_00020ED0 = 0x00020ED0; // size:0x4
+D_00020FC8 = 0x00020FC8; // size:0x10
