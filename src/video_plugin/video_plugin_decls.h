@@ -1739,7 +1739,7 @@ extern "C" s32 func_00010F58(s32, s32);
 extern "C" void func_000350D0(s32);
 class psjsname;
 class PSJSValue;
-class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; };
+class PSJSObject { public: int IsSubClass(const unsigned short *) const; int GetAttr(psjsname const &, PSJSValue *) const; void DelAttr(psjsname const &); };
 
 extern "C" void func_000096DC(void *);
 
