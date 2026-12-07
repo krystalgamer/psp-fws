@@ -32,7 +32,21 @@ extern "C" s32 func_0003764C(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000375A8", func_00037690);
+extern "C" s32 func_00037690(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    s32 v = M2C_FIELD(arg0, s32 *, 0x10);
+    MusicEngineState *p = &D_00063070;
+    s32 w;
+    if (v >= D_00063070.unkC && v <= D_00063070.unk10) {
+        w = v;
+    } else {
+        w = D_00063070.unkC;
+    }
+    p->unk8 = w;
+    func_00038F5C(arg3, 0);
+    M2C_FIELD(arg3, s32 *, 0x2C) = 0;
+    return 0;
+}
 
 s32 func_000376FC(void *arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     s32 temp_v0;
