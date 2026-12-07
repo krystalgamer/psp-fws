@@ -431,7 +431,14 @@ extern "C" void func_00052850(char *png, void *data, int len) {
     io->pos = io->pos + len;
 }
 
+#if FW_VERSION == 100
+extern "C" void func_000528DC(char *png, void *data, s32 len) {
+    void *fp = *(void **)(png + 0x414);
+    if (sce_paf_private_fread(data, 1, len, fp) != len) png_error((int) png, (int) D_00171938);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_000528DC);
+#endif
 
 struct S0_1E64C { char p0[4]; void *png; char p1[8]; unsigned char flag; int a; int b; int c; };
 extern "C" void png_set_read_fn(void *, void *, void (*)(void));
