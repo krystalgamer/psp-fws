@@ -731,7 +731,51 @@ void pffasttimo(void *arg) {
     _sce_pspnet_callout_reset(D_0002CC50, 100 / 5, pffasttimo, NULL);
 }
 
+#if FW_VERSION == 100
+s32 socreate(s32 dom, struct socket **aso, s32 type, s32 proto) {
+    struct protosw *prp;
+    struct socket *so;
+    s32 error;
+    s32 s;
+
+    sceKernelGetThreadId();
+    if (proto != 0)
+        prp = pffindproto(dom, proto, type);
+    else
+        prp = pffindtype(dom, type);
+    if (prp == NULL || prp->pr_usrreq == NULL)
+        return 0x7B;
+    if (prp->pr_type != type)
+        return 0x6B;
+    s = _sce_pspnet_spllock();
+    so = (struct socket *)sceNetMallocInternal(sizeof(*so));
+    if (so != NULL) {
+        memset(so, 0, sizeof(*so));
+        TAILQ_INIT(&so->so_q0);
+        TAILQ_INIT(&so->so_q);
+        so->so_type = type;
+        so->so_proto = prp;
+        so->so_send = sosend;
+        so->so_receive = soreceive;
+        so->so_fd = -1;
+        TAILQ_INSERT_TAIL(&so_list, so, so_list);
+        error = (*prp->pr_usrreq)(so, 0, NULL, (struct mbuf *)proto, NULL);
+        if (error != 0) {
+            so->so_state |= SS_NOFDREF;
+            sofree(so);
+            _sce_pspnet_splunlock(s);
+            return error;
+        }
+        _sce_pspnet_splunlock(s);
+        *aso = so;
+        return 0;
+    }
+    _sce_pspnet_splunlock(s);
+    return 0xC;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet", socreate);
+#endif
 
 void sofree(struct socket *so) {
     if (so->so_pcb || (so->so_state & SS_NOFDREF) == 0) {

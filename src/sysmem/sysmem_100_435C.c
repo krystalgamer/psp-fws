@@ -996,9 +996,27 @@ s32 sceKernelDispatchSuspendHandlers(s32 unk) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelDispatchResumeHandlers);
+s32 sceKernelDispatchResumeHandlers(s32 unk) {
+    s32 gp;
+    s32 old;
+    s32 i;
+
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    for (i = 31; i >= 0; i--) {
+        if (g_resumeHandlers[i].handler != NULL) {
+            __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(g_resumeHandlers[i].gp) : "memory");
+            g_resumeHandlers[i].handler(unk, g_resumeHandlers[i].param);
+        }
+    }
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00006C70);
 
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_000089F4);
+
+INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00006E8C);
 
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00008CDC);
 
@@ -1213,7 +1231,26 @@ void sceKernelSysMemDumpBlock(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_100_435C", sceKernelSysMemDumpTail);
+void sceKernelSysMemDumpTail(void) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemCtlBlk *ctl;
+    SceSysmemCtlBlk *tail;
+
+    for (part = g_MemInfo_partList; part != NULL; part = part->next) {
+        ctl = part->firstCtlBlk;
+        tail = ctl;
+        while (ctl->next != NULL && ctl->next->next != NULL) {
+            ctl = ctl->next;
+        }
+        for (ctl = tail; ctl != NULL; ctl = ctl->next) {
+            u32 i;
+            Kprintf("0x%06x == \n", ctl);
+            for (i = 0; i < 20; i++) {
+                Kprintf(D_0000ECFC, (u8 *)&ctl->segs[0] + i, ctl->segs[i].next, ctl->segs[i].used, ctl->segs[i].offset << 8, ctl->segs[i].isProtected, ctl->segs[i].sizeLocked, ctl->segs[i].size << 8);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", module_bootstart);
 

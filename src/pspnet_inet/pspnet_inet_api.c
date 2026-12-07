@@ -629,7 +629,45 @@ s32 sockargs(struct mbuf **mp, const void *buf, u32 buflen, s32 type) {
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", sceNetInetSelect);
 
+#if FW_VERSION == 100
+static inline s32 ffs_sel(s32 mask) {
+    s32 bit;
+    if (mask == 0)
+        return 0;
+    for (bit = 1; !(mask & 1); bit++)
+        mask >>= 1;
+    return bit;
+}
+
+s32 func_00007914(void *p, u32 *ibitp, u32 *obitp, s32 nfd, s32 *retval) {
+    s32 msk, i, j, fd;
+    u32 bits;
+    struct socket *so;
+    s32 n = 0;
+
+    for (msk = 0; msk < 3; msk++) {
+        for (i = 0; i < nfd; i += 32) {
+            u32 obits = 0;
+            bits = *ibitp++;
+            while ((j = ffs_sel(bits)) && (fd = i + --j) < nfd) {
+                bits &= ~(1 << j);
+                so = getsock(fd);
+                if (so == NULL)
+                    return 9;
+                if (soo_poll(so, D_0002E484[msk], p)) {
+                    obits |= (1 << j);
+                    n++;
+                }
+            }
+            *obitp++ = obits;
+        }
+    }
+    *retval = n;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pspnet_inet_api", func_00007914);
+#endif
 
 #if FW_VERSION < 282
 void func_000076C4(s32 arg0, s32 arg1, s32 arg2) {
