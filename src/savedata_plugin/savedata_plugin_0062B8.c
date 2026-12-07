@@ -8,7 +8,7 @@
 #if FW_VERSION == 100
 void func_000062B8(void *arg0, void *arg1, s32 arg2) {
     if (arg2 != 0) {
-        func_00006504(arg2);
+        func_00006504((void *) arg2);
     }
 }
 #else

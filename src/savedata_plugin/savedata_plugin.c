@@ -3598,7 +3598,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009888);
 #if FW_VERSION >= 102 && FW_VERSION < 282
 void func_00008448(void *arg0) {
     if (arg0 != NULL) {
-        func_00006504();
+        func_00006504(arg0);
         func_0000283C(arg0, 0x80101003);
         func_00000B18(arg0, 0x80101003);
     }
