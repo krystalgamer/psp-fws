@@ -749,7 +749,28 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", scePaf_16033F84);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCD28);
 
+#if FW_VERSION == 100
+typedef s32 (*PhXmVf)(void *, s32, s32);
+
+extern "C" s32 func_000DCDD8(u8 *self, s32 a, s32 b) {
+    s32 r = -1;
+    void *o;
+
+    if (__builtin_expect(*(s32 *) (self + 0x330) != 0, 1)) {
+        ((void (*)(u8 *, s32)) func_000CC8B0)(self + 0x364, b);
+        ((void (*)(u8 *, s32)) func_000CC8B0)(self + 0x370, a);
+        o = *(void **) (self + 0x3F4);
+        (*(PhXmVf **) o)[0xB0 / 4](o, (s32) (self + 0x364), 9);
+        o = *(void **) (self + 0x3F4);
+        (*(PhXmVf **) o)[0xB0 / 4](o, (s32) (self + 0x370), 0x10009);
+        r = 1;
+        *(s32 *) (self + 0x360) = 1;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DCDD8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7SetTimeERKNS0_10datetime_tE);
 
