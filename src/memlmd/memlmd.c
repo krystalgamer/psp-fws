@@ -284,7 +284,57 @@ release:
     return 1;
 }
 
+#if FW_VERSION == 100
+s32 func_000015E8(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all) {
+    s32 ret;
+
+    D_0000305C.unk0 = 2;
+    if (all) {
+        sceKernelDcacheWritebackInvalidateAll();
+    } else if (inbuf == outbuf) {
+        if ((u32)outsize < insize) {
+            sceKernelDcacheWritebackInvalidateRange(inbuf, insize);
+        } else {
+            sceKernelDcacheWritebackInvalidateRange(inbuf, outsize);
+        }
+    } else {
+        sceKernelDcacheWritebackInvalidateRange(inbuf, insize);
+        sceKernelDcacheWritebackInvalidateRange(outbuf, outsize);
+    }
+
+    *(volatile u32 *)0xBDE00010 = cmd;
+    *(volatile u32 *)0xBDE0002C = (u32)outbuf & 0x1FFFFFFF;
+    *(volatile u32 *)0xBDE00030 = (u32)inbuf & 0x1FFFFFFF;
+    *(volatile u32 *)0xBDE0000C = 1;
+
+    while ((*(volatile u32 *)0xBDE0001C & 0x33) == 0) {
+    }
+
+    if ((*(volatile u32 *)0xBDE0001C & 0x22) != 0) {
+        *(volatile u32 *)0xBDE00008 = 1;
+        ret = -1;
+        goto done;
+    }
+    if ((*(volatile u32 *)0xBDE0001C & 0x10) != 0) {
+        *(volatile u32 *)0xBDE0000C = 2;
+        while ((*(volatile u32 *)0xBDE0001C & 0x33) == 0) {
+        }
+        if ((*(volatile u32 *)0xBDE0001C & 2) == 0) {
+            *(volatile u32 *)0xBDE00008 = 1;
+        }
+        ret = -1;
+        goto done;
+    }
+    ret = *(volatile u32 *)0xBDE00014;
+done:
+    *(volatile u32 *)0xBDE00028 = *(volatile u32 *)0xBDE0001C;
+    D_0000305C.unk0 = 0;
+    asm volatile("sync");
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/memlmd", func_000015E8);
+#endif
 
 #if FW_VERSION < 352
 s32 func_00001760(void *inbuf, SceSize insize, void *outbuf, s32 outsize, s32 cmd, s32 all)

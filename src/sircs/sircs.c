@@ -27,7 +27,31 @@ s32 func_00000294(u32 start) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_000002E8(void) {
+    volatile u32 *regs = (volatile u32 *)0xBE340000;
+
+    if ((u32)((volatile SceSircsCtx *)&D_00002148)->unk8 < (u32)((volatile SceSircsCtx *)&D_00002148)->unk4) {
+        while ((*(volatile u32 *)0xBE340010 & 0x20) == 0 &&
+               (u32)((volatile SceSircsCtx *)&D_00002148)->unk8 < (u32)((volatile SceSircsCtx *)&D_00002148)->unk4) {
+            u32 *p = (u32 *)D_00002148.unkC;
+            u32 val = *p;
+            D_00002148.unkC = (s32)(p + 1);
+            regs[5] = val;
+            ((volatile SceSircsCtx *)&D_00002148)->unk8++;
+        }
+        if ((u32)((volatile SceSircsCtx *)&D_00002148)->unk8 >= (u32)((volatile SceSircsCtx *)&D_00002148)->unk4) {
+            *(volatile u32 *)0xBE340000 |= 0x800;
+        }
+    } else {
+        *(volatile u32 *)0xBE340000 &= ~0x1A00;
+        sceKernelSetEventFlag(D_00002148.evf, 1);
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_000002E8);
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -829,7 +853,44 @@ s32 func_00001BC8(s32 ev) {
     return 0;
 }
 
+#if FW_VERSION == 100
+s32 func_00001C34(void) {
+    s32 ret = 0;
+
+    if (D_00002720.inited > 0)
+        return 0x802A0004;
+
+    func_0000193C();
+    if (D_00002720.inited == 0) {
+        s32 intr;
+        s32 baud = 9600;
+        D_00002720.unk8[0] = baud;
+        D_00002720.unk8[1] = (1000000 / baud) << 7;
+        intr = sceKernelCpuSuspendIntr();
+        if (func_00000554() != 0) {
+            sceKernelCpuResumeIntr(intr);
+            ret = 0x802A0007;
+        } else {
+            D_00002720.unk4 = 1;
+            sceKernelCpuResumeIntr(intr);
+            func_00001624();
+            if (func_00001068() < 0)
+                ret = 0x802A0006;
+        }
+    }
+    if (ret == 0) {
+        D_00002720.inited++;
+    } else if (ret != 0x802A0007) {
+        func_00001718();
+        func_00001830();
+        D_00002720.unk4 = 0;
+    }
+    func_00001980();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sircs", func_00001C34);
+#endif
 
 #if FW_VERSION < 271
 s32 func_00001D5C(void) {

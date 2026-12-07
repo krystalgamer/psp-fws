@@ -15,6 +15,7 @@ options:
   cache_path: tmp/build/100/.splat_cache.modulemgr
   symbol_addrs_path:
     - config/100/symbol_addrs.modulemgr.txt
+    - config/100/func_starts.modulemgr.txt
     - tmp/build/100/prx_syms.modulemgr.txt
   reloc_addrs_path: [tmp/build/100/reloc_addrs.modulemgr.txt]
   asset_path: tmp/assets/100/modulemgr
@@ -53,6 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, modulemgr]
+      - [0x41D0, c, modulemgr_reboot]
       - { start: 0x45AC, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x4784, type: prxpad, order: .text }
       - { start: 0x4790, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -65,6 +67,7 @@ segments:
       - { start: 0x48A4, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x4A80, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x4B6C, .rodata, modulemgr]
+      - [0x60C0, .rodata, modulemgr_reboot]
       - { start: 0x61D4, type: prxpad, order: .rodata }
   - name: modulemgr_seg1
     type: code

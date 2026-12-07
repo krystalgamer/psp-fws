@@ -244,6 +244,9 @@ extern char D_0000504C[];
 extern char D_0000505C[];
 extern char D_00005070[];
 extern char D_00005088[];
+extern char D_000050D0[];
+extern char D_00005108[];
+extern char D_00005124[];
 extern char D_0000515C[];
 extern u32 D_00005AF0;
 extern char D_00005B90[];
@@ -292,7 +295,11 @@ s32 func_00000268(SceModule *mod);
 SceModule *func_000002B0(SceUID modId);
 SceModule *func_000002F8(SceUID modId);
 s32 func_00000340();
+#if FW_VERSION == 100
+s32 func_0000035C(void *buf, SceLoadCoreExecFileInfo *execInfo);
+#else
 void func_0000035C(void);
+#endif
 void func_00000378(void);
 s32 func_00000394(void *libEntry);
 s32 func_000003B0(void *libEntry);
