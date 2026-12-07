@@ -56,6 +56,8 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, update_plugin]
       - [0x232C, c, update_plugin_b]
+      - [0x2CE0, c, update_plugin_002C60]
+      - [0x2E54, c, update_plugin_00439C]
       - [0x3CEC, c, update_plugin_c]
       - [0x4984, c, update_plugin_crtend]
       - { start: 0x49DC, type: asm, name: fini, linker_section: .fini }
@@ -80,7 +82,7 @@ segments:
       - { start: 0x5128, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x512C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5130, .rodata, update_plugin]
-      - [0x5904, .rodata, update_plugin_b]
+      - [0x5904, .rodata, update_plugin_00439C]
       - [0x5964, .rodata, update_plugin_c]
       - { start: 0x5A6C, type: prxpad, order: .rodata }
   - name: update_plugin_seg1
