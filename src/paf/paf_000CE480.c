@@ -517,9 +517,32 @@ void func_00078140(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#if FW_VERSION == 100
+struct FreeArr_78150 {
+    void **data;
+    u32 count;
+};
+
+extern "C" void func_00078150(void *arg0) {
+    FreeArr_78150 *s = (FreeArr_78150 *) arg0;
+    for (u32 i = 0; i < s->count; i++) {
+        ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
+    }
+    ((void (*)(void *)) sce_paf_private_free)(s->data);
+}
+
+extern "C" void func_000781BC(void *arg0) {
+    FreeArr_78150 *s = (FreeArr_78150 *) arg0;
+    for (u32 i = 0; i < s->count; i++) {
+        ((void (*)(void *)) sce_paf_private_free)(s->data[i]);
+    }
+    ((void (*)(void *)) sce_paf_private_free)(s->data);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_00078150);
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000781BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_00078228);
 
