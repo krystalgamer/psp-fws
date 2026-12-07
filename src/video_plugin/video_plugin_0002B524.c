@@ -155,6 +155,7 @@ class ObserverList {
 public:
     _OBSERVERREC Remove(int i);
     _OBSERVERREC Get(int i);
+    _OBSERVERREC Set(int i, _OBSERVERREC rec);
     s32 x;
     long count;
     ObsNode *head;
@@ -196,7 +197,18 @@ _OBSERVERREC ObserverList::Get(int i) {
     return (_OBSERVERREC) {0, 0};
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BE1C_h);
+_OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
+    ObsNode *n = (ObsNode *) func_0002BC30((u8 *) this, i);
+    if (!n) {
+        func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) D_00044028, 0x8A, 0);
+        return (_OBSERVERREC) {0, 0};
+    }
+    _OBSERVERREC old = n->r;
+    n->r = rec;
+    return old;
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440AC);
 
 #else
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002BC78);

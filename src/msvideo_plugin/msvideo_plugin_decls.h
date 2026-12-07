@@ -6676,6 +6676,7 @@ class ObserverList {
 public:
     _OBSERVERREC Remove(int i);
     _OBSERVERREC Get(int i);
+    _OBSERVERREC Set(int i, _OBSERVERREC rec);
     s32 x;
     long count;
     ObsNode *head;

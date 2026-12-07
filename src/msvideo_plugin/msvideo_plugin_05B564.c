@@ -247,7 +247,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_000447C4);
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041C3C);
+_OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
+    ObsNode *n = (ObsNode *) func_0005BC68((u8 *) this, i);
+    if (!n) {
+        func_000267E4((s32) __PRETTY_FUNCTION__, (s32) D_000659B8, 0x8A, 0);
+        return (_OBSERVERREC) {0, 0};
+    }
+    _OBSERVERREC old = n->r;
+    n->r = rec;
+    return old;
+}
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_000493C4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041CF8);
 
