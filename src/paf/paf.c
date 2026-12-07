@@ -59,8 +59,8 @@ s32 memcmp(const void *a, const void *b, u32 n) {
     return sce_paf_private_memcmp(a, b, n);
 }
 
-void floorf(void) {
-    ((void (*)(void))sce_paf_private_floorf)();
+float floorf(float x) {
+    return sce_paf_private_floorf(x);
 }
 
 float acosf(float x) {

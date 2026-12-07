@@ -7654,7 +7654,7 @@ s32 expand_right_edge(s32, s32, s32, s32);
 s32 fill_a_scan(struct Unk_fill_a_scan_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void *fill_scans(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void finish_pass_1_quant(void);
-void floorf(void);
+float floorf(float);
 void free(void);
 void fullsize_downsample(struct Unk_fullsize_downsample_0 *arg0, struct Unk_fullsize_downsample_1 *arg1, s32 arg2, s32 arg3);
 #ifdef __cplusplus
