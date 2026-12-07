@@ -401,9 +401,35 @@ void paf::PhXmList::ProgressLineSet(int i, float a, float b, float c) {
     func_00082EBC((s32) it->value, a, b, c);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00071718);
+struct N_00071D74 { N_00071D74 *a; N_00071D74 *b; s32 v; };
+struct H_00071D74 { N_00071D74 *h; s32 n; };
+extern "C" void func_00071D74(H_00071D74 *t, s32 *s);
 
-INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00071794);
+struct Ndq_00071F44 { Ndq_00071F44 *prev; Ndq_00071F44 *next; int val; };
+struct Lsq_00071F44 { Ndq_00071F44 *head; int n; };
+extern "C" void func_00071F44(Lsq_00071F44 *l, int *x);
+
+extern "C" s32 func_00071718(u8 *self, s32 n) {
+    if (n < 0) return -1;
+    PafListIter<s32> it(((PafList<s32> *)(self + 0x390))->head->next);
+    PafListAdvance(it.node, n);
+    func_00071D74((H_00071D74 *)(self + 0x390), &*it);
+    void **ret[4];
+    PafListIter<s32> c(it);
+    func_00071EDC((void ***)ret, (Unk_func_00071EDC_1 *)(self + 0x390), (void **)&c);
+    return 0;
+}
+
+extern "C" s32 func_00071794(u8 *self, s32 n) {
+    if (n < 0) return -1;
+    PafListIter<s32> it(((PafList<s32> *)(self + 0x390))->head->next);
+    PafListAdvance(it.node, n);
+    func_00071F44((Lsq_00071F44 *)(self + 0x390), &*it);
+    void **ret[4];
+    PafListIter<s32> c(it);
+    func_00071EDC((void ***)ret, (Unk_func_00071EDC_1 *)(self + 0x390), (void **)&c);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_100_FocusIn", func_00071810);
 
@@ -485,9 +511,6 @@ extern "C" void func_00071D1C(H_00071D1C *t) {
     sce_paf_private_free2(h);
 }
 
-struct N_00071D74 { N_00071D74 *a; N_00071D74 *b; s32 v; };
-struct H_00071D74 { N_00071D74 *h; s32 n; };
-extern "C" void func_00071D74(H_00071D74 *t, s32 *s);
 
 extern "C" void func_00071D74(H_00071D74 *t, s32 *s) {
     N_00071D74 *n = (N_00071D74 *) sce_paf_private_malloc2(0xC);
@@ -547,9 +570,6 @@ void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg
     return arg0;
 }
 
-struct Ndq_00071F44 { Ndq_00071F44 *prev; Ndq_00071F44 *next; int val; };
-struct Lsq_00071F44 { Ndq_00071F44 *head; int n; };
-extern "C" void func_00071F44(Lsq_00071F44 *l, int *x);
 
 extern "C" void func_00071F44(Lsq_00071F44 *l, int *x) {
     Ndq_00071F44 *n = (Ndq_00071F44 *)sce_paf_private_malloc2(12);
