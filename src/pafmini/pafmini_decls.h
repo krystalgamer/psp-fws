@@ -8495,7 +8495,7 @@ s32 func_0008DD44(s32 *arg0);
 s32 func_00088664(s32 *arg0, s32 *arg1, s32 *arg2);
 s32 func_00062F70(u8 *arg0, s32 arg1);
 void func_000AA988(s32 *arg0, s32 arg1);
-void func_00013208(s32 arg0);
+void func_00013208(void *arg0, float arg1);
 extern char D_000D1410[];
 extern s32 D_000E1ED0;
 extern M2C_UNK D_000D82D0;

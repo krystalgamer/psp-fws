@@ -2563,15 +2563,84 @@ INCLUDE_ASM("nonmatchings/pafmini", func_000088E0);
 #endif
 INCLUDE_ASM("nonmatchings/pafmini", func_00008918);
 
+#if FW_VERSION == 100
+struct ViewNode {
+    s32 unk0;
+    s32 type;
+    void *data;
+};
+
+struct ViewNodeHolder {
+    u8 pad0[0xEC];
+    ViewNode *node;
+};
+
+void paf::View::PsjsCompleteSuspend(void *view, void *func, void *arg, bool flag) {
+    ViewNodeHolder *v = (ViewNodeHolder *) view;
+    if (flag) {
+        PafDispatchLock lk;
+        s32 table;
+        s32 node;
+        if (PAF_Resource_DOMGetNodeTable(((paf::View *) view)->resource, 0x800, &table) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(table, &node);
+            while (node != 0) {
+                paf::PhWidget *w = (paf::PhWidget *) *func_0000ED54(node);
+                if (w) {
+                    w->PauseAnim(true);
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        u8 *d = (u8 *) ((v->node && v->node->type == 9) ? v->node->data : 0);
+        if (d) {
+            d[0x2C] = 0;
+        }
+    }
+    if (func) {
+        ((void (*)(void *)) func)(arg);
+    }
+}
+
+void paf::View::PsjsCompleteResume(void *view, void *func, void *arg, bool flag) {
+    ViewNodeHolder *v = (ViewNodeHolder *) view;
+    if (flag) {
+        PafDispatchLock lk;
+        s32 table;
+        s32 node;
+        if (PAF_Resource_DOMGetNodeTable(((paf::View *) view)->resource, 0x800, &table) == 0) {
+            PAF_Resource_DOMGetNodeFirstChild(table, &node);
+            while (node != 0) {
+                paf::PhWidget *w = (paf::PhWidget *) *func_0000ED54(node);
+                if (w) {
+                    w->StartAnim(true);
+                }
+                PAF_Resource_DOMGetNodeNext(node, &node);
+            }
+        }
+        u8 *d = (u8 *) ((v->node && v->node->type == 9) ? v->node->data : 0);
+        if (d) {
+            d[0x2C] = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View19PsjsCompleteSuspendEPvS1_S1_b);
 
 INCLUDE_ASM("nonmatchings/pafmini", _ZN3paf4View18PsjsCompleteResumeEPvS1_S1_b);
+#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00008E14);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
+extern "C" void func_00008DCC(ViewNodeHolder *item, float t) {
+    void *d = (item->node && item->node->type == 9) ? item->node->data : 0;
+    if (d) {
+        func_00013208(d, t);
+    }
+}
+#elif FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini", func_00008DCC);
 #endif
 
