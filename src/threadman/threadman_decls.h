@@ -941,6 +941,7 @@ s32 func_0000A968(void);
 s32 func_0000AA80(void);
 s32 func_0000AB0C(void);
 s32 func_0000ABD8(struct Unk_func_0000ABD8_0 *arg0);
+void func_0000860C(SceMsgPipe *mpp, u8 *src, u32 len);
 void func_0000B258(SceTimer *timer);
 u64 func_0000B490(void);
 u64 func_0000B634(void);
