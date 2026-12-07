@@ -211,16 +211,12 @@ INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0004A5A4);
 
 INCLUDE_ASM("nonmatchings/pafmini_00049D40", func_0004A65C);
 
-extern "C" void func_00050144_c(char *, int) __asm__("func_00050144");
-extern "C" void func_0004C958_c(PafDequeRef *, int, PafDequeOwner *) __asm__("func_0004C958");
-extern "C" int g_4A6D8(PafDequeOwner *p, int idx, int a) __asm__("func_0004A6D8");
-
-extern "C" int g_4A6D8(PafDequeOwner *p, int idx, int a) {
+s32 func_0004A6D8(struct PafDequeOwner *p, s32 idx, s32 a) {
     PafDequeRef *d = &p->dq;
     if ((unsigned) idx >= p->dq.count) {
-        func_0004C958_c(d, idx + 1, p);
+        func_0004C958(d, idx + 1, p);
     }
-    func_00050144_c(d->blocks[idx >> 3] + (idx & 7) * 0x70, a);
+    func_00050144((struct Unk_func_00050144_0 *)(d->blocks[idx >> 3] + (idx & 7) * 0x70), (struct Unk_func_00050144_1 *)a);
     return 0;
 }
 

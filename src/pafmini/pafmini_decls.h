@@ -6573,7 +6573,14 @@ M2C_UNK func_0004A290(s32);
 s32 func_0004A54C(s32);
 M2C_UNK func_0004A5A4(s32);
 s32 func_0004A65C(s32, s32, s32, s32);
+#if FW_VERSION == 100
+s32 func_0004A6D8(struct PafDequeOwner *p, s32 idx, s32 a);
+void func_0004C958(struct PafDequeRef *d, s32 count, struct PafDequeOwner *p);
+void func_00062E08(struct PafDequeOwner *p);
+void func_00066F64(char *elem, s32 arg1);
+#else
 M2C_UNK func_0004A6D8(s32);
+#endif
 s32 func_0004A76C(s32, s32, s32);
 M2C_UNK func_0004B43C(s32);
 #if FW_VERSION == 100
@@ -7112,7 +7119,11 @@ s32 func_00076214(s32, s32);
 void func_0007677C(s32 **arg0);
 void func_000767A4(s32 **arg0);
 s32 func_000767DC(void *arg0);
+#if FW_VERSION == 100
+void func_000767EC(void *arg0, s32 idx, s32 a);
+#else
 void func_000767EC(void *arg0);
+#endif
 #if FW_VERSION == 100
 float func_0007682C(void *arg0);
 #endif

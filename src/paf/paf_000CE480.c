@@ -202,16 +202,12 @@ INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CECE4);
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000CED9C);
 
 #if FW_VERSION == 100
-extern "C" void func_000D4884_c(char *, int) __asm__("func_000D4884");
-extern "C" void func_000D1098_c(PafDequeRef *, int, PafDequeOwner *) __asm__("func_000D1098");
-extern "C" int g_CEE18(PafDequeOwner *p, int idx, int a) __asm__("func_000CEE18");
-
-extern "C" int g_CEE18(PafDequeOwner *p, int idx, int a) {
+s32 func_000CEE18(struct PafDequeOwner *p, s32 idx, s32 a) {
     PafDequeRef *d = &p->dq;
     if ((unsigned) idx >= p->dq.count) {
-        func_000D1098_c(d, idx + 1, p);
+        func_000D1098(d, idx + 1, p);
     }
-    func_000D4884_c(d->blocks[idx >> 3] + (idx & 7) * 0x70, a);
+    func_000D4884((struct Unk_func_000D4884_0 *)(d->blocks[idx >> 3] + (idx & 7) * 0x70), (struct Unk_func_000D4884_1 *)a);
     return 0;
 }
 #else
@@ -338,13 +334,10 @@ s32 func_000D0574(struct Unk_func_000D0574_0 *arg0) {
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D0648);
 
 #if FW_VERSION == 100
-extern "C" void func_0007B020_c(char *, int) __asm__("func_0007B020");
-extern "C" void g_76EC4(PafDequeOwner *p) __asm__("func_00076EC4");
-
-extern "C" void g_76EC4(PafDequeOwner *p) {
+void func_00076EC4(struct PafDequeOwner *p) {
     PafDequeRef *d = &p->dq;
     for (int i = 0; (unsigned) i < p->dq.count; i++) {
-        func_0007B020_c(d->blocks[i >> 3] + (i & 7) * 0x70, 1);
+        func_0007B020(d->blocks[i >> 3] + (i & 7) * 0x70, 1);
     }
 }
 #else

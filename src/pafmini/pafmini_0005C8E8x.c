@@ -34,9 +34,15 @@ s32 func_000767DC(void *arg0) {
     return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), void **, 0x1C), s32 *, (0x144 + LAYOUT_150_P4));
 }
 
+#if FW_VERSION == 100
+void func_000767EC(void *arg0, s32 idx, s32 a) {
+    func_0004A6D8((struct PafDequeOwner *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C), idx, a);
+}
+#else
 void func_000767EC(void *arg0) {
     func_0004A6D8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x1E8), s32 *, 0x1C));
 }
+#endif
 
 void paf::PhLabelText::ReleaseSurface() {
     struct Unk_scePaf_6E1B5B50_0 *arg0 = (struct Unk_scePaf_6E1B5B50_0 *) this;
