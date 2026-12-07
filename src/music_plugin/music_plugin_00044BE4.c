@@ -151,7 +151,19 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FBCC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00044BE4", D_0005FBF0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00045AD0);
+void func_00045AD0(s32 init, s32 prio) {
+    static const char kLock[24] = "UMDAudioApiEventLock";
+    static const char kCondVar[32] = "UMDAudioApiEventCondVar";
+    if ((prio == 0xFFFF) & (init == 1)) {
+        new ((void *) &D_00063114) Class_0005E098(kLock);
+        new ((void *) &D_0006311C) Class_0005E088((void *) kCondVar);
+        D_00063124 = D_00063110;
+    }
+    if ((prio == 0xFFFF) & (init == 0)) {
+        ((Class_0005E088 *) &D_0006311C)->Class_0005E088::~Class_0005E088();
+        ((Class_0005E098 *) &D_00063114)->Class_0005E098::~Class_0005E098();
+    }
+}
 
 void func_00045B84(void) {
     func_00045AD0(1, 0xFFFF);
