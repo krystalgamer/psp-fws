@@ -85,7 +85,40 @@ s32 func_0000CC68(void)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CCF0);
+s32 func_0000CCF0(void) {
+    s32 ret;
+
+    if (D_000131C0 != 0 && D_000131DC != 0 && D_000131D8 != 0) {
+        ret = func_00000540();
+        if (ret < 0) {
+            goto done;
+        }
+        s32 idx = func_0000D2BC();
+        if (idx < 0 || idx >= D_000131DC) {
+            ret = (s32) 0x80110401;
+            goto done;
+        }
+        const char *name = D_000131D8[idx];
+        if (name == 0) {
+            ret = (s32) 0x80110401;
+            goto done;
+        }
+        {
+            Str_000032BC s(name);
+            ((VStrArray *) &D_000131C4)->PushBack(*(const VStr *) &s);
+        }
+        ret = func_0000CB30_0();
+        if (ret < 0) {
+            ret = (s32) 0x80110400;
+        } else {
+            ret = 0;
+        }
+    } else {
+        ret = (s32) 0x80110400;
+    }
+done:
+    return ret;
+}
 
 s32 func_0000CDF8(void)
 {
@@ -122,7 +155,41 @@ s32 func_0000CE80(void)
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CF24);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D024);
+s32 func_0000D024(const char *page, s32 mode) {
+    if (D_000131C0 == 0 || page == 0) {
+        return -1;
+    }
+    D_000131C0->PageOpen(page, 0, 0);
+    if (D_000131C0->PageRoot(page) == 0) {
+        goto err;
+    }
+    if (D_000131C4.count != 0) {
+        switch (mode) {
+        case 0:
+            break;
+        case 1: {
+            NetconfRootWidget *root = (NetconfRootWidget *) D_000131C0->PageRoot(D_000131C4.top().name);
+            if (root != 0) {
+                root->unk1FE = 0;
+                root->unk1FF = 0;
+                root->UpdateCameras();
+            }
+            break;
+        }
+        case 2:
+            D_000131C0->PageClose(D_000131C4.top().name);
+            break;
+        }
+    }
+    {
+        Str_000032BC s(page);
+        ((VStrArray *) &D_000131C4)->PushBack(*(const VStr *) &s);
+    }
+    D_000131C0->PageActivate(page);
+    return 0;
+err:
+    return -1;
+}
 
 s32 func_0000D180(void)
 {
