@@ -217,7 +217,25 @@ extern "C" s32 func_0005DADC(s32 arg0) {
     } while (p != 0);
 }
 
+#if FW_VERSION == 100
+struct E43BC4 { s32 w0; u8 p4[0x30]; };
+struct O43BC4 { u8 p0[0xC]; u32 n; s32 w10; E43BC4 *arr; };
+extern "C" void func_00043C68(void *);
+extern "C" void func_00043BC4(s32 arg0) {
+    O43BC4 *o = (O43BC4 *) arg0;
+    u32 i;
+    for (i = 0; i < o->n; i++) {
+        if (o->arr != 0 && o->arr[i].w0 != 0) {
+            func_00043C68(&o->arr[i]);
+        }
+    }
+    if (o->arr != 0) {
+        func_00041C08(o->arr);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043BC4);
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_043680", func_00043C68);
 
