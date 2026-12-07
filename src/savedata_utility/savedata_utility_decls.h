@@ -1889,7 +1889,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
+    VWStr &Assign(const u16 *s);
 };
 #endif
 
@@ -3306,7 +3306,11 @@ s32 func_00013D7C(void);
 void func_00013D80(M2C_UNK **arg0);
 void func_00013D90(M2C_UNK **arg0);
 s32 func_00013DB8(s32 arg0);
+#if FW_VERSION == 100
+void func_00013DD0(s32, s32);
+#else
 s32 func_00013DD0(s32, s32);
+#endif
 s32 func_00013F4C(s32, s32, s32);
 s32 func_00013F5C(const char *name, u16 mode);
 s32 func_00014188(void *sfo);

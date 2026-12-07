@@ -1690,7 +1690,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
-    void Assign(const u16 *s);
+    VWStr &Assign(const u16 *s);
 };
 #endif
 
