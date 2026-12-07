@@ -5,7 +5,32 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/music_plugin_00038C04", func_00038C04);
+extern "C" void func_00038C04(void) {
+    D_00063070.unk0 = 0;
+    D_00063070.unk14 = 3;
+    D_00063070.unk18 = 1;
+    D_00063070.unk4 = 0;
+    D_00063070.unk8 = 0;
+    D_00063070.unkC = -1;
+    D_00063070.unk10 = -1;
+    D_00063070.unk1C = 0;
+    D_00063070.unk20 = 0;
+    D_00063070.unk24 = -1;
+    D_00063070.unk28 = -1;
+    D_00063070.unk2C = 0;
+    D_00063070.unk30 = -1;
+    D_00063070.unk34 = 0;
+    D_00063070.unk3C = 0;
+    D_00063070.unk40 = 0;
+    D_00063070.unk44 = 0;
+    D_00063070.unk48 = 0;
+    D_00063070.unk4C = 0;
+    D_00063070.unk50 = 0;
+    D_00063070.unk54 = 0;
+    D_00063070.unk58 = 0;
+    D_00063070.unk38 = -1;
+    D_00063070.unk5C = 0;
+}
 
 void func_00038C7C(MusicCmd *cmd) {
     cmd->unk20 = 0;
