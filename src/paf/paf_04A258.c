@@ -312,7 +312,21 @@ void func_0003A898(void) {
 Class_00126EC8_2::~Class_00126EC8_2() {
 }
 
+#if FW_VERSION == 100
+struct S4B550 { int a; int b; };
+struct C4B550 { const void *vt; int pad; S4B550 s; long n; };
+
+void func_0004B550(void *arg0, const void *arg1, long arg2) {
+    C4B550 *t = (C4B550 *) arg0;
+    const S4B550 *s = (const S4B550 *) arg1;
+    func_00044154((Unk_func_00044154_0 *) t);
+    t->vt = &D_001716C0;
+    t->s = *s;
+    t->n = arg2;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B550);
+#endif
 #else
 void func_0004B550(M2C_UNK **arg0) {
     func_00044154((Unk_func_00044154_0*) arg0);
@@ -321,7 +335,18 @@ void func_0004B550(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION < 282
+#if FW_VERSION == 100
+void func_0004B580(void *arg0, const void *arg1, long arg2) {
+    C4B550 *t = (C4B550 *) arg0;
+    const S4B550 *s = (const S4B550 *) arg1;
+    func_00044154((Unk_func_00044154_0 *) t);
+    t->vt = &D_001716C0;
+    t->s = *s;
+    t->n = arg2;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0004B580);
+#endif
 #else
 void func_0004B580(M2C_UNK **arg0) {
     func_00044154((Unk_func_00044154_0*) arg0);

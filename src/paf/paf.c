@@ -5883,11 +5883,7 @@ extern "C" void fn_15644(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -5976,11 +5972,7 @@ extern "C" void fn_15C30(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;
@@ -6001,11 +5993,7 @@ extern "C" void fn_15D28(void *arg0, void *arg1, void *arg2, bool arg3) {
         PSJSValue v0;
         v0.impl = 0;
         if (func_00009228(arg0, arg1, &v0)) {
-            register PSJSValueImpl *p __asm__("$5") = ((PSJSValue volatile &) v0).impl; /* stand-in */
-            s32 o = 0;
-            if (p != 0 && p->type == 9) {
-                o = (s32) p->obj;
-            }
+            s32 o = (s32) v0.GetObject();
             PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
             PSJSValue v1 = PSJS_BuildValue_TemporaryObject(*ctx);
             PSJSValue v2;

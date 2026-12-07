@@ -248,7 +248,26 @@ s32 *func_00042140(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8c", func_00059DF0);
+struct It_00059EEC { void *n; It_00059EEC(void *p) : n(p) {} It_00059EEC(const It_00059EEC &o) : n(o.n) {} };
+struct Pr_00059EEC { It_00059EEC first; bool second; Pr_00059EEC(const It_00059EEC &a, const bool &b) : first(a), second(b) {} Pr_00059EEC(const Pr_00059EEC &o) : first(o.first), second(o.second) {} };
+extern "C" Pr_00059EEC func_00059EEC(void *t, void *k);
+
+struct It_59DF0 { char *n; s32 p[3]; };
+struct Val_59DF0 { s32 k; s32 p[3]; };
+
+extern "C" char *func_00059DF0(void *self, const s32 *key) {
+    It_59DF0 it;
+    func_00042140((s32 *) &it, (M2C_UNK) self, (M2C_UNK) key);
+    It_59DF0 end;
+    end.n = 0;
+    if (it.n == end.n) {
+        Val_59DF0 v;
+        v.k = *key;
+        Pr_00059EEC it2 = func_00059EEC(self, &v);
+        return (char *) it2.first.n + 0x10;
+    }
+    return it.n + 0x10;
+}
 
 extern "C" void func_000421A8_s92(void *t, const char *s) __asm__("func_000421A8");
 extern "C" void func_000421A8_s92(void *t, const char *s) { void *r = func_000421EC(t, s); if (r) func_00059F30(t, r); }
@@ -275,10 +294,7 @@ extern "C" s32 func_000421EC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-struct It_00059EEC { void *n; It_00059EEC(void *p) : n(p) {} It_00059EEC(const It_00059EEC &o) : n(o.n) {} };
-struct Pr_00059EEC { It_00059EEC first; bool second; Pr_00059EEC(const It_00059EEC &a, const bool &b) : first(a), second(b) {} Pr_00059EEC(const Pr_00059EEC &o) : first(o.first), second(o.second) {} };
 extern "C" void *ins_00059EEC(void *, void *, bool *) __asm__("func_0005A080");
-extern "C" Pr_00059EEC func_00059EEC(void *t, void *k);
 
 extern "C" Pr_00059EEC func_00059EEC(void *t, void *k) {
     bool b;

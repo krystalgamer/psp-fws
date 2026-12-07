@@ -275,18 +275,15 @@ Class_000FF5D8_2::~Class_000FF5D8_2() {
 
 #if FW_VERSION == 100
 struct S1A9C8 { int a; int b; };
-struct C1A9C8 { const void *vt; int pad; int a; int b; int n; };
-extern "C" void b1A9C8(void *) __asm__("func_00013B68");
-extern "C" void x1A9C8(C1A9C8 *t, const S1A9C8 *s0, int n0) __asm__("func_0001A9C8");
+struct C1A9C8 { const void *vt; int pad; S1A9C8 s; long n; };
 
-extern "C" void x1A9C8(C1A9C8 *t, const S1A9C8 *s0, int n0) {
-    register const S1A9C8 *s __asm__("$17") = s0; /* stand-in */
-    register int n __asm__("$18") = n0; /* stand-in */
-    b1A9C8(t);
-    t->a = s->a;
-    t->n = n;
-    t->vt = (const void *) &D_000D1EB0;
-    t->b = s->b;
+void func_0001A9C8(void *arg0, const void *arg1, long arg2) {
+    C1A9C8 *t = (C1A9C8 *) arg0;
+    const S1A9C8 *s = (const S1A9C8 *) arg1;
+    func_00013B68((Unk_func_00013B68_0 *) t);
+    t->vt = &D_000D1EB0;
+    t->s = *s;
+    t->n = arg2;
 }
 #endif
 
@@ -302,19 +299,13 @@ void func_0001A9C8(M2C_UNK **arg0) {
 #endif
 
 #if FW_VERSION == 100
-struct S1A9F8 { int a; int b; };
-struct C1A9F8 { const void *vt; int pad; int a; int b; int n; };
-extern "C" void b1A9F8(void *) __asm__("func_00013B68");
-extern "C" void x1A9F8(C1A9F8 *t, const S1A9F8 *s0, int n0) __asm__("func_0001A9F8");
-
-extern "C" void x1A9F8(C1A9F8 *t, const S1A9F8 *s0, int n0) {
-    register const S1A9F8 *s __asm__("$17") = s0; /* stand-in */
-    register int n __asm__("$18") = n0; /* stand-in */
-    b1A9F8(t);
-    t->a = s->a;
-    t->n = n;
-    t->vt = (const void *) &D_000D1EB0;
-    t->b = s->b;
+void func_0001A9F8(void *arg0, const void *arg1, long arg2) {
+    C1A9C8 *t = (C1A9C8 *) arg0;
+    const S1A9C8 *s = (const S1A9C8 *) arg1;
+    func_00013B68((Unk_func_00013B68_0 *) t);
+    t->vt = &D_000D1EB0;
+    t->s = *s;
+    t->n = arg2;
 }
 #endif
 

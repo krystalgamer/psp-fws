@@ -76,9 +76,61 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034270);
 
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", PAF_Resource_ResolveRefString);
 
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034538);
+static inline u16 mk2(u8 b0, u8 b1) {
+    return (b1 << 8) | b0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_000346AC);
+extern "C" s32 func_00034538(s32 res, const u8 *node, u16 *outType, void **outPtr, long *outLen) {
+    s32 r = -0x6B;
+    if (node == 0) goto err;
+    {
+        u32 type = mk2(node[0], node[1]);
+        if (type == 0xFFFF) { r = -0x6C; goto err; }
+        if (type != 0x402) { r = -0x72; goto err; }
+        s32 base = func_00034E18(res, 0xF004);
+        const u8 *p = *(const u8 **)(res + 0xC) + mk4(node[4], node[5], node[6], node[7]);
+        p += mk4(p[8], p[9], p[10], p[11]);
+        u32 len = mk4(p[4], p[5], p[6], p[7]);
+        u32 off = mk4(p[8], p[9], p[10], p[11]);
+        *outLen = len;
+        void *ptr = (void *)(base + off);
+        u16 typ = mk2(p[0], p[1]);
+        *outPtr = ptr;
+        *outType = typ;
+        return 0;
+    }
+err:
+    *outType = 0;
+    *outPtr = 0;
+    *outLen = 0;
+    return r;
+}
+
+extern "C" s32 func_000346AC(s32 res, const u8 *node, u16 *outType, void **outPtr, long *outLen) {
+    s32 r = -0x6B;
+    if (node == 0) goto err;
+    {
+        u32 type = mk2(node[0], node[1]);
+        if (type == 0xFFFF) { r = -0x6C; goto err; }
+        if (type != 0x403) { r = -0x72; goto err; }
+        s32 base = func_00034E18(res, 0xF006);
+        const u8 *p = *(const u8 **)(res + 0xC) + mk4(node[4], node[5], node[6], node[7]);
+        p += mk4(p[8], p[9], p[10], p[11]);
+        u32 len = mk4(p[4], p[5], p[6], p[7]);
+        u32 off = mk4(p[8], p[9], p[10], p[11]);
+        *outLen = len;
+        void *ptr = (void *)(base + off);
+        u16 typ = mk2(p[0], p[1]);
+        *outPtr = ptr;
+        *outType = typ;
+        return 0;
+    }
+err:
+    *outType = 0;
+    *outPtr = 0;
+    *outLen = 0;
+    return r;
+}
 
 extern "C" s32 PAF_Resource_ResolveRefString(s32, s32, s32, u16 *, s32 *);
 

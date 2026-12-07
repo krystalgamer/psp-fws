@@ -236,24 +236,22 @@ s32 *func_000C6840(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
     return arg0;
 }
 
-extern "C" s32 func_0006DE6C(s32 arg0, s32 *key) {
-    s32 sp0[4];
-    s32 sp10[4];
-    s32 sp20[4];
-    s32 sp30[4];
-    register s32 r __asm__("$3"); /* stand-in */
-    s32 t;
-    func_000C6840(sp0, arg0, (s32)key);
-    sp10[0] = 0;
-    t = sp0[0];
-    r = t + 0x10;
-    if (t == 0) {
-        sp20[0] = key[0];
-        func_0006DF68(sp30, arg0, sp20);
-        t = sp30[0];
-        r = t + 0x10;
+struct It_6DE6C { char *n; s32 p[3]; };
+struct Val_6DE6C { s32 k; s32 p[3]; };
+
+extern "C" char *func_0006DE6C(s32 arg0, const s32 *key) {
+    It_6DE6C it;
+    func_000C6840((s32 *) &it, arg0, (s32) key);
+    It_6DE6C end;
+    end.n = 0;
+    if (it.n == end.n) {
+        Val_6DE6C v;
+        v.k = *key;
+        It_6DE6C it2;
+        ((void (*)(It_6DE6C *, s32, const Val_6DE6C *)) func_0006DF68)(&it2, arg0, &v);
+        return it2.n + 0x10;
     }
-    return r;
+    return it.n + 0x10;
 }
 
 void *g2_(void *) __asm__("func_000C68EC");
