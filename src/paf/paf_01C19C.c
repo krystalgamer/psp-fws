@@ -165,9 +165,93 @@ INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F750);
 
 INCLUDE_RODATA("nonmatchings/paf_01C19C", D_0016F764);
 
+#if FW_VERSION == 100
+extern "C" PSJSValueImpl *func_0001C3F8(PSJSContext const &ctx, int type, psjsstring const &msg) {
+    PSJSValueImpl *r = 0;
+    u8 *c = *(u8 **) &ctx;
+
+    if (c != 0) {
+        PSJSObject *o = new Class_0016FCD0(ctx);
+        if (o != 0) {
+            switch (type) {
+            case 1:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xF4);
+                break;
+            case 2:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xF8);
+                break;
+            case 3:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xFC);
+                break;
+            case 4:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0x100);
+                break;
+            case 5:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0x104);
+                break;
+            case 6:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0x108);
+                break;
+            default:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xF0);
+                break;
+            }
+            psjsname *nm = (psjsname *) (*(u8 **) &ctx + 0xC0);
+            PSJSValue v(PSJSValueImpl::NewFromPool(ctx, msg));
+            o->SetAttr(*nm, v);
+        }
+        r = PSJSValueImpl::NewFromPool(ctx, o);
+    }
+    return r;
+}
+
+extern "C" unsigned short *func_00031F3C(char const *);
+PSJSValueImpl *PSJS_BuildValueImpl_Error(PSJSContext const &ctx, PSJS_EXCEPTION_TYPE type, char const *msg) {
+    PSJSValueImpl *r = 0;
+    u8 *c = *(u8 **) &ctx;
+
+    if (c != 0) {
+        PSJSObject *o = new Class_0016FCD0(ctx);
+        if (o != 0) {
+            switch (type) {
+            case 1:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xF4);
+                break;
+            case 2:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xF8);
+                break;
+            case 3:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xFC);
+                break;
+            case 4:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0x100);
+                break;
+            case 5:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0x104);
+                break;
+            case 6:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0x108);
+                break;
+            default:
+                o->proto = *(PSJSValue *) (*(u8 **) &ctx + 0xF0);
+                break;
+            }
+            if (msg != 0) {
+                unsigned short *buf = func_00031F3C(msg);
+                psjsname *nm = (psjsname *) (*(u8 **) &ctx + 0xC0);
+                o->SetAttr(*nm, PSJSValue(PSJSValueImpl::NewFromPool(ctx, psjsstring(buf))));
+                PSJS_Free(buf);
+            }
+        }
+        r = PSJSValueImpl::NewFromPool(ctx, o);
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_01C19C", func_0001C3F8);
 
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z25PSJS_BuildValueImpl_ErrorRK11PSJSContext19PSJS_EXCEPTION_TYPEPKc);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_01C19C", _Z30PSJS_BuildValueImpl_NativeFuncRK11PSJSContextPFbS1_R9PSJSValue12PSJSCallTypeiPS2_S5_Eh);
