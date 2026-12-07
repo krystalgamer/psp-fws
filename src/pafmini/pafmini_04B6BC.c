@@ -1,3 +1,5 @@
+/* compiler[100]: 1.5.1 */
+/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -17,9 +19,101 @@ INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B8A0);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B99C);
 
+#if FW_VERSION == 100
+struct WStr_4B9F0 {
+    u16 *data;
+    u32 len;
+};
+
+struct SemaLock_4B9F0 {
+    SceUID *s;
+    SemaLock_4B9F0(SceUID *p) : s(p) { sceKernelWaitSema(*s, 1, 0); }
+    ~SemaLock_4B9F0() { sceKernelSignalSema(*s, 1); }
+};
+
+struct PhSText_4B9F0 {
+    u8 pad0[0x34];
+    WStr_4B9F0 str;
+    u8 pad3C[0x11C];
+    u32 cursor;
+    u8 pad15C[0x28];
+    u32 flags;
+    u32 unk188;
+    SceUID sema;
+};
+
+struct Ss_4CE60;
+extern "C" void func_00063D0C(void *, u32, u32);
+extern "C" Ss_4CE60 *func_0004CE60(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
+extern "C" void func_00062BC4(void *, u32, u32, s32);
+
+extern "C" s32 func_0004B9F0(s32 arg0, s32 arg1, s32 arg2) {
+    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
+    u32 pos = (u32) arg1;
+    u32 len = (u32) arg2;
+    if (self->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_4B9F0 lock(&self->sema);
+    WStr_4B9F0 *ws = &self->str;
+    if (pos >= ws->len) {
+        return -1;
+    }
+    if (ws->len - pos < len) {
+        len = ws->len - pos;
+    }
+    if (len != 0) {
+        if (pos < self->cursor) {
+            if (pos + len < self->cursor) {
+                self->cursor -= len;
+            } else {
+                self->cursor = pos;
+            }
+            func_0004C5FC((s32) self);
+        }
+        func_00063D0C(ws, pos, len);
+        func_00062BC4(self, pos, pos + len, -(s32) len);
+    }
+    return 0;
+}
+
+extern "C" s32 func_0004BB04(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    PhSText_4B9F0 *self = (PhSText_4B9F0 *) arg0;
+    u32 pos = (u32) arg1;
+    u32 len = (u32) arg2;
+    const WStr_4B9F0 &str = *(const WStr_4B9F0 *) arg3;
+    if (self->flags & 0x20) {
+        return -2;
+    }
+    SemaLock_4B9F0 lock(&self->sema);
+    WStr_4B9F0 *ws = &self->str;
+    if (pos > ws->len) {
+        return -1;
+    }
+    if (ws->len - pos < len) {
+        len = ws->len - pos;
+    }
+    if (pos <= self->cursor) {
+        if (pos + len < self->cursor) {
+            self->cursor -= (str.len - len);
+        } else {
+            self->cursor = pos + str.len;
+        }
+        func_0004C5FC((s32) self);
+    }
+    if (len != 0) {
+        func_00063D0C(ws, pos, len);
+    }
+    func_0004CE60((Ss_4CE60 *) ws, pos, str.data, str.len);
+    u32 end = (len < str.len) ? (pos + str.len) : (pos + len);
+    func_00062BC4(self, pos, end, str.len - len);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004B9F0);
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_0004BB04);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_04B6BC", func_00062BC4);
 
