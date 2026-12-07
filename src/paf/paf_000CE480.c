@@ -394,7 +394,22 @@ void func_000D14EC(N88 **p) {
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D1544);
 
-INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D15A0);
+struct Ss_4CE60 { u16 *d; s32 n; };
+extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
+
+extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n) {
+    u32 off = pos << 1;
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n + n + 1) << 1);
+    s32 len = t->n + n;
+    sce_paf_private_memcpy(buf, t->d, off);
+    sce_paf_private_memcpy((char *)buf + off, s, n << 1);
+    sce_paf_private_memcpy((char *)(((pos + n) << 1) + (s32)buf), (char *)t->d + off, (t->n - pos) << 1);
+    *(u16 *)(((t->n + n) << 1) + (s32)buf) = 0;
+    if (t->d != (u16 *)&D_001ABCF4) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = len;
+    return t;
+}
 
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_00077DC8);
 
@@ -720,7 +735,36 @@ void func_0007B184(void) {
     }
 }
 
+#if FW_VERSION == 100
+struct RcObj {
+    virtual ~RcObj();
+    s32 rc;
+};
+extern RcObj *D_001A5BC8;
+extern RcObj *D_001A5BCC;
+extern s32 D_001A5BD0[];
+extern char D_001998D8[];
+void func_000D49F0(s32 initialize_p, s32 priority) {
+    s32 unused[4];
+    if (priority == 0xFFFF && initialize_p == 1) {
+        func_0000C89C((s32 *)&D_001A5BC8, 0);
+        func_0000C89C((s32 *)&D_001A5BCC, 0);
+        D_001A5BD0[1] = 0;
+        D_001A5BD0[0] = (s32)&D_001ABCF4;
+        func_0000C480((s32)D_001A5BD0, (s32)D_001998D8);
+    }
+    if (priority == 0xFFFF && initialize_p == 0)
+        ((void (*)(void *))func_0000C450)(D_001A5BD0);
+    if (priority == 0xFFFF && initialize_p == 0) {
+        if (D_001A5BCC && --D_001A5BCC->rc <= 0) delete D_001A5BCC;
+    }
+    if (priority == 0xFFFF && initialize_p == 0) {
+        if (D_001A5BC8 && --D_001A5BC8->rc <= 0) delete D_001A5BC8;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000CE480", func_000D49F0);
+#endif
 
 void func_000D4B20(void) {
     func_000D49F0(1, 0xFFFF);

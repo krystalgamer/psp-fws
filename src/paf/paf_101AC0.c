@@ -308,7 +308,17 @@ INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BD2C);
 
 INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019BD3C);
 
+#if FW_VERSION == 100
+extern const char D_0013031C[0x14] = "ScePafMutex";
+void func_001023A8(s32 initialize_p, s32 priority) {
+    if (priority == 0xFFFF && initialize_p == 1)
+        D_001A5C80 = sceKernelCreateSema((void *)D_0013031C, 0x100, 1, 1, 0);
+    if (priority == 0xFFFF && initialize_p == 0)
+        sceKernelDeleteSema(D_001A5C80);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_001023A8);
+#endif
 
 void func_00102434(void) {
     func_001023A8(1, 0xFFFF);
